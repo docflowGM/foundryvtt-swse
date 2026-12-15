@@ -205,6 +205,20 @@
       "reason": "ECG-025 part C: new defender-side Dodge designation record (Familiar Foe pattern; Slippery Maneuver capacity two), persisted through ActorEngine."
     },
     {
+      "path": "scripts/engine/combat/combat-option-resolver.js",
+      "sha256": "d600c86a8a2bde22923e9bf412c22724204113bf87df3059eaf687694e20c987",
+      "approvalRef": "P5C-RATCHET-AMEND-11",
+      "approvedBy": "project owner (weapon-proficiency gate authorization 2026-12-14, Sport Hunter / F08-PRQ-001)",
+      "reason": "Declarative gate requiresProficientWeapon consumed by ruleAppliesToWeapon (optional trailing actor argument, passed at all 14 call sites) and optionAllowedForWeapon, through the one shared predicate. Rules without the field are unchanged."
+    },
+    {
+      "path": "scripts/engine/combat/weapon-target-gate-classifiers.js",
+      "sha256": "14fabe781196e5b0c98e5ea8feb80e4b135aa3177e60659fa9e5161126f175b8",
+      "approvalRef": "P5C-RATCHET-AMEND-11",
+      "approvedBy": "project owner (weapon-proficiency gate authorization 2026-12-14, Sport Hunter / F08-PRQ-001)",
+      "reason": "Adds the single shared pure predicate actorProficientWithWeapon over the existing weapon-runtime proficiency authority (resolveAttackWeaponRuntime + resolveCanonicalAttackProficiency). Legacy or unresolvable weapons never qualify. Also consumed by ActionAvailabilityEngine."
+    },
+    {
       "path": "scripts/governance/actor-engine/damage-condition-orchestration.js",
       "sha256": "fe0288695d9240ccfab10c9e6c1ea33c8ccbd20fb385370e71e23aac9267d0e7",
       "approvalRef": "P5C-RATCHET-AMEND-10",

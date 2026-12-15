@@ -16,6 +16,8 @@ const canon = (k) => ({ id: `w-${k}`, ...W.stamped(k) });
 
 const roll = (feats, weapon, opts = [], extra = {}) => {
   const a = P.makeActor({ feats: feats.map((n) => P.packFeat(n)) }); a.system.level = 6; a.system.heroicLevel = 6;
+  // proficiency with every weapon group (Sport Hunter's benefits require proficiency with the weapon used; the same actor is on both sides of every delta)
+  a._unlockGrants = { proficiencies: { weapon: new Set(['pistols', 'rifles', 'simple weapons']) } };
   const sel = Object.fromEntries(opts.map((o) => [o, true]));
   const ctx = { combatOptions: sel, attackOptions: sel, ...extra };
   const atk = P.math.resolveAttackBonus(a, weapon, null, ctx);
