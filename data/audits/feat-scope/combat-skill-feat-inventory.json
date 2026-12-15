@@ -17,8 +17,8 @@
     "byClassification": {
       "PENDING_REVIEW": 86,
       "MISSING": 24,
-      "NEEDS_CORRECTION": 42,
-      "PARTIAL": 67,
+      "NEEDS_CORRECTION": 39,
+      "PARTIAL": 70,
       "BLOCKED": 30,
       "VERIFIED": 35,
       "ADVISORY": 39
@@ -26,8 +26,8 @@
     "combatByClassification": {
       "PENDING_REVIEW": 67,
       "MISSING": 24,
-      "NEEDS_CORRECTION": 42,
-      "PARTIAL": 46,
+      "NEEDS_CORRECTION": 39,
+      "PARTIAL": 49,
       "BLOCKED": 26,
       "VERIFIED": 24,
       "ADVISORY": 28
@@ -35,11 +35,11 @@
     "skillByClassification": {
       "PENDING_REVIEW": 36,
       "MISSING": 1,
-      "PARTIAL": 27,
-      "NEEDS_CORRECTION": 5,
+      "PARTIAL": 30,
       "ADVISORY": 21,
       "BLOCKED": 8,
-      "VERIFIED": 12
+      "VERIFIED": 12,
+      "NEEDS_CORRECTION": 2
     },
     "pendingReviewProvisional": {
       "PARTIAL": 17,
@@ -888,13 +888,15 @@
         "liveHookModules": [],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
-      "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "testEvidence": [
+        "armor-proficiency-grants-carrier.test.mjs"
+      ],
+      "classification": "PARTIAL",
       "review": {
         "reviewed": true,
         "family": "armor-proficiency",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "PARTIALLY_CERTIFIED",
+        "rulesCoverage": "PARTIAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -903,7 +905,7 @@
         ],
         "rulesQuestions": [],
         "featOpenItems": [],
-        "foundryTestsRequired": 0,
+        "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
       "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet."
@@ -957,13 +959,15 @@
         "liveHookModules": [],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
-      "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "testEvidence": [
+        "armor-proficiency-grants-carrier.test.mjs"
+      ],
+      "classification": "PARTIAL",
       "review": {
         "reviewed": true,
         "family": "armor-proficiency",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "PARTIALLY_CERTIFIED",
+        "rulesCoverage": "PARTIAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -972,7 +976,7 @@
         ],
         "rulesQuestions": [],
         "featOpenItems": [],
-        "foundryTestsRequired": 0,
+        "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
       "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet."
@@ -1026,13 +1030,15 @@
         "liveHookModules": [],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
-      "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "testEvidence": [
+        "armor-proficiency-grants-carrier.test.mjs"
+      ],
+      "classification": "PARTIAL",
       "review": {
         "reviewed": true,
         "family": "armor-proficiency",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "PARTIALLY_CERTIFIED",
+        "rulesCoverage": "PARTIAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -1041,7 +1047,7 @@
         ],
         "rulesQuestions": [],
         "featOpenItems": [],
-        "foundryTestsRequired": 0,
+        "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
       "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet."

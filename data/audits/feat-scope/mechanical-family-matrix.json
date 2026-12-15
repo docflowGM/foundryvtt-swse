@@ -15,8 +15,8 @@
       "ADVISORY": 39
     },
     "byMode": {
-      "UNRESOLVED": 256,
-      "AUTOMATED": 49,
+      "UNRESOLVED": 253,
+      "AUTOMATED": 52,
       "MANUAL": 73,
       "AUTOMATED_PARTIAL": 26,
       "DECLARED_CONTEXT": 39
@@ -96,11 +96,11 @@
       "feats": 9,
       "effects": 13,
       "byMode": {
-        "AUTOMATED": 0,
+        "AUTOMATED": 3,
         "AUTOMATED_PARTIAL": 0,
         "DECLARED_CONTEXT": 0,
         "MANUAL": 0,
-        "UNRESOLVED": 13
+        "UNRESOLVED": 10
       },
       "openGaps": [
         "ECG-029"
@@ -1709,15 +1709,15 @@
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
       "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
+      "effectStatus": "CERTIFIED_OFFLINE",
+      "executionMode": "AUTOMATED",
       "consumers": [
         "scripts/apps/progression-framework/shell/invalidation-preview.js",
         "scripts/apps/progression-framework/shell/mutation/feat-talent-plan-builder.js",
         "scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js"
       ],
       "consumerPresent": true,
-      "missing": "engine contract / consumer or certification contract type",
+      "missing": null,
       "gaps": [
         "ECG-029"
       ],
@@ -1773,15 +1773,15 @@
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
       "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
+      "effectStatus": "CERTIFIED_OFFLINE",
+      "executionMode": "AUTOMATED",
       "consumers": [
         "scripts/apps/progression-framework/shell/invalidation-preview.js",
         "scripts/apps/progression-framework/shell/mutation/feat-talent-plan-builder.js",
         "scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js"
       ],
       "consumerPresent": true,
-      "missing": "engine contract / consumer or certification contract type",
+      "missing": null,
       "gaps": [
         "ECG-029"
       ],
@@ -1901,15 +1901,15 @@
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
       "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
+      "effectStatus": "CERTIFIED_OFFLINE",
+      "executionMode": "AUTOMATED",
       "consumers": [
         "scripts/apps/progression-framework/shell/invalidation-preview.js",
         "scripts/apps/progression-framework/shell/mutation/feat-talent-plan-builder.js",
         "scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js"
       ],
       "consumerPresent": true,
-      "missing": "engine contract / consumer or certification contract type",
+      "missing": null,
       "gaps": [
         "ECG-029"
       ],
