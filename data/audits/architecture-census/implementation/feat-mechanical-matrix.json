@@ -40463,6 +40463,7 @@
      "ownerHint": null,
      "fieldsDeclared": [
       "weaponGroups",
+      "requiresProficientWeapon",
       "value"
      ],
      "fieldsUnreadByContract": []
@@ -40483,7 +40484,8 @@
      "ownerHint": null,
      "fieldsDeclared": [
       "requiresWeaponText",
-      "requiresAttackType"
+      "requiresAttackType",
+      "requiresProficientWeapon"
      ],
      "fieldsUnreadByContract": []
     },
@@ -40504,7 +40506,8 @@
      "fieldsDeclared": [
       "property",
       "requiresWeaponText",
-      "requiresAttackType"
+      "requiresAttackType",
+      "requiresProficientWeapon"
      ],
      "fieldsUnreadByContract": []
     },
@@ -40525,6 +40528,7 @@
      "fieldsDeclared": [
       "requiresWeaponText",
       "requiresAttackType",
+      "requiresProficientWeapon",
       "steps"
      ],
      "fieldsUnreadByContract": []
@@ -40546,6 +40550,7 @@
      "fieldsDeclared": [
       "requiresWeaponText",
       "requiresAttackType",
+      "requiresProficientWeapon",
       "size"
      ],
      "fieldsUnreadByContract": []
@@ -40619,7 +40624,7 @@
       "key": "hook:WEAPON_PROPERTY_OVERRIDE:-",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "Galaxy at War p.25, Blaster Rifle branch. Behavior correct offline (tests/feat-b3a-weapon-rules.test.mjs): the riflemaster middleware stamps Accurate and applies its short-range effect itself (+2 offsets the short-range -2); the declaration's property field only sets a resolver flag. Accurate has no central executor (ECG-019 part A); middleware execution, not the declaration (ECG-018 part B class). Proficiency (\"with which you are proficient\") is not checked by the middleware.",
+      "note": "Galaxy at War p.25, Blaster Rifle branch. Behavior correct offline (tests/feat-b3a-weapon-rules.test.mjs): the riflemaster middleware stamps Accurate and applies its short-range effect itself (+2 offsets the short-range -2); the declaration's property field only sets a resolver flag. Accurate has no central executor (ECG-019 part A); middleware execution, not the declaration (ECG-018 part B class). Proficiency with the weapon used is now enforced by the shared actorProficientWithWeapon predicate (AMEND-11 second acceptance case, tests/feat-f08-riflemaster-proficiency.test.mjs).",
       "gaps": [
        "ECG-018",
        "ECG-019"
@@ -40681,7 +40686,7 @@
     "foundryTestsRequired": [
      "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload"
     ],
-    "nextAction": "ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll.",
+    "nextAction": "Printed prerequisite \"Proficient with weapon used\" restored; all four benefits (declarative damage rule, hook rules, middleware) now require proficiency with the weapon actually used via the shared AMEND-11 predicate (OFFLINE_VERIFIED / LIVE_TEST_PENDING; no status change). Remaining: ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll.",
     "problems": []
    },
    "certification": {
@@ -40713,8 +40718,8 @@
     "testsNamingFeat": [
      "feat-b2a-attack-options.test.mjs",
      "feat-b3a-weapon-rules.test.mjs",
-     "feat-f08-sport-hunter.test.mjs",
-     "feat-phase1-equipment-compatibility.test.mjs"
+     "feat-f08-riflemaster-proficiency.test.mjs",
+     "feat-f08-sport-hunter.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

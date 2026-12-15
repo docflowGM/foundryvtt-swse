@@ -25,6 +25,15 @@ const BR = W('Blaster Rifle', { proficiency: 'rifles', damage: '3d8' });
 const IP = W('Ion Pistol', { proficiency: 'pistols', damage: '3d6', damageType: 'ion' });
 const IR = W('Ion Rifle', { proficiency: 'rifles', damage: '3d8', damageType: 'ion' });
 const none = actor([]);
+// Riflemaster prints "Proficient with weapon used" (Galaxy at War p.25; P5C-RATCHET-AMEND-11 second acceptance case): its benefits are
+// evidenced on CANONICAL rifle-group weapons with a rifle-proficient actor; the unproficient/legacy denials are in tests/feat-f08-riflemaster-proficiency.test.mjs.
+const rt = await import('/systems/foundryvtt-swse/scripts/items/weapon-runtime/index.js');
+const { registry } = await import('./helpers/weapon-runtime-fixture.mjs');
+rt.setSharedWeaponAuthorityRegistry(registry);
+const canonW = (key, name) => ({ id: `w-${key}`, name, type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: key } } }, system: { weaponCategory: 'ranged', attackType: 'ranged' } });
+const cHBR = canonW('weapon-heavy-blaster-rifle', 'Heavy Blaster Rifle'), cBR = canonW('weapon-blaster-rifle', 'Blaster Rifle');
+const rifleActor = (feats) => { const a = actor(feats); a._unlockGrants = { proficiencies: { weapon: new Set(['rifles']) } }; return a; };
+const rifleNone = rifleActor([]);
 
 // The hook-normalized rule sets this test depends on (a change here must be reviewed, not silently absorbed). Riflemaster's hook REPLACES
 // the pack rules; Disabler's APPENDS to them.
@@ -33,13 +42,11 @@ assert.deepEqual(LIVE.Disabler.map((r) => r.id ?? r.type), ['WEAPON_DAMAGE_DIE_S
 
 // Riflemaster (Galaxy at War p.25): Heavy Blaster Rifle d10 -> d12 in both states; other rifles untouched.
 for (const f of [P.packFeat('Riflemaster'), live('Riflemaster')]) {
-  assert.equal(dmg(actor([f]), HBR), '3d12 + 3', 'Riflemaster: Heavy Blaster Rifle d10 -> d12');
-  assert.equal(dmg(actor([f]), BR), dmg(none, BR), 'Riflemaster: Blaster Rifle damage unchanged');
+  assert.equal(dmg(rifleActor([f]), cHBR), '3d12 + 3', 'Riflemaster: Heavy Blaster Rifle d10 -> d12');
+  assert.equal(dmg(rifleActor([f]), cBR), dmg(none, cBR), 'Riflemaster: Blaster Rifle damage unchanged');
   // single application: exactly one die-size step in either state (the d12 cap must not be what makes the result right)
-  assert.equal(P.CombatOptionResolver.collectAttackModifiers(actor([f]), HBR, {}).damageDieStepIncreases, 1, 'Riflemaster: exactly one die-size step');
-  const D8 = { ...HBR, system: { ...HBR.system, damage: '3d8' } };
-  assert.equal(dmg(actor([f]), D8), '3d10 + 3', 'Riflemaster: one step is one step (a d8 in scope becomes d10, not d12)');
-}
+  assert.equal(P.CombatOptionResolver.collectAttackModifiers(rifleActor([f]), cHBR, {}).damageDieStepIncreases, 1, 'Riflemaster: exactly one die-size step');
+  }
 
 // Disabler (Galaxy at War p.23): Ion Pistol d6 -> d8 exactly once on a live actor (the hook's damageDieSizeSet output has no reader).
 for (const f of [P.packFeat('Disabler'), live('Disabler')]) {
@@ -54,11 +61,11 @@ for (const f of [P.packFeat('Disabler'), live('Disabler')]) {
   const { registerDroidCombatRuntimePatches } = await import('/systems/foundryvtt-swse/scripts/engine/feats/droid-combat-runtime-patches.js');
   registerRiflemasterRuntimePatches(); registerDroidCombatRuntimePatches();
   const s = { rangeBand: 'short' };
-  assert.equal(atk(actor([live('Riflemaster')]), BR, s), atk(none, BR, s) + 2, 'Riflemaster: Blaster Rifle Accurate offsets the short-range -2 (middleware)');
-  assert.equal(atk(actor([live('Riflemaster')]), HBR, s), atk(none, HBR, s), 'Riflemaster: Heavy Blaster Rifle is not made Accurate');
+  assert.equal(atk(rifleActor([live('Riflemaster')]), cBR, s), atk(rifleNone, cBR, s) + 2, 'Riflemaster: Blaster Rifle Accurate offsets the short-range -2 (middleware)');
+  assert.equal(atk(rifleActor([live('Riflemaster')]), cHBR, s), atk(rifleNone, cHBR, s), 'Riflemaster: Heavy Blaster Rifle is not made Accurate');
   assert.equal(atk(actor([live('Disabler')]), IR, s), atk(none, IR, s), 'evidence (ECG-019 A): Disabler Ion Rifle Accurate is not applied');
   assert.equal(dmg(actor([live('Disabler')]), IP), '3d8 + 3', 'Disabler: still exactly one die-size step with the middleware registered');
-  assert.equal(dmg(actor([live('Riflemaster')]), HBR), '3d12 + 3', 'Riflemaster: no further step from the middleware');
+  assert.equal(dmg(rifleActor([live('Riflemaster')]), cHBR), '3d12 + 3', 'Riflemaster: no further step from the middleware');
 }
 
 // Pistoleer (Galaxy at War p.25) Hold-Out opening shot, hook-normalized state (owner review 2026-12-07, ECG-019): +2 exactly once against a

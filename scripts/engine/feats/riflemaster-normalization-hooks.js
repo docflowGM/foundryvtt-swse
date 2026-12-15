@@ -21,6 +21,7 @@ function hasValidRuleType(item, types = []) {
   return rules.some(rule =>
     wanted.has(String(rule?.type ?? ''))
     && String(rule?.source ?? '').toLowerCase() === 'riflemaster'
+    && rule?.requiresProficientWeapon === true
     && !BANNED_RULE_FIELDS.some(field => rule?.[field] !== undefined)
   );
 }
@@ -31,6 +32,7 @@ function riflemasterRules() {
       type: 'BRACE_AUTOFIRE_ALLOWED',
       requiresWeaponText: ['blaster-carbine'],
       requiresAttackType: 'ranged',
+      requiresProficientWeapon: true,
       source: 'Riflemaster',
       label: 'Riflemaster: Blaster Carbine Autofire Brace'
     },
@@ -44,6 +46,7 @@ function riflemasterRules() {
       // which is exactly what this override wants.
       requiresWeaponText: ['blaster-rifle'],
       requiresAttackType: 'ranged',
+      requiresProficientWeapon: true,
       source: 'Riflemaster',
       label: 'Riflemaster: Blaster Rifle Accurate'
     },
@@ -51,6 +54,7 @@ function riflemasterRules() {
       type: 'WEAPON_DAMAGE_DIE_SIZE_STEP',
       requiresWeaponText: ['heavy-blaster-rifle'],
       requiresAttackType: 'ranged',
+      requiresProficientWeapon: true,
       // 'steps' rather than 'value' — see note above. CombatOptionResolver
       // reads `rule.value ?? rule.steps ?? 0` for this rule type.
       steps: 1,
@@ -61,6 +65,7 @@ function riflemasterRules() {
       type: 'EFFECTIVE_WEAPON_SIZE',
       requiresWeaponText: ['light-repeating-blaster'],
       requiresAttackType: 'ranged',
+      requiresProficientWeapon: true,
       size: 'medium',
       source: 'Riflemaster',
       label: 'Riflemaster: Light Repeating Blaster Medium Size'
