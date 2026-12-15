@@ -150,7 +150,7 @@ export const ACTION_STATES = Object.freeze(['hidden', 'available', 'disabled', '
  * classification that already exists.
  */
 export const ACTION_REQUIREMENT_PREDICATE_TYPES = Object.freeze([
-  'attackType', 'weaponGroup', 'weaponCapability', 'weaponTextMatch', 'unarmed',
+  'attackType', 'weaponGroup', 'weaponCapability', 'weaponTextMatch', 'weaponProficiency', 'unarmed',
   'vehicleWeapon', 'damageType', 'areaAttack', 'areaAttackFlag',
   'featSelectedChoiceMatch', 'rangeBand', 'contextFlags',
   'context', // { key: 'aim'|'charge'|'flanking'|'autofire', value: true }
@@ -233,6 +233,8 @@ export const ATTACK_OPTION_GATE_FIELD_DISPOSITION = Object.freeze({
   excludesOptions: 'normalized',
   requiresManeuver: 'external-workflow',
   requiresOpportunityAttack: 'external-workflow',
+  // Weapon-proficiency gate (P5C-RATCHET-AMEND-11): evaluated through the shared actorProficientWithWeapon predicate (weapon-runtime authority).
+  requiresProficientWeapon: 'normalized',
   // Per explicit reviewer instruction: swift-action cost belongs to the
   // existing ActionEngine action-economy authority. This groundwork must
   // not independently calculate swift-action availability -- encoded

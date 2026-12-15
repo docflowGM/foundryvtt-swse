@@ -1220,6 +1220,14 @@ export class PrerequisiteChecker {
 
         // Handle all 25+ condition types from prerequisite_engine.js
         switch (type) {
+            // EXT-6: nested groups (canonical index grammar `all` / `any`). Same member rule as PrerequisiteEvaluator: an empty group fails closed.
+            case 'all':
+            case 'any': {
+                const members = Array.isArray(prereq.conditions) ? prereq.conditions : [];
+                const results = members.map((member) => this._checkStructuredCondition(member, actor, pending));
+                const met = members.length > 0 && (type === 'all' ? results.every((r) => r.met) : results.some((r) => r.met));
+                return { met, message: met ? '' : (results.find((r) => !r.met)?.message || `Requires ${type === 'all' ? 'all' : 'one'} of the listed prerequisites`) };
+            }
             case 'feat':
                 return this._checkFeatCondition(prereq, actor, pending);
             case 'talent':
@@ -2386,6 +2394,12 @@ export class PrerequisiteChecker {
 
         if (/^(?:proficient|proficiency)\s+with\s+(?:the\s+)?(?:selected|chosen)\s+weapon(?:\s+group)?$/i.test(part)) {
             return { type: 'weapon_proficiency' };
+        }
+
+        // F08-PRQ-001 (owner ruling 2026-12-14): "Proficient with weapon used" (Sport Hunter) is contextual: proficiency is judged against the
+        // weapon actually used at attack time, not at selection. It is never approximated by a group; it is recorded as manual verification.
+        if (/^(?:proficient|proficiency)\s+with\s+(?:the\s+)?weapon\s+(?:used|you\s+(?:are\s+)?us(?:e|ing))$/i.test(part)) {
+            return { type: 'unknown_advisory', label: part, reason: 'contextual-weapon-used' };
         }
 
         const earlyWeaponProfMatch = part.match(/^(?:proficient|proficiency)\s+with\s+(.+)$/i);

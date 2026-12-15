@@ -1276,7 +1276,7 @@
     "8778b4271420f789": {
       "name": "Sport Hunter",
       "family": "attack-option",
-      "nextAction": "weapon batch: WEAPON_DAMAGE_DIE_SIZE_STEP (slugthrower rifle) and WEAPON_DAMAGE_DICE_REROLL (sporting blaster pistol)",
+      "nextAction": "F08 (2026-12-14): all four printed benefits execute once in both pack and hook-normalized states (tests/feat-f08-sport-hunter.test.mjs, OFFLINE_VERIFIED). F08-PRQ-001 RESOLVED: prerequisite corrected to 'Proficient with weapon used' (manual verification at selection; tests/feat-f08-sport-hunter-prerequisite.test.mjs). Open: attack-time proficiency gate needs a protected CombatOptionResolver amendment (engine contract gap, proposal in the register). sport-hunter-runtime-patches.js and sport-hunter-normalization-hooks.js have no importer (retire candidates, SPORT_HUNTER_WEAPON_MUTATOR is unread by the live resolver).",
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): slugthrower pistol/rifle, sporting blaster pistol/rifle -> INTEGRATED; legacy items -> INTEGRATION_DEFECT (ECG-023)"
     },
     "1dfbddf5f1aa57c3": {
@@ -2181,7 +2181,7 @@
             "ECG-018",
             "ECG-019"
           ],
-          "note": "Galaxy at War p.25, Blaster Rifle branch. Behavior correct offline (tests/feat-b3a-weapon-rules.test.mjs): the riflemaster middleware stamps Accurate and applies its short-range effect itself (+2 offsets the short-range -2); the declaration's property field only sets a resolver flag. Accurate has no central executor (ECG-019 part A); middleware execution, not the declaration (ECG-018 part B class). Proficiency (\"with which you are proficient\") is not checked by the middleware."
+          "note": "Galaxy at War p.25, Blaster Rifle branch. Behavior correct offline (tests/feat-b3a-weapon-rules.test.mjs): the riflemaster middleware stamps Accurate and applies its short-range effect itself (+2 offsets the short-range -2); the declaration's property field only sets a resolver flag. Accurate has no central executor (ECG-019 part A); middleware execution, not the declaration (ECG-018 part B class). Proficiency with the weapon used is now enforced by the shared actorProficientWithWeapon predicate (AMEND-11 second acceptance case, tests/feat-f08-riflemaster-proficiency.test.mjs)."
         },
         "hook:WEAPON_DAMAGE_DIE_SIZE_STEP:-": {
           "status": "DATA_MIGRATION_REQUIRED",
@@ -2212,7 +2212,7 @@
           "note": "Blaster Carbine branch. The resolver BRACE_AUTOFIRE_ALLOWED case and the riflemaster middleware set braceAutofireAllowed, which nothing reads (ECG-019 part B). Hook-normalized state only; the pack carries the same branch in weaponPropertyRules."
         }
       },
-      "nextAction": "ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll.",
+      "nextAction": "Printed prerequisite \"Proficient with weapon used\" restored; all four benefits (declarative damage rule, hook rules, middleware) now require proficiency with the weapon actually used via the shared AMEND-11 predicate (OFFLINE_VERIFIED / LIVE_TEST_PENDING; no status change). Remaining: ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll.",
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): blaster carbine/rifle, heavy blaster rifle, light repeating blaster -> INTEGRATED; legacy items -> INTEGRATION_DEFECT (ECG-023)"
     },
     "94023012303ad257": {
@@ -3905,6 +3905,38 @@
         }
       },
       "nextAction": "owner: AUD-RQ-SKL-007 ruling, then ECG-034 protected amendment"
+    },
+    "2942c0676644251b": {
+      "name": "Tactical Advantage",
+      "family": "combat-reaction-manual",
+      "nextAction": "F08 (2026-12-14): reclassification only, no new automation (the matrix MANUAL count rises because an unreviewed effect is now a documented manual closure, not because Foundry executes it); certified manual resolution (movement after a damaging AoO). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "hook:ATTACK_OF_OPPORTUNITY_DAMAGE_RIDER:tacticalAdvantage": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Scum and Villainy p.25: when you damage an opponent with an Attack of Opportunity you may immediately move 1 square in any direction without provoking. Advisory-only normalizer rider.",
+          "workflow": "After the attacker damages with an Attack of Opportunity, the player moves 1 square in any direction without provoking; destination and path are table facts.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): positioning and timing the table can adjudicate.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Scum and Villainy p.25) by the F08 review (2026-12-14). Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "The hook rider is advisoryOnly and no runtime module reads selfMovementOnHit (tests/feat-f08-tactical-advantage-devastating-bellow.test.mjs), so Foundry never claims to move the actor.",
+          "noConflictingCode": "No combat, reaction or movement consumer reads ATTACK_OF_OPPORTUNITY_DAMAGE_RIDER or selfMovementOnHit, so nothing can double-apply or contradict the table-resolved move."
+        },
+        "reactionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Scum and Villainy p.25 (Combat Reflexes prerequisite is enforced by progression, not by this effect).",
+          "workflow": "After the attacker damages with an Attack of Opportunity, the player moves 1 square in any direction without provoking; destination and path are table facts.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): positioning and timing the table can adjudicate.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Scum and Villainy p.25) by the F08 review (2026-12-14). Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "The hook rider is advisoryOnly and no runtime module reads selfMovementOnHit (tests/feat-f08-tactical-advantage-devastating-bellow.test.mjs), so Foundry never claims to move the actor.",
+          "noConflictingCode": "No combat, reaction or movement consumer reads ATTACK_OF_OPPORTUNITY_DAMAGE_RIDER or selfMovementOnHit, so nothing can double-apply or contradict the table-resolved move."
+        }
+      }
+    },
+    "9f1305cc6ada5d7a": {
+      "name": "Devastating Bellow",
+      "family": "species-ability",
+      "nextAction": "F08 (2026-12-14): Bellow base 4d6 and half damage on a miss are applied by SpeciesActivatedAbilityEngine.useBellow (tests/feat-f08-tactical-advantage-devastating-bellow.test.mjs, static consumer evidence). Pack benefit string is a short summary (canonical finding DESCRIPTION_INCOMPLETE_SUMMARY_ONLY); description carries the full rule. Certification needs the species-ability authority contract; LIVE_TEST_PENDING."
     }
   }
 }

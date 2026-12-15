@@ -5521,6 +5521,55 @@ action-economy implications be checked before this becomes an implementation rul
 - **Implementation:** `scripts/engine/combat/dodge-designation.js` (`planDodgeDesignation`), `tests/ecg025c-designated-dodge-and-aoo.test.mjs`.
 - **Follow-up owner decision (2026-12-11, PR #1200):** an off-turn GM-confirmed Dodge designation is allowed as an explicit GM adjudication/override, not as a player timing opportunity; ordinary player declarations stay own-turn-only. A user-supplied `source: 'gm-confirmed'` string is not authority: the engine requires the acting user to be a GM (`isGM`), for both Dodge designation and timed defense bonuses (tests added).
 
+## AUD-RQ-PRQ-EXT6-001 — Shield Surge: printed prerequisite wording versus the repository record and the owner's structure (registered 2026-12-11, EXT-6 follow-up)
+- **Decision ID:** AUD-RQ-PRQ-EXT6-001 · **Rules domain:** feats (prerequisites) · **Feature:** Shield Surge · **Source:** Scavenger's Guide to Droids p.25 (record cites p.25; text located in the project TXT).
+- **Evidence (paraphrased):** the printed prerequisite names a Droid, or a cyborg with a scomp link or similar direct data link with the vehicle, plus training in Mechanics. The repository record and the owner's 2026-12-11 structure say "Droid or Cyborg Hybrid, Trained in Mechanics" and omit the data-link qualifier.
+- **Confirmed behavior:** an alternative identity requirement AND Trained in Mechanics; neither identity bypasses Mechanics.
+- **Unresolved question:** whether the data-link qualifier is part of the canonical prerequisite, and what evidence identifies a "cyborg"/Cyborg Hybrid (open under CAE-003). The grammar also has no droid or data-link leaf.
+- **Options (source-supported):** none beyond the printed text.
+- **Recommended ruling:** none.
+- **Implementation impact:** Shield Surge stays uncompiled; the legacy parser still lets a Droid skip Mechanics (pre-existing behavior, not worsened by #1203).
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### AUD-RQ-PRQ-EXT6-001 — owner ruling recorded (2026-12-11, appended; the original entry above is unchanged)
+- **Ruling (project owner):** the direct-data-link requirement is part of Shield Surge's printed prerequisite. Required: droid or cyborg qualification, training in Mechanics, and a scomp link or equivalent direct data link to the vehicle, checked against the specific vehicle at use time. "Cyborg Hybrid" is not substituted for the printed term "cyborg" until the canonical equivalence is established. For project implementation the link is required for either character type.
+- **Disposition:** Shield Surge is NOT compiled into the static prerequisite grammar (no droid/cyborg/data-link leaves, and the link is a contextual equipment check). It stays unresolved until the correct authorities can express it. The earlier "(Droid OR Cyborg Hybrid) AND Mechanics" shape is superseded and must not be compiled. Cyborg evidence remains open under CAE-003.
+- **Status:** ruling recorded; implementation `DEFERRED` pending the authorities above. No code changed.
+
+### AUD-RQ-PRQ-EXT6-001 — owner direction on execution category (2026-12-14, appended; earlier entries unchanged)
+- **Direction (project owner):** Shield Surge is `DECLARED_CONTEXT`. Automatically validate the character requirements wherever authoritative data exists (droid or qualifying cyborg under canonical definitions; trained in Mechanics). Scomp/equivalent link equipment is informational where equipment data exists. That a direct connection to the specific vehicle is currently established is declared by the player and adjudicable by the GM; no connection-tracking engine (cables, ports, proximity, stability). With the declaration made, the benefit executes through the appropriate engine.
+- **Boundaries:** no special-case evaluator; the requirement is not weakened to make it compile; Shield Surge stays out of the static prerequisite grammar. Prerequisites for a reusable canonical droid/cyborg classification and a reusable vehicle-link predicate/declaration are noted as shared capabilities. A single reusable contextual-confirmation control (not one dialog per feat) is recorded as a future UI interface need; nothing was implemented here.
+- **Status:** direction recorded; implementation pending those shared capabilities and the existing Shield Surge runtime family. Cyborg-hybrid equivalence stays open under CAE-003.
+
+### AUD-RQ-PRQ-EXT6-001 — clarification (2026-12-14, PR #1206 review; corrects the wording of the entry above, which is kept for history)
+- **Correction:** the "vehicle-link predicate" mentioned above is NOT an automated predicate. The direct connection to the specific vehicle is a **player-declared** contextual fact (`DECLARED_CONTEXT`), adjudicable by the GM. No automated link predicate, connection-tracking system or special-case prerequisite evaluator is authorized.
+- **Actual blockers:** the shared reusable declared-context interface, canonical droid/cyborg classification, and the Shield Surge mechanical execution. CAE-003 (cyborg-hybrid equivalence) stays open separately. Shield Surge becomes an acceptance case of the declared-context interface when it exists.
+
+## F08-PRQ-001 — Sport Hunter: stored prerequisite differs from the printed prerequisite (registered 2026-12-14, F08 review, PR #1209)
+- **Decision ID:** F08-PRQ-001 · **Rules domain:** feats (prerequisites) · **Feature:** Sport Hunter · **Source:** Galaxy at War p.25 (canonical record, status PREREQUISITE_ERROR) · **Decision authority:** project owner
+- **Evidence (canonical record, paraphrased):** the printed prerequisite is "Proficient with weapon used". The repository stores "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)".
+- **Confirmed behavior:** the four benefits are weapon-specific and execute once (tests/feat-f08-sport-hunter.test.mjs). The prerequisite is not enforced as printed.
+- **Unresolved question:** how a weapon-dependent prerequisite ("proficient with weapon used") is to be represented and evaluated by PrerequisiteEvaluator; this is a canonical prerequisite correction, not a runtime workaround.
+- **Options:** none beyond the printed text. **Recommended ruling:** none.
+- **Implementation impact:** no runtime change in PR #1209. The correction must go through the canonical prerequisite correction path (canonical feats record, feat-prerequisite-authority, pack rebuild) once authorized.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+### F08-PRQ-001 Sport Hunter — RESOLVED (owner ruling, 2026-12-14, PR #1209 review)
+- **Ruling:** the printed prerequisite (Galaxy at War p.25, PDF p.26) is "Proficient with weapon used". The stored "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)" is not equivalent. Proficiency from any origin (class, species, feat) counts. Pistol proficiency without rifle proficiency gives the pistol benefits only; a qualifying weapon without proficiency gets no Sport Hunter benefit; proficiency gained later with another qualifying weapon enables it without re-selecting the feat. No permanent weapon specialization is chosen. Where progression cannot express the contextual prerequisite, record manual verification instead of an approximation. No protected combat modification authorized.
+- **Implemented (canonical-data follow-up):** canonical record, generated pack/catalog, static prerequisite authority and generated prerequisite index carry "Proficient with weapon used"; the legacy prerequisite parser records "proficient with weapon used / weapon you are using" as `unknown_advisory` (manual verification) instead of mis-compiling it to a weapon group, which would have blocked every actor. Tests: `tests/feat-f08-sport-hunter-prerequisite.test.mjs` (data, evaluator, existing V2 proficiency authority for class-granted / mixed pistol-rifle / unproficient weapon).
+- **Still open (engine contract gap, not implemented):** ruling items 3-4. Selection-time "at least one qualifying weapon" is recorded as manual verification. The attack-time gate (no Sport Hunter benefit for a weapon without proficiency) needs a proficiency predicate in the protected CombatOptionResolver (`ruleAppliesToWeapon`); until an owner-approved protected amendment lands the benefits still apply regardless of proficiency, pinned by a gap-evidence assertion in the test. Proposed amendment: add `requiresProficientWeapon` to `ruleAppliesToWeapon`, evaluated through the existing weapon-runtime proficiency resolver, then declare it on the four Sport Hunter rules.
+- **Implementing commit:** the follow-up PR for branch `claude/f08-sport-hunter-prereq` (stacked on #1209).
+
+## AUD-RQ-EEW-007 — Attack reroll "keep the better" with equal totals (registered 2026-12-14, EXT-8c)
+- **Decision ID:** AUD-RQ-EEW-007 · **Rules domain:** feats (attack rerolls) · **Feature:** keep-better attack rerolls (all feats and talents declaring `outcome: keepBetter`) · **Source:** Core Rulebook p.92 (Force Point bonus applies to a single attack roll); the keep-better wording is per feature · **Decision authority:** project owner
+- **Evidence (paraphrased):** the owner ruling of 2026-12-14 (PR #1214) settles that an ordinary reroll excludes the original Force Point die and that keep-better compares the complete original total with the new total. It does not say which roll backs the result when the two totals are equal.
+- **Confirmed behavior:** the higher complete total is kept. Equal totals are not addressed.
+- **Unresolved question:** on equal totals, whether the original or the reroll is the kept attack. It matters only for which natural d20 drives automatic hit/miss and critical threat, since the total is identical.
+- **Options:** none established by the printed text. **Recommended ruling:** none.
+- **Implementation impact:** the handlers keep their existing behavior (the reroll is treated as kept on a tie). No new mechanic was added; the existing tie result is not claimed as certified.
+- **Status:** ~~`DEFERRED_RULES_REVIEW`~~ RESOLVED 2026-12-14 · **Resolution:** see below.
+- **Resolution (owner ruling, 2026-12-14, PR #1215 comment):** on equal totals the reroll is kept; a reroll under a must-accept rule is always kept; a higher total is kept whichever roll it is. The natural d20 of the kept roll drives automatic hit/miss and critical threat. Recorded as a project interpretation (the printed rules do not specify it). Implemented by the existing handlers (tie keeps the reroll); covered by `tests/ext8c-ordinary-attack-reroll.test.mjs` including natural 1 and natural 20 ties. Implementing commit: the EXT-8c (#1215) head following e60a29465.
+
 ## AUD-RQ-FEA-019 — Poison Resistance: does "half damage" include Condition Track movement? (registered 2026-12-11, poison-engine authority review)
 - **Decision ID:** AUD-RQ-FEA-019 · **Rules domain:** feats (defense/poison) · **Feature:** Poison Resistance · **Source:** Knights of the Old Republic Campaign Guide p.34 (canonical record, CANONICAL_TEXT_MATCHES_RULE)
 - **Evidence (paraphrased):** +5 bonus to Fortitude Defense when attacked by Poison; if the attack succeeds, the character takes only half damage.
@@ -5536,3 +5585,42 @@ action-economy implications be checked before this becomes an implementation rul
 - **Ruling (project owner, Doc):** Poison Resistance's half-damage benefit applies exclusively to hit-point damage. It does not reduce, halve, cancel or otherwise modify Condition Track movement caused by poison, persistent condition status, skill penalties or other poison side effects, or other separately defined effects of a successful poison attack. The +5 Fortitude Defense against poison attacks stands as published.
 - **Authority note:** recorded as an explicit project interpretation, not as additional printed text (KOTOR Campaign Guide p.34).
 - **Implementation:** `PoisonEngine._poisonResistance` / `_resolvePoisonDamage` already implement this; no Condition Track change required (PR #1204, `tests/poison-resistance-engine.test.mjs`).
+
+## F05-RQ-001 to F05-RQ-004 — F05 skill-use feats: owner rulings (registered and resolved 2026-12-15, Wave 6A audit; append-only)
+Source of the questions: `/mnt/project-files/f05/f05-skill-use-audit-2026-12-15.md` (read-only audit at main 1708da5a). Each question was raised as `DEFERRED_RULES_REVIEW` with no recommended ruling and is recorded here with the owner's ruling. Decision authority: project owner (Doc). Literal printed text is kept separate from owner interpretation below.
+
+### F05-RQ-001 — Informer: prerequisite conflict between feat table and feat entry — RESOLVED (owner adjudication of conflicting sources)
+- **Source:** The Force Unleashed Campaign Guide p.33 (canonical record status SOURCE_INTERNAL_CONFLICT).
+- **Printed evidence (conflicting, both preserved):** the feat table lists "Trained in the Perception skill, Skill Focus (Perception)". The full feat entry lists "Trained in the Perception skill" only.
+- **Ruling:** the prerequisite is **Trained in Perception**. The full feat entry takes precedence over the feat table.
+- **Authority note:** owner adjudication between conflicting printed sources; the table's additional Skill Focus (Perception) is not enforced and remains documented as the conflicting evidence.
+- **Implementation impact:** canonical and pack records already store "Trained in Perception"; the canonical prerequisite certification can now be completed with this ruling cited. No runtime change.
+
+### F05-RQ-002 — Hyperblazer: what is halved and how — RESOLVED (owner adjudication of silent text)
+- **Source:** Unknown Regions p.26 (benefit); Hyperspace Navigation Challenges table (tangle modifier +15 to DC). Printed: "reduce by half the calculation time and penalties on Use Computer checks for astrogation" when traversing the hyperspace tangle; also halves hyperspace mapping time.
+- **Printed silence:** the text gives no rounding rule and no definition of "penalties" beyond the tangle context.
+- **Ruling:** halve the **magnitude of penalties on Use Computer checks for astrogation, only when traversing the hyperspace tangle**. Round the reduced magnitude **down** to a whole number (example: -5 becomes -2). Penalties outside that context are unaffected. Calculation-time and mapping-time reductions are separate benefits.
+- **Authority note:** owner adjudication of silent text (rounding and scope); the halving itself is printed.
+- **Implementation impact:** the numeric clause is now specified (`MECHANIC_SPECIFIED`); no runtime exists; implementation is not part of the first F05 PR. Time reductions stay table-resolved.
+
+### F05-RQ-003 — Combat Trickery: Force Point extension — RESOLVED (owner interpretation, not printed text)
+- **Source:** Unknown Regions p.24. Printed: a successful check makes the target flat-footed against your next attack made before the end of your next turn; "you can spend a Force Point to extend your target's penalties until the end of the encounter".
+- **Printed silence:** which penalties, and against whom, are not stated beyond the flat-footed effect.
+- **Ruling:** the Force Point extends the successful feat's **flat-footed effect against the character using Combat Trickery** until the end of the encounter. It does not make the target flat-footed against other characters, remove unrelated defenses or extend unrelated penalties.
+- **Authority note:** explicit owner interpretation of the published wording; not additional printed text.
+- **Implementation impact:** remains **manual** until a combat-state authority can represent a targeted, encounter-duration condition safely (owner direction 2026-12-15). Flat-footed application itself is also manual in the first batch. No Force Point transaction is claimed.
+
+### F05-RQ-004 — Informer and Cut the Red Tape: scope of "considered trained" — RESOLVED (owner interpretation, not printed text)
+- **Sources:** The Force Unleashed Campaign Guide p.33 (Informer: considered trained in Gather Information "for the purpose of using this feat"); Galaxy of Intrigue p.27 (Cut the Red Tape: "for the purposes of this check").
+- **Printed silence:** neither entry says whether this unlocks trained-only Gather Information applications (Quick Intel, Analysis, Find a Good Score).
+- **Ruling:** **no general trained-skill unlock.** Informer treats the character as trained in Gather Information for using Informer; Cut the Red Tape does so for the substituted check. Neither grants universal Gather Information training or automatically unlocks other trained-only applications such as Quick Intel.
+- **Authority note:** explicit owner interpretation; not additional printed text.
+- **Implementation impact:** contextual training applies only inside the substituted check; no change to the derived Gather Information training state (DerivedCalculator untouched).
+
+### Hideous Visage — source verification recorded (owner, 2026-12-15; not a rules question)
+- **Source:** Scum and Villainy p.22 (PDF p.23), checked by the owner against the printed entry; this resolves the OCR gap in the searchable TXT (only a garbled table row survives there).
+- **Confirmed printed mechanics:** prerequisite Shapeshift species trait; once per encounter, swift action; Deception check against one visible opponent's Will Defense; on success push the target 1 square away; the target takes a -1 attack penalty against you until the start of your next turn; mind-affecting fear effect.
+- **Status:** `SOURCE_VERIFIED`. Runtime remains manual for the first F05 batch (owner approval 2026-12-15): the feat must show the correct trigger, cost, duration and consequence and must not be presented as automated.
+
+### Manual closures approved for the first F05 batch (owner, 2026-12-15)
+Intimidator, Hideous Visage and Combat Trickery's flat-footed application are approved for manual resolution. A manual closure must stay truthful and must not be marked automated because a chat card exists. Combat Trickery's Force Point extension stays manual (F05-RQ-003).

@@ -1303,7 +1303,7 @@ export const FEAT_PREREQUISITE_AUTHORITY = {
   },
   "riflemaster": {
     "name": "Riflemaster",
-    "prerequisite": "Weapon Proficiency (Rifles)",
+    "prerequisite": "Proficient with weapon used",
     "benefit": "Gain benefits when using certain Rifles.",
     "description": "Gain benefits when using certain Rifles."
   },
@@ -1315,7 +1315,7 @@ export const FEAT_PREREQUISITE_AUTHORITY = {
   },
   "sport_hunter": {
     "name": "Sport Hunter",
-    "prerequisite": "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)",
+    "prerequisite": "Proficient with weapon used",
     "benefit": "Gain benefits with certain slugthrowers and sporting weapons.",
     "description": "Gain benefits with certain slugthrowers and sporting weapons."
   },
