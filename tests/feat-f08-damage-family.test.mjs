@@ -18,6 +18,8 @@ const CANON = JSON.parse(fs.readFileSync('data/canonical/feats.json', 'utf8')).i
 const canonFeat = (name) => CANON.find((x) => x.displayName === name);
 const dmg = (feats, weapon, ctx = {}) => {
   const a = P.makeActor({ feats: feats.map((n) => P.packFeat(n)) }); a.system.level = 6; a.system.heroicLevel = 6;
+  // Sport Hunter benefits require proficiency with the weapon used (main, Sport Hunter proficiency gate): grant the pistol and rifle groups
+  a._unlockGrants = { proficiencies: { weapon: new Set(['pistols', 'rifles']) } };
   return P.math.buildDamageFormula(P.math.resolveDamageComposition(a, weapon, ctx));
 };
 

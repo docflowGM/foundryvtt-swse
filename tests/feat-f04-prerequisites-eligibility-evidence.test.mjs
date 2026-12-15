@@ -81,7 +81,9 @@ assert.equal(content('Stava Training').canonicalPrerequisites, 'Martial Arts I, 
   const cap = id('Starship Tactics').production.legacySystemCapture;
   assert.match(cap.special, /permanently increases/i, 'the permanent-Wisdom clause is restored');
   assert.doesNotMatch(cap.benefit + cap.special + cap.description, /Gunnery Specialist/, 'the misplaced Gunnery Specialist restriction is removed (it belongs to Gunnery Specialist\'s own identity)');
-  assert.equal(cap.page, 20, 'printed page corrected (Starships of the Galaxy p.20)');
+  // #1205 owns the page correction through the certified publication (the legacy capture keeps its historical page); the shipped pack record carries p.20
+  const shipped = fs.readFileSync(new URL('../packs/feats.db', import.meta.url), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).find((d) => d.name === 'Starship Tactics');
+  assert.equal(shipped.system.page, 20, 'printed page corrected (Starships of the Galaxy p.20) in the shipped pack record');
 }
 
 // ---- Gunnery Specialist prerequisite substitution: certified printed rule; satisfies Starship Tactics prerequisites ----

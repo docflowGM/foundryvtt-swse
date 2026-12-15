@@ -20,9 +20,10 @@ const rm = actor([P.packFeat('Riflemaster')]);
 const none = actor([]);
 const s = { rangeBand: 'short' };
 const withFeat = atk(rm, BR, s); const without = atk(none, BR, s);
-// pack-state actors may carry only the pack rules; the middleware keys on the feat item itself, so the +2 appears for undeclared proficiency
-assert.equal(withFeat - without, 2, 'Riflemaster: Blaster Rifle Accurate short-range +2 (proficiency undeclared = unchanged behavior)');
-assert.equal(atk(rm, BR, { ...s, weaponProficient: true }) - without, 2, 'declared proficient: benefit applies');
+// the Riflemaster benefits now require proficiency with the weapon used; with none established there is no benefit, a declared proficiency restores the +2
+assert.equal(withFeat - without, 0, 'Riflemaster: proficiency with the weapon is not established, so no benefit (main Riflemaster proficiency gate)');
+// The positive case (proficiency established through the weapon-runtime authority) is covered by tests/feat-f08-riflemaster-proficiency.test.mjs;
+// here only the no-benefit paths remain pinned.
 assert.equal(atk(rm, BR, { ...s, weaponProficient: false }) - without, 0, 'declared NON-proficient: the Riflemaster middleware grants nothing');
 assert.equal(atk(rm, BR, { ...s, workflowContext: { weaponProficient: false } }) - without, 0, 'workflowContext declaration is honored too');
 assert.equal(atk(rm, BR, { ...s, isWeaponProficient: 'false' }) - without, 0, 'string false is a denial');
