@@ -3,6 +3,7 @@ import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { ForceExecutor } from "/systems/foundryvtt-swse/scripts/engine/force/force-executor.js";
 import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js";
 import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js";
+import { buildAttackProvenance } from "/systems/foundryvtt-swse/scripts/engine/attack-provenance/attack-provenance.js";
 import { ReactionEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/reactions/reaction-engine.js";
 import { mergeCombatWorkflowContextIntoRollOptions, summarizeCombatWorkflowContext } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-context-serializer.js";
 import { resolveDamagePacketType } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-packet-builder.js";
@@ -1196,10 +1197,14 @@ export async function rollAttack(actor, weapon, options = {}) {
   // Phase 5D-G: the shot was fired -- record owned fire state (cooldown, reload, reset, preparation) for the next attack
   await FireStateStore.commitFired(actor, weapon, rollOptions.weaponRuntime, rollOptions, temporalSpend.paid);
   const reactionContext = await attachAttackEvent(buildReactionContextForAttack(actor, target, weapon, roll.total), { actor, target, weapon, attackTotal: roll.total, naturalD20: d20, hit: isHit, critical: isCritical });
+  // EXT-8: a trusted, versioned projection of what this attack committed (actor, execution, weapon identity, Force Point result THIS call spent).
+  // The Force Point die is not part of `1d20 + atkBonus` on this path, so includedInTotal is false and a later reroll applies it exactly once.
+  const attackProvenance = buildAttackProvenance({ actor, weapon, forcePointTransaction: fpCommitted ? fpTx : null, forcePointIncludedInTotal: false });
   const attackRerollOptions = MetaResourceFeatResolver.buildAttackRerollChatOptions(actor, weapon, roll, {
     ...rollOptions,
     formula: rollFormula,
     weaponId: weapon.id,
+    attackProvenance,
     isHit,
     target,
     // Carried through so a reroll can build a fresh, non-merged
@@ -1281,6 +1286,7 @@ export async function rollAttack(actor, weapon, options = {}) {
     flags: { 'foundryvtt-swse': {
       attackRoll: true,
       weaponId: weapon.id,
+      attackProvenance,
       attackRerollOptions,
       workflowContext: damageWorkflowContext,
       targetEffectsOnHit: optionModifiers.targetEffectsOnHit || [],
@@ -1362,6 +1368,7 @@ export async function rollAttack(actor, weapon, options = {}) {
     resolvedTarget,
     weaponId: weapon.id,
     weapon,
+    attackProvenance,
     critMultiplier,
     reactionContext,
     attackRerollOptions,
