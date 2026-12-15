@@ -46,9 +46,14 @@ export function describeAttackWeapon(actor, weapon, { isGenuineVirtualUnarmed = 
  * @param {object|null} [p.forcePointTransaction] the transaction THIS attack committed; only its committed state and numeric result are read
  * @param {boolean} [p.forcePointIncludedInTotal] whether the committed Force Point die is already part of this attack's recorded total
  */
+const isDieResult = (v) => typeof v === 'number' && Number.isInteger(v) && v >= 1;
+/** A stored Force Point record: committed true needs a real die result; committed false must carry bonus 0. Nothing is coerced. */
+const isStoredBonus = (fp) => typeof fp.bonus === 'number' && (fp.committed === true ? isDieResult(fp.bonus) : fp.bonus === 0);
+
 export function buildAttackProvenance({ actor, weapon, executionId = null, forcePointTransaction = null, forcePointIncludedInTotal = false, isGenuineVirtualUnarmed = defaultIsGenuineVirtualUnarmed } = {}) {
   const tx = forcePointTransaction;
-  const bonus = Number(tx?.result);
+  // Only an actual die result counts: a positive integer NUMBER. null, '', strings, arrays and booleans are never coerced (Number(null) is 0).
+  const bonus = isDieResult(tx?.result) ? tx.result : NaN;
   const committed = !!tx && tx.committed === true && tx.rollbackAccepted !== true && Number.isFinite(bonus);
   return {
     version: ATTACK_PROVENANCE_VERSION,
@@ -72,7 +77,7 @@ export function verifyAttackProvenance(p, actor) {
   if (typeof p.attackExecutionId !== 'string' || !p.attackExecutionId) return null;
   if (!actor?.id || p.attackerActorId !== actor.id) return null;
   const fp = p.forcePoint;
-  if (!fp || typeof fp.committed !== 'boolean' || !Number.isFinite(Number(fp.bonus)) || typeof fp.includedInTotal !== 'boolean') return null;
+  if (!fp || typeof fp.committed !== 'boolean' || !isStoredBonus(fp) || typeof fp.includedInTotal !== 'boolean') return null;
   if (p.weapon !== null && p.weapon !== undefined && !WEAPON_KINDS.includes(p.weapon?.kind)) return null;
   return p;
 }

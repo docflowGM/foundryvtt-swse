@@ -38,6 +38,11 @@ function getActorFeatItems(actor) {
 
 
 
+/** A recorded attack total is trusted only when it is an actual finite number; null, '' and strings are NOT coerced to 0 or a number. */
+function recordedTotalOrNaN(value) {
+  return typeof value === 'number' && Number.isFinite(value) ? value : NaN;
+}
+
 function actorForcePoints(actor) {
   return Number(actor?.system?.forcePoints?.value ?? actor?.system?.forcePoints ?? 0) || 0;
 }
@@ -563,7 +568,12 @@ export class MetaResourceFeatResolver {
     const trustedWeapon = provenance ? resolveAttackWeapon(provenance, actor) : null;
     const rerollWeapon = trustedWeapon ?? actor.items?.get?.(button.dataset.weaponId) ?? null;
     const rerollRule = this.findAttackRerollRule(actor, rerollWeapon, button.dataset);
-    const gate = this.gateAttackRerollProvenance(rerollRule, provenance, trustedWeapon, Number(message?.rolls?.[0]?.total));
+    // The button only SELECTS a rule; a selection that no longer resolves to an actual actor/weapon reroll entitlement is refused (never treated as a legacy rule).
+    if (!rerollRule) {
+      ui?.notifications?.warn?.(`${sourceName} is no longer available for this actor.`);
+      return null;
+    }
+    const gate = this.gateAttackRerollProvenance(rerollRule, provenance, trustedWeapon, recordedTotalOrNaN(message?.rolls?.[0]?.total));
     if (!gate.ok) {
       ui?.notifications?.warn?.(`${sourceName}: ${gate.reason}`);
       return null;
@@ -816,7 +826,11 @@ export class MetaResourceFeatResolver {
     }
     const activeForGate = entryForProvenance ? getActiveRevision(entryForProvenance) : null;
     const rerollRule = this.findAttackRerollRule(actor, rerollWeapon, button.dataset);
-    const gate = this.gateAttackRerollProvenance(rerollRule, provenance, trustedWeapon, Number(activeForGate?.rollResult?.total));
+    if (!rerollRule) {
+      ui?.notifications?.warn?.(`${sourceName} is no longer available for this actor.`);
+      return null;
+    }
+    const gate = this.gateAttackRerollProvenance(rerollRule, provenance, trustedWeapon, recordedTotalOrNaN(activeForGate?.rollResult?.total));
     if (!gate.ok) {
       ui?.notifications?.warn?.(`${sourceName}: ${gate.reason}`);
       return null;
