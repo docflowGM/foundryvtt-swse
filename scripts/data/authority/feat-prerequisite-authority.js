@@ -1645,7 +1645,7 @@ export const FEAT_PREREQUISITE_AUTHORITY = {
   },
   "improved_sleight_of_hand": {
     "name": "Improved Sleight of Hand",
-    "prerequisite": "Dexterity 15, Skill Focus (Deception), Trained in Stealth",
+    "prerequisite": "Dexterity 15, Skill Focus (Deception), Trained in Deception, Trained in Stealth",
     "benefit": "Use Deception to aid your Stealth check to use Sleight of Hand; use Stealth to draw and palm a weapon simultaneously.",
     "description": "Use Deception to aid your Stealth check to use Sleight of Hand; use Stealth to draw and palm a weapon simultaneously."
   },

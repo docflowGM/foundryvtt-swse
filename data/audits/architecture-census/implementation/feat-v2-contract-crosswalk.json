@@ -4,16 +4,16 @@
   "generatedBy": "tools/architecture-census/feat-v2-contract-crosswalk.mjs",
   "note": "Crosswalk of the matrix effect entries against the V2 contract that reads them. Classes: ALIGNED, ADAPTER_REQUIRED, CONTRACT_EXTENSION_REQUIRED, DUPLICATE_OR_REDUNDANT, MANUAL_OR_ADVISORY. STATIC = source inspection of readers; RUNTIME_PROBED = executed in tests/feat-v2-contract-probes.test.mjs. No certification is implied.",
   "summary": {
-    "effects": 478,
+    "effects": 479,
     "byClass": {
       "CONTRACT_EXTENSION_REQUIRED": 173,
-      "ADAPTER_REQUIRED": 65,
+      "ADAPTER_REQUIRED": 66,
       "ALIGNED": 200,
       "MANUAL_OR_ADVISORY": 30,
       "DUPLICATE_OR_REDUNDANT": 10
     },
     "byEvidence": {
-      "STATIC": 473,
+      "STATIC": 474,
       "RUNTIME_PROBED": 5
     },
     "runtimeProbedFeats": [
@@ -1093,7 +1093,12 @@
       "contract": "skillUseRules carrier (owner = its literal consumers)",
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
-        "skill"
+        "skill",
+        "action",
+        "targetDefense",
+        "automation",
+        "onSuccess",
+        "forcePointExtension"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -1334,6 +1339,26 @@
       "class": "ALIGNED",
       "evidence": "STATIC",
       "basis": "declared fields read by the designated contract"
+    },
+    {
+      "effectId": "2bb34366776f0371:skillUseRules:CONSIDERED_TRAINED:-",
+      "feat": "Cut the Red Tape",
+      "canonicalId": "2bb34366776f0371",
+      "carrier": "skillUseRules",
+      "type": "CONSIDERED_TRAINED",
+      "contract": "skillUseRules carrier (owner = its literal consumers)",
+      "consumerFunction": null,
+      "mechanicalFieldsUnread": [
+        "skillKey",
+        "scope",
+        "unlocksTrainedOnlyApplications",
+        "automation",
+        "authority"
+      ],
+      "scopeMetadataUnread": [],
+      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "evidence": "STATIC",
+      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
       "effectId": "b3965f7a31f310ec:puntedTo:carrier:-",
@@ -2868,15 +2893,14 @@
       "contract": "skillUseRules carrier (owner = its literal consumers)",
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
-        "skills",
-        "oncePer",
         "actionStep",
+        "longTaskTimeMultiplier",
         "automation"
       ],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ADAPTER_REQUIRED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "reader exists but does not read declared field(s): actionStep, longTaskTimeMultiplier, automation"
     },
     {
       "effectId": "e306ecce877537a9:grappleRules:GRAB_GRAPPLE_RESISTANCE:-",
@@ -3072,7 +3096,9 @@
         "oncePer",
         "targetDefense",
         "targetEffectsOnSuccess",
-        "tags"
+        "tags",
+        "requiresTargetSeesYou",
+        "automation"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -3671,7 +3697,8 @@
       "mechanicalFieldsUnread": [
         "skill",
         "targetEffects",
-        "automation"
+        "automation",
+        "exclusiveWith"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",

@@ -653,41 +653,41 @@
     "CERTIFIED_OFFLINE": 30,
     "CORRECTED_AND_TESTED": 7,
     "PARTIALLY_CERTIFIED": 58,
-    "DATA_MIGRATION_REQUIRED": 13,
-    "ENGINE_CONTRACT_GAP": 79,
+    "DATA_MIGRATION_REQUIRED": 11,
+    "ENGINE_CONTRACT_GAP": 77,
     "RULES_DECISION_REQUIRED": 30,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
-    "FOUNDRY_TEST_REQUIRED": 15,
-    "MANUAL_RESOLUTION": 46,
+    "FOUNDRY_TEST_REQUIRED": 16,
+    "MANUAL_RESOLUTION": 49,
     "UNREVIEWED": 69
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 42,
     "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
-    "DATA_MIGRATION_REQUIRED": 21,
-    "ENGINE_CONTRACT_GAP": 111,
+    "DATA_MIGRATION_REQUIRED": 19,
+    "ENGINE_CONTRACT_GAP": 109,
     "RULES_DECISION_REQUIRED": 37,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
-    "FOUNDRY_TEST_REQUIRED": 21,
-    "MANUAL_RESOLUTION": 73,
-    "UNREVIEWED": 107
+    "FOUNDRY_TEST_REQUIRED": 22,
+    "MANUAL_RESOLUTION": 76,
+    "UNREVIEWED": 108
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 31,
     "COMPLETE_HYBRID": 5,
-    "COMPLETE_MANUAL": 39,
+    "COMPLETE_MANUAL": 42,
     "PARTIAL": 66,
-    "BLOCKED": 143,
+    "BLOCKED": 140,
     "NOT_ASSESSED": 69
    },
-   "rulesCoverageComplete": 75,
+   "rulesCoverageComplete": 78,
    "effectResolution": {
     "AUTOMATED": 44,
     "DECLARED_CONTEXT": 5,
-    "MANUAL_RESOLUTION": 67,
-    "UNRESOLVED": 256,
-    "NOT_ASSESSED": 107
+    "MANUAL_RESOLUTION": 70,
+    "UNRESOLVED": 253,
+    "NOT_ASSESSED": 108
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -699,7 +699,7 @@
    ],
    "reviewedFeats": 286,
    "unreviewedFeats": 67,
-   "effects": 479,
+   "effects": 480,
    "openGaps": [
     "ECG-001",
     "ECG-002",
@@ -783,16 +783,16 @@
   },
   "certification": {
    "rulesPassProvisional": 15,
-   "schemaFailStatic": 218,
-   "schemaPassStatic": 128,
+   "schemaFailStatic": 219,
+   "schemaPassStatic": 127,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
-   "effectsTotal": 478,
-   "effectsWithUnreadFields": 237,
-   "featsWithUnreadFields": 201,
+   "effectsTotal": 479,
+   "effectsWithUnreadFields": 238,
+   "featsWithUnreadFields": 202,
    "featsWithoutAnyConsumerForSomeEffect": 171,
    "featsWithDualPathRisk": 56,
    "featsMechanicallyComplete": 0,
@@ -8279,10 +8279,20 @@
      "consumerFunction": null,
      "ownerHint": null,
      "fieldsDeclared": [
-      "skill"
+      "skill",
+      "action",
+      "targetDefense",
+      "automation",
+      "onSuccess",
+      "forcePointExtension"
      ],
      "fieldsUnreadByContract": [
-      "skill"
+      "skill",
+      "action",
+      "targetDefense",
+      "automation",
+      "onSuccess",
+      "forcePointExtension"
      ]
     }
    ],
@@ -8292,31 +8302,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "DATA_MIGRATION_REQUIRED",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "wave4",
-    "rulesCoverage": "BLOCKED",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "DATA_MIGRATION_REQUIRED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
+      "note": "Flat-footed application and the Force Point extension are table-resolved until a combat-state authority can represent a targeted, encounter-duration condition (owner direction 2026-12-15).",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Spend two successive swift actions on the same turn and make a Deception check against the target's Will Defense (an ordinary skill roll). On success the GM treats the target as flat-footed against your next attack made before the end of your next turn. If you spend a Force Point, the flat-footed effect against you (the Combat Trickery user) lasts until the end of the encounter, not against other attackers (owner interpretation F05-RQ-003, not printed text); the table spends the Force Point.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "DATA_MIGRATION_REQUIRED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "see effect notes",
+    "nextAction": "Manual closure recorded; Force Point extension stays manual until a combat-state authority exists.",
     "problems": []
    },
    "certification": {
@@ -8336,12 +8347,18 @@
      {
       "effectId": "9ad13542c8370aef:skillUseRules:TWO_SWIFTS_MAKE_TARGET_FLAT_FOOTED:-",
       "unread": [
-       "skill"
+       "skill",
+       "action",
+       "targetDefense",
+       "automation",
+       "onSuccess",
+       "forcePointExtension"
       ]
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-first-batch-records.test.mjs",
      "feat-f05-unreviewed-skill-use-classification.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -10067,7 +10084,8 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
    "packCarriers": [
-    "skillUseSubstitutions"
+    "skillUseSubstitutions",
+    "skillUseRules"
    ],
    "packRuleTypes": [],
    "packRuleCount": 0,
@@ -10107,6 +10125,31 @@
       "toSkill"
      ],
      "fieldsUnreadByContract": []
+    },
+    {
+     "effectId": "2bb34366776f0371:skillUseRules:CONSIDERED_TRAINED:-",
+     "carrier": "skillUseRules",
+     "type": "CONSIDERED_TRAINED",
+     "id": null,
+     "source": "pack",
+     "contract": "skillUseRules carrier (owner = its literal consumers)",
+     "owners": [],
+     "consumerFunction": null,
+     "ownerHint": null,
+     "fieldsDeclared": [
+      "skillKey",
+      "scope",
+      "unlocksTrainedOnlyApplications",
+      "automation",
+      "authority"
+     ],
+     "fieldsUnreadByContract": [
+      "skillKey",
+      "scope",
+      "unlocksTrainedOnlyApplications",
+      "automation",
+      "authority"
+     ]
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -10127,24 +10170,33 @@
       "key": "skillUseSubstitutions",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "The substitution is implemented and tested (shared consumer). The pack declares only the substitution; the considered-trained and reroll clauses have neither declaration nor reader.",
+      "note": "The substitution is implemented (SkillFeatResolver.resolveSkillUseSubstitution, tests/feat-f05-first-batch-records.test.mjs). The considered-trained clause is contextual to the substituted check and does not unlock trained-only applications (owner interpretation F05-RQ-004); both it and the reroll clause are declared with automation \"manual\". Not certified manual: no recorded authority for that closure.",
       "gaps": [],
       "rules": [],
       "resolution": {
        "category": "UNRESOLVED",
        "blocker": "ENGINE_CONTRACT_GAP"
       }
+     },
+     {
+      "key": "skillUseRules",
+      "status": "UNREVIEWED",
+      "gaps": [],
+      "rules": [],
+      "resolution": {
+       "category": "NOT_ASSESSED"
+      }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "Skill Engine readers + pack declarations for the considered-trained and reroll clauses",
+    "nextAction": "Substitution tested through the production resolver; considered-trained (owner interpretation F05-RQ-004) and reroll clauses are declared manual (no reader); no Gather Information reroll exists to substitute.",
     "problems": []
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "PASS_STATIC",
+    "schemaCompliance": "FAIL_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -10152,12 +10204,25 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
+     "skillUseRules carrier (owner = its literal consumers)",
      "skillUseSubstitutions carrier (owner = its literal consumers)"
     ],
-    "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [],
+    "everyEffectHasConsumer": false,
+    "effectsWithUnreadFields": [
+     {
+      "effectId": "2bb34366776f0371:skillUseRules:CONSIDERED_TRAINED:-",
+      "unread": [
+       "skillKey",
+       "scope",
+       "unlocksTrainedOnlyApplications",
+       "automation",
+       "authority"
+      ]
+     }
+    ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-first-batch-records.test.mjs",
      "feat-f05-skill-clause-coverage.test.mjs",
      "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-gather-information-substitution.test.mjs"
@@ -20655,19 +20720,23 @@
      "id": null,
      "source": "pack",
      "contract": "skillUseRules carrier (owner = its literal consumers)",
-     "owners": [],
+     "owners": [
+      "scripts/engine/skills/rules/skill-use-acceleration.js"
+     ],
      "consumerFunction": null,
      "ownerHint": null,
      "fieldsDeclared": [
       "skills",
       "oncePer",
       "actionStep",
+      "multiSwiftReduction",
+      "longTaskTimeMultiplier",
+      "longTaskCheckPenalty",
       "automation"
      ],
      "fieldsUnreadByContract": [
-      "skills",
-      "oncePer",
       "actionStep",
+      "longTaskTimeMultiplier",
       "automation"
      ]
     }
@@ -20678,7 +20747,7 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "FOUNDRY_TEST_REQUIRED",
     "reviewed": true,
     "family": "skill-use",
     "rulesCoverage": "BLOCKED",
@@ -20688,21 +20757,22 @@
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "ENGINE_CONTRACT_GAP",
-      "evidence": null,
-      "note": "ACCELERATE_SKILL_ACTION has no reader in the Skill Engine; table-resolvable but not certified manual (no recorded authority).",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": "tests/skill-use-acceleration-gearhead.test.mjs",
+      "note": "ACCELERATE_SKILL_ACTION now has one Skill Engine reader (scripts/engine/skills/rules/skill-use-acceleration.js, wired in SkillUseFilter.rollSkillUseApplication). The player declares the use; the engine steps the action down (full-round to standard, standard to move, move to swift; multi-swift minus one), spends the reduced action through ActionEconomyConsumption, applies the printed -10 for longer-than-full-round checks through the custom-modifier channel, and records the encounter use. Uses whose printed action/time text is not identified are never accelerated. Elapsed time is table-resolved. OFFLINE_VERIFIED; LIVE_TEST_PENDING (declare, spend and roll in a live combat).",
       "gaps": [],
       "rules": [],
+      "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
-       "blocker": "ENGINE_CONTRACT_GAP"
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "Skill Engine reader for ACCELERATE_SKILL_ACTION",
+    "nextAction": "Live Foundry: declare Gearhead on a Mechanics full-round use in combat and confirm the standard-action spend, the -10 on a long task, and the second use being refused.",
     "problems": []
    },
    "certification": {
@@ -20717,14 +20787,13 @@
     "designatedExecutionAuthority": [
      "skillUseRules carrier (owner = its literal consumers)"
     ],
-    "everyEffectHasConsumer": false,
+    "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [
      {
       "effectId": "3b9b60551a3379ce:skillUseRules:ACCELERATE_SKILL_ACTION:-",
       "unread": [
-       "skills",
-       "oncePer",
        "actionStep",
+       "longTaskTimeMultiplier",
        "automation"
       ]
      }
@@ -20732,6 +20801,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-f05-unreviewed-skill-use-classification.test.mjs",
+     "skill-use-acceleration-gearhead.test.mjs",
      "skill-use-declarations-printed-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -20747,7 +20817,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/skills/rules/skill-use-acceleration.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -22263,7 +22333,9 @@
       "oncePer",
       "targetDefense",
       "targetEffectsOnSuccess",
-      "tags"
+      "tags",
+      "requiresTargetSeesYou",
+      "automation"
      ],
      "fieldsUnreadByContract": [
       "skillKey",
@@ -22271,7 +22343,9 @@
       "oncePer",
       "targetDefense",
       "targetEffectsOnSuccess",
-      "tags"
+      "tags",
+      "requiresTargetSeesYou",
+      "automation"
      ]
     }
    ],
@@ -22281,31 +22355,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "skill-use",
-    "rulesCoverage": "BLOCKED",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "ENGINE_CONTRACT_GAP",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "DECEPTION_VS_WILL_FEAR_PUSH has no reader in the Skill Engine.",
+      "note": "Table-resolved (owner-approved manual closure). Positioning and the target-held penalty are table-resolved; the Deception check itself is an ordinary skill roll.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Once per encounter, as a swift action, make a Deception check against one visible opponent's Will Defense. On success the GM moves the target 1 square away from you and the target takes -1 on attacks against you until the start of your next turn. Mind-affecting fear effect. The table tracks the swift action and the once-per-encounter use.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "ENGINE_CONTRACT_GAP"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "Skill Engine reader for DECEPTION_VS_WILL_FEAR_PUSH",
+    "nextAction": "Manual closure recorded.",
     "problems": []
    },
    "certification": {
@@ -22330,7 +22405,9 @@
        "oncePer",
        "targetDefense",
        "targetEffectsOnSuccess",
-       "tags"
+       "tags",
+       "requiresTargetSeesYou",
+       "automation"
       ]
      }
     ],
@@ -24886,7 +24963,7 @@
       "key": "skillUseRules",
       "status": "DATA_MIGRATION_REQUIRED",
       "evidence": null,
-      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
+      "note": "Record corrected to the printed text (prerequisite now includes trained in Deception; the draw-and-palm rule replaces the inaccurate \"pass hidden objects\" declaration), both declarations marked manual. The certified canonical record still has no rules shape for this Unknown Regions feat (source-evidence dependency); no manual closure is certified for it yet.",
       "gaps": [],
       "rules": [],
       "resolution": {
@@ -24928,6 +25005,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-first-batch-records.test.mjs",
      "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-use-declarations-printed-rules.test.mjs"
     ],
@@ -26141,10 +26219,10 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-first-batch-records.test.mjs",
      "feat-f05-skill-clause-coverage.test.mjs",
      "feat-f05-unreviewed-skill-use-classification.test.mjs",
-     "feat-tags-pass2-owner-adjudication.test.mjs",
-     "feat-w4-f05-unreviewed-classification.test.mjs"
+     "feat-tags-pass2-owner-adjudication.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -26636,12 +26714,14 @@
      "fieldsDeclared": [
       "skill",
       "targetEffects",
-      "automation"
+      "automation",
+      "exclusiveWith"
      ],
      "fieldsUnreadByContract": [
       "skill",
       "targetEffects",
-      "automation"
+      "automation",
+      "exclusiveWith"
      ]
     }
    ],
@@ -26651,31 +26731,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "DATA_MIGRATION_REQUIRED",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "wave4",
-    "rulesCoverage": "BLOCKED",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "DATA_MIGRATION_REQUIRED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
+      "note": "Table-resolved target penalties (owner-approved manual closure for the first F05 batch). The engine has no sanctioned applier for penalties held by a target for a duration.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When you successfully use the Intimidate application of Persuasion against a creature, you may choose this feat instead of the normal results: the GM applies -5 to all of the creature's skill checks (including Use the Force) and -2 to all of its attacks while you are within its line of sight, until the end of your next turn (if you are aboard a vehicle the enemy must see or detect it). Not usable together with Maniacal Charge.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "DATA_MIGRATION_REQUIRED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "see effect notes",
+    "nextAction": "Manual closure recorded; optional future: a shared declared target-penalty interface (not implemented).",
     "problems": []
    },
    "certification": {
@@ -26697,7 +26778,8 @@
       "unread": [
        "skill",
        "targetEffects",
-       "automation"
+       "automation",
+       "exclusiveWith"
       ]
      }
     ],
@@ -51875,7 +51957,7 @@
      "channel-rage-will-defense.test.mjs",
      "feat-b2a-attack-options.test.mjs",
      "feat-b3a-weapon-rules.test.mjs",
-     "feat-m1c-skill-family.test.mjs"
+     "feat-f05-first-batch-records.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
