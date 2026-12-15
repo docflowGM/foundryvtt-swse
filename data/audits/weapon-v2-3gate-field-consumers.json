@@ -563,7 +563,7 @@
         "probe": "preparedAttack"
       },
       "entrypoint": null,
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "note": "5D-G required + 5D-H optional prepared attack",
@@ -1202,6 +1202,7 @@
         "tests/customization-bay-foundation-contract.test.mjs",
         "tests/customization-bay-scroll-responsive-contract.test.mjs",
         "tests/droid-synthetic-token-mutation-targeting.test.mjs",
+        "tests/feat-f16-wave4-evidence.test.mjs",
         "tests/feat-unstoppable-force-defense.test.mjs",
         "tests/force-targeting-regression.test.mjs",
         "tests/force-v2-03d-maintained-effects.test.mjs",
@@ -4675,7 +4676,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4693,7 +4694,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4711,7 +4712,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4729,7 +4730,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4747,7 +4748,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4765,7 +4766,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4783,7 +4784,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4801,7 +4802,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4819,7 +4820,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4837,7 +4838,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4855,7 +4856,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4873,7 +4874,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4891,7 +4892,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4909,7 +4910,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4927,7 +4928,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4945,7 +4946,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4963,7 +4964,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4981,7 +4982,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -4999,7 +5000,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",
@@ -5017,7 +5018,7 @@
         "module": "scripts/items/weapon-runtime/fire-state.js",
         "probe": "preparedAttack"
       },
-      "behaviorTest": "tests/weapon-phase-5d-h-executable-field-closure.test.mjs",
+      "behaviorTest": "tests/feat-f14-equipment-weapon-feats.test.mjs",
       "evidenceStatus": "STATIC_ONLY",
       "blockingDecision": null,
       "historicalImplementationState": "NEW_CONSUMER_REQUIRED",

@@ -2,7 +2,7 @@
 
 - **Status:** DISPOSITION LEDGER for owner confirmation. No runtime, data, manifest or governance file changes. Offline only.
 - **Authority:** owner review of 2026-12-15 (section 6): "split the remaining useful material, then close #1202 as superseded. Do not merge it wholesale." Closing #1202 waits for the owner's confirmation of this ledger.
-- **Base:** `main` at 356040407 (merge of #1216, after #1212, #1214 and #1215).
+- **Base:** `main` at 10a00fde3 (the #1201 merge), reconciled 2026-12-15; the first version was cut at 356040407 (merge of #1216, after #1212, #1214 and #1215).
 - **Source:** PR #1202, branch `claude/project-thread-0fys08`, head 2cec563f9, eight files, no PR comments. This ledger covers every file, every numbered proposal, every owner-decision request and every register entry in it.
 
 ## 1. File-level disposition
@@ -55,12 +55,14 @@
 | EXT-7: pre-commit modifiers stay on the declarative reader | Resolved by implementation (#1208 keeps `SecondWindRules` for pre-commit values) |
 | EXT-9: `hp.temp` is the single bonus-HP pool, remove two dead or harmful paths | Resolved by implementation (#1207, #1212) |
 | EXT-10: closed `removal.kind` set | Superseded: the owner dropped the four-value set; the carried design uses an open requirement catalogue |
-| Amendment ids for EXT-7..10 | Used: AMEND-08 (EXT-7), 09 (EXT-8), 10 (EXT-9, and the file exception for EXT-7), 12 (EXT-8b), 13 (EXT-8c). The id provisionally reserved for EXT-10 (AMEND-11) was used by #1213; EXT-10 needs a new id (next free is AMEND-15 until the owner assigns) |
+| Amendment ids for EXT-7..10 | Used: AMEND-08 (EXT-7), 09 (EXT-8), 10 (EXT-9, and the file exception for EXT-7), 12 (EXT-8b), 13 (EXT-8c). The id provisionally reserved for EXT-10 (AMEND-11) was used by #1213, so EXT-10 has no id. Other drafts already hold provisional ids (AMEND-15 for the A3 armor-proficiency draft, 16 for the species-bonus Part A draft, 17 for the ECG-003 Part B draft), so no number is claimed here: **the owner assigns the final id for EXT-10 when it is authorized** |
 | EXT-1 redundant `_unlockGrants.skills.training` ledger: delete or keep | Open |
 | Reroll-substitution reader as a separate Skill Engine proposal | Open |
 | EXT-4 cross-turn swift enforcement wanted? | Open |
 
 **Defect inventory and source corrections.** The feat-pack defect inventory (packet section B) is carried unchanged. D1 (Starship Tactics) and the Make a Break for It card were corrected by `26ba201c0` (TCA-04); the other rows were not re-audited in this carry-over and stay open until checked.
+
+**Generated pointers.** The generated feat matrices and convergence ledgers on `main` carry `nextAction` references to EXT-2, EXT-3 and EXT-4; those designs now live in `engine-extension-open-designs.md`. The generated files are not edited here.
 
 **Known limitation recorded by the owner on 2026-12-15 (not from #1202):** legacy reroll handlers still read cost, outcome and formula from client button data; a bounded trust-boundary audit is a separate follow-up and is not part of any carried design.
 

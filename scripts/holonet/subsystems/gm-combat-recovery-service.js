@@ -18,6 +18,7 @@ import { HealingRules } from '/systems/foundryvtt-swse/scripts/houserules/adapte
 import { StatusEffectsMechanics } from '/systems/foundryvtt-swse/scripts/houserules/houserule-status-effects.js';
 import { PoisonEngine } from '/systems/foundryvtt-swse/scripts/engine/poison/poison-engine.js';
 import { PoisonRegistry } from '/systems/foundryvtt-swse/scripts/engine/poison/poison-registry.js';
+import { TreatInjuryTalentActions } from '/systems/foundryvtt-swse/scripts/engine/talent/treat-injury-talent-actions.js';
 import { GMPartyRosterService } from '/systems/foundryvtt-swse/scripts/ui/shell/gm/utils/gm-party-roster-service.js';
 
 const MANAGED_ACTOR_TYPES = new Set(['character', 'npc', 'droid', 'vehicle', 'beast']);
@@ -929,7 +930,8 @@ export class GMCombatRecoveryService {
   }
 
   static checkSkillResult({ rollTotal = null, dc = null, defaultDc = 15 } = {}) {
-    const targetDc = Math.max(0, safeNumber(dc, defaultDc));
+    // null/'' means "use the workflow default" (the DC input's placeholder says so); Number(null) is 0 and used to make every check pass.
+    const targetDc = Math.max(0, (dc === null || dc === undefined || dc === '') ? defaultDc : safeNumber(dc, defaultDc));
     const total = rollTotal === '' || rollTotal == null ? null : safeNumber(rollTotal, null);
     return {
       dc: targetDc,
@@ -939,10 +941,11 @@ export class GMCombatRecoveryService {
     };
   }
 
-  static async performTreatInjury({ actors = [], target = null, workflow = 'first-aid', rollTotal = null, dc = null, amount = null } = {}) {
+  static async performTreatInjury({ actors = [], target = null, workflow = 'first-aid', rollTotal = null, dc = null, amount = null, treaterId = null } = {}) {
     const choice = this.resolveWorkflow(TREAT_INJURY_WORKFLOWS, workflow, 'first-aid');
     const check = this.checkSkillResult({ rollTotal, dc, defaultDc: choice.dc });
     const healAmount = Math.max(0, safeNumber(amount, choice.amount));
+    const treater = treaterId ? (game.actors?.get?.(treaterId) ?? null) : null;
     const affected = [];
     const skipped = [];
 
@@ -979,7 +982,15 @@ export class GMCombatRecoveryService {
         }
         if (healAmount > 0) await ActorEngine.applyHealing(actor, healAmount, `gm-combat-recovery-treat-injury-${choice.id}`);
         const afterHp = safeNumber(actor.system?.hp?.value, beforeHp);
-        affected.push({ id: actor.id, name: actor.name, workflow: choice.id, hp: Math.max(0, afterHp - beforeHp) });
+        const entry = { id: actor.id, name: actor.name, workflow: choice.id, hp: Math.max(0, afterHp - beforeHp) };
+        // Battlefield Remedy rider on a SUCCESSFUL First Aid: the same check and action, plus +1 Condition Track step for the tended creature.
+        if (choice.id === 'first-aid' && treater) {
+          const rider = await TreatInjuryTalentActions.afterFirstAidSuccess(treater, actor);
+          if (rider) entry.battlefieldRemedy = rider;
+        } else if (choice.id === 'first-aid' && treaterId) {
+          entry.battlefieldRemedy = { applied: false, reason: 'treating-actor-not-found' }; // fail closed: a named treater that cannot be resolved grants nothing
+        }
+        affected.push(entry);
       } catch (err) {
         skipped.push({ id: actor.id, name: actor.name, reason: err.message || 'treat_injury_failed' });
       }
