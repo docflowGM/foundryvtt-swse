@@ -142,10 +142,12 @@
     },
     {
       "path": "scripts/engine/effects/modifiers/ModifierTypes.js",
-      "sha256": "f6d3ddab60a77455a2457e8ac58bd080ed300a386dc0cf76a24106de252101b1",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
-      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
-      "reason": "Cutover 1a (787d31857): circumstance stacking per Core p.241 (same circumstance counts once; different circumstances from one source stack), AUD-RQ-SKL-004."
+      "sha256": "297c64fcca3ae23d39eb4ccfde00e3c3faf3f53e7da6691e8426ffab4c235efe",
+      "approvalRef": "P5C-RATCHET-AMEND-16",
+      "approvedBy": "project owner (ECG-003 Part A approved 2026-12-15; earlier approval P5C-RATCHET-AMEND-01 controlled recertification 2026-12-09)",
+      "reason": "Cutover 1a (787d31857): circumstance stacking per Core p.241 (same circumstance counts once; different circumstances from one source stack), AUD-RQ-SKL-004. AMEND-16 (ECG-003 Part A): adds ModifierType.SPECIES and STACKING_RULES.species = highestOnly; nothing else in the file changes.",
+      "previousSha256": "f6d3ddab60a77455a2457e8ac58bd080ed300a386dc0cf76a24106de252101b1",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
     },
     {
       "path": "scripts/engine/effects/modifiers/ModifierUtils.js",
@@ -252,6 +254,13 @@
       "approvalRef": "P5C-RATCHET-AMEND-10",
       "approvedBy": "project owner (EXT-9 approved with amendments 2026-12-11: remove the dead bonusHitPoints modifier path after confirming no legitimate producer)",
       "reason": "EXT-9: the bonusHitPoints modifier collection and its bonusHpBefore/bonusHpAfter result fields are removed. Producer audit: no shipped record, pack or script emits a modifier with that domain; system.hp.temp is the one damage-absorbing pool (temp-hp-resolver)."
+    },
+    {
+      "path": "scripts/engine/abilities/passive/passive-adapter.js",
+      "sha256": "e5636351433b07dd6ae85f64cd890a0d8e60ea83f50e9d629c460206f27af6f6",
+      "approvalRef": "P5C-RATCHET-AMEND-16",
+      "approvedBy": "project owner (ECG-003 Part A approved 2026-12-15)",
+      "reason": "ECG-003 Part A: PassiveAdapter keeps a hardcoded validTypes list parallel to ModifierType; it gains \"species\" so a species-typed passive modifier (Thick Skin once retyped) is accepted instead of rejected. Nothing else changes."
     }
   ],
   "middlewareRegistrations": [

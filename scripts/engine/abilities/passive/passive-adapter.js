@@ -71,7 +71,7 @@ export class PassiveAdapter {
    * PHASE 2: Define PASSIVE MODIFIER schema
    *   - modifiers: array of modifier objects
    *     - target: (skill.*, defense.*, hp.max, speed.*, etc.)
-   *     - type: (untyped, competence, enhancement, morale, insight, circumstance, penalty, dodge)
+   *     - type: (untyped, competence, enhancement, morale, insight, circumstance, penalty, dodge, species)
    *     - value: numeric value
    *     - stacking: rule (stack, highestOnly, stackUnlessSameSource)
    *     - conditions: optional prerequisite checks
@@ -244,7 +244,7 @@ export class PassiveAdapter {
 
     // PHASE 2: Validate stacking type
     const stackingType = rawModifier.type || 'untyped';
-    const validTypes = ['untyped', 'competence', 'enhancement', 'morale', 'insight', 'armor', 'equipment', 'restriction', 'circumstance', 'penalty', 'dodge'];
+    const validTypes = ['untyped', 'competence', 'enhancement', 'morale', 'insight', 'armor', 'equipment', 'restriction', 'circumstance', 'penalty', 'dodge', 'species'];
     if (!validTypes.includes(stackingType)) {
       throw new Error(
         `Invalid modifier type '${stackingType}'. ` +
