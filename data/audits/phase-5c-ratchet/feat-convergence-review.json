@@ -1276,7 +1276,7 @@
     "8778b4271420f789": {
       "name": "Sport Hunter",
       "family": "attack-option",
-      "nextAction": "weapon batch: WEAPON_DAMAGE_DIE_SIZE_STEP (slugthrower rifle) and WEAPON_DAMAGE_DICE_REROLL (sporting blaster pistol)",
+      "nextAction": "F08 (2026-12-14): all four printed benefits execute once in both pack and hook-normalized states (tests/feat-f08-sport-hunter.test.mjs, OFFLINE_VERIFIED). F08-PRQ-001 RESOLVED: prerequisite corrected to 'Proficient with weapon used' (manual verification at selection; tests/feat-f08-sport-hunter-prerequisite.test.mjs). Open: attack-time proficiency gate needs a protected CombatOptionResolver amendment (engine contract gap, proposal in the register). sport-hunter-runtime-patches.js and sport-hunter-normalization-hooks.js have no importer (retire candidates, SPORT_HUNTER_WEAPON_MUTATOR is unread by the live resolver).",
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): slugthrower pistol/rifle, sporting blaster pistol/rifle -> INTEGRATED; legacy items -> INTEGRATION_DEFECT (ECG-023)"
     },
     "1dfbddf5f1aa57c3": {
@@ -3905,6 +3905,38 @@
         }
       },
       "nextAction": "owner: AUD-RQ-SKL-007 ruling, then ECG-034 protected amendment"
+    },
+    "2942c0676644251b": {
+      "name": "Tactical Advantage",
+      "family": "combat-reaction-manual",
+      "nextAction": "F08 (2026-12-14): reclassification only, no new automation (the matrix MANUAL count rises because an unreviewed effect is now a documented manual closure, not because Foundry executes it); certified manual resolution (movement after a damaging AoO). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "hook:ATTACK_OF_OPPORTUNITY_DAMAGE_RIDER:tacticalAdvantage": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Scum and Villainy p.25: when you damage an opponent with an Attack of Opportunity you may immediately move 1 square in any direction without provoking. Advisory-only normalizer rider.",
+          "workflow": "After the attacker damages with an Attack of Opportunity, the player moves 1 square in any direction without provoking; destination and path are table facts.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): positioning and timing the table can adjudicate.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Scum and Villainy p.25) by the F08 review (2026-12-14). Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "The hook rider is advisoryOnly and no runtime module reads selfMovementOnHit (tests/feat-f08-tactical-advantage-devastating-bellow.test.mjs), so Foundry never claims to move the actor.",
+          "noConflictingCode": "No combat, reaction or movement consumer reads ATTACK_OF_OPPORTUNITY_DAMAGE_RIDER or selfMovementOnHit, so nothing can double-apply or contradict the table-resolved move."
+        },
+        "reactionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Scum and Villainy p.25 (Combat Reflexes prerequisite is enforced by progression, not by this effect).",
+          "workflow": "After the attacker damages with an Attack of Opportunity, the player moves 1 square in any direction without provoking; destination and path are table facts.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): positioning and timing the table can adjudicate.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Scum and Villainy p.25) by the F08 review (2026-12-14). Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "The hook rider is advisoryOnly and no runtime module reads selfMovementOnHit (tests/feat-f08-tactical-advantage-devastating-bellow.test.mjs), so Foundry never claims to move the actor.",
+          "noConflictingCode": "No combat, reaction or movement consumer reads ATTACK_OF_OPPORTUNITY_DAMAGE_RIDER or selfMovementOnHit, so nothing can double-apply or contradict the table-resolved move."
+        }
+      }
+    },
+    "9f1305cc6ada5d7a": {
+      "name": "Devastating Bellow",
+      "family": "species-ability",
+      "nextAction": "F08 (2026-12-14): Bellow base 4d6 and half damage on a miss are applied by SpeciesActivatedAbilityEngine.useBellow (tests/feat-f08-tactical-advantage-devastating-bellow.test.mjs, static consumer evidence). Pack benefit string is a short summary (canonical finding DESCRIPTION_INCOMPLETE_SUMMARY_ONLY); description carries the full rule. Certification needs the species-ability authority contract; LIVE_TEST_PENDING."
     }
   }
 }

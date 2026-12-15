@@ -274,6 +274,26 @@ declaration UI and the "provoked by movement" prompt are interface needs for the
 
 **Combined exception.** `scripts/actors/derived/defense-calculator.js` carries parts A and C (one exception per path, `P5C-RATCHET-AMEND-06`, reason covers both); parts C's other files cite `P5C-RATCHET-AMEND-07`.
 
+## Certification amendment P5C-RATCHET-AMEND-11 — weapon-proficiency gate `requiresProficientWeapon` (2026-12-14)
+
+**Authority.** Owner authorization of 2026-12-14 (Sport Hunter, F08-PRQ-001): one narrow protected change adding a declarative proficiency predicate. It
+authorizes only `scripts/engine/combat/combat-option-resolver.js` and the neutral shared module `scripts/engine/combat/weapon-target-gate-classifiers.js` (which hosts the predicate), and no other protected change. No new proficiency evaluator and no weapon-group mapping.
+
+**Change.** `actorProficientWithWeapon(actor, weapon, context)` (in the shared `weapon-target-gate-classifiers.js`, imported by the resolver) is one pure, idempotent predicate over the existing weapon-runtime authority
+(`resolveAttackWeaponRuntime` + `resolveCanonicalAttackProficiency` -> `resolveProficiency`; class, species, feat and ability routes, exotic identities).
+A rule or option declaring `requiresProficientWeapon: true` is suppressed when it returns false. Consumers: the unprotected `ActionAvailabilityEngine` (new `weaponProficiency` predicate, so the groundwork reconciles with the live gate), `ruleAppliesToWeapon` (weapon damage / die / reroll
+rules; it gains an optional trailing `actor`, passed at all 14 call sites) and `optionAllowedForWeapon` (attack options). Only the declaring rule is suppressed:
+the attack itself and its normal non-proficiency penalty are untouched. A legacy, custom or unresolvable weapon identity never qualifies (no assumed match).
+Rules without the field behave exactly as before.
+
+**Preserves.** Baseline commit, the 227 baseline hashes, the 16 registrations, the 51 static patches and the 34 goldens (no `goldenUpdates`). No middleware
+registration or static reassignment is added. The exception carries the exact new content hash; any later edit to the file must re-hash it (concurrent
+amendments touching this file must be merged and re-hashed in order).
+
+**First acceptance case.** Sport Hunter: the four benefit declarations carry `requiresProficientWeapon: true` (canonical record -> generated pack).
+Tests: `tests/feat-f08-sport-hunter.test.mjs` (failure-first), `tests/feat-f08-sport-hunter-prerequisite.test.mjs`. Other feats that print a weapon-proficiency
+requirement (Rapid Shot, Rapid Strike, Critical Strike, Aiming Accuracy) may adopt the predicate through their own canonical corrections; none is changed here.
+
 ## Certification amendment P5C-RATCHET-AMEND-10 — EXT-9 narrow correction, damage resolution no longer writes `system.hp.bonus` (2026-12-14)
 
 **Authority.** Owner architectural decision on EXT-7..EXT-10 (2026-12-11): `system.hp.temp` is the damage-absorbing bonus-HP pool, `system.hp.bonus` is the maximum-HP accounting contribution, and the unconditional damage-resolution write to `system.hp.bonus` is an independently identified defect authorized for early, narrowly scoped correction. The identifier is the owner's provisional reservation for EXT-9 (AMEND-08 and AMEND-09 are reserved for EXT-7 and EXT-8 and are unused here). It authorizes only the file below.
@@ -287,3 +307,17 @@ declaration UI and the "provoked by movement" prompt are interface needs for the
 **Not changed.** The `bonusHitPoints` modifier branch in `damage-resolution-engine.js` is left in place; its removal waits for the producer audit in the full EXT-9 amendment.
 
 **Evidence.** `tests/ext9-hp-bonus-write-regression.test.mjs` (failure-first: before the change the damage write contains `system.hp.bonus`). Offline only (OFFLINE_VERIFIED at most; LIVE_TEST_PENDING).
+
+## Certification amendment P5C-RATCHET-AMEND-08 — EXT-7, post-success Second Wind rider interface (2026-12-14)
+
+**Authority.** Owner architectural decision on EXT-7 (2026-12-11, approved with amendments; identifier is the owner's provisional reservation). It authorizes only the change to the file below. Because `damage-condition-orchestration.js` carries one exception per path, its single exception cites `P5C-RATCHET-AMEND-10` (the earlier narrow `hp.bonus` correction, same file) and its reason covers both; this amendment is recorded here and in that reason.
+
+**What it preserves.** Baseline commit, hashes, registrations, static patches and goldens are unchanged. No middleware registration or static reassignment is added; `ActorEngine.applySecondWind` is not wrapped. Healing amount, action cost, eligibility, uses and the half-HP rule stay in the pre-commit declarative authority (`MetaResourceFeatResolver.getSecondWindRules` / `SecondWindRules`).
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/governance/actor-engine/damage-condition-orchestration.js` | modified | After the Second Wind commit, `applySecondWindImpl` builds a deep-frozen outcome from the values actually written (HP, Condition Track), and calls `runSecondWindRiders` once. The result gains `executionId`, `riders`, `conditionStepsApplied`; `conditionImproved` / `newCondition` now report the committed Condition Track change rather than the house-rule flag. |
+
+**Registry (not protected).** `scripts/engine/second-wind/second-wind-rider-registry.js`: neutral executor registry, idempotent receipts per execution id and canonical source identity, optional riders require a player selection, a rider failure never changes the committed result.
+
+**Evidence.** `tests/ext7-second-wind-riders.test.mjs`. Offline only; no feat or talent is certified by this amendment; Forceful Recovery and Champion's Pride are not migrated here.
