@@ -22,3 +22,7 @@ All four are treated as unattributed bonus HP by the ledger and behave exactly a
 
 ## Not decided / not claimed
 Fortifying Recovery timing stays under AUD-RQ-FEA-016. Pitiless Warrior and other "reduce a target to 0 HP" grants still need their kill/drop trigger. No bonus-HP feat is marked implemented because the shared pool exists.
+
+
+## Concurrency (review fix, 2026-12-15)
+`grantBonusHp` and `endEncounterBonusHp` are read-modify-write on one ledger, so they now run through a per-actor promise queue (the same pattern as the ActorEngine point ledgers). Two simultaneous grants keep both receipts; a grant racing an encounter end keeps the new grant. In-process only: damage to `hp.temp` is not serialized (it is reconciled lazily) and there is no cross-client exactly-once guarantee. Covered by `tests/ext9b-bonus-hp-concurrency.test.mjs` (delayed mutating write mock; fails on the unserialized code).

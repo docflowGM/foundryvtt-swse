@@ -71,4 +71,12 @@ assert.equal(base.flags.attackProvenance.forcePoint.committed, false);
 }
 // Zero die adds nothing and does not change the formula.
 { const tx = mkTx({ result: 0 }); const { r } = await attack(10, tx); assert.equal(r.roll.formula, '1d20 + 7'); }
+// One validity rule shared with the provenance authority: coercible-but-not-numeric results ("4", [4], null, '', true, fractions) add NOTHING to the
+// total and are not recorded as used, so the total and the provenance can never disagree.
+for (const bad of ['4', [4], null, '', true, 2.5, -1]) {
+  const tx = mkTx({ result: bad }); const { r, flags } = await attack(10, tx);
+  assert.equal(r.total, 17, `die result ${JSON.stringify(bad)} adds nothing to the total`);
+  assert.equal(r.roll.formula, '1d20 + 7', `die result ${JSON.stringify(bad)} leaves the roll formula alone`);
+  assert.equal(flags.attackProvenance.forcePoint.committed, false, `die result ${JSON.stringify(bad)} is not recorded as used`);
+}
 console.log('ext8b-single-attack-force-point: ok');

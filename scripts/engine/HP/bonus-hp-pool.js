@@ -31,6 +31,26 @@ function readRaw(actor) {
   return { version: VERSION, poolWritten: num(raw.poolWritten), entries: raw.entries.filter((e) => e && typeof e.id === 'string').map((e) => ({ ...e, remaining: num(e.remaining) })) };
 }
 
+// Per-actor serialization (same promise-queue style as ActorEngine's point ledgers). grantBonusHp and endEncounterBonusHp are read-modify-write
+// on one ledger, so two simultaneous calls would both read the same starting entries and the later write would erase the earlier receipt.
+// In-process only: this does not serialize damage (hp.temp is reconciled lazily instead) nor give cross-client exactly-once.
+// The queued operation must not call back into grantBonusHp/endEncounterBonusHp for the same actor.
+const hpQueues = new WeakMap();
+async function withBonusHpQueue(actor, operation) {
+  if (!actor || typeof actor !== 'object') return operation();
+  const prior = hpQueues.get(actor) ?? Promise.resolve();
+  let release;
+  const pending = new Promise((resolve) => { release = resolve; });
+  const tail = prior.then(() => pending);
+  hpQueues.set(actor, tail);
+  await prior;
+  try { return await operation(); }
+  finally {
+    release();
+    if (hpQueues.get(actor) === tail) hpQueues.delete(actor);
+  }
+}
+
 const greatest = (entries) => entries.reduce((m, e) => Math.max(m, num(e.remaining)), 0);
 
 /** Pure: the ledger as it truthfully stands given the actor's current pool. */
@@ -68,7 +88,11 @@ async function commit(engine, actor, entries, source) {
  * @param {{amount:number, source:{identity:string,name?:string}, combatId?:string|null, executionId?:string|null}} grant
  *   combatId set -> expires only when that encounter ends; null -> never expires by encounter end (the source's own rule ends it).
  */
-export async function grantBonusHp(engine, actor, { amount, source, combatId = null, executionId = null } = {}) {
+export function grantBonusHp(engine, actor, grant = {}) {
+  return withBonusHpQueue(actor, () => grantBonusHpUnqueued(engine, actor, grant));
+}
+
+async function grantBonusHpUnqueued(engine, actor, { amount, source, combatId = null, executionId = null } = {}) {
   const value = num(amount);
   if (!actor || !engine || !source?.identity || value <= 0) return { granted: false, reason: 'invalid-grant', pool: poolOf(actor) };
   const ledger = reconcileBonusHpLedger(actor);
@@ -81,7 +105,11 @@ export async function grantBonusHp(engine, actor, { amount, source, combatId = n
 }
 
 /** Explicit, idempotent end-of-encounter contract: removes only entries scoped to this combat; unattributed and other-encounter bonus HP stay. */
-export async function endEncounterBonusHp(engine, actor, combatId) {
+export function endEncounterBonusHp(engine, actor, combatId) {
+  return withBonusHpQueue(actor, () => endEncounterBonusHpUnqueued(engine, actor, combatId));
+}
+
+async function endEncounterBonusHpUnqueued(engine, actor, combatId) {
   if (!actor || !engine || !combatId) return { expired: 0, pool: poolOf(actor) };
   const ledger = reconcileBonusHpLedger(actor);
   const kept = ledger.entries.filter((e) => !(e.expires?.kind === 'encounter' && e.expires.combatId === combatId));

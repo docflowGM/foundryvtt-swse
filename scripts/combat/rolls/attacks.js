@@ -3,7 +3,7 @@ import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { ForceExecutor } from "/systems/foundryvtt-swse/scripts/engine/force/force-executor.js";
 import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js";
 import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js";
-import { buildAttackProvenance } from "/systems/foundryvtt-swse/scripts/engine/attack-provenance/attack-provenance.js";
+import { buildAttackProvenance, isDieResult } from "/systems/foundryvtt-swse/scripts/engine/attack-provenance/attack-provenance.js";
 import { ReactionEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/reactions/reaction-engine.js";
 import { mergeCombatWorkflowContextIntoRollOptions, summarizeCombatWorkflowContext } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-context-serializer.js";
 import { resolveDamagePacketType } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-packet-builder.js";
@@ -1159,7 +1159,7 @@ export async function rollAttack(actor, weapon, options = {}) {
   // EXT-8b: the Force Point die this call COMMITTED (fpTx.result, rolled earlier by beginForcePointUse) is added to the attack total exactly once. No new
   // roll and no new spend; a refused or rolled-back commit leaves fpCommitted false and adds nothing. `rollFormula` (without the die) is the
   // formula rerolls start from, so a reroll never re-adds or double-counts it.
-  const committedFpBonus = fpCommitted && Number.isFinite(Number(fpTx?.result)) ? Math.max(0, Math.floor(Number(fpTx.result))) : 0;
+  const committedFpBonus = fpCommitted && isDieResult(fpTx?.result) ? fpTx.result : 0; // same strict rule as the provenance authority: "4", [4], null, 0 and fractions add nothing
   const rollFormula = `1d20 + ${atkBonus}`;
   const fpTerm = committedFpBonus > 0 ? ` + ${committedFpBonus}` : '';
   const roll = await RollEngine.safeRoll(rollFormula + fpTerm, actor?.getRollData?.() ?? {}, { actor, domain: 'combat.attack', context: { weaponId: weapon?.id ?? null } });
