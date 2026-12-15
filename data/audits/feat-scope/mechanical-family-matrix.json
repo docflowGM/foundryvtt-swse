@@ -8,8 +8,8 @@
     "byClassification": {
       "PENDING_REVIEW": 86,
       "MISSING": 24,
-      "NEEDS_CORRECTION": 42,
-      "PARTIAL": 67,
+      "NEEDS_CORRECTION": 39,
+      "PARTIAL": 70,
       "BLOCKED": 30,
       "VERIFIED": 35,
       "ADVISORY": 39
@@ -1708,7 +1708,7 @@
       "ruleType": null,
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
+      "featClassification": "PARTIAL",
       "effectStatus": "CERTIFIED_OFFLINE",
       "executionMode": "AUTOMATED",
       "consumers": [
@@ -1742,7 +1742,7 @@
       "ruleType": null,
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
+      "featClassification": "PARTIAL",
       "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [
@@ -1772,7 +1772,7 @@
       "ruleType": null,
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
+      "featClassification": "PARTIAL",
       "effectStatus": "CERTIFIED_OFFLINE",
       "executionMode": "AUTOMATED",
       "consumers": [
@@ -1806,7 +1806,7 @@
       "ruleType": null,
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
+      "featClassification": "PARTIAL",
       "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [
@@ -1900,7 +1900,7 @@
       "ruleType": null,
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
+      "featClassification": "PARTIAL",
       "effectStatus": "CERTIFIED_OFFLINE",
       "executionMode": "AUTOMATED",
       "consumers": [
@@ -1934,7 +1934,7 @@
       "ruleType": null,
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
+      "featClassification": "PARTIAL",
       "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [
