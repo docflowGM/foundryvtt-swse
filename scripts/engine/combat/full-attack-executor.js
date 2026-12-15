@@ -165,7 +165,7 @@ async function _postCombinedCard(actor, sequence, results, target, sequenceId = 
       rollInstanceId: foundry.utils?.randomID?.() ?? null,
       naturalD20: res.d20 ?? null,
       total: res.total ?? null,
-      formula: res.roll?.formula ?? null,
+      formula: res.rerollFormula ?? res.roll?.formula ?? null,
       outcome: {
         hit: res.isHit ?? null,
         critical: res.isCritical ?? null,

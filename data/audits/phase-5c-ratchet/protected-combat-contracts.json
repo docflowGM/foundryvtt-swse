@@ -191,10 +191,10 @@
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "47331ec5e43c097bfbd4019ebd557f819cd0af2f63b8f8fdfa361c9ffc3196a7",
-      "approvalRef": "P5C-RATCHET-AMEND-12",
-      "approvedBy": "project owner (single-attack Force Point correction authorized 2026-12-14; EXT-8 provenance 2026-12-11; ECG-025 part C 2026-12-11)",
-      "reason": "EXT-8: rollAttack builds the committed attack provenance (actor, execution id, weapon identity, Force Point result this call committed), passes it to the reroll-option builder and persists it on the attack message and result. Also carries the ECG-025 part C change (P5C-RATCHET-AMEND-07): resolveTargetContext and getTargetDefense add the defender's contextual Reflex bonus. EXT-8b (P5C-RATCHET-AMEND-12): rollAttack adds the Force Point die it committed (fpTx.result) to the attack total exactly once, records includedInTotal true, and keeps the die out of the formula rerolls start from. Review fix (still P5C-RATCHET-AMEND-12): the committed die is added only when it is a positive integer number, the same isDieResult rule the provenance authority uses (\"4\", [4], null, 0 and fractions add nothing)."
+      "sha256": "5065e6b217b796f7873632e7a56cbcaac94c87e74d4cc8137e4d9cd102cdb42e",
+      "approvalRef": "P5C-RATCHET-AMEND-13",
+      "approvedBy": "project owner (single-attack Force Point correction authorized 2026-12-14; EXT-8 provenance 2026-12-11; ECG-025 part C 2026-12-11); ordinary attack reroll ruling and implementation authorized 2026-12-14",
+      "reason": "EXT-8: rollAttack builds the committed attack provenance (actor, execution id, weapon identity, Force Point result this call committed), passes it to the reroll-option builder and persists it on the attack message and result. Also carries the ECG-025 part C change (P5C-RATCHET-AMEND-07): resolveTargetContext and getTargetDefense add the defender's contextual Reflex bonus. EXT-8b (P5C-RATCHET-AMEND-12): rollAttack adds the Force Point die it committed (fpTx.result) to the attack total exactly once, records includedInTotal true, and keeps the die out of the formula rerolls start from. EXT-8c (P5C-RATCHET-AMEND-13): rollAttack returns rerollFormula (the formula without the committed Force Point die) so a full-attack entry records the formula an ordinary reroll starts from. Review fix (still P5C-RATCHET-AMEND-12): the committed die is added only when it is a positive integer number, the same isDieResult rule the provenance authority uses (\"4\", [4], null, 0 and fractions add nothing)."
     },
     {
       "path": "scripts/engine/combat/dodge-designation.js",
@@ -227,10 +227,10 @@
     },
     {
       "path": "scripts/engine/combat/full-attack-executor.js",
-      "sha256": "e2b606b217f2b00be7f80609ef4ff379bc2204c213453e8ce9e4e2d3d39f8536",
-      "approvalRef": "P5C-RATCHET-AMEND-09",
-      "approvedBy": "project owner (EXT-8 committed attack-result provenance and shared weapon-context resolution authorized 2026-12-11)",
-      "reason": "EXT-8: full-attack entries carry the per-attack provenance returned by rollAttack."
+      "sha256": "aa672adda798611b7ff4869b80914b57cdc882a171548ac3267374b6a5c446ea",
+      "approvalRef": "P5C-RATCHET-AMEND-13",
+      "approvedBy": "project owner (EXT-8 committed attack-result provenance and shared weapon-context resolution authorized 2026-12-11); ordinary attack reroll ruling and implementation authorized 2026-12-14",
+      "reason": "EXT-8: full-attack entries carry the per-attack provenance returned by rollAttack. EXT-8c (P5C-RATCHET-AMEND-13): full-attack entries record res.rerollFormula, not the rolled formula that may carry the original Force Point die."
     },
     {
       "path": "scripts/engine/combat/full-attack-message-state.js",

@@ -1374,6 +1374,7 @@ export async function rollAttack(actor, weapon, options = {}) {
     weaponId: weapon.id,
     weapon,
     attackProvenance,
+    rerollFormula: rollFormula,
     critMultiplier,
     reactionContext,
     attackRerollOptions,
