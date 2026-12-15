@@ -7,17 +7,17 @@
     "effects": 448,
     "byClassification": {
       "MISSING": 31,
-      "PENDING_REVIEW": 42,
+      "PENDING_REVIEW": 40,
       "NEEDS_CORRECTION": 69,
-      "PARTIAL": 78,
+      "PARTIAL": 79,
       "BLOCKED": 30,
       "VERIFIED": 35,
-      "ADVISORY": 38
+      "ADVISORY": 39
     },
     "byMode": {
-      "UNRESOLVED": 254,
+      "UNRESOLVED": 252,
       "AUTOMATED": 49,
-      "MANUAL": 71,
+      "MANUAL": 73,
       "AUTOMATED_PARTIAL": 26,
       "DECLARED_CONTEXT": 48
     }
@@ -304,8 +304,8 @@
         "AUTOMATED": 5,
         "AUTOMATED_PARTIAL": 3,
         "DECLARED_CONTEXT": 1,
-        "MANUAL": 8,
-        "UNRESOLVED": 19
+        "MANUAL": 10,
+        "UNRESOLVED": 17
       },
       "openGaps": [
         "ECG-014",
@@ -316,7 +316,7 @@
         "AUD-RQ-FEA-003",
         "AUD-RQ-FEA-011"
       ],
-      "unreviewedEffects": 9,
+      "unreviewedEffects": 7,
       "effectsWithConsumer": 20,
       "topCarriers": [
         [
@@ -368,7 +368,7 @@
         "AUD-RQ-FEA-022"
       ],
       "unreviewedEffects": 7,
-      "effectsWithConsumer": 22,
+      "effectsWithConsumer": 23,
       "topCarriers": [
         [
           "modifiers",
@@ -8039,12 +8039,12 @@
       "ruleType": "ATTACK_OF_OPPORTUNITY_DAMAGE_RIDER",
       "family": "F08",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -8067,12 +8067,12 @@
       "ruleType": null,
       "family": "F08",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -8641,7 +8641,7 @@
       "ruleType": null,
       "family": "F08",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
+      "featClassification": "PARTIAL",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
@@ -8669,7 +8669,7 @@
       "ruleType": null,
       "family": "F08",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
+      "featClassification": "PARTIAL",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
@@ -9109,8 +9109,10 @@
       "featClassification": "MISSING",
       "effectStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
       "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
+      "consumers": [
+        "scripts/engine/poison/poison-engine.js"
+      ],
+      "consumerPresent": true,
       "missing": "runtime implementation",
       "gaps": [],
       "rulesQuestions": [],
@@ -9119,7 +9121,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/poison/poison-engine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 0

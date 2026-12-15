@@ -25,10 +25,11 @@ test('an empty condition list never means eligible: no COMPILED entry is empty; 
     assert.ok(entry.state !== 'PREREQUISITE_FREE_UNVERIFIED' || entry.reasons.length > 0, 'free-by-text carries its verification-pending reason');
   }
 });
-test('counts match the PRQ.0A census (feats: 96 structured, 196 text-only; talents: 327 structured, 288 text-only)', () => {
+test('counts match the PRQ.0A census (feats: 97 structured, 195 text-only; talents: 327 structured, 288 text-only)', () => {
   const structured = (c) => c.COMPILED + (c.PARTIALLY_COMPILED ?? 0) + (c.TEXT_STRUCTURE_CONFLICT ?? 0) + (c.SOURCE_REVIEW_REQUIRED ?? 0); // demoted states still carry the structure
-  assert.equal(structured(index.counts.feat), 96);
-  assert.equal(index.counts.feat.UNRESOLVED, 196);
+  // EXT-6 follow-up (owner-authorized 2026-12-11): Rapid Assault moved from text-only to compiled (96 -> 97, 196 -> 195).
+  assert.equal(structured(index.counts.feat), 97);
+  assert.equal(index.counts.feat.UNRESOLVED, 195);
   assert.equal(structured(index.counts.talent), 327);
   assert.equal(index.counts.talent.UNRESOLVED, 288);
 });
@@ -49,7 +50,7 @@ test('every talent/feat reference in a COMPILED entry resolves to an indexed rec
   }
 });
 test('rejections: duplicate owners, unknown condition types and unsupported groups fail the build', () => {
-  const feats = [{ _id: 'aaaaaaaaaaaaaaaa', name: 'A', system: { prerequisites: 'X', prerequisitesStructured: { type: 'any', conditions: [] } } },
+  const feats = [{ _id: 'aaaaaaaaaaaaaaaa', name: 'A', system: { prerequisites: 'X', prerequisitesStructured: { type: 'xor', conditions: [] } } },
     { _id: 'bbbbbbbbbbbbbbbb', name: 'B', system: { prerequisites: 'X', prerequisitesStructured: { type: 'all', conditions: [{ type: 'mystery' }] } } }];
   const r = buildIndex({ feats, talents: [] });
   assert.ok(r.errors.some((m) => /unsupported group type/.test(m)));

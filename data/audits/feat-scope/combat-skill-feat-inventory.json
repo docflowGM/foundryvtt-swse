@@ -16,21 +16,21 @@
     "both": 44,
     "byClassification": {
       "MISSING": 31,
-      "PENDING_REVIEW": 42,
+      "PENDING_REVIEW": 40,
       "NEEDS_CORRECTION": 69,
-      "PARTIAL": 78,
+      "PARTIAL": 79,
       "BLOCKED": 30,
       "VERIFIED": 35,
-      "ADVISORY": 38
+      "ADVISORY": 39
     },
     "combatByClassification": {
       "MISSING": 31,
-      "PENDING_REVIEW": 35,
+      "PENDING_REVIEW": 33,
       "NEEDS_CORRECTION": 60,
-      "PARTIAL": 54,
+      "PARTIAL": 55,
       "BLOCKED": 26,
       "VERIFIED": 24,
-      "ADVISORY": 27
+      "ADVISORY": 28
     },
     "skillByClassification": {
       "MISSING": 5,
@@ -42,11 +42,11 @@
       "VERIFIED": 12
     },
     "pendingReviewProvisional": {
-      "PARTIAL": 12,
+      "PARTIAL": 10,
       "IMPLEMENTED_UNVERIFIED": 29,
       "ADVISORY": 1
     },
-    "complete": 73,
+    "complete": 74,
     "withoutCertifiedRuleShape": 21,
     "liveFoundryValidated": 0,
     "openGaps": [
@@ -4418,11 +4418,10 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
+        "reviewed": true,
+        "family": "species-ability",
         "convergenceStatus": "UNREVIEWED",
         "rulesCoverage": "NOT_ASSESSED",
         "verification": "UNVERIFIED"
@@ -4434,7 +4433,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "F08 (2026-12-14): Bellow base 4d6 and half damage on a miss are applied by SpeciesActivatedAbilityEngine.useBellow (tests/feat-f08-tactical-advantage-devastating-bellow.test.mjs, static consumer evidence). Pack benefit string is a short summary (canonical finding DESCRIPTION_INCOMPLETE_SUMMARY_ONLY); description carries the full rule. Certification needs the species-ability authority contract; LIVE_TEST_PENDING."
     },
     {
       "canonicalId": "94023012303ad257",
@@ -13301,13 +13300,16 @@
         "If the poison attack succeeds, take only half damage."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/poison/poison-engine.js",
+        "_poisonResistance"
+      ],
       "implementation": {
         "packCarriers": [
           "passiveStateRules"
         ],
         "liveHookModules": [],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
       "classification": "MISSING",
@@ -15292,7 +15294,7 @@
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll."
+      "nextAction": "Printed prerequisite \"Proficient with weapon used\" restored; all four benefits (declarative damage rule, hook rules, middleware) now require proficiency with the weapon actually used via the shared AMEND-11 predicate (OFFLINE_VERIFIED / LIVE_TEST_PENDING; no status change). Remaining: ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll."
     },
     {
       "canonicalId": "6ef0920984de0ed0",
@@ -16853,7 +16855,7 @@
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "weapon batch: WEAPON_DAMAGE_DIE_SIZE_STEP (slugthrower rifle) and WEAPON_DAMAGE_DICE_REROLL (sporting blaster pistol)"
+      "nextAction": "F08 (2026-12-14): all four printed benefits execute once in both pack and hook-normalized states (tests/feat-f08-sport-hunter.test.mjs, OFFLINE_VERIFIED). F08-PRQ-001 RESOLVED: prerequisite corrected to 'Proficient with weapon used' (manual verification at selection; tests/feat-f08-sport-hunter-prerequisite.test.mjs). Open: attack-time proficiency gate needs a protected CombatOptionResolver amendment (engine contract gap, proposal in the register). sport-hunter-runtime-patches.js and sport-hunter-normalization-hooks.js have no importer (retire candidates, SPORT_HUNTER_WEAPON_MUTATOR is unread by the live resolver)."
     },
     {
       "canonicalId": "0066c394e5d636fb",
@@ -17785,13 +17787,12 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "combat-reaction-manual",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -17801,7 +17802,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "F08 (2026-12-14): reclassification only, no new automation (the matrix MANUAL count rises because an unreviewed effect is now a documented manual closure, not because Foundry executes it); certified manual resolution (movement after a damaging AoO). Live Foundry: confirm the feat shows its printed text with no 'applied' claim."
     },
     {
       "canonicalId": "6b6a0dc594ad4e3c",

@@ -156,11 +156,9 @@ export class DamageResolutionEngine {
     const system = actor.system;
     const result = {
       hpBefore: system.hp?.value ?? 0,
-      bonusHpBefore: 0,
       conditionBefore: system.conditionTrack?.current ?? 0,
       thresholdTotal: 0,
       hpAfter: 0,
-      bonusHpAfter: 0,
       damageToHP: 0,
       thresholdExceeded: false,
       thresholdBreakdown: [],
@@ -174,25 +172,6 @@ export class DamageResolutionEngine {
     };
 
     let remainingDamage = damage;
-
-    try {
-      const bonusMods = await ModifierEngine.collectModifiers(actor, {
-        domain: "bonusHitPoints",
-        context: options
-      });
-
-      if (bonusMods.length > 0) {
-        result.bonusHpBefore = Math.max(...bonusMods.map(m => m.value));
-
-        if (result.bonusHpBefore > 0) {
-          const bonusAfter = Math.max(0, result.bonusHpBefore - damage);
-          result.bonusHpAfter = bonusAfter;
-          remainingDamage = Math.max(0, damage - result.bonusHpBefore);
-        }
-      }
-    } catch (err) {
-      console.warn('DamageResolutionEngine: bonus HP collection failed', err);
-    }
 
     let mitigationResult = {};
     try {

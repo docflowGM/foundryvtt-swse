@@ -7926,14 +7926,14 @@
     "type": "feat",
     "img": "icons/svg/upgrade.svg",
     "system": {
-      "description": "<p><strong>Prerequisites:</strong> Weapon Proficiency (Rifles)</p>\n<p><strong>Effect:</strong> When you make a ranged attack with a<br>Rifle<br>with which you are proficient, you gain one of the following benefits, depending on the kind of<br>Rifle<br>you use.<br><br>- Blaster Carbine : You can Brace a Blaster Carbine set to Autofire , even though it is not an Autofire -only weapon.<br>- Blaster Rifle : You treat the Blaster Rifle as an Accurate Weapon.<br>- Heavy Blaster Rifle : When you use a Heavy Blaster Rifle , the damage dice increase from d10 to d12.<br>- Light Repeating Blaster : You treat the Light Repeating Blaster as if it were Medium instead of Large.</p>",
+      "description": "<p><strong>Prerequisites:</strong> Proficient with weapon used</p>\n<p><strong>Effect:</strong> When you make a ranged attack with a<br>Rifle<br>with which you are proficient, you gain one of the following benefits, depending on the kind of<br>Rifle<br>you use.<br><br>- Blaster Carbine : You can Brace a Blaster Carbine set to Autofire , even though it is not an Autofire -only weapon.<br>- Blaster Rifle : You treat the Blaster Rifle as an Accurate Weapon.<br>- Heavy Blaster Rifle : When you use a Heavy Blaster Rifle , the damage dice increase from d10 to d12.<br>- Light Repeating Blaster : You treat the Light Repeating Blaster as if it were Medium instead of Large.</p>",
       "source": "Galaxy at War",
       "slug": "riflemaster",
       "featType": "general",
       "subType": "STATE",
-      "prerequisites": "Weapon Proficiency (Rifles)",
-      "prerequisite": "Weapon Proficiency (Rifles)",
-      "prerequisitesText": "Weapon Proficiency (Rifles)",
+      "prerequisites": "Proficient with weapon used",
+      "prerequisite": "Proficient with weapon used",
+      "prerequisitesText": "Proficient with weapon used",
       "benefit": "When you make a ranged attack with a Rifle with which you are proficient, you gain one of the following benefits, depending on the kind of Rifle you use.\n\n- Blaster Carbine: You can Brace a Blaster Carbine set to Autofire, even though it is not an Autofire -only weapon.\n- Blaster Rifle: You treat the Blaster Rifle as an Accurate Weapon.\n- Heavy Blaster Rifle: When you use a Heavy Blaster Rifle, the damage dice increase from d10 to d12.\n- Light Repeating Blaster: You treat the Light Repeating Blaster as if it were Medium instead of Large.",
       "effect": "When you make a ranged attack with a\nRifle\nwith which you are proficient, you gain one of the following benefits, depending on the kind of\nRifle\nyou use.\n\n- Blaster Carbine : You can Brace a Blaster Carbine set to Autofire , even though it is not an Autofire -only weapon.\n- Blaster Rifle : You treat the Blaster Rifle as an Accurate Weapon.\n- Heavy Blaster Rifle : When you use a Heavy Blaster Rifle , the damage dice increase from d10 to d12.\n- Light Repeating Blaster : You treat the Light Repeating Blaster as if it were Medium instead of Large.",
       "normalText": "",
@@ -7994,6 +7994,7 @@
             "weaponGroups": [
               "heavy-blaster-rifle"
             ],
+            "requiresProficientWeapon": true,
             "value": 1,
             "description": "Heavy Blaster Rifle damage dice improve from d10 to d12."
           }
@@ -8950,6 +8951,10 @@
             "target": "defense.fortitude",
             "value": 5,
             "description": "+5 Fortitude Defense against Poison."
+          },
+          {
+            "type": "HALF_DAMAGE_FROM_POISON",
+            "description": "If a Poison attack succeeds against you, you take only half damage (HP damage only; Condition Track scope is AUD-RQ-FEA-019)."
           }
         ]
       },
@@ -12406,7 +12411,7 @@
     "type": "feat",
     "img": "icons/svg/upgrade.svg",
     "system": {
-      "description": "<p><strong>Prerequisites:</strong> Vehicular Combat<br>,<br>Trained<br>in<br>Pilot</p>\n<p><strong>Effect:</strong> You add to your<br>Starship Maneuver Suite<br>a number of<br>Starship Maneuvers<br>equal to 1 + your<br>Wisdom<br>modifier (minimum 1). You can add the same<br>Starship Maneuver<br>more than once.</p>\n<p><strong>Special:</strong> You can take this Feat more than once. Each time you take this Feat, you add to your<br>Starship Maneuver Suite<br>a number of new<br>Starship Maneuvers<br>equal to 1 + your<br>Wisdom<br>modifier (minimum 1). If your Wisdom modifier permanently increases, you immediately gain additional Starship Maneuvers equal to the number of times you have taken this Feat.</p>",
+      "description": "<p><strong>Prerequisites:</strong> Vehicular Combat<br>,<br>Trained<br>in<br>Pilot</p>\n<p><strong>Effect:</strong> You add to your<br>Starship Maneuver Suite<br>a number of<br>Starship Maneuvers<br>equal to 1 + your<br>Wisdom<br>modifier (minimum 1). You can add the same<br>Starship Maneuver<br>more than once.</p>\n<p><strong>Special:</strong> You can take this Feat more than once. Each time you take this Feat, you add to your<br>Starship Maneuver Suite<br>a number of new<br>Starship Maneuvers<br>equal to 1 + your<br>Wisdom<br>modifier (minimum 1). If your<br>Wisdom<br>modifier permanently increases, you immediately gain a number of<br>Starship Maneuvers<br>equal to the number of<br>Starship Tactics<br>Feats you have taken.</p>",
       "source": "Starships of the Galaxy",
       "slug": "starship-tactics",
       "featType": "general",
@@ -12417,7 +12422,7 @@
       "benefit": "You add to your Starship Maneuver Suite a number of Starship Maneuvers equal to 1 + your Wisdom modifier (minimum 1). You can add the same Starship Maneuver more than once.",
       "effect": "You add to your\nStarship Maneuver Suite\na number of\nStarship Maneuvers\nequal to 1 + your\nWisdom\nmodifier (minimum 1). You can add the same\nStarship Maneuver\nmore than once.",
       "normalText": "",
-      "special": "You can take this Feat more than once. Each time you take this Feat, you add to your Starship Maneuver Suite a number of new Starship Maneuvers equal to 1 + your Wisdom modifier (minimum 1). If your Wisdom modifier permanently increases, you immediately gain additional Starship Maneuvers equal to the number of times you have taken this Feat.",
+      "special": "You can take this Feat more than once. Each time you take this Feat, you add to your Starship Maneuver Suite a number of new Starship Maneuvers equal to 1 + your Wisdom modifier (minimum 1). If your Wisdom modifier permanently increases, you immediately gain a number of Starship Maneuvers equal to the number of Starship Tactics Feats you have taken.",
       "shortSummary": "You are trained to make use of Starship Maneuvers and are skilled at space combat.",
       "sourcebook": "Starships of the Galaxy",
       "page": 20,
@@ -16052,6 +16057,31 @@
       "prerequisites": "Double Attack or Dual Weapon Mastery I, Base Attack Bonus +6",
       "prerequisite": "Double Attack or Dual Weapon Mastery I, Base Attack Bonus +6",
       "prerequisitesText": "Double Attack or Dual Weapon Mastery I, Base Attack Bonus +6",
+      "prerequisitesStructured": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "feat",
+                "uuid": "Compendium.foundryvtt-swse.feats.Item.357807a5ceb77203",
+                "name": "Double Attack"
+              },
+              {
+                "type": "feat",
+                "uuid": "Compendium.foundryvtt-swse.feats.Item.84d8866a57381620",
+                "name": "Dual Weapon Mastery I"
+              }
+            ]
+          },
+          {
+            "type": "bab",
+            "min": 6
+          }
+        ],
+        "_source": "ext6-owner-authorized-2026-12-11"
+      },
       "benefit": "If you are wielding two weapons or a weapon with which you can use the Double Attack feat, you may spend a Force Point to make two attacks as a Standard Action.\n\nThe normal penalties due to attacking with two weapons or using Double Attack still apply, and you cannot make more than two attacks regardless of how many extra attacks you can make during a Full Attack Action.",
       "effect": "If you are wielding two weapons or a weapon with which you can use the\nDouble Attack\nfeat, you may spend a\nForce Point\nto make two attacks as a\nStandard Action\n.\n\nThe normal penalties due to attacking with two weapons or using\nDouble Attack\nstill apply, and you cannot make more than two attacks regardless of how many extra attacks you can make during a\nFull Attack\nAction.",
       "normalText": "You can only make multiple attacks with the Full Attack Action (a Full-Round Action).",
@@ -27807,14 +27837,14 @@
     "type": "feat",
     "img": "icons/svg/upgrade.svg",
     "system": {
-      "description": "<p><strong>Prerequisites:</strong> Weapon Proficiency (Pistols)<br>or<br>Weapon Proficiency (Rifles)</p>\n<p><strong>Effect:</strong> When you make a ranged attack with a slugthrower or sporting weapon with which you are proficient, you gain one of the following benefits, depending on the kind of weapon you use.<br><br>- Slugthrower Pistol : When you use a Slugthrower Pistol at Point-Blank Range , you deal +1 die of damage with the weapon.<br>- Slugthrower Rifle : When you use a Slugthrower Rifle , the damage dice increase from d8 to d12.<br>- Sporting Blaster Pistol : When you use a Sporting Blaster Pistol , reroll any result of 1 on the damage dice until you get a result other than 1.<br>- Sporting Blaster Rifle : When using a Sporting Blaster Rifle , you gain a +1 bonus to attack rolls when you Aim before firing.</p>",
+      "description": "<p><strong>Prerequisites:</strong> Proficient with weapon used</p>\n<p><strong>Effect:</strong> When you make a ranged attack with a slugthrower or sporting weapon with which you are proficient, you gain one of the following benefits, depending on the kind of weapon you use.<br><br>- Slugthrower Pistol : When you use a Slugthrower Pistol at Point-Blank Range , you deal +1 die of damage with the weapon.<br>- Slugthrower Rifle : When you use a Slugthrower Rifle , the damage dice increase from d8 to d12.<br>- Sporting Blaster Pistol : When you use a Sporting Blaster Pistol , reroll any result of 1 on the damage dice until you get a result other than 1.<br>- Sporting Blaster Rifle : When using a Sporting Blaster Rifle , you gain a +1 bonus to attack rolls when you Aim before firing.</p>",
       "source": "Galaxy at War",
       "slug": "sport-hunter",
       "featType": "general",
       "subType": "STATE",
-      "prerequisites": "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)",
-      "prerequisite": "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)",
-      "prerequisitesText": "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)",
+      "prerequisites": "Proficient with weapon used",
+      "prerequisite": "Proficient with weapon used",
+      "prerequisitesText": "Proficient with weapon used",
       "benefit": "When you make a ranged attack with a slugthrower or sporting weapon with which you are proficient, you gain one of the following benefits, depending on the kind of weapon you use.\n\n- Slugthrower Pistol: When you use a Slugthrower Pistol at Point-Blank Range, you deal +1 die of damage with the weapon.\n- Slugthrower Rifle: When you use a Slugthrower Rifle, the damage dice increase from d8 to d12.\n- Sporting Blaster Pistol: When you use a Sporting Blaster Pistol, reroll any result of 1 on the damage dice until you get a result other than 1.\n- Sporting Blaster Rifle: When using a Sporting Blaster Rifle, you gain a +1 bonus to attack rolls when you Aim before firing.",
       "effect": "When you make a ranged attack with a slugthrower or sporting weapon with which you are proficient, you gain one of the following benefits, depending on the kind of weapon you use.\n\n- Slugthrower Pistol : When you use a Slugthrower Pistol at Point-Blank Range , you deal +1 die of damage with the weapon.\n- Slugthrower Rifle : When you use a Slugthrower Rifle , the damage dice increase from d8 to d12.\n- Sporting Blaster Pistol : When you use a Sporting Blaster Pistol , reroll any result of 1 on the damage dice until you get a result other than 1.\n- Sporting Blaster Rifle : When using a Sporting Blaster Rifle , you gain a +1 bonus to attack rolls when you Aim before firing.",
       "normalText": "",
@@ -27874,7 +27904,8 @@
               "slugthrower-rifle"
             ],
             "value": 2,
-            "description": "Slugthrower Rifle damage dice improve from d8 to d12."
+            "description": "Slugthrower Rifle damage dice improve from d8 to d12.",
+            "requiresProficientWeapon": true
           },
           {
             "type": "ATTACK_OPTION",
@@ -27887,7 +27918,8 @@
             ],
             "requiresRangeBand": "point-blank",
             "damageExtraWeaponDice": 1,
-            "summary": "+1 weapon die with Slugthrower Pistols at point-blank range."
+            "summary": "+1 weapon die with Slugthrower Pistols at point-blank range.",
+            "requiresProficientWeapon": true
           },
           {
             "type": "ATTACK_OPTION",
@@ -27900,7 +27932,8 @@
             ],
             "requiresAim": true,
             "attackModifier": 1,
-            "summary": "+1 attack with Sporting Blaster Rifles when aiming."
+            "summary": "+1 attack with Sporting Blaster Rifles when aiming.",
+            "requiresProficientWeapon": true
           },
           {
             "type": "WEAPON_DAMAGE_DICE_REROLL",
@@ -27915,7 +27948,8 @@
             ],
             "untilDifferent": true,
             "appliesTo": "weapon-dice",
-            "description": "Sporting Blaster Pistol: reroll any result of 1 on the weapon damage dice until a result other than 1 is obtained (Galaxy at War p.25; Core Rulebook p.126)."
+            "description": "Sporting Blaster Pistol: reroll any result of 1 on the weapon damage dice until a result other than 1 is obtained (Galaxy at War p.25; Core Rulebook p.126).",
+            "requiresProficientWeapon": true
           }
         ]
       },

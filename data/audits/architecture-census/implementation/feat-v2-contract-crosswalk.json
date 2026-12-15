@@ -6,8 +6,8 @@
   "summary": {
     "effects": 478,
     "byClass": {
-      "CONTRACT_EXTENSION_REQUIRED": 174,
-      "ADAPTER_REQUIRED": 64,
+      "CONTRACT_EXTENSION_REQUIRED": 173,
+      "ADAPTER_REQUIRED": 65,
       "ALIGNED": 200,
       "MANUAL_OR_ADVISORY": 30,
       "DUPLICATE_OR_REDUNDANT": 10
@@ -5022,11 +5022,13 @@
       "type": null,
       "contract": "resourceRules carrier (owner = its literal consumers)",
       "consumerFunction": "handleModifier",
-      "mechanicalFieldsUnread": [],
+      "mechanicalFieldsUnread": [
+        "bonusHitPoints"
+      ],
       "scopeMetadataUnread": [],
-      "class": "ALIGNED",
+      "class": "ADAPTER_REQUIRED",
       "evidence": "STATIC",
-      "basis": "declared fields read by the designated contract"
+      "basis": "reader exists but does not read declared field(s): bonusHitPoints"
     },
     {
       "effectId": "05459ac4d439f229:modifiers:untyped:-",
@@ -5050,15 +5052,12 @@
       "carrier": "passiveStateRules",
       "type": "DEFENSE_BONUS_AGAINST_POISON",
       "contract": "passiveStateRules carrier (owner = its literal consumers)",
-      "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "target",
-        "value"
-      ],
+      "consumerFunction": "_poisonResistance",
+      "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "3f76464c43c73f84:rules:ATTACK_OPTION:powerAttack",
@@ -6690,7 +6689,6 @@
       "contract": "CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)",
       "consumerFunction": "CombatOptionResolver._getAvailableAttackOptionsBase / _collectAttackModifiersBase (option + attack/damage bonus) -> combat-roll-math damage composition -> damage-packet-rules (target-specific, pre-Evasion)",
       "mechanicalFieldsUnread": [
-        "requiresProficientWeapon",
         "actionEconomy",
         "areaEffect"
       ],
