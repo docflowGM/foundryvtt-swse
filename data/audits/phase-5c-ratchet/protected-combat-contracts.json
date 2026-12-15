@@ -238,6 +238,13 @@
       "approvalRef": "P5C-RATCHET-AMEND-09",
       "approvedBy": "project owner (EXT-8 committed attack-result provenance and shared weapon-context resolution authorized 2026-12-11)",
       "reason": "EXT-8: the per-attack entry stores provenance, and a revision records whether it reused the original Force Point die."
+    },
+    {
+      "path": "scripts/engine/combat/damage-resolution-engine.js",
+      "sha256": "ab89cbf81eb79d458ffd4473a6b845ccfb4613c8b65c965c7f375786df1e720d",
+      "approvalRef": "P5C-RATCHET-AMEND-10",
+      "approvedBy": "project owner (EXT-9 approved with amendments 2026-12-11: remove the dead bonusHitPoints modifier path after confirming no legitimate producer)",
+      "reason": "EXT-9: the bonusHitPoints modifier collection and its bonusHpBefore/bonusHpAfter result fields are removed. Producer audit: no shipped record, pack or script emits a modifier with that domain; system.hp.temp is the one damage-absorbing pool (temp-hp-resolver)."
     }
   ],
   "middlewareRegistrations": [
