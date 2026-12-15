@@ -653,41 +653,41 @@
     "CERTIFIED_OFFLINE": 30,
     "CORRECTED_AND_TESTED": 7,
     "PARTIALLY_CERTIFIED": 58,
-    "DATA_MIGRATION_REQUIRED": 11,
+    "DATA_MIGRATION_REQUIRED": 8,
     "ENGINE_CONTRACT_GAP": 77,
     "RULES_DECISION_REQUIRED": 30,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 16,
-    "MANUAL_RESOLUTION": 49,
-    "UNREVIEWED": 69
+    "MANUAL_RESOLUTION": 53,
+    "UNREVIEWED": 68
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 42,
     "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
-    "DATA_MIGRATION_REQUIRED": 19,
+    "DATA_MIGRATION_REQUIRED": 16,
     "ENGINE_CONTRACT_GAP": 109,
     "RULES_DECISION_REQUIRED": 37,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 22,
-    "MANUAL_RESOLUTION": 76,
-    "UNREVIEWED": 108
+    "MANUAL_RESOLUTION": 81,
+    "UNREVIEWED": 106
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 31,
     "COMPLETE_HYBRID": 5,
-    "COMPLETE_MANUAL": 42,
-    "PARTIAL": 66,
-    "BLOCKED": 140,
-    "NOT_ASSESSED": 69
+    "COMPLETE_MANUAL": 46,
+    "PARTIAL": 67,
+    "BLOCKED": 137,
+    "NOT_ASSESSED": 67
    },
-   "rulesCoverageComplete": 78,
+   "rulesCoverageComplete": 82,
    "effectResolution": {
     "AUTOMATED": 44,
     "DECLARED_CONTEXT": 5,
-    "MANUAL_RESOLUTION": 70,
-    "UNRESOLVED": 253,
-    "NOT_ASSESSED": 108
+    "MANUAL_RESOLUTION": 75,
+    "UNRESOLVED": 250,
+    "NOT_ASSESSED": 106
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -697,8 +697,8 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 286,
-   "unreviewedFeats": 67,
+   "reviewedFeats": 288,
+   "unreviewedFeats": 65,
    "effects": 480,
    "openGaps": [
     "ECG-001",
@@ -2252,12 +2252,14 @@
      "fieldsDeclared": [
       "skill",
       "application",
+      "automation",
       "bonus",
       "duration"
      ],
      "fieldsUnreadByContract": [
       "skill",
       "application",
+      "automation",
       "bonus",
       "duration"
      ]
@@ -2286,31 +2288,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "DATA_MIGRATION_REQUIRED",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "wave4",
-    "rulesCoverage": "BLOCKED",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseEffects",
-      "status": "DATA_MIGRATION_REQUIRED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
+      "note": "Ally buff on other creatures with no carrier for consumer lists or day expiry; table-resolved. The morale bonus type is named so the table stacks it correctly.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "After a Basic Survival check finds food, the GM identifies each creature that consumes it; each gains a +2 morale bonus to Fortitude Defense until the start of the next day. The table applies and expires the bonus (a single morale bonus does not stack with another morale bonus).",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "DATA_MIGRATION_REQUIRED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "see effect notes",
+    "nextAction": "Manual closure recorded.",
     "problems": []
    },
    "certification": {
@@ -2333,6 +2336,7 @@
       "unread": [
        "skill",
        "application",
+       "automation",
        "bonus",
        "duration"
       ]
@@ -2340,6 +2344,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-followup-manual-closures.test.mjs",
      "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "feat-w4-f05-unreviewed-classification.test.mjs"
     ],
@@ -17200,28 +17205,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "skill-take-x",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_PARTIAL_AND_SUMMARY_ERROR",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Encounter-use tracking and the Endurance second use are table-resolved.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Once per encounter, as a full-round action, Take 20 on one Strength check or Strength-based skill check you are trained in, even if distracted or threatened. After the first use in an encounter, a free-action DC 15 Endurance check allows one more use that encounter. The table tracks the encounter uses and the full-round action.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Manual closure recorded.",
     "problems": []
    },
    "certification": {
@@ -17253,6 +17262,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-followup-manual-closures.test.mjs",
      "feat-f05-skill-clause-coverage.test.mjs",
      "feat-w4-f05-unreviewed-classification.test.mjs",
      "skill-take-x-feats.test.mjs"
@@ -23024,14 +23034,18 @@
       "applications",
       "calculationTimeMultiplier",
       "penaltyMultiplier",
-      "mappingTimeMultiplier"
+      "mappingTimeMultiplier",
+      "automation",
+      "penaltyRounding"
      ],
      "fieldsUnreadByContract": [
       "skillKey",
       "applications",
       "calculationTimeMultiplier",
       "penaltyMultiplier",
-      "mappingTimeMultiplier"
+      "mappingTimeMultiplier",
+      "automation",
+      "penaltyRounding"
      ]
     }
    ],
@@ -23041,31 +23055,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "DATA_MIGRATION_REQUIRED",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "wave4",
-    "rulesCoverage": "BLOCKED",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "DATA_MIGRATION_REQUIRED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
+      "note": "No engine source of astrogation penalties exists to scale, so the reduction is table-resolved per F05-RQ-002.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When traversing the hyperspace tangle, halve the calculation time and the penalties on Use Computer astrogation checks, and halve hyperspace mapping time. Penalty halving follows owner ruling F05-RQ-002: halve the penalty magnitude, rounding down (-5 becomes -2), only while traversing the tangle. The table applies the reduced penalty and times.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "DATA_MIGRATION_REQUIRED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "see effect notes",
+    "nextAction": "Manual closure recorded.",
     "problems": []
    },
    "certification": {
@@ -23089,12 +23104,15 @@
        "applications",
        "calculationTimeMultiplier",
        "penaltyMultiplier",
-       "mappingTimeMultiplier"
+       "mappingTimeMultiplier",
+       "automation",
+       "penaltyRounding"
       ]
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-followup-manual-closures.test.mjs",
      "feat-f05-unreviewed-skill-use-classification.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -24951,31 +24969,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "DATA_MIGRATION_REQUIRED",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "wave4",
-    "rulesCoverage": "BLOCKED",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "DATA_MIGRATION_REQUIRED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Record corrected to the printed text (prerequisite now includes trained in Deception; the draw-and-palm rule replaces the inaccurate \"pass hidden objects\" declaration), both declarations marked manual. The certified canonical record still has no rules shape for this Unknown Regions feat (source-evidence dependency); no manual closure is certified for it yet.",
+      "note": "Opposed-check comparison and held-weapon concealment are table-resolved; the Deception and Stealth checks are ordinary skill rolls.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Sleight of Hand (Stealth): before the Stealth check, make a Deception check as a swift action; anyone trying to notice must beat both the Deception and Stealth results with their opposed Perception. Separately, as a single action, draw and palm a weapon two sizes smaller than you, with a free-action Stealth check to conceal it; once it has been used you can palm it again as a swift action. The table tracks the weapon and its concealment.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "DATA_MIGRATION_REQUIRED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "see effect notes",
+    "nextAction": "Manual closure recorded.",
     "problems": []
    },
    "certification": {
@@ -26146,10 +26165,16 @@
      "consumerFunction": null,
      "ownerHint": null,
      "fieldsDeclared": [
-      "skillKey"
+      "skillKey",
+      "scope",
+      "unlocksTrainedOnlyApplications",
+      "automation"
      ],
      "fieldsUnreadByContract": [
-      "skillKey"
+      "skillKey",
+      "scope",
+      "unlocksTrainedOnlyApplications",
+      "automation"
      ]
     }
    ],
@@ -26159,40 +26184,41 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "UNREVIEWED",
     "reviewed": true,
     "family": "skill-substitution",
-    "rulesCoverage": "BLOCKED",
+    "rulesCoverage": "PARTIAL",
     "featOpenItems": [],
     "sourceStatus": "SOURCE_INTERNAL_CONFLICT",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseSubstitutions",
-      "status": "ENGINE_CONTRACT_GAP",
-      "evidence": null,
-      "note": "FUCG p.33. The Perception-for-Gather-Information substitution is implemented and tested (SkillFeatResolver.resolveSkillUseSubstitution). The considered-trained, reroll-substitution and time-reduction clauses are declared in the pack but no script reads them (skill-effect-schema: substitution never implies training). Prerequisites are SOURCE_INTERNAL_CONFLICT (table vs entry) and remain with the owner.",
-      "gaps": [],
-      "rules": [],
-      "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "ENGINE_CONTRACT_GAP"
-      }
-     },
-     {
-      "key": "skillUseRules",
       "status": "UNREVIEWED",
       "gaps": [],
       "rules": [],
       "resolution": {
        "category": "NOT_ASSESSED"
       }
+     },
+     {
+      "key": "skillUseRules",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Substitution automated and tested; companion clauses table-resolved.",
+      "gaps": [],
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Gather Information checks use the Informer substitution already automated (Perception modifier instead). Table-resolved companions: you count as trained in Gather Information for the substituted check only (owner interpretation F05-RQ-004, no Quick Intel unlock); if entitled to a Gather Information reroll you may reroll the Perception check instead under the same limits; with favorable conditions halve the time taken.",
+      "resolution": {
+       "category": "MANUAL_RESOLUTION"
+      }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "Skill Engine readers for CONSIDERED_TRAINED-on-substitution, REROLL_SUBSTITUTION and TIME_REDUCTION; owner ruling on prerequisites",
+    "nextAction": "Manual closure recorded for companion clauses.",
     "problems": []
    },
    "certification": {
@@ -26213,16 +26239,19 @@
      {
       "effectId": "f313d17068d1cdea:skillUseRules:CONSIDERED_TRAINED:-",
       "unread": [
-       "skillKey"
+       "skillKey",
+       "scope",
+       "unlocksTrainedOnlyApplications",
+       "automation"
       ]
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-f05-first-batch-records.test.mjs",
+     "feat-f05-followup-manual-closures.test.mjs",
      "feat-f05-skill-clause-coverage.test.mjs",
-     "feat-f05-unreviewed-skill-use-classification.test.mjs",
-     "feat-tags-pass2-owner-adjudication.test.mjs"
+     "feat-f05-unreviewed-skill-use-classification.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -38207,28 +38236,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "skill-take-x",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "KOTOR CG p.34 (verified 2026-12-15). Take 10 when rushed is automated in take-x-rule.js and tested; the Take 20 half-time clause is table-resolved (TAKE_20_HALF_TIME marked manual). The once-per-encounter limit shared by both clauses is NOT enforced: SkillEnforcementEngine.evaluate is pure and recording a use needs the caller (scripts/rolls/skills.js, protected). Proposed amendment: let the engine report the exception it applied (diagnostics) and have the canonical caller record it through EncounterUseTracker. Not implemented in this PR; the feat stays PARTIAL.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Protected amendment proposal: record the once-per-encounter use from the canonical skill check caller (scripts/rolls/skills.js).",
     "problems": []
    },
    "certification": {
@@ -38247,6 +38279,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-followup-manual-closures.test.mjs",
      "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "feat-w4-f05-unreviewed-classification.test.mjs",
      "skill-take-x-feats.test.mjs"

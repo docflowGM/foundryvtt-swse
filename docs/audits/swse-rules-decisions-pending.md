@@ -5659,3 +5659,11 @@ Intimidator, Hideous Visage and Combat Trickery's flat-footed application are ap
 - **Source:** Scum and Villainy p.21 (printed text silent on stacking). **Ruling:** distinct uses with overlapping durations are cumulative; each use has its own identity and expiry; never applied twice for the same use. Explicit project ruling, not a printed rule; provisional.
 - **Implementation:** `scripts/engine/feats/meta-resource-feat-resolver.js` (`deriveRerollPenaltyUseId`, idempotent `applyRerollReflexPenalty`), `tests/desperate-gambit-use-identity.test.mjs`. Once-per-turn remains table-tracked.
 - **Status:** RESOLVED (provisional).
+
+## F05-AMEND-QS — Quick Skill once-per-encounter recording (engineering proposal, not a rules question; 2026-12-15)
+
+- Feature: Quick Skill, Knights of the Old Republic Campaign Guide p.34 (printed text re-read 2026-12-15): once per encounter, Take 10 when rushed on one trained-skill check (unless the skill forbids it) or Take 20 on a trained skill in half the time.
+- Established: Take 10 when rushed is automated (`take-x-rule.js`, `tests/skill-take-x-feats.test.mjs`); the half-time Take 20 clause is table-resolved (declaration marked manual, F05 follow-up PR).
+- Open engineering item: the once-per-encounter limit is not enforced. `SkillEnforcementEngine.evaluate` is pure; recording a use needs the canonical caller `scripts/rolls/skills.js`, which is a protected file.
+- Proposed amendment (not applied, no rules ruling needed): the engine reports the exception it applied in `diagnostics`; the canonical caller records it through `EncounterUseTracker.markUsed` before rolling and refuses a second use in the same combat (same record-before-roll order as Gearhead). Quick Skill stays PARTIAL until then.
+- Status: awaiting a protected-amendment draft and owner approval; no rules decision outstanding. Resolution: blank.

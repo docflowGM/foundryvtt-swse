@@ -250,6 +250,7 @@
       "mechanicalFieldsUnread": [
         "skill",
         "application",
+        "automation",
         "bonus",
         "duration"
       ],
@@ -3174,7 +3175,9 @@
         "applications",
         "calculationTimeMultiplier",
         "penaltyMultiplier",
-        "mappingTimeMultiplier"
+        "mappingTimeMultiplier",
+        "automation",
+        "penaltyRounding"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -3620,7 +3623,10 @@
       "contract": "skillUseRules carrier (owner = its literal consumers)",
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
-        "skillKey"
+        "skillKey",
+        "scope",
+        "unlocksTrainedOnlyApplications",
+        "automation"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",

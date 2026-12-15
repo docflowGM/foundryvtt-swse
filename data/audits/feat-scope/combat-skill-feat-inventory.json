@@ -16,37 +16,37 @@
     "both": 44,
     "byClassification": {
       "MISSING": 31,
-      "PENDING_REVIEW": 40,
-      "NEEDS_CORRECTION": 65,
-      "PARTIAL": 80,
+      "PENDING_REVIEW": 38,
+      "NEEDS_CORRECTION": 62,
+      "PARTIAL": 81,
+      "ADVISORY": 46,
       "BLOCKED": 30,
-      "VERIFIED": 35,
-      "ADVISORY": 42
+      "VERIFIED": 35
     },
     "combatByClassification": {
       "MISSING": 31,
       "PENDING_REVIEW": 33,
-      "NEEDS_CORRECTION": 59,
+      "NEEDS_CORRECTION": 58,
       "PARTIAL": 55,
+      "ADVISORY": 30,
       "BLOCKED": 26,
-      "VERIFIED": 24,
-      "ADVISORY": 29
+      "VERIFIED": 24
     },
     "skillByClassification": {
       "MISSING": 5,
-      "NEEDS_CORRECTION": 17,
-      "PARTIAL": 30,
-      "ADVISORY": 24,
-      "PENDING_REVIEW": 14,
+      "NEEDS_CORRECTION": 14,
+      "ADVISORY": 28,
+      "PARTIAL": 31,
+      "PENDING_REVIEW": 12,
       "BLOCKED": 8,
       "VERIFIED": 12
     },
     "pendingReviewProvisional": {
       "PARTIAL": 10,
-      "IMPLEMENTED_UNVERIFIED": 29,
+      "IMPLEMENTED_UNVERIFIED": 27,
       "ADVISORY": 1
     },
-    "complete": 77,
+    "complete": 81,
     "withoutCertifiedRuleShape": 21,
     "liveFoundryValidated": 0,
     "openGaps": [
@@ -630,12 +630,12 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "ADVISORY",
       "review": {
         "reviewed": true,
         "family": "wave4",
-        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -645,7 +645,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "see effect notes"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "c060d4cb33df501a",
@@ -6316,13 +6316,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-take-x",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -6332,7 +6331,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "a51721a36b699c7c",
@@ -8397,12 +8396,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "ADVISORY",
       "review": {
         "reviewed": true,
         "family": "wave4",
-        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -8412,7 +8411,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "see effect notes"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "ec8b6bb889f65dea",
@@ -9200,12 +9199,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "ADVISORY",
       "review": {
         "reviewed": true,
         "family": "wave4",
-        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -9215,7 +9214,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "see effect notes"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "b754b5e064c20cc0",
@@ -9633,12 +9632,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "PARTIAL",
       "review": {
         "reviewed": true,
         "family": "skill-substitution",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "UNREVIEWED",
+        "rulesCoverage": "PARTIAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -9648,7 +9647,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "Skill Engine readers for CONSIDERED_TRAINED-on-substitution, REROLL_SUBSTITUTION and TIME_REDUCTION; owner ruling on prerequisites"
+      "nextAction": "Manual closure recorded for companion clauses."
     },
     {
       "canonicalId": "70f27646ad28816a",
@@ -14030,13 +14029,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-take-x",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -14046,7 +14044,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Protected amendment proposal: record the once-per-encounter use from the canonical skill check caller (scripts/rolls/skills.js)."
     },
     {
       "canonicalId": "931fae85d3d53c07",

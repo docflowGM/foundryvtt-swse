@@ -7693,6 +7693,7 @@
             "skill": "survival",
             "application": "Basic Survival",
             "type": "ALLY_FOOD_BUFF_NOTE",
+            "automation": "manual",
             "bonus": {
               "target": "defense.fortitude",
               "value": 2,
@@ -31270,6 +31271,7 @@
           },
           {
             "type": "TAKE_20_HALF_TIME",
+            "automation": "manual",
             "description": "You may Take 20 in half the normal time where Take 20 is allowed."
           }
         ]
@@ -43484,6 +43486,8 @@
             "calculationTimeMultiplier": 0.5,
             "penaltyMultiplier": 0.5,
             "mappingTimeMultiplier": 0.5,
+            "automation": "manual",
+            "penaltyRounding": "down",
             "description": "Halve Hyperspace Tangle astrogation calculation time/penalties and hyperspace mapping time."
           }
         ]
@@ -52493,7 +52497,10 @@
           {
             "type": "CONSIDERED_TRAINED",
             "skillKey": "gatherInformation",
-            "description": "You are considered trained in Gather Information."
+            "scope": "substituted-check-only",
+            "unlocksTrainedOnlyApplications": false,
+            "automation": "manual",
+            "description": "You are considered trained in Gather Information for the substituted Perception check only (owner interpretation F05-RQ-004); no trained-only application (such as Quick Intel) is unlocked."
           },
           {
             "type": "TIME_REDUCTION",
@@ -52505,12 +52512,14 @@
               "favorableConditions"
             ],
             "multiplier": 0.5,
+            "automation": "manual",
             "description": "With favorable conditions, halve the time required for Gather Information."
           },
           {
             "type": "REROLL_SUBSTITUTION",
             "fromSkill": "gatherInformation",
             "toSkill": "perception",
+            "automation": "manual",
             "description": "If entitled to reroll Gather Information, reroll the substituted Perception check instead."
           }
         ]
