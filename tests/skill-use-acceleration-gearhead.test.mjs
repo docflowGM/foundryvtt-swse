@@ -28,6 +28,10 @@ assert.equal(rule.longTaskTimeMultiplier, 0.5);
 assert.equal(rule.longTaskCheckPenalty, -10);
 assert.equal(rule.automation, 'declaredContext', 'declared context, not full automation');
 assert.equal(collectAccelerationRules(gearhead()).length, 1);
+{ // regression: a disabled Gearhead grants nothing
+  const dis = gearhead(); for (const it of dis.items) it.system.disabled = true;
+  assert.equal(collectAccelerationRules(dis).length, 0);
+}
 assert.equal(collectAccelerationRules(plain()).length, 0);
 
 // ---- base cost comes from the real skill-use records ----
@@ -89,11 +93,11 @@ const mkSpend = (log, failAt = null) => async (_a, type, meta) => {
   if (failAt === n) return { committed: false };
   return { committed: true, rollback: async () => { log.push(`refund:${type}`); return true; } };
 };
-const tracker = (log) => ({ markUsed: async (_a, k, m) => { log.push(`mark:${m.oncePer}`); return true; } });
+const tracker = (log) => ({ markUsed: async (_a, k, m) => { log.push(`mark:${m.oncePer}`); return true; }, clearUse: async () => { log.push('clear'); return true; } });
 {
   const log = [];
   const result = await executeAcceleratedSkillUse({ actor: g, plan: plan('mechanics', '3 swift actions'), spend: mkSpend(log), perform: async () => { log.push('roll'); return { total: 20 }; }, tracker: tracker(log), inCombat: true });
-  assert.deepEqual(log, ['spend:swift', 'spend:swift', 'roll', 'mark:encounter']); assert.equal(result.total, 20);
+  assert.deepEqual(log, ['spend:swift', 'spend:swift', 'mark:encounter', 'roll']); assert.equal(result.total, 20);
 }
 {
   const log = [];
@@ -103,12 +107,12 @@ const tracker = (log) => ({ markUsed: async (_a, k, m) => { log.push(`mark:${m.o
 {
   const log = [];
   await assert.rejects(executeAcceleratedSkillUse({ actor: g, plan: plan('mechanics', 'full-round'), spend: mkSpend(log), perform: async () => null, tracker: tracker(log), inCombat: true }), /did not complete/);
-  assert.deepEqual(log, ['spend:standard', 'refund:standard'], 'an incomplete check refunds the action and leaves the use available');
+  assert.deepEqual(log, ['spend:standard', 'mark:encounter', 'clear', 'refund:standard'], 'an incomplete check clears the recorded use and refunds the action');
 }
 {
   const log = [];
   await executeAcceleratedSkillUse({ actor: g, plan: long, spend: mkSpend(log), perform: async () => { log.push('roll'); return { total: 9 }; }, tracker: tracker(log), inCombat: true });
-  assert.deepEqual(log, ['roll', 'mark:encounter'], 'a half-time use spends no action and applies only the check penalty');
+  assert.deepEqual(log, ['mark:encounter', 'roll'], 'a half-time use spends no action and applies only the check penalty');
 }
 {
   const log = [];
@@ -128,3 +132,19 @@ assert.ok(!/Gearhead/.test(mod.replace(/\/\*[\s\S]*?\*\//, '')), 'no feat-name b
 const readers = (needle) => { const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : /\.(js|mjs)$/.test(e.name) ? [`${d}/${e.name}`] : [])); return walk('scripts').filter((f) => fs.readFileSync(f, 'utf8').includes(needle)); };
 assert.deepEqual(readers('ACCELERATE_SKILL_ACTION'), ['scripts/engine/skills/rules/skill-use-acceleration.js'], 'one reader for the declaration');
 console.log('skill-use-acceleration-gearhead OK');
+
+// regression: the encounter use must be recorded, or the accelerated check is not performed/reported
+{
+  for (const bad of [async () => false, async () => { throw new Error('write refused'); }]) {
+    const log = [];
+    const tr = { markUsed: bad, clearUse: async () => { log.push('clear'); return true; } };
+    await assert.rejects(executeAcceleratedSkillUse({ actor: g, plan: plan('mechanics', '3 swift actions'), spend: mkSpend(log), perform: async () => { log.push('roll'); return { total: 20 }; }, tracker: tr, inCombat: true }), /could not be recorded/);
+    assert.ok(!log.includes('roll'), 'no roll when the use cannot be recorded');
+    assert.deepEqual(log.filter((e) => e.startsWith('refund')).length, 2, 'spent actions refunded');
+  }
+  const log = [];
+  const tr = { markUsed: async () => true, clearUse: async () => { log.push('clear'); return true; } };
+  await assert.rejects(executeAcceleratedSkillUse({ actor: g, plan: plan('mechanics', 'full-round'), spend: mkSpend(log), perform: async () => null, tracker: tr, inCombat: true }), /did not complete/);
+  assert.ok(log.includes('clear') && log.some((e) => e.startsWith('refund')), 'failed roll clears the recorded use and refunds');
+}
+console.log('gearhead fixes ok');

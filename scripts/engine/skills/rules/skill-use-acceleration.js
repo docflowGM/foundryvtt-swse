@@ -24,6 +24,8 @@ const read = (use, key) => use?.[key] ?? use?.system?.[key] ?? use?._source?.sys
 export function collectAccelerationRules(actor) {
   const out = [];
   for (const item of actor?.items ?? []) {
+    // A disabled feat grants nothing (same convention as SkillFeatResolver.getSkillItems).
+    if (item?.system?.disabled === true) continue;
     const list = item?.system?.abilityMeta?.skillUseRules;
     for (const rule of Array.isArray(list) ? list : []) {
       if (rule?.type === ACCELERATE_RULE_TYPE) out.push({ ...rule, sourceId: item.id ?? null, sourceName: item.name ?? null });
@@ -94,6 +96,7 @@ export function planSkillUseAcceleration(actor, skillUse, skillKey, { encounterU
 export async function executeAcceleratedSkillUse({ actor, plan, spend, perform, tracker = null, inCombat = false } = {}) {
   if (!plan || typeof perform !== 'function' || typeof spend !== 'function') throw new Error('Accelerated skill use requires plan, action spender and executor');
   const receipts = [];
+  let recorded = false;
   const refund = async () => {
     const failed = [];
     for (const receipt of receipts.reverse()) {
@@ -109,12 +112,20 @@ export async function executeAcceleratedSkillUse({ actor, plan, spend, perform, 
         if (receipt?.committed === true) receipts.push(receipt);
       }
     }
+    // The once-per-encounter limit is recorded only in an active encounter; outside combat the table tracks it.
+    // Recorded BEFORE the roll so a refused or failed write rolls nothing and the check is never reported as processed without a recorded use.
+    const track = plan.oncePer === 'encounter' && inCombat && !!tracker;
+    if (track) {
+      let marked = false;
+      try { marked = (await tracker.markUsed(actor, plan.featureKey, { oncePer: 'encounter' })) === true; } catch (_err) { marked = false; }
+      if (!marked) throw new Error(`${plan.sourceName} encounter use could not be recorded; accelerated check not performed`);
+      recorded = true;
+    }
     const result = await perform();
     if (!result) throw new Error(`${plan.sourceName} skill check did not complete; action refund required`);
-    // The once-per-encounter limit is recorded only in an active encounter; outside combat the table tracks it.
-    if (plan.oncePer === 'encounter' && inCombat && tracker) await tracker.markUsed(actor, plan.featureKey, { oncePer: 'encounter' });
     return result;
   } catch (error) {
+    if (recorded) { try { await tracker.clearUse?.(actor, plan.featureKey); } catch (_err) { /* use stays recorded; GM review via the thrown error */ } }
     const failed = await refund();
     if (failed.length) throw new Error(`${plan.sourceName} action rollback INDETERMINATE; GM review required`, { cause: error });
     throw error;
