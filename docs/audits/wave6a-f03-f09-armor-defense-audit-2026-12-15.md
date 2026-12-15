@@ -189,7 +189,7 @@ Not done and out of scope: no separate species calculator, no feat-specific defe
 | Feat | Source / page | Printed (paraphrased) | Declaration, consumer, tests | Classification |
 |---|---|---|---|---|
 | Grand Army of the Republic Training | Clone Wars CG p.31 | Prereq "proficient with armor worn". If armor gives a Fortitude equipment bonus, apply it to Will too. | `defenseArmorRules` APPLY_ARMOR_FORT_EQUIPMENT_TO_WILL; consumer `DefenseCalculator` `willArmorBonus`, gated on armor proficiency. No test names it. Pack prerequisite is "Armor Proficiency (Light)", which is not the printed condition. | Partial: calculation path exists and gating matches print; no test; prerequisite text differs (candidate R-F09-2). Equipment-bonus non-stacking with other Will equipment bonuses not modeled (none exist). |
-| Warrior Heritage | Rebellion Era CG p.36 | Gungan. +2 morale to Will Defense while wielding an atlatl or cesta. | Conditional `modifiers` +2 morale, predicate `weapon.atlatl-or-cesta-equipped` in `passive-state.js`; `bothan-will-defense` test covers the declaration. | Partial: declaration and predicate exist; offline assertion is in the Bothan Will test. Needs its own probe with an equipped weapon. |
+| Warrior Heritage | Rebellion Era CG p.36 | Gungan. +2 morale to Will Defense while wielding an atlatl or cesta. | Conditional `modifiers` +2 morale, predicate `weapon.atlatl-or-cesta-equipped` in `passive-state.js`; `bothan-will-defense` already asserts value, type, predicate and the atlatl/cesta/other-weapon cases. | Partial: value, gate and type verified offline; no production producer of the weapon context beyond the actor's readied weapon text. **Follow-up finding:** two applicable morale Will bonuses add (+4) because the state reader ignores type (failure-first spec below). |
 | Bothan Will | Rebellion Era CG p.31 | Bothan. When an attack or skill check vs Will fails, +2 circumstance to Will until start of next turn. | `modifiers` +2 circumstance, predicate `trigger.enemy-failed-will`. Test `bothan-will-defense` passes. No code sets `enemyFailedWill` (limitation stated in the test). | Partial: value and type verified; trigger is a declared-context or F12 trigger with no producer. |
 | Increased Resistance | Rebellion Era CG p.34 | Gamorrean. Same trigger on Fortitude, +2 circumstance until start of next turn. | `archived_triggeredDefenseRules`, an archived carrier no reader uses; `modifiers` is empty. No test. | Missing executable carrier. Same mechanic as Bothan Will carried differently. Hand to the trigger-context owner (F12); once that exists, declare it as Bothan Will does. |
 | Logic Upgrade: Self-Defense | KOTOR CG p.34 (TXT l.3187) | Droids only. Once per encounter, as a reaction, +2 morale bonus to one defense of your choice until end of your next turn. | Pack `activeRules` TEMPORARY_DEFENSE_BONUS_CHOICE +2 for 1 round, no reaction, no once-per-encounter, no morale type. No consumer. | **Source now recovered from the TXT**, so the AUD-RQ-FEA-013 premise ("printed Benefit not available") is out of date for this feat. Pack disagrees with print. Needs owner decision on unblocking (R-F09-3), then a correction and a reaction contract (F12). |
@@ -213,6 +213,24 @@ None of these was traced to a production consumer in this pass; the carrier and 
 | Increased Agility | three `rules` types | KOTOR CG p.33: +2 squares Climb, Swim, Jump; keep Dex to Reflex while climbing | Movement (F-E). Pack prerequisite "Conditioning" vs printed "Conditioning" matches. |
 | Wrruushi Training, Flood of Fire | `ATTACK_OPTION` | ECG-014 | Not defense mechanics in the strict sense; matrix placed them in F09. Leave to the attack family. |
 | Improved Defenses, Predictive Defense, Resilient Strength, Force of Personality, Improved Damage Threshold, Fight Through Pain, Martial Arts I-III | Certified offline per matrix | not re-audited | Martial Arts I-III are PARTIAL at feat level in the matrix for reasons outside this pass. |
+
+### 3.6 Follow-up (after Doc's 2026-12-15 review): probes and the generalized Part B gap
+
+- Doc supports A3 as designed and ECG-003 Part A with `highestOnly`, limited to the paths Part A actually covers. Part B (cross-channel stacking) stays **open and
+  unresolved**; Part A does not fix it. No amendment is implemented and no ratchet label is requested. Do not retype Thick Skin before Part A lands.
+- New finding, not species-specific: `DefenseCalculator._sumPassiveStateDefenseModifiers` sums PASSIVE/STATE modifiers raw and ignores their type, so any two
+  applicable same-type named bonuses (shown with two morale Will bonuses, +4 not +2) add. Failure-first spec:
+  `tests/contract-gap-specs/defense-state-reader-typed-stacking.spec.mjs` (guarded; same fix as Part B, `ModifierUtils.resolveStacking` as in `getContextualReflexBonus`).
+- Test-only probes added (all pass today): `tests/wave6a-gar-training-probe.test.mjs` (armor Fortitude equipment bonus is applied to Will, only while proficient with the
+  armor worn, and not at all when the armor has no such bonus) and `tests/wave6a-improvised-weapon-mastery-probe.test.mjs` (the createItem hook writes exactly the
+  treat-as-simple override and the +1d6 hit rider, idempotently; the pack declares only the proficiency grant). The Warrior Heritage probe turned out to duplicate
+  `bothan-will-defense` except for stacking, so it became the failure-first spec above. Probes do not certify the feats.
+- Doc's proposed rulings, **recorded as proposals only, not registered, register not edited**: (a) Scion of Dorin: a natural hazard is a naturally occurring environmental
+  danger adjudicated as a hazard, not an attack by a creature, weapon, power or manufactured device; broader than atmospheric; GM may declare origin (P1); +5 applies only when
+  that hazard targets Fortitude Defense. (b) GAR Training: the prerequisite is proficiency with the armor worn from any legitimate source (including class-granted), applied at use,
+  not the Armor Proficiency (Light) feat. Both would replace R-F09-1 and R-F09-2 below once Doc formally registers them.
+- PR #1219's failure-first guard (`tests/wave6a-specs-are-failure-first.test.mjs`) and its specs must be converted into rolling tests or removed in the same integration that
+  implements the matching amendment.
 
 ## 4. Rules ambiguities (candidates only, `DEFERRED_RULES_REVIEW`; not appended to the register)
 
