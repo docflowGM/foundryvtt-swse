@@ -7892,14 +7892,14 @@
     "type": "feat",
     "img": "icons/svg/upgrade.svg",
     "system": {
-      "description": "<p><strong>Prerequisites:</strong> Weapon Proficiency (Rifles)</p>\n<p><strong>Effect:</strong> When you make a ranged attack with a<br>Rifle<br>with which you are proficient, you gain one of the following benefits, depending on the kind of<br>Rifle<br>you use.<br><br>- Blaster Carbine : You can Brace a Blaster Carbine set to Autofire , even though it is not an Autofire -only weapon.<br>- Blaster Rifle : You treat the Blaster Rifle as an Accurate Weapon.<br>- Heavy Blaster Rifle : When you use a Heavy Blaster Rifle , the damage dice increase from d10 to d12.<br>- Light Repeating Blaster : You treat the Light Repeating Blaster as if it were Medium instead of Large.</p>",
+      "description": "<p><strong>Prerequisites:</strong> Proficient with weapon used</p>\n<p><strong>Effect:</strong> When you make a ranged attack with a<br>Rifle<br>with which you are proficient, you gain one of the following benefits, depending on the kind of<br>Rifle<br>you use.<br><br>- Blaster Carbine : You can Brace a Blaster Carbine set to Autofire , even though it is not an Autofire -only weapon.<br>- Blaster Rifle : You treat the Blaster Rifle as an Accurate Weapon.<br>- Heavy Blaster Rifle : When you use a Heavy Blaster Rifle , the damage dice increase from d10 to d12.<br>- Light Repeating Blaster : You treat the Light Repeating Blaster as if it were Medium instead of Large.</p>",
       "source": "Galaxy at War",
       "slug": "riflemaster",
       "featType": "general",
       "subType": "STATE",
-      "prerequisites": "Weapon Proficiency (Rifles)",
-      "prerequisite": "Weapon Proficiency (Rifles)",
-      "prerequisitesText": "Weapon Proficiency (Rifles)",
+      "prerequisites": "Proficient with weapon used",
+      "prerequisite": "Proficient with weapon used",
+      "prerequisitesText": "Proficient with weapon used",
       "benefit": "When you make a ranged attack with a Rifle with which you are proficient, you gain one of the following benefits, depending on the kind of Rifle you use.\n\n- Blaster Carbine: You can Brace a Blaster Carbine set to Autofire, even though it is not an Autofire -only weapon.\n- Blaster Rifle: You treat the Blaster Rifle as an Accurate Weapon.\n- Heavy Blaster Rifle: When you use a Heavy Blaster Rifle, the damage dice increase from d10 to d12.\n- Light Repeating Blaster: You treat the Light Repeating Blaster as if it were Medium instead of Large.",
       "effect": "When you make a ranged attack with a\nRifle\nwith which you are proficient, you gain one of the following benefits, depending on the kind of\nRifle\nyou use.\n\n- Blaster Carbine : You can Brace a Blaster Carbine set to Autofire , even though it is not an Autofire -only weapon.\n- Blaster Rifle : You treat the Blaster Rifle as an Accurate Weapon.\n- Heavy Blaster Rifle : When you use a Heavy Blaster Rifle , the damage dice increase from d10 to d12.\n- Light Repeating Blaster : You treat the Light Repeating Blaster as if it were Medium instead of Large.",
       "normalText": "",
@@ -7960,6 +7960,7 @@
             "weaponGroups": [
               "heavy-blaster-rifle"
             ],
+            "requiresProficientWeapon": true,
             "value": 1,
             "description": "Heavy Blaster Rifle damage dice improve from d10 to d12."
           }
