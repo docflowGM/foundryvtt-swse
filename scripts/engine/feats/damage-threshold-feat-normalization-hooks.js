@@ -56,8 +56,31 @@ function attackComboRule({ id, label, source, sequenceType, requiredAttackTypes,
   };
 }
 
-function payloadForFeat(name) {
+// Advantageous Cover (The Force Unleashed Campaign Guide p.31, certified): when you have cover you take no damage from area attacks even if the attack
+// roll exceeds your Reflex Defense. The ONLY consumer is damage-packet-builder.js (resolveAreaAttackCoverDamageDisposition), which reads an
+// AREA_ATTACK_COVER_DAMAGE_NEGATION ability rule on the TARGET and zeroes the area damage when the cover context is affirmed (cover is a declared/verified
+// table fact; this writer adds no geometry). Detection of "has cover" stays with the caller context.
+export function advantageousCoverRules() {
+  return [{
+    type: 'AREA_ATTACK_COVER_DAMAGE_NEGATION',
+    id: 'advantageousCover',
+    label: 'Advantageous Cover',
+    source: 'Advantageous Cover',
+    requiresCover: true,
+    appliesToAreaAttacks: true
+  }];
+}
+
+function hasAbilityRule(item, type) {
+  return asArray(item?.system?.abilityMeta?.rules).some(rule => String(rule?.type ?? '') === type);
+}
+
+export function payloadForFeat(name) {
   const normalized = normalizeName(name);
+
+  if (normalized === 'advantageous cover') {
+    return { rules: advantageousCoverRules() };
+  }
 
   if (normalized === 'advantageous attack') {
     return {
@@ -136,6 +159,24 @@ async function normalizeDamageThresholdFeat(item, options = {}) {
 
   const payload = payloadForFeat(item.name);
   if (!payload) return false;
+  if (payload.rules) {
+    const missing = payload.rules.filter(rule => !hasAbilityRule(item, rule.type));
+    if (!missing.length) return false;
+    try {
+      await ActorEngine.updateEmbeddedDocuments(item.actor, 'Item', [{
+        _id: item.id,
+        'system.abilityMeta.rules': [...asArray(item?.system?.abilityMeta?.rules), ...missing]
+      }], {
+        source: 'DamageThresholdFeatNormalization.normalize',
+        swseDamageThresholdFeatNormalization: true,
+        render: false
+      });
+      return true;
+    } catch (err) {
+      SWSELogger.error(`[DamageThresholdFeatNormalization] Failed to normalize ${item.name}`, { error: err });
+      return false;
+    }
+  }
   if (hasDamageThresholdRule(item, item.name)) return false;
 
   try {

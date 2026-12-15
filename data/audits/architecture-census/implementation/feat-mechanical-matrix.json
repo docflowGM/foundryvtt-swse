@@ -137,8 +137,12 @@
    "module": "damage-threshold-feat-normalization-hooks.js",
    "registered": true,
    "loadError": null,
-   "featsAppendedWithPackRulesIntact": [],
-   "featsSuppliedIfPackRulesAbsent": []
+   "featsAppendedWithPackRulesIntact": [
+    "Advantageous Cover"
+   ],
+   "featsSuppliedIfPackRulesAbsent": [
+    "Advantageous Cover"
+   ]
   },
   {
    "module": "defense-avoidance-feat-normalization-hooks.js",
@@ -649,41 +653,41 @@
     "CERTIFIED_OFFLINE": 30,
     "CORRECTED_AND_TESTED": 7,
     "PARTIALLY_CERTIFIED": 58,
-    "DATA_MIGRATION_REQUIRED": 4,
-    "ENGINE_CONTRACT_GAP": 55,
+    "DATA_MIGRATION_REQUIRED": 13,
+    "ENGINE_CONTRACT_GAP": 79,
     "RULES_DECISION_REQUIRED": 30,
-    "AUTOMATABLE_NOT_IMPLEMENTED": 5,
-    "FOUNDRY_TEST_REQUIRED": 2,
+    "AUTOMATABLE_NOT_IMPLEMENTED": 6,
+    "FOUNDRY_TEST_REQUIRED": 15,
     "MANUAL_RESOLUTION": 46,
-    "UNREVIEWED": 116
+    "UNREVIEWED": 69
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 42,
     "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
-    "DATA_MIGRATION_REQUIRED": 11,
-    "ENGINE_CONTRACT_GAP": 85,
+    "DATA_MIGRATION_REQUIRED": 21,
+    "ENGINE_CONTRACT_GAP": 111,
     "RULES_DECISION_REQUIRED": 37,
-    "AUTOMATABLE_NOT_IMPLEMENTED": 5,
-    "FOUNDRY_TEST_REQUIRED": 5,
+    "AUTOMATABLE_NOT_IMPLEMENTED": 6,
+    "FOUNDRY_TEST_REQUIRED": 21,
     "MANUAL_RESOLUTION": 73,
-    "UNREVIEWED": 155
+    "UNREVIEWED": 107
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 31,
     "COMPLETE_HYBRID": 5,
     "COMPLETE_MANUAL": 39,
     "PARTIAL": 66,
-    "BLOCKED": 96,
-    "NOT_ASSESSED": 116
+    "BLOCKED": 143,
+    "NOT_ASSESSED": 69
    },
    "rulesCoverageComplete": 75,
    "effectResolution": {
     "AUTOMATED": 44,
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 67,
-    "UNRESOLVED": 203,
-    "NOT_ASSESSED": 155
+    "UNRESOLVED": 256,
+    "NOT_ASSESSED": 107
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,9 +697,9 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 240,
-   "unreviewedFeats": 113,
-   "effects": 474,
+   "reviewedFeats": 286,
+   "unreviewedFeats": 67,
+   "effects": 479,
    "openGaps": [
     "ECG-001",
     "ECG-002",
@@ -739,7 +743,11 @@
    "resolvedRulesQuestionsReferenced": [
     "AUD-RQ-FEA-003",
     "AUD-RQ-FEA-006",
-    "AUD-RQ-FEA-007"
+    "AUD-RQ-FEA-007",
+    "AUD-RQ-FEA-020",
+    "AUD-RQ-FEA-021",
+    "AUD-RQ-FEA-022",
+    "AUD-RQ-FEA-024"
    ],
    "problems": []
   },
@@ -752,9 +760,9 @@
   },
   "withAnyPackCarrier": 341,
   "withPackRules": 140,
-  "liveRuleBearing": 163,
+  "liveRuleBearing": 164,
   "liveDuplicateRuleCarriers": 4,
-  "hookAddsRules": 47,
+  "hookAddsRules": 48,
   "structuralCertified": 9,
   "withNamedEngineConsumer": 111,
   "byAutomationStatus": {
@@ -775,20 +783,20 @@
   },
   "certification": {
    "rulesPassProvisional": 15,
-   "schemaFailStatic": 219,
-   "schemaPassStatic": 127,
+   "schemaFailStatic": 218,
+   "schemaPassStatic": 128,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
-   "effectsTotal": 475,
-   "effectsWithUnreadFields": 238,
-   "featsWithUnreadFields": 202,
-   "featsWithoutAnyConsumerForSomeEffect": 172,
-   "featsWithDualPathRisk": 55,
+   "effectsTotal": 478,
+   "effectsWithUnreadFields": 237,
+   "featsWithUnreadFields": 201,
+   "featsWithoutAnyConsumerForSomeEffect": 171,
+   "featsWithDualPathRisk": 56,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 247
+   "featsWithATestNamingThem": 303
   },
   "paritySplit": {
    "equivalent": 12,
@@ -879,21 +887,24 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "vehicle-defense",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "vehicleDefenseRules",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "ToG p.64. The +2 dodge to the piloted vehicle's Reflex Defense is a numerical bonus with no pilot-to-vehicle carrier in computeVehicleReflexDefense or the derived pipeline, so it cannot be classed manual. Shared with Outrun, Juke, Close Cover, Master Defender and related vehicle talents.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      },
      {
@@ -909,7 +920,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "pilot-sourced vehicle defense carrier (EXT-2)",
     "problems": []
    },
    "certification": {
@@ -1144,7 +1155,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -1237,28 +1251,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "DATA_MIGRATION_REQUIRED",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "actionRules",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "DATA_MIGRATION_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "see effect notes",
     "problems": []
    },
    "certification": {
@@ -1288,7 +1305,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -1378,28 +1397,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "DATA_MIGRATION_REQUIRED",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "reactionRules",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "DATA_MIGRATION_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "see effect notes",
     "problems": []
    },
    "certification": {
@@ -1428,7 +1450,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-choice-persistence-and-scoped-prerequisites.test.mjs"
+     "feat-choice-persistence-and-scoped-prerequisites.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -1751,7 +1774,7 @@
       "key": "manual:benefit",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "Owner APPROVED ECG-007 (2026-12-05): extra damage = heroicLevel - floor(heroicLevel/2) from the canonical heroic-level authority; eligibility from combat-turn state; exclusions preserved. General workstream implements; the feat workstream then restores the declaration. Hybrid policy: ECG-007 retained, narrowed to the full-heroic-level formula; the target-has-not-acted condition becomes DECLARED_CONTEXT (tracker optional). Precedence between verified turn state and a declaration is owner question HP-Q1; the spec is unchanged.",
+      "note": "Owner APPROVED ECG-007 (2026-12-05): extra damage = heroicLevel - floor(heroicLevel/2) from the canonical heroic-level authority; eligibility from combat-turn state; exclusions preserved. General workstream implements; the feat workstream then restores the declaration. Hybrid policy: ECG-007 retained, narrowed to the full-heroic-level formula; the target-has-not-acted condition becomes DECLARED_CONTEXT (tracker optional). Precedence between verified turn state and a declaration is owner question HP-Q1; the spec is unchanged. | Waves 1-3 (F16): the resolver now honours a declared targetHasNotActed (the hybrid declaration is authoritative; tracker only prefills) and applies heroic - floor(heroic/2) once. Still INCOMPLETE: builtInCompatibilityRules in the read-only damage-timing-rider-adapter adds an overlapping floor(level/2) (minimum 1) whenever it cannot show the target acted, ignoring the declaration, so the damage packet double-counts. Route the duplicate to its combat authority with one-application regression coverage; ECG-007 spec stays failure-first.",
       "gaps": [
        "ECG-007"
       ],
@@ -1788,7 +1811,7 @@
      "action-authority-136-record-reconciliation.test.mjs",
      "feat-b2a-attack-options.test.mjs",
      "feat-ecg007-spec-is-failure-first.test.mjs",
-     "feat-mechanical-matrix-current.test.mjs"
+     "feat-f16-cross-domain-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -1827,12 +1850,16 @@
    ],
    "packRuleTypes": [],
    "packRuleCount": 0,
-   "liveHookModules": [],
-   "liveRuleCount": 0,
-   "hookAddedRuleCount": 0,
+   "liveHookModules": [
+    "DamageThresholdFeatNormalization.normalize"
+   ],
+   "liveRuleCount": 1,
+   "hookAddedRuleCount": 1,
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
-   "typesWithoutLiteralConsumer": [],
+   "typesWithoutLiteralConsumer": [
+    "AREA_ATTACK_COVER_DAMAGE_NEGATION"
+   ],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [
     "scripts/engine/combat/damage-packet-builder.js"
@@ -1847,6 +1874,25 @@
    "semanticCertified": true,
    "effects": [
     {
+     "effectId": "289588197d691d64:rules:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover",
+     "carrier": "rules",
+     "type": "AREA_ATTACK_COVER_DAMAGE_NEGATION",
+     "id": "advantageousCover",
+     "source": "registered-hook",
+     "contract": "rule type AREA_ATTACK_COVER_DAMAGE_NEGATION (owner = its literal consumers)",
+     "owners": [],
+     "consumerFunction": null,
+     "ownerHint": null,
+     "fieldsDeclared": [
+      "requiresCover",
+      "appliesToAreaAttacks"
+     ],
+     "fieldsUnreadByContract": [
+      "requiresCover",
+      "appliesToAreaAttacks"
+     ]
+    },
+    {
      "effectId": "289588197d691d64:actionRules:COVER_BENEFIT_UPGRADE:-",
      "carrier": "actionRules",
      "type": "COVER_BENEFIT_UPGRADE",
@@ -1860,34 +1906,46 @@
      "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
+   "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "FOUNDRY_TEST_REQUIRED",
+    "reviewed": true,
+    "family": "conditional-defense",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
-      "key": "actionRules",
+      "key": "hook:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover",
       "status": "UNREVIEWED",
       "gaps": [],
       "rules": [],
       "resolution": {
        "category": "NOT_ASSESSED"
       }
+     },
+     {
+      "key": "actionRules",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "TFU CG p.31. Wave 1 (F10): a normalization writer adds AREA_ATTACK_COVER_DAMAGE_NEGATION (read by damage-packet-builder resolveAreaAttackCoverDamageDisposition). Cover is a declared or verified table fact (no canvas needed). The pack record still carries the inert COVER_BENEFIT_UPGRADE; the rule is added at createItem/updateItem by the hook. Offline-tested only.",
+      "gaps": [],
+      "rules": [],
+      "resolution": {
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
+      }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "live Foundry test: area attack against cover (declared)",
     "problems": []
    },
    "certification": {
@@ -1900,18 +1958,30 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "combat action eligibility / reaction engine"
+     "combat action eligibility / reaction engine",
+     "rule type AREA_ATTACK_COVER_DAMAGE_NEGATION (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [],
+    "effectsWithUnreadFields": [
+     {
+      "effectId": "289588197d691d64:rules:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover",
+      "unread": [
+       "requiresCover",
+       "appliesToAreaAttacks"
+      ]
+     }
+    ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f08-wave4-unreviewed.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
    "materialization": {
     "chargenLevelupDragDropGmGrant": "full pack system (declared carriers present)",
-    "npcStatblockImport": "description+choiceMeta only; pack mechanics NOT carried (statblock-authority design suspected)",
+    "npcStatblockImport": "description+choiceMeta only; carries ONLY registered-hook rules",
     "parityAcrossPaths": "DIVERGES_NPC_STATBLOCK"
    },
    "requiredTests": [
@@ -1922,9 +1992,9 @@
     "owner-engine behavior test (owner to be designated)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "KEEP",
+   "disposition": "MERGE",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
+   "dispositionBasis": "an engine handler keyed on the feat's name (scripts/engine/combat/damage-packet-builder.js) is the working authority; the hook/pack rule type is redundant data with no literal reader",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -2102,7 +2172,9 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "feat-b2a-attack-options.test.mjs"
+     "f10-combat-actions-effects.test.mjs",
+     "feat-b2a-attack-options.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -2214,28 +2286,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "DATA_MIGRATION_REQUIRED",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseEffects",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "DATA_MIGRATION_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "see effect notes",
     "problems": []
    },
    "certification": {
@@ -2264,7 +2339,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
+     "feat-w4-f05-unreviewed-classification.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -2911,7 +2989,8 @@
     "testsNamingFeat": [
      "armor-proficiency-feats.test.mjs",
      "armor-proficiency-grants-carrier.test.mjs",
-     "npc-v2-convergence.test.mjs"
+     "npc-v2-convergence.test.mjs",
+     "talent-f14-armor-talents.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -3255,7 +3334,7 @@
      "armor-proficiency-feats.test.mjs",
      "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "galactic-profile-end-to-end.test.mjs"
+     "feat-f09-defense-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -4627,6 +4706,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f10-action-economy-evidence.test.mjs",
      "table-resolved-combat-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -5038,7 +5118,8 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "canonical-prerequisite-index.test.mjs"
+     "canonical-prerequisite-index.test.mjs",
+     "feat-f07-attack-modifier-review.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -5924,6 +6005,7 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": true,
    "packCarriers": [
+    "conditionalDefenseBonuses",
     "modifiers"
    ],
    "packRuleTypes": [],
@@ -5946,6 +6028,28 @@
    ],
    "semanticCertified": true,
    "effects": [
+    {
+     "effectId": "d40dea327376ec90:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
+     "carrier": "conditionalDefenseBonuses",
+     "type": "CONDITIONAL_DEFENSE_BONUS",
+     "id": null,
+     "source": "pack",
+     "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
+     "owners": [
+      "scripts/engine/feats/check-specific-defense.js",
+      "scripts/engine/feats/timed-defense-bonuses.js"
+     ],
+     "consumerFunction": null,
+     "ownerHint": "ForceExecutor",
+     "fieldsDeclared": [
+      "targets",
+      "value",
+      "bonusType",
+      "requiresContextFlags",
+      "duration"
+     ],
+     "fieldsUnreadByContract": []
+    },
     {
      "effectId": "d40dea327376ec90:modifiers:circumstance:-",
      "carrier": "modifiers",
@@ -5982,10 +6086,10 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "FOUNDRY_TEST_REQUIRED",
+    "reviewed": true,
+    "family": "conditional-defense",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
@@ -5998,12 +6102,25 @@
       "resolution": {
        "category": "NOT_ASSESSED"
       }
+     },
+     {
+      "key": "conditionalDefenseBonuses",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "RECG p.31. Wave 3 (F09): +2 circumstance Will declared through the ECG-025A applier (attackOrCheckFailedAgainstWill). PARTIAL: no declaring UI. The older contextual modifier trigger.enemy-failed-will still exists and receives no context in production (ECG-025D); both are +2 circumstance Will so they cannot exceed +2, but one must be retired when the supplier exists.",
+      "gaps": [],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT",
+      "resolution": {
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
+      }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "retire the contextual modifier once ECG-025D supplies context; declaring UI; live test",
     "problems": []
    },
    "certification": {
@@ -6016,13 +6133,15 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
+     "ForceExecutor",
      "ModifierEngine"
     ],
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "bothan-will-defense.test.mjs"
+     "bothan-will-defense.test.mjs",
+     "feat-f09-declared-timed-defense.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -6037,7 +6156,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js)"
+    "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -6206,6 +6325,7 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
    "packCarriers": [
+    "conditionalDefenseBonuses",
     "reactionRules"
    ],
    "packRuleTypes": [],
@@ -6228,6 +6348,29 @@
    ],
    "semanticCertified": true,
    "effects": [
+    {
+     "effectId": "e0cdeb7d44cf44fd:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
+     "carrier": "conditionalDefenseBonuses",
+     "type": "CONDITIONAL_DEFENSE_BONUS",
+     "id": null,
+     "source": "pack",
+     "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
+     "owners": [
+      "scripts/engine/feats/check-specific-defense.js",
+      "scripts/engine/feats/timed-defense-bonuses.js"
+     ],
+     "consumerFunction": null,
+     "ownerHint": "ForceExecutor",
+     "fieldsDeclared": [
+      "targets",
+      "valueFromAbility",
+      "bonusType",
+      "requiresContextFlags",
+      "oncePer",
+      "duration"
+     ],
+     "fieldsUnreadByContract": []
+    },
     {
      "effectId": "e0cdeb7d44cf44fd:reactionRules:TEMP_DEFENSE_BONUS_ABILITY_MOD:-",
      "carrier": "reactionRules",
@@ -6262,14 +6405,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "FOUNDRY_TEST_REQUIRED",
+    "reviewed": true,
+    "family": "conditional-defense",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
+     {
+      "key": "conditionalDefenseBonuses",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "GoI p.25. Wave 3 (F09): +INT modifier (positive only) to Reflex until the start of next turn, once per encounter, applied by declaration through the ECG-025A applier. PARTIAL: no declaring UI; whether it reaches an already-rolled attack is table-adjudicated; the old reactionRules trigger \"incomingAttack\" never matches and is unchanged.",
+      "gaps": [],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT",
+      "resolution": {
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
+      }
+     },
      {
       "key": "reactionRules",
       "status": "UNREVIEWED",
@@ -6283,7 +6439,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "declaring UI; trigger window is not printed; live test",
     "problems": []
    },
    "certification": {
@@ -6296,6 +6452,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
+     "ForceExecutor",
      "reaction engine"
     ],
     "everyEffectHasConsumer": false,
@@ -6313,7 +6470,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f09-declared-timed-defense.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -6327,7 +6486,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -6446,7 +6605,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f08-damage-family.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -7318,28 +7479,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "rules:NATURAL_WEAPON_UNLOCK:-",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "RECG p.31. Wave 4 (F03): no natural-weapon consumer exists; pack text is a one-line summary.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "see effect notes",
     "problems": []
    },
    "certification": {
@@ -7368,7 +7532,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f03-grants-consumer-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -7689,7 +7855,10 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -8038,7 +8207,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f12-reactions-riders-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -8121,28 +8292,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "DATA_MIGRATION_REQUIRED",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "DATA_MIGRATION_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "see effect notes",
     "problems": []
    },
    "certification": {
@@ -8167,7 +8341,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -9066,7 +9242,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2a-attack-options.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "feat-f07-attack-modifier-review.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -9938,28 +10115,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "skill-substitution",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseSubstitutions",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "The substitution is implemented and tested (shared consumer). The pack declares only the substitution; the considered-trained and reroll clauses have neither declaration nor reader.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Skill Engine readers + pack declarations for the considered-trained and reroll clauses",
     "problems": []
    },
    "certification": {
@@ -9978,6 +10158,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-skill-clause-coverage.test.mjs",
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-gather-information-substitution.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -10107,7 +10289,9 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -10207,7 +10391,8 @@
      "consumerFunction": "handleModifier",
      "ownerHint": "MetaResourceFeatResolver / resource adapters",
      "fieldsDeclared": [
-      "phase10Special"
+      "phase10Special",
+      "conditionTrack"
      ],
      "fieldsUnreadByContract": [
       "phase10Special"
@@ -10220,10 +10405,10 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "FOUNDRY_TEST_REQUIRED",
+    "reviewed": true,
+    "family": "droid-feat",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
@@ -10245,12 +10430,24 @@
       "resolution": {
        "category": "NOT_ASSESSED"
       }
+     },
+     {
+      "key": "resourceRules.conditionTrack:DROID_DAMAGE_CONVERSION_THRESHOLD_REPLACEMENT",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "SGD p.22. Wave 3 (F08): canonical carrier declared (+10 extra damage, +5 per later use in the encounter, area/ion/Force excluded); DamageResolutionEngine reads it only when the player declares options.useDamageConversion === true. PARTIAL: no production caller passes that declaration (interface need), so the player cannot reach it yet.",
+      "gaps": [],
+      "rules": [],
+      "resolution": {
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
+      }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "UI interface need: pass options.useDamageConversion; live Foundry test",
     "problems": []
    },
    "certification": {
@@ -10277,6 +10474,8 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-f08-damage-family.test.mjs",
+     "feat-f08-wave4-unreviewed.test.mjs",
      "talent-feat-phase3-final-adjudication.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -10417,7 +10616,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f12-reactions-riders-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -10854,7 +11055,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f12-reactions-riders-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -11073,7 +11276,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f13-movement-claims-and-manual.test.mjs",
+     "feat-f16-wave4-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -11258,7 +11464,10 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f07-attack-modifier-review.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -11483,28 +11692,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "FOUNDRY_TEST_REQUIRED",
+    "reviewed": true,
+    "family": "attack-reroll",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "attackRerolls",
-      "status": "UNREVIEWED",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "Scum and Villainy p.21. Wave 2/3 (F06/F06b): the Reflex penalty was never applied (button read unrendered data attributes) and used a legacy non-expiring write. Now a typed penalty effect (-2, or -5 on an original natural 1) created through ActorEngine.createActiveEffects with until-end-next-turn lifecycle; each use has its own identity and expiry; the same use is never applied twice; distinct overlapping uses are cumulative (provisional owner stacking ruling AUD-RQ-FEA-024). Once-per-turn is NOT enforced (table-tracked). Offline-tested; no live test.",
       "gaps": [],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-FEA-024"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      }
     ],
     "gaps": [],
-    "rulesQuestions": [],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-024"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "live Foundry test: reroll card, Reflex Defense -2/-5 on the sheet, expiry at end of next turn",
     "problems": []
    },
    "certification": {
@@ -11522,7 +11738,10 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "desperate-gambit-reflex-penalty.test.mjs",
+     "desperate-gambit-use-identity.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -11864,7 +12083,9 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-f08-tactical-advantage-devastating-bellow.test.mjs"
+     "feat-f08-damage-family.test.mjs",
+     "feat-f08-tactical-advantage-devastating-bellow.test.mjs",
+     "feat-f08-wave4-unreviewed.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -12188,9 +12409,9 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "feat-b3a-weapon-rules.test.mjs",
+     "feat-f14-equipment-weapon-feats.test.mjs",
      "feat-phase1-equipment-compatibility.test.mjs",
-     "phase-5c-ratchet-feat-contracts.test.mjs",
-     "talent-feat-phase3-final-adjudication.test.mjs"
+     "phase-5c-ratchet-feat-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -12531,7 +12752,10 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "combat-action-eligibility.test.mjs"
+     "combat-action-eligibility.test.mjs",
+     "feat-f05-skill-clause-coverage.test.mjs",
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
+     "feat-w4-f05-unreviewed-classification.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -12804,7 +13028,10 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -12950,7 +13177,7 @@
      "acquisition-authority.test.mjs",
      "armor-hydration-hotfix-shadow-authority-removal.test.mjs",
      "ecg025c-designated-dodge-and-aoo.test.mjs",
-     "feat-choice-persistence-and-scoped-prerequisites.test.mjs"
+     "f10-combat-actions-effects.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -13620,10 +13847,10 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
+    "status": "ENGINE_CONTRACT_GAP",
     "reviewed": true,
     "family": "droid-combat",
-    "rulesCoverage": "NOT_ASSESSED",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
@@ -13639,20 +13866,27 @@
      },
      {
       "key": "skillCheckBonuses",
-      "status": "UNREVIEWED",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "Wave 4 (F05): skill-check bonus with a declared target degree is implemented and offline tested; live Foundry test pending.",
       "gaps": [],
       "rules": [],
+      "adjudication": "DECLARED_CONTEXT",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      },
      {
       "key": "riderRules",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "SGD p.22. Wave 4 (F05): +1 to all defenses against the selected degree has no attacker-degree-keyed defense comparison reader; the DROID_FOCUS_CONTEXT_BONUS hook only attaches result.droidFocus and must stay non-authoritative.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
@@ -13697,7 +13931,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-skill-clause-coverage.test.mjs",
+     "feat-w4-f05-unreviewed-classification.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -13984,21 +14221,24 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "droid-combat",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "hook:DROID_SHIELD_RECHARGE_RIDER:droidShieldMasteryFastRecharge",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "SGD p.22. ActorEngine.rechargeShields exists but nothing executes the card (resolutionMode shieldRecharge); the card claims executable (false automation in read-only droid-combat-action-adapter); swift-action cost tracking for vehicle crew actions is costTracked:false.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      },
      {
@@ -14014,7 +14254,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "swift-action tracking (EXT-4); executor for shieldRecharge",
     "problems": []
    },
    "certification": {
@@ -14050,7 +14290,10 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "droid-action-card-economy.test.mjs"
+     "droid-action-card-economy.test.mjs",
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs",
+     "feat-f13-movement-claims-and-manual.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -14383,8 +14626,8 @@
     "testsNamingFeat": [
      "combat-action-eligibility-coverage.test.mjs",
      "equipment-e4c1-wp5-combat-readiness.test.mjs",
-     "prerequisite-nested-compiled-records.test.mjs",
-     "weapon-phase-5d-f-multiattack-convergence.test.mjs"
+     "feat-f10-action-economy-evidence.test.mjs",
+     "prerequisite-nested-compiled-records.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -14574,7 +14817,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -14763,7 +15008,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -14897,6 +15144,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f10-action-economy-evidence.test.mjs",
      "table-resolved-combat-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -15405,6 +15653,7 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-f09-defense-evidence.test.mjs",
      "prerequisite-nested-compiled-records.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -15535,8 +15784,8 @@
     "testsNamingFeat": [
      "armor-proficiency-grants-carrier.test.mjs",
      "equipment-skill-hook-roll-regression.test.mjs",
-     "talent-phase-3b-source-text-corrections.test.mjs",
-     "weapon-phase-5d-a-attack-consumption.test.mjs"
+     "feat-f03-grants-consumer-evidence.test.mjs",
+     "feat-f03-w4-grants-behavior.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -16741,28 +16990,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-rider",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "actionRules",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Legacy CG p.36. AUTO_KILL_ZERO_HP_TARGET (hook DAMAGE_OUTCOME_CHOICE advisoryOnly) and COUP_DE_GRACE_AS_STANDARD_ACTION (ACTION_ECONOMY_OVERRIDE) have no reader outside the normalizer.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "kill-outcome and coup-de-grace action-cost contracts in combat",
     "problems": []
    },
    "certification": {
@@ -16780,7 +17032,10 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -16933,6 +17188,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-skill-clause-coverage.test.mjs",
+     "feat-w4-f05-unreviewed-classification.test.mjs",
      "skill-take-x-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -17705,7 +17962,11 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs",
+     "feat-f13-movement-claims-and-manual.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -20048,7 +20309,9 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "class-phase-6r-satisfied-by-6o.test.mjs"
+     "class-phase-6r-satisfied-by-6o.test.mjs",
+     "feat-f12-reactions-riders-evidence.test.mjs",
+     "feat-f13-movement-claims-and-manual.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -20415,28 +20678,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "skill-use",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "ACCELERATE_SKILL_ACTION has no reader in the Skill Engine; table-resolvable but not certified manual (no recorded authority).",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Skill Engine reader for ACCELERATE_SKILL_ACTION",
     "problems": []
    },
    "certification": {
@@ -20465,6 +20731,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-use-declarations-printed-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -20574,37 +20841,47 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "grapple-rider",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "grappleRules",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "DATA_MIGRATION_REQUIRED"
       }
      },
      {
       "key": "reactionRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "UR p.24. The +2 Reflex vs Grab applies once (GRAB_GRAPPLE_RESISTANCE); the counter-grab helper delegates to attemptGrab but nothing detects the trigger or calls it (helper-only, effectively manual).",
+      "gaps": [
+       "ECG-020"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-020"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "trigger detection call site; ECG-020 grapple authority",
     "problems": []
    },
    "certification": {
@@ -20634,9 +20911,9 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "attempt-grab-reflex-defense-authority.test.mjs",
-     "grab-back-bare-item-normalization.test.mjs",
-     "grab-grapple-resistance-channel-split.test.mjs",
-     "grapple-static-modifier-composition.test.mjs"
+     "feat-f10-action-economy-evidence.test.mjs",
+     "feat-f12-reactions-riders-evidence.test.mjs",
+     "grab-back-bare-item-normalization.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -20767,7 +21044,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f09-defense-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -20856,28 +21135,39 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "grapple-rider",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "grappleRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "LECG p.36. Owner ruling 2026-12-14: +5 applies to ALL opposed grapple checks (offensive and defensive) plus +5 Reflex vs an incoming Grab/Grapple. collectContextualGrappleModifiers (protected grappling-system.js) applies it only in resist modes (attackGrapple/escapeGrapple/resistEscape get +0); objectReflexBonus has no reader. Correction is a separate protected amendment, not part of the swarm.",
+      "gaps": [
+       "ECG-020"
+      ],
+      "rules": [
+       "AUD-RQ-FEA-020"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
-    "rulesQuestions": [],
+    "gaps": [
+     "ECG-020"
+    ],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-020"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "protected grappling-system amendment (Phase 5C), AUD-RQ-FEA-020",
     "problems": []
    },
    "certification": {
@@ -20898,8 +21188,8 @@
     "testsNamingFeat": [
      "attack-target-defense-authority.test.mjs",
      "attempt-grab-reflex-defense-authority.test.mjs",
-     "grab-grapple-resistance-channel-split.test.mjs",
-     "grapple-static-modifier-composition.test.mjs"
+     "feat-f12-reactions-riders-evidence.test.mjs",
+     "grab-grapple-resistance-channel-split.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -21240,9 +21530,7 @@
    "hookAddedRuleCount": 0,
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
-   "typesWithoutLiteralConsumer": [
-    "FORCE_POINT_DIE_STEP"
-   ],
+   "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [
     "scripts/engine/feats/force-point-feat-actions.js"
@@ -21264,54 +21552,55 @@
      "id": null,
      "source": "pack",
      "contract": "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)",
-     "owners": [],
-     "consumerFunction": null,
+     "owners": [
+      "scripts/engine/feats/force-point-feat-rules.js"
+     ],
+     "consumerFunction": "getForcePointDieSize",
      "ownerHint": null,
      "fieldsDeclared": [
       "value",
       "domains",
       "weaponNames"
      ],
-     "fieldsUnreadByContract": [
-      "value",
-      "domains",
-      "weaponNames"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION",
+   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "resource-force-points",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "rules:FORCE_POINT_DIE_STEP:-",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "RECG p.33. Wave 2 (F02): ForcePointsService.getDieSize now reads FORCE_POINT_DIE_STEP (abilityMeta.rules, domains alias) and steps the die for atlatl/cesta attacks when a weapon is in the spend context (offline-tested). Remaining gap: enhanced-rolls beginForcePointUse calls getScalingDice(actor) with no context, so no weapon reaches the reader in production (protected attack-roll path).",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner/engine: weapon context in attack-roll Force Point path (enhanced-rolls beginForcePointUse)",
     "problems": []
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -21321,19 +21610,12 @@
     "designatedExecutionAuthority": [
      "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)"
     ],
-    "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "f916516eeeaae10b:rules:FORCE_POINT_DIE_STEP:-",
-      "unread": [
-       "value",
-       "domains",
-       "weaponNames"
-      ]
-     }
+    "everyEffectHasConsumer": true,
+    "effectsWithUnreadFields": [],
+    "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
+    "testsNamingFeat": [
+     "feat-f02-gungan-weapon-master-fp-die.test.mjs"
     ],
-    "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -21347,12 +21629,12 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/force-point-feat-rules.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "MERGE",
+   "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "an engine handler keyed on the feat's name (scripts/engine/feats/force-point-feat-actions.js) is the working authority; the hook/pack rule type is redundant data with no literal reader",
+   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -21410,6 +21692,7 @@
      "consumerFunction": "modificationAttackRerollRules",
      "ownerHint": null,
      "fieldsDeclared": [
+      "cost",
       "oncePer",
       "outcome",
       "requiresVehicleWeapon"
@@ -21436,37 +21719,43 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-reroll",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "attackRerolls",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Wave 1 (F15): reroll declaration had no cost and defaulted to a Force Point; the printed rule has none (CWCG p.31). Now cost none (resolver default + canonical declaration) and vehicle-mounted weapons are recognised (isVehicleWeapon). Offline-tested (tests/feat-f15-vehicle-gunnery-skillchallenge.test.mjs). Remaining gap: attacks.js passes the vehicle actor, so a gunner-crew actor's feat is not seen when the attack is fired from the vehicle (read-only combat layer).",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      },
      {
       "key": "proficiencyRules",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "\"Proficient with Vehicle Weapons while you are the Gunner\": VEHICLE_ROLE_PROFICIENCY_OVERRIDE has no reader (combat-roll-math proficiency is not role-aware; the hook module is also unregistered).",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "vehicle-actor/gunner routing in attacks.js and a role-aware proficiency input (protected combat code); live Foundry test of the reroll card",
     "problems": []
    },
    "certification": {
@@ -21486,6 +21775,9 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f03-grants-talent-evidence.test.mjs",
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs",
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs",
      "source-corrections-starship-tactics-make-a-break.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -21989,28 +22281,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "skill-use",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "DECEPTION_VS_WILL_FEAR_PUSH has no reader in the Skill Engine.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Skill Engine reader for DECEPTION_VS_WILL_FEAR_PUSH",
     "problems": []
    },
    "certification": {
@@ -22040,7 +22335,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -22667,28 +22964,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "DATA_MIGRATION_REQUIRED",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "DATA_MIGRATION_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "see effect notes",
     "problems": []
    },
    "certification": {
@@ -22717,7 +23017,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -22996,7 +23298,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -23352,37 +23656,49 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "FOUNDRY_TEST_REQUIRED",
+    "reviewed": true,
+    "family": "condition-track-actions",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_ERROR_ERRATA_RESOLVED",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.conditionTrack:SUPPRESS_EXTRA_IMPLANT_CT_STEP",
-      "status": "UNREVIEWED",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "KotOR CG. Implant Training suppresses the extra implant Condition Track step through ConditionTrackRules.resolveConditionShift (offline-tested, tests/implant-training-condition-track.test.mjs).",
       "gaps": [],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-FEA-022"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      },
      {
       "key": "resourceRules.defense:SUPPRESS_IMPLANT_WILL_PENALTY",
-      "status": "UNREVIEWED",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "Owner ruling 2026-12-14 (AUD-RQ-FEA-022): characters with Implant Training do not suffer the -2 Will penalty; preserve the existing conditional suppression (ImplantRules.getWillDefensePenalty). Preserved and not changed; the feat Benefit text is not rewritten. Test coverage for active/inactive implant and feat removal is still owed.",
       "gaps": [],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-FEA-022"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      }
     ],
     "gaps": [],
-    "rulesQuestions": [],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-022"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner ruling applied; live test",
     "problems": []
    },
    "certification": {
@@ -23400,7 +23716,10 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f09-defense-evidence.test.mjs",
+     "implant-training-condition-track.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -23589,7 +23908,8 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "canonical-prerequisite-index.test.mjs"
+     "canonical-prerequisite-index.test.mjs",
+     "feat-f07-attack-modifier-review.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -24554,28 +24874,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "DATA_MIGRATION_REQUIRED",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "DATA_MIGRATION_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "see effect notes",
     "problems": []
    },
    "certification": {
@@ -24605,6 +24928,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-use-declarations-printed-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -24713,21 +25037,24 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "grants",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Unknown Regions p.27. Wave 4 (F03/F16): the grants carrier is dead (executionModel PASSIVE, UnlockAdapter rejects it); no weapon-proficiency override or improvised identity exists, and the +1d6 on hit has no extra-damage-dice consumer (a calculation, not manual-eligible).",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      },
      {
@@ -24743,7 +25070,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "see effect notes",
     "problems": []
    },
    "certification": {
@@ -24770,7 +25097,12 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f03-grants-consumer-evidence.test.mjs",
+     "feat-f03-w4-grants-behavior.test.mjs",
+     "feat-f16-cross-domain-evidence.test.mjs",
+     "feat-f16-wave4-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -24927,7 +25259,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -25071,6 +25406,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f07-attack-modifier-review.test.mjs",
      "inborn-resilience-defense.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -25274,7 +25610,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f09-defense-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -25309,7 +25647,7 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
    "packCarriers": [
-    "gmManaged",
+    "conditionalDefenseBonuses",
     "archived_triggeredDefenseRules"
    ],
    "packRuleTypes": [],
@@ -25335,20 +25673,25 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "0365722a629eed1f:gmManaged:carrier:-",
-     "carrier": "gmManaged",
-     "type": null,
+     "effectId": "0365722a629eed1f:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
+     "carrier": "conditionalDefenseBonuses",
+     "type": "CONDITIONAL_DEFENSE_BONUS",
      "id": null,
      "source": "pack",
-     "contract": "gmManaged carrier (owner = its literal consumers)",
+     "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/utils/combat-actions-mapper.js",
-      "scripts/engine/combat/workflow/combat-action-normalizer.js",
-      "scripts/engine/combat/workflow/combat-context-builder.js"
+      "scripts/engine/feats/check-specific-defense.js",
+      "scripts/engine/feats/timed-defense-bonuses.js"
      ],
-     "consumerFunction": "_normalizeAction",
-     "ownerHint": null,
-     "fieldsDeclared": [],
+     "consumerFunction": null,
+     "ownerHint": "ForceExecutor",
+     "fieldsDeclared": [
+      "targets",
+      "value",
+      "bonusType",
+      "requiresContextFlags",
+      "duration"
+     ],
      "fieldsUnreadByContract": []
     },
     {
@@ -25383,14 +25726,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "FOUNDRY_TEST_REQUIRED",
+    "reviewed": true,
+    "family": "conditional-defense",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
+     {
+      "key": "conditionalDefenseBonuses",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "RECG p.34. Wave 3 (F09): +2 circumstance Fortitude declared through the existing ECG-025A timed-defense applier (declared flag attackOrCheckFailedAgainstFortitude). PARTIAL: no UI declares the failed check; the certification contract type for these declarations needs a protected amendment.",
+      "gaps": [],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT",
+      "resolution": {
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
+      }
+     },
      {
       "key": "archived_triggeredDefenseRules",
       "status": "UNREVIEWED",
@@ -25404,7 +25760,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "declaring UI for the failed-check context; live Foundry test",
     "problems": []
    },
    "certification": {
@@ -25417,8 +25773,8 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "archived_triggeredDefenseRules carrier (owner = its literal consumers)",
-     "gmManaged carrier (owner = its literal consumers)"
+     "ForceExecutor",
+     "archived_triggeredDefenseRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [
@@ -25434,7 +25790,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f09-declared-timed-defense.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -25448,7 +25806,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/utils/combat-actions-mapper.js, scripts/engine/combat/workflow/combat-action-normalizer.js)"
+    "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -25469,6 +25827,7 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
    "packCarriers": [
+    "conditionalDefenseBonuses",
     "reactionRules"
    ],
    "packRuleTypes": [],
@@ -25493,6 +25852,29 @@
    ],
    "semanticCertified": true,
    "effects": [
+    {
+     "effectId": "d7a139003afc04b8:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
+     "carrier": "conditionalDefenseBonuses",
+     "type": "CONDITIONAL_DEFENSE_BONUS",
+     "id": null,
+     "source": "pack",
+     "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
+     "owners": [
+      "scripts/engine/feats/check-specific-defense.js",
+      "scripts/engine/feats/timed-defense-bonuses.js"
+     ],
+     "consumerFunction": null,
+     "ownerHint": "ForceExecutor",
+     "fieldsDeclared": [
+      "targets",
+      "valueFromAbility",
+      "bonusType",
+      "requiresContextFlags",
+      "oncePer",
+      "duration"
+     ],
+     "fieldsUnreadByContract": []
+    },
     {
      "effectId": "d7a139003afc04b8:reactionRules:TEMP_DEFENSE_BONUS_ABILITY_MOD:-",
      "carrier": "reactionRules",
@@ -25527,14 +25909,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "FOUNDRY_TEST_REQUIRED",
+    "reviewed": true,
+    "family": "conditional-defense",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
+     {
+      "key": "conditionalDefenseBonuses",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "GoI p.28. Wave 3 (F09): +CHA modifier (positive only) to Will until end of next turn, once per encounter, applied by declaration through the ECG-025A applier. PARTIAL: no declaring UI; trigger window not printed (table-adjudicated).",
+      "gaps": [],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT",
+      "resolution": {
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
+      }
+     },
      {
       "key": "reactionRules",
       "status": "UNREVIEWED",
@@ -25548,7 +25943,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "declaring UI; trigger window is not printed; live test",
     "problems": []
    },
    "certification": {
@@ -25561,6 +25956,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
+     "ForceExecutor",
      "reaction engine"
     ],
     "everyEffectHasConsumer": false,
@@ -25578,7 +25974,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f09-declared-timed-defense.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -25592,7 +25990,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -25683,21 +26081,24 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "skill-substitution",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "SOURCE_INTERNAL_CONFLICT",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseSubstitutions",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "FUCG p.33. The Perception-for-Gather-Information substitution is implemented and tested (SkillFeatResolver.resolveSkillUseSubstitution). The considered-trained, reroll-substitution and time-reduction clauses are declared in the pack but no script reads them (skill-effect-schema: substitution never implies training). Prerequisites are SOURCE_INTERNAL_CONFLICT (table vs entry) and remain with the owner.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      },
      {
@@ -25713,7 +26114,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Skill Engine readers for CONSIDERED_TRAINED-on-substitution, REROLL_SUBSTITUTION and TIME_REDUCTION; owner ruling on prerequisites",
     "problems": []
    },
    "certification": {
@@ -25740,8 +26141,10 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-skill-clause-coverage.test.mjs",
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "feat-tags-pass2-owner-adjudication.test.mjs",
-     "skill-gather-information-substitution.test.mjs"
+     "feat-w4-f05-unreviewed-classification.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -25873,6 +26276,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs",
      "phase5-full-attack-message-state.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -26034,6 +26438,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f16-wave4-evidence.test.mjs",
      "instinctive-defense-temporary-effect.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -26246,28 +26651,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "DATA_MIGRATION_REQUIRED",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "DATA_MIGRATION_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "see effect notes",
     "problems": []
    },
    "certification": {
@@ -26295,6 +26703,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-use-declarations-printed-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -26461,9 +26870,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-b4b-damage-ct-rules.test.mjs",
+     "feat-f08-damage-family.test.mjs",
      "prerequisite-nested-compiled-records.test.mjs",
-     "talent-feat-phase3-final-adjudication.test.mjs",
-     "vehicle-universal-phase4e-p27-ion-damage.test.mjs"
+     "talent-feat-phase3-final-adjudication.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -27744,7 +28153,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -27890,7 +28302,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -28140,28 +28554,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+    "reviewed": true,
+    "family": "action-rule",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "actionRules",
-      "status": "UNREVIEWED",
+      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "evidence": null,
+      "note": "S&V p.23. usesPerEncounter:1 is read by no limiter. A once-per-encounter gate + one-attack adapter exists offline (held, snapshot in project files swarm/held/F10) but has no production caller, so it fails the testOnlyRuntimeModules ratchet and is not integrated. Executable without a protected change once a sheet/card caller exists.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "wire a production caller (sheet/action card); adapter held outside PR #1201",
     "problems": []
    },
    "certification": {
@@ -28179,7 +28596,10 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -28916,8 +29336,8 @@
     "testsNamingFeat": [
      "_scratch3.mjs",
      "feat-b3a-weapon-rules.test.mjs",
-     "weapon-phase-5d-h-executable-field-closure.test.mjs",
-     "weapon-phase-5d-i-b-wielding-activation-threat.test.mjs"
+     "feat-f14-equipment-weapon-feats.test.mjs",
+     "weapon-phase-5d-h-executable-field-closure.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -29063,7 +29483,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2a-attack-options.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -29260,7 +29681,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2c-attack-option-fields.test.mjs"
+     "feat-b2c-attack-option-fields.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -29474,8 +29896,8 @@
     "testsNamingFeat": [
      "armor-hydration-hotfix-shadow-authority-removal.test.mjs",
      "damage-modifier-ssot.test.mjs",
-     "feat-m1c-passive-defense-family.test.mjs",
-     "feat-v2-contract-probes.test.mjs"
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs",
+     "feat-f08-damage-family.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -29655,6 +30077,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-f08-damage-family.test.mjs",
      "feat-m1c-passive-defense-family.test.mjs",
      "feat-v2-contract-probes.test.mjs"
     ],
@@ -29836,6 +30259,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-f08-damage-family.test.mjs",
      "feat-m1c-passive-defense-family.test.mjs",
      "feat-v2-contract-probes.test.mjs"
     ],
@@ -30247,7 +30671,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f09-defense-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -30974,7 +31400,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -31551,7 +31979,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -32013,7 +32443,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -32107,28 +32540,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "DATA_MIGRATION_REQUIRED",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "reactionRules",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "DATA_MIGRATION_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "see effect notes",
     "problems": []
    },
    "certification": {
@@ -32157,7 +32593,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -32766,7 +33204,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -32933,7 +33374,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -33293,28 +33737,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "reaction-rule",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "actionRules",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "GaW p.24. First-time-per-encounter Endurance check (DC = incoming damage) to stay at 1 HP needs a reaction hook BEFORE reduction to 0 HP in damage resolution; applying it afterwards would trigger 0-HP side effects.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "pre-0-HP reaction interception (EXT-3)",
     "problems": []
    },
    "certification": {
@@ -33332,7 +33779,10 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -34013,6 +34463,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f12-reactions-riders-evidence.test.mjs",
      "table-resolved-combat-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -35157,6 +35608,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f12-reactions-riders-evidence.test.mjs",
      "prerequisite-nested-compiled-records.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -35651,7 +36103,7 @@
      "feat-b2a-attack-options.test.mjs",
      "feat-b2c-attack-option-fields.test.mjs",
      "feat-b3a-weapon-rules.test.mjs",
-     "feat-phase1-equipment-compatibility.test.mjs"
+     "feat-f14-equipment-weapon-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -36663,11 +37115,14 @@
     "effects": [
      {
       "key": "modifiers:ability.str",
-      "status": "UNREVIEWED",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "FUCG p.34. Wave 4 (F05): +4 Strength only while raging, no double application with the Climb/Jump/Swim skill bonuses; offline tested.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      },
      {
@@ -36731,6 +37186,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-m1c-skill-family.test.mjs",
+     "feat-w4-f05-unreviewed-classification.test.mjs",
      "powerful-rage-strength-check.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -37457,7 +37913,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "damage-resolution-flags-governed.test.mjs"
+     "damage-resolution-flags-governed.test.mjs",
+     "feat-f12-reactions-riders-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -37708,6 +38165,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
+     "feat-w4-f05-unreviewed-classification.test.mjs",
      "skill-take-x-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -37810,11 +38269,13 @@
       "key": "riderRules",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "Legacy Era CG p.36 (text matches). EXECUTES once: the Crush maneuver (crushPinnedOpponent, replaced whole by grapple-runtime-patches.js) applies -1 CT via ActorEngine.applyConditionShift when the attacker has the feat, in addition to the Crush damage. Identity/rule-gated; the pack declaration is unread (ECG-020 convergence). Crush damage itself carries ECG-020 part E.",
+      "note": "Legacy Era CG p.36 (text matches). EXECUTES once: the Crush maneuver (crushPinnedOpponent, replaced whole by grapple-runtime-patches.js) applies -1 CT via ActorEngine.applyConditionShift when the attacker has the feat, in addition to the Crush damage. Identity/rule-gated; the pack declaration is unread (ECG-020 convergence). Crush damage itself carries ECG-020 part E. | Owner ruling 2026-12-14 (AUD-RQ-FEA-021): the -1 step applies once, via ConditionEngine/ActorEngine, only when a successful Pin and Crush are used as part of the same qualifying grapple resolution; not on every Crush by the holder and not on a later independent Crush vs an already pinned target. Current SWSEGrappling.crushPinnedOpponent fires on any Crush by the holder (requiresConcurrentFeatUse is read by nothing). Fix is a separate protected grapple amendment.",
       "gaps": [
        "ECG-020"
       ],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-FEA-021"
+      ],
       "resolution": {
        "category": "UNRESOLVED",
        "blocker": "ENGINE_CONTRACT_GAP"
@@ -37824,7 +38285,9 @@
     "gaps": [
      "ECG-020"
     ],
-    "rulesQuestions": [],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-021"
+    ],
     "foundryTestsRequired": [],
     "nextAction": "general workstream: ECG-020 convergence; live Foundry test.",
     "problems": []
@@ -37851,7 +38314,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f12-reactions-riders-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -37889,7 +38354,6 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
    "packCarriers": [
-    "actionRules",
     "combatActions",
     "combatActionCardSource",
     "combatActionCardNotes"
@@ -37918,23 +38382,6 @@
    ],
    "semanticCertified": true,
    "effects": [
-    {
-     "effectId": "4be60753991eec43:actionRules:FULL_ATTACK_AFTER_MOVEMENT:-",
-     "carrier": "actionRules",
-     "type": "FULL_ATTACK_AFTER_MOVEMENT",
-     "id": null,
-     "source": "pack",
-     "contract": "actionRules carrier (owner = its literal consumers)",
-     "owners": [],
-     "consumerFunction": null,
-     "ownerHint": "combat action eligibility / reaction engine",
-     "fieldsDeclared": [
-      "cost"
-     ],
-     "fieldsUnreadByContract": [
-      "cost"
-     ]
-    },
     {
      "effectId": "4be60753991eec43:combatActions:carrier:rapid-assault-standard-full-attack",
      "carrier": "combatActions",
@@ -37994,37 +38441,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "FOUNDRY_TEST_REQUIRED",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE_SUMMARY_NEEDS_MECHANICAL_REWRITE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
-      "key": "actionRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": [],
-      "resolution": {
-       "category": "NOT_ASSESSED"
-      }
-     },
-     {
       "key": "combatActions",
-      "status": "UNREVIEWED",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "Wave 5: canonical production record corrected to the certified Saga Edition FAQ (official optional rule) E2 text: the FULL_ATTACK_AFTER_MOVEMENT declaration is removed and the manual Use / Note card now states exactly two attacks as a standard action for one Force Point with normal multiattack penalties. Execution remains manual (no executor; the card makes no automation claim). Remaining: the optional-rule action declaration still lives in the Unknown Regions normalization module (sourcebook-specific ownership, relocation is a later refactor); manual-resolution certification needs recorded owner authority.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "live Foundry test of the manual card; relocate the optional-rule declaration out of the Unknown Regions module",
     "problems": []
    },
    "certification": {
@@ -38037,25 +38478,18 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "combat action eligibility / reaction engine",
      "combatActionCardNotes carrier (owner = its literal consumers)",
      "combatActionCardSource carrier (owner = its literal consumers)",
      "combatActions carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "4be60753991eec43:actionRules:FULL_ATTACK_AFTER_MOVEMENT:-",
-      "unread": [
-       "cost"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "canonical-prerequisite-index.test.mjs",
-     "prerequisite-nested-compiled-records.test.mjs",
-     "talent-feat-pass3b-2c-owner-adjudication.test.mjs"
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs",
+     "prerequisite-nested-compiled-records.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -38907,6 +39341,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-b2c-attack-option-fields.test.mjs",
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs",
      "phase-5c-ratchet-feat-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -39464,28 +39899,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-rider",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_ERROR",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "manual:benefit",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "The +2 competence on the next attack against the missed target has no consumer; the hook module is unregistered (registering it would create false automation).",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "consumer for the MISS_RIDER mark; owner decision to register the orphan hook module",
     "problems": []
    },
    "certification": {
@@ -39501,7 +39939,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -39580,28 +40020,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "action-rule",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "actionRules",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "DR 10 by reaction when behind cover: no feat-side carrier for reaction DR (same family as ECG-014 part B).",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "reaction DR carrier",
     "problems": []
    },
    "certification": {
@@ -40260,6 +40703,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs",
      "skill-use-declarations-printed-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -40396,6 +40840,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f13-movement-claims-and-manual.test.mjs",
      "weapon-phase-5d-i-c-c-reaction-defense.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -41015,7 +41460,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "feat-b2c-attack-option-fields.test.mjs"
+     "feat-b2c-attack-option-fields.test.mjs",
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -41139,7 +41585,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "stay-up-legacy-listener-retired.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -41202,10 +41650,10 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-rider",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [
      "PREREQUISITE_UNRECONCILED (prerequisite census)"
     ],
@@ -41214,18 +41662,21 @@
     "effects": [
      {
       "key": "manual:benefit",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "No Full Attack caller supplies firstAttackHit, the same-target flag or the chosen Double Attack weapon; orphan rider hook.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Full Attack context (first hit, same target, chosen weapon)",
     "problems": []
    },
    "certification": {
@@ -41242,7 +41693,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "damage-modifier-ssot.test.mjs"
+     "damage-modifier-ssot.test.mjs",
+     "feat-f16-cross-domain-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -41650,21 +42102,24 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "hook:SENSOR_LINK_ACTION:sensorLinkBroadcast",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "SGD p.24. Wave 4 (F10/F16): nothing applies mutualSensorLinkPerceptionBonus to a skill check (Skill Engine read-only); the droid combat-action card lists the action executable with no executor (false-automation risk in a protected adapter). Broadcast/aid-another without line of sight is table-resolved.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      },
      {
@@ -41680,7 +42135,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "see effect notes",
     "problems": []
    },
    "certification": {
@@ -41709,6 +42164,9 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs",
+     "feat-f16-wave4-evidence.test.mjs",
      "prerequisite-nested-compiled-records.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -41854,7 +42312,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2a-attack-options.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -42261,21 +42720,24 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "droid-combat",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "hook:VEHICLE_SHIELD_DAMAGE_REDUCTION_REACTION:shieldSurgeDirectLinkReaction",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "SGD p.25. No consumer: getDroidShieldRiders only returns descriptors and the combat action card claims executable/resolutionMode shieldDamageReduction with no executor (false-automation risk, read-only droid-combat-action-adapter). The use-time scomp/direct data link to the vehicle is not part of the static prerequisite grammar and stays unresolved (owner direction 2026-12-14).",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      },
      {
@@ -42291,7 +42753,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "vehicle damage pipeline reaction point after shields; correct the card that claims executable",
     "problems": []
    },
    "certification": {
@@ -42330,6 +42792,7 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "combat-action-eligibility.test.mjs",
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs",
      "prerequisite-nested-compiled-records.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -42872,28 +43335,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "reaction-rule",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "reactionRules",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "-2 to all defenses of enemies within 6 squares: no vocabulary for timed defense penalties on other actors.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "target-side timed defense penalty vocabulary",
     "problems": []
    },
    "certification": {
@@ -43004,28 +43470,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "FOUNDRY_TEST_REQUIRED",
+    "reviewed": true,
+    "family": "skill-procedure",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_ERROR",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillChallengeRules",
-      "status": "UNREVIEWED",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "GoI p.29. SkillChallengeFeatHooks/SkillChallengeEngine offer it on a catastrophic failure as a GM-confirmed review-card action: counts as one failure instead of two, once per challenge per hero. The failure-by-15+ threshold is not modelled (numerically equivalent). Offline-tested.",
       "gaps": [],
       "rules": [],
+      "adjudication": "DECLARED_CONTEXT",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "live Foundry test; correct the vague canonical description",
     "problems": []
    },
    "certification": {
@@ -43050,7 +43520,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -43131,28 +43603,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "FOUNDRY_TEST_REQUIRED",
+    "reviewed": true,
+    "family": "skill-procedure",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_ERROR",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillChallengeRules",
-      "status": "UNREVIEWED",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "GoI p.29. Offered when a failure would reach the challenge failure limit (printed text: third failure); reroll-keep-better is applied by the GM; once per challenge. Offline-tested.",
       "gaps": [],
       "rules": [],
+      "adjudication": "DECLARED_CONTEXT",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "live Foundry test",
     "problems": []
    },
    "certification": {
@@ -43177,7 +43653,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -43256,28 +43734,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "FOUNDRY_TEST_REQUIRED",
+    "reviewed": true,
+    "family": "skill-procedure",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillChallengeRules",
-      "status": "UNREVIEWED",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "GoI p.29. Removes one failure when one exists, once per challenge, GM decides narrative eligibility. Offline-tested.",
       "gaps": [],
       "rules": [],
+      "adjudication": "DECLARED_CONTEXT",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "live Foundry test",
     "problems": []
    },
    "certification": {
@@ -43302,7 +43784,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -43555,9 +44039,10 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f03-grants-consumer-evidence.test.mjs",
+     "feat-f03-w4-grants-behavior.test.mjs",
      "follower-house-rules.test.mjs",
-     "modifier-breakdown-builder.test.mjs",
-     "npc-v2-convergence.test.mjs"
+     "modifier-breakdown-builder.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -44875,9 +45360,9 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "feat-b2a-attack-options.test.mjs",
+     "feat-f08-damage-family.test.mjs",
      "feat-f08-riflemaster-existing-actors.test.mjs",
-     "feat-f08-sport-hunter-prerequisite.test.mjs",
-     "feat-f08-sport-hunter.test.mjs"
+     "feat-f08-sport-hunter-prerequisite.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -45528,6 +46013,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f08-damage-family.test.mjs",
      "table-resolved-combat-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -45797,6 +46283,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs",
      "source-corrections-starship-tactics-make-a-break.test.mjs",
      "starship-maneuver-wis-canonical-reader.test.mjs"
     ],
@@ -45986,7 +46473,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -46033,8 +46522,7 @@
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [
-    "scripts/engine/combat/damage-resolution-engine.js",
-    "scripts/engine/feats/feat-action-listeners.js"
+    "scripts/engine/combat/damage-resolution-engine.js"
    ],
    "prerequisites": "Trained in Endurance.",
    "semanticTags": [
@@ -46074,28 +46562,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "reaction-rule",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "reactionRules",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Wave 2 (F11): the legacy swse.damage-before listener awaited a Dialog inside Hooks.callAll (not awaited), so the player paid the cost and never got half damage; retired. DamageResolutionEngine.resolveDamage with options.stayUp is the single executor (offline-tested). No damage-application surface passes options.stayUp yet, so Stay Up is not player-reachable (PARTIAL).",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "UI/damage-application surface must pass options.stayUp; live test",
     "problems": []
    },
    "certification": {
@@ -46123,7 +46614,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "damage-resolution-flags-governed.test.mjs"
+     "damage-resolution-flags-governed.test.mjs",
+     "stay-up-legacy-listener-retired.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -46796,6 +47288,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f02-gungan-weapon-master-fp-die.test.mjs",
      "feat-m1c-resource-family.test.mjs",
      "phase-5c-ratchet-feat-contracts.test.mjs",
      "skill-force-point-die-upgrade.test.mjs"
@@ -47090,7 +47583,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -47914,7 +48410,9 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-f08-tactical-advantage-devastating-bellow.test.mjs"
+     "feat-f08-damage-family.test.mjs",
+     "feat-f08-tactical-advantage-devastating-bellow.test.mjs",
+     "feat-f08-wave4-unreviewed.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -49843,28 +50341,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "DATA_MIGRATION_REQUIRED",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "actionRules",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "DATA_MIGRATION_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "see effect notes",
     "problems": []
    },
    "certification": {
@@ -49892,7 +50393,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -50658,7 +51161,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -50841,6 +51346,8 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "droid-action-card-economy.test.mjs",
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs",
      "prerequisite-nested-compiled-records.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -52190,7 +52697,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -52310,37 +52820,43 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "rules:REACTION:-",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Core p.89. Wave 4 (F03): no reaction consumer for Pilot-check hit negation once per round, and no pilot-operated vehicle-weapon proficiency input.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      },
      {
       "key": "rules:PROFICIENCY_GRANT:-",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Core p.89. Wave 4 (F03): no pilot-operated vehicle-weapon proficiency input in the proficiency resolver.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "see effect notes",
     "problems": []
    },
    "certification": {
@@ -52376,6 +52892,8 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-f03-grants-talent-evidence.test.mjs",
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs",
      "mentor-survey-prestige.test.mjs",
      "source-corrections-starship-tactics-make-a-break.test.mjs"
     ],
@@ -52877,28 +53395,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "FOUNDRY_TEST_REQUIRED",
+    "reviewed": true,
+    "family": "wave4",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "modifiers:defense.will",
-      "status": "UNREVIEWED",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "RECG p.36. Wave 4 (F09): +2 morale Will while wielding an Atlatl or Cesta, applied by DefenseCalculator from a declared/readied weapon context; offline tested. The static sheet never shows it. Whether combat UI supplies the weapon context at defense time is untested.",
       "gaps": [],
       "rules": [],
+      "adjudication": "DECLARED_CONTEXT",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "see effect notes",
     "problems": []
    },
    "certification": {
@@ -52917,7 +53439,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "bothan-will-defense.test.mjs"
+     "bothan-will-defense.test.mjs",
+     "feat-f09-warrior-heritage.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -53886,7 +54409,10 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "canonical-prerequisite-index.test.mjs"
+     "canonical-prerequisite-index.test.mjs",
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f07-attack-modifier-review.test.mjs",
+     "feat-f10-action-economy-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -54444,28 +54970,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-rider",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "SOURCE_INTERNAL_CONFLICT",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "manual:benefit",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "No consumer for the withdraw restriction; orphan hook module.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "consumer for the withdraw restriction",
     "problems": []
    },
    "certification": {
@@ -54481,7 +55010,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -54973,7 +55504,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2c-attack-option-fields.test.mjs"
+     "feat-b2c-attack-option-fields.test.mjs",
+     "feat-f12-reactions-riders-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

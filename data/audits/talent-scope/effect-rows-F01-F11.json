@@ -1213,7 +1213,7 @@
    },
    "status": "EXTRACTED_NOT_VERIFIED",
    "featMatrix": [
-    "reactionRules=UNREVIEWED/UNRESOLVED"
+    "reactionRules=ENGINE_CONTRACT_GAP/UNRESOLVED"
    ]
   },
   {
@@ -2870,7 +2870,7 @@
    },
    "status": "EXTRACTED_NOT_VERIFIED",
    "featMatrix": [
-    "reactionRules=UNREVIEWED/UNRESOLVED"
+    "reactionRules=DATA_MIGRATION_REQUIRED/UNRESOLVED"
    ]
   },
   {
@@ -3456,8 +3456,8 @@
    },
    "status": "EXTRACTED_NOT_VERIFIED",
    "featMatrix": [
-    "resourceRules.defense:SUPPRESS_IMPLANT_WILL_PENALTY=UNREVIEWED/UNRESOLVED",
-    "resourceRules.conditionTrack:SUPPRESS_EXTRA_IMPLANT_CT_STEP=UNREVIEWED/UNRESOLVED"
+    "resourceRules.defense:SUPPRESS_IMPLANT_WILL_PENALTY=FOUNDRY_TEST_REQUIRED/UNRESOLVED",
+    "resourceRules.conditionTrack:SUPPRESS_EXTRA_IMPLANT_CT_STEP=FOUNDRY_TEST_REQUIRED/UNRESOLVED"
    ]
   },
   {
@@ -3477,8 +3477,8 @@
    },
    "status": "EXTRACTED_NOT_VERIFIED",
    "featMatrix": [
-    "resourceRules.defense:SUPPRESS_IMPLANT_WILL_PENALTY=UNREVIEWED/UNRESOLVED",
-    "resourceRules.conditionTrack:SUPPRESS_EXTRA_IMPLANT_CT_STEP=UNREVIEWED/UNRESOLVED"
+    "resourceRules.defense:SUPPRESS_IMPLANT_WILL_PENALTY=FOUNDRY_TEST_REQUIRED/UNRESOLVED",
+    "resourceRules.conditionTrack:SUPPRESS_EXTRA_IMPLANT_CT_STEP=FOUNDRY_TEST_REQUIRED/UNRESOLVED"
    ]
   },
   {

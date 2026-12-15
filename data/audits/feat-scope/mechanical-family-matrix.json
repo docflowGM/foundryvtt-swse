@@ -4,22 +4,22 @@
   "note": "Derived view; the inputs remain the only sources of truth. Family labels are inferred planning groups; completion is never assigned here.",
   "totals": {
     "scopedFeats": 323,
-    "effects": 443,
+    "effects": 448,
     "byClassification": {
-      "PENDING_REVIEW": 86,
-      "MISSING": 24,
-      "NEEDS_CORRECTION": 42,
-      "PARTIAL": 67,
+      "MISSING": 31,
+      "PENDING_REVIEW": 40,
+      "NEEDS_CORRECTION": 69,
+      "PARTIAL": 79,
       "BLOCKED": 30,
       "VERIFIED": 35,
       "ADVISORY": 39
     },
     "byMode": {
-      "UNRESOLVED": 256,
+      "UNRESOLVED": 252,
       "AUTOMATED": 49,
       "MANUAL": 73,
       "AUTOMATED_PARTIAL": 26,
-      "DECLARED_CONTEXT": 39
+      "DECLARED_CONTEXT": 48
     }
   },
   "families": {
@@ -74,8 +74,8 @@
         "AUD-RQ-FEA-004",
         "AUD-RQ-FEA-012"
       ],
-      "unreviewedEffects": 4,
-      "effectsWithConsumer": 12,
+      "unreviewedEffects": 3,
+      "effectsWithConsumer": 13,
       "topCarriers": [
         [
           "rules",
@@ -106,7 +106,7 @@
         "ECG-029"
       ],
       "openRulesQuestions": [],
-      "unreviewedEffects": 7,
+      "unreviewedEffects": 3,
       "effectsWithConsumer": 11,
       "topCarriers": [
         [
@@ -156,9 +156,9 @@
       "byMode": {
         "AUTOMATED": 5,
         "AUTOMATED_PARTIAL": 3,
-        "DECLARED_CONTEXT": 0,
+        "DECLARED_CONTEXT": 1,
         "MANUAL": 18,
-        "UNRESOLVED": 22
+        "UNRESOLVED": 21
       },
       "openGaps": [
         "ECG-034"
@@ -168,7 +168,7 @@
         "AUD-RQ-FEA-013",
         "AUD-RQ-SKL-007"
       ],
-      "unreviewedEffects": 18,
+      "unreviewedEffects": 6,
       "effectsWithConsumer": 17,
       "topCarriers": [
         [
@@ -214,9 +214,10 @@
         "ECG-032"
       ],
       "openRulesQuestions": [
+        "AUD-RQ-FEA-024",
         "AUD-RQ-SKL-005"
       ],
-      "unreviewedEffects": 6,
+      "unreviewedEffects": 5,
       "effectsWithConsumer": 28,
       "topCarriers": [
         [
@@ -297,14 +298,14 @@
     },
     "F08": {
       "label": "Damage bonuses, extra dice, DR and damage thresholds",
-      "feats": 21,
-      "effects": 34,
+      "feats": 22,
+      "effects": 36,
       "byMode": {
         "AUTOMATED": 5,
         "AUTOMATED_PARTIAL": 3,
         "DECLARED_CONTEXT": 1,
         "MANUAL": 10,
-        "UNRESOLVED": 15
+        "UNRESOLVED": 17
       },
       "openGaps": [
         "ECG-014",
@@ -315,7 +316,7 @@
         "AUD-RQ-FEA-003",
         "AUD-RQ-FEA-011"
       ],
-      "unreviewedEffects": 6,
+      "unreviewedEffects": 7,
       "effectsWithConsumer": 20,
       "topCarriers": [
         [
@@ -324,7 +325,7 @@
         ],
         [
           "hook",
-          7
+          8
         ],
         [
           "resourceRules",
@@ -336,7 +337,7 @@
         ],
         [
           "actionRules",
-          1
+          2
         ],
         [
           "damageResolutionRules",
@@ -346,14 +347,14 @@
     },
     "F09": {
       "label": "Defense bonuses and conditional defenses",
-      "feats": 32,
-      "effects": 39,
+      "feats": 28,
+      "effects": 35,
       "byMode": {
         "AUTOMATED": 11,
         "AUTOMATED_PARTIAL": 0,
-        "DECLARED_CONTEXT": 2,
+        "DECLARED_CONTEXT": 3,
         "MANUAL": 0,
-        "UNRESOLVED": 26
+        "UNRESOLVED": 21
       },
       "openGaps": [
         "ECG-003",
@@ -363,14 +364,15 @@
         "ECG-025"
       ],
       "openRulesQuestions": [
-        "AUD-RQ-FEA-013"
+        "AUD-RQ-FEA-013",
+        "AUD-RQ-FEA-022"
       ],
-      "unreviewedEffects": 15,
-      "effectsWithConsumer": 24,
+      "unreviewedEffects": 7,
+      "effectsWithConsumer": 23,
       "topCarriers": [
         [
           "modifiers",
-          13
+          12
         ],
         [
           "rules",
@@ -385,39 +387,40 @@
           3
         ],
         [
-          "reactionRules",
+          "resourceRules",
           3
         ],
         [
-          "resourceRules",
-          3
+          "actionRules",
+          1
         ]
       ]
     },
     "F10": {
       "label": "Combat actions, action economy, multi-attack",
-      "feats": 41,
-      "effects": 49,
+      "feats": 40,
+      "effects": 47,
       "byMode": {
         "AUTOMATED": 0,
         "AUTOMATED_PARTIAL": 0,
         "DECLARED_CONTEXT": 0,
         "MANUAL": 7,
-        "UNRESOLVED": 42
+        "UNRESOLVED": 40
       },
       "openGaps": [
         "ECG-014",
         "ECG-019",
+        "ECG-020",
         "ECG-030",
         "ECG-031"
       ],
       "openRulesQuestions": [],
-      "unreviewedEffects": 31,
+      "unreviewedEffects": 20,
       "effectsWithConsumer": 6,
       "topCarriers": [
         [
           "actionRules",
-          25
+          23
         ],
         [
           "hook",
@@ -443,42 +446,47 @@
     },
     "F11": {
       "label": "Conditions, Condition Track and recovery",
-      "feats": 13,
-      "effects": 13,
+      "feats": 18,
+      "effects": 22,
       "byMode": {
         "AUTOMATED": 0,
         "AUTOMATED_PARTIAL": 0,
-        "DECLARED_CONTEXT": 0,
+        "DECLARED_CONTEXT": 4,
         "MANUAL": 0,
-        "UNRESOLVED": 13
+        "UNRESOLVED": 18
       },
       "openGaps": [
         "ECG-025"
       ],
       "openRulesQuestions": [
-        "AUD-RQ-FEA-015"
+        "AUD-RQ-FEA-015",
+        "AUD-RQ-FEA-022"
       ],
-      "unreviewedEffects": 5,
-      "effectsWithConsumer": 12,
+      "unreviewedEffects": 7,
+      "effectsWithConsumer": 18,
       "topCarriers": [
         [
           "conditionalDefenseBonuses",
-          5
+          9
         ],
         [
           "resourceRules",
-          4
+          5
+        ],
+        [
+          "reactionRules",
+          3
         ],
         [
           "conditionNotes",
           2
         ],
         [
-          "conditions",
+          "archived_triggeredDefenseRules",
           1
         ],
         [
-          "reactionRules",
+          "conditions",
           1
         ]
       ]
@@ -499,9 +507,11 @@
         "ECG-020"
       ],
       "openRulesQuestions": [
-        "AUD-RQ-FEA-013"
+        "AUD-RQ-FEA-013",
+        "AUD-RQ-FEA-020",
+        "AUD-RQ-FEA-021"
       ],
-      "unreviewedEffects": 3,
+      "unreviewedEffects": 1,
       "effectsWithConsumer": 2,
       "topCarriers": [
         [
@@ -547,7 +557,7 @@
         "AUD-RQ-FEA-003",
         "AUD-RQ-FEA-010"
       ],
-      "unreviewedEffects": 5,
+      "unreviewedEffects": 4,
       "effectsWithConsumer": 7,
       "topCarriers": [
         [
@@ -608,15 +618,15 @@
       "byMode": {
         "AUTOMATED": 0,
         "AUTOMATED_PARTIAL": 0,
-        "DECLARED_CONTEXT": 0,
+        "DECLARED_CONTEXT": 3,
         "MANUAL": 0,
-        "UNRESOLVED": 11
+        "UNRESOLVED": 8
       },
       "openGaps": [
         "ECG-033"
       ],
       "openRulesQuestions": [],
-      "unreviewedEffects": 10,
+      "unreviewedEffects": 3,
       "effectsWithConsumer": 3,
       "topCarriers": [
         [
@@ -667,7 +677,7 @@
         "AUD-RQ-FEA-013",
         "AUD-RQ-FEA-014"
       ],
-      "unreviewedEffects": 10,
+      "unreviewedEffects": 6,
       "effectsWithConsumer": 3,
       "topCarriers": [
         [
@@ -1528,12 +1538,14 @@
       "ruleType": "FORCE_POINT_DIE_STEP",
       "family": "F02",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "consumers": [
+        "scripts/engine/feats/force-point-feat-rules.js"
+      ],
+      "consumerPresent": true,
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -1541,7 +1553,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/feats/force-point-feat-rules.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 0
@@ -1644,8 +1656,8 @@
       "ruleType": "PROFICIENCY_GRANT",
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "MISSING",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/abilities/AbilityExecutionRouter.js",
@@ -1653,7 +1665,7 @@
         "scripts/engine/combat/features/combat-feature-contract.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -1676,8 +1688,8 @@
       "ruleType": "REACTION",
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "MISSING",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/abilities/AbilityExecutionRouter.js",
@@ -1685,7 +1697,7 @@
         "scripts/engine/combat/features/combat-feature-contract.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -1868,8 +1880,8 @@
       "ruleType": null,
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/apps/progression-framework/shell/invalidation-preview.js",
@@ -1877,7 +1889,7 @@
         "scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -1996,12 +2008,12 @@
       "ruleType": "NATURAL_WEAPON_UNLOCK",
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "MISSING",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -2216,12 +2228,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "canonical data correction",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -2304,12 +2316,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -2332,14 +2344,14 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/skills/skill-feat-resolver.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -2390,12 +2402,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -2450,12 +2462,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "canonical data correction",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -2948,12 +2960,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "canonical data correction",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3124,12 +3136,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "canonical data correction",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3269,14 +3281,14 @@
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
       "featClassification": "PARTIAL",
-      "effectStatus": "UNREVIEWED",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/abilities/passive/passive-adapter.js",
         "scripts/engine/effects/modifiers/ModifierEngine.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "live Foundry acceptance",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3331,12 +3343,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "canonical data correction",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3359,7 +3371,7 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
+      "featClassification": "NEEDS_CORRECTION",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
@@ -3387,14 +3399,14 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/skills/skill-feat-resolver.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3417,7 +3429,7 @@
       "ruleType": "DROID_FOCUS_CONTEXT_BONUS",
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PARTIAL",
+      "featClassification": "MISSING",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
@@ -3445,15 +3457,15 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PARTIAL",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "MISSING",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/feats/check-specific-defense.js",
         "scripts/engine/feats/timed-defense-bonuses.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3476,16 +3488,16 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PARTIAL",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "MISSING",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
+      "executionMode": "DECLARED_CONTEXT",
       "consumers": [
         "scripts/actors/derived/defense-calculator.js",
         "scripts/actors/derived/skill-focus-identity.js",
         "scripts/actors/npc/npc-profile-builder.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -4463,17 +4475,19 @@
       "ruleType": null,
       "family": "F06",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/customization/modification-v2-runtime/modification-effects.js",
         "scripts/engine/feats/meta-resource-feat-resolver.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "live Foundry acceptance",
       "gaps": [],
-      "rulesQuestions": [],
+      "rulesQuestions": [
+        "AUD-RQ-FEA-024"
+      ],
       "requiredTests": [
         "canonical identity/provenance stability",
         "generator determinism",
@@ -7909,7 +7923,7 @@
       "ruleType": "DAMAGE_THRESHOLD_REPLACEMENT_REACTION",
       "family": "F08",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
+      "featClassification": "PARTIAL",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
@@ -7937,7 +7951,7 @@
       "ruleType": "CONVERT_THRESHOLD_CT_STEP_TO_EXTRA_DAMAGE",
       "family": "F08",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
+      "featClassification": "PARTIAL",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [
@@ -7955,6 +7969,62 @@
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js, scripts/engine/abilities/passive/passive-adapter.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 0
+    },
+    {
+      "canonicalId": "289588197d691d64",
+      "feat": "Advantageous Cover",
+      "book": "The Force Unleashed Campaign Guide",
+      "page": 31,
+      "effectKey": "actionRules",
+      "carrier": "actionRules",
+      "ruleType": null,
+      "family": "F08",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [],
+      "consumerPresent": false,
+      "missing": "live Foundry acceptance",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (owner to be designated)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 1
+    },
+    {
+      "canonicalId": "289588197d691d64",
+      "feat": "Advantageous Cover",
+      "book": "The Force Unleashed Campaign Guide",
+      "page": 31,
+      "effectKey": "hook:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover",
+      "carrier": "hook",
+      "ruleType": "AREA_ATTACK_COVER_DAMAGE_NEGATION",
+      "family": "F08",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PARTIAL",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [],
+      "consumerPresent": false,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 0
@@ -8195,7 +8265,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 0
+      "featsSharingCapability": 1
     },
     {
       "canonicalId": "5bedd71f0eead6b9",
@@ -8866,34 +8936,6 @@
       "featsSharingCapability": 0
     },
     {
-      "canonicalId": "0365722a629eed1f",
-      "feat": "Increased Resistance",
-      "book": "Rebellion Era Campaign Guide",
-      "page": 34,
-      "effectKey": "archived_triggeredDefenseRules",
-      "carrier": "archived_triggeredDefenseRules",
-      "ruleType": null,
-      "family": "F09",
-      "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
-      "gaps": [],
-      "rulesQuestions": [],
-      "requiredTests": [
-        "canonical identity/provenance stability",
-        "generator determinism",
-        "single-application (no duplicate carrier) test",
-        "acquisition-path parity test",
-        "owner-engine behavior test (scripts/combat/utils/combat-actions-mapper.js, scripts/engine/combat/workflow/combat-action-normalizer.js)"
-      ],
-      "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 0
-    },
-    {
       "canonicalId": "08a15012d82f0d16",
       "feat": "Scion of Dorin",
       "book": "Rebellion Era Campaign Guide",
@@ -8925,7 +8967,7 @@
         "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "14f0d916e9228368",
@@ -8958,7 +9000,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "191aacaecaa92ce1",
@@ -9094,12 +9136,12 @@
       "ruleType": null,
       "family": "F09",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -9208,7 +9250,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "526109c14cc81285",
@@ -9220,12 +9262,12 @@
       "ruleType": null,
       "family": "F09",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -9236,7 +9278,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 2
+      "featsSharingCapability": 0
     },
     {
       "canonicalId": "5bedd71f0eead6b9",
@@ -9268,7 +9310,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/rule-types.js, scripts/engine/combat/combat-option-resolver.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "6335692284f98ec6",
@@ -9395,7 +9437,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/rule-types.js, scripts/engine/combat/combat-option-resolver.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "96666de28ba99b64",
@@ -9459,7 +9501,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/rule-types.js, scripts/engine/combat/combat-option-resolver.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "99e4f98cbcbdd9e1",
@@ -9589,16 +9631,16 @@
       "ruleType": null,
       "family": "F09",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
+      "executionMode": "DECLARED_CONTEXT",
       "consumers": [
         "scripts/actors/derived/defense-calculator.js",
         "scripts/actors/derived/derived-calculator.js",
         "scripts/engine/combat/combat-option-resolver.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -9609,7 +9651,7 @@
         "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "baff0da30d0bc8ee",
@@ -9735,8 +9777,8 @@
       "ruleType": "SUPPRESS_IMPLANT_WILL_PENALTY",
       "family": "F09",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/abilities/passive/passive-adapter.js",
@@ -9744,9 +9786,11 @@
         "scripts/engine/combat/damage-resolution-engine.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "live Foundry acceptance",
       "gaps": [],
-      "rulesQuestions": [],
+      "rulesQuestions": [
+        "AUD-RQ-FEA-022"
+      ],
       "requiredTests": [
         "canonical identity/provenance stability",
         "generator determinism",
@@ -9756,94 +9800,6 @@
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 0
-    },
-    {
-      "canonicalId": "d40dea327376ec90",
-      "feat": "Bothan Will",
-      "book": "Rebellion Era Campaign Guide",
-      "page": 31,
-      "effectKey": "modifiers:defense.will",
-      "carrier": "modifiers",
-      "ruleType": null,
-      "family": "F09",
-      "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
-      "consumers": [
-        "scripts/actors/derived/defense-calculator.js",
-        "scripts/actors/derived/derived-calculator.js",
-        "scripts/engine/combat/combat-option-resolver.js"
-      ],
-      "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
-      "gaps": [],
-      "rulesQuestions": [],
-      "requiredTests": [
-        "canonical identity/provenance stability",
-        "generator determinism",
-        "single-application (no duplicate carrier) test",
-        "acquisition-path parity test",
-        "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js)"
-      ],
-      "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
-    },
-    {
-      "canonicalId": "d7a139003afc04b8",
-      "feat": "Indomitable Personality",
-      "book": "Galaxy of Intrigue",
-      "page": 28,
-      "effectKey": "reactionRules",
-      "carrier": "reactionRules",
-      "ruleType": null,
-      "family": "F09",
-      "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
-      "gaps": [],
-      "rulesQuestions": [],
-      "requiredTests": [
-        "canonical identity/provenance stability",
-        "generator determinism",
-        "single-application (no duplicate carrier) test",
-        "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
-      ],
-      "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 2
-    },
-    {
-      "canonicalId": "e0cdeb7d44cf44fd",
-      "feat": "Brilliant Defense",
-      "book": "Galaxy of Intrigue",
-      "page": 25,
-      "effectKey": "reactionRules",
-      "carrier": "reactionRules",
-      "ruleType": null,
-      "family": "F09",
-      "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
-      "gaps": [],
-      "rulesQuestions": [],
-      "requiredTests": [
-        "canonical identity/provenance stability",
-        "generator determinism",
-        "single-application (no duplicate carrier) test",
-        "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
-      ],
-      "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 2
     },
     {
       "canonicalId": "e85f36d48d9c6989",
@@ -9904,7 +9860,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "f8e2a30390d870e7",
@@ -9935,7 +9891,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "f8e2a30390d870e7",
@@ -9966,7 +9922,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "f8e2a30390d870e7",
@@ -9997,7 +9953,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "ff8eaa4e2f6d1cf1",
@@ -10060,7 +10016,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "0214e9586b6c8bb5",
@@ -10206,7 +10162,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "1f594024b4757109",
@@ -10218,12 +10174,12 @@
       "ruleType": null,
       "family": "F10",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "MISSING",
+      "effectStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "runtime implementation",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -10234,7 +10190,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "225c535ebc74e54a",
@@ -10262,7 +10218,7 @@
         "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "2866d953b4b6245d",
@@ -10290,35 +10246,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
-    },
-    {
-      "canonicalId": "289588197d691d64",
-      "feat": "Advantageous Cover",
-      "book": "The Force Unleashed Campaign Guide",
-      "page": 31,
-      "effectKey": "actionRules",
-      "carrier": "actionRules",
-      "ruleType": null,
-      "family": "F10",
-      "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
-      "gaps": [],
-      "rulesQuestions": [],
-      "requiredTests": [
-        "canonical identity/provenance stability",
-        "generator determinism",
-        "single-application (no duplicate carrier) test",
-        "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
-      ],
-      "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "357807a5ceb77203",
@@ -10380,7 +10308,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "4330126d10dccd71",
@@ -10410,7 +10338,7 @@
         "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "44705a692e2f01a6",
@@ -10440,7 +10368,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "44cce39d67c0979d",
@@ -10475,41 +10403,13 @@
       "feat": "Rapid Assault",
       "book": "Saga Edition FAQ - Official Optional Rules",
       "page": null,
-      "effectKey": "actionRules",
-      "carrier": "actionRules",
-      "ruleType": null,
-      "family": "F10",
-      "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
-      "gaps": [],
-      "rulesQuestions": [],
-      "requiredTests": [
-        "canonical identity/provenance stability",
-        "generator determinism",
-        "single-application (no duplicate carrier) test",
-        "acquisition-path parity test",
-        "owner-engine behavior test (scripts/apps/combat-action-browser.js, scripts/core/swse-data.js)"
-      ],
-      "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
-    },
-    {
-      "canonicalId": "4be60753991eec43",
-      "feat": "Rapid Assault",
-      "book": "Saga Edition FAQ - Official Optional Rules",
-      "page": null,
       "effectKey": "combatActions",
       "carrier": "combatActions",
       "ruleType": null,
       "family": "F10",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/apps/combat-action-browser.js",
@@ -10517,7 +10417,7 @@
         "scripts/engine/abilities/active/active-adapter.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "live Foundry acceptance",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -10616,7 +10516,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "6342effd242f0b61",
@@ -10672,7 +10572,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "6356fd5ea46b9c6c",
@@ -10774,12 +10674,12 @@
       "ruleType": null,
       "family": "F10",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "canonical data correction",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -10790,7 +10690,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "80805c30ea6dd11e",
@@ -10846,7 +10746,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "84d8866a57381620",
@@ -10918,12 +10818,12 @@
       "ruleType": null,
       "family": "F10",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -10934,7 +10834,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "acb7efcc70769b9f",
@@ -10962,7 +10862,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "af5caa92d8fc0e3a",
@@ -10974,12 +10874,12 @@
       "ruleType": null,
       "family": "F10",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "canonical data correction",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -11018,7 +10918,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "bb16070b5fdfccf4",
@@ -11046,7 +10946,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "c0bd186e6fb23619",
@@ -11074,7 +10974,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "c7c99a77ebee1c0c",
@@ -11146,12 +11046,12 @@
       "ruleType": null,
       "family": "F10",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "canonical data correction",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -11190,7 +11090,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "cefb9edb540745d6",
@@ -11230,7 +11130,7 @@
       "ruleType": null,
       "family": "F10",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
+      "featClassification": "NEEDS_CORRECTION",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
@@ -11246,7 +11146,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "d7736c072de9b86c",
@@ -11274,7 +11174,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "e306ecce877537a9",
@@ -11286,13 +11186,15 @@
       "ruleType": null,
       "family": "F10",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
-      "gaps": [],
+      "missing": "engine contract / consumer or certification contract type",
+      "gaps": [
+        "ECG-020"
+      ],
       "rulesQuestions": [],
       "requiredTests": [
         "canonical identity/provenance stability",
@@ -11314,12 +11216,12 @@
       "ruleType": null,
       "family": "F10",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "canonical data correction",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -11330,7 +11232,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "e896798c6d194345",
@@ -11358,7 +11260,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "e95252c02d2ae129",
@@ -11370,7 +11272,7 @@
       "ruleType": null,
       "family": "F10",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
+      "featClassification": "NEEDS_CORRECTION",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
@@ -11386,7 +11288,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "ea684defcd3222ca",
@@ -11458,7 +11360,35 @@
       "ruleType": null,
       "family": "F10",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
+      "executionMode": "UNRESOLVED",
+      "consumers": [],
+      "consumerPresent": false,
+      "missing": "engine contract / consumer or certification contract type",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (owner to be designated)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 22
+    },
+    {
+      "canonicalId": "0365722a629eed1f",
+      "feat": "Increased Resistance",
+      "book": "Rebellion Era Campaign Guide",
+      "page": 34,
+      "effectKey": "archived_triggeredDefenseRules",
+      "carrier": "archived_triggeredDefenseRules",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PARTIAL",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
@@ -11471,10 +11401,41 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 0
+    },
+    {
+      "canonicalId": "0365722a629eed1f",
+      "feat": "Increased Resistance",
+      "book": "Rebellion Era Campaign Guide",
+      "page": 34,
+      "effectKey": "conditionalDefenseBonuses",
+      "carrier": "conditionalDefenseBonuses",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
+      "executionMode": "DECLARED_CONTEXT",
+      "consumers": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
+      "consumerPresent": true,
+      "missing": null,
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 8
     },
     {
       "canonicalId": "047f06ec480d841f",
@@ -11535,7 +11496,7 @@
         "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 4
+      "featsSharingCapability": 8
     },
     {
       "canonicalId": "1a9091174116f6ff",
@@ -11565,6 +11526,38 @@
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 0
+    },
+    {
+      "canonicalId": "1f404db00518aeed",
+      "feat": "Damage Conversion",
+      "book": "Scavenger's Guide to Droids",
+      "page": 22,
+      "effectKey": "resourceRules.conditionTrack:DROID_DAMAGE_CONVERSION_THRESHOLD_REPLACEMENT",
+      "carrier": "resourceRules",
+      "ruleType": "DROID_DAMAGE_CONVERSION_THRESHOLD_REPLACEMENT",
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [
+        "scripts/engine/abilities/passive/passive-adapter.js",
+        "scripts/engine/abilities/passive/passive-contract.js",
+        "scripts/engine/combat/damage-resolution-engine.js"
+      ],
+      "consumerPresent": true,
+      "missing": "live Foundry acceptance",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js, scripts/engine/abilities/passive/passive-adapter.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 0
@@ -11634,7 +11627,7 @@
         "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 4
+      "featsSharingCapability": 8
     },
     {
       "canonicalId": "3a847230d573a623",
@@ -11678,12 +11671,12 @@
       "ruleType": null,
       "family": "F11",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -11694,7 +11687,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 0
+      "featsSharingCapability": 2
     },
     {
       "canonicalId": "53f600d68f3afdc3",
@@ -11727,7 +11720,7 @@
         "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 4
+      "featsSharingCapability": 8
     },
     {
       "canonicalId": "63dbb0e9623f7fce",
@@ -11760,7 +11753,7 @@
         "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 4
+      "featsSharingCapability": 8
     },
     {
       "canonicalId": "ad2b32e5dfa38a3f",
@@ -11804,13 +11797,78 @@
       "ruleType": "SUPPRESS_EXTRA_IMPLANT_CT_STEP",
       "family": "F11",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/abilities/passive/passive-adapter.js",
         "scripts/engine/abilities/passive/passive-contract.js",
         "scripts/engine/combat/damage-resolution-engine.js"
+      ],
+      "consumerPresent": true,
+      "missing": "live Foundry acceptance",
+      "gaps": [],
+      "rulesQuestions": [
+        "AUD-RQ-FEA-022"
+      ],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 0
+    },
+    {
+      "canonicalId": "d40dea327376ec90",
+      "feat": "Bothan Will",
+      "book": "Rebellion Era Campaign Guide",
+      "page": 31,
+      "effectKey": "conditionalDefenseBonuses",
+      "carrier": "conditionalDefenseBonuses",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
+      "executionMode": "DECLARED_CONTEXT",
+      "consumers": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
+      "consumerPresent": true,
+      "missing": null,
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 8
+    },
+    {
+      "canonicalId": "d40dea327376ec90",
+      "feat": "Bothan Will",
+      "book": "Rebellion Era Campaign Guide",
+      "page": 31,
+      "effectKey": "modifiers:defense.will",
+      "carrier": "modifiers",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PARTIAL",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [
+        "scripts/actors/derived/defense-calculator.js",
+        "scripts/actors/derived/derived-calculator.js",
+        "scripts/engine/combat/combat-option-resolver.js"
       ],
       "consumerPresent": true,
       "missing": "not yet reviewed against the printed rule",
@@ -11821,7 +11879,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js)"
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 0
@@ -11857,7 +11915,125 @@
         "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 4
+      "featsSharingCapability": 8
+    },
+    {
+      "canonicalId": "d7a139003afc04b8",
+      "feat": "Indomitable Personality",
+      "book": "Galaxy of Intrigue",
+      "page": 28,
+      "effectKey": "conditionalDefenseBonuses",
+      "carrier": "conditionalDefenseBonuses",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
+      "executionMode": "DECLARED_CONTEXT",
+      "consumers": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
+      "consumerPresent": true,
+      "missing": null,
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 8
+    },
+    {
+      "canonicalId": "d7a139003afc04b8",
+      "feat": "Indomitable Personality",
+      "book": "Galaxy of Intrigue",
+      "page": 28,
+      "effectKey": "reactionRules",
+      "carrier": "reactionRules",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PARTIAL",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [],
+      "consumerPresent": false,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 2
+    },
+    {
+      "canonicalId": "e0cdeb7d44cf44fd",
+      "feat": "Brilliant Defense",
+      "book": "Galaxy of Intrigue",
+      "page": 25,
+      "effectKey": "conditionalDefenseBonuses",
+      "carrier": "conditionalDefenseBonuses",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
+      "executionMode": "DECLARED_CONTEXT",
+      "consumers": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
+      "consumerPresent": true,
+      "missing": null,
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 8
+    },
+    {
+      "canonicalId": "e0cdeb7d44cf44fd",
+      "feat": "Brilliant Defense",
+      "book": "Galaxy of Intrigue",
+      "page": 25,
+      "effectKey": "reactionRules",
+      "carrier": "reactionRules",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PARTIAL",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [],
+      "consumerPresent": false,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 2
     },
     {
       "canonicalId": "e4de79f4993a6690",
@@ -11929,8 +12105,8 @@
       "ruleType": null,
       "family": "F12",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/combat/systems/grappling-system.js",
@@ -11938,9 +12114,13 @@
         "scripts/engine/feats/meta-resource-feat-resolver.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
-      "gaps": [],
-      "rulesQuestions": [],
+      "missing": "engine contract / consumer or certification contract type",
+      "gaps": [
+        "ECG-020"
+      ],
+      "rulesQuestions": [
+        "AUD-RQ-FEA-020"
+      ],
       "requiredTests": [
         "canonical identity/provenance stability",
         "generator determinism",
@@ -12142,7 +12322,9 @@
       "gaps": [
         "ECG-020"
       ],
-      "rulesQuestions": [],
+      "rulesQuestions": [
+        "AUD-RQ-FEA-021"
+      ],
       "requiredTests": [
         "canonical identity/provenance stability",
         "generator determinism",
@@ -12163,8 +12345,8 @@
       "ruleType": null,
       "family": "F12",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/combat/systems/grappling-system.js",
@@ -12172,7 +12354,7 @@
         "scripts/engine/feats/meta-resource-feat-resolver.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "canonical data correction",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -12801,12 +12983,12 @@
       "ruleType": "DROID_SHIELD_RECHARGE_RIDER",
       "family": "F13",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -13449,14 +13631,14 @@
       "ruleType": null,
       "family": "F15",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
+      "executionMode": "DECLARED_CONTEXT",
       "consumers": [
         "scripts/engine/skill-challenges/SkillChallengeConstants.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -13541,15 +13723,15 @@
       "ruleType": null,
       "family": "F15",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/customization/modification-v2-runtime/modification-effects.js",
         "scripts/engine/feats/meta-resource-feat-resolver.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -13572,12 +13754,12 @@
       "ruleType": null,
       "family": "F15",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -13600,7 +13782,7 @@
       "ruleType": null,
       "family": "F15",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
+      "featClassification": "MISSING",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
@@ -13628,12 +13810,12 @@
       "ruleType": null,
       "family": "F15",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "MISSING",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -13656,12 +13838,12 @@
       "ruleType": null,
       "family": "F15",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
+      "executionMode": "DECLARED_CONTEXT",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -13684,12 +13866,12 @@
       "ruleType": "VEHICLE_SHIELD_DAMAGE_REDUCTION_REACTION",
       "family": "F15",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -13712,7 +13894,7 @@
       "ruleType": null,
       "family": "F15",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
+      "featClassification": "NEEDS_CORRECTION",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
@@ -13740,12 +13922,12 @@
       "ruleType": null,
       "family": "F15",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
+      "executionMode": "DECLARED_CONTEXT",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -13828,12 +14010,12 @@
       "ruleType": null,
       "family": "F16",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "MISSING",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -13940,12 +14122,12 @@
       "ruleType": null,
       "family": "F16",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -14052,7 +14234,7 @@
       "ruleType": null,
       "family": "F16",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
+      "featClassification": "NEEDS_CORRECTION",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [
@@ -14140,12 +14322,12 @@
       "ruleType": null,
       "family": "F16",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "MISSING",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -14197,12 +14379,12 @@
       "ruleType": "SENSOR_LINK_ACTION",
       "family": "F16",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
