@@ -219,6 +219,13 @@
       "reason": "Adds the single shared pure predicate actorProficientWithWeapon over the existing weapon-runtime proficiency authority (resolveAttackWeaponRuntime + resolveCanonicalAttackProficiency). Legacy or unresolvable weapons never qualify. Also consumed by ActionAvailabilityEngine."
     },
     {
+      "path": "scripts/engine/combat/droid-combat-action-adapter.js",
+      "sha256": "59f8a180416748e54fa476e98910dfe9584b0f2499314a2bf00968684f74aa5b",
+      "approvalRef": "P5C-RATCHET-AMEND-14",
+      "approvedBy": "project owner (Wave 5 droid action-card capability correction authorized 2026-12-14)",
+      "reason": "Aiming Accuracy, Turn and Burn, Sensor Link, Droid Shield Mastery and Distracting Droid cards advertised automationBoundary runtime-helper with no reachable executor (the CombatOptionResolver getters are never called and no workflow handler is registered for their resolutionModes). The cards now declare manualResolution true and automationBoundary guided so CombatWorkflowRegistry routes them to the manual Use / Note handler. No new handler, no rule change; the four other droid cards are unchanged. Review follow-up: Droid Shield Mastery (two swift actions) and Turn and Burn (move OR reaction plus Force Point) set spendAction false and state the cost to spend manually in the card description, so the sheet's manual workflow does not fabricate a one-action debit."
+    },
+    {
       "path": "scripts/governance/actor-engine/damage-condition-orchestration.js",
       "sha256": "fe0288695d9240ccfab10c9e6c1ea33c8ccbd20fb385370e71e23aac9267d0e7",
       "approvalRef": "P5C-RATCHET-AMEND-10",
