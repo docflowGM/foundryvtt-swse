@@ -1,4 +1,5 @@
 import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js";
+import { actorProficientWithWeapon } from "/systems/foundryvtt-swse/scripts/engine/combat/weapon-target-gate-classifiers.js";
 import { EffectiveWeaponQualityResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/effective-weapon-quality-resolver.js";
 
 let registered = false;
@@ -95,6 +96,9 @@ function applyRiflemaster(result, actor, weapon, context = {}) {
     || hasRiflemasterRule(actor, 'WEAPON_DAMAGE_DIE_SIZE_STEP')
     || hasRiflemasterRule(actor, 'EFFECTIVE_WEAPON_SIZE');
   if (!hasFeat && !hasRule) return result;
+  // Printed prerequisite "Proficient with weapon used" (Galaxy at War p.25): the shared weapon-runtime proficiency predicate (AMEND-11)
+  // decides per weapon; unproficient or legacy/unresolvable weapons get no benefit (the attack itself is unaffected).
+  if (!actorProficientWithWeapon(actor, weapon, context)) return result;
 
   result.flags ??= {};
 
