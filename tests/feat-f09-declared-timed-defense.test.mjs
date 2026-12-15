@@ -64,7 +64,8 @@ globalThis.game = { ...(globalThis.game ?? {}), combat: { started: true, id: 'c1
   // gm-confirmed needs real GM authority
   const b = actor([featItem('i2', 'Increased Resistance')]);
   assert.equal((await T.applyTimedDefenseBonuses(b, 'attackOrCheckFailedAgainstFortitude', { source: 'gm-confirmed' })).reason, 'gm-authority-required');
-  assert.equal((await T.applyTimedDefenseBonuses(b, 'attackOrCheckFailedAgainstFortitude', { source: 'gm-confirmed', isGM: true })).applied.length, 1);
+  { const prev = globalThis.game.user; globalThis.game.user = { id: 'gm1', isGM: true };
+    try { assert.equal((await T.applyTimedDefenseBonuses(b, 'attackOrCheckFailedAgainstFortitude', { source: 'gm-confirmed' })).applied.length, 1); } finally { globalThis.game.user = prev; } }
   // without the feat nothing exists to apply
   assert.equal((await T.applyTimedDefenseBonuses(actor([]), 'attackOrCheckFailedAgainstFortitude')).applied.length, 0);
 }
