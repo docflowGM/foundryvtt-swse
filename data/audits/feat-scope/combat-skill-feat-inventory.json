@@ -17,26 +17,26 @@
     "byClassification": {
       "MISSING": 31,
       "PENDING_REVIEW": 40,
-      "NEEDS_CORRECTION": 69,
-      "PARTIAL": 79,
+      "NEEDS_CORRECTION": 65,
+      "PARTIAL": 80,
       "BLOCKED": 30,
       "VERIFIED": 35,
-      "ADVISORY": 39
+      "ADVISORY": 42
     },
     "combatByClassification": {
       "MISSING": 31,
       "PENDING_REVIEW": 33,
-      "NEEDS_CORRECTION": 60,
+      "NEEDS_CORRECTION": 59,
       "PARTIAL": 55,
       "BLOCKED": 26,
       "VERIFIED": 24,
-      "ADVISORY": 28
+      "ADVISORY": 29
     },
     "skillByClassification": {
       "MISSING": 5,
-      "NEEDS_CORRECTION": 21,
-      "PARTIAL": 29,
-      "ADVISORY": 21,
+      "NEEDS_CORRECTION": 17,
+      "PARTIAL": 30,
+      "ADVISORY": 24,
       "PENDING_REVIEW": 14,
       "BLOCKED": 8,
       "VERIFIED": 12
@@ -46,7 +46,7 @@
       "IMPLEMENTED_UNVERIFIED": 29,
       "ADVISORY": 1
     },
-    "complete": 74,
+    "complete": 77,
     "withoutCertifiedRuleShape": 21,
     "liveFoundryValidated": 0,
     "openGaps": [
@@ -2980,12 +2980,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "ADVISORY",
       "review": {
         "reviewed": true,
         "family": "wave4",
-        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -2995,7 +2995,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "see effect notes"
+      "nextAction": "Manual closure recorded; Force Point extension stays manual until a combat-state authority exists."
     },
     {
       "canonicalId": "0ac76f1c0c1677cb",
@@ -3650,7 +3650,8 @@
         "tag:knowledge",
         "tag:gather_information",
         "tag:skill_substitution",
-        "carrier:skillUseSubstitutions"
+        "carrier:skillUseSubstitutions",
+        "carrier:skillUseRules"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -3673,7 +3674,8 @@
       ],
       "implementation": {
         "packCarriers": [
-          "skillUseSubstitutions"
+          "skillUseSubstitutions",
+          "skillUseRules"
         ],
         "liveHookModules": [],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
@@ -3694,7 +3696,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "Skill Engine readers + pack declarations for the considered-trained and reroll clauses"
+      "nextAction": "Substitution tested through the production resolver; considered-trained (owner interpretation F05-RQ-004) and reroll clauses are declared manual (no reader); no Gather Information reroll exists to substitute."
     },
     {
       "canonicalId": "b3965f7a31f310ec",
@@ -7443,7 +7445,9 @@
         "Checks taking more than a full round take half normal time at -10 on the check."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/skills/rules/skill-use-acceleration.js"
+      ],
       "implementation": {
         "packCarriers": [
           "skillUseRules"
@@ -7451,12 +7455,14 @@
         "liveHookModules": [],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
-      "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "testEvidence": [
+        "tests/skill-use-acceleration-gearhead.test.mjs"
+      ],
+      "classification": "PARTIAL",
       "review": {
         "reviewed": true,
         "family": "skill-use",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
         "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
@@ -7467,7 +7473,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "Skill Engine reader for ACCELERATE_SKILL_ACTION"
+      "nextAction": "Live Foundry: declare Gearhead on a Mechanics full-round use in combat and confirm the standard-action spend, the -10 on a long task, and the second use being refused."
     },
     {
       "canonicalId": "e306ecce877537a9",
@@ -8092,12 +8098,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "ADVISORY",
       "review": {
         "reviewed": true,
         "family": "skill-use",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -8107,7 +8113,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "Skill Engine reader for DECEPTION_VS_WILL_FEAR_PUSH"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "6dcb59b199dba6a1",
@@ -9806,12 +9812,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "ADVISORY",
       "review": {
         "reviewed": true,
         "family": "wave4",
-        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -9821,7 +9827,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "see effect notes"
+      "nextAction": "Manual closure recorded; optional future: a shared declared target-penalty interface (not implemented)."
     },
     {
       "canonicalId": "43a4b873d9a9984d",

@@ -16,8 +16,7 @@ const types = (n) => new Set(['skillUseRules', 'rules', 'actionRules', 'skillUse
 const NO_CONSUMER = {
   'Ample Foraging': ['ALLY_FOOD_BUFF_NOTE'],
   'Hideous Visage': ['DECEPTION_VS_WILL_FEAR_PUSH'],
-  Gearhead: ['ACCELERATE_SKILL_ACTION'],
-  'Improved Sleight of Hand': ['DECEPTION_WITH_SLEIGHT_OF_HAND', 'STEALTH_DRAW_OR_PASS_HIDDEN_OBJECT'],
+  'Improved Sleight of Hand': ['DECEPTION_WITH_SLEIGHT_OF_HAND', 'STEALTH_DRAW_AND_PALM_SMALL_WEAPON'],
   'Distracting Droid': ['PERSUASION_AREA_MOVE_DENIAL'],
   'Combat Trickery': ['TWO_SWIFTS_MAKE_TARGET_FLAT_FOOTED'],
   Hyperblazer: ['ASTROGATION_HYPERSPACE_TANGLE_BONUS'],
@@ -35,11 +34,16 @@ for (const [feat, list] of Object.entries(NO_CONSUMER)) {
 // Quick Skill: the Take 10 when rushed declaration IS consumed (take-x-rule) - only that clause.
 assert.deepEqual(readers('TAKE_10_WHEN_RUSHED'), ['scripts/engine/skills/rules/take-x-rule.js']);
 
-// Cut the Red Tape: only the substitution is declared; the certified "considered trained" and reroll clauses have no declaration
-// (the pack is read-only for this workstream: recorded as a declaration gap, not worked around).
+// Gearhead (F05 batch 1): the ACCELERATE_SKILL_ACTION declaration now has exactly one reader, the Skill Engine acceleration rule
+// (declared context; behavior pinned by tests/skill-use-acceleration-gearhead.test.mjs).
+assert.deepEqual(readers('ACCELERATE_SKILL_ACTION'), ['scripts/engine/skills/rules/skill-use-acceleration.js']);
+
+// Cut the Red Tape: the substitution has a reader (resolveSkillUseSubstitution). The considered-trained clause (owner interpretation
+// F05-RQ-004, contextual to the check) and the reroll clause are declared as MANUAL (no reader): no feat or talent grants a Gather
+// Information reroll,.
 const crt = meta('Cut the Red Tape');
 assert.equal(crt.skillUseSubstitutions.length, 1);
-assert.equal(crt.skillUseRules, undefined, 'Cut the Red Tape declares no CONSIDERED_TRAINED / reroll rule (pack declaration gap)');
+assert.deepEqual(crt.skillUseRules.map((r) => [r.type, r.automation]).sort(), [['CONSIDERED_TRAINED', 'manual'], ['REROLL_SUBSTITUTION', 'manual']]);
 
 // Feats whose canonical identity has no certified rules shape (Unknown Regions): source evidence missing, so nothing may be implemented.
 const IDS = JSON.parse(fs.readFileSync('data/canonical/feats.json', 'utf8')).identities;

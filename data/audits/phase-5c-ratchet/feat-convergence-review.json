@@ -4152,39 +4152,47 @@
     "2bb34366776f0371": {
       "name": "Cut the Red Tape",
       "family": "skill-substitution",
-      "nextAction": "Skill Engine readers + pack declarations for the considered-trained and reroll clauses",
+      "nextAction": "Substitution tested through the production resolver; considered-trained (owner interpretation F05-RQ-004) and reroll clauses are declared manual (no reader); no Gather Information reroll exists to substitute.",
       "effects": {
         "skillUseSubstitutions": {
           "status": "ENGINE_CONTRACT_GAP",
           "gaps": [],
           "rules": [],
-          "note": "The substitution is implemented and tested (shared consumer). The pack declares only the substitution; the considered-trained and reroll clauses have neither declaration nor reader."
+          "note": "The substitution is implemented (SkillFeatResolver.resolveSkillUseSubstitution, tests/feat-f05-first-batch-records.test.mjs). The considered-trained clause is contextual to the substituted check and does not unlock trained-only applications (owner interpretation F05-RQ-004); both it and the reroll clause are declared with automation \"manual\". Not certified manual: no recorded authority for that closure."
         }
       }
     },
     "3b9b60551a3379ce": {
       "name": "Gearhead",
       "family": "skill-use",
-      "nextAction": "Skill Engine reader for ACCELERATE_SKILL_ACTION",
+      "nextAction": "Live Foundry: declare Gearhead on a Mechanics full-round use in combat and confirm the standard-action spend, the -10 on a long task, and the second use being refused.",
       "effects": {
         "skillUseRules": {
-          "status": "ENGINE_CONTRACT_GAP",
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "adjudication": "DECLARED_CONTEXT",
           "gaps": [],
           "rules": [],
-          "note": "ACCELERATE_SKILL_ACTION has no reader in the Skill Engine; table-resolvable but not certified manual (no recorded authority)."
+          "evidence": "tests/skill-use-acceleration-gearhead.test.mjs",
+          "note": "ACCELERATE_SKILL_ACTION now has one Skill Engine reader (scripts/engine/skills/rules/skill-use-acceleration.js, wired in SkillUseFilter.rollSkillUseApplication). The player declares the use; the engine steps the action down (full-round to standard, standard to move, move to swift; multi-swift minus one), spends the reduced action through ActionEconomyConsumption, applies the printed -10 for longer-than-full-round checks through the custom-modifier channel, and records the encounter use. Uses whose printed action/time text is not identified are never accelerated. Elapsed time is table-resolved. OFFLINE_VERIFIED; LIVE_TEST_PENDING (declare, spend and roll in a live combat)."
         }
       }
     },
     "2956acfbfd27967d": {
       "name": "Hideous Visage",
       "family": "skill-use",
-      "nextAction": "Skill Engine reader for DECEPTION_VS_WILL_FEAR_PUSH",
+      "nextAction": "Manual closure recorded.",
       "effects": {
         "skillUseRules": {
-          "status": "ENGINE_CONTRACT_GAP",
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
           "gaps": [],
           "rules": [],
-          "note": "DECEPTION_VS_WILL_FEAR_PUSH has no reader in the Skill Engine."
+          "workflow": "Once per encounter, as a swift action, make a Deception check against one visible opponent's Will Defense. On success the GM moves the target 1 square away from you and the target takes -1 on attacks against you until the start of your next turn. Mind-affecting fear effect. The table tracks the swift action and the once-per-encounter use.",
+          "authorizedBy": "Owner approval 2026-12-15 (Wave 6A F05 first batch, Doc): manual resolution for Intimidator, Hideous Visage and Combat Trickery's flat-footed application, conditional on truthful presentation (correct trigger, cost, duration and consequence; never presented as automated).",
+          "sourceVerification": "Owner verified the printed Scum and Villainy p.22 entry against the PDF (PDF p.23) on 2026-12-15: Shapeshift species trait; once per encounter; swift action; Deception vs one visible opponent's Will Defense; push 1 square; -1 attack penalty against you until the start of your next turn; mind-affecting fear. Recorded in docs/audits/swse-rules-decisions-pending.md.",
+          "noFalseAutomation": "Foundry never claims to apply this benefit: no runtime handler reads DECEPTION_VS_WILL_FEAR_PUSH, the declaration is marked automation \"manual\" and says the engine does not spend the swift action, track the use, move the target or apply the penalty.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration type, so nothing can double-apply, override or contradict the table-resolved benefit (tests/feat-f05-first-batch-records.test.mjs, tests/feat-f05-unreviewed-skill-use-classification.test.mjs).",
+          "note": "Table-resolved (owner-approved manual closure). Positioning and the target-held penalty are table-resolved; the Deception check itself is an ordinary skill roll."
         }
       }
     },
@@ -4530,7 +4538,7 @@
           "status": "DATA_MIGRATION_REQUIRED",
           "gaps": [],
           "rules": [],
-          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+          "note": "Record corrected to the printed text (prerequisite now includes trained in Deception; the draw-and-palm rule replaces the inaccurate \"pass hidden objects\" declaration), both declarations marked manual. The certified canonical record still has no rules shape for this Unknown Regions feat (source-evidence dependency); no manual closure is certified for it yet."
         }
       },
       "nextAction": "see effect notes"
@@ -4540,13 +4548,19 @@
       "family": "wave4",
       "effects": {
         "skillUseRules": {
-          "status": "DATA_MIGRATION_REQUIRED",
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
           "gaps": [],
           "rules": [],
-          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+          "workflow": "Spend two successive swift actions on the same turn and make a Deception check against the target's Will Defense (an ordinary skill roll). On success the GM treats the target as flat-footed against your next attack made before the end of your next turn. If you spend a Force Point, the flat-footed effect against you (the Combat Trickery user) lasts until the end of the encounter, not against other attackers (owner interpretation F05-RQ-003, not printed text); the table spends the Force Point.",
+          "authorizedBy": "Owner approval 2026-12-15 (Wave 6A F05 first batch, Doc): manual resolution for Intimidator, Hideous Visage and Combat Trickery's flat-footed application, conditional on truthful presentation (correct trigger, cost, duration and consequence; never presented as automated).",
+          "sourceVerification": "Printed text read from Unknown Regions_djvu.txt (reference/sourcebooks) p.24 on 2026-12-15 and matched to the declaration; the canonical record has no certified rules shape for this Unknown Regions feat. Force Point scope is owner interpretation F05-RQ-003 (docs/audits/swse-rules-decisions-pending.md).",
+          "noFalseAutomation": "Foundry never claims to apply this benefit: no runtime handler reads TWO_SWIFTS_MAKE_TARGET_FLAT_FOOTED, spends the swift actions, spends a Force Point or sets a flat-footed condition; the declaration and its forcePointExtension are marked automation \"manual\".",
+          "noConflictingCode": "No handler in scripts/ reads this declaration type, so nothing can double-apply, override or contradict the table-resolved benefit (tests/feat-f05-first-batch-records.test.mjs, tests/feat-f05-unreviewed-skill-use-classification.test.mjs).",
+          "note": "Flat-footed application and the Force Point extension are table-resolved until a combat-state authority can represent a targeted, encounter-duration condition (owner direction 2026-12-15)."
         }
       },
-      "nextAction": "see effect notes"
+      "nextAction": "Manual closure recorded; Force Point extension stays manual until a combat-state authority exists."
     },
     "cab4954728195119": {
       "name": "Hyperblazer",
@@ -4566,13 +4580,19 @@
       "family": "wave4",
       "effects": {
         "skillUseRules": {
-          "status": "DATA_MIGRATION_REQUIRED",
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
           "gaps": [],
           "rules": [],
-          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+          "workflow": "When you successfully use the Intimidate application of Persuasion against a creature, you may choose this feat instead of the normal results: the GM applies -5 to all of the creature's skill checks (including Use the Force) and -2 to all of its attacks while you are within its line of sight, until the end of your next turn (if you are aboard a vehicle the enemy must see or detect it). Not usable together with Maniacal Charge.",
+          "authorizedBy": "Owner approval 2026-12-15 (Wave 6A F05 first batch, Doc): manual resolution for Intimidator, Hideous Visage and Combat Trickery's flat-footed application, conditional on truthful presentation (correct trigger, cost, duration and consequence; never presented as automated).",
+          "sourceVerification": "Printed text read from Unknown Regions_djvu.txt (reference/sourcebooks) p.27 on 2026-12-15 and matched to the declaration; the canonical record has no certified rules shape for this Unknown Regions feat (feats.json certifiedPublications carry no content).",
+          "noFalseAutomation": "Foundry never claims to apply this benefit: no runtime handler reads INTIMIDATE_DEBUFF_ON_SUCCESS (grep of scripts/ finds none), the declaration is marked automation \"manual\" and names the Maniacal Charge exclusion, and no result card says the penalties were applied.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration type, so nothing can double-apply, override or contradict the table-resolved benefit (tests/feat-f05-first-batch-records.test.mjs, tests/feat-f05-unreviewed-skill-use-classification.test.mjs).",
+          "note": "Table-resolved target penalties (owner-approved manual closure for the first F05 batch). The engine has no sanctioned applier for penalties held by a target for a duration."
         }
       },
-      "nextAction": "see effect notes"
+      "nextAction": "Manual closure recorded; optional future: a shared declared target-penalty interface (not implemented)."
     },
     "2942c0676644251b": {
       "name": "Tactical Advantage",
