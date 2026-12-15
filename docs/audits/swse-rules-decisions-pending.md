@@ -5521,6 +5521,30 @@ action-economy implications be checked before this becomes an implementation rul
 - **Implementation:** `scripts/engine/combat/dodge-designation.js` (`planDodgeDesignation`), `tests/ecg025c-designated-dodge-and-aoo.test.mjs`.
 - **Follow-up owner decision (2026-12-11, PR #1200):** an off-turn GM-confirmed Dodge designation is allowed as an explicit GM adjudication/override, not as a player timing opportunity; ordinary player declarations stay own-turn-only. A user-supplied `source: 'gm-confirmed'` string is not authority: the engine requires the acting user to be a GM (`isGM`), for both Dodge designation and timed defense bonuses (tests added).
 
+## AUD-RQ-PRQ-EXT6-001 — Shield Surge: printed prerequisite wording versus the repository record and the owner's structure (registered 2026-12-11, EXT-6 follow-up)
+- **Decision ID:** AUD-RQ-PRQ-EXT6-001 · **Rules domain:** feats (prerequisites) · **Feature:** Shield Surge · **Source:** Scavenger's Guide to Droids p.25 (record cites p.25; text located in the project TXT).
+- **Evidence (paraphrased):** the printed prerequisite names a Droid, or a cyborg with a scomp link or similar direct data link with the vehicle, plus training in Mechanics. The repository record and the owner's 2026-12-11 structure say "Droid or Cyborg Hybrid, Trained in Mechanics" and omit the data-link qualifier.
+- **Confirmed behavior:** an alternative identity requirement AND Trained in Mechanics; neither identity bypasses Mechanics.
+- **Unresolved question:** whether the data-link qualifier is part of the canonical prerequisite, and what evidence identifies a "cyborg"/Cyborg Hybrid (open under CAE-003). The grammar also has no droid or data-link leaf.
+- **Options (source-supported):** none beyond the printed text.
+- **Recommended ruling:** none.
+- **Implementation impact:** Shield Surge stays uncompiled; the legacy parser still lets a Droid skip Mechanics (pre-existing behavior, not worsened by #1203).
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### AUD-RQ-PRQ-EXT6-001 — owner ruling recorded (2026-12-11, appended; the original entry above is unchanged)
+- **Ruling (project owner):** the direct-data-link requirement is part of Shield Surge's printed prerequisite. Required: droid or cyborg qualification, training in Mechanics, and a scomp link or equivalent direct data link to the vehicle, checked against the specific vehicle at use time. "Cyborg Hybrid" is not substituted for the printed term "cyborg" until the canonical equivalence is established. For project implementation the link is required for either character type.
+- **Disposition:** Shield Surge is NOT compiled into the static prerequisite grammar (no droid/cyborg/data-link leaves, and the link is a contextual equipment check). It stays unresolved until the correct authorities can express it. The earlier "(Droid OR Cyborg Hybrid) AND Mechanics" shape is superseded and must not be compiled. Cyborg evidence remains open under CAE-003.
+- **Status:** ruling recorded; implementation `DEFERRED` pending the authorities above. No code changed.
+
+### AUD-RQ-PRQ-EXT6-001 — owner direction on execution category (2026-12-14, appended; earlier entries unchanged)
+- **Direction (project owner):** Shield Surge is `DECLARED_CONTEXT`. Automatically validate the character requirements wherever authoritative data exists (droid or qualifying cyborg under canonical definitions; trained in Mechanics). Scomp/equivalent link equipment is informational where equipment data exists. That a direct connection to the specific vehicle is currently established is declared by the player and adjudicable by the GM; no connection-tracking engine (cables, ports, proximity, stability). With the declaration made, the benefit executes through the appropriate engine.
+- **Boundaries:** no special-case evaluator; the requirement is not weakened to make it compile; Shield Surge stays out of the static prerequisite grammar. Prerequisites for a reusable canonical droid/cyborg classification and a reusable vehicle-link predicate/declaration are noted as shared capabilities. A single reusable contextual-confirmation control (not one dialog per feat) is recorded as a future UI interface need; nothing was implemented here.
+- **Status:** direction recorded; implementation pending those shared capabilities and the existing Shield Surge runtime family. Cyborg-hybrid equivalence stays open under CAE-003.
+
+### AUD-RQ-PRQ-EXT6-001 — clarification (2026-12-14, PR #1206 review; corrects the wording of the entry above, which is kept for history)
+- **Correction:** the "vehicle-link predicate" mentioned above is NOT an automated predicate. The direct connection to the specific vehicle is a **player-declared** contextual fact (`DECLARED_CONTEXT`), adjudicable by the GM. No automated link predicate, connection-tracking system or special-case prerequisite evaluator is authorized.
+- **Actual blockers:** the shared reusable declared-context interface, canonical droid/cyborg classification, and the Shield Surge mechanical execution. CAE-003 (cyborg-hybrid equivalence) stays open separately. Shield Surge becomes an acceptance case of the declared-context interface when it exists.
+
 ## F08-PRQ-001 — Sport Hunter: stored prerequisite differs from the printed prerequisite (registered 2026-12-14, F08 review, PR #1209)
 - **Decision ID:** F08-PRQ-001 · **Rules domain:** feats (prerequisites) · **Feature:** Sport Hunter · **Source:** Galaxy at War p.25 (canonical record, status PREREQUISITE_ERROR) · **Decision authority:** project owner
 - **Evidence (canonical record, paraphrased):** the printed prerequisite is "Proficient with weapon used". The repository stores "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)".
