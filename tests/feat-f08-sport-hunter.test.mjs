@@ -92,11 +92,15 @@ for (const [state, feat] of [['pack', P.packFeat('Sport Hunter')], ['hook-normal
     assert.deepEqual(mods(a, BP, PB).damageExtraWeaponDice, 0);
   });
 }
-// rules that declare no proficiency requirement are untouched (Riflemaster d10 -> d12 needs no gate)
+// rules that declare no proficiency requirement are untouched. Riflemaster itself now declares the gate (second AMEND-11 acceptance case,
+// tests/feat-f08-riflemaster-proficiency.test.mjs), so the unrelated-rule regression uses a Riflemaster clone with the flag stripped.
 check('regression', 'a rule without requiresProficientWeapon still applies without proficiency', () => {
   const HBR = canon('weapon-heavy-blaster-rifle', 'Heavy Blaster Rifle');
-  const rm = P.packFeat('Riflemaster'); assert.ok(!JSON.stringify(rm.system.abilityMeta.rules).includes('requiresProficientWeapon'));
-  assert.equal(mods(actor({ sh: rm }), HBR).damageDieStepIncreases, 1);
+  const rm = P.packFeat('Riflemaster');
+  assert.ok(rm.system.abilityMeta.rules.every((r) => r.requiresProficientWeapon === true), 'Riflemaster declares the gate');
+  assert.equal(mods(actor({ sh: rm }), HBR).damageDieStepIncreases ?? 0, 0, 'gated Riflemaster: no benefit without proficiency');
+  const ungated = JSON.parse(JSON.stringify(rm)); for (const r of ungated.system.abilityMeta.rules) delete r.requiresProficientWeapon;
+  assert.equal(mods(actor({ sh: ungated }), HBR).damageDieStepIncreases, 1);
 });
 console.log(out.join('\n'));
 assert.ok(!out.some((l) => l.startsWith('FAIL')), 'Sport Hunter proficiency-gate probes failed');

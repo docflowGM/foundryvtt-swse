@@ -1303,7 +1303,7 @@ export const FEAT_PREREQUISITE_AUTHORITY = {
   },
   "riflemaster": {
     "name": "Riflemaster",
-    "prerequisite": "Weapon Proficiency (Rifles)",
+    "prerequisite": "Proficient with weapon used",
     "benefit": "Gain benefits when using certain Rifles.",
     "description": "Gain benefits when using certain Rifles."
   },
