@@ -232,6 +232,24 @@ None of these was traced to a production consumer in this pass; the carrier and 
 - PR #1219's failure-first guard (`tests/wave6a-specs-are-failure-first.test.mjs`) and its specs must be converted into rolling tests or removed in the same integration that
   implements the matching amendment.
 
+### 3.7 Part B amendment proposal (typed stacking in the DefenseCalculator state reader) — PROPOSAL ONLY, not implemented
+
+Status (Doc, 2026-12-15): Part B is a general defense-calculation defect, not a species-only extra. Part A (draft amendment, separate PR) does not fix it and must not be read as doing so.
+
+- **Defect.** `DefenseCalculator._sumPassiveStateDefenseModifiers` (protected `defense-calculator.js`) adds every allowed PASSIVE/STATE modifier raw, and ignores `type`/`bonusType`
+  except for the dodge filter used by flat-footed. Two applicable same-type named bonuses therefore add (verified: two morale Will bonuses give +4, two species Fortitude bonuses give +7 with Scion of Dorin).
+  Source of the stacking rule: `STACKING_RULES` in `ModifierTypes.js` (AUD-RQ-SKL-004), applied elsewhere by `ModifierUtils.resolveStacking`.
+- **Existing authority to reuse.** `DefenseCalculator.getContextualReflexBonus` already does exactly this for contextual Reflex bonuses: it collects the allowed entries, then
+  `ModifierUtils.sumModifiers(ModifierUtils.resolveStacking(allowed))`. No new calculator or stacking table is needed.
+- **Narrowest change.** In `_sumPassiveStateDefenseModifiers`, collect the entries that pass `isModifierAllowedInContext` and the state predicates as modifier objects (type from `modifier.type ?? modifier.bonusType`,
+  `circumstance` identity from `modifier.circumstance`, `ruleId`/`sourceId` for de-duplication) and return `sumModifiers(resolveStacking(collected))` instead of the raw `+=`. Keep the `onlyDodge` filter. One protected file.
+- **Interaction to check before implementing.** The state bonus is added to `fortMiscBonus + fortSpeciesBonus + fortAdjust` outside the ModifierEngine adjustment; same-type bonuses arriving through two different channels
+  (state reader plus ModifierEngine adjustments plus species traits) would still not be compared with each other. Part B as proposed fixes stacking within the state reader only; a cross-channel
+  comparison needs its own decision and stays open.
+- **Failure-first test (written):** `tests/contract-gap-specs/defense-state-reader-typed-stacking.spec.mjs` (two equal morale Will bonuses count once; the greatest applies; neither applies off-context). Must pass before the amendment merges; convert it to a rolling test and remove its guard line in the same PR.
+- **Regression surface:** `feat-m1c-passive-defense-family` (Martial Arts I-III dodge bonuses must still sum to +3: dodge is `stack`), `bothan-will-defense`, `flat-footed-dodge-bonus-authority`, the defense-calculator goldens.
+- **Needs from Doc:** approval to prepare it as a separate draft protected amendment (AMEND-17 proposed), the label, and a decision on whether the cross-channel comparison is in or out of scope.
+
 ## 4. Rules ambiguities (candidates only, `DEFERRED_RULES_REVIEW`; not appended to the register)
 
 All with decision authority = project owner and recommended ruling = none.
