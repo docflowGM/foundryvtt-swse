@@ -54,6 +54,11 @@ globalThis.Hooks = globalThis.Hooks ?? { callAll: () => {}, on: () => {} };
 const { extractAttackOptionRules, CombatOptionResolver } = await import('/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js');
 const { normalizeAttackOptionRule } = await import('/systems/foundryvtt-swse/scripts/engine/actions/action-definition-normalizer.js');
 const { ActionAvailabilityEngine } = await import('/systems/foundryvtt-swse/scripts/engine/actions/action-availability-engine.js');
+// P5C-RATCHET-AMEND-11: a rule declaring requiresProficientWeapon is gated by the weapon-runtime proficiency authority, which only resolves a
+// CANONICAL weapon. The friendly harness therefore supplies a canonical identity and a proficient actor for those records.
+const rtProf = await import('/systems/foundryvtt-swse/scripts/items/weapon-runtime/index.js');
+const { registry: profRegistry } = await import('./helpers/weapon-runtime-fixture.mjs');
+rtProf.setSharedWeaponAuthorityRegistry(profRegistry);
 
 function loadDb(relPath) {
   const raw = readFileSync(new URL(`../${relPath}`, import.meta.url), 'utf8');
@@ -120,6 +125,10 @@ function friendlyTarget(rule) {
 
 /** A weapon whose fields are populated directly from this rule's own declared requirements, so every structural gate it names is satisfiable by construction. */
 function friendlyWeapon(rule) {
+  if (rule.requiresProficientWeapon === true) {
+    const key = `weapon-${String(asArray(rule.requiresWeaponText)[0] ?? 'blaster-pistol')}`;
+    return { id: 'friendly-weapon', name: key.replace(/^weapon-/, ''), type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: key } } }, system: { weaponCategory: 'ranged' } };
+  }
   const groupText = [...asArray(rule.requiresWeaponGroups), ...asArray(rule.requiresWeaponText)].join(' ');
   const damageText = asArray(rule.requiresDamageType).join(' ');
   return {
@@ -221,6 +230,7 @@ for (const { itemType, sourceItem, rule } of records) {
     actorItems.push({ id: `choice-${featName}`, name: featName, type: 'feat', system: { selectedChoice: weapon.system.weaponGroup || weapon.name } });
   }
   const actor = { id: 'friendly-actor', name: 'Friendly Actor', type: 'character', items: itemsCollection(actorItems), system: { bab: 10, level: 10, attributes: {}, abilities: {}, skills: {}, derived: {} } };
+  if (rule.requiresProficientWeapon === true) actor._unlockGrants = { proficiencies: { weapon: new Set(['pistols', 'rifles']) } };
 
   // ── Pass A: satisfied context ──
   {
