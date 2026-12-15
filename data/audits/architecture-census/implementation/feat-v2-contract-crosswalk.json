@@ -6648,7 +6648,6 @@
       "contract": "CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)",
       "consumerFunction": "CombatOptionResolver._getAvailableAttackOptionsBase / _collectAttackModifiersBase (option + attack/damage bonus) -> combat-roll-math damage composition -> damage-packet-rules (target-specific, pre-Evasion)",
       "mechanicalFieldsUnread": [
-        "requiresProficientWeapon",
         "actionEconomy",
         "areaEffect"
       ],

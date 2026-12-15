@@ -12,24 +12,24 @@ Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all
 
 Success is measured by feats that faithfully implement their published rules through an approved execution method, not by feats that run custom code. Effect categories: **AUTOMATED** (registry-certified execution), **DECLARED_CONTEXT** (registry-certified; the table establishes eligibility), **MANUAL_RESOLUTION** (the table performs the published rule; must meet all five standards: canonicalAccuracy, explicitResolution, noFalseAutomation, noConflictingCode, recordedAuthority), **UNRESOLVED**. Feat status is derived from its effects. Live Foundry validation is a separate dimension (not performed for any feat).
 
-Complete (rules coverage): **74** of 353.
+Complete (rules coverage): **75** of 353.
 
 | Feat rules coverage | Feats |
 | --- | ---: |
 | COMPLETE_AUTO | 31 |
 | COMPLETE_HYBRID | 5 |
-| COMPLETE_MANUAL | 38 |
+| COMPLETE_MANUAL | 39 |
 | PARTIAL | 66 |
 | BLOCKED | 96 |
-| NOT_ASSESSED | 117 |
+| NOT_ASSESSED | 116 |
 
 | Effect resolution | Effects |
 | --- | ---: |
 | AUTOMATED | 44 |
 | DECLARED_CONTEXT | 5 |
-| MANUAL_RESOLUTION | 65 |
+| MANUAL_RESOLUTION | 67 |
 | UNRESOLVED | 203 |
-| NOT_ASSESSED | 157 |
+| NOT_ASSESSED | 155 |
 
 Manual effects held back by a missing standard: 6.
 
@@ -245,6 +245,7 @@ Manual effects held back by a missing standard: 6.
 | Surgical Expertise | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
 | Survivor of Ryloth | COMPLETE_MANUAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillUseSubstitutions=MANUAL_RESOLUTION; skillUseEffects=MANUAL_RESOLUTION |
 | Swarm | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:swarm=AUTOMATED |
+| Tactical Advantage | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | hook:ATTACK_OF_OPPORTUNITY_DAMAGE_RIDER:tacticalAdvantage=MANUAL_RESOLUTION; reactionRules=MANUAL_RESOLUTION |
 | Tae-Jitsu Training | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:taeJitsuCritical=UNRESOLVED(accepted AUTOMATED) |
 | Targeted Area | BLOCKED | none | rules:ATTACK_OPTION:targetedArea=UNRESOLVED; hook:ATTACK_OPTION:targetedArea=UNRESOLVED |
 | Technical Experts | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:technical-experts-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
@@ -283,7 +284,7 @@ Manual effects held back by a missing standard: 6.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033, ECG-034. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005, AUD-RQ-SKL-007; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
+Reviewed feats: **240** of 353 (unreviewed 113); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033, ECG-034. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005, AUD-RQ-SKL-007; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
@@ -295,8 +296,8 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open 
 | RULES_DECISION_REQUIRED | 30 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 5 |
 | FOUNDRY_TEST_REQUIRED | 2 |
-| MANUAL_RESOLUTION | 45 |
-| UNREVIEWED | 117 |
+| MANUAL_RESOLUTION | 46 |
+| UNREVIEWED | 116 |
 
 | Effect status | Effects |
 | --- | ---: |
@@ -308,8 +309,8 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open 
 | RULES_DECISION_REQUIRED | 37 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 5 |
 | FOUNDRY_TEST_REQUIRED | 5 |
-| MANUAL_RESOLUTION | 71 |
-| UNREVIEWED | 157 |
+| MANUAL_RESOLUTION | 73 |
+| UNREVIEWED | 155 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -364,6 +365,7 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open 
 | Deft Charge | DATA_MIGRATION_REQUIRED | action-rule | hook:ATTACK_OPTION:deftCharge=MANUAL_RESOLUTION; actionRules=DATA_MIGRATION_REQUIRED |  |  | Portable-declaration pass. |
 | Demoralizing Strike | MANUAL_RESOLUTION | combat-reaction-manual | reactionRules=MANUAL_RESOLUTION |  |  | WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Destructive Force | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:destructiveForce=MANUAL_RESOLUTION | ECG-014 |  | Accepted MANUAL_RESOLUTION (HP-D1); declaration die wording correction for the portable-declaration pass; ECG-014 part F presentation. |
+| Devastating Bellow | UNREVIEWED | species-ability | riderRules=UNREVIEWED; speciesAbilityRules=UNREVIEWED |  |  | F08 (2026-12-14): Bellow base 4d6 and half damage on a miss are applied by SpeciesActivatedAbilityEngine.useBellow (tests/feat-f08-tactical-advantage-devastating-bellow.test.mjs, static consumer evidence). Pack benefit string is a short summary (canonical finding DESCRIPTION_INCOMPLETE_SUMMARY_ONLY); description carries the full rule. Certification needs the species-ability authority contract; LIVE_TEST_PENDING. |
 | Disabler | PARTIALLY_CERTIFIED | weapon-rule | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=PARTIALLY_CERTIFIED; hook:WEAPON_TEMPLATE_MUTATION:disablerIonGrenadeBurstRadius=MANUAL_RESOLUTION; hook:WEAPON_DAMAGE_DIE_SIZE_SET:disablerIonPistolDamageD8=ENGINE_CONTRACT_GAP; hook:WEAPON_PROPERTY_OVERRIDE:disablerIonRifleAccurate=ENGINE_CONTRACT_GAP; weaponPropertyRules=ENGINE_CONTRACT_GAP | ECG-019 |  | ECG-019 part A (Ion Rifle Accurate); part E (inert duplicate). Burst radius manual. Live Foundry roll. |
 | Disarming Charm | CERTIFIED_OFFLINE | skill | skillCheckBonuses=CERTIFIED_OFFLINE; skillCheckBonuses=CERTIFIED_OFFLINE |  |  |  |
 | Disturbing Presence | MANUAL_RESOLUTION | combat-reaction-manual | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
@@ -506,7 +508,7 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open 
 | Slippery Maneuver | ENGINE_CONTRACT_GAP | conditional-defense | dodgeRules=ENGINE_CONTRACT_GAP; movementRules=MANUAL_RESOLUTION | ECG-025 |  | general workstream: ECG-025 part C (Dodge applier) for the two-opponent clause. |
 | Sniper | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:sniper=ENGINE_CONTRACT_GAP; hook:IGNORE_SOFT_COVER:-=ENGINE_CONTRACT_GAP | ECG-018 |  | ECG-018 parts A and B. |
 | Sniper Shot | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:sniperShot=PARTIALLY_CERTIFIED | ECG-016 |  | ECG-016 part A. FOUNDRY_TEST: dialog selection. |
-| Sport Hunter | PARTIALLY_CERTIFIED | attack-option | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=UNREVIEWED; rules:ATTACK_OPTION:sportHunterSlugthrowerPistolPointBlank=PARTIALLY_CERTIFIED; rules:ATTACK_OPTION:sportHunterSportingBlasterRifleAim=PARTIALLY_CERTIFIED; rules:WEAPON_DAMAGE_DICE_REROLL:sportHunterSportingBlasterPistolRerollOnes=UNREVIEWED |  |  | weapon batch: WEAPON_DAMAGE_DIE_SIZE_STEP (slugthrower rifle) and WEAPON_DAMAGE_DICE_REROLL (sporting blaster pistol) |
+| Sport Hunter | PARTIALLY_CERTIFIED | attack-option | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=UNREVIEWED; rules:ATTACK_OPTION:sportHunterSlugthrowerPistolPointBlank=PARTIALLY_CERTIFIED; rules:ATTACK_OPTION:sportHunterSportingBlasterRifleAim=PARTIALLY_CERTIFIED; rules:WEAPON_DAMAGE_DICE_REROLL:sportHunterSportingBlasterPistolRerollOnes=UNREVIEWED |  |  | F08 (2026-12-14): all four printed benefits execute once in both pack and hook-normalized states (tests/feat-f08-sport-hunter.test.mjs, OFFLINE_VERIFIED). F08-PRQ-001 RESOLVED: prerequisite corrected to 'Proficient with weapon used' (manual verification at selection; tests/feat-f08-sport-hunter-prerequisite.test.mjs). Open: attack-time proficiency gate needs a protected CombatOptionResolver amendment (engine contract gap, proposal in the register). sport-hunter-runtime-patches.js and sport-hunter-normalization-hooks.js have no importer (retire candidates, SPORT_HUNTER_WEAPON_MUTATOR is unread by the live resolver). |
 | Spray Shot | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:sprayShot=MANUAL_RESOLUTION; hook:AUTOFIRE_SHAPE_MUTATION:sprayShot=MANUAL_RESOLUTION |  |  | Accepted MANUAL_RESOLUTION (hybrid policy, area geometry). |
 | Staggering Attack | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:staggeringAttackMinor=PARTIALLY_CERTIFIED; rules:ATTACK_OPTION:staggeringAttackMajor=PARTIALLY_CERTIFIED | ECG-014 |  | Lane C: ECG-014 part A (spec tests/contract-gap-specs/ecg-014-feat-on-hit-effect-routing.spec.mjs). FOUNDRY_TEST: dialog selection. |
 | Staggering Attack | ENGINE_CONTRACT_GAP | attack-option | manual:benefit=ENGINE_CONTRACT_GAP | ECG-014 | AUD-RQ-FEA-006 | owner: EXP-2 (machine declaration / population expansion); ECG-014 part C numeric remainder. Movement manual. Orphan hook must not be registered as is (sneakAttack trigger). |
@@ -518,6 +520,7 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open 
 | Surgical Expertise | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A4: the published rule (Surgery takes 10 minutes instead of 1 hour.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim. |
 | Survivor of Ryloth | MANUAL_RESOLUTION | species-feat-manual | skillUseSubstitutions=MANUAL_RESOLUTION; skillUseEffects=MANUAL_RESOLUTION |  |  | WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Swarm | CORRECTED_AND_TESTED | attack-option | rules:ATTACK_OPTION:swarm=CORRECTED_AND_TESTED |  |  |  |
+| Tactical Advantage | MANUAL_RESOLUTION | combat-reaction-manual | hook:ATTACK_OF_OPPORTUNITY_DAMAGE_RIDER:tacticalAdvantage=MANUAL_RESOLUTION; reactionRules=MANUAL_RESOLUTION |  |  | F08 (2026-12-14): reclassification only, no new automation (the matrix MANUAL count rises because an unreviewed effect is now a documented manual closure, not because Foundry executes it); certified manual resolution (movement after a damaging AoO). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Tae-Jitsu Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:taeJitsuCritical=PARTIALLY_CERTIFIED |  |  | primary-adversary Dodge designation is a manual target effect (batch 2b) |
 | Targeted Area | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:targetedArea=RULES_DECISION_REQUIRED; hook:ATTACK_OPTION:targetedArea=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Technical Experts | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:technical-experts-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=ENGINE_CONTRACT_GAP | ECG-011 |  | ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
@@ -561,7 +564,7 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 111 |
 
-Engine-contract evidence: 475 effect entries; 201 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 172 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 240 are named by any test).
+Engine-contract evidence: 475 effect entries; 201 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 172 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 246 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 128, schema static fail 218 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
@@ -955,7 +958,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Tactical Advantage | Scum and Villainy 25 | Combat Reflexes. | MERGE | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | reactionRules | reaction engine; rule type ATTACK_OF_OPPORTUNITY_DAMAGE_RIDER (owner = its literal consumers) | prerequisiteFeat,trigger,requiresAttackOfOpportunity,requiresDamage,selfMovementOnHit / movementSquares,provokes | MobilityPositioningFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/engine/combat/starship/enhanced-commander.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
 | Tactical Genius | Starships of the Galaxy 21 | Starship Tactics, Vehicular Combat, trained in the Pilot skill. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | starshipManeuverRules | starshipManeuverRules carrier (owner = its literal consumers) | trigger | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: starshipManeuverRules (static scan; generic dispatch unproven) |
 | Tae-Jitsu Training | Galaxy at War 28 | Dodge, Martial Arts I, trained in Initiative. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Targeted Area | Unknown Regions 28 |  | MERGE | DUPLICATED | DEFECT_CODE_TRACED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | requiresProficientWeapon,actionEconomy,areaEffect | AreaExplosivesFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | registered hook appends a rule that duplicates a pack rule key (ATTACK_OPTION::targetedarea); one authority must carry it |
+| Targeted Area | Unknown Regions 28 |  | MERGE | DUPLICATED | DEFECT_CODE_TRACED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | actionEconomy,areaEffect | AreaExplosivesFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | registered hook appends a rule that duplicates a pack rule key (ATTACK_OPTION::targetedarea); one authority must carry it |
 | Tech Specialist | Saga Edition Web Enhancement 1: The Tech Specialist 3 | Trained in Mechanics. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | customizationCapabilities | customizationCapabilities carrier (owner = its literal consumers) | contexts,requiresMechanicsCheck,usesTransactionEngine | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Technical Experts | Galaxy at War 29 | Trained in Mechanics. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | teamworkRules, rules | rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers); teamworkRules carrier (owner = its literal consumers) | skillKey,bonus,requiresAllyHasFeat,automation,declaredInput | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Teräs Käsi Training | Galaxy at War 28 | Strength 13, Martial Arts I. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | oncePer | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |

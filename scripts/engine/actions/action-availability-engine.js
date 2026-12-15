@@ -29,7 +29,7 @@ import {
   isUnarmedWeapon, isVehicleWeapon, isAreaAttackContext, textMatchesAny,
   targetText, targetHasOwnedItem, getRangeBand, normalizeRangeBand,
   weaponSupportsAutofire, actorHasFeatSelectedChoiceMatchingWeapon,
-  isTargetFlatFooted, isTargetDeniedDexBonus
+  isTargetFlatFooted, isTargetDeniedDexBonus, actorProficientWithWeapon
 } from '/systems/foundryvtt-swse/scripts/engine/combat/weapon-target-gate-classifiers.js';
 
 function resolveTargetActor(context) {
@@ -56,7 +56,7 @@ function resolveTargetActor(context) {
 // 136-record reconciliation suite (Flood of Fire, Autofire Assault) before
 // this reached production presentation.
 const STRUCTURAL_PREDICATE_TYPES = new Set([
-  'attackType', 'weaponGroup', 'weaponTextMatch', 'unarmed',
+  'attackType', 'weaponGroup', 'weaponTextMatch', 'weaponProficiency', 'unarmed',
   'vehicleWeapon', 'damageType', 'areaAttack', 'areaAttackFlag'
 ]);
 
@@ -107,6 +107,10 @@ const PREDICATE_EVALUATORS = {
   weaponTextMatch(predicate, context) {
     const met = textMatchesAny(weaponText(context.weapon), predicate.value);
     return { met, reason: met ? null : 'Wrong weapon type' };
+  },
+  weaponProficiency(_predicate, context) {
+    const met = actorProficientWithWeapon(context.actor, context.weapon, context);
+    return { met, reason: met ? null : 'Requires proficiency with the weapon used' };
   },
   weaponCapability(predicate, context) {
     if (normalizeKey(predicate.value) === 'autofire') {
