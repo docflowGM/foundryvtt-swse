@@ -16022,6 +16022,31 @@
       "prerequisites": "Double Attack or Dual Weapon Mastery I, Base Attack Bonus +6",
       "prerequisite": "Double Attack or Dual Weapon Mastery I, Base Attack Bonus +6",
       "prerequisitesText": "Double Attack or Dual Weapon Mastery I, Base Attack Bonus +6",
+      "prerequisitesStructured": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "feat",
+                "uuid": "Compendium.foundryvtt-swse.feats.Item.357807a5ceb77203",
+                "name": "Double Attack"
+              },
+              {
+                "type": "feat",
+                "uuid": "Compendium.foundryvtt-swse.feats.Item.84d8866a57381620",
+                "name": "Dual Weapon Mastery I"
+              }
+            ]
+          },
+          {
+            "type": "bab",
+            "min": 6
+          }
+        ],
+        "_source": "ext6-owner-authorized-2026-12-11"
+      },
       "benefit": "If you are wielding two weapons or a weapon with which you can use the Double Attack feat, you may spend a Force Point to make two attacks as a Standard Action.\n\nThe normal penalties due to attacking with two weapons or using Double Attack still apply, and you cannot make more than two attacks regardless of how many extra attacks you can make during a Full Attack Action.",
       "effect": "If you are wielding two weapons or a weapon with which you can use the\nDouble Attack\nfeat, you may spend a\nForce Point\nto make two attacks as a\nStandard Action\n.\n\nThe normal penalties due to attacking with two weapons or using\nDouble Attack\nstill apply, and you cannot make more than two attacks regardless of how many extra attacks you can make during a\nFull Attack\nAction.",
       "normalText": "You can only make multiple attacks with the Full Attack Action (a Full-Round Action).",
@@ -27781,14 +27806,14 @@
     "type": "feat",
     "img": "icons/svg/upgrade.svg",
     "system": {
-      "description": "<p><strong>Prerequisites:</strong> Weapon Proficiency (Pistols)<br>or<br>Weapon Proficiency (Rifles)</p>\n<p><strong>Effect:</strong> When you make a ranged attack with a slugthrower or sporting weapon with which you are proficient, you gain one of the following benefits, depending on the kind of weapon you use.<br><br>- Slugthrower Pistol : When you use a Slugthrower Pistol at Point-Blank Range , you deal +1 die of damage with the weapon.<br>- Slugthrower Rifle : When you use a Slugthrower Rifle , the damage dice increase from d8 to d12.<br>- Sporting Blaster Pistol : When you use a Sporting Blaster Pistol , reroll any result of 1 on the damage dice until you get a result other than 1.<br>- Sporting Blaster Rifle : When using a Sporting Blaster Rifle , you gain a +1 bonus to attack rolls when you Aim before firing.</p>",
+      "description": "<p><strong>Prerequisites:</strong> Proficient with weapon used</p>\n<p><strong>Effect:</strong> When you make a ranged attack with a slugthrower or sporting weapon with which you are proficient, you gain one of the following benefits, depending on the kind of weapon you use.<br><br>- Slugthrower Pistol : When you use a Slugthrower Pistol at Point-Blank Range , you deal +1 die of damage with the weapon.<br>- Slugthrower Rifle : When you use a Slugthrower Rifle , the damage dice increase from d8 to d12.<br>- Sporting Blaster Pistol : When you use a Sporting Blaster Pistol , reroll any result of 1 on the damage dice until you get a result other than 1.<br>- Sporting Blaster Rifle : When using a Sporting Blaster Rifle , you gain a +1 bonus to attack rolls when you Aim before firing.</p>",
       "source": "Galaxy at War",
       "slug": "sport-hunter",
       "featType": "general",
       "subType": "STATE",
-      "prerequisites": "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)",
-      "prerequisite": "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)",
-      "prerequisitesText": "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)",
+      "prerequisites": "Proficient with weapon used",
+      "prerequisite": "Proficient with weapon used",
+      "prerequisitesText": "Proficient with weapon used",
       "benefit": "When you make a ranged attack with a slugthrower or sporting weapon with which you are proficient, you gain one of the following benefits, depending on the kind of weapon you use.\n\n- Slugthrower Pistol: When you use a Slugthrower Pistol at Point-Blank Range, you deal +1 die of damage with the weapon.\n- Slugthrower Rifle: When you use a Slugthrower Rifle, the damage dice increase from d8 to d12.\n- Sporting Blaster Pistol: When you use a Sporting Blaster Pistol, reroll any result of 1 on the damage dice until you get a result other than 1.\n- Sporting Blaster Rifle: When using a Sporting Blaster Rifle, you gain a +1 bonus to attack rolls when you Aim before firing.",
       "effect": "When you make a ranged attack with a slugthrower or sporting weapon with which you are proficient, you gain one of the following benefits, depending on the kind of weapon you use.\n\n- Slugthrower Pistol : When you use a Slugthrower Pistol at Point-Blank Range , you deal +1 die of damage with the weapon.\n- Slugthrower Rifle : When you use a Slugthrower Rifle , the damage dice increase from d8 to d12.\n- Sporting Blaster Pistol : When you use a Sporting Blaster Pistol , reroll any result of 1 on the damage dice until you get a result other than 1.\n- Sporting Blaster Rifle : When using a Sporting Blaster Rifle , you gain a +1 bonus to attack rolls when you Aim before firing.",
       "normalText": "",
@@ -27848,7 +27873,8 @@
               "slugthrower-rifle"
             ],
             "value": 2,
-            "description": "Slugthrower Rifle damage dice improve from d8 to d12."
+            "description": "Slugthrower Rifle damage dice improve from d8 to d12.",
+            "requiresProficientWeapon": true
           },
           {
             "type": "ATTACK_OPTION",
@@ -27861,7 +27887,8 @@
             ],
             "requiresRangeBand": "point-blank",
             "damageExtraWeaponDice": 1,
-            "summary": "+1 weapon die with Slugthrower Pistols at point-blank range."
+            "summary": "+1 weapon die with Slugthrower Pistols at point-blank range.",
+            "requiresProficientWeapon": true
           },
           {
             "type": "ATTACK_OPTION",
@@ -27874,7 +27901,8 @@
             ],
             "requiresAim": true,
             "attackModifier": 1,
-            "summary": "+1 attack with Sporting Blaster Rifles when aiming."
+            "summary": "+1 attack with Sporting Blaster Rifles when aiming.",
+            "requiresProficientWeapon": true
           },
           {
             "type": "WEAPON_DAMAGE_DICE_REROLL",
@@ -27889,7 +27917,8 @@
             ],
             "untilDifferent": true,
             "appliesTo": "weapon-dice",
-            "description": "Sporting Blaster Pistol: reroll any result of 1 on the weapon damage dice until a result other than 1 is obtained (Galaxy at War p.25; Core Rulebook p.126)."
+            "description": "Sporting Blaster Pistol: reroll any result of 1 on the weapon damage dice until a result other than 1 is obtained (Galaxy at War p.25; Core Rulebook p.126).",
+            "requiresProficientWeapon": true
           }
         ]
       },
