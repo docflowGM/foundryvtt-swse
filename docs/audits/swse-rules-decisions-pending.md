@@ -5585,3 +5585,42 @@ action-economy implications be checked before this becomes an implementation rul
 - **Ruling (project owner, Doc):** Poison Resistance's half-damage benefit applies exclusively to hit-point damage. It does not reduce, halve, cancel or otherwise modify Condition Track movement caused by poison, persistent condition status, skill penalties or other poison side effects, or other separately defined effects of a successful poison attack. The +5 Fortitude Defense against poison attacks stands as published.
 - **Authority note:** recorded as an explicit project interpretation, not as additional printed text (KOTOR Campaign Guide p.34).
 - **Implementation:** `PoisonEngine._poisonResistance` / `_resolvePoisonDamage` already implement this; no Condition Track change required (PR #1204, `tests/poison-resistance-engine.test.mjs`).
+
+## F05-RQ-001 to F05-RQ-004 — F05 skill-use feats: owner rulings (registered and resolved 2026-12-15, Wave 6A audit; append-only)
+Source of the questions: `/mnt/project-files/f05/f05-skill-use-audit-2026-12-15.md` (read-only audit at main 1708da5a). Each question was raised as `DEFERRED_RULES_REVIEW` with no recommended ruling and is recorded here with the owner's ruling. Decision authority: project owner (Doc). Literal printed text is kept separate from owner interpretation below.
+
+### F05-RQ-001 — Informer: prerequisite conflict between feat table and feat entry — RESOLVED (owner adjudication of conflicting sources)
+- **Source:** The Force Unleashed Campaign Guide p.33 (canonical record status SOURCE_INTERNAL_CONFLICT).
+- **Printed evidence (conflicting, both preserved):** the feat table lists "Trained in the Perception skill, Skill Focus (Perception)". The full feat entry lists "Trained in the Perception skill" only.
+- **Ruling:** the prerequisite is **Trained in Perception**. The full feat entry takes precedence over the feat table.
+- **Authority note:** owner adjudication between conflicting printed sources; the table's additional Skill Focus (Perception) is not enforced and remains documented as the conflicting evidence.
+- **Implementation impact:** canonical and pack records already store "Trained in Perception"; the canonical prerequisite certification can now be completed with this ruling cited. No runtime change.
+
+### F05-RQ-002 — Hyperblazer: what is halved and how — RESOLVED (owner adjudication of silent text)
+- **Source:** Unknown Regions p.26 (benefit); Hyperspace Navigation Challenges table (tangle modifier +15 to DC). Printed: "reduce by half the calculation time and penalties on Use Computer checks for astrogation" when traversing the hyperspace tangle; also halves hyperspace mapping time.
+- **Printed silence:** the text gives no rounding rule and no definition of "penalties" beyond the tangle context.
+- **Ruling:** halve the **magnitude of penalties on Use Computer checks for astrogation, only when traversing the hyperspace tangle**. Round the reduced magnitude **down** to a whole number (example: -5 becomes -2). Penalties outside that context are unaffected. Calculation-time and mapping-time reductions are separate benefits.
+- **Authority note:** owner adjudication of silent text (rounding and scope); the halving itself is printed.
+- **Implementation impact:** the numeric clause is now specified (`MECHANIC_SPECIFIED`); no runtime exists; implementation is not part of the first F05 PR. Time reductions stay table-resolved.
+
+### F05-RQ-003 — Combat Trickery: Force Point extension — RESOLVED (owner interpretation, not printed text)
+- **Source:** Unknown Regions p.24. Printed: a successful check makes the target flat-footed against your next attack made before the end of your next turn; "you can spend a Force Point to extend your target's penalties until the end of the encounter".
+- **Printed silence:** which penalties, and against whom, are not stated beyond the flat-footed effect.
+- **Ruling:** the Force Point extends the successful feat's **flat-footed effect against the character using Combat Trickery** until the end of the encounter. It does not make the target flat-footed against other characters, remove unrelated defenses or extend unrelated penalties.
+- **Authority note:** explicit owner interpretation of the published wording; not additional printed text.
+- **Implementation impact:** remains **manual** until a combat-state authority can represent a targeted, encounter-duration condition safely (owner direction 2026-12-15). Flat-footed application itself is also manual in the first batch. No Force Point transaction is claimed.
+
+### F05-RQ-004 — Informer and Cut the Red Tape: scope of "considered trained" — RESOLVED (owner interpretation, not printed text)
+- **Sources:** The Force Unleashed Campaign Guide p.33 (Informer: considered trained in Gather Information "for the purpose of using this feat"); Galaxy of Intrigue p.27 (Cut the Red Tape: "for the purposes of this check").
+- **Printed silence:** neither entry says whether this unlocks trained-only Gather Information applications (Quick Intel, Analysis, Find a Good Score).
+- **Ruling:** **no general trained-skill unlock.** Informer treats the character as trained in Gather Information for using Informer; Cut the Red Tape does so for the substituted check. Neither grants universal Gather Information training or automatically unlocks other trained-only applications such as Quick Intel.
+- **Authority note:** explicit owner interpretation; not additional printed text.
+- **Implementation impact:** contextual training applies only inside the substituted check; no change to the derived Gather Information training state (DerivedCalculator untouched).
+
+### Hideous Visage — source verification recorded (owner, 2026-12-15; not a rules question)
+- **Source:** Scum and Villainy p.22 (PDF p.23), checked by the owner against the printed entry; this resolves the OCR gap in the searchable TXT (only a garbled table row survives there).
+- **Confirmed printed mechanics:** prerequisite Shapeshift species trait; once per encounter, swift action; Deception check against one visible opponent's Will Defense; on success push the target 1 square away; the target takes a -1 attack penalty against you until the start of your next turn; mind-affecting fear effect.
+- **Status:** `SOURCE_VERIFIED`. Runtime remains manual for the first F05 batch (owner approval 2026-12-15): the feat must show the correct trigger, cost, duration and consequence and must not be presented as automated.
+
+### Manual closures approved for the first F05 batch (owner, 2026-12-15)
+Intimidator, Hideous Visage and Combat Trickery's flat-footed application are approved for manual resolution. A manual closure must stay truthful and must not be marked automated because a chat card exists. Combat Trickery's Force Point extension stays manual (F05-RQ-003).
