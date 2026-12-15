@@ -788,7 +788,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 172,
    "featsWithDualPathRisk": 55,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 242
+   "featsWithATestNamingThem": 246
   },
   "paritySplit": {
    "equivalent": 12,
@@ -14381,6 +14381,7 @@
     "testsNamingFeat": [
      "combat-action-eligibility-coverage.test.mjs",
      "equipment-e4c1-wp5-combat-readiness.test.mjs",
+     "prerequisite-nested-compiled-records.test.mjs",
      "weapon-phase-5d-f-multiattack-convergence.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -15401,7 +15402,9 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "prerequisite-nested-compiled-records.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -26456,6 +26459,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-b4b-damage-ct-rules.test.mjs",
+     "prerequisite-nested-compiled-records.test.mjs",
      "talent-feat-phase3-final-adjudication.test.mjs",
      "vehicle-universal-phase4e-p27-ion-damage.test.mjs"
     ],
@@ -35150,7 +35154,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "prerequisite-nested-compiled-records.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -38036,6 +38042,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "canonical-prerequisite-index.test.mjs",
+     "prerequisite-nested-compiled-records.test.mjs",
      "talent-feat-pass3b-2c-owner-adjudication.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -41689,7 +41697,9 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "prerequisite-nested-compiled-records.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -42308,7 +42318,8 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "combat-action-eligibility.test.mjs"
+     "combat-action-eligibility.test.mjs",
+     "prerequisite-nested-compiled-records.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -49598,7 +49609,8 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-b2c-attack-option-fields.test.mjs",
-     "phase-5c-ratchet-feat-contracts.test.mjs"
+     "phase-5c-ratchet-feat-contracts.test.mjs",
+     "prerequisite-nested-compiled-records.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -50816,7 +50828,9 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "prerequisite-nested-compiled-records.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -53353,9 +53367,9 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "galactic-profile-service-integration.test.mjs",
+     "prerequisite-nested-compiled-records.test.mjs",
      "species-conditional-feat-lifecycle.test.mjs",
-     "weapon-branch-family-schema-authority.test.mjs",
-     "weapon-phase-5d-h-executable-field-closure.test.mjs"
+     "weapon-branch-family-schema-authority.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
