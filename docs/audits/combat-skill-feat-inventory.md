@@ -245,7 +245,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Weapon Focus | combat | NEEDS_CORRECTION | selected-choice-weapon-modifier | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-classifier.js | feat-m1c-weapon-focus.test.mjs | ECG-005 |
 | A Few Maneuvers | combat+skill | MISSING | vehicle-defense | - | - | - |
 | Acrobatic Strike | combat+skill | MISSING | rider-effect | - | - | - |
-| Assured Attack | combat | MISSING | damage-reroll | - | - | - |
+| Assured Attack | combat | MISSING | damage-reroll | scripts/engine/combat/damage-die-reroll.js | - | - |
 | Battering Attack | combat | MISSING | rider-effect | - | - | ECG-014 |
 | Bone Crusher | combat | MISSING | grapple-rider | scripts/engine/feats/grapple-expanded-runtime-patches.js, scripts/engine/feats/grapple-feat-actions.js | - | ECG-020 |
 | Brink of Death | combat | MISSING | damage-resolution | - | - | - |
