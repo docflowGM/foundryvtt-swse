@@ -383,3 +383,15 @@ Runtime consumer `scripts/engine/feats/meta-resource-feat-resolver.js` (not prot
 Evidence: `tests/droid-action-card-capabilities.test.mjs` (failure-first: it fails on the pre-amendment adapter; also pins that no workflow handler is registered for the five descriptive resolution modes). **Not changed:** the other four droid cards (Shield Surge, Logic Upgrade: Skill Swap, Erratic Target, Damage Conversion) carry the same pattern and are listed for a follow-up decision; `resolutionMode` values, ruleData and requirements are untouched; no executor, rule or numeric behavior was added.
 
 **AMEND-14 review follow-up (2026-12-14).** The owner review of #1216 found that the sheet's manual workflow debits one action of the card's `actionType`. Droid Shield Mastery (printed cost: two swift actions) and Turn and Burn (a move action, or a reaction plus a Force Point) therefore also set `spendAction: false` and state the cost the player must spend manually in the card description. No resource accounting or executor was added. Evidence: `tests/droid-action-card-economy.test.mjs` runs the real sheet methods and fails against the previous adapter; the other three cards keep their ordinary single-action debit.
+
+## Certification amendment P5C-RATCHET-AMEND-17 — ECG-003 Part B, typed stacking in the DefenseCalculator passive-state reader (DRAFT 2026-12-16)
+
+**Authority.** Owner decision of 2026-12-16: Part B is prepared as a separate protected draft under the reserved id AMEND-17 (15 and 16 belong to the A3 and ECG-003 Part A drafts). It authorizes only the one protected file below, and no merge.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/actors/derived/defense-calculator.js` | modified | `_sumPassiveStateDefenseModifiers` collected applicable PASSIVE/STATE defense modifiers as a raw sum, so two equal morale Will bonuses gave +4. It now builds the same allowed list and resolves it with `ModifierUtils.resolveStacking` (the authority `getContextualReflexBonus` already uses). A modifier with no type counts as untyped and keeps stacking. |
+
+Unchanged: target matching, `isModifierAllowedInContext`, predicates, dodge isolation for flat-footed (`onlyDodge`), the static-sheet policy and the call sites. Evidence: `tests/feat-amend17-defense-state-typed-stacking.test.mjs` (failure-first until this change: two equal morale Will bonuses gave +4; the greatest of two morale bonuses applies; the atlatl/cesta gate is intact).
+
+**Not claimed.** This fixes stacking only among modifiers read by this one state reader. Stacking between this reader and the other defense channels (adjustments, equipment, active effects, `getContextualReflexBonus`) is not asserted and remains an open cross-channel question. It does not certify species-bonus consumers, and it does not retype Thick Skin (that needs ECG-003 Part A to land first).
