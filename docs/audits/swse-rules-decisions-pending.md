@@ -5722,3 +5722,11 @@ Intimidator, Hideous Visage and Combat Trickery's flat-footed application are ap
 
 ### Cross-reference for AUD-RQ-EEW-001..006 (recorded 2026-12-15, no new ruling)
 These six entries were registered on 2026-12-11 on the Engine Contract Extension branch (PR #1202) and were never merged to `main`; they are transferred here verbatim and append-only when #1202 is superseded. They keep their original `DEFERRED_RULES_REVIEW` status. Cross-reference only: AUD-RQ-EEW-001 (Informer) overlaps owner adjudication F05-RQ-001 above (the full feat entry governs; Trained in Perception), which is the owner's resolution of the same conflict. This note records that overlap and does not itself resolve or alter EEW-001; the owner may close it formally. AUD-RQ-EEW-007 was registered separately (EXT-8c) and is already resolved.
+
+## F05-AMEND-QS — Quick Skill once-per-encounter recording (engineering proposal, not a rules question; 2026-12-15)
+
+- Feature: Quick Skill, Knights of the Old Republic Campaign Guide p.34 (printed text re-read 2026-12-15): once per encounter, Take 10 when rushed on one trained-skill check (unless the skill forbids it) or Take 20 on a trained skill in half the time.
+- Established: Take 10 when rushed is automated (`take-x-rule.js`, `tests/skill-take-x-feats.test.mjs`); the half-time Take 20 clause is table-resolved (declaration marked manual, F05 follow-up PR).
+- Open engineering item: the once-per-encounter limit is not enforced. `SkillEnforcementEngine.evaluate` is pure; recording a use needs the canonical caller `scripts/rolls/skills.js`, which is a protected file.
+- Proposed amendment (not applied, no rules ruling needed): the engine reports the exception it applied in `diagnostics`; the canonical caller records it through `EncounterUseTracker.markUsed` before rolling and refuses a second use in the same combat (same record-before-roll order as Gearhead). Quick Skill stays PARTIAL until then.
+- Status: awaiting a protected-amendment draft and owner approval; no rules decision outstanding. Resolution: blank.

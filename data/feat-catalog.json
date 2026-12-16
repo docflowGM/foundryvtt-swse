@@ -7693,6 +7693,7 @@
             "skill": "survival",
             "application": "Basic Survival",
             "type": "ALLY_FOOD_BUFF_NOTE",
+            "automation": "manual",
             "bonus": {
               "target": "defense.fortitude",
               "value": 2,
@@ -9888,6 +9889,7 @@
               {
                 "type": "ATTACK_PENALTY",
                 "value": -1,
+                "against": "actor",
                 "duration": "untilStartOfNextTurn"
               }
             ],
@@ -9895,7 +9897,9 @@
               "mind-affecting",
               "fear"
             ],
-            "description": "Swift action once per encounter: Deception vs Will; on success push target 1 square away and impose -1 attack until your next turn."
+            "description": "Once per encounter, as a swift action, make a Deception check against one opponent's Will Defense; the target must be able to see you. On a success, move the target 1 square away from you; the target takes a -1 penalty on attacks against you until the start of your next turn. Mind-affecting fear effect (Scum and Villainy p.22). Table-resolved: the engine does not spend the swift action, track the once-per-encounter use, move the target or apply the penalty.",
+            "requiresTargetSeesYou": true,
+            "automation": "manual"
           }
         ]
       },
@@ -10038,7 +10042,25 @@
         "conditionSummary": "Current metadata is implemented through skill/grapple helper payloads rather than generic static modifiers.",
         "predicateRequirements": [],
         "metadataPhase": "phase3-static-vs-context",
-        "metadataNotes": "Phase 3 classification separates true static sheet bonuses from roll/target/action/choice-specific mechanics."
+        "metadataNotes": "Phase 3 classification separates true static sheet bonuses from roll/target/action/choice-specific mechanics.",
+        "skillUseRules": [
+          {
+            "type": "CONSIDERED_TRAINED",
+            "skillKey": "gatherInformation",
+            "scope": "substituted-check-only",
+            "unlocksTrainedOnlyApplications": false,
+            "automation": "manual",
+            "authority": "F05-RQ-004 owner interpretation (not printed text)",
+            "description": "You are considered trained in Gather Information for the purposes of the check made with your Knowledge (bureaucracy) modifier (Galaxy of Intrigue p.27). Owner interpretation F05-RQ-004: this is contextual to that check and does not unlock trained-only Gather Information applications such as Quick Intel."
+          },
+          {
+            "type": "REROLL_SUBSTITUTION",
+            "fromSkill": "gatherInformation",
+            "toSkill": "knowledgeBureaucracy",
+            "automation": "manual",
+            "description": "If you are entitled to a Gather Information check reroll, you can reroll your Knowledge (bureaucracy) check instead, subject to the same circumstances and limitations (Galaxy of Intrigue p.27). No feat or talent currently grants a Gather Information reroll, so no reroll option is offered by the engine."
+          }
+        ]
       },
       "grantsActions": [],
       "grantsBonuses": {
@@ -12958,9 +12980,16 @@
               "useComputer"
             ],
             "oncePer": "encounter",
-            "actionStep": "full-round to standard, standard to move, move to swift; checks needing several swift actions need one fewer; checks longer than a full round take half the time at -10",
-            "automation": "manual",
-            "description": "Once per encounter, Mechanics and Use Computer checks use a faster action: full-round becomes standard, standard becomes move, move becomes swift; checks requiring multiple swift actions require one fewer; checks taking more than a full round take half the normal time at a -10 penalty on the check (Knights of the Old Republic Campaign Guide p.33)."
+            "actionStep": {
+              "fullRound": "standard",
+              "standard": "move",
+              "move": "swift"
+            },
+            "multiSwiftReduction": 1,
+            "longTaskTimeMultiplier": 0.5,
+            "longTaskCheckPenalty": -10,
+            "automation": "declaredContext",
+            "description": "Once per encounter, Mechanics and Use Computer checks use a faster action: full-round becomes standard, standard becomes move, move becomes swift; checks requiring multiple swift actions require one fewer; checks taking more than a full round take half the normal time at a -10 penalty on the check (Knights of the Old Republic Campaign Guide p.33). The player declares the use; the engine spends the reduced action and applies the -10. Elapsed time is table-resolved."
           }
         ]
       },
@@ -18458,14 +18487,14 @@
     "type": "feat",
     "img": "icons/svg/upgrade.svg",
     "system": {
-      "description": "<p><strong>Prerequisites:</strong> Dexterity<br>15,<br>Skill Focus (Deception)<br>,<br>Trained<br>in<br>Stealth</p>\n<p><strong>Effect:</strong> When using the<br>Sleight of Hand<br>application of the<br>Stealth<br>Skill, you can use your<br>Deception<br>Skill to improve your chances of success. Prior to making the<br>Stealth<br>check, you can make a<br>Deception<br>check as a<br>Swift Action<br>. The opposed<br>Perception<br>check of anyone attempting to notice your action must exceed both your<br>Deception<br>check and your<br>Stealth<br>check.<br><br>Additionally, you can, as a single Action, use Improved Sleight of Hand to simultaneously draw and palm a weapon two sizes smaller than you. Make a<br>Stealth<br>check as a<br>Free Action<br>when drawing your weapon to successfully conceal it in a position in your hand (Or similar appendage), where you can use it on a following Action. Once the weapon is used, you can attempt to palm it again as a<br>Swift Action<br>.</p>",
+      "description": "<p><strong>Prerequisites:</strong> Dexterity<br>15,<br>Skill Focus (Deception)<br>,<br>Trained<br>in<br>Deception<br>,<br>Trained<br>in<br>Stealth</p>\n<p><strong>Effect:</strong> When using the<br>Sleight of Hand<br>application of the<br>Stealth<br>Skill, you can use your<br>Deception<br>Skill to improve your chances of success. Prior to making the<br>Stealth<br>check, you can make a<br>Deception<br>check as a<br>Swift Action<br>. The opposed<br>Perception<br>check of anyone attempting to notice your action must exceed both your<br>Deception<br>check and your<br>Stealth<br>check.<br><br>Additionally, you can, as a single Action, use Improved Sleight of Hand to simultaneously draw and palm a weapon two sizes smaller than you. Make a<br>Stealth<br>check as a<br>Free Action<br>when drawing your weapon to successfully conceal it in a position in your hand (Or similar appendage), where you can use it on a following Action. Once the weapon is used, you can attempt to palm it again as a<br>Swift Action<br>.</p>",
       "source": "Unknown Regions",
       "slug": "improved-sleight-of-hand",
       "featType": "general",
       "subType": "RULE",
-      "prerequisites": "Dexterity 15, Skill Focus (Deception), Trained in Stealth",
-      "prerequisite": "Dexterity 15, Skill Focus (Deception), Trained in Stealth",
-      "prerequisitesText": "Dexterity 15, Skill Focus (Deception), Trained in Stealth",
+      "prerequisites": "Dexterity 15, Skill Focus (Deception), Trained in Deception, Trained in Stealth",
+      "prerequisite": "Dexterity 15, Skill Focus (Deception), Trained in Deception, Trained in Stealth",
+      "prerequisitesText": "Dexterity 15, Skill Focus (Deception), Trained in Deception, Trained in Stealth",
       "benefit": "When using the Sleight of Hand application of the Stealth Skill, you can use your Deception Skill to improve your chances of success. Prior to making the Stealth check, you can make a Deception check as a Swift Action. The opposed Perception check of anyone attempting to notice your action must exceed both your Deception check and your Stealth check.\n\nAdditionally, you can, as a single Action, use Improved Sleight of Hand to simultaneously draw and palm a weapon two sizes smaller than you. Make a Stealth check as a Free Action when drawing your weapon to successfully conceal it in a position in your hand (Or similar appendage), where you can use it on a following Action. Once the weapon is used, you can attempt to palm it again as a Swift Action.",
       "effect": "When using the\nSleight of Hand\napplication of the\nStealth\nSkill, you can use your\nDeception\nSkill to improve your chances of success. Prior to making the\nStealth\ncheck, you can make a\nDeception\ncheck as a\nSwift Action\n. The opposed\nPerception\ncheck of anyone attempting to notice your action must exceed both your\nDeception\ncheck and your\nStealth\ncheck.\n\nAdditionally, you can, as a single Action, use Improved Sleight of Hand to simultaneously draw and palm a weapon two sizes smaller than you. Make a\nStealth\ncheck as a\nFree Action\nwhen drawing your weapon to successfully conceal it in a position in your hand (Or similar appendage), where you can use it on a following Action. Once the weapon is used, you can attempt to palm it again as a\nSwift Action\n.",
       "normalText": "",
@@ -18537,9 +18566,14 @@
             "description": "Before the Stealth check for Sleight of Hand, you can make a Deception check as a swift action; the opposed Perception check of anyone attempting to notice must exceed both your Deception check and your Stealth check (Unknown Regions p.26)."
           },
           {
-            "type": "STEALTH_DRAW_OR_PASS_HIDDEN_OBJECT",
+            "type": "STEALTH_DRAW_AND_PALM_SMALL_WEAPON",
             "skillKey": "stealth",
-            "description": "Use Stealth to draw or pass hidden objects as described by the feat."
+            "weaponSizeStepsSmaller": 2,
+            "drawAction": "single",
+            "concealCheck": "stealth-free-action",
+            "repalmAction": "swift",
+            "automation": "manual",
+            "description": "As a single action, simultaneously draw and palm a weapon two sizes smaller than you; make a Stealth check as a free action when drawing it to conceal it in your hand (or similar appendage) so you can use it on a following action. Once the weapon is used, you can attempt to palm it again as a swift action (Unknown Regions p.26). Table-resolved: the engine does not track the drawn weapon or the concealment."
           }
         ]
       },
@@ -31237,6 +31271,7 @@
           },
           {
             "type": "TAKE_20_HALF_TIME",
+            "automation": "manual",
             "description": "You may Take 20 in half the normal time where Take 20 is allowed."
           }
         ]
@@ -32819,7 +32854,19 @@
           {
             "type": "TWO_SWIFTS_MAKE_TARGET_FLAT_FOOTED",
             "skill": "deception",
-            "description": "Spend two Swift Actions and make a Deception check to make an enemy flat-footed."
+            "action": "two-successive-swift-same-turn",
+            "targetDefense": "will",
+            "automation": "manual",
+            "onSuccess": "target is flat-footed against your next attack made before the end of your next turn",
+            "forcePointExtension": {
+              "cost": "forcePoint",
+              "duration": "endOfEncounter",
+              "appliesTo": "attacksByFeatUser",
+              "automation": "manual",
+              "authority": "F05-RQ-003 owner interpretation (not printed text)",
+              "description": "Spend a Force Point to extend the successful feat's flat-footed effect against the character using Combat Trickery until the end of the encounter. It does not make the target flat-footed against other characters or extend unrelated penalties (owner interpretation F05-RQ-003). Table-resolved: no Force Point is spent by the engine and no condition is applied."
+            },
+            "description": "Spend two successive swift actions on the same turn to make a Deception check against a target's Will Defense. If the check succeeds, the target is flat-footed against your next attack made before the end of your next turn (Unknown Regions p.24). Table-resolved: the engine neither spends the actions nor applies the flat-footed condition."
           }
         ]
       },
@@ -43439,6 +43486,8 @@
             "calculationTimeMultiplier": 0.5,
             "penaltyMultiplier": 0.5,
             "mappingTimeMultiplier": 0.5,
+            "automation": "manual",
+            "penaltyRounding": "down",
             "description": "Halve Hyperspace Tangle astrogation calculation time/penalties and hyperspace mapping time."
           }
         ]
@@ -52134,7 +52183,10 @@
               }
             ],
             "automation": "manual",
-            "description": "On a successful Intimidate, instead of the normal results the creature takes a -5 penalty to all skill checks (including Use the Force) and a -2 penalty to all attacks when you are within its line of sight, until the end of your next turn (Unknown Regions p.27)."
+            "description": "On a successful Intimidate (the Intimidate application of Persuasion) against a creature, instead of the normal results the creature takes a -5 penalty to all skill checks (including Use the Force) and a -2 penalty to all attacks while you are within its line of sight, until the end of your next turn; if aboard another vehicle, the enemy must be able to see or detect your vehicle. You cannot use this feat with the Maniacal Charge feat (Unknown Regions p.27). Table-resolved: the GM applies the penalties to the target; the engine applies none and replaces no Intimidate result.",
+            "exclusiveWith": [
+              "Maniacal Charge"
+            ]
           }
         ]
       },
@@ -52445,7 +52497,10 @@
           {
             "type": "CONSIDERED_TRAINED",
             "skillKey": "gatherInformation",
-            "description": "You are considered trained in Gather Information."
+            "scope": "substituted-check-only",
+            "unlocksTrainedOnlyApplications": false,
+            "automation": "manual",
+            "description": "You are considered trained in Gather Information for the substituted Perception check only (owner interpretation F05-RQ-004); no trained-only application (such as Quick Intel) is unlocked."
           },
           {
             "type": "TIME_REDUCTION",
@@ -52457,12 +52512,14 @@
               "favorableConditions"
             ],
             "multiplier": 0.5,
+            "automation": "manual",
             "description": "With favorable conditions, halve the time required for Gather Information."
           },
           {
             "type": "REROLL_SUBSTITUTION",
             "fromSkill": "gatherInformation",
             "toSkill": "perception",
+            "automation": "manual",
             "description": "If entitled to reroll Gather Information, reroll the substituted Perception check instead."
           }
         ]

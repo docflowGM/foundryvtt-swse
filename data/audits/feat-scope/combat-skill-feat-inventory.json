@@ -16,37 +16,37 @@
     "both": 44,
     "byClassification": {
       "MISSING": 31,
-      "PENDING_REVIEW": 40,
-      "NEEDS_CORRECTION": 69,
-      "PARTIAL": 79,
+      "PENDING_REVIEW": 38,
+      "NEEDS_CORRECTION": 62,
+      "PARTIAL": 81,
+      "ADVISORY": 46,
       "BLOCKED": 30,
-      "VERIFIED": 35,
-      "ADVISORY": 39
+      "VERIFIED": 35
     },
     "combatByClassification": {
       "MISSING": 31,
       "PENDING_REVIEW": 33,
-      "NEEDS_CORRECTION": 60,
+      "NEEDS_CORRECTION": 58,
       "PARTIAL": 55,
+      "ADVISORY": 30,
       "BLOCKED": 26,
-      "VERIFIED": 24,
-      "ADVISORY": 28
+      "VERIFIED": 24
     },
     "skillByClassification": {
       "MISSING": 5,
-      "NEEDS_CORRECTION": 21,
-      "PARTIAL": 29,
-      "ADVISORY": 21,
-      "PENDING_REVIEW": 14,
+      "NEEDS_CORRECTION": 14,
+      "ADVISORY": 28,
+      "PARTIAL": 31,
+      "PENDING_REVIEW": 12,
       "BLOCKED": 8,
       "VERIFIED": 12
     },
     "pendingReviewProvisional": {
       "PARTIAL": 10,
-      "IMPLEMENTED_UNVERIFIED": 29,
+      "IMPLEMENTED_UNVERIFIED": 27,
       "ADVISORY": 1
     },
-    "complete": 74,
+    "complete": 81,
     "withoutCertifiedRuleShape": 21,
     "liveFoundryValidated": 0,
     "openGaps": [
@@ -630,12 +630,12 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "ADVISORY",
       "review": {
         "reviewed": true,
         "family": "wave4",
-        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -645,7 +645,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "see effect notes"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "c060d4cb33df501a",
@@ -2980,12 +2980,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "ADVISORY",
       "review": {
         "reviewed": true,
         "family": "wave4",
-        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -2995,7 +2995,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "see effect notes"
+      "nextAction": "Manual closure recorded; Force Point extension stays manual until a combat-state authority exists."
     },
     {
       "canonicalId": "0ac76f1c0c1677cb",
@@ -3650,7 +3650,8 @@
         "tag:knowledge",
         "tag:gather_information",
         "tag:skill_substitution",
-        "carrier:skillUseSubstitutions"
+        "carrier:skillUseSubstitutions",
+        "carrier:skillUseRules"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -3673,7 +3674,8 @@
       ],
       "implementation": {
         "packCarriers": [
-          "skillUseSubstitutions"
+          "skillUseSubstitutions",
+          "skillUseRules"
         ],
         "liveHookModules": [],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
@@ -3694,7 +3696,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "Skill Engine readers + pack declarations for the considered-trained and reroll clauses"
+      "nextAction": "Substitution tested through the production resolver; considered-trained (owner interpretation F05-RQ-004) and reroll clauses are declared manual (no reader); no Gather Information reroll exists to substitute."
     },
     {
       "canonicalId": "b3965f7a31f310ec",
@@ -6314,13 +6316,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-take-x",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -6330,7 +6331,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "a51721a36b699c7c",
@@ -7443,7 +7444,9 @@
         "Checks taking more than a full round take half normal time at -10 on the check."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/skills/rules/skill-use-acceleration.js"
+      ],
       "implementation": {
         "packCarriers": [
           "skillUseRules"
@@ -7451,12 +7454,14 @@
         "liveHookModules": [],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
-      "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "testEvidence": [
+        "tests/skill-use-acceleration-gearhead.test.mjs"
+      ],
+      "classification": "PARTIAL",
       "review": {
         "reviewed": true,
         "family": "skill-use",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
         "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
@@ -7467,7 +7472,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "Skill Engine reader for ACCELERATE_SKILL_ACTION"
+      "nextAction": "Live Foundry: declare Gearhead on a Mechanics full-round use in combat and confirm the standard-action spend, the -10 on a long task, and the second use being refused."
     },
     {
       "canonicalId": "e306ecce877537a9",
@@ -8092,12 +8097,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "ADVISORY",
       "review": {
         "reviewed": true,
         "family": "skill-use",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -8107,7 +8112,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "Skill Engine reader for DECEPTION_VS_WILL_FEAR_PUSH"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "6dcb59b199dba6a1",
@@ -8391,12 +8396,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "ADVISORY",
       "review": {
         "reviewed": true,
         "family": "wave4",
-        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -8406,7 +8411,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "see effect notes"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "ec8b6bb889f65dea",
@@ -9194,12 +9199,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "ADVISORY",
       "review": {
         "reviewed": true,
         "family": "wave4",
-        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -9209,7 +9214,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "see effect notes"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "b754b5e064c20cc0",
@@ -9627,12 +9632,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "PARTIAL",
       "review": {
         "reviewed": true,
         "family": "skill-substitution",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "UNREVIEWED",
+        "rulesCoverage": "PARTIAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -9642,7 +9647,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "Skill Engine readers for CONSIDERED_TRAINED-on-substitution, REROLL_SUBSTITUTION and TIME_REDUCTION; owner ruling on prerequisites"
+      "nextAction": "Manual closure recorded for companion clauses."
     },
     {
       "canonicalId": "70f27646ad28816a",
@@ -9806,12 +9811,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "ADVISORY",
       "review": {
         "reviewed": true,
         "family": "wave4",
-        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -9821,7 +9826,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "see effect notes"
+      "nextAction": "Manual closure recorded; optional future: a shared declared target-penalty interface (not implemented)."
     },
     {
       "canonicalId": "43a4b873d9a9984d",
@@ -14024,13 +14029,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-take-x",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -14040,7 +14044,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Protected amendment proposal: record the once-per-encounter use from the canonical skill check caller (scripts/rolls/skills.js)."
     },
     {
       "canonicalId": "931fae85d3d53c07",
