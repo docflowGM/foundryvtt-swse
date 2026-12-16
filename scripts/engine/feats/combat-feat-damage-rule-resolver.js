@@ -98,7 +98,21 @@ function currentCombatantIndexForActor(actor) {
   return combatants.findIndex(c => String(c.actorId ?? c.actor?.id ?? '') === String(actor.id));
 }
 
+// Hybrid Tabletop Adjudication Policy (owner HP-Q1, 2026-12-07): a submitted player/GM declaration (`targetHasNotActed`, with an optional
+// `targetHasNotActedSource` of verified | player-declared | gm-confirmed) is AUTHORITATIVE; combat-tracker turn order only prefills when no
+// declaration was submitted. A declaration is never rejected for disagreeing with inferred turn state.
+function declaredTargetHasNotActed(context = {}) {
+  const raw = context.targetHasNotActed
+    ?? context.workflowContext?.targetHasNotActed
+    ?? context.workflowContext?.attack?.targetHasNotActed
+    ?? context.combatContext?.targetHasNotActed;
+  if (raw === undefined || raw === null || raw === '') return undefined;
+  return raw === true || raw === 'true' || raw === 1 || raw === '1';
+}
+
 function targetHasNotActed(actor, context = {}) {
+  const declared = declaredTargetHasNotActed(context);
+  if (declared !== undefined) return declared;
   const explicit = context.targetHasNotActedInCombat
     ?? context.workflowContext?.targetHasNotActedInCombat
     ?? context.workflowContext?.attack?.targetHasNotActedInCombat

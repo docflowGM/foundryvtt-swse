@@ -284,11 +284,12 @@ Publication: Unknown Regions p.28 · canonicalId `9c904590c02fb30a` · hook sour
 
 ## Hook-only feats (separate coverage concern; not judged)
 
-45 feats have rules only in the hooks. 21 of them use a rule type with no runtime consumer literal (listed below); that means either a generic reader the scan cannot see or a rule that does nothing yet.
+46 feats have rules only in the hooks. 22 of them use a rule type with no runtime consumer literal (listed below); that means either a generic reader the scan cannot see or a rule that does nothing yet.
 
 | Feat | Rules | Rule types | Types with no consumer literal | Certified record |
 | --- | ---: | --- | --- | --- |
 | Acrobatic Dodge | 1 | REACTION_MOVEMENT_RESOURCE | — | yes |
+| Advantageous Cover | 1 | AREA_ATTACK_COVER_DAMAGE_NEGATION | AREA_ATTACK_COVER_DAMAGE_NEGATION | yes |
 | Brink of Death | 1 | DAMAGE_OUTCOME_CHOICE | DAMAGE_OUTCOME_CHOICE | yes |
 | Combat Reflexes | 1 | ATTACK_OF_OPPORTUNITY_CAPACITY_OVERRIDE | — | yes |
 | Combat Trickery | 1 | SPECIAL_COMBAT_ACTION | — | yes |
