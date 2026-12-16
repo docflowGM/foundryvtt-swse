@@ -19,8 +19,8 @@ Complete (rules coverage): **82** of 353.
 | COMPLETE_AUTO | 31 |
 | COMPLETE_HYBRID | 5 |
 | COMPLETE_MANUAL | 46 |
-| PARTIAL | 67 |
-| BLOCKED | 137 |
+| PARTIAL | 70 |
+| BLOCKED | 134 |
 | NOT_ASSESSED | 67 |
 
 | Effect resolution | Effects |
@@ -53,9 +53,9 @@ Manual effects held back by a missing standard: 6.
 | Angled Throw | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:angledThrow=UNRESOLVED |
 | Anointed Hunter | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:anointedHunterThrownMove=UNRESOLVED(accepted DECLARED_CONTEXT) |
 | Aquatic Specialists | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:aquatic-specialists-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=MANUAL_RESOLUTION |
-| Armor Proficiency (Heavy) | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | proficiencyGrants=UNRESOLVED; grants=UNRESOLVED |
-| Armor Proficiency (Light) | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | proficiencyGrants=UNRESOLVED; grants=UNRESOLVED |
-| Armor Proficiency (Medium) | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | proficiencyGrants=UNRESOLVED; grants=UNRESOLVED |
+| Armor Proficiency (Heavy) | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | proficiencyGrants=UNRESOLVED; grants=UNRESOLVED(accepted AUTOMATED) |
+| Armor Proficiency (Light) | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | proficiencyGrants=UNRESOLVED; grants=UNRESOLVED(accepted AUTOMATED) |
+| Armor Proficiency (Medium) | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | proficiencyGrants=UNRESOLVED; grants=UNRESOLVED(accepted AUTOMATED) |
 | Artillery Shot | PARTIAL | PREREQUISITE_ERROR | rules:ATTACK_OPTION:artilleryShot=MANUAL_RESOLUTION; hook:AREA_ATTACK_TEMPLATE_MUTATION:artilleryShot=MANUAL_RESOLUTION |
 | Ascension Specialists | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:ascension-specialists-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=MANUAL_RESOLUTION |
 | Assured Attack | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | damageRerolls=UNRESOLVED |
@@ -339,9 +339,9 @@ Reviewed feats: **288** of 353 (unreviewed 65); convergence effects: 480. Open e
 | --- | ---: |
 | CERTIFIED_OFFLINE | 30 |
 | CORRECTED_AND_TESTED | 7 |
-| PARTIALLY_CERTIFIED | 58 |
+| PARTIALLY_CERTIFIED | 61 |
 | DATA_MIGRATION_REQUIRED | 8 |
-| ENGINE_CONTRACT_GAP | 77 |
+| ENGINE_CONTRACT_GAP | 74 |
 | RULES_DECISION_REQUIRED | 30 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
 | FOUNDRY_TEST_REQUIRED | 16 |
@@ -350,11 +350,11 @@ Reviewed feats: **288** of 353 (unreviewed 65); convergence effects: 480. Open e
 
 | Effect status | Effects |
 | --- | ---: |
-| CERTIFIED_OFFLINE | 42 |
+| CERTIFIED_OFFLINE | 45 |
 | CORRECTED_AND_TESTED | 9 |
 | PARTIALLY_CERTIFIED | 52 |
 | DATA_MIGRATION_REQUIRED | 16 |
-| ENGINE_CONTRACT_GAP | 109 |
+| ENGINE_CONTRACT_GAP | 106 |
 | RULES_DECISION_REQUIRED | 37 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
 | FOUNDRY_TEST_REQUIRED | 22 |
@@ -374,9 +374,9 @@ Reviewed feats: **288** of 353 (unreviewed 65); convergence effects: 480. Open e
 | Angled Throw | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:angledThrow=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Anointed Hunter | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:anointedHunterThrownMove=PARTIALLY_CERTIFIED | ECG-018 |  | ECG-018 parts A and C. FOUNDRY_TEST after part A. |
 | Aquatic Specialists | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:aquatic-specialists-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=MANUAL_RESOLUTION |  |  | Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). |
-| Armor Proficiency (Heavy) | ENGINE_CONTRACT_GAP | armor-proficiency | proficiencyGrants=DATA_MIGRATION_REQUIRED; grants=ENGINE_CONTRACT_GAP | ECG-029 |  | WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet. |
-| Armor Proficiency (Light) | ENGINE_CONTRACT_GAP | armor-proficiency | proficiencyGrants=DATA_MIGRATION_REQUIRED; grants=ENGINE_CONTRACT_GAP | ECG-029 |  | WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet. |
-| Armor Proficiency (Medium) | ENGINE_CONTRACT_GAP | armor-proficiency | proficiencyGrants=DATA_MIGRATION_REQUIRED; grants=ENGINE_CONTRACT_GAP | ECG-029 |  | WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet. |
+| Armor Proficiency (Heavy) | PARTIALLY_CERTIFIED | armor-proficiency | proficiencyGrants=DATA_MIGRATION_REQUIRED; grants=CERTIFIED_OFFLINE | ECG-029 |  | WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet. |
+| Armor Proficiency (Light) | PARTIALLY_CERTIFIED | armor-proficiency | proficiencyGrants=DATA_MIGRATION_REQUIRED; grants=CERTIFIED_OFFLINE | ECG-029 |  | WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet. |
+| Armor Proficiency (Medium) | PARTIALLY_CERTIFIED | armor-proficiency | proficiencyGrants=DATA_MIGRATION_REQUIRED; grants=CERTIFIED_OFFLINE | ECG-029 |  | WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet. |
 | Artillery Shot | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:artilleryShot=MANUAL_RESOLUTION; hook:AREA_ATTACK_TEMPLATE_MUTATION:artilleryShot=MANUAL_RESOLUTION |  |  | Accepted MANUAL_RESOLUTION (hybrid policy, area geometry). PREREQUISITE_ERROR owned by the prerequisite census. |
 | Ascension Specialists | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:ascension-specialists-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=MANUAL_RESOLUTION |  |  | Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). |
 | Assured Attack | AUTOMATABLE_NOT_IMPLEMENTED | damage-reroll | damageRerolls=AUTOMATABLE_NOT_IMPLEMENTED |  |  | implement a lowest-die reroll in the damage roll authority. |
@@ -661,16 +661,16 @@ Reviewed feats: **288** of 353 (unreviewed 65); convergence effects: 480. Open e
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 111 |
 
-Engine-contract evidence: 479 effect entries; 202 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 171 feats have an effect with no literal consumer; 56 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 303 are named by any test).
+Engine-contract evidence: 479 effect entries; 201 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 170 feats have an effect with no literal consumer; 56 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 303 are named by any test).
 
-Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 127, schema static fail 219 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
+Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 128, schema static fail 218 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
 | Automation status | Feats |
 | --- | ---: |
-| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 231 |
+| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 232 |
 | DUPLICATED | 4 |
 | HOOK_DEPENDENT | 25 |
-| INACTIVE_NO_READER | 24 |
+| INACTIVE_NO_READER | 23 |
 | MANUAL_ADJUDICATED | 7 |
 | PARTIAL_UNCONSUMED_DECLARATION | 62 |
 
@@ -687,8 +687,8 @@ Acquisition parity: 12 feats equivalent across paths; 341 diverge on the NPC sta
 
 | Proposed disposition | Feats |
 | --- | ---: |
-| IMPLEMENT | 61 |
-| KEEP | 231 |
+| IMPLEMENT | 60 |
+| KEEP | 232 |
 | MANUAL | 7 |
 | MERGE | 33 |
 | MIGRATE | 21 |
@@ -764,7 +764,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Armor Proficiency (Medium) | Core 82 | Armor Proficiency (Light). | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | proficiencyGrants, grants | grants carrier (owner = its literal consumers); proficiencyGrants carrier (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Artillery Shot | Clone Wars 28 | Proficient with weapon used. | MIGRATE | HOOK_DEPENDENT | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules); rule type AREA_ATTACK_TEMPLATE_MUTATION (owner = its literal consumers) | areaBonusSquares / requiresAreaAttack,requiresProficientWeapon | AreaExplosivesFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | 1 rule(s) exist only because a registered hook stamps them on acquisition; move into the canonical definition |
 | Ascension Specialists | Galaxy at War 28 | Trained in Climb. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | teamworkRules, rules | rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers); teamworkRules carrier (owner = its literal consumers) | skillKey,moveActionSpeedFraction,fullRoundSpeedFraction,automation,manualResolution | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Assured Attack | Rebellion Era 28 | None. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | damageRerolls | damageRerolls carrier (owner = its literal consumers) | trigger,target,outcome | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: damageRerolls (static scan; generic dispatch unproven) |
+| Assured Attack | Rebellion Era 28 | None. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | damageRerolls | damageRerolls carrier (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Attack Combo (Fire and Strike) | Legacy Era 34 | Attack Combo (Melee), Attack Combo (Ranged), base attack bonus +9. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | DamageThresholdFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Attack Combo (Melee) | Legacy Era 34 | Base attack bonus +3. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | DamageThresholdFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Attack Combo (Ranged) | Legacy Era 34 | Base attack bonus +3. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | DamageThresholdFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |

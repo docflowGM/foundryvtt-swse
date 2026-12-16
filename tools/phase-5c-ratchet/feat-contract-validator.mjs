@@ -109,6 +109,20 @@ export async function loadContracts() {
   const calcBody = functionBody(defenseSrc, 'calculate', 'static async ') ?? functionBody(defenseSrc, 'calculate', 'static ') ?? '';
   for (const d of ['reflex', 'fortitude', 'will']) if (!new RegExp(`_resolveDefenseAbilityFromProfile\\(actor, '${d}'`).test(calcBody)) throw new Error(`DefenseCalculator.calculate no longer resolves ${d} through _resolveDefenseAbilityFromProfile`);
   const defenseContracts = { 'defense.betterAbility': { carrier: 'defenseAbilityRules', ruleType: 'USE_BETTER_ABILITY', defenses: ['fortitude', 'reflex', 'will'], fields: [...new Set(['type', ...[...ruleRegion.matchAll(/\brule\??\.(\w+)/g)].map((m) => m[1])])].sort() } };
+  // AMENDMENT A3 (P5C-RATCHET-AMEND-15, owner-approved design 2026-12-15): armor proficiency grants. The canonical carrier is abilityMeta.grants
+  // (category PROFICIENCY, proficiencyType armor). UnlockAdapter.register routes it through processGrant/handleProficiency into
+  // actor._unlockGrants.proficiencies.armor, which collectActorArmorProficiencies reads; armorProficiencyRank defines the category ladder. The field
+  // read-set and the category set are parsed from those functions, never hand-listed.
+  const unlockSrc = read('scripts/engine/abilities/unlock/unlock-adapter.js');
+  const armorSrc = read('scripts/items/armor-data-resolver.js');
+  const grantBody = `${functionBody(unlockSrc, 'processGrant', 'static ') ?? ''}\n${functionBody(unlockSrc, 'handleProficiency', 'static ') ?? ''}`;
+  if (!/case 'PROFICIENCY':[\s\S]*?this\.handleProficiency\(/.test(grantBody)) throw new Error('UnlockAdapter.processGrant no longer routes PROFICIENCY to handleProficiency (proficiency.armor contract source moved?)');
+  if (!/actor\._unlockGrants\.proficiencies\[proficiencyType\]/.test(grantBody)) throw new Error('UnlockAdapter.handleProficiency no longer writes _unlockGrants.proficiencies[proficiencyType] (proficiency.armor contract source moved?)');
+  if (!/collectTruthyKeys\(actor\?\._unlockGrants\?\.proficiencies\?\.armor, candidates\)/.test(functionBody(armorSrc, 'collectActorArmorProficiencies') ?? '')) throw new Error('collectActorArmorProficiencies no longer reads _unlockGrants.proficiencies.armor (proficiency.armor contract source moved?)');
+  const rankBody = functionBody(armorSrc, 'armorProficiencyRank') ?? '';
+  const armorCategories = [...rankBody.matchAll(/raw\.includes\('(\w+)'\)/g)].map((m) => m[1]).sort();
+  if (armorCategories.length !== 3) throw new Error('armorProficiencyRank category ladder not parsed (proficiency.armor contract source moved?)');
+  const proficiencyContracts = { 'proficiency.armor': { carrier: 'grants', grantCategory: 'PROFICIENCY', proficiencyType: 'armor', categories: armorCategories, fields: [...new Set([...grantBody.matchAll(/\bgrant\??\.(\w+)/g)].map((m) => m[1]))].sort() } };
   if (!/static getSkillCheckBonuses[\s\S]*?this\.buildTeamFeatBonuses\(/.test(skillSrc)) throw new Error('getSkillCheckBonuses no longer appends buildTeamFeatBonuses (skill.teamBonus contract source moved?)');
   if (!/rule\?\.type !== 'TEAM_FEAT_SKILL_BONUS'/.test(functionBody(skillSrc, 'collectTeamFeatSkillRules', 'static ') ?? '')) throw new Error('collectTeamFeatSkillRules no longer selects TEAM_FEAT_SKILL_BONUS');
   // Weapon rules (abilityMeta.rules typed weapon rules): CombatOptionResolver.collectWeaponRuleModifiers switches on rule.type; each case
@@ -146,6 +160,7 @@ export async function loadContracts() {
     resourceReadSets,
     skillContracts,
     defenseContracts,
+    proficiencyContracts,
     weaponRuleTypes,
     weaponRuleNumeric: WEAPON_RULE_NUMERIC,
     consumers: {
@@ -155,6 +170,7 @@ export async function loadContracts() {
       'skill.teamBonus': 'scripts/rolls/skills.js featSkillBonuses <- SkillFeatResolver.getSkillCheckBonuses -> buildTeamFeatBonuses (abilityMeta.rules TEAM_FEAT_SKILL_BONUS; ally count player-declared via the roll prompt)',
       'skill.forcePointDie': 'scripts/rolls/skills.js <- SkillFeatResolver.getForcePointDieUpgrade (abilityMeta.rules SKILL_FORCE_POINT_DIE_UPGRADE; steps the Force Point die on the matching skill check)',
       'defense.betterAbility': 'DefenseCalculator.calculate -> _resolveDefenseAbilityFromProfile <- _getDefenseSourceProfile (abilityMeta.defenseAbilityRules USE_BETTER_ABILITY; the better named ability modifier, used once)',
+      'proficiency.armor': 'UnlockAdapter.processGrant/handleProficiency -> actor._unlockGrants.proficiencies.armor -> collectActorArmorProficiencies (abilityMeta.grants PROFICIENCY armor; the category covers lower categories via armorProficiencyCovers)',
       'resource.forcePointMax': 'ForcePointsService.getMax + calculateMaxForcePointsForBuildPlan <- MetaResourceFeatResolver/ForcePointFeatRules.getForcePointMaxBonus (one contribution per non-repeatable feat identity)',
       'resource.forcePointDie': 'ForcePointsService.getDieSize/getScalingDice <- MetaResourceFeatResolver/ForcePointFeatRules.getForcePointDieSize',
       'resource.secondWind': 'SecondWindRules.calculateMaxUses/canUseSecondWind (damage-condition-orchestration apply/reset, progression mannequin) <- MetaResourceFeatResolver.getSecondWindRules',
@@ -287,6 +303,16 @@ export function validateDeclaration(C, contract, decl) {
     if (!dc.defenses.includes(String(decl.defense ?? '').toLowerCase())) problems.push(`defense "${decl.defense}" is not one DefenseCalculator resolves (${dc.defenses.join('/')})`);
     const abil = Array.isArray(decl.abilities) ? decl.abilities.map((a) => String(a ?? '').toLowerCase().slice(0, 3)) : [];
     if (abil.length < 2 || abil.some((a) => !ABILITY_KEYS.includes(a))) problems.push('abilities must name at least two ability keys (the better modifier is used)');
+  } else if (contract.startsWith('proficiency.')) {
+    const pc = C.proficiencyContracts[contract];
+    if (!pc) return [`unknown proficiency contract "${contract}"`];
+    const allowed = new Set([...pc.fields, ...DISPLAY_FIELDS]);
+    for (const k of Object.keys(decl)) if (!allowed.has(k)) problems.push(`unsupported executable field "${k}" (not read by UnlockAdapter.handleProficiency)`);
+    if (decl.category !== pc.grantCategory) problems.push(`grant category "${decl.category}" is not ${pc.grantCategory}`);
+    if (decl.proficiencyType !== pc.proficiencyType) problems.push(`proficiencyType "${decl.proficiencyType}" is not ${pc.proficiencyType}`);
+    const list = Array.isArray(decl.proficiencies) ? decl.proficiencies : [];
+    if (list.length < 1) problems.push('proficiencies must name at least one armor category');
+    for (const c of list) if (!pc.categories.includes(String(c))) problems.push(`proficiency "${c}" is not an armor category (${pc.categories.join('/')})`);
   } else if (contract.startsWith('resource.')) {
     const rs = C.resourceReadSets[contract];
     if (!rs) return [`unknown resource contract "${contract}"`];
@@ -342,6 +368,7 @@ export function checkRegistry(C, registry, pack, canonical) {
     if (entry.consumer === 'modifiers.engine' && !(model === 'PASSIVE' && sub === 'MODIFIER')) failures.push(`${label}: modifiers.engine requires PASSIVE/MODIFIER (record is ${model}/${sub})`);
     if (entry.consumer.startsWith('skill.') && (entry.contract !== entry.consumer || entry.carrier !== C.skillContracts[entry.consumer]?.carrier)) failures.push(`${label}: ${entry.consumer} reads abilityMeta.${C.skillContracts[entry.consumer]?.carrier} under contract ${entry.consumer} (entry has ${entry.carrier} / ${entry.contract})`);
     if (entry.consumer.startsWith('defense.') && (entry.contract !== entry.consumer || entry.carrier !== C.defenseContracts[entry.consumer]?.carrier)) failures.push(`${label}: ${entry.consumer} reads abilityMeta.${C.defenseContracts[entry.consumer]?.carrier} under contract ${entry.consumer} (entry has ${entry.carrier} / ${entry.contract})`);
+    if (entry.consumer.startsWith('proficiency.') && (entry.contract !== entry.consumer || entry.carrier !== C.proficiencyContracts[entry.consumer]?.carrier)) failures.push(`${label}: ${entry.consumer} reads abilityMeta.${C.proficiencyContracts[entry.consumer]?.carrier} under contract ${entry.consumer} (entry has ${entry.carrier} / ${entry.contract})`);
     if (entry.consumer.startsWith('resource.') && (entry.contract !== entry.consumer || entry.carrier !== `resourceRules.${C.resourceReadSets[entry.consumer]?.key}`)) failures.push(`${label}: ${entry.consumer} reads resourceRules.${C.resourceReadSets[entry.consumer]?.key} under contract ${entry.consumer} (entry has ${entry.carrier} / ${entry.contract})`);
     if (entry.consumer === 'modifiers.defenseState' && !(model === 'PASSIVE' && sub === 'STATE' && [].concat(matches[0].target).every((t) => String(t).startsWith('defense')))) failures.push(`${label}: modifiers.defenseState requires PASSIVE/STATE and a defense target (record is ${model}/${sub})`);
   }

@@ -652,9 +652,9 @@
    "byFeatStatus": {
     "CERTIFIED_OFFLINE": 30,
     "CORRECTED_AND_TESTED": 7,
-    "PARTIALLY_CERTIFIED": 58,
+    "PARTIALLY_CERTIFIED": 61,
     "DATA_MIGRATION_REQUIRED": 8,
-    "ENGINE_CONTRACT_GAP": 77,
+    "ENGINE_CONTRACT_GAP": 74,
     "RULES_DECISION_REQUIRED": 30,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 16,
@@ -662,11 +662,11 @@
     "UNREVIEWED": 68
    },
    "byEffectStatus": {
-    "CERTIFIED_OFFLINE": 42,
+    "CERTIFIED_OFFLINE": 45,
     "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
     "DATA_MIGRATION_REQUIRED": 16,
-    "ENGINE_CONTRACT_GAP": 109,
+    "ENGINE_CONTRACT_GAP": 106,
     "RULES_DECISION_REQUIRED": 37,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 22,
@@ -677,8 +677,8 @@
     "COMPLETE_AUTO": 31,
     "COMPLETE_HYBRID": 5,
     "COMPLETE_MANUAL": 46,
-    "PARTIAL": 67,
-    "BLOCKED": 137,
+    "PARTIAL": 70,
+    "BLOCKED": 134,
     "NOT_ASSESSED": 67
    },
    "rulesCoverageComplete": 82,
@@ -752,8 +752,8 @@
    "problems": []
   },
   "byDisposition": {
-   "IMPLEMENT": 61,
-   "KEEP": 231,
+   "IMPLEMENT": 60,
+   "KEEP": 232,
    "MANUAL": 7,
    "MERGE": 33,
    "MIGRATE": 21
@@ -766,10 +766,10 @@
   "structuralCertified": 9,
   "withNamedEngineConsumer": 111,
   "byAutomationStatus": {
-   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 231,
+   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 232,
    "DUPLICATED": 4,
    "HOOK_DEPENDENT": 25,
-   "INACTIVE_NO_READER": 24,
+   "INACTIVE_NO_READER": 23,
    "MANUAL_ADJUDICATED": 7,
    "PARTIAL_UNCONSUMED_DECLARATION": 62
   },
@@ -783,17 +783,17 @@
   },
   "certification": {
    "rulesPassProvisional": 15,
-   "schemaFailStatic": 219,
-   "schemaPassStatic": 127,
+   "schemaFailStatic": 218,
+   "schemaPassStatic": 128,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
    "effectsTotal": 479,
-   "effectsWithUnreadFields": 238,
-   "featsWithUnreadFields": 202,
-   "featsWithoutAnyConsumerForSomeEffect": 171,
+   "effectsWithUnreadFields": 237,
+   "featsWithUnreadFields": 201,
+   "featsWithoutAnyConsumerForSomeEffect": 170,
    "featsWithDualPathRisk": 56,
    "featsMechanicallyComplete": 0,
    "featsWithATestNamingThem": 303
@@ -2932,10 +2932,10 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "PARTIALLY_CERTIFIED",
     "reviewed": true,
     "family": "armor-proficiency",
-    "rulesCoverage": "BLOCKED",
+    "rulesCoverage": "PARTIAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
@@ -2954,16 +2954,23 @@
      },
      {
       "key": "grants",
-      "status": "ENGINE_CONTRACT_GAP",
-      "evidence": null,
-      "note": "The canonical v2 carrier: UnlockAdapter registers the heavy-armor PROFICIENCY grant into _unlockGrants.proficiencies.armor, which collectActorArmorProficiencies reads. Certification needs the proficiency.armor contract type (amendment proposal 01, A3).",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "armor-proficiency-grants-carrier.test.mjs",
+      "scope": "Certifies the category grant only (grant ledger -> collectActorArmorProficiencies). tests/armor-proficiency-feats.test.mjs additionally evidences removal of the armor check penalty on skill checks and attack rolls and the armor Fortitude equipment bonus. NOT certified: any special equipment bonus other than the Fortitude equipment bonus (no other bonus is data-backed or proficiency-gated), the legacy abilityMeta.proficiencyGrants carrier (retirement is blocked until Exotic Weapon Proficiency is migrated) and the redundant feat-name path in collectActorArmorProficiencies. The feat is not complete until those remain resolved.",
+      "foundryTestRequired": "character sheet armor check penalty and Fortitude with and without the feat in a live world",
       "gaps": [
        "ECG-029"
       ],
       "rules": [],
       "resolution": {
        "category": "UNRESOLVED",
-       "blocker": "ENGINE_CONTRACT_GAP"
+       "acceptedPart": "AUTOMATED",
+       "openItems": [
+        "ECG-029"
+       ],
+       "remainderStandardsMissing": [
+        "remainderResolution"
+       ]
       }
      }
     ],
@@ -2971,7 +2978,9 @@
      "ECG-029"
     ],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
+    "foundryTestsRequired": [
+     "character sheet armor check penalty and Fortitude with and without the feat in a live world"
+    ],
     "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
     "problems": []
    },
@@ -2994,8 +3003,8 @@
     "testsNamingFeat": [
      "armor-proficiency-feats.test.mjs",
      "armor-proficiency-grants-carrier.test.mjs",
-     "npc-v2-convergence.test.mjs",
-     "talent-f14-armor-talents.test.mjs"
+     "feat-validator-amendment-a3-contracts.test.mjs",
+     "npc-v2-convergence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -3104,10 +3113,10 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "PARTIALLY_CERTIFIED",
     "reviewed": true,
     "family": "armor-proficiency",
-    "rulesCoverage": "BLOCKED",
+    "rulesCoverage": "PARTIAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
@@ -3126,16 +3135,23 @@
      },
      {
       "key": "grants",
-      "status": "ENGINE_CONTRACT_GAP",
-      "evidence": null,
-      "note": "The canonical v2 carrier: UnlockAdapter registers the light-armor PROFICIENCY grant into _unlockGrants.proficiencies.armor, which collectActorArmorProficiencies reads. Certification needs the proficiency.armor contract type (amendment proposal 01, A3).",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "armor-proficiency-grants-carrier.test.mjs",
+      "scope": "Certifies the category grant only (grant ledger -> collectActorArmorProficiencies). tests/armor-proficiency-feats.test.mjs additionally evidences removal of the armor check penalty on skill checks and attack rolls and the armor Fortitude equipment bonus. NOT certified: any special equipment bonus other than the Fortitude equipment bonus (no other bonus is data-backed or proficiency-gated), the legacy abilityMeta.proficiencyGrants carrier (retirement is blocked until Exotic Weapon Proficiency is migrated) and the redundant feat-name path in collectActorArmorProficiencies. The feat is not complete until those remain resolved.",
+      "foundryTestRequired": "character sheet armor check penalty and Fortitude with and without the feat in a live world",
       "gaps": [
        "ECG-029"
       ],
       "rules": [],
       "resolution": {
        "category": "UNRESOLVED",
-       "blocker": "ENGINE_CONTRACT_GAP"
+       "acceptedPart": "AUTOMATED",
+       "openItems": [
+        "ECG-029"
+       ],
+       "remainderStandardsMissing": [
+        "remainderResolution"
+       ]
       }
      }
     ],
@@ -3143,7 +3159,9 @@
      "ECG-029"
     ],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
+    "foundryTestsRequired": [
+     "character sheet armor check penalty and Fortitude with and without the feat in a live world"
+    ],
     "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
     "problems": []
    },
@@ -3167,7 +3185,7 @@
      "armor-proficiency-feats.test.mjs",
      "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "galactic-profile-end-to-end.test.mjs"
+     "feat-validator-amendment-a3-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -3276,10 +3294,10 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "PARTIALLY_CERTIFIED",
     "reviewed": true,
     "family": "armor-proficiency",
-    "rulesCoverage": "BLOCKED",
+    "rulesCoverage": "PARTIAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
@@ -3298,16 +3316,23 @@
      },
      {
       "key": "grants",
-      "status": "ENGINE_CONTRACT_GAP",
-      "evidence": null,
-      "note": "The canonical v2 carrier: UnlockAdapter registers the medium-armor PROFICIENCY grant into _unlockGrants.proficiencies.armor, which collectActorArmorProficiencies reads. Certification needs the proficiency.armor contract type (amendment proposal 01, A3).",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "armor-proficiency-grants-carrier.test.mjs",
+      "scope": "Certifies the category grant only (grant ledger -> collectActorArmorProficiencies). tests/armor-proficiency-feats.test.mjs additionally evidences removal of the armor check penalty on skill checks and attack rolls and the armor Fortitude equipment bonus. NOT certified: any special equipment bonus other than the Fortitude equipment bonus (no other bonus is data-backed or proficiency-gated), the legacy abilityMeta.proficiencyGrants carrier (retirement is blocked until Exotic Weapon Proficiency is migrated) and the redundant feat-name path in collectActorArmorProficiencies. The feat is not complete until those remain resolved.",
+      "foundryTestRequired": "character sheet armor check penalty and Fortitude with and without the feat in a live world",
       "gaps": [
        "ECG-029"
       ],
       "rules": [],
       "resolution": {
        "category": "UNRESOLVED",
-       "blocker": "ENGINE_CONTRACT_GAP"
+       "acceptedPart": "AUTOMATED",
+       "openItems": [
+        "ECG-029"
+       ],
+       "remainderStandardsMissing": [
+        "remainderResolution"
+       ]
       }
      }
     ],
@@ -3315,7 +3340,9 @@
      "ECG-029"
     ],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
+    "foundryTestsRequired": [
+     "character sheet armor check penalty and Fortitude with and without the feat in a live world"
+    ],
     "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
     "problems": []
    },
@@ -3772,9 +3799,7 @@
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
-   "carriersWithoutConsumer": [
-    "damageRerolls"
-   ],
+   "carriersWithoutConsumer": [],
    "namedEngineConsumers": [],
    "prerequisites": "None.",
    "semanticTags": [
@@ -3791,7 +3816,9 @@
      "id": "assured-attack",
      "source": "pack",
      "contract": "damageRerolls carrier (owner = its literal consumers)",
-     "owners": [],
+     "owners": [
+      "scripts/engine/combat/damage-die-reroll.js"
+     ],
      "consumerFunction": null,
      "ownerHint": null,
      "fieldsDeclared": [
@@ -3799,14 +3826,10 @@
       "target",
       "outcome"
      ],
-     "fieldsUnreadByContract": [
-      "trigger",
-      "target",
-      "outcome"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "INACTIVE_NO_READER",
+   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -3841,7 +3864,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -3851,20 +3874,12 @@
     "designatedExecutionAuthority": [
      "damageRerolls carrier (owner = its literal consumers)"
     ],
-    "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "adc9cac4d22b3090:damageRerolls:DAMAGE_DIE_REROLL:assured-attack",
-      "unread": [
-       "trigger",
-       "target",
-       "outcome"
-      ]
-     }
-    ],
+    "everyEffectHasConsumer": true,
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "assured-attack-declaration.test.mjs"
+     "assured-attack-declaration.test.mjs",
+     "damage-die-reroll-executor.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -3879,12 +3894,12 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/combat/damage-die-reroll.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "IMPLEMENT",
+   "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "declared but no literal runtime consumer found: damageRerolls (static scan; generic dispatch unproven)",
+   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },

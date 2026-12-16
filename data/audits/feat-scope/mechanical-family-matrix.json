@@ -8,15 +8,15 @@
     "byClassification": {
       "MISSING": 31,
       "PENDING_REVIEW": 38,
-      "NEEDS_CORRECTION": 62,
-      "PARTIAL": 81,
+      "NEEDS_CORRECTION": 59,
+      "PARTIAL": 84,
       "ADVISORY": 46,
       "BLOCKED": 30,
       "VERIFIED": 35
     },
     "byMode": {
-      "UNRESOLVED": 244,
-      "AUTOMATED": 49,
+      "UNRESOLVED": 241,
+      "AUTOMATED": 52,
       "MANUAL": 81,
       "AUTOMATED_PARTIAL": 26,
       "DECLARED_CONTEXT": 49
@@ -96,11 +96,11 @@
       "feats": 9,
       "effects": 13,
       "byMode": {
-        "AUTOMATED": 0,
+        "AUTOMATED": 3,
         "AUTOMATED_PARTIAL": 0,
         "DECLARED_CONTEXT": 0,
         "MANUAL": 0,
-        "UNRESOLVED": 13
+        "UNRESOLVED": 10
       },
       "openGaps": [
         "ECG-029"
@@ -218,7 +218,7 @@
         "AUD-RQ-SKL-005"
       ],
       "unreviewedEffects": 5,
-      "effectsWithConsumer": 28,
+      "effectsWithConsumer": 29,
       "topCarriers": [
         [
           "rules",
@@ -1720,16 +1720,16 @@
       "ruleType": null,
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "CERTIFIED_OFFLINE",
+      "executionMode": "AUTOMATED",
       "consumers": [
         "scripts/apps/progression-framework/shell/invalidation-preview.js",
         "scripts/apps/progression-framework/shell/mutation/feat-talent-plan-builder.js",
         "scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js"
       ],
       "consumerPresent": true,
-      "missing": "engine contract / consumer or certification contract type",
+      "missing": null,
       "gaps": [
         "ECG-029"
       ],
@@ -1754,7 +1754,7 @@
       "ruleType": null,
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
+      "featClassification": "PARTIAL",
       "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [
@@ -1784,16 +1784,16 @@
       "ruleType": null,
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "CERTIFIED_OFFLINE",
+      "executionMode": "AUTOMATED",
       "consumers": [
         "scripts/apps/progression-framework/shell/invalidation-preview.js",
         "scripts/apps/progression-framework/shell/mutation/feat-talent-plan-builder.js",
         "scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js"
       ],
       "consumerPresent": true,
-      "missing": "engine contract / consumer or certification contract type",
+      "missing": null,
       "gaps": [
         "ECG-029"
       ],
@@ -1818,7 +1818,7 @@
       "ruleType": null,
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
+      "featClassification": "PARTIAL",
       "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [
@@ -1912,16 +1912,16 @@
       "ruleType": null,
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "CERTIFIED_OFFLINE",
+      "executionMode": "AUTOMATED",
       "consumers": [
         "scripts/apps/progression-framework/shell/invalidation-preview.js",
         "scripts/apps/progression-framework/shell/mutation/feat-talent-plan-builder.js",
         "scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js"
       ],
       "consumerPresent": true,
-      "missing": "engine contract / consumer or certification contract type",
+      "missing": null,
       "gaps": [
         "ECG-029"
       ],
@@ -1946,7 +1946,7 @@
       "ruleType": null,
       "family": "F03",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
+      "featClassification": "PARTIAL",
       "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [
@@ -4625,8 +4625,10 @@
       "featClassification": "MISSING",
       "effectStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
       "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
+      "consumers": [
+        "scripts/engine/combat/damage-die-reroll.js"
+      ],
+      "consumerPresent": true,
       "missing": "runtime implementation",
       "gaps": [],
       "rulesQuestions": [],
@@ -4635,7 +4637,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/combat/damage-die-reroll.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 0

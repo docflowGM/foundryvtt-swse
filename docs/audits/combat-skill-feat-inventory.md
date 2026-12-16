@@ -7,9 +7,9 @@ Classification is derived from the matrix's convergence review and rules coverag
 
 - Registry 353: 323 mandatory in scope (combat 257, skill 110, both 44); 30 in the deferred backlog (OUTSIDE_DOMAINS 15, OTHER_SYSTEM 8, INCIDENTAL 7).
 - Scope is validated against the printed benefit: `DIRECT` feats modify combat or skill mechanics; `INCIDENTAL` feats only use a combat or skill event as a trigger or procedure for a benefit owned by another system; `OTHER_SYSTEM` feats belong primarily to another system; `OUTSIDE_DOMAINS` feats show no combat or skill evidence. Only `DIRECT` feats are mandatory targets.
-- In scope by classification: VERIFIED 35, ADVISORY 46, PARTIAL 81, NEEDS_CORRECTION 62, MISSING 31, BLOCKED 30, PENDING_REVIEW 38.
-- Combat: VERIFIED 24, ADVISORY 30, PARTIAL 55, NEEDS_CORRECTION 58, MISSING 31, BLOCKED 26, PENDING_REVIEW 33.
-- Skill: VERIFIED 12, ADVISORY 28, PARTIAL 31, NEEDS_CORRECTION 14, MISSING 5, BLOCKED 8, PENDING_REVIEW 12.
+- In scope by classification: VERIFIED 35, ADVISORY 46, PARTIAL 84, NEEDS_CORRECTION 59, MISSING 31, BLOCKED 30, PENDING_REVIEW 38.
+- Combat: VERIFIED 24, ADVISORY 30, PARTIAL 58, NEEDS_CORRECTION 55, MISSING 31, BLOCKED 26, PENDING_REVIEW 33.
+- Skill: VERIFIED 12, ADVISORY 28, PARTIAL 34, NEEDS_CORRECTION 11, MISSING 5, BLOCKED 8, PENDING_REVIEW 12.
 - Complete (VERIFIED + ADVISORY): 81 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
 - PENDING_REVIEW hints: PARTIAL 10, IMPLEMENTED_UNVERIFIED 27, ADVISORY 1.
@@ -104,6 +104,9 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Aiming Accuracy | combat | PARTIAL | attack-option | scripts/engine/combat/droid-combat-action-adapter.js, scripts/engine/combat/combat-option-resolver.js | feat-b2a-attack-options.test.mjs | ECG-018 |
 | Anointed Hunter | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2c-attack-option-fields.test.mjs | ECG-018 |
 | Aquatic Specialists | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
+| Armor Proficiency (Heavy) | combat+skill | PARTIAL | armor-proficiency | scripts/engine/abilities/unlock/unlock-adapter.js, _normalizeUnlockAbility | armor-proficiency-grants-carrier.test.mjs | ECG-029 |
+| Armor Proficiency (Light) | combat+skill | PARTIAL | armor-proficiency | scripts/engine/abilities/unlock/unlock-adapter.js, _normalizeUnlockAbility | armor-proficiency-grants-carrier.test.mjs | ECG-029 |
+| Armor Proficiency (Medium) | combat+skill | PARTIAL | armor-proficiency | scripts/engine/abilities/unlock/unlock-adapter.js, _normalizeUnlockAbility | armor-proficiency-grants-carrier.test.mjs | ECG-029 |
 | Artillery Shot | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | - |
 | Ascension Specialists | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
 | Bantha Herder | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
@@ -184,9 +187,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Acrobatic Ally | combat+skill | NEEDS_CORRECTION | wave4 | - | - | - |
 | Acrobatic Dodge | combat | NEEDS_CORRECTION | wave4 | - | - | - |
 | Advantageous Attack | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/damage-timing-rider-adapter.js, scripts/engine/feats/combat-feat-damage-rule-resolver.js | - | ECG-007 |
-| Armor Proficiency (Heavy) | combat+skill | NEEDS_CORRECTION | armor-proficiency | scripts/engine/abilities/unlock/unlock-adapter.js, _normalizeUnlockAbility | - | ECG-029 |
-| Armor Proficiency (Light) | combat+skill | NEEDS_CORRECTION | armor-proficiency | scripts/engine/abilities/unlock/unlock-adapter.js, _normalizeUnlockAbility | - | ECG-029 |
-| Armor Proficiency (Medium) | combat+skill | NEEDS_CORRECTION | armor-proficiency | scripts/engine/abilities/unlock/unlock-adapter.js, _normalizeUnlockAbility | - | ECG-029 |
 | Bantha Rush | combat | NEEDS_CORRECTION | rider-effect | scripts/engine/feats/core-attack-option-action-economy.js, scripts/engine/combat/combat-option-resolver.js | - | - |
 | Blaster Barrage | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
 | Burst Fire | combat | NEEDS_CORRECTION | attack-option-extra-dice | scripts/combat/rolls/attacks.js, scripts/combat/rolls/enhanced-rolls.js | - | ECG-004 |
@@ -245,7 +245,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Weapon Focus | combat | NEEDS_CORRECTION | selected-choice-weapon-modifier | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-classifier.js | feat-m1c-weapon-focus.test.mjs | ECG-005 |
 | A Few Maneuvers | combat+skill | MISSING | vehicle-defense | - | - | - |
 | Acrobatic Strike | combat+skill | MISSING | rider-effect | - | - | - |
-| Assured Attack | combat | MISSING | damage-reroll | - | - | - |
+| Assured Attack | combat | MISSING | damage-reroll | scripts/engine/combat/damage-die-reroll.js | - | - |
 | Battering Attack | combat | MISSING | rider-effect | - | - | ECG-014 |
 | Bone Crusher | combat | MISSING | grapple-rider | scripts/engine/feats/grapple-expanded-runtime-patches.js, scripts/engine/feats/grapple-feat-actions.js | - | ECG-020 |
 | Brink of Death | combat | MISSING | damage-resolution | - | - | - |

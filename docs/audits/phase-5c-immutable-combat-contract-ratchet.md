@@ -221,6 +221,31 @@ ignore is rejected. The registry-level assertions (wrong carrier rejected; the s
 stacks on this one. Existing evidence: `tests/skill-force-point-die-upgrade.test.mjs`,
 `tests/defense-best-ability-feats.test.mjs`. The existing 96 registry entries are unaffected (new contract keys only).
 
+
+## Certification amendment P5C-RATCHET-AMEND-04 (2026-12-11)
+
+**Authority.** Owner directive of 2026-12-11 approving Amendment Proposal 02 Part 1 (the damage-die reroll capability) for implementation through the
+Phase 5C governance path (`docs/audits/phase-5c-amendment-proposal-02-damage-reroll-and-conditional-defense.md`). It is not blanket permission to alter
+protected files; ECG-025 (Part 2) and ECG-014 B–E are separate and are not covered.
+
+**What it preserves.** The baseline commit, all 227 baseline hashes, the frozen registrations, the static patches, the goldens and amendments 01 to 03
+are unchanged. No middleware registration and no static reassignment onto a protected class was added.
+
+**Mechanism.** Two manifest exceptions cite `approvalRef: P5C-RATCHET-AMEND-04` with exact content hashes. The new file's exception carries `"added": true`;
+`tests/phase-5c-ratchet-protected-contracts.test.mjs` accepts an added-file exception only for a protected path that is absent from the baseline and
+carries an exact hash (the `exceptions cover baseline-protected files only` and staleness assertions are unchanged for every other exception) and lists the
+amendment as approved. Every detection assertion is unchanged. (An earlier revision of this PR kept the executor under `scripts/engine/feats/` to avoid a
+new protected path; the owner review of PR #1199 rejected that: damage resolution belongs to the protected damage domain, with the file authorized explicitly.)
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/combat/rolls/damage.js` | modified | One declaration-gated, player-optional call after `RollEngine.safeRoll(formula)` and one card flavor line. Inert without a `damageRerolls` declaration. |
+| `scripts/engine/combat/damage-die-reroll.js` | added | The executor: on the player's explicit choice, the lowest die of the damage roll is rerolled once through RollEngine and the reroll is kept (`keepSecond`). Any decline, cancel or error keeps the original and rolls nothing. |
+
+**Evidence.** `tests/damage-die-reroll-executor.test.mjs` (failure-first: no damage path executed `damageRerolls` before; covers the optional choice, declined/cancelled/error paths, all damage dice eligible, once per roll). The Layer C goldens are unchanged
+because the executor is inert without a declaration. The offline test uses stub dice terms; live Foundry v13 confirmation of the in-place total
+recomputation is a separate, still-open gate (`FOUNDRY_TESTED` is not claimed).
+
 ## Certification amendment P5C-RATCHET-AMEND-05 (2026-12-11)
 
 **Authority.** Owner approval in principle of the ECG-025 initiative (`docs/audits/phase-5c-amendment-proposal-02-damage-reroll-and-conditional-defense.md`, Part 2 part B) and the owner's 2026-12-11 directive naming branch `claude/phase5c-ecg025b-check-defenses` for it. Separate from ECG-025 parts A and C. Numbering note: AMEND-03 and AMEND-04 are used by other open PRs; AMEND-05 avoids a collision. The merge order may require renumbering.
@@ -383,6 +408,29 @@ Runtime consumer `scripts/engine/feats/meta-resource-feat-resolver.js` (not prot
 Evidence: `tests/droid-action-card-capabilities.test.mjs` (failure-first: it fails on the pre-amendment adapter; also pins that no workflow handler is registered for the five descriptive resolution modes). **Not changed:** the other four droid cards (Shield Surge, Logic Upgrade: Skill Swap, Erratic Target, Damage Conversion) carry the same pattern and are listed for a follow-up decision; `resolutionMode` values, ruleData and requirements are untouched; no executor, rule or numeric behavior was added.
 
 **AMEND-14 review follow-up (2026-12-14).** The owner review of #1216 found that the sheet's manual workflow debits one action of the card's `actionType`. Droid Shield Mastery (printed cost: two swift actions) and Turn and Burn (a move action, or a reaction plus a Force Point) therefore also set `spendAction: false` and state the cost the player must spend manually in the card description. No resource accounting or executor was added. Evidence: `tests/droid-action-card-economy.test.mjs` runs the real sheet methods and fails against the previous adapter; the other three cards keep their ordinary single-action debit.
+
+## Feat-validator amendment P5C-RATCHET-AMEND-15 — Amendment 01 A3, `proficiency.armor` (2026-12-15; DRAFT pending owner approval)
+
+**Authority.** Owner design approval of 2026-12-15 ("Claude may create a separate draft amendment implementing proficiency.armor in the existing contract
+validator, with append-only certification declarations and the required Phase 5C governance evidence"). It is not authorization to merge; the
+`phase-5c-ratchet-baseline-update` label and the final diff review belong to the owner. Number AMEND-15 is the next free number after AMEND-14 and may be renamed.
+
+**Governance files changed:** `tools/phase-5c-ratchet/feat-contract-validator.mjs`, `tests/phase-5c-ratchet-feat-contracts.test.mjs` (contract-list assertion),
+`data/audits/phase-5c-ratchet/executable-feat-declarations.json` (three appended entries; no existing entry changed). No protected runtime file, baseline hash,
+registration, static patch or golden is changed.
+
+**What it adds (parsed from the live readers):** contract `proficiency.armor`, carrier `abilityMeta.grants`, grant category `PROFICIENCY`, `proficiencyType` `armor`,
+categories from `armorProficiencyRank` (light, medium, heavy), field read-set from `UnlockAdapter.processGrant` and `handleProficiency`. Loader guards fail if the
+adapter stops routing PROFICIENCY grants, stops writing `_unlockGrants.proficiencies[type]`, or if `collectActorArmorProficiencies` stops reading the armor ledger.
+Registry route check: a `proficiency.*` entry must use its contract's carrier.
+
+**What it certifies:** the category grant effect of Armor Proficiency (Light), (Medium), (Heavy) (`OFFLINE_TESTED`, live sheet comparison still owed).
+**What it does not certify:** any special equipment bonus other than the armor Fortitude equipment bonus (no other bonus is data-backed or proficiency-gated; for
+example Stormtrooper armor's Perception bonus is `equipmentPerceptionBonus: 0`), retirement of the legacy `proficiencyGrants` carrier (blocked until Exotic
+Weapon Proficiency is migrated), and the feat-name fallback in `collectActorArmorProficiencies`. The three feats stay NOT complete until those are resolved.
+
+**Evidence.** `tests/feat-validator-amendment-a3-contracts.test.mjs` (new; converted from the failure-first spec of the Wave 6A audit, whose spec file is removed here),
+`tests/armor-proficiency-grants-carrier.test.mjs`, `tests/armor-proficiency-feats.test.mjs`.
 
 ## Certification amendment P5C-RATCHET-AMEND-16 — ECG-003 Part A, `ModifierType.SPECIES` with `highestOnly` stacking (2026-12-15; DRAFT pending owner approval)
 
