@@ -15,7 +15,7 @@ assert.deepEqual(manifest.protectedGlobs, [...L.PROTECTED_GLOBS], 'manifest glob
 // docs/audits/phase-5c-immutable-combat-contract-ratchet.md) admits the Skill Engine cutover and main-branch protected changes, each
 // by exact content. Every exception must be complete, documented, protected, and still needed (a stale exception would silently widen).
 const ratchetDoc = fs.readFileSync(path.join(L.ROOT, 'docs/audits/phase-5c-immutable-combat-contract-ratchet.md'), 'utf8');
-const APPROVED_AMENDMENTS = ['P5C-RATCHET-AMEND-01', 'P5C-RATCHET-AMEND-02', 'P5C-RATCHET-AMEND-05', 'P5C-RATCHET-AMEND-06', 'P5C-RATCHET-AMEND-07', 'P5C-RATCHET-AMEND-08', 'P5C-RATCHET-AMEND-09', 'P5C-RATCHET-AMEND-10', 'P5C-RATCHET-AMEND-11', 'P5C-RATCHET-AMEND-12', 'P5C-RATCHET-AMEND-13', 'P5C-RATCHET-AMEND-14']; // 02: ECG-008 Skill Focus competence (owner 2026-12-09); 05: ECG-025 part B check-specific defenses (owner 2026-12-11); 06: ECG-025 part A timed defense bonuses, flat-footed dodge (owner 2026-12-11); 10: EXT-9 narrow hp.bonus damage-write correction (owner 2026-12-11); 08: EXT-7 Second Wind post-success riders (owner 2026-12-11, recorded; file exception cites 10); 09: EXT-8 committed attack-result provenance (owner 2026-12-11); 11: weapon-proficiency gate requiresProficientWeapon (owner 2026-12-14, Sport Hunter / F08-PRQ-001); 12: EXT-8b single-attack committed Force Point die in the total (owner 2026-12-14); 13: EXT-8c ordinary attack rerolls and the committed Force Point die (owner 2026-12-14); 14: droid combat-action card capabilities made truthful (owner 2026-12-14)
+const APPROVED_AMENDMENTS = ['P5C-RATCHET-AMEND-01', 'P5C-RATCHET-AMEND-02', 'P5C-RATCHET-AMEND-04', 'P5C-RATCHET-AMEND-05', 'P5C-RATCHET-AMEND-06', 'P5C-RATCHET-AMEND-07', 'P5C-RATCHET-AMEND-08', 'P5C-RATCHET-AMEND-09', 'P5C-RATCHET-AMEND-10', 'P5C-RATCHET-AMEND-11', 'P5C-RATCHET-AMEND-12', 'P5C-RATCHET-AMEND-13', 'P5C-RATCHET-AMEND-14']; // 02: ECG-008 Skill Focus competence (owner 2026-12-09); 05: ECG-025 part B check-specific defenses (owner 2026-12-11); 06: ECG-025 part A timed defense bonuses, flat-footed dodge (owner 2026-12-11); 10: EXT-9 narrow hp.bonus damage-write correction (owner 2026-12-11); 08: EXT-7 Second Wind post-success riders (owner 2026-12-11, recorded; file exception cites 10); 09: EXT-8 committed attack-result provenance (owner 2026-12-11); 11: weapon-proficiency gate requiresProficientWeapon (owner 2026-12-14, Sport Hunter / F08-PRQ-001); 12: EXT-8b single-attack committed Force Point die in the total (owner 2026-12-14); 13: EXT-8c ordinary attack rerolls and the committed Force Point die (owner 2026-12-14); 14: droid combat-action card capabilities made truthful (owner 2026-12-14)
 assert.equal(new Set(manifest.exceptions.map((e) => e.path)).size, manifest.exceptions.length, 'one exception per path');
 for (const e of manifest.exceptions) {
   assert.ok(APPROVED_AMENDMENTS.includes(e.approvalRef), `${e.path}: exception cites an owner-approved amendment`);
@@ -81,6 +81,19 @@ assert.deepEqual(mutate((t) => t.set('scripts/engine/feats/monkey.js', 'const o 
 assert.deepEqual(mutate((t) => t.set('scripts/engine/feats/define.js', "Object.defineProperty(ModifierEngine, 'x', { value: 1 });")), ['NEW_PROTECTED_STATIC_REASSIGNMENT']);
 assert.deepEqual(mutate((t) => t.set('scripts/engine/feats/ok.js', 'if (CombatOptionResolver.x === 1) {}')), [], 'comparisons are not reassignments');
 
+// P5C-RATCHET-AMEND-04 (owner review of PR #1199): the one explicitly authorized NEW protected file stays hash-checked, and nothing else is admitted.
+const APPROVED_ADDED = 'scripts/engine/combat/damage-die-reroll.js';
+const addedEx = manifest.exceptions.find((e) => e.path === APPROVED_ADDED);
+assert.ok(addedEx && addedEx.added === true && addedEx.approvalRef === 'P5C-RATCHET-AMEND-04', 'the executor is the approved added file under AMEND-04');
+
+assert.ok(!(APPROVED_ADDED in manifest.protectedFiles), 'the approved added file is not part of the fixed baseline');
+assert.ok(tree.has(APPROVED_ADDED), 'the approved added file exists in the tree');
+assert.deepEqual(mutate(() => {}), [], 'the approved added file at its exact hash is admitted');
+assert.deepEqual(mutate((t) => t.set(APPROVED_ADDED, Buffer.concat([t.get(APPROVED_ADDED), Buffer.from('\n// tweak\n')]))), ['PROTECTED_FILE_ADDED'], 'changing the contents of the approved added file fails the ratchet (the exception is exact-content)');
+assert.deepEqual(mutate((t) => t.delete(APPROVED_ADDED)), [], 'removing the added file is not a violation of the baseline (it was never baseline)');
+assert.deepEqual(mutate((t) => t.set('scripts/engine/combat/another-new-protected.js', 'export const y = 2;')), ['PROTECTED_FILE_ADDED'], 'an unapproved additional protected file is still rejected');
+assert.deepEqual(mutate((t) => t.set('scripts/combat/rolls/another-new-roll.js', 'export const z = 3;')), ['PROTECTED_FILE_ADDED'], 'an unapproved addition under any protected glob is still rejected');
+assert.deepEqual(L.compareToManifest({ ...manifest, exceptions: manifest.exceptions.filter((e) => e.path !== APPROVED_ADDED) }, tree).map((v) => v.kind), ['PROTECTED_FILE_ADDED'], 'without its exception the approved file is rejected too');
 // P5C-RATCHET-AMEND-07 (owner review of PR #1200): the one explicitly authorized NEW protected file of ECG-025 part C stays hash-checked; nothing else is admitted.
 const ADDED_C = 'scripts/engine/combat/dodge-designation.js';
 const addedC = manifest.exceptions.find((e) => e.path === ADDED_C);
@@ -95,6 +108,7 @@ assert.deepEqual(L.compareToManifest({ ...manifest, exceptions: manifest.excepti
 
 // an added file is admitted only by an exception that says `added: true` (a plain exception cannot excuse a new protected file)
 assert.deepEqual(L.compareToManifest({ ...manifest, exceptions: manifest.exceptions.map((e) => (e.path === ADDED_C ? { ...e, added: undefined } : e)) }, tree).map((v) => v.kind), ['PROTECTED_FILE_ADDED'], 'a new protected file needs an explicit added exception');
+assert.deepEqual(manifest.exceptions.filter((e) => e.added === true).map((e) => e.path).sort(), [ADDED_C, APPROVED_ADDED].sort(), 'AMEND-04 and AMEND-07 each authorize exactly one added protected file');
 
 // Exceptions: only an exact-content, approval-referenced exception excuses a protected change.
 const edited = new Map(tree); edited.set(RES, Buffer.from('changed'));
