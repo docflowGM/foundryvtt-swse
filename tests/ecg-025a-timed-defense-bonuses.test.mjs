@@ -25,6 +25,7 @@ function actor(items = [], effects = []) {
 }
 const created = [];
 ActorEngine.createActiveEffects = async (a, data) => { for (const d of data) { const e = { ...d, id: `e${++seq}x` }; created.push(e); a.effects.push(e); } return data; };
+const asUser = async (isGM, fn) => { globalThis.game = globalThis.game ?? {}; const prev = globalThis.game.user; globalThis.game.user = { id: 'u1', isGM }; try { return await fn(); } finally { globalThis.game.user = prev; } };
 const total = async (a, key) => { const m = await ModifierEngine.aggregateAll(a); return { m, d: await DefenseCalculator.calculate(a, [], { adjustments: { ref: m['defense.reflex'], fort: m['defense.fortitude'], will: m['defense.will'] } }, {}) }; };
 
 // 1. Wary Defender: +2 competence Fort and Will, two effects, source recorded, expires at the owner's next turn start.
@@ -81,19 +82,22 @@ const total = async (a, key) => { const m = await ModifierEngine.aggregateAll(a)
 {
   created.length = 0;
   const a = actor([MOVING]);
-  await T.applyTimedDefenseBonuses(a, 'movedAtLeast3SquaresThisTurn', { source: 'gm-confirmed', isGM: true });
+  await asUser(true, () => T.applyTimedDefenseBonuses(a, 'movedAtLeast3SquaresThisTurn', { source: 'gm-confirmed' }));
   const { d } = await total(a);
   assert.equal(d.reflex.total, 16, '10 + dex 5 + 1 dodge');
   assert.equal(d.flatFooted.total, 10, 'flat-footed loses Dex bonus AND the dodge bonus');
 }
 
-// 4b. gm-confirmed needs a real GM: a user-supplied source string alone is not authority.
+// 4b. gm-confirmed needs a real GM, read from the authenticated game context: a caller-supplied isGM option (spoof) is ignored in both directions.
 {
   created.length = 0;
-  const denied = await T.applyTimedDefenseBonuses(actor([MOVING]), 'movedAtLeast3SquaresThisTurn', { source: 'gm-confirmed', isGM: false });
+  const denied = await asUser(false, () => T.applyTimedDefenseBonuses(actor([MOVING]), 'movedAtLeast3SquaresThisTurn', { source: 'gm-confirmed' }));
   assert.equal(denied.reason, 'gm-authority-required');
   assert.equal(created.length, 0);
-  assert.equal((await T.applyTimedDefenseBonuses(actor([MOVING]), 'movedAtLeast3SquaresThisTurn', { source: 'gm-confirmed', isGM: true })).applied.length, 1);
+  const spoofed = await asUser(false, () => T.applyTimedDefenseBonuses(actor([MOVING]), 'movedAtLeast3SquaresThisTurn', { source: 'gm-confirmed', isGM: true }));
+  assert.equal(spoofed.reason, 'gm-authority-required', 'a spoofed isGM:true option does not grant GM authority to a non-GM user');
+  assert.equal(created.length, 0, 'the spoofed call creates no effect');
+  assert.equal((await asUser(true, () => T.applyTimedDefenseBonuses(actor([MOVING]), 'movedAtLeast3SquaresThisTurn', { source: 'gm-confirmed', isGM: false }))).applied.length, 1, 'a real GM is not downgraded by an isGM:false option');
 }
 
 // 5. Rejections: unknown source, no actor, disabled feat, wrong circumstance.

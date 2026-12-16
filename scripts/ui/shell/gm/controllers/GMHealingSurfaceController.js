@@ -137,6 +137,7 @@ export class GMHealingSurfaceController {
       rollTotal: numberOrNull(pageElement.querySelector('[name="combatRecoveryRollTotal"]')?.value),
       dc: numberOrNull(pageElement.querySelector('[name="combatRecoveryDc"]')?.value),
       workflow: pageElement.querySelector('[name="combatRecoveryTreatWorkflow"]')?.value || 'first-aid',
+      treaterId: pageElement.querySelector('[name="combatRecoveryTreater"]')?.value || null,
       repairWorkflow: pageElement.querySelector('[name="combatRecoveryRepairWorkflow"]')?.value || 'field-repair',
       effectId: pageElement.querySelector('[name="combatRecoveryStatusEffect"]')?.value || '',
       poisonKey: pageElement.querySelector('[name="combatRecoveryPoisonKey"]')?.value || '',

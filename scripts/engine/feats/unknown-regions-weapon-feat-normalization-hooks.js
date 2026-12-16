@@ -120,7 +120,9 @@ function improvisedWeaponRules() {
         sourceName: 'Improvised Weapon Mastery',
         dice: '1d6',
         damageFormula: '1d6',
-        manualResolution: false
+        // No combat consumer implements 'extra-damage-dice' (combat-target-effect-adapter reports it as unsupported and asks for manual
+        // resolution), so the printed +1d6 is table-resolved; this must not claim automation.
+        manualResolution: true
       }],
       source: 'Improvised Weapon Mastery',
       label: 'Improvised Weapon Mastery: +1d6 damage with improvised weapons'
