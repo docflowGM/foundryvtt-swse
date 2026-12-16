@@ -5841,3 +5841,23 @@ Given by the project owner (Doc) as an invariant of the whole feat and talent im
 - Open engineering item: the once-per-encounter limit is not enforced. `SkillEnforcementEngine.evaluate` is pure; recording a use needs the canonical caller `scripts/rolls/skills.js`, which is a protected file.
 - Proposed amendment (not applied, no rules ruling needed): the engine reports the exception it applied in `diagnostics`; the canonical caller records it through `EncounterUseTracker.markUsed` before rolling and refuses a second use in the same combat (same record-before-roll order as Gearhead). Quick Skill stays PARTIAL until then.
 - Status: awaiting a protected-amendment draft and owner approval; no rules decision outstanding. Resolution: blank.
+
+## PT-RQ-001 — Starting credits dice per heroic class (registered 2026-12-16, Playtest Bot Phase A oracle)
+- **Decision ID:** PT-RQ-001 · **Rules domain:** character creation / starting credits · **Feature:** class starting credits (Jedi, Noble, Scoundrel, Scout, Soldier) · **Source:** Saga Edition Core Rulebook, Chapter 3 class entries and the starting-credits table (printed page to be confirmed by the owner) · **Decision authority:** project owner
+- **Evidence (paraphrased):** the Playtest Bot's oracle source table (`tools/playtest-bot/oracle/sources/core-heroic-classes.source.json`, `sourceVerified: false`) was transcribed as Jedi 1d4 × 100, Noble 3d4 × 400, Scoundrel 2d4 × 250, Scout 1d4 × 250, Soldier 3d4 × 250. Production class data (`packs/classes.db` `system.starting_credits`) holds 3d4 × 100, 3d4 × 400, 3d4 × 250, 3d4 × 250, 3d4 × 250, and the offline pilot rolled with those formulas.
+- **Confirmed behavior:** Noble and Soldier agree. Production is internally consistent: the rolled amount equals the roll × multiplier and is settled once.
+- **Unresolved question:** which dice the printed book (and any errata or approved house rule) gives for Jedi, Scoundrel and Scout. The transcription has not been checked against the printed page and is not evidence on its own.
+- **Options (source-supported):** (a) the printed values match the transcription, so the class data is wrong for three classes; (b) the class data reflects errata or an approved project ruling, so the oracle source must be corrected.
+- **Recommended ruling:** none.
+- **Implementation impact:** the oracle reports `credits.formula` / `credits.roll-in-range` for those classes as unverified-oracle disagreements, never as passes or confirmed failures. No production code or data was changed.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank)
+
+## PT-RQ-002 — Conditional class starting feats marked "*" (Linguist for Noble, Shake It Off for Scout) (registered 2026-12-16, Playtest Bot Phase A oracle)
+- **Decision ID:** PT-RQ-002 · **Rules domain:** character creation / class starting feats · **Feature:** Noble starting feat Linguist; Scout starting feat Shake It Off · **Source:** Saga Edition Core Rulebook, Chapter 3 Noble and Scout entries (printed page to be confirmed by the owner); Shake It Off feat p.88 · **Decision authority:** project owner
+- **Evidence (paraphrased):** production class data lists `Linguist*` and `Shake It Off*`; `class-grant-ledger-builder.js` and `class-autogrants.js` document the asterisk as "only granted if the actor has the prerequisites". The oracle source lists both as ordinary starting feats.
+- **Confirmed behavior:** the other starting feats of both classes are granted. In the offline pilot, A-004 (Scout, Endurance not trained) did not receive Shake It Off.
+- **Unresolved question:** whether the printed book grants these feats unconditionally, grants them only when the prerequisites are met, or does something else (for example a substitute benefit when prerequisites are unmet).
+- **Options (source-supported):** to be supplied from the printed footnote; none are assumed here.
+- **Recommended ruling:** none.
+- **Implementation impact:** oracle claim `feats.starting-class-feats` for Noble and Scout is reported as an unverified-oracle disagreement until ruled. Separately, playtest defect D-7 (A-002, Int 16, Linguist counted by the language step but absent from the compiled plan) is a production inconsistency under either reading; it is in the Playtest Bot defect queue and is not a rules question.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank)

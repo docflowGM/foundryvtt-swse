@@ -265,6 +265,7 @@ One file per scenario. Both modes consume the same file. A trace is the scenario
 | D-3 | `LevelupShell` falls back to legacy `LEVELUP_CANONICAL_STEPS` when descriptors are empty; `computeActiveSteps` turns any exception into `[]` | `levelup-shell.js:170–173,299,315`; `active-step-computer.js:143–146` | High statically | Route assertion fails the transition if taken |
 | D-4 | Attribute rolled methods use `Math.random`, bypassing `RollEngine` and Foundry dice | `attribute-step.js:66,73,521` | Certain | Point-buy only (O-3) |
 | D-5 | Blocked Next/commit is notification-only, with no structured result | `progression-shell.js:3999–4002`, `:4529–4541` | By design | Observed-effect assertions |
+| D-6 – D-9 | Added in Phase A (offline evidence) | see [`swse-playtest-bot.md` §5](swse-playtest-bot.md#5-production-defect-queue-found-by-the-harness-nothing-was-changed) | — | — |
 
 ---
 
