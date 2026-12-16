@@ -431,3 +431,24 @@ Weapon Proficiency is migrated), and the feat-name fallback in `collectActorArmo
 
 **Evidence.** `tests/feat-validator-amendment-a3-contracts.test.mjs` (new; converted from the failure-first spec of the Wave 6A audit, whose spec file is removed here),
 `tests/armor-proficiency-grants-carrier.test.mjs`, `tests/armor-proficiency-feats.test.mjs`.
+
+## Certification amendment P5C-RATCHET-AMEND-16 — ECG-003 Part A, `ModifierType.SPECIES` with `highestOnly` stacking (2026-12-15; DRAFT pending owner approval)
+
+**Authority.** Owner confirmation of 2026-12-15 ("I confirm SPECIES: 'species' with highestOnly stacking. Claude may implement Part A in a separate draft protected amendment"), on top of
+the 2026-12-05 approval in principle recorded under ECG-003. It is not authorization to merge; the `phase-5c-ratchet-baseline-update` label and the final diff review belong to the owner.
+
+**Protected files changed (two):** (1) `scripts/engine/effects/modifiers/ModifierTypes.js` — `ModifierType.SPECIES: 'species'` and `STACKING_RULES.species: 'highestOnly'`; nothing else. (2) `scripts/engine/abilities/passive/passive-adapter.js` — `'species'` added to its hardcoded `validTypes` list (line 247) and its comment; nothing else. The second file was found while testing: PassiveAdapter keeps its own type list parallel to `ModifierType`, so Part A would have had no effect on Thick Skin's channel without it. **Finding recorded, not fixed:** that list also lacks `force`, `flanking` and `dexterityLoss`; deriving it from `ModifierType` is a cleanup candidate for a later amendment because it would widen what the adapter accepts. The ModifierTypes.js
+file's existing exception entry (originally P5C-RATCHET-AMEND-01) is updated to the new exact content hash and now cites this amendment, keeping the previous hash and reference
+(`previousSha256`, `previousApprovalRef`); passive-adapter.js gets a new exception entry. No registration, static patch or golden changes.
+
+**Effect.** A ModifierEngine/PassiveAdapter modifier typed `species` is now valid (it was rejected with "Invalid modifier type 'species'") and the greatest applicable species bonus to
+one calculation applies; a species bonus and an untyped bonus still stack. Skill-effect schemas that derive their type list from `ModifierType` now also accept `species`.
+
+**Scope limits, stated so no certification claim outruns the evidence.** Part A does NOT make all species-bonus consumers stack correctly:
+- `DefenseCalculator._sumPassiveStateDefenseModifiers` (Scion of Dorin's channel) still sums raw and ignores type. This is Part B, a general typed-stacking defect shown with
+  morale bonuses (`tests/contract-gap-specs/defense-state-reader-typed-stacking.spec.mjs`, still failure-first); it needs its own amendment.
+- Species trait defense bonuses (`_collectSpeciesDefenseBonus`, first non-zero source wins) and species skill bonuses (emitted untyped) are unchanged.
+- No feat data is retyped here: Thick Skin stays `untyped` until this amendment is merged, then a data-only change retypes it (the adapter rejected the type before this change).
+
+**Evidence.** `tests/feat-ecg003-species-type.test.mjs` (converted from the Wave 6A spec): the type and rule exist; Thick Skin typed species still gives +2; two species Fortitude bonuses give +2; species plus
+untyped stack; Scion of Dorin is unchanged (+5 only against a natural hazard, never static). Existing: `tests/feat-m1c-passive-defense-family.test.mjs`, `tests/skill-engine-b1-contract.test.mjs`.
