@@ -28,11 +28,12 @@ assert.deepEqual(readers('getDistractingDroidActions').sort(), ['scripts/engine/
 assert.equal(content('Droid Focus').status, 'CANONICAL_TEXT_MATCHES_RULE');
 assert.deepEqual(readers('requiresAttackerSelectedChoice'), []);
 
-// Quick Skill (KOTOR CG p.34): Take 10 half has a consumer but the once-per-encounter limit is not enforced; Take 20 half-time has none.
+// Quick Skill (KOTOR CG p.34): Take 10 half has a consumer; Take 20 half-time declaration stays unread (manual). The shared once-per-encounter
+// limit is reported by take-x-rule and recorded by the canonical caller (AMEND-20, tests/skill-quick-skill-encounter-use.test.mjs).
 assert.equal(content('Quick Skill').status, 'CANONICAL_TEXT_MATCHES_RULE');
 assert.deepEqual(readers('TAKE_20_HALF_TIME'), []);
 const takeX = fs.readFileSync('scripts/engine/skills/rules/take-x-rule.js', 'utf8');
-assert.ok(!/encounter/i.test(takeX.replace(/^\s*\/\*[\s\S]*?\*\//, '')), 'take-x-rule tracks no per-encounter use (table-tracked once-per-encounter limit, not claimed as enforced)');
+assert.ok(/encounterUse/.test(takeX), 'take-x-rule reports the Quick Skill once-per-encounter use (recorded by scripts/rolls/skills.js)');
 
 // Feat of Strength (Legacy Era CG p.35): declaration matches the certified text and is tagged manual; nothing reads it.
 assert.equal(content('Feat of Strength').status, 'DESCRIPTION_PARTIAL_AND_SUMMARY_ERROR');

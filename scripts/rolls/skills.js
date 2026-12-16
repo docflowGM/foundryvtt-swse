@@ -4,6 +4,7 @@
 // ============================================
 
 import { SkillEnforcementEngine } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-enforcement-engine.js";
+import { beginSkillEncounterUse } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-encounter-use.js";
 import { RollCore } from "/systems/foundryvtt-swse/scripts/engine/roll/roll-core.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -284,6 +285,13 @@ export async function rollSkill(actor, skillKey, options = {}) {
     ? { source: 'Saboteur — Master Saboteur', application: saboteurUse.application, dice: '2d20kh1' }
     : null;
 
+  // Once-per-encounter exceptions reported by the permission gate (Quick Skill): refuse a second use, record BEFORE rolling, release if the
+  // check does not complete (the use is never consumed by a rejected or failed check).
+  const encounterUse = await beginSkillEncounterUse({ actor, permission });
+  if (!encounterUse.ok) {
+    ui.notifications.warn(encounterUse.reason);
+    return null;
+  }
   // Melee Duelist — Master of Movement: one use buys a single Jump or Acrobatics reroll (keep the better). Committed before the roll,
   // refunded if the roll fails. The check is matched by the skill the player requested, not the consolidated Athletics key.
   let masterOfMovement = null;
@@ -291,6 +299,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
     try {
       masterOfMovement = await spendMasterOfMovement({ actor, choice: 'reroll', requestedSkillKey, checkMode: skillCheckMode });
     } catch (error) {
+      await encounterUse.release();
       ui.notifications.warn(error.message);
       return null;
     }
@@ -355,11 +364,13 @@ export async function rollSkill(actor, skillKey, options = {}) {
     }
   }).catch(async (error) => {
     await masterOfMovement?.refund(); // a thrown roll never keeps the spent use
+    await encounterUse.release();
     throw error;
   });
 
   if (!rollResult.success) {
     await masterOfMovement?.refund();
+    await encounterUse.release();
     ui.notifications.error(`Skill roll failed: ${rollResult.error}`);
     return null;
   }

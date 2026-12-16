@@ -452,3 +452,18 @@ one calculation applies; a species bonus and an untyped bonus still stack. Skill
 
 **Evidence.** `tests/feat-ecg003-species-type.test.mjs` (converted from the Wave 6A spec): the type and rule exist; Thick Skin typed species still gives +2; two species Fortitude bonuses give +2; species plus
 untyped stack; Scion of Dorin is unchanged (+5 only against a natural hazard, never static). Existing: `tests/feat-m1c-passive-defense-family.test.mjs`, `tests/skill-engine-b1-contract.test.mjs`.
+
+## Certification amendment P5C-RATCHET-AMEND-20 — F05-AMEND-QS, Quick Skill once-per-encounter recording (2026-12-16; DRAFT pending owner approval)
+
+**Authority.** Owner direction of 2026-12-16 (Quick Skill implementation draft authorized after #1199, #1221 and #1223 integrated): use the Skill Engine and the encounter-use authority, one shared use per encounter across Take 10 and Take 20, no use consumed by a canceled or rejected check, elapsed-time adjustment table-adjudicated. Not authorization to merge; the `phase-5c-ratchet-baseline-update` label and final diff review belong to the owner. Number 20 is the next free after the reserved AMEND-17/18/19 and may be renumbered.
+
+**Protected file changed (one):** `scripts/rolls/skills.js` — an import of `beginSkillEncounterUse`, one call before the Master of Movement spend and `RollCore.execute` (a refused use warns and returns null, spending nothing), and `encounterUse.release()` when Master of Movement is refused, in the roll `catch` and in the `!rollResult.success` branch. Its exception entry is updated to the new exact hash and cites this amendment, keeping `previousSha256`/`previousApprovalRef` (AMEND-01). Nothing else in the file changes.
+
+**Unprotected files:** `scripts/engine/skills/skill-encounter-use.js` (new; asks `EncounterUseTracker.canUse`, records with `markUsed` before the roll, `release` calls `clearUse`), `scripts/engine/skills/rules/take-x-rule.js` (reports `result.encounterUse`).
+
+**Behavior.** Quick Skill's use is reported when (a) Take 10 is permitted only because Quick Skill lifts the declared `rushed` fact (a Wary Sentries exception that also lifts it spends nothing), or (b) Take 20 is made with the declared fact `facts.quickSkill` (half-time alternative; requires the feat and a trained skill). Both alternatives share one key (`skill-quick-skill-<item id>`). Recorded and enforced only in a started combat (outside combat the table tracks it, same convention as Gearhead). Quick Skill is identified by its existing `TAKE_10_WHEN_RUSHED` declaration; `TAKE_20_HALF_TIME` stays a manual, unread declaration and the elapsed-time adjustment is table-adjudicated. No pack or canonical data changed.
+
+**Not covered / limits.** A check that completes the roll but is later rejected at the table keeps the use (recorded at roll time, like Gearhead). Take 10 when rushed is only charged when `rushed` is declared. Live Foundry verification: LIVE_TEST_PENDING.
+
+**Evidence.** `tests/skill-quick-skill-encounter-use.test.mjs` (failure-first: fails against the pre-amendment engine and caller); existing `tests/skill-take-x-feats.test.mjs`, `tests/feat-f05-followup-manual-closures.test.mjs`.
+
