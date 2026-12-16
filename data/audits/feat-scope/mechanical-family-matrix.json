@@ -7,17 +7,17 @@
     "effects": 449,
     "byClassification": {
       "MISSING": 31,
-      "PENDING_REVIEW": 40,
-      "NEEDS_CORRECTION": 65,
-      "PARTIAL": 80,
+      "PENDING_REVIEW": 38,
+      "NEEDS_CORRECTION": 62,
+      "PARTIAL": 81,
+      "ADVISORY": 46,
       "BLOCKED": 30,
-      "VERIFIED": 35,
-      "ADVISORY": 42
+      "VERIFIED": 35
     },
     "byMode": {
-      "UNRESOLVED": 249,
+      "UNRESOLVED": 244,
       "AUTOMATED": 49,
-      "MANUAL": 76,
+      "MANUAL": 81,
       "AUTOMATED_PARTIAL": 26,
       "DECLARED_CONTEXT": 49
     }
@@ -157,8 +157,8 @@
         "AUTOMATED": 5,
         "AUTOMATED_PARTIAL": 3,
         "DECLARED_CONTEXT": 2,
-        "MANUAL": 21,
-        "UNRESOLVED": 18
+        "MANUAL": 26,
+        "UNRESOLVED": 13
       },
       "openGaps": [
         "ECG-034"
@@ -168,7 +168,7 @@
         "AUD-RQ-FEA-013",
         "AUD-RQ-SKL-007"
       ],
-      "unreviewedEffects": 7,
+      "unreviewedEffects": 5,
       "effectsWithConsumer": 18,
       "topCarriers": [
         [
@@ -2228,12 +2228,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "DATA_MIGRATION_REQUIRED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "canonical data correction",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -2492,12 +2492,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "DATA_MIGRATION_REQUIRED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "canonical data correction",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -2864,14 +2864,14 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/skills/rules/take-x-rule.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3018,12 +3018,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3166,12 +3166,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "DATA_MIGRATION_REQUIRED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "canonical data correction",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3401,12 +3401,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3429,14 +3429,14 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
+      "featClassification": "PARTIAL",
+      "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/skills/skill-feat-resolver.js"
       ],
       "consumerPresent": true,
-      "missing": "engine contract / consumer or certification contract type",
+      "missing": "not yet reviewed against the printed rule",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
