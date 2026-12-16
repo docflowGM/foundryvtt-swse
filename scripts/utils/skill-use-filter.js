@@ -4,6 +4,8 @@ import { SkillFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/skill
 import { resolveSaboteurSkillUse, planQuickSabotage, executeQuickSabotage } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/saboteur-quick-sabotage.js";
 import { ActionEconomyConsumption } from "/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-consumption.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
+import { planSkillUseAcceleration, executeAcceleratedSkillUse } from "/systems/foundryvtt-swse/scripts/engine/skills/rules/skill-use-acceleration.js";
+import { EncounterUseTracker } from "/systems/foundryvtt-swse/scripts/engine/feats/encounter-use-tracker.js";
 
 const ATHLETICS_COMPONENT_KEYS = ['acrobatics', 'climb', 'jump', 'swim'];
 
@@ -336,6 +338,37 @@ export class SkillUseFilter {
     return { ...options, contextFlags, declaredContextFlags: declared };
   }
 
+  /** The accelerated plan for this use when a declared skill-use acceleration rule applies and its once-per-encounter use is available. Read-only. */
+  static _planAcceleration(actor, skillUse, skillKey) {
+    const inCombat = !!game?.combat?.started;
+    // Outside an encounter nothing is recorded or blocked: the table tracks "once per encounter" (EncounterUseTracker is encounter-scoped).
+    const plan = planSkillUseAcceleration(actor, skillUse, skillKey);
+    if (!plan) return null;
+    if (plan.oncePer === 'encounter' && inCombat && !EncounterUseTracker.canUse(actor, plan.featureKey, { oncePer: 'encounter' })) return null;
+    return plan;
+  }
+
+  /**
+   * Hybrid Tabletop Adjudication Policy: the player declares that they are using an accelerating feat (Gearhead) for this check. Honors an
+   * explicit `options.accelerateSkillUse` (true/false); otherwise asks with Foundry's confirm dialog. Never prompts when
+   * `promptDeclaredContext` is false or no dialog API exists (then nothing is accelerated).
+   * @private
+   */
+  static async _collectDeclaredAcceleration(actor, skillUse, skillKey, options = {}) {
+    if (typeof options?.accelerateSkillUse === 'boolean') return options;
+    if (options?.promptDeclaredContext === false) return options;
+    const plan = SkillUseFilter._planAcceleration(actor, skillUse, skillKey);
+    const confirm = options?.confirmDeclaredContext
+      ?? globalThis.foundry?.applications?.api?.DialogV2?.confirm?.bind(globalThis.foundry.applications.api.DialogV2);
+    if (!plan || typeof confirm !== 'function') return options;
+    const penalty = plan.checkPenalty ? ` The check takes ${plan.checkPenalty >= 0 ? '+' : ''}${plan.checkPenalty}.` : '';
+    const yes = await confirm({
+      window: { title: `${plan.sourceName}: use for this check?` },
+      content: `<p>${plan.label}.${penalty} This can be used once per encounter.</p><p>Use ${plan.sourceName} for this check?</p>`
+    });
+    return { ...options, accelerateSkillUse: yes === true };
+  }
+
   static async rollSkillUseApplication(actor, skillUse, options = {}) {
     if (!actor || !skillUse) {
       ui.notifications.warn('Invalid actor or skill use application');
@@ -367,6 +400,7 @@ export class SkillUseFilter {
       ui?.notifications?.info?.(`${substitution.sourceName}: using ${SkillFeatResolver.getSkillLabel(skillKey)} for this skill use.`);
     }
 
+    options = await this._collectDeclaredAcceleration(actor, skillUse, skillKey, options);
     const skill = actor.system.skills?.[skillKey]
       ?? actor.system.derived?.skills?.[skillKey]
       ?? (skillKey === 'athletics' ? getAthleticsSkillForActor(actor) : null);
@@ -400,6 +434,9 @@ export class SkillUseFilter {
       return null;
     }
 
+    // Accelerated use (Gearhead): declared by the player; Quick Sabotage keeps its own swift-action pricing when it applies.
+    const acceleration = options?.accelerateSkillUse === true && !quickSabotage?.quick
+      ? SkillUseFilter._planAcceleration(actor, skillUse, skillKey) : null;
     const dc = this._parseDc(skillUse.dc ?? skillUse.DC ?? skillUse.system?.dc ?? skillUse._source?.system?.dc);
     const { rollSkillCheck } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
     const perform = async () => {
@@ -412,7 +449,10 @@ export class SkillUseFilter {
         substitution,
         useKey: skillUse?.useKey ?? skillUse?.key ?? skillUse?._source?._id ?? null,
         actionType: quickSabotage?.quick ? 'swift'
-          : (options?.actionType ?? skillUse?.actionType ?? skillUse?.system?.actionType ?? null)
+          : (acceleration && acceleration.to !== 'longer' ? acceleration.to
+            : (options?.actionType ?? skillUse?.actionType ?? skillUse?.system?.actionType ?? null)),
+        // the printed -10 for a half-time accelerated check rides the existing custom-modifier channel (one stacked contribution)
+        ...(acceleration?.checkPenalty ? { customModifier: Number(options?.customModifier || 0) + acceleration.checkPenalty } : {})
       });
       if (!roll && quickSabotage?.quick)
         throw new Error('Quick Sabotage skill check did not complete; action refund required');
@@ -425,6 +465,14 @@ export class SkillUseFilter {
         actor, plan: quickSabotage,
         spend: (owner, type, metadata) => ActionEconomyConsumption.spend(owner, type, metadata),
         perform,
+      });
+    }
+    if (acceleration) {
+      return executeAcceleratedSkillUse({
+        actor, plan: acceleration, perform,
+        spend: (owner, type, metadata) => ActionEconomyConsumption.spend(owner, type, metadata),
+        tracker: EncounterUseTracker,
+        inCombat: !!game?.combat?.started,
       });
     }
     return perform();

@@ -27,6 +27,7 @@ const factValue = (f) => (f && typeof f === 'object' && 'value' in f ? f.value =
 export function collectTakeXExceptions(actor) {
   const out = [];
   for (const item of actor?.items ?? []) {
+    if (item?.system?.disabled === true) continue; // a disabled feat grants no exception
     const meta = item?.system?.abilityMeta ?? {};
     for (const list of [meta.rules, meta.teamworkRules, meta.skillUseRules]) {
       for (const rule of Array.isArray(list) ? list : []) {

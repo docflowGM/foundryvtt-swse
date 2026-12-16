@@ -4,22 +4,22 @@
   "note": "Derived view; the inputs remain the only sources of truth. Family labels are inferred planning groups; completion is never assigned here.",
   "totals": {
     "scopedFeats": 323,
-    "effects": 448,
+    "effects": 449,
     "byClassification": {
       "MISSING": 31,
-      "PENDING_REVIEW": 40,
-      "NEEDS_CORRECTION": 69,
-      "PARTIAL": 79,
+      "PENDING_REVIEW": 38,
+      "NEEDS_CORRECTION": 62,
+      "PARTIAL": 81,
+      "ADVISORY": 46,
       "BLOCKED": 30,
-      "VERIFIED": 35,
-      "ADVISORY": 39
+      "VERIFIED": 35
     },
     "byMode": {
-      "UNRESOLVED": 252,
+      "UNRESOLVED": 244,
       "AUTOMATED": 49,
-      "MANUAL": 73,
+      "MANUAL": 81,
       "AUTOMATED_PARTIAL": 26,
-      "DECLARED_CONTEXT": 48
+      "DECLARED_CONTEXT": 49
     }
   },
   "families": {
@@ -152,13 +152,13 @@
     "F05": {
       "label": "Skill bonuses, substitutions, special skill uses",
       "feats": 40,
-      "effects": 48,
+      "effects": 49,
       "byMode": {
         "AUTOMATED": 5,
         "AUTOMATED_PARTIAL": 3,
-        "DECLARED_CONTEXT": 1,
-        "MANUAL": 18,
-        "UNRESOLVED": 21
+        "DECLARED_CONTEXT": 2,
+        "MANUAL": 26,
+        "UNRESOLVED": 13
       },
       "openGaps": [
         "ECG-034"
@@ -168,12 +168,12 @@
         "AUD-RQ-FEA-013",
         "AUD-RQ-SKL-007"
       ],
-      "unreviewedEffects": 6,
-      "effectsWithConsumer": 17,
+      "unreviewedEffects": 5,
+      "effectsWithConsumer": 18,
       "topCarriers": [
         [
           "skillUseRules",
-          22
+          23
         ],
         [
           "skillCheckBonuses",
@@ -2186,7 +2186,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "171f0d8d997c8bbc",
@@ -2228,12 +2228,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "DATA_MIGRATION_REQUIRED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "canonical data correction",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -2304,7 +2304,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "2956acfbfd27967d",
@@ -2316,12 +2316,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "engine contract / consumer or certification contract type",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -2332,7 +2332,35 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
+    },
+    {
+      "canonicalId": "2bb34366776f0371",
+      "feat": "Cut the Red Tape",
+      "book": "Galaxy of Intrigue",
+      "page": 27,
+      "effectKey": "skillUseRules",
+      "carrier": "skillUseRules",
+      "ruleType": null,
+      "family": "F05",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [],
+      "consumerPresent": false,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "2bb34366776f0371",
@@ -2390,7 +2418,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "3b9b60551a3379ce",
@@ -2402,12 +2430,14 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
-      "missing": "engine contract / consumer or certification contract type",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
+      "executionMode": "DECLARED_CONTEXT",
+      "consumers": [
+        "scripts/engine/skills/rules/skill-use-acceleration.js"
+      ],
+      "consumerPresent": true,
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -2415,10 +2445,10 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/skills/rules/skill-use-acceleration.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "423c5fffe7abe449",
@@ -2462,12 +2492,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "DATA_MIGRATION_REQUIRED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "canonical data correction",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -2478,7 +2508,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "5e1e84d933295217",
@@ -2506,7 +2536,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "6557f371e55b900a",
@@ -2648,7 +2678,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "6ef0920984de0ed0",
@@ -2676,7 +2706,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "77dba0a49c63e42d",
@@ -2704,7 +2734,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "8d164553709dd068",
@@ -2764,7 +2794,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "90a258aae2583994",
@@ -2834,14 +2864,14 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "NEEDS_CORRECTION",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/skills/rules/take-x-rule.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "engine contract / consumer or certification contract type",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -2852,7 +2882,7 @@
         "owner-engine behavior test (scripts/engine/skills/rules/take-x-rule.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "9567c9e2fe8416e6",
@@ -2960,12 +2990,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "DATA_MIGRATION_REQUIRED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "canonical data correction",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -2976,7 +3006,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "9af3ba38a2c671b8",
@@ -2988,12 +3018,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3004,7 +3034,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "a6890bb21adad47e",
@@ -3032,7 +3062,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "ae4dece84c32c3ac",
@@ -3060,7 +3090,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "b531781f373c3031",
@@ -3136,12 +3166,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "DATA_MIGRATION_REQUIRED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "canonical data correction",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3152,7 +3182,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "d48614f7ae500a5b",
@@ -3212,7 +3242,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "df58db54c4b53539",
@@ -3343,12 +3373,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "DATA_MIGRATION_REQUIRED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "canonical data correction",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3359,7 +3389,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "f313d17068d1cdea",
@@ -3371,12 +3401,12 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3387,7 +3417,7 @@
         "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "f313d17068d1cdea",
@@ -3399,14 +3429,14 @@
       "ruleType": null,
       "family": "F05",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
+      "featClassification": "PARTIAL",
+      "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/skills/skill-feat-resolver.js"
       ],
       "consumerPresent": true,
-      "missing": "engine contract / consumer or certification contract type",
+      "missing": "not yet reviewed against the printed rule",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3536,7 +3566,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "f9ae5b531ae01fd0",
@@ -3564,7 +3594,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 21
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "0053d97632b02e4a",
