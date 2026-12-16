@@ -590,7 +590,9 @@ export class DefenseCalculator {
       const defenseKey = this._normalizeDefenseKey(defenseType);
       const defenseTarget = `defense.${defenseKey}`;
       const isStaticSheetContext = !context || Object.keys(context).length === 0;
-      let stateBonus = 0;
+      // AMEND-17 (ECG-003 Part B): collect the applicable modifiers, then resolve typed stacking through the shared authority (as
+      // getContextualReflexBonus does) instead of a raw sum. Gating below is unchanged.
+      const allowed = [];
 
       for (const entry of entries) {
         if (!entry.targets.has('defense') && !entry.targets.has(defenseTarget)) continue;
@@ -601,10 +603,10 @@ export class DefenseCalculator {
         if (onlyDodge && entry.modifier?.type !== 'dodge' && entry.modifier?.bonusType !== 'dodge') continue;
         if (!ModifierEngine.isModifierAllowedInContext(actor, entry.modifier, context, { staticSheet: isStaticSheetContext })) continue;
         if (!evaluateStatePredicates(actor, entry.predicates, context)) continue;
-        if (entry.value) stateBonus += entry.value;
+        if (entry.value) allowed.push({ ...entry.modifier, type: entry.modifier?.type || entry.modifier?.bonusType || 'untyped', enabled: true, value: entry.value });
       }
 
-      return stateBonus;
+      return ModifierUtils.sumModifiers(ModifierUtils.resolveStacking(allowed));
     } catch (err) {
       swseLogger.error('DefenseCalculator._sumPassiveStateDefenseModifiers:', err);
       return 0;
