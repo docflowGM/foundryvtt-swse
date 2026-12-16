@@ -172,7 +172,7 @@
     },
     {
       "path": "scripts/rolls/skills.js",
-      "sha256": "8c9a1778e0a9ae01b546987293a326cf0202fed0846c67c70c99a5d110d11ad9",
+      "sha256": "5912fe931dfcc6d928769b8538b39e935744329b2ce9b6ef0296eabd9905ff02",
       "approvalRef": "P5C-RATCHET-AMEND-20",
       "approvedBy": "project owner (Quick Skill implementation draft authorized 2026-12-16; AMEND-20 itself pending final owner review and label)",
       "reason": "Main (699d62436, Command System) plus cutover 3-6: the one canonical skill check (ledger total, permission gate, final result after rerolls, FP die upgrades, Master Saboteur reroll, Aid Another context). AMEND-20 (F05-AMEND-QS): records the permission gate's once-per-encounter use (Quick Skill) through skill-encounter-use.js before RollCore.execute and releases it if the roll throws or fails; nothing else in the file changes.",

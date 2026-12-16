@@ -21,6 +21,7 @@
  * Output: Pure decision object for RollEngine to consume
  */
 
+import { beginSkillEncounterUse } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-encounter-use.js";
 import { runRulePipeline } from "./rules/index.js";
 import { SkillAttemptRegistry } from "./skill-attempt-registry.js";
 
@@ -79,6 +80,14 @@ export class SkillEnforcementEngine {
     }
 
     return result;
+  }
+
+  /**
+   * Record the once-per-encounter use the evaluation reported (Quick Skill), BEFORE the check rolls. See skill-encounter-use.js.
+   * Exposed here so the canonical caller needs no extra import (layer ratchet).
+   */
+  static beginEncounterUse(args) {
+    return beginSkillEncounterUse(args);
   }
 
   /**

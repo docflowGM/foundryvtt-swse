@@ -4,7 +4,6 @@
 // ============================================
 
 import { SkillEnforcementEngine } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-enforcement-engine.js";
-import { beginSkillEncounterUse } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-encounter-use.js";
 import { RollCore } from "/systems/foundryvtt-swse/scripts/engine/roll/roll-core.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -287,7 +286,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
 
   // Once-per-encounter exceptions reported by the permission gate (Quick Skill): refuse a second use, record BEFORE rolling, release if the
   // check does not complete (the use is never consumed by a rejected or failed check).
-  const encounterUse = await beginSkillEncounterUse({ actor, permission });
+  const encounterUse = await SkillEnforcementEngine.beginEncounterUse({ actor, permission });
   if (!encounterUse.ok) {
     ui.notifications.warn(encounterUse.reason);
     return null;

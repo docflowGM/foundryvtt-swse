@@ -55,7 +55,7 @@ assert.equal((await beginSkillEncounterUse({ actor: qs, permission: { allowed: t
 
 // 4. The canonical caller wires it before the roll and releases on failure.
 const src = fs.readFileSync('scripts/rolls/skills.js', 'utf8');
-assert.ok(src.indexOf('beginSkillEncounterUse({ actor, permission })') > 0 && src.indexOf('beginSkillEncounterUse({ actor, permission })') < src.indexOf('RollCore.execute({'), 'recorded before RollCore.execute');
-assert.ok(src.indexOf('beginSkillEncounterUse({ actor, permission })') < src.indexOf('spendMasterOfMovement({ actor, choice'), 'recorded before any other spend, so a refused use spends nothing');
+assert.ok(src.indexOf('SkillEnforcementEngine.beginEncounterUse({ actor, permission })') > 0 && src.indexOf('SkillEnforcementEngine.beginEncounterUse({ actor, permission })') < src.indexOf('RollCore.execute({'), 'recorded before RollCore.execute');
+assert.ok(src.indexOf('SkillEnforcementEngine.beginEncounterUse({ actor, permission })') < src.indexOf('spendMasterOfMovement({ actor, choice'), 'recorded before any other spend, so a refused use spends nothing');
 assert.equal((src.match(/encounterUse\.release\(\)/g) ?? []).length, 3, 'released when Master of Movement is refused, on a thrown roll and on an unsuccessful roll');
 console.log('skill-quick-skill-encounter-use OK');
