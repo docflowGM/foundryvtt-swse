@@ -1205,13 +1205,15 @@
         "Whenever an attack deals damage and rolls multiple damage dice, reroll the lowest damage die and keep the second result even if worse."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/combat/damage-die-reroll.js"
+      ],
       "implementation": {
         "packCarriers": [
           "damageRerolls"
         ],
         "liveHookModules": [],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
       "classification": "MISSING",
@@ -11545,10 +11547,10 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
+        "scripts/actors/derived/defense-calculator.js",
         "scripts/actors/derived/derived-calculator.js",
         "scripts/combat/active-effects-manager.js",
-        "scripts/combat/rolls/damage.js",
-        "computeAll"
+        "_sumPassiveStateDefenseModifiers"
       ],
       "implementation": {
         "packCarriers": [
@@ -12714,10 +12716,10 @@
       "runtimeOwners": [
         "scripts/engine/feats/force-point-feat-actions.js",
         "scripts/engine/feats/force-point-feat-rules.js",
+        "scripts/actors/derived/defense-calculator.js",
         "scripts/actors/derived/derived-calculator.js",
         "scripts/combat/active-effects-manager.js",
-        "scripts/combat/rolls/damage.js",
-        "computeAll"
+        "_sumPassiveStateDefenseModifiers"
       ],
       "implementation": {
         "packCarriers": [
@@ -13575,10 +13577,10 @@
         "scripts/engine/abilities/passive/passive-adapter.js",
         "scripts/engine/effects/modifiers/ModifierEngine.js",
         "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
+        "scripts/actors/derived/defense-calculator.js",
         "scripts/actors/derived/derived-calculator.js",
         "scripts/combat/active-effects-manager.js",
-        "scripts/combat/rolls/damage.js",
-        "computeAll"
+        "_sumPassiveStateDefenseModifiers"
       ],
       "implementation": {
         "packCarriers": [

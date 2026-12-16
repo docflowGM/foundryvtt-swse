@@ -218,7 +218,7 @@
         "AUD-RQ-SKL-005"
       ],
       "unreviewedEffects": 5,
-      "effectsWithConsumer": 28,
+      "effectsWithConsumer": 29,
       "topCarriers": [
         [
           "rules",
@@ -2750,9 +2750,9 @@
       "effectStatus": "CERTIFIED_OFFLINE",
       "executionMode": "AUTOMATED",
       "consumers": [
+        "scripts/actors/derived/defense-calculator.js",
         "scripts/actors/derived/derived-calculator.js",
-        "scripts/combat/active-effects-manager.js",
-        "scripts/combat/rolls/damage.js"
+        "scripts/combat/active-effects-manager.js"
       ],
       "consumerPresent": true,
       "missing": null,
@@ -2763,7 +2763,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (scripts/actors/derived/derived-calculator.js, scripts/combat/active-effects-manager.js)"
+        "owner-engine behavior test (scripts/actors/derived/defense-calculator.js, scripts/actors/derived/derived-calculator.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 7
@@ -2962,9 +2962,9 @@
       "effectStatus": "CERTIFIED_OFFLINE",
       "executionMode": "AUTOMATED",
       "consumers": [
+        "scripts/actors/derived/defense-calculator.js",
         "scripts/actors/derived/derived-calculator.js",
-        "scripts/combat/active-effects-manager.js",
-        "scripts/combat/rolls/damage.js"
+        "scripts/combat/active-effects-manager.js"
       ],
       "consumerPresent": true,
       "missing": null,
@@ -2975,7 +2975,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (scripts/actors/derived/derived-calculator.js, scripts/combat/active-effects-manager.js)"
+        "owner-engine behavior test (scripts/actors/derived/defense-calculator.js, scripts/actors/derived/derived-calculator.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 7
@@ -3345,9 +3345,9 @@
       "effectStatus": "PARTIALLY_CERTIFIED",
       "executionMode": "AUTOMATED_PARTIAL",
       "consumers": [
+        "scripts/actors/derived/defense-calculator.js",
         "scripts/actors/derived/derived-calculator.js",
-        "scripts/combat/active-effects-manager.js",
-        "scripts/combat/rolls/damage.js"
+        "scripts/combat/active-effects-manager.js"
       ],
       "consumerPresent": true,
       "missing": "remaining scope on a partially certified effect",
@@ -4625,8 +4625,10 @@
       "featClassification": "MISSING",
       "effectStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
       "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
+      "consumers": [
+        "scripts/engine/combat/damage-die-reroll.js"
+      ],
+      "consumerPresent": true,
       "missing": "runtime implementation",
       "gaps": [],
       "rulesQuestions": [],
@@ -4635,7 +4637,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/combat/damage-die-reroll.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 0
