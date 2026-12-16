@@ -1,6 +1,6 @@
 # SWSE Playtest Bot — runbook and Phase A implementation report
 
-Status: **Phase A approved. Phase B Fast Mode tooling built (live port, runner, QA Console, import), offline-tested with fakes only, never run in Foundry yet. Live finalization is BLOCKED on production defect D-10 (owner direction 2026-12-16); probe mode (no Confirm, no writes) is available.**
+Status: **Phase A approved. Phase B Fast Mode tooling built (live port, runner, QA Console, import), offline-tested with fakes only, never run in Foundry yet. Live finalization is BLOCKED on production defect D-10 until its approved fix, [docflowGM/foundryvtt-swse#1229](https://github.com/docflowGM/foundryvtt-swse/pull/1229), is merged and served; probe mode (no Confirm, no writes) is available.**
 Architecture and owner decisions: [`swse-playtest-bot-phase-0-audit.md`](swse-playtest-bot-phase-0-audit.md) (approved with O-1 to O-10 clarifications).
 
 Everything here is test tooling under `tools/playtest-bot/` and `tests/playtest-bot-*.test.mjs`. **No production file, canonical data, architectural contract, house rule or CI release gate was changed.** The release packager already excludes `tools/` and `docs/`.
@@ -107,7 +107,7 @@ Observations, not defects: the plan validator warns that several system fields a
 - **PT-RQ-002** — conditional `*` class starting feats (register entry appended).
 - **Oracle source verification** — check `tools/playtest-bot/oracle/sources/core-heroic-classes.source.json` against the printed Core Rulebook, fill in page numbers, set `sourceVerified: true`. Until then no claim counts as `INDEPENDENT_SOURCE_BACKED`.
 - Whether D-7, D-8 and D-9 should be fixed (separate, reviewed production PRs; not part of this harness).
-- **D-10 correction (P1 shell, P2 finalizer, optional P3 follower)** — exact diff, risks and regression tests in the investigation doc. Blocks live finalization.
+- **D-10 correction** — approved 2026-12-16 (P1–P3); implemented in [docflowGM/foundryvtt-swse#1229](https://github.com/docflowGM/foundryvtt-swse/pull/1229), awaiting review/merge. Blocks live finalization until served.
 
 ## 7. Phase B — Fast Mode live tooling (built; not yet run in Foundry)
 

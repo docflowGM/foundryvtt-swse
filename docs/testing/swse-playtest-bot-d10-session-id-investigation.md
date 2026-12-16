@@ -1,6 +1,6 @@
 # D-10 — Finalization session id: investigation and proposed correction
 
-Status: **investigation complete; correction PROPOSED, not applied.** No production file has been changed. Owner approval required before any edit.
+Status: **correction APPROVED by the owner (2026-12-16) and implemented in a separate production PR, [docflowGM/foundryvtt-swse#1229](https://github.com/docflowGM/foundryvtt-swse/pull/1229) (commit `b51434c0`), awaiting review/merge.** This harness branch changes no production file. The investigation below is preserved as written; see *Resolution* at the end.
 Found by: SWSE Playtest Bot (Phase A/B harness work). Baseline: `abf38c24`.
 Classification: production defect (engineering). **Not a rules question**: the intended behavior (unique session identity, duplicate-finalization refusal) is already established by the finalizer's own idempotency guard and comments.
 
@@ -192,3 +192,17 @@ function resolveFinalizationSessionId(sessionState) {
 2. Run the regression tests above, `node tools/run-rolling-tests.mjs`, and the protected-contract and architecture checks.
 3. Rerun `d10-repeatable-grant-probe.mjs` against the fix. The canonical case is unchanged; the shell no longer produces the placeholder case.
 4. The QA Console's finalize gate opens automatically once the shell no longer reads `dataset.sessionId`. The first live pilot then confirms the stamped id (LIVE evidence).
+
+---
+
+## Resolution (appended 2026-12-16; the investigation above is unchanged)
+
+- **Decision:** the owner approved P1 (shell), P2 (finalizer fail-closed + normalization) and P3 (follower shell) as a separate production PR.
+- **Implementation:** [docflowGM/foundryvtt-swse#1229](https://github.com/docflowGM/foundryvtt-swse/pull/1229), branch `claude/d10-session-id-fix`, commit `b51434c0`, based on `main` at `47257a6e`. Draft; not merged.
+- **Deviation from the proposal:**
+  - the finalizer's refusal also returns `missingSessionId: true`, so callers and tests can distinguish it;
+  - `resolveFinalizationSessionId` is exported, so the contract test can assert placeholder handling directly.
+- **Regression tests:** `tests/progression-finalize-session-id-contract.test.mjs` covers proposed tests 1–6 plus the follower (7).
+  - The shell-handoff check fails against the previous code: the shell handed over the DOM value.
+  - Rolling suite on the fix branch: 1199/1199.
+- **Still open:** LIVE confirmation. The Playtest Bot's finalize gate (`foundry-host.mjs` `sessionIdContract`) opens once the served checkout contains the fix. The first finalize pilot then records the stamped id. Until #1229 is merged and served, live finalization stays refused.
