@@ -31937,11 +31937,11 @@
      "source": "pack",
      "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
      "owners": [
+      "scripts/actors/derived/defense-calculator.js",
       "scripts/actors/derived/derived-calculator.js",
-      "scripts/combat/active-effects-manager.js",
-      "scripts/combat/rolls/damage.js"
+      "scripts/combat/active-effects-manager.js"
      ],
-     "consumerFunction": "computeAll",
+     "consumerFunction": "_sumPassiveStateDefenseModifiers",
      "ownerHint": "SkillFeatResolver",
      "fieldsDeclared": [
       "skillKeys",
@@ -32020,7 +32020,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/actors/derived/derived-calculator.js, scripts/combat/active-effects-manager.js)"
+    "owner-engine behavior test (scripts/actors/derived/defense-calculator.js, scripts/actors/derived/derived-calculator.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -35081,11 +35081,11 @@
      "source": "pack",
      "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
      "owners": [
+      "scripts/actors/derived/defense-calculator.js",
       "scripts/actors/derived/derived-calculator.js",
-      "scripts/combat/active-effects-manager.js",
-      "scripts/combat/rolls/damage.js"
+      "scripts/combat/active-effects-manager.js"
      ],
-     "consumerFunction": "computeAll",
+     "consumerFunction": "_sumPassiveStateDefenseModifiers",
      "ownerHint": "SkillFeatResolver",
      "fieldsDeclared": [
       "skillKey",
@@ -35163,7 +35163,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/actors/derived/derived-calculator.js, scripts/combat/active-effects-manager.js)"
+    "owner-engine behavior test (scripts/actors/derived/defense-calculator.js, scripts/actors/derived/derived-calculator.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -37212,11 +37212,11 @@
      "source": "pack",
      "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
      "owners": [
+      "scripts/actors/derived/defense-calculator.js",
       "scripts/actors/derived/derived-calculator.js",
-      "scripts/combat/active-effects-manager.js",
-      "scripts/combat/rolls/damage.js"
+      "scripts/combat/active-effects-manager.js"
      ],
-     "consumerFunction": "computeAll",
+     "consumerFunction": "_sumPassiveStateDefenseModifiers",
      "ownerHint": "SkillFeatResolver",
      "fieldsDeclared": [
       "skillKeys",
@@ -53573,6 +53573,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "bothan-will-defense.test.mjs",
+     "feat-amend17-defense-state-typed-stacking.test.mjs",
      "feat-f09-warrior-heritage.test.mjs"
     ],
     "mechanicallyComplete": false,

@@ -11553,10 +11553,10 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
+        "scripts/actors/derived/defense-calculator.js",
         "scripts/actors/derived/derived-calculator.js",
         "scripts/combat/active-effects-manager.js",
-        "scripts/combat/rolls/damage.js",
-        "computeAll"
+        "_sumPassiveStateDefenseModifiers"
       ],
       "implementation": {
         "packCarriers": [
@@ -12722,10 +12722,10 @@
       "runtimeOwners": [
         "scripts/engine/feats/force-point-feat-actions.js",
         "scripts/engine/feats/force-point-feat-rules.js",
+        "scripts/actors/derived/defense-calculator.js",
         "scripts/actors/derived/derived-calculator.js",
         "scripts/combat/active-effects-manager.js",
-        "scripts/combat/rolls/damage.js",
-        "computeAll"
+        "_sumPassiveStateDefenseModifiers"
       ],
       "implementation": {
         "packCarriers": [
@@ -13583,10 +13583,10 @@
         "scripts/engine/abilities/passive/passive-adapter.js",
         "scripts/engine/effects/modifiers/ModifierEngine.js",
         "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
+        "scripts/actors/derived/defense-calculator.js",
         "scripts/actors/derived/derived-calculator.js",
         "scripts/combat/active-effects-manager.js",
-        "scripts/combat/rolls/damage.js",
-        "computeAll"
+        "_sumPassiveStateDefenseModifiers"
       ],
       "implementation": {
         "packCarriers": [
