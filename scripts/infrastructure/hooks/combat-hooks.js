@@ -15,6 +15,7 @@ import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-e
  */
 
 import { HooksRegistry } from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/hooks-registry.js";
+import { registerTimedDefenseBonusHooks } from "/systems/foundryvtt-swse/scripts/engine/feats/timed-defense-bonuses.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { SpeciesRerollHandler } from "/systems/foundryvtt-swse/scripts/species/species-reroll-handler.js";
 import { NativeProjectileService } from "/systems/foundryvtt-swse/scripts/visual/native-projectile-service.js";
@@ -60,6 +61,9 @@ export function registerCombatHooks() {
     // Check if automation is enabled
     const automationEnabled = HouseRuleService.isEnabled('enableAutomation');
     const conditionRecoveryEnabled = HouseRuleService.isEnabled('autoConditionRecovery');
+
+    // ECG-025A: timed defense bonuses declared by feats (Wary Defender) when the Fight Defensively stance effect is created
+    registerTimedDefenseBonusHooks(HooksRegistry);
 
     // Combat creation
     HooksRegistry.register('createCombat', handleCombatCreate, {
@@ -369,6 +373,13 @@ async function handleCombatEnd(combat, options, userId) {
         try {
             // Expire encounter-duration Basic SWSE Active Effects before resetting other encounter state.
             await EffectIntentEngine.expireManagedEffectsForActor(actor, { combat, timing: 'combat-end' });
+
+            // EXT-9: encounter-scoped bonus HP grants expire with this encounter only (idempotent; unattributed and other-encounter bonus HP stay).
+            if (isResponsibleGmForCombatEnd()) {
+                const { ActorEngine } = await import("/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js");
+                const { endEncounterBonusHp } = await import("/systems/foundryvtt-swse/scripts/engine/HP/bonus-hp-pool.js");
+                await endEncounterBonusHp(ActorEngine, actor, combat?.id ?? null);
+            }
 
             // Familiar Foe / Targeted Suspect last until the end of the encounter (reads already ignore other combats; this is hygiene)
             if (actor.isOwner) {await pruneObservations(actor, combat.id); await pruneMarks(actor, combat.id); await pruneMasterOfMovement(actor, combat.id);}

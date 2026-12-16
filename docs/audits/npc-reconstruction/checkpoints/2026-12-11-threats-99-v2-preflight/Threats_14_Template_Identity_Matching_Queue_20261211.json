@@ -1,0 +1,188 @@
+{
+  "status": "IDENTITY_ADJUDICATION_PENDING",
+  "count": 14,
+  "records": [
+    {
+      "name": "Black Sun Vigo (Rodian)",
+      "printedPage": 26,
+      "sourceId": "swse-threats-of-the-galaxy-p26-black-sun-vigo",
+      "evidenceTier": "historical_dec08_full_transcription",
+      "currentTemplatePreflightStatus": "TWO_PRINTED_VARIANTS_ONE_POSSIBLE_TEMPLATE__DO_NOT_COLLAPSE",
+      "sourceClassLineOCR": "Medium Radian soldier 6/scoundrel 1/crime lord 7",
+      "printedLevelTotalCandidate": 14,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "Black Sun Vigo (nonheroic.json index 28, one template cannot prove both Rodian/Bith variants)"
+      }
+    },
+    {
+      "name": "Black Sun Vigo (Bith)",
+      "printedPage": 26,
+      "sourceId": "swse-threats-of-the-galaxy-p26-black-sun-vigo-bith",
+      "evidenceTier": "historical_dec08_full_transcription",
+      "currentTemplatePreflightStatus": "TWO_PRINTED_VARIANTS_ONE_POSSIBLE_TEMPLATE__DO_NOT_COLLAPSE",
+      "sourceClassLineOCR": "Medium Bith scoundrel 7/crime lord 5/gunslinger 2",
+      "printedLevelTotalCandidate": 14,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "Black Sun Vigo (nonheroic.json index 28, one template cannot prove both Rodian/Bith variants)"
+      }
+    },
+    {
+      "name": "Emergency Crew Member",
+      "printedPage": 37,
+      "sourceId": "swse-threats-of-the-galaxy-p37-emergency-crew-member",
+      "evidenceTier": "historical_and_dec11_evidence",
+      "currentTemplatePreflightStatus": "NO_EXACT_NAME__MUST_RECONCILE",
+      "sourceClassLineOCR": "Medium nonheroic 4",
+      "printedLevelTotalCandidate": 4,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "Emergency Crew (nonheroic.json index 132, same total level 4 but name differs)"
+      }
+    },
+    {
+      "name": "Master of Teras Kasi",
+      "printedPage": 53,
+      "sourceId": "swse-threats-of-the-galaxy-p53-master-of-teras-kasi",
+      "evidenceTier": "historical_and_dec11_evidence",
+      "currentTemplatePreflightStatus": "NO_EXACT_NAME__MUST_RECONCILE",
+      "sourceClassLineOCR": "Medium soldier 7/elite trooper 7",
+      "printedLevelTotalCandidate": 14,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "Search alternate diacritics/spelling; no exact existing template name"
+      }
+    },
+    {
+      "name": "Mercenary Soldier",
+      "printedPage": 55,
+      "sourceId": "swse-threats-of-the-galaxy-p55-mercenary-soldier",
+      "evidenceTier": "historical_and_dec11_evidence",
+      "currentTemplatePreflightStatus": "NO_EXACT_NAME__MUST_RECONCILE",
+      "sourceClassLineOCR": "Medium nonheroic 6/soldier 1",
+      "printedLevelTotalCandidate": 7,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "Generic Soldier is not an identity match; do not bind"
+      }
+    },
+    {
+      "name": "Mercenary Scout",
+      "printedPage": 55,
+      "sourceId": "swse-threats-of-the-galaxy-p55-mercenary-scout",
+      "evidenceTier": "historical_and_dec11_evidence",
+      "currentTemplatePreflightStatus": "NO_EXACT_NAME__MUST_RECONCILE",
+      "sourceClassLineOCR": "Medium nonheroic 3/scout 2",
+      "printedLevelTotalCandidate": 5,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "No exact candidate; requires printed/source-specific identity match"
+      }
+    },
+    {
+      "name": "Mercenary Heavy Infantry",
+      "printedPage": 56,
+      "sourceId": "swse-threats-of-the-galaxy-p56-mercenary-heavy-infantry",
+      "evidenceTier": "historical_and_dec11_evidence",
+      "currentTemplatePreflightStatus": "NO_EXACT_NAME__MUST_RECONCILE",
+      "sourceClassLineOCR": "Medium soldier 4",
+      "printedLevelTotalCandidate": 4,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "No exact candidate; requires printed/source-specific identity match"
+      }
+    },
+    {
+      "name": "Mercenary Captain",
+      "printedPage": 58,
+      "sourceId": "swse-threats-of-the-galaxy-p58-mercenary-captain",
+      "evidenceTier": "historical_and_dec11_evidence",
+      "currentTemplatePreflightStatus": "NO_EXACT_NAME__MUST_RECONCILE",
+      "sourceClassLineOCR": "Medium soldier 2/noble 3",
+      "printedLevelTotalCandidate": 5,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "No exact candidate; requires printed/source-specific identity match"
+      }
+    },
+    {
+      "name": "Officer",
+      "printedPage": 60,
+      "sourceId": "swse-threats-of-the-galaxy-p60-officer",
+      "evidenceTier": "dec11_source_pass",
+      "currentTemplatePreflightStatus": "NO_EXACT_NAME__MUST_RECONCILE",
+      "sourceClassLineOCR": "Medium nonheroic 6/soldier 3/officer 3",
+      "printedLevelTotalCandidate": 12,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "Several named Officers from different publications; do not bind by suffix"
+      }
+    },
+    {
+      "name": "Intelligence Officer",
+      "printedPage": 61,
+      "sourceId": "swse-threats-of-the-galaxy-p61-intelligence-officer",
+      "evidenceTier": "dec11_source_pass",
+      "currentTemplatePreflightStatus": "NO_EXACT_NAME__MUST_RECONCILE",
+      "sourceClassLineOCR": "Medium noble 7/officer 3",
+      "printedLevelTotalCandidate": 10,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "No exact candidate; requires printed/source-specific identity match"
+      }
+    },
+    {
+      "name": "Pilot",
+      "printedPage": 63,
+      "sourceId": "swse-threats-of-the-galaxy-p63-pilot",
+      "evidenceTier": "dec11_source_pass",
+      "currentTemplatePreflightStatus": "NO_EXACT_NAME__MUST_RECONCILE",
+      "sourceClassLineOCR": "Medium nonheroic 4/scout 4",
+      "printedLevelTotalCandidate": 8,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "Multiple named pilot templates; do not bind generic Pilot by suffix"
+      }
+    },
+    {
+      "name": "Ace Pilot",
+      "printedPage": 64,
+      "sourceId": "swse-threats-of-the-galaxy-p64-ace-pilot",
+      "evidenceTier": "dec11_source_pass",
+      "currentTemplatePreflightStatus": "NO_EXACT_NAME__MUST_RECONCILE",
+      "sourceClassLineOCR": "Medium scoundrel 7/ace pilot 7",
+      "printedLevelTotalCandidate": 14,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "No exact candidate; requires printed/source-specific identity match"
+      }
+    },
+    {
+      "name": "Elite Pilot",
+      "printedPage": 65,
+      "sourceId": "swse-threats-of-the-galaxy-p65-elite-pilot",
+      "evidenceTier": "dec11_source_pass",
+      "currentTemplatePreflightStatus": "NO_EXACT_NAME__MUST_RECONCILE",
+      "sourceClassLineOCR": "Medium scoundrel 4/soldier 3/ace pilot 3",
+      "printedLevelTotalCandidate": 10,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "No exact candidate; requires printed/source-specific identity match"
+      }
+    },
+    {
+      "name": "Clone Commander CC-2224 Cody",
+      "printedPage": 93,
+      "sourceId": "swse-threats-of-the-galaxy-p93-clone-commander-cc-2224-cody",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "NO_EXACT_NAME__MUST_RECONCILE",
+      "sourceClassLineOCR": "Medium soldier 7/officer 5",
+      "printedLevelTotalCandidate": 12,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "Clone Commander (nonheroic.json index 50, level 9 vs printed 12; not approved)"
+      }
+    }
+  ]
+}

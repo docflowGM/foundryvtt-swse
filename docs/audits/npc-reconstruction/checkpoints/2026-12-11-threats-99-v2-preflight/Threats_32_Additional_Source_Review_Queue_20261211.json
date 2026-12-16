@@ -1,0 +1,516 @@
+{
+  "status": "SOURCE_REVIEW_PENDING",
+  "sourceBook": "Threats of the Galaxy",
+  "count": 32,
+  "records": [
+    {
+      "name": "Force Adept",
+      "printedPage": 10,
+      "sourceId": "swse-threats-of-the-galaxy-p10-force-adept",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium soldier 7/Force adept 1",
+      "printedLevelTotalCandidate": 8,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 151,
+        "existingLevelTotal": 8,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Dathomiri Witch",
+      "printedPage": 10,
+      "sourceId": "swse-threats-of-the-galaxy-p10-dathomiri-witch",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium Human scout 7/Force adept 3",
+      "printedLevelTotalCandidate": 10,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 104,
+        "existingLevelTotal": 10,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Tribal Shaman",
+      "printedPage": 11,
+      "sourceId": "swse-threats-of-the-galaxy-p11-tribal-shaman",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium noble 5/scout 2/Force adept 2",
+      "printedLevelTotalCandidate": 9,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 404,
+        "existingLevelTotal": 9,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Assassin",
+      "printedPage": 12,
+      "sourceId": "swse-threats-of-the-galaxy-p12-assassin",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "SAME_NAME_BUT_LEVEL_MISMATCH__DO_NOT_AUTO_BIND",
+      "sourceClassLineOCR": "Medium scoundrel 7/soldier 3",
+      "printedLevelTotalCandidate": 10,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 13,
+        "existingLevelTotal": 4,
+        "levelMatchesPrintedSource": false
+      }
+    },
+    {
+      "name": "Bodyguard",
+      "printedPage": 14,
+      "sourceId": "swse-threats-of-the-galaxy-p14-bodyguard",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium soldier 5/nonheroic 3",
+      "printedLevelTotalCandidate": 8,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 30,
+        "existingLevelTotal": 8,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Captain Typho",
+      "printedPage": 14,
+      "sourceId": "swse-threats-of-the-galaxy-p14-captain-typho",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium Human soldier 5/noble 3",
+      "printedLevelTotalCandidate": 8,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/heroic.json",
+        "zeroBasedIndexAtPinnedCommit": 74,
+        "existingLevelTotal": 8,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Bounty Hunter",
+      "printedPage": 16,
+      "sourceId": "swse-threats-of-the-galaxy-p16-bounty-hunter",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "SAME_NAME_BUT_LEVEL_MISMATCH__DO_NOT_AUTO_BIND",
+      "sourceClassLineOCR": "Medium nonheroic 3/scout 4/bounty hunter 5",
+      "printedLevelTotalCandidate": 12,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 33,
+        "existingLevelTotal": 10,
+        "levelMatchesPrintedSource": false
+      }
+    },
+    {
+      "name": "Aurra Sing",
+      "printedPage": 16,
+      "sourceId": "swse-threats-of-the-galaxy-p16-aurra-sing",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium near-Human scoundrel 3/Jedi 2/scout 4/bounty hunter 3",
+      "printedLevelTotalCandidate": 12,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/heroic.json",
+        "zeroBasedIndexAtPinnedCommit": 37,
+        "existingLevelTotal": 12,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Bossk",
+      "printedPage": 17,
+      "sourceId": "swse-threats-of-the-galaxy-p17-bossk",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium Trandoshan scout §/soldier 3/bounty hunter 4",
+      "printedLevelTotalCandidate": 12,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/heroic.json",
+        "zeroBasedIndexAtPinnedCommit": 60,
+        "existingLevelTotal": 12,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Jango Fett",
+      "printedPage": 19,
+      "sourceId": "swse-threats-of-the-galaxy-p19-jango-fett",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium Human scout 3fscoundrel 3/soldier 3/gunslinger 3/bounty nunter",
+      "printedLevelTotalCandidate": 15,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/heroic.json",
+        "zeroBasedIndexAtPinnedCommit": 195,
+        "existingLevelTotal": 15,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Brute",
+      "printedPage": 20,
+      "sourceId": "swse-threats-of-the-galaxy-p20-brute",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium nonheroic 3",
+      "printedLevelTotalCandidate": 3,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 36,
+        "existingLevelTotal": 3,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Commando",
+      "printedPage": 22,
+      "sourceId": "swse-threats-of-the-galaxy-p22-commando",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium nonheroic 8/soldier 4",
+      "printedLevelTotalCandidate": 12,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 65,
+        "existingLevelTotal": 12,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Darth Maul",
+      "printedPage": 81,
+      "sourceId": "swse-threats-of-the-galaxy-p81-darth-maul",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium Zabrak Jedi 7/Sith apprentice 8",
+      "printedLevelTotalCandidate": 15,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/heroic.json",
+        "zeroBasedIndexAtPinnedCommit": 111,
+        "existingLevelTotal": 15,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Fallen Jedi Sith Lord",
+      "printedPage": 82,
+      "sourceId": "swse-threats-of-the-galaxy-p82-fallen-jedi-sith-lord",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium Jedi 7/Jedi Knight 4/Sith apprentice 5/Sith Lord 2",
+      "printedLevelTotalCandidate": 18,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 141,
+        "existingLevelTotal": 18,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Lumiya, Dark Lady of the Sith",
+      "printedPage": 83,
+      "sourceId": "swse-threats-of-the-galaxy-p83-lumiya-dark-lady-of-the-sith",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium Human soldier 5/scoundrel 3/ace pilot 3/Force adept 3/Sith",
+      "printedLevelTotalCandidate": 19,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/heroic.json",
+        "zeroBasedIndexAtPinnedCommit": 251,
+        "existingLevelTotal": 19,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Darth Bane",
+      "printedPage": 84,
+      "sourceId": "swse-threats-of-the-galaxy-p84-darth-bane",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium Human Jedi 7/Jedi Knight 5*/Sith apprentice 3/Sith Lord 5",
+      "printedLevelTotalCandidate": 20,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/heroic.json",
+        "zeroBasedIndexAtPinnedCommit": 104,
+        "existingLevelTotal": 20,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Slicer",
+      "printedPage": 86,
+      "sourceId": "swse-threats-of-the-galaxy-p86-slicer",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium scoundrel 5",
+      "printedLevelTotalCandidate": 5,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 358,
+        "existingLevelTotal": 5,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Zakarisz Ghent",
+      "printedPage": 87,
+      "sourceId": "swse-threats-of-the-galaxy-p87-zakarisz-ghent",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium Human scoundrel 10",
+      "printedLevelTotalCandidate": 10,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/heroic.json",
+        "zeroBasedIndexAtPinnedCommit": 395,
+        "existingLevelTotal": 10,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Smuggler",
+      "printedPage": 88,
+      "sourceId": "swse-threats-of-the-galaxy-p88-smuggler",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium scoundrel 4/scout 2/noble 1",
+      "printedLevelTotalCandidate": 7,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 359,
+        "existingLevelTotal": 7,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Talon Karrde",
+      "printedPage": 89,
+      "sourceId": "swse-threats-of-the-galaxy-p89-talon-karrde",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium Human scoundrel 7/crime lord 5",
+      "printedLevelTotalCandidate": 12,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/heroic.json",
+        "zeroBasedIndexAtPinnedCommit": 349,
+        "existingLevelTotal": 12,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Soldier",
+      "printedPage": 90,
+      "sourceId": "swse-threats-of-the-galaxy-p90-soldier",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium nonheroic 6",
+      "printedLevelTotalCandidate": 6,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 360,
+        "existingLevelTotal": 6,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "SpecForce Heavy Weapons Specialist",
+      "printedPage": 91,
+      "sourceId": "swse-threats-of-the-galaxy-p91-specforce-heavy-weapons-specialist",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium nonheroic 6/soldier 3",
+      "printedLevelTotalCandidate": 9,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 367,
+        "existingLevelTotal": 9,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Soldier Commander",
+      "printedPage": 92,
+      "sourceId": "swse-threats-of-the-galaxy-p92-soldier-commander",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium nonheroic 6/soldier 3/officer 1",
+      "printedLevelTotalCandidate": 10,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 361,
+        "existingLevelTotal": 10,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Clone Commander CC-2224 Cody",
+      "printedPage": 93,
+      "sourceId": "swse-threats-of-the-galaxy-p93-clone-commander-cc-2224-cody",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "NO_EXACT_NAME__MUST_RECONCILE",
+      "sourceClassLineOCR": "Medium soldier 7/officer 5",
+      "printedLevelTotalCandidate": 12,
+      "candidate": {
+        "status": "no_exact_name",
+        "suggestedManualCheck": "Clone Commander (nonheroic.json index 50, level 9 vs printed 12; not approved)"
+      }
+    },
+    {
+      "name": "Elite Soldier",
+      "printedPage": 94,
+      "sourceId": "swse-threats-of-the-galaxy-p94-elite-soldier",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium soldier 7/elite trooper 3",
+      "printedLevelTotalCandidate": 10,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 126,
+        "existingLevelTotal": 10,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "SpecForce Elite Soldier",
+      "printedPage": 95,
+      "sourceId": "swse-threats-of-the-galaxy-p95-specforce-elite-soldier",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium soldier 7/scout 3/elite trooper 3",
+      "printedLevelTotalCandidate": 13,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 366,
+        "existingLevelTotal": 13,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Bothan Spy",
+      "printedPage": 97,
+      "sourceId": "swse-threats-of-the-galaxy-p97-bothan-spy",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium Bothan scoundrel 2/scout 6",
+      "printedLevelTotalCandidate": 8,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 32,
+        "existingLevelTotal": 8,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Technician",
+      "printedPage": 100,
+      "sourceId": "swse-threats-of-the-galaxy-p100-technician",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium nonheroic 2/scoundrel 1",
+      "printedLevelTotalCandidate": 3,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 384,
+        "existingLevelTotal": 3,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Trader",
+      "printedPage": 101,
+      "sourceId": "swse-threats-of-the-galaxy-p101-trader",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium nonheroic 4",
+      "printedLevelTotalCandidate": 4,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 388,
+        "existingLevelTotal": 4,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Elite Warrior",
+      "printedPage": 102,
+      "sourceId": "swse-threats-of-the-galaxy-p102-elite-warrior",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium nonheroic 3/soldier 8/elite trooper 5",
+      "printedLevelTotalCandidate": 16,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 130,
+        "existingLevelTotal": 16,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Mandalorian Supercommando",
+      "printedPage": 103,
+      "sourceId": "swse-threats-of-the-galaxy-p103-mandalorian-supercommando",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Medium Human soldier 7/elite trooper 9",
+      "printedLevelTotalCandidate": 16,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 254,
+        "existingLevelTotal": 16,
+        "levelMatchesPrintedSource": true
+      }
+    },
+    {
+      "name": "Varactyl Handler",
+      "printedPage": 127,
+      "sourceId": "swse-threats-of-the-galaxy-p127-varactyl-handler",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "UNIQUE_NAME_AND_LEVEL_CANDIDATE__SOURCE_NOT_PROVEN",
+      "sourceClassLineOCR": "Small Utai nonheroic 2",
+      "printedLevelTotalCandidate": 2,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 415,
+        "existingLevelTotal": 2,
+        "levelMatchesPrintedSource": true
+      }
+    }
+  ]
+}

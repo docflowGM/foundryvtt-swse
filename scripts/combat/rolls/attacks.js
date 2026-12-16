@@ -3,6 +3,7 @@ import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { ForceExecutor } from "/systems/foundryvtt-swse/scripts/engine/force/force-executor.js";
 import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js";
 import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js";
+import { buildAttackProvenance, isDieResult } from "/systems/foundryvtt-swse/scripts/engine/attack-provenance/attack-provenance.js";
 import { ReactionEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/reactions/reaction-engine.js";
 import { mergeCombatWorkflowContextIntoRollOptions, summarizeCombatWorkflowContext } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-context-serializer.js";
 import { resolveDamagePacketType } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-packet-builder.js";
@@ -53,6 +54,9 @@ import { GrappleStateEngine } from "/systems/foundryvtt-swse/scripts/engine/comb
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 import { sceneCommandCoverBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/class-command-cover.js";
 import { observedAttackBonus, observedReflexBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/class-target-observation.js";
+import { isDesignatedDodgeOpponent } from "/systems/foundryvtt-swse/scripts/engine/combat/dodge-designation.js";
+import { isTargetDeniedDexBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/weapon-target-gate-classifiers.js";
+import { DefenseCalculator } from "/systems/foundryvtt-swse/scripts/actors/derived/defense-calculator.js";
 import { isSuppressCoverContext } from "/systems/foundryvtt-swse/scripts/combat/combat-status.js";
 import { normalizeRangeBand } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/canonical-range.js";
 import { SIZE_RANK } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/condition-policy.js";
@@ -681,6 +685,25 @@ function getTargetDefenseValue(actor, key) {
   return Number.isFinite(number) ? number : null;
 }
 
+/**
+ * ECG-025 part C: Reflex bonuses that exist only against THIS attack -- Dodge against a designated opponent, Mobility against an attack of
+ * opportunity provoked by movement. Declared facts arrive on the attack options (attackerActor, attackOfOpportunity, movementProvoked,
+ * deniedDexBonus); the designation is the defender's own record. The defender's stored Reflex is never changed, and with no attacker or no
+ * declared provocation the predicates fail closed (0).
+ */
+function contextualReflexBonus(target, options = {}) {
+  if (!target) return 0;
+  const attacker = options.attackerActor ?? null;
+  const ctx = options.targetContext ?? {};
+  return DefenseCalculator.getContextualReflexBonus(target, {
+    attacker, attackerId: attacker?.id ?? null,
+    attackOfOpportunity: options.attackOfOpportunity === true,
+    movementProvoked: options.movementProvoked === true,
+    designatedDodgeTarget: isDesignatedDodgeOpponent(target, attacker),
+    deniedDexBonus: isTargetDeniedDexBonus({ ...options, ...ctx, target })
+  });
+}
+
 export function getTargetReflex(actor = null, options = {}) {
   return getTargetDefense(actor, 'reflex', options);
 }
@@ -696,7 +719,7 @@ export function getTargetDefense(actor = null, defenseType = 'reflex', options =
   // alter or cache the actor's permanent derived Reflex Defense.
   const commandCover = sceneCommandCoverBonus(actor, { tokenId: options.tokenId ?? null });
   const otherCover = Math.max(0, Number(options.existingCoverBonus) || 0);
-  return base + Math.max(commandCover, otherCover) + observedReflexBonus(actor, options.attackerActor ?? null); // cover does not stack
+  return base + Math.max(commandCover, otherCover) + observedReflexBonus(actor, options.attackerActor ?? null) + contextualReflexBonus(actor, options); // cover does not stack
 }
 
 export function resolveTargetContext(options = {}, fallbackTarget = null) {
@@ -732,7 +755,8 @@ export function resolveTargetContext(options = {}, fallbackTarget = null) {
   const passive = defenseType === 'reflex' ? (Number(options.passiveDefenseAdjustment ?? 0) || 0) : 0;
   // Familiar Foe: Reflex against attacks made BY the observed opponent only (the attacker is named by the caller, never inferred).
   const observed = defenseType === 'reflex' ? observedReflexBonus(target, options.attackerActor ?? null) : 0;
-  const adjustment = (Number(ctx?.defenseAdjustment ?? 0) || 0) + passive + coverBonus + observed;
+  const contextual = defenseType === 'reflex' ? contextualReflexBonus(target, options) : 0;
+  const adjustment = (Number(ctx?.defenseAdjustment ?? 0) || 0) + passive + coverBonus + observed + contextual;
   const defenseValue = Number.isFinite(base) ? base + adjustment : base;
   return { target, targetName: target?.name ?? '', defenseType, defenseValue,
     mode: target ? 'token' : 'none', adjustment, coverBonus, commandCoverBonus: commandCover };
@@ -1132,8 +1156,13 @@ export async function rollAttack(actor, weapon, options = {}) {
       return null;
     }
   }
+  // EXT-8b: the Force Point die this call COMMITTED (fpTx.result, rolled earlier by beginForcePointUse) is added to the attack total exactly once. No new
+  // roll and no new spend; a refused or rolled-back commit leaves fpCommitted false and adds nothing. `rollFormula` (without the die) is the
+  // formula rerolls start from, so a reroll never re-adds or double-counts it.
+  const committedFpBonus = fpCommitted && isDieResult(fpTx?.result) ? fpTx.result : 0; // same strict rule as the provenance authority: "4", [4], null, 0 and fractions add nothing
   const rollFormula = `1d20 + ${atkBonus}`;
-  const roll = await RollEngine.safeRoll(rollFormula, actor?.getRollData?.() ?? {}, { actor, domain: 'combat.attack', context: { weaponId: weapon?.id ?? null } });
+  const fpTerm = committedFpBonus > 0 ? ` + ${committedFpBonus}` : '';
+  const roll = await RollEngine.safeRoll(rollFormula + fpTerm, actor?.getRollData?.() ?? {}, { actor, domain: 'combat.attack', context: { weaponId: weapon?.id ?? null } });
 
   // Phase 5D-E: the selected canonical form's structured attack-resolution defense (Fortitude/Will) is the defense the roll is
   // compared to, through the existing target-defense authority; Reflex stays the default. An explicit targetContext still wins.
@@ -1173,10 +1202,14 @@ export async function rollAttack(actor, weapon, options = {}) {
   // Phase 5D-G: the shot was fired -- record owned fire state (cooldown, reload, reset, preparation) for the next attack
   await FireStateStore.commitFired(actor, weapon, rollOptions.weaponRuntime, rollOptions, temporalSpend.paid);
   const reactionContext = await attachAttackEvent(buildReactionContextForAttack(actor, target, weapon, roll.total), { actor, target, weapon, attackTotal: roll.total, naturalD20: d20, hit: isHit, critical: isCritical });
+  // EXT-8: a trusted, versioned projection of what this attack committed (actor, execution, weapon identity, Force Point result THIS call spent).
+  // EXT-8b: the committed Force Point die is part of this attack's total (added above), so includedInTotal is true and a reuse reroll applies it once.
+  const attackProvenance = buildAttackProvenance({ actor, weapon, forcePointTransaction: fpCommitted ? fpTx : null, forcePointIncludedInTotal: true });
   const attackRerollOptions = MetaResourceFeatResolver.buildAttackRerollChatOptions(actor, weapon, roll, {
     ...rollOptions,
     formula: rollFormula,
     weaponId: weapon.id,
+    attackProvenance,
     isHit,
     target,
     // Carried through so a reroll can build a fresh, non-merged
@@ -1254,10 +1287,11 @@ export async function rollAttack(actor, weapon, options = {}) {
   const attackMessage = rollOptions.suppressChat ? null : await SWSEChat.postRoll({
     roll,
     actor,
-    flavor: `${weapon.name} Attack Roll (Bonus ${atkBonus >= 0 ? '+' : ''}${atkBonus})`,
+    flavor: `${weapon.name} Attack Roll (Bonus ${atkBonus >= 0 ? '+' : ''}${atkBonus}${committedFpBonus > 0 ? `, Force Point +${committedFpBonus}` : ''})`,
     flags: { 'foundryvtt-swse': {
       attackRoll: true,
       weaponId: weapon.id,
+      attackProvenance,
       attackRerollOptions,
       workflowContext: damageWorkflowContext,
       targetEffectsOnHit: optionModifiers.targetEffectsOnHit || [],
@@ -1339,6 +1373,8 @@ export async function rollAttack(actor, weapon, options = {}) {
     resolvedTarget,
     weaponId: weapon.id,
     weapon,
+    attackProvenance,
+    rerollFormula: rollFormula,
     critMultiplier,
     reactionContext,
     attackRerollOptions,

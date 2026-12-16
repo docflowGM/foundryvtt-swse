@@ -15,9 +15,17 @@ import { isForcePowerItem } from "/systems/foundryvtt-swse/scripts/utils/item-cl
 import { AttackOutcomeResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/attack-outcome-resolver.js";
 import { AttackRollDiagnostics } from "/systems/foundryvtt-swse/scripts/engine/combat/attack-roll-diagnostics.js";
 import { getAttackEntry, getActiveRevision, appendRevision } from "/systems/foundryvtt-swse/scripts/engine/combat/full-attack-message-state.js";
+import { readAttackProvenance, verifyAttackProvenance, resolveAttackWeapon } from "/systems/foundryvtt-swse/scripts/engine/attack-provenance/attack-provenance.js";
 import { renderFullAttackCardContent } from "/systems/foundryvtt-swse/scripts/engine/combat/full-attack-card-renderer.js";
 function normalizeName(value) {
   return String(value ?? '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+// Talents may carry the same abilityMeta.resourceRules carrier as feats (e.g. Tested in Battle, Second Wind condition recovery).
+function getActorTalentItems(actor) {
+  if (!actor?.items) return [];
+  const items = Array.from(actor.items).filter(item => item?.type === 'talent');
+  return items.filter(item => item?.system?.disabled !== true);
 }
 
 function getActorFeatItems(actor) {
@@ -29,6 +37,11 @@ function getActorFeatItems(actor) {
 }
 
 
+
+/** A recorded attack total is trusted only when it is an actual finite number; null, '' and strings are NOT coerced to 0 or a number. */
+function recordedTotalOrNaN(value) {
+  return typeof value === 'number' && Number.isFinite(value) ? value : NaN;
+}
 
 function actorForcePoints(actor) {
   return Number(actor?.system?.forcePoints?.value ?? actor?.system?.forcePoints ?? 0) || 0;
@@ -83,10 +96,18 @@ function textIncludesAny(text, values = []) {
   return wanted.some(value => text.includes(value));
 }
 
+// A weapon mounted on a vehicle (vehicleMount, set by the vehicle weapon import/installation authorities), owned by a vehicle actor, or
+// described as a vehicle weapon is a Vehicle Weapon.
+function isVehicleWeapon(weapon = null, text = '') {
+  if (weapon?.system?.vehicleMount && typeof weapon.system.vehicleMount === 'object') return true;
+  if (weapon?.parent?.type === 'vehicle' || weapon?.actor?.type === 'vehicle') return true;
+  return String(text ?? '').includes('vehicle');
+}
+
 function attackRerollRuleMatches(rule = {}, weapon = null, context = {}) {
   if (rule.requiresAttackType && getAttackType(weapon, context) !== String(rule.requiresAttackType).toLowerCase()) return false;
   const text = getWeaponText(weapon);
-  if (rule.requiresVehicleWeapon && !text.includes('vehicle')) return false;
+  if (rule.requiresVehicleWeapon && !isVehicleWeapon(weapon, text)) return false;
   if (rule.requiresWeaponText && !textIncludesAny(text, rule.requiresWeaponText)) return false;
   if (rule.requiresDamageType && !textIncludesAny(text, rule.requiresDamageType)) return false;
   if (rule.excludesDamageType && textIncludesAny(text, rule.excludesDamageType)) return false;
@@ -252,7 +273,7 @@ export class MetaResourceFeatResolver {
       displayNotes: []
     };
 
-    for (const item of getActorFeatItems(actor)) {
+    for (const item of [...getActorFeatItems(actor), ...getActorTalentItems(actor)]) {
       const itemRules = getResourceRules(item, 'secondWind');
       for (const rule of itemRules) {
         switch (rule?.type) {
@@ -400,7 +421,8 @@ export class MetaResourceFeatResolver {
           sourceId: item.id,
           sourceName: item.name,
           label: rule.label ?? item.name,
-          cost: rule.cost ?? 'forcePoint',
+          // No printed cost is never an invented Force Point cost: a declaration pays a Force Point only when it says so (Instinctive Attack).
+          cost: rule.cost ?? 'none',
           outcome: this.normalizeRerollOutcome(rule.outcome),
           description: rule.description ?? item.system?.description?.value ?? '',
           rule
@@ -426,21 +448,70 @@ export class MetaResourceFeatResolver {
 
   /** Execution-time check: is this rule still offered, and is its once-per limit unspent? Spends the limit when it is. */
   static async claimAttackReroll(actor, weapon, { ruleId, sourceId, oncePer, naturalD20 } = {}) {
-    const stillEligible = this.getAttackRerollRules(actor, weapon, { naturalD20 }).some((rule) => rule.id === ruleId || (!String(ruleId ?? '').startsWith('mod-') && rule.sourceId === sourceId));
+    const stillEligible = this.getAttackRerollRules(actor, weapon, { naturalD20 }).some((rule) => this.attackRerollRuleIdentityMatches(rule, { ruleId, sourceId }));
     if (!stillEligible) return { ok: false, reason: 'no-longer-available' };
     if (oncePer && (await EncounterUseTracker.checkAndMarkUsed(actor, `reroll-attack-${ruleId}`, { oncePer }))?.allowed !== true) return { ok: false, reason: 'used-this-encounter' };
     return { ok: true };
   }
 
+  /** The actor's real reroll rule for a button (rule data comes from the actor, the dataset only SELECTS which rule). */
+  static findAttackRerollRule(actor, weapon, dataset = {}) {
+    const ruleId = String(dataset.ruleId ?? '');
+    const naturalD20 = Number(dataset.originalNaturalD20);
+    return this.getAttackRerollRules(actor, weapon, { naturalD20: Number.isFinite(naturalD20) ? naturalD20 : null })
+      .find((rule) => this.attackRerollRuleIdentityMatches(rule, { ruleId, sourceId: dataset.sourceId })) ?? null;
+  }
+
+  /**
+   * Rule identity for a reroll button. A button that carries a stable ruleId must match that EXACT id in the actor's current rule set:
+   * a stale, removed or edited id never resolves to a sibling rule that happens to share the same source feat. Only a legacy button with
+   * NO ruleId at all falls back to its source id (the pre-EXT-8 compatibility path).
+   */
+  static attackRerollRuleIdentityMatches(rule, { ruleId, sourceId } = {}) {
+    const id = String(ruleId ?? '');
+    if (id) return rule?.id === id;
+    return !!sourceId && rule?.sourceId === sourceId;
+  }
+
+  /** EXT-8: a reroll rule may require that the attack used a committed Force Point and/or reuse that Force Point's die instead of spending another. */
+  static attackRerollNeedsProvenance(rule) {
+    const r = rule?.rule ?? {};
+    return r.reusesForcePoint === true || (Array.isArray(r.requires) && r.requires.includes('attackUsedForcePoint'));
+  }
+
+  /**
+   * Fail-closed gate for provenance-requiring rules. Everything is read from the VERIFIED message/entry provenance, never the button dataset:
+   * the attack must belong to this actor, its weapon must resolve, and the attack must have committed a Force Point.
+   */
+  static gateAttackRerollProvenance(rule, provenance, trustedWeapon, trustedOriginalTotal) {
+    if (!this.attackRerollNeedsProvenance(rule)) return { ok: true, legacy: true, reuse: false };
+    if (!provenance) return { ok: false, reason: 'This attack has no verified record, so this reroll is not available.' };
+    if (!trustedWeapon) return { ok: false, reason: 'The weapon used for this attack could not be verified.' };
+    if (provenance.forcePoint.committed !== true) return { ok: false, reason: 'This attack did not use a Force Point.' };
+    if (!Number.isFinite(trustedOriginalTotal)) return { ok: false, reason: 'The original attack result could not be verified.' };
+    return { ok: true, legacy: false, reuse: rule.rule?.reusesForcePoint === true, bonus: Number(provenance.forcePoint.bonus) || 0, includedInTotal: provenance.forcePoint.includedInTotal === true, originalTotal: trustedOriginalTotal, weapon: trustedWeapon, attackExecutionId: provenance.attackExecutionId };
+  }
+
+  /** Reroll result when the original Force Point die is reused: the die is applied exactly once to whichever result is selected. */
+  static combineReusedForcePoint({ outcome, originalTotal, rerollTotal, bonus, includedInTotal }) {
+    const base = includedInTotal ? originalTotal - bonus : originalTotal;
+    const usedNew = outcome === 'keepBetter' ? rerollTotal >= base : true;
+    return { finalTotal: (usedNew ? rerollTotal : base) + bonus, usedNew };
+  }
+
   static buildAttackRerollChatOptions(actor, weapon, roll, context = {}) {
     const rules = this.getAttackRerollRules(actor, weapon, { naturalD20: roll?.dice?.[0]?.results?.[0]?.result ?? null });
     if (!rules.length || !roll) return [];
-    const formula = roll.formula ?? context.formula ?? '1d20';
+    // The caller's formula (without any committed Force Point die) is what a reroll starts from; the rolled formula may include that die.
+    const formula = context.formula ?? roll.formula ?? '1d20';
     const isHit = context.isHit;
 
     return rules
       .filter(rule => {
         if (!attackRerollRuleMatches(rule.rule ?? {}, weapon, context)) return false;
+
+        // EXT-8: a rule that requires a Force Point-powered attack is offered only when this attack committed one
+        if (this.attackRerollNeedsProvenance(rule) && context.attackProvenance?.forcePoint?.committed !== true) return false;
 
         // Filter based on trigger requirement
         const trigger = rule.rule?.trigger;
@@ -474,8 +545,8 @@ export class MetaResourceFeatResolver {
         critMultiplier: Number.isFinite(Number(context.critMultiplier)) ? Number(context.critMultiplier) : 2,
         formula,
         outcomeLabel: rule.outcome === 'keepBetter' ? 'Keep better result' : 'Must accept reroll',
-        canUse: rule.cost !== 'forcePoint' || actorForcePoints(actor) > 0,
-        disabledReason: rule.cost === 'forcePoint' && actorForcePoints(actor) <= 0 ? 'No Force Points remaining' : null,
+        canUse: rule.rule?.reusesForcePoint === true || rule.cost !== 'forcePoint' || actorForcePoints(actor) > 0,
+        disabledReason: rule.rule?.reusesForcePoint !== true && rule.cost === 'forcePoint' && actorForcePoints(actor) <= 0 ? 'No Force Points remaining' : null,
         ruleId: rule.id,
         oncePer: rule.rule?.oncePer ?? null
       }));
@@ -512,7 +583,29 @@ export class MetaResourceFeatResolver {
     }
 
     const sourceName = button.dataset.sourceName || 'Attack Reroll';
-    const cost = button.dataset.cost || 'forcePoint';
+    // EXT-8: verified provenance (trusted message data) decides weapon identity and Force Point eligibility for rules that require it.
+    const provenance = readAttackProvenance(message, actor);
+    const trustedWeapon = provenance ? resolveAttackWeapon(provenance, actor) : null;
+    const rerollWeapon = trustedWeapon ?? actor.items?.get?.(button.dataset.weaponId) ?? null;
+    const rerollRule = this.findAttackRerollRule(actor, rerollWeapon, button.dataset);
+    // The button only SELECTS a rule; a selection that no longer resolves to an actual actor/weapon reroll entitlement is refused (never treated as a legacy rule).
+    if (!rerollRule) {
+      ui?.notifications?.warn?.(`${sourceName} is no longer available for this actor.`);
+      return null;
+    }
+    const gate = this.gateAttackRerollProvenance(rerollRule, provenance, trustedWeapon, recordedTotalOrNaN(message?.rolls?.[0]?.total));
+    if (!gate.ok) {
+      ui?.notifications?.warn?.(`${sourceName}: ${gate.reason}`);
+      return null;
+    }
+    // Owner ruling 2026-12-14 (AMEND-13): the comparison uses the recorded complete original total (with any committed Force Point die), never the
+    // button's claim. Without a recorded total the reroll fails closed before anything is claimed, rolled or spent.
+    const recordedTotal = recordedTotalOrNaN(message?.rolls?.[0]?.total);
+    if (!Number.isFinite(recordedTotal)) {
+      ui?.notifications?.warn?.(`${sourceName}: the original attack result could not be verified.`);
+      return null;
+    }
+    const cost = gate.reuse ? 'none' : (button.dataset.cost || 'forcePoint');
     if (cost === 'forcePoint' && actorForcePoints(actor) <= 0) {
       ui?.notifications?.warn?.(`${sourceName} requires a Force Point.`);
       return null;
@@ -520,7 +613,7 @@ export class MetaResourceFeatResolver {
 
     // a once-per-encounter reroll is re-validated and its use spent here (it was only displayed as available when the card rendered)
     if (button.dataset.oncePer || String(button.dataset.ruleId ?? '').startsWith('mod-')) {
-      const claim = await this.claimAttackReroll(actor, actor.items?.get?.(button.dataset.weaponId) ?? null, { ruleId: button.dataset.ruleId || '', sourceId: button.dataset.sourceId, oncePer: button.dataset.oncePer || null, naturalD20: Number(button.dataset.originalNaturalD20) });
+      const claim = await this.claimAttackReroll(actor, rerollWeapon, { ruleId: button.dataset.ruleId || '', sourceId: button.dataset.sourceId, oncePer: button.dataset.oncePer || null, naturalD20: Number(button.dataset.originalNaturalD20) });
       if (!claim.ok) {
         ui?.notifications?.warn?.(claim.reason === 'used-this-encounter' ? `${sourceName} has already been used this encounter.` : `${sourceName} is no longer available for this actor.`);
         return null;
@@ -528,8 +621,8 @@ export class MetaResourceFeatResolver {
     }
 
     const formula = button.dataset.formula || '1d20';
-    const originalTotal = Number(button.dataset.originalTotal || 0);
-    const outcome = this.normalizeRerollOutcome(button.dataset.outcome);
+    const originalTotal = gate.legacy ? recordedTotal : gate.originalTotal;
+    const outcome = this.normalizeRerollOutcome(gate.legacy ? button.dataset.outcome : (rerollRule.outcome ?? 'keepBetter'));
     const newRoll = await globalThis.SWSE?.RollEngine?.safeRoll?.(formula, actor.getRollData?.() ?? {}, {
       actor,
       domain: 'attack.reroll',
@@ -553,8 +646,9 @@ export class MetaResourceFeatResolver {
     }
 
     const rerollTotal = Number(newRoll.total ?? 0);
-    const finalTotal = outcome === 'keepBetter' ? Math.max(originalTotal, rerollTotal) : rerollTotal;
-    const usedNew = finalTotal === rerollTotal;
+    const reused = gate.reuse ? this.combineReusedForcePoint({ outcome, originalTotal, rerollTotal, bonus: gate.bonus, includedInTotal: gate.includedInTotal }) : null;
+    const finalTotal = reused ? reused.finalTotal : (outcome === 'keepBetter' ? Math.max(originalTotal, rerollTotal) : rerollTotal);
+    const usedNew = reused ? reused.usedNew : finalTotal === rerollTotal;
 
     // Build a completely fresh AttackOutcomeResolver verdict for whichever
     // roll (original or reroll) backs finalTotal. This replaces the stale
@@ -580,30 +674,9 @@ export class MetaResourceFeatResolver {
       critMultiplier
     });
 
-    // Apply reflex defense penalty if applicable (Desperate Gambit)
-    if (cost === 'reflexDefensePenalty' && button.dataset.rule) {
-      const ruleData = JSON.parse(button.dataset.rule);
-      const d20 = Number(button.dataset.d20 ?? 0);
-      const isNat1 = d20 === 1;
-      const penaltyValue = isNat1 ? -5 : -2;
-
-      const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
-      const existing = Array.isArray(actor.system?.activeEffects) ? actor.system.activeEffects : [];
-      const effectId = `reflex-penalty-${normalizeName(sourceName)}`;
-      const newEffect = {
-        id: effectId,
-        name: sourceName,
-        target: 'defense.reflex',
-        type: 'untyped',
-        value: penaltyValue,
-        roundsRemaining: 2,
-        enabled: true,
-        sourceId: button.dataset.sourceId,
-        sourceName: sourceName,
-        description: `${sourceName}: ${penaltyValue} to Reflex Defense until end of next turn.${isNat1 ? ' (Natural 1 penalty)' : ''}`
-      };
-      const filtered = existing.filter(effect => !String(effect?.id ?? '').startsWith(effectId));
-      await ActorEngine.updateActor(actor, { 'system.activeEffects': [...filtered, newEffect] });
+    // Desperate Gambit: the Reflex Defense penalty (-2, or -5 when the missed attack was a natural 1) is a managed EffectIntent effect.
+    if (cost === 'reflexDefensePenalty') {
+      await this.applyRerollReflexPenalty(actor, { sourceId: button.dataset.sourceId, sourceName, originalNaturalD20, useId: this.deriveRerollPenaltyUseId(button, message) });
     }
 
     button.disabled = true;
@@ -650,7 +723,9 @@ export class MetaResourceFeatResolver {
           // workflow, GM review) instead of the original message's now-
           // stale hit/critical data.
           attackOutcome: newOutcome,
-          weaponId: button.dataset.weaponId || null,
+          weaponId: trustedWeapon?.id ?? button.dataset.weaponId ?? null,
+          forcePointReused: gate.reuse === true,
+          attackExecutionId: gate.attackExecutionId ?? null,
           sourceMessageId: message?.id ?? null,
           revision,
           authoritative: true
@@ -737,20 +812,45 @@ export class MetaResourceFeatResolver {
 
     const sourceName = button.dataset.sourceName || 'Attack Reroll';
     const ruleId = button.dataset.ruleId || '';
-    const cost = button.dataset.cost || 'forcePoint';
-    const outcome = this.normalizeRerollOutcome(button.dataset.outcome);
+    // EXT-8: the stored entry's verified provenance (not the dataset) decides weapon identity and Force Point eligibility for rules that require it.
+    const entryForProvenance = getAttackEntry(message, attackInstanceId);
+    const provenance = verifyAttackProvenance(entryForProvenance?.attackProvenance, actor);
+    const trustedWeapon = provenance ? resolveAttackWeapon(provenance, actor) : null;
 
     // Re-validate eligibility at execution time, not just at render time:
     // the granting feat must still be on the actor, and any oncePer
     // encounter-use limit must not have been consumed since the card was
     // rendered (e.g. by a different attack's reroll in the same sequence
     // using the same limited feature).
-    const rerollWeapon = actor.items?.get?.(button.dataset.weaponId) ?? null;
+    const rerollWeapon = trustedWeapon ?? actor.items?.get?.(button.dataset.weaponId) ?? null;
     const rerollNatural = Number(button.dataset.originalNaturalD20);
     const currentRules = this.getAttackRerollRules(actor, rerollWeapon, { naturalD20: rerollNatural });
-    const stillEligible = currentRules.some(rule => rule.id === ruleId || (!ruleId.startsWith('mod-') && rule.sourceId === button.dataset.sourceId));
+    const stillEligible = currentRules.some(rule => this.attackRerollRuleIdentityMatches(rule, { ruleId, sourceId: button.dataset.sourceId }));
     if (!stillEligible) {
       ui?.notifications?.warn?.(`${sourceName} is no longer available for this actor.`);
+      return null;
+    }
+    const activeForGate = entryForProvenance ? getActiveRevision(entryForProvenance) : null;
+    const rerollRule = this.findAttackRerollRule(actor, rerollWeapon, button.dataset);
+    if (!rerollRule) {
+      ui?.notifications?.warn?.(`${sourceName} is no longer available for this actor.`);
+      return null;
+    }
+    const gate = this.gateAttackRerollProvenance(rerollRule, provenance, trustedWeapon, recordedTotalOrNaN(activeForGate?.rollResult?.total));
+    if (!gate.ok) {
+      ui?.notifications?.warn?.(`${sourceName}: ${gate.reason}`);
+      return null;
+    }
+    // The original Force Point die is reused once per attack: a row whose history already reused it cannot do so again.
+    if (gate.reuse && (entryForProvenance?.revisions ?? []).some((r) => r?.forcePointReused === true)) {
+      ui?.notifications?.warn?.(`${sourceName}: this attack's Force Point result has already been reused.`);
+      return null;
+    }
+    const cost = gate.reuse ? 'none' : (button.dataset.cost || 'forcePoint');
+    const outcome = this.normalizeRerollOutcome(button.dataset.outcome);
+    // A gated rule's selection policy is the actor's own rule; a button that disagrees was edited and is refused (fail closed).
+    if (!gate.legacy && outcome !== this.normalizeRerollOutcome(rerollRule.outcome ?? 'keepBetter')) {
+      ui?.notifications?.warn?.(`${sourceName}: this reroll button does not match the actor's rule.`);
       return null;
     }
     if (button.dataset.oncePer) {
@@ -780,6 +880,12 @@ export class MetaResourceFeatResolver {
       return { ok: false, conflict: 'stale-revision' };
     }
     const activeRevision = getActiveRevision(entry);
+    // The comparison uses the recorded revision total only; a missing total fails closed before anything is claimed, rolled or spent.
+    const recordedRevisionTotal = recordedTotalOrNaN(activeRevision?.rollResult?.total);
+    if (!Number.isFinite(recordedRevisionTotal)) {
+      ui?.notifications?.warn?.(`${sourceName}: the original attack result could not be verified.`);
+      return null;
+    }
     // Damage applications are recorded in entry.damageApplications[] (via
     // full-attack-message-state.js#recordDamageApplication), not as a flag
     // on the revision's own damageContext — checking damageApplications
@@ -823,11 +929,18 @@ export class MetaResourceFeatResolver {
       // The paid reroll has already been rolled: settle the receipt exactly.
       try { await ActorEngine.finalizeForcePointSpend(actor, spend); } catch (error) { console.error('[SWSE] Force Point paid effect applied but finality was not persisted; receipt stays committed for audit.', error); }
     }
+    if (cost === 'reflexDefensePenalty') {
+      const penaltyNatural = Number(button.dataset.originalNaturalD20 ?? activeRevision?.rollResult?.naturalD20);
+      await this.applyRerollReflexPenalty(actor, { sourceId: button.dataset.sourceId, sourceName, originalNaturalD20: Number.isFinite(penaltyNatural) ? penaltyNatural : null, useId: this.deriveRerollPenaltyUseId(button, message, attackInstanceId) });
+    }
 
-    const originalTotal = Number(button.dataset.originalTotal ?? activeRevision?.rollResult?.total ?? 0);
+    // Reused Force Point die: select between the two results WITHOUT the die, then apply it once to the selected result (scoredTotal).
+    const reuseBonus = gate.reuse ? gate.bonus : 0;
+    const originalTotal = gate.legacy ? recordedRevisionTotal : gate.originalTotal - (gate.reuse && gate.includedInTotal ? gate.bonus : 0);
     const rerollTotal = Number(newRoll.total ?? 0);
     const finalTotal = outcome === 'keepBetter' ? Math.max(originalTotal, rerollTotal) : rerollTotal;
     const usedNew = finalTotal === rerollTotal;
+    const scoredTotal = finalTotal + reuseBonus;
 
     const originalNaturalD20Raw = Number(button.dataset.originalNaturalD20 ?? activeRevision?.rollResult?.naturalD20);
     const originalNaturalD20 = Number.isFinite(originalNaturalD20Raw) ? originalNaturalD20Raw : null;
@@ -844,7 +957,7 @@ export class MetaResourceFeatResolver {
     // stale hit/critical fields from the previous revision.
     const newOutcome = AttackOutcomeResolver.resolve({
       naturalD20: finalNaturalD20,
-      total: finalTotal,
+      total: scoredTotal,
       targetDefense,
       criticalThreshold,
       critMultiplier
@@ -852,7 +965,7 @@ export class MetaResourceFeatResolver {
 
     const revisionData = {
       rollInstanceId: foundry.utils?.randomID?.() ?? null,
-      rollResult: { naturalD20: finalNaturalD20, total: finalTotal, formula },
+      rollResult: { naturalD20: finalNaturalD20, total: scoredTotal, formula },
       // Preserve the exact component ledger from the resolved attack —
       // rerolling changes the die and (via AttackOutcomeResolver) the
       // outcome, never the resolved formula components themselves (Phase
@@ -860,6 +973,7 @@ export class MetaResourceFeatResolver {
       // extended here to full-attack rows).
       componentLedger: activeRevision?.componentLedger ?? [],
       transactions: { forcePointSpent: cost === 'forcePoint' },
+      forcePointReused: gate.reuse === true,
       rerollSource: { ruleId, sourceId: button.dataset.sourceId ?? null, sourceName },
       resultPolicy: outcome,
       outcome: { ...newOutcome, targetDefense, critMultiplier },
@@ -887,17 +1001,17 @@ export class MetaResourceFeatResolver {
       }
     } catch (err) {
       console.warn('[SWSE] Full-attack reroll succeeded but the combined card could not be updated.', err);
-      ui?.notifications?.warn?.(`Reroll succeeded (new total ${finalTotal}), but the card could not be updated. The result was recorded in diagnostics.`);
+      ui?.notifications?.warn?.(`Reroll succeeded (new total ${scoredTotal}), but the card could not be updated. The result was recorded in diagnostics.`);
       AttackRollDiagnostics.record({
         domain: 'combat.attack.fullAttackReroll',
         attackType: 'character',
         actor,
         naturalD20: finalNaturalD20,
-        finalTotal,
+        finalTotal: scoredTotal,
         outcome: newOutcome,
         transactions: { forcePointSpent: cost === 'forcePoint' }
       });
-      return { ok: false, conflict: 'render-failed', actor, attackInstanceId, finalTotal, outcome: newOutcome };
+      return { ok: false, conflict: 'render-failed', actor, attackInstanceId, finalTotal: scoredTotal, outcome: newOutcome };
     }
 
     if (!persisted?.ok) {
@@ -912,12 +1026,78 @@ export class MetaResourceFeatResolver {
       attackType: 'character',
       actor,
       naturalD20: finalNaturalD20,
-      finalTotal,
+      finalTotal: scoredTotal,
       outcome: newOutcome,
       transactions: { forcePointSpent: cost === 'forcePoint' }
     });
 
-    return { ok: true, actor, message, attackInstanceId, revision: persisted.revision, finalTotal, outcome: newOutcome };
+    return { ok: true, actor, message, attackInstanceId, revision: persisted.revision, finalTotal: scoredTotal, outcome: newOutcome };
+  }
+
+  /**
+   * Desperate Gambit (Scum and Villainy p.21): the reroll of a missed attack costs a -2 penalty to Reflex Defense until the end of your next turn,
+   * or -5 when the first attack missed because of a natural 1. Pure: EffectIntent ActiveEffect data (a typed penalty ModifierEngine reads into
+   * the Reflex Defense; expired by the managed combat-hook lifecycle). The former path wrote a non-expiring legacy `system.activeEffects` entry
+   * and only when a `data-rule` attribute existed, which no reroll button renders, so the penalty was never applied.
+   */
+  static REROLL_REFLEX_PENALTY = Object.freeze({ standard: 2, naturalOne: 5 });
+
+  /**
+   * Per-use identity (owner stacking ruling: distinct uses with overlapping durations are cumulative; the same use is never applied twice).
+   * Derived from the chat message + attack instance + original roll the reroll button belongs to; when the button context carries none of
+   * those, a one-off id is generated at claim time (such a claim cannot be recognised as a repeat, but the consumed button is disabled).
+   */
+  static deriveRerollPenaltyUseId(button, message = null, attackInstanceId = null) {
+    const ds = button?.dataset ?? {};
+    if (ds.useId) return `use:${ds.useId}`;
+    const instance = attackInstanceId ?? ds.attackInstanceId ?? null;
+    const msgId = message?.id ?? null;
+    if (msgId || instance) {
+      return ['gambit', msgId ?? '', instance ?? '', ds.ruleId ?? '', ds.originalTotal ?? '', ds.originalNaturalD20 ?? ''].join(':');
+    }
+    return `gen:${foundry?.utils?.randomID?.() ?? Math.random().toString(36).slice(2)}:${Date.now()}`;
+  }
+
+  static _rerollPenaltyInFlight = new Set();
+
+  static buildRerollReflexPenaltyEffect({ sourceId = null, sourceName = 'Reroll penalty', originalNaturalD20 = null, useId = null } = {}) {
+    const naturalOne = Number(originalNaturalD20) === 1;
+    const amount = naturalOne ? this.REROLL_REFLEX_PENALTY.naturalOne : this.REROLL_REFLEX_PENALTY.standard;
+    return {
+      name: `${sourceName} (reflex)`,
+      icon: 'icons/svg/downgrade.svg',
+      disabled: false,
+      transfer: false,
+      description: `${sourceName}: -${amount} to Reflex Defense until the end of your next turn${naturalOne ? ' (the missed attack was a natural 1)' : ''}.`,
+      changes: [],
+      flags: { 'foundryvtt-swse': {
+        rerollReflexPenaltySource: sourceId ?? null,
+        rerollReflexPenaltyUse: useId ?? null,
+        effectIntent: { version: 1, mode: 'basic', application: 'always', activeState: 'enabled', scope: 'self', operation: 'decrease',
+          category: 'defense', target: 'reflex', amount, bonusType: 'penalty', duration: 'until-end-next-turn', transfer: true,
+          filterType: 'all', filterValue: '', conditions: [], note: `${sourceName}: -${amount} to reflex defense.` }
+      } }
+    };
+  }
+
+  static async applyRerollReflexPenalty(actor, { sourceId = null, sourceName = 'Reroll penalty', originalNaturalD20 = null, useId = null } = {}) {
+    if (!actor) return { success: false, reason: 'No actor.' };
+    const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
+    const { EffectIntentEngine } = await import('/systems/foundryvtt-swse/scripts/engine/effects/effect-intent-engine.js');
+    const identity = useId ?? `gen:${foundry?.utils?.randomID?.() ?? Math.random().toString(36).slice(2)}:${Date.now()}`;
+    const flightKey = `${actor.id ?? ''}|${identity}`;
+    // Idempotent per use: the same claim processed twice (including an expired/disabled earlier copy) never adds a second penalty.
+    const already = Array.from(actor?.effects ?? []).some((e) => e?.flags?.['foundryvtt-swse']?.rerollReflexPenaltyUse === identity);
+    if (already || this._rerollPenaltyInFlight.has(flightKey)) return { success: true, duplicate: true, useId: identity };
+    this._rerollPenaltyInFlight.add(flightKey);
+    try {
+      // Distinct uses are separate effects with their own expiry (typed penalties stack: ModifierTypes STACKING_RULES.penalty = 'stack').
+      const effect = EffectIntentEngine.stampLifecycle(this.buildRerollReflexPenaltyEffect({ sourceId, sourceName, originalNaturalD20, useId: identity }), { actor });
+      await ActorEngine.createActiveEffects(actor, [effect], { source: 'meta-resource-feat:applyRerollReflexPenalty' });
+      return { success: true, effect, useId: identity };
+    } finally {
+      this._rerollPenaltyInFlight.delete(flightKey);
+    }
   }
 
   static getTemporaryDefenseRules(actor) {

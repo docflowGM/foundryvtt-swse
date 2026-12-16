@@ -15,38 +15,38 @@
     "skill": 110,
     "both": 44,
     "byClassification": {
-      "PENDING_REVIEW": 88,
-      "MISSING": 28,
-      "NEEDS_CORRECTION": 38,
-      "PARTIAL": 66,
+      "MISSING": 31,
+      "PENDING_REVIEW": 38,
+      "NEEDS_CORRECTION": 62,
+      "PARTIAL": 81,
+      "ADVISORY": 46,
       "BLOCKED": 30,
-      "VERIFIED": 35,
-      "ADVISORY": 38
+      "VERIFIED": 35
     },
     "combatByClassification": {
-      "PENDING_REVIEW": 69,
-      "MISSING": 28,
-      "NEEDS_CORRECTION": 38,
-      "PARTIAL": 45,
+      "MISSING": 31,
+      "PENDING_REVIEW": 33,
+      "NEEDS_CORRECTION": 58,
+      "PARTIAL": 55,
+      "ADVISORY": 30,
       "BLOCKED": 26,
-      "VERIFIED": 24,
-      "ADVISORY": 27
+      "VERIFIED": 24
     },
     "skillByClassification": {
-      "PENDING_REVIEW": 36,
-      "MISSING": 2,
-      "PARTIAL": 27,
-      "NEEDS_CORRECTION": 4,
-      "ADVISORY": 21,
+      "MISSING": 5,
+      "NEEDS_CORRECTION": 14,
+      "ADVISORY": 28,
+      "PARTIAL": 31,
+      "PENDING_REVIEW": 12,
       "BLOCKED": 8,
       "VERIFIED": 12
     },
     "pendingReviewProvisional": {
-      "PARTIAL": 19,
-      "IMPLEMENTED_UNVERIFIED": 66,
-      "ADVISORY": 3
+      "PARTIAL": 10,
+      "IMPLEMENTED_UNVERIFIED": 27,
+      "ADVISORY": 1
     },
-    "complete": 73,
+    "complete": 81,
     "withoutCertifiedRuleShape": 21,
     "liveFoundryValidated": 0,
     "openGaps": [
@@ -109,6 +109,7 @@
         "tag:evasion",
         "carrier:vehicleDefenseRules",
         "rule:PILOTED_VEHICLE_REFLEX_BONUS",
+        "family:vehicle-defense",
         "tag:pilot"
       ],
       "scope": {
@@ -135,13 +136,12 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "vehicle-defense",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -151,7 +151,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "pilot-sourced vehicle defense carrier (EXT-2)"
     },
     {
       "canonicalId": "167c394e90424916",
@@ -258,13 +258,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -274,7 +273,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "see effect notes"
     },
     {
       "canonicalId": "cda6cb7b58f96a2f",
@@ -315,13 +314,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -331,7 +329,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "see effect notes"
     },
     {
       "canonicalId": "419a502e59264382",
@@ -465,7 +463,9 @@
       "domainBasis": [
         "tag:cover",
         "tag:defense",
-        "tag:evasion"
+        "tag:evasion",
+        "rule:AREA_ATTACK_COVER_DAMAGE_NEGATION",
+        "family:conditional-defense"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -488,17 +488,18 @@
         "packCarriers": [
           "actionRules"
         ],
-        "liveHookModules": [],
-        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
+        "liveHookModules": [
+          "DamageThresholdFeatNormalization.normalize"
+        ],
+        "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "conditional-defense",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -508,7 +509,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "live Foundry test: area attack against cover (declared)"
     },
     {
       "canonicalId": "80805c30ea6dd11e",
@@ -629,13 +630,12 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -645,7 +645,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "c060d4cb33df501a",
@@ -1205,15 +1205,13 @@
         "Whenever an attack deals damage and rolls multiple damage dice, reroll the lowest damage die and keep the second result even if worse."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [
-        "scripts/engine/combat/damage-die-reroll.js"
-      ],
+      "runtimeOwners": [],
       "implementation": {
         "packCarriers": [
           "damageRerolls"
         ],
         "liveHookModules": [],
-        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
+        "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
       "classification": "MISSING",
@@ -2074,7 +2072,10 @@
         "combat"
       ],
       "domainBasis": [
-        "tag:defense"
+        "tag:defense",
+        "carrier:conditionalDefenseBonuses",
+        "rule:CONDITIONAL_DEFENSE_BONUS",
+        "family:conditional-defense"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -2090,6 +2091,8 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js",
         "scripts/engine/combat/combat-option-resolver.js",
         "scripts/actors/derived/defense-calculator.js",
         "scripts/actors/derived/derived-calculator.js",
@@ -2097,6 +2100,7 @@
       ],
       "implementation": {
         "packCarriers": [
+          "conditionalDefenseBonuses",
           "modifiers"
         ],
         "liveHookModules": [
@@ -2105,13 +2109,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "conditional-defense",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -2121,7 +2124,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "retire the contextual modifier once ECG-025D supplies context; declaring UI; live test"
     },
     {
       "canonicalId": "db82e1df17c3110b",
@@ -2204,7 +2207,10 @@
       ],
       "domainBasis": [
         "tag:defense",
-        "rule:TEMP_DEFENSE_BONUS_ABILITY_MOD"
+        "carrier:conditionalDefenseBonuses",
+        "rule:CONDITIONAL_DEFENSE_BONUS",
+        "rule:TEMP_DEFENSE_BONUS_ABILITY_MOD",
+        "family:conditional-defense"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -2219,22 +2225,25 @@
         "Once per encounter as a reaction, add your Intelligence bonus to Reflex Defense until the start of your next turn."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
       "implementation": {
         "packCarriers": [
+          "conditionalDefenseBonuses",
           "reactionRules"
         ],
         "liveHookModules": [],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "conditional-defense",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -2244,7 +2253,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "declaring UI; trigger window is not printed; live test"
     },
     {
       "canonicalId": "f4e8244a4c8bb9a0",
@@ -2673,13 +2682,12 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -2689,7 +2697,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "see effect notes"
     },
     {
       "canonicalId": "32d1cd4b09ec0d3b",
@@ -2972,13 +2980,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -2988,7 +2995,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Manual closure recorded; Force Point extension stays manual until a combat-state authority exists."
     },
     {
       "canonicalId": "0ac76f1c0c1677cb",
@@ -3643,7 +3650,8 @@
         "tag:knowledge",
         "tag:gather_information",
         "tag:skill_substitution",
-        "carrier:skillUseSubstitutions"
+        "carrier:skillUseSubstitutions",
+        "carrier:skillUseRules"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -3666,19 +3674,19 @@
       ],
       "implementation": {
         "packCarriers": [
-          "skillUseSubstitutions"
+          "skillUseSubstitutions",
+          "skillUseRules"
         ],
         "liveHookModules": [],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-substitution",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -3688,7 +3696,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Substitution tested through the production resolver; considered-trained (owner interpretation F05-RQ-004) and reroll clauses are declared manual (no reader); no Gather Information reroll exists to substitute."
     },
     {
       "canonicalId": "b3965f7a31f310ec",
@@ -3795,13 +3803,12 @@
         "automationStatus": "HOOK_DEPENDENT"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "droid-feat",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -3811,7 +3818,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "UI interface need: pass options.useDamageConversion; live Foundry test"
     },
     {
       "canonicalId": "eaf7079b977d60b7",
@@ -4252,7 +4259,8 @@
         "tag:precision",
         "tag:defense",
         "carrier:attackRerolls",
-        "rule:ATTACK_REROLL"
+        "rule:ATTACK_REROLL",
+        "family:attack-reroll"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -4281,23 +4289,24 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "attack-reroll",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
         "gaps": [],
-        "rulesQuestions": [],
+        "rulesQuestions": [
+          "AUD-RQ-FEA-024"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "live Foundry test: reroll card, Reflex Defense -2/-5 on the sheet, expiry at end of next turn"
     },
     {
       "canonicalId": "42dc0158ce091479",
@@ -4411,11 +4420,10 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
+        "reviewed": true,
+        "family": "species-ability",
         "convergenceStatus": "UNREVIEWED",
         "rulesCoverage": "NOT_ASSESSED",
         "verification": "UNVERIFIED"
@@ -4427,7 +4435,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "F08 (2026-12-14): Bellow base 4d6 and half damage on a miss are applied by SpeciesActivatedAbilityEngine.useBellow (tests/feat-f08-tactical-advantage-devastating-bellow.test.mjs, static consumer evidence). Pack benefit string is a short summary (canonical finding DESCRIPTION_INCOMPLETE_SUMMARY_ONLY); description carries the full rule. Certification needs the species-ability authority contract; LIVE_TEST_PENDING."
     },
     {
       "canonicalId": "94023012303ad257",
@@ -4786,6 +4794,7 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
+        "scripts/engine/combat/dodge-designation.js",
         "scripts/engine/effects/effect-intent-engine.js",
         "scripts/engine/abilities/passive/passive-adapter.js",
         "scripts/engine/effects/modifiers/ModifierEngine.js",
@@ -5066,6 +5075,8 @@
         "scripts/actors/derived/skill-focus-identity.js",
         "scripts/actors/npc/npc-profile-builder.js",
         "getActorFeatItems",
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js",
         "scripts/apps/choices/feat-choice-dialog.js",
         "scripts/apps/progression-framework/steps/feat-step.js",
         "scripts/apps/progression-framework/steps/talent-step.js",
@@ -5083,12 +5094,12 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PARTIAL",
+      "classification": "MISSING",
       "review": {
         "reviewed": true,
         "family": "droid-combat",
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -5212,13 +5223,12 @@
         "automationStatus": "HOOK_DEPENDENT"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "droid-combat",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -5228,7 +5238,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "swift-action tracking (EXT-4); executor for shieldRecharge"
     },
     {
       "canonicalId": "ae4dece84c32c3ac",
@@ -6222,7 +6232,8 @@
       ],
       "domainBasis": [
         "tag:damage",
-        "tag:damage_threshold"
+        "tag:damage_threshold",
+        "family:attack-rider"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -6247,13 +6258,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "attack-rider",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -6263,7 +6273,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "kill-outcome and coup-de-grace action-cost contracts in combat"
     },
     {
       "canonicalId": "9af3ba38a2c671b8",
@@ -6306,13 +6316,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-take-x",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -6322,7 +6331,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "a51721a36b699c7c",
@@ -7435,7 +7444,9 @@
         "Checks taking more than a full round take half normal time at -10 on the check."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/skills/rules/skill-use-acceleration.js"
+      ],
       "implementation": {
         "packCarriers": [
           "skillUseRules"
@@ -7443,14 +7454,15 @@
         "liveHookModules": [],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
-      "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "testEvidence": [
+        "tests/skill-use-acceleration-gearhead.test.mjs"
+      ],
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-use",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -7460,7 +7472,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Live Foundry: declare Gearhead on a Mechanics full-round use in combat and confirm the standard-action spend, the -10 on a long task, and the second use being refused."
     },
     {
       "canonicalId": "e306ecce877537a9",
@@ -7479,7 +7491,8 @@
         "tag:defense",
         "carrier:grappleRules",
         "rule:GRAB_GRAPPLE_RESISTANCE",
-        "rule:COUNTER_GRAB_OR_GRAPPLE_ON_MISS"
+        "rule:COUNTER_GRAB_OR_GRAPPLE_ON_MISS",
+        "family:grapple-rider"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -7510,23 +7523,24 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "grapple-rider",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-020"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "trigger detection call site; ECG-020 grapple authority"
     },
     {
       "canonicalId": "72146d8a36d77736",
@@ -7605,7 +7619,8 @@
         "tag:grapple",
         "tag:defense",
         "carrier:grappleRules",
-        "rule:GRAB_GRAPPLE_RESISTANCE"
+        "rule:GRAB_GRAPPLE_RESISTANCE",
+        "family:grapple-rider"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -7637,23 +7652,26 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "grapple-rider",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
-        "rulesQuestions": [],
+        "gaps": [
+          "ECG-020"
+        ],
+        "rulesQuestions": [
+          "AUD-RQ-FEA-020"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "protected grappling-system amendment (Phase 5C), AUD-RQ-FEA-020"
     },
     {
       "canonicalId": "1228a537592ad145",
@@ -7810,7 +7828,9 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
-        "scripts/engine/feats/force-point-feat-actions.js"
+        "scripts/engine/feats/force-point-feat-actions.js",
+        "scripts/engine/feats/force-point-feat-rules.js",
+        "getForcePointDieSize"
       ],
       "implementation": {
         "packCarriers": [
@@ -7820,16 +7840,15 @@
           "ForcePointFeatNormalization.normalize",
           "SpeciesOriginFeatNormalization.normalize"
         ],
-        "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "resource-force-points",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -7839,7 +7858,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "owner/engine: weapon context in attack-roll Force Point path (enhanced-rolls beginForcePointUse)"
     },
     {
       "canonicalId": "70962165bed8e5ed",
@@ -7860,6 +7879,7 @@
         "carrier:proficiencyRules",
         "rule:ATTACK_REROLL",
         "rule:VEHICLE_WEAPON_PROFICIENCY_WHILE_GUNNER",
+        "family:attack-reroll",
         "tag:pilot"
       ],
       "scope": {
@@ -7892,13 +7912,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "attack-reroll",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -7908,7 +7927,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "vehicle-actor/gunner routing in attacks.js and a role-aware proficiency input (protected combat code); live Foundry test of the reroll card"
     },
     {
       "canonicalId": "89c5695c7435b733",
@@ -8078,13 +8097,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-use",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -8094,7 +8112,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "6dcb59b199dba6a1",
@@ -8378,13 +8396,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -8394,7 +8411,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "ec8b6bb889f65dea",
@@ -8676,23 +8693,24 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "condition-track-actions",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
         "gaps": [],
-        "rulesQuestions": [],
+        "rulesQuestions": [
+          "AUD-RQ-FEA-022"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "owner ruling applied; live test"
     },
     {
       "canonicalId": "34bc0c5808778bf5",
@@ -9181,13 +9199,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -9197,7 +9214,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Manual closure recorded."
     },
     {
       "canonicalId": "b754b5e064c20cc0",
@@ -9247,13 +9264,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -9263,7 +9279,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "see effect notes"
     },
     {
       "canonicalId": "6356fd5ea46b9c6c",
@@ -9459,7 +9475,10 @@
       ],
       "domainBasis": [
         "tag:defense",
-        "rule:TEMPORARY_DEFENSE_BONUS_ON_FAILED_ATTACK"
+        "carrier:conditionalDefenseBonuses",
+        "rule:CONDITIONAL_DEFENSE_BONUS",
+        "rule:TEMPORARY_DEFENSE_BONUS_ON_FAILED_ATTACK",
+        "family:conditional-defense"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -9475,14 +9494,12 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
-        "scripts/combat/utils/combat-actions-mapper.js",
-        "scripts/engine/combat/workflow/combat-action-normalizer.js",
-        "scripts/engine/combat/workflow/combat-context-builder.js",
-        "_normalizeAction"
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
       ],
       "implementation": {
         "packCarriers": [
-          "gmManaged",
+          "conditionalDefenseBonuses",
           "archived_triggeredDefenseRules"
         ],
         "liveHookModules": [
@@ -9491,13 +9508,12 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "conditional-defense",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -9507,7 +9523,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "declaring UI for the failed-check context; live Foundry test"
     },
     {
       "canonicalId": "d7a139003afc04b8",
@@ -9522,7 +9538,10 @@
       ],
       "domainBasis": [
         "tag:defense",
-        "rule:TEMP_DEFENSE_BONUS_ABILITY_MOD"
+        "carrier:conditionalDefenseBonuses",
+        "rule:CONDITIONAL_DEFENSE_BONUS",
+        "rule:TEMP_DEFENSE_BONUS_ABILITY_MOD",
+        "family:conditional-defense"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -9537,22 +9556,25 @@
         "Once per encounter as a reaction, add Charisma bonus to Will Defense until the end of your next turn."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
       "implementation": {
         "packCarriers": [
+          "conditionalDefenseBonuses",
           "reactionRules"
         ],
         "liveHookModules": [],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "conditional-defense",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -9562,7 +9584,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "declaring UI; trigger window is not printed; live test"
     },
     {
       "canonicalId": "f313d17068d1cdea",
@@ -9610,13 +9632,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
+        "reviewed": true,
+        "family": "skill-substitution",
         "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "rulesCoverage": "PARTIAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -9626,7 +9647,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Manual closure recorded for companion clauses."
     },
     {
       "canonicalId": "70f27646ad28816a",
@@ -9790,13 +9811,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -9806,7 +9826,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Manual closure recorded; optional future: a shared declared target-penalty interface (not implemented)."
     },
     {
       "canonicalId": "43a4b873d9a9984d",
@@ -10306,13 +10326,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "action-rule",
+        "convergenceStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -10322,7 +10341,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "wire a production caller (sheet/action card); adapter held outside PR #1201"
     },
     {
       "canonicalId": "191aacaecaa92ce1",
@@ -11846,13 +11865,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -11862,7 +11880,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "see effect notes"
     },
     {
       "canonicalId": "acb7efcc70769b9f",
@@ -12017,7 +12035,10 @@
         "If you end your turn at least 3 squares from where you started, gain +1 dodge Reflex Defense until the start of your next turn."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
       "implementation": {
         "packCarriers": [
           "conditionalDefenseBonuses"
@@ -12025,10 +12046,10 @@
         "liveHookModules": [
           "DefenseAvoidanceFeatNormalization.normalize"
         ],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "MISSING",
+      "classification": "NEEDS_CORRECTION",
       "review": {
         "reviewed": true,
         "family": "conditional-defense",
@@ -12265,13 +12286,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "reaction-rule",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -12281,7 +12301,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "pre-0-HP reaction interception (EXT-3)"
     },
     {
       "canonicalId": "6179746c48e30c26",
@@ -13285,13 +13305,16 @@
         "If the poison attack succeeds, take only half damage."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/poison/poison-engine.js",
+        "_poisonResistance"
+      ],
       "implementation": {
         "packCarriers": [
           "passiveStateRules"
         ],
         "liveHookModules": [],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
       "classification": "MISSING",
@@ -14006,13 +14029,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-take-x",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -14022,7 +14044,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Protected amendment proposal: record the once-per-encounter use from the canonical skill check caller (scripts/rolls/skills.js)."
     },
     {
       "canonicalId": "931fae85d3d53c07",
@@ -14081,7 +14103,9 @@
         "gaps": [
           "ECG-020"
         ],
-        "rulesQuestions": [],
+        "rulesQuestions": [
+          "AUD-RQ-FEA-021"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
@@ -14101,8 +14125,7 @@
       ],
       "domainBasis": [
         "tag:dual_wield",
-        "tag:sustained_damage",
-        "rule:FULL_ATTACK_AFTER_MOVEMENT"
+        "tag:sustained_damage"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -14128,7 +14151,6 @@
       ],
       "implementation": {
         "packCarriers": [
-          "actionRules",
           "combatActions",
           "combatActionCardSource",
           "combatActionCardNotes"
@@ -14137,13 +14159,12 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -14153,7 +14174,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "live Foundry test of the manual card; relocate the optional-rule declaration out of the Unknown Regions module"
     },
     {
       "canonicalId": "12d064d086102ff0",
@@ -14737,7 +14758,8 @@
         "combat"
       ],
       "domainBasis": [
-        "tag:precision"
+        "tag:precision",
+        "family:attack-rider"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -14761,13 +14783,12 @@
         "automationStatus": "MANUAL_ADJUDICATED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "ADVISORY",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "attack-rider",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -14777,7 +14798,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "consumer for the MISS_RIDER mark; owner decision to register the orphan hook module"
     },
     {
       "canonicalId": "2bdb31b248f680e3",
@@ -14821,13 +14842,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "action-rule",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -14837,7 +14857,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "reaction DR carrier"
     },
     {
       "canonicalId": "a65c4d3ad1c3202f",
@@ -14933,16 +14953,19 @@
         "If you make no attacks until your next turn, gain +5 morale Will Defense until the start of that turn."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
       "implementation": {
         "packCarriers": [
           "conditionalDefenseBonuses"
         ],
         "liveHookModules": [],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "MISSING",
+      "classification": "NEEDS_CORRECTION",
       "review": {
         "reviewed": true,
         "family": "conditional-defense",
@@ -15275,7 +15298,7 @@
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll."
+      "nextAction": "Printed prerequisite \"Proficient with weapon used\" restored; all four benefits (declarative damage rule, hook rules, middleware) now require proficiency with the weapon actually used via the shared AMEND-11 predicate (OFFLINE_VERIFIED / LIVE_TEST_PENDING; no status change). Remaining: ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll."
     },
     {
       "canonicalId": "6ef0920984de0ed0",
@@ -15477,7 +15500,8 @@
       "domainBasis": [
         "tag:full_attack",
         "tag:sustained_damage",
-        "tag:damage_bonus"
+        "tag:damage_bonus",
+        "family:attack-rider"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -15502,13 +15526,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "attack-rider",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -15520,7 +15543,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "Full Attack context (first hit, same target, chosen weapon)"
     },
     {
       "canonicalId": "6cf1898b8c3c837c",
@@ -15691,13 +15714,12 @@
         "automationStatus": "HOOK_DEPENDENT"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -15707,7 +15729,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "see effect notes"
     },
     {
       "canonicalId": "477b62d36e012719",
@@ -15941,13 +15963,12 @@
         "automationStatus": "HOOK_DEPENDENT"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "droid-combat",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -15957,7 +15978,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "vehicle damage pipeline reaction point after shields; correct the card that claims executable"
     },
     {
       "canonicalId": "df58db54c4b53539",
@@ -16117,13 +16138,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "reaction-rule",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -16133,7 +16153,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "target-side timed defense penalty vocabulary"
     },
     {
       "canonicalId": "2cc20fb67232f92f",
@@ -16176,13 +16196,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-procedure",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -16192,7 +16211,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "live Foundry test; correct the vague canonical description"
     },
     {
       "canonicalId": "db547ac84af63b06",
@@ -16232,13 +16251,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-procedure",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -16248,7 +16266,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "live Foundry test"
     },
     {
       "canonicalId": "ef64dc738a6afeeb",
@@ -16288,13 +16306,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-procedure",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -16304,7 +16321,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "live Foundry test"
     },
     {
       "canonicalId": "1592aaedf4b6e40a",
@@ -16601,7 +16618,9 @@
         "You still provoke an AoO if more than 1 square is needed to escape a threatened area."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/combat/dodge-designation.js"
+      ],
       "implementation": {
         "packCarriers": [
           "dodgeRules",
@@ -16840,7 +16859,7 @@
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "weapon batch: WEAPON_DAMAGE_DIE_SIZE_STEP (slugthrower rifle) and WEAPON_DAMAGE_DICE_REROLL (sporting blaster pistol)"
+      "nextAction": "F08 (2026-12-14): all four printed benefits execute once in both pack and hook-normalized states (tests/feat-f08-sport-hunter.test.mjs, OFFLINE_VERIFIED). F08-PRQ-001 RESOLVED: prerequisite corrected to 'Proficient with weapon used' (manual verification at selection; tests/feat-f08-sport-hunter-prerequisite.test.mjs). Open: attack-time proficiency gate needs a protected CombatOptionResolver amendment (engine contract gap, proposal in the register). sport-hunter-runtime-patches.js and sport-hunter-normalization-hooks.js have no importer (retire candidates, SPORT_HUNTER_WEAPON_MUTATOR is unread by the live resolver)."
     },
     {
       "canonicalId": "0066c394e5d636fb",
@@ -17197,8 +17216,7 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
-        "scripts/engine/combat/damage-resolution-engine.js",
-        "scripts/engine/feats/feat-action-listeners.js"
+        "scripts/engine/combat/damage-resolution-engine.js"
       ],
       "implementation": {
         "packCarriers": [
@@ -17208,13 +17226,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "reaction-rule",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -17224,7 +17241,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "UI/damage-application surface must pass options.stayUp; live test"
     },
     {
       "canonicalId": "8b1a9adee4e2e78e",
@@ -17774,13 +17791,12 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "combat-reaction-manual",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -17790,7 +17806,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "F08 (2026-12-14): reclassification only, no new automation (the matrix MANUAL count rises because an unreviewed effect is now a documented manual closure, not because Foundry executes it); certified manual resolution (movement after a damaging AoO). Live Foundry: confirm the feat shows its printed text with no 'applied' claim."
     },
     {
       "canonicalId": "6b6a0dc594ad4e3c",
@@ -18429,13 +18445,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -18445,7 +18460,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "see effect notes"
     },
     {
       "canonicalId": "7d8366d0481d76e2",
@@ -19071,7 +19086,9 @@
       "runtimeOwners": [
         "scripts/engine/feats/force-point-feat-actions.js",
         "scripts/engine/feats/force-point-feat-rules.js",
-        "scripts/engine/force/force-power-maintenance.js"
+        "scripts/engine/force/force-power-maintenance.js",
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
       ],
       "implementation": {
         "packCarriers": [
@@ -19080,7 +19097,7 @@
         "liveHookModules": [
           "ForcePointFeatNormalization.normalize"
         ],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [
         "tests/feat-unstoppable-force-defense.test.mjs"
@@ -19198,16 +19215,19 @@
         "Gain +5 insight to Will Defense against Deception and Persuasion checks."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
       "implementation": {
         "packCarriers": [
           "conditionalDefenseBonuses"
         ],
         "liveHookModules": [],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "MISSING",
+      "classification": "NEEDS_CORRECTION",
       "review": {
         "reviewed": true,
         "family": "conditional-defense",
@@ -19329,13 +19349,12 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -19345,7 +19364,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "see effect notes"
     },
     {
       "canonicalId": "5e471161ad85b040",
@@ -19577,13 +19596,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "wave4",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -19593,7 +19611,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "see effect notes"
     },
     {
       "canonicalId": "d6e528de87b25b95",
@@ -19626,7 +19644,10 @@
         "When you Fight Defensively, gain +2 competence to Fortitude Defense and Will Defense until the beginning of your next turn."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
       "implementation": {
         "packCarriers": [
           "conditionalDefenseBonuses"
@@ -19634,10 +19655,10 @@
         "liveHookModules": [
           "DefenseAvoidanceFeatNormalization.normalize"
         ],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "MISSING",
+      "classification": "NEEDS_CORRECTION",
       "review": {
         "reviewed": true,
         "family": "conditional-defense",
@@ -20176,6 +20197,7 @@
       "domainBasis": [
         "tag:melee",
         "tag:attack_of_opportunity",
+        "family:attack-rider",
         "tag:acrobatics"
       ],
       "scope": {
@@ -20201,13 +20223,12 @@
         "automationStatus": "MANUAL_ADJUDICATED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "ADVISORY",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "attack-rider",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -20217,7 +20238,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "consumer for the withdraw restriction"
     },
     {
       "canonicalId": "de584ec0aaddcbad",

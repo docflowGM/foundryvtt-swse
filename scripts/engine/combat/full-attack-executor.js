@@ -165,7 +165,7 @@ async function _postCombinedCard(actor, sequence, results, target, sequenceId = 
       rollInstanceId: foundry.utils?.randomID?.() ?? null,
       naturalD20: res.d20 ?? null,
       total: res.total ?? null,
-      formula: res.roll?.formula ?? null,
+      formula: res.rerollFormula ?? res.roll?.formula ?? null,
       outcome: {
         hit: res.isHit ?? null,
         critical: res.isCritical ?? null,
@@ -181,7 +181,8 @@ async function _postCombinedCard(actor, sequence, results, target, sequenceId = 
       // is already the same serializable shape combat-context-serializer.js
       // guarantees for single-attack messages.
       damageContext: { workflowContext: res.workflowContext ?? null },
-      attackRerollOptions: res.attackRerollOptions
+      attackRerollOptions: res.attackRerollOptions,
+      attackProvenance: res.attackProvenance ?? null
     });
     // sequenceId/criticalThreshold aren't part of the persisted per-attack
     // schema (sequenceId lives at the message level; criticalThreshold is

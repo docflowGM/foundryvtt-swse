@@ -245,3 +245,166 @@ new protected path; the owner review of PR #1199 rejected that: damage resolutio
 **Evidence.** `tests/damage-die-reroll-executor.test.mjs` (failure-first: no damage path executed `damageRerolls` before; covers the optional choice, declined/cancelled/error paths, all damage dice eligible, once per roll). The Layer C goldens are unchanged
 because the executor is inert without a declaration. The offline test uses stub dice terms; live Foundry v13 confirmation of the in-place total
 recomputation is a separate, still-open gate (`FOUNDRY_TESTED` is not claimed).
+
+## Certification amendment P5C-RATCHET-AMEND-05 (2026-12-11)
+
+**Authority.** Owner approval in principle of the ECG-025 initiative (`docs/audits/phase-5c-amendment-proposal-02-damage-reroll-and-conditional-defense.md`, Part 2 part B) and the owner's 2026-12-11 directive naming branch `claude/phase5c-ecg025b-check-defenses` for it. Separate from ECG-025 parts A and C. Numbering note: AMEND-03 and AMEND-04 are used by other open PRs; AMEND-05 avoids a collision. The merge order may require renumbering.
+
+**What it preserves.** Baseline commit, all 227 baseline hashes, frozen registrations and static patches, and the 34 goldens are unchanged (no `goldenUpdates` record needed). No middleware registration or static reassignment was added. The prior exception for the file (AMEND-01, sha256 `fe5a4dd7cfa1f3b9c422eef9dbb3911000bc5d907b17d3eb238146cbff0c3379`, the Skill Engine cutover content) is preserved in git history and recorded here; the single exception for the path now cites AMEND-05 (precedent: AMEND-02).
+
+| Protected file | Change | Origin | Why it was necessary |
+|---|---|---|---|
+| `scripts/engine/combat/sith-lord-temptation-service.js` | modified | ECG-025 part B | The only automated Persuasion-vs-Will comparison now adds the bonuses the target holds against that kind of check (Unwavering Resolve, Clone Wars CG p.32: +5 insight to Will against Deception and Persuasion) via `scripts/engine/feats/check-specific-defense.js`, and reports base Will, the bonus rows and the effective Will. |
+
+**Design note.** The reader lives in `scripts/engine/feats/` (unprotected) because it reads feat declarations (`abilityMeta.conditionalDefenseBonuses`) and delegates all stacking to the protected `ModifierUtils.resolveStacking`; it calculates no defense and adds no protected file. It does not read Unstoppable Force (own consumer) and fails closed on unknown context flags.
+
+**Evidence.** `tests/ecg-025b-check-specific-defense.test.mjs` (failure-first: Persuasion 18 beats printed Will 15 before the change; fails against 15 + 5). Table-compared checks use the same reader with a declared source (`player-declared` / `gm-confirmed`); the declaring UI is a future UI-refactor item.
+
+## Certification amendment P5C-RATCHET-AMEND-06 (2026-12-11)
+
+**Authority.** Owner approval in principle of the ECG-025 initiative (`docs/audits/phase-5c-amendment-proposal-02-damage-reroll-and-conditional-defense.md`, Part 2 part A) and the owner's 2026-12-11 directive naming branch `claude/phase5c-ecg025a-timed-defenses`. Not blanket permission to alter other protected files.
+
+**What it preserves.** Baseline commit, all 227 baseline hashes, frozen registrations and static patches, and the 34 goldens are unchanged (no `goldenUpdates` record needed). No middleware registration or static reassignment was added. No file other than the one below is touched.
+
+| Protected file | Change | Origin | Why it was necessary |
+|---|---|---|---|
+| `scripts/actors/derived/defense-calculator.js` | modified | ECG-025 part A | Timed defense bonuses (Wary Defender, Resolute Stance, Moving Target) are carried by the existing lifecycle-stamped EffectIntent and reach Reflex/Fortitude/Will through `ModifierEngine` typed stacking and `DerivedCalculator` adjustments, which already work. The one defect: `DefenseCalculator.calculate` received the Reflex adjustment as a single stacked number, so a dodge-typed bonus survived into the flat-footed total (Dex 20, +1 dodge: flat-footed 11 instead of 10). It now takes the dodge-typed share (`options.adjustments.refDodge`, else resolved from the ModifierEngine static modifiers) and strips it with the Dexterity bonus. |
+
+**Design note.** The applier is `scripts/engine/feats/timed-defense-bonuses.js` (unprotected, no defense arithmetic). It reads `abilityMeta.conditionalDefenseBonuses` entries that print `duration: untilStartOfNextTurn`, and on a declared circumstance (`fightingDefensively`, `fightingDefensivelyNoAttacks`, `movedAtLeast3SquaresThisTurn`) creates one EffectIntent per defense via `ActorEngine.createActiveEffects`; `EffectIntentEngine` expires it at the owner's next turn start. The condition source is recorded (`verified` for the canonical Fight Defensively stance effect, `player-declared`, `gm-confirmed`) and a bonus already active is never applied twice. Resolute Stance's +2 follows the Fight Defensively lifecycle by owner adjudication ECG-025A-001 (recorded on the canonical entry); its +5 supersedes it and is retracted if the actor attacks (`swse.attack-resolved`). Out of combat there is no turn boundary, so the effect persists until removed by the table.
+
+**Evidence.** `tests/ecg-025a-timed-defense-bonuses.test.mjs` (failure-first: flat-footed 11 before the change, 10 after). Layer C goldens and Layer B validator unchanged. The declare-context UI is future UI-refactor work (API: `applyTimedDefenseBonuses(actor, contextFlag, { source })`).
+
+## Certification amendment P5C-RATCHET-AMEND-07 — ECG-025 part C, designated Dodge and movement-provoked Mobility (2026-12-11)
+
+**Authority.** Owner direction of 2026-12-11 approving the ECG-025 Part C governance workstream (`claude/phase5c-ecg025c-conditional-dodge`; delivered on the
+combined ECG-025 governance branch per the owner's consolidation directive). It authorizes only the three files below and no other protected change.
+The proposal text is `phase-5c-amendment-proposal-02-damage-reroll-and-conditional-defense.md` (Part 2, item 3) on the amendment 02 branch.
+
+**What it preserves.** Baseline commit, the 227 baseline hashes, the 16 registrations, the 51 static patches and the 34 goldens are unchanged (no
+`goldenUpdates` record). No middleware registration or static reassignment is added. `passive-state.js` and `ModifierEngine.js` are not changed: the
+predicates `defense.designated-dodge-target` and `movement.opportunity-attack-from-movement` already existed and are now asked at attack time.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/actors/derived/defense-calculator.js` | modified | New `getContextualReflexBonus(actor, context)`: collects contextual Reflex modifiers of owned PASSIVE feats into a separate profile list (never read by the static calculation), evaluates predicates through PassiveState, stacks by type through ModifierUtils, drops dodge-typed bonuses when the defender loses its Dexterity bonus. |
+| `scripts/combat/rolls/attacks.js` | modified | `resolveTargetContext` and `getTargetDefense` add that bonus to Reflex at hit determination, from declared attack options (`attackerActor`, `attackOfOpportunity`, `movementProvoked`, denied-Dex flags) and the defender's designation record. |
+| `scripts/engine/combat/dodge-designation.js` | added | Defender-side designation record (Familiar Foe pattern), capacity 1 (Dodge) or 2 (with Slippery Maneuver), player-declared or GM-confirmed, no combat tracker required, persisted via ActorEngine. A new protected path needs its own exception. |
+
+**Data (not protected).** The Dodge and Mobility Reflex modifiers are retyped `untyped` to `dodge` (printed text: dodge bonus) through the canonical corpus and
+`tools/build-feat-production.mjs`; the typing defect recorded in the ECG-025 part C gap entry.
+
+**Evidence.** `tests/ecg025c-designated-dodge-and-aoo.test.mjs` (failure-first: without the `attacks.js` change the first assertion, +1 against the designated
+opponent, fails 15 vs 16). Layer C 34 of 34 unchanged; flat-footed dodge authority test unchanged. Not certified: no feat is marked complete by this amendment;
+declaration UI and the "provoked by movement" prompt are interface needs for the UI refactor (the engine reads declared attack options).
+
+**Combined exception.** `scripts/actors/derived/defense-calculator.js` carries parts A and C (one exception per path, `P5C-RATCHET-AMEND-06`, reason covers both); parts C's other files cite `P5C-RATCHET-AMEND-07`.
+
+## Certification amendment P5C-RATCHET-AMEND-11 — weapon-proficiency gate `requiresProficientWeapon` (2026-12-14)
+
+**Authority.** Owner authorization of 2026-12-14 (Sport Hunter, F08-PRQ-001): one narrow protected change adding a declarative proficiency predicate. It
+authorizes only `scripts/engine/combat/combat-option-resolver.js` and the neutral shared module `scripts/engine/combat/weapon-target-gate-classifiers.js` (which hosts the predicate), and no other protected change. No new proficiency evaluator and no weapon-group mapping.
+
+**Change.** `actorProficientWithWeapon(actor, weapon, context)` (in the shared `weapon-target-gate-classifiers.js`, imported by the resolver) is one pure, idempotent predicate over the existing weapon-runtime authority
+(`resolveAttackWeaponRuntime` + `resolveCanonicalAttackProficiency` -> `resolveProficiency`; class, species, feat and ability routes, exotic identities).
+A rule or option declaring `requiresProficientWeapon: true` is suppressed when it returns false. Consumers: the unprotected `ActionAvailabilityEngine` (new `weaponProficiency` predicate, so the groundwork reconciles with the live gate), `ruleAppliesToWeapon` (weapon damage / die / reroll
+rules; it gains an optional trailing `actor`, passed at all 14 call sites) and `optionAllowedForWeapon` (attack options). Only the declaring rule is suppressed:
+the attack itself and its normal non-proficiency penalty are untouched. A legacy, custom or unresolvable weapon identity never qualifies (no assumed match).
+Rules without the field behave exactly as before.
+
+**Preserves.** Baseline commit, the 227 baseline hashes, the 16 registrations, the 51 static patches and the 34 goldens (no `goldenUpdates`). No middleware
+registration or static reassignment is added. The exception carries the exact new content hash; any later edit to the file must re-hash it (concurrent
+amendments touching this file must be merged and re-hashed in order).
+
+**First acceptance case.** Sport Hunter: the four benefit declarations carry `requiresProficientWeapon: true` (canonical record -> generated pack).
+Tests: `tests/feat-f08-sport-hunter.test.mjs` (failure-first), `tests/feat-f08-sport-hunter-prerequisite.test.mjs`. Other feats that print a weapon-proficiency
+requirement (Rapid Shot, Rapid Strike, Critical Strike, Aiming Accuracy) may adopt the predicate through their own canonical corrections; none is changed here.
+
+## Certification amendment P5C-RATCHET-AMEND-10 — EXT-9 narrow correction, damage resolution no longer writes `system.hp.bonus` (2026-12-14)
+
+**Authority.** Owner architectural decision on EXT-7..EXT-10 (2026-12-11): `system.hp.temp` is the damage-absorbing bonus-HP pool, `system.hp.bonus` is the maximum-HP accounting contribution, and the unconditional damage-resolution write to `system.hp.bonus` is an independently identified defect authorized for early, narrowly scoped correction. The identifier is the owner's provisional reservation for EXT-9 (AMEND-08 and AMEND-09 are reserved for EXT-7 and EXT-8 and are unused here). It authorizes only the file below.
+
+**What it preserves.** Baseline commit, the 227 baseline hashes, the 16 registrations, the 51 static patches and the 34 goldens are unchanged. No registration or static reassignment is added.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/governance/actor-engine/damage-condition-orchestration.js` | modified | `applyDamageImpl` no longer persists `system.hp.bonus = resolution.bonusHpAfter`. `bonusHpAfter` is initialised to 0 and the write ran on every hit, erasing the max-HP ledger input. The `system.hp.temp` depletion write is unchanged. |
+
+**Not changed.** The `bonusHitPoints` modifier branch in `damage-resolution-engine.js` is left in place; its removal waits for the producer audit in the full EXT-9 amendment.
+
+**Evidence.** `tests/ext9-hp-bonus-write-regression.test.mjs` (failure-first: before the change the damage write contains `system.hp.bonus`). Offline only (OFFLINE_VERIFIED at most; LIVE_TEST_PENDING).
+
+## Certification amendment P5C-RATCHET-AMEND-08 — EXT-7, post-success Second Wind rider interface (2026-12-14)
+
+**Authority.** Owner architectural decision on EXT-7 (2026-12-11, approved with amendments; identifier is the owner's provisional reservation). It authorizes only the change to the file below. Because `damage-condition-orchestration.js` carries one exception per path, its single exception cites `P5C-RATCHET-AMEND-10` (the earlier narrow `hp.bonus` correction, same file) and its reason covers both; this amendment is recorded here and in that reason.
+
+**What it preserves.** Baseline commit, hashes, registrations, static patches and goldens are unchanged. No middleware registration or static reassignment is added; `ActorEngine.applySecondWind` is not wrapped. Healing amount, action cost, eligibility, uses and the half-HP rule stay in the pre-commit declarative authority (`MetaResourceFeatResolver.getSecondWindRules` / `SecondWindRules`).
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/governance/actor-engine/damage-condition-orchestration.js` | modified | After the Second Wind commit, `applySecondWindImpl` builds a deep-frozen outcome from the values actually written (HP, Condition Track), and calls `runSecondWindRiders` once. The result gains `executionId`, `riders`, `conditionStepsApplied`; `conditionImproved` / `newCondition` now report the committed Condition Track change rather than the house-rule flag. |
+
+**Registry (not protected).** `scripts/engine/second-wind/second-wind-rider-registry.js`: neutral executor registry, idempotent receipts per execution id and canonical source identity, optional riders require a player selection, a rider failure never changes the committed result.
+
+**Evidence.** `tests/ext7-second-wind-riders.test.mjs`. Offline only; no feat or talent is certified by this amendment; Forceful Recovery and Champion's Pride are not migrated here.
+
+## Certification amendment P5C-RATCHET-AMEND-09 — EXT-8, committed attack-result provenance and shared weapon-context resolution (2026-12-14)
+
+**Authority.** Owner architectural decision on EXT-8 (2026-12-11, approved with amendments; identifier is the owner's provisional reservation). It authorizes only the four protected files below.
+
+**What it preserves.** Baseline commit, hashes, registrations, static patches and goldens are unchanged. The Force Point transaction (`createForcePointTransaction`: commit/rollback/announce) is not modified and is never serialized: only a versioned projection of its committed state is stored. Attack formulas, outcomes and message rendering are unchanged.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/combat/rolls/attacks.js` | modified | `rollAttack` builds the provenance (attacker, execution id, weapon identity, the Force Point result THIS call committed), hands it to the reroll-option builder and stores it on the attack message flags and the returned result. Its exception also carries the AMEND-07 change (one exception per path). |
+| `scripts/combat/rolls/enhanced-rolls.js` | modified | The autofire/burst attack message stores the same projection (the die is part of that roll's total there). |
+| `scripts/engine/combat/full-attack-executor.js` | modified | Full-attack entries carry the per-attack provenance from `rollAttack`. |
+| `scripts/engine/combat/full-attack-message-state.js` | modified | The per-attack entry stores provenance; a revision records `forcePointReused` so the original die can be reused at most once per attack. |
+
+**Not protected (consumers).** `scripts/engine/attack-provenance/attack-provenance.js` (builder, verifier, fail-closed weapon resolver for owned, vehicle-mounted and virtual unarmed weapons) and the reroll consumers in `meta-resource-feat-resolver.js` (reroll rules may declare `requires: ['attackUsedForcePoint']` and `reusesForcePoint`; their eligibility, weapon, Force Point result and original total come from verified message data, never the button dataset). Rules without those fields behave exactly as before.
+
+**Evidence.** `tests/ext8-attack-provenance.test.mjs`. Offline only. Instinctive Attack is NOT migrated here (separate feat-side integration).
+
+### P5C-RATCHET-AMEND-10, part 2 — EXT-9 dead `bonusHitPoints` modifier path (2026-12-14)
+
+The owner authorized removing the dead modifier path after confirming no legitimate producer (EXT-9 decision, 2026-12-11). Producer audit: no record under `data/`, no pack and no script emits a modifier whose target, domain or key is `bonusHitPoints`, `bonus-hit-points`, `bonusHp`, `hp.bonus`, `hp.temp` or `temporary-hit-points`; the feat declarations named `resourceRules.bonusHitPoints` are resource rules read by feat code, not ModifierEngine modifiers.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/engine/combat/damage-resolution-engine.js` | modified | Removes the `ModifierEngine.collectModifiers(... "bonusHitPoints")` block and the `bonusHpBefore` / `bonusHpAfter` result fields (the only consumer, the `system.hp.bonus` write, was removed under part 1). The alias in `ModifierEngine.js` is left in place (unchanged, no producer). `system.hp.temp` absorption (`temp-hp-resolver`) is untouched. |
+
+Evidence: `tests/ext9-bonus-hp-pool.test.mjs` (source guard that the path is gone) and `tests/ext9-hp-bonus-write-regression.test.mjs`. The pool service itself is outside the protected globs (`scripts/engine/HP/bonus-hp-pool.js`).
+
+## Certification amendment P5C-RATCHET-AMEND-12 — EXT-8b, single-attack committed Force Point die (2026-12-14)
+
+**Authority.** Owner direction of 2026-12-14 (decisions relayed in thread and recorded on PR #1210): the single-attack path spends the Force Point but rolls `1d20 + atkBonus` without the committed die; this is a mechanical defect and a narrow protected correction is authorized. The identifier is a fresh unused id (08, 09, 10 are used by EXT-7, EXT-8, EXT-9; 11 stays reserved for EXT-10). It authorizes only the file below.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/combat/rolls/attacks.js` | modified | `rollAttack` adds the die the Force Point transaction already committed (`fpTx.result`) to the attack roll once. No new roll or spend; commit, rollback and readiness behavior are unchanged. `attackProvenance.forcePoint.includedInTotal` becomes true on this path. The formula rerolls start from stays `1d20 + atkBonus`. The one exception per path now also carries AMEND-07 and AMEND-09. |
+
+Outcome, hit, reaction, damage and battery context and the card total all read `roll.total`, so they use the corrected total. Natural d20 handling is unchanged (the die roll, not the total). **Not changed:** the separate legacy `SWSERoll.rollFullAttack` path (adds one die to every attack) stays an independent investigation. Evidence: `tests/ext8b-single-attack-force-point.test.mjs` (failure-first: before the change the committed die is absent from the total).
+
+**Review fix (2026-12-15, same amendment).** The added die must be a positive integer number, the single `isDieResult` rule exported by `attack-provenance.js` and shared with the provenance record. Coercible values (`"4"`, `[4]`, `null`, `''`, fractions) add nothing and are not recorded as used, so the total and the provenance cannot disagree. Test: `tests/ext8b-single-attack-force-point.test.mjs`.
+
+## Certification amendment P5C-RATCHET-AMEND-13 — EXT-8c, ordinary attack rerolls and the committed Force Point die (2026-12-14)
+
+**Authority.** Owner ruling and explicit confirmation of 2026-12-14 (PR #1214 comments; recorded as a project interpretation, the Core Rulebook p.92 not settling the interaction): an ordinary reroll does not carry the original attack's committed Force Point die; only a rule that explicitly reuses it does, once. The identifier is a fresh unused id (11 is held by #1213, 12 by #1214). It authorizes only the two protected files below.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/combat/rolls/attacks.js` | modified | `rollAttack` also returns `rerollFormula`, the formula without the committed die (the value reroll buttons already carry). |
+| `scripts/engine/combat/full-attack-executor.js` | modified | Full-attack entries record `res.rerollFormula` instead of the rolled formula (which now contains the die after AMEND-12), so the stored fallback formula can never re-add the die. |
+
+Runtime consumer `scripts/engine/feats/meta-resource-feat-resolver.js` (not protected): both reroll handlers now compare against the RECORDED original total (single: the message roll; full-attack: the active revision) instead of a button-supplied `data-original-total`. Evidence: `tests/ext8c-ordinary-attack-reroll.test.mjs` (failure-first: a forged button total of 999 previously replaced the recorded 21). Equal totals keep the reroll (owner ruling AUD-RQ-EEW-007). Both handlers fail closed when no recorded original total exists; no handler reads `data-original-total` any more.
+
+## Certification amendment P5C-RATCHET-AMEND-14 — droid combat-action card capabilities (2026-12-14)
+
+**Authority.** Owner direction of 2026-12-14 (Wave 5, confirmed in thread and recorded on PR #1201): five droid combat-action cards report an automated executor that does not exist, and a narrow protected draft is authorized to make their capabilities truthful. This is not authorization to add handlers or to mark GM/player-adjudicated rules executable.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/engine/combat/droid-combat-action-adapter.js` | modified | Aiming Accuracy, Turn and Burn, Sensor Link, Distracting Droid and Droid Shield Mastery cards change from `automationBoundary: 'runtime-helper'` (manualResolution false/unset) to `manualResolution: true`, `automationBoundary: 'guided'`. `CombatWorkflowRegistry` then routes them to the manual Use / Note handler instead of a handler for a `resolutionMode` that no code registers. |
+
+Evidence: `tests/droid-action-card-capabilities.test.mjs` (failure-first: it fails on the pre-amendment adapter; also pins that no workflow handler is registered for the five descriptive resolution modes). **Not changed:** the other four droid cards (Shield Surge, Logic Upgrade: Skill Swap, Erratic Target, Damage Conversion) carry the same pattern and are listed for a follow-up decision; `resolutionMode` values, ruleData and requirements are untouched; no executor, rule or numeric behavior was added.
+
+**AMEND-14 review follow-up (2026-12-14).** The owner review of #1216 found that the sheet's manual workflow debits one action of the card's `actionType`. Droid Shield Mastery (printed cost: two swift actions) and Turn and Burn (a move action, or a reaction plus a Force Point) therefore also set `spendAction: false` and state the cost the player must spend manually in the card description. No resource accounting or executor was added. Evidence: `tests/droid-action-card-economy.test.mjs` runs the real sheet methods and fails against the previous adapter; the other three cards keep their ordinary single-action debit.

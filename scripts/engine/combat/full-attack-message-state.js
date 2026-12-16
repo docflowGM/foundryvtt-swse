@@ -46,7 +46,8 @@ export function buildInitialAttackEntry({
   outcome,
   componentLedger,
   damageContext,
-  attackRerollOptions
+  attackRerollOptions,
+  attackProvenance
 }) {
   return {
     attackInstanceId,
@@ -65,6 +66,8 @@ export function buildInitialAttackEntry({
     // render an eligible reroll button per attack without re-deriving
     // eligibility from scratch.
     attackRerollOptions: Array.isArray(attackRerollOptions) ? attackRerollOptions : [],
+    // EXT-8: trusted committed-result projection (serializable; never the Force Point transaction).
+    attackProvenance: attackProvenance && typeof attackProvenance === 'object' ? attackProvenance : null,
     revisions: [
       {
         revision: 0,
@@ -209,6 +212,8 @@ export async function appendRevision(message, attackInstanceId, expectedRevision
     componentLedger: Array.isArray(revisionData.componentLedger) ? revisionData.componentLedger : [],
     transactions: revisionData.transactions ?? {},
     rerollSource: revisionData.rerollSource ?? null,
+    // EXT-8: this revision reused the original Force Point die; no later revision of the same attack may reuse it again.
+    forcePointReused: revisionData.forcePointReused === true,
     resultPolicy: revisionData.resultPolicy ?? null,
     damageContext: revisionData.damageContext ?? null,
     createdAt: Date.now()

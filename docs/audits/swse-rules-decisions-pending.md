@@ -5459,6 +5459,23 @@ action-economy implications be checked before this becomes an implementation rul
 - **Options (source-supported):** (a) once, when the Recover action completes; (b) once, when it is begun. Both fit the printed words "when you take the Recover Action".
 - **Recommended ruling:** none.
 - **Implementation impact:** `ConditionTrackFeatActions.recover` (unprotected) has no bonus-Hit-Point step. Granting is blocked on this timing; the grant carrier question is recorded separately as ECG-033.
+
+## ECG-025A-001 — Resolute Stance: duration of the +2 morale Will bonus (registered 2026-12-11, ECG-025 part A)
+- **Decision ID:** ECG-025A-001 · **Rules domain:** feats (defense) · **Feature:** Resolute Stance · **Source:** Galaxy of Intrigue p.28 (certified canonical record) · **Decision authority:** project owner
+- **Evidence (paraphrased):** when you Fight Defensively you gain a +2 morale bonus to Will Defense. If you make no attacks until your next turn you gain a +5 morale bonus to Will Defense until the start of your next turn. The record prints a duration only for the +5.
+- **Confirmed behavior:** +2 morale to Will when Fighting Defensively; +5 morale to Will until the start of your next turn when no attacks are made. Same-type morale bonuses do not stack (highest applies).
+- **Unresolved question:** how long does the +2 last? The text gives no duration for it.
+- **Options:** none source-supported beyond the silence of the text. **Recommended ruling:** none.
+- **Implementation impact:** the +5 is implemented through the timed-defense applier. The +2 is not applied automatically (no duration is assumed); it stays table-resolved. Resolute Stance is therefore PARTIAL until ruled.
+
+## AUD-RQ-FEA-018 — Dodge: when does a designation end, and when may it be declared? (registered 2026-12-11, ECG-025 part C)
+- **Decision ID:** AUD-RQ-FEA-018 · **Rules domain:** feats (combat) · **Feature:** Dodge (with Slippery Maneuver) · **Source:** Saga Edition Core Rulebook p.84; Scum and Villainy p.24 · **Decision authority:** project owner
+- **Evidence (paraphrased):** during your turn you designate an opponent and gain +1 dodge to Reflex against attacks from that opponent; you can select a new opponent on any action; the bonus is lost whenever you lose your Dexterity bonus; dodge bonuses stack. Slippery Maneuver applies Dodge against attacks from two opponents.
+- **Confirmed behavior:** +1 dodge, per designated opponent, vs that opponent's attacks only; replaced by a new selection; lost with the Dex bonus; stacks with other dodge bonuses (Mobility +5 against movement-provoked attacks of opportunity); two designations with Slippery Maneuver.
+- **Unresolved question:** the text does not state when a designation ends (until replaced, end of the turn, end of the encounter) nor whether it can be made only on your own turn when the attack comes later. It also does not say whether the bonus applies to non-attack Reflex comparisons (area effects, Force powers).
+- **Options:** none supported beyond the printed text.
+- **Current runtime (ECG-025 part C):** no automatic expiry and no turn check. The designation is a declared fact (player-declared or GM-confirmed) kept per encounter (or `table` scope with no combat) until replaced or cleared; the bonus is applied only at attack-roll hit determination. These are table-adjudicated, not rulings. **Recommended ruling:** none.
+- **Implementation impact:** expiry and non-attack Reflex comparisons stay unimplemented until ruled. Dodge/Mobility are not certified by this entry.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
 
 ## AUD-RQ-TAL-001 — Indomitable: interaction with persistent conditions and the per-day use count (registered 2026-12-11, unified feat/talent campaign, F11)
@@ -5509,3 +5526,318 @@ action-economy implications be checked before this becomes an implementation rul
 - **Decision:** "damage dice" means ALL damage dice in the same qualifying damage roll. The player may choose whether to reroll, must keep the second result even if worse, and may select from every actual, active die contributing damage to that same attack damage roll, including eligible extra dice from talents and feats. Flat modifiers are not dice; separate damage events and rolls are not part of the roll; there is one reroll opportunity per attack damage roll; attack and check dice are never rerolled. Example: a roll of 2d8 weapon damage plus 1d6 bonus damage qualifies, and if the d6 is lowest the player may reroll the d6.
 - **Implemented in:** `scripts/engine/combat/damage-die-reroll.js` (implementation behavior already matched the ruling), `tests/damage-die-reroll-executor.test.mjs` (one-weapon-die-plus-one-extra-die case, the 2d8+1d6 example, once per roll). PR #1199, commit on `claude/project-thread-3whgc8` following 55917df9e.
 - **Still open (not part of this ruling):** live Foundry v13 evaluated-Roll, chat and Apply Damage behavior (`FOUNDRY_TESTED` not claimed); Assured Attack is not certified complete (needs a validator contract type for damage-die rerolls).
+
+## AUD-RQ-FEA-019 — Poison Resistance: does "half damage" cover Condition Track movement and other poison effects? (registered 2026-12-11, unified feat/talent campaign, F09)
+- **Decision ID:** AUD-RQ-FEA-019 · **Rules domain:** feat / poison · **Feature:** Poison Resistance · **Source:** Knights of the Old Republic Campaign Guide p.34 (certified record in `data/canonical/feats.json`) · **Decision authority:** project owner
+- **Evidence (paraphrased):** you gain a +5 bonus to your Fortitude Defense when attacked by Poison; if the attack succeeds, you take only half damage.
+- **Confirmed behavior:** +5 to Fortitude Defense against a Poison attack; on a successful Poison attack, half damage. Implemented: the +5 (read from the feat's `passiveStateRules`, `DEFENSE_BONUS_AGAINST_POISON`) and half of the poison's Hit Point damage, rounded down (`HALF_DAMAGE_FROM_POISON`), in `PoisonEngine`.
+- **Unresolved question:** poisons in the engine can also move the target along the Condition Track and apply side effects (skill penalties, Dark Side increases). The printed text says only "damage". Whether any of those are also reduced is not stated.
+- **Options (source-supported):** (a) only Hit Point damage is halved (the literal word); (b) Condition Track steps are also reduced. The certified text supports (a) directly and does not establish (b).
+- **Recommended ruling:** none.
+- **Implementation impact:** Condition Track movement and side effects from a poison attack are currently NOT reduced for a Poison Resistance holder.
+- **Status:** `DEFERRED_RULES_REVIEW` (for the non-Hit-Point portion only) · **Resolution:** (blank until approved).
+
+### ECG-025A-001 Resolute Stance — RESOLVED (owner adjudication, 2026-12-11, PR #1200 review)
+- **Ruling:** the +2 morale to Will is not given an independent printed duration. By owner adjudication grounded in the printed wording ("when you Fight Defensively"), it follows the lifecycle of the Fight Defensively action: it starts with the stance and ends at the start of the actor's next turn. The conditional +5 (no attacks) supersedes the +2 (same type, never +7) and keeps its printed until-start-of-next-turn expiration. If the actor attacks afterwards, the +5 is retracted.
+- **Not a printed +2 duration:** recorded as an owner adjudication.
+- **Implementation:** canonical entry carries `duration: untilStartOfNextTurn` (data/canonical/feats.json, pack rebuilt); `timed-defense-bonuses.js` (`retractTimedDefenseBonuses`, `swse.attack-resolved` hook); tests in `tests/ecg-025a-timed-defense-bonuses.test.mjs`. Implementing commit: the ECG-025 PR #1200 head following 2a78f207.
+
+### AUD-RQ-FEA-018 Dodge — RESOLVED (owner ruling, 2026-12-11, PR #1200 review)
+- **Ruling:** one designated opponent (two with Slippery Maneuver), designated on the owner's own turn; a new designation may replace the existing one with any action, no extra action cost. It stays in effect between turns against that opponent's Reflex-targeting attacks until replaced or the encounter ends; it is not expired at the end of the owner's turn. Without a combat tracker, explicit GM/player declaration is allowed. Own-turn timing is enforced when a started combat reliably names the current combatant; invalid selections fail closed. Dex denial respected; Dodge and Mobility dodge bonuses stack.
+- **Implementation note:** a GM-confirmed declaration is accepted off-turn (hybrid policy, GM authority); the ruling text does not address this, so flag it if you want it stricter.
+- **Implementation:** `scripts/engine/combat/dodge-designation.js` (`planDodgeDesignation`), `tests/ecg025c-designated-dodge-and-aoo.test.mjs`.
+- **Follow-up owner decision (2026-12-11, PR #1200):** an off-turn GM-confirmed Dodge designation is allowed as an explicit GM adjudication/override, not as a player timing opportunity; ordinary player declarations stay own-turn-only. A user-supplied `source: 'gm-confirmed'` string is not authority: the engine requires the acting user to be a GM (`isGM`), for both Dodge designation and timed defense bonuses (tests added).
+
+## AUD-RQ-PRQ-EXT6-001 — Shield Surge: printed prerequisite wording versus the repository record and the owner's structure (registered 2026-12-11, EXT-6 follow-up)
+- **Decision ID:** AUD-RQ-PRQ-EXT6-001 · **Rules domain:** feats (prerequisites) · **Feature:** Shield Surge · **Source:** Scavenger's Guide to Droids p.25 (record cites p.25; text located in the project TXT).
+- **Evidence (paraphrased):** the printed prerequisite names a Droid, or a cyborg with a scomp link or similar direct data link with the vehicle, plus training in Mechanics. The repository record and the owner's 2026-12-11 structure say "Droid or Cyborg Hybrid, Trained in Mechanics" and omit the data-link qualifier.
+- **Confirmed behavior:** an alternative identity requirement AND Trained in Mechanics; neither identity bypasses Mechanics.
+- **Unresolved question:** whether the data-link qualifier is part of the canonical prerequisite, and what evidence identifies a "cyborg"/Cyborg Hybrid (open under CAE-003). The grammar also has no droid or data-link leaf.
+- **Options (source-supported):** none beyond the printed text.
+- **Recommended ruling:** none.
+- **Implementation impact:** Shield Surge stays uncompiled; the legacy parser still lets a Droid skip Mechanics (pre-existing behavior, not worsened by #1203).
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### AUD-RQ-PRQ-EXT6-001 — owner ruling recorded (2026-12-11, appended; the original entry above is unchanged)
+- **Ruling (project owner):** the direct-data-link requirement is part of Shield Surge's printed prerequisite. Required: droid or cyborg qualification, training in Mechanics, and a scomp link or equivalent direct data link to the vehicle, checked against the specific vehicle at use time. "Cyborg Hybrid" is not substituted for the printed term "cyborg" until the canonical equivalence is established. For project implementation the link is required for either character type.
+- **Disposition:** Shield Surge is NOT compiled into the static prerequisite grammar (no droid/cyborg/data-link leaves, and the link is a contextual equipment check). It stays unresolved until the correct authorities can express it. The earlier "(Droid OR Cyborg Hybrid) AND Mechanics" shape is superseded and must not be compiled. Cyborg evidence remains open under CAE-003.
+- **Status:** ruling recorded; implementation `DEFERRED` pending the authorities above. No code changed.
+
+### AUD-RQ-PRQ-EXT6-001 — owner direction on execution category (2026-12-14, appended; earlier entries unchanged)
+- **Direction (project owner):** Shield Surge is `DECLARED_CONTEXT`. Automatically validate the character requirements wherever authoritative data exists (droid or qualifying cyborg under canonical definitions; trained in Mechanics). Scomp/equivalent link equipment is informational where equipment data exists. That a direct connection to the specific vehicle is currently established is declared by the player and adjudicable by the GM; no connection-tracking engine (cables, ports, proximity, stability). With the declaration made, the benefit executes through the appropriate engine.
+- **Boundaries:** no special-case evaluator; the requirement is not weakened to make it compile; Shield Surge stays out of the static prerequisite grammar. Prerequisites for a reusable canonical droid/cyborg classification and a reusable vehicle-link predicate/declaration are noted as shared capabilities. A single reusable contextual-confirmation control (not one dialog per feat) is recorded as a future UI interface need; nothing was implemented here.
+- **Status:** direction recorded; implementation pending those shared capabilities and the existing Shield Surge runtime family. Cyborg-hybrid equivalence stays open under CAE-003.
+
+### AUD-RQ-PRQ-EXT6-001 — clarification (2026-12-14, PR #1206 review; corrects the wording of the entry above, which is kept for history)
+- **Correction:** the "vehicle-link predicate" mentioned above is NOT an automated predicate. The direct connection to the specific vehicle is a **player-declared** contextual fact (`DECLARED_CONTEXT`), adjudicable by the GM. No automated link predicate, connection-tracking system or special-case prerequisite evaluator is authorized.
+- **Actual blockers:** the shared reusable declared-context interface, canonical droid/cyborg classification, and the Shield Surge mechanical execution. CAE-003 (cyborg-hybrid equivalence) stays open separately. Shield Surge becomes an acceptance case of the declared-context interface when it exists.
+
+## F08-PRQ-001 — Sport Hunter: stored prerequisite differs from the printed prerequisite (registered 2026-12-14, F08 review, PR #1209)
+- **Decision ID:** F08-PRQ-001 · **Rules domain:** feats (prerequisites) · **Feature:** Sport Hunter · **Source:** Galaxy at War p.25 (canonical record, status PREREQUISITE_ERROR) · **Decision authority:** project owner
+- **Evidence (canonical record, paraphrased):** the printed prerequisite is "Proficient with weapon used". The repository stores "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)".
+- **Confirmed behavior:** the four benefits are weapon-specific and execute once (tests/feat-f08-sport-hunter.test.mjs). The prerequisite is not enforced as printed.
+- **Unresolved question:** how a weapon-dependent prerequisite ("proficient with weapon used") is to be represented and evaluated by PrerequisiteEvaluator; this is a canonical prerequisite correction, not a runtime workaround.
+- **Options:** none beyond the printed text. **Recommended ruling:** none.
+- **Implementation impact:** no runtime change in PR #1209. The correction must go through the canonical prerequisite correction path (canonical feats record, feat-prerequisite-authority, pack rebuild) once authorized.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+### F08-PRQ-001 Sport Hunter — RESOLVED (owner ruling, 2026-12-14, PR #1209 review)
+- **Ruling:** the printed prerequisite (Galaxy at War p.25, PDF p.26) is "Proficient with weapon used". The stored "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)" is not equivalent. Proficiency from any origin (class, species, feat) counts. Pistol proficiency without rifle proficiency gives the pistol benefits only; a qualifying weapon without proficiency gets no Sport Hunter benefit; proficiency gained later with another qualifying weapon enables it without re-selecting the feat. No permanent weapon specialization is chosen. Where progression cannot express the contextual prerequisite, record manual verification instead of an approximation. No protected combat modification authorized.
+- **Implemented (canonical-data follow-up):** canonical record, generated pack/catalog, static prerequisite authority and generated prerequisite index carry "Proficient with weapon used"; the legacy prerequisite parser records "proficient with weapon used / weapon you are using" as `unknown_advisory` (manual verification) instead of mis-compiling it to a weapon group, which would have blocked every actor. Tests: `tests/feat-f08-sport-hunter-prerequisite.test.mjs` (data, evaluator, existing V2 proficiency authority for class-granted / mixed pistol-rifle / unproficient weapon).
+- **Still open (engine contract gap, not implemented):** ruling items 3-4. Selection-time "at least one qualifying weapon" is recorded as manual verification. The attack-time gate (no Sport Hunter benefit for a weapon without proficiency) needs a proficiency predicate in the protected CombatOptionResolver (`ruleAppliesToWeapon`); until an owner-approved protected amendment lands the benefits still apply regardless of proficiency, pinned by a gap-evidence assertion in the test. Proposed amendment: add `requiresProficientWeapon` to `ruleAppliesToWeapon`, evaluated through the existing weapon-runtime proficiency resolver, then declare it on the four Sport Hunter rules.
+- **Implementing commit:** the follow-up PR for branch `claude/f08-sport-hunter-prereq` (stacked on #1209).
+
+## AUD-RQ-EEW-007 — Attack reroll "keep the better" with equal totals (registered 2026-12-14, EXT-8c)
+- **Decision ID:** AUD-RQ-EEW-007 · **Rules domain:** feats (attack rerolls) · **Feature:** keep-better attack rerolls (all feats and talents declaring `outcome: keepBetter`) · **Source:** Core Rulebook p.92 (Force Point bonus applies to a single attack roll); the keep-better wording is per feature · **Decision authority:** project owner
+- **Evidence (paraphrased):** the owner ruling of 2026-12-14 (PR #1214) settles that an ordinary reroll excludes the original Force Point die and that keep-better compares the complete original total with the new total. It does not say which roll backs the result when the two totals are equal.
+- **Confirmed behavior:** the higher complete total is kept. Equal totals are not addressed.
+- **Unresolved question:** on equal totals, whether the original or the reroll is the kept attack. It matters only for which natural d20 drives automatic hit/miss and critical threat, since the total is identical.
+- **Options:** none established by the printed text. **Recommended ruling:** none.
+- **Implementation impact:** the handlers keep their existing behavior (the reroll is treated as kept on a tie). No new mechanic was added; the existing tie result is not claimed as certified.
+- **Status:** ~~`DEFERRED_RULES_REVIEW`~~ RESOLVED 2026-12-14 · **Resolution:** see below.
+- **Resolution (owner ruling, 2026-12-14, PR #1215 comment):** on equal totals the reroll is kept; a reroll under a must-accept rule is always kept; a higher total is kept whichever roll it is. The natural d20 of the kept roll drives automatic hit/miss and critical threat. Recorded as a project interpretation (the printed rules do not specify it). Implemented by the existing handlers (tie keeps the reroll); covered by `tests/ext8c-ordinary-attack-reroll.test.mjs` including natural 1 and natural 20 ties. Implementing commit: the EXT-8c (#1215) head following e60a29465.
+
+## AUD-RQ-FEA-019 — Poison Resistance: does "half damage" include Condition Track movement? (registered 2026-12-11, poison-engine authority review)
+- **Decision ID:** AUD-RQ-FEA-019 · **Rules domain:** feats (defense/poison) · **Feature:** Poison Resistance · **Source:** Knights of the Old Republic Campaign Guide p.34 (canonical record, CANONICAL_TEXT_MATCHES_RULE)
+- **Evidence (paraphrased):** +5 bonus to Fortitude Defense when attacked by Poison; if the attack succeeds, the character takes only half damage.
+- **Confirmed behavior:** +5 Fortitude Defense against poison attacks; half damage on a successful poison attack.
+- **Unresolved question:** whether "half damage" covers only hit-point damage, or also poison effects that move the target along the Condition Track or impose other side effects.
+- **Options (source-supported):** none established by the certified text alone.
+- **Recommended ruling:** none.
+- **Implementation impact:** `PoisonEngine._poisonResistance` halves HP damage only (the literal word "damage"); Condition Track movement and side effects are untouched and are NOT claimed as handled. Both clauses are carried by the canonical `passiveStateRules` (DEFENSE_BONUS_AGAINST_POISON, HALF_DAMAGE_FROM_POISON).
+- **Status:** `DEFERRED_RULES_REVIEW` (Condition Track scope only) · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### AUD-RQ-FEA-019 Poison Resistance — RESOLVED (owner ruling, 2026-12-14, PR #1204 review)
+- **Original question preserved above** (Condition Track scope of "half damage"); status was `DEFERRED_RULES_REVIEW`.
+- **Ruling (project owner, Doc):** Poison Resistance's half-damage benefit applies exclusively to hit-point damage. It does not reduce, halve, cancel or otherwise modify Condition Track movement caused by poison, persistent condition status, skill penalties or other poison side effects, or other separately defined effects of a successful poison attack. The +5 Fortitude Defense against poison attacks stands as published.
+- **Authority note:** recorded as an explicit project interpretation, not as additional printed text (KOTOR Campaign Guide p.34).
+- **Implementation:** `PoisonEngine._poisonResistance` / `_resolvePoisonDamage` already implement this; no Condition Track change required (PR #1204, `tests/poison-resistance-engine.test.mjs`).
+
+## F05-RQ-001 to F05-RQ-004 — F05 skill-use feats: owner rulings (registered and resolved 2026-12-15, Wave 6A audit; append-only)
+Source of the questions: `/mnt/project-files/f05/f05-skill-use-audit-2026-12-15.md` (read-only audit at main 1708da5a). Each question was raised as `DEFERRED_RULES_REVIEW` with no recommended ruling and is recorded here with the owner's ruling. Decision authority: project owner (Doc). Literal printed text is kept separate from owner interpretation below.
+
+### F05-RQ-001 — Informer: prerequisite conflict between feat table and feat entry — RESOLVED (owner adjudication of conflicting sources)
+- **Source:** The Force Unleashed Campaign Guide p.33 (canonical record status SOURCE_INTERNAL_CONFLICT).
+- **Printed evidence (conflicting, both preserved):** the feat table lists "Trained in the Perception skill, Skill Focus (Perception)". The full feat entry lists "Trained in the Perception skill" only.
+- **Ruling:** the prerequisite is **Trained in Perception**. The full feat entry takes precedence over the feat table.
+- **Authority note:** owner adjudication between conflicting printed sources; the table's additional Skill Focus (Perception) is not enforced and remains documented as the conflicting evidence.
+- **Implementation impact:** canonical and pack records already store "Trained in Perception"; the canonical prerequisite certification can now be completed with this ruling cited. No runtime change.
+
+### F05-RQ-002 — Hyperblazer: what is halved and how — RESOLVED (owner adjudication of silent text)
+- **Source:** Unknown Regions p.26 (benefit); Hyperspace Navigation Challenges table (tangle modifier +15 to DC). Printed: "reduce by half the calculation time and penalties on Use Computer checks for astrogation" when traversing the hyperspace tangle; also halves hyperspace mapping time.
+- **Printed silence:** the text gives no rounding rule and no definition of "penalties" beyond the tangle context.
+- **Ruling:** halve the **magnitude of penalties on Use Computer checks for astrogation, only when traversing the hyperspace tangle**. Round the reduced magnitude **down** to a whole number (example: -5 becomes -2). Penalties outside that context are unaffected. Calculation-time and mapping-time reductions are separate benefits.
+- **Authority note:** owner adjudication of silent text (rounding and scope); the halving itself is printed.
+- **Implementation impact:** the numeric clause is now specified (`MECHANIC_SPECIFIED`); no runtime exists; implementation is not part of the first F05 PR. Time reductions stay table-resolved.
+
+### F05-RQ-003 — Combat Trickery: Force Point extension — RESOLVED (owner interpretation, not printed text)
+- **Source:** Unknown Regions p.24. Printed: a successful check makes the target flat-footed against your next attack made before the end of your next turn; "you can spend a Force Point to extend your target's penalties until the end of the encounter".
+- **Printed silence:** which penalties, and against whom, are not stated beyond the flat-footed effect.
+- **Ruling:** the Force Point extends the successful feat's **flat-footed effect against the character using Combat Trickery** until the end of the encounter. It does not make the target flat-footed against other characters, remove unrelated defenses or extend unrelated penalties.
+- **Authority note:** explicit owner interpretation of the published wording; not additional printed text.
+- **Implementation impact:** remains **manual** until a combat-state authority can represent a targeted, encounter-duration condition safely (owner direction 2026-12-15). Flat-footed application itself is also manual in the first batch. No Force Point transaction is claimed.
+
+### F05-RQ-004 — Informer and Cut the Red Tape: scope of "considered trained" — RESOLVED (owner interpretation, not printed text)
+- **Sources:** The Force Unleashed Campaign Guide p.33 (Informer: considered trained in Gather Information "for the purpose of using this feat"); Galaxy of Intrigue p.27 (Cut the Red Tape: "for the purposes of this check").
+- **Printed silence:** neither entry says whether this unlocks trained-only Gather Information applications (Quick Intel, Analysis, Find a Good Score).
+- **Ruling:** **no general trained-skill unlock.** Informer treats the character as trained in Gather Information for using Informer; Cut the Red Tape does so for the substituted check. Neither grants universal Gather Information training or automatically unlocks other trained-only applications such as Quick Intel.
+- **Authority note:** explicit owner interpretation; not additional printed text.
+- **Implementation impact:** contextual training applies only inside the substituted check; no change to the derived Gather Information training state (DerivedCalculator untouched).
+
+### Hideous Visage — source verification recorded (owner, 2026-12-15; not a rules question)
+- **Source:** Scum and Villainy p.22 (PDF p.23), checked by the owner against the printed entry; this resolves the OCR gap in the searchable TXT (only a garbled table row survives there).
+- **Confirmed printed mechanics:** prerequisite Shapeshift species trait; once per encounter, swift action; Deception check against one visible opponent's Will Defense; on success push the target 1 square away; the target takes a -1 attack penalty against you until the start of your next turn; mind-affecting fear effect.
+- **Status:** `SOURCE_VERIFIED`. Runtime remains manual for the first F05 batch (owner approval 2026-12-15): the feat must show the correct trigger, cost, duration and consequence and must not be presented as automated.
+
+### Manual closures approved for the first F05 batch (owner, 2026-12-15)
+Intimidator, Hideous Visage and Combat Trickery's flat-footed application are approved for manual resolution. A manual closure must stay truthful and must not be marked automated because a chat card exists. Combat Trickery's Force Point extension stays manual (F05-RQ-003).
+
+## Resolution record — AUD-RQ-FEA-020 — Grapple Resistance — RESOLVED (owner ruling, 2026-12-14, Wave 3 review)
+- **Source:** Legacy Era Campaign Guide, Grapple Resistance. **Ruling:** the +5 applies to all opposed grapple checks, offensive and defensive; the separate +5 Reflex Defense applies against incoming Grab/Grapple attacks.
+- **Implementation impact:** `collectContextualGrappleModifiers` (protected `scripts/combat/systems/grappling-system.js`) applies it only in resist modes, so attackGrapple, escapeGrapple and resistEscape get +0. Correction requires a separate Phase 5C amendment; NOT made in PR #1201. Needs one authoritative application, tests for offensive and defensive rolls, and no bonus on unrelated checks; update `tests/grab-grapple-resistance-channel-split.test.mjs` and the ledger line that calls it resist-only. `objectReflexBonus` clause has no reader.
+- **Status:** RESOLVED (ruling) · implementation pending (protected amendment).
+
+## Resolution record — AUD-RQ-FEA-021 — Rancor Crush — RESOLVED (owner ruling, 2026-12-14, Wave 3 review)
+- **Source:** Legacy Era Campaign Guide, Rancor Crush. **Ruling:** the -1 Condition Track step applies once, through ConditionEngine/ActorEngine, only when a successful Pin and Crush are used as part of the same qualifying grapple resolution; not on every Crush by the holder and not on a later independent Crush against an already pinned target; a failed Pin or ordinary Crush does not qualify.
+- **Implementation impact:** current `SWSEGrappling.crushPinnedOpponent` shifts on any Crush by the holder (`requiresConcurrentFeatUse` is declared and read by nothing). Fix belongs to the grapple authority (protected); positive and negative trigger tests required. Not made in PR #1201.
+- **Status:** RESOLVED (ruling) · implementation pending (protected amendment).
+
+## Resolution record — AUD-RQ-FEA-022 — Implant Training and the implant -2 Will Defense — RESOLVED (owner ruling, 2026-12-14, Wave 3 review)
+- **Source:** Knights of the Old Republic Campaign Guide, Implant Training and implant equipment rules. **Ruling:** characters without Implant Training suffer -2 Will Defense with an applicable installed implant; characters with it do not. Implant Training also suppresses the additional Condition Track step. Preserve the existing conditional suppression (`ImplantRules.getWillDefensePenalty`, feat declaration `SUPPRESS_IMPLANT_WILL_PENALTY`); the feat's Benefit text is not rewritten.
+- **Implementation impact:** none beyond tests: active implant with/without the feat, inactive implant, feat removal/disablement (F11/F09 tests pin the Condition Track step and the no-feat case).
+- **Status:** RESOLVED.
+
+## Resolution record — AUD-RQ-FEA-023 — Starship Tactics — canonical correction APPROVED and applied (owner, 2026-12-14)
+- **Source:** Starships of the Galaxy p.20. **Ruling:** correct the page (30 to 20); keep 1 + Wisdom modifier (minimum 1) maneuvers on acquisition and on each repeat selection; duplicate maneuver selections allowed; add the permanent Wisdom modifier increase grant (maneuvers equal to the number of Starship Tactics selections); remove the misplaced Gunnery Specialist restriction (it stays under Gunnery Specialist's own identity).
+- **Implementation:** `data/canonical/feats.json` production capture corrected, packs regenerated with `tools/build-feat-production.mjs`. Runtime: `scripts/utils/starship-maneuver-manager.js` already handles Wisdom increases (no second grant engine added). The dormant `starship-vehicle-feat-normalization-hooks.js` Gunnery Specialist substitution/limit declarations are unread and untouched; they belong to Gunnery Specialist's identity.
+- **Status:** RESOLVED.
+
+## Resolution record — AUD-RQ-FEA-024 — Desperate Gambit stacking — provisional project ruling (owner, 2026-12-14)
+- **Source:** Scum and Villainy p.21 (printed text silent on stacking). **Ruling:** distinct uses with overlapping durations are cumulative; each use has its own identity and expiry; never applied twice for the same use. Explicit project ruling, not a printed rule; provisional.
+- **Implementation:** `scripts/engine/feats/meta-resource-feat-resolver.js` (`deriveRerollPenaltyUseId`, idempotent `applyRerollReflexPenalty`), `tests/desperate-gambit-use-identity.test.mjs`. Once-per-turn remains table-tracked.
+- **Status:** RESOLVED (provisional).
+
+## AUD-RQ-EEW-001 — Informer: table and entry list different prerequisites (registered 2026-12-11, Engine Contract Extension workstream)
+- **Decision ID:** AUD-RQ-EEW-001 · **Rules domain:** feat prerequisites · **Feature:** Informer (canonical id `f313d17068d1cdea`) · **Source:** The Force Unleashed Campaign Guide, entry p.33 (repository audit); feat table (Table 2-1), page not confirmed · **Decision authority:** project owner
+- **Evidence (paraphrased):** the feat table row lists "Trained in the Perception skill, Skill Focus (Perception)"; the feat entry lists only "Trained in the Perception skill". Exact text and quotations: `docs/audits/engine-extension-rules-review-packet.md` section A.
+- **Confirmed behavior:** both statements require training in Perception.
+- **Unresolved question:** whether Skill Focus (Perception) is also a prerequisite.
+- **Options (source-supported):** (a) the entry governs (trained only); (b) the table governs (trained plus Skill Focus). Both are printed in the same book.
+- **Recommended ruling:** none.
+- **Implementation impact:** canonical prerequisite record and index for Informer (eligibility only). The benefit itself is separately blocked (EXT-1).
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-EEW-002 — Starship Tactics: scope of the Gunnery Specialist "[gunner] maneuvers only" restriction (registered 2026-12-11, Engine Contract Extension workstream)
+- **Decision ID:** AUD-RQ-EEW-002 · **Rules domain:** feat / starship maneuvers · **Feature:** Starship Tactics (`376d805d1b73f7e6`, Starships of the Galaxy p.20) with Gunnery Specialist (`70962165bed8e5ed`, Clone Wars Campaign Guide p.31) · **Decision authority:** project owner
+- **Evidence (paraphrased):** Gunnery Specialist satisfies the Starship Tactics prerequisites but, without Pilot training and Vehicular Combat, limits the holder to [gunner] maneuvers "when you select starship maneuvers for Starship Tactics". Starship Tactics also grants maneuvers automatically when the Wisdom modifier permanently increases. Full quotations: rules packet section A.
+- **Confirmed behavior:** the restriction applies when selecting maneuvers for the feat; the base feat grants 1 + Wisdom modifier per taking and a Wisdom-increase top-up.
+- **Unresolved question:** whether the restriction reaches the automatic Wisdom-increase gains; whether it is evaluated per taking of the feat or continuously; how it behaves once the character later has Pilot training and Vehicular Combat.
+- **Options (source-supported):** (a) literal "when you select" (selection events only); (b) a character-level qualification applying to every maneuver gained through the feat. Neither is stated.
+- **Recommended ruling:** none.
+- **Implementation impact:** the gunner restriction in the progression picker and in `StarshipManeuversEngine` / `starship-maneuver-hooks.js` is blocked. The unrestricted base feat is not blocked. Pack record defect D1 (merged Gunnery clause, missing Wisdom sentence, p.30 vs p.20) is a separate source correction.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-EEW-003 — Tactical Genius: end-of-round timing and the scope of "an attack roll" (registered 2026-12-11, Engine Contract Extension workstream)
+- **Decision ID:** AUD-RQ-EEW-003 · **Rules domain:** feat / starship maneuvers · **Feature:** Tactical Genius (`da8e272f5dae09b9`) · **Source:** Starships of the Galaxy p.21 (feat); Chapter 2 "Regaining Starship Maneuvers" (page not confirmed) · **Decision authority:** project owner
+- **Evidence (paraphrased):** the feat restores all spent starship maneuvers at the end of any round in which the holder rolls a natural 20 on an attack roll; its Normal line says only a natural 20 on a Pilot check to activate a maneuver restores them normally, at the end of the holder's turn.
+- **Confirmed behavior:** trigger is a natural 20 on an attack roll; printed timing is the end of the round.
+- **Unresolved question:** the audit finds the words explicit; the owner is asked to confirm the literal reading (end of the round, after all combatants have acted; any attack roll, not only starship-scale or Pilot-based attacks) and whether the base Pilot-check trigger still applies to the holder.
+- **Options (source-supported):** the literal reading only; no other reading is supported by the text.
+- **Recommended ruling:** none.
+- **Implementation impact:** no consumer exists. A round-end recovery trigger or a declared table recovery is blocked on confirmation; `SuiteInstanceRecovery` is the existing recovery authority.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-EEW-004 — Vehicle Systems Expertise: failed DC 30 one-swift attempt (registered 2026-12-11, Engine Contract Extension workstream)
+- **Decision ID:** AUD-RQ-EEW-004 · **Rules domain:** feat / vehicle actions · **Feature:** Vehicle Systems Expertise (`d7736c072de9b86c`, Legacy Era Campaign Guide p.37); base actions Recharge Shields and Reroute Power (Core Rulebook, p.172 per the repository catalog, not independently confirmed) · **Decision authority:** project owner
+- **Evidence (paraphrased):** the actions cost two swift actions instead of three; once per encounter either may be attempted as one swift action with a DC 30 Mechanics check. The base actions cost three swift actions on the same or consecutive turns with a DC 20 Mechanics check. The text is silent about failure.
+- **Confirmed behavior:** two-swift cost; once-per-encounter one-swift attempt at DC 30.
+- **Unresolved question:** whether a failed attempt uses up the once-per-encounter option; whether it produces any part of the base effect or can be completed by further swift actions; whether the DC 20 check still applies on the two-swift use.
+- **Options (source-supported):** none established by the certified text.
+- **Recommended ruling:** none.
+- **Implementation impact:** the two-swift cost is resolvable from the declaration alone; enforcement of the once-per-encounter limit and any failure branch are blocked. Related, no failure branch: Mon Calamari Shipwright, Droid Shield Mastery.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-EEW-005 — Never Surrender: DC basis, "first time" accounting, and threshold consequences (registered 2026-12-11, Engine Contract Extension workstream)
+- **Decision ID:** AUD-RQ-EEW-005 · **Rules domain:** feat / damage · **Feature:** Never Surrender (`8a86aa95c54f6dad`) · **Source:** Galaxy at War p.24 · **Decision authority:** project owner
+- **Evidence (paraphrased):** the first time in an encounter the holder would be reduced to 0 HP, they may make an Endurance check as a reaction against a DC equal to the damage being dealt; on success they are reduced to 1 HP instead.
+- **Confirmed behavior:** reaction, Endurance check, 1 HP on success, first occurrence per encounter.
+- **Unresolved question:** (a) whether the DC uses the raw incoming damage or the damage reaching Hit Points after shield rating, damage reduction and temporary hit points; (b) whether a declined or failed attempt uses up "the first time"; (c) whether the damage threshold and condition track effects of the original hit still apply; (d) reaction eligibility states.
+- **Options (source-supported):** none established by the certified text.
+- **Recommended ruling:** none.
+- **Implementation impact:** blocks finalizing the pre-0-HP interception design (EXT-3). Nothing is implemented.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-EEW-006 — Deflection bonus: stacking text of Core Rulebook p.241 not available in the project TXT (registered 2026-12-11, Engine Contract Extension workstream)
+- **Decision ID:** AUD-RQ-EEW-006 · **Rules domain:** modifier typing and stacking · **Feature:** deflection bonuses (Lightsaber Defense, Jar'Kai, Makashi, Vigilance, Shield Gauntlet Defense, Wan-Shen Defense) and Flood of Fire's reference to deflection bonuses · **Source:** Core Rulebook p.241 "Stacking Bonuses" (heading only in the TXT); the individual talent texts · **Decision authority:** project owner
+- **Evidence (paraphrased):** the talents print a "deflection bonus" to Reflex Defense; the code and AUD-RQ-SKL-004 cite p.241 for stacking but record only the citation. The project TXT has the heading and index entry, not the paragraph.
+- **Confirmed behavior:** the printed values and that Lightsaber Defense's bonus rises by +1 per additional taking (maximum +3).
+- **Unresolved question:** how deflection bonuses stack with each other and with the in-source "increase" effects; this cannot be answered until the printed paragraph is checked.
+- **Options (source-supported):** none can be listed without the printed text.
+- **Recommended ruling:** none. The printed page is needed.
+- **Implementation impact:** blocks adding a `deflection` modifier type and its stacking rule (EXT-5); the existing `force` type is unaffected.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+### Cross-reference for AUD-RQ-EEW-001..006 (recorded 2026-12-15, no new ruling)
+These six entries were registered on 2026-12-11 on the Engine Contract Extension branch (PR #1202) and were never merged to `main`; they are transferred here verbatim and append-only when #1202 is superseded. They keep their original `DEFERRED_RULES_REVIEW` status. Cross-reference only: AUD-RQ-EEW-001 (Informer) overlaps owner adjudication F05-RQ-001 above (the full feat entry governs; Trained in Perception), which is the owner's resolution of the same conflict. This note records that overlap and does not itself resolve or alter EEW-001; the owner may close it formally. AUD-RQ-EEW-007 was registered separately (EXT-8c) and is already resolved.
+
+## TAL-RQ-001 to TAL-RQ-008 — Talent T0 owner rulings and pending-benefit decisions (registered and resolved 2026-12-15; append-only)
+Source of the questions: the read-only Talent T0 reports (`/mnt/project-files/talent-census/`, main `a5e49e3c` to `356040407`). Each ruling below was given by the project owner (Doc) on 2026-12-15 in the project thread and is recorded here at the owner's direction. Each entry separates (1) the printed requirement, (2) the owner ruling or reading, (3) the selected V2 authority, (4) existing defects in the repository, and (5) any genuinely unresolved ambiguity. Nothing here certifies any talent or feat: no runtime change is made by this entry, and every runtime status stays as the certification ledgers record it. Doc's wording is paraphrased; page numbers are as the owner verified them against the transcribed sourcebooks.
+
+### TAL-RQ-001 — Great Shot: what "one range category closer" changes — RESOLVED (source-supported reading)
+- **Source:** Starships of the Galaxy p.17.
+- **Printed requirement:** when firing a vehicle weapon, the target is treated as one range category closer.
+- **Ruling:** the adjustment applies **for calculating range-related bonuses and penalties only**. It does not change actual distance, physical position or the weapon's maximum reach.
+- **V2 authority:** the combat roll-math range-penalty resolution (a range-band input to the existing attack calculation). No new engine.
+- **Existing defects:** the T0 pilot listed the pack record as a data-correction candidate; the exact effect comparison against the printed text has **not** been done and is not claimed here.
+- **Unresolved:** none for the reading itself.
+
+### TAL-RQ-002 — Mandalorian Glory: trigger, window and consumption — RESOLVED (source-supported reading)
+- **Source:** Knights of the Old Republic Campaign Guide p.38.
+- **Printed requirement:** once per encounter, when the character reduces an opponent to 0 HP, +5 on the character's next attack.
+- **Ruling:** the bonus applies to the **next attack the character makes during that encounter**, and is **consumed by that attack whether it hits or misses**. The reduction to 0 HP must be attributable to the character; it need not be made with a particular weapon type.
+- **V2 authority:** none exists yet for a next-attack one-shot; it belongs with the shared pending-benefit contract family (see TAL-RQ-008) or an attack-authority amendment. No second engine.
+- **Existing defects:** not implemented as an automated benefit; no handler is claimed.
+- **Unresolved:** none for the reading. Which authority will own the next-attack one-shot is an architecture question, not a rules question.
+
+### TAL-RQ-003 — Ion Resistance 10: printed wording versus the executing authority — RESOLVED (implementation-authority clarification, not a rule change)
+- **Source:** The Force Unleashed Campaign Guide p.47.
+- **Printed requirement:** damage reduction 10 against ion damage.
+- **Ruling:** keep the printed player-facing wording **DR 10 against ion damage**. Execute it through the **existing typed-resistance pipeline** (Phase D4 consolidated damage reduction that applies only to selected damage types into the typed-resistance stage; `DamageReductionResolver` keeps generic DR and DR with exceptions). Reduce qualifying ion damage by 10, apply it to no other damage type, and add **no second reduction** in the generic DR resolver. This corrects the owner's earlier recommendation to route it through the generic DR authority.
+- **V2 authority:** typed-resistance stage (`DamageTypeRules.collectDamageTypeResistances`). The current implementation returns `{ion: 10}` through it.
+- **Existing defects:** none established. Tests must still establish mitigation order, stacking and the damage-type restriction before certification.
+- **Unresolved:** none.
+
+### TAL-RQ-004 — Skilled Advisor: the benefit and its limits — RESOLVED (source-supported reading)
+- **Source:** Core Rulebook p.40.
+- **Printed requirement:** a full-round action advising an ally grants +5 on their next skill check; with a Force Point, +10; the target must be able and willing to hear and understand; you cannot advise yourself; mind-affecting.
+- **Ruling:** the bonus applies **once to the recipient's next skill check of any type**; no skill is chosen in advance; **no round-based or encounter-based expiry is printed and none may be invented**; the +10 version **replaces** the +5 value, it is not added to it.
+- **V2 authority:** Skill Engine V2 (`rollSkill` and the skill ledger) through the pending-benefit contract (TAL-RQ-008).
+- **Existing defects:** the current handler asks for a skill and writes `system.skills.<skill>.bonus` with a one-round duration; nothing reads that field, and the `nextSkillCheckOnly` and `mindAffecting` flags have no reader, so the benefit is inert.
+- **Unresolved:** none (duplicate grants are decided in TAL-RQ-008).
+
+### TAL-RQ-005 — Hunter's Mark: hit versus damage — RESOLVED (printed benefit)
+- **Source:** Core Rulebook p.208.
+- **Printed requirement:** if you aim before a ranged attack and the attack **hits**, the target moves -1 step along the Condition Track.
+- **Ruling:** a successful aimed ranged attack triggers it; the attack does **not** additionally need to deal HP damage; a miss does not trigger it; no character-only restriction is inherited without published support. The pack's `targetEffectsOnHit` declaration is consistent with this.
+- **V2 authority:** the shared attack rider application stage proposed as Amendment A (not yet merged); Condition Track movement through the existing target-effect adapter and `ActorEngine`.
+- **Existing defects (data):** the pack rule `summary` says "damages a character"; `data/talent-granted-abilities.json` says "next attack ... in addition to normal damage"; `data/talent-action-links.json` links it to `melee-attack`. These derived texts are to be corrected to the printed benefit; the trigger must not be changed to damage. No runtime applies the rider today.
+- **Unresolved:** none. This is a data discrepancy and an implementation requirement, not an ambiguity.
+
+### TAL-RQ-006 — Scion of Dorin: what a "natural hazard" is — RESOLVED (owner interpretation of the published wording)
+- **Source:** Rebellion Era Campaign Guide p.35 (feat; Kel Dor); the hazards chapter of the Core Rulebook for the category.
+- **Printed requirement:** a bonus to Fortitude Defense against natural hazards (the owner's verified reading; see defects).
+- **Ruling:** a natural hazard is a naturally occurring environmental danger adjudicated as a hazard, rather than an attack by a creature, weapon, power or manufactured device. It includes naturally occurring dangers beyond atmospheric ones. The GM may declare the hazard's origin under policy P1. The +5 species bonus applies only when that natural hazard targets Fortitude Defense. Not every environmental effect is natural, and the benefit is not reduced to atmospheric hazards alone.
+- **V2 authority:** defense calculation with declared context (P1); the bonus type is `ModifierType.SPECIES` with `highestOnly` stacking (ECG-003 Part A). **Authorization status:** the owner confirmed `SPECIES: 'species'` with `highestOnly` stacking as the intended behavior and approved **preparing** Part A as a separate draft protected amendment. That is **not** approval to implement it on a shared branch or to merge it; both still need the protected-amendment process (exact diff review, ratchet exception, owner-applied label, owner merge approval). The Part A change does not make every species-bonus consumer stack correctly; Part B (general typed stacking through ModifierUtils) is a separate, open defect.
+- **Existing defects (data):** the pack record's benefit text reads "Atmospheric Hazards", narrower than the owner's reading.
+- **Unresolved:** none for the definition.
+
+### TAL-RQ-007 — Grand Army of the Republic Training: the proficiency prerequisite — RESOLVED (source-supported correction)
+- **Source:** Clone Wars Campaign Guide p.31.
+- **Printed requirement:** proficiency with the armor being worn.
+- **Ruling:** the pack's `Armor Proficiency (Light)` prerequisite is **too restrictive**. Recognize proficiency from any legitimate source, including class-granted proficiency, and require proficiency with the particular armor for the benefit to apply. The feat does not universally require the Armor Proficiency (Light) feat. The acquisition validator must preserve the printed requirement without converting it into an unrelated named-feat prerequisite.
+- **V2 authority:** `PrerequisiteEvaluator` for acquisition; the armor proficiency contract (A3) for the benefit. **Authorization status:** the owner approved the A3 design and **preparing** a separate draft amendment; that is not approval to implement or merge it, and it does not certify any equipment bonus.
+- **Existing defects (data):** the stored prerequisite is the named feat. The record is the existing mismatch; no change is made by this entry.
+- **Unresolved:** none. Equipment-bonus behavior is not certified by this ruling.
+
+### TAL-RQ-008 — Pending skill benefits: coexistence, consumption and Instruction — RESOLVED (owner design rulings)
+- **Sources:** Core Rulebook p.61 (Take 10 and Take 20); Skilled Advisor (Core p.40); Instruction (talent record; Take 10/20 per Core p.61).
+- **Printed requirements:** Skilled Advisor: +5 (+10 with a Force Point) on the ally's next skill check. Instruction: once per encounter, standard action, an ally within 6 squares can make a single skill check using the instructor's skill modifier (except Use the Force), and the benefit is lost if not used before the end of the encounter.
+- **Rulings (project owner):**
+  1. Benefits from distinct sources may coexist and apply to the same check when their rules permit. Each keeps its own application conditions, modifier type and consumption rule. Pending benefits are tracked per source and grant instance and evaluated independently.
+  2. Ordinary typed-bonus stacking applies to actual bonuses. Substitutions never add. Skilled Advisor (a bonus) and Instruction (a skill-modifier substitution) are compatible on one check: substitute the modifier, then add the bonus. Two Instruction substitutions are never combined on one check.
+  3. An automatic next-check benefit is consumed when its qualifying check resolves, even if stacking suppresses its numeric contribution. An optional benefit is consumed only when selected and valid. A canceled or rejected check consumes nothing. A reroll of the same check consumes no second grant and keeps the original check's bonus under the existing reroll contract.
+  4. **Duplicate Skilled Advisor grants, same source and same recipient:** do not stack two copies. Keep the strongest applicable pending grant and refresh its eligibility; a weaker application never replaces a stronger one. A refresh does not refund an action or Force Point already validly spent.
+  5. **Instruction grants from the same source:** genuinely separate, legally acquired uses stay separate. Each can support one check. Two substitutions are never combined on one check.
+  6. **Instruction's modifier is read at use time:** read the instructor's current authoritative skill modifier when the recipient uses the benefit, then freeze it for that check and its rerolls. Instruction keeps its printed end-of-encounter expiry; Skilled Advisor acquires none.
+  7. **Take 10:** applies and consumes normally. **Take 20:** a one-check benefit is not applied to the final aggregate Take 20 result and is not silently dropped; the player may use it on one separately resolved attempt and then continue with Take 20 without it if otherwise eligible. The first-attempt prompt is an interface need for the UI refactor, not built.
+  8. Instruction does not confer permanent training, transfer the instructor's unrelated situational benefits, or grant additional uses of a trained-only application without a printed permission.
+- **V2 authority:** Skill Engine V2 (`rollSkill` claim and the skill ledger) through Amendment B. **Authorization status:** the architecture is approved and the amendment is prepared for review; **protected implementation and merge are not approved**.
+- **Existing defects:** no pending-benefit primitive exists today; Skilled Advisor is inert (TAL-RQ-004).
+- **Unresolved:** none from the questions above. Wiring each talent (action cost, Force Point spend, once-per-encounter limit, ally range) is separate implementation, and the scope of Leading Skill's skill-challenge expiry is not decided.
+
+## TAL-POL-001 to TAL-POL-005 — Talent certification policy P1 to P5 (approved 2026-12-15; append-only)
+Approved by the project owner as the intended certification standard for talents. **This entry certifies no talent retroactively.** Targets named below are targets, not current statuses. Governing rule: a talent is complete only when every published mechanical effect has an accurate, reachable and verified resolution path, whether automated or legitimately table-adjudicated.
+- **P1:** Spatial and situational circumstances may be player/GM declared (hybrid policy), provided the interface clearly identifies what is being declared.
+- **P2:** Resource costs, encounter limits, weapon requirements and numerical effects need authoritative enforcement through a trustworthy V2 path.
+- **P3:** A numeric talent is not `COMPLETE_MANUAL` just because a player can calculate it; it needs a V2 execution path where system-calculated values are affected.
+- **P4:** Grand Leader, Instruction, Strength Implant and Exceptional Skill: target `COMPLETE_HYBRID` (Exceptional Skill `COMPLETE_AUTO` or `COMPLETE_HYBRID`) through the bonus-HP service, Skill Engine V2 and the damage engine. These are targets, not present certifications.
+- **P5:** Keep two denominators: 1,187 shipped pack records and 1,180 canonical identities. Do not touch the seven pack-only talents (Dark Preservation, Hard Target, Move Massive Object, Ranged Disarm, Stolen Form, Telekinetic Stability, Trigger Work) until identity reconciliation.
+- **Certification statuses are unchanged:** the 64 executable-rule talents are not certified (T0 pilot, **revision 2026-12-15 after dynamic probes**, `talent-T0-evidence-manifest-and-gap-packets-2026-12-15.md`: 16 ready for testing, 26 partial, 22 blocked, none certified; this supersedes the 19 / 24 / 21 split in the earlier `talent-certification-T0-design-and-T1-pilot-2026-12-15.md`, which static reading overstated: Ambush (Clone Wars CG p.40) and Knowledge Is Power moved to partial and Uncanny Dodge II to blocked, and the owner accepted the corrected counts the same day). Hunter's Mark, Skilled Advisor, Instruction and Ion Resistance 10 each still need their own effect-level evidence.
+
+## TAL-POL-006 — Standing invariant: spatial rules are acknowledged, never coded (owner direction, 2026-12-15; append-only)
+Given by the project owner (Doc) as an invariant of the whole feat and talent implementation schedule. It clarifies P1 (TAL-POL-001) and supersedes nothing; P1 to P5 stand as registered. **It certifies no feat or talent retroactively.**
+- **Invariant:** spatial requirements (adjacency, distance, range, line of sight, cover, positioning, reach, "within N squares") are **acknowledged in the displayed text but never coded**. The system does not and should not model space. The player or GM adjudicates them. **Selecting an eligible target is the declaration.** Only the **effects** are coded.
+- **Certification classification:** a spatial gate is classified **declared** (P1). It is never classed as automated, and never as blocked or partial for lack of a spatial engine. Where every other part of the effect is correct, a spatial gate does not hold a feat or talent back.
+- **No added friction:** no extra confirmation dialog is added for a spatial fact. Target selection is enough.
+- **Unchanged:** resource costs, encounter and usage limits, equipment and weapon requirements, numerical effects and typed stacking stay enforced (P2, P3). Permission and authority checks still use the authenticated user.
+- **Riders (Amendments A and B and the rider vocabulary):** a rider gate that is purely spatial is a declared gate. It is not a reason to route an effect to manual or to leave it unimplemented, and it must not be coded as geometry. Condition gates that are not spatial (for example damage over the damage threshold) remain evaluated from the damage event. A gate the stage cannot classify still fails closed to manual; the review of Amendment A must separate spatial gates (declared, effect applies on target selection) from unclassifiable ones.
+- **Grand Leader:** "allies within 20 squares and in your line of sight" is acknowledged text and a declared gate: the player selects eligible allies. What stays coded is the amount (5 + one-half character level), the once-per-encounter limit, the swift-action cost, non-stacking, and the grant through the bonus-HP pool. Likewise Instruction's "within 6 squares" is declared; its once-per-encounter limit, standard action cost, use-time modifier, exclusion of Use the Force and encounter expiry stay coded.
+- **Recorded as a policy, not a rules question:** there is no unresolved ambiguity here. Status: owner direction, applicable to all later work.
+
+## F05-AMEND-QS — Quick Skill once-per-encounter recording (engineering proposal, not a rules question; 2026-12-15)
+
+- Feature: Quick Skill, Knights of the Old Republic Campaign Guide p.34 (printed text re-read 2026-12-15): once per encounter, Take 10 when rushed on one trained-skill check (unless the skill forbids it) or Take 20 on a trained skill in half the time.
+- Established: Take 10 when rushed is automated (`take-x-rule.js`, `tests/skill-take-x-feats.test.mjs`); the half-time Take 20 clause is table-resolved (declaration marked manual, F05 follow-up PR).
+- Open engineering item: the once-per-encounter limit is not enforced. `SkillEnforcementEngine.evaluate` is pure; recording a use needs the canonical caller `scripts/rolls/skills.js`, which is a protected file.
+- Proposed amendment (not applied, no rules ruling needed): the engine reports the exception it applied in `diagnostics`; the canonical caller records it through `EncounterUseTracker.markUsed` before rolling and refuses a second use in the same combat (same record-before-roll order as Gearhead). Quick Skill stays PARTIAL until then.
+- Status: awaiting a protected-amendment draft and owner approval; no rules decision outstanding. Resolution: blank.

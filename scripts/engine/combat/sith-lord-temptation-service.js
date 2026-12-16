@@ -7,6 +7,7 @@ import {shouldAutoPromptTemptationChoice} from '/systems/foundryvtt-swse/scripts
 import {createTemptationActorSerializer} from '/systems/foundryvtt-swse/scripts/engine/progression/utils/temptation-actor-serializer.js';
 import { ActorEngine } from '/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js';
 import { ActionEconomyConsumption } from '/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-consumption.js';
+import { checkSpecificDefenseBonus } from '/systems/foundryvtt-swse/scripts/engine/feats/check-specific-defense.js';
 import { rollSkill } from '/systems/foundryvtt-swse/scripts/rolls/skills.js';
 import { DialogPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
 import { DSPEngine } from '/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js';
@@ -92,8 +93,12 @@ export class SithLordTemptationService {
       if(!combat?.id||globalThis.game?.combat?.id!==combat.id||!isCurrentTurn(sith,combat))
         throw new Error('Temptation requires the Sith Lord current turn');
       if(!confirmedLineOfSight)throw new Error('GM line-of-sight confirmation required');
-      const will=targetWill(target);
-      if(will===null)throw new Error('Target Will Defense is not verified');
+      const baseWill=targetWill(target);
+      if(baseWill===null)throw new Error('Target Will Defense is not verified');
+      // ECG-025 part B: the Persuasion check is compared against Will plus the bonuses the target holds against that kind of check
+      // (Unwavering Resolve, +5 insight vs Deception/Persuasion). The check kind is verified here: this service rolls Persuasion.
+      const checkDefense=checkSpecificDefenseBonus(target,{defense:'will',skill:'persuasion',source:'verified'});
+      const will=baseWill+checkDefense.total;
       const turnAtAction=turnSnapshot(combat);
       // Pay action BEFORE the skill check. A failed check consumes the
       // standard action and installs no pending target effect.
@@ -109,7 +114,7 @@ export class SithLordTemptationService {
         });
         if(!roll||!Number.isFinite(Number(roll.total)))
           throw new Error('Temptation Persuasion roll was not completed');
-        return {will,turnAtAction,total:Number(roll.total)};
+        return {will,baseWill,checkDefense,turnAtAction,total:Number(roll.total)};
       }catch(error){
         // Never refund a valid rolled skill failure; here the roll itself did not complete, so the action is returned.
         const rollback=await paid.rollback?.();
@@ -127,7 +132,8 @@ export class SithLordTemptationService {
           willDefense:stage1.will,confirmedLineOfSight:true
         });
         if(plan.reason==='persuasion-failed')return {
-          success:true,applied:false,checkTotal:stage1.total,willDefense:stage1.will
+          success:true,applied:false,checkTotal:stage1.total,willDefense:stage1.will,
+          baseWillDefense:stage1.baseWill,checkDefenseBonuses:stage1.checkDefense.applied
         };
         if(!plan.allowed)throw new Error('Temptation mark rejected: '+plan.reason);
         if(!isCurrentTurn(sith,combat)||!apexClassFeatureAccess(sith,'sith_lord').allowed)
