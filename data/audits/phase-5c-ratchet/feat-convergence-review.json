@@ -1004,7 +1004,15 @@
       "name": "Powerful Rage",
       "family": "skill-rage",
       "nextAction": "WS1-A3 (2026-12-09): plain Strength ability checks now receive the +4 through the shared modifier path (abilityMeta.modifiers target 'ability.str', untyped, ACTOR_FLAG rageActive; subType MODIFIER so PassiveAdapter registers it); Climb/Jump/Swim stay on skillCheckBonuses (different domain, no double application). The dead duplicate RageEngine.getStrengthCheckBonus/applyStrengthCheckBonus is retired and the rage condition note no longer attributes the patience exception to Powerful Rage (it belongs to Focused Rage). rage-engine.js is not in the protected set (protected-contracts check passes). tests/powerful-rage-strength-check.test.mjs. Live Foundry: confirm a sheet Strength roll while raging shows +4.",
-      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)",
+      "effects": {
+        "modifiers:ability.str": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "FUCG p.34. Wave 4 (F05): +4 Strength only while raging, no double application with the Climb/Jump/Swim skill bonuses; offline tested."
+        }
+      }
     },
     "c2da9691c1bb9742": {
       "name": "Focused Rage",
@@ -1105,7 +1113,22 @@
       "name": "Droid Focus",
       "family": "droid-combat",
       "nextAction": "droid batch: DROID_FOCUS_CONTEXT_BONUS is read by droid-combat-runtime-patches (registered middleware); review there",
-      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)",
+      "effects": {
+        "riderRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "SGD p.22. Wave 4 (F05): +1 to all defenses against the selected degree has no attacker-degree-keyed defense comparison reader; the DROID_FOCUS_CONTEXT_BONUS hook only attaches result.droidFocus and must stay non-authoritative."
+        },
+        "skillCheckBonuses": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Wave 4 (F05): skill-check bonus with a declared target degree is implemented and offline tested; live Foundry test pending.",
+          "adjudication": "DECLARED_CONTEXT"
+        }
+      }
     },
     "8d1747eda25693b0": {
       "name": "Cunning Attack",
@@ -1333,7 +1356,7 @@
           "gaps": [
             "ECG-007"
           ],
-          "note": "Owner APPROVED ECG-007 (2026-12-05): extra damage = heroicLevel - floor(heroicLevel/2) from the canonical heroic-level authority; eligibility from combat-turn state; exclusions preserved. General workstream implements; the feat workstream then restores the declaration. Hybrid policy: ECG-007 retained, narrowed to the full-heroic-level formula; the target-has-not-acted condition becomes DECLARED_CONTEXT (tracker optional). Precedence between verified turn state and a declaration is owner question HP-Q1; the spec is unchanged.",
+          "note": "Owner APPROVED ECG-007 (2026-12-05): extra damage = heroicLevel - floor(heroicLevel/2) from the canonical heroic-level authority; eligibility from combat-turn state; exclusions preserved. General workstream implements; the feat workstream then restores the declaration. Hybrid policy: ECG-007 retained, narrowed to the full-heroic-level formula; the target-has-not-acted condition becomes DECLARED_CONTEXT (tracker optional). Precedence between verified turn state and a declaration is owner question HP-Q1; the spec is unchanged. | Waves 1-3 (F16): the resolver now honours a declared targetHasNotActed (the hybrid declaration is authoritative; tracker only prefills) and applies heroic - floor(heroic/2) once. Still INCOMPLETE: builtInCompatibilityRules in the read-only damage-timing-rider-adapter adds an overlapping floor(level/2) (minimum 1) whenever it cannot show the target acted, ignoring the declaration, so the damage packet double-counts. Route the duplicate to its combat authority with one-application regression coverage; ECG-007 spec stays failure-first.",
           "adjudication": "DECLARED_CONTEXT"
         }
       },
@@ -3048,7 +3071,10 @@
           "gaps": [
             "ECG-020"
           ],
-          "note": "Legacy Era CG p.36 (text matches). EXECUTES once: the Crush maneuver (crushPinnedOpponent, replaced whole by grapple-runtime-patches.js) applies -1 CT via ActorEngine.applyConditionShift when the attacker has the feat, in addition to the Crush damage. Identity/rule-gated; the pack declaration is unread (ECG-020 convergence). Crush damage itself carries ECG-020 part E."
+          "note": "Legacy Era CG p.36 (text matches). EXECUTES once: the Crush maneuver (crushPinnedOpponent, replaced whole by grapple-runtime-patches.js) applies -1 CT via ActorEngine.applyConditionShift when the attacker has the feat, in addition to the Crush damage. Identity/rule-gated; the pack declaration is unread (ECG-020 convergence). Crush damage itself carries ECG-020 part E. | Owner ruling 2026-12-14 (AUD-RQ-FEA-021): the -1 step applies once, via ConditionEngine/ActorEngine, only when a successful Pin and Crush are used as part of the same qualifying grapple resolution; not on every Crush by the holder and not on a later independent Crush vs an already pinned target. Current SWSEGrappling.crushPinnedOpponent fires on any Crush by the holder (requiresConcurrentFeatUse is read by nothing). Fix is a separate protected grapple amendment.",
+          "rules": [
+            "AUD-RQ-FEA-021"
+          ]
         }
       },
       "nextAction": "general workstream: ECG-020 convergence; live Foundry test."
@@ -3906,6 +3932,692 @@
       },
       "nextAction": "owner: AUD-RQ-SKL-007 ruling, then ECG-034 protected amendment"
     },
+    "70962165bed8e5ed": {
+      "name": "Gunnery Specialist",
+      "family": "attack-reroll",
+      "nextAction": "vehicle-actor/gunner routing in attacks.js and a role-aware proficiency input (protected combat code); live Foundry test of the reroll card",
+      "effects": {
+        "attackRerolls": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "Wave 1 (F15): reroll declaration had no cost and defaulted to a Force Point; the printed rule has none (CWCG p.31). Now cost none (resolver default + canonical declaration) and vehicle-mounted weapons are recognised (isVehicleWeapon). Offline-tested (tests/feat-f15-vehicle-gunnery-skillchallenge.test.mjs). Remaining gap: attacks.js passes the vehicle actor, so a gunner-crew actor's feat is not seen when the attack is fired from the vehicle (read-only combat layer)."
+        },
+        "proficiencyRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "\"Proficient with Vehicle Weapons while you are the Gunner\": VEHICLE_ROLE_PROFICIENCY_OVERRIDE has no reader (combat-roll-math proficiency is not role-aware; the hook module is also unregistered)."
+        }
+      }
+    },
+    "8baf83743668f63a": {
+      "name": "Desperate Gambit",
+      "family": "attack-reroll",
+      "nextAction": "live Foundry test: reroll card, Reflex Defense -2/-5 on the sheet, expiry at end of next turn",
+      "effects": {
+        "attackRerolls": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [
+            "AUD-RQ-FEA-024"
+          ],
+          "note": "Scum and Villainy p.21. Wave 2/3 (F06/F06b): the Reflex penalty was never applied (button read unrendered data attributes) and used a legacy non-expiring write. Now a typed penalty effect (-2, or -5 on an original natural 1) created through ActorEngine.createActiveEffects with until-end-next-turn lifecycle; each use has its own identity and expiry; the same use is never applied twice; distinct overlapping uses are cumulative (provisional owner stacking ruling AUD-RQ-FEA-024). Once-per-turn is NOT enforced (table-tracked). Offline-tested; no live test."
+        }
+      }
+    },
+    "289588197d691d64": {
+      "name": "Advantageous Cover",
+      "family": "conditional-defense",
+      "nextAction": "live Foundry test: area attack against cover (declared)",
+      "effects": {
+        "actionRules": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "TFU CG p.31. Wave 1 (F10): a normalization writer adds AREA_ATTACK_COVER_DAMAGE_NEGATION (read by damage-packet-builder resolveAreaAttackCoverDamageDisposition). Cover is a declared or verified table fact (no canvas needed). The pack record still carries the inert COVER_BENEFIT_UPGRADE; the rule is added at createItem/updateItem by the hook. Offline-tested only."
+        }
+      }
+    },
+    "1f404db00518aeed": {
+      "name": "Damage Conversion",
+      "family": "droid-feat",
+      "nextAction": "UI interface need: pass options.useDamageConversion; live Foundry test",
+      "effects": {
+        "resourceRules.conditionTrack:DROID_DAMAGE_CONVERSION_THRESHOLD_REPLACEMENT": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "SGD p.22. Wave 3 (F08): canonical carrier declared (+10 extra damage, +5 per later use in the encounter, area/ion/Force excluded); DamageResolutionEngine reads it only when the player declares options.useDamageConversion === true. PARTIAL: no production caller passes that declaration (interface need), so the player cannot reach it yet."
+        }
+      }
+    },
+    "0365722a629eed1f": {
+      "name": "Increased Resistance",
+      "family": "conditional-defense",
+      "nextAction": "declaring UI for the failed-check context; live Foundry test",
+      "effects": {
+        "conditionalDefenseBonuses": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "adjudication": "DECLARED_CONTEXT",
+          "note": "RECG p.34. Wave 3 (F09): +2 circumstance Fortitude declared through the existing ECG-025A timed-defense applier (declared flag attackOrCheckFailedAgainstFortitude). PARTIAL: no UI declares the failed check; the certification contract type for these declarations needs a protected amendment."
+        }
+      }
+    },
+    "d40dea327376ec90": {
+      "name": "Bothan Will",
+      "family": "conditional-defense",
+      "nextAction": "retire the contextual modifier once ECG-025D supplies context; declaring UI; live test",
+      "effects": {
+        "conditionalDefenseBonuses": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "adjudication": "DECLARED_CONTEXT",
+          "note": "RECG p.31. Wave 3 (F09): +2 circumstance Will declared through the ECG-025A applier (attackOrCheckFailedAgainstWill). PARTIAL: no declaring UI. The older contextual modifier trigger.enemy-failed-will still exists and receives no context in production (ECG-025D); both are +2 circumstance Will so they cannot exceed +2, but one must be retired when the supplier exists."
+        }
+      }
+    },
+    "e0cdeb7d44cf44fd": {
+      "name": "Brilliant Defense",
+      "family": "conditional-defense",
+      "nextAction": "declaring UI; trigger window is not printed; live test",
+      "effects": {
+        "conditionalDefenseBonuses": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "adjudication": "DECLARED_CONTEXT",
+          "note": "GoI p.25. Wave 3 (F09): +INT modifier (positive only) to Reflex until the start of next turn, once per encounter, applied by declaration through the ECG-025A applier. PARTIAL: no declaring UI; whether it reaches an already-rolled attack is table-adjudicated; the old reactionRules trigger \"incomingAttack\" never matches and is unchanged."
+        }
+      }
+    },
+    "d7a139003afc04b8": {
+      "name": "Indomitable Personality",
+      "family": "conditional-defense",
+      "nextAction": "declaring UI; trigger window is not printed; live test",
+      "effects": {
+        "conditionalDefenseBonuses": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "adjudication": "DECLARED_CONTEXT",
+          "note": "GoI p.28. Wave 3 (F09): +CHA modifier (positive only) to Will until end of next turn, once per encounter, applied by declaration through the ECG-025A applier. PARTIAL: no declaring UI; trigger window not printed (table-adjudicated)."
+        }
+      }
+    },
+    "f916516eeeaae10b": {
+      "name": "Gungan Weapon Master",
+      "family": "resource-force-points",
+      "nextAction": "owner/engine: weapon context in attack-roll Force Point path (enhanced-rolls beginForcePointUse)",
+      "effects": {
+        "rules:FORCE_POINT_DIE_STEP:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "RECG p.33. Wave 2 (F02): ForcePointsService.getDieSize now reads FORCE_POINT_DIE_STEP (abilityMeta.rules, domains alias) and steps the die for atlatl/cesta attacks when a weapon is in the spend context (offline-tested). Remaining gap: enhanced-rolls beginForcePointUse calls getScalingDice(actor) with no context, so no weapon reaches the reader in production (protected attack-roll path)."
+        }
+      }
+    },
+    "4788389dadb5cb0a": {
+      "name": "Stay Up",
+      "family": "reaction-rule",
+      "nextAction": "UI/damage-application surface must pass options.stayUp; live test",
+      "effects": {
+        "reactionRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "Wave 2 (F11): the legacy swse.damage-before listener awaited a Dialog inside Hooks.callAll (not awaited), so the player paid the cost and never got half damage; retired. DamageResolutionEngine.resolveDamage with options.stayUp is the single executor (offline-tested). No damage-application surface passes options.stayUp yet, so Stay Up is not player-reachable (PARTIAL)."
+        }
+      }
+    },
+    "ce009e054ef1681f": {
+      "name": "Implant Training",
+      "family": "condition-track-actions",
+      "nextAction": "owner ruling applied; live test",
+      "effects": {
+        "resourceRules.conditionTrack:SUPPRESS_EXTRA_IMPLANT_CT_STEP": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [
+            "AUD-RQ-FEA-022"
+          ],
+          "note": "KotOR CG. Implant Training suppresses the extra implant Condition Track step through ConditionTrackRules.resolveConditionShift (offline-tested, tests/implant-training-condition-track.test.mjs)."
+        },
+        "resourceRules.defense:SUPPRESS_IMPLANT_WILL_PENALTY": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [
+            "AUD-RQ-FEA-022"
+          ],
+          "note": "Owner ruling 2026-12-14 (AUD-RQ-FEA-022): characters with Implant Training do not suffer the -2 Will penalty; preserve the existing conditional suppression (ImplantRules.getWillDefensePenalty). Preserved and not changed; the feat Benefit text is not rewritten. Test coverage for active/inactive implant and feat removal is still owed."
+        }
+      }
+    },
+    "e3b2b8360fb05d82": {
+      "name": "Shield Surge",
+      "family": "droid-combat",
+      "nextAction": "vehicle damage pipeline reaction point after shields; correct the card that claims executable",
+      "effects": {
+        "hook:VEHICLE_SHIELD_DAMAGE_REDUCTION_REACTION:shieldSurgeDirectLinkReaction": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "SGD p.25. No consumer: getDroidShieldRiders only returns descriptors and the combat action card claims executable/resolutionMode shieldDamageReduction with no executor (false-automation risk, read-only droid-combat-action-adapter). The use-time scomp/direct data link to the vehicle is not part of the static prerequisite grammar and stays unresolved (owner direction 2026-12-14)."
+        }
+      }
+    },
+    "d518e8c1220af930": {
+      "name": "Droid Shield Mastery",
+      "family": "droid-combat",
+      "nextAction": "swift-action tracking (EXT-4); executor for shieldRecharge",
+      "effects": {
+        "hook:DROID_SHIELD_RECHARGE_RIDER:droidShieldMasteryFastRecharge": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "SGD p.22. ActorEngine.rechargeShields exists but nothing executes the card (resolutionMode shieldRecharge); the card claims executable (false automation in read-only droid-combat-action-adapter); swift-action cost tracking for vehicle crew actions is costTracked:false."
+        }
+      }
+    },
+    "b3dfdfd783cf16be": {
+      "name": "A Few Maneuvers",
+      "family": "vehicle-defense",
+      "nextAction": "pilot-sourced vehicle defense carrier (EXT-2)",
+      "effects": {
+        "vehicleDefenseRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "ToG p.64. The +2 dodge to the piloted vehicle's Reflex Defense is a numerical bonus with no pilot-to-vehicle carrier in computeVehicleReflexDefense or the derived pipeline, so it cannot be classed manual. Shared with Outrun, Juke, Close Cover, Master Defender and related vehicle talents."
+        }
+      }
+    },
+    "f313d17068d1cdea": {
+      "name": "Informer",
+      "family": "skill-substitution",
+      "nextAction": "Manual closure recorded for companion clauses.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "gaps": [],
+          "rules": [],
+          "workflow": "Gather Information checks use the Informer substitution already automated (Perception modifier instead). Table-resolved companions: you count as trained in Gather Information for the substituted check only (owner interpretation F05-RQ-004, no Quick Intel unlock); if entitled to a Gather Information reroll you may reroll the Perception check instead under the same limits; with favorable conditions halve the time taken.",
+          "authorizedBy": "Owner-directed F05 follow-up (coordinator relay 2026-12-15) under the Hybrid Tabletop Adjudication Policy (2026-12-05) and the rules-coverage standard (2026-12-07); the PR review is the owner's confirmation of this manual closure.",
+          "sourceVerification": "Printed text read from Force Unleashed Campaign Guide_djvu.txt (reference/sourcebooks) p.33 and matched to the declarations; the considered-trained scope is owner interpretation F05-RQ-004 and the prerequisite is owner adjudication F05-RQ-001.",
+          "noFalseAutomation": "Foundry never claims to apply these companion clauses: the CONSIDERED_TRAINED, TIME_REDUCTION and REROLL_SUBSTITUTION declarations are marked automation \"manual\"; only the Perception-for-Gather-Information substitution is automated.",
+          "noConflictingCode": "No handler in scripts/ reads CONSIDERED_TRAINED, TIME_REDUCTION or REROLL_SUBSTITUTION, so nothing can double-apply, override or contradict the table-resolved benefits (tests/feat-f05-followup-manual-closures.test.mjs).",
+          "note": "Substitution automated and tested; companion clauses table-resolved."
+        }
+      }
+    },
+    "2bb34366776f0371": {
+      "name": "Cut the Red Tape",
+      "family": "skill-substitution",
+      "nextAction": "Substitution tested through the production resolver; considered-trained (owner interpretation F05-RQ-004) and reroll clauses are declared manual (no reader); no Gather Information reroll exists to substitute.",
+      "effects": {
+        "skillUseSubstitutions": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "The substitution is implemented (SkillFeatResolver.resolveSkillUseSubstitution, tests/feat-f05-first-batch-records.test.mjs). The considered-trained clause is contextual to the substituted check and does not unlock trained-only applications (owner interpretation F05-RQ-004); both it and the reroll clause are declared with automation \"manual\". Not certified manual: no recorded authority for that closure."
+        }
+      }
+    },
+    "3b9b60551a3379ce": {
+      "name": "Gearhead",
+      "family": "skill-use",
+      "nextAction": "Live Foundry: declare Gearhead on a Mechanics full-round use in combat and confirm the standard-action spend, the -10 on a long task, and the second use being refused.",
+      "effects": {
+        "skillUseRules": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "adjudication": "DECLARED_CONTEXT",
+          "gaps": [],
+          "rules": [],
+          "evidence": "tests/skill-use-acceleration-gearhead.test.mjs",
+          "note": "ACCELERATE_SKILL_ACTION now has one Skill Engine reader (scripts/engine/skills/rules/skill-use-acceleration.js, wired in SkillUseFilter.rollSkillUseApplication). The player declares the use; the engine steps the action down (full-round to standard, standard to move, move to swift; multi-swift minus one), spends the reduced action through ActionEconomyConsumption, applies the printed -10 for longer-than-full-round checks through the custom-modifier channel, and records the encounter use. Uses whose printed action/time text is not identified are never accelerated. Elapsed time is table-resolved. OFFLINE_VERIFIED; LIVE_TEST_PENDING (declare, spend and roll in a live combat)."
+        }
+      }
+    },
+    "2956acfbfd27967d": {
+      "name": "Hideous Visage",
+      "family": "skill-use",
+      "nextAction": "Manual closure recorded.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "gaps": [],
+          "rules": [],
+          "workflow": "Once per encounter, as a swift action, make a Deception check against one visible opponent's Will Defense. On success the GM moves the target 1 square away from you and the target takes -1 on attacks against you until the start of your next turn. Mind-affecting fear effect. The table tracks the swift action and the once-per-encounter use.",
+          "authorizedBy": "Owner approval 2026-12-15 (Wave 6A F05 first batch, Doc): manual resolution for Intimidator, Hideous Visage and Combat Trickery's flat-footed application, conditional on truthful presentation (correct trigger, cost, duration and consequence; never presented as automated).",
+          "sourceVerification": "Owner verified the printed Scum and Villainy p.22 entry against the PDF (PDF p.23) on 2026-12-15: Shapeshift species trait; once per encounter; swift action; Deception vs one visible opponent's Will Defense; push 1 square; -1 attack penalty against you until the start of your next turn; mind-affecting fear. Recorded in docs/audits/swse-rules-decisions-pending.md.",
+          "noFalseAutomation": "Foundry never claims to apply this benefit: no runtime handler reads DECEPTION_VS_WILL_FEAR_PUSH, the declaration is marked automation \"manual\" and says the engine does not spend the swift action, track the use, move the target or apply the penalty.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration type, so nothing can double-apply, override or contradict the table-resolved benefit (tests/feat-f05-first-batch-records.test.mjs, tests/feat-f05-unreviewed-skill-use-classification.test.mjs).",
+          "note": "Table-resolved (owner-approved manual closure). Positioning and the target-held penalty are table-resolved; the Deception check itself is an ordinary skill roll."
+        }
+      }
+    },
+    "09faea502795c45f": {
+      "name": "Grapple Resistance",
+      "family": "grapple-rider",
+      "nextAction": "protected grappling-system amendment (Phase 5C), AUD-RQ-FEA-020",
+      "effects": {
+        "grappleRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-020"
+          ],
+          "rules": [
+            "AUD-RQ-FEA-020"
+          ],
+          "note": "LECG p.36. Owner ruling 2026-12-14: +5 applies to ALL opposed grapple checks (offensive and defensive) plus +5 Reflex vs an incoming Grab/Grapple. collectContextualGrappleModifiers (protected grappling-system.js) applies it only in resist modes (attackGrapple/escapeGrapple/resistEscape get +0); objectReflexBonus has no reader. Correction is a separate protected amendment, not part of the swarm."
+        }
+      }
+    },
+    "e306ecce877537a9": {
+      "name": "Grab Back",
+      "family": "grapple-rider",
+      "nextAction": "trigger detection call site; ECG-020 grapple authority",
+      "effects": {
+        "reactionRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-020"
+          ],
+          "rules": [],
+          "note": "UR p.24. The +2 Reflex vs Grab applies once (GRAB_GRAPPLE_RESISTANCE); the counter-grab helper delegates to attemptGrab but nothing detects the trigger or calls it (helper-only, effectively manual)."
+        },
+        "grappleRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+        }
+      }
+    },
+    "8a86aa95c54f6dad": {
+      "name": "Never Surrender",
+      "family": "reaction-rule",
+      "nextAction": "pre-0-HP reaction interception (EXT-3)",
+      "effects": {
+        "actionRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "GaW p.24. First-time-per-encounter Endurance check (DC = incoming damage) to stay at 1 HP needs a reaction hook BEFORE reduction to 0 HP in damage resolution; applying it afterwards would trigger 0-HP side effects."
+        }
+      }
+    },
+    "ebe730776cd3e310": {
+      "name": "Fatal Hit",
+      "family": "attack-rider",
+      "nextAction": "kill-outcome and coup-de-grace action-cost contracts in combat",
+      "effects": {
+        "actionRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "Legacy CG p.36. AUTO_KILL_ZERO_HP_TARGET (hook DAMAGE_OUTCOME_CHOICE advisoryOnly) and COUP_DE_GRACE_AS_STANDARD_ACTION (ACTION_ECONOMY_OVERRIDE) have no reader outside the normalizer."
+        }
+      }
+    },
+    "2bdb31b248f680e3": {
+      "name": "Republic Military Training",
+      "family": "action-rule",
+      "nextAction": "reaction DR carrier",
+      "effects": {
+        "actionRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "DR 10 by reaction when behind cover: no feat-side carrier for reaction DR (same family as ECG-014 part B)."
+        }
+      }
+    },
+    "526109c14cc81285": {
+      "name": "Sith Military Training",
+      "family": "reaction-rule",
+      "nextAction": "target-side timed defense penalty vocabulary",
+      "effects": {
+        "reactionRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "-2 to all defenses of enemies within 6 squares: no vocabulary for timed defense penalties on other actors."
+        }
+      }
+    },
+    "1f594024b4757109": {
+      "name": "Lightning Draw",
+      "family": "action-rule",
+      "nextAction": "wire a production caller (sheet/action card); adapter held outside PR #1201",
+      "effects": {
+        "actionRules": {
+          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+          "gaps": [],
+          "rules": [],
+          "note": "S&V p.23. usesPerEncounter:1 is read by no limiter. A once-per-encounter gate + one-attack adapter exists offline (held, snapshot in project files swarm/held/F10) but has no production caller, so it fails the testOnlyRuntimeModules ratchet and is not integrated. Executable without a protected change once a sheet/card caller exists."
+        }
+      }
+    },
+    "30cb2abcd11bf1bd": {
+      "name": "Relentless Attack",
+      "family": "attack-rider",
+      "nextAction": "consumer for the MISS_RIDER mark; owner decision to register the orphan hook module",
+      "effects": {
+        "manual:benefit": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "The +2 competence on the next attack against the missed target has no consumer; the hook module is unregistered (registering it would create false automation)."
+        }
+      }
+    },
+    "aaa730a68f195111": {
+      "name": "Savage Attack",
+      "family": "attack-rider",
+      "nextAction": "Full Attack context (first hit, same target, chosen weapon)",
+      "effects": {
+        "manual:benefit": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "No Full Attack caller supplies firstAttackHit, the same-target flag or the chosen Double Attack weapon; orphan rider hook."
+        }
+      }
+    },
+    "caad1a8c13bf01a1": {
+      "name": "Withdrawal Strike",
+      "family": "attack-rider",
+      "nextAction": "consumer for the withdraw restriction",
+      "effects": {
+        "manual:benefit": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "No consumer for the withdraw restriction; orphan hook module."
+        }
+      }
+    },
+    "2cc20fb67232f92f": {
+      "name": "Skill Challenge: Catastrophic Avoidance",
+      "family": "skill-procedure",
+      "nextAction": "live Foundry test; correct the vague canonical description",
+      "effects": {
+        "skillChallengeRules": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "adjudication": "DECLARED_CONTEXT",
+          "note": "GoI p.29. SkillChallengeFeatHooks/SkillChallengeEngine offer it on a catastrophic failure as a GM-confirmed review-card action: counts as one failure instead of two, once per challenge per hero. The failure-by-15+ threshold is not modelled (numerically equivalent). Offline-tested."
+        }
+      }
+    },
+    "db547ac84af63b06": {
+      "name": "Skill Challenge: Last Resort",
+      "family": "skill-procedure",
+      "nextAction": "live Foundry test",
+      "effects": {
+        "skillChallengeRules": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "adjudication": "DECLARED_CONTEXT",
+          "note": "GoI p.29. Offered when a failure would reach the challenge failure limit (printed text: third failure); reroll-keep-better is applied by the GM; once per challenge. Offline-tested."
+        }
+      }
+    },
+    "ef64dc738a6afeeb": {
+      "name": "Skill Challenge: Recovery",
+      "family": "skill-procedure",
+      "nextAction": "live Foundry test",
+      "effects": {
+        "skillChallengeRules": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "adjudication": "DECLARED_CONTEXT",
+          "note": "GoI p.29. Removes one failure when one exists, once per challenge, GM decides narrative eligibility. Offline-tested."
+        }
+      }
+    },
+    "a9a59c85cddbda1f": {
+      "name": "Warrior Heritage",
+      "family": "wave4",
+      "effects": {
+        "modifiers:defense.will": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "RECG p.36. Wave 4 (F09): +2 morale Will while wielding an Atlatl or Cesta, applied by DefenseCalculator from a declared/readied weapon context; offline tested. The static sheet never shows it. Whether combat UI supplies the weapon context at defense time is untested.",
+          "adjudication": "DECLARED_CONTEXT"
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "1f2f70d34a17667d": {
+      "name": "Vehicular Combat",
+      "family": "wave4",
+      "effects": {
+        "rules:REACTION:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "Core p.89. Wave 4 (F03): no reaction consumer for Pilot-check hit negation once per round, and no pilot-operated vehicle-weapon proficiency input."
+        },
+        "rules:PROFICIENCY_GRANT:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "Core p.89. Wave 4 (F03): no pilot-operated vehicle-weapon proficiency input in the proficiency resolver."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "b754b5e064c20cc0": {
+      "name": "Improvised Weapon Mastery",
+      "family": "wave4",
+      "effects": {
+        "grants": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "Unknown Regions p.27. Wave 4 (F03/F16): the grants carrier is dead (executionModel PASSIVE, UnlockAdapter rejects it); no weapon-proficiency override or improvised identity exists, and the +1d6 on hit has no extra-damage-dice consumer (a calculation, not manual-eligible)."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "edd8bb64c18d9a8a": {
+      "name": "Clawed Subspecies",
+      "family": "wave4",
+      "effects": {
+        "rules:NATURAL_WEAPON_UNLOCK:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "RECG p.31. Wave 4 (F03): no natural-weapon consumer exists; pack text is a one-line summary."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "e95252c02d2ae129": {
+      "name": "Sensor Link",
+      "family": "wave4",
+      "effects": {
+        "hook:SENSOR_LINK_ACTION:sensorLinkBroadcast": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "SGD p.24. Wave 4 (F10/F16): nothing applies mutualSensorLinkPerceptionBonus to a skill check (Skill Engine read-only); the droid combat-action card lists the action executable with no executor (false-automation risk in a protected adapter). Broadcast/aid-another without line of sight is table-resolved."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "4be60753991eec43": {
+      "name": "Rapid Assault",
+      "family": "wave4",
+      "effects": {
+        "combatActions": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Wave 5: canonical production record corrected to the certified Saga Edition FAQ (official optional rule) E2 text: the FULL_ATTACK_AFTER_MOVEMENT declaration is removed and the manual Use / Note card now states exactly two attacks as a standard action for one Force Point with normal multiattack penalties. Execution remains manual (no executor; the card makes no automation claim). Remaining: the optional-rule action declaration still lives in the Unknown Regions normalization module (sourcebook-specific ownership, relocation is a later refactor); manual-resolution certification needs recorded owner authority."
+        }
+      },
+      "nextAction": "live Foundry test of the manual card; relocate the optional-rule declaration out of the Unknown Regions module"
+    },
+    "af5caa92d8fc0e3a": {
+      "name": "Mounted Combat",
+      "family": "wave4",
+      "effects": {
+        "reactionRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "723563f70bd7f28f": {
+      "name": "Acrobatic Ally",
+      "family": "wave4",
+      "effects": {
+        "actionRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "cda6cb7b58f96a2f": {
+      "name": "Acrobatic Dodge",
+      "family": "wave4",
+      "effects": {
+        "reactionRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "e5a77e8e4754fa5b": {
+      "name": "Trample",
+      "family": "wave4",
+      "effects": {
+        "actionRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "223a5c14f2ea4737": {
+      "name": "Ample Foraging",
+      "family": "wave4",
+      "effects": {
+        "skillUseEffects": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "gaps": [],
+          "rules": [],
+          "workflow": "After a Basic Survival check finds food, the GM identifies each creature that consumes it; each gains a +2 morale bonus to Fortitude Defense until the start of the next day. The table applies and expires the bonus (a single morale bonus does not stack with another morale bonus).",
+          "authorizedBy": "Owner-directed F05 follow-up (coordinator relay 2026-12-15) under the Hybrid Tabletop Adjudication Policy (2026-12-05) and the rules-coverage standard (2026-12-07); the PR review is the owner's confirmation of this manual closure.",
+          "sourceVerification": "Printed text read from Rebellion Era Campaign Guide_djvu.txt (reference/sourcebooks) p.31 on 2026-12-15 and matched to the declaration: Ewok species prerequisite; Basic Survival application; each consumer gains +2 morale Fortitude Defense until the start of the next day.",
+          "noFalseAutomation": "Foundry never claims to apply this bonus: no handler reads ALLY_FOOD_BUFF_NOTE, the declaration is marked automation \"manual\" and gmManaged, and the Basic Survival card only shows the note.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration type, so nothing can double-apply, override or contradict the table-resolved benefit (tests/feat-f05-followup-manual-closures.test.mjs).",
+          "note": "Ally buff on other creatures with no carrier for consumer lists or day expiry; table-resolved. The morale bonus type is named so the table stacks it correctly."
+        }
+      },
+      "nextAction": "Manual closure recorded."
+    },
+    "58d3d0aece0f3bdc": {
+      "name": "Improved Sleight of Hand",
+      "family": "wave4",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "gaps": [],
+          "rules": [],
+          "workflow": "Sleight of Hand (Stealth): before the Stealth check, make a Deception check as a swift action; anyone trying to notice must beat both the Deception and Stealth results with their opposed Perception. Separately, as a single action, draw and palm a weapon two sizes smaller than you, with a free-action Stealth check to conceal it; once it has been used you can palm it again as a swift action. The table tracks the weapon and its concealment.",
+          "authorizedBy": "Owner-directed F05 follow-up (coordinator relay 2026-12-15) under the Hybrid Tabletop Adjudication Policy (2026-12-05) and the rules-coverage standard (2026-12-07); the PR review is the owner's confirmation of this manual closure.",
+          "sourceVerification": "Printed text read from Unknown Regions_djvu.txt (reference/sourcebooks) p.26 on 2026-12-15 and matched to both declarations and to the prerequisite text (Dexterity 15, Skill Focus (Deception), trained in Deception and Stealth).",
+          "noFalseAutomation": "Foundry never claims to apply either benefit: no handler reads DECEPTION_WITH_SLEIGHT_OF_HAND or STEALTH_DRAW_AND_PALM_SMALL_WEAPON and both declarations are marked automation \"manual\".",
+          "noConflictingCode": "No handler in scripts/ reads this declaration type, so nothing can double-apply, override or contradict the table-resolved benefit (tests/feat-f05-followup-manual-closures.test.mjs).",
+          "note": "Opposed-check comparison and held-weapon concealment are table-resolved; the Deception and Stealth checks are ordinary skill rolls."
+        }
+      },
+      "nextAction": "Manual closure recorded."
+    },
+    "9ad13542c8370aef": {
+      "name": "Combat Trickery",
+      "family": "wave4",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "gaps": [],
+          "rules": [],
+          "workflow": "Spend two successive swift actions on the same turn and make a Deception check against the target's Will Defense (an ordinary skill roll). On success the GM treats the target as flat-footed against your next attack made before the end of your next turn. If you spend a Force Point, the flat-footed effect against you (the Combat Trickery user) lasts until the end of the encounter, not against other attackers (owner interpretation F05-RQ-003, not printed text); the table spends the Force Point.",
+          "authorizedBy": "Owner approval 2026-12-15 (Wave 6A F05 first batch, Doc): manual resolution for Intimidator, Hideous Visage and Combat Trickery's flat-footed application, conditional on truthful presentation (correct trigger, cost, duration and consequence; never presented as automated).",
+          "sourceVerification": "Printed text read from Unknown Regions_djvu.txt (reference/sourcebooks) p.24 on 2026-12-15 and matched to the declaration; the canonical record has no certified rules shape for this Unknown Regions feat. Force Point scope is owner interpretation F05-RQ-003 (docs/audits/swse-rules-decisions-pending.md).",
+          "noFalseAutomation": "Foundry never claims to apply this benefit: no runtime handler reads TWO_SWIFTS_MAKE_TARGET_FLAT_FOOTED, spends the swift actions, spends a Force Point or sets a flat-footed condition; the declaration and its forcePointExtension are marked automation \"manual\".",
+          "noConflictingCode": "No handler in scripts/ reads this declaration type, so nothing can double-apply, override or contradict the table-resolved benefit (tests/feat-f05-first-batch-records.test.mjs, tests/feat-f05-unreviewed-skill-use-classification.test.mjs).",
+          "note": "Flat-footed application and the Force Point extension are table-resolved until a combat-state authority can represent a targeted, encounter-duration condition (owner direction 2026-12-15)."
+        }
+      },
+      "nextAction": "Manual closure recorded; Force Point extension stays manual until a combat-state authority exists."
+    },
+    "cab4954728195119": {
+      "name": "Hyperblazer",
+      "family": "wave4",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "gaps": [],
+          "rules": [],
+          "workflow": "When traversing the hyperspace tangle, halve the calculation time and the penalties on Use Computer astrogation checks, and halve hyperspace mapping time. Penalty halving follows owner ruling F05-RQ-002: halve the penalty magnitude, rounding down (-5 becomes -2), only while traversing the tangle. The table applies the reduced penalty and times.",
+          "authorizedBy": "Owner-directed F05 follow-up (coordinator relay 2026-12-15) under the Hybrid Tabletop Adjudication Policy (2026-12-05) and the rules-coverage standard (2026-12-07); the PR review is the owner's confirmation of this manual closure.",
+          "sourceVerification": "Printed text read from Unknown Regions_djvu.txt (reference/sourcebooks) p.26 on 2026-12-15 and matched to the declaration; the rounding and the tangle-only scope are owner ruling F05-RQ-002 (docs/audits/swse-rules-decisions-pending.md), not printed text.",
+          "noFalseAutomation": "Foundry never claims to apply this benefit: no handler reads ASTROGATION_HYPERSPACE_TANGLE_BONUS and the declaration is marked automation \"manual\" with penaltyRounding \"down\".",
+          "noConflictingCode": "No handler in scripts/ reads this declaration type, so nothing can double-apply, override or contradict the table-resolved benefit (tests/feat-f05-followup-manual-closures.test.mjs).",
+          "note": "No engine source of astrogation penalties exists to scale, so the reduction is table-resolved per F05-RQ-002."
+        }
+      },
+      "nextAction": "Manual closure recorded."
+    },
+    "f0afba1763ddff90": {
+      "name": "Intimidator",
+      "family": "wave4",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "gaps": [],
+          "rules": [],
+          "workflow": "When you successfully use the Intimidate application of Persuasion against a creature, you may choose this feat instead of the normal results: the GM applies -5 to all of the creature's skill checks (including Use the Force) and -2 to all of its attacks while you are within its line of sight, until the end of your next turn (if you are aboard a vehicle the enemy must see or detect it). Not usable together with Maniacal Charge.",
+          "authorizedBy": "Owner approval 2026-12-15 (Wave 6A F05 first batch, Doc): manual resolution for Intimidator, Hideous Visage and Combat Trickery's flat-footed application, conditional on truthful presentation (correct trigger, cost, duration and consequence; never presented as automated).",
+          "sourceVerification": "Printed text read from Unknown Regions_djvu.txt (reference/sourcebooks) p.27 on 2026-12-15 and matched to the declaration; the canonical record has no certified rules shape for this Unknown Regions feat (feats.json certifiedPublications carry no content).",
+          "noFalseAutomation": "Foundry never claims to apply this benefit: no runtime handler reads INTIMIDATE_DEBUFF_ON_SUCCESS (grep of scripts/ finds none), the declaration is marked automation \"manual\" and names the Maniacal Charge exclusion, and no result card says the penalties were applied.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration type, so nothing can double-apply, override or contradict the table-resolved benefit (tests/feat-f05-first-batch-records.test.mjs, tests/feat-f05-unreviewed-skill-use-classification.test.mjs).",
+          "note": "Table-resolved target penalties (owner-approved manual closure for the first F05 batch). The engine has no sanctioned applier for penalties held by a target for a duration."
+        }
+      },
+      "nextAction": "Manual closure recorded; optional future: a shared declared target-penalty interface (not implemented)."
+    },
     "2942c0676644251b": {
       "name": "Tactical Advantage",
       "family": "combat-reaction-manual",
@@ -3937,6 +4649,38 @@
       "name": "Devastating Bellow",
       "family": "species-ability",
       "nextAction": "F08 (2026-12-14): Bellow base 4d6 and half damage on a miss are applied by SpeciesActivatedAbilityEngine.useBellow (tests/feat-f08-tactical-advantage-devastating-bellow.test.mjs, static consumer evidence). Pack benefit string is a short summary (canonical finding DESCRIPTION_INCOMPLETE_SUMMARY_ONLY); description carries the full rule. Certification needs the species-ability authority contract; LIVE_TEST_PENDING."
+    },
+    "9af3ba38a2c671b8": {
+      "name": "Feat of Strength",
+      "family": "skill-take-x",
+      "nextAction": "Manual closure recorded.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "gaps": [],
+          "rules": [],
+          "workflow": "Once per encounter, as a full-round action, Take 20 on one Strength check or Strength-based skill check you are trained in, even if distracted or threatened. After the first use in an encounter, a free-action DC 15 Endurance check allows one more use that encounter. The table tracks the encounter uses and the full-round action.",
+          "authorizedBy": "Owner-directed F05 follow-up (coordinator relay 2026-12-15) under the Hybrid Tabletop Adjudication Policy (2026-12-05) and the rules-coverage standard (2026-12-07); the PR review is the owner's confirmation of this manual closure.",
+          "sourceVerification": "Printed text read from Legacy Era Campaign Guide_djvu.txt (reference/sourcebooks) p.35 on 2026-12-15 and matched to the declaration (the record never offers Take 10).",
+          "noFalseAutomation": "Foundry never claims to apply this benefit: no handler reads TAKE_20_ON_STRENGTH_CHECK and the declaration is marked automation \"manual\"; the Skill Engine does not gate Take 20 on distracted or threatened (AUD-RQ-SKL-001) so the exception contradicts nothing.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration type, so nothing can double-apply, override or contradict the table-resolved benefit (tests/feat-f05-followup-manual-closures.test.mjs).",
+          "note": "Encounter-use tracking and the Endurance second use are table-resolved."
+        }
+      }
+    },
+    "95020f2ce5ad0e88": {
+      "name": "Quick Skill",
+      "family": "skill-take-x",
+      "nextAction": "Protected amendment proposal: record the once-per-encounter use from the canonical skill check caller (scripts/rolls/skills.js).",
+      "effects": {
+        "skillUseRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "KOTOR CG p.34 (verified 2026-12-15). Take 10 when rushed is automated in take-x-rule.js and tested; the Take 20 half-time clause is table-resolved (TAKE_20_HALF_TIME marked manual). The once-per-encounter limit shared by both clauses is NOT enforced: SkillEnforcementEngine.evaluate is pure and recording a use needs the caller (scripts/rolls/skills.js, protected). Proposed amendment: let the engine report the exception it applied (diagnostics) and have the canonical caller record it through EncounterUseTracker. Not implemented in this PR; the feat stays PARTIAL."
+        }
+      }
     }
   }
 }

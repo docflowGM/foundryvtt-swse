@@ -87,17 +87,6 @@ function uniqueActors(values = []) {
   return out;
 }
 
-function stayUpAlreadyUsed(actor) {
-  const combatId = activeCombatId();
-  const flag = actor?.getFlag?.('foundryvtt-swse', 'stayUpUsedThisEncounter');
-  return !!combatId && flag === combatId;
-}
-
-async function markStayUpUsed(actor) {
-  const combatId = activeCombatId();
-  if (combatId) await ActorEngine.updateActorFlags(actor, 'foundryvtt-swse', 'stayUpUsedThisEncounter', combatId, { recalc: false });
-}
-
 export class FeatActionListeners {
   /**
    * Initialize all feat action listeners.
@@ -107,7 +96,6 @@ export class FeatActionListeners {
     SWSELogger.log('[FeatActionListeners] Initializing feat action listeners');
 
     this._registerSadisticStrike();
-    this._registerStayUp();
     // Future listeners will be registered here
     // this._registerForcefulStrike();
     // this._registerForcefulTelekinesis();
@@ -164,85 +152,13 @@ export class FeatActionListeners {
   }
 
   /* ---------------------------------------- */
-  /* STAY UP                                  */
+  /* STAY UP (legacy listener retired)        */
   /* ---------------------------------------- */
-  /**
-   * Stay Up: once per encounter, when the actor would take damage from an
-   * attack, take half damage and move -1 step on the Condition Track.
-   *
-   * The modern DamageResolutionEngine handles this through explicit options.
-   * This listener only preserves the older swse.damage-before pipeline and no
-   * longer treats droid Damage Conversion as a flat damage reduction rule.
-   */
-  static _registerStayUp() {
-    Hooks.on('swse.damage-before', async (context = {}) => {
-      const { target } = context;
-      const damage = Number(context.damage ?? 0) || 0;
-
-      if (!target || damage <= 0) return;
-
-      const stayUpRule = findConditionTrackRule(target, 'STAY_UP_HALF_DAMAGE_AND_CT');
-      if (!stayUpRule) return;
-      if (!canWorsenCondition(target)) return;
-      if (stayUpAlreadyUsed(target)) return;
-
-      try {
-        const multiplier = Math.max(0, Number(stayUpRule.damageMultiplier ?? 0.5) || 0.5);
-        const newDamage = Math.max(0, Math.floor(damage * multiplier));
-        const useRule = await this._confirmStayUpUsage(target, damage, newDamage);
-        if (!useRule) return;
-
-        const oldCT = conditionStep(target);
-        await ActorEngine.applyConditionShift(target, 1, 'Stay Up');
-        await markStayUpUsed(target);
-        const newCT = conditionStep(target);
-        context.damage = newDamage;
-
-        SWSELogger.log(
-          `[FeatActionListeners] Stay Up used by ${target.name}: ` +
-          `CT moved from ${oldCT} to ${newCT}, damage changed from ${damage} to ${newDamage}`
-        );
-
-        ui.notifications.info(
-          `${target.name} uses Stay Up: takes half damage (${damage} -> ${newDamage}) and moves -1 step on the Condition Track.`
-        );
-      } catch (err) {
-        SWSELogger.error('[FeatActionListeners] Stay Up error:', err);
-      }
-    });
-
-    SWSELogger.log('[FeatActionListeners] Stay Up listener registered');
-  }
-
-  /**
-   * Helper: Confirm Stay Up usage with the target player.
-   * Returns true if the player accepts, false otherwise.
-   * @private
-   */
-  static async _confirmStayUpUsage(actor, originalDamage, newDamage) {
-    return new Promise((resolve) => {
-      const dialog = new Dialog({
-        title: `${actor.name} - Stay Up`,
-        content: `<p><strong>Stay Up</strong>: Take half damage (${originalDamage} &rarr; ${newDamage}) and move -1 step on the Condition Track?</p>`,
-        buttons: {
-          yes: {
-            icon: '<i class="fas fa-check"></i>',
-            label: 'Use Stay Up',
-            callback: () => resolve(true)
-          },
-          no: {
-            icon: '<i class="fas fa-times"></i>',
-            label: 'Decline',
-            callback: () => resolve(false)
-          }
-        },
-        default: 'no',
-        close: () => resolve(false)
-      });
-      dialog.render(true);
-    });
-  }
-
+  // The former swse.damage-before listener opened a Dialog and wrote context.damage AFTER the answer. Hooks.callAll() does not await async
+  // listeners, so CombatEngine had already applied full damage by then: the player paid the Condition Track step and the once-per-encounter
+  // use but never received the half damage. Stay Up executes in DamageResolutionEngine.resolveDamage (options.stayUp / options.useStayUp
+  // with the STAY_UP_HALF_DAMAGE_AND_CT carrier), which halves the HP damage, shifts the track and marks the encounter use in one place
+  // (tests/stay-up-legacy-listener-retired.test.mjs). A damage-application surface that passes that option is the remaining UI need.
 
   /* ---------------------------------------- */
   /* FUTURE: FORCEFUL STRIKE                  */

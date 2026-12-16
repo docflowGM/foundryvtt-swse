@@ -164,7 +164,7 @@ function rulesForFeat(name) {
         requiresRunningAttack: true,
         requiresMoveBeforeAttack: true,
         requiresMoveAfterAttack: true,
-        advisoryOnly: false,
+        advisoryOnly: true,
         note: 'If the actor moves both before and after making an attack using Running Attack, speed is increased by 2 squares until the end of the actor turn.'
       },
       source: 'Fleet-Footed',

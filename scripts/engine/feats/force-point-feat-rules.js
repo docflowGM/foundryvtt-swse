@@ -79,7 +79,8 @@ function contextWeaponText(context = {}) {
 }
 
 function ruleAppliesToForcePointContext(rule = {}, context = {}) {
-  const appliesTo = asArray(rule.appliesTo ?? rule.appliesToRolls ?? rule.forcePointUses).map(normalizeToken).filter(Boolean);
+  // `domains` is the declaration key used by the species-feat records (Gungan Weapon Master: domains ["attack"]).
+  const appliesTo = asArray(rule.appliesTo ?? rule.appliesToRolls ?? rule.forcePointUses ?? rule.domains).map(normalizeToken).filter(Boolean);
   if (!appliesTo.length) return true;
   const reason = contextReason(context);
   if (!reason) return true;
@@ -159,8 +160,13 @@ export class ForcePointFeatRules {
     }
     if (actorHasFeat(actor, 'Strong in the Force')) dieSize = Math.max(dieSize, 8);
 
-    for (const rule of collectResourceRules(actor, 'forcePoints')) {
-      if (!['DIE_STEP', 'DIE_SIZE_STEP'].includes(rule?.type)) continue;
+    // Gungan Weapon Master declares its step in abilityMeta.rules (not resourceRules.forcePoints).
+    const stepRules = [...collectResourceRules(actor, 'forcePoints'), ...collectMetaRules(actor, 'rules').filter(rule => rule?.type === 'FORCE_POINT_DIE_STEP')];
+    for (const rule of stepRules) {
+      // FORCE_POINT_DIE_STEP is the shape Gungan Weapon Master (Rebellion Era CG p.33) declares: one step (d6 -> d8, d8 -> d10) only on
+      // attacks with the named weapons. The weapon gate is mandatory for that shape: with no weapon in the spend context it never applies.
+      if (!['DIE_STEP', 'DIE_SIZE_STEP', 'FORCE_POINT_DIE_STEP'].includes(rule?.type)) continue;
+      if (rule.type === 'FORCE_POINT_DIE_STEP' && !asArray(rule.requiresWeaponText ?? rule.weaponText ?? rule.weapons ?? rule.weaponNames).length) continue;
       if (!ruleAppliesToForcePointContext(rule, context) || !ruleMatchesWeapon(rule, context)) continue;
       dieSize = stepDieSize(dieSize, rule.steps ?? rule.value ?? 1, rule.maxDie ?? rule.maximumDie ?? 10);
     }
