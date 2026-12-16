@@ -408,3 +408,26 @@ Runtime consumer `scripts/engine/feats/meta-resource-feat-resolver.js` (not prot
 Evidence: `tests/droid-action-card-capabilities.test.mjs` (failure-first: it fails on the pre-amendment adapter; also pins that no workflow handler is registered for the five descriptive resolution modes). **Not changed:** the other four droid cards (Shield Surge, Logic Upgrade: Skill Swap, Erratic Target, Damage Conversion) carry the same pattern and are listed for a follow-up decision; `resolutionMode` values, ruleData and requirements are untouched; no executor, rule or numeric behavior was added.
 
 **AMEND-14 review follow-up (2026-12-14).** The owner review of #1216 found that the sheet's manual workflow debits one action of the card's `actionType`. Droid Shield Mastery (printed cost: two swift actions) and Turn and Burn (a move action, or a reaction plus a Force Point) therefore also set `spendAction: false` and state the cost the player must spend manually in the card description. No resource accounting or executor was added. Evidence: `tests/droid-action-card-economy.test.mjs` runs the real sheet methods and fails against the previous adapter; the other three cards keep their ordinary single-action debit.
+
+## Feat-validator amendment P5C-RATCHET-AMEND-15 — Amendment 01 A3, `proficiency.armor` (2026-12-15; DRAFT pending owner approval)
+
+**Authority.** Owner design approval of 2026-12-15 ("Claude may create a separate draft amendment implementing proficiency.armor in the existing contract
+validator, with append-only certification declarations and the required Phase 5C governance evidence"). It is not authorization to merge; the
+`phase-5c-ratchet-baseline-update` label and the final diff review belong to the owner. Number AMEND-15 is the next free number after AMEND-14 and may be renamed.
+
+**Governance files changed:** `tools/phase-5c-ratchet/feat-contract-validator.mjs`, `tests/phase-5c-ratchet-feat-contracts.test.mjs` (contract-list assertion),
+`data/audits/phase-5c-ratchet/executable-feat-declarations.json` (three appended entries; no existing entry changed). No protected runtime file, baseline hash,
+registration, static patch or golden is changed.
+
+**What it adds (parsed from the live readers):** contract `proficiency.armor`, carrier `abilityMeta.grants`, grant category `PROFICIENCY`, `proficiencyType` `armor`,
+categories from `armorProficiencyRank` (light, medium, heavy), field read-set from `UnlockAdapter.processGrant` and `handleProficiency`. Loader guards fail if the
+adapter stops routing PROFICIENCY grants, stops writing `_unlockGrants.proficiencies[type]`, or if `collectActorArmorProficiencies` stops reading the armor ledger.
+Registry route check: a `proficiency.*` entry must use its contract's carrier.
+
+**What it certifies:** the category grant effect of Armor Proficiency (Light), (Medium), (Heavy) (`OFFLINE_TESTED`, live sheet comparison still owed).
+**What it does not certify:** any special equipment bonus other than the armor Fortitude equipment bonus (no other bonus is data-backed or proficiency-gated; for
+example Stormtrooper armor's Perception bonus is `equipmentPerceptionBonus: 0`), retirement of the legacy `proficiencyGrants` carrier (blocked until Exotic
+Weapon Proficiency is migrated), and the feat-name fallback in `collectActorArmorProficiencies`. The three feats stay NOT complete until those are resolved.
+
+**Evidence.** `tests/feat-validator-amendment-a3-contracts.test.mjs` (new; converted from the failure-first spec of the Wave 6A audit, whose spec file is removed here),
+`tests/armor-proficiency-grants-carrier.test.mjs`, `tests/armor-proficiency-feats.test.mjs`.
