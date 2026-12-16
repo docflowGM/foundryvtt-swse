@@ -1,14 +1,12 @@
-// Wave 6A failure-first SPECIFICATION (PROPOSED; DefenseCalculator is protected, so this awaits Doc's approval of an amendment; the same gap is ECG-003 Part B).
-// Uses Warrior Heritage (Rebellion Era Campaign Guide p.36: Gungan; +2 morale to Will Defense while wielding an atlatl or cesta). tests/bothan-will-defense.test.mjs
-// already pins its declaration, weapon predicate and context gate (those assertions are not repeated). Finding: DefenseCalculator._sumPassiveStateDefenseModifiers
-// adds PASSIVE/STATE modifiers as a raw sum and ignores their type, so two applicable morale Will bonuses add (+4) instead of the highest only. The gap is NOT
-// species-specific: it covers every typed bonus reaching a defense through this reader.
-// Expected today: FAILS at "two equal morale Will bonuses count once" (4 !== 2). Guard: tests/wave6a-specs-are-failure-first.test.mjs.
+// AMEND-17 (ECG-003 Part B): DefenseCalculator._sumPassiveStateDefenseModifiers resolves typed stacking through ModifierUtils.resolveStacking.
+// Uses Warrior Heritage (Rebellion Era Campaign Guide p.36: Gungan; +2 morale to Will Defense while wielding an atlatl or cesta). Gating (context, predicates,
+// dodge isolation) is pinned by bothan-will-defense.test.mjs and the ECG-025 tests. SCOPE: stacking WITHIN the passive/STATE reader only. Stacking between this
+// reader and other defense channels (adjustments, equipment, active effects) is NOT asserted and remains an open cross-channel question.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 
 const PROBE = `
-const P = await import('${new URL('../helpers/feat-v2-probes.mjs', import.meta.url).pathname}');
+const P = await import('${new URL('./helpers/feat-v2-probes.mjs', import.meta.url).pathname}');
 const { PassiveAdapter } = await import('/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-adapter.js');
 const { ModifierEngine } = await import('/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js');
 const { DefenseCalculator } = await import('/systems/foundryvtt-swse/scripts/actors/derived/defense-calculator.js');
@@ -25,7 +23,7 @@ const r = await DefenseCalculator.calculate(a, [], { adjustments: { fort: map['d
 process.stdout.write('\\n@@' + JSON.stringify({ will: r.will.total }));
 `;
 const will = (specs, ctx = {}) => {
-  const res = spawnSync(process.execPath, ['--import', new URL('../helpers/foundry-shim/preload.mjs', import.meta.url).pathname, '--input-type=module', '-e', PROBE, JSON.stringify(specs), JSON.stringify(ctx)], { encoding: 'utf8' });
+  const res = spawnSync(process.execPath, ['--import', new URL('./helpers/foundry-shim/preload.mjs', import.meta.url).pathname, '--input-type=module', '-e', PROBE, JSON.stringify(specs), JSON.stringify(ctx)], { encoding: 'utf8' });
   const line = (res.stdout || '').split('@@')[1];
   assert.ok(line, `probe failed: ${res.stderr.slice(0, 800)}`);
   return JSON.parse(line).will;
