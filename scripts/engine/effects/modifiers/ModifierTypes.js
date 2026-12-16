@@ -34,6 +34,9 @@ export const ModifierType = Object.freeze({
   // source must not let it apply twice. highestOnly gives that "flanking
   // or not" semantics correctly without inventing a new stacking rule.
   FLANKING: 'flanking',
+  // ECG-003 (owner-approved 2026-12-15, P5C-RATCHET-AMEND-16): the printed 'species' bonus descriptor (Thick Skin, Scion of Dorin). A named bonus type
+  // distinct from ModifierSource.SPECIES (origin); it follows the named-bonus rule below (highestOnly).
+  SPECIES: 'species',
   DEXTERITY_LOSS: 'dexterityLoss',  // Meta-modifier for special case
   // Math Integrity Freeze, Attack Bonus round 6: SWSE Core Rulebook p.241
   // "Stacking Bonuses" -- named/descriptor bonuses (Force included) do not
@@ -64,6 +67,7 @@ export const STACKING_RULES = Object.freeze({
   circumstance: 'stackUnlessSameCircumstance', // Different circumstances stack; one circumstance counts once
   penalty: 'stack',                            // All independently applicable penalties stack regardless of source
   dodge: 'stack',                              // All dodge stack
+  species: 'highestOnly',                      // ECG-003: named bonus (species); the greatest applicable species bonus to a calculation applies
   flanking: 'highestOnly',                     // You are either flanked or not; only the best applies
   restriction: 'lowestOnly',                   // Caps: the most restrictive applies; applied by the owning derived-stat authority
   dexterityLoss: 'meta',                       // Meta-modifier, special handling

@@ -1,19 +1,17 @@
-// ECG-003 failure-first SPECIFICATION (PROPOSED, awaiting Doc's amendment approval; not a rolling-suite file until the protected change lands).
-// Wave 6A audit (docs/audits/wave6a-f03-f09-armor-defense-audit-2026-12-15.md, section F09-ECG003). Preserves the owner rulings:
+// ECG-003 Part A (P5C-RATCHET-AMEND-16; owner-approved 2026-12-15): ModifierType.SPECIES with highestOnly stacking. Converted from the Wave 6A
+// failure-first spec. Scope is exactly the ModifierEngine/PassiveAdapter path (Thick Skin's channel). It does NOT claim that the other species-bonus
+// consumers stack correctly: DefenseCalculator's PASSIVE/STATE reader (Scion of Dorin) still sums raw (Part B, separate amendment proposal), species
+// trait bonuses keep their first-non-zero rule, and species skill bonuses stay untyped. Preserves the owner rulings:
 //   Thick Skin (Rebellion Era Campaign Guide p.36): +2 species bonus to Fortitude Defense, unconditional.
 //   Scion of Dorin (Rebellion Era Campaign Guide p.35): +5 species bonus to Fortitude Defense against all natural hazards ONLY; never static.
-// Proposed semantics (NOT a ruling; Doc to confirm): `species` is a named bonus type that does not stack with itself, matching the existing
-// owner-verified named-bonus rule in STACKING_RULES (AUD-RQ-SKL-004, "highestOnly"). Part A needs only ModifierTypes.js (protected).
-// Part B needs DefenseCalculator._sumPassiveStateDefenseModifiers to resolve stacking by type (protected). Each part fails at its own assertion.
-// Expected today: Part A FAILS at "ModifierType.SPECIES exists"; Part B FAILS at "two species Fortitude bonuses vs a hazard => +5 only".
-// Guard: tests/feat-ecg003-spec-is-failure-first.test.mjs.
+// Stacking (owner-confirmed 2026-12-15): `species` is a named bonus like morale/competence/insight/equipment/Force: the greatest applicable one applies.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import * as P0 from '../helpers/feat-v2-probes.mjs'; // registers the /systems/ path loader for the in-process engine imports below
+import * as P0 from './helpers/feat-v2-probes.mjs'; // registers the /systems/ path loader for the in-process engine imports below
 void P0;
 
 const PROBE = `
-const P = await import('${new URL('../helpers/feat-v2-probes.mjs', import.meta.url).pathname}');
+const P = await import('${new URL('./helpers/feat-v2-probes.mjs', import.meta.url).pathname}');
 const { PassiveAdapter } = await import('/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-adapter.js');
 const { ModifierEngine } = await import('/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js');
 const { DefenseCalculator } = await import('/systems/foundryvtt-swse/scripts/actors/derived/defense-calculator.js');
@@ -30,7 +28,7 @@ const r = await DefenseCalculator.calculate(a, [], { adjustments: { fort: map['d
 process.stdout.write('\\n@@' + JSON.stringify({ fort: r.fortitude.total }));
 `;
 const fort = (specs, ctx = {}) => {
-  const res = spawnSync(process.execPath, ['--import', new URL('../helpers/foundry-shim/preload.mjs', import.meta.url).pathname, '--input-type=module', '-e', PROBE, JSON.stringify(specs), JSON.stringify(ctx)], { encoding: 'utf8' });
+  const res = spawnSync(process.execPath, ['--import', new URL('./helpers/foundry-shim/preload.mjs', import.meta.url).pathname, '--input-type=module', '-e', PROBE, JSON.stringify(specs), JSON.stringify(ctx)], { encoding: 'utf8' });
   const line = (res.stdout || '').split('@@')[1];
   assert.ok(line, `probe failed: ${res.stderr.slice(0, 800)}`);
   return JSON.parse(line).fort;
@@ -45,10 +43,10 @@ assert.equal(fort([{ from: 'Thick Skin', type: 'species' }]) - base, 2, 'Thick S
 assert.equal(fort([{ from: 'Thick Skin', type: 'species' }, { from: 'Thick Skin', as: 'Second Species Source', type: 'species' }]) - base, 2, 'two species Fortitude bonuses => +2 only');
 assert.equal(fort([{ from: 'Thick Skin', type: 'species' }, { from: 'Thick Skin', as: 'Untyped Source', type: 'untyped' }]) - base, 4, 'a species bonus and an untyped bonus still stack');
 
-// ---- Part B: the contextual state reader applies the same typed stacking (DefenseCalculator; protected) ----
+
+// Scion of Dorin is preserved exactly (it does not use the ModifierEngine channel): +5 only against a natural hazard targeting Fortitude, never static.
 const hazard = { naturalHazard: true, defenseType: 'fortitude' };
-assert.equal(fort([{ from: 'Scion of Dorin' }]) - base, 0, 'Scion of Dorin: no static bonus (preserved)');
-assert.equal(fort([{ from: 'Scion of Dorin' }], { defenseType: 'fortitude' }) - base, 0, 'Scion of Dorin: no bonus without a natural hazard (preserved)');
-assert.equal(fort([{ from: 'Scion of Dorin' }], hazard) - base, 5, 'Scion of Dorin: +5 against a natural hazard (preserved)');
-assert.equal(fort([{ from: 'Scion of Dorin' }, { from: 'Scion of Dorin', as: 'Second Hazard Species Source', value: 2 }], hazard) - base, 5, 'two species Fortitude bonuses vs a hazard => +5 only');
-console.log('ECG-003 species bonus typing specification satisfied');
+assert.equal(fort([{ from: 'Scion of Dorin' }]) - base, 0, 'Scion of Dorin: no static bonus');
+assert.equal(fort([{ from: 'Scion of Dorin' }], { defenseType: 'fortitude' }) - base, 0, 'Scion of Dorin: no bonus without a natural hazard');
+assert.equal(fort([{ from: 'Scion of Dorin' }], hazard) - base, 5, 'Scion of Dorin: +5 against a natural hazard');
+console.log('ECG-003 Part A species ModifierType OK');
