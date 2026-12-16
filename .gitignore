@@ -32,3 +32,5 @@ packs/*/
 
 # Playtest Bot local run output (reports/traces are regenerated; see docs/testing/swse-playtest-bot.md)
 tools/playtest-bot/.runs/
+# Playtest Bot: owner-local list of disposable test worlds (never committed)
+tools/playtest-bot/live/test-worlds.local.json

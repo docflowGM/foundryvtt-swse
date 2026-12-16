@@ -62,8 +62,17 @@ export function toMarkdown(run) {
   const out = [];
   out.push(`# SWSE Playtest Bot — ${run.layer} run ${run.runId}`);
   out.push('');
-  out.push(`> Layer **${run.layer}**. ${run.layer === 'OFFLINE' ? 'Offline results certify OFFLINE_TESTED only. They are not Foundry evidence: nothing was materialized, persisted, reloaded or rendered.' : ''}`);
+  const layerNote = run.layer === 'OFFLINE'
+    ? 'Offline results certify OFFLINE_TESTED only. They are not Foundry evidence: nothing was materialized, persisted, reloaded or rendered.'
+    : run.layer === 'FAST'
+      ? `Fast Mode drove the real rendered progression shell in a Foundry world. A PASS earns FOUNDRY_TESTED only when Confirm finalized, the actor persisted and verification passed; it is never UI_TESTED. Mode: **${run.mode ?? 'unknown'}**${run.mode === 'probe' ? ' (Confirm was not pressed; nothing certifies)' : ''}.`
+      : '';
+  out.push(`> Layer **${run.layer}**. ${layerNote}`);
   out.push('');
+  if (run.reloadVerification) {
+    out.push(`Reload verification: **${run.reloadVerification.status}**${run.reloadVerification.detail ? ` — ${run.reloadVerification.detail}` : ''}${run.reloadVerification.checked ? ` (${run.reloadVerification.checked.filter((c) => c.identical).length}/${run.reloadVerification.checked.length} identical)` : ''}`);
+    out.push('');
+  }
   out.push('| Field | Value |');
   out.push('|---|---|');
   for (const [k, v] of Object.entries(run.environment)) out.push(`| ${k} | \`${typeof v === 'object' ? JSON.stringify(v) : v}\` |`);
@@ -111,14 +120,23 @@ export function toMarkdown(run) {
       out.push(`### ${r.scenarioId} — ${r.reason}`);
       out.push(`- detail: ${r.detail}`);
       out.push(`- seed: \`${r.seed}\`; failed step: \`${r.failedStep ?? '—'}\``);
-      out.push(`- replay: \`node tools/playtest-bot/offline/run-offline.mjs --replay ${run.outRel ?? '<run-dir>'}/run.json --scenario ${r.scenarioId}\``);
+      if (run.layer === 'FAST') out.push(`- replay: QA Console → seed \`${run.catalog.runSeed}\`, characters ${run.catalog.count}, scenario \`${r.scenarioId}\` → "Reproduce scenario by seed"`);
+      else out.push(`- replay: \`node tools/playtest-bot/offline/run-offline.mjs --replay ${run.outRel ?? '<run-dir>'}/run.json --scenario ${r.scenarioId}\``);
+      if (r.actorId) out.push(`- actor: \`${r.actorId}\` (retained, tagged)`);
       out.push(`- trace: \`traces/${r.scenarioId}.json\``);
     }
+  }
+  const findings = run.results.flatMap((r) => (r.findings ?? []).map((f) => ({ scenarioId: r.scenarioId, ...f })));
+  if (findings.length) {
+    out.push('');
+    out.push('## Defect-candidate observations');
+    out.push('');
+    for (const f of findings) out.push(`- ${f.scenarioId} **${f.id}**: ${f.detail}`);
   }
   out.push('');
   out.push('## Level-up suites');
   out.push('');
-  out.push(`Mode B (level-up) runs only through the real \`LevelupShell\` in a Foundry world (Phase B). In this ${run.layer} run all ${s[SUITE.LEVELUP_BASE].denominator} base and ${s[SUITE.LEVELUP_DEEP].denominator} deep slots are listed in run.json as NOT_IMPLEMENTED, or BLOCKED_UPSTREAM where their chargen actor did not pass.`);
+  out.push(`Mode B (level-up) runs only through the real \`LevelupShell\` in a Foundry world. In this ${run.layer} run all ${s[SUITE.LEVELUP_BASE].denominator} base and ${s[SUITE.LEVELUP_DEEP].denominator} deep slots are listed in run.json as NOT_IMPLEMENTED, or BLOCKED_UPSTREAM where their chargen actor did not pass.`);
   out.push('');
   return out.join('\n');
 }

@@ -15,13 +15,26 @@
  * and never silently dropped.
  */
 
-import { readFileSync } from 'node:fs';
 import { ORACLE_COVERAGE } from '../core/scenario.mjs';
 
-const SOURCE_URL = new URL('./sources/core-heroic-classes.source.json', import.meta.url);
+export const CORE_SOURCE_URL = new URL('./sources/core-heroic-classes.source.json', import.meta.url);
 
+/**
+ * Load the transcribed source table. Works in Node (synchronous file read) and in the Foundry client, where the live
+ * runner must first call `await loadCoreSourceAsync()` (fetch) and then pass the result as `source`. No static node:
+ * import, so this module also loads in a browser.
+ */
 export function loadCoreSource() {
-  return JSON.parse(readFileSync(SOURCE_URL, 'utf8'));
+  const fs = globalThis.process?.getBuiltinModule?.('node:fs');
+  if (!fs) throw new Error('loadCoreSource() is Node-only; in the browser use loadCoreSourceAsync()');
+  return JSON.parse(fs.readFileSync(CORE_SOURCE_URL, 'utf8'));
+}
+
+export async function loadCoreSourceAsync() {
+  if (globalThis.process?.getBuiltinModule?.('node:fs')) return loadCoreSource();
+  const res = await fetch(CORE_SOURCE_URL);
+  if (!res.ok) throw new Error(`could not load oracle source (${res.status})`);
+  return res.json();
 }
 
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '');

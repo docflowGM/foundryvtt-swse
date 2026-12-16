@@ -1,6 +1,6 @@
 # SWSE Playtest Bot — runbook and Phase A implementation report
 
-Status: **Phase A (shared foundation + deterministic offline pilot) implemented on draft PR #1228. Awaiting owner review. Phase B (live Foundry) not started.**
+Status: **Phase A approved. Phase B Fast Mode tooling built (live port, runner, QA Console, import), offline-tested with fakes only, never run in Foundry yet. Live finalization is BLOCKED on production defect D-10 (owner direction 2026-12-16); probe mode (no Confirm, no writes) is available.**
 Architecture and owner decisions: [`swse-playtest-bot-phase-0-audit.md`](swse-playtest-bot-phase-0-audit.md) (approved with O-1 to O-10 clarifications).
 
 Everything here is test tooling under `tools/playtest-bot/` and `tests/playtest-bot-*.test.mjs`. **No production file, canonical data, architectural contract, house rule or CI release gate was changed.** The release packager already excludes `tools/` and `docs/`.
@@ -96,6 +96,7 @@ D-1 to D-5 are in the Phase 0 report §10. New in Phase A:
 | **D-6** | `talent-step.js` graph node state treats an exception during prerequisite evaluation as `legal: true` (static reading, Phase 0). | Fail closed, as `validateFinalProgressionPrerequisites` does. | Talent step / AbilityEngine | Medium |
 | **D-7** | A-002 Noble, Bith, Int 16 (base 14 + 2): the language step reports "Linguist was found and counted" and grants a Linguist bonus language, but the compiled plan contains **no Linguist feat**. | Under either reading of PT-RQ-002 an Int 16 Noble qualifies, so the feat should be granted, or the language bonus should not be. | Class grant ledger / finalizer plan compile | Medium |
 | **D-8** | A-048 (and the Phase 0 probe): Adaptable Talent is offered as available in the L1 general-feat step; its required choice resolves through `getOwnedTalentChoices`, which is empty before the talent step, so the dialog has zero options and the commit silently cancels (no notification). | Either do not offer it when no option exists, or resolve options as the feat text describes (whether "talents you could take" vs "talents you own" is a rules reading → owner). | Feat step / FeatChoiceResolver | Medium |
+| **D-10** | `progression-shell.js:4164` passes `sessionId: this.element?.dataset.sessionId \|\| 'unknown'`; nothing sets that attribute, so every shell finalization stamps `completedSessionId: 'unknown'`, skips the duplicate-finalization guard, and shares one provenance id across sessions. **Offline probe:** a repeatable talent re-selected in a later session is silently dropped (`tools/playtest-bot/probes/d10-repeatable-grant-probe.mjs`). Full analysis and the proposed (unapplied) fix: [`swse-playtest-bot-d10-session-id-investigation.md`](swse-playtest-bot-d10-session-id-investigation.md). | Shell passes the canonical `progressionSession.sessionId`; finalizer refuses a missing/placeholder id. | ProgressionShell / ProgressionFinalizer | **High — blocks live finalization** |
 | **D-9** | `FeatChoiceResolver.getWeaponProficiencyChoices` reads `_registry` synchronously; the registry loads lazily (first choice dialog). Before it loads, a "Weapon Proficiency (Simple Weapons)" prerequisite is not recognized: Returning Bug and Improvised Weapon Mastery are hidden for a Scout on a cold start and offered after any feat-choice dialog has run (reproduce with `--cold-registry`). | Legality must not depend on load order: load the registry before evaluation or evaluate asynchronously. Live impact (whether a sheet render warms it first) is a Phase B check. | FeatChoiceResolver / prerequisite path | Medium |
 
 Observations, not defects: the plan validator warns that several system fields are set to objects (`system.class`, `system.speciesRules`, …) on every build; the suggestion engine logs ~500 console errors per offline scenario because it tries to create a temporary actor (offline-only; no effect on choices).
@@ -106,14 +107,44 @@ Observations, not defects: the plan validator warns that several system fields a
 - **PT-RQ-002** — conditional `*` class starting feats (register entry appended).
 - **Oracle source verification** — check `tools/playtest-bot/oracle/sources/core-heroic-classes.source.json` against the printed Core Rulebook, fill in page numbers, set `sourceVerified: true`. Until then no claim counts as `INDEPENDENT_SOURCE_BACKED`.
 - Whether D-7, D-8 and D-9 should be fixed (separate, reviewed production PRs; not part of this harness).
+- **D-10 correction (P1 shell, P2 finalizer, optional P3 follower)** — exact diff, risks and regression tests in the investigation doc. Blocks live finalization.
 
-## 7. Phase B entry checklist (not started)
+## 7. Phase B — Fast Mode live tooling (built; not yet run in Foundry)
 
-1. Owner approves Phase A.
-2. Owner provides the dedicated v13 test world (O-7) and its world id for the allowlist.
-3. Capture `baseline-fresh-world.profile.json` from `HouseRuleService.getAll()` in that fresh world (O-4); record the Foundry build (O-8).
-4. Build the Fast Mode live port with the same port API as `offline-shell.mjs`, driving the real `ProgressionShell` (O-1), using the ledger before every write and `ActorEngine.updateActorFlags` for the provenance tag (O-2).
-5. Five-character live pilot, then benchmark (safeguard 6), then the level-up driver through `LevelupShell` (five-actor L1→5 pilot first).
+| Piece | File | Purpose |
+|---|---|---|
+| Live environment | `tools/playtest-bot/live/live-env.mjs` | Per-run, removable instrumentation in the GM client: dialogs answered through their own rendered controls (`renderApplicationV2` hook), notification / console / page-error capture, seeded `CONFIG.Dice.randomUniform` per scenario. Never patches production modules or `Math.random`. |
+| Live port | `live/live-shell.mjs` | Same API as the offline port, on the real rendered shell: launch via `launchNewProgression({actorType:'character'})`; shell-map actions through the shell's own awaited handler; step-delegated actions by clicking the rendered control (missing control = `FAIL_UI_CONTROL_MISSING`); waits until the shell is idle (no processing, no scheduled auto-advance, render scheduler idle, no open dialog); never presses Next on the last applicable step; Confirm through `confirm-step`. Every route is counted. |
+| Host | `live/foundry-host.mjs` | The only file touching `game`. Reads environment (Foundry version/build, SWSE version, served git commit, modules), allowlist, profile and `HouseRuleService.getAll()`. Writes only the tag (`ActorEngine.updateActorFlags`, `recalc:false`) and proven-owned cleanup deletes. D-10 contract check. |
+| Runner | `live/live-runner.mjs` | Guards → catalog → per scenario: driver → preflight → ledger `FINALIZE_REQUESTED` → Confirm → `FINALIZE_RESULT` → persisted-actor evidence → preview-vs-persisted cross-checks → oracle → sheet reopen → snapshot → `VERIFIED` → tag → `TAGGED`. Probe vs finalize modes, stop-after-current, reload verification, recovery scan, cleanup, export. Ledger and results in the GM browser's `localStorage`. |
+| Verification | `live/live-verify.mjs` | Pure helpers: preview-vs-persisted claims (`CROSS_CHECK_ONLY`), normalized snapshot and reload comparison. |
+| QA Console | `live/qa-console.mjs` | GM-only test ApplicationV2, opened from a macro; not registered in production. Run / stop / reproduce / rerun failures / verify after reload / export / recovery / cleanup / capture profile; suite availability table (unbuilt suites shown as NOT_IMPLEMENTED). |
+| Import | `report/import-run.mjs` | Validates an exported bundle (catalog fingerprint, every slot present once, no wrong-layer or probe certification) and renders it with the shared reporter (O-10). |
+| Evidence probe | `probes/d10-repeatable-grant-probe.mjs` | Read-only reproduction of D-10's lost repeatable grant. |
+| Tests | `tests/playtest-bot-live-runner.test.mjs` | 17 tests with a fake host/port: refusals (allowlist, GM, confirmation, UNCAPTURED / differing profile, D-10 gate), ledger-before-Confirm, tag-after-verify, fixed denominators, probe never certifies, failed finalize retained, placeholder stamp → FAIL + safety stop, cleanup ownership, crash-window quarantine, stop-after-current, reload verification, export/import round trip and rejection, browser-safe import graph. |
+
+**What these tests do not prove:** that the real shell, dialogs and sheet behave as the port expects. That is `FOUNDRY_TESTED` evidence from the owner's world. `live-env.mjs` dialog answering and `live-shell.mjs` DOM interaction have no offline execution coverage (syntax and import graph only).
+
+### Owner runbook (when D-10 is resolved, or now in probe mode)
+
+1. The Foundry v13 data folder must serve this checkout as `systems/foundryvtt-swse` (development clone or link), so `/systems/foundryvtt-swse/tools/...` loads. Release packages exclude `tools/`.
+2. Create a **fresh, disposable** world with the SWSE system. Copy `tools/playtest-bot/live/test-worlds.example.json` to `test-worlds.local.json` (git-ignored) and list that world's id.
+3. As GM, create a script macro:
+   ```js
+   const { openPlaytestConsole } = await import('/systems/foundryvtt-swse/tools/playtest-bot/live/qa-console.mjs');
+   openPlaytestConsole();
+   ```
+4. In the console, type the world id, press **Capture baseline house-rule profile**, and commit the downloaded file as `tools/playtest-bot/profiles/baseline-fresh-world.profile.json` (O-4). Until then every run is refused.
+5. **Check environment** → **Run** with 5 characters in **probe** mode (walks every step, preflight, no Confirm, no world writes). Export and send the result.
+6. After D-10 is fixed: **finalize** mode with 5 characters → reload the world (F5) → reopen the console → **Verify after reload** → **Export results**.
+7. Render on any machine: `node tools/playtest-bot/report/import-run.mjs <file>.run.json`.
+8. Cleanup is `none` by default; failures are always retained. While D-10 is unresolved no actor can be proven owned, so cleanup deletes nothing — delete the disposable world instead.
+
+### Phase B remaining
+
+1. Owner: D-10 decision; disposable world + allowlist; baseline profile capture.
+2. Five-character **probe** run (allowed now), then — after D-10 — the five-character **finalize** pilot with reload verification and a benchmark (safeguard 6).
+3. Level-up driver through `LevelupShell` (five-actor L1→5 pilot first), after the chargen pilot is reviewed.
 
 ## 8. Known limitations of the offline layer
 

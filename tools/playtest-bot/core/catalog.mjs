@@ -15,7 +15,7 @@
  */
 
 import { createRng, deriveSeed, fingerprint } from './prng.mjs';
-import { SCENARIO_SCHEMA, STARTING_CLASSES, SUITE, SUPPORTED_COUNTS } from './scenario.mjs';
+import { SCENARIO_SCHEMA, STARTING_CLASSES, STATUS, SUITE, SUPPORTED_COUNTS } from './scenario.mjs';
 
 export const CATALOG_SCHEMA = 'swse-playtest-catalog-v1';
 export const MULTICLASS_SHARE = 0.4; // O-9: 20 of 50
@@ -191,4 +191,32 @@ export function chainFor(catalog, scenarioId) {
     .filter((s) => s.intent.sourceScenarioId === src && s.intent.toLevel <= target.intent.toLevel)
     .sort((a, b) => a.intent.toLevel - b.intent.toLevel);
   return [...chain, ...levels];
+}
+
+/**
+ * Level-up slots for a run that did not execute Mode B: every slot keeps its fixed place in the denominator, as
+ * NOT_IMPLEMENTED (driver not run in this layer) or BLOCKED_UPSTREAM where its chargen actor did not pass. Shared by the
+ * offline and live runners.
+ */
+export function levelupPlaceholders(catalog, chargenResults, { layer, detail }) {
+  const passed = new Set(chargenResults.filter((r) => r.status === STATUS.PASS).map((r) => r.scenarioId));
+  const out = [];
+  for (const suite of [SUITE.LEVELUP_BASE, SUITE.LEVELUP_DEEP]) {
+    for (const s of catalog.suites[suite]) {
+      const upstreamOk = passed.has(s.intent.sourceScenarioId);
+      out.push({
+        scenarioId: s.scenarioId,
+        suite,
+        seed: s.seed,
+        label: `${s.intent.sourceScenarioId} L${s.intent.fromLevel}->${s.intent.toLevel} ${s.intent.track}${s.intent.takeNewClassThisLevel ? ' (new class)' : ''}`,
+        intent: s.intent,
+        status: upstreamOk ? STATUS.NOT_IMPLEMENTED : STATUS.BLOCKED,
+        reason: upstreamOk ? 'NOT_IMPLEMENTED' : 'BLOCKED_UPSTREAM',
+        detail: upstreamOk ? detail : `chargen actor ${s.intent.sourceScenarioId} did not pass`,
+        layer,
+        certification: null
+      });
+    }
+  }
+  return out;
 }

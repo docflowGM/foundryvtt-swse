@@ -33,15 +33,23 @@ export const REASON = Object.freeze({
   FAIL_UI: STATUS.FAIL,
   FAIL_COMMIT_NO_EFFECT: STATUS.FAIL,
   FAIL_HARNESS: STATUS.FAIL,
+  FAIL_UI_CONTROL_MISSING: STATUS.FAIL,      // Fast Mode: a control production should render was not on screen
+  FAIL_ROUTING: STATUS.FAIL,                 // launch opened the wrong workflow (e.g. level-up instead of chargen)
+  FAIL_RUNTIME_ERROR: STATUS.FAIL,           // uncaught page error / unhandled rejection during the scenario
   BLOCKED_ENVIRONMENT: STATUS.BLOCKED,
   BLOCKED_UPSTREAM: STATUS.BLOCKED,
   REPLAY_POOL_DRIFT: STATUS.BLOCKED,
   HUMAN_DECISION_REQUIRED: STATUS.BLOCKED,
   HOUSE_RULE_PROFILE_MISMATCH: STATUS.BLOCKED,
+  SAFETY_STOP: STATUS.BLOCKED,               // live run halted after a finalization whose ownership cannot be proven (e.g. D-10)
   CONTENT_BLOCKED: STATUS.DEFERRED_RULES_REVIEW,
   DEFERRED_RULES_REVIEW: STATUS.DEFERRED_RULES_REVIEW,
   NOT_IMPLEMENTED: STATUS.NOT_IMPLEMENTED,
-  SUITE_DISABLED: STATUS.SKIPPED
+  SUITE_DISABLED: STATUS.SKIPPED,
+  PROBE_NO_FINALIZE: STATUS.SKIPPED,        // live probe mode walked every step but, by design, did not press Confirm
+  OPERATOR_STOPPED: STATUS.SKIPPED,         // "Stop after current scenario": remaining slots are listed, never passed
+  NOT_SELECTED: STATUS.SKIPPED,             // replay / rerun-failures ran a subset; other slots keep their place
+  ALREADY_COMMITTED: STATUS.SKIPPED         // resumed run: the ledger shows this scenario was finalized; never finalize twice
 });
 
 export function statusForReason(reason) {
@@ -63,6 +71,7 @@ const LAYER_CERTIFICATION = Object.freeze({
 });
 
 export const EXECUTION_LAYER = Object.freeze({ OFFLINE: 'OFFLINE', FAST: 'FAST', UI: 'UI' });
+
 
 /**
  * The certification a PASS earns in a layer. Returns null for anything other than PASS, so FAIL/BLOCKED can never

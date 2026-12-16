@@ -60,7 +60,7 @@ export async function runChargenScenario({ scenario, port, env, coverage }) {
       const listAfter = port.stepIds().join('|');
       if (listAfter !== listBefore) trace.note('step-list', { at: stepId, steps: port.stepIds() });
 
-      const nav = await port.next();
+      const nav = await port.next(stepId);
       record.next = nav.refused ? 'refused' : nav.atEnd ? 'end' : 'moved';
       if (nav.refused) {
         outcome = { reason: 'FAIL_DEAD_END', detail: `Next refused on ${stepId}: ${nav.issues[0]}`, stepId, issues: nav.issues };
@@ -103,9 +103,11 @@ export async function runChargenScenario({ scenario, port, env, coverage }) {
     return {
       scenarioId: scenario.scenarioId,
       suite: scenario.suite,
-      status: STATUS.FAIL,
-      reason: 'FAIL_HARNESS',
+      // Live ports throw typed errors (LivePortError.reason, e.g. BLOCKED_ENVIRONMENT when the shell never settles).
+      status: statusForReason(err?.reason ?? 'FAIL_HARNESS'),
+      reason: err?.reason ?? 'FAIL_HARNESS',
       detail: `${err?.name ?? 'Error'}: ${err?.message ?? err}`,
+      errorDetail: err?.detail ?? null,
       stack: String(err?.stack ?? '').split('\n').slice(0, 6),
       failedStep: port.currentStepId?.() ?? null,
       steps,

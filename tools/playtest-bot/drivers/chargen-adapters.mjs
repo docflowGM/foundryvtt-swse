@@ -160,7 +160,7 @@ async function attributeAdapter(ctx) {
     const options = keys.filter((k) => live.has(k));
     const key = options[rng.int(options.length)];
     const before = canonicalJson(plugin._attributes ?? null);
-    port.domControl('attribute-delta', { ability: key, delta: 1 });
+    await port.domControl('attribute-delta', { ability: key, delta: 1 });
     if (canonicalJson(plugin._attributes ?? null) === before) live.delete(key); else walk.push(key);
   }
   trace.decide({ stepId: port.currentStepId(), slot: 'attribute-allocation', dimension: null, candidates: keys.map((k) => ({ id: k })), selectedId: null, extra: { increments: walk, final: plugin._attributes } });
@@ -203,15 +203,18 @@ async function backgroundAdapter(ctx) {
 
 async function skillsAdapter(ctx) {
   const { port } = ctx;
+  // Capture this step's plugin: in Fast Mode a completed step can auto-advance, and the loop must not keep picking
+  // against the next step's plugin.
+  const plugin = port.currentPlugin();
   let n = 0;
-  while (remainingPicks(port.currentPlugin()) > 0 && n < MAX_PICKS_PER_STEP) {
+  while (remainingPicks(plugin) > 0 && n < MAX_PICKS_PER_STEP) {
     n += 1;
     const data = await port.stepData();
     const list = (data?.allSkills ?? [])
       .filter((s) => (s?.key || s?.id) && s.canTrain !== false && s.trained !== true && s.isTrained !== true)
       .map((s) => ({ id: String(s.key || s.id), name: s.label || s.name }));
     const { decision, changed, selected } = await pickAndCommit(ctx, { slot: `skill#${n}`, dimension: 'skill', candidates: list, commit: (pick) => port.action('skill-train', { skill: pick.id }) });
-    if (!selected) return { ok: false, reason: 'FAIL_DEAD_END', detail: `skills: ${remainingPicks(port.currentPlugin())} training(s) remain with no trainable skill offered` };
+    if (!selected) return { ok: false, reason: 'FAIL_DEAD_END', detail: `skills: ${remainingPicks(plugin)} training(s) remain with no trainable skill offered` };
     if (!changed) return failNoEffect(decision, 'skills');
   }
   return { ok: true };
@@ -253,31 +256,37 @@ export function installDialogResponder(ctx) {
 
 async function featAdapter(ctx) {
   const { port } = ctx;
+  // Capture this step's plugin: in Fast Mode a completed step can auto-advance, and the loop must not keep picking
+  // against the next step's plugin.
+  const plugin = port.currentPlugin();
   let n = 0;
   const label = port.currentStepId();
-  while (remainingPicks(port.currentPlugin()) > 0 && n < MAX_PICKS_PER_STEP) {
+  while (remainingPicks(plugin) > 0 && n < MAX_PICKS_PER_STEP) {
     n += 1;
     const data = await port.stepData();
-    const chosen = new Set((port.currentPlugin()?._selectedFeatIds ?? []).map(String));
+    const chosen = new Set((plugin?._selectedFeatIds ?? []).map(String));
     const list = (data?.flatFeatList ?? [])
       .filter((f) => (f?.id || f?._id) && f.isAvailable !== false && f.isSelected !== true && !chosen.has(String(f.id || f._id)))
       .map((f) => ({ id: String(f.id || f._id), name: f.name }));
     const { decision, changed, selected } = await pickAndCommit(ctx, { slot: `${label}#${n}`, dimension: 'feat', candidates: list, commit: (pick) => port.commitItem(pick.id) });
-    if (!selected) return { ok: false, reason: 'NO_LEGAL_CANDIDATES', detail: `${label}: ${remainingPicks(port.currentPlugin())} pick(s) remain with no available feat` };
+    if (!selected) return { ok: false, reason: 'NO_LEGAL_CANDIDATES', detail: `${label}: ${remainingPicks(plugin)} pick(s) remain with no available feat` };
     if (!changed) return failNoEffect(decision, label);
   }
   // Audit D-2: a feat step that reports no legal options passes with zero picks. Record it as evidence.
-  if (port.currentPlugin()?._noChoicesAvailable) {
-    return { ok: false, reason: 'NO_LEGAL_CANDIDATES', detail: `${label}: step reported _noChoicesAvailable (catalogUnavailable=${!!port.currentPlugin()?._catalogUnavailable})` };
+  if (plugin?._noChoicesAvailable) {
+    return { ok: false, reason: 'NO_LEGAL_CANDIDATES', detail: `${label}: step reported _noChoicesAvailable (catalogUnavailable=${!!plugin?._catalogUnavailable})` };
   }
   return { ok: true };
 }
 
 async function talentAdapter(ctx) {
   const { port } = ctx;
+  // Capture this step's plugin: in Fast Mode a completed step can auto-advance, and the loop must not keep picking
+  // against the next step's plugin.
+  const plugin = port.currentPlugin();
   const label = port.currentStepId();
   let n = 0;
-  while (remainingPicks(port.currentPlugin()) > 0 && n < 6) {
+  while (remainingPicks(plugin) > 0 && n < 6) {
     n += 1;
     let data = await port.stepData();
     if (data?.stage !== 'graph' && data?.stage !== 'tree') {
@@ -305,14 +314,17 @@ async function talentAdapter(ctx) {
     if (!selected) return { ok: false, reason: 'NO_LEGAL_CANDIDATES', detail: label };
     if (!changed) return failNoEffect(decision, label);
   }
-  if (remainingPicks(port.currentPlugin()) > 0) return { ok: false, reason: 'FAIL_DEAD_END', detail: `${label}: picks remain after exhausting attempts` };
+  if (remainingPicks(plugin) > 0) return { ok: false, reason: 'FAIL_DEAD_END', detail: `${label}: picks remain after exhausting attempts` };
   return { ok: true };
 }
 
 async function languageAdapter(ctx) {
   const { port } = ctx;
+  // Capture this step's plugin: in Fast Mode a completed step can auto-advance, and the loop must not keep picking
+  // against the next step's plugin.
+  const plugin = port.currentPlugin();
   let n = 0;
-  while (remainingPicks(port.currentPlugin()) > 0 && n < MAX_PICKS_PER_STEP) {
+  while (remainingPicks(plugin) > 0 && n < MAX_PICKS_PER_STEP) {
     n += 1;
     const data = await port.stepData();
     const selectedIds = new Set((data?.selectedBonusLanguages ?? []).map((l) => String(l?.id ?? l?.language?.id ?? l)));
@@ -329,9 +341,12 @@ async function languageAdapter(ctx) {
 /** Generic contingent pick step (force powers, secrets, techniques, regimens, maneuvers): commit-item until done. */
 async function genericPickAdapter(ctx) {
   const { port } = ctx;
+  // Capture this step's plugin: in Fast Mode a completed step can auto-advance, and the loop must not keep picking
+  // against the next step's plugin.
+  const plugin = port.currentPlugin();
   const label = port.currentStepId();
   let n = 0;
-  while (remainingPicks(port.currentPlugin()) > 0 && n < MAX_PICKS_PER_STEP) {
+  while (remainingPicks(plugin) > 0 && n < MAX_PICKS_PER_STEP) {
     n += 1;
     const data = await port.stepData();
     const lists = Object.values(data ?? {}).filter((v) => Array.isArray(v) && v.length && v[0] && typeof v[0] === 'object' && (v[0].id || v[0]._id) && v[0].name);
@@ -349,7 +364,7 @@ async function summaryAdapter(ctx) {
   const { port, scenario, trace } = ctx;
   // Name: the summary name input's change handler (summary-step.js afterRender) commits the name. A fixed test name
   // also prevents audit defect D-1 (unnamed actor keeps "New Character") from masking routing in Mode B.
-  port.domControl('summary-name', { value: `Playtest ${scenario.scenarioId}` });
+  await port.domControl('summary-name', { value: `Playtest ${scenario.scenarioId}` });
   const data = await port.stepData();
   const credits = data?.creditsState ?? data?.summary?.creditsState ?? port.currentPlugin()?._creditsState ?? null;
   if (credits?.needsResolution !== false && !credits?.resolved) {

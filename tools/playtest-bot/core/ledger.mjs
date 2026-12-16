@@ -79,7 +79,7 @@ export function classifyActor(actor, ledger) {
 
   if (tagMatches) {
     const fin = finalizations.find((e) => e.scenarioId === tag.scenarioId);
-    if (fin && fin.sessionId && actor.completedSessionId === fin.sessionId) {
+    if (fin && isSessionEvidence(fin.sessionId) && actor.completedSessionId === fin.sessionId) {
       return { ownership: OWNERSHIP.OWNED_TAGGED, scenarioId: tag.scenarioId };
     }
     return { ownership: OWNERSHIP.UNPROVEN, scenarioId: tag.scenarioId, reason: 'tag present but ledger/session evidence does not match' };
@@ -90,7 +90,7 @@ export function classifyActor(actor, ledger) {
 
   // No tag at all. If the ledger says we finalized it and the session id matches, we created it but never tagged it
   // (crash window). Quarantine: report it, never delete it automatically.
-  const fin = finalizations.find((e) => e.sessionId && e.sessionId === actor.completedSessionId);
+  const fin = finalizations.find((e) => isSessionEvidence(e.sessionId) && e.sessionId === actor.completedSessionId);
   if (fin) {
     return { ownership: OWNERSHIP.QUARANTINED_UNTAGGED, scenarioId: fin.scenarioId, reason: 'finalized by this run but never tagged' };
   }
@@ -118,6 +118,16 @@ export function pendingRecoveries(ledger) {
     }
   }
   return out;
+}
+
+/**
+ * Session ids that production may stamp without identifying a session. Defect candidate D-10: the shell passes
+ * `this.element?.dataset.sessionId || 'unknown'`, so a shell-driven finalization can stamp 'unknown'. Such a value
+ * matches every actor finalized the same way and is therefore never ownership evidence.
+ */
+export const PLACEHOLDER_SESSION_IDS = Object.freeze(['unknown', 'null', 'undefined', '']);
+export function isSessionEvidence(id) {
+  return typeof id === 'string' && !PLACEHOLDER_SESSION_IDS.includes(id.trim().toLowerCase());
 }
 
 export const CLEANUP_POLICY = Object.freeze({ NONE: 'none', PASSED_ONLY: 'passed-only', ALL_OWNED: 'all-owned' });

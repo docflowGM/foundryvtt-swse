@@ -18,7 +18,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { buildCatalog, findScenario } from '../core/catalog.mjs';
+import { buildCatalog, findScenario, levelupPlaceholders } from '../core/catalog.mjs';
 import { createCoverage } from '../core/picker.mjs';
 import { HASH_ID, PRNG_ID, fingerprint } from '../core/prng.mjs';
 import { CERTIFICATION, EXECUTION_LAYER, RUN_SCHEMA, STATUS, SUITE, certificationFor, statusForReason } from '../core/scenario.mjs';
@@ -118,29 +118,6 @@ export async function runOneChargen({ env, scenario, coverage, featChoiceRegistr
   return result;
 }
 
-function levelupPlaceholders(catalog, chargenResults) {
-  const passed = new Set(chargenResults.filter((r) => r.status === STATUS.PASS).map((r) => r.scenarioId));
-  const out = [];
-  for (const suite of [SUITE.LEVELUP_BASE, SUITE.LEVELUP_DEEP]) {
-    for (const s of catalog.suites[suite]) {
-      const upstreamOk = passed.has(s.intent.sourceScenarioId);
-      out.push({
-        scenarioId: s.scenarioId,
-        suite,
-        seed: s.seed,
-        label: `${s.intent.sourceScenarioId} L${s.intent.fromLevel}->${s.intent.toLevel} ${s.intent.track}${s.intent.takeNewClassThisLevel ? ' (new class)' : ''}`,
-        intent: s.intent,
-        status: upstreamOk ? STATUS.NOT_IMPLEMENTED : STATUS.BLOCKED,
-        reason: upstreamOk ? 'NOT_IMPLEMENTED' : 'BLOCKED_UPSTREAM',
-        detail: upstreamOk ? 'Mode B runs only through the real LevelupShell in Foundry (Phase B)' : `chargen actor ${s.intent.sourceScenarioId} did not pass`,
-        layer: EXECUTION_LAYER.OFFLINE,
-        certification: null
-      });
-    }
-  }
-  return out;
-}
-
 export async function runOffline({ seed, count, quiet = true, featChoiceRegistry = 'preloaded' }) {
   const { installOfflineEnvironment } = await import('./offline-env.mjs');
   const env = await installOfflineEnvironment({ quiet });
@@ -169,7 +146,7 @@ export async function runOffline({ seed, count, quiet = true, featChoiceRegistry
     },
     catalog: { runSeed: catalog.runSeed, count: catalog.count, denominators: catalog.denominators, fingerprint: catalog.fingerprint, coverageTargets: catalog.coverageTargets },
     finalCoverage: coverage.snapshot(),
-    results: [...results, ...levelupPlaceholders(catalog, results)],
+    results: [...results, ...levelupPlaceholders(catalog, results, { layer: EXECUTION_LAYER.OFFLINE, detail: 'Mode B runs only through the real LevelupShell in Foundry (Phase B)' })],
     startedAt: new Date(started).toISOString(),
     durationMs: Date.now() - started
   };
