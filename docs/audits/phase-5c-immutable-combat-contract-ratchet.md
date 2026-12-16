@@ -453,18 +453,6 @@ one calculation applies; a species bonus and an untyped bonus still stack. Skill
 **Evidence.** `tests/feat-ecg003-species-type.test.mjs` (converted from the Wave 6A spec): the type and rule exist; Thick Skin typed species still gives +2; two species Fortitude bonuses give +2; species plus
 untyped stack; Scion of Dorin is unchanged (+5 only against a natural hazard, never static). Existing: `tests/feat-m1c-passive-defense-family.test.mjs`, `tests/skill-engine-b1-contract.test.mjs`.
 
-## Certification amendment P5C-RATCHET-AMEND-17 — ECG-003 Part B, typed stacking in the DefenseCalculator passive-state reader (DRAFT 2026-12-16)
-
-**Authority.** Owner decision of 2026-12-16: Part B is prepared as a separate protected draft under the reserved id AMEND-17 (15 and 16 belong to the A3 and ECG-003 Part A drafts). It authorizes only the one protected file below, and no merge.
-
-| Protected file | Change | Why it was necessary |
-|---|---|---|
-| `scripts/actors/derived/defense-calculator.js` | modified | `_sumPassiveStateDefenseModifiers` collected applicable PASSIVE/STATE defense modifiers as a raw sum, so two equal morale Will bonuses gave +4. It now builds the same allowed list and resolves it with `ModifierUtils.resolveStacking` (the authority `getContextualReflexBonus` already uses). A modifier with no type counts as untyped and keeps stacking. |
-
-Unchanged: target matching, `isModifierAllowedInContext`, predicates, dodge isolation for flat-footed (`onlyDodge`), the static-sheet policy and the call sites. Evidence: `tests/feat-amend17-defense-state-typed-stacking.test.mjs` (failure-first until this change: two equal morale Will bonuses gave +4; the greatest of two morale bonuses applies; the atlatl/cesta gate is intact).
-
-**Not claimed.** This fixes stacking only among modifiers read by this one state reader. Stacking between this reader and the other defense channels (adjustments, equipment, active effects, `getContextualReflexBonus`) is not asserted and remains an open cross-channel question. It does not certify species-bonus consumers, and it does not retype Thick Skin (that needs ECG-003 Part A to land first).
-
 ## Certification amendment P5C-RATCHET-AMEND-20 — F05-AMEND-QS, Quick Skill once-per-encounter recording (2026-12-16; DRAFT pending owner approval)
 
 **Authority.** Owner direction of 2026-12-16 (Quick Skill implementation draft authorized after #1199, #1221 and #1223 integrated): use the Skill Engine and the encounter-use authority, one shared use per encounter across Take 10 and Take 20, no use consumed by a canceled or rejected check, elapsed-time adjustment table-adjudicated. Not authorization to merge; the `phase-5c-ratchet-baseline-update` label and final diff review belong to the owner. Number 20 is the next free after the reserved AMEND-17/18/19 and may be renumbered.
@@ -479,3 +467,15 @@ Unchanged: target matching, `isModifierAllowedInContext`, predicates, dodge isol
 
 **Evidence.** `tests/skill-quick-skill-encounter-use.test.mjs` (failure-first: fails against the pre-amendment engine and caller); existing `tests/skill-take-x-feats.test.mjs`, `tests/feat-f05-followup-manual-closures.test.mjs`.
 
+
+## Certification amendment P5C-RATCHET-AMEND-17 — ECG-003 Part B, typed stacking in the DefenseCalculator passive-state reader (DRAFT 2026-12-16)
+
+**Authority.** Owner decision of 2026-12-16: Part B is prepared as a separate protected draft under the reserved id AMEND-17 (15 and 16 belong to the A3 and ECG-003 Part A drafts). It authorizes only the one protected file below, and no merge.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/actors/derived/defense-calculator.js` | modified | `_sumPassiveStateDefenseModifiers` collected applicable PASSIVE/STATE defense modifiers as a raw sum, so two equal morale Will bonuses gave +4. It now builds the same allowed list and resolves it with `ModifierUtils.resolveStacking` (the authority `getContextualReflexBonus` already uses). A modifier with no type counts as untyped and keeps stacking. |
+
+Unchanged: target matching, `isModifierAllowedInContext`, predicates, dodge isolation for flat-footed (`onlyDodge`), the static-sheet policy and the call sites. Evidence: `tests/feat-amend17-defense-state-typed-stacking.test.mjs` (failure-first until this change: two equal morale Will bonuses gave +4; the greatest of two morale bonuses applies; the atlatl/cesta gate is intact).
+
+**Not claimed.** This fixes stacking only among modifiers read by this one state reader. Stacking between this reader and the other defense channels (adjustments, equipment, active effects, `getContextualReflexBonus`) is not asserted and remains an open cross-channel question. It does not certify species-bonus consumers, and it does not retype Thick Skin (that needs ECG-003 Part A to land first).
