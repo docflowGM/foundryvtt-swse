@@ -141,7 +141,7 @@ test('does not emit false confidence when index evidence is incomplete',()=>{
 });
 
 
-test('UI scanner links literal data-action and namespaced equipment selectors as unverified leads',()=>{
+test('UI scanner links literal data-action and namespaced equipment action names as unverified leads',()=>{
  const f=fixture();try{
   const ui=path.join(f.repo,f.ps.ui),template=path.join(f.repo,f.ps.templ);
   fs.mkdirSync(path.dirname(ui),{recursive:true});
