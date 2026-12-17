@@ -38,7 +38,7 @@ Read [`CLAUDE_START_HERE.md`](CLAUDE_START_HERE.md) and follow its imperative in
 
 ## Missing exact raw historical artifacts
 
-The following ZIPs were located in the project's file Library, but raw-byte materialization failed and therefore **the ZIPs themselves have not been uploaded**:
+The following *priority* ZIPs were located in the project's file Library, but raw-byte materialization failed and therefore **the ZIPs themselves have not been uploaded**. See [`NPC_LIBRARY_ZIP_DISCOVERY.json`](NPC_LIBRARY_ZIP_DISCOVERY.json) for the wider historical ZIP filename/size discovery census:
 
 - `SWSE_Core_26_NPC_V2_Offline_Certification_Checkpoint_01_20261211.zip`
 - `SWSE_Core_26_NPC_V2_Offline_Certification_Checkpoint_02_DELTA_20261211.zip`
