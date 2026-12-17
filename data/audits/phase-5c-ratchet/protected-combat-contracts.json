@@ -172,10 +172,12 @@
     },
     {
       "path": "scripts/rolls/skills.js",
-      "sha256": "1ebc8b0a8bc8cff22d6c786f41a3224b493f08a724fc88da6d245000530aaba5",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
-      "approvedBy": "project owner (merged to main at 560490975, PR #1190; recertification authorized 2026-12-09)",
-      "reason": "Main (699d62436, Command System) plus cutover 3-6: the one canonical skill check (ledger total, permission gate, final result after rerolls, FP die upgrades, Master Saboteur reroll, Aid Another context)."
+      "sha256": "5912fe931dfcc6d928769b8538b39e935744329b2ce9b6ef0296eabd9905ff02",
+      "approvalRef": "P5C-RATCHET-AMEND-20",
+      "approvedBy": "project owner (Quick Skill implementation draft authorized 2026-12-16; AMEND-20 itself pending final owner review and label)",
+      "reason": "Main (699d62436, Command System) plus cutover 3-6: the one canonical skill check (ledger total, permission gate, final result after rerolls, FP die upgrades, Master Saboteur reroll, Aid Another context). AMEND-20 (F05-AMEND-QS): records the permission gate's once-per-encounter use (Quick Skill) through skill-encounter-use.js before RollCore.execute and releases it if the roll throws or fails; nothing else in the file changes.",
+      "previousSha256": "1ebc8b0a8bc8cff22d6c786f41a3224b493f08a724fc88da6d245000530aaba5",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
     },
     {
       "path": "scripts/ui/chat/chat-interaction-bridge.js",
