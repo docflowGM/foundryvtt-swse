@@ -1,0 +1,71 @@
+%% SWSE domain dependency overview: top 45 domain-to-domain static import weights (tests and tools excluded).
+%% sourceTreeDigest 6a2d94e0807ec1c1b8ecaa823fe76d9abf0df93c0af26104fa98d017953fd851
+flowchart LR
+  abilities_effects["abilities-effects (125)"]
+  actor_core["actor-core (214)"]
+  chat["chat (21)"]
+  classes["classes (129)"]
+  combat["combat (471)"]
+  equipment["equipment (388)"]
+  feats["feats (784)"]
+  force["force (346)"]
+  galactic_profiles["galactic-profiles (208)"]
+  games["games (185)"]
+  governance["governance (90)"]
+  holonet["holonet (89)"]
+  houserules["houserules (48)"]
+  infrastructure["infrastructure (115)"]
+  mentor_suggestion["mentor-suggestion (552)"]
+  npc_followers["npc-followers (193)"]
+  progression["progression (571)"]
+  rolls["rolls (45)"]
+  species["species (266)"]
+  store_economy["store-economy (178)"]
+  talents["talents (464)"]
+  ui_shell["ui-shell (421)"]
+  vehicles["vehicles (776)"]
+  progression -->|201| infrastructure
+  mentor_suggestion -->|107| infrastructure
+  combat -->|103| equipment
+  ui_shell -->|88| holonet
+  ui_shell -->|75| infrastructure
+  progression -->|66| mentor_suggestion
+  feats -->|64| infrastructure
+  combat -->|62| actor_core
+  feats -->|56| actor_core
+  progression -->|56| actor_core
+  ui_shell -->|51| combat
+  combat -->|50| infrastructure
+  feats -->|44| combat
+  ui_shell -->|40| equipment
+  actor_core -->|39| infrastructure
+  vehicles -->|39| actor_core
+  force -->|38| infrastructure
+  vehicles -->|37| combat
+  combat -->|36| vehicles
+  combat -->|33| abilities_effects
+  progression -->|33| force
+  progression -->|32| talents
+  combat -->|31| chat
+  mentor_suggestion -->|31| progression
+  talents -->|31| infrastructure
+  ui_shell -->|31| progression
+  progression -->|30| houserules
+  abilities_effects -->|29| infrastructure
+  governance -->|29| infrastructure
+  ui_shell -->|29| store_economy
+  force -->|28| actor_core
+  store_economy -->|28| infrastructure
+  progression -->|27| classes
+  ui_shell -->|26| actor_core
+  ui_shell -->|26| games
+  actor_core -->|25| combat
+  actor_core -->|25| ui_shell
+  progression -->|25| species
+  ui_shell -->|25| npc_followers
+  infrastructure -->|24| ui_shell
+  houserules -->|23| infrastructure
+  npc_followers -->|22| actor_core
+  progression -->|22| abilities_effects
+  combat -->|21| rolls
+  ui_shell -->|20| galactic_profiles
