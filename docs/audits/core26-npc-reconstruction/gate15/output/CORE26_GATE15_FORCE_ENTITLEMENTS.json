@@ -1,0 +1,359 @@
+{
+  "schema": "swse.core26.gate15.force-entitlements/1.0",
+  "historicalGitCommit": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
+  "currentVerifiedMainHead": "b7b3d6c67510a9553a8d292256fcce7be1406f07",
+  "gate14SourceManifestSha256": "fccad8ba3950690bd3eed91510fca62f759063579af6e0db28bd78b656d87f41",
+  "sourcePDFSha256": "509c4a701a83cebf00ba91574eec88d60d1ea96d4849d22d2c5f1f176bc32fd9",
+  "catalogEvidence": {
+    "packs/forcepowers.db": {
+      "historical": "38464dcb0b950fd4f18369a86cf967f21757b51e",
+      "main": "38464dcb0b950fd4f18369a86cf967f21757b51e"
+    },
+    "packs/languages.db": {
+      "historical": "f0fae5b02da9b5f2da0954b2cb1e59a3783212e7",
+      "main": "f0fae5b02da9b5f2da0954b2cb1e59a3783212e7"
+    },
+    "packs/feats.db": {
+      "historical": "bde912592fb08037543f53d899ea08093f443efe",
+      "main": "a1b58f8be0e0756cc83dab0f4f3aa9a0b3ea02a4"
+    },
+    "packs/talents.db": {
+      "historical": "02df9d0d169076136229f1478ecd0ae673471052",
+      "main": "499eb9b23bb263aba639b984c0d1e3ab8144e605"
+    },
+    "data/force-powers.json": {
+      "historical": "610eed00e279c73e58954ce882a4290c926783c0",
+      "main": "610eed00e279c73e58954ce882a4290c926783c0"
+    },
+    "data/languages.json": {
+      "historical": "e694a855dcf7ee7ce74ca8f105506ac53612c93c",
+      "main": "e694a855dcf7ee7ce74ca8f105506ac53612c93c"
+    }
+  },
+  "summary": {
+    "npcs": 26,
+    "gate14FeatureItemIntents": 387,
+    "gate14ImmediateBlockers": 10,
+    "forceTrainingFeatAcquisitions": 14,
+    "forceActors": 6,
+    "printedForcePowerInstances": 60,
+    "namedForcePowerInstancesMappedToCatalog": 60,
+    "forcePowerLiveIdReviewInstances": 3,
+    "linguistFeatAcquisitions": 5,
+    "linguistActors": 5,
+    "linguistLanguageSlots": 17,
+    "intelligenceBonusLanguageSlots": 12,
+    "printedLanguageTotal": 34,
+    "printedNamedLanguages": 29,
+    "printedAliasCandidateInstances": 3,
+    "printedUnnamedLanguageSlots": 5,
+    "actorPayloadsHydrated": 0,
+    "foundryRuntimeCertified": 0,
+    "scope": "source-count/canonical-name reconciliation only; no constructed real V2 Actors"
+  },
+  "records": [
+    {
+      "npc": "Darth Vader (Episode IV)",
+      "sourceId": "swse-core-rulebook-p261-darth-vader-episode-iv",
+      "printedPage": 261,
+      "wisdom": 14,
+      "wisdomModifier": 2,
+      "forceTrainingAcquisitions": 3,
+      "forceTrainingFeatOwnedIds": [
+        "15d45e31107bf06e",
+        "ecd4ac3e2911cd5b",
+        "59182028ceaebdea"
+      ],
+      "grantedPowerSlotsPerFeat": 3,
+      "expectedSuiteInstances": 9,
+      "printedSuiteInstances": 9,
+      "distinctNamedPowers": 9,
+      "printedClause": "Force Powers Known (Use the Force +17): farseeing, Force disarm, Force grip, Force slam, Force thrust, move object, negate energy, rebuke, surge",
+      "powers": [
+        [
+          "Farseeing",
+          1
+        ],
+        [
+          "Force Disarm",
+          1
+        ],
+        [
+          "Force Grip",
+          1
+        ],
+        [
+          "Force Slam",
+          1
+        ],
+        [
+          "Force Thrust",
+          1
+        ],
+        [
+          "Move Object",
+          1
+        ],
+        [
+          "Negate Energy",
+          1
+        ],
+        [
+          "Rebuke",
+          1
+        ],
+        [
+          "Surge",
+          1
+        ]
+      ],
+      "countReconciliation": "MATCH",
+      "powerCatalogIdShapeReview": 0,
+      "status": "SOURCE_AND_COUNT_RECONCILED__REAL_V2_ITEMS_NOT_HYDRATED"
+    },
+    {
+      "npc": "Obi-Wan Kenobi (Episode III)",
+      "sourceId": "swse-core-rulebook-p262-obi-wan-kenobi-episode-iii",
+      "printedPage": 262,
+      "wisdom": 14,
+      "wisdomModifier": 2,
+      "forceTrainingAcquisitions": 3,
+      "forceTrainingFeatOwnedIds": [
+        "a049dfd3661adff3",
+        "b8bf7ed4c039cf91",
+        "ce23948642cffb86"
+      ],
+      "grantedPowerSlotsPerFeat": 3,
+      "expectedSuiteInstances": 9,
+      "printedSuiteInstances": 9,
+      "distinctNamedPowers": 7,
+      "printedClause": "Force Powers Known (Use the Force +19): farseeing, Force slam (2), mind trick (2), move object, rebuke, surge, vital transfer",
+      "powers": [
+        [
+          "Farseeing",
+          1
+        ],
+        [
+          "Force Slam",
+          2
+        ],
+        [
+          "Mind Trick",
+          2
+        ],
+        [
+          "Move Object",
+          1
+        ],
+        [
+          "Rebuke",
+          1
+        ],
+        [
+          "Surge",
+          1
+        ],
+        [
+          "Vital Transfer",
+          1
+        ]
+      ],
+      "countReconciliation": "MATCH",
+      "powerCatalogIdShapeReview": 0,
+      "status": "SOURCE_AND_COUNT_RECONCILED__REAL_V2_ITEMS_NOT_HYDRATED"
+    },
+    {
+      "npc": "Luke Skywalker (Episode VI)",
+      "sourceId": "swse-core-rulebook-p264-luke-skywalker-episode-vi",
+      "printedPage": 264,
+      "wisdom": 14,
+      "wisdomModifier": 2,
+      "forceTrainingAcquisitions": 1,
+      "forceTrainingFeatOwnedIds": [
+        "e8ea0802bfc4c5c6"
+      ],
+      "grantedPowerSlotsPerFeat": 3,
+      "expectedSuiteInstances": 3,
+      "printedSuiteInstances": 3,
+      "distinctNamedPowers": 3,
+      "printedClause": "Force Powers Known (Use the Force +16): mind trick, move object, surge",
+      "powers": [
+        [
+          "Mind Trick",
+          1
+        ],
+        [
+          "Move Object",
+          1
+        ],
+        [
+          "Surge",
+          1
+        ]
+      ],
+      "countReconciliation": "MATCH",
+      "powerCatalogIdShapeReview": 0,
+      "status": "SOURCE_AND_COUNT_RECONCILED__REAL_V2_ITEMS_NOT_HYDRATED"
+    },
+    {
+      "npc": "Yoda (Episode III)",
+      "sourceId": "swse-core-rulebook-p268-yoda-episode-iii",
+      "printedPage": 268,
+      "wisdom": 21,
+      "wisdomModifier": 5,
+      "forceTrainingAcquisitions": 3,
+      "forceTrainingFeatOwnedIds": [
+        "d30e2dcf493e6433",
+        "cf3bf3f59388df05",
+        "b5fd61b74389fb4f"
+      ],
+      "grantedPowerSlotsPerFeat": 6,
+      "expectedSuiteInstances": 18,
+      "printedSuiteInstances": 18,
+      "distinctNamedPowers": 11,
+      "printedClause": "Force Powers Known (Use the Force +24): battle strike (2), farseeing, Force disarm, Force slam (2), Force thrust, mind trick (2), move object (2), negate energy, rebuke (3), surge (2), vital transfer",
+      "powers": [
+        [
+          "Battle Strike",
+          2
+        ],
+        [
+          "Farseeing",
+          1
+        ],
+        [
+          "Force Disarm",
+          1
+        ],
+        [
+          "Force Slam",
+          2
+        ],
+        [
+          "Force Thrust",
+          1
+        ],
+        [
+          "Mind Trick",
+          2
+        ],
+        [
+          "Move Object",
+          2
+        ],
+        [
+          "Negate Energy",
+          1
+        ],
+        [
+          "Rebuke",
+          3
+        ],
+        [
+          "Surge",
+          2
+        ],
+        [
+          "Vital Transfer",
+          1
+        ]
+      ],
+      "countReconciliation": "MATCH",
+      "powerCatalogIdShapeReview": 0,
+      "status": "SOURCE_AND_COUNT_RECONCILED__REAL_V2_ITEMS_NOT_HYDRATED"
+    },
+    {
+      "npc": "Emperor Palpatine (Episode III)",
+      "sourceId": "swse-core-rulebook-p269-emperor-palpatine-episode-iii",
+      "printedPage": 269,
+      "wisdom": 20,
+      "wisdomModifier": 5,
+      "forceTrainingAcquisitions": 3,
+      "forceTrainingFeatOwnedIds": [
+        "1deb027ee0282323",
+        "4d47ee139749f61c",
+        "5e948437732372dc"
+      ],
+      "grantedPowerSlotsPerFeat": 6,
+      "expectedSuiteInstances": 18,
+      "printedSuiteInstances": 18,
+      "distinctNamedPowers": 10,
+      "printedClause": "Force Powers Known (Use the Force +24): dark rage, farseeing, Force disarm, Force lightning (4), Force slam, Force thrust, move object (3), rebuke (2), surge (3), vital transfer",
+      "powers": [
+        [
+          "Dark Rage",
+          1
+        ],
+        [
+          "Farseeing",
+          1
+        ],
+        [
+          "Force Disarm",
+          1
+        ],
+        [
+          "Force Lightning",
+          4
+        ],
+        [
+          "Force Slam",
+          1
+        ],
+        [
+          "Force Thrust",
+          1
+        ],
+        [
+          "Move Object",
+          3
+        ],
+        [
+          "Rebuke",
+          2
+        ],
+        [
+          "Surge",
+          3
+        ],
+        [
+          "Vital Transfer",
+          1
+        ]
+      ],
+      "countReconciliation": "MATCH",
+      "powerCatalogIdShapeReview": 1,
+      "status": "SOURCE_AND_COUNT_RECONCILED__REAL_V2_ITEMS_NOT_HYDRATED"
+    },
+    {
+      "npc": "Dark Side Marauder",
+      "sourceId": "swse-core-rulebook-p284-dark-side-marauder",
+      "printedPage": 284,
+      "wisdom": 14,
+      "wisdomModifier": 2,
+      "forceTrainingAcquisitions": 1,
+      "forceTrainingFeatOwnedIds": [
+        "66f0d13ff99ad725"
+      ],
+      "grantedPowerSlotsPerFeat": 3,
+      "expectedSuiteInstances": 3,
+      "printedSuiteInstances": 3,
+      "distinctNamedPowers": 2,
+      "printedClause": "Force Powers Known (Use the Force +8): dark rage (2), surge",
+      "powers": [
+        [
+          "Dark Rage",
+          2
+        ],
+        [
+          "Surge",
+          1
+        ]
+      ],
+      "countReconciliation": "MATCH",
+      "powerCatalogIdShapeReview": 2,
+      "status": "SOURCE_AND_COUNT_RECONCILED__REAL_V2_ITEMS_NOT_HYDRATED"
+    }
+  ],
+  "productionItemsWritten": 0
+}

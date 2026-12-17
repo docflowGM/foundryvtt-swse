@@ -1,0 +1,27 @@
+sourceId,npc,printedPage,printedBAB,independentClassBAB,babDelta,weaponUnits,armorUnits,equipmentUnits,equipmentClaimRows,attachmentIntents,inventoryReviewClaims,sourceNotes,classItemsVerified,featTalentItemsVerified,forceItemsVerified,actualV2Calculated,ownershipCertified
+swse-core-rulebook-p261-darth-vader-episode-iv,Darth Vader (Episode IV),261,17,18,1,1,1,7,4,1,0,1,False,False,False,False,False
+swse-core-rulebook-p262-obi-wan-kenobi-episode-iii,Obi-Wan Kenobi (Episode III),262,14,14,0,1,0,3,3,0,0,1,False,False,False,False,False
+swse-core-rulebook-p263-senator-padm-amidala-episode-iii,Senator Padmé Amidala (Episode III),263,7,7,0,1,0,1,1,0,0,2,False,False,False,False,False
+swse-core-rulebook-p264-luke-skywalker-episode-vi,Luke Skywalker (Episode VI),264,9,9,0,2,0,4,4,0,1,2,False,False,False,False,False
+swse-core-rulebook-p264-leia-organa-episode-vi,Leia Organa (Episode VI),264,8,8,0,1,0,3,3,0,0,1,False,False,False,False,False
+swse-core-rulebook-p265-han-solo-episode-vi,Han Solo (Episode VI),265,9,9,0,1,0,2,2,1,0,1,False,False,False,False,False
+swse-core-rulebook-p266-chewbacca-episode-vi,Chewbacca (Episode VI),266,7,7,0,1,0,2,2,0,0,0,False,False,False,False,False
+swse-core-rulebook-p267-lando-calrissian-episode-vi,Lando Calrissian (Episode VI),267,6,6,0,1,0,1,1,0,0,1,False,False,False,False,False
+swse-core-rulebook-p268-yoda-episode-iii,Yoda (Episode III),268,20,20,0,1,0,0,0,0,0,2,False,False,False,False,False
+swse-core-rulebook-p269-emperor-palpatine-episode-iii,Emperor Palpatine (Episode III),269,18,18,0,1,0,1,1,0,0,1,False,False,False,False,False
+swse-core-rulebook-p270-boba-fett-episode-iv,Boba Fett (Episode IV),270,14,14,0,10,1,4,4,2,0,4,False,False,False,False,False
+swse-core-rulebook-p271-general-grievous,General Grievous,271,13,14,1,5,0,0,0,0,0,2,False,False,False,False,False
+swse-core-rulebook-p279-stormtrooper,Stormtrooper,279,3,3,0,2,1,2,2,0,0,0,False,False,False,False,False
+swse-core-rulebook-p279-scout-trooper,Scout Trooper,279,4,4,0,3,1,4,4,2,0,1,False,False,False,False,False
+swse-core-rulebook-p279-heavy-stormtrooper,Heavy Stormtrooper,279,6,6,0,2,1,5,3,0,0,1,False,False,False,False,False
+swse-core-rulebook-p280-imperial-officer,Imperial Officer,280,6,6,0,1,0,2,2,0,0,1,False,False,False,False,False
+swse-core-rulebook-p280-rebel-trooper,Rebel Trooper,280,2,2,0,1,1,1,1,0,0,0,False,False,False,False,False
+swse-core-rulebook-p281-elite-rebel-trooper,Elite Rebel Trooper,281,4,4,0,3,1,1,1,0,0,0,False,False,False,False,False
+swse-core-rulebook-p281-clone-trooper,Clone Trooper,281,4,4,0,1,1,1,1,0,0,0,False,False,False,False,False
+swse-core-rulebook-p282-clone-trooper-commander,Clone Trooper Commander,282,7,7,0,3,1,3,3,0,0,0,False,False,False,False,False
+swse-core-rulebook-p282-arc-trooper,ARC Trooper,282,10,10,0,8,1,2,2,0,0,1,False,False,False,False,False
+swse-core-rulebook-p282-assassin,Assassin,282,3,3,0,4,0,4,4,1,0,0,False,False,False,False,False
+swse-core-rulebook-p283-bounty-hunter,Bounty Hunter,283,8,8,0,4,1,4,4,1,0,1,False,False,False,False,False
+swse-core-rulebook-p283-crime-lord,Crime Lord,283,5,5,0,2,0,2,2,0,0,2,False,False,False,False,False
+swse-core-rulebook-p284-dark-side-marauder,Dark Side Marauder,284,4,4,0,2,1,1,1,0,0,1,False,False,False,False,False
+swse-core-rulebook-p284-thug,Thug,284,1,1,0,2,0,0,0,0,0,0,False,False,False,False,False

@@ -1,0 +1,21 @@
+{
+  "schema": "swse.core26.gate09.summary/1.0",
+  "pinnedCommit": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
+  "actors": 26,
+  "ownership": {
+    "weapons": 64,
+    "armor": 12,
+    "equipment": 55
+  },
+  "sourceAttachmentLinks": 8,
+  "grievousSystemClaimCategories": 7,
+  "blockerActors": 2,
+  "blockers": [
+    "Luke Skywalker: pinned ordinary Flight Suit omits source +1 equipment Fortitude metadata",
+    "General Grievous: installed cyborg systems not materialized through V2 droid-part authority"
+  ],
+  "gate06Integrated": false,
+  "realPackStaged": false,
+  "githubUpdated": false,
+  "foundryRuntimeCertified": false
+}

@@ -1,0 +1,21 @@
+{
+  "npcs": 26,
+  "gate14FeatureItemIntents": 387,
+  "gate14ImmediateBlockers": 10,
+  "forceTrainingFeatAcquisitions": 14,
+  "forceActors": 6,
+  "printedForcePowerInstances": 60,
+  "namedForcePowerInstancesMappedToCatalog": 60,
+  "forcePowerLiveIdReviewInstances": 3,
+  "linguistFeatAcquisitions": 5,
+  "linguistActors": 5,
+  "linguistLanguageSlots": 17,
+  "intelligenceBonusLanguageSlots": 12,
+  "printedLanguageTotal": 34,
+  "printedNamedLanguages": 29,
+  "printedAliasCandidateInstances": 3,
+  "printedUnnamedLanguageSlots": 5,
+  "actorPayloadsHydrated": 0,
+  "foundryRuntimeCertified": 0,
+  "scope": "source-count/canonical-name reconciliation only; no constructed real V2 Actors"
+}

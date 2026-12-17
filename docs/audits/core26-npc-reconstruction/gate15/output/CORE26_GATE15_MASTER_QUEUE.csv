@@ -1,0 +1,27 @@
+npc,printedPage,gate14FeatureItemIntents,gate14FeatureBlockers,forceTrainingAcquisitions,forcePowerInstancesPrinted,forcePowerSlotsExpected,forcePowerNameCatalogMatched,forcePowerCatalogIdShapeReview,linguistAcquisitions,linguistLanguageSlotsExpected,printedLanguageTotal,printedLanguageAliasesPending,printedUnnamedLanguagesPending,entitlementsNumericallyReconciled,embeddedV2OwnershipCertified,actorReadyForImport,foundryRuntimeCertified
+Darth Vader (Episode IV),261,24,0,3,9,9,9,0,0,0,0,0,0,True,False,False,False
+Obi-Wan Kenobi (Episode III),262,20,0,3,9,9,9,0,0,0,0,0,0,True,False,False,False
+Senator Padmé Amidala (Episode III),263,18,1,0,0,0,0,0,1,3,6,1,0,True,False,False,False
+Luke Skywalker (Episode VI),264,19,0,1,3,3,3,0,0,0,0,0,0,True,False,False,False
+Leia Organa (Episode VI),264,19,1,0,0,0,0,0,1,3,6,1,0,True,False,False,False
+Han Solo (Episode VI),265,20,0,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+Chewbacca (Episode VI),266,19,0,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+Lando Calrissian (Episode VI),267,15,1,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+Yoda (Episode III),268,26,2,3,18,18,18,0,0,0,0,0,0,True,False,False,False
+Emperor Palpatine (Episode III),269,26,2,3,18,18,18,1,1,5,10,1,0,True,False,False,False
+Boba Fett (Episode IV),270,22,2,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+General Grievous,271,23,0,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+Stormtrooper,279,6,1,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+Scout Trooper,279,7,0,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+Heavy Stormtrooper,279,7,0,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+Imperial Officer,280,12,0,0,0,0,0,0,1,2,4,0,0,True,False,False,False
+Rebel Trooper,280,6,0,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+Elite Rebel Trooper,281,7,0,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+Clone Trooper,281,6,0,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+Clone Trooper Commander,282,12,0,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+ARC Trooper,282,15,0,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+Assassin,282,11,0,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+Bounty Hunter,283,14,0,0,0,0,0,0,0,0,0,0,0,True,False,False,False
+Crime Lord,283,16,0,0,0,0,0,0,1,4,8,0,5,True,False,False,False
+Dark Side Marauder,284,12,0,1,3,3,3,2,0,0,0,0,0,True,False,False,False
+Thug,284,5,0,0,0,0,0,0,0,0,0,0,0,True,False,False,False

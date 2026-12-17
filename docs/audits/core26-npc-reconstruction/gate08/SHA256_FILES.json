@@ -1,0 +1,16 @@
+{
+  "pinnedCommit": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
+  "sha256": {
+    "README_CORE26_GATE08.md": "0685b8af63d5c0e2c7d005607a953aa085a295a18c5d409193afd65e33e08429",
+    "CORE26_GATE08_REPORT.md": "92b0cddb2088336e92712cf173827d38ed7c7a42209c5f3d466b3eb7eab1bb77",
+    "GATE08_TEST_RESULTS.txt": "ed568a9ccbfa6a982ba0a98dcb61a839a4f089fc34a0de5a789e784f903a44de",
+    "data/CORE26_CANONICAL_PHYSICAL_INVENTORY_PLAN.json": "e385e65f7b9166e70b33ee858995315788498b66f75af307199a2da304042183",
+    "data/CORE26_COMBAT_OWNERSHIP_PLAN.json": "2e857c1e8e3ee03770ba2cdaf9d7e4f2760399906b6da6f7fe2f2e8faf0a129d",
+    "data/CORE26_COMBAT_OWNERSHIP_MATRIX.csv": "efbad5fac7ba5be1657cd0686d6be5daf640cb62720d772a3699cc056c544dcf",
+    "data/CORE26_COMBAT_OWNERSHIP_GATE08_SUMMARY.json": "7901392cb9b5695c266142d420732a05be7189726c8c9c689574cbc03c143074",
+    "tools/build_core26_combat_ownership_plan.py": "95cb971371d1ff4ba0726df3e39dfd52295e6ce22e173b37cf7fac6878d0fdd9",
+    "tools/create_gate08_report.py": "878ba9cf6c1bec94bdf9d873aae14ac525e885408ecc44a413a3adcf43b33faf",
+    "tools/stage_core26_canonical_inventory.mjs": "1324f8316df2071d2411b5a1952104c3deca66452eddfc2c2b774542c9478131",
+    "tests/test_inventory_gate08.py": "96179654c8f20590ff141263794dee74785ae388620724ff8251f2f3d45458de"
+  }
+}

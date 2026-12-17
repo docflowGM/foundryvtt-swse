@@ -1,0 +1,39 @@
+{
+  "schema": "swse.core26.gate15.github-pinned-drift/1.0",
+  "historicalBaseline": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
+  "currentMain": "b7b3d6c67510a9553a8d292256fcce7be1406f07",
+  "comparison": "main ahead 236 commits, behind 0 at 2026-12-17 verification; compare response capped file list at 300",
+  "blobComparisons": {
+    "packs/forcepowers.db": {
+      "historical": "38464dcb0b950fd4f18369a86cf967f21757b51e",
+      "main": "38464dcb0b950fd4f18369a86cf967f21757b51e"
+    },
+    "packs/languages.db": {
+      "historical": "f0fae5b02da9b5f2da0954b2cb1e59a3783212e7",
+      "main": "f0fae5b02da9b5f2da0954b2cb1e59a3783212e7"
+    },
+    "packs/feats.db": {
+      "historical": "bde912592fb08037543f53d899ea08093f443efe",
+      "main": "a1b58f8be0e0756cc83dab0f4f3aa9a0b3ea02a4"
+    },
+    "packs/talents.db": {
+      "historical": "02df9d0d169076136229f1478ecd0ae673471052",
+      "main": "499eb9b23bb263aba639b984c0d1e3ab8144e605"
+    },
+    "data/force-powers.json": {
+      "historical": "610eed00e279c73e58954ce882a4290c926783c0",
+      "main": "610eed00e279c73e58954ce882a4290c926783c0"
+    },
+    "data/languages.json": {
+      "historical": "e694a855dcf7ee7ce74ca8f105506ac53612c93c",
+      "main": "e694a855dcf7ee7ce74ca8f105506ac53612c93c"
+    }
+  },
+  "conclusion": "Force and language catalog packs are byte-identical by Git blob SHA between historical and current main. Feat/talent packs have changed. This is NOT whole-codebase or embedded-Item runtime equivalence.",
+  "sourceFileHashes": {
+    "gate14ManifestSha256": "fccad8ba3950690bd3eed91510fca62f759063579af6e0db28bd78b656d87f41",
+    "gate15SourceAssertionSha256": "4abaab36f54379d72ea0c5a4b13333766559b75c0ac5ac2c7f38d2208c0819c5",
+    "gate15CatalogEvidenceSha256": "d78e7c731848801cf5d85832f67b1faf1e6d33b69743e0eefb2c505071374d50"
+  },
+  "repoWrites": 0
+}

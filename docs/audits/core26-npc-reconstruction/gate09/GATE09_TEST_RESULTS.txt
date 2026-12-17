@@ -1,0 +1,38 @@
+test_01_26_actors_unique (test_inventory_gate08.CombatOwnershipContracts.test_01_26_actors_unique) ... ok
+test_02_core_plan_has_no_unnamed_canonical_weapon (test_inventory_gate08.CombatOwnershipContracts.test_02_core_plan_has_no_unnamed_canonical_weapon) ... ok
+test_03_vader_one_physical_saber (test_inventory_gate08.CombatOwnershipContracts.test_03_vader_one_physical_saber) ... ok
+test_04_grievous_four_lightsabers (test_inventory_gate08.CombatOwnershipContracts.test_04_grievous_four_lightsabers) ... ok
+test_05_boba_five_shots_one_flamethrower_four_grenades (test_inventory_gate08.CombatOwnershipContracts.test_05_boba_five_shots_one_flamethrower_four_grenades) ... ok
+test_06_nested_medpac_materialized (test_inventory_gate08.CombatOwnershipContracts.test_06_nested_medpac_materialized) ... ok
+test_07_han_scope_as_equipment_not_weapon (test_inventory_gate08.CombatOwnershipContracts.test_07_han_scope_as_equipment_not_weapon) ... ok
+test_08_test_fixture_stage_succeeds (test_inventory_gate08.CombatOwnershipContracts.test_08_test_fixture_stage_succeeds) ... ok
+test_09_nonweapon_items_unchanged (test_inventory_gate08.CombatOwnershipContracts.test_09_nonweapon_items_unchanged) ... ok
+test_10_canonical_weapon_items_have_catalog_source (test_inventory_gate08.CombatOwnershipContracts.test_10_canonical_weapon_items_have_catalog_source) ... ok
+test_11_natural_synthetic_not_cloned (test_inventory_gate08.CombatOwnershipContracts.test_11_natural_synthetic_not_cloned) ... ok
+test_12_variant_item_removed_and_no_attack_profiles_embedded (test_inventory_gate08.CombatOwnershipContracts.test_12_variant_item_removed_and_no_attack_profiles_embedded) ... ok
+test_12b_canonical_weapons_have_no_printed_override (test_inventory_gate08.CombatOwnershipContracts.test_12b_canonical_weapons_have_no_printed_override) ... ok
+test_12c_genuine_species_natural_weapon_preserved (test_inventory_gate08.CombatOwnershipContracts.test_12c_genuine_species_natural_weapon_preserved) ... ok
+test_12d_staged_packs_idempotent (test_inventory_gate08.CombatOwnershipContracts.test_12d_staged_packs_idempotent) ... ok
+test_12e_no_stored_attack_actions (test_inventory_gate08.CombatOwnershipContracts.test_12e_no_stored_attack_actions) ... ok
+test_12f_double_attack_feat_is_kept_but_not_a_separate_weapon (test_inventory_gate08.CombatOwnershipContracts.test_12f_double_attack_feat_is_kept_but_not_a_separate_weapon) ... ok
+test_12g_missile_ammo_canonical_not_duplicate_item (test_inventory_gate08.CombatOwnershipContracts.test_12g_missile_ammo_canonical_not_duplicate_item) ... ok
+test_12h_missing_missile_ammo_schema_fail_closed (test_inventory_gate08.CombatOwnershipContracts.test_12h_missing_missile_ammo_schema_fail_closed) ... ok
+test_13_repo_snapshot_unchanged (test_inventory_gate08.CombatOwnershipContracts.test_13_repo_snapshot_unchanged) ... ok
+test_14_output_inside_source_blocked (test_inventory_gate08.CombatOwnershipContracts.test_14_output_inside_source_blocked) ... ok
+test_15_real_pin_is_required (test_inventory_gate08.CombatOwnershipContracts.test_15_real_pin_is_required) ... ok
+test_16_catalog_missing_fail_closed (test_inventory_gate08.CombatOwnershipContracts.test_16_catalog_missing_fail_closed) ... ok
+test_17_determinism (test_inventory_gate08.CombatOwnershipContracts.test_17_determinism) ... ok
+test_eight_explicit_mount_relationship_intents (test_inventory_gate09.Gate09SourceOwnershipContracts.test_eight_explicit_mount_relationship_intents) ... ok
+test_gate09_deterministic_builder (test_inventory_gate09.Gate09SourceOwnershipContracts.test_gate09_deterministic_builder) ... ok
+test_grievous_cyborg_system_claims_not_counterfeit_battle_armor (test_inventory_gate09.Gate09SourceOwnershipContracts.test_grievous_cyborg_system_claims_not_counterfeit_battle_armor) ... ok
+test_input_hashes_unchanged (test_inventory_gate09.Gate09SourceOwnershipContracts.test_input_hashes_unchanged) ... ok
+test_luke_fortitude_metadata_gap_is_explicit (test_inventory_gate09.Gate09SourceOwnershipContracts.test_luke_fortitude_metadata_gap_is_explicit) ... ok
+test_luke_ordinary_flight_suit_is_owned_equipment (test_inventory_gate09.Gate09SourceOwnershipContracts.test_luke_ordinary_flight_suit_is_owned_equipment) ... ok
+test_missing_source_attachment_host_fails_closed (test_inventory_gate09.Gate09SourceOwnershipContracts.test_missing_source_attachment_host_fails_closed) ... ok
+test_source_plan_26_64_12_55 (test_inventory_gate09.Gate09SourceOwnershipContracts.test_source_plan_26_64_12_55) ... ok
+test_vader_source_armor_override_syncs_all_schema_mirrors (test_inventory_gate09.Gate09SourceOwnershipContracts.test_vader_source_armor_override_syncs_all_schema_mirrors) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 1.825s
+
+OK
