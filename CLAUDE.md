@@ -324,3 +324,24 @@ After changes:
 4. Include the generated snapshot in the development PR; no separate architecture-only commit for trivial edits.
 
 The graph and published snapshot are navigation and diagnostic references. They do not supersede the source code, the V2 contracts, rules authorities or verified runtime behavior. Static findings are leads, never permission to modify or delete code. Orphan candidates are not proof of dead code. `publish` never commits or pushes.
+
+
+---
+
+## SWSE V2 — Architectural Realignment and Orphan Preservation Policy (owner direction, 2026-12-17)
+
+**Scope.** The architecture remediation program is an architectural integration and structural-integrity investigation. It is not a game-mechanics audit, a test-certification campaign, feature development, a style or performance cleanup, or a file-count reduction. The central question: *are components disconnected, incorrectly connected, duplicated, or owned by the wrong V2 authority, and what brings the architecture into alignment?*
+
+**Investigate:** disconnected functionality; broken connections (imports, exports, registrations, hooks, dynamic loaders); architectural ownership; competing implementations; legacy remnants; incomplete integration; dependency boundaries.
+
+**Out of scope** (record in the existing backlog and continue): rules certification, exhaustive mechanical testing, feature work, cosmetic UX, broad performance work, unrelated style cleanup, deleting files to shrink the repository, repairing every unused export. Tests are supporting evidence for structural changes; use focused regression tests to prove a repaired connection or consolidated authority.
+
+**Phases** (applied subsystem by subsystem): A — Connection Integrity; B — Canonical Ownership; C — Reconnection and Consolidation; D — Structural Validation (existing gates plus targeted regression tests).
+
+**Use every part of the buffalo.** The orphan candidates and unused-export candidates are an investigation queue, never a deletion queue. Static unreachability is not uselessness. Preserve useful functionality, but integrate it into the correct V2 single source of truth rather than reactivating a competing authority. Recover functionality only where it belongs in the intended architecture; record unrelated opportunities separately instead of expanding the system. Retain incomplete work that has a documented purpose, and audit documents holding unresolved work. Remove obsolete or redundant code only after dependencies, the replacement and remaining responsibilities are verified, and only with owner approval. A module that works and belongs where it is is left alone.
+
+**Per-candidate audit** (purpose, reachability, value, ownership, disposition) and the reporting format (**Code removed** and **Value recovered** reported separately) are defined in `docs/audits/architecture-remediation-tracker.md`. Reconcile against `docs/audits/h1-module-disposition-review.md`, whose dispositions are proposals, not authorization.
+
+**Broken imports.** Before repairing one, establish whether the component is meant to be operational. Preserve historical audit artifacts and intentional failure-first specifications rather than reactivating them. The Architecture Doctor must classify findings accurately (existing-but-outside-graph, archived evidence, intentional specification, genuine broken connection) with explicit evidence or narrowly scoped rules, not broad directory exclusions that could hide future defects.
+
+**Working method.** Consult the graph, then verify against source, Foundry loading mechanisms, V2 contracts and prior audits. Prefer coherent subsystem PRs with blast-radius analysis. No compatibility shims or duplicate authorities to preserve obsolete architecture. Route ambiguous rules questions to `docs/audits/swse-rules-decisions-pending.md`. Never merge a PR or begin destructive cleanup without the owner's explicit approval (a merge authorization applies only to the PR it names).
