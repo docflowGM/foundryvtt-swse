@@ -2030,7 +2030,7 @@ export function buildConceptSheetViewModel(context = {}) {
         { label: 'Homeworld', value: identity.homeworld || 'Unknown' },
         { label: 'Background', value: identity.background || 'Unrecorded' },
         { label: 'Player', value: identity.player || 'Unassigned' },
-        { label: 'Class Track', value: context.classDisplay || identity.class || 'Unclassified' },
+        { label: 'Class', value: context.classDisplay || identity.class || 'Unclassified' },
         { label: 'Languages', value: languages.length ? languages.join(' · ') : 'Basic only' }
       ],
       heroMetrics: [

@@ -12,7 +12,7 @@
   <div class="prog-final-droid__status-banner prog-final-droid__status-banner--finalization">
     <i class="fas fa-robot"></i>
     <div>
-      <strong>Final Droid Configuration Pass</strong>
+      <strong>Review Droid Build</strong>
       <p>Review your droid build. Once confirmed, you cannot make changes.</p>
     </div>
   </div>
@@ -43,7 +43,7 @@
       <span class="metric-value">{{presentation.buildTotals.totalWeight}} kg</span>
     </div>
     <div class="metric-chip {{#if (lt creditsRemaining 0)}}metric-chip--warning{{/if}}">
-      <span class="metric-label">Dedicated Budget Remaining</span>
+      <span class="metric-label">Build Credits Remaining</span>
       <span class="metric-value">{{creditsRemaining}} / {{creditsBase}} cr</span>
     </div>
   </div>
@@ -60,7 +60,7 @@
 
   {{!-- SELECTED SYSTEMS SUMMARY --}}
   <div class="prog-final-droid__systems-summary">
-    <h3>Current Build Configuration</h3>
+    <h3>Droid Build</h3>
 
     {{#if presentation.selectedSystems.locomotion}}
       <div class="system-summary-item">

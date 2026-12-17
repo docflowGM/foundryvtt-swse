@@ -191,7 +191,7 @@ export class GMApprovalsSurfaceController {
         .filter((change) => change.changed);
 
       if (!changes.length) {
-        changeList.innerHTML = '<p class="gm-approval-empty-note" data-approval-change-empty>No edits yet. Change fields in the summary packet to build the adjustment list.</p>';
+        changeList.innerHTML = '<p class="gm-approval-empty-note" data-approval-change-empty>No edits yet. Change fields in the request details to build the adjustment list.</p>';
         return;
       }
 

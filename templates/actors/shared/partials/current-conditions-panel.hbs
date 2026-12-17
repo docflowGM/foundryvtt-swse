@@ -1,6 +1,6 @@
 {{#if currentConditions.hasCards}}
   <div class="current-condition-notes current-conditions-panel" data-component="current-conditions-panel">
-    <div class="current-condition-notes__title">Current Conditions &amp; Effects</div>
+    <div class="current-condition-notes__title">Conditions &amp; Effects</div>
     <div class="current-conditions-panel__list">
       {{#each currentConditions.cards as |condition|}}
         <article class="current-condition-note current-condition-note--{{condition.severity}} current-condition-card current-condition-card--{{condition.type}}" data-condition-note="{{condition.id}}">
