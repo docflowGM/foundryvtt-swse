@@ -252,8 +252,11 @@ export const NAMESPACE_ALIASES = Object.freeze({
   spawn: 'gm spawn'
 });
 
-/** `/dice` opens the Dice Console launcher; it is not one of the 150 catalog commands. */
-export const LAUNCHER_ALIASES = Object.freeze({ dice: 'dice-console' });
+/**
+ * Launchers outside the 150 catalog commands: `/dice` opens the Dice Console; `/testbot` opens the GM-only Playtest Bot QA
+ * Console (development checkouts only; bound in scripts/infrastructure/hooks/playtest-bot-launcher.js).
+ */
+export const LAUNCHER_ALIASES = Object.freeze({ dice: 'dice-console', testbot: 'playtest-console' });
 
 /** Foundry core chat commands that SWSE must never claim. */
 export const RESERVED_NATIVE_COMMANDS = Object.freeze(['r', 'roll', 'gmroll', 'blindroll', 'selfroll', 'publicroll', 'w', 'whisper', 'ic', 'ooc', 'emote', 'em', 'me', 'macro', 'help']);

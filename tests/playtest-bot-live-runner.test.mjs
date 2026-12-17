@@ -8,7 +8,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { buildProfile } from '../tools/playtest-bot/core/guards.mjs';
+import { buildProfile, scanHouseRules } from '../tools/playtest-bot/core/guards.mjs';
 import { classifyActor, createLedger, isSessionEvidence, LEDGER_EVENT, OWNERSHIP } from '../tools/playtest-bot/core/ledger.mjs';
 import { STARTING_CLASSES, STATUS, SUITE } from '../tools/playtest-bot/core/scenario.mjs';
 import { createLiveRunner, RUN_MODE } from '../tools/playtest-bot/live/live-runner.mjs';
@@ -60,6 +60,7 @@ function makeHost({ allowlist = [WORLD], profileStatus = 'CAPTURED', rules = RUL
     : { schema: 'swse-playtest-house-rule-profile-v1', profileId: 'baseline-fresh-world-v13', status: profileStatus, values: null };
 
   let lu = 0;
+  let currentRules = rules;
   /** Fake level-up port: Confirm advances the world actor exactly as a finalization would (fake), per the intent. */
   function levelupPort(launch) {
     const actor = launch.actor;
@@ -109,7 +110,9 @@ function makeHost({ allowlist = [WORLD], profileStatus = 'CAPTURED', rules = RUL
     environment: async () => ({ worldId, foundryVersion: '13.test', foundryBuild: 0, swseVersion: 'test' }),
     loadAllowlist: async () => allowlist,
     loadProfile: async () => profile,
-    houseRules: async () => rules,
+    houseRules: async () => currentRules,
+    houseRuleDefaults: async () => RULES,
+    setRules(next) { currentRules = next; },
     loadOracleSource: async () => (await import('../tools/playtest-bot/oracle/chargen-oracle.mjs')).loadCoreSource(),
     featChoiceRegistryState: () => 'loaded',
     sessionIdContract: async () => ({ ok: sessionContractOk, evidence: sessionContractOk ? 'fixed (fake)' : "shell passes dataset.sessionId || 'unknown' (fake)" }),
@@ -178,6 +181,18 @@ test('refuses before launching anything when the world is not allowlisted', asyn
   assert.deepEqual(host.calls, [], 'no environment, port or shell was created');
 });
 
+test('with no allowlist file any world may be used, but only with the typed confirmation of that world', async () => {
+  const host = makeHost({ allowlist: null, worldId: 'my-own-test-world' });
+  const runner = createLiveRunner(host);
+  const refused = await runner.run({ runSeed: 's', count: 5, confirmedWorldId: '', mode: RUN_MODE.PROBE });
+  assert.equal(refused.refused, true);
+  assert.ok(refused.problems.some((p) => /confirmation/.test(p)));
+  assert.deepEqual(host.calls, [], 'nothing launched without the confirmation');
+  const ok = await runner.run({ runSeed: 's', count: 5, confirmedWorldId: 'my-own-test-world', mode: RUN_MODE.PROBE });
+  assert.equal(ok.refused, false);
+  assert.equal(ok.run.results.filter((r) => r.suite === SUITE.CHARGEN).length, 5);
+});
+
 test('refuses when the operator confirmation names another world, or the user is not a GM', async () => {
   const host = makeHost();
   const r = await createLiveRunner(host).run({ runSeed: 's', count: 5, confirmedWorldId: 'typo', mode: RUN_MODE.PROBE });
@@ -188,10 +203,10 @@ test('refuses when the operator confirmation names another world, or the user is
   assert.deepEqual(host.calls, []);
 });
 
-test('refuses every run while the baseline profile is UNCAPTURED, and on any house-rule difference', async () => {
+test('refuses a run with neither a committed profile nor a house-rule scan, and on any difference from a committed profile', async () => {
   const uncaptured = await createLiveRunner(makeHost({ profileStatus: 'UNCAPTURED' })).run({ runSeed: 's', count: 5, confirmedWorldId: WORLD, mode: RUN_MODE.PROBE });
   assert.equal(uncaptured.refused, true);
-  assert.ok(uncaptured.problems.some((p) => /UNCAPTURED/.test(p)));
+  assert.ok(uncaptured.problems.some((p) => /not been scanned/.test(p)));
   const differs = await createLiveRunner(makeHost({ rules: { ...RULES, pointBuyPool: 28 } })).run({ runSeed: 's', count: 5, confirmedWorldId: WORLD, mode: RUN_MODE.PROBE });
   assert.equal(differs.refused, true);
   assert.equal(differs.checks.profileCheck.differences[0].key, 'pointBuyPool');
@@ -483,4 +498,61 @@ test('reload verification after level-ups compares each actor with its latest sn
   assert.equal(v.refused, false);
   assert.equal(v.checked.length, 5, 'one check per actor, not per transition');
   assert.equal(v.run.reloadVerification.status, 'PASS');
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// House-rule scan as baseline (owner direction 2026-12-17)
+// ---------------------------------------------------------------------------------------------------------------------
+
+const scanOf = (values) => scanHouseRules({ values, defaults: RULES, capturedFrom: { worldId: WORLD } });
+
+test('with no committed profile the console scan is the baseline; the run records its source and non-default settings', async () => {
+  const custom = { ...RULES, pointBuyPool: 28 };
+  const host = makeHost({ profileStatus: 'UNCAPTURED', rules: custom });
+  const runner = createLiveRunner(host);
+  assert.equal((await runner.run({ runSeed: 's', count: 5, confirmedWorldId: WORLD, mode: RUN_MODE.PROBE })).refused, true, 'no scan, no committed profile: refused');
+  const { refused, run } = await runner.run({ runSeed: 's', count: 5, confirmedWorldId: WORLD, mode: RUN_MODE.PROBE, sessionBaseline: scanOf(custom) });
+  assert.equal(refused, false);
+  assert.equal(run.environment.houseRuleProfile.source, 'session-scan');
+  assert.deepEqual(run.environment.houseRuleProfile.nonDefault, [{ key: 'pointBuyPool', value: 28, default: 32 }]);
+  assert.equal(run.houseRuleBaseline.fingerprint, scanOf(custom).fingerprint);
+});
+
+test('a committed CAPTURED profile still takes precedence over the scan', async () => {
+  const host = makeHost({ rules: { ...RULES, pointBuyPool: 28 } });
+  const r = await createLiveRunner(host).run({ runSeed: 's', count: 5, confirmedWorldId: WORLD, mode: RUN_MODE.PROBE, sessionBaseline: scanOf({ ...RULES, pointBuyPool: 28 }) });
+  assert.equal(r.refused, true, 'world differs from the committed profile');
+  assert.equal(r.checks.profileSource, 'committed');
+});
+
+test('a house rule changed after the scan refuses the run; a change during the run stops the remaining scenarios', async () => {
+  const host = makeHost({ profileStatus: 'UNCAPTURED', stampedSessionId: 'session' });
+  const runner = createLiveRunner(host);
+  const scan = scanOf(RULES);
+  host.setRules({ ...RULES, pointBuyPool: 30 });
+  const before = await runner.run({ runSeed: 's', count: 5, confirmedWorldId: WORLD, mode: RUN_MODE.FINALIZE, sessionBaseline: scan });
+  assert.equal(before.refused, true);
+  assert.ok(before.problems.some((p) => /Rescan house rules/.test(p)));
+  host.setRules(RULES);
+  let done = 0;
+  const { run } = await runner.run({ runSeed: 's', count: 5, confirmedWorldId: WORLD, mode: RUN_MODE.FINALIZE, sessionBaseline: scan,
+    onProgress: (p) => { if (p.status && (done += 1) === 2) host.setRules({ ...RULES, pointBuyPool: 30 }); } });
+  const chargen = run.results.filter((r) => r.suite === SUITE.CHARGEN);
+  assert.deepEqual(chargen.map((r) => r.status), [STATUS.PASS, STATUS.PASS, STATUS.BLOCKED, STATUS.BLOCKED, STATUS.BLOCKED]);
+  assert.ok(chargen.slice(2).every((r) => r.reason === 'HOUSE_RULE_PROFILE_MISMATCH'));
+  assert.equal(host.world.size, 2, 'no actor created after the change');
+});
+
+test('level-up runs under the house rules recorded by its chargen run, not a newer scan', async () => {
+  const host = makeHost({ profileStatus: 'UNCAPTURED', stampedSessionId: 'session' });
+  const runner = createLiveRunner(host);
+  const { run } = await runner.run({ runSeed: 's', count: 5, confirmedWorldId: WORLD, mode: RUN_MODE.FINALIZE, sessionBaseline: scanOf(RULES) });
+  const changed = { ...RULES, pointBuyPool: 30 };
+  host.setRules(changed);
+  const lu = await runner.runLevelup({ runId: run.runId, confirmedWorldId: WORLD, sessionBaseline: scanOf(changed) });
+  assert.equal(lu.refused, true, 'rules differ from those the actors were created under');
+  host.setRules(RULES);
+  const ok = await runner.runLevelup({ runId: run.runId, confirmedWorldId: WORLD, sessionBaseline: scanOf(changed) });
+  assert.equal(ok.refused, false);
+  assert.equal(ok.run.results.filter((r) => r.suite === SUITE.LEVELUP_BASE && r.status === STATUS.PASS).length, 20);
 });

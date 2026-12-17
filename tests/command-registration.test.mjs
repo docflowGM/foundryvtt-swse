@@ -18,7 +18,7 @@ globalThis.ui = { ...(globalThis.ui ?? {}), notifications: { warn() {}, error() 
 globalThis.ChatMessage = { create: async (d) => d, getSpeaker: () => ({ alias: 'SWSE' }), getWhisperRecipients: () => [] };
 const hook = registered[0].fn;
 for (const text of ['hello table', '/r 1d20', '/roll 2d6+3', '/gmroll 1d20', '/w gm hi', '/me waves', '/macro x', '']) assert.equal(hook({}, text), undefined, `${JSON.stringify(text)} is not claimed`);
-for (const text of ['/swse help', '/swse nonsense', '/levelup', '/skill stealth', '/dice']) assert.equal(hook({}, text), false, `${text} is claimed and suppressed`);
+for (const text of ['/swse help', '/swse nonsense', '/levelup', '/skill stealth', '/dice', '/testbot']) assert.equal(hook({}, text), false, `${text} is claimed and suppressed`);
 
 // runner/launcher registration is name-keyed: a second registration replaces rather than stacks
 const a = async () => ({ cancelled: true }); const b = async () => ({ cancelled: false });

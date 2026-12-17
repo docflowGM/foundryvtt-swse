@@ -206,3 +206,4 @@ function resolveFinalizationSessionId(sessionState) {
   - The shell-handoff check fails against the previous code: the shell handed over the DOM value.
   - Rolling suite on the fix branch: 1199/1199.
 - **Still open:** LIVE confirmation. The Playtest Bot's finalize gate (`foundry-host.mjs` `sessionIdContract`) opens once the served checkout contains the fix. The first finalize pilot then records the stamped id. Until #1229 is merged and served, live finalization stays refused.
+- **Merged (appended 2026-12-17):** the owner approved the merge and #1229 was merged into `main` as merge commit `1ba138b7` (head `92aba173`, which includes two merges of `main` made so the protected-contract check compared only the D-10 files). The served checkout needs this commit before the QA Console's finalize gate opens; LIVE confirmation of the stamped id is still pending.

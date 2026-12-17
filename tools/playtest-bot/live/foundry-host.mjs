@@ -63,14 +63,26 @@ export function createFoundryHost({ game = globalThis.game, storage = globalThis
       };
     },
 
+    /**
+     * Optional allowlist. No file (404) -> null: any world may be used with the typed confirmation. A file that exists
+     * restricts runs to its worlds; a file without a valid `worlds` array allows none (fails closed).
+     */
     async loadAllowlist() {
-      const data = await fetchJson(ALLOWLIST_URL);
+      const res = await fetch(`${ALLOWLIST_URL}?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null);
+      if (!res || res.status === 404) return null;
+      if (!res.ok) return [];
+      const data = await res.json().catch(() => null);
       return Array.isArray(data?.worlds) ? data.worlds.map(String) : [];
     },
     async loadProfile() { return fetchJson(PROFILE_URL); },
     async houseRules() {
       houseRuleService ??= (await import(`${SYS}/scripts/engine/system/HouseRuleService.js`)).HouseRuleService;
       return JSON.parse(JSON.stringify(houseRuleService.getAll()));
+    },
+    /** The system defaults HouseRuleService.getAll() iterates (read-only), to list settings a world has changed. */
+    async houseRuleDefaults() {
+      const { SETTINGS_DEFAULTS } = await import(`${SYS}/scripts/utils/settings-defaults.js`);
+      return JSON.parse(JSON.stringify(SETTINGS_DEFAULTS));
     },
     /** Build (not save) the baseline profile from this world's current values; the owner commits the downloaded file. */
     async captureProfile() {

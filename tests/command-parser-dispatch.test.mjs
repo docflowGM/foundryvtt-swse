@@ -23,6 +23,7 @@ const pay = P('/pay 250 @actor:"Han Solo"');
 assert.equal(pay.command.id, 'player.pay'); assert.equal(pay.args.amount, 250); assert.deepEqual(pay.targets, [{ kind: 'actor', value: 'Han Solo' }]);
 assert.equal(P('/swse pay 5 "Han Solo"').targets[0].value, 'Han Solo', 'quoted bare actor name is a target, not an argument');
 assert.equal(P('/dice').launcher, 'dice-console');
+assert.equal(P('/testbot').launcher, 'playtest-console');
 // Core Foundry commands are never claimed
 for (const native of ['/r 1d20', '/roll 2d6', '/gmroll 1d20', '/w Bob hi', '/ic hello']) assert.equal(P(native).code, 'NOT_SWSE', native);
 assert.equal(P('hello').code, 'NOT_A_COMMAND');
