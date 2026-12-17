@@ -659,7 +659,7 @@ Reviewed feats: **288** of 353 (unreviewed 65); convergence effects: 480. Open e
 | Registered hook APPENDS rules to the pack's rules | 48 |
 | ...of which the embedded copy carries a duplicate rule key (type+id) | 4 |
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
-| Named literally by an engine consumer (outside hooks/patches/UI/progression) | 111 |
+| Named literally by an engine consumer (outside hooks/patches/UI/progression) | 112 |
 
 Engine-contract evidence: 479 effect entries; 201 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 170 feats have an effect with no literal consumer; 56 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 303 are named by any test).
 

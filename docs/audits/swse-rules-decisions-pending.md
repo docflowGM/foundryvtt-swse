@@ -5841,3 +5841,6 @@ Given by the project owner (Doc) as an invariant of the whole feat and talent im
 - Open engineering item: the once-per-encounter limit is not enforced. `SkillEnforcementEngine.evaluate` is pure; recording a use needs the canonical caller `scripts/rolls/skills.js`, which is a protected file.
 - Proposed amendment (not applied, no rules ruling needed): the engine reports the exception it applied in `diagnostics`; the canonical caller records it through `EncounterUseTracker.markUsed` before rolling and refuses a second use in the same combat (same record-before-roll order as Gearhead). Quick Skill stays PARTIAL until then.
 - Status: awaiting a protected-amendment draft and owner approval; no rules decision outstanding. Resolution: blank.
+
+- **F05-AMEND-QS update (2026-12-16):** implementation draft prepared as P5C-RATCHET-AMEND-20 (see the ratchet document). Still no rules decision outstanding; status stays awaiting owner review of the protected diff. Resolution: pending merge.
+
