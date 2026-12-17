@@ -42,7 +42,7 @@ test('gallery remains a pure catalog preview with explicit selection', () => {
 });
 
 test('review clearly distinguishes authored preview from V2 confirmation', () => {
-  assert.match(review, /authored choices/i);
+  assert.match(review, /Preview only[\s\S]*final selections are checked/i);
   assert.match(review, /data-action="profile-apply"/);
   assert.match(review, /template\.blocked/);
   assert.match(review, /template\.canApply/);

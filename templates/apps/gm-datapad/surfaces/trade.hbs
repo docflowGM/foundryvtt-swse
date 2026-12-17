@@ -16,8 +16,8 @@
   </div>
 
   <div class="gm-phase6-command-strip gm-phase4-trade-strip {{#if tradeConsole.stats.failed}}is-critical{{else}}{{#if tradeConsole.stats.approvals}}is-warning{{/if}}{{/if}}">
-    <span><i class="fa-solid fa-shield-halved"></i> Atomic settlement watch</span>
-    <p>Trades remain all-or-nothing and continue routing through Messenger, TransactionEngine, and ActorEngine. If a settlement fails, no partial credits, items, or assets should be committed.</p>
+    <span><i class="fa-solid fa-shield-halved"></i> Trade Settlements</span>
+    <p>Trades are all-or-nothing. Failed settlements must not commit partial credits, items, or assets.</p>
   </div>
 
   <div class="trade-console-shell gm-phase6-major-shell gm-phase4-trade-workspace">
