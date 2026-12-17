@@ -55,7 +55,7 @@ const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', maxB
 // The baseline is PINNED to the commit that was audited. It never moves, even as production
 // code changes during the realignment program; use --current to census the live tree.
 const BASELINE_COMMIT = 'f734b4d33f0e7603856b262f06dd705cc02ab5b8';
-const SELF_PREFIXES = ['data/audits/architecture-census/', 'tools/architecture-census/', 'docs/audits/architecture-census/', 'docs/architecture/v2-contracts/'];
+const SELF_PREFIXES = ['data/audits/architecture-census/', 'tools/architecture-census/', 'docs/audits/architecture-census/', 'docs/architecture/v2-contracts/', 'docs/architecture/generated/'];
 // Repository registries that must list the audit's own new evidence files (the Phase 5C
 // classification test requires every data/audits/** file to be classified). Changes to
 // these files only register audit outputs; the baseline reads them as of the audited commit.
@@ -534,12 +534,17 @@ for (const f of FILES) {
 }
 
 // for unreachable runtime JS: does the file stem appear in any reachable JS/template/data text?
-const reachableText = [...content.entries()].filter(([f]) => fullReach.has(f) || patClosure.has(f) || /^(templates\/|packs\/|system\.json)/.test(f) || (f.startsWith('data/') && !f.startsWith('data/audits/'))).map(([, t]) => t).join('\n');
+const reachableFiles = [...content.entries()].filter(([f]) => fullReach.has(f) || patClosure.has(f) || /^(templates\/|packs\/|system\.json)/.test(f) || (f.startsWith('data/') && !f.startsWith('data/audits/')));
+// Performance (output-identical to reachableText.includes(stem) on the newline-joined corpus): a stem made only of
+// [\w$.-] characters can only occur inside one maximal run of those characters, so index distinct runs once.
+const runSet = new Set(); for (const [, t] of reachableFiles) for (const r of t.match(/[\w$.\-]+/g) || []) runSet.add(r);
+const runBlob = '\n' + [...runSet].join('\n') + '\n'; // runs never contain newlines, so a hit lies inside exactly one run
+const mentionedInRuntimeText = stem => /^[\w$.\-]+$/.test(stem) ? runBlob.includes(stem) : reachableFiles.some(([, t]) => t.includes(stem));
 for (const e of registry) {
   if (!e.imports || !e.path.startsWith('scripts/')) continue;
   if (!['orphan-unreferenced', 'unreachable-importers-only', 'test-only-import', 'tool-only-import', 'string-referenced-only'].includes(e.runtimeReachability)) continue;
   const stem = path.posix.basename(e.path).replace(/\.m?js$/, '');
-  e.stemMentionedInRuntimeText = stem.length > 4 && reachableText.includes(stem);
+  e.stemMentionedInRuntimeText = stem.length > 4 && mentionedInRuntimeText(stem);
   e.unreachableConfidence = e.stemMentionedInRuntimeText ? 'unverified-name-mentioned-at-runtime' : (e.globalsAssigned?.length || e.hooks?.length ? 'unverified-self-registering' : 'static-proof-no-runtime-path');
 }
 
@@ -613,7 +618,20 @@ for (const [f, a] of js) for (const imp of a.importedNames) {
   const o = importedNamesByTarget.get(res.file);
   imp.names.forEach(n => o.names.add(n)); if (imp.namespace) o.namespace = true; if (imp.default) o.default = true;
 }
-const allText = [...content.entries()].filter(([f]) => isJs(f) || f.endsWith('.hbs')).map(([, t]) => t).join('\n');
+// Performance: "name appears in another JS/HBS file" was computed with allText.split(name) over the whole corpus per export
+// name (~90% of the build). Equivalent and exact: every name here is a run of [\w$] characters, so any occurrence lies inside
+// one maximal [\w$] token of some file. Index distinct tokens -> files once, then answer by exact token or token-substring.
+const corpus = [...content.entries()].filter(([f]) => isJs(f) || f.endsWith('.hbs'));
+const tokenFiles = new Map();
+for (const [f, t] of corpus) for (const tk of new Set(t.match(/[\w$]+/g) || [])) { let set = tokenFiles.get(tk); if (!set) tokenFiles.set(tk, set = new Set()); set.add(f); }
+const tokenList = [...tokenFiles.keys()];
+const appearsInOtherFile = (name, own) => {
+  if (!/^[\w$]+$/.test(name)) return corpus.some(([f, t]) => f !== own && t.includes(name)); // exotic names: direct scan
+  const exact = tokenFiles.get(name);
+  if (exact) for (const f of exact) if (f !== own) return true;
+  for (const tk of tokenList) if (tk.length > name.length && tk.includes(name)) for (const f of tokenFiles.get(tk)) if (f !== own) return true;
+  return false;
+};
 const unusedExports = [];
 for (const e of registry) {
   if (!e.exports || /^(tests|tools)\//.test(e.path) || !e.runtimeReachability?.startsWith('reachable')) continue;
@@ -622,7 +640,7 @@ for (const e of registry) {
   const unused = e.exports.filter(n => n !== 'default' && !(o?.names.has(n)));
   if (!unused.length) continue;
   // textual usage elsewhere (globals, string access) downgrades confidence
-  const textual = unused.filter(n => n.length > 3 && (allText.split(n).length - 1) > (content.get(e.path).split(n).length - 1));
+  const textual = unused.filter(n => n.length > 3 && appearsInOtherFile(n, e.path));
   unusedExports.push({ path: e.path, unusedNamedExports: unused, nameAppearsElsewhere: textual });
 }
 
