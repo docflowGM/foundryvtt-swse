@@ -15,7 +15,7 @@
 import { createFoundryHost } from './foundry-host.mjs';
 import { createLiveRunner, RUN_MODE } from './live-runner.mjs';
 import { SUPPORTED_COUNTS, STATUS, SUITE } from '../core/scenario.mjs';
-import { checkWorldGuard } from '../core/guards.mjs';
+import { checkWorldGuard, scanHouseRules } from '../core/guards.mjs';
 
 const ApplicationV2 = globalThis.foundry?.applications?.api?.ApplicationV2;
 
@@ -50,6 +50,7 @@ class PlaytestQaConsole extends (ApplicationV2 ?? class {}) {
     actions: {
       check: function () { return this.onCheck(); },
       capture: function () { return this.onCapture(); },
+      rescan: function () { return this.onRescan(); },
       run: function () { return this.onRun(); },
       stop: function () { this.stopRequested = true; this.log('Stop requested: the current scenario finishes, the rest are listed as OPERATOR_STOPPED.'); },
       replay: function () { return this.onRun({ replay: true }); },
@@ -91,7 +92,7 @@ class PlaytestQaConsole extends (ApplicationV2 ?? class {}) {
       <p><strong>Fast Mode</strong> drives the real rendered progression shell and earns FOUNDRY_TESTED. It is not a UI test.
       Use a disposable test world only. Results never count as passing unless Confirm finalized, persisted and verified.</p>
       <fieldset><legend>Run</legend>
-        <label>Type this world's id to confirm <input name="confirmWorld" placeholder="${esc(globalThis.game?.world?.id ?? '')}"></label>
+        <label>World (pre-filled with this world; runs only touch it) <input name="confirmWorld" value="${esc(globalThis.game?.world?.id ?? '')}"></label>
         <label>Seed <input name="seed" value="20261216" size="10"></label>
         <label>Characters <select name="count">${counts}</select></label>
         <label>Mode <select name="mode"><option value="${RUN_MODE.PROBE}">probe (no Confirm, no writes)</option><option value="${RUN_MODE.FINALIZE}">finalize (creates tagged test actors)</option></select></label>
@@ -117,14 +118,59 @@ class PlaytestQaConsole extends (ApplicationV2 ?? class {}) {
         </div>
       </fieldset>
       <fieldset><legend>Setup</legend>
-        <button type="button" data-action="capture">Capture baseline house-rule profile (fresh world only; downloads a file to commit)</button>
+        <button type="button" data-action="rescan">Rescan house rules</button>
+        <button type="button" data-action="capture">Save scanned rules as a shared baseline file (optional; downloads a file to commit)</button>
       </fieldset>
       <details><summary>Suite availability</summary><table><tr><th>Suite</th><th>Fast Mode</th><th>UI Mode</th></tr>${rows}</table></details>
       <pre class="qa-log" style="flex:1;min-height:180px;white-space:pre-wrap;background:rgba(0,0,0,.25);padding:6px;overflow:auto;">${esc(this.lines.slice(-400).join('\n'))}</pre>`;
     return div;
   }
 
-  _replaceHTML(result, content) { content.replaceChildren(result); }
+  _replaceHTML(result, content) {
+    // Keep what the operator typed (world confirmation, seed, mode, selections) across re-renders.
+    const typed = new Map([...content.querySelectorAll('[name]')].map((el) => [el.name, el.value]));
+    content.replaceChildren(result);
+    for (const el of content.querySelectorAll('[name]')) {
+      if (!typed.has(el.name)) continue;
+      const value = typed.get(el.name);
+      if (el.tagName === 'SELECT' && ![...el.options].some((o) => o.value === value)) continue;
+      el.value = value;
+    }
+  }
+
+  /** Scan the house rules as soon as the console opens (owner direction 2026-12-17). */
+  async _onFirstRender(context, options) {
+    await super._onFirstRender?.(context, options);
+    this.onRescan();
+  }
+
+  /**
+   * Scan HouseRuleService.getAll(). With no committed profile the scan is the baseline for runs started from this console;
+   * a committed CAPTURED profile still takes precedence. Read-only: no setting is changed.
+   */
+  onRescan() {
+    return this.guarded('house-rule scan', async () => {
+      const [values, defaults, env, committed] = await Promise.all([this.host.houseRules(), this.host.houseRuleDefaults(), this.host.environment(), this.host.loadProfile()]);
+      this.baseline = scanHouseRules({ values, defaults, capturedFrom: { worldId: env.worldId, foundryVersion: env.foundryVersion, foundryBuild: env.foundryBuild, swseVersion: env.swseVersion, scannedAt: new Date().toISOString() } });
+      const nonDefault = this.baseline.nonDefault ?? [];
+      this.log(`House rules scanned: ${Object.keys(values).length} settings in world ${env.worldId} (fingerprint ${this.baseline.fingerprint}).`);
+      if (committed?.status === 'CAPTURED') {
+        this.log(`A committed baseline profile (${committed.profileId}) exists and takes precedence; runs are refused if the world differs from it.`);
+      } else {
+        this.log('No committed baseline profile: this scan is the baseline for runs from this console. A rule changed during a run stops it; press "Rescan house rules" after an intended change.');
+      }
+      if (!nonDefault.length) this.log('All house rules are at their system defaults.');
+      else {
+        this.log(`${nonDefault.length} house rule(s) differ from the system defaults (recorded in every run report):`);
+        for (const d of nonDefault.slice(0, 40)) this.log(`  ${d.key}: ${JSON.stringify(d.value)} (default ${JSON.stringify(d.default)})`);
+        if (nonDefault.length > 40) this.log(`  … and ${nonDefault.length - 40} more (see the exported run)`);
+      }
+      // Readiness: the same checks a run performs, so the console says up front whether Run will work.
+      const c = await this.runner.checks({ confirmedWorldId: this.field('confirmWorld'), mode: this.field('mode') || RUN_MODE.PROBE, sessionBaseline: this.baseline });
+      this.log(`World ${c.environment.worldId} · Foundry ${c.environment.foundryVersion} build ${c.environment.foundryBuild} · SWSE ${c.environment.swseVersion}.`);
+      this.log(c.ok ? 'Ready: press "Run" (probe walks every step without saving; switch the mode to finalize to create test actors).' : `Not ready: ${c.problems.join(' | ')}`);
+    });
+  }
 
   async guarded(label, fn) {
     if (this.busy) { this.log(`Busy: ${label} ignored.`); return; }
@@ -134,7 +180,8 @@ class PlaytestQaConsole extends (ApplicationV2 ?? class {}) {
 
   onCheck() {
     return this.guarded('check', async () => {
-      const c = await this.runner.checks({ confirmedWorldId: this.field('confirmWorld'), mode: this.field('mode') || RUN_MODE.PROBE });
+      const c = await this.runner.checks({ confirmedWorldId: this.field('confirmWorld'), mode: this.field('mode') || RUN_MODE.PROBE, sessionBaseline: this.baseline ?? null });
+      this.log(`House-rule baseline: ${c.profileSource ?? 'none'}${c.profileId ? ` (${c.profileId})` : ''}.`);
       this.log(`World ${c.environment.worldId} · Foundry ${c.environment.foundryVersion} build ${c.environment.foundryBuild} · SWSE ${c.environment.swseVersion} · commit ${c.environment.gitSha}`);
       this.log(c.ok ? 'Environment OK: runs are allowed.' : `Refused: ${c.problems.join(' | ')}`);
       for (const d of c.profileCheck.differences ?? []) this.log(`  setting ${d.key}: profile ${JSON.stringify(d.expected)} vs world ${JSON.stringify(d.actual)}`);
@@ -173,6 +220,7 @@ class PlaytestQaConsole extends (ApplicationV2 ?? class {}) {
       const mode = this.field('mode') || RUN_MODE.PROBE;
       this.log(`Starting ${mode} run: seed ${runSeed}, ${count} characters${scenarioIds ? `, only ${scenarioIds.join(', ')}` : ''}.`);
       const out = await this.runner.run({
+        sessionBaseline: this.baseline ?? null,
         runSeed, count, mode, scenarioIds,
         confirmedWorldId: this.field('confirmWorld'),
         shouldStop: () => this.stopRequested,
@@ -194,6 +242,7 @@ class PlaytestQaConsole extends (ApplicationV2 ?? class {}) {
       this.stopRequested = false;
       this.log(`Level-up ${suites.join(' + ')} on ${runId}: one real LevelupShell session per slot, actors advance in level order.`);
       const out = await this.runner.runLevelup({
+        sessionBaseline: this.baseline ?? null,
         runId, suites,
         confirmedWorldId: this.field('confirmWorld'),
         shouldStop: () => this.stopRequested,

@@ -22,7 +22,7 @@
  */
 
 import { buildCatalog, levelupPlaceholders } from '../core/catalog.mjs';
-import { compareProfile, checkWorldGuard } from '../core/guards.mjs';
+import { compareProfile, checkWorldGuard, nonDefaultSettings, resolveBaseline } from '../core/guards.mjs';
 import { CLEANUP_POLICY, LEDGER_EVENT, canDelete, classifyActor, createLedger, isSessionEvidence, pendingRecoveries } from '../core/ledger.mjs';
 import { createCoverage } from '../core/picker.mjs';
 import { HASH_ID, PRNG_ID, fingerprint } from '../core/prng.mjs';
@@ -83,15 +83,20 @@ const slimResult = (r) => {
 export function createLiveRunner(host) {
   const store = createRunStore(host.storage);
 
-  async function checks({ confirmedWorldId, mode }) {
+  async function checks({ confirmedWorldId, mode, sessionBaseline = null }) {
     const environment = await host.environment();
     const allowlist = await host.loadAllowlist();
     const guard = checkWorldGuard({ worldId: environment.worldId, isGM: host.isGM(), allowlist, confirmedWorldId, dryRun: mode === RUN_MODE.PROBE });
-    const profile = await host.loadProfile();
+    const committed = await host.loadProfile();
+    const { profile, source: profileSource } = resolveBaseline({ committed, sessionBaseline });
     const houseRules = await host.houseRules();
-    const profileCheck = compareProfile(profile, houseRules);
+    const profileCheck = profile
+      ? compareProfile(profile, houseRules)
+      : { matches: false, reason: 'house rules have not been scanned (the QA Console scans them when it opens) and no baseline profile is committed', differences: [] };
+    const defaults = host.houseRuleDefaults ? await host.houseRuleDefaults() : null;
+    const nonDefault = defaults ? nonDefaultSettings(houseRules, defaults) : null;
     const problems = [...guard.problems];
-    if (!profileCheck.matches) problems.push(`house-rule profile: ${profileCheck.reason}`);
+    if (!profileCheck.matches) problems.push(`house rules: ${profileCheck.reason}${profileSource === 'session-scan' ? ' since the console scanned them (press "Rescan house rules" if the change was intended)' : ''}`);
     // Owner direction (D-10): no live finalization while the shell hands the finalizer a placeholder session id.
     // Fails closed when the contract cannot be determined. Probe mode (no Confirm) is unaffected.
     let sessionContract = null;
@@ -99,7 +104,7 @@ export function createLiveRunner(host) {
       sessionContract = host.sessionIdContract ? await host.sessionIdContract() : { ok: false, evidence: 'host cannot determine the session-id contract' };
       if (!sessionContract.ok) problems.push(`finalization session-id contract (D-10): ${sessionContract.evidence}`);
     }
-    return { ok: problems.length === 0, problems, guard, profileCheck, sessionContract, profileId: profile?.profileId ?? null, profileFingerprint: profile?.fingerprint ?? null, houseRulesFingerprint: fingerprint(houseRules), environment };
+    return { ok: problems.length === 0, problems, guard, profileCheck, sessionContract, profile, profileSource, profileId: profile?.profileId ?? null, profileFingerprint: profile?.fingerprint ?? null, houseRulesFingerprint: fingerprint(houseRules), nonDefault, environment };
   }
 
   async function verifyFinalized({ scenario, result, fin, oracleSource, ledger }) {
@@ -316,9 +321,9 @@ export function createLiveRunner(host) {
      * Run the chargen slots of a catalog. `scenarioIds` limits execution (replay / rerun-failures); every other slot is
      * still listed as SKIPPED so the denominator stays fixed.
      */
-    async run({ runSeed, count, confirmedWorldId, mode = RUN_MODE.PROBE, scenarioIds = null, shouldStop = () => false, onProgress = () => {}, runId = null }) {
+    async run({ runSeed, count, confirmedWorldId, mode = RUN_MODE.PROBE, scenarioIds = null, shouldStop = () => false, onProgress = () => {}, runId = null, sessionBaseline = null }) {
       if (!Object.values(RUN_MODE).includes(mode)) throw new Error(`unknown mode ${mode}`);
-      const pre = await checks({ confirmedWorldId, mode });
+      const pre = await checks({ confirmedWorldId, mode, sessionBaseline });
       if (!pre.ok) return { refused: true, problems: pre.problems, checks: pre };
 
       await host.prime?.();
@@ -338,8 +343,9 @@ export function createLiveRunner(host) {
         mode,
         layer: EXECUTION_LAYER.FAST,
         certificationGranted: mode === RUN_MODE.FINALIZE ? CERTIFICATION.FOUNDRY_TESTED : null,
-        environment: { ...pre.environment, prng: PRNG_ID, hash: HASH_ID, houseRuleProfile: { profileId: pre.profileId, fingerprint: pre.profileFingerprint, worldFingerprint: pre.houseRulesFingerprint }, attributeMethods: 'point-buy (O-3); species-fixed when the species requires it' },
+        environment: { ...pre.environment, prng: PRNG_ID, hash: HASH_ID, houseRuleProfile: { source: pre.profileSource, profileId: pre.profileId, fingerprint: pre.profileFingerprint, worldFingerprint: pre.houseRulesFingerprint, nonDefault: pre.nonDefault }, attributeMethods: 'point-buy (O-3); species-fixed when the species requires it' },
         catalog: { runSeed: catalog.runSeed, count: catalog.count, denominators: catalog.denominators, fingerprint: catalog.fingerprint, coverageTargets: catalog.coverageTargets },
+        houseRuleBaseline: pre.profile,
         recoveryAtStart: recovery,
         startedAt: new Date(started).toISOString(),
         pageLoadId: pageLoad
@@ -347,6 +353,7 @@ export function createLiveRunner(host) {
       try {
         let stopped = false;
         let safetyStop = null;
+        let houseRuleDrift = null;
         for (const scenario of catalog.suites[SUITE.CHARGEN]) {
           if (scenarioIds && !scenarioIds.includes(scenario.scenarioId)) {
             results.push({ scenarioId: scenario.scenarioId, suite: SUITE.CHARGEN, seed: scenario.seed, label: scenario.intent.startingClass, startingClass: scenario.intent.startingClass, status: STATUS.SKIPPED, reason: 'NOT_SELECTED', detail: 'not selected for this run', layer: EXECUTION_LAYER.FAST, certification: null });
@@ -359,6 +366,11 @@ export function createLiveRunner(host) {
           if (stopped || shouldStop()) {
             stopped = true;
             results.push({ scenarioId: scenario.scenarioId, suite: SUITE.CHARGEN, seed: scenario.seed, label: scenario.intent.startingClass, startingClass: scenario.intent.startingClass, status: statusForReason('OPERATOR_STOPPED'), reason: 'OPERATOR_STOPPED', detail: 'stopped by the operator before this scenario', layer: EXECUTION_LAYER.FAST, certification: null });
+            continue;
+          }
+          if (!houseRuleDrift && fingerprint(await host.houseRules()) !== pre.profileFingerprint) houseRuleDrift = scenario.scenarioId;
+          if (houseRuleDrift) {
+            results.push({ scenarioId: scenario.scenarioId, suite: SUITE.CHARGEN, seed: scenario.seed, label: scenario.intent.startingClass, startingClass: scenario.intent.startingClass, status: statusForReason('HOUSE_RULE_PROFILE_MISMATCH'), reason: 'HOUSE_RULE_PROFILE_MISMATCH', detail: `house rules changed during the run (detected before ${houseRuleDrift}); no further scenarios run against a different configuration`, layer: EXECUTION_LAYER.FAST, certification: null });
             continue;
           }
           if (ledger.isCommitted(scenario.scenarioId)) {
@@ -393,11 +405,12 @@ export function createLiveRunner(host) {
      * level-up "probe" because each later level needs the previous one persisted.
      * @param {{ runId: string, suites?: string[], confirmedWorldId: string, scenarioIds?: string[]|null, shouldStop?: Function, onProgress?: Function }} args
      */
-    async runLevelup({ runId, suites = [SUITE.LEVELUP_BASE], confirmedWorldId, scenarioIds = null, shouldStop = () => false, onProgress = () => {} }) {
-      const pre = await checks({ confirmedWorldId, mode: RUN_MODE.FINALIZE });
-      if (!pre.ok) return { refused: true, problems: pre.problems, checks: pre };
+    async runLevelup({ runId, suites = [SUITE.LEVELUP_BASE], confirmedWorldId, scenarioIds = null, shouldStop = () => false, onProgress = () => {}, sessionBaseline = null }) {
       const run = store.loadRun(runId);
       if (!run) return { refused: true, problems: [`no stored run ${runId}`] };
+      // The actors were created under the chargen run's house rules: level-ups must run under the same configuration.
+      const pre = await checks({ confirmedWorldId, mode: RUN_MODE.FINALIZE, sessionBaseline: run.houseRuleBaseline ?? sessionBaseline });
+      if (!pre.ok) return { refused: true, problems: pre.problems, checks: pre };
       if (run.mode !== RUN_MODE.FINALIZE) return { refused: true, problems: ['level-up needs a finalize-mode chargen run (probe runs created no actors)'] };
       await host.prime?.();
       const catalog = buildCatalog({ runSeed: run.catalog.runSeed, count: run.catalog.count });
@@ -410,6 +423,7 @@ export function createLiveRunner(host) {
       const blocked = new Map();
       let safetyStop = null;
       let stopped = false;
+      let houseRuleDrift = null;
       const out = [];
       const slot = (scenario, suite, status, reason, detail) => ({ scenarioId: scenario.scenarioId, suite, seed: scenario.seed, intent: scenario.intent, startingClass: scenario.intent.startingClass, label: `${scenario.intent.sourceScenarioId} L${scenario.intent.fromLevel}->${scenario.intent.toLevel} ${scenario.intent.track}${scenario.intent.takeNewClassThisLevel ? ' (new class)' : ''}`, status, reason, detail, layer: EXECUTION_LAYER.FAST, certification: null });
       try {
@@ -426,6 +440,8 @@ export function createLiveRunner(host) {
             }
             if (safetyStop) { out.push(slot(scenario, suite, statusForReason('SAFETY_STOP'), 'SAFETY_STOP', `run halted after ${safetyStop}`)); continue; }
             if (stopped || shouldStop()) { stopped = true; out.push(slot(scenario, suite, statusForReason('OPERATOR_STOPPED'), 'OPERATOR_STOPPED', 'stopped by the operator before this transition')); continue; }
+            if (!houseRuleDrift && fingerprint(await host.houseRules()) !== pre.profileFingerprint) houseRuleDrift = scenario.scenarioId;
+            if (houseRuleDrift) { out.push(slot(scenario, suite, statusForReason('HOUSE_RULE_PROFILE_MISMATCH'), 'HOUSE_RULE_PROFILE_MISMATCH', `house rules changed during the run (detected before ${houseRuleDrift})`)); continue; }
             if (source?.status !== STATUS.PASS || !source?.actorId) { out.push(slot(scenario, suite, statusForReason('BLOCKED_UPSTREAM'), 'BLOCKED_UPSTREAM', `chargen ${src} did not pass`)); continue; }
             if (blocked.has(src)) { out.push(slot(scenario, suite, statusForReason('BLOCKED_UPSTREAM'), 'BLOCKED_UPSTREAM', `earlier transition ${blocked.get(src)} did not pass`)); continue; }
             const actor = host.getActor(source.actorId);

@@ -130,20 +130,19 @@ Observations, not defects: the plan validator warns that several system fields a
 
 **What these tests do not prove:** that the real shell, dialogs and sheet behave as the port expects. That is `FOUNDRY_TESTED` evidence from the owner's world. `live-env.mjs` dialog answering and `live-shell.mjs` DOM interaction have no offline execution coverage (syntax and import graph only).
 
-### Owner runbook (when D-10 is resolved, or now in probe mode)
+### Owner runbook
 
-1. The Foundry v13 data folder must serve this checkout as `systems/foundryvtt-swse` (development clone or link), so `/systems/foundryvtt-swse/tools/...` loads. Release packages exclude `tools/`.
-2. Create a **fresh, disposable** world with the SWSE system (for example titled "SWSE Playtest", id `swse-playtest`). No allowlist is needed: the console runs in the world it is opened in once you type that world's id. Optionally, to restrict the bot to specific worlds, copy `tools/playtest-bot/live/test-worlds.example.json` to `test-worlds.local.json` (git-ignored) and list their ids; every other world is then refused. **Never open the console in a campaign world** — the typed id is then the only thing between the bot and your actors.
-3. As GM, create a script macro:
-   ```js
-   const { openPlaytestConsole } = await import('/systems/foundryvtt-swse/tools/playtest-bot/live/qa-console.mjs');
-   openPlaytestConsole();
-   ```
-4. In the console, type the world id, press **Capture baseline house-rule profile**, and commit the downloaded file as `tools/playtest-bot/profiles/baseline-fresh-world.profile.json` (O-4). Until then every run is refused.
-5. **Check environment** → **Run** with 5 characters in **probe** mode (walks every step, preflight, no Confirm, no world writes). Export and send the result.
-6. After D-10 is fixed: **finalize** mode with 5 characters → reload the world (F5) → reopen the console → **Verify after reload** → **Export results**.
-7. Render on any machine: `node tools/playtest-bot/report/import-run.mjs <file>.run.json`.
-8. Cleanup is `none` by default; failures are always retained. While D-10 is unresolved no actor can be proven owned, so cleanup deletes nothing — delete the disposable world instead.
+1. The Foundry data folder must serve this checkout as `systems/foundryvtt-swse` (development clone or link), so `/systems/foundryvtt-swse/tools/...` loads. Release packages exclude `tools/`. Use `main` at or after `1ba138b7` (D-10 fix) for finalize mode.
+2. Open a **disposable** world with the SWSE system (for example "SWSE Playtest", id `swse-playtest`). **Never run the bot in a campaign world.**
+3. As GM, type **`/testbot`** in chat (or run the macro `const { openPlaytestConsole } = await import('/systems/foundryvtt-swse/tools/playtest-bot/live/qa-console.mjs'); openPlaytestConsole();`). The console opens ready to run:
+   - the world field is pre-filled with the current world;
+   - the house rules are scanned (`HouseRuleService.getAll()`): with no committed profile, that scan is the baseline for runs from this console; settings that differ from the system defaults are listed and recorded in every report; a rule changed during a run stops it (press **Rescan house rules** after an intended change);
+   - the environment is checked and the log says **Ready** or exactly what is missing.
+4. Press **Run** (5 characters, **probe**: walks every step, preflight, no Confirm, no world writes). Export and send the result.
+5. **finalize** mode with 5 characters → **Run level-up: base** on that run → reload the world (F5) → `/testbot` → **Verify after reload** → **Export results**.
+6. Render on any machine: `node tools/playtest-bot/report/import-run.mjs <file>.run.json`.
+7. Optional: **Save scanned rules as a shared baseline file** downloads the scan; committing it as `tools/playtest-bot/profiles/baseline-fresh-world.profile.json` makes every world compare against that committed baseline instead (it takes precedence). Optional allowlist: `test-worlds.local.json` restricts runs to the worlds it lists.
+8. Cleanup is `none` by default; failures are always retained; only actors the run provably created are ever deleted.
 
 ### Level-up driver (Mode B)
 

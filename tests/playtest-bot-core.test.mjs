@@ -10,7 +10,7 @@ import { createCoverage, normalizeCandidates, pickCandidate, poolFingerprint } f
 import { buildCatalog, chainFor, findScenario } from '../tools/playtest-bot/core/catalog.mjs';
 import { CERTIFICATION, EXECUTION_LAYER, STATUS, SUITE, certificationFor, statusForReason, validateScenario } from '../tools/playtest-bot/core/scenario.mjs';
 import { CLEANUP_POLICY, LEDGER_EVENT, OWNERSHIP, canDelete, classifyActor, createLedger, pendingRecoveries } from '../tools/playtest-bot/core/ledger.mjs';
-import { buildProfile, checkWorldGuard, compareProfile } from '../tools/playtest-bot/core/guards.mjs';
+import { buildProfile, checkWorldGuard, compareProfile, nonDefaultSettings, resolveBaseline, scanHouseRules } from '../tools/playtest-bot/core/guards.mjs';
 import { compareTraces, createTrace } from '../tools/playtest-bot/core/trace.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -182,4 +182,19 @@ test('replay comparison flags pool drift instead of re-randomizing', () => {
   const d = compareTraces(t1.toJSON(), t3.toJSON());
   assert.equal(d.drift, true);
   assert.equal(d.slot, 'feat#1');
+});
+
+test('house-rule scan: non-default settings, scan profile and baseline precedence', () => {
+  const defaults = { a: 1, b: { x: true }, c: 'z' };
+  assert.deepEqual(nonDefaultSettings({ a: 1, b: { x: false }, c: 'z' }, defaults), [{ key: 'b', value: { x: false }, default: { x: true } }]);
+  const scan = scanHouseRules({ values: { a: 2, b: { x: true }, c: 'z' }, defaults, capturedFrom: { worldId: 'w' } });
+  assert.equal(scan.status, 'CAPTURED');
+  assert.equal(scan.source, 'session-scan');
+  assert.deepEqual(scan.nonDefault.map((d) => d.key), ['a']);
+  assert.equal(compareProfile(scan, { a: 2, b: { x: true }, c: 'z' }).matches, true);
+  assert.equal(compareProfile(scan, { a: 3, b: { x: true }, c: 'z' }).matches, false);
+  const committed = buildProfile({ profileId: 'baseline-fresh-world-v13', values: defaults, capturedFrom: {} });
+  assert.equal(resolveBaseline({ committed, sessionBaseline: scan }).source, 'committed');
+  assert.equal(resolveBaseline({ committed: { ...committed, status: 'UNCAPTURED' }, sessionBaseline: scan }).source, 'session-scan');
+  assert.equal(resolveBaseline({}).profile, null);
 });

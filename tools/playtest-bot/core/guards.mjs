@@ -58,3 +58,34 @@ export function compareProfile(profile, currentValues) {
   }
   return { matches: differences.length === 0, reason: differences.length ? `${differences.length} setting(s) differ from profile ${profile.profileId}` : null, differences };
 }
+
+/**
+ * House-rule scan as baseline (owner direction 2026-12-17). The QA Console scans the world's house rules when it opens.
+ * With no committed profile, that scan is the run's baseline: recorded with its fingerprint, settings that differ from
+ * the system defaults listed, and a change while the run is in progress stops it. A committed CAPTURED profile, when
+ * present, still takes precedence (O-4).
+ */
+export const SESSION_SCAN_PROFILE_ID = 'session-scan';
+
+/** Settings whose current value differs from the system default (keys from either side). */
+export function nonDefaultSettings(values = {}, defaults = {}) {
+  const keys = [...new Set([...Object.keys(values ?? {}), ...Object.keys(defaults ?? {})])].sort();
+  return keys
+    .filter((key) => fingerprint(values?.[key] ?? null) !== fingerprint(defaults?.[key] ?? null))
+    .map((key) => ({ key, value: values?.[key] ?? null, default: defaults?.[key] ?? null }));
+}
+
+/** Build the session baseline from a scan of the current house rules. */
+export function scanHouseRules({ values, defaults = null, capturedFrom = {} }) {
+  const profile = buildProfile({ profileId: SESSION_SCAN_PROFILE_ID, values, capturedFrom: { source: 'HouseRuleService.getAll() when the QA Console opened', ...capturedFrom } });
+  profile.source = 'session-scan';
+  profile.nonDefault = defaults ? nonDefaultSettings(values, defaults) : null;
+  return profile;
+}
+
+/** Which baseline governs a run: a committed CAPTURED profile, else the session scan, else none (refuse). */
+export function resolveBaseline({ committed = null, sessionBaseline = null } = {}) {
+  if (committed && committed.schema === PROFILE_SCHEMA && committed.status === 'CAPTURED') return { profile: committed, source: 'committed' };
+  if (sessionBaseline && sessionBaseline.schema === PROFILE_SCHEMA && sessionBaseline.status === 'CAPTURED') return { profile: sessionBaseline, source: 'session-scan' };
+  return { profile: null, source: null };
+}
