@@ -53,15 +53,32 @@ export function takeXRule({ actor, skillKey, actionType, context = {} }, result)
     return refuse(`${label} cannot ${mode}.`, `${actionType === 'take10' ? 'Take10' : 'Take20'}ProhibitedForSkillUse`);
   }
   if (actionType === 'take10' && result.trained === false) return refuse('You cannot Take 10 on a skill you are using untrained.', 'Take10Untrained');
-  if (actionType !== 'take10') return result;
-
   const facts = context.facts ?? {};
   const exceptions = collectTakeXExceptions(actor);
+
+  // Quick Skill (KOTOR CG p.34): ONE use per encounter, shared by its two alternatives (Take 10 when rushed; Take 20 in half the time).
+  // The engine reports the use (`result.encounterUse`); the canonical caller records it (skill-encounter-use.js). The half-time Take 20 is
+  // a declared context (`facts.quickSkill`); the elapsed time is table-adjudicated and never tracked. Identity is the one declared rule.
+  const quickSkill = exceptions.find((e) => e.type === 'TAKE_10_WHEN_RUSHED');
+  const quickSkillUse = quickSkill ? { featureKey: `skill-quick-skill-${quickSkill.sourceId ?? quickSkill.sourceName}`, sourceId: quickSkill.sourceId ?? null, sourceName: quickSkill.sourceName ?? 'Quick Skill', oncePer: 'encounter' } : null;
+  if (actionType === 'take20') {
+    if (factValue(facts.quickSkill)) {
+      if (!quickSkillUse) return refuse('Quick Skill is not available to this character.', 'QuickSkillUnavailable');
+      if (result.trained === false) return refuse('Quick Skill applies only to a trained skill.', 'QuickSkillUntrained');
+      result.encounterUse = quickSkillUse;
+    }
+    return result;
+  }
+  if (actionType !== 'take10') return result;
+
   const lifted = new Set();
+  let rushedLiftedByOther = false;
   for (const e of exceptions) {
-    if (e.type === 'TAKE_10_ALLOWED' && (!e.skillKey || e.skillKey === skillKey) && e.evenWhenThreatenedOrRushed === true) { lifted.add('threatened'); lifted.add('rushed'); }
+    if (e.type === 'TAKE_10_ALLOWED' && (!e.skillKey || e.skillKey === skillKey) && e.evenWhenThreatenedOrRushed === true) { lifted.add('threatened'); lifted.add('rushed'); rushedLiftedByOther = true; }
     if (e.type === 'TAKE_10_WHEN_RUSHED') lifted.add('rushed');
   }
+  // Quick Skill's use is spent only when its exception is what permits a rushed Take 10.
+  if (quickSkillUse && factValue(facts.rushed) && !rushedLiftedByOther) result.encounterUse = quickSkillUse;
   for (const circumstance of ['threatened', 'distracted', 'rushed']) {
     if (factValue(facts[circumstance]) && !lifted.has(circumstance)) {
       return refuse(`You cannot Take 10 while ${circumstance}.`, `Take10${circumstance[0].toUpperCase()}${circumstance.slice(1)}`);

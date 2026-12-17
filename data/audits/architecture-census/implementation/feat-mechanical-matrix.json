@@ -764,7 +764,7 @@
   "liveDuplicateRuleCarriers": 4,
   "hookAddsRules": 48,
   "structuralCertified": 9,
-  "withNamedEngineConsumer": 111,
+  "withNamedEngineConsumer": 112,
   "byAutomationStatus": {
    "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 232,
    "DUPLICATED": 4,
@@ -38220,7 +38220,9 @@
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
-   "namedEngineConsumers": [],
+   "namedEngineConsumers": [
+    "scripts/engine/skills/rules/take-x-rule.js"
+   ],
    "prerequisites": "None.",
    "semanticTags": [
     "skills",
@@ -38298,7 +38300,7 @@
      "feat-f05-followup-manual-closures.test.mjs",
      "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "feat-w4-f05-unreviewed-classification.test.mjs",
-     "skill-take-x-feats.test.mjs"
+     "phase-5c-ratchet-protected-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
