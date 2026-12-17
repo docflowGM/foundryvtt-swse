@@ -302,3 +302,25 @@ because an existing authority needs an amendment. For protected-contract changes
 A deferred feat is a documented dependency, not a failure. Interrupt the owner only when a decision blocks the entire remaining program.
 
 Keep two queues: **Implementation Queue** (source-supported work doable now) and **Owner Decisions Pending**.
+
+
+---
+
+## Mandatory Architecture Context Graph Workflow (owner direction, 2026-12-17)
+
+Before beginning any coding, audit, refactor, debugging, migration or UI implementation task:
+
+1. Verify the current repository and branch.
+2. Query the graph: `node tools/architecture-context/cli.mjs query --query "<task>" --max-tokens 1800`.
+3. Consult the skeleton (`... skeleton --scope <directory>`) and the published snapshot in `docs/architecture/generated/`.
+4. Identify relevant dependencies, consumers and canonical V2 authorities.
+5. Inspect the actual source code before making changes.
+
+After changes:
+
+1. Refresh the working graph (any command refreshes it automatically) and check impact paths and new structural findings (`doctor`).
+2. Run applicable tests and validators.
+3. Once source changes have settled, run `node tools/architecture-context/cli.mjs publish` then `publish --check`.
+4. Include the generated snapshot in the development PR; no separate architecture-only commit for trivial edits.
+
+The graph and published snapshot are navigation and diagnostic references. They do not supersede the source code, the V2 contracts, rules authorities or verified runtime behavior. Static findings are leads, never permission to modify or delete code. Orphan candidates are not proof of dead code. `publish` never commits or pushes.
