@@ -50,7 +50,8 @@ export function actorView(actor) {
     name: actor?.name ?? null,
     type: actor?.type ?? null,
     system: JSON.parse(JSON.stringify(actor?.system ?? {})),
-    items: [...(actor?.items ?? [])].map((i) => ({ type: i.type, name: i.name })),
+    // Class items keep their level: the level-up oracle checks class levels against the character level.
+    items: [...(actor?.items ?? [])].map((i) => (i.type === 'class' ? { type: i.type, name: i.name, system: { level: i.system?.level ?? null } } : { type: i.type, name: i.name })),
     flags: { playtest: actor?.flags?.['foundryvtt-swse']?.playtest ?? null }
   };
 }
@@ -84,4 +85,34 @@ export function compareSnapshots(before, after) {
   const keys = [...new Set([...Object.keys(before ?? {}), ...Object.keys(after ?? {})])].sort();
   const differences = keys.filter((k) => !same(before?.[k] ?? null, after?.[k] ?? null)).map((k) => ({ key: k, before: before?.[k] ?? null, after: after?.[k] ?? null }));
   return { identical: differences.length === 0, differences };
+}
+
+/**
+ * Level-up: the compiled plan the finalizer was about to apply vs what the world actor holds afterwards.
+ * CROSS_CHECK_ONLY: persistence fidelity of this transition, not rules correctness.
+ * @param {object} plan     dryRun plan of the level-up session
+ * @param {object} before   actorView() before Confirm
+ * @param {object} after    actorView() after Confirm
+ */
+export function levelupPreviewVsPersisted(plan, before, after) {
+  const set = plan?.set ?? {};
+  const count = (items, key) => items.filter((i) => `${i.type}::${i.name}` === key).length;
+  const added = (plan?.add?.items ?? []).map((i) => `${i.type}::${i.name}`);
+  const beforeItems = before?.items ?? [];
+  const afterItems = after?.items ?? [];
+  const missing = [];
+  const duplicated = [];
+  for (const key of [...new Set(added)]) {
+    const want = count(beforeItems, key) + added.filter((k) => k === key).length;
+    const have = count(afterItems, key);
+    if (have < want) missing.push(key);
+    if (have > want) duplicated.push(key);
+  }
+  return [
+    claim('persist.level', Object.prototype.hasOwnProperty.call(set, 'system.level') ? set['system.level'] : null, after?.system?.level ?? null),
+    claim('persist.hp-max', Object.prototype.hasOwnProperty.call(set, 'system.hp.max') ? set['system.hp.max'] : null, after?.system?.hp?.max ?? null),
+    claim('persist.added-items-present', [], missing, 'every item the plan adds exists on the persisted actor'),
+    claim('persist.no-duplicate-grants', [], duplicated, 'no planned item was created more than once'),
+    claim('persist.item-count', beforeItems.length + added.length - (plan?.delete?.items?.length ?? 0), afterItems.length, 'items before + added - deleted')
+  ];
 }

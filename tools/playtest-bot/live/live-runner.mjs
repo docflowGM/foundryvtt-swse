@@ -27,9 +27,11 @@ import { createCoverage } from '../core/picker.mjs';
 import { HASH_ID, PRNG_ID, fingerprint } from '../core/prng.mjs';
 import { CERTIFICATION, EXECUTION_LAYER, RUN_SCHEMA, STATUS, SUITE, certificationFor, statusForReason } from '../core/scenario.mjs';
 import { runChargenScenario } from '../drivers/chargen-driver.mjs';
+import { runLevelupScenario } from '../drivers/levelup-driver.mjs';
+import { checkLevelup, levelupEvidence } from '../oracle/levelup-oracle.mjs';
 import { checkChargen } from '../oracle/chargen-oracle.mjs';
 import { evidenceFromActor, evidenceFromPlan } from '../oracle/evidence.mjs';
-import { actorView, compareSnapshots, persistedSnapshot, previewVsPersisted } from './live-verify.mjs';
+import { actorView, compareSnapshots, levelupPreviewVsPersisted, persistedSnapshot, previewVsPersisted } from './live-verify.mjs';
 
 export const STORAGE_PREFIX = 'swse-playtest';
 export const RUN_MODE = Object.freeze({ PROBE: 'probe', FINALIZE: 'finalize' });
@@ -216,6 +218,95 @@ export function createLiveRunner(host) {
     return result;
   }
 
+  async function runOneLevelup({ runId, scenario, coverage, env, ledger, actor }) {
+    const before = actorView(actor);
+    env.beginScenario(scenario.seed);
+    const port = host.createPort(env, { kind: 'levelup', actor, intent: scenario.intent });
+    ledger.append(LEDGER_EVENT.SESSION_STARTED, { scenarioId: scenario.scenarioId, sessionId: null, actorId: actor.id });
+    const result = await runLevelupScenario({ scenario, port, env, coverage });
+    result.findings = [];
+    result.mode = RUN_MODE.FINALIZE;
+    result.actorId = actor.id;
+    const sessionId = port.session?.sessionId ?? null;
+    if (result.status === STATUS.PASS) {
+      ledger.append(LEDGER_EVENT.FINALIZE_REQUESTED, { scenarioId: scenario.scenarioId, sessionId, actorId: actor.id });
+      let fin;
+      try {
+        fin = await port.finalize({ getWorldActor: (id) => host.getActor(id) });
+      } catch (err) {
+        fin = { success: false, actorId: actor.id, error: `${err?.name ?? 'Error'}: ${err?.message ?? err}`, threw: true };
+      }
+      ledger.append(LEDGER_EVENT.FINALIZE_RESULT, { scenarioId: scenario.scenarioId, sessionId, actorId: actor.id, success: fin.success === true, stampedSessionId: fin.stampedSessionId ?? null });
+      result.finalize = fin;
+      const worldActor = host.getActor(actor.id);
+      const retag = async () => {
+        const prior = worldActor?.flags?.['foundryvtt-swse']?.playtest ?? {};
+        await host.tagActor(worldActor, { ...prior, lastScenarioId: scenario.scenarioId, lastSessionId: sessionId });
+        ledger.append(LEDGER_EVENT.TAGGED, { scenarioId: scenario.scenarioId, actorId: actor.id });
+      };
+      if (fin.success === true && !isSessionEvidence(fin.stampedSessionId)) {
+        result.findings.push({ id: 'D-10', detail: `completedSessionId stamped ${JSON.stringify(fin.stampedSessionId)} (session ${sessionId})` });
+        result.safetyStop = true;
+        result.status = statusForReason('FAIL_FINALIZATION');
+        result.reason = 'FAIL_FINALIZATION';
+        result.detail = 'level-up finalized without a valid completed session id (D-10)';
+        if (worldActor) await retag();
+      } else if (!fin.success) {
+        result.status = statusForReason('FAIL_FINALIZATION');
+        result.reason = 'FAIL_FINALIZATION';
+        result.detail = fin.error ?? `level-up finalization did not complete (completedFlag=${JSON.stringify(fin.completedFlag ?? null)}, markerIsThisSession=${fin.markerIsThisSession})`;
+        if (worldActor) await retag();
+      } else {
+        const after = actorView(worldActor);
+        result.persistence = levelupPreviewVsPersisted(result.plan, before, after);
+        result.oracle = checkLevelup({ scenario, before: levelupEvidence(before), after: levelupEvidence(after) });
+        result.sheet = await host.reopenSheet(worldActor);
+        result.snapshot = persistedSnapshot(after, evidenceFromActor(after));
+        ledger.append(LEDGER_EVENT.VERIFIED, { scenarioId: scenario.scenarioId, actorId: actor.id });
+        await retag();
+        const persistFail = result.persistence.filter((c) => c.passed === false);
+        if (persistFail.length) {
+          result.status = statusForReason('FAIL_PERSISTENCE');
+          result.reason = 'FAIL_PERSISTENCE';
+          result.detail = persistFail.map((c) => `${c.id}: preview ${JSON.stringify(c.expected)}, persisted ${JSON.stringify(c.actual)}`).join('; ');
+        } else if (result.oracle.failures.length) {
+          result.status = statusForReason('FAIL_MECHANICS');
+          result.reason = 'FAIL_MECHANICS';
+          result.detail = result.oracle.failures.map((f) => `${f.id}: expected ${JSON.stringify(f.expected)}, actual ${JSON.stringify(f.actual)}`).join('; ');
+        } else if (!result.sheet.ok) {
+          result.status = statusForReason('FAIL_PERSISTENCE');
+          result.reason = 'FAIL_PERSISTENCE';
+          result.detail = `sheet reopen failed: ${result.sheet.error}`;
+        }
+      }
+    } else {
+      await port.close(); // nothing was confirmed: the actor is unchanged
+    }
+    const envSummary = env.endScenario();
+    result.environmentEvidence = {
+      diceSeeded: envSummary.diceSeeded,
+      diceCalls: envSummary.diceCalls,
+      dialogs: envSummary.dialogs,
+      unansweredDialogs: envSummary.unansweredDialogs,
+      notifications: envSummary.notifications,
+      consoleErrorCount: envSummary.consoleErrors.length,
+      pageErrors: envSummary.pageErrors,
+      routes: port.routeSummary?.() ?? null
+    };
+    if (result.status === STATUS.PASS && envSummary.pageErrors.length) {
+      result.status = statusForReason('FAIL_RUNTIME_ERROR');
+      result.reason = 'FAIL_RUNTIME_ERROR';
+      result.detail = envSummary.pageErrors.map((e) => `${e.type}: ${e.message}`).join('; ');
+    }
+    result.label = `${scenario.intent.sourceScenarioId} L${scenario.intent.fromLevel}->${scenario.intent.toLevel} ${scenario.intent.track}${scenario.intent.takeNewClassThisLevel ? ' (new class)' : ''}`;
+    result.intent = scenario.intent;
+    result.seed = scenario.seed;
+    result.startingClass = scenario.intent.startingClass;
+    result.layer = EXECUTION_LAYER.FAST;
+    result.certification = certificationFor(EXECUTION_LAYER.FAST, result.status);
+    return result;
+  }
+
   const runner = {
     store,
     checks,
@@ -296,6 +387,78 @@ export function createLiveRunner(host) {
     },
 
     /**
+     * Mode B: advance the actors a stored chargen run created, one real LevelupShell session per catalog slot, in level
+     * order per actor. Continues the same run (same ledger, same fixed level-up slots). Finalize mode only: there is no
+     * level-up "probe" because each later level needs the previous one persisted.
+     * @param {{ runId: string, suites?: string[], confirmedWorldId: string, scenarioIds?: string[]|null, shouldStop?: Function, onProgress?: Function }} args
+     */
+    async runLevelup({ runId, suites = [SUITE.LEVELUP_BASE], confirmedWorldId, scenarioIds = null, shouldStop = () => false, onProgress = () => {} }) {
+      const pre = await checks({ confirmedWorldId, mode: RUN_MODE.FINALIZE });
+      if (!pre.ok) return { refused: true, problems: pre.problems, checks: pre };
+      const run = store.loadRun(runId);
+      if (!run) return { refused: true, problems: [`no stored run ${runId}`] };
+      if (run.mode !== RUN_MODE.FINALIZE) return { refused: true, problems: ['level-up needs a finalize-mode chargen run (probe runs created no actors)'] };
+      await host.prime?.();
+      const catalog = buildCatalog({ runSeed: run.catalog.runSeed, count: run.catalog.count });
+      if (catalog.fingerprint !== run.catalog.fingerprint) return { refused: true, problems: ['catalog fingerprint differs from the stored run (catalog code changed)'] };
+      const ledger = createPersistentLedger(runId, store);
+      const coverage = createCoverage(run.finalCoverage ?? {});
+      const env = host.createEnvironment().install();
+      const started = Date.now();
+      const byId = new Map(run.results.map((r) => [r.scenarioId, r]));
+      const blocked = new Map();
+      let safetyStop = null;
+      let stopped = false;
+      const out = [];
+      const slot = (scenario, suite, status, reason, detail) => ({ scenarioId: scenario.scenarioId, suite, seed: scenario.seed, intent: scenario.intent, startingClass: scenario.intent.startingClass, label: `${scenario.intent.sourceScenarioId} L${scenario.intent.fromLevel}->${scenario.intent.toLevel} ${scenario.intent.track}${scenario.intent.takeNewClassThisLevel ? ' (new class)' : ''}`, status, reason, detail, layer: EXECUTION_LAYER.FAST, certification: null });
+      try {
+        for (const suite of suites) {
+          for (const scenario of catalog.suites[suite]) {
+            const src = scenario.intent.sourceScenarioId;
+            const source = byId.get(src);
+            const label = `${src} L${scenario.intent.fromLevel}->${scenario.intent.toLevel}`;
+            if (scenarioIds && !scenarioIds.includes(scenario.scenarioId)) continue;
+            if (ledger.isCommitted(scenario.scenarioId)) {
+              // Already finalized by an earlier pass of this run: never finalized twice, and its stored result stands.
+              if (byId.get(scenario.scenarioId)?.status !== STATUS.PASS) blocked.set(src, scenario.scenarioId);
+              continue;
+            }
+            if (safetyStop) { out.push(slot(scenario, suite, statusForReason('SAFETY_STOP'), 'SAFETY_STOP', `run halted after ${safetyStop}`)); continue; }
+            if (stopped || shouldStop()) { stopped = true; out.push(slot(scenario, suite, statusForReason('OPERATOR_STOPPED'), 'OPERATOR_STOPPED', 'stopped by the operator before this transition')); continue; }
+            if (source?.status !== STATUS.PASS || !source?.actorId) { out.push(slot(scenario, suite, statusForReason('BLOCKED_UPSTREAM'), 'BLOCKED_UPSTREAM', `chargen ${src} did not pass`)); continue; }
+            if (blocked.has(src)) { out.push(slot(scenario, suite, statusForReason('BLOCKED_UPSTREAM'), 'BLOCKED_UPSTREAM', `earlier transition ${blocked.get(src)} did not pass`)); continue; }
+            const actor = host.getActor(source.actorId);
+            if (!actor) { blocked.set(src, scenario.scenarioId); out.push(slot(scenario, suite, statusForReason('FAIL_PERSISTENCE'), 'FAIL_PERSISTENCE', `actor ${source.actorId} of ${src} no longer exists`)); continue; }
+            const level = Number(actor.system?.level ?? 0);
+            if (level !== scenario.intent.fromLevel) {
+              blocked.set(src, scenario.scenarioId);
+              out.push(slot(scenario, suite, statusForReason('BLOCKED_ENVIRONMENT'), 'BLOCKED_ENVIRONMENT', `actor is level ${level}, slot starts at level ${scenario.intent.fromLevel} (edited outside the run?)`));
+              continue;
+            }
+            onProgress({ scenarioId: scenario.scenarioId, label });
+            const r = await runOneLevelup({ runId, scenario, coverage, env, ledger, actor });
+            r.suite = suite;
+            r.traceStored = store.saveTrace(runId, r.scenarioId, r.trace);
+            if (r.safetyStop) safetyStop = `${r.scenarioId} (D-10)`;
+            if (r.status !== STATUS.PASS) blocked.set(src, scenario.scenarioId);
+            out.push(r);
+            onProgress({ scenarioId: scenario.scenarioId, label, status: r.status, reason: r.reason });
+          }
+        }
+      } finally {
+        env.uninstall();
+      }
+      // Merge into the stored run: every catalog slot keeps exactly one result.
+      const updated = new Map(out.map((r) => [r.scenarioId, slimResult(r)]));
+      run.results = run.results.map((r) => updated.get(r.scenarioId) ?? r);
+      run.levelupRuns = [...(run.levelupRuns ?? []), { suites, startedAt: new Date(started).toISOString(), durationMs: Date.now() - started, ran: out.length, pageLoadId: host.pageLoadId() }];
+      run.pageLoadId = host.pageLoadId();
+      run.reloadVerification = { status: 'PENDING', detail: 'reload the world, reopen the QA Console and run "Verify after reload"' };
+      store.saveRun(run);
+      return { refused: false, run, ran: out };
+    },
+
+    /**
      * Re-read every verified actor after a world reload and compare with its post-finalize snapshot. Refuses when the
      * page was not actually reloaded since the run.
      */
@@ -304,8 +467,10 @@ export function createLiveRunner(host) {
       if (!run) return { refused: true, problems: [`no stored run ${runId}`] };
       if (run.pageLoadId === host.pageLoadId()) return { refused: true, problems: ['the world has not been reloaded since this run; reload first so persistence is read from the server'] };
       const checked = [];
-      for (const r of run.results) {
-        if (!r.snapshot || !r.actorId) continue;
+      // An actor that was levelled up has one snapshot per transition; only its latest describes the current state.
+      const latest = new Map();
+      for (const r of run.results) if (r.snapshot && r.actorId) latest.set(r.actorId, r);
+      for (const r of latest.values()) {
         const actor = host.getActor(r.actorId);
         if (!actor) {
           checked.push({ scenarioId: r.scenarioId, actorId: r.actorId, identical: false, differences: [{ key: 'actor', before: 'present', after: 'missing' }] });

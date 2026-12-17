@@ -38,7 +38,7 @@ function actorFrom(plan, { id, stampedSessionId, name }) {
     name,
     type: 'character',
     system: { level: 1, hp: { max: 30, value: 30 }, forcePoints: { max: 5 }, attributes: attrs, skills: {}, credits: null, progression: { completedSessionId: stampedSessionId } },
-    items: plan.add.items.map((i) => ({ ...i })),
+    items: plan.add.items.map((i) => ({ ...i, system: i.type === 'class' ? { level: 1 } : {} })),
     flags: {},
     sheet: { rendered: false, async render() { this.rendered = true; }, async close() { this.rendered = false; } }
   };
@@ -49,7 +49,7 @@ function actorFrom(plan, { id, stampedSessionId, name }) {
  * Fake host + port. `world` holds created actors; `calls` records the order of side effects so ledger ordering can be
  * asserted against them.
  */
-function makeHost({ allowlist = [WORLD], profileStatus = 'CAPTURED', rules = RULES, finalizeOk = true, stampedSessionId = 'sess-real', worldId = WORLD, sessionContractOk = true } = {}) {
+function makeHost({ allowlist = [WORLD], profileStatus = 'CAPTURED', rules = RULES, finalizeOk = true, stampedSessionId = 'sess-real', worldId = WORLD, sessionContractOk = true, failLevelupAt = null } = {}) {
   const storage = memoryStorage();
   const world = new Map();
   const calls = [];
@@ -58,6 +58,46 @@ function makeHost({ allowlist = [WORLD], profileStatus = 'CAPTURED', rules = RUL
   const profile = profileStatus === 'CAPTURED'
     ? buildProfile({ profileId: 'baseline-fresh-world-v13', values: RULES, capturedFrom: { worldId: WORLD } })
     : { schema: 'swse-playtest-house-rule-profile-v1', profileId: 'baseline-fresh-world-v13', status: profileStatus, values: null };
+
+  let lu = 0;
+  /** Fake level-up port: Confirm advances the world actor exactly as a finalization would (fake), per the intent. */
+  function levelupPort(launch) {
+    const actor = launch.actor;
+    const intent = launch.intent ?? {};
+    const sessionId = `levelup-${actor.id}-${++lu}`;
+    const owned = new Set(actor.items.filter((i) => i.type === 'class').map((i) => i.name));
+    const newClass = STARTING_CLASSES.find((c) => !owned.has(c));
+    const plan = {
+      set: { 'system.level': actor.system.level + 1, 'system.hp.max': actor.system.hp.max + 5 },
+      add: { items: [{ type: 'talent', name: `placeholder-talent-L${actor.system.level + 1}` }, ...(intent.takeNewClassThisLevel ? [{ type: 'class', name: newClass }] : [])] },
+      delete: []
+    };
+    calls.push(`levelup.create(${actor.id} L${actor.system.level})`);
+    return {
+      session: { sessionId, draftSelections: {} },
+      actor,
+      async open() { calls.push('levelup.open'); return 'levelup-review'; },
+      async close() { calls.push('levelup.close'); },
+      stepIds: () => ['levelup-review'],
+      currentStepId: () => 'levelup-review',
+      currentPlugin: () => null,
+      blockingIssues: () => [],
+      async next() { return { moved: false, refused: false, atEnd: true, issues: [] }; },
+      async preflight() { return { ok: true, dryRunSuccess: true, validation: { isValid: true, errors: [], warnings: [] }, prereq: { ok: true, errors: [], warnings: [] }, plan }; },
+      async finalize() {
+        calls.push(`levelup.finalize(${actor.id})`);
+        if (failLevelupAt && failLevelupAt === `${actor.id}@${actor.system.level}`) return { success: false, actorId: actor.id, error: 'Progression failed: simulated level-up failure', stampedSessionId: null };
+        actor.system.level += 1;
+        actor.system.hp.max += 5;
+        if (intent.takeNewClassThisLevel) actor.items.push({ type: 'class', name: newClass, system: { level: 1 } });
+        else actor.items.find((i) => i.type === 'class').system.level += 1;
+        actor.items.push({ type: 'talent', name: `placeholder-talent-L${actor.system.level}`, system: {} });
+        actor.system.progression.completedSessionId = sessionId;
+        return { success: true, actorId: actor.id, worldActorExists: true, sessionId, stampedSessionId: sessionId, completedFlag: { completed: true, sessionId }, markerIsThisSession: true };
+      },
+      routeSummary: () => ({ shellClass: 'LevelupShell' })
+    };
+  }
 
   const host = {
     storage,
@@ -85,7 +125,8 @@ function makeHost({ allowlist = [WORLD], profileStatus = 'CAPTURED', rules = RUL
       };
       return env;
     },
-    createPort: () => {
+    createPort: (env, launch = { kind: 'chargen' }) => {
+      if (launch.kind === 'levelup') return levelupPort(launch);
       calls.push('port.create');
       let stepIndex = 0;
       const steps = [{ stepId: 'intro' }];
@@ -357,4 +398,89 @@ test('in-client modules import nothing Node-only (they must load in the Foundry 
     }
   }
   assert.ok(seen.size >= 10, `walked ${seen.size} modules`);
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Mode B (level-up) runner contracts
+// ---------------------------------------------------------------------------------------------------------------------
+
+async function chargenThenLevelup(hostOptions = {}, levelupArgs = {}) {
+  const host = makeHost({ stampedSessionId: 'session', ...hostOptions });
+  const runner = createLiveRunner(host);
+  const { run } = await runner.run({ runSeed: 's', count: 5, confirmedWorldId: WORLD, mode: RUN_MODE.FINALIZE });
+  const lu = await runner.runLevelup({ runId: run.runId, confirmedWorldId: WORLD, ...levelupArgs });
+  return { host, runner, run, lu };
+}
+
+test('level-up continues the chargen run: every base slot advances its actor through a real (fake) level-up session', async () => {
+  const { host, lu } = await chargenThenLevelup();
+  assert.equal(lu.refused, false);
+  const base = lu.run.results.filter((r) => r.suite === SUITE.LEVELUP_BASE);
+  assert.equal(base.length, lu.run.catalog.denominators[SUITE.LEVELUP_BASE]);
+  for (const r of base) {
+    assert.equal(r.status, STATUS.PASS, `${r.scenarioId} ${r.reason} ${r.detail}`);
+    assert.equal(r.certification, 'FOUNDRY_TESTED');
+    assert.ok(r.oracle.claims.find((c) => c.id === 'levelup.class-intent').passed);
+  }
+  for (const a of host.world.values()) assert.equal(a.system.level, 5);
+  const multi = [...host.world.values()].filter((a) => a.items.filter((i) => i.type === 'class').length === 2);
+  assert.equal(multi.length, base.filter((r) => r.intent.takeNewClassThisLevel).length, 'one new class per multiclass slot');
+  // deep slots were not run: they keep their NOT_IMPLEMENTED placeholders (fixed denominators)
+  assert.ok(lu.run.results.filter((r) => r.suite === SUITE.LEVELUP_DEEP).every((r) => r.status === STATUS.NOT_IMPLEMENTED));
+});
+
+test('level-up ledger: FINALIZE_REQUESTED before Confirm, then result, verification and re-tag; ownership follows the latest session', async () => {
+  const { host, runner, run } = await chargenThenLevelup();
+  const ledger = JSON.parse(host.storage.getItem(`swse-playtest:ledger:${run.runId}`));
+  assert.deepEqual(ledger.filter((e) => e.scenarioId === 'B-001').map((e) => e.event), ['SESSION_STARTED', 'FINALIZE_REQUESTED', 'FINALIZE_RESULT', 'VERIFIED', 'TAGGED']);
+  const a1 = host.world.get('actor-1');
+  assert.match(a1.system.progression.completedSessionId, /^levelup-actor-1-/);
+  assert.equal(a1.flags['foundryvtt-swse'].playtest.scenarioId, 'A-001', 'the chargen scenario stays the owner');
+  assert.equal(a1.flags['foundryvtt-swse'].playtest.lastScenarioId, 'B-004');
+  const c = await runner.cleanup(run.runId, { policy: 'passed-only', confirmedWorldId: WORLD });
+  assert.equal(c.deleted.length, 5, 'levelled actors are still provably owned by the run');
+});
+
+test('a failed level-up blocks the rest of that actor chain only; other actors continue; nothing is replaced', async () => {
+  const { lu } = await chargenThenLevelup({ failLevelupAt: 'actor-1@2' });
+  const byId = Object.fromEntries(lu.run.results.map((r) => [r.scenarioId, r]));
+  assert.equal(byId['B-001'].status, STATUS.PASS);
+  assert.equal(byId['B-002'].reason, 'FAIL_FINALIZATION');
+  assert.deepEqual([byId['B-003'].reason, byId['B-004'].reason], ['BLOCKED_UPSTREAM', 'BLOCKED_UPSTREAM']);
+  assert.equal(byId['B-005'].status, STATUS.PASS, 'the next actor is unaffected');
+});
+
+test('level-up resume never finalizes a committed slot twice and keeps its stored result', async () => {
+  const { host, runner, run } = await chargenThenLevelup({}, { scenarioIds: ['B-001', 'B-002'] });
+  const before = host.calls.filter((c) => c.startsWith('levelup.finalize')).length;
+  const again = await runner.runLevelup({ runId: run.runId, confirmedWorldId: WORLD });
+  const finalizedNow = host.calls.filter((c) => c.startsWith('levelup.finalize')).length - before;
+  assert.equal(again.run.results.find((r) => r.scenarioId === 'B-001').status, STATUS.PASS, 'stored result kept');
+  assert.equal(again.ran.some((r) => r.scenarioId === 'B-001' || r.scenarioId === 'B-002'), false);
+  assert.equal(finalizedNow, 18, 'only the 18 remaining base slots were finalized');
+});
+
+test('level-up refuses a probe-mode run, an unknown run, and an actor that is not at the slot level', async () => {
+  const host = makeHost();
+  const runner = createLiveRunner(host);
+  const { run } = await runner.run({ runSeed: 's', count: 5, confirmedWorldId: WORLD, mode: RUN_MODE.PROBE });
+  assert.equal((await runner.runLevelup({ runId: run.runId, confirmedWorldId: WORLD })).refused, true);
+  assert.equal((await runner.runLevelup({ runId: 'nope', confirmedWorldId: WORLD })).refused, true);
+  const h2 = makeHost({ stampedSessionId: 'session' });
+  const r2 = createLiveRunner(h2);
+  const { run: fin } = await r2.run({ runSeed: 's', count: 5, confirmedWorldId: WORLD, mode: RUN_MODE.FINALIZE });
+  h2.world.get('actor-1').system.level = 3; // edited outside the run
+  const lu = await r2.runLevelup({ runId: fin.runId, confirmedWorldId: WORLD });
+  const b1 = lu.run.results.find((r) => r.scenarioId === 'B-001');
+  assert.equal(b1.reason, 'BLOCKED_ENVIRONMENT');
+  assert.equal(lu.run.results.find((r) => r.scenarioId === 'B-002').reason, 'BLOCKED_UPSTREAM');
+});
+
+test('reload verification after level-ups compares each actor with its latest snapshot only', async () => {
+  const { host, runner, run } = await chargenThenLevelup();
+  host.reload();
+  const v = await runner.verifyAfterReload(run.runId);
+  assert.equal(v.refused, false);
+  assert.equal(v.checked.length, 5, 'one check per actor, not per transition');
+  assert.equal(v.run.reloadVerification.status, 'PASS');
 });

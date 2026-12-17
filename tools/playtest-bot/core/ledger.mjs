@@ -78,9 +78,12 @@ export function classifyActor(actor, ledger) {
   const tagMatches = !!tag && tag.runId === ledger.runId;
 
   if (tagMatches) {
-    const fin = finalizations.find((e) => e.scenarioId === tag.scenarioId);
-    if (fin && isSessionEvidence(fin.sessionId) && actor.completedSessionId === fin.sessionId) {
-      return { ownership: OWNERSHIP.OWNED_TAGGED, scenarioId: tag.scenarioId };
+    // The actor's latest completed session must be one this run finalized ON THIS ACTOR: its chargen (the tagged
+    // scenario) or any later level-up of the same actor recorded in the same ledger (Mode B continues the chargen run).
+    const fin = finalizations.find((e) => isSessionEvidence(e.sessionId) && actor.completedSessionId === e.sessionId);
+    const chargenOfTag = finalizations.some((e) => e.scenarioId === tag.scenarioId);
+    if (fin && chargenOfTag) {
+      return { ownership: OWNERSHIP.OWNED_TAGGED, scenarioId: tag.scenarioId, lastScenarioId: fin.scenarioId };
     }
     return { ownership: OWNERSHIP.UNPROVEN, scenarioId: tag.scenarioId, reason: 'tag present but ledger/session evidence does not match' };
   }

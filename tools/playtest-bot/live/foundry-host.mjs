@@ -111,7 +111,7 @@ export function createFoundryHost({ game = globalThis.game, storage = globalThis
     },
 
     createEnvironment: () => createLiveEnvironment(),
-    createPort: (env) => createLivePort({ env }),
+    createPort: (env, launch = { kind: 'chargen' }) => createLivePort({ env, launch }),
 
     getActor: (id) => game?.actors?.get(id) ?? null,
     listActors: () => [...(game?.actors ?? [])],

@@ -136,7 +136,23 @@ export function toMarkdown(run) {
   out.push('');
   out.push('## Level-up suites');
   out.push('');
-  out.push(`Mode B (level-up) runs only through the real \`LevelupShell\` in a Foundry world. In this ${run.layer} run all ${s[SUITE.LEVELUP_BASE].denominator} base and ${s[SUITE.LEVELUP_DEEP].denominator} deep slots are listed in run.json as NOT_IMPLEMENTED, or BLOCKED_UPSTREAM where their chargen actor did not pass.`);
+  const ran = run.results.some((r) => (r.suite === SUITE.LEVELUP_BASE || r.suite === SUITE.LEVELUP_DEEP) && r.status !== STATUS.NOT_IMPLEMENTED);
+  if (!ran) {
+    out.push(`Mode B (level-up) did not run in this ${run.layer} run: all ${s[SUITE.LEVELUP_BASE].denominator} base and ${s[SUITE.LEVELUP_DEEP].denominator} deep slots are listed as NOT_IMPLEMENTED, or BLOCKED_UPSTREAM where their chargen actor did not pass.`);
+  } else {
+    if (run.layer === 'OFFLINE') out.push('> Offline level-up runs real LevelupShell steps on production mannequin projections of the previous level. It is OFFLINE_TESTED evidence only and never counts toward the Mode B gate, which needs the real LevelupShell, finalization and persistence in Foundry.');
+    for (const suite of [SUITE.LEVELUP_BASE, SUITE.LEVELUP_DEEP]) {
+      out.push('');
+      out.push(`### ${suite} (${s[suite].pass}/${s[suite].denominator} PASS)`);
+      out.push('');
+      out.push('| Scenario | Transition | Classes after | Status | Reason | Oracle (cross ✓ / not verified / fail) | Cert |');
+      out.push('|---|---|---|---|---|---|---|');
+      for (const r of run.results.filter((x) => x.suite === suite)) {
+        const o = r.oracle?.counts;
+        out.push(`| ${r.scenarioId} | ${r.label ?? ''} | ${r.classAfter ? Object.entries(r.classAfter).map(([k, v]) => `${k} ${v}`).join(', ') : '—'} | ${r.status} | ${r.reason ?? ''}${r.detail ? `: ${String(r.detail).replace(/\|/g, '/')}` : ''} | ${o ? `${o.crossCheckPassed} / ${o.notVerified} / ${o.failures}` : '—'} | ${r.certification ?? '—'} |`);
+      }
+    }
+  }
   out.push('');
   return out.join('\n');
 }

@@ -40,7 +40,7 @@ function observe(port) {
  * Pick one candidate, commit it, and record the decision with its observed effect.
  * @returns {Promise<{decision: object, changed: boolean}>}
  */
-async function pickAndCommit(ctx, { slot, dimension, candidates, commit }) {
+export async function pickAndCommit(ctx, { slot, dimension, candidates, commit }) {
   const { rng, coverage, trace, port } = ctx;
   const pool = candidates.filter((c) => !isExcluded(dimension, c));
   const excluded = candidates.length - pool.length;
@@ -75,7 +75,7 @@ function summarizeResult(result) {
 
 export const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-async function poll(fn, { tries = 50 } = {}) {
+export async function poll(fn, { tries = 50 } = {}) {
   for (let i = 0; i < tries; i += 1) {
     const value = await fn();
     if (value) return value;
@@ -84,7 +84,7 @@ async function poll(fn, { tries = 50 } = {}) {
   return null;
 }
 
-function failNoEffect(decision, stepLabel) {
+export function failNoEffect(decision, stepLabel) {
   return {
     ok: false,
     reason: 'FAIL_ELIGIBILITY',
@@ -131,7 +131,7 @@ async function speciesAdapter(ctx) {
 }
 
 /** Secondary seeded pick (publication version, ability choice, dialog option) recorded as its own decision. */
-async function subPick(ctx, slot, dimension, candidates) {
+export async function subPick(ctx, slot, dimension, candidates) {
   const { selected, reason } = pickCandidate({ rng: ctx.rng, candidates, coverage: ctx.coverage, dimension });
   ctx.trace.decide({ stepId: ctx.port.currentStepId(), slot, dimension, candidates, selectedId: selected?.id ?? null, reason });
   return selected;
@@ -145,8 +145,11 @@ async function attributeAdapter(ctx) {
   // Species-fixed mode (where the species overrides the method) is driven through the same delta control.
   const method = data?.method ?? data?.attributeMethod ?? plugin?._method ?? 'point-buy';
   trace.note('attribute-method', { method, pool: data?.pointBuyPool ?? null });
-  if (!['point-buy', 'species-fixed'].includes(method)) {
-    return { ok: false, reason: 'HUMAN_DECISION_REQUIRED', detail: `attribute method ${method} is outside O-3 scope` };
+  // Level-up ability increases use the same +1 controls and lock (attribute-step.js, method 'levelup-increase'); the
+  // step's own budget and per-ability cap stop the walk. Only accepted in a level-up session.
+  const allowed = port.shell?.mode === 'levelup' ? ['levelup-increase'] : ['point-buy', 'species-fixed'];
+  if (!allowed.includes(method)) {
+    return { ok: false, reason: 'HUMAN_DECISION_REQUIRED', detail: `attribute method ${method} is outside the driver's scope for ${port.shell?.mode ?? 'this'} mode (O-3)` };
   }
   const keys = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
   // Seeded random walk on the +1 control. A key is dropped once +1 has no observable effect (budget or cap reached).

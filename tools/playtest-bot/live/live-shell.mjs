@@ -64,7 +64,14 @@ export function shellBusy(shell, env) {
   return { busy: why.length > 0, why };
 }
 
-export function createLivePort({ env, timeoutMs = 20000, quietMs = 80, launchOptions = { actorType: 'character' }, importer = (p) => import(p) }) {
+/**
+ * @param {object} args
+ * @param {{ kind: 'chargen' } | { kind: 'levelup', actor: object }} [args.launch]
+ *   chargen: launchNewProgression({ actorType: 'character' }) (actor-directory "create" route);
+ *   levelup: launchProgression(actor) on a persisted world actor, with its sheet closed so the standalone LevelupShell
+ *   opens (the inline holopad surface is a separate route, not exercised by Fast Mode).
+ */
+export function createLivePort({ env, timeoutMs = 20000, quietMs = 80, launch = { kind: 'chargen' }, launchOptions = { actorType: 'character' }, importer = (p) => import(p) }) {
   let shell = null;
   const routes = { shellHandlerRendered: 0, shellHandlerDetached: 0, renderedClick: 0, domControl: 0 };
 
@@ -139,12 +146,20 @@ export function createLivePort({ env, timeoutMs = 20000, quietMs = 80, launchOpt
     routeSummary() { return { ...routes }; },
 
     async open() {
-      const { launchNewProgression } = await importer(ENTRY);
-      shell = await launchNewProgression(launchOptions);
-      if (!shell || !Array.isArray(shell.steps) || !(shell.stepPlugins instanceof Map)) {
-        throw new LivePortError('BLOCKED_ENVIRONMENT', 'launchNewProgression did not return a progression shell (inline shell host or launch refused?)');
+      const entry = await importer(ENTRY);
+      const expectedMode = launch.kind === 'levelup' ? 'levelup' : 'chargen';
+      if (launch.kind === 'levelup') {
+        const sheet = launch.actor?.sheet;
+        if (sheet?.rendered) await sheet.close(); // standalone route: no shell host on screen
+        shell = await entry.launchProgression(launch.actor);
+      } else {
+        shell = await entry.launchNewProgression(launchOptions);
       }
-      if (shell.mode !== 'chargen') throw new LivePortError('FAIL_ROUTING', `expected chargen shell, got mode "${shell.mode}"`);
+      if (!shell || !Array.isArray(shell.steps) || !(shell.stepPlugins instanceof Map)) {
+        throw new LivePortError('FAIL_ROUTING', `${launch.kind} launch did not return a standalone progression shell (inline shell host, legacy route or launch refused)`);
+      }
+      if (shell.mode !== expectedMode) throw new LivePortError('FAIL_ROUTING', `expected a ${expectedMode} shell, got mode "${shell.mode}" (${shell.constructor?.name ?? 'unknown'})`);
+      routes.shellClass = shell.constructor?.name ?? null;
       await settle('open');
       return port.currentStepId();
     },
@@ -251,10 +266,13 @@ export function createLivePort({ env, timeoutMs = 20000, quietMs = 80, launchOpt
       const notices = env.state.notifications.slice(noticeCount);
       const actorId = shell.actor?.id ?? null;
       const worldActor = actorId ? getWorldActor(actorId) : null;
-      const completed = worldActor?.getFlag?.('foundryvtt-swse', 'progression.chargen.completed') ?? null;
+      const completed = worldActor?.getFlag?.('foundryvtt-swse', `progression.${shell.mode}.completed`) ?? null;
       const errorNotice = notices.find((n) => n.level === 'error') ?? null;
+      // The completion marker must name THIS session (a stale marker from an earlier session is not this finalization).
+      const markerIsThisSession = !completed?.sessionId || !sessionId || completed.sessionId === sessionId;
       return {
-        success: !!worldActor && completed?.completed === true && !errorNotice,
+        success: !!worldActor && completed?.completed === true && markerIsThisSession && !errorNotice,
+        markerIsThisSession,
         actorId,
         worldActorExists: !!worldActor,
         sessionId,

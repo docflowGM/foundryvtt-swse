@@ -40,6 +40,7 @@ function parseArgs(argv) {
     else if (a === '--scenario') args.scenario = argv[++i];
     else if (a === '--verbose') args.quiet = false;
     else if (a === '--cold-registry') args.featChoiceRegistry = 'cold';
+    else if (a === '--levelup') args.levelup = true;
     else if (a === '--help') args.help = true;
   }
   return args;
@@ -92,6 +93,8 @@ export async function runOneChargen({ env, scenario, coverage, featChoiceRegistr
   env.beginScenario(scenario.seed);
   const port = await createOfflinePort({ env, actor: makeActor(scenario) });
   const result = await runChargenScenario({ scenario, port, env, coverage });
+  // Kept off the serialized result: the level-up chain projects level 1 from this exact session.
+  Object.defineProperty(result, 'fixtureSource', { value: { actor: port.actor, session: port.session }, enumerable: false });
   const envSummary = env.endScenario();
   result.startingClass = scenario.intent.startingClass;
   result.seed = scenario.seed;
@@ -118,7 +121,28 @@ export async function runOneChargen({ env, scenario, coverage, featChoiceRegistr
   return result;
 }
 
-export async function runOffline({ seed, count, quiet = true, featChoiceRegistry = 'preloaded' }) {
+/**
+ * Level-1 actors for the offline level-up chains: the production mannequin projection of each passed chargen session.
+ * A chargen PASS whose projection fails is reported on that actor's level-up slots, never silently dropped.
+ */
+async function level1Actors(chargenResults) {
+  const { installTemplateModel, projectAfter } = await import('./levelup-chain.mjs');
+  installTemplateModel();
+  const out = new Map();
+  const failures = [];
+  for (const r of chargenResults) {
+    if (r.status !== STATUS.PASS || !r.fixtureSource) continue;
+    const { actor, session } = r.fixtureSource;
+    try {
+      out.set(r.scenarioId, await projectAfter(actor, { mode: 'chargen', actor, progressionSession: session, sessionId: session.sessionId }));
+    } catch (err) {
+      failures.push({ scenarioId: r.scenarioId, error: String(err?.message ?? err) });
+    }
+  }
+  return { actors: out, failures };
+}
+
+export async function runOffline({ seed, count, quiet = true, featChoiceRegistry = 'preloaded', levelup = false }) {
   const { installOfflineEnvironment } = await import('./offline-env.mjs');
   const env = await installOfflineEnvironment({ quiet });
   const catalog = buildCatalog({ runSeed: seed, count });
@@ -127,6 +151,16 @@ export async function runOffline({ seed, count, quiet = true, featChoiceRegistry
   const results = [];
   for (const scenario of catalog.suites[SUITE.CHARGEN]) {
     results.push(await runOneChargen({ env, scenario, coverage, featChoiceRegistry }));
+  }
+  let levelupResults;
+  let levelupInfo = { ran: false };
+  if (levelup) {
+    const { runLevelupChains } = await import('./levelup-chain.mjs');
+    const fixtures = await level1Actors(results);
+    levelupResults = await runLevelupChains({ env, catalog, coverage, level1Actors: fixtures.actors, suites: [SUITE.LEVELUP_BASE, SUITE.LEVELUP_DEEP] });
+    levelupInfo = { ran: true, projectionFailures: fixtures.failures, note: 'offline level-up chains on production mannequin projections: OFFLINE_TESTED only, never the Mode B gate' };
+  } else {
+    levelupResults = levelupPlaceholders(catalog, results, { layer: EXECUTION_LAYER.OFFLINE, detail: 'level-up not run in this offline pass (use --levelup; the Mode B gate needs the real LevelupShell in Foundry)' });
   }
   const run = {
     schema: RUN_SCHEMA,
@@ -146,7 +180,8 @@ export async function runOffline({ seed, count, quiet = true, featChoiceRegistry
     },
     catalog: { runSeed: catalog.runSeed, count: catalog.count, denominators: catalog.denominators, fingerprint: catalog.fingerprint, coverageTargets: catalog.coverageTargets },
     finalCoverage: coverage.snapshot(),
-    results: [...results, ...levelupPlaceholders(catalog, results, { layer: EXECUTION_LAYER.OFFLINE, detail: 'Mode B runs only through the real LevelupShell in Foundry (Phase B)' })],
+    levelupOffline: levelupInfo,
+    results: [...results, ...levelupResults],
     startedAt: new Date(started).toISOString(),
     durationMs: Date.now() - started
   };
@@ -158,14 +193,40 @@ export async function replayScenario({ runFile, scenarioId, quiet = true }) {
   const recorded = JSON.parse(readFileSync(runFile, 'utf8'));
   const slot = recorded.results.find((r) => r.scenarioId === scenarioId);
   if (!slot) throw new Error(`scenario ${scenarioId} not in ${runFile}`);
-  if (slot.suite !== SUITE.CHARGEN) throw new Error(`offline replay supports chargen scenarios only (${scenarioId} is ${slot.suite})`);
   const catalog = buildCatalog({ runSeed: recorded.catalog.runSeed, count: recorded.catalog.count });
   if (catalog.fingerprint !== recorded.catalog.fingerprint) throw new Error('catalog fingerprint differs from the recorded run (catalog code changed)');
   const scenario = findScenario(catalog, scenarioId);
+  if (!slot.traceFile) throw new Error(`${scenarioId} has no recorded trace (status ${slot.status}${slot.reason ? `/${slot.reason}` : ''}); nothing to replay`);
   const recordedTrace = JSON.parse(readFileSync(join(dirname(runFile), slot.traceFile), 'utf8'));
   const { installOfflineEnvironment } = await import('./offline-env.mjs');
   const env = await installOfflineEnvironment({ quiet });
-  const result = await runOneChargen({ env, scenario, coverage: createCoverage(slot.coverageSnapshot ?? {}), featChoiceRegistry: recorded.environment?.featChoiceRegistry ?? 'preloaded' });
+  const registry = recorded.environment?.featChoiceRegistry ?? 'preloaded';
+  const byId = new Map(recorded.results.map((r) => [r.scenarioId, r]));
+  let result;
+  if (slot.suite === SUITE.CHARGEN) {
+    result = await runOneChargen({ env, scenario, coverage: createCoverage(slot.coverageSnapshot ?? {}), featChoiceRegistry: registry });
+  } else {
+    // Level-up replay: only this actor's chain is re-run (its chargen, then each earlier transition, then this one), each
+    // from its own recorded seed and starting coverage snapshot. No other actor is involved.
+    const src = scenario.intent.sourceScenarioId;
+    const chain = [...catalog.suites[SUITE.LEVELUP_BASE], ...catalog.suites[SUITE.LEVELUP_DEEP]]
+      .filter((x) => x.intent.sourceScenarioId === src && x.intent.toLevel <= scenario.intent.toLevel);
+    const srcSlot = byId.get(src);
+    const chargen = await runOneChargen({ env, scenario: findScenario(catalog, src), coverage: createCoverage(srcSlot?.coverageSnapshot ?? {}), featChoiceRegistry: registry });
+    if (chargen.status !== STATUS.PASS) throw new Error(`chain source ${src} did not pass on replay (${chargen.status} ${chargen.reason})`);
+    const { installTemplateModel, projectAfter, runOneLevelup } = await import('./levelup-chain.mjs');
+    installTemplateModel();
+    const { actor: a0, session: s0 } = chargen.fixtureSource;
+    let actor = await projectAfter(a0, { mode: 'chargen', actor: a0, progressionSession: s0, sessionId: s0.sessionId });
+    for (const step of chain) {
+      const recordedStep = byId.get(step.scenarioId);
+      const { result: r, next } = await runOneLevelup({ env, scenario: step, coverage: createCoverage(recordedStep?.coverageSnapshot ?? {}), actor });
+      r.suite = recordedStep?.suite ?? null;
+      if (step.scenarioId === scenarioId) { result = r; break; }
+      if (r.status !== STATUS.PASS || !next) throw new Error(`chain step ${step.scenarioId} did not pass on replay (${r.status} ${r.reason}): cannot reach ${scenarioId}`);
+      actor = next;
+    }
+  }
   const comparison = compareTraces(recordedTrace, result.trace);
   if (comparison.drift) {
     result.status = statusForReason('REPLAY_POOL_DRIFT');
@@ -187,7 +248,7 @@ async function main() {
     process.stdout.write(`${JSON.stringify({ scenarioId: result.scenarioId, recordedStatus, replayStatus: result.status, reason: result.reason, detail: result.detail, comparison }, null, 2)}\n`);
     return comparison.identical ? 0 : 1;
   }
-  const run = await runOffline({ seed: args.seed, count: args.count, quiet: args.quiet, featChoiceRegistry: args.featChoiceRegistry });
+  const run = await runOffline({ seed: args.seed, count: args.count, quiet: args.quiet, featChoiceRegistry: args.featChoiceRegistry, levelup: !!args.levelup });
   const outDir = resolve(args.out ?? join(ROOT, 'tools/playtest-bot/.runs', run.runId));
   run.outRel = relative(ROOT, outDir);
   writeRun(run, outDir);
@@ -195,7 +256,12 @@ async function main() {
   const pass = chargen.filter((r) => r.status === STATUS.PASS).length;
   process.stdout.write(`offline chargen: ${pass}/${run.catalog.denominators[SUITE.CHARGEN]} PASS (OFFLINE_TESTED only)\n`);
   for (const r of chargen) process.stdout.write(`  ${r.scenarioId} ${r.startingClass.padEnd(9)} ${r.status}${r.reason ? ` ${r.reason}` : ''}${r.detail ? `: ${r.detail}` : ''}\n`);
-  process.stdout.write(`level-up: ${run.catalog.denominators[SUITE.LEVELUP_BASE]} base + ${run.catalog.denominators[SUITE.LEVELUP_DEEP]} deep slots NOT_IMPLEMENTED offline (Phase B)\n`);
+  for (const suite of [SUITE.LEVELUP_BASE, SUITE.LEVELUP_DEEP]) {
+    const rs = run.results.filter((r) => r.suite === suite);
+    const by = (st) => rs.filter((r) => r.status === st).length;
+    process.stdout.write(`${suite}: ${by(STATUS.PASS)}/${run.catalog.denominators[suite]} PASS offline${run.levelupOffline?.ran ? '' : ' (not run; --levelup)'}; FAIL ${by(STATUS.FAIL)}, BLOCKED ${by(STATUS.BLOCKED)}, NOT_IMPLEMENTED ${by(STATUS.NOT_IMPLEMENTED)}\n`);
+    if (run.levelupOffline?.ran) for (const r of rs.filter((x) => x.status !== STATUS.PASS && x.reason !== 'BLOCKED_UPSTREAM')) process.stdout.write(`  ${r.scenarioId} ${r.label} ${r.status} ${r.reason}: ${r.detail}\n`);
+  }
   process.stdout.write(`report: ${join(run.outRel, 'report.md')}\n`);
   return 0;
 }

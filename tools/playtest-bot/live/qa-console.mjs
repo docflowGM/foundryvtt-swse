@@ -20,7 +20,7 @@ const ApplicationV2 = globalThis.foundry?.applications?.api?.ApplicationV2;
 /** What each suite can do in each mode today (Addendum 01 §6). Never shown green unless implemented. */
 export const SUITE_AVAILABILITY = Object.freeze([
   { suite: 'Randomized Character Creation', fast: 'AVAILABLE', ui: 'NOT_IMPLEMENTED (Phase C, external Playwright runner)' },
-  { suite: 'Level-Up Progression', fast: 'NOT_IMPLEMENTED (Mode B driver follows the chargen pilot)', ui: 'NOT_IMPLEMENTED' },
+  { suite: 'Level-Up Progression', fast: 'AVAILABLE (base L1->5 and deep L5->10->15; continues a finalize-mode chargen run; needs the D-10 fix served)', ui: 'NOT_IMPLEMENTED' },
   { suite: 'Character Sheet Validation', fast: 'PARTIAL (sheet reopen after finalize only)', ui: 'NOT_IMPLEMENTED' },
   { suite: 'Application Testing', fast: 'NOT_IMPLEMENTED', ui: 'NOT_IMPLEMENTED' },
   { suite: 'Combat Mechanics', fast: 'NOT_IMPLEMENTED', ui: 'NOT_IMPLEMENTED' },
@@ -52,6 +52,8 @@ class PlaytestQaConsole extends (ApplicationV2 ?? class {}) {
       stop: function () { this.stopRequested = true; this.log('Stop requested: the current scenario finishes, the rest are listed as OPERATOR_STOPPED.'); },
       replay: function () { return this.onRun({ replay: true }); },
       rerunFailures: function () { return this.onRun({ rerunFailures: true }); },
+      levelupBase: function () { return this.onLevelup([SUITE.LEVELUP_BASE]); },
+      levelupDeep: function () { return this.onLevelup([SUITE.LEVELUP_DEEP]); },
       verifyReload: function () { return this.onVerifyReload(); },
       recovery: function () { return this.onRecovery(); },
       cleanup: function () { return this.onCleanup(); },
@@ -102,6 +104,8 @@ class PlaytestQaConsole extends (ApplicationV2 ?? class {}) {
       <fieldset><legend>Stored runs (this browser)</legend>
         <select name="runId" style="width:100%">${runOptions}</select>
         <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">
+          <button type="button" data-action="levelupBase">Run level-up: base (L1→5)</button>
+          <button type="button" data-action="levelupDeep">Run level-up: deep (L5→10→15)</button>
           <button type="button" data-action="rerunFailures">Rerun failures</button>
           <button type="button" data-action="verifyReload">Verify after reload</button>
           <button type="button" data-action="exportRun">Export results</button>
@@ -180,6 +184,29 @@ class PlaytestQaConsole extends (ApplicationV2 ?? class {}) {
       this.log(`Done ${out.run.runId}: ${s.pass}/${s.total} PASS, ${s.fail} FAIL, ${s.blocked} BLOCKED, ${s.skipped} SKIPPED (${Math.round(out.run.durationMs / 1000)} s).`);
       for (const r of out.run.results.filter((x) => x.suite === SUITE.CHARGEN && x.status !== STATUS.PASS && x.reason !== 'NOT_SELECTED')) this.log(`  ${r.scenarioId} ${r.status} ${r.reason ?? ''}: ${r.detail ?? ''}`);
       if (mode === RUN_MODE.FINALIZE) this.log('Next: reload the world (F5), reopen this console and press "Verify after reload", then "Export results".');
+      this.render();
+    });
+  }
+
+  onLevelup(suites) {
+    return this.guarded('level-up', async () => {
+      const runId = this.field('runId');
+      if (!runId) { this.log('Select a finalize-mode chargen run first.'); return; }
+      this.stopRequested = false;
+      this.log(`Level-up ${suites.join(' + ')} on ${runId}: one real LevelupShell session per slot, actors advance in level order.`);
+      const out = await this.runner.runLevelup({
+        runId, suites,
+        confirmedWorldId: this.field('confirmWorld'),
+        shouldStop: () => this.stopRequested,
+        onProgress: (p) => this.log(p.status ? `  ${p.scenarioId} ${p.label} ${p.status}${p.reason ? ` ${p.reason}` : ''}` : `  ${p.scenarioId} ${p.label} running…`)
+      });
+      if (out.refused) { this.log(`Refused: ${out.problems.join(' | ')}`); return; }
+      for (const suite of suites) {
+        const rs = out.run.results.filter((r) => r.suite === suite);
+        this.log(`${suite}: ${rs.filter((r) => r.status === STATUS.PASS).length}/${out.run.catalog.denominators[suite]} PASS (this pass ran ${out.ran.filter((r) => r.suite === suite).length}).`);
+        for (const r of rs.filter((x) => x.status === STATUS.FAIL)) this.log(`  ${r.scenarioId} ${r.reason}: ${r.detail ?? ''}`);
+      }
+      this.log('Next: reload the world (F5), reopen this console, "Verify after reload", then "Export results".');
       this.render();
     });
   }

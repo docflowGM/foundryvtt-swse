@@ -25,7 +25,17 @@ const MAX_STEPS = 40;
  * @param {object} args.env        environment (dialog responder, notifications)
  * @param {object} args.coverage   coverage counters (snapshot is recorded before the run)
  */
-export async function runChargenScenario({ scenario, port, env, coverage }) {
+export async function runChargenScenario(args) {
+  return runProgressionScenario({ ...args, resolveAdapter: adapterFor });
+}
+
+/**
+ * Shared step loop for every progression workflow driver. Workflow drivers (chargen, level-up) differ only in which
+ * adapter handles which step; acceptance gates, reports and denominators stay separate per suite.
+ * @param {object} args
+ * @param {(stepId: string) => Function|null} args.resolveAdapter
+ */
+export async function runProgressionScenario({ scenario, port, env, coverage, resolveAdapter }) {
   const started = Date.now();
   const coverageSnapshot = coverage.snapshot();
   const rng = createRng(scenario.seed);
@@ -43,7 +53,7 @@ export async function runChargenScenario({ scenario, port, env, coverage }) {
       const stepId = port.currentStepId();
       if (!stepId) { outcome = { reason: 'FAIL_HARNESS', detail: 'no current step' }; break; }
       const listBefore = port.stepIds().join('|');
-      const adapter = adapterFor(stepId);
+      const adapter = resolveAdapter(stepId);
       const record = { stepId, remainingBefore: remainingPicks(port.currentPlugin()) };
       steps.push(record);
 
