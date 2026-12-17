@@ -1,4 +1,4 @@
-{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"6658a8fbdb95a00489d88ac672d724a2f453d98be2066143fbe369ccc8287687","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8553,"directories":651,"bytes":403267237},
+{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"9e94392636bb15c422fe1c5858ad9dc9f687e258d59e6ae2cea25b88387a517a","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8554,"directories":651,"bytes":403270823},
 "files": [
 [".eslintrc.json",7823,"file","100644","231f59842bf0f86f61e3011c25d581fba9e3b376","repo-config","data","unreferenced"],
 [".gitattributes",1744,"file","100644","926d27fcd6d099e80dc94335a5e9c931543dfcc6","repo-config","configuration","unreferenced"],
@@ -1671,7 +1671,7 @@
 ["data/audits/weapon-phase-5d-i-c-b-input-manifest.json",34638,"file","100644","fd989b9a9c00ab06beb6847c36bb4eb3e9c77e1b","equipment","evidence-data","tool-referenced+generic-loader-possible"],
 ["data/audits/weapon-phase-5d-i-c-c-input-manifest.json",24226,"file","100644","f03aec8249ae1e969bb0a0b42f0835acc266a0a4","equipment","evidence-data","tool-referenced+generic-loader-possible"],
 ["data/audits/weapon-phase-5d-i-d-input-manifest.json",126775,"file","100644","8a7c32346fb708d0946fddf84314727384996efe","equipment","evidence-data","tool-referenced+generic-loader-possible"],
-["data/audits/weapon-v2-3gate-field-consumers.json",1498205,"file","100644","3cebd60a52cb6a681c1ee128e11296fb3954ebe2","equipment","evidence-data","tool-referenced+generic-loader-possible"],
+["data/audits/weapon-v2-3gate-field-consumers.json",1498205,"file","100644","3cebd60a52cb6a681c1ee128e11296fb3954ebe2","equipment","evidence-data","test-referenced+generic-loader-possible"],
 ["data/audits/weapon-v2-3gate-gate-a-crosswalk.json",121703,"file","100644","635fdd0fae8658573780064647dbde6f8ae0d1e8","equipment","evidence-data","tool-referenced+generic-loader-possible"],
 ["data/audits/weapon-v2-3gate-math-matrix.json",16964,"file","100644","708ccf1d60a383ed2dde69806402f803fe6ef9cd","equipment","evidence-data","test-referenced+generic-loader-possible"],
 ["data/backgrounds.json",60668,"file","100644","a17383697df07d336d85830eff751da76385c85b","progression","data","runtime-referenced"],
@@ -7907,6 +7907,7 @@
 ["tests/weapon-3gate-damage-branch-authority.test.mjs",6179,"file","100644","1bb4160828c11298e5cb0887bcd68f4edca5994d","combat","test","test-file"],
 ["tests/weapon-3gate-evasion-area-path.test.mjs",6985,"file","100644","9412a92d18cda8ef9828e038f915df6216b231fe","combat","test","test-file"],
 ["tests/weapon-3gate-gate-a-crosswalk.test.mjs",2142,"file","100644","249230aed386636f3c7c6df21f329a6e515278db","equipment","test","test-file"],
+["tests/weapon-3gate-ledger-evidence-selection.test.mjs",3586,"file","100644","bd43bc48b05f611bb79124352809cc2ae578c662","equipment","test","test-file"],
 ["tests/weapon-3gate-ledger.test.mjs",4914,"file","100644","6ae901142ddf4112d5c482d80f3a925f84f37831","equipment","test","test-file"],
 ["tests/weapon-3gate-math-matrix.test.mjs",11250,"file","100644","6e2900250d3b926516b3f57a4bc3298b39be13ec","combat","test","test-file"],
 ["tests/weapon-3gate-w1-minimum-hit-damage.test.mjs",5002,"file","100644","46cc54ed497a16682c7dfe23796b90ffae7f7add","combat","test","test-file"],
@@ -8555,7 +8556,7 @@
 ["tools/weapon-damage-packet-smoke-test.mjs",10240,"file","100644","af2cfab098bd4c1758968cc952211c687a261306","combat","tool","node-tool"]
 ],
 "directories": [
-["",8553,403267237],
+["",8554,403270823],
 [".github",7,42626],
 [".github/workflows",6,39557],
 ["Config",2,1436],
@@ -9154,7 +9155,7 @@
 ["templates/v2",16,15043],
 ["templates/v2/npc",16,15043],
 ["templates/v2/npc/panels",12,11056],
-["tests",1276,12586639],
+["tests",1277,12590225],
 ["tests/contract-gap-specs",11,45468],
 ["tests/fixtures",15,258774],
 ["tests/fixtures/skill-engine",1,2433],
