@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "npc-phase-0-1-v1",
+  "scope": "official_published_npc_statblocks",
+  "category": "mixed_nonheroic_heroic",
+  "status": "core_complete__other_books_pending",
+  "referenceBookOrder": [
+    "swse-core-rulebook-2007"
+  ],
+  "records": [
+    {
+      "sourceStatblockId": "swse-core-rulebook-2007-p267-r2-d2-episode-vi",
+      "name": "R2-D2 (Episode VI)",
+      "category": "mixed_nonheroic_heroic",
+      "subjectKind": "droid",
+      "levels": {
+        "heroic": 6,
+        "nonheroic": 2,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 2
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 6
+          }
+        ]
+      },
+      "challengeLevel": 6,
+      "challengeLevelPrinted": true,
+      "provenance": {
+        "bookId": "swse-core-rulebook-2007",
+        "bookTitle": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+        "publicationYear": 2007,
+        "printedPage": 267,
+        "pdfPage": 268,
+        "pdfFilename": "Star Wars Saga Edition.pdf",
+        "textFilename": "Core Rulebook_djvu.txt",
+        "textLineHint": 25871,
+        "section": "Chapter XV — Eras of Play / Supporting Characters",
+        "authority": "published_core_rulebook",
+        "evidence": "printed_pdf_statblock_checked"
+      },
+      "audit": {
+        "phase": "0/1",
+        "identityAndLevelStatus": "print_verified",
+        "clStatus": "print_verified",
+        "mechanicalFieldsBeyondScope": "not_reviewed",
+        "canonicalIdCrosswalk": "pending",
+        "notes": "Droid character; both Nonheroic and heroic class levels are printed. CL 6, total level 8."
+      }
+    },
+    {
+      "sourceStatblockId": "swse-core-rulebook-2007-p268-c-3po-episode-vi",
+      "name": "C-3PO (Episode VI)",
+      "category": "mixed_nonheroic_heroic",
+      "subjectKind": "droid",
+      "levels": {
+        "heroic": 5,
+        "nonheroic": 1,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 1
+          },
+          {
+            "className": "Noble",
+            "levels": 5
+          }
+        ]
+      },
+      "challengeLevel": 5,
+      "challengeLevelPrinted": true,
+      "provenance": {
+        "bookId": "swse-core-rulebook-2007",
+        "bookTitle": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+        "publicationYear": 2007,
+        "printedPage": 268,
+        "pdfPage": 269,
+        "pdfFilename": "Star Wars Saga Edition.pdf",
+        "textFilename": "Core Rulebook_djvu.txt",
+        "textLineHint": 25941,
+        "section": "Chapter XV — Eras of Play / Supporting Characters",
+        "authority": "published_core_rulebook",
+        "evidence": "printed_pdf_statblock_checked"
+      },
+      "audit": {
+        "phase": "0/1",
+        "identityAndLevelStatus": "print_verified",
+        "clStatus": "print_verified",
+        "mechanicalFieldsBeyondScope": "not_reviewed",
+        "canonicalIdCrosswalk": "pending",
+        "notes": "Droid character; CL 5, total level 6."
+      }
+    },
+    {
+      "sourceStatblockId": "swse-core-rulebook-2007-p280-imperial-officer",
+      "name": "Imperial Officer",
+      "category": "mixed_nonheroic_heroic",
+      "subjectKind": "organic_or_cyborg",
+      "levels": {
+        "heroic": 4,
+        "nonheroic": 4,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 4
+          },
+          {
+            "className": "Noble",
+            "levels": 3
+          },
+          {
+            "className": "Officer",
+            "levels": 1
+          }
+        ]
+      },
+      "challengeLevel": 5,
+      "challengeLevelPrinted": true,
+      "provenance": {
+        "bookId": "swse-core-rulebook-2007",
+        "bookTitle": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+        "publicationYear": 2007,
+        "printedPage": 280,
+        "pdfPage": 281,
+        "pdfFilename": "Star Wars Saga Edition.pdf",
+        "textFilename": "Core Rulebook_djvu.txt",
+        "textLineHint": 27119,
+        "section": "Chapter XVI — Allies and Opponents / Character Archetypes",
+        "authority": "published_core_rulebook",
+        "evidence": "printed_pdf_statblock_checked"
+      },
+      "audit": {
+        "phase": "0/1",
+        "identityAndLevelStatus": "print_verified",
+        "clStatus": "print_verified",
+        "mechanicalFieldsBeyondScope": "not_reviewed",
+        "canonicalIdCrosswalk": "pending",
+        "notes": "CL 5 is printed although total class level is 8."
+      }
+    },
+    {
+      "sourceStatblockId": "swse-core-rulebook-2007-p282-arc-trooper",
+      "name": "ARC Trooper",
+      "category": "mixed_nonheroic_heroic",
+      "subjectKind": "organic_or_cyborg",
+      "levels": {
+        "heroic": 6,
+        "nonheroic": 6,
+        "total": 12,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          },
+          {
+            "className": "Soldier",
+            "levels": 3
+          },
+          {
+            "className": "Elite Trooper",
+            "levels": 3
+          }
+        ]
+      },
+      "challengeLevel": 8,
+      "challengeLevelPrinted": true,
+      "provenance": {
+        "bookId": "swse-core-rulebook-2007",
+        "bookTitle": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+        "publicationYear": 2007,
+        "printedPage": 282,
+        "pdfPage": 283,
+        "pdfFilename": "Star Wars Saga Edition.pdf",
+        "textFilename": "Core Rulebook_djvu.txt",
+        "textLineHint": 27399,
+        "section": "Chapter XVI — Allies and Opponents / Character Archetypes",
+        "authority": "published_core_rulebook",
+        "evidence": "printed_pdf_statblock_checked"
+      },
+      "audit": {
+        "phase": "0/1",
+        "identityAndLevelStatus": "print_verified",
+        "clStatus": "print_verified",
+        "mechanicalFieldsBeyondScope": "not_reviewed",
+        "canonicalIdCrosswalk": "pending",
+        "notes": "CL 8 is printed although total class level is 12."
+      }
+    },
+    {
+      "sourceStatblockId": "swse-core-rulebook-2007-p282-clone-trooper-commander",
+      "name": "Clone Trooper Commander",
+      "category": "mixed_nonheroic_heroic",
+      "subjectKind": "organic_or_cyborg",
+      "levels": {
+        "heroic": 3,
+        "nonheroic": 6,
+        "total": 9,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          },
+          {
+            "className": "Soldier",
+            "levels": 2
+          },
+          {
+            "className": "Officer",
+            "levels": 1
+          }
+        ]
+      },
+      "challengeLevel": 5,
+      "challengeLevelPrinted": true,
+      "provenance": {
+        "bookId": "swse-core-rulebook-2007",
+        "bookTitle": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+        "publicationYear": 2007,
+        "printedPage": 282,
+        "pdfPage": 283,
+        "pdfFilename": "Star Wars Saga Edition.pdf",
+        "textFilename": "Core Rulebook_djvu.txt",
+        "textLineHint": 27352,
+        "section": "Chapter XVI — Allies and Opponents / Character Archetypes",
+        "authority": "published_core_rulebook",
+        "evidence": "printed_pdf_statblock_checked"
+      },
+      "audit": {
+        "phase": "0/1",
+        "identityAndLevelStatus": "print_verified",
+        "clStatus": "print_verified",
+        "mechanicalFieldsBeyondScope": "not_reviewed",
+        "canonicalIdCrosswalk": "pending",
+        "notes": "CL 5 is printed although total class level is 9."
+      }
+    },
+    {
+      "sourceStatblockId": "swse-core-rulebook-2007-p283-bounty-hunter",
+      "name": "Bounty Hunter",
+      "category": "mixed_nonheroic_heroic",
+      "subjectKind": "organic_or_cyborg",
+      "levels": {
+        "heroic": 6,
+        "nonheroic": 4,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 4
+          },
+          {
+            "className": "Scout",
+            "levels": 3
+          },
+          {
+            "className": "Bounty Hunter",
+            "levels": 3
+          }
+        ]
+      },
+      "challengeLevel": 7,
+      "challengeLevelPrinted": true,
+      "provenance": {
+        "bookId": "swse-core-rulebook-2007",
+        "bookTitle": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+        "publicationYear": 2007,
+        "printedPage": 283,
+        "pdfPage": 284,
+        "pdfFilename": "Star Wars Saga Edition.pdf",
+        "textFilename": "Core Rulebook_djvu.txt",
+        "textLineHint": 27523,
+        "section": "Chapter XVI — Allies and Opponents / Character Archetypes",
+        "authority": "published_core_rulebook",
+        "evidence": "printed_pdf_statblock_checked"
+      },
+      "audit": {
+        "phase": "0/1",
+        "identityAndLevelStatus": "print_verified",
+        "clStatus": "print_verified",
+        "mechanicalFieldsBeyondScope": "not_reviewed",
+        "canonicalIdCrosswalk": "pending",
+        "notes": "CL 7 is printed although total class level is 10."
+      }
+    }
+  ]
+}

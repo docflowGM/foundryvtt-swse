@@ -1,0 +1,883 @@
+{
+  "schemaVersion": "unknown-regions-npc-selected-field-source-verification-v1",
+  "bookId": "swse-unknown-regions",
+  "title": "The Unknown Regions",
+  "pdfFilename": "SW_Saga_The_Unknown_Regions.pdf",
+  "pdfSha256": "43a69aa7974ed4aeb52b57ba28b3466c2ed9f54bd73fe5d5295b744bfe1bd55b",
+  "textFilename": "Unknown Regions_djvu.txt",
+  "textSha256": "e3d140a39e983fc6def7fd8bbe4efcb85e9e21ca3815acfaa1bd317259c3b7e1",
+  "firstPrinting": "March 2010",
+  "publicationYear": 2010,
+  "censusMethod": "page-wide searchable-PDF class-line scan with visually inspected printed statblocks; book does not supply an independent printed character index",
+  "scope": "Heroic and Nonheroic non-droid leveled statblocks only; 6 printed droid statblocks excluded",
+  "previousCatalogCount": 12,
+  "newlyRecoveredStatblocks": [
+    "Elder Ruthic",
+    "Dilta",
+    "Cult Acolytes"
+  ],
+  "recordCount": 15,
+  "heroicCount": 13,
+  "nonheroicCount": 2,
+  "excludedDroidStatblocksDetectedInPDF": 6,
+  "records": [
+    {
+      "name": "Captain Ness",
+      "printedStatblockHeading": "Captain Ness",
+      "printedPage": 129,
+      "printedContinuationPages": [],
+      "pdfPage": 130,
+      "sourceStatblockId": "swse-unknown-regions-p129-captain-ness",
+      "sourceCandidateId": "swse-unknown-regions-textline13534-captain-ness",
+      "challengeLevel": 10,
+      "classLevels": {
+        "heroic": 10,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 5
+          },
+          {
+            "className": "Soldier",
+            "levels": 2
+          },
+          {
+            "className": "Officer",
+            "levels": 3
+          }
+        ]
+      },
+      "category": "heroic",
+      "statistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 13,
+          "con": 13,
+          "int": 12,
+          "wis": 14,
+          "cha": 16
+        },
+        "hp": 67,
+        "damageThreshold": 28,
+        "baseAttackBonus": 8,
+        "defenses": {
+          "reflex": 24,
+          "fortitude": 23,
+          "will": 28
+        }
+      },
+      "printedAttacks": [
+        "Melee unarmed +10 (1d6+7)",
+        "Ranged shrapnel pistol +7 (2d6+5)"
+      ],
+      "printedEncounterCount": 1,
+      "printedActorShape": "standard_npc",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Printed shrapnel pistol is explicitly treated as a slugthrower pistol; retain printed attack and weapon-instance treatment."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Lorgrombo",
+      "printedStatblockHeading": "Lorgrombo",
+      "printedPage": 136,
+      "printedContinuationPages": [],
+      "pdfPage": 137,
+      "sourceStatblockId": "swse-unknown-regions-p136-lorgrombo",
+      "sourceCandidateId": "swse-unknown-regions-textline14263-lorgrombo",
+      "challengeLevel": 8,
+      "classLevels": {
+        "heroic": 3,
+        "nonheroic": 15,
+        "total": 18,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 15
+          },
+          {
+            "className": "Noble",
+            "levels": 3
+          }
+        ]
+      },
+      "category": "heroic",
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 8,
+          "con": 16,
+          "int": 18,
+          "wis": 17,
+          "cha": 14
+        },
+        "hp": 102,
+        "damageThreshold": 22,
+        "baseAttackBonus": 13,
+        "defenses": {
+          "reflex": 14,
+          "fortitude": 17,
+          "will": 19
+        }
+      },
+      "printedAttacks": [
+        "Melee bite +13 (1d4+1)",
+        "Melee barbed tentacle +13 (1d6+1)"
+      ],
+      "printedEncounterCount": 1,
+      "printedActorShape": "standard_npc",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Mixed 15 Nonheroic / 3 Noble is Heroic, regardless of proportion.",
+        "Lockbite is a species-specific special quality, not a standard melee weapon chassis."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Elder Ruthic",
+      "printedStatblockHeading": "Elder Ruthic",
+      "printedPage": 142,
+      "printedContinuationPages": [],
+      "pdfPage": 143,
+      "sourceStatblockId": "swse-unknown-regions-p142-elder-ruthic",
+      "sourceCandidateId": null,
+      "challengeLevel": 7,
+      "classLevels": {
+        "heroic": 7,
+        "nonheroic": 0,
+        "total": 7,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 4
+          },
+          {
+            "className": "Soldier",
+            "levels": 3
+          }
+        ]
+      },
+      "category": "heroic",
+      "statistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 13,
+          "con": 13,
+          "int": 15,
+          "wis": 16,
+          "cha": 16
+        },
+        "hp": 61,
+        "damageThreshold": 20,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 20,
+          "fortitude": 20,
+          "will": 22
+        }
+      },
+      "printedAttacks": [
+        "Melee combat gloves +8 (1d6+6)",
+        "Melee quarterstaff +8 (1d6+6)",
+        "Melee quarterstaff +3/+3 (1d6+6)"
+      ],
+      "printedEncounterCount": 1,
+      "printedActorShape": "standard_npc",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Printed ceremonial gloves are treated as combat gloves; ceremonial staff uses quarterstaff.",
+        "Force Sensitivity does not make Use the Force +6 trained; source explicitly prints untrained."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Blessed Toxmalb",
+      "printedStatblockHeading": "Blessed Toxmalb",
+      "printedPage": 145,
+      "printedContinuationPages": [],
+      "pdfPage": 146,
+      "sourceStatblockId": "swse-unknown-regions-p145-blessed-toxmalb",
+      "sourceCandidateId": "swse-unknown-regions-textline15273-blessed-toxmalb",
+      "challengeLevel": 16,
+      "classLevels": {
+        "heroic": 16,
+        "nonheroic": 0,
+        "total": 16,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 7
+          },
+          {
+            "className": "Force Adept",
+            "levels": 5
+          },
+          {
+            "className": "Force Disciple",
+            "levels": 4
+          }
+        ]
+      },
+      "category": "heroic",
+      "statistics": {
+        "abilities": {
+          "str": 8,
+          "dex": 10,
+          "con": 11,
+          "int": 18,
+          "wis": 16,
+          "cha": 6
+        },
+        "hp": 80,
+        "damageThreshold": 35,
+        "baseAttackBonus": 11,
+        "defenses": {
+          "reflex": 30,
+          "fortitude": 30,
+          "will": 36
+        }
+      },
+      "printedAttacks": [
+        "Melee unarmed +10 (1d4+7)",
+        "Ranged by weapon +11"
+      ],
+      "printedEncounterCount": 1,
+      "printedActorShape": "standard_npc",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Source prints immunity to mind-affecting effects, darkflies, and shadow crown special rules.",
+        "Darkflies are a separate attack/effect with Fortitude targeting and condition-track movement; require specialized mechanics.",
+        "Shadow crown is a specialized item and not a new shared base item without canonical matching.",
+        "Force Training (3) and repeated Force powers are not fully certified here."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Vagaari Infiltrator",
+      "printedStatblockHeading": "Vagaari Infiltrator",
+      "printedPage": 155,
+      "printedContinuationPages": [],
+      "pdfPage": 156,
+      "sourceStatblockId": "swse-unknown-regions-p155-vagaari-infiltrator",
+      "sourceCandidateId": "swse-unknown-regions-textline16355-vagaari-infiltrator",
+      "challengeLevel": 5,
+      "classLevels": {
+        "heroic": 3,
+        "nonheroic": 6,
+        "total": 9,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 3
+          }
+        ]
+      },
+      "category": "heroic",
+      "statistics": {
+        "abilities": {
+          "str": 16,
+          "dex": 10,
+          "con": 10,
+          "int": 12,
+          "wis": 12,
+          "cha": 16
+        },
+        "hp": 26,
+        "damageThreshold": 13,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 15,
+          "fortitude": 13,
+          "will": 15
+        }
+      },
+      "printedAttacks": [
+        "Melee stun baton +9 (2d6+4 stun)",
+        "Ranged blaster pistol +7 (3d6+1)",
+        "Ranged hold-out blaster pistol +7 (3d4+1)"
+      ],
+      "printedEncounterCount": 1,
+      "printedActorShape": "standard_npc",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Mixed Nonheroic and Scoundrel remains Heroic.",
+        "Printed Combat Trickery and Sneak Attack +2d6 are separate behavior gates."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Dilta",
+      "printedStatblockHeading": "Dilta",
+      "printedPage": 193,
+      "printedContinuationPages": [],
+      "pdfPage": 194,
+      "sourceStatblockId": "swse-unknown-regions-p193-dilta",
+      "sourceCandidateId": null,
+      "challengeLevel": 0,
+      "classLevels": {
+        "heroic": 0,
+        "nonheroic": 1,
+        "total": 1,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 1
+          }
+        ]
+      },
+      "category": "nonheroic",
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 15,
+          "con": 10,
+          "int": 11,
+          "wis": 13,
+          "cha": 12
+        },
+        "hp": 4,
+        "damageThreshold": 10,
+        "baseAttackBonus": 0,
+        "defenses": {
+          "reflex": 14,
+          "fortitude": 10,
+          "will": 11
+        }
+      },
+      "printedAttacks": [
+        "Melee unarmed +0 (1d3)"
+      ],
+      "printedEncounterCount": 1,
+      "printedActorShape": "standard_npc",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Printed CL 0, not missing CL.",
+        "Small Anarrian noncombatant character; no heroic class levels."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Master Cult Adept",
+      "printedStatblockHeading": "Master Cult Adept (M)",
+      "printedPage": 202,
+      "printedContinuationPages": [],
+      "pdfPage": 203,
+      "sourceStatblockId": "swse-unknown-regions-p202-master-cult-adept",
+      "sourceCandidateId": "swse-unknown-regions-textline21182-master-cult-adept-m",
+      "challengeLevel": 5,
+      "classLevels": {
+        "heroic": 4,
+        "nonheroic": 3,
+        "total": 7,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Noble",
+            "levels": 4
+          }
+        ]
+      },
+      "category": "heroic",
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 12,
+          "con": 14,
+          "int": 12,
+          "wis": 10,
+          "cha": 14
+        },
+        "hp": 35,
+        "damageThreshold": 17,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 17,
+          "will": 17
+        }
+      },
+      "printedAttacks": [
+        "Melee knife +5 (1d4+2)",
+        "Ranged heavy slugthrower pistol +6 (2d8+2)"
+      ],
+      "printedEncounterCount": 1,
+      "printedActorShape": "standard_npc",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "(M) is encounter/map label, not a distinct actor identity.",
+        "Printed phrase Weapon Group Proficiency requires exact feat identity reconciliation, not an assumed equivalent."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Cult Acolytes",
+      "printedStatblockHeading": "6 Cult Acolytes (C)",
+      "printedPage": 202,
+      "printedContinuationPages": [
+        203
+      ],
+      "pdfPage": 203,
+      "sourceStatblockId": "swse-unknown-regions-p202-cult-acolytes",
+      "sourceCandidateId": null,
+      "challengeLevel": 2,
+      "classLevels": {
+        "heroic": 0,
+        "nonheroic": 8,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 8
+          }
+        ]
+      },
+      "category": "nonheroic",
+      "statistics": {
+        "abilities": {
+          "str": 15,
+          "dex": 12,
+          "con": 10,
+          "int": 12,
+          "wis": 9,
+          "cha": 9
+        },
+        "hp": 20,
+        "damageThreshold": 13,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 18,
+          "fortitude": 13,
+          "will": 10
+        }
+      },
+      "printedAttacks": [
+        "Melee vibroblade +9 (2d6+2)"
+      ],
+      "printedEncounterCount": 6,
+      "printedActorShape": "standard_npc",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Six identical cult acolytes use one printed source statblock.",
+        "The statblock continues onto printed page 203.",
+        "Light acolyte ceremonial armor is printed +6 armor and +2 equipment; item instance modeling requires a separate certification."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "O'reenian Military Supervisor",
+      "printedStatblockHeading": "O'reenian Military Supervisor (M)",
+      "printedPage": 206,
+      "printedContinuationPages": [],
+      "pdfPage": 207,
+      "sourceStatblockId": "swse-unknown-regions-p206-o-reenian-military-supervisor",
+      "sourceCandidateId": "swse-unknown-regions-textline21618-o-reenian-military-supervisor-m",
+      "challengeLevel": 8,
+      "classLevels": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 4
+          },
+          {
+            "className": "Noble",
+            "levels": 3
+          },
+          {
+            "className": "Officer",
+            "levels": 1
+          }
+        ]
+      },
+      "category": "heroic",
+      "statistics": {
+        "abilities": {
+          "str": 13,
+          "dex": 14,
+          "con": 14,
+          "int": 12,
+          "wis": 13,
+          "cha": 11
+        },
+        "hp": 75,
+        "damageThreshold": 22,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 23,
+          "fortitude": 22,
+          "will": 23
+        }
+      },
+      "printedAttacks": [
+        "Melee combat gloves +9 (1d6+6)",
+        "Ranged blaster pistol +9 (3d6+4)"
+      ],
+      "printedEncounterCount": 1,
+      "printedActorShape": "standard_npc",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "(M) is an encounter marker, not source identity.",
+        "Printed Knowledge (tactics)/(technology) notes include reroll-must-keep cases; do not infer ordinary free rerolls."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Verinos",
+      "printedStatblockHeading": "Verinos",
+      "printedPage": 210,
+      "printedContinuationPages": [],
+      "pdfPage": 211,
+      "sourceStatblockId": "swse-unknown-regions-p210-verinos",
+      "sourceCandidateId": "swse-unknown-regions-textline22030-verinos",
+      "challengeLevel": 8,
+      "classLevels": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 4
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 4
+          }
+        ]
+      },
+      "category": "heroic",
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 15,
+          "con": 13,
+          "int": 15,
+          "wis": 13,
+          "cha": 14
+        },
+        "hp": 51,
+        "damageThreshold": 19,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 22,
+          "fortitude": 19,
+          "will": 21
+        }
+      },
+      "printedAttacks": [
+        "Melee knife +6 (1d4+4)",
+        "Ranged heavy blaster pistol +8 (3d8+4)",
+        "Ranged heavy blaster rifle +9 (3d10+4)",
+        "Ranged thermal detonator +8 (8d6+4)"
+      ],
+      "printedEncounterCount": 1,
+      "printedActorShape": "standard_npc",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Published source deliberately leaves species unspecified; do not silently choose Human as canonical.",
+        "Jetpack flight, Rapid Shot, autofire, and thermal detonator are distinct alternate attacks."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Thugs",
+      "printedStatblockHeading": "5 Thugs",
+      "printedPage": 210,
+      "printedContinuationPages": [],
+      "pdfPage": 211,
+      "sourceStatblockId": "swse-unknown-regions-p210-thugs",
+      "sourceCandidateId": "swse-unknown-regions-textline22101-5-thugs",
+      "challengeLevel": 6,
+      "classLevels": {
+        "heroic": 6,
+        "nonheroic": 0,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 6
+          }
+        ]
+      },
+      "category": "heroic",
+      "statistics": {
+        "abilities": {
+          "str": 13,
+          "dex": 15,
+          "con": 13,
+          "int": 10,
+          "wis": 10,
+          "cha": 8
+        },
+        "hp": 64,
+        "damageThreshold": 21,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 21,
+          "fortitude": 21,
+          "will": 16
+        }
+      },
+      "printedAttacks": [
+        "Melee unarmed +7 (1d4+4)",
+        "Ranged heavy blaster pistol +8 (3d8+3)",
+        "Ranged heavy repeating blaster +4 (3d10+3)",
+        "Ranged grenade launcher +9 (frag grenade 4d6+3)"
+      ],
+      "printedEncounterCount": 5,
+      "printedActorShape": "standard_npc",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Five thugs reuse one printed statblock; source leaves species choice unspecified.",
+        "Mounted heavy repeating blaster text includes +2 Intelligence bonus from targeting system, not generic bonus.",
+        "Burst Fire and launcher modes need separate mechanical certification."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Eeook Security Agent",
+      "printedStatblockHeading": "4 Eeook Security Agent",
+      "printedPage": 215,
+      "printedContinuationPages": [],
+      "pdfPage": 216,
+      "sourceStatblockId": "swse-unknown-regions-p215-eeook-security-agent",
+      "sourceCandidateId": "swse-unknown-regions-textline22551-4-eeook-security-agent",
+      "challengeLevel": 6,
+      "classLevels": {
+        "heroic": 6,
+        "nonheroic": 0,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 6
+          }
+        ]
+      },
+      "category": "heroic",
+      "statistics": {
+        "abilities": {
+          "str": 11,
+          "dex": 14,
+          "con": 13,
+          "int": 10,
+          "wis": 14,
+          "cha": 12
+        },
+        "hp": 53,
+        "damageThreshold": 24,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 23,
+          "fortitude": 19,
+          "will": 19
+        }
+      },
+      "printedAttacks": [
+        "Melee unarmed +4 (1d8+3)",
+        "Ranged blaster carbine (folded stock) +7 (3d8+3)",
+        "Ranged blaster carbine (extended stock) +6 (3d8+3)",
+        "Ranged stun grenade +6 (4d6+3 stun)"
+      ],
+      "printedEncounterCount": 4,
+      "printedActorShape": "standard_npc",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Four agents use one printed statblock.",
+        "Near-Human low-light vision and carbine stock/auto modes need correctly scoped actor/item instances."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Sando",
+      "printedStatblockHeading": "Sando (S)",
+      "printedPage": 222,
+      "printedContinuationPages": [],
+      "pdfPage": 223,
+      "sourceStatblockId": "swse-unknown-regions-p222-sando",
+      "sourceCandidateId": "swse-unknown-regions-textline23349-sando-s",
+      "challengeLevel": 13,
+      "classLevels": {
+        "heroic": 13,
+        "nonheroic": 0,
+        "total": 13,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 9
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 4
+          }
+        ]
+      },
+      "category": "heroic",
+      "statistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 18,
+          "con": 14,
+          "int": 12,
+          "wis": 9,
+          "cha": 9
+        },
+        "hp": 126,
+        "damageThreshold": 33,
+        "baseAttackBonus": 12,
+        "defenses": {
+          "reflex": 30,
+          "fortitude": 28,
+          "will": 24
+        }
+      },
+      "printedAttacks": [
+        "Melee unarmed +4 (1d4+8)",
+        "Ranged blaster carbine +17 (3d8+8)",
+        "Ranged blaster carbine +15 (4d8+8) with Rapid Shot",
+        "Ranged blaster carbine +18 (4d8+8) when aiming"
+      ],
+      "printedEncounterCount": 1,
+      "printedActorShape": "standard_npc",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "(S) is an encounter/map label, not a duplicate actor.",
+        "Bantha Herder, Focused Warrior, Ruthless, and alternate aiming/autofire effects remain specialized."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Sando's Boys",
+      "printedStatblockHeading": "4 Sando's Boys (B)",
+      "printedPage": 222,
+      "printedContinuationPages": [
+        223
+      ],
+      "pdfPage": 223,
+      "sourceStatblockId": "swse-unknown-regions-p222-sando-s-boys",
+      "sourceCandidateId": "swse-unknown-regions-textline23428-4-sando-s-boys-b",
+      "challengeLevel": 8,
+      "classLevels": {
+        "heroic": 5,
+        "nonheroic": 9,
+        "total": 14,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 9
+          },
+          {
+            "className": "Noble",
+            "levels": 5
+          }
+        ]
+      },
+      "category": "heroic",
+      "statistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 16,
+          "con": 14,
+          "int": 10,
+          "wis": 10,
+          "cha": 16
+        },
+        "hp": 68,
+        "damageThreshold": 20,
+        "baseAttackBonus": 9,
+        "defenses": {
+          "reflex": 23,
+          "fortitude": 20,
+          "will": 18
+        }
+      },
+      "printedAttacks": [
+        "Melee vibroblade +13 (2d6+3)",
+        "Ranged blaster pistol +12 (3d6+2)"
+      ],
+      "printedEncounterCount": 4,
+      "printedActorShape": "standard_npc",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Four Boys reuse one printed statblock, continuing onto printed page 223.",
+        "Leading Feint, Personal Affront, and Noble Fencing Style need independent talents/action validation."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Sando's Hired Blasters",
+      "printedStatblockHeading": "2 Sando's Hired Blasters (H)",
+      "printedPage": 223,
+      "printedContinuationPages": [],
+      "pdfPage": 224,
+      "sourceStatblockId": "swse-unknown-regions-p223-sando-s-hired-blasters",
+      "sourceCandidateId": "swse-unknown-regions-textline23478-2-sandos-hired-blasters-h",
+      "challengeLevel": 6,
+      "classLevels": {
+        "heroic": 1,
+        "nonheroic": 9,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 9
+          },
+          {
+            "className": "Scout",
+            "levels": 1
+          }
+        ]
+      },
+      "category": "heroic",
+      "statistics": {
+        "abilities": {
+          "str": 13,
+          "dex": 15,
+          "con": 14,
+          "int": 9,
+          "wis": 14,
+          "cha": 11
+        },
+        "hp": 94,
+        "damageThreshold": 32,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 22,
+          "fortitude": 17,
+          "will": 14
+        }
+      },
+      "printedAttacks": [
+        "Melee unarmed +11 (1d6+1)",
+        "Ranged blaster pistol +12 (3d6)",
+        "Ranged blaster carbine +13 (3d8)"
+      ],
+      "printedEncounterCount": 2,
+      "printedActorShape": "large_non_droid_squad",
+      "sourceStatus": "PDF_PRINT_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Printed Large Human (squad), not an ordinary single-creature statblock.",
+        "Two squads reuse one printed source statblock.",
+        "Squad attacks affect areas, area attacks have extra damage against squads, Evasion modifies that damage, and squads cannot be grabbed/grappled. Requires specialized actor capability."
+      ],
+      "runtimeFoundryCertified": false
+    }
+  ],
+  "allDiscoveredNonDroidClassBearingStatblocksSelectedFieldsPDFVerified": true,
+  "bookWideBeyondSearchHeuristicsExhaustivenessCertified": false,
+  "fullMechanicalCertified": false,
+  "foundryRuntimeCertified": false,
+  "caveat": "Published selected statistics and representative attacks are evidence only. Complete feats, talents, Force powers, species, item-instance handling, all attack alternatives and live V2 Actor hydration are not yet certified."
+}

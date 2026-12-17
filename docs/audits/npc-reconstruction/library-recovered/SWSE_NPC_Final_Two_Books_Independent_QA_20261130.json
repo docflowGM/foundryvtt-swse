@@ -1,0 +1,1725 @@
+{
+  "schema": "swse-npc-final-two-selected-field-closeout-2026-11-30",
+  "date": "2026-11-30",
+  "allKnownNonDroidRecords": 558,
+  "heroic": 481,
+  "nonheroic": 77,
+  "allKnownSelectedFieldsPdfChecked": 558,
+  "selectedFieldsRemainingWithinKnownCatalogs": 0,
+  "newPrintChecks": 84,
+  "forceUnleashed": {
+    "total": 50,
+    "previouslyChecked": 14,
+    "newlyChecked": 36,
+    "remaining": 0
+  },
+  "cloneWars": {
+    "total": 58,
+    "previouslyChecked": 10,
+    "newlyChecked": 48,
+    "remaining": 0
+  },
+  "sourceBooks": [
+    {
+      "book": "Force_Unleashed",
+      "bookId": "swse-force-unleashed-campaign-guide",
+      "total": 50,
+      "newlyVerified": 36,
+      "previouslyVerified": 14,
+      "pdfSha256": "0ef4b47b2bf55091c13c1960e4ea367675cb7d84a776f0b9f6dc8fc27c57840c",
+      "remaining": 0,
+      "numericCorrections": [
+        {
+          "npc": "Imperial Dungeoneer",
+          "book": "Force_Unleashed",
+          "printedPage": 183,
+          "field": "str",
+          "ocrStaged": null,
+          "printed": 16
+        },
+        {
+          "npc": "Imperial Dungeoneer",
+          "book": "Force_Unleashed",
+          "printedPage": 183,
+          "field": "dex",
+          "ocrStaged": null,
+          "printed": 12
+        },
+        {
+          "npc": "Imperial Dungeoneer",
+          "book": "Force_Unleashed",
+          "printedPage": 183,
+          "field": "con",
+          "ocrStaged": null,
+          "printed": 12
+        },
+        {
+          "npc": "Imperial Dungeoneer",
+          "book": "Force_Unleashed",
+          "printedPage": 183,
+          "field": "int",
+          "ocrStaged": null,
+          "printed": 9
+        },
+        {
+          "npc": "Imperial Dungeoneer",
+          "book": "Force_Unleashed",
+          "printedPage": 183,
+          "field": "wis",
+          "ocrStaged": null,
+          "printed": 10
+        },
+        {
+          "npc": "Imperial Dungeoneer",
+          "book": "Force_Unleashed",
+          "printedPage": 183,
+          "field": "cha",
+          "ocrStaged": null,
+          "printed": 9
+        },
+        {
+          "npc": "Imperial Inquisitor",
+          "book": "Force_Unleashed",
+          "printedPage": 184,
+          "field": "str",
+          "ocrStaged": 11,
+          "printed": 10
+        },
+        {
+          "npc": "Imperial Inquisitor",
+          "book": "Force_Unleashed",
+          "printedPage": 184,
+          "field": "con",
+          "ocrStaged": 13,
+          "printed": 10
+        },
+        {
+          "npc": "Imperial Inquisitor",
+          "book": "Force_Unleashed",
+          "printedPage": 184,
+          "field": "int",
+          "ocrStaged": 14,
+          "printed": 13
+        },
+        {
+          "npc": "Imperial Inquisitor",
+          "book": "Force_Unleashed",
+          "printedPage": 184,
+          "field": "wis",
+          "ocrStaged": 12,
+          "printed": 14
+        },
+        {
+          "npc": "Imperial Inquisitor",
+          "book": "Force_Unleashed",
+          "printedPage": 184,
+          "field": "cha",
+          "ocrStaged": 12,
+          "printed": 14
+        }
+      ],
+      "classCorrections": [
+        {
+          "npc": "Drexl Roosh",
+          "book": "Force_Unleashed",
+          "printedPage": 222,
+          "field": "classBreakdownAndCategory",
+          "ocrStaged": [
+            {
+              "className": "Nonheroic",
+              "levels": 6
+            }
+          ],
+          "printed": [
+            {
+              "className": "Nonheroic",
+              "levels": 6
+            },
+            {
+              "className": "Scoundrel",
+              "levels": 3
+            }
+          ],
+          "newCategory": "heroic"
+        }
+      ],
+      "nameCorrections": [],
+      "printedPages": [
+        141,
+        144,
+        145,
+        178,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        188,
+        189,
+        190,
+        192,
+        193,
+        194,
+        214,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224
+      ]
+    },
+    {
+      "book": "Clone_Wars",
+      "bookId": "swse-clone-wars-campaign-guide",
+      "total": 58,
+      "newlyVerified": 48,
+      "previouslyVerified": 10,
+      "pdfSha256": "3c1f085b17f5c9e7288dcd1e1141279a61fc914ce7acb9229f6f3d1aa02219e6",
+      "remaining": 0,
+      "numericCorrections": [
+        {
+          "npc": "ExplorCorps Worker",
+          "book": "Clone_Wars",
+          "printedPage": 123,
+          "field": "hp",
+          "ocrStaged": 20,
+          "printed": 27
+        },
+        {
+          "npc": "ExplorCorps Worker",
+          "book": "Clone_Wars",
+          "printedPage": 123,
+          "field": "damageThreshold",
+          "ocrStaged": 12,
+          "printed": 13
+        },
+        {
+          "npc": "ExplorCorps Worker",
+          "book": "Clone_Wars",
+          "printedPage": 123,
+          "field": "reflex",
+          "ocrStaged": 11,
+          "printed": 12
+        },
+        {
+          "npc": "ExplorCorps Worker",
+          "book": "Clone_Wars",
+          "printedPage": 123,
+          "field": "fortitude",
+          "ocrStaged": 12,
+          "printed": 13
+        },
+        {
+          "npc": "ExplorCorps Worker",
+          "book": "Clone_Wars",
+          "printedPage": 123,
+          "field": "str",
+          "ocrStaged": 8,
+          "printed": 10
+        },
+        {
+          "npc": "ExplorCorps Worker",
+          "book": "Clone_Wars",
+          "printedPage": 123,
+          "field": "dex",
+          "ocrStaged": 9,
+          "printed": 10
+        },
+        {
+          "npc": "ExplorCorps Worker",
+          "book": "Clone_Wars",
+          "printedPage": 123,
+          "field": "con",
+          "ocrStaged": 10,
+          "printed": 12
+        },
+        {
+          "npc": "ExplorCorps Worker",
+          "book": "Clone_Wars",
+          "printedPage": 123,
+          "field": "int",
+          "ocrStaged": 14,
+          "printed": 11
+        },
+        {
+          "npc": "ExplorCorps Worker",
+          "book": "Clone_Wars",
+          "printedPage": 123,
+          "field": "wis",
+          "ocrStaged": 12,
+          "printed": 13
+        },
+        {
+          "npc": "ExplorCorps Worker",
+          "book": "Clone_Wars",
+          "printedPage": 123,
+          "field": "cha",
+          "ocrStaged": 11,
+          "printed": 8
+        },
+        {
+          "npc": "Nahdar Vebb",
+          "book": "Clone_Wars",
+          "printedPage": 131,
+          "field": "str",
+          "ocrStaged": null,
+          "printed": 14
+        },
+        {
+          "npc": "Nahdar Vebb",
+          "book": "Clone_Wars",
+          "printedPage": 131,
+          "field": "dex",
+          "ocrStaged": null,
+          "printed": 11
+        },
+        {
+          "npc": "Nahdar Vebb",
+          "book": "Clone_Wars",
+          "printedPage": 131,
+          "field": "con",
+          "ocrStaged": null,
+          "printed": 10
+        },
+        {
+          "npc": "Nahdar Vebb",
+          "book": "Clone_Wars",
+          "printedPage": 131,
+          "field": "int",
+          "ocrStaged": null,
+          "printed": 13
+        },
+        {
+          "npc": "Nahdar Vebb",
+          "book": "Clone_Wars",
+          "printedPage": 131,
+          "field": "wis",
+          "ocrStaged": null,
+          "printed": 16
+        },
+        {
+          "npc": "Nahdar Vebb",
+          "book": "Clone_Wars",
+          "printedPage": 131,
+          "field": "cha",
+          "ocrStaged": null,
+          "printed": 16
+        },
+        {
+          "npc": "Clone Shadow Trooper",
+          "book": "Clone_Wars",
+          "printedPage": 153,
+          "field": "bab",
+          "ocrStaged": null,
+          "printed": 8
+        },
+        {
+          "npc": "Clone Shadow Trooper",
+          "book": "Clone_Wars",
+          "printedPage": 153,
+          "field": "str",
+          "ocrStaged": null,
+          "printed": 13
+        },
+        {
+          "npc": "Clone Shadow Trooper",
+          "book": "Clone_Wars",
+          "printedPage": 153,
+          "field": "dex",
+          "ocrStaged": null,
+          "printed": 13
+        },
+        {
+          "npc": "Clone Shadow Trooper",
+          "book": "Clone_Wars",
+          "printedPage": 153,
+          "field": "con",
+          "ocrStaged": null,
+          "printed": 10
+        },
+        {
+          "npc": "Clone Shadow Trooper",
+          "book": "Clone_Wars",
+          "printedPage": 153,
+          "field": "int",
+          "ocrStaged": null,
+          "printed": 10
+        },
+        {
+          "npc": "Clone Shadow Trooper",
+          "book": "Clone_Wars",
+          "printedPage": 153,
+          "field": "wis",
+          "ocrStaged": null,
+          "printed": 12
+        },
+        {
+          "npc": "Clone Shadow Trooper",
+          "book": "Clone_Wars",
+          "printedPage": 153,
+          "field": "cha",
+          "ocrStaged": null,
+          "printed": 8
+        },
+        {
+          "npc": "Galactic Marine",
+          "book": "Clone_Wars",
+          "printedPage": 154,
+          "field": "str",
+          "ocrStaged": null,
+          "printed": 12
+        },
+        {
+          "npc": "Galactic Marine",
+          "book": "Clone_Wars",
+          "printedPage": 154,
+          "field": "dex",
+          "ocrStaged": null,
+          "printed": 13
+        },
+        {
+          "npc": "Galactic Marine",
+          "book": "Clone_Wars",
+          "printedPage": 154,
+          "field": "con",
+          "ocrStaged": null,
+          "printed": 13
+        },
+        {
+          "npc": "Galactic Marine",
+          "book": "Clone_Wars",
+          "printedPage": 154,
+          "field": "int",
+          "ocrStaged": null,
+          "printed": 9
+        },
+        {
+          "npc": "Galactic Marine",
+          "book": "Clone_Wars",
+          "printedPage": 154,
+          "field": "wis",
+          "ocrStaged": null,
+          "printed": 11
+        },
+        {
+          "npc": "Galactic Marine",
+          "book": "Clone_Wars",
+          "printedPage": 154,
+          "field": "cha",
+          "ocrStaged": null,
+          "printed": 8
+        },
+        {
+          "npc": "Senate Commando",
+          "book": "Clone_Wars",
+          "printedPage": 155,
+          "field": "hp",
+          "ocrStaged": null,
+          "printed": 68
+        },
+        {
+          "npc": "Senate Commando",
+          "book": "Clone_Wars",
+          "printedPage": 155,
+          "field": "damageThreshold",
+          "ocrStaged": null,
+          "printed": 21
+        },
+        {
+          "npc": "Admiral Wullf Yularen",
+          "book": "Clone_Wars",
+          "printedPage": 156,
+          "field": "str",
+          "ocrStaged": 0,
+          "printed": 10
+        },
+        {
+          "npc": "ARC Trooper Alpha-17",
+          "book": "Clone_Wars",
+          "printedPage": 156,
+          "field": "will",
+          "ocrStaged": 48,
+          "printed": 18
+        },
+        {
+          "npc": "Captain Argyus",
+          "book": "Clone_Wars",
+          "printedPage": 157,
+          "field": "bab",
+          "ocrStaged": 3,
+          "printed": 9
+        },
+        {
+          "npc": "Captain Argyus",
+          "book": "Clone_Wars",
+          "printedPage": 157,
+          "field": "str",
+          "ocrStaged": null,
+          "printed": 12
+        },
+        {
+          "npc": "Captain Argyus",
+          "book": "Clone_Wars",
+          "printedPage": 157,
+          "field": "dex",
+          "ocrStaged": null,
+          "printed": 14
+        },
+        {
+          "npc": "Captain Argyus",
+          "book": "Clone_Wars",
+          "printedPage": 157,
+          "field": "con",
+          "ocrStaged": null,
+          "printed": 14
+        },
+        {
+          "npc": "Captain Argyus",
+          "book": "Clone_Wars",
+          "printedPage": 157,
+          "field": "int",
+          "ocrStaged": null,
+          "printed": 10
+        },
+        {
+          "npc": "Captain Argyus",
+          "book": "Clone_Wars",
+          "printedPage": 157,
+          "field": "wis",
+          "ocrStaged": null,
+          "printed": 10
+        },
+        {
+          "npc": "Captain Argyus",
+          "book": "Clone_Wars",
+          "printedPage": 157,
+          "field": "cha",
+          "ocrStaged": null,
+          "printed": 16
+        },
+        {
+          "npc": "Sly Moore",
+          "book": "Clone_Wars",
+          "printedPage": 160,
+          "field": "str",
+          "ocrStaged": null,
+          "printed": 8
+        },
+        {
+          "npc": "Sly Moore",
+          "book": "Clone_Wars",
+          "printedPage": 160,
+          "field": "dex",
+          "ocrStaged": null,
+          "printed": 11
+        },
+        {
+          "npc": "Sly Moore",
+          "book": "Clone_Wars",
+          "printedPage": 160,
+          "field": "con",
+          "ocrStaged": null,
+          "printed": 9
+        },
+        {
+          "npc": "Sly Moore",
+          "book": "Clone_Wars",
+          "printedPage": 160,
+          "field": "int",
+          "ocrStaged": null,
+          "printed": 16
+        },
+        {
+          "npc": "Sly Moore",
+          "book": "Clone_Wars",
+          "printedPage": 160,
+          "field": "wis",
+          "ocrStaged": null,
+          "printed": 13
+        },
+        {
+          "npc": "Sly Moore",
+          "book": "Clone_Wars",
+          "printedPage": 160,
+          "field": "cha",
+          "ocrStaged": null,
+          "printed": 15
+        },
+        {
+          "npc": "Geonosian Warrior",
+          "book": "Clone_Wars",
+          "printedPage": 181,
+          "field": "fortitude",
+          "ocrStaged": 15,
+          "printed": 10
+        },
+        {
+          "npc": "Geonosian Warrior",
+          "book": "Clone_Wars",
+          "printedPage": 181,
+          "field": "str",
+          "ocrStaged": null,
+          "printed": 13
+        },
+        {
+          "npc": "Geonosian Warrior",
+          "book": "Clone_Wars",
+          "printedPage": 181,
+          "field": "dex",
+          "ocrStaged": null,
+          "printed": 11
+        },
+        {
+          "npc": "Geonosian Warrior",
+          "book": "Clone_Wars",
+          "printedPage": 181,
+          "field": "con",
+          "ocrStaged": null,
+          "printed": 11
+        },
+        {
+          "npc": "Geonosian Warrior",
+          "book": "Clone_Wars",
+          "printedPage": 181,
+          "field": "int",
+          "ocrStaged": null,
+          "printed": 8
+        },
+        {
+          "npc": "Geonosian Warrior",
+          "book": "Clone_Wars",
+          "printedPage": 181,
+          "field": "wis",
+          "ocrStaged": null,
+          "printed": 10
+        },
+        {
+          "npc": "Geonosian Warrior",
+          "book": "Clone_Wars",
+          "printedPage": 181,
+          "field": "cha",
+          "ocrStaged": null,
+          "printed": 8
+        },
+        {
+          "npc": "Count Dooku",
+          "book": "Clone_Wars",
+          "printedPage": 184,
+          "field": "str",
+          "ocrStaged": null,
+          "printed": 11
+        },
+        {
+          "npc": "Count Dooku",
+          "book": "Clone_Wars",
+          "printedPage": 184,
+          "field": "dex",
+          "ocrStaged": null,
+          "printed": 14
+        },
+        {
+          "npc": "Count Dooku",
+          "book": "Clone_Wars",
+          "printedPage": 184,
+          "field": "con",
+          "ocrStaged": null,
+          "printed": 13
+        },
+        {
+          "npc": "Count Dooku",
+          "book": "Clone_Wars",
+          "printedPage": 184,
+          "field": "int",
+          "ocrStaged": null,
+          "printed": 15
+        },
+        {
+          "npc": "Count Dooku",
+          "book": "Clone_Wars",
+          "printedPage": 184,
+          "field": "wis",
+          "ocrStaged": null,
+          "printed": 14
+        },
+        {
+          "npc": "Count Dooku",
+          "book": "Clone_Wars",
+          "printedPage": 184,
+          "field": "cha",
+          "ocrStaged": null,
+          "printed": 16
+        },
+        {
+          "npc": "Asajj Ventress",
+          "book": "Clone_Wars",
+          "printedPage": 185,
+          "field": "fortitude",
+          "ocrStaged": null,
+          "printed": 26
+        },
+        {
+          "npc": "Durge",
+          "book": "Clone_Wars",
+          "printedPage": 186,
+          "field": "reflex",
+          "ocrStaged": null,
+          "printed": 32
+        },
+        {
+          "npc": "Durge",
+          "book": "Clone_Wars",
+          "printedPage": 186,
+          "field": "fortitude",
+          "ocrStaged": null,
+          "printed": 38
+        },
+        {
+          "npc": "Durge",
+          "book": "Clone_Wars",
+          "printedPage": 186,
+          "field": "will",
+          "ocrStaged": null,
+          "printed": 24
+        },
+        {
+          "npc": "Durge",
+          "book": "Clone_Wars",
+          "printedPage": 186,
+          "field": "str",
+          "ocrStaged": null,
+          "printed": 24
+        },
+        {
+          "npc": "Durge",
+          "book": "Clone_Wars",
+          "printedPage": 186,
+          "field": "dex",
+          "ocrStaged": null,
+          "printed": 9
+        },
+        {
+          "npc": "Durge",
+          "book": "Clone_Wars",
+          "printedPage": 186,
+          "field": "con",
+          "ocrStaged": null,
+          "printed": 19
+        },
+        {
+          "npc": "Durge",
+          "book": "Clone_Wars",
+          "printedPage": 186,
+          "field": "int",
+          "ocrStaged": null,
+          "printed": 11
+        },
+        {
+          "npc": "Durge",
+          "book": "Clone_Wars",
+          "printedPage": 186,
+          "field": "wis",
+          "ocrStaged": null,
+          "printed": 8
+        },
+        {
+          "npc": "Durge",
+          "book": "Clone_Wars",
+          "printedPage": 186,
+          "field": "cha",
+          "ocrStaged": null,
+          "printed": 14
+        },
+        {
+          "npc": "Whorm Loathsom",
+          "book": "Clone_Wars",
+          "printedPage": 187,
+          "field": "damageThreshold",
+          "ocrStaged": null,
+          "printed": 16
+        },
+        {
+          "npc": "Cavik Toth",
+          "book": "Clone_Wars",
+          "printedPage": 214,
+          "field": "str",
+          "ocrStaged": null,
+          "printed": 11
+        },
+        {
+          "npc": "Cavik Toth",
+          "book": "Clone_Wars",
+          "printedPage": 214,
+          "field": "dex",
+          "ocrStaged": null,
+          "printed": 16
+        },
+        {
+          "npc": "Cavik Toth",
+          "book": "Clone_Wars",
+          "printedPage": 214,
+          "field": "con",
+          "ocrStaged": null,
+          "printed": 12
+        },
+        {
+          "npc": "Cavik Toth",
+          "book": "Clone_Wars",
+          "printedPage": 214,
+          "field": "int",
+          "ocrStaged": null,
+          "printed": 13
+        },
+        {
+          "npc": "Cavik Toth",
+          "book": "Clone_Wars",
+          "printedPage": 214,
+          "field": "wis",
+          "ocrStaged": null,
+          "printed": 14
+        },
+        {
+          "npc": "Cavik Toth",
+          "book": "Clone_Wars",
+          "printedPage": 214,
+          "field": "cha",
+          "ocrStaged": null,
+          "printed": 16
+        },
+        {
+          "npc": "Salporin",
+          "book": "Clone_Wars",
+          "printedPage": 217,
+          "field": "fortitude",
+          "ocrStaged": 26,
+          "printed": 20
+        },
+        {
+          "npc": "Salporin",
+          "book": "Clone_Wars",
+          "printedPage": 217,
+          "field": "str",
+          "ocrStaged": null,
+          "printed": 22
+        },
+        {
+          "npc": "Salporin",
+          "book": "Clone_Wars",
+          "printedPage": 217,
+          "field": "dex",
+          "ocrStaged": null,
+          "printed": 13
+        },
+        {
+          "npc": "Salporin",
+          "book": "Clone_Wars",
+          "printedPage": 217,
+          "field": "con",
+          "ocrStaged": null,
+          "printed": 16
+        },
+        {
+          "npc": "Salporin",
+          "book": "Clone_Wars",
+          "printedPage": 217,
+          "field": "int",
+          "ocrStaged": null,
+          "printed": 10
+        },
+        {
+          "npc": "Salporin",
+          "book": "Clone_Wars",
+          "printedPage": 217,
+          "field": "wis",
+          "ocrStaged": null,
+          "printed": 12
+        },
+        {
+          "npc": "Salporin",
+          "book": "Clone_Wars",
+          "printedPage": 217,
+          "field": "cha",
+          "ocrStaged": null,
+          "printed": 10
+        }
+      ],
+      "classCorrections": [],
+      "nameCorrections": [
+        {
+          "npc": "Boba Fett (Episode Il!)",
+          "book": "Clone_Wars",
+          "printedPage": 214,
+          "field": "name",
+          "ocrStaged": "Boba Fett (Episode Il!)",
+          "printed": "Boba Fett (Episode III)",
+          "sourceCandidateIdUnchanged": true
+        },
+        {
+          "npc": "Chewbacca (Episode II!)",
+          "book": "Clone_Wars",
+          "printedPage": 215,
+          "field": "name",
+          "ocrStaged": "Chewbacca (Episode II!)",
+          "printed": "Chewbacca (Episode III)",
+          "sourceCandidateIdUnchanged": true
+        }
+      ],
+      "printedPages": [
+        97,
+        122,
+        123,
+        125,
+        126,
+        129,
+        130,
+        131,
+        133,
+        134,
+        135,
+        148,
+        149,
+        150,
+        151,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        181,
+        182,
+        184,
+        185,
+        186,
+        187,
+        214,
+        215,
+        216,
+        217,
+        218
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "npc": "Imperial Dungeoneer",
+      "book": "Force_Unleashed",
+      "printedPage": 183,
+      "field": "str",
+      "ocrStaged": null,
+      "printed": 16
+    },
+    {
+      "npc": "Imperial Dungeoneer",
+      "book": "Force_Unleashed",
+      "printedPage": 183,
+      "field": "dex",
+      "ocrStaged": null,
+      "printed": 12
+    },
+    {
+      "npc": "Imperial Dungeoneer",
+      "book": "Force_Unleashed",
+      "printedPage": 183,
+      "field": "con",
+      "ocrStaged": null,
+      "printed": 12
+    },
+    {
+      "npc": "Imperial Dungeoneer",
+      "book": "Force_Unleashed",
+      "printedPage": 183,
+      "field": "int",
+      "ocrStaged": null,
+      "printed": 9
+    },
+    {
+      "npc": "Imperial Dungeoneer",
+      "book": "Force_Unleashed",
+      "printedPage": 183,
+      "field": "wis",
+      "ocrStaged": null,
+      "printed": 10
+    },
+    {
+      "npc": "Imperial Dungeoneer",
+      "book": "Force_Unleashed",
+      "printedPage": 183,
+      "field": "cha",
+      "ocrStaged": null,
+      "printed": 9
+    },
+    {
+      "npc": "Imperial Inquisitor",
+      "book": "Force_Unleashed",
+      "printedPage": 184,
+      "field": "str",
+      "ocrStaged": 11,
+      "printed": 10
+    },
+    {
+      "npc": "Imperial Inquisitor",
+      "book": "Force_Unleashed",
+      "printedPage": 184,
+      "field": "con",
+      "ocrStaged": 13,
+      "printed": 10
+    },
+    {
+      "npc": "Imperial Inquisitor",
+      "book": "Force_Unleashed",
+      "printedPage": 184,
+      "field": "int",
+      "ocrStaged": 14,
+      "printed": 13
+    },
+    {
+      "npc": "Imperial Inquisitor",
+      "book": "Force_Unleashed",
+      "printedPage": 184,
+      "field": "wis",
+      "ocrStaged": 12,
+      "printed": 14
+    },
+    {
+      "npc": "Imperial Inquisitor",
+      "book": "Force_Unleashed",
+      "printedPage": 184,
+      "field": "cha",
+      "ocrStaged": 12,
+      "printed": 14
+    },
+    {
+      "npc": "Drexl Roosh",
+      "book": "Force_Unleashed",
+      "printedPage": 222,
+      "field": "classBreakdownAndCategory",
+      "ocrStaged": [
+        {
+          "className": "Nonheroic",
+          "levels": 6
+        }
+      ],
+      "printed": [
+        {
+          "className": "Nonheroic",
+          "levels": 6
+        },
+        {
+          "className": "Scoundrel",
+          "levels": 3
+        }
+      ],
+      "newCategory": "heroic"
+    },
+    {
+      "npc": "ExplorCorps Worker",
+      "book": "Clone_Wars",
+      "printedPage": 123,
+      "field": "hp",
+      "ocrStaged": 20,
+      "printed": 27
+    },
+    {
+      "npc": "ExplorCorps Worker",
+      "book": "Clone_Wars",
+      "printedPage": 123,
+      "field": "damageThreshold",
+      "ocrStaged": 12,
+      "printed": 13
+    },
+    {
+      "npc": "ExplorCorps Worker",
+      "book": "Clone_Wars",
+      "printedPage": 123,
+      "field": "reflex",
+      "ocrStaged": 11,
+      "printed": 12
+    },
+    {
+      "npc": "ExplorCorps Worker",
+      "book": "Clone_Wars",
+      "printedPage": 123,
+      "field": "fortitude",
+      "ocrStaged": 12,
+      "printed": 13
+    },
+    {
+      "npc": "ExplorCorps Worker",
+      "book": "Clone_Wars",
+      "printedPage": 123,
+      "field": "str",
+      "ocrStaged": 8,
+      "printed": 10
+    },
+    {
+      "npc": "ExplorCorps Worker",
+      "book": "Clone_Wars",
+      "printedPage": 123,
+      "field": "dex",
+      "ocrStaged": 9,
+      "printed": 10
+    },
+    {
+      "npc": "ExplorCorps Worker",
+      "book": "Clone_Wars",
+      "printedPage": 123,
+      "field": "con",
+      "ocrStaged": 10,
+      "printed": 12
+    },
+    {
+      "npc": "ExplorCorps Worker",
+      "book": "Clone_Wars",
+      "printedPage": 123,
+      "field": "int",
+      "ocrStaged": 14,
+      "printed": 11
+    },
+    {
+      "npc": "ExplorCorps Worker",
+      "book": "Clone_Wars",
+      "printedPage": 123,
+      "field": "wis",
+      "ocrStaged": 12,
+      "printed": 13
+    },
+    {
+      "npc": "ExplorCorps Worker",
+      "book": "Clone_Wars",
+      "printedPage": 123,
+      "field": "cha",
+      "ocrStaged": 11,
+      "printed": 8
+    },
+    {
+      "npc": "Nahdar Vebb",
+      "book": "Clone_Wars",
+      "printedPage": 131,
+      "field": "str",
+      "ocrStaged": null,
+      "printed": 14
+    },
+    {
+      "npc": "Nahdar Vebb",
+      "book": "Clone_Wars",
+      "printedPage": 131,
+      "field": "dex",
+      "ocrStaged": null,
+      "printed": 11
+    },
+    {
+      "npc": "Nahdar Vebb",
+      "book": "Clone_Wars",
+      "printedPage": 131,
+      "field": "con",
+      "ocrStaged": null,
+      "printed": 10
+    },
+    {
+      "npc": "Nahdar Vebb",
+      "book": "Clone_Wars",
+      "printedPage": 131,
+      "field": "int",
+      "ocrStaged": null,
+      "printed": 13
+    },
+    {
+      "npc": "Nahdar Vebb",
+      "book": "Clone_Wars",
+      "printedPage": 131,
+      "field": "wis",
+      "ocrStaged": null,
+      "printed": 16
+    },
+    {
+      "npc": "Nahdar Vebb",
+      "book": "Clone_Wars",
+      "printedPage": 131,
+      "field": "cha",
+      "ocrStaged": null,
+      "printed": 16
+    },
+    {
+      "npc": "Clone Shadow Trooper",
+      "book": "Clone_Wars",
+      "printedPage": 153,
+      "field": "bab",
+      "ocrStaged": null,
+      "printed": 8
+    },
+    {
+      "npc": "Clone Shadow Trooper",
+      "book": "Clone_Wars",
+      "printedPage": 153,
+      "field": "str",
+      "ocrStaged": null,
+      "printed": 13
+    },
+    {
+      "npc": "Clone Shadow Trooper",
+      "book": "Clone_Wars",
+      "printedPage": 153,
+      "field": "dex",
+      "ocrStaged": null,
+      "printed": 13
+    },
+    {
+      "npc": "Clone Shadow Trooper",
+      "book": "Clone_Wars",
+      "printedPage": 153,
+      "field": "con",
+      "ocrStaged": null,
+      "printed": 10
+    },
+    {
+      "npc": "Clone Shadow Trooper",
+      "book": "Clone_Wars",
+      "printedPage": 153,
+      "field": "int",
+      "ocrStaged": null,
+      "printed": 10
+    },
+    {
+      "npc": "Clone Shadow Trooper",
+      "book": "Clone_Wars",
+      "printedPage": 153,
+      "field": "wis",
+      "ocrStaged": null,
+      "printed": 12
+    },
+    {
+      "npc": "Clone Shadow Trooper",
+      "book": "Clone_Wars",
+      "printedPage": 153,
+      "field": "cha",
+      "ocrStaged": null,
+      "printed": 8
+    },
+    {
+      "npc": "Galactic Marine",
+      "book": "Clone_Wars",
+      "printedPage": 154,
+      "field": "str",
+      "ocrStaged": null,
+      "printed": 12
+    },
+    {
+      "npc": "Galactic Marine",
+      "book": "Clone_Wars",
+      "printedPage": 154,
+      "field": "dex",
+      "ocrStaged": null,
+      "printed": 13
+    },
+    {
+      "npc": "Galactic Marine",
+      "book": "Clone_Wars",
+      "printedPage": 154,
+      "field": "con",
+      "ocrStaged": null,
+      "printed": 13
+    },
+    {
+      "npc": "Galactic Marine",
+      "book": "Clone_Wars",
+      "printedPage": 154,
+      "field": "int",
+      "ocrStaged": null,
+      "printed": 9
+    },
+    {
+      "npc": "Galactic Marine",
+      "book": "Clone_Wars",
+      "printedPage": 154,
+      "field": "wis",
+      "ocrStaged": null,
+      "printed": 11
+    },
+    {
+      "npc": "Galactic Marine",
+      "book": "Clone_Wars",
+      "printedPage": 154,
+      "field": "cha",
+      "ocrStaged": null,
+      "printed": 8
+    },
+    {
+      "npc": "Senate Commando",
+      "book": "Clone_Wars",
+      "printedPage": 155,
+      "field": "hp",
+      "ocrStaged": null,
+      "printed": 68
+    },
+    {
+      "npc": "Senate Commando",
+      "book": "Clone_Wars",
+      "printedPage": 155,
+      "field": "damageThreshold",
+      "ocrStaged": null,
+      "printed": 21
+    },
+    {
+      "npc": "Admiral Wullf Yularen",
+      "book": "Clone_Wars",
+      "printedPage": 156,
+      "field": "str",
+      "ocrStaged": 0,
+      "printed": 10
+    },
+    {
+      "npc": "ARC Trooper Alpha-17",
+      "book": "Clone_Wars",
+      "printedPage": 156,
+      "field": "will",
+      "ocrStaged": 48,
+      "printed": 18
+    },
+    {
+      "npc": "Captain Argyus",
+      "book": "Clone_Wars",
+      "printedPage": 157,
+      "field": "bab",
+      "ocrStaged": 3,
+      "printed": 9
+    },
+    {
+      "npc": "Captain Argyus",
+      "book": "Clone_Wars",
+      "printedPage": 157,
+      "field": "str",
+      "ocrStaged": null,
+      "printed": 12
+    },
+    {
+      "npc": "Captain Argyus",
+      "book": "Clone_Wars",
+      "printedPage": 157,
+      "field": "dex",
+      "ocrStaged": null,
+      "printed": 14
+    },
+    {
+      "npc": "Captain Argyus",
+      "book": "Clone_Wars",
+      "printedPage": 157,
+      "field": "con",
+      "ocrStaged": null,
+      "printed": 14
+    },
+    {
+      "npc": "Captain Argyus",
+      "book": "Clone_Wars",
+      "printedPage": 157,
+      "field": "int",
+      "ocrStaged": null,
+      "printed": 10
+    },
+    {
+      "npc": "Captain Argyus",
+      "book": "Clone_Wars",
+      "printedPage": 157,
+      "field": "wis",
+      "ocrStaged": null,
+      "printed": 10
+    },
+    {
+      "npc": "Captain Argyus",
+      "book": "Clone_Wars",
+      "printedPage": 157,
+      "field": "cha",
+      "ocrStaged": null,
+      "printed": 16
+    },
+    {
+      "npc": "Sly Moore",
+      "book": "Clone_Wars",
+      "printedPage": 160,
+      "field": "str",
+      "ocrStaged": null,
+      "printed": 8
+    },
+    {
+      "npc": "Sly Moore",
+      "book": "Clone_Wars",
+      "printedPage": 160,
+      "field": "dex",
+      "ocrStaged": null,
+      "printed": 11
+    },
+    {
+      "npc": "Sly Moore",
+      "book": "Clone_Wars",
+      "printedPage": 160,
+      "field": "con",
+      "ocrStaged": null,
+      "printed": 9
+    },
+    {
+      "npc": "Sly Moore",
+      "book": "Clone_Wars",
+      "printedPage": 160,
+      "field": "int",
+      "ocrStaged": null,
+      "printed": 16
+    },
+    {
+      "npc": "Sly Moore",
+      "book": "Clone_Wars",
+      "printedPage": 160,
+      "field": "wis",
+      "ocrStaged": null,
+      "printed": 13
+    },
+    {
+      "npc": "Sly Moore",
+      "book": "Clone_Wars",
+      "printedPage": 160,
+      "field": "cha",
+      "ocrStaged": null,
+      "printed": 15
+    },
+    {
+      "npc": "Geonosian Warrior",
+      "book": "Clone_Wars",
+      "printedPage": 181,
+      "field": "fortitude",
+      "ocrStaged": 15,
+      "printed": 10
+    },
+    {
+      "npc": "Geonosian Warrior",
+      "book": "Clone_Wars",
+      "printedPage": 181,
+      "field": "str",
+      "ocrStaged": null,
+      "printed": 13
+    },
+    {
+      "npc": "Geonosian Warrior",
+      "book": "Clone_Wars",
+      "printedPage": 181,
+      "field": "dex",
+      "ocrStaged": null,
+      "printed": 11
+    },
+    {
+      "npc": "Geonosian Warrior",
+      "book": "Clone_Wars",
+      "printedPage": 181,
+      "field": "con",
+      "ocrStaged": null,
+      "printed": 11
+    },
+    {
+      "npc": "Geonosian Warrior",
+      "book": "Clone_Wars",
+      "printedPage": 181,
+      "field": "int",
+      "ocrStaged": null,
+      "printed": 8
+    },
+    {
+      "npc": "Geonosian Warrior",
+      "book": "Clone_Wars",
+      "printedPage": 181,
+      "field": "wis",
+      "ocrStaged": null,
+      "printed": 10
+    },
+    {
+      "npc": "Geonosian Warrior",
+      "book": "Clone_Wars",
+      "printedPage": 181,
+      "field": "cha",
+      "ocrStaged": null,
+      "printed": 8
+    },
+    {
+      "npc": "Count Dooku",
+      "book": "Clone_Wars",
+      "printedPage": 184,
+      "field": "str",
+      "ocrStaged": null,
+      "printed": 11
+    },
+    {
+      "npc": "Count Dooku",
+      "book": "Clone_Wars",
+      "printedPage": 184,
+      "field": "dex",
+      "ocrStaged": null,
+      "printed": 14
+    },
+    {
+      "npc": "Count Dooku",
+      "book": "Clone_Wars",
+      "printedPage": 184,
+      "field": "con",
+      "ocrStaged": null,
+      "printed": 13
+    },
+    {
+      "npc": "Count Dooku",
+      "book": "Clone_Wars",
+      "printedPage": 184,
+      "field": "int",
+      "ocrStaged": null,
+      "printed": 15
+    },
+    {
+      "npc": "Count Dooku",
+      "book": "Clone_Wars",
+      "printedPage": 184,
+      "field": "wis",
+      "ocrStaged": null,
+      "printed": 14
+    },
+    {
+      "npc": "Count Dooku",
+      "book": "Clone_Wars",
+      "printedPage": 184,
+      "field": "cha",
+      "ocrStaged": null,
+      "printed": 16
+    },
+    {
+      "npc": "Asajj Ventress",
+      "book": "Clone_Wars",
+      "printedPage": 185,
+      "field": "fortitude",
+      "ocrStaged": null,
+      "printed": 26
+    },
+    {
+      "npc": "Durge",
+      "book": "Clone_Wars",
+      "printedPage": 186,
+      "field": "reflex",
+      "ocrStaged": null,
+      "printed": 32
+    },
+    {
+      "npc": "Durge",
+      "book": "Clone_Wars",
+      "printedPage": 186,
+      "field": "fortitude",
+      "ocrStaged": null,
+      "printed": 38
+    },
+    {
+      "npc": "Durge",
+      "book": "Clone_Wars",
+      "printedPage": 186,
+      "field": "will",
+      "ocrStaged": null,
+      "printed": 24
+    },
+    {
+      "npc": "Durge",
+      "book": "Clone_Wars",
+      "printedPage": 186,
+      "field": "str",
+      "ocrStaged": null,
+      "printed": 24
+    },
+    {
+      "npc": "Durge",
+      "book": "Clone_Wars",
+      "printedPage": 186,
+      "field": "dex",
+      "ocrStaged": null,
+      "printed": 9
+    },
+    {
+      "npc": "Durge",
+      "book": "Clone_Wars",
+      "printedPage": 186,
+      "field": "con",
+      "ocrStaged": null,
+      "printed": 19
+    },
+    {
+      "npc": "Durge",
+      "book": "Clone_Wars",
+      "printedPage": 186,
+      "field": "int",
+      "ocrStaged": null,
+      "printed": 11
+    },
+    {
+      "npc": "Durge",
+      "book": "Clone_Wars",
+      "printedPage": 186,
+      "field": "wis",
+      "ocrStaged": null,
+      "printed": 8
+    },
+    {
+      "npc": "Durge",
+      "book": "Clone_Wars",
+      "printedPage": 186,
+      "field": "cha",
+      "ocrStaged": null,
+      "printed": 14
+    },
+    {
+      "npc": "Whorm Loathsom",
+      "book": "Clone_Wars",
+      "printedPage": 187,
+      "field": "damageThreshold",
+      "ocrStaged": null,
+      "printed": 16
+    },
+    {
+      "npc": "Boba Fett (Episode Il!)",
+      "book": "Clone_Wars",
+      "printedPage": 214,
+      "field": "name",
+      "ocrStaged": "Boba Fett (Episode Il!)",
+      "printed": "Boba Fett (Episode III)",
+      "sourceCandidateIdUnchanged": true
+    },
+    {
+      "npc": "Cavik Toth",
+      "book": "Clone_Wars",
+      "printedPage": 214,
+      "field": "str",
+      "ocrStaged": null,
+      "printed": 11
+    },
+    {
+      "npc": "Cavik Toth",
+      "book": "Clone_Wars",
+      "printedPage": 214,
+      "field": "dex",
+      "ocrStaged": null,
+      "printed": 16
+    },
+    {
+      "npc": "Cavik Toth",
+      "book": "Clone_Wars",
+      "printedPage": 214,
+      "field": "con",
+      "ocrStaged": null,
+      "printed": 12
+    },
+    {
+      "npc": "Cavik Toth",
+      "book": "Clone_Wars",
+      "printedPage": 214,
+      "field": "int",
+      "ocrStaged": null,
+      "printed": 13
+    },
+    {
+      "npc": "Cavik Toth",
+      "book": "Clone_Wars",
+      "printedPage": 214,
+      "field": "wis",
+      "ocrStaged": null,
+      "printed": 14
+    },
+    {
+      "npc": "Cavik Toth",
+      "book": "Clone_Wars",
+      "printedPage": 214,
+      "field": "cha",
+      "ocrStaged": null,
+      "printed": 16
+    },
+    {
+      "npc": "Chewbacca (Episode II!)",
+      "book": "Clone_Wars",
+      "printedPage": 215,
+      "field": "name",
+      "ocrStaged": "Chewbacca (Episode II!)",
+      "printed": "Chewbacca (Episode III)",
+      "sourceCandidateIdUnchanged": true
+    },
+    {
+      "npc": "Salporin",
+      "book": "Clone_Wars",
+      "printedPage": 217,
+      "field": "fortitude",
+      "ocrStaged": 26,
+      "printed": 20
+    },
+    {
+      "npc": "Salporin",
+      "book": "Clone_Wars",
+      "printedPage": 217,
+      "field": "str",
+      "ocrStaged": null,
+      "printed": 22
+    },
+    {
+      "npc": "Salporin",
+      "book": "Clone_Wars",
+      "printedPage": 217,
+      "field": "dex",
+      "ocrStaged": null,
+      "printed": 13
+    },
+    {
+      "npc": "Salporin",
+      "book": "Clone_Wars",
+      "printedPage": 217,
+      "field": "con",
+      "ocrStaged": null,
+      "printed": 16
+    },
+    {
+      "npc": "Salporin",
+      "book": "Clone_Wars",
+      "printedPage": 217,
+      "field": "int",
+      "ocrStaged": null,
+      "printed": 10
+    },
+    {
+      "npc": "Salporin",
+      "book": "Clone_Wars",
+      "printedPage": 217,
+      "field": "wis",
+      "ocrStaged": null,
+      "printed": 12
+    },
+    {
+      "npc": "Salporin",
+      "book": "Clone_Wars",
+      "printedPage": 217,
+      "field": "cha",
+      "ocrStaged": null,
+      "printed": 10
+    }
+  ],
+  "unresolvedImportant": [
+    "Clone Trooper Battalion is a Colossal ground unit and cannot be imported as an ordinary individual NPC Actor.",
+    "KOTOR Republic Army Recon Commando has printed Untrained 3 / Scout 7 with unresolved untrained-class mapping; remains import blocked.",
+    "Full feat/talent/power/attack/equipment mechanics, Foundry Actor imports and canonical UUID references remain uncertified.",
+    "Book-wide discovery of every unindexed class-bearing NPC in these sources not independently certified.",
+    "All 154 droid NPCs remain excluded and belong to Droid V2."
+  ],
+  "checks": {
+    "same558IdentityKeys": true,
+    "untouchedOtherBooksIdentical": true,
+    "heroicBoundary": true,
+    "DrexlReclassifiedWithoutCreatingIdentity": true,
+    "twoCatalogsOnly": true,
+    "sourceReconciliationAndEvidenceConsistent": true,
+    "noFullMechanicalOrRuntimeCertification": true,
+    "noDroidNpcCatalogEntries": true,
+    "noUnverifiedUuidInvented": true,
+    "printedPageAndPdfHashTracked": true,
+    "all84NewChecksRepresented": true,
+    "noGitHubMutation": true
+  },
+  "repoMutation": "NONE",
+  "foundryMutation": "NONE"
+}
