@@ -172,7 +172,7 @@ function runtimeWeight(r) {
   if(/^reachable(?:-static|-dynamic)?$/.test(reach))return {severity:'high',confidence:'high',scope:'reachable-runtime'};
   return {severity:'medium',confidence:'review',scope:reach||'unknown-runtime'};
 }
-const kindOrder={BROKEN_IMPORT:0,IMPORT_EXPORT_MISMATCH:1,IMPORT_EXPORT_UNVERIFIED:1.5,ESM_EXTENSIONLESS:2,IMPORT_CASE_MISMATCH:3,IMPORT_CYCLE:4,ORPHAN_CANDIDATE:5,UNUSED_EXPORT_CANDIDATE:6,DYNAMIC_IMPORT_UNRESOLVED:7};
+const kindOrder={BROKEN_IMPORT:0,IMPORT_OUTSIDE_GRAPH:0.2,ARCHIVED_EVIDENCE_IMPORT:0.3,INTENTIONAL_SPEC_IMPORT:0.4,IMPORT_EXPORT_MISMATCH:1,IMPORT_EXPORT_UNVERIFIED:1.5,ESM_EXTENSIONLESS:2,IMPORT_CASE_MISMATCH:3,IMPORT_CYCLE:4,ORPHAN_CANDIDATE:5,UNUSED_EXPORT_CANDIDATE:6,DYNAMIC_IMPORT_UNRESOLVED:7};
 const sevOrder={high:0,medium:1,low:2,info:3};
 function pickSuggestion(graph, target) {
   const base=path.posix.basename(target).toLowerCase();
@@ -185,6 +185,40 @@ function pickSuggestion(graph, target) {
     if(path.posix.basename(r.path).toLowerCase()===base) candidates.push(r.path);
   }
   return candidates.slice(0,5);
+}
+
+// ---- missing-import classification (accuracy, not suppression) ---------------------------------------------------------------------
+// A target absent from the graph index is NOT necessarily absent from the repository, and a broken import is not necessarily a defect in the
+// live architecture. Every missing import keeps a visible finding; only its kind says what it is. Rules are explicit and narrow:
+//  * IMPORT_OUTSIDE_GRAPH      - the target exists on disk but is outside graph coverage (e.g. tools/architecture-census is excluded on purpose).
+//  * ARCHIVED_EVIDENCE_IMPORT  - the importer lives in a registered historical-evidence directory that carries its own README.
+//  * INTENTIONAL_SPEC_IMPORT   - the importer is a failure-first contract specification (tests/contract-gap-specs/, header declares SPECIFICATION).
+//  * BROKEN_IMPORT             - everything else (a genuine missing connection).
+export const ARCHIVED_EVIDENCE_DIRS = Object.freeze({
+  'docs/audits/galactic-profiles-v3-audit-scripts/': 'README states the scripts assume a detached worktree and must be adapted before reuse',
+  'docs/audits/transaction-integrity/repro/': 'failure-first TX-series reproductions recovered as historical evidence (README.md)',
+});
+const SPEC_DIR = 'tests/contract-gap-specs/';
+function classifyMissingImport(repo, fromPath, resolved) {
+  const from = normalize(fromPath);
+  const target = resolved?.target;
+  if (target) {
+    for (const cand of [target, target + '.js', target + '.mjs', target + '/index.js', target + '/index.mjs']) {
+      const abs = path.join(repo, cand);
+      if (abs.startsWith(path.resolve(repo) + path.sep) && fs.existsSync(abs) && fs.statSync(abs).isFile())
+        return { kind: 'IMPORT_OUTSIDE_GRAPH', severity: 'info', evidence: `target exists on disk (${cand}) but is outside graph coverage; not a missing file` };
+    }
+  }
+  for (const [dir, why] of Object.entries(ARCHIVED_EVIDENCE_DIRS)) {
+    if (from.startsWith(dir) && fs.existsSync(path.join(repo, dir, 'README.md')))
+      return { kind: 'ARCHIVED_EVIDENCE_IMPORT', severity: 'info', evidence: `archived historical evidence: ${why}` };
+  }
+  if (from.startsWith(SPEC_DIR)) {
+    const head = (repoSource(repo, from) || '').split('\n').slice(0, 3).join('\n');
+    if (/failure-first\s+SPECIFICATION/i.test(head))
+      return { kind: 'INTENTIONAL_SPEC_IMPORT', severity: 'info', evidence: 'failure-first specification for a proposed, not-yet-approved module (header declares SPECIFICATION)' };
+  }
+  return null;
 }
 function finding(id,kind,attrs){return {id,kind,...attrs};}
 
@@ -205,10 +239,11 @@ export function doctorGraph(graph,{repo,includeOrphans=true,includeCycles=true,i
     if(found.status==='external')continue;
     const weight=runtimeWeight(r);
     const suggestion=[...(found.alternatives||[]),...pickSuggestion(graph,found.target||'')].slice(0,5);
-    push(found.alternatives?.length?'IMPORT_CASE_MISMATCH':'BROKEN_IMPORT', {
+    const cls=found.alternatives?.length?null:classifyMissingImport(repo,issue.from,found);
+    push(found.alternatives?.length?'IMPORT_CASE_MISMATCH':(cls?.kind||'BROKEN_IMPORT'), {
       file:issue.from,line:null,specifier:issue.spec,importKind:issue.kind,target:found.target||null,
-      severity:weight.severity,confidence:weight.confidence,scope:weight.scope,
-      status:'REVIEW_REQUIRED',evidence:'existing architecture-census unresolved import',suggestions:[...new Set(suggestion)],
+      severity:cls?.severity||weight.severity,confidence:weight.confidence,scope:weight.scope,
+      status:'REVIEW_REQUIRED',evidence:cls?cls.evidence:'existing architecture-census unresolved import',suggestions:[...new Set(suggestion)],
       instruction:'Verify whether this is a live module; preserve intentional dynamic URLs and source aliases. Never auto-change an unresolved path.'
     });
   }
@@ -224,12 +259,13 @@ export function doctorGraph(graph,{repo,includeOrphans=true,includeCycles=true,i
       for(const stmt of scanModuleStatements(src)){
         const resolved=resolveLocal(graph,r.path,stmt.spec);
         if(resolved.status==='missing'){
-          const hasAlready=all.some(x=>(x.kind==='BROKEN_IMPORT'||x.kind==='IMPORT_CASE_MISMATCH')&&x.file===r.path&&x.specifier===stmt.spec);
+          const hasAlready=all.some(x=>(x.kind==='BROKEN_IMPORT'||x.kind==='IMPORT_CASE_MISMATCH'||x.kind==='IMPORT_OUTSIDE_GRAPH'||x.kind==='ARCHIVED_EVIDENCE_IMPORT'||x.kind==='INTENTIONAL_SPEC_IMPORT')&&x.file===r.path&&x.specifier===stmt.spec);
           if(!hasAlready){
             const weight=runtimeWeight(r);
-            push(resolved.alternatives?.length?'IMPORT_CASE_MISMATCH':'BROKEN_IMPORT',{
+            const cls2=resolved.alternatives?.length?null:classifyMissingImport(repo,r.path,resolved);
+            push(resolved.alternatives?.length?'IMPORT_CASE_MISMATCH':(cls2?.kind||'BROKEN_IMPORT'),{
               file:r.path,line:stmt.line,specifier:stmt.spec,target:resolved.target,
-              severity:weight.severity,confidence:'review',scope:weight.scope,status:'REVIEW_REQUIRED',evidence:'literal ESM source scan',
+              severity:cls2?.severity||weight.severity,confidence:'review',scope:weight.scope,status:'REVIEW_REQUIRED',evidence:cls2?cls2.evidence:'literal ESM source scan',
               suggestions:[...(resolved.alternatives||[]),...pickSuggestion(graph,resolved.target)],instruction:'Source scan is lexical; inspect actual module and alias configuration before modifying.'});
           }
           continue;
@@ -338,6 +374,6 @@ export function doctorMarkdown(result,{maxFindings=40}={}){
     lines.push(`| ${f.id} | ${f.severity} | ${f.kind} | \`${escapeTable(loc)}\` | ${escapeTable(f.specifier||f.symbol||f.evidence)} |`);
   }
   if(result.findings.length>maxFindings)lines.push(`\n**${result.findings.length-maxFindings} further findings omitted.** Use --format json or --out for the full machine-readable inventory.`);
-  lines.push('','## Action policy','','- `BROKEN_IMPORT` and `IMPORT_EXPORT_MISMATCH`: inspect original source and runtime entrypoint; manual correction after verification.','- `ORPHAN_CANDIDATE` and `UNUSED_EXPORT_CANDIDATE`: review only; **never auto-delete**.','- `ESM_EXTENSIONLESS`: only deterministic suffix additions may be applied on a clean non-default branch using `repair --apply-safe`.','- `IMPORT_CYCLE` and `DYNAMIC_IMPORT_UNRESOLVED`: analysis leads, not confirmed defects.','', '**Nothing is automatically modified by `doctor`.**');
+  lines.push('','## Action policy','','- `IMPORT_OUTSIDE_GRAPH`, `ARCHIVED_EVIDENCE_IMPORT`, `INTENTIONAL_SPEC_IMPORT`: classified, still visible; not defects in the live architecture (verify the evidence line).','- `BROKEN_IMPORT` and `IMPORT_EXPORT_MISMATCH`: inspect original source and runtime entrypoint; manual correction after verification.','- `ORPHAN_CANDIDATE` and `UNUSED_EXPORT_CANDIDATE`: review only; **never auto-delete**.','- `ESM_EXTENSIONLESS`: only deterministic suffix additions may be applied on a clean non-default branch using `repair --apply-safe`.','- `IMPORT_CYCLE` and `DYNAMIC_IMPORT_UNRESOLVED`: analysis leads, not confirmed defects.','', '**Nothing is automatically modified by `doctor`.**');
   return lines.join('\n')+'\n';
 }
