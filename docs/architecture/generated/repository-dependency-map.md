@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `6a2d94e0807ec1c1…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `6658a8fbdb95a004…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 

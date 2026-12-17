@@ -8,7 +8,7 @@
  * Joins the Phase 5B field census (2,309 paths) with the 5B consumption map (path -> rule family + role), the 5D-H family census and the
  * 5D-I-D residual manifest, then RECONCILES the family statuses against current code: a family the 5D-H table calls DEFERRED is
  * re-dispositioned only where a named production consumer (probe string present in the cited file) exists. Audit artifact only; nothing
- * at runtime reads it. evidenceStatus is EXECUTED only when a test file that references the probe exists; set SWSE_PASSED_TESTS to a
+ * at runtime reads it. evidenceStatus is EXECUTED only when the explicitly mapped test (FAMILY_BEHAVIOR_TESTS) passes; set SWSE_PASSED_TESTS to a
  * file listing passing test names (the rolling-suite log) to upgrade STATIC_ONLY -> EXECUTED.
  */
 import fs from 'node:fs';
@@ -59,6 +59,57 @@ const KEY_FINAL = {
   preferredMode: ['DISPLAY_ONLY', 'descriptive preference; the autofire modifier it mentions is already in modeProfiles (manifest: DUPLICATE_OR_NON_EXECUTABLE)'],
   darkSideEmpowerment: ['ORPHANED', 'GENUINE GAP with one open ruling: the Sith Sword rule is stated (swift action, 1 Force Point, Dark Side Score +1, bonus on the next damage roll equal to the wielder\'s Dark Side Score) and no consumer exists, but the record does not say whether the bonus uses the score before or after the +1 (WPN-D-001). Existing infrastructure for a later implementation: the stored one-shot damage-bonus pattern (rapidAlchemy state, consumed in damage.js), ActorEngine.spendForcePoints, ActionEconomyConsumption.spend (swift), DSPEngine, resolveCanonicalAttackProficiency.'],
 };
+// ---- behavioral-test evidence: explicit, source-controlled family -> test mapping (Phase 1A) --------------------------------------------
+// Evidence is NEVER discovered by keyword search. A family either names a formal `tests/*.test.mjs` file here, or has no entry and reports
+// behaviorTest=null (evidence unresolved, never fabricated). `null` entries are deliberate: no weapon test currently references the probe.
+// A reference is static evidence only; it is not Foundry runtime certification.
+export const FAMILY_BEHAVIOR_TESTS = {
+  '3b.baseDamage': 'tests/weapon-phase-5d-c-damage-consumption.test.mjs',
+  '3b.config': 'tests/weapon-runtime-registry-resolver.test.mjs',
+  '3b.damageType': 'tests/weapon-phase-5d-e-special-effects.test.mjs',
+  '3b.dr': 'tests/weapon-phase-5d-e-special-effects.test.mjs',
+  '3b.family': 'tests/weapon-phase-5d-d-thrown-melee-correction.test.mjs',
+  '3b.operatingModes': 'tests/weapon-runtime-registry-resolver.test.mjs',
+  '3b.payload': 'tests/weapon-phase-5d-b-profile-selection.test.mjs',
+  '3b.proficiencyRules': null,
+  '3b.profile.area': null,
+  '3b.profile.attackResolution': 'tests/weapon-runtime-registry-resolver.test.mjs',
+  '3b.profile.conditional': 'tests/weapon-phase-5d-i-a-core-attack-residuals.test.mjs',
+  '3b.profile.damage': 'tests/weapon-phase-5d-c-damage-consumption.test.mjs',
+  '3b.profile.damageComponents': 'tests/weapon-phase-5d-c-damage-consumption.test.mjs',
+  '3b.profile.effects': null,
+  '3b.profile.firing': 'tests/weapon-phase-5d-i-d-f-ammo-power-reload.test.mjs',
+  '3b.profile.prepared': 'tests/feat-f14-equipment-weapon-feats.test.mjs',
+  '3b.profile.qualities': 'tests/weapon-runtime-registry-resolver.test.mjs',
+  '3b.profile.qualities.inaccurate': 'tests/weapon-phase-5d-d-range-resource-consumption.test.mjs',
+  '3b.profile.range': 'tests/weapon-phase-5d-g-fire-state-area-selectors.test.mjs',
+  '3b.profile.resourceConsumption': null,
+  '3b.profile.rof': 'tests/weapon-phase-5d-g-fire-state-area-selectors.test.mjs',
+  '3b.profile.schemaFamily': 'tests/weapon-phase-5d-d-thrown-melee-correction.test.mjs',
+  '3b.profile.stun': 'tests/weapon-3gate-math-matrix.test.mjs',
+  '3b.qualities': 'tests/weapon-runtime-registry-resolver.test.mjs',
+  '3b.range': 'tests/weapon-phase-5d-d-range-resource-consumption.test.mjs',
+  '3b.rateOfFire': 'tests/weapon-phase-5d-g-fire-state-area-selectors.test.mjs',
+  '3b.resource': null,
+  '3b.size': null,
+  '3b.stats.container': 'tests/weapon-phase-5d-d-range-resource-consumption.test.mjs',
+  '3b.stun': null,
+  '3b.triggered': 'tests/weapon-phase-5d-i-c-a-outcome-persistent-effects.test.mjs',
+  '4h.proficiency': 'tests/weapon-runtime-proficiency.test.mjs',
+  '4h.selectors.attr': 'tests/weapon-phase-5d-i-a-core-attack-residuals.test.mjs',
+  '4h.selectors.exec': 'tests/weapon-phase-5d-g-fire-state-area-selectors.test.mjs',
+};
+/** Resolve a family's behavioral test from the explicit mapping. Returns null for unmapped/unresolved; throws on an invalid mapping. */
+export function selectBehaviorTest(id, probe, root = ROOT, map = FAMILY_BEHAVIOR_TESTS) {
+  const t = Object.hasOwn(map, id) ? map[id] : null;
+  if (!t) return null;
+  const base = path.basename(t);
+  if (!/\.test\.mjs$/.test(t) || !t.startsWith('tests/') || base.startsWith('_')) throw new Error(`${id}: ${t} is not a formal tests/*.test.mjs regression test`);
+  const abs = path.join(root, t);
+  if (!fs.existsSync(abs)) throw new Error(`${id}: mapped test ${t} does not exist`);
+  if (probe && !new RegExp(`\\b${probe}\\b`).test(fs.readFileSync(abs, 'utf8'))) throw new Error(`${id}: mapped test ${t} does not reference probe "${probe}"`);
+  return t;
+}
 const PROF_ECHO = new Set(['alternateProficiency', 'wookieeAdvancedMeleeProficiencyCounts', 'wookieeTreatsAsProficientWithWeaponProficiencyRifles']);
 
 const grepFiles = (word, dir, exts) => {
@@ -95,7 +146,7 @@ export function buildLedger() {
       cur = { disposition: r.status === 'CONSUMED' ? 'DIRECT_CONSUMER' : open ? 'PARTIAL_CONSUMER' : 'DIRECT_CONSUMER', consumer: null, entrypoint: null, behaviorTest: null, evidenceStatus: 'HISTORICAL_MANIFEST', note: `${open} executable operation key(s) still without a consumer (see operationKeys)`, reconciled: false };
     } else {
       const d = r.status === 'CONSUMED' ? 'DIRECT_CONSUMER' : r.status === 'CONSUMED_VIA_DUPLICATE' ? 'CONSUMED_VIA_DUPLICATE' : r.status === 'PARTIAL' ? 'PARTIAL_CONSUMER' : 'ORPHANED';
-      const test = r.consumer ? (grepFiles(r.probe ?? '', 'tests', ['*.mjs'])[0] ?? null) : null;
+      const test = r.consumer ? selectBehaviorTest(r.id, r.probe ?? '') : null;
       cur = { disposition: d, consumer: r.consumer ? { module: r.consumer, probe: r.probe ?? null } : null, entrypoint: null, behaviorTest: test, evidenceStatus: r.consumer ? evidence(r.consumer, r.probe ?? '', test) : 'NOT_PROVEN', blockingDecision: r.status === 'DEFERRED' ? (r.reason ?? r.owner ?? null) : null, note: r.note ?? r.reason ?? null, reconciled: false };
     }
     families[r.id] = { historicalStatus: hist, fieldPaths: r.fieldPaths, ...cur };
