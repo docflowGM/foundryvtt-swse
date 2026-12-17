@@ -1,4 +1,4 @@
-{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"97ffd3cf0748d6d67afd84ab86ab0e6ad91415a8cc1edbfffc68496d48989dbb","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8563,"directories":651,"bytes":403302232},
+{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"0daeb6680b7b3fa6a347c55ac5f680e03d90a2f663ee71343ece9f140f15e28a","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8563,"directories":651,"bytes":403302619},
 "files": [
 [".eslintrc.json",7823,"file","100644","231f59842bf0f86f61e3011c25d581fba9e3b376","repo-config","data","unreferenced"],
 [".gitattributes",1744,"file","100644","926d27fcd6d099e80dc94335a5e9c931543dfcc6","repo-config","configuration","unreferenced"],
@@ -7309,7 +7309,7 @@
 ["tests/holonet-emitter-owner-behavior.test.mjs",3898,"file","100644","fb574b78629c6f0fdbbf1048079d06cbbe4e2346","holonet","test","test-file"],
 ["tests/holonet-home-feed-integration.test.mjs",11786,"file","100644","b5fb440540b273e031e1cbff821162382480dbac","holonet","test","test-file"],
 ["tests/holonet-home-task-recipient-contract.test.mjs",14588,"file","100644","99ac515579eafe32d3204df68fb8adbef4fccbcc","holonet","test","test-file"],
-["tests/holonet-job-payout-occurrence.test.mjs",3989,"file","100644","09ad829b6910f23c95b97caa35d704ce2fd27d08","holonet","test","test-file"],
+["tests/holonet-job-payout-occurrence.test.mjs",4376,"file","100644","21496fbd7c57be47e9411bad087bf6602775bc2e","holonet","test","test-file"],
 ["tests/holonet-storage-ui-port.test.mjs",1191,"file","100644","e91502ab5f2fbfb8946be3cff6a6398db0297802","infrastructure","test","test-file"],
 ["tests/hotfix-layer-composed-in-index.test.mjs",1132,"file","100644","68424ae5bb67981026456f9dfb9bbd7d440c5198","compat-patches","test","test-file"],
 ["tests/house-rule-reads-via-service.test.mjs",2288,"file","100644","5e27e9ee81c63ba84697fed976b1548ba878f9ad","houserules","test","test-file"],
@@ -8565,7 +8565,7 @@
 ["tools/weapon-damage-packet-smoke-test.mjs",10240,"file","100644","af2cfab098bd4c1758968cc952211c687a261306","combat","tool","node-tool"]
 ],
 "directories": [
-["",8563,403302232],
+["",8563,403302619],
 [".github",7,42626],
 [".github/workflows",6,39557],
 ["Config",2,1436],
@@ -9164,7 +9164,7 @@
 ["templates/v2",16,15043],
 ["templates/v2/npc",16,15043],
 ["templates/v2/npc/panels",12,11056],
-["tests",1278,12593930],
+["tests",1278,12594317],
 ["tests/contract-gap-specs",11,45468],
 ["tests/fixtures",15,258774],
 ["tests/fixtures/skill-engine",1,2433],
