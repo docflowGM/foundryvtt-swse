@@ -18,7 +18,7 @@ All 19 are `IMPORT_EXPORT_MISMATCH`. Sampled and traced to source:
 |---|---:|---|
 | `import x from ".../*.json" with {type:"json"}` (default import of JSON) | 14 | Tool false positive: JSON modules have an implicit default export. Fix: treat `.json` targets as having `default`. |
 | Multi-line import containing a comment (`xp-engine.js:3`) | 1 | Tool false positive: all three symbols exist in `xp-system.js`. Parser mishandles the inline comment. |
-| Named import of a symbol that the target does not export | 4 | Likely genuine, need review: `mentor/index.js` re-exports `INTENSITY_LEVEL_LIST`, `getIntensityLevel`, `calculateIntensity`, `isValidAtom` absent from `mentor-intensity-atoms.js`; `mentor-reflective-dialog.js` imports named `SWSEFormApplicationV2` but the target only has a default export; `ArchetypeSuggestionIntegration.js` imports `calculateArchetypeAffinity` which `ArchetypeAffinityEngine.js` does not appear to export. |
+| Named import of a symbol that the target does not appear to export | 4 | Candidates, need review: `mentor/index.js` re-exports `INTENSITY_LEVEL_LIST`, `getIntensityLevel`, `calculateIntensity`, `isValidAtom` absent from `mentor-intensity-atoms.js`; `mentor-reflective-dialog.js` imports named `SWSEFormApplicationV2` but the target only has a default export ; `ArchetypeSuggestionIntegration.js` imports `flattenArchetypes`, which I did not find as an export of `ArchetypeAffinityEngine.js` (the other names it imports, e.g. `calculateArchetypeAffinity`, are exported). Each still needs source review. |
 
 Counts are from a sample trace, not a full audit. The `BROKEN_IMPORT` leads in docs/audits and tests (relative paths to missing helper files) are low severity and unverified.
 
