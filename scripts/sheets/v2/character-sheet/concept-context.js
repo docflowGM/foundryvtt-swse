@@ -682,22 +682,13 @@ function buildAbilityTab(abilities) {
   const primary = entries[0] ?? null;
   const secondary = entries[1] ?? null;
   const lowest = entries.length ? entries[entries.length - 1] : null;
-  const totalScore = entries.reduce((sum, ability) => sum + ability.total, 0);
-  const totalMods = entries.reduce((sum, ability) => sum + ability.mod, 0);
 
   if (primary) primary.isPrimary = true;
   if (secondary && secondary.key !== primary?.key) secondary.isSecondary = true;
   if (lowest && lowest.key !== primary?.key && lowest.key !== secondary?.key) lowest.isLowest = true;
 
   return {
-    entries,
-    summaryCards: [
-      { label: 'Primary', value: primary ? `${primary.label} ${primary.total}` : '—' },
-      { label: 'Secondary', value: secondary ? `${secondary.label} ${secondary.total}` : '—' },
-      { label: 'Lowest', value: lowest ? `${lowest.label} ${lowest.total}` : '—' },
-      { label: 'Modifier Sum', value: totalMods >= 0 ? `+${totalMods}` : String(totalMods) },
-      { label: 'Ability Total', value: String(totalScore || 0) }
-    ]
+    entries
   };
 }
 

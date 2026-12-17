@@ -5,7 +5,6 @@
     <div class="gm-app-header-copy">
       <span class="gm-command-eyebrow">HOLONET CONTRACT EXCHANGE</span>
       <h2>Job Board</h2>
-      <p>Mission pipeline, objective review, settlement, contacts, and archive are split into focused command tabs.</p>
     </div>
     <div class="job-board-header-actions gm-phase2-header-actions gm-phase3-job-header-actions gm-jobboard-v8-header-actions">
       {{#if jobBoard.stats.review}}<span class="job-board-chip attention">{{jobBoard.stats.review}} Review</span>{{/if}}
@@ -20,7 +19,6 @@
     <div class="gm-jobboard-v8-command-copy">
       <span class="gm-command-eyebrow">COMMAND CENTER</span>
       <strong>{{jobBoard.stats.total}} contract{{#unless (eq jobBoard.stats.total 1)}}s{{/unless}} tracked</strong>
-      <p>Use the tabs below to reduce clutter: board work, dossiers, reviews, payouts, contacts, archive, and drafts each get their own space.</p>
     </div>
     <div class="gm-jobboard-v8-kpis" aria-label="Job board counts">
       <span class="gm-jobboard-v8-kpi"><strong>{{jobBoard.stats.open}}</strong><em>Open</em></span>
@@ -161,7 +159,6 @@
         <div class="gm-job-lifecycle-shelves-head">
           <span class="gm-command-eyebrow">LIFECYCLE SHELVES</span>
           <strong>Current, Drafts, and Archived</strong>
-          <p>Computed from contract status and kept here as a management reference instead of stacked above the board.</p>
         </div>
         <div class="gm-job-lifecycle-shelf-row">
           {{#each jobBoard.shelves}}
