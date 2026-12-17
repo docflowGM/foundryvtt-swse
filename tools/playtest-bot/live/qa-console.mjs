@@ -7,13 +7,15 @@
  *   const { openPlaytestConsole } = await import('/systems/foundryvtt-swse/tools/playtest-bot/live/qa-console.mjs');
  *   openPlaytestConsole();
  *
- * Every mutation path is refused by the runner unless the world is allowlisted, the user is a GM, the operator typed
- * this world's id, and the house-rule profile matches. Suites that are not built are shown as such, never as passing.
+ * Every mutation path is refused by the runner unless the user is a GM, the operator typed this world's id, the
+ * house-rule profile matches, and (only if an allowlist file exists) the world is listed in it. Suites that are not
+ * built are shown as such, never as passing.
  */
 
 import { createFoundryHost } from './foundry-host.mjs';
 import { createLiveRunner, RUN_MODE } from './live-runner.mjs';
 import { SUPPORTED_COUNTS, STATUS, SUITE } from '../core/scenario.mjs';
+import { checkWorldGuard } from '../core/guards.mjs';
 
 const ApplicationV2 = globalThis.foundry?.applications?.api?.ApplicationV2;
 
@@ -141,12 +143,9 @@ class PlaytestQaConsole extends (ApplicationV2 ?? class {}) {
 
   onCapture() {
     return this.guarded('capture', async () => {
-      const allow = await this.host.loadAllowlist();
       const env = await this.host.environment();
-      if (!this.host.isGM() || !allow.includes(env.worldId) || this.field('confirmWorld') !== env.worldId) {
-        this.log('Capture refused: GM in an allowlisted world, with the world id typed, is required.');
-        return;
-      }
+      const guard = checkWorldGuard({ worldId: env.worldId, isGM: this.host.isGM(), allowlist: await this.host.loadAllowlist(), confirmedWorldId: this.field('confirmWorld') });
+      if (!guard.allowed) { this.log(`Capture refused: ${guard.problems.join(' | ')}`); return; }
       const profile = await this.host.captureProfile();
       this.host.download('baseline-fresh-world.profile.json', profile);
       this.log(`Captured ${Object.keys(profile.values).length} settings (fingerprint ${profile.fingerprint}). Commit the downloaded file as tools/playtest-bot/profiles/baseline-fresh-world.profile.json. Nothing was changed in the world.`);

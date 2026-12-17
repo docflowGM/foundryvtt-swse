@@ -1,4 +1,4 @@
 {
-  "comment": "Copy to test-worlds.local.json (git-ignored) and list the ids of disposable Foundry v13 test worlds the Playtest Bot may use. The QA Console refuses every other world.",
+  "comment": "OPTIONAL. Without a test-worlds.local.json the Playtest Bot may run in any world, after you type that world's id in the QA Console. To restrict it to specific disposable worlds, copy this file to test-worlds.local.json (git-ignored) and list their ids; every other world is then refused.",
   "worlds": ["swse-playtest"]
 }

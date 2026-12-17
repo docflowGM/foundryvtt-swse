@@ -152,6 +152,13 @@ test('world guard refuses non-GM, unlisted or unconfirmed worlds; dry-run never 
   assert.equal(checkWorldGuard({ worldId: 'swse-playtest', isGM: false, allowlist: ['swse-playtest'], confirmedWorldId: 'swse-playtest' }).allowed, false);
   assert.equal(checkWorldGuard({ worldId: 'swse-playtest', isGM: true, allowlist: ['swse-playtest'], confirmedWorldId: 'x' }).allowed, false);
   assert.equal(checkWorldGuard({ worldId: 'swse-playtest', isGM: true, allowlist: ['swse-playtest'], confirmedWorldId: 'swse-playtest', dryRun: true }).mutationsAllowed, false);
+  // Optional allowlist (owner direction 2026-12-17): no file -> any world, but GM + typed confirmation still required.
+  const open = checkWorldGuard({ worldId: 'any-world', isGM: true, allowlist: null, confirmedWorldId: 'any-world' });
+  assert.equal(open.allowed, true);
+  assert.equal(open.allowlistMode, 'open');
+  assert.equal(checkWorldGuard({ worldId: 'any-world', isGM: true, confirmedWorldId: '' }).allowed, false, 'confirmation still required');
+  assert.equal(checkWorldGuard({ worldId: 'any-world', isGM: false, allowlist: null, confirmedWorldId: 'any-world' }).allowed, false, 'GM still required');
+  assert.equal(checkWorldGuard({ worldId: 'any-world', isGM: true, allowlist: [], confirmedWorldId: 'any-world' }).allowed, false, 'an existing empty/malformed allowlist allows none');
 });
 
 test('house-rule profile: uncaptured baseline refuses every live run; any difference refuses (O-4)', () => {

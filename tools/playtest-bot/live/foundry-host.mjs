@@ -63,8 +63,15 @@ export function createFoundryHost({ game = globalThis.game, storage = globalThis
       };
     },
 
+    /**
+     * Optional allowlist. No file (404) -> null: any world may be used with the typed confirmation. A file that exists
+     * restricts runs to its worlds; a file without a valid `worlds` array allows none (fails closed).
+     */
     async loadAllowlist() {
-      const data = await fetchJson(ALLOWLIST_URL);
+      const res = await fetch(`${ALLOWLIST_URL}?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null);
+      if (!res || res.status === 404) return null;
+      if (!res.ok) return [];
+      const data = await res.json().catch(() => null);
       return Array.isArray(data?.worlds) ? data.worlds.map(String) : [];
     },
     async loadProfile() { return fetchJson(PROFILE_URL); },

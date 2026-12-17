@@ -178,6 +178,18 @@ test('refuses before launching anything when the world is not allowlisted', asyn
   assert.deepEqual(host.calls, [], 'no environment, port or shell was created');
 });
 
+test('with no allowlist file any world may be used, but only with the typed confirmation of that world', async () => {
+  const host = makeHost({ allowlist: null, worldId: 'my-own-test-world' });
+  const runner = createLiveRunner(host);
+  const refused = await runner.run({ runSeed: 's', count: 5, confirmedWorldId: '', mode: RUN_MODE.PROBE });
+  assert.equal(refused.refused, true);
+  assert.ok(refused.problems.some((p) => /confirmation/.test(p)));
+  assert.deepEqual(host.calls, [], 'nothing launched without the confirmation');
+  const ok = await runner.run({ runSeed: 's', count: 5, confirmedWorldId: 'my-own-test-world', mode: RUN_MODE.PROBE });
+  assert.equal(ok.refused, false);
+  assert.equal(ok.run.results.filter((r) => r.suite === SUITE.CHARGEN).length, 5);
+});
+
 test('refuses when the operator confirmation names another world, or the user is not a GM', async () => {
   const host = makeHost();
   const r = await createLiveRunner(host).run({ runSeed: 's', count: 5, confirmedWorldId: 'typo', mode: RUN_MODE.PROBE });

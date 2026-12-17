@@ -4,7 +4,8 @@
  * TEST TOOLING ONLY. All Foundry access goes through an injected `host` (live/foundry-host.mjs in the client, a fake in
  * tests/playtest-bot-live-runner.test.mjs), so every safety rule below is tested offline:
  *
- *   1. Refuse before anything is launched unless the world guard passes (allowlist + GM + typed confirmation) AND the
+ *   1. Refuse before anything is launched unless the world guard passes (GM + typed confirmation of this world's id,
+ *      plus the allowlist only when an allowlist file exists) AND the
  *      house-rule profile matches exactly (O-4; an UNCAPTURED profile refuses every run).
  *   2. Ledger before writes (O-2): SESSION_STARTED, then FINALIZE_REQUESTED is persisted BEFORE Confirm is pressed,
  *      FINALIZE_RESULT after. The ledger lives in the GM browser's localStorage, written synchronously.

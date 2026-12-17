@@ -1,5 +1,6 @@
 /**
- * Safety guards for live runs: test-world allowlist, GM check and house-rule profile comparison.
+ * Safety guards for live runs: GM check, typed world confirmation, optional test-world allowlist, and house-rule profile
+ * comparison.
  *
  * TEST TOOLING ONLY. Pure functions: the live adapter passes in what it read from `game`, these decide. Nothing here
  * changes a world setting (owner decision O-4: refuse on mismatch, never modify settings automatically).
@@ -11,15 +12,20 @@ export const PROFILE_SCHEMA = 'swse-playtest-house-rule-profile-v1';
 
 /**
  * Decide whether a live run may mutate this world.
- * @param {{ worldId: string, isGM: boolean, allowlist: string[], confirmedWorldId: string, dryRun?: boolean }} ctx
+ * The allowlist is OPTIONAL (owner direction 2026-12-17): with no allowlist file (`allowlist` null/undefined) any world
+ * may be used, and the typed confirmation of this world's id is the per-run consent. When an allowlist file exists it
+ * still restricts runs to the worlds it lists (an empty or malformed list allows none).
+ *
+ * @param {{ worldId: string, isGM: boolean, allowlist?: string[]|null, confirmedWorldId: string, dryRun?: boolean }} ctx
  */
-export function checkWorldGuard({ worldId, isGM, allowlist = [], confirmedWorldId, dryRun = false }) {
+export function checkWorldGuard({ worldId, isGM, allowlist = null, confirmedWorldId, dryRun = false }) {
   const problems = [];
+  const allowlistMode = Array.isArray(allowlist) ? 'restricted' : 'open';
   if (!worldId) problems.push('world id unavailable');
   if (!isGM) problems.push('current user is not a GM');
-  if (!allowlist.includes(worldId)) problems.push(`world "${worldId}" is not in the approved test-world allowlist`);
-  if (confirmedWorldId !== worldId) problems.push('operator confirmation does not name this world');
-  return { allowed: problems.length === 0, mutationsAllowed: problems.length === 0 && !dryRun, problems };
+  if (allowlistMode === 'restricted' && !allowlist.includes(worldId)) problems.push(`world "${worldId}" is not in the test-world allowlist file (tools/playtest-bot/live/test-worlds.local.json)`);
+  if (!confirmedWorldId || confirmedWorldId !== worldId) problems.push(`type this world's id ("${worldId}") in the confirmation box`);
+  return { allowed: problems.length === 0, mutationsAllowed: problems.length === 0 && !dryRun, problems, allowlistMode };
 }
 
 /**

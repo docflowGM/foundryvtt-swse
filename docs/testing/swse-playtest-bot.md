@@ -17,7 +17,7 @@ Everything here is test tooling under `tools/playtest-bot/` and `tests/playtest-
 | Catalog | `core/catalog.mjs` | Fixed slots from `(runSeed, count)` only. For 50: chargen 50 (10 per class), levelup-base 200 (30 same-class + 20 multiclass actors, O-9), levelup-deep 75 (10 actors to L10, 5 of them to L15). Prestige positive coverage, Near-Human, custom entries and rolled attributes are listed as visible coverage targets (`UNREACHED` / `EXCLUDED_UNTESTED`). |
 | Trace | `core/trace.mjs` | Every decision: step, slot, full candidate id list, pool fingerprint, chosen id, observed effect. Replay compares pools and flags drift. |
 | Ledger | `core/ledger.mjs` | Append-only journal written before each world write; three-factor ownership (tag + ledger + `completedSessionId`); crash-window actors become `QUARANTINED_UNTAGGED`; `canDelete` only ever allows `OWNED_TAGGED` actors under an explicit policy. |
-| Guards | `core/guards.mjs` | Test-world allowlist + GM + operator confirmation; house-rule profile comparison (any difference refuses; an `UNCAPTURED` profile refuses everything). Never writes settings. |
+| Guards | `core/guards.mjs` | GM + typed confirmation of the world id; optional test-world allowlist (enforced only when `test-worlds.local.json` exists, owner direction 2026-12-17); house-rule profile comparison (any difference refuses; an `UNCAPTURED` profile refuses everything). Never writes settings. |
 | Baseline profile | `profiles/baseline-fresh-world.profile.json` | `UNCAPTURED` placeholder (O-4). Captured once in Phase B from a fresh v13 world. |
 | Offline environment | `offline/offline-env.mjs` | Loads the real session, step computer and plugins under Node with the repo's sanctioned shims. Stubs only the Foundry surface (dialogs answered by the seeded responder; dice via the repo's `TestRoll` over a seeded, counted `Math.random`; notifications and console errors captured). |
 | Offline shell port | `offline/offline-shell.mjs` | Hosts real step plugins; mirrors only `_onNextStep` order, `_recomputeActiveStepsIfNeeded` and the shell's plugin delegation. `DOM_CONTROLS` names the two afterRender-bound controls (point-buy ±, summary name) and the selectors the live/UI ports must use. `preflight()` runs `dryRun` + plan validation + the R1 prerequisite re-check — the phases `finalize()` runs before any mutation. |
@@ -133,7 +133,7 @@ Observations, not defects: the plan validator warns that several system fields a
 ### Owner runbook (when D-10 is resolved, or now in probe mode)
 
 1. The Foundry v13 data folder must serve this checkout as `systems/foundryvtt-swse` (development clone or link), so `/systems/foundryvtt-swse/tools/...` loads. Release packages exclude `tools/`.
-2. Create a **fresh, disposable** world with the SWSE system. Copy `tools/playtest-bot/live/test-worlds.example.json` to `test-worlds.local.json` (git-ignored) and list that world's id.
+2. Create a **fresh, disposable** world with the SWSE system (for example titled "SWSE Playtest", id `swse-playtest`). No allowlist is needed: the console runs in the world it is opened in once you type that world's id. Optionally, to restrict the bot to specific worlds, copy `tools/playtest-bot/live/test-worlds.example.json` to `test-worlds.local.json` (git-ignored) and list their ids; every other world is then refused. **Never open the console in a campaign world** — the typed id is then the only thing between the bot and your actors.
 3. As GM, create a script macro:
    ```js
    const { openPlaytestConsole } = await import('/systems/foundryvtt-swse/tools/playtest-bot/live/qa-console.mjs');
@@ -163,7 +163,7 @@ Observations, not defects: the plan validator warns that several system fields a
 ### Phase B remaining
 
 1. Serve `main` at or after `1ba138b7` (D-10 fix, merged) in the test world.
-2. Owner: disposable world + allowlist; baseline profile capture; five-character **probe**, then **finalize** pilot with reload verification and benchmark.
+2. Owner: disposable world (allowlist optional); baseline profile capture; five-character **probe**, then **finalize** pilot with reload verification and benchmark.
 3. Level-up pilot: **Run level-up: base** on the five-character pilot run (20 transitions), reload, verify, export.
 4. Then the 50-character chargen gate and the 200 + 75 level-up gates.
 
