@@ -5861,6 +5861,7 @@ Given by the project owner (Doc) as an invariant of the whole feat and talent im
 - **Recommended ruling:** none.
 - **Implementation impact:** oracle claim `feats.starting-class-feats` for Noble and Scout is reported as an unverified-oracle disagreement until ruled. Separately, playtest defect D-7 (A-002, Int 16, Linguist counted by the language step but absent from the compiled plan) is a production inconsistency under either reading; it is in the Playtest Bot defect queue and is not a rules question.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank)
+- **F05-AMEND-QS update (2026-12-16):** implementation draft prepared as P5C-RATCHET-AMEND-20 (see the ratchet document). Still no rules decision outstanding; status stays awaiting owner review of the protected diff. Resolution: pending merge.
 
 ## PT-RQ-003 — Prerequisites for the multiclass starting-feat choice (registered 2026-12-16, Playtest Bot Mode B offline chains)
 - **Decision ID:** PT-RQ-003 · **Rules domain:** level-up / multiclassing · **Feature:** the starting feat a character chooses when taking a level in a new base class · **Source:** Saga Edition Core Rulebook, Chapter 3 multiclassing rules (printed page to be confirmed by the owner) · **Decision authority:** project owner
