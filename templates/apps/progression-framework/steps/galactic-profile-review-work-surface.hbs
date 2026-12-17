@@ -28,7 +28,7 @@
             <h4><i class="fas fa-triangle-exclamation"></i> This preset needs correction</h4>
             <p>This starting package contains unresolved rules or source data. You cannot apply it until the preset itself is corrected. You can return to the gallery and choose another character.</p>
             <details>
-              <summary>Show technical validation reasons</summary>
+              <summary>Show Details</summary>
               <ul>{{#each template.blocked}}
                 <li>{{text}}{{#if detail}} <code>{{detail}}</code>{{/if}}</li>
               {{/each}}</ul>
@@ -64,7 +64,7 @@
 
         {{#if template.reconciliationNotes.length}}
           <details class="gpux-reconciliation">
-            <summary>Rules reconciliation notes ({{template.reconciliationNotes.length}})</summary>
+            <summary>Remaining Choices ({{template.reconciliationNotes.length}})</summary>
             <ul>{{#each template.reconciliationNotes}}<li>{{this}}</li>{{/each}}</ul>
           </details>
         {{/if}}
@@ -74,7 +74,7 @@
         <div class="gpux-eyebrow">What happens next?</div>
         {{#if template.openCount}}
           <h3>{{template.openCount}} {{#if template.isApplied}}remaining{{else}}expected{{/if}} choices</h3>
-          <p>The V2 progression engine will guide you to the choices this preset does not satisfy.</p>
+          <p>Choose any remaining required options before finishing.</p>
           <ol class="gpux-work-list">
             {{#each template.openBusiness}}
               <li>

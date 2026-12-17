@@ -112,7 +112,7 @@
           <div class="jb-active-filter-strip">
             <span class="hl-chip">Showing {{vm.jobBoard.visibleJobCount}} / {{vm.jobBoard.stats.total}}</span>
             <span class="hl-chip {{vm.jobBoard.activeFilter}}">{{vm.jobBoard.activeFilterLabel}}</span>
-            {{#if vm.jobBoard.hiddenByFilter}}<span class="hl-chip muted">{{vm.jobBoard.hiddenByFilter}} hidden by lifecycle filter</span>{{/if}}
+            {{#if vm.jobBoard.hiddenByFilter}}<span class="hl-chip muted">{{vm.jobBoard.hiddenByFilter}} hidden by filters</span>{{/if}}
           </div>
         </header>
 
@@ -138,7 +138,7 @@
                       </span>
                       <span class="jb-card-poster-copy">
                         <span class="pn">{{this.issuerLabel}}</span>
-                        <span class="po">{{#if this.issuerTypeLine}}{{this.issuerTypeLine}}{{else}}Holonet Contract Authority{{/if}}</span>
+                        <span class="po">{{#if this.issuerTypeLine}}{{this.issuerTypeLine}}{{else}}Unknown issuer{{/if}}</span>
                       </span>
                     </div>
                     <span class="jb-status {{this.statusTone}}"><span class="d"></span>{{this.statusLabel}}</span>
@@ -206,7 +206,7 @@
                   {{#if vm.jobBoard.selectedJob.hasIssuerImage}}<img src="{{vm.jobBoard.selectedJob.issuerImage}}" alt="{{vm.jobBoard.selectedJob.issuerLabel}}">{{/if}}
                   <div>
                     <strong>{{vm.jobBoard.selectedJob.issuerLabel}}</strong>
-                    <small>{{#if vm.jobBoard.selectedJob.issuerTypeLine}}{{vm.jobBoard.selectedJob.issuerTypeLine}}{{else}}Holonet Contract Authority{{/if}}</small>
+                    <small>{{#if vm.jobBoard.selectedJob.issuerTypeLine}}{{vm.jobBoard.selectedJob.issuerTypeLine}}{{else}}Unknown issuer{{/if}}</small>
                     {{#if vm.jobBoard.selectedJob.factionLabel}}<em>{{vm.jobBoard.selectedJob.factionLabel}}</em>{{/if}}
                   </div>
                 </div>
@@ -343,7 +343,7 @@
         <header class="hl-intel-head">
           <div>
             <div class="hl-label hl-label--accent">Intel Archive</div>
-            <h2>Shared information packets</h2>
+            <h2>Shared Intel</h2>
             <p>Capture rumors, clues, NPC notes, mission leads, and discoveries as reusable Holopad intel.</p>
           </div>
           <div class="hl-intel-stats">

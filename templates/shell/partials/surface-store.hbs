@@ -134,7 +134,7 @@
           <div class="swse-store-surface__filter-group swse-store-surface__filter-group--vehicle">
             <span class="swse-store-surface__filter-lbl">ROLE</span>
             <select id="ss-vehicle-role" class="swse-store-surface__select" {{#unless vm.storeContext.vehicleRoleOptions.length}}disabled{{/unless}}>
-              <option value="">{{#if vm.storeContext.vehicleRoleOptions.length}}All Roles{{else}}Select Bucket{{/if}}</option>
+              <option value="">{{#if vm.storeContext.vehicleRoleOptions.length}}All Roles{{else}}Select a vehicle category{{/if}}</option>
               {{#each vm.storeContext.vehicleRoleOptions}}
               <option value="{{key}}" {{#if active}}selected{{/if}}>{{label}} ({{count}})</option>
               {{/each}}

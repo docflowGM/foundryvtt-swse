@@ -187,7 +187,7 @@ function buildUnlockHtml(descriptor, shell, mode) {
     pieces.push(line('Unlocked by', formatInlineText(STEP_UNLOCK_COPY[stepId] || 'This step is part of the current progression route.')));
   }
 
-  pieces.push(line('Step type', `${termToken(label, descriptor?.type || 'step')}${isConditional ? ` ${sourceToken('Engine-unlocked', 'conditional')}` : ` ${sourceToken(mode === 'levelup' ? 'Level-up route' : 'Chargen route', mode || 'default')}`}`));
+  pieces.push(line('Step type', `${termToken(label, descriptor?.type || 'step')}${isConditional ? ` ${sourceToken('Available', 'conditional')}` : ` ${sourceToken(mode === 'levelup' ? 'Level-up route' : 'Chargen route', mode || 'default')}`}`));
 
   const index = Number(shell?.currentStepIndex ?? -1);
   const total = Number(shell?.steps?.length ?? 0);
