@@ -3,11 +3,11 @@
           <div class="trade-section-header compact">
             <div>
               <span class="gm-command-eyebrow">REPAIR COCKPIT</span>
-              <h3>Economy Reconciliation</h3>
+              <h3>Resolve Failed Transactions</h3>
             </div>
             <span class="trade-chip {{#if tradeConsole.economyRepair.stats.failed}}crit{{else}}stable{{/if}}">{{tradeConsole.economyRepair.stats.total}} Open</span>
           </div>
-          <p class="trade-console-help">Review failed game payouts, blocked settlements, failed trades, and recent rollback/correction records without creating a second ledger.</p>
+          <p class="trade-console-help">Review failed game payouts, blocked settlements, failed trades, and recent rollback/correction records.</p>
           <textarea data-economy-repair-note placeholder="Optional GM reconciliation note"></textarea>
           <div class="trade-repair-ticket-list">
             {{#each tradeConsole.economyRepair.tickets}}

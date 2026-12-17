@@ -248,7 +248,7 @@
     <span class="swse-games-kicker">{{localize "SWSE.ShellUI.MATCHCOMPLETE"}}</span>
     <h4>{{vm.activeTable.pazaak.winnerLabel}} wins the Pazaak match.</h4>
     {{#if vm.activeTable.pazaak.wager.enabled}}
-    <p>Credit payout/refund status: {{vm.activeTable.pazaak.wager.status}}. TransactionEngine ledger records remain the source of truth.</p>
+    <p>Payout status: {{vm.activeTable.pazaak.wager.status}}.</p>
     {{#if vm.activeTable.pazaak.wager.settlementMessage}}<p>{{vm.activeTable.pazaak.wager.settlementMessage}}</p>{{/if}}
     {{#if vm.activeTable.pazaak.wager.requiresGmSettlement}}<p><b>{{localize "SWSE.ShellUI.GMSettlementRequired"}}</b> {{localize "SWSE.ShellUI.ThisPayoutExceededAutomatedAIHousePolicyGates"}}</p>{{/if}}
     {{#if vm.activeTable.pazaak.wager.payoutApproved}}<p>Approved payout: {{vm.activeTable.pazaak.wager.payoutApproved}} credits{{#if vm.activeTable.pazaak.wager.payoutRequested}} / requested {{vm.activeTable.pazaak.wager.payoutRequested}} credits{{/if}}.</p>{{/if}}

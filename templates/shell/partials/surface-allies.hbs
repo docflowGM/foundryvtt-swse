@@ -102,7 +102,7 @@
         </div>
       </div>
       <div class="swse-allies-base-note">
-        Faction score is intentionally lightweight: record an integer score, then let the GM decide what benefits, access, hostility, or consequences that standing creates.
+        Faction Standing: record a score. The GM determines benefits and consequences.
       </div>
       {{#if vm.factions.hasAny}}
       <div class="swse-allies-faction-list">
@@ -122,7 +122,7 @@
         <div>
           <span class="swse-allies-kicker">CONTACT DOSSIERS</span>
           <h3>Contacts</h3>
-          <p>Named NPC dossiers revealed through faction work, meetings, jobs, messages, and GM Intel releases.</p>
+          <p>Known Contacts</p>
         </div>
         <div class="swse-allies-section-actions">
           <div class="swse-allies-stat-pill"><b>{{vm.contacts.totalCount}}</b><span>Known</span></div>
@@ -406,7 +406,7 @@
         </details>
         {{/if}}
       {{else}}
-      <div class="swse-allies-empty">No Intel has been released to this profile yet. Intel delivered by the GM can appear here after it is committed to the dossier.</div>
+      <div class="swse-allies-empty">No shared Intel yet.</div>
       {{/if}}
     </section>
     {{/if}}
