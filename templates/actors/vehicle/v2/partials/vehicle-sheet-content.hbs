@@ -274,10 +274,9 @@
         <section class="tab flexcol" data-group="primary" data-tab="edit">
           <div class="swse-vehicle-edit-grid">
             <section class="swse-vehicle-panel swse-vehicle-edit-panel" data-canonical-edit="true">
-              <header class="swse-vehicle-panel-header"><h3 class="swse-vehicle-panel-title">Current State</h3></header>
+              <header class="swse-vehicle-panel-header"><h3 class="swse-vehicle-panel-title">Current Status</h3></header>
               <div class="swse-vehicle-panel-body swse-vehicle-form-grid">
-                <p>Published statistics are read-only. Only call sign, current hit points, current shields and notes can be changed.</p>
-                <p>Call sign is edited in the sheet header.</p>
+                <p>Published statistics are read-only. You can edit current hit points, current shields, and notes; edit the call sign in the sheet header.</p>
                 <label>Current Hit Points (max {{publicationView.hp.max}})<input name="system.hp.value" type="number" min="0" max="{{publicationView.hp.max}}" value="{{publicationView.hp.current}}" data-dtype="Number"/></label>
                 {{#if publicationView.shield.editable}}
                 <label>Current Shields (max {{publicationView.shield.max}})<input name="system.shields.value" type="number" min="0" max="{{publicationView.shield.max}}" value="{{publicationView.shield.current}}" data-dtype="Number"/></label>
