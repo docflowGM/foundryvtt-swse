@@ -4161,7 +4161,9 @@ export class ProgressionShell extends SWSEApplicationV2 {
             steps: this.steps,
             stepData: this.stepData,
             mentor: this.mentor,
-            sessionId: this.element?.dataset.sessionId || 'unknown',
+            // D-10: the canonical ProgressionSession id is the only session identity. It is never read from the DOM and never
+            // replaced by a placeholder; the finalizer refuses a missing id.
+            sessionId: this.progressionSession?.sessionId || null,
           };
 
           // Hand to finalizer (not direct actor.update()). Single-step mode uses the same

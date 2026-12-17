@@ -97,6 +97,22 @@ import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system
 /* application mirrors the historical patch registration order.               */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * D-10: session ids that identify no session. The shell used to pass 'unknown' (a DOM attribute nothing set), which
+ * stamped every finalization with the same id, disabled the idempotency guard and made provenance markers of different
+ * sessions collide. A finalization must carry the canonical ProgressionSession id.
+ */
+const PLACEHOLDER_SESSION_IDS = new Set(['', 'unknown', 'null', 'undefined']);
+
+/** The canonical progression session id for a finalization, or null when only a placeholder (or nothing) is available. */
+export function resolveFinalizationSessionId(sessionState) {
+  for (const candidate of [sessionState?.sessionId, sessionState?.progressionSession?.sessionId]) {
+    const value = typeof candidate === 'string' ? candidate.trim() : '';
+    if (value && !PLACEHOLDER_SESSION_IDS.has(value.toLowerCase())) return value;
+  }
+  return null;
+}
+
 const PHASE4_ABILITY_KEYS = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 const PHASE4_ABILITY_SET_KEY_RE = /^system\.attributes\.(str|dex|con|int|wis|cha)\.base$/;
 const PHASE4_SPECIES_BACKGROUND_SET_KEYS = new Set([
@@ -387,9 +403,18 @@ export class ProgressionFinalizer {
       // IDEMPOTENCY GUARD: the plan stamps `system.progression.completedSessionId`. Re-finalizing the SAME session on an actor that already carries the
       // stamp would re-grant credits/items/levels, so it is refused before anything is compiled or applied. `committed: true` keeps the draft lifecycle from
       // ever discarding the actor on this refusal.
-      const thisSessionId = sessionState.sessionId || sessionState.progressionSession?.sessionId || null;
+      // SESSION IDENTITY (D-10, fail closed): every record this finalization writes (completedSessionId, completion flags, receipts,
+      // item provenance markers, certification) is keyed by the session id, so a missing or placeholder id is refused before anything
+      // is compiled or applied. `committed: false` lets the draft lifecycle discard an actor it materialized for this attempt.
+      const thisSessionId = resolveFinalizationSessionId(sessionState);
+      if (!thisSessionId) {
+        swseLogger.error('[ProgressionFinalizer] Refusing to finalize without a valid progression session id', { actorId: actor.id, sessionId: sessionState?.sessionId ?? null });
+        return { success: false, committed: false, missingSessionId: true, error: 'Finalization requires a valid progression session id; nothing was changed.' };
+      }
+      // Every downstream builder reads sessionState.sessionId: normalize it to the canonical id once.
+      sessionState = { ...sessionState, sessionId: thisSessionId };
       const completedSessionId = actor?.system?.progression?.completedSessionId ?? null;
-      if (thisSessionId && thisSessionId !== 'unknown' && completedSessionId && String(completedSessionId) === String(thisSessionId)) {
+      if (completedSessionId && String(completedSessionId) === thisSessionId) {
         swseLogger.warn('[ProgressionFinalizer] Refusing to finalize a session that was already finalized', { actorId: actor.id, sessionId: thisSessionId });
         return { success: false, alreadyFinalized: true, committed: true, error: 'This progression session has already been finalized for this actor; nothing was changed.' };
       }
@@ -772,7 +797,7 @@ export class ProgressionFinalizer {
       const compiled = await this._compileProgressionAbilityItems(actor, scopedSelections, {
         ...sessionState,
         mode: 'levelup',
-        sessionId: sessionState.sessionId || `single-step-${domain}-${Date.now()}`,
+        sessionId: resolveFinalizationSessionId(sessionState) || `single-step-${domain}-${Date.now()}`,
       });
       add.items.push(...filterDroidForbiddenItemSpecs(compiled.items || [], actor, {
         subtype: sessionState.progressionSession?.subtype,

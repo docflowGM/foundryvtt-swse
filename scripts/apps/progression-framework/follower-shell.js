@@ -508,7 +508,7 @@ export class FollowerShell extends ProgressionShell {
           mode: this.mode,
           actor: this.ownerActor,
           progressionSession: this.progressionSession,
-          sessionId: this.progressionSession?.id
+          sessionId: this.progressionSession?.sessionId // D-10: ProgressionSession exposes `sessionId`, not `id`
         },
         this.ownerActor,
         options
