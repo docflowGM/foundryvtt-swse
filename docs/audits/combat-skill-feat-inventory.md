@@ -36,7 +36,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Improved Defenses | combat | VERIFIED | passive-defense-modifier | scripts/engine/abilities/passive/passive-adapter.js, scripts/governance/actor-engine/hp-recompute-hooks.js | feat-m1c-passive-defense-family.test.mjs | - |
 | K'thri Training | combat | VERIFIED | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2c-attack-option-fields.test.mjs | - |
 | Master Tracker | skill | VERIFIED | skill-force-point-die | - | skill-force-point-die-upgrade.test.mjs | - |
-| Mind of Reason | skill | VERIFIED | skill | scripts/actors/derived/derived-calculator.js, scripts/combat/active-effects-manager.js | feat-m1c-skill-family.test.mjs | - |
+| Mind of Reason | skill | VERIFIED | skill | scripts/actors/derived/defense-calculator.js, scripts/actors/derived/derived-calculator.js | feat-m1c-skill-family.test.mjs | - |
 | Mounted Regiment | combat+skill | VERIFIED | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
 | Nature Specialist | skill | VERIFIED | skill-force-point-die | - | skill-force-point-die-upgrade.test.mjs | - |
 | Opportunistic Shooter | combat | VERIFIED | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | - |
