@@ -14,7 +14,8 @@ import { discoverUIActions } from './actions.mjs';
 import { renderMarkdown, impactMarkdown, renderDiagram } from './report.mjs';
 import { doctorGraph, doctorMarkdown } from './doctor.mjs';
 import { applySafeRepairs } from './repair.mjs';
-import { scanSkeleton, writeSkeletonArtifacts, readSkeleton, readSkeletonDiff, renderSkeletonMarkdown, renderSkeletonSummary, renderSkeletonDiff, renderSkeletonCsv, treeSkeleton } from './skeleton.mjs';
+import { publishSnapshot, checkSnapshot, rebuildCheck } from './publish.mjs';
+import { GENERATED_DIR, scanSkeleton, writeSkeletonArtifacts, readSkeleton, readSkeletonDiff, renderSkeletonMarkdown, renderSkeletonSummary, renderSkeletonDiff, renderSkeletonCsv, treeSkeleton } from './skeleton.mjs';
 
 const scriptDir=path.dirname(fileURLToPath(import.meta.url));
 const defaultRepo=path.resolve(scriptDir,'../..');
@@ -23,6 +24,7 @@ const help=`SWSE V2 architecture context tool (read-only game code)
 Usage:
   node tools/architecture-context/cli.mjs build [--repo PATH] [--cache-dir PATH]
   node tools/architecture-context/cli.mjs query --query "equipment drag and drop to hand" [--no-auto-refresh]
+  node tools/architecture-context/cli.mjs publish [--check [--rebuild]]   # permanent snapshot in docs/architecture/generated
   node tools/architecture-context/cli.mjs impact --file scripts/engine/inventory/InventoryEngine.js
   node tools/architecture-context/cli.mjs diagram --query "level up" [--out FILE]
   node tools/architecture-context/cli.mjs stats
@@ -72,7 +74,7 @@ Explicit --baseline/--census-dir never auto-refresh. The index is static evidenc
 function parseArgv(args){
   const command=args[0]&&!args[0].startsWith('--')?args.shift():'query';
   const opts={file:[],kind:[]};
-  const flags=new Set(['refresh','no-auto-refresh','baseline','allow-stale','mermaid','help','apply-safe','include-files']);
+  const flags=new Set(['check','rebuild','refresh','no-auto-refresh','baseline','allow-stale','mermaid','help','apply-safe','include-files']);
   while(args.length){
     const k=args.shift();
     if(!k.startsWith('--'))throw new Error(`Unexpected argument: ${k}`);
@@ -96,16 +98,18 @@ function execGit(repo,...args){
  *
  * A clean worktree intentionally retains the v1 SHA256("") fingerprint.
  */
+const EXCLUDE_GENERATED=['--','.',`:(exclude)${GENERATED_DIR}`];
 function repoFingerprint(repo){
   const sha=execGit(repo,'rev-parse','HEAD');
-  const porcelain=execGit(repo,'status','--porcelain','--untracked-files=all');
+  // The published snapshot (docs/architecture/generated) is excluded so publishing cannot make the graph stale.
+  const porcelain=execGit(repo,'status','--porcelain','--untracked-files=all',...EXCLUDE_GENERATED);
   const hash=crypto.createHash('sha256').update(porcelain);
   if(!porcelain)return {sha,digest:hash.digest('hex'),dirty:false};
   // Staged file blobs can change while their porcelain status stays the same.
-  const staged=execGit(repo,'diff','--cached','--raw','-z');
+  const staged=execGit(repo,'diff','--cached','--raw','-z',...EXCLUDE_GENERATED);
   hash.update('\0STAGED\0').update(staged);
   // The same modified path can be edited many times without a git-status change.
-  const dirtyFiles=[...new Set(execGit(repo,'ls-files','-m','-d','-o','--exclude-standard','-z').split('\0').filter(Boolean))].sort();
+  const dirtyFiles=[...new Set(execGit(repo,'ls-files','-m','-d','-o','--exclude-standard','-z',...EXCLUDE_GENERATED).split('\0').filter(Boolean))].sort();
   const chunk=Buffer.allocUnsafe(256*1024);
   for(const rel of dirtyFiles){
     hash.update('\0FILE\0').update(rel).update('\0');
@@ -170,6 +174,10 @@ function verifyCache(repo,cache,allowStale){
   if(reasons.length&&!allowStale)throw new Error('Stale/unverifiable census: '+reasons.join('; ')+'. Rebuild with `build` or `--refresh`, or explicitly use `--allow-stale` for historical reference.');
   return {graph, fp, meta, stale:reasons.length>0, reasons};
 }
+function renderPublishCheck(r){
+  if(r.ok)return `Published architecture snapshot is current and consistent (${r.manifest.source.state} at generation; source tree ${r.manifest.source.treeDigest.slice(0,16)}…).\n`;
+  return `Published architecture snapshot is NOT verified:\n${r.problems.map(p=>`  - ${p.kind}: ${p.detail}`).join('\n')}\nRun \`node tools/architecture-context/cli.mjs publish\` after source changes settle.\n`;
+}
 function positiveInteger(value,fallback,limit){
   if(value==null)return fallback;
   if(!/^\d+$/.test(String(value))||Number(value)>limit||Number(value)<0)throw new Error(`Expected integer 0..${limit}, got ${value}`);
@@ -181,13 +189,23 @@ function printOrWrite(text,out){
 export function runCLI(argv=process.argv.slice(2)){
   const {command,opts}=parseArgv([...argv]);
   if(opts.help){process.stdout.write(help);return;}
-  if(!['build','query','impact','diagram','stats','doctor','repair','skeleton'].includes(command))throw new Error(`Unknown command: ${command}`);
+  if(!['build','query','impact','diagram','stats','doctor','repair','skeleton','publish'].includes(command))throw new Error(`Unknown command: ${command}`);
   const repo=path.resolve(opts.repo||defaultRepo);
   const cache=path.resolve(opts['cache-dir']||defaultCache(repo));
   if(opts.baseline&&opts['census-dir'])throw new Error('Choose either --baseline or --census-dir');
   if(command==='skeleton'&&(opts.baseline||opts['census-dir']||opts['allow-stale']))throw new Error('skeleton requires a current, verified checkout; historical/custom/stale censuses are not a filesystem snapshot.');
   if(opts.baseline&&!opts['allow-stale'])throw new Error('The committed baseline is historical. Add --allow-stale explicitly.');
   const census=opts.baseline?path.join(repo,'data','audits','architecture-census'):path.resolve(opts['census-dir']||cache);
+  if(command==='publish'){
+    if(opts.baseline||opts['census-dir']||opts['allow-stale'])throw new Error('publish requires a current, verified checkout; historical/custom/stale censuses cannot be published.');
+    if(opts.rebuild&&!opts.check)throw new Error('--rebuild only applies to publish --check');
+    if(opts.check&&!opts.rebuild){
+      const r=checkSnapshot({repo});
+      printOrWrite(opts.format==='json'?JSON.stringify(r,null,2)+'\n':renderPublishCheck(r),opts.out);
+      if(!r.ok)process.exitCode=3;
+      return;
+    }
+  }
   if(command==='build'){
     if(opts.baseline||opts['census-dir'])throw new Error('build always generates a current census; use --cache-dir to set its output');
     const result=indexCurrent(repo,cache);
@@ -210,7 +228,7 @@ export function runCLI(argv=process.argv.slice(2)){
     indexCurrent(repo,cache);
     checked=verifyCache(repo,census,false);
   }
-  if(command==='skeleton'){
+  if(command==='skeleton'||command==='publish'){
     let missing=false;
     try{readSkeleton(cache);readSkeletonDiff(cache);}catch(e){if(e.code==='ENOENT')missing=true;else throw e;}
     if(missing){
@@ -230,7 +248,22 @@ export function runCLI(argv=process.argv.slice(2)){
   if(opts['fail-on']&&!(command==='doctor'&&opts['fail-on']==='high'))throw new Error('--fail-on only supports doctor --fail-on high');
   const metadata={snapshotCommit:graph.auditedCommit,currentHead:fp.sha,dirty:fp.dirty,stale,reasons};
   let result,output;
-  if(command==='skeleton'){
+  if(command==='publish'){
+    const skeleton=readSkeleton(cache);
+    if(skeleton.snapshotCommit!==fp.sha||skeleton.worktreeDigest!==fp.digest)throw new Error('Working skeleton differs from the current checkout; re-run with --refresh.');
+    if(opts.check){
+      const r=checkSnapshot({repo}),deep=rebuildCheck({repo,graph,skeleton});
+      if(!deep.equivalent){r.ok=false;r.problems.push({kind:'REBUILD_MISMATCH',detail:`published files differ from a fresh regeneration: ${deep.differing.join(', ')||'tree digest mismatch'}`});}
+      printOrWrite(opts.format==='json'?JSON.stringify({...r,deep},null,2)+'\n':renderPublishCheck(r)+(deep.equivalent?'Fresh regeneration is byte-identical to the published artifacts.\n':''),opts.out);
+      if(!r.ok)process.exitCode=3;
+      return;
+    }
+    const r=publishSnapshot({repo,graph,skeleton});
+    result=r;
+    output=opts.format==='json'?JSON.stringify({changed:r.changed,state:r.state,verify:{ok:r.verify.ok,problems:r.verify.problems},totals:r.manifest.totals,doctor:r.manifest.doctor},null,2)+'\n'
+      :`Published architecture snapshot (${r.state}) to ${GENERATED_DIR}/\n`+(r.changed.length?r.changed.map(c=>`  ${c.status}: ${c.file}`).join('\n'):'  No files changed: snapshot already describes this source tree.')+`\nTotals: ${JSON.stringify(r.manifest.totals)}\nDoctor: ${r.manifest.doctor.findings} findings (${r.manifest.doctor.highSeverity} high)\nVerification: ${r.verify.ok?'ok':'PROBLEMS '+JSON.stringify(r.verify.problems)}\nNothing was committed or pushed.\n`;
+    if(!r.verify.ok)process.exitCode=3;
+  } else if(command==='skeleton'){
     const skeleton=readSkeleton(cache),delta=readSkeletonDiff(cache);
     if(skeleton.snapshotCommit!==fp.sha || skeleton.worktreeDigest!==fp.digest)
       throw new Error('Skeleton fingerprint differs from current Git checkout; re-run with --refresh.');

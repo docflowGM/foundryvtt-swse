@@ -45,3 +45,22 @@ Proposed correction: handle JSON default imports and comments in import parsing,
 ## 5. Follow-up: weapon-ledger discovery
 
 `tools/audit-weapon-v2-3gate-field-consumers.mjs` picks its recorded `behaviorTest` as the alphabetically first `tests/*.mjs` containing a probe word. That is fragile; a deterministic mapping would stop unrelated new tests from perturbing it. Not changed here.
+
+## 6. Incremental indexing — outcome
+
+Profiling (`node --cpu-prof` on the census generator) showed ~95% of the 160 s build in two repeated corpus-wide substring scans, not in parsing: `allText.split(name)` for each unused export (~87 s) and `reachableText.includes(stem)` for each unreachable file (~55 s). Acorn parsing and per-file analysis total ~4 s.
+
+Both scans were replaced by exact token indexes. Census output was verified byte-identical to the previous generator on this repository (`diff -rq` over all 41 outputs). Full census 160 s → ~17 s; end-to-end `build` ~23 s; warm reads ~0.3 s.
+
+A per-file analysis cache was deliberately not built: it could save at most ~4 s, the global phases (reachability, cycles, test association, orphans) must rerun anyway, and `analyzeJs` has generator-global side effects, so a cache would add correctness risk for little gain. Every change therefore triggers a full, consistent rebuild; the existing fingerprint rules decide when.
+
+## 7. Static mismatch investigation queue (read-only assessment, no code changed)
+
+| Importer | Missing binding(s) | Census reachability | Note |
+|---|---|---|---|
+| `scripts/engine/mentor/index.js` | `INTENSITY_LEVEL_LIST`, `calculateIntensity`, `isValidAtom`, `filterValidFactors` re-exported from `mentor-intensity-atoms.js` | orphan-unreferenced (no static importer; name mentioned in runtime text) | would fail to link if loaded |
+| `scripts/engine/mentor/mentor-decision-logger.js` | `calculateIntensity` | only importer is the orphan index above | |
+| `scripts/engine/suggestion/ArchetypeSuggestionIntegration.js` | `flattenArchetypes` (defined, not exported, in `ArchetypeAffinityEngine.js`) | imported only by `ArchetypeEngineHooks.js`; no runtime path found | |
+| `scripts/mentor/mentor-reflective-dialog.js` | named `SWSEFormApplicationV2` (target only has a default export) | orphan-unreferenced (name mentioned in runtime text) | |
+
+None is on a statically reachable runtime path, but two are "name mentioned at runtime" and could be loaded by string path, so runtime verification is still needed. Awaiting owner decision; nothing was fixed.

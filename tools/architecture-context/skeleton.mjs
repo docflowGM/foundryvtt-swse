@@ -12,13 +12,16 @@ import { execFileSync } from 'node:child_process';
 export const SKELETON_SCHEMA='swse.architecture-context.skeleton/1';
 export const DIFF_SCHEMA='swse.architecture-context.skeleton-diff/1';
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
+/** Published snapshot directory: excluded from the inventory and the freshness fingerprint so publishing can never invalidate itself. */
+export const GENERATED_DIR='docs/architecture/generated';
+export const inGenerated=p=>p===GENERATED_DIR||String(p).startsWith(GENERATED_DIR+'/');
 const normalize=p=>String(p).replaceAll('\\','/');
 const splitNul=s=>s.split('\0').filter(Boolean);
 const goodRel=p=>p&&!path.posix.isAbsolute(p)&&!p.includes('\0')&&!p.split('/').some(s=>s==='.'||s==='..');
 function git(repo,...args){
   return execFileSync('git',args,{cwd:repo,encoding:'utf8',maxBuffer:40_000_000,stdio:['ignore','pipe','pipe']});
 }
-function hashFile(full){
+export function hashFile(full){
   const hash=crypto.createHash('sha1');
   const st=fs.lstatSync(full);
   if(st.isSymbolicLink()){
@@ -77,7 +80,7 @@ export function scanSkeleton(repo,{registry=[],commit=null,digest=null}={}){
   const modified=new Set(splitNul(git(repo,'ls-files','-m','-z')).map(normalize));
   const stagedChanged=new Set(splitNul(git(repo,'diff','--cached','--name-only','-z')).map(normalize));
   const facts=new Map(registry.map(r=>[normalize(r.path),r]));
-  const names=new Set([...tracked.keys(),...untracked]);
+  const names=new Set([...tracked.keys(),...untracked].filter(p=>!inGenerated(p)));
   const files=[];
   for(const rel of [...names].sort(cmp)){
     if(!goodRel(rel))throw new Error(`Unsafe repository path in git index: ${JSON.stringify(rel)}`);
