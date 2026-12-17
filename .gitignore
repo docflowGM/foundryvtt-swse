@@ -29,3 +29,8 @@ build/release/
 # Never committed: the committed source of truth is the NeDB file; `packs/vehicles-canonical-ships/` is a tracked source directory.
 packs/*/
 !packs/vehicles-canonical-ships/
+
+# Playtest Bot local run output (reports/traces are regenerated; see docs/testing/swse-playtest-bot.md)
+tools/playtest-bot/.runs/
+# Playtest Bot: owner-local list of disposable test worlds (never committed)
+tools/playtest-bot/live/test-worlds.local.json

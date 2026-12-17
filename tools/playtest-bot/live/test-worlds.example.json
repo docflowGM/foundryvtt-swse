@@ -1,0 +1,4 @@
+{
+  "comment": "Copy to test-worlds.local.json (git-ignored) and list the ids of disposable Foundry v13 test worlds the Playtest Bot may use. The QA Console refuses every other world.",
+  "worlds": ["swse-playtest"]
+}

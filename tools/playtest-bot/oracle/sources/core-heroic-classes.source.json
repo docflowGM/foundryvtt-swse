@@ -1,0 +1,56 @@
+{
+  "schema": "swse-playtest-oracle-source-v1",
+  "id": "core-heroic-classes-l1",
+  "purpose": "Independent expected values for level-one heroic characters. Transcribed for owner verification against the printed book; NOT derived from repository code or data.",
+  "verification": {
+    "sourceVerified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "note": "Owner safeguard 2: every entry below stays NOT_VERIFIED in reports until the project owner confirms it against the printed Star Wars Saga Edition Core Rulebook and fills in the page numbers. Repository audits (e.g. docs/audits/class-mechanics-step-3-hit-dice-defenses.md) were used only as locators and are not evidence."
+  },
+  "citationDefaults": { "book": "Star Wars Saga Edition Core Rulebook", "chapter": "Chapter 3: Classes", "page": null },
+  "rules": {
+    "forcePointsBase": { "value": 5, "formula": "5 + floor(characterLevel / 2)", "citation": { "chapter": "Chapter 6: The Force (Force Points)", "page": null } },
+    "talentsAtLevel1": { "value": 1, "citation": { "chapter": "Chapter 3: Classes (class level tables)", "page": null } },
+    "generalFeatsAtLevel1": { "value": 1, "citation": { "chapter": "Chapter 1: Abilities / Chapter 5: Feats (feats at 1st level)", "page": null } },
+    "hitPointsAtLevel1": { "formula": "classFirstLevelHp + constitutionModifier", "citation": { "chapter": "Chapter 3: Classes (hit points at 1st level)", "page": null } },
+    "trainedSkillsAtLevel1": { "formula": "classTrainedSkills + intelligenceModifier (minimum 1)", "citation": { "chapter": "Chapter 3: Classes", "page": null } },
+    "abilityModifier": { "formula": "floor((score - 10) / 2)", "citation": { "chapter": "Chapter 1: Abilities", "page": null } },
+    "pointBuy": { "pool": 25, "startScore": 8, "costs": { "9": 1, "10": 2, "11": 3, "12": 4, "13": 5, "14": 6, "15": 8, "16": 10, "17": 13, "18": 16 }, "citation": { "chapter": "Chapter 1: Abilities (point buy)", "page": null } }
+  },
+  "species": {
+    "Human": { "bonusTrainedSkills": 1, "bonusFeats": 1, "abilityModifiers": {}, "citation": { "chapter": "Chapter 2: Species (Humans)", "page": null } }
+  },
+  "classes": {
+    "Jedi": {
+      "hitDie": "d10", "firstLevelHp": 30, "trainedSkills": 2, "babAtLevel1": 1,
+      "defenseBonuses": { "reflex": 1, "fortitude": 1, "will": 1 },
+      "startingFeats": ["Force Sensitivity", "Weapon Proficiency (Lightsabers)", "Weapon Proficiency (Simple Weapons)"],
+      "startingCredits": { "dice": "1d4", "multiplier": 100 }
+    },
+    "Noble": {
+      "hitDie": "d6", "firstLevelHp": 18, "trainedSkills": 6, "babAtLevel1": 0,
+      "defenseBonuses": { "reflex": 1, "fortitude": 0, "will": 2 },
+      "startingFeats": ["Linguist", "Weapon Proficiency (Pistols)", "Weapon Proficiency (Simple Weapons)"],
+      "startingCredits": { "dice": "3d4", "multiplier": 400 }
+    },
+    "Scoundrel": {
+      "hitDie": "d6", "firstLevelHp": 18, "trainedSkills": 4, "babAtLevel1": 0,
+      "defenseBonuses": { "reflex": 2, "fortitude": 0, "will": 1 },
+      "startingFeats": ["Point Blank Shot", "Weapon Proficiency (Pistols)", "Weapon Proficiency (Simple Weapons)"],
+      "startingCredits": { "dice": "2d4", "multiplier": 250 }
+    },
+    "Scout": {
+      "hitDie": "d8", "firstLevelHp": 24, "trainedSkills": 5, "babAtLevel1": 0,
+      "defenseBonuses": { "reflex": 2, "fortitude": 1, "will": 0 },
+      "startingFeats": ["Shake It Off", "Weapon Proficiency (Pistols)", "Weapon Proficiency (Rifles)", "Weapon Proficiency (Simple Weapons)"],
+      "startingCredits": { "dice": "1d4", "multiplier": 250 }
+    },
+    "Soldier": {
+      "hitDie": "d10", "firstLevelHp": 30, "trainedSkills": 3, "babAtLevel1": 1,
+      "defenseBonuses": { "reflex": 1, "fortitude": 2, "will": 0 },
+      "startingFeats": ["Armor Proficiency (Light)", "Armor Proficiency (Medium)", "Weapon Proficiency (Pistols)", "Weapon Proficiency (Rifles)", "Weapon Proficiency (Simple Weapons)"],
+      "startingCredits": { "dice": "3d4", "multiplier": 250 }
+    }
+  }
+}

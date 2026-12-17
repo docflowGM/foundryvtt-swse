@@ -5842,5 +5842,43 @@ Given by the project owner (Doc) as an invariant of the whole feat and talent im
 - Proposed amendment (not applied, no rules ruling needed): the engine reports the exception it applied in `diagnostics`; the canonical caller records it through `EncounterUseTracker.markUsed` before rolling and refuses a second use in the same combat (same record-before-roll order as Gearhead). Quick Skill stays PARTIAL until then.
 - Status: awaiting a protected-amendment draft and owner approval; no rules decision outstanding. Resolution: blank.
 
+## PT-RQ-001 — Starting credits dice per heroic class (registered 2026-12-16, Playtest Bot Phase A oracle)
+- **Decision ID:** PT-RQ-001 · **Rules domain:** character creation / starting credits · **Feature:** class starting credits (Jedi, Noble, Scoundrel, Scout, Soldier) · **Source:** Saga Edition Core Rulebook, Chapter 3 class entries and the starting-credits table (printed page to be confirmed by the owner) · **Decision authority:** project owner
+- **Evidence (paraphrased):** the Playtest Bot's oracle source table (`tools/playtest-bot/oracle/sources/core-heroic-classes.source.json`, `sourceVerified: false`) was transcribed as Jedi 1d4 × 100, Noble 3d4 × 400, Scoundrel 2d4 × 250, Scout 1d4 × 250, Soldier 3d4 × 250. Production class data (`packs/classes.db` `system.starting_credits`) holds 3d4 × 100, 3d4 × 400, 3d4 × 250, 3d4 × 250, 3d4 × 250, and the offline pilot rolled with those formulas.
+- **Confirmed behavior:** Noble and Soldier agree. Production is internally consistent: the rolled amount equals the roll × multiplier and is settled once.
+- **Unresolved question:** which dice the printed book (and any errata or approved house rule) gives for Jedi, Scoundrel and Scout. The transcription has not been checked against the printed page and is not evidence on its own.
+- **Options (source-supported):** (a) the printed values match the transcription, so the class data is wrong for three classes; (b) the class data reflects errata or an approved project ruling, so the oracle source must be corrected.
+- **Recommended ruling:** none.
+- **Implementation impact:** the oracle reports `credits.formula` / `credits.roll-in-range` for those classes as unverified-oracle disagreements, never as passes or confirmed failures. No production code or data was changed.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank)
+
+## PT-RQ-002 — Conditional class starting feats marked "*" (Linguist for Noble, Shake It Off for Scout) (registered 2026-12-16, Playtest Bot Phase A oracle)
+- **Decision ID:** PT-RQ-002 · **Rules domain:** character creation / class starting feats · **Feature:** Noble starting feat Linguist; Scout starting feat Shake It Off · **Source:** Saga Edition Core Rulebook, Chapter 3 Noble and Scout entries (printed page to be confirmed by the owner); Shake It Off feat p.88 · **Decision authority:** project owner
+- **Evidence (paraphrased):** production class data lists `Linguist*` and `Shake It Off*`; `class-grant-ledger-builder.js` and `class-autogrants.js` document the asterisk as "only granted if the actor has the prerequisites". The oracle source lists both as ordinary starting feats.
+- **Confirmed behavior:** the other starting feats of both classes are granted. In the offline pilot, A-004 (Scout, Endurance not trained) did not receive Shake It Off.
+- **Unresolved question:** whether the printed book grants these feats unconditionally, grants them only when the prerequisites are met, or does something else (for example a substitute benefit when prerequisites are unmet).
+- **Options (source-supported):** to be supplied from the printed footnote; none are assumed here.
+- **Recommended ruling:** none.
+- **Implementation impact:** oracle claim `feats.starting-class-feats` for Noble and Scout is reported as an unverified-oracle disagreement until ruled. Separately, playtest defect D-7 (A-002, Int 16, Linguist counted by the language step but absent from the compiled plan) is a production inconsistency under either reading; it is in the Playtest Bot defect queue and is not a rules question.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank)
 - **F05-AMEND-QS update (2026-12-16):** implementation draft prepared as P5C-RATCHET-AMEND-20 (see the ratchet document). Still no rules decision outstanding; status stays awaiting owner review of the protected diff. Resolution: pending merge.
 
+## PT-RQ-003 — Prerequisites for the multiclass starting-feat choice (registered 2026-12-16, Playtest Bot Mode B offline chains)
+- **Decision ID:** PT-RQ-003 · **Rules domain:** level-up / multiclassing · **Feature:** the starting feat a character chooses when taking a level in a new base class · **Source:** Saga Edition Core Rulebook, Chapter 3 multiclassing rules (printed page to be confirmed by the owner) · **Decision authority:** project owner
+- **Evidence (paraphrased):** in the offline level-up chains, two actors multiclassing into Soldier (B-011 Scoundrel→Soldier at L4, B-128 Noble→Soldier at L5, seed 20261216, count 50) chose Armor Proficiency (Medium) in the multiclass starting-feat slot without owning Armor Proficiency (Light). Production offered and accepted it. Armor Proficiency (Medium) lists Armor Proficiency (Light) as a prerequisite in the pack and in `data/canonical/feats.json`.
+- **Confirmed behavior:** a multiclass character gains one starting feat of the new class (production's multiclass starting-feat slot).
+- **Unresolved question:** whether a feat's own prerequisites apply when it is chosen as a multiclass starting feat (here: Armor Proficiency (Medium) chosen without Armor Proficiency (Light)), or whether the starting-feat list is chosen from freely.
+- **Options (source-supported):** to be supplied from the printed multiclassing text; none are assumed here.
+- **Recommended ruling:** none.
+- **Implementation impact:** the harness does not classify these two picks as defects. If prerequisites apply, the case joins defect D-11's queue entry (the same armor-proficiency check). Independent of this question, D-11 (substring label matching) is a confirmed production defect.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank)
+
+## PT-RQ-004 — Scout starting feats: two production sources disagree (registered 2026-12-16, Playtest Bot Mode B offline chains)
+- **Decision ID:** PT-RQ-004 · **Rules domain:** character creation / class starting feats · **Feature:** Scout starting feats · **Source:** Saga Edition Core Rulebook, Chapter 3 Scout entry (printed page to be confirmed by the owner) · **Decision authority:** project owner
+- **Evidence (paraphrased):** `scripts/engine/progression/data/progression-data.js` (`PROGRESSION_RULES.classes.Scout.startingFeats`) lists Armor Proficiency (Light) and not Shake It Off. `scripts/engine/progression/engine/autogrants/class-autogrants.js` lists Shake It Off* and not Armor Proficiency (Light). The other four base classes agree between the two sources. The chargen grant follows the autogrants list (no Armor Proficiency (Light) item is created), while `PrerequisiteChecker` consults both lists, so a Scout counts as light-armor proficient for prerequisites (offline: a level-2 Scout with no feats is allowed Armor Proficiency (Medium); B-035 and D-065 took it in Scout bonus-feat slots).
+- **Confirmed behavior:** Weapon Proficiency (Pistols), (Rifles) and (Simple Weapons) are in both lists.
+- **Unresolved question:** which list matches the printed Scout entry (Armor Proficiency (Light), Shake It Off, both, or neither).
+- **Options (source-supported):** the two production lists above; the printed entry decides.
+- **Recommended ruling:** none.
+- **Implementation impact:** engineering defect D-12 (two disagreeing sources for one fact) is in the Playtest Bot defect queue regardless of the answer; the content of the single source waits for this ruling. Oracle claim `feats.starting-class-feats` for Scout stays an unverified-oracle disagreement.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank)

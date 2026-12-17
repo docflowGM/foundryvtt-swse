@@ -1,0 +1,9 @@
+{
+  "schema": "swse-playtest-house-rule-profile-v1",
+  "profileId": "baseline-fresh-world-v13",
+  "status": "UNCAPTURED",
+  "capturedFrom": null,
+  "values": null,
+  "fingerprint": null,
+  "note": "Owner decision O-4. Captured once, in Phase B, from HouseRuleService.getAll() in a fresh dedicated Foundry v13 test world with no settings changed. Until then every live run is refused. The runner never writes world settings."
+}
