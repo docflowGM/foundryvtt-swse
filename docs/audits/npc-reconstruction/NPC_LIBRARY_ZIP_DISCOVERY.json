@@ -1,0 +1,506 @@
+{
+  "schema": "swse.npc.library-zip-discovery/1.0",
+  "created": "2026-12-17",
+  "repository": "docflowGM/foundryvtt-swse",
+  "source": "Historical SWSE Coding Project Library metadata; names/sizes only; no raw ZIP bytes available for GitHub upload",
+  "matchedLibraryZipSnapshots": 77,
+  "distinctNormalizedFilenames": 70,
+  "records": [
+    {
+      "name": "SWSE_Core_26_NPC_V2_Comprehensive_Offline_Backcheck_Delta_20261211.zip",
+      "size_bytes": 70563,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Core_26_NPC_V2_Offline_Certification_Checkpoint_01_20261211.zip",
+      "size_bytes": 171226,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Core_26_NPC_V2_Offline_Certification_Checkpoint_02_DELTA_20261211.zip",
+      "size_bytes": 47956,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Core_26_NPC_V2_Offline_Certification_Checkpoint_03_DELTA_20261211.zip",
+      "size_bytes": 14870,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Core_26_NPC_V2_Offline_Certification_Checkpoint_04_DELTA_20261211.zip",
+      "size_bytes": 8524,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Core26_Fresh_Chat_Transfer_Bundle_20261216.zip",
+      "size_bytes": 180451,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Core26_Gate09_Source_Verified_Ownership_Changed_Files.zip",
+      "size_bytes": 31726,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Core26_Gate10_Calculated_Authority_Changed_Files.zip",
+      "size_bytes": 4273,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Core26_Gate11_BAB_Diagnostic_Preflight.zip",
+      "size_bytes": 9245,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Core26_Gate12_Ownership_Reconciliation_Queue.zip",
+      "size_bytes": 12590,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Core26_Gate13_Feature_Identity_Triage.zip",
+      "size_bytes": 3406,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Core26_Gate14_Canonical_Feature_Ownership.zip",
+      "size_bytes": 77580,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Core26_Gate15_Force_Language_Entitlement_Reconciliation.zip",
+      "size_bytes": 42436,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Core26_Physical_Inventory_Combat_Derived_Gate08_20261211.zip",
+      "size_bytes": 35134,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Core26_V2_Choice_Minions_Integration_Gate05_20261211.zip",
+      "size_bytes": 37285,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_BookFirst_Ranked_559_and_Legacy_10_of_76_20261208.zip",
+      "size_bytes": 34353,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Core_Phase_0_1_Local_Package.zip",
+      "size_bytes": 19499,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Force_Clone_Two_Book_Changes_20261130.zip",
+      "size_bytes": 224823,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Force_Clone_Two_Book_Closeout_20261130.zip",
+      "size_bytes": 621425,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Legacy_32_of_76_Changed_Files_20261208.zip",
+      "size_bytes": 139492,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Legacy_76_of_76_BookFirst_Reconciliation_Checkpoint_20261208.zip",
+      "size_bytes": 202663,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Legacy_76_of_76_PDF_Source_Closeout_Changed_Files_20261208.zip",
+      "size_bytes": 154433,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Legacy_Book_Closeout_Changed_Files_20261130.zip",
+      "size_bytes": 217919,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Mechanical_Phase_2_Checkpoint_20261130_Tranche04.zip",
+      "size_bytes": 577691,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Mechanical_Phase_2_Checkpoint_20261130.zip",
+      "size_bytes": 545056,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Mechanical_Phase_2_Legacy_Book_Complete_20261130.zip",
+      "size_bytes": 628274,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Mechanical_Phase_2_Local_Working_Package.zip",
+      "size_bytes": 557097,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Mechanical_Phase_2_Threats_Book_Complete_20261130.zip",
+      "size_bytes": 612314,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Mechanical_Phase_3_Tranche_01_20261205.zip",
+      "size_bytes": 3346257,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Mechanical_Phase_3_Tranche_02_20261205.zip",
+      "size_bytes": 20039240,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Mechanical_Phase_3_Tranche_02_Changed_Files_20261205.zip",
+      "size_bytes": 16828820,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Mechanical_Phase_3_Tranche_03_20261207.zip",
+      "size_bytes": 27311953,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Mechanical_Phase_3_Tranche_04_20261207.zip",
+      "size_bytes": 35288196,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Mechanical_Phase_3_Tranche_05_20261208.zip",
+      "size_bytes": 39991945,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Phase_0_1_All_Books_Local_Package.zip",
+      "size_bytes": 158819,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Phase_3_Tranche_01_Changed_Files_20261205.zip",
+      "size_bytes": 2881970,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Phase_3_Tranche_03_Changed_Files_20261207.zip",
+      "size_bytes": 7367881,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Phase_3_Tranche_04_Changed_Files_20261207.zip",
+      "size_bytes": 8093286,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Phase_3_Tranche_05_Changed_Files_20261208.zip",
+      "size_bytes": 4840154,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Pre_Droid_Exclusion_Audit_Archive.zip",
+      "size_bytes": 884531,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Pre_Four_Book_Checkpoint.zip",
+      "size_bytes": 514178,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_All_78_Target_Source_Reviews_Complete_20261211.zip",
+      "size_bytes": 2708396,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Clone_Wars_Print_Closeout_57_Observed_20261209.zip",
+      "size_bytes": 1137595,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Force_Unleashed_Print_Closeout_58_Observed_20261209.zip",
+      "size_bytes": 1817743,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_JATM_Print_Closeout_36_Characters_2_Gatekeepers_20261209.zip",
+      "size_bytes": 2198304,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_KOTOR_Print_Closeout_74_Observed_20261209.zip",
+      "size_bytes": 783229,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Threats_48_Deep_Source_Checkpoint_20261211.zip",
+      "size_bytes": 2771505,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Through_Clone_Wars_12_of_58_20261209.zip",
+      "size_bytes": 827834,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Through_Clone_Wars_21_of_58_20261209.zip",
+      "size_bytes": 889170,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Through_Clone_Wars_38_of_58_20261209.zip",
+      "size_bytes": 984394,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Through_Core_25_of_26_20261211.zip",
+      "size_bytes": 2319980,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Through_Force_Unleashed_23_of_50_20261209.zip",
+      "size_bytes": 1695738,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Through_Galaxy_of_Intrigue_24_of_26_20261211.zip",
+      "size_bytes": 2511643,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Through_Jedi_Academy_11_of_37_20261209.zip",
+      "size_bytes": 2052330,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Through_KOTOR_16_of_70_20261209.zip",
+      "size_bytes": 357502,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Through_KOTOR_26_of_70_20261209.zip",
+      "size_bytes": 418159,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Through_KOTOR_35_of_70_20261209.zip",
+      "size_bytes": 507624,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Through_KOTOR_47_of_70_20261209.zip",
+      "size_bytes": 614837,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Through_Rebellion_Era_25_of_39_20261209.zip",
+      "size_bytes": 1892071,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Through_Scum_25_of_52_20261209.zip",
+      "size_bytes": 1230015,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Rolling_Through_Scum_50_of_52_20261209.zip",
+      "size_bytes": 1430423,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Threats_99_of_99_BookFirst_Source_Grant_Package_20261208.zip",
+      "size_bytes": 188770,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Threats_Book_Closeout_Changed_Files_20261130.zip",
+      "size_bytes": 196814,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Threats_Tranche_03_Changed_Files_20261130.zip",
+      "size_bytes": 148731,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Threats_Tranche_04_Changed_Files_20261130.zip",
+      "size_bytes": 187705,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Threats_V2_Notorious_Adjudication_Changed_Files_20261208.zip",
+      "size_bytes": 36231,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Threats_V2_UUID_Grant_Adaptation_Changes_20261208.zip",
+      "size_bytes": 825883,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_Threats_V2_UUID_Grant_Adaptation_Complete_20261208.zip",
+      "size_bytes": 71984700,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_NPC_V2_Feature_Grant_Preflight_Changed_Files_20261208.zip",
+      "size_bytes": 69472,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    },
+    {
+      "name": "SWSE_Threats_99_NPC_Reconciliation_V2_Preflight_20261211.zip",
+      "size_bytes": 182138,
+      "observed_in_library": "2026-12-17",
+      "original_zip_bytes_uploaded_in_this_turn": false,
+      "notes": "Library-visible historical ZIP; raw export unauthorized. May overlap committed source archive or a later snapshot; compare by manifest before treating as missing unique content."
+    }
+  ],
+  "limits": [
+    "Not a proof that every ZIP has unique audit evidence; most are cumulative temporal snapshots.",
+    "Raw-byte materialization failed for sampled ZIPs and the contents cannot be byte-verified from this interface.",
+    "Do not copy copyrighted sourcebook page images or complete sourcebook PDFs into the repository.",
+    "Keep unresolved ZIP recoveries in the Claude aggregation blocker ledger."
+  ]
+}

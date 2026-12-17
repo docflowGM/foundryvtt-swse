@@ -1,0 +1,3233 @@
+{
+  "schema": "swse.npc.core26.v2-acceptance-fixtures/1.0",
+  "authority": "Core printed source + approved official errata; exceptions deliberately not normalized",
+  "pinnedRepoRef": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
+  "status": "OFFLINE_TEST_VECTORS_NOT_EXECUTED_ACTORS",
+  "population": 26,
+  "skillObservations": 132,
+  "attackVariants": 96,
+  "actorRuntimeCertifications": 0,
+  "records": [
+    {
+      "sourceId": "swse-core-rulebook-p261-darth-vader-episode-iv",
+      "name": "Darth Vader (Episode IV)",
+      "printedPage": 261,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human Jedi 7/Jedi Knight 5/ace pilot 2/Sith apprentice 2/Sith Lord 3",
+      "heroicLevels": 19,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 19,
+        "bab": 18,
+        "hp": 181,
+        "damageThreshold": 36,
+        "defenses": {
+          "reflex": 40,
+          "fortitude": 37,
+          "will": 34
+        },
+        "flatFootedReflex": 37,
+        "skills": [
+          {
+            "name": "Initiative",
+            "modifier": 17
+          },
+          {
+            "name": "Jump",
+            "modifier": 17
+          },
+          {
+            "name": "Mechanics",
+            "modifier": 16
+          },
+          {
+            "name": "Perception",
+            "modifier": 18
+          },
+          {
+            "name": "Use the Force",
+            "modifier": 17
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee lightsaber +23 (2d8+17)",
+            "mode": "melee",
+            "attackBonuses": [
+              23
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Melee lightsaber +21 (3d8+17) with Rapid Strike",
+            "mode": "melee",
+            "attackBonuses": [
+              21
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Melee lightsaber +18/+18 (2d8+17) with Double Attack",
+            "mode": "melee",
+            "attackBonuses": [
+              18,
+              18
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Melee lightsaber +16/+16 (3d8+17) with Double Attack and Rapid Strike",
+            "mode": "melee",
+            "attackBonuses": [
+              16,
+              16
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged by weapon +21",
+            "mode": "ranged",
+            "attackBonuses": [
+              21
+            ],
+            "contextual": false
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light)",
+          "Double Attack (lightsabers)",
+          "Force Sensitivity",
+          "Force Training (3)",
+          "Rapid Strike",
+          "Skill Focus (Use the Force)",
+          "Strong in the Force",
+          "Vehicular Combat",
+          "Weapon Focus (lightsabers)",
+          "Weapon Proficiency (lightsabers, simple weapons)"
+        ],
+        "talents": [
+          "Armored Defense",
+          "Block",
+          "Dark Side Adept",
+          "Deflect",
+          "Djem So",
+          "Force Pilot",
+          "Improved Armored Defense",
+          "Redirect Shot",
+          "Severing Strike",
+          "Vehicular Evasion",
+          "Weapon Specialization (lightsabers)"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 6,
+      "knownPrintedVsStaticRuleExceptions": [
+        "DAMAGE_THRESHOLD_RESIDUAL_-1"
+      ],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": -1,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p262-obi-wan-kenobi-episode-iii",
+      "name": "Obi-Wan Kenobi (Episode III)",
+      "printedPage": 262,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human Jedi 7/Jedi Knight 5/Jedi Master 2",
+      "heroicLevels": 14,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 14,
+        "bab": 14,
+        "hp": 129,
+        "damageThreshold": 29,
+        "defenses": {
+          "reflex": 30,
+          "fortitude": 29,
+          "will": 29
+        },
+        "flatFootedReflex": 27,
+        "skills": [
+          {
+            "name": "Acrobatics",
+            "modifier": 15
+          },
+          {
+            "name": "Initiative",
+            "modifier": 15
+          },
+          {
+            "name": "Use the Force",
+            "modifier": 19
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee lightsaber +20 (2d8+13)",
+            "mode": "melee",
+            "attackBonuses": [
+              20
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Melee lightsaber +15/+15 (2d8+13) with Double Attack",
+            "mode": "melee",
+            "attackBonuses": [
+              15,
+              15
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged by weapon +16",
+            "mode": "ranged",
+            "attackBonuses": [
+              16
+            ],
+            "contextual": false
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light)",
+          "Combat Reflexes",
+          "Double Attack (lightsabers)",
+          "Force Sensitivity",
+          "Force Training (3)",
+          "Skill Focus (Use the Force)",
+          "Weapon Finesse",
+          "Weapon Focus (lightsabers)",
+          "Weapon Proficiency (lightsabers, simple weapons)"
+        ],
+        "talents": [
+          "Block",
+          "Deflect",
+          "Equilibrium",
+          "Greater Weapon Focus (lightsabers)",
+          "Redirect Shot",
+          "Severing Strike",
+          "Soresu",
+          "Weapon Specialization (lightsabers)"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 7,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p263-senator-padm-amidala-episode-iii",
+      "name": "Senator Padmé Amidala (Episode III)",
+      "printedPage": 263,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human noble 10",
+      "heroicLevels": 10,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 10,
+        "bab": 7,
+        "hp": 59,
+        "damageThreshold": 22,
+        "defenses": {
+          "reflex": 24,
+          "fortitude": 22,
+          "will": 26
+        },
+        "flatFootedReflex": 22,
+        "skills": [
+          {
+            "name": "Deception",
+            "modifier": 19
+          },
+          {
+            "name": "Gather Information",
+            "modifier": 19
+          },
+          {
+            "name": "Initiative",
+            "modifier": 12
+          },
+          {
+            "name": "Knowledge (bureaucracy)",
+            "modifier": 17
+          },
+          {
+            "name": "Knowledge (galactic lore)",
+            "modifier": 12
+          },
+          {
+            "name": "Knowledge (social sciences)",
+            "modifier": 12
+          },
+          {
+            "name": "Perception",
+            "modifier": 18
+          },
+          {
+            "name": "Persuasion",
+            "modifier": 19
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +7 (1d4+5)",
+            "mode": "melee",
+            "attackBonuses": [
+              7
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged sporting blaster pistol +9 (3d4+5)",
+            "mode": "ranged",
+            "attackBonuses": [
+              9
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged sporting blaster pistol +4/+4 (3d4+5) with Double Attack",
+            "mode": "ranged",
+            "attackBonuses": [
+              4,
+              4
+            ],
+            "contextual": true
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Double Attack (pistols)",
+          "Improved Defenses",
+          "Linguist",
+          "Point Blank Shot",
+          "Precise Shot",
+          "Skill Focus (Deception, Gather Information, Knowledge [bureaucracy], Perception, Persuasion)",
+          "Strong in the Force",
+          "Weapon Proficiency (pistols, simple weapons)"
+        ],
+        "talents": [
+          "Born Leader",
+          "Coordinate",
+          "Trust",
+          "Wealth",
+          "Inspire Confidence"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 4,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p264-luke-skywalker-episode-vi",
+      "name": "Luke Skywalker (Episode VI)",
+      "printedPage": 264,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human scout 1/Jedi 7/ace pilot 2/Jedi Knight 1",
+      "heroicLevels": 11,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 11,
+        "bab": 9,
+        "hp": 99,
+        "damageThreshold": 25,
+        "defenses": {
+          "reflex": 28,
+          "fortitude": 25,
+          "will": 25
+        },
+        "flatFootedReflex": 25,
+        "skills": [
+          {
+            "name": "Initiative",
+            "modifier": 13
+          },
+          {
+            "name": "Mechanics",
+            "modifier": 12
+          },
+          {
+            "name": "Perception",
+            "modifier": 12
+          },
+          {
+            "name": "Pilot",
+            "modifier": 13
+          },
+          {
+            "name": "Ride",
+            "modifier": 13
+          },
+          {
+            "name": "Survival",
+            "modifier": 12
+          },
+          {
+            "name": "Use the Force",
+            "modifier": 16
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee lightsaber +14 (2d8+11)",
+            "mode": "melee",
+            "attackBonuses": [
+              14
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Melee lightsaber +9/+9 (2d8+11) with Double Attack [official errata]",
+            "mode": "melee",
+            "attackBonuses": [
+              9,
+              9
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged blaster pistol +12 (3d6)",
+            "mode": "ranged",
+            "attackBonuses": [
+              12
+            ],
+            "contextual": false
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Double Attack (lightsabers)",
+          "Force Sensitivity",
+          "Force Training",
+          "Melee Defense",
+          "Skill Focus (Use the Force)",
+          "Strong in the Force",
+          "Vehicular Combat",
+          "Weapon Finesse",
+          "Weapon Focus (lightsabers)",
+          "Weapon Proficiency (lightsabers, pistols, rifles, simple weapons)"
+        ],
+        "talents": [
+          "Block",
+          "Deflect",
+          "Evasion",
+          "Redirect Shot",
+          "Severing Strike",
+          "Weapon Specialization (lightsabers)",
+          "Elusive Dogfighter"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 6,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p264-leia-organa-episode-vi",
+      "name": "Leia Organa (Episode VI)",
+      "printedPage": 264,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human noble 8/soldier 2",
+      "heroicLevels": 10,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 10,
+        "bab": 8,
+        "hp": 63,
+        "damageThreshold": 23,
+        "defenses": {
+          "reflex": 23,
+          "fortitude": 23,
+          "will": 24
+        },
+        "flatFootedReflex": 21,
+        "skills": [
+          {
+            "name": "Deception",
+            "modifier": 18
+          },
+          {
+            "name": "Gather Information",
+            "modifier": 13
+          },
+          {
+            "name": "Knowledge (bureaucracy)",
+            "modifier": 12
+          },
+          {
+            "name": "Knowledge (galactic lore)",
+            "modifier": 12
+          },
+          {
+            "name": "Knowledge (tactics)",
+            "modifier": 17
+          },
+          {
+            "name": "Initiative",
+            "modifier": 12
+          },
+          {
+            "name": "Perception",
+            "modifier": 17
+          },
+          {
+            "name": "Persuasion",
+            "modifier": 18
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +9 (1d4+6)",
+            "mode": "melee",
+            "attackBonuses": [
+              9
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged sporting blaster pistol +10 (3d4+5)",
+            "mode": "ranged",
+            "attackBonuses": [
+              10
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged sporting blaster pistol +5/+5 (3d4+5) with Double Attack",
+            "mode": "ranged",
+            "attackBonuses": [
+              5,
+              5
+            ],
+            "contextual": true
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Deadeye",
+          "Double Attack",
+          "Linguist",
+          "Point Blank Shot",
+          "Precise Shot",
+          "Skill Focus (Deception, Knowledge [tactics], Perception, Persuasion)",
+          "Strong in the Force",
+          "Weapon Focus (pistols)",
+          "Weapon Proficiency (pistols, rifles, simple weapons)"
+        ],
+        "talents": [
+          "Bolster Ally",
+          "Born Leader",
+          "Inspire Confidence",
+          "Rally",
+          "Weapon Specialization (pistols)"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 6,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p265-han-solo-episode-vi",
+      "name": "Han Solo (Episode VI)",
+      "printedPage": 265,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human scoundrel 5/soldier 2/ace pilot 3/gunslinger 2",
+      "heroicLevels": 12,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 12,
+        "bab": 9,
+        "hp": 77,
+        "damageThreshold": 25,
+        "defenses": {
+          "reflex": 28,
+          "fortitude": 25,
+          "will": 24
+        },
+        "flatFootedReflex": 26,
+        "skills": [
+          {
+            "name": "Deception",
+            "modifier": 13
+          },
+          {
+            "name": "Initiative",
+            "modifier": 18
+          },
+          {
+            "name": "Knowledge (galactic lore)",
+            "modifier": 13
+          },
+          {
+            "name": "Mechanics",
+            "modifier": 13
+          },
+          {
+            "name": "Perception",
+            "modifier": 12
+          },
+          {
+            "name": "Pilot",
+            "modifier": 18
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +10 (1d4+7)",
+            "mode": "melee",
+            "attackBonuses": [
+              10
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged heavy blaster pistol +12 (3d8+6) [official errata attack modifier]",
+            "mode": "ranged",
+            "attackBonuses": [
+              12
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged heavy blaster pistol +12 (4d8+6) with Rapid Shot",
+            "mode": "ranged",
+            "attackBonuses": [
+              12
+            ],
+            "contextual": true
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Point Blank Shot",
+          "Precise Shot",
+          "Quick Draw",
+          "Rapid Shot",
+          "Skill Focus (Initiative, Pilot)",
+          "Vehicular Combat",
+          "Weapon Focus (pistols, heavy weapons)",
+          "Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)"
+        ],
+        "talents": [
+          "Full Throttle",
+          "Keep It Together",
+          "Sneak Attack +1d6",
+          "Spacehound",
+          "Stellar Warrior",
+          "Trigger Work",
+          "Weapon Specialization (pistols)"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 4,
+      "knownPrintedVsStaticRuleExceptions": [
+        "WILL_UNEXPLAINED_-1"
+      ],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": -1
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p266-chewbacca-episode-vi",
+      "name": "Chewbacca (Episode VI)",
+      "printedPage": 266,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Wookiee scout 6/scoundrel 4",
+      "heroicLevels": 10,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 10,
+        "bab": 7,
+        "hp": 110,
+        "damageThreshold": 27,
+        "defenses": {
+          "reflex": 24,
+          "fortitude": 27,
+          "will": 21
+        },
+        "flatFootedReflex": 22,
+        "skills": [
+          {
+            "name": "Climb",
+            "modifier": 10
+          },
+          {
+            "name": "Endurance",
+            "modifier": 15
+          },
+          {
+            "name": "Initiative",
+            "modifier": 11
+          },
+          {
+            "name": "Mechanics",
+            "modifier": 11
+          },
+          {
+            "name": "Perception",
+            "modifier": 10
+          },
+          {
+            "name": "Persuasion",
+            "modifier": 5
+          },
+          {
+            "name": "Pilot",
+            "modifier": 11
+          },
+          {
+            "name": "Use Computer",
+            "modifier": 11
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +11 (1d6+9)",
+            "mode": "melee",
+            "attackBonuses": [
+              11
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Melee unarmed +15 (1d6+14) with Powerful Charge",
+            "mode": "melee",
+            "attackBonuses": [
+              15
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged bowcaster +8 (3d10+5)",
+            "mode": "ranged",
+            "attackBonuses": [
+              8
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged bowcaster +6 (4d10+5) with Rapid Shot",
+            "mode": "ranged",
+            "attackBonuses": [
+              6
+            ],
+            "contextual": true
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Careful Shot",
+          "Crush",
+          "Deadeye",
+          "Martial Arts I",
+          "Pin",
+          "Point Blank Shot",
+          "Powerful Charge",
+          "Precise Shot",
+          "Rapid Shot",
+          "Skill Training (Use Computer)",
+          "Weapon Proficiency (pistols, rifles, simple weapons)",
+          "Shake It Off"
+        ],
+        "talents": [
+          "Acute Senses",
+          "Extreme Effort",
+          "Jury-Rigger",
+          "Spacehound",
+          "Stellar Warrior"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 2,
+      "knownPrintedVsStaticRuleExceptions": [
+        "FORTITUDE_UNEXPLAINED_+1"
+      ],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 1,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p267-lando-calrissian-episode-vi",
+      "name": "Lando Calrissian (Episode VI)",
+      "printedPage": 267,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human scoundrel 8",
+      "heroicLevels": 8,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 8,
+        "bab": 6,
+        "hp": 50,
+        "damageThreshold": 19,
+        "defenses": {
+          "reflex": 22,
+          "fortitude": 19,
+          "will": 20
+        },
+        "flatFootedReflex": 20,
+        "skills": [
+          {
+            "name": "Deception",
+            "modifier": 17
+          },
+          {
+            "name": "Gather Information",
+            "modifier": 12
+          },
+          {
+            "name": "Mechanics",
+            "modifier": 11
+          },
+          {
+            "name": "Perception",
+            "modifier": 10
+          },
+          {
+            "name": "Persuasion",
+            "modifier": 12
+          },
+          {
+            "name": "Pilot",
+            "modifier": 11
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +7 (1d4+5)",
+            "mode": "melee",
+            "attackBonuses": [
+              7
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged blaster pistol +9 (3d6+4)",
+            "mode": "ranged",
+            "attackBonuses": [
+              9
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged blaster pistol +4/+4 (3d6+4) with Double Attack",
+            "mode": "ranged",
+            "attackBonuses": [
+              4,
+              4
+            ],
+            "contextual": true
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Dodge",
+          "Double Attack",
+          "Mobility",
+          "Point Blank Shot",
+          "Running Attack",
+          "Skill Focus (Deception)",
+          "Vehicular Combat",
+          "Weapon Focus (pistols)",
+          "Weapon Proficiency (heavy weapons, pistols, simple weapons)"
+        ],
+        "talents": [
+          "Dastardly Strike",
+          "Fool's Luck",
+          "Fortune's Favor",
+          "Gambler"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 4,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p268-yoda-episode-iii",
+      "name": "Yoda (Episode III)",
+      "printedPage": 268,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Small Jedi 8/Jedi Knight 7/Jedi Master 5",
+      "heroicLevels": 20,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 20,
+        "bab": 20,
+        "hp": 174,
+        "damageThreshold": 33,
+        "defenses": {
+          "reflex": 37,
+          "fortitude": 33,
+          "will": 38
+        },
+        "flatFootedReflex": 34,
+        "skills": [
+          {
+            "name": "Acrobatics",
+            "modifier": 18
+          },
+          {
+            "name": "Initiative",
+            "modifier": 18
+          },
+          {
+            "name": "Knowledge (galactic lore)",
+            "modifier": 17
+          },
+          {
+            "name": "Knowledge (tactics)",
+            "modifier": 17
+          },
+          {
+            "name": "Use the Force",
+            "modifier": 24
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee lightsaber +25 (2d8+16)",
+            "mode": "melee",
+            "attackBonuses": [
+              25
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Melee lightsaber +24/+24 (2d8+16) with Double Attack",
+            "mode": "melee",
+            "attackBonuses": [
+              24,
+              24
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Melee lightsaber +19/+19/+19 (2d8+16) with Triple Attack [official errata]",
+            "mode": "melee",
+            "attackBonuses": [
+              19,
+              19,
+              19
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged by weapon +23",
+            "mode": "ranged",
+            "attackBonuses": [
+              23
+            ],
+            "contextual": false
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Acrobatic Strike",
+          "Double Attack",
+          "Force Sensitivity",
+          "Force Training (3)",
+          "Running Attack",
+          "Skill Focus (Use the Force)",
+          "Skill Training (Acrobatics)",
+          "Strong in the Force",
+          "Triple Attack",
+          "Weapon Finesse",
+          "Weapon Focus (lightsabers)",
+          "Weapon Proficiency (lightsabers, simple weapons)"
+        ],
+        "talents": [
+          "Ataru",
+          "Block",
+          "Deflect",
+          "Force Perception",
+          "Foresight",
+          "Multiattack Proficiency (lightsabers x2)",
+          "Redirect Shot",
+          "Severing Strike",
+          "Skilled Advisor",
+          "Visions"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 8,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p269-emperor-palpatine-episode-iii",
+      "name": "Emperor Palpatine (Episode III)",
+      "printedPage": 269,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human noble 6/Jedi 1/Sith apprentice 8/Sith Lord 5",
+      "heroicLevels": 20,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 20,
+        "bab": 18,
+        "hp": 132,
+        "damageThreshold": 34,
+        "defenses": {
+          "reflex": 35,
+          "fortitude": 34,
+          "will": 38
+        },
+        "flatFootedReflex": 33,
+        "skills": [
+          {
+            "name": "Deception",
+            "modifier": 19
+          },
+          {
+            "name": "Gather Information",
+            "modifier": 19
+          },
+          {
+            "name": "Initiative",
+            "modifier": 16
+          },
+          {
+            "name": "Knowledge (bureaucracy)",
+            "modifier": 19
+          },
+          {
+            "name": "Knowledge (galactic lore)",
+            "modifier": 19
+          },
+          {
+            "name": "Knowledge (social sciences)",
+            "modifier": 19
+          },
+          {
+            "name": "Knowledge (tactics)",
+            "modifier": 19
+          },
+          {
+            "name": "Persuasion",
+            "modifier": 19
+          },
+          {
+            "name": "Use Computer",
+            "modifier": 19
+          },
+          {
+            "name": "Use the Force",
+            "modifier": 24
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee lightsaber +21 (2d8+10/x3)",
+            "mode": "melee",
+            "attackBonuses": [
+              21
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Melee lightsaber +20/+20 (2d8+10/x3) with Double Attack",
+            "mode": "melee",
+            "attackBonuses": [
+              20,
+              20
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Melee lightsaber +15/+15/+15 (2d8+10/x3) with Triple Attack",
+            "mode": "melee",
+            "attackBonuses": [
+              15,
+              15,
+              15
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged by weapon +20",
+            "mode": "ranged",
+            "attackBonuses": [
+              20
+            ],
+            "contextual": false
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Double Attack",
+          "Force Sensitivity",
+          "Force Training (3)",
+          "Linguist",
+          "Melee Defense",
+          "Skill Focus (Use the Force)",
+          "Triple Attack",
+          "Triple Crit (lightsabers)",
+          "Weapon Finesse",
+          "Weapon Proficiency (lightsabers, pistols, simple weapons)",
+          "Whirlwind Attack"
+        ],
+        "talents": [
+          "Block",
+          "Connections",
+          "Dark Scourge",
+          "Dark Side Adept",
+          "Deflect",
+          "Force Perception",
+          "Multiattack Proficiency (lightsabers x2)",
+          "Redirect Shot",
+          "Visions",
+          "Wealth"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 8,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p270-boba-fett-episode-iv",
+      "name": "Boba Fett (Episode IV)",
+      "printedPage": 270,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium scout 3/soldier 5/bounty hunter 5/elite trooper 2",
+      "heroicLevels": 15,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 15,
+        "bab": 14,
+        "hp": 122,
+        "damageThreshold": 33,
+        "defenses": {
+          "reflex": 36,
+          "fortitude": 33,
+          "will": 27
+        },
+        "flatFootedReflex": 33,
+        "skills": [
+          {
+            "name": "Endurance",
+            "modifier": 14
+          },
+          {
+            "name": "Initiative",
+            "modifier": 16
+          },
+          {
+            "name": "Knowledge (tactics)",
+            "modifier": 14
+          },
+          {
+            "name": "Perception",
+            "modifier": 16
+          },
+          {
+            "name": "Persuasion",
+            "modifier": 8
+          },
+          {
+            "name": "Pilot",
+            "modifier": 16
+          },
+          {
+            "name": "Stealth",
+            "modifier": 11
+          },
+          {
+            "name": "Survival",
+            "modifier": 14
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +16 (1d6+9)",
+            "mode": "melee",
+            "attackBonuses": [
+              16
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged blaster carbine +18 (3d8+7)",
+            "mode": "ranged",
+            "attackBonuses": [
+              18
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged blaster carbine +15/+15 (3d8+7) with Double Attack",
+            "mode": "ranged",
+            "attackBonuses": [
+              15,
+              15
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged grenade launcher +18 (4d6+7 stun, 2-square burst)",
+            "mode": "ranged",
+            "attackBonuses": [
+              18
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged flamethrower +18 (3d6+7, 6-square cone)",
+            "mode": "ranged",
+            "attackBonuses": [
+              18
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged missile launcher +18 (6d6+7, 2-square splash)",
+            "mode": "ranged",
+            "attackBonuses": [
+              18
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged stun grenade +18 (4d6+7, 2-square burst)",
+            "mode": "ranged",
+            "attackBonuses": [
+              18
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged whipcord +18 (grab)",
+            "mode": "ranged",
+            "attackBonuses": [
+              18
+            ],
+            "contextual": false
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light, medium)",
+          "Double Attack",
+          "Exotic Weapon Proficiency (flamethrower)",
+          "Martial Arts I",
+          "Point Blank Shot",
+          "Precise Shot",
+          "Quick Draw",
+          "Running Attack",
+          "Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)"
+        ],
+        "talents": [
+          "Acute Senses",
+          "Armored Defense",
+          "Hunter's Mark",
+          "Hunter's Target",
+          "Improved Armored Defense",
+          "Juggernaut",
+          "Keen Shot",
+          "Multiattack Proficiency (rifles)",
+          "Notorious"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 4,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p271-general-grievous",
+      "name": "General Grievous",
+      "printedPage": 271,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Kaleesh (cyborg) soldier 8/elite trooper 3/officer 3",
+      "heroicLevels": 14,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 14,
+        "bab": 13,
+        "hp": 101,
+        "damageThreshold": 28,
+        "defenses": {
+          "reflex": 35,
+          "fortitude": 28,
+          "will": 28
+        },
+        "flatFootedReflex": 31,
+        "skills": [
+          {
+            "name": "Climb",
+            "modifier": 8
+          },
+          {
+            "name": "Endurance",
+            "modifier": 12
+          },
+          {
+            "name": "Initiative",
+            "modifier": 16
+          },
+          {
+            "name": "Jump",
+            "modifier": 13
+          },
+          {
+            "name": "Knowledge (tactics)",
+            "modifier": 14
+          },
+          {
+            "name": "Perception",
+            "modifier": 14
+          },
+          {
+            "name": "Survival",
+            "modifier": 7
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee lightsaber +21 (2d8+21)",
+            "mode": "melee",
+            "attackBonuses": [
+              21
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Melee lightsaber +19 and lightsaber +19 (2d8+15 each)",
+            "mode": "melee",
+            "attackBonuses": [
+              19,
+              19
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Melee lightsaber +14 and lightsaber +14 and lightsaber +14 and lightsaber +14 (2d8+15 each) with Double Attack",
+            "mode": "melee",
+            "attackBonuses": [
+              14,
+              14,
+              14,
+              14
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Melee lightsaber +9 and lightsaber +9 and lightsaber +9 and lightsaber +9 (2d8+15 each) with Triple Attack [official errata replaces printed +11]",
+            "mode": "melee",
+            "attackBonuses": [
+              9,
+              9,
+              9,
+              9
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged heavy blaster pistol +17 (3d8+7)",
+            "mode": "ranged",
+            "attackBonuses": [
+              17
+            ],
+            "contextual": false
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light, medium)",
+          "Double Attack (lightsabers)",
+          "Dual Weapon Mastery I",
+          "Dual Weapon Mastery II",
+          "Martial Arts I",
+          "Melee Defense",
+          "Point Blank Shot",
+          "Triple Attack (lightsabers)",
+          "Weapon Focus (lightsabers, simple weapons)",
+          "Weapon Proficiency (lightsabers, pistols, rifles, simple weapons)"
+        ],
+        "talents": [
+          "Armored Defense",
+          "Battle Analysis",
+          "Deployment Tactics",
+          "Greater Weapon Focus (lightsabers)",
+          "Improved Armored Defense",
+          "Outmaneuver",
+          "Tough as Nails",
+          "Weapon Specialization (lightsabers)"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 6,
+      "knownPrintedVsStaticRuleExceptions": [
+        "FLAT_FOOTED_REFLEX_UNEXPLAINED_1"
+      ],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 1
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p279-stormtrooper",
+      "name": "Stormtrooper",
+      "printedPage": 279,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human nonheroic 4",
+      "heroicLevels": 0,
+      "nonheroicLevels": 4,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 1,
+        "bab": 3,
+        "hp": 10,
+        "damageThreshold": 12,
+        "defenses": {
+          "reflex": 16,
+          "fortitude": 12,
+          "will": 10
+        },
+        "flatFootedReflex": 16,
+        "skills": [
+          {
+            "name": "Endurance",
+            "modifier": 7
+          },
+          {
+            "name": "Perception",
+            "modifier": 9
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +4 (1d4+1)",
+            "mode": "melee",
+            "attackBonuses": [
+              4
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged blaster rifle +4 (3d8)",
+            "mode": "ranged",
+            "attackBonuses": [
+              4
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged frag grenade +3 (4d6, 2-square burst)",
+            "mode": "ranged",
+            "attackBonuses": [
+              3
+            ],
+            "contextual": true
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light)",
+          "Coordinated Attack",
+          "Weapon Focus (blaster rifles)",
+          "Weapon Proficiency (pistols, rifles, simple weapons)"
+        ],
+        "talents": []
+      },
+      "scopeOrChoiceRowsRequiringHydration": 2,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p279-scout-trooper",
+      "name": "Scout Trooper",
+      "printedPage": 279,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human nonheroic 6",
+      "heroicLevels": 0,
+      "nonheroicLevels": 6,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 2,
+        "bab": 4,
+        "hp": 21,
+        "damageThreshold": 11,
+        "defenses": {
+          "reflex": 15,
+          "fortitude": 11,
+          "will": 10
+        },
+        "flatFootedReflex": 14,
+        "skills": [
+          {
+            "name": "Perception",
+            "modifier": 10
+          },
+          {
+            "name": "Pilot",
+            "modifier": 9
+          },
+          {
+            "name": "Stealth",
+            "modifier": 9
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +4 (1d4)",
+            "mode": "melee",
+            "attackBonuses": [
+              4
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged blaster pistol +5 (3d6)",
+            "mode": "ranged",
+            "attackBonuses": [
+              5
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged blaster rifle +5 (3d8)",
+            "mode": "ranged",
+            "attackBonuses": [
+              5
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged frag grenade (4d6, 2-square burst) [printed without attack modifier]",
+            "mode": "ranged",
+            "attackBonuses": [],
+            "contextual": true
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light)",
+          "Point Blank Shot",
+          "Skill Training (Stealth)",
+          "Vehicular Combat",
+          "Weapon Proficiency (pistols, rifles, simple weapons)"
+        ],
+        "talents": []
+      },
+      "scopeOrChoiceRowsRequiringHydration": 2,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p279-heavy-stormtrooper",
+      "name": "Heavy Stormtrooper",
+      "printedPage": 279,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human nonheroic 8",
+      "heroicLevels": 0,
+      "nonheroicLevels": 8,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 2,
+        "bab": 6,
+        "hp": 20,
+        "damageThreshold": 12,
+        "defenses": {
+          "reflex": 16,
+          "fortitude": 12,
+          "will": 9
+        },
+        "flatFootedReflex": 16,
+        "skills": [
+          {
+            "name": "Endurance",
+            "modifier": 9
+          },
+          {
+            "name": "Mechanics",
+            "modifier": 10
+          },
+          {
+            "name": "Perception",
+            "modifier": 10
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +8 (1d4+2)",
+            "mode": "melee",
+            "attackBonuses": [
+              8
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged light repeating blaster +2 (3d8) with autofire",
+            "mode": "ranged",
+            "attackBonuses": [
+              2
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged light repeating blaster +5 (3d8) with braced autofire",
+            "mode": "ranged",
+            "attackBonuses": [
+              5
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged frag grenade +6 (4d6, 2-square burst)",
+            "mode": "ranged",
+            "attackBonuses": [
+              6
+            ],
+            "contextual": true
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light)",
+          "Burst Fire",
+          "Point Blank Shot",
+          "Weapon Focus (rifles)",
+          "Weapon Proficiency (heavy weapons, rifles, simple weapons)"
+        ],
+        "talents": []
+      },
+      "scopeOrChoiceRowsRequiringHydration": 2,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p280-imperial-officer",
+      "name": "Imperial Officer",
+      "printedPage": 280,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human nonheroic 4/noble 3/officer 1",
+      "heroicLevels": 4,
+      "nonheroicLevels": 4,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 5,
+        "bab": 6,
+        "hp": 33,
+        "damageThreshold": 14,
+        "defenses": {
+          "reflex": 15,
+          "fortitude": 14,
+          "will": 18
+        },
+        "flatFootedReflex": 15,
+        "skills": [
+          {
+            "name": "Deception",
+            "modifier": 11
+          },
+          {
+            "name": "Knowledge (tactics)",
+            "modifier": 10
+          },
+          {
+            "name": "Perception",
+            "modifier": 10
+          },
+          {
+            "name": "Persuasion",
+            "modifier": 16
+          },
+          {
+            "name": "Pilot",
+            "modifier": 8
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +6 (1d4+2)",
+            "mode": "melee",
+            "attackBonuses": [
+              6
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged blaster pistol +5 (3d6+2)",
+            "mode": "ranged",
+            "attackBonuses": [
+              5
+            ],
+            "contextual": false
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light)",
+          "Linguist",
+          "Skill Focus (Persuasion)",
+          "Skill Training (Deception, Pilot)",
+          "Toughness",
+          "Vehicular Combat",
+          "Weapon Proficiency (pistols, simple weapons)"
+        ],
+        "talents": [
+          "Born Leader",
+          "Coordinate",
+          "Trust"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 4,
+      "knownPrintedVsStaticRuleExceptions": [
+        "WILL_UNEXPLAINED_-1"
+      ],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": -1
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p280-rebel-trooper",
+      "name": "Rebel Trooper",
+      "printedPage": 280,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human nonheroic 3",
+      "heroicLevels": 0,
+      "nonheroicLevels": 3,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 1,
+        "bab": 2,
+        "hp": 10,
+        "damageThreshold": 11,
+        "defenses": {
+          "reflex": 13,
+          "fortitude": 11,
+          "will": 10
+        },
+        "flatFootedReflex": 12,
+        "skills": [
+          {
+            "name": "Initiative",
+            "modifier": 7
+          },
+          {
+            "name": "Perception",
+            "modifier": 6
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +2 (1d4)",
+            "mode": "melee",
+            "attackBonuses": [
+              2
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged blaster pistol +4 (3d6)",
+            "mode": "ranged",
+            "attackBonuses": [
+              4
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged frag grenade +3 (4d6, 2-square burst)",
+            "mode": "ranged",
+            "attackBonuses": [
+              3
+            ],
+            "contextual": true
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light)",
+          "Point Blank Shot*",
+          "Weapon Focus (pistols)",
+          "Weapon Proficiency (pistols, rifles, simple weapons)"
+        ],
+        "talents": []
+      },
+      "scopeOrChoiceRowsRequiringHydration": 2,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p281-elite-rebel-trooper",
+      "name": "Elite Rebel Trooper",
+      "printedPage": 281,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human nonheroic 6",
+      "heroicLevels": 0,
+      "nonheroicLevels": 6,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 2,
+        "bab": 4,
+        "hp": 21,
+        "damageThreshold": 16,
+        "defenses": {
+          "reflex": 13,
+          "fortitude": 11,
+          "will": 10
+        },
+        "flatFootedReflex": 12,
+        "skills": [
+          {
+            "name": "Initiative",
+            "modifier": 9
+          },
+          {
+            "name": "Perception",
+            "modifier": 8
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +5 (1d4+1)",
+            "mode": "melee",
+            "attackBonuses": [
+              5
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged blaster pistol +6 (3d6)",
+            "mode": "ranged",
+            "attackBonuses": [
+              6
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged frag grenade +5 (4d6, 2-square burst)",
+            "mode": "ranged",
+            "attackBonuses": [
+              5
+            ],
+            "contextual": true
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light)",
+          "Improved Damage Threshold",
+          "Point Blank Shot*",
+          "Weapon Focus (pistols)",
+          "Weapon Proficiency (pistols, rifles, simple weapons)"
+        ],
+        "talents": []
+      },
+      "scopeOrChoiceRowsRequiringHydration": 2,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p281-clone-trooper",
+      "name": "Clone Trooper",
+      "printedPage": 281,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human nonheroic 6",
+      "heroicLevels": 0,
+      "nonheroicLevels": 6,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 2,
+        "bab": 4,
+        "hp": 21,
+        "damageThreshold": 13,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 13,
+          "will": 9
+        },
+        "flatFootedReflex": 16,
+        "skills": [
+          {
+            "name": "Initiative",
+            "modifier": 9
+          },
+          {
+            "name": "Perception",
+            "modifier": 9
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee by weapon +5",
+            "mode": "melee",
+            "attackBonuses": [
+              5
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged blaster rifle +5 (3d8+3)",
+            "mode": "ranged",
+            "attackBonuses": [
+              5
+            ],
+            "contextual": false
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light)",
+          "Careful Shot",
+          "Point Blank Shot",
+          "Weapon Proficiency (pistols)",
+          "Weapon Proficiency (rifles)",
+          "Weapon Proficiency (simple weapons)",
+          "Coordinated Attack"
+        ],
+        "talents": []
+      },
+      "scopeOrChoiceRowsRequiringHydration": 3,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p282-clone-trooper-commander",
+      "name": "Clone Trooper Commander",
+      "printedPage": 282,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human nonheroic 6/soldier 2/officer 1",
+      "heroicLevels": 3,
+      "nonheroicLevels": 6,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 5,
+        "bab": 7,
+        "hp": 30,
+        "damageThreshold": 17,
+        "defenses": {
+          "reflex": 18,
+          "fortitude": 17,
+          "will": 17
+        },
+        "flatFootedReflex": 18,
+        "skills": [
+          {
+            "name": "Endurance",
+            "modifier": 9
+          },
+          {
+            "name": "Knowledge (tactics)",
+            "modifier": 10
+          },
+          {
+            "name": "Perception",
+            "modifier": 11
+          },
+          {
+            "name": "Persuasion",
+            "modifier": 10
+          },
+          {
+            "name": "Pilot",
+            "modifier": 9
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +7 (1d4+1)",
+            "mode": "melee",
+            "attackBonuses": [
+              7
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged heavy blaster rifle +8 (3d10+1)",
+            "mode": "ranged",
+            "attackBonuses": [
+              8
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged frag grenade +7 (4d6+1, 2-square burst)",
+            "mode": "ranged",
+            "attackBonuses": [
+              7
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged ion grenade +7 (4d6+1 ion, 2-square burst)",
+            "mode": "ranged",
+            "attackBonuses": [
+              7
+            ],
+            "contextual": true
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light)",
+          "Coordinated Attack",
+          "Point Blank Shot",
+          "Skill Training (Perception, Pilot)",
+          "Vehicular Combat",
+          "Weapon Focus (rifles)",
+          "Weapon Proficiency (pistols, rifles, simple weapons)"
+        ],
+        "talents": [
+          "Assault Tactics",
+          "Battle Analysis"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 3,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p282-arc-trooper",
+      "name": "ARC Trooper",
+      "printedPage": 282,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human nonheroic 6/soldier 3/elite trooper 3",
+      "heroicLevels": 6,
+      "nonheroicLevels": 6,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 8,
+        "bab": 10,
+        "hp": 57,
+        "damageThreshold": 24,
+        "defenses": {
+          "reflex": 23,
+          "fortitude": 24,
+          "will": 16
+        },
+        "flatFootedReflex": 21,
+        "skills": [
+          {
+            "name": "Initiative",
+            "modifier": 12
+          },
+          {
+            "name": "Perception",
+            "modifier": 13
+          },
+          {
+            "name": "Stealth",
+            "modifier": 10
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +12 (1d4+5)",
+            "mode": "melee",
+            "attackBonuses": [
+              12
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged heavy repeating blaster +10 (5d10+5) with Burst Fire",
+            "mode": "ranged",
+            "attackBonuses": [
+              10
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged heavy repeating blaster +10 (3d10+5) with autofire",
+            "mode": "ranged",
+            "attackBonuses": [
+              10
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged missile launcher +12 (6d6+5, 2-square splash)",
+            "mode": "ranged",
+            "attackBonuses": [
+              12
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged heavy blaster pistol +6 and heavy blaster pistol +6 (3d8+3 each) with dual wielding",
+            "mode": "ranged",
+            "attackBonuses": [
+              6,
+              6
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged frag grenade +11 (4d6+3, 2-square burst)",
+            "mode": "ranged",
+            "attackBonuses": [
+              11
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged ion grenade +11 (4d6+3 ion, 2-square burst)",
+            "mode": "ranged",
+            "attackBonuses": [
+              11
+            ],
+            "contextual": true
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light, medium)",
+          "Burst Fire",
+          "Dual Weapon Mastery I",
+          "Martial Arts I",
+          "Point Blank Shot",
+          "Weapon Focus (heavy weapons)",
+          "Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)"
+        ],
+        "talents": [
+          "Armored Defense",
+          "Controlled Burst",
+          "Improved Armored Defense",
+          "Weapon Specialization (heavy weapons)"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 3,
+      "knownPrintedVsStaticRuleExceptions": [
+        "FORTITUDE_UNEXPLAINED_+2"
+      ],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 2,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p282-assassin",
+      "name": "Assassin",
+      "printedPage": 282,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human scoundrel 5",
+      "heroicLevels": 5,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 5,
+        "bab": 3,
+        "hp": 27,
+        "damageThreshold": 14,
+        "defenses": {
+          "reflex": 20,
+          "fortitude": 14,
+          "will": 17
+        },
+        "flatFootedReflex": 17,
+        "skills": [
+          {
+            "name": "Acrobatics",
+            "modifier": 10
+          },
+          {
+            "name": "Deception",
+            "modifier": 8
+          },
+          {
+            "name": "Gather Information",
+            "modifier": 8
+          },
+          {
+            "name": "Initiative",
+            "modifier": 10
+          },
+          {
+            "name": "Perception",
+            "modifier": 8
+          },
+          {
+            "name": "Persuasion",
+            "modifier": 8
+          },
+          {
+            "name": "Stealth",
+            "modifier": 10
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee vibroblade +6 (2d6+2)",
+            "mode": "melee",
+            "attackBonuses": [
+              6
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Melee vibroblade +4 (3d6+2) with Rapid Strike",
+            "mode": "melee",
+            "attackBonuses": [
+              4
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged blaster rifle +6 (3d8+2)",
+            "mode": "ranged",
+            "attackBonuses": [
+              6
+            ],
+            "contextual": false
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Careful Shot*",
+          "Point Blank Shot",
+          "Precise Shot",
+          "Rapid Strike",
+          "Weapon Finesse",
+          "Weapon Proficiency (advanced melee weapons, pistols, simple weapons)"
+        ],
+        "talents": [
+          "Dastardly Strike",
+          "Sneak Attack +2d6"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 1,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p283-bounty-hunter",
+      "name": "Bounty Hunter",
+      "printedPage": 283,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human nonheroic 4/scout 3/bounty hunter 3",
+      "heroicLevels": 6,
+      "nonheroicLevels": 4,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 7,
+        "bab": 8,
+        "hp": 64,
+        "damageThreshold": 20,
+        "defenses": {
+          "reflex": 23,
+          "fortitude": 20,
+          "will": 18
+        },
+        "flatFootedReflex": 21,
+        "skills": [
+          {
+            "name": "Initiative",
+            "modifier": 13
+          },
+          {
+            "name": "Endurance",
+            "modifier": 12
+          },
+          {
+            "name": "Perception",
+            "modifier": 14
+          },
+          {
+            "name": "Survival",
+            "modifier": 12
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee vibrobayonet +10 (2d6+7)",
+            "mode": "melee",
+            "attackBonuses": [
+              10
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Melee vibrobayonet +10 (3d6+7) with Mighty Swing",
+            "mode": "melee",
+            "attackBonuses": [
+              10
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged blaster carbine +11 (3d8+3)",
+            "mode": "ranged",
+            "attackBonuses": [
+              11
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged blaster carbine +9 (4d8+3) with Rapid Shot",
+            "mode": "ranged",
+            "attackBonuses": [
+              9
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged stun grenade +9 (4d6+3 stun, 2-square burst)",
+            "mode": "ranged",
+            "attackBonuses": [
+              9
+            ],
+            "contextual": true
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light, medium)",
+          "Mighty Swing",
+          "Point Blank Shot",
+          "Precise Shot*",
+          "Rapid Shot",
+          "Weapon Proficiency (advanced melee weapons, pistols, rifles, simple weapons)"
+        ],
+        "talents": [
+          "Acute Senses",
+          "Expert Tracker",
+          "Hunter's Mark",
+          "Hunter's Target"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 1,
+      "knownPrintedVsStaticRuleExceptions": [
+        "REFLEX_UNEXPLAINED_-1",
+        "FLAT_FOOTED_REFLEX_UNEXPLAINED_1"
+      ],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": -1,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 1
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p283-crime-lord",
+      "name": "Crime Lord",
+      "printedPage": 283,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human scoundrel 4/noble 3/crime lord 1",
+      "heroicLevels": 8,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 8,
+        "bab": 5,
+        "hp": 51,
+        "damageThreshold": 18,
+        "defenses": {
+          "reflex": 22,
+          "fortitude": 18,
+          "will": 23
+        },
+        "flatFootedReflex": 20,
+        "skills": [
+          {
+            "name": "Acrobatics",
+            "modifier": 11
+          },
+          {
+            "name": "Deception",
+            "modifier": 16
+          },
+          {
+            "name": "Gather Information",
+            "modifier": 11
+          },
+          {
+            "name": "Knowledge (bureaucracy)",
+            "modifier": 12
+          },
+          {
+            "name": "Knowledge (galactic lore)",
+            "modifier": 12
+          },
+          {
+            "name": "Perception",
+            "modifier": 10
+          },
+          {
+            "name": "Persuasion",
+            "modifier": 11
+          },
+          {
+            "name": "Stealth",
+            "modifier": 11
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee unarmed +4 (1d4+3)",
+            "mode": "melee",
+            "attackBonuses": [
+              4
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged heavy blaster pistol +7 (3d8+4)",
+            "mode": "ranged",
+            "attackBonuses": [
+              7
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged heavy blaster pistol +5 and heavy blaster pistol +5 (3d8+4 each) with dual wielding",
+            "mode": "ranged",
+            "attackBonuses": [
+              5,
+              5
+            ],
+            "contextual": false
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Acrobatic Strike",
+          "Dodge",
+          "Dual Weapon Mastery I",
+          "Dual Weapon Mastery II",
+          "Linguist",
+          "Point Blank Shot",
+          "Running Attack",
+          "Skill Focus (Deception)",
+          "Toughness*",
+          "Weapon Proficiency (pistols, simple weapons)"
+        ],
+        "talents": [
+          "Connections",
+          "Dastardly Strike",
+          "Minion",
+          "Presence",
+          "Sneak Attack +1d6"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 3,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p284-dark-side-marauder",
+      "name": "Dark Side Marauder",
+      "printedPage": 284,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human soldier 4",
+      "heroicLevels": 4,
+      "nonheroicLevels": 0,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 4,
+        "bab": 4,
+        "hp": 50,
+        "damageThreshold": 24,
+        "defenses": {
+          "reflex": 19,
+          "fortitude": 19,
+          "will": 16
+        },
+        "flatFootedReflex": 19,
+        "skills": [
+          {
+            "name": "Endurance",
+            "modifier": 8
+          },
+          {
+            "name": "Initiative",
+            "modifier": 7
+          },
+          {
+            "name": "Use the Force",
+            "modifier": 8
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee vibro-ax +7 (2d10+10)",
+            "mode": "melee",
+            "attackBonuses": [
+              7
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Melee vibro-ax +7 (3d10+10) with Mighty Swing",
+            "mode": "melee",
+            "attackBonuses": [
+              7
+            ],
+            "contextual": true
+          },
+          {
+            "sourceVariant": "Ranged hold-out blaster +4 (3d4+2)",
+            "mode": "ranged",
+            "attackBonuses": [
+              4
+            ],
+            "contextual": false
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Armor Proficiency (light, medium)",
+          "Force Sensitivity",
+          "Force Training",
+          "Improved Damage Threshold*",
+          "Mighty Swing",
+          "Weapon Proficiency (advanced melee weapons, pistols, rifles, simple weapons)"
+        ],
+        "talents": [
+          "Indomitable",
+          "Weapon Specialization (advanced melee weapons)"
+        ]
+      },
+      "scopeOrChoiceRowsRequiringHydration": 3,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    },
+    {
+      "sourceId": "swse-core-rulebook-p284-thug",
+      "name": "Thug",
+      "printedPage": 284,
+      "sourceAuthority": "CORE_PDF_PLUS_OFFICIAL_ERRATA",
+      "sourceReadTier": "PDF_RENDERED_PAGE_PRESENT_OCR_ASSISTED_FIELDS",
+      "classLine": "Medium Human nonheroic 2",
+      "heroicLevels": 0,
+      "nonheroicLevels": 2,
+      "expectedPrintedAndErrataEffective": {
+        "cl": 1,
+        "bab": 1,
+        "hp": 9,
+        "damageThreshold": 11,
+        "defenses": {
+          "reflex": 10,
+          "fortitude": 11,
+          "will": 9
+        },
+        "flatFootedReflex": 10,
+        "skills": [
+          {
+            "name": "Initiative",
+            "modifier": 6
+          },
+          {
+            "name": "Perception",
+            "modifier": 5
+          }
+        ],
+        "attacks": [
+          {
+            "sourceVariant": "Melee vibro-ax +2 (2d10+2)",
+            "mode": "melee",
+            "attackBonuses": [
+              2
+            ],
+            "contextual": false
+          },
+          {
+            "sourceVariant": "Ranged blaster pistol +1 (3d6)",
+            "mode": "ranged",
+            "attackBonuses": [
+              1
+            ],
+            "contextual": false
+          }
+        ]
+      },
+      "sourceGrantClauses": {
+        "feats": [
+          "Cleave*",
+          "Toughness",
+          "Weapon Proficiency (advanced melee weapons, pistols, simple weapons)"
+        ],
+        "talents": []
+      },
+      "scopeOrChoiceRowsRequiringHydration": 1,
+      "knownPrintedVsStaticRuleExceptions": [],
+      "derivedRuleReconciliation": {
+        "defenseResiduals": {
+          "reflex": 0,
+          "fortitude": 0,
+          "will": 0
+        },
+        "damageThresholdResidual": 0,
+        "flatFootedResidual": 0
+      },
+      "requiredExecutableChecks": {
+        "printedSourceFields": "SOURCE_OBSERVED",
+        "classProgressionEntitlement": "UNTESTED",
+        "ownedClassItems": "UNTESTED",
+        "ownedFeats": "UNTESTED",
+        "ownedTalents": "UNTESTED",
+        "ownedWeaponsAndGear": "UNTESTED",
+        "ownedForcePowers": "UNTESTED",
+        "derivedDefenses": "UNTESTED",
+        "derivedSkills": "UNTESTED",
+        "derivedBAB": "UNTESTED",
+        "derivedHP": "UNTESTED",
+        "weaponAttackVariants": "UNTESTED",
+        "actionCostsAndTargets": "UNTESTED",
+        "reloadSerialization": "UNTESTED",
+        "liveFoundryV13": "UNTESTED"
+      },
+      "v2ActorCertified": false
+    }
+  ]
+}

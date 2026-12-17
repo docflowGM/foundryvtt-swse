@@ -1,0 +1,27 @@
+test_all_historical_source_identities (test_gate14.Gate14ContractTests.test_all_historical_source_identities) ... ok
+test_armor_multi_scope_expands_exact_static_items (test_gate14.Gate14ContractTests.test_armor_multi_scope_expands_exact_static_items) ... ok
+test_bad_scopes_do_not_pass_through (test_gate14.Gate14ContractTests.test_bad_scopes_do_not_pass_through) ... ok
+test_blocked_preview_never_labels_owned_certified (test_gate14.Gate14ContractTests.test_blocked_preview_never_labels_owned_certified) ... ok
+test_canonical_clone_keeps_full_schema (test_gate14.Gate14ContractTests.test_canonical_clone_keeps_full_schema) ... ok
+test_canonical_id_drift_fails_closed (test_gate14.Gate14ContractTests.test_canonical_id_drift_fails_closed) ... ok
+test_consolidated_gate12_gate14_join (test_gate14.Gate14ContractTests.test_consolidated_gate12_gate14_join) ... ok
+test_does_not_mutate_readonly_sources (test_gate14.Gate14ContractTests.test_does_not_mutate_readonly_sources) ... ok
+test_each_npc_printed_clause_counts_match_source_rollup (test_gate14.Gate14ContractTests.test_each_npc_printed_clause_counts_match_source_rollup) ... ok
+test_force_training_entitlements_not_fabricated (test_gate14.Gate14ContractTests.test_force_training_entitlements_not_fabricated) ... ok
+test_multichoice_skill_focus_and_training (test_gate14.Gate14ContractTests.test_multichoice_skill_focus_and_training) ... ok
+test_nested_exotic_choice_is_source_backed_and_not_auto_certified (test_gate14.Gate14ContractTests.test_nested_exotic_choice_is_source_backed_and_not_auto_certified) ... ok
+test_no_unresolved_identity_becomes_synthetic (test_gate14.Gate14ContractTests.test_no_unresolved_identity_becomes_synthetic) ... ok
+test_pinned_checkout_required_for_catalog_hydration (test_gate14.Gate14ContractTests.test_pinned_checkout_required_for_catalog_hydration) ... ok
+test_proposed_minion_preserves_printed_shorthand (test_gate14.Gate14ContractTests.test_proposed_minion_preserves_printed_shorthand) ... ok
+test_repeats_are_distinct_canonical_item_instances (test_gate14.Gate14ContractTests.test_repeats_are_distinct_canonical_item_instances) ... ok
+test_scoped_weapon_proficiency_expands_distinct_owned_grants (test_gate14.Gate14ContractTests.test_scoped_weapon_proficiency_expands_distinct_owned_grants) ... ok
+test_source_alias_requires_review (test_gate14.Gate14ContractTests.test_source_alias_requires_review) ... ok
+test_source_choice_is_not_interchangeable_with_roleplaying_guess (test_gate14.Gate14ContractTests.test_source_choice_is_not_interchangeable_with_roleplaying_guess) ... ok
+test_source_ledger_clause_counts_not_materialized_counts (test_gate14.Gate14ContractTests.test_source_ledger_clause_counts_not_materialized_counts) ... ok
+test_source_not_name_overrides_duplicate_name_talents (test_gate14.Gate14ContractTests.test_source_not_name_overrides_duplicate_name_talents) ... ok
+test_uuid_determinism_and_no_collisions (test_gate14.Gate14ContractTests.test_uuid_determinism_and_no_collisions) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.021s
+
+OK

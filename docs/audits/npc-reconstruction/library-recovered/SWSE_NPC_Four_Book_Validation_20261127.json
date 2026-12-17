@@ -1,0 +1,91 @@
+{
+  "schema": "npc-four-book-crosscheck-2026-11-27",
+  "created": "2026-11-27",
+  "baseArchive": "SWSE_NPC_Mechanical_Phase_2_Local_Working_Package.zip (70 files)",
+  "scope": "non-droid Heroic and Nonheroic NPC source candidates",
+  "preservedBaselineIds": 517,
+  "newUniqueIds": 33,
+  "totalUniqueIds": 550,
+  "recordCounts": {
+    "total": 550,
+    "heroic": 474,
+    "nonheroic": 76,
+    "selectedFieldsPrintChecked": 316,
+    "selectedFieldsPending": 234,
+    "droidsExcluded": 154
+  },
+  "bookCounts": {
+    "THREATS": {
+      "active": 90,
+      "heroic": 82,
+      "nonheroic": 8,
+      "selectedFieldsPdfChecked": 13,
+      "selectedFieldsPending": 77
+    },
+    "LEGACY": {
+      "active": 76,
+      "heroic": 67,
+      "nonheroic": 9,
+      "selectedFieldsPdfChecked": 3,
+      "selectedFieldsPending": 73
+    },
+    "FORCE": {
+      "active": 50,
+      "heroic": 31,
+      "nonheroic": 19,
+      "selectedFieldsPdfChecked": 14,
+      "selectedFieldsPending": 36
+    },
+    "CLONE": {
+      "active": 58,
+      "heroic": 53,
+      "nonheroic": 5,
+      "selectedFieldsPdfChecked": 10,
+      "selectedFieldsPending": 48
+    }
+  },
+  "checks": {
+    "uniqueSourceCandidateIds": true,
+    "baselineIdentitiesPreserved": true,
+    "nonTargetBooksUnchanged": true,
+    "classCategoryBoundary": true,
+    "noDroidActorsInCatalog": true,
+    "fourBookEvidenceCoverageMatchesCatalog": true,
+    "sourceIndexIdentitiesAdded": 33,
+    "newSelectedFieldsPdfEvidenceRecords": 14,
+    "unresolvedPreExistingKotorClassExceptionPreserved": true
+  },
+  "unresolvedClassTotalExceptions": [
+    {
+      "name": "Republic Army Recon Commando",
+      "levels": {
+        "heroic": 7,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Untrained",
+            "levels": 3
+          },
+          {
+            "className": "Scout",
+            "levels": 7
+          }
+        ],
+        "unclassifiedPrintedLevels": 3,
+        "classInterpretationStatus": "PRINTED_UNTRAINED_CLASS_UNRESOLVED__NOT_NONHEROIC_INFERRED"
+      },
+      "book": "swse-knights-of-the-old-republic"
+    }
+  ],
+  "exceptions": [
+    "The Republic Army Recon Commando KOTOR class line includes printed Untrained 3, kept unclassified; not silently converted to Nonheroic.",
+    "Clone Trooper Battalion is a Colossal non-droid ground-unit statblock; imported Actor schema and action behavior blocked until specialized handling is designed."
+  ],
+  "certificationLimits": [
+    "Selected-field PDF checks do not certify complete feats/talents/Force powers/attack modes/equipment or Foundry imports.",
+    "Printed appendix identity/CL verification does not certify mechanical fields for the 33 added identities.",
+    "Book-wide scans for unindexed class-bearing statblocks in these four books remain to be independently completed.",
+    "No GitHub mutations"
+  ]
+}
