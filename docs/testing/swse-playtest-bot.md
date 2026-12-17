@@ -1,6 +1,6 @@
 # SWSE Playtest Bot — runbook and Phase A implementation report
 
-Status: **Phase A approved. Phase B Fast Mode tooling built (live port, runner, QA Console, import), offline-tested with fakes only, never run in Foundry yet. Live finalization is BLOCKED on production defect D-10 until its approved fix, [docflowGM/foundryvtt-swse#1229](https://github.com/docflowGM/foundryvtt-swse/pull/1229), is merged and served; probe mode (no Confirm, no writes) is available.**
+Status: **Phase A approved. Phase B Fast Mode tooling built (live port, runner, QA Console, import), offline-tested with fakes only, never run in Foundry yet. The D-10 fix ([docflowGM/foundryvtt-swse#1229](https://github.com/docflowGM/foundryvtt-swse/pull/1229)) is merged into `main` (`1ba138b7`); live finalization opens once the test world serves that commit. Probe mode (no Confirm, no writes) is available either way.**
 Architecture and owner decisions: [`swse-playtest-bot-phase-0-audit.md`](swse-playtest-bot-phase-0-audit.md) (approved with O-1 to O-10 clarifications).
 
 Everything here is test tooling under `tools/playtest-bot/` and `tests/playtest-bot-*.test.mjs`. **No production file, canonical data, architectural contract, house rule or CI release gate was changed.** The release packager already excludes `tools/` and `docs/`.
@@ -162,7 +162,7 @@ Observations, not defects: the plan validator warns that several system fields a
 
 ### Phase B remaining
 
-1. Merge the D-10 fix ([docflowGM/foundryvtt-swse#1229](https://github.com/docflowGM/foundryvtt-swse/pull/1229)) and serve it in the test world.
+1. Serve `main` at or after `1ba138b7` (D-10 fix, merged) in the test world.
 2. Owner: disposable world + allowlist; baseline profile capture; five-character **probe**, then **finalize** pilot with reload verification and benchmark.
 3. Level-up pilot: **Run level-up: base** on the five-character pilot run (20 transitions), reload, verify, export.
 4. Then the 50-character chargen gate and the 200 + 75 level-up gates.
