@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadCensus } from '../tools/architecture-context/graph.mjs';
 import { doctorGraph, scanModuleStatements } from '../tools/architecture-context/doctor.mjs';
+import { acornAvailable } from '../tools/architecture-context/esm-analysis.mjs';
 import { applySafeRepairs } from '../tools/architecture-context/repair.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 const CLI=path.resolve(HERE,'../tools/architecture-context/cli.mjs');
@@ -60,7 +61,7 @@ test('doctor includes real broken import, symbol mismatch, cycles and review-onl
  const f=mkFixture();try{
   const result=doctorGraph(loadCensus(f.cache),{repo:f.repo});
   assert.ok(result.findings.some(x=>x.kind==='BROKEN_IMPORT'&&x.specifier==='./missing.js'));
-  assert.ok(result.findings.some(x=>x.kind==='IMPORT_EXPORT_MISMATCH'&&x.symbol==='missing'));
+  assert.ok(result.findings.some(x=>x.kind===(acornAvailable()?'IMPORT_EXPORT_MISMATCH':'IMPORT_EXPORT_UNVERIFIED')&&x.symbol==='missing'),'missing symbol is confirmed with acorn, otherwise only unverified');
   assert.ok(!result.findings.some(x=>x.specifier?.includes('fresh=1')),'cache-busting URL is resolvable');
   assert.ok(!result.findings.some(x=>x.kind==='IMPORT_EXPORT_MISMATCH'&&x.symbol==='named'&&x.target===f.lib));
   assert.ok(result.findings.some(x=>x.kind==='ORPHAN_CANDIDATE'&&x.file===f.orphan));

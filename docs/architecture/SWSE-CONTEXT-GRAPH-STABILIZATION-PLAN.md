@@ -26,7 +26,7 @@ Proposed correction: handle JSON default imports and comments in import parsing,
 
 ## 3. Priorities
 
-1. **Doctor accuracy** (small, high value): fix the two parser cases above; add fixture tests; re-run and re-triage.
+1. **Doctor accuracy** — DONE in this PR (acorn-based analysis, `IMPORT_EXPORT_UNVERIFIED` class, fixture tests). Result: 46 -> 7 mismatches, 19 -> 0 high; the 7 remaining are confirmed-static candidates awaiting owner review.
 2. **Incremental indexing**: a full rebuild takes about 3 minutes (first build 3m15s, after-edit 3m10s; warm reads 0.3s).
    - Keep per-file records keyed by content hash, from `git ls-files -s` plus working-tree hashes of changed files.
    - Re-parse only changed/added files; recompute edges for them and for importers of changed files; rebuild reachability/orphan sets from the merged edge list (cheap).
@@ -41,3 +41,7 @@ Proposed correction: handle JSON default imports and comments in import parsing,
 
 - No independent runtime verification; findings are static.
 - Symlink and submodule handling was not exercised on this repo.
+
+## 5. Follow-up: weapon-ledger discovery
+
+`tools/audit-weapon-v2-3gate-field-consumers.mjs` picks its recorded `behaviorTest` as the alphabetically first `tests/*.mjs` containing a probe word. That is fragile; a deterministic mapping would stop unrelated new tests from perturbing it. Not changed here.

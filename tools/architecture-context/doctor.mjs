@@ -7,6 +7,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { analyzeModule, acornAvailable } from './esm-analysis.mjs';
 
 const jsFile = p => /\.(?:js|mjs|cjs)$/.test(p || '');
 const isRuntime = p => p === 'index.js' || p?.startsWith('scripts/');
@@ -77,7 +78,14 @@ function codePositions(source) {
   return code;
 }
 
+/** Statements via acorn when the source parses; lexical fallback otherwise (tagged parser:'lexical'). */
 export function scanModuleStatements(source) {
+  const a=analyzeModule(source);
+  if(a)return a.statements.sort((x,y)=>x.start-y.start).map(x=>({...x,parser:'acorn'}));
+  return lexicalModuleStatements(source).map(x=>({...x,parser:'lexical'}));
+}
+
+function lexicalModuleStatements(source) {
   // Conservative single-statement lexical leads: do not span side-effect
   // imports, unrelated declarations, or arbitrary script blocks to find from.
   // Only statements at the start of a physical line are considered. Dynamic
@@ -114,7 +122,13 @@ export function scanModuleStatements(source) {
   return result.sort((a,b)=>a.start-b.start).filter((x,i,a)=>i===0||x.start!==a[i-1].start);
 }
 
-function exportedSymbols(code) {
+function exportedSymbols(code,file='') {
+  if(code!==null&&/\.json$/i.test(file))return {symbols:new Set(['default']),stars:[],complete:true,parser:'json'};
+  const a=code===null?null:analyzeModule(code);
+  if(a)return a.exports;
+  return {...lexicalExportedSymbols(code),parser:'lexical'};
+}
+function lexicalExportedSymbols(code) {
   const symbols=new Set();const stars=[];let complete=true;
   if(code===null)return {symbols,stars,complete:false};
   if(/\bexport\s+default\b/.test(code)) symbols.add('default');
@@ -135,18 +149,21 @@ function knownExport(graph, repo, target, symbol, memo, seen=new Set()) {
   if(seen.has(target))return {result:'unknown',reason:'export-star cycle'};
   seen.add(target);
   let e=memo.get(target);
-  if(!e){e=exportedSymbols(repoSource(repo,target));memo.set(target,e);}
+  if(!e){e=exportedSymbols(repoSource(repo,target),target);memo.set(target,e);}
   if(e.symbols.has(symbol))return {result:'yes'};
-  if(symbol==='default')return {result:e.complete?'no':'unknown'};
-  let hasUnknown=false;
+  if(e.parser==='json')return {result:'unknown',reason:'named import from a JSON module (loader-dependent)'};
+  if(e.parser==='lexical')return {result:'unknown',reason:'target parsed only lexically (acorn unavailable or parse failure)'};
+  if(!e.complete)return {result:'unknown',reason:'target export table incomplete'};
+  if(symbol==='default')return {result:'no'};
+  let unknownReason=null;
   for(const spec of e.stars){
     const resolution=resolveLocal(graph,target,spec);
-    if(resolution.status!=='resolved'){hasUnknown=true;continue;}
+    if(resolution.status!=='resolved'){unknownReason=`export-star source unresolved: ${spec}`;continue;}
     const r=knownExport(graph,repo,resolution.target,symbol,memo,new Set(seen));
     if(r.result==='yes')return r;
-    if(r.result==='unknown')hasUnknown=true;
+    if(r.result==='unknown')unknownReason=r.reason||'export-star chain unverified';
   }
-  return {result:(hasUnknown||!e.complete)?'unknown':'no'};
+  return unknownReason?{result:'unknown',reason:unknownReason}:{result:'no'};
 }
 
 function runtimeWeight(r) {
@@ -155,7 +172,7 @@ function runtimeWeight(r) {
   if(/^reachable(?:-static|-dynamic)?$/.test(reach))return {severity:'high',confidence:'high',scope:'reachable-runtime'};
   return {severity:'medium',confidence:'review',scope:reach||'unknown-runtime'};
 }
-const kindOrder={BROKEN_IMPORT:0,IMPORT_EXPORT_MISMATCH:1,ESM_EXTENSIONLESS:2,IMPORT_CASE_MISMATCH:3,IMPORT_CYCLE:4,ORPHAN_CANDIDATE:5,UNUSED_EXPORT_CANDIDATE:6,DYNAMIC_IMPORT_UNRESOLVED:7};
+const kindOrder={BROKEN_IMPORT:0,IMPORT_EXPORT_MISMATCH:1,IMPORT_EXPORT_UNVERIFIED:1.5,ESM_EXTENSIONLESS:2,IMPORT_CASE_MISMATCH:3,IMPORT_CYCLE:4,ORPHAN_CANDIDATE:5,UNUSED_EXPORT_CANDIDATE:6,DYNAMIC_IMPORT_UNRESOLVED:7};
 const sevOrder={high:0,medium:1,low:2,info:3};
 function pickSuggestion(graph, target) {
   const base=path.posix.basename(target).toLowerCase();
@@ -237,15 +254,21 @@ export function doctorGraph(graph,{repo,includeOrphans=true,includeCycles=true,i
         if(!stmt.named.length&&!stmt.hasDefault)continue;
         for(const sym of [...stmt.named,...(stmt.hasDefault?['default']:[])]){
           const exp=knownExport(graph,repo,directTarget,sym,symbolMemo);
-          if(exp.result==='no'){
-            // Known, literal mismatch; static lexical export analysis can miss
-            // unusual ESM syntax or build-time generated bindings.
+          if(exp.result==='no'&&stmt.parser==='acorn'){
+            // Static ESM linking: a named binding the target (and its export-star chain)
+            // does not provide is a link-time SyntaxError wherever the module graph loads.
             push('IMPORT_EXPORT_MISMATCH',{
               file:r.path,line:stmt.line,importKind:stmt.kind,symbol:sym,specifier:stmt.spec,target:directTarget,
-              severity:runtimeWeight(r).severity,confidence:'review',scope:runtimeWeight(r).scope,
-              status:'REVIEW_REQUIRED',evidence:'literal import and static export declarations; no matching named/default export found',
+              severity:runtimeWeight(r).severity,confidence:'review',classification:'CONFIRMED_STATIC',scope:runtimeWeight(r).scope,
+              status:'REVIEW_REQUIRED',evidence:'acorn AST: importing module requests a binding absent from the target export table (incl. export-star chain)',
               suggestions:[...(symbolMemo.get(directTarget)?.symbols||[])].slice(0,12),
-              instruction:'Inspect barrel/re-export bindings, injected globals and runtime compilation. Never automatically rename an imported symbol.'});
+              instruction:'Confirmed statically, not runtime proof: check whether the importing module is ever loaded, then decide separately whether to fix the import, the export or retire the module. Never automatically rename an imported symbol.'});
+          } else if(exp.result!=='yes'){
+            push('IMPORT_EXPORT_UNVERIFIED',{
+              file:r.path,line:stmt.line,importKind:stmt.kind,symbol:sym,specifier:stmt.spec,target:directTarget,
+              severity:'info',confidence:'unknown',classification:'UNVERIFIED',scope:runtimeWeight(r).scope,
+              status:'REVIEW_REQUIRED',evidence:exp.reason||(stmt.parser==='acorn'?'unresolved':'importing module parsed only lexically'),
+              instruction:'The scanner could not prove the binding present or absent. Not a confirmed mismatch.'});
           }
         }
       }

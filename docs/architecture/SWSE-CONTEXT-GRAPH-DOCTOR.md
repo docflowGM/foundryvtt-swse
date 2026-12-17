@@ -8,7 +8,8 @@
 |---|---|---|
 | `BROKEN_IMPORT` | Unresolved literal import specifier in existing census or scanned source | High priority if a reachable runtime entrypoint. Review actual module and imports before editing. |
 | `IMPORT_CASE_MISMATCH` | Possible target path differs in case | Manual review. Avoid cross-platform false positives. |
-| `IMPORT_EXPORT_MISMATCH` | Literal named/default import or named re-export has no matching statically identified export | **Review-only**; conservative lexer is not a complete JavaScript AST parser and may miss dynamic/barrel syntax. |
+| `IMPORT_EXPORT_MISMATCH` | `classification: CONFIRMED_STATIC`. The importing module requests a binding that an acorn-parsed target (and its export-star chain) does not provide. JSON modules count as default-export only. | **Review-only.** Static proof that linking would fail if the module loads; not proof the module is ever loaded. |
+| `IMPORT_EXPORT_UNVERIFIED` | `classification: UNVERIFIED`. The relationship could not be proven present or absent: named import from a JSON module, unresolved export-star source, incomplete export table, or a file that did not parse as an ES module / acorn unavailable (lexical fallback). | Info only. Never a confirmed mismatch. |
 | `ESM_EXTENSIONLESS` | Relative literal import resolves uniquely to a `.js` or `.mjs` module, but omits its extension | May support opt-in extension-only repair on a clean feature branch. |
 | `ORPHAN_CANDIDATE` | Runtime module missing a traced reachable import path, test-only reference, or similar | **Never automatically delete.** Reachability is not runtime proof. |
 | `UNUSED_EXPORT_CANDIDATE` | Existing census detected exports without static importers | **Never automatically delete.** Public macros/reflection/dynamic callers may use the export. |
@@ -98,3 +99,7 @@ node --test tests/architecture-context.test.mjs tests/architecture-context-docto
 ```
 
 The v3 test matrix covers orphan candidates, broken relative imports, query-suffix import false positives, named export mismatch leads, cycles, unused exports, read-only behavior, safe extension repairs, branch/dirty-tree safeguards, stale-index refusal, and rollback after ESM syntax-check failure.
+
+## Parser
+
+Import/export analysis uses acorn, resolved like the architecture census (`$NODE_TOOLS`, repo root, `/opt/node-tools`). If acorn is missing or a file fails to parse, the old lexical scanner is used and every mismatch is downgraded to `IMPORT_EXPORT_UNVERIFIED`. Set `SWSE_CONTEXT_DISABLE_ACORN=1` to force that mode.
