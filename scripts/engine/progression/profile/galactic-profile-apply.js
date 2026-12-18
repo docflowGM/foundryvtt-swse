@@ -94,6 +94,8 @@ export function applyCompiledProfile(session, compiled, { now = Date.now, revali
       owned,
       economy: clone(compiled.economy),
       deferred: clone(compiled.deferred),
+      pending: clone(compiled.pending ?? []),
+      verdict: compiled.verdict ?? null,
       open: clone(compiled.open),
       locks: [...compiled.locks],
       overrides: [...kept]

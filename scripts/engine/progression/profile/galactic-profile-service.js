@@ -37,8 +37,37 @@ import { ChargenRules } from '/systems/foundryvtt-swse/scripts/engine/chargen/Ch
 import { ProgressionSession } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-session.js';
 import { ActiveStepComputer } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/active-step-computer.js';
 import { swseLogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
+import { logProfileEvent, logCompileVerdict, nextCorrelationId } from './galactic-profile-diagnostics.js';
 
 const EXCLUDED_OPEN_STEPS = new Set(['intro', 'profile-class', 'profile-archetype', 'profile-review', 'confirm', 'summary']);
+
+/**
+ * Foundry's compendium index is often a Collection whose stable document ID
+ * is the Collection key, not a repeated `_id` property on each entry.
+ * Never fall back to item names or invent IDs: conflicting/missing identity
+ * makes the snapshot untrusted and remains retryable.
+ */
+export function snapshotIndexEntriesWithIdentity(index, packKey = '(unknown pack)') {
+  const pairs = Array.isArray(index) ? index.map(entry => [null, entry])
+    : (typeof index?.entries === 'function'
+      ? Array.from(index.entries())
+      : Array.from(index ?? []).map(entry => [null, entry]));
+  return pairs.map(([key, entry]) => {
+    if (!entry || typeof entry !== 'object')
+      throw new Error(`PROFILE_INDEX_ENTRY_MALFORMED: ${packKey}`);
+    const ids = [entry._id, entry.id].filter(id => typeof id === 'string' && id.length > 0);
+    const fromKey = typeof key === 'string' && /^[A-Za-z0-9_.-]+$/.test(key) ? key : null;
+    const candidates = new Set([...ids, ...(fromKey ? [fromKey] : [])]);
+    if (candidates.size === 0)
+      throw new Error(`PROFILE_INDEX_ENTRY_WITHOUT_ID: ${packKey} (${entry.name ?? 'unnamed'})`);
+    if (candidates.size !== 1)
+      throw new Error(`PROFILE_INDEX_IDENTITY_CONFLICT: ${packKey} (${entry.name ?? 'unnamed'})`);
+    const rawId = [...candidates][0];
+    if (typeof entry.uuid === 'string' && entry.uuid && !entry.uuid.endsWith(`.${rawId}`))
+      throw new Error(`PROFILE_INDEX_IDENTITY_CONFLICT: ${packKey} uuid does not match ${rawId}`);
+    return { entry, rawId };
+  });
+}
 
 /** Canonical compendium documents used for IDENTITY resolution. Cached: pack contents are immutable per world load. */
 let _snapshotPromise = null;
@@ -50,7 +79,11 @@ async function loadSnapshot() {
         const out = [];
         for (const key of keys.filter(k => matcher.test(k.slice('foundryvtt-swse.'.length)))) {
           const index = await game.packs.get(key).getIndex({ fields });
-          for (const e of index) out.push({ _id: e._id, name: e.name, system: e.system ? { treeId: e.system.treeId ?? null, talent_tree: e.system.talent_tree ?? null } : undefined });
+          for (const { entry: e, rawId } of snapshotIndexEntriesWithIdentity(index, key)) {
+            out.push({ _id: rawId, name: e.name, system: e.system
+              ? { treeId: e.system.treeId ?? null, talent_tree: e.system.talent_tree ?? null }
+              : undefined });
+          }
         }
         return out;
       };
@@ -203,32 +236,65 @@ function buildDeps(shell, snapshot) {
 
 export class GalacticProfileService {
   /** Compile without touching the session or actor. */
-  static async compileForShell(shell, profileId) {
+  static async compileForShell(shell, profileId, { correlationId = null } = {}) {
+    const cid = correlationId ?? nextCorrelationId(profileId);
     const session = shell?.progressionSession;
-    if (!session || !shell.actor) return { ok: false, blocked: [{ code: 'NO_SESSION', path: '', detail: 'no active progression session' }] };
+    if (!session || !shell.actor) {
+      logProfileEvent('warn', 'compile.refused', { profileId, code: 'NO_SESSION', correlationId: cid }, `compile.refused|NO_SESSION|${profileId}`);
+      return { ok: false, verdict: 'unsupported', pending: [], blocked: [{ code: 'NO_SESSION', path: '', detail: 'no active progression session' }] };
+    }
+    logProfileEvent('debug', 'compile.start', { profileId, subtype: session.subtype, correlationId: cid });
     await ensureAuthorities();
     const profile = await GalacticProfileRegistry.getProfile(profileId);
-    if (!profile) return { ok: false, profileId, blocked: [{ code: 'PROFILE_NOT_FOUND_OR_INVALID', path: 'profileId', detail: String(profileId) }] };
+    if (!profile) {
+      logProfileEvent('warn', 'compile.refused', { profileId, code: 'PROFILE_NOT_FOUND_OR_INVALID', path: 'profileId', correlationId: cid }, `compile.refused|NOT_FOUND|${profileId}`);
+      return { ok: false, verdict: 'unsupported', profileId, pending: [], blocked: [{ code: 'PROFILE_NOT_FOUND_OR_INVALID', path: 'profileId', detail: String(profileId) }] };
+    }
     const resolvers = createGalacticProfileResolvers(buildDeps(shell, await loadSnapshot()));
-    return compileProfile(profile, {
+    const compiled = await compileProfile(profile, {
       sessionSubtype: session.subtype,
       resolvers,
       settings: { droidConstructionCredits: ProgressionRules.getDroidConstructionCredits() }
     });
+    logCompileVerdict(compiled, cid);
+    return compiled;
   }
 
-  /** Explicit Apply: compile, apply atomically, recompute steps once. Never touches the actor. */
+  /**
+   * Explicit Apply: compile, apply atomically, recompute steps once. Never touches the actor.
+   * Only an `unsupported` verdict refuses; `needsChoices` applies the verified portion and leaves the rest to V2's steps.
+   */
   static async applyForShell(shell, profileId) {
-    const compiled = await this.compileForShell(shell, profileId);
-    if (!compiled.ok) return { ok: false, code: 'COMPILE_BLOCKED', compiled };
+    const cid = nextCorrelationId(profileId);
+    logProfileEvent('debug', 'apply.attempt', { profileId, correlationId: cid });
+    const compiled = await this.compileForShell(shell, profileId, { correlationId: cid });
+    if (!compiled.ok) {
+      logProfileEvent('warn', 'apply.refused', { profileId, code: 'COMPILE_BLOCKED', blocked: (compiled.blocked || []).map(b => ({ code: b.code, path: b.path })), correlationId: cid }, `apply.refused|${profileId}|${compiled.digest ?? ''}`);
+      return { ok: false, code: 'COMPILE_BLOCKED', compiled };
+    }
     const result = applyCompiledProfile(shell.progressionSession, compiled);
-    if (!result.ok) return { ...result, compiled };
+    if (!result.ok) {
+      logProfileEvent('warn', 'apply.refused', { profileId, code: result.code, detail: result.detail, correlationId: cid });
+      return { ...result, compiled };
+    }
+    let persisted = true;
     if (result.changed) {
       shell.progressionSession.profilePickerMode = false;
       shell.progressionSession.profileStepsComplete = true;
       await shell._initializeSteps?.();
-      await shell._persistSessionSnapshot?.('galactic-profile-apply');
+      try {
+        await shell._persistSessionSnapshot?.('galactic-profile-apply');
+      } catch (err) {
+        // The in-memory draft is applied and consistent; only the resume snapshot failed. Surface it, never swallow it.
+        persisted = false;
+        logProfileEvent('error', 'persist.failed', { profileId, code: 'SNAPSHOT_PERSIST_FAILED', detail: err?.message || String(err), correlationId: cid });
+      }
     }
-    return { ...result, compiled, application: getProfileApplication(shell.progressionSession) };
+    logProfileEvent('info', 'apply.accepted', {
+      profileId, revision: compiled.revision, verdict: compiled.verdict, changed: result.changed,
+      applied: result.applied?.length ?? 0, kept: result.kept?.length ?? 0, replaced: result.replaced?.length ?? 0,
+      pending: (compiled.pending || []).map(p => p.code), persisted, correlationId: cid
+    });
+    return { ...result, compiled, persisted, correlationId: cid, application: getProfileApplication(shell.progressionSession) };
   }
 }

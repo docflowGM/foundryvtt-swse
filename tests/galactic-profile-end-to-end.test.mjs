@@ -147,13 +147,42 @@ test('all eight droids: apply + plan + adapter agree with the authored final sco
   }
 });
 
-test('a blocked profile cannot be applied through the service; the session and plan stay empty', async () => {
-  prime(); const b = await boot('actor');
+test('an UNSUPPORTED profile cannot be applied through the service; the session stays untouched', async () => {
+  prime(); const b = await boot('beast');
   const before = JSON.stringify(b.session.draftSelections);
-  const res = await GalacticProfileService.applyForShell(b.shell, 'scout_sniper');
+  const res = await GalacticProfileService.applyForShell(b.shell, 'beast-wolf');
   assert.equal(res.ok, false);
   assert.equal(res.code, 'COMPILE_BLOCKED');
   assert.equal(JSON.stringify(b.session.draftSelections), before);
+});
+
+test('a profile with player-completable gaps (scout_sniper: unresolved ability basis) APPLIES its verified portion and leaves Attributes to the player', async () => {
+  prime(); const b = await boot('actor');
+  const res = await GalacticProfileService.applyForShell(b.shell, 'scout_sniper');
+  assert.equal(res.ok, true, JSON.stringify(res));
+  assert.equal(res.compiled.verdict, 'needsChoices');
+  const d = b.session.draftSelections;
+  assert.ok(d.class, 'verified class applied');
+  assert.equal(d.attributes == null || Object.keys(d.attributes?.values ?? {}).length === 0, true, 'the ambiguous array is NOT applied as authoritative scores');
+  const app = d.profileApplication;
+  assert.ok(app.pending.some(p => p.code === 'ATTRIBUTE_BASIS_UNRESOLVED'), 'recorded as pending player work, not silently accepted');
+  assert.equal(app.locks.includes('attribute'), false);
+  assert.ok(app.open.some(o => o.stepId === 'attribute'));
+  // idempotent: reapplying the same compile is a no-op and duplicates nothing
+  const again = await GalacticProfileService.applyForShell(b.shell, 'scout_sniper');
+  assert.equal(again.ok, true); assert.equal(again.changed, false);
+  const p = await plan(b);
+  assert.deepEqual(dupes(names(p, 'feat')), []);
+  assert.deepEqual(dupes(names(p, 'talent')), []);
+});
+
+test('a persistence failure after Apply is reported, not thrown, and the in-memory draft stays consistent', async () => {
+  prime(); const b = await boot('actor');
+  b.shell._persistSessionSnapshot = async () => { throw new Error('disk full'); };
+  const res = await GalacticProfileService.applyForShell(b.shell, 'noble_leader');
+  assert.equal(res.ok, true);
+  assert.equal(res.persisted, false);
+  assert.ok(b.session.draftSelections.profileApplication);
 });
 
 test('nonheroic: the NPC/nonheroic lane applies a profile into a real class item (isNonheroic, level 1), no talents, exact wallet and kit', async () => {

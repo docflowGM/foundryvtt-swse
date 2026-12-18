@@ -131,6 +131,16 @@ test('Review: no onStepExit apply; Next stays blocked until the explicit Apply; 
     assert.equal(await review.handleAction('profile-apply', null, null, shell), true);
     assert.deepEqual(review.getBlockingIssues(), []);
     assert.equal(getProfileApplication(shell.progressionSession).profileId, 'noble_leader');
+    const app = getProfileApplication(shell.progressionSession);
+    const recordedRevision = app.revision;
+    app.revision = 'outdated-revision';
+    assert.deepEqual(review.getBlockingIssues(), ['Reapply the current profile before continuing.'], 'stale canonical revision cannot unlock Next');
+    app.revision = recordedRevision;
+    const recordedSubtype = app.subtype;
+    app.subtype = 'droid';
+    assert.ok(review.getBlockingIssues().length > 0, 'stale subtype cannot unlock Next');
+    app.subtype = recordedSubtype;
+    assert.deepEqual(review.getBlockingIssues(), [], 'restoring a valid application unblocks Next');
     // a rapid second click while applying, or a repeat, changes nothing
     const snap = JSON.stringify(shell.progressionSession.draftSelections);
     await review.handleAction('profile-apply', null, null, shell);
@@ -138,14 +148,14 @@ test('Review: no onStepExit apply; Next stays blocked until the explicit Apply; 
   } finally { GalacticProfileService.applyForShell = original; }
 });
 
-test('a blocked profile cannot be applied and leaves the session untouched', async () => {
-  const { shell } = await makeShell('actor');
+test('an unsupported profile cannot be applied and leaves the session untouched', async () => {
+  const { shell } = await makeShell('beast');
   const review = step(ProfileReviewStep, 'profile-review', shell);
   await review._ensureProfileData(shell);
-  shell.progressionSession.profileSelection = { classId: 'scout', templateId: 'scout_sniper' };
+  shell.progressionSession.profileSelection = { classId: 'beast', templateId: 'beast-wolf' };
   const original = GalacticProfileService.applyForShell;
   GalacticProfileService.applyForShell = async (sh, id) => {
-    const compiled = await compileProfile(doc.profiles.find(p => p.profileId === id), { sessionSubtype: 'actor', resolvers, settings: { droidConstructionCredits: 1000 } });
+    const compiled = await compileProfile(doc.profiles.find(p => p.profileId === id), { sessionSubtype: 'beast', resolvers, settings: { droidConstructionCredits: 1000 } });
     return compiled.ok ? applyCompiledProfile(sh.progressionSession, compiled) : { ok: false, code: 'COMPILE_BLOCKED', compiled };
   };
   globalThis.ui = { notifications: { warn() {}, info() {} } };
@@ -275,4 +285,35 @@ test('browse filter and selection never apply a profile or touch the actor', asy
   assert.equal(JSON.stringify(shell.progressionSession.draftSelections), draftBefore, 'draft selections untouched');
   assert.equal(calls.persist, 0, 'no snapshot writes from browsing');
   assert.ok(calls.render >= 3, 'each browse/select requests a re-render');
+});
+
+test('refused business-step activation stays on Review without falsely reporting navigation success', async () => {
+  const { shell, calls } = await makeShell('actor');
+  shell.steps = [{ stepId: 'profile-review' }, { stepId: 'summary' }];
+  shell.currentStepIndex = 0;
+  shell._activateStep = async () => false;
+  const review = step(ProfileReviewStep, 'profile-review', shell);
+  assert.equal(await review._goToStep(shell, 'summary'), false);
+  assert.equal(calls.persist, 0, 'a failed activation must not persist an invalid destination');
+  assert.equal(calls.render, 0, 'a failed activation must not request a successful-navigation repaint');
+});
+
+test('Review compile cache is invalidated by monotonic session selection revision, even within one timestamp', async () => {
+  const { shell } = await makeShell('actor');
+  const review = step(ProfileReviewStep, 'profile-review', shell);
+  const profile = doc.profiles.find(p => p.profileId === 'noble_leader');
+  const previous = GalacticProfileService.compileForShell;
+  let calls = 0;
+  GalacticProfileService.compileForShell = async () => ({ ok: true, verdict: 'ready', calls: ++calls });
+  try {
+    shell.progressionSession.lastModifiedAt = 100;
+    assert.equal((await review._compiled(shell, profile)).calls, 1);
+    assert.equal((await review._compiled(shell, profile)).calls, 1, 'unchanged revision reused');
+    shell.progressionSession._selectionRevision = (shell.progressionSession.getSelectionRevision() || 0) + 1;
+    // Two commits can share a millisecond. Last-modified timestamp is intentionally unchanged.
+    shell.progressionSession.lastModifiedAt = 100;
+    assert.equal((await review._compiled(shell, profile)).calls, 2, 'new selection revision triggers a fresh compile');
+  } finally {
+    GalacticProfileService.compileForShell = previous;
+  }
 });

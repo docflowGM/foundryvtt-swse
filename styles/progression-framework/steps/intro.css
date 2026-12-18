@@ -4608,6 +4608,10 @@
 .gpux .gpux-validation p { margin: 0 0 0.45rem; color: #f3d7da; font-size: 0.88rem; line-height: 1.45; }
 .gpux .gpux-validation summary, .gpux .gpux-package-details summary, .gpux .gpux-reconciliation summary { cursor: pointer; font-weight: 700; font-size: 0.84rem; color: #d9eaf3; }
 .gpux .gpux-validation code { overflow-wrap: anywhere; }
+.gpux .gpux-validation.is-pending { border-color: #4f9ac4; border-left-color: #62b8e8; background: rgba(20, 70, 105, 0.22); }
+.gpux .gpux-validation.is-pending h4 { color: #d6efff; }
+.gpux .gpux-validation.is-pending p, .gpux .gpux-validation.is-pending li { color: #d9eaf3; }
+.gpux .gpux-validation ul { margin: 0 0 0.45rem; padding-left: 1.1rem; }
 .gpux .gpux-review-summary h4 { margin: 0 0 0.45rem; font-size: 0.96rem; color: #e7f6ff; }
 .gpux .gpux-caption { font-size: 0.79rem; line-height: 1.4; color: #a7c3d8; margin: 0; }
 .gpux .gpux-review-basics { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0.45rem; margin: 0.75rem 0; }
@@ -4656,3 +4660,6 @@
   .gpux .gpux-card { transition: none !important; transform: none !important; }
   .gpux .holo-img::before { animation: none !important; }
 }
+.gpux .gpux-card-status { display: block; margin-top: 0.2rem; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: #9fd4ee; }
+.gpux .gpux-card-status[data-profile-status="ready"] { color: #8fe0a8; }
+.gpux .gpux-card-status[data-profile-status="unsupported"] { color: #f0a0a5; }
