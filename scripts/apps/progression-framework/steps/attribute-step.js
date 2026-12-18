@@ -1747,7 +1747,7 @@ export class AttributeStep extends ProgressionStepPlugin {
     } else {
       label = this._method === 'organic' ? 'Dice left' : 'Results left';
       total = this._scorePool?.length ?? 0;
-      spent = this._scorePool?.filter(item => !!item?.assignedTo).length ?? 0;
+      spent = this._scorePool?.filter(item => !!item?.assignedTo || !!item?.isUsed).length ?? 0;
     }
 
     return {
