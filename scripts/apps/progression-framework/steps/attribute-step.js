@@ -1164,6 +1164,19 @@ export class AttributeStep extends ProgressionStepPlugin {
       return true;
     }
 
+    if (action === 'attribute-auto-assign' || action === 'attribute-reroll') {
+      event?.preventDefault?.();
+      event?.stopPropagation?.();
+      if (this._committed || this._isSpeciesFixedMode() || this._isLevelUpAbilityIncreaseMode(shell)) return true;
+      if (action === 'attribute-auto-assign') {
+        this._autoAssignCurrent(shell);
+        shell?.requestRender?.({ preserveScroll: true, reason: 'attribute-footer-auto-assign', regions: ['work-surface', 'footer', 'summary', 'details'] });
+      } else {
+        this._rerollCurrent(shell);
+      }
+      return true;
+    }
+
     if (action !== 'attribute-lock') {
       return false;
     }
@@ -1706,6 +1719,50 @@ export class AttributeStep extends ProgressionStepPlugin {
     }
     if (!this._committed) return ['Click Lock Attributes to continue'];
     return [];
+  }
+
+  /**
+   * Display-only footer model: draw budget values from this step's active
+   * allocation state, not from getRemainingPicks() (which tracks the lock gate).
+   * The progression shell is responsible only for presenting these controls.
+   */
+  getAttributeFooterConfig(shell = null) {
+    const levelUp = this._isLevelUpAbilityIncreaseMode(shell);
+    const speciesFixed = this._isSpeciesFixedMode();
+    let label = 'Points left';
+    let total = 0;
+    let spent = 0;
+    if (levelUp) {
+      label = 'Increases left';
+      total = this._getLevelUpAbilityIncreaseCount(shell);
+      spent = this._getLevelUpIncreaseSpent(shell);
+    } else if (speciesFixed) {
+      const status = this._getSpeciesFixedAllocationStatus(shell);
+      label = 'Increases left';
+      total = Number(status.total) || 0;
+      spent = Number(status.spent) || 0;
+    } else if (this._method === 'point-buy') {
+      total = this.getPointBuyPool(shell);
+      spent = this._getPointBuySpent(this._attributes ?? {});
+    } else {
+      label = this._method === 'organic' ? 'Dice left' : 'Results left';
+      total = this._scorePool?.length ?? 0;
+      spent = this._scorePool?.filter(item => !!item?.assignedTo || !!item?.isUsed).length ?? 0;
+    }
+
+    return {
+      label,
+      spent,
+      total,
+      remaining: Math.max(0, total - spent),
+      isCommitted: this._committed === true,
+      showAutoAssign: !levelUp && !speciesFixed,
+      canAutoAssign: !this._committed && !levelUp && !speciesFixed && !shell?.isProcessing,
+      canLock: !shell?.isProcessing,
+      lockButtonLabel: this._committed
+        ? (levelUp ? 'Unlock Increases' : 'Unlock Attributes')
+        : (levelUp ? 'Lock Increases' : 'Lock Attributes'),
+    };
   }
 
   getRemainingPicks(shell = null) {

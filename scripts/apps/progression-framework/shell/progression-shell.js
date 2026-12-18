@@ -2273,7 +2273,9 @@ export class ProgressionShell extends SWSEApplicationV2 {
     const enabled = !!plugin && !isIntro;
 
     this.mentor.askMentorEnabled = enabled;
-    this.mentor.askMentorHidden = !enabled;
+    // Ask Mentor is now presented exclusively in the shared action footer
+    // for every non-intro step. Keep this flag for downstream compatibility.
+    this.mentor.askMentorHidden = true;
     this.mentor.mentorMode = mode || 'context-only';
   }
 

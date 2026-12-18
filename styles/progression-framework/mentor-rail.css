@@ -273,13 +273,6 @@
   text-shadow: var(--prog-text-shadow);
 }
 
-/* Ask Mentor button */
-.progression-shell .prog-mentor__ask {
-  width: 100%;
-  font-size: var(--prog-font-size-xs);
-  padding: var(--prog-space-xs) var(--prog-space-sm);
-}
-
 /* Collapse button — absolute bottom-right corner */
 .progression-shell .prog-mentor__collapse {
   position: absolute;
@@ -303,8 +296,7 @@
 /* Collapsed state — hide non-portrait elements */
 .progression-shell [data-region="mentor-rail"][data-collapsed="true"] .prog-mentor__name,
 .progression-shell [data-region="mentor-rail"][data-collapsed="true"] .prog-mentor__title,
-.progression-shell [data-region="mentor-rail"][data-collapsed="true"] .prog-mentor__dialogue,
-.progression-shell [data-region="mentor-rail"][data-collapsed="true"] .prog-mentor__ask {
+.progression-shell [data-region="mentor-rail"][data-collapsed="true"] .prog-mentor__dialogue {
   display: none;
 }
 
@@ -313,12 +305,12 @@
    resolved mentor object; the rail now does too, so make space for it. */
 .progression-shell .prog-mentor-rail.swse-prog-mentor-rail {
   display: grid;
-  grid-template-columns: 86px minmax(0, 1fr) auto;
+  grid-template-columns: 86px minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   column-gap: 14px;
   row-gap: 6px;
   align-items: stretch;
-  padding: 8px 40px 8px 8px;
+  padding: 8px 30px 8px 8px;
   min-width: 0;
 }
 
@@ -369,7 +361,7 @@
 }
 
 .progression-shell .prog-mentor-rail.swse-prog-mentor-rail .prog-mentor__dialogue {
-  grid-column: 2 / 4;
+  grid-column: 2;
   grid-row: 2;
   width: auto;
   min-width: 0;
@@ -384,15 +376,6 @@
 .progression-shell .prog-mentor-rail.swse-prog-mentor-rail .aurebesh-dialogue-wrapper {
   width: 100%;
   max-width: 100%;
-}
-
-.progression-shell .prog-mentor-rail.swse-prog-mentor-rail .prog-mentor__ask {
-  grid-column: 3;
-  grid-row: 1;
-  width: auto;
-  white-space: nowrap;
-  align-self: start;
-  padding: 3px 8px;
 }
 
 .progression-shell .prog-mentor-rail.swse-prog-mentor-rail .prog-mentor__collapse {
