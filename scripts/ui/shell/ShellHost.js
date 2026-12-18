@@ -20,6 +20,7 @@
 import { ShellRouter } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellRouter.js';
 import { ShellSurfaceRegistry } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellSurfaceRegistry.js';
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
+import { resolveSurfaceGuard } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
 import { assetModifyAuthorization } from '/systems/foundryvtt-swse/scripts/ui/shell/AssetBaySurfaceService.js';
 import { ShellSurfaceState } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellSurfaceState.js';
 import { ShellMutationGuard } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellMutationGuard.js';
@@ -97,6 +98,19 @@ export function ShellHostMixin(BaseClass) {
      * @param {object} [options]
      */
     async setSurface(surfaceId, options = {}) {
+      // PROGRESSION INTEGRITY: the level-up surface is only for characters whose chargen is complete. This is the single
+      // choke point for sheet buttons, shortcuts, Holopad routes, commands and direct navigation.
+      const guard = resolveSurfaceGuard(this.actor || this.document, surfaceId, options ?? {});
+      if (guard.action === 'block') {
+        ui?.notifications?.warn?.(guard.message);
+        SWSELogger.warn('[ShellHost] Level-up surface refused', { actor: (this.actor || this.document)?.id, state: guard.resolution?.state, problems: guard.resolution?.problems });
+        return;
+      }
+      if (guard.action === 'redirect') {
+        SWSELogger.warn('[ShellHost] Level-up surface redirected to chargen', { actor: (this.actor || this.document)?.id, state: guard.resolution?.state });
+        surfaceId = guard.surfaceId;
+        options = guard.options;
+      }
       const normalizedSurfaceId = surfaceId === 'upgrade' ? 'workbench' : surfaceId;
       SWSELogger.debug(`[ShellHost] setSurface: ${this._shellSurface} → ${normalizedSurfaceId}`);
       this._ensureShellSurfaceState();

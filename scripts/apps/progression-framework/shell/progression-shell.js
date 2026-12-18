@@ -58,6 +58,7 @@ import { ThemeResolutionService } from '/systems/foundryvtt-swse/scripts/ui/them
 import { resolveMentorData, resolveMentorPortraitPath, getMentorKey } from '/systems/foundryvtt-swse/scripts/engine/mentor/mentor-dialogues.js';
 import { getStepMentorObject, resolveStepMentorContext } from '../steps/mentor-step-integration.js';
 import { PROGRESSION_NODE_REGISTRY, InvalidationBehavior } from '../../../engine/progression/registries/progression-node-registry.js';
+import { assertLevelUpEligible } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
 
 /**
  * Shell state model (reference — actual state lives on `this`)
@@ -190,6 +191,16 @@ export class ProgressionShell extends SWSEApplicationV2 {
     if (!actor) {
       ui.notifications.error('No actor selected');
       return null;
+    }
+
+    // PROGRESSION INTEGRITY: ordinary level-up never opens for an unfinished or inconsistent character, even when a caller
+    // reaches ProgressionShell.open directly. Repair/free-add/follower flows are separate approved workflows.
+    if (mode === 'levelup' && !['follower', 'reconcile', 'freeAdd'].includes(options?.mode)) {
+      const eligibility = assertLevelUpEligible(actor);
+      if (!eligibility.ok) {
+        ui?.notifications?.warn?.(eligibility.message);
+        return null;
+      }
     }
 
     // `new this(...)` preserves subclass dispatch:

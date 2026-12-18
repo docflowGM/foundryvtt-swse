@@ -68,11 +68,12 @@
     <div class="swse-concept-action-row">
       {{#if isLevel0}}
         <button type="button" data-action="cmd-chargen" class="swse-concept-btn swse-concept-btn--primary">Chargen</button>
-      {{else}}
+      {{else if chargenCompleted}}
         <button type="button" data-action="cmd-levelup" class="swse-concept-btn swse-concept-btn--primary {{#if xpLevelReady}}ready{{/if}}">Level Up</button>
-        {{#if chargenCompleted}}
-          <button type="button" data-action="open-mentor" class="swse-concept-btn swse-concept-btn--mentor">Talk to Mentor</button>
-        {{/if}}
+        <button type="button" data-action="open-mentor" class="swse-concept-btn swse-concept-btn--mentor">Talk to Mentor</button>
+      {{else}}
+        {{!-- Unfinished or inconsistent: never labelled Level Up. cmd-levelup routes through the shared resolver (chargen, or a GM-review notice). --}}
+        <button type="button" data-action="cmd-levelup" class="swse-concept-btn swse-concept-btn--primary">{{progressionAction.label}}</button>
       {{/if}}
       <button type="button" data-action="cmd-store" class="swse-concept-btn">Store</button>
       <button type="button" data-action="refresh-sheet" class="swse-concept-btn" title="Recalculate and reload this sheet">Refresh</button>
