@@ -5,7 +5,7 @@
   <div class="swse-cmb__strip">
     <div class="swse-cmb__cell is-init"><i>Init</i><b>{{numberFormat initiativeTotal decimals=0 sign=true}}</b><button type="button" class="swse-cmb__mini" data-action="roll-initiative" title="Roll initiative">Roll</button></div>
     {{#each effectiveDefenses.rows as |row|}}
-      <div class="swse-cmb__cell {{#if row.boosted}}is-boosted{{/if}} {{#if row.blocked}}is-blocked{{/if}}" title="{{row.abbrev}}: base {{row.base}}{{#if row.chips.length}}, modified by active status{{/if}}"><i>{{row.abbrev}}</i><b>{{#if row.blocked}}BLOCK{{else}}{{row.effective}}{{/if}}</b>{{#if row.chips.length}}<small class="swse-cmb__modmark" aria-label="modified">±</small>{{/if}}</div>
+      <div class="swse-cmb__cell {{#if row.boosted}}is-boosted{{/if}} {{#if row.blocked}}is-blocked{{/if}}" title="{{row.abbrev}}: base {{row.base}}{{#if row.chips.length}}, modified by active status{{/if}}"><i>{{row.abbrev}}</i><b>{{#if row.blocked}}BLOCK{{else if row.hasVariants}}{{#each row.variants as |v|}}{{v.value}}{{#unless @last}}/{{/unless}}{{/each}}{{else}}{{row.effective}}{{/if}}</b>{{#if row.hasVariants}}<small>rng/mel</small>{{/if}}{{#if row.chips.length}}<small class="swse-cmb__modmark" aria-label="modified">±</small>{{/if}}</div>
     {{/each}}
     <div class="swse-cmb__cell"><i>HP</i><b>{{healthPanel.hp.value}}/{{healthPanel.hp.max}}</b>{{#if healthPanel.hp.temp}}<small>+{{healthPanel.hp.temp}} temp</small>{{/if}}</div>
     <div class="swse-cmb__cell"><i>DT</i><b>{{derived.damageThreshold}}</b></div>
@@ -34,7 +34,6 @@
             </button>
           {{/each}}
         </div>
-        <p class="swse-concept-status-note">Cover is selected by the player or GM. The system does not calculate line of sight or token geometry.</p>
       </div>
 
       <div class="swse-concept-status-block swse-concept-status-block--conditions">
@@ -78,7 +77,7 @@
               {{/each}}
             </div>
             {{#if row.chips.length}}<div class="swse-concept-effective-defense-row__mods">{{#each row.chips as |chip|}}<span class="swse-concept-defense-mod-chip swse-concept-defense-mod-chip--{{chip.tone}}">{{chip.label}} {{chip.valueLabel}}</span>{{/each}}</div>{{/if}}
-            <div class="swse-concept-effective-defense-row__total"><span>Total</span>{{#if row.blocked}}<strong>BLOCK</strong>{{else}}<strong>{{row.effective}}</strong>{{/if}}</div>
+            <div class="swse-concept-effective-defense-row__total"><span>Total</span>{{#if row.blocked}}<strong>BLOCK</strong>{{else if row.hasVariants}}{{#each row.variants as |v|}}<strong title="{{v.label}}">{{v.value}} <small>{{v.label}}</small></strong>{{/each}}{{else}}<strong>{{row.effective}}</strong>{{/if}}</div>
           </article>
         {{/each}}
       </div>

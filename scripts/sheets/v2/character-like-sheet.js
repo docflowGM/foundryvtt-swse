@@ -192,7 +192,17 @@ function buildEffectiveDefensesViewModel(actor, defensePanel = null) {
   const rows = defenses.map((def) => {
     const defenseType = mapDefenseType(def);
     const base = Number(def?.total ?? 10) || 10;
-    const resolved = CombatStatusResolver.resolveTargetDefense(actor, defenseType, base, { attackType: 'ranged' });
+    // Cover/stance are attack-independent; prone is not (+5 vs ranged, -5 vs melee). Do not invent an attack context: resolve both
+    // and show each when they differ. The stored/base defense is never modified.
+    const resolvedRanged = CombatStatusResolver.resolveTargetDefense(actor, defenseType, base, { attackType: 'ranged' });
+    const resolvedMelee = CombatStatusResolver.resolveTargetDefense(actor, defenseType, base, { attackType: 'melee' });
+    const attackDependent = defenseType === 'reflex' && resolvedRanged.value !== resolvedMelee.value;
+    const resolved = attackDependent ? { ...resolvedRanged, mods: resolvedRanged.mods.filter((m) => m.key !== 'prone'), adjustment: resolvedRanged.adjustment - (resolvedRanged.mods.find((m) => m.key === 'prone')?.value ?? 0), value: null } : resolvedRanged;
+    if (attackDependent) resolved.value = base + resolved.adjustment;
+    const variants = attackDependent ? [
+      { label: 'vs Ranged', value: resolvedRanged.value, valueLabel: formatSignedValue(resolvedRanged.value - base) },
+      { label: 'vs Melee', value: resolvedMelee.value, valueLabel: formatSignedValue(resolvedMelee.value - base) }
+    ] : [];
     const chips = Array.isArray(resolved.mods) ? resolved.mods.map((mod) => ({
       key: mod.key || 'mod',
       label: mod.label || 'Modifier',
@@ -211,6 +221,8 @@ function buildEffectiveDefensesViewModel(actor, defensePanel = null) {
       adjustment: Number(resolved.adjustment ?? 0) || 0,
       boosted: (Number(resolved.adjustment ?? 0) || 0) > 0,
       blocked: resolved.blocked === true,
+      variants,
+      hasVariants: variants.length > 0,
       chips,
       parts: [
         { label: 'Base', value: 10, readonly: true },
