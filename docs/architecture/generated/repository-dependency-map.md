@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `5ea1ab7907ebb8ad…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `943a64f7273f4080…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -20,7 +20,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
 | progression | 571 | infrastructure (201), mentor-suggestion (66), actor-core (56), force (33) | `scripts/engine/progression/utils/snapshot-manager.js` (45)<br>`scripts/apps/progression-framework/shell/progression-reconciler.js` (31)<br>`scripts/apps/progression-framework/shell/progression-finalizer.js` (26) | `docs/architecture/v2-contracts/B-PRG-progression.md` |
-| mentor-suggestion | 552 | infrastructure (107), progression (31), actor-core (14), force (8) | `scripts/engine/suggestion/SuggestionService.js` (26)<br>`scripts/engine/mentor/mentor-dialogues.js` (18)<br>`scripts/mentor/mentor-survey-v2/contract.js` (17) | `docs/architecture/v2-contracts/B-MEN-mentor-suggestion.md` |
+| mentor-suggestion | 553 | infrastructure (107), progression (31), actor-core (14), force (8) | `scripts/engine/suggestion/SuggestionService.js` (26)<br>`scripts/engine/mentor/mentor-dialogues.js` (18)<br>`scripts/mentor/mentor-survey-v2/contract.js` (17) | `docs/architecture/v2-contracts/B-MEN-mentor-suggestion.md` |
 
 ## Skills, feats, talents and Force
 
