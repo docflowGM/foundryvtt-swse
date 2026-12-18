@@ -584,7 +584,13 @@ export class SWSEStore extends BaseSWSEAppV2 {
     // Single-flight: concurrent callers share one attempt. `_loaded` is set ONLY after the inventory has actually loaded, so a failed
     // initialization is never mistaken for a ready store (and is never cached as one); the next call retries from scratch.
     if (this._initPromise) {return this._initPromise;}
-    this._initPromise = this._runInitialize().finally(() => { this._initPromise = null; });
+    this._initPromise = this._runInitialize().catch(err => {
+      // An error in ANY phase cannot leave a loaded-but-unusable store cached.
+      this._loaded = false;
+      this.storeInventory = null;
+      this.itemsById.clear();
+      throw err;
+    }).finally(() => { this._initPromise = null; });
     return this._initPromise;
   }
 
@@ -596,7 +602,6 @@ export class SWSEStore extends BaseSWSEAppV2 {
     // PHASE 2: Load inventory (DELEGATED TO ENGINE). Throws a StoreInventoryError carrying the original cause on failure.
     this.storeInventory = null;
     await this._loadStoreInventory();
-    this._loaded = true;
     this.loadingOverlay?.advancePhase?.();
 
     // PHASE 3: Load reviews pack
@@ -611,6 +616,8 @@ export class SWSEStore extends BaseSWSEAppV2 {
     }
     this.loadingOverlay?.advancePhase?.();
 
+    // Ready only after every initialization phase has settled successfully.
+    this._loaded = true;
     // PHASE 5: Mark render as complete (handled in _onRender)
   }
 

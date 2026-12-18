@@ -176,3 +176,27 @@ test('legacy standalone Store has a safe retryable error state when the same inv
     StoreEngine.getInventory = original;
   }
 });
+
+test('Store initialization failure after stock load does not cache a half-initialized instance', async () => {
+  const { SWSEStore } = await import('/systems/foundryvtt-swse/scripts/apps/store/store-main.js');
+  const actor = { id: 'store-late-initialization', name: 'Buyer', system: { credits: 100 }, flags: {}, getFlag: () => null };
+  const store = new SWSEStore(actor, {});
+  let inventories = 0;
+  store._loadStoreInventory = async () => {
+    inventories++;
+    store.storeInventory = { allItems: [], byCategory: new Map() };
+    store.itemsById.set('stale-item', {});
+  };
+  store._loadReviewsData = async () => { throw new Error('REVIEWS_UNAVAILABLE'); };
+  store._generateSuggestionsForAllItems = async () => {};
+  await assert.rejects(() => store._initialize(), /REVIEWS_UNAVAILABLE/);
+  assert.equal(store._loaded, false, 'later errors cannot declare a ready store');
+  assert.equal(store.storeInventory, null, 'partial inventory is removed on failure');
+  assert.equal(store.itemsById.size, 0, 'incomplete catalog indexes are cleared');
+
+  store._loadReviewsData = async () => {};
+  await store._initialize();
+  assert.equal(inventories, 2, 'retry reruns the actual inventory load');
+  assert.equal(store._loaded, true);
+  assert.ok(store.storeInventory, 'successful retry produces inventory');
+});
