@@ -129,7 +129,11 @@ test('Total Cover advisory is before action costs and never refuses the roll', a
   const advisory = rollBody.indexOf('const coverTarget = getTargetActorFromOptions(rollOptions);');
   const action = rollBody.indexOf('let actionOptionSpend = await spendCoreAttackOptionCosts');
   assert.ok(advisory >= 0 && advisory < action);
-  const section = rollBody.slice(advisory, action);
+  // The following equipment readiness refusal is legitimate; the negative
+  // assertion concerns only the Total Cover advisory, not that next gate.
+  const ready = rollBody.indexOf("if (!revalidateAttackSource(actor, weapon, rollOptions, 'attack preparation'))");
+  assert.ok(ready > advisory && ready < action, 'readiness gate is after the advisory');
+  const section = rollBody.slice(advisory, ready);
   assert.match(section, /requiresAdjudication/);
   assert.doesNotMatch(section, /return null;/, 'spatial declarations cannot cancel an attack');
   assert.doesNotMatch(section, /canvas\.|ray\b|walls\.|lineOfSight/i);
