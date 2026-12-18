@@ -23,16 +23,23 @@
           </div>
         </div>
 
-        {{#if template.blocked.length}}
+        {{#if template.isUnsupported}}
           <section class="gpux-validation is-blocked" role="alert" aria-label="Profile unavailable">
-            <h4><i class="fas fa-triangle-exclamation"></i> This profile is currently unavailable.</h4>
+            <h4><i class="fas fa-triangle-exclamation"></i> This profile can't be used for this character.</h4>
+            <ul>{{#each template.blocked}}<li>{{text}}</li>{{/each}}</ul>
             <p>Choose another profile.</p>
             <details>
-              <summary>Show Details</summary>
+              <summary>Technical details</summary>
               <ul>{{#each template.blocked}}
-                <li>{{text}}{{#if detail}} <code>{{detail}}</code>{{/if}}</li>
+                <li><code>{{code}}</code>{{#if detail}} <code>{{detail}}</code>{{/if}}</li>
               {{/each}}</ul>
             </details>
+          </section>
+        {{else if template.hasPendingChoices}}
+          <section class="gpux-validation is-pending" role="status" aria-label="Choices left for you">
+            <h4><i class="fas fa-list-check"></i> Some choices are left for you.</h4>
+            <p>Apply the verified parts of this profile, then finish these in the normal steps:</p>
+            <ul>{{#each template.pendingChoices}}<li>{{text}}{{#if detail}} <small>({{detail}})</small>{{/if}}</li>{{/each}}</ul>
           </section>
         {{/if}}
 
@@ -105,7 +112,7 @@
           </button>
           <p class="gpux-caption">This fills a draft. Your actor is not created until final confirmation.</p>
         {{else}}
-          <button type="button" class="gpux-apply" disabled aria-disabled="true">Profile unavailable</button>
+          <button type="button" class="gpux-apply" disabled aria-disabled="true">Profile unavailable for this character</button>
           <button type="button" class="gpux-back-to-gallery" data-action="previous-step">Choose another profile</button>
         {{/if}}
       </aside>

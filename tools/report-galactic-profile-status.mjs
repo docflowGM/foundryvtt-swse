@@ -5,8 +5,8 @@
  *   node tools/report-galactic-profile-status.mjs           write docs/audits/SWSE_Galactic_Profiles_v3_Certification_Matrix.md
  *   node tools/report-galactic-profile-status.mjs --check   fail if the committed matrix differs from a fresh run
  *
- * Status vocabulary (CLAUDE.md §6). Nothing here can produce FOUNDRY_TESTED or "ready to play": offline Node
- * evidence is capped at PARTIALLY_VERIFIED. A profile is BLOCKED when the compiler fail-closes it.
+ * Status vocabulary: READY (nothing withheld), NEEDS_PLAYER_CHOICES (verified portion applies; listed choices go to V2 steps),
+ * UNSUPPORTED (compiler fail-closes). Nothing here can produce FOUNDRY_TESTED.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,22 +24,26 @@ const { GalacticProfileService } = await import('../scripts/engine/progression/p
 GalacticProfileRegistry._loaded = GalacticProfileRegistry.validateDocument(loadProfilesDoc(), loadSchema());
 
 const GP = {
-  RULING_BLOCKED: 'open ruling (GP-RD-001/010)', ATTRIBUTE_BASIS_UNRESOLVED: 'attribute basis unresolved (GP-RD-009)',
-  SKILL_KEY_UNRESOLVED: 'skill has no V2 key (GP-RD-005)', ITEM_WITHOUT_ID: 'item has no canonical id', ITEM_UNRESOLVED: 'item not in canonical item data',
-  FEAT_UNRESOLVED: 'feat not in canonical feat data', SPECIES_UNRESOLVED: 'species not in canonical data', BACKGROUND_UNRESOLVED: 'background not in canonical data',
+  RULING_BLOCKED: 'open ruling (GP-RD-001/010)', ATTRIBUTE_BASIS_UNRESOLVED: 'ability-score basis (GP-RD-009)',
+  SKILL_KEY_UNRESOLVED: 'skill has no V2 key (GP-RD-005)', SKILL_UNKNOWN: 'skill has no V2 key', ITEM_WITHOUT_ID: 'item has no canonical id (left out)', ITEM_UNRESOLVED: 'item not in canonical item data (left out)',
+  FEAT_UNRESOLVED: 'feat not in canonical feat data (GP-RD-015)', FEAT_AMBIGUOUS: 'feat ambiguous', SPECIES_UNRESOLVED: 'species not in canonical data', BACKGROUND_UNRESOLVED: 'background not in canonical data (GP-RD-014)',
   FORCE_POWER_UNRESOLVED: 'Force power not in canonical data',
   FEAT_PREREQUISITES_UNMET: 'V2 rejects a feat prerequisite (GP-RD-016)', TALENT_PREREQUISITES_UNMET: 'V2 rejects a talent prerequisite (GP-RD-017)',
+  TALENT_UNRESOLVED: 'talent not in canonical data', TALENT_AMBIGUOUS: 'talent ambiguous',
   FEAT_SLOTS_EXCEEDED: 'more feats than V2 entitles', TALENT_SLOTS_EXCEEDED: 'more talents than V2 entitles'
 };
+// Old (pre-repair) status of each profile, from the matrix committed before the soft-lock repair; empty if absent.
+const OLD = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/audits/galactic-profiles-v3-audit-scripts/pre-repair-status.json'), 'utf8')); } catch { return {}; } })();
 
 const doc = loadProfilesDoc();
 const rows = [];
-const counts = { PARTIALLY_VERIFIED: 0, BLOCKED: 0 };
+const counts = { READY: 0, NEEDS_PLAYER_CHOICES: 0, UNSUPPORTED: 0 };
 for (const p of doc.profiles) {
   const actor = { id: 'a', name: 'Pseudo', type: p.subtype === 'droid' ? 'droid' : (p.subtype === 'actor' ? 'character' : 'npc'), items: [], system: { level: 0, skills: {}, attributes: {}, abilities: {} }, flags: {} };
   const r = await GalacticProfileService.compileForShell({ actor, progressionSession: await createSession(p.subtype) }, p.profileId);
   const blocked = [...new Set(r.blocked.map(b => b.code))].sort();
-  const status = r.ok ? 'PARTIALLY_VERIFIED' : 'BLOCKED';
+  const pend = [...new Set((r.pending || []).map(b => b.code))].sort();
+  const status = !r.ok ? 'UNSUPPORTED' : (r.verdict === 'needsChoices' ? 'NEEDS_PLAYER_CHOICES' : 'READY');
   counts[status] += 1;
   const held = [];
   if (r.deferred?.forcePowers) held.push('Force powers held (Force Training not legally present)');
@@ -48,7 +52,7 @@ for (const p of doc.profiles) {
   const extra = [];
   if (p.subtype === 'droid' && r.ok) extra.push(`V2 quote OK ${r.resolved.droid.total} cr; installation dry-check OK`);
   if (r.diagnostics.some(d => d.code === 'ATTRIBUTE_BASIS_MOOT')) extra.push('attribute basis moot (species has no ability modifiers)');
-  rows.push(`| \`${p.profileId}\` | ${p.subtype} | ${status} | ${blocked.map(c => GP[c] ?? c).join('; ') || '—'} | ${[...extra, ...held].join('; ') || '—'} |`);
+  rows.push(`| \`${p.profileId}\` | ${p.subtype} | ${OLD[p.profileId] ?? '—'} | ${status} | ${blocked.map(c => GP[c] ?? c).join('; ') || '—'} | ${pend.map(c => GP[c] ?? c).join('; ') || '—'} | ${[...extra, ...held].join('; ') || '—'} |`);
 }
 
 const md = `# Galactic Profiles v3 — Certification Matrix (generated)
@@ -57,10 +61,10 @@ const md = `# Galactic Profiles v3 — Certification Matrix (generated)
 
 **Evidence ceiling:** offline Node only, through the PRODUCTION \`GalacticProfileService\` with V2's real registries, \`AbilityEngine\`/\`PrerequisiteChecker\`, \`FeatChoiceResolver\`, the class-grant ledger, the Feat step's entitlement rule, \`TalentCadenceEngine\`, the droid quote and installation services, initialised from the repository's real pack data. \`PARTIALLY_VERIFIED\` means the profile passed all of those and is **not** certified: Force-tree talent access (held for V2's tree authority), a live \`Actor\`/\`ActorEngine\` application and rollback, rendering, and the world database are verified only in Foundry v13 (\`FOUNDRY_TESTED\`: **0 of 41**). No profile is \`publishableAsReadyToPlay\`.
 
-Totals: **${counts.PARTIALLY_VERIFIED} PARTIALLY_VERIFIED**, **${counts.BLOCKED} BLOCKED**, 0 FOUNDRY_TESTED, 0 ready-to-play (of ${doc.profiles.length}).
+Applicable offline (**READY** + **NEEDS_PLAYER_CHOICES**): **${counts.READY + counts.NEEDS_PLAYER_CHOICES} of ${doc.profiles.length}** — READY ${counts.READY}, NEEDS_PLAYER_CHOICES ${counts.NEEDS_PLAYER_CHOICES}, UNSUPPORTED ${counts.UNSUPPORTED}. FOUNDRY_TESTED: 0. Applicability is not certification: a NEEDS_PLAYER_CHOICES profile applies its verified portion and leaves the listed choices to the ordinary V2 steps.
 
-| Profile | Subtype | Status | Blocked by (fail-closed) | Notes |
-|---|---|---|---|---|
+| Profile | Subtype | Previous status | Status (offline) | Unsupported because (fail-closed) | Left to the player (not granted) | Notes |
+|---|---|---|---|---|---|---|
 ${rows.join('\n')}
 `;
 
@@ -70,5 +74,5 @@ if (process.argv.includes('--check')) {
   console.log('certification matrix is current');
 } else {
   fs.writeFileSync(OUT, md);
-  console.log(`wrote ${path.relative(ROOT, OUT)} — ${counts.PARTIALLY_VERIFIED} partially verified, ${counts.BLOCKED} blocked`);
+  console.log(`wrote ${path.relative(ROOT, OUT)} — ${counts.READY} ready, ${counts.NEEDS_PLAYER_CHOICES} need player choices, ${counts.UNSUPPORTED} unsupported`);
 }

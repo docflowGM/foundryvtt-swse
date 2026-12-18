@@ -27,50 +27,51 @@ async function compileVia(profile) {
   return GalacticProfileService.compileForShell({ actor, progressionSession: await createSession(profile.subtype) }, profile.profileId);
 }
 const codes = r => [...new Set(r.blocked.map(b => b.code))].sort();
+const pendingCodes = r => [...new Set(r.pending.map(b => b.code))].sort();
 
 /** Pinned outcome through the production service. Every non-empty entry is an explicit, explained refusal. */
 const EXPECTED = {
-  'jedi_guardian': ["ATTRIBUTE_BASIS_UNRESOLVED"],
-  'jedi_consular': ["ATTRIBUTE_BASIS_UNRESOLVED"],
-  'jedi_defender': [],
-  'jedi_sentinel': ["ATTRIBUTE_BASIS_UNRESOLVED", "FORCE_POWER_UNRESOLVED"],
-  'noble_diplomat': ["ATTRIBUTE_BASIS_UNRESOLVED"],
-  'noble_leader': [],
-  'noble_aristocrat': ["ATTRIBUTE_BASIS_UNRESOLVED"],
-  'noble_duelist': ["ATTRIBUTE_BASIS_UNRESOLVED", "FEAT_UNRESOLVED"],
-  'soldier-guard': ["FEAT_UNRESOLVED"],
-  'scout-pathfinder': ["FEAT_UNRESOLVED"],
-  'laborer-worker': ["FEAT_UNRESOLVED", "SKILL_KEY_UNRESOLVED"],
-  'beast-wolf': ["ATTRIBUTE_BASIS_UNRESOLVED", "RULING_BLOCKED", "SPECIES_UNRESOLVED"],
-  'beast-bear': ["ATTRIBUTE_BASIS_UNRESOLVED", "RULING_BLOCKED", "SPECIES_UNRESOLVED"],
-  'nonheroic_worker': [],
-  'nonheroic_trooper': [],
-  'nonheroic_criminal': [],
-  'nonheroic_merchant': [],
-  'nonheroic_police': [],
-  'scoundrel_pistoleer': [],
-  'scoundrel_skill_monkey': ["ATTRIBUTE_BASIS_UNRESOLVED"],
-  'scoundrel_knuckledragger': ["ATTRIBUTE_BASIS_UNRESOLVED", "FEAT_PREREQUISITES_UNMET"],
-  'scoundrel_outlaw': ["ATTRIBUTE_BASIS_UNRESOLVED"],
-  'scoundrel_brigand': ["ATTRIBUTE_BASIS_UNRESOLVED", "ITEM_WITHOUT_ID"],
-  'scout_sniper': ["ATTRIBUTE_BASIS_UNRESOLVED"],
-  'scout_engineer': ["ATTRIBUTE_BASIS_UNRESOLVED"],
-  'scout_pistoleer': ["ITEM_UNRESOLVED"],
-  'scout_survivalist': ["ATTRIBUTE_BASIS_UNRESOLVED"],
-  'scout_infiltrator': ["ATTRIBUTE_BASIS_UNRESOLVED"],
-  'soldier_rifleman': ["ATTRIBUTE_BASIS_UNRESOLVED", "ITEM_WITHOUT_ID", "TALENT_PREREQUISITES_UNMET"],
-  'soldier_gunner': [],
-  'soldier_brawler': ["FEAT_UNRESOLVED"],
-  'soldier_tank': ["ATTRIBUTE_BASIS_UNRESOLVED"],
-  'soldier_commando': ["ATTRIBUTE_BASIS_UNRESOLVED"],
-  'droid_scout_dex_recon_probe': [],
-  'droid_scout_int_astromech_pathfinder': [],
-  'droid_soldier_dex_security_enforcer': [],
-  'droid_soldier_str_industrial_vanguard': [],
-  'droid_noble_int_medical_coordinator': [],
-  'droid_noble_cha_protocol_envoy': [],
-  'droid_scoundrel_cha_service_operative': [],
-  'droid_scoundrel_dex_systems_infiltrator': [],
+  'jedi_guardian': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED"] },
+  'jedi_consular': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED"] },
+  'jedi_defender': { blocked: [], pending: [] },
+  'jedi_sentinel': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED", "FORCE_POWER_UNRESOLVED"] },
+  'noble_diplomat': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED"] },
+  'noble_leader': { blocked: [], pending: [] },
+  'noble_aristocrat': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED"] },
+  'noble_duelist': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED", "FEAT_UNRESOLVED"] },
+  'soldier-guard': { blocked: [], pending: ["FEAT_UNRESOLVED"] },
+  'scout-pathfinder': { blocked: [], pending: ["FEAT_UNRESOLVED"] },
+  'laborer-worker': { blocked: [], pending: ["FEAT_UNRESOLVED", "SKILL_KEY_UNRESOLVED"] },
+  'beast-wolf': { blocked: ["RULING_BLOCKED", "SPECIES_UNRESOLVED"], pending: ["ATTRIBUTE_BASIS_UNRESOLVED"] },
+  'beast-bear': { blocked: ["RULING_BLOCKED", "SPECIES_UNRESOLVED"], pending: ["ATTRIBUTE_BASIS_UNRESOLVED"] },
+  'nonheroic_worker': { blocked: [], pending: [] },
+  'nonheroic_trooper': { blocked: [], pending: [] },
+  'nonheroic_criminal': { blocked: [], pending: [] },
+  'nonheroic_merchant': { blocked: [], pending: [] },
+  'nonheroic_police': { blocked: [], pending: [] },
+  'scoundrel_pistoleer': { blocked: [], pending: [] },
+  'scoundrel_skill_monkey': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED"] },
+  'scoundrel_knuckledragger': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED", "FEAT_PREREQUISITES_UNMET"] },
+  'scoundrel_outlaw': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED"] },
+  'scoundrel_brigand': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED", "ITEM_WITHOUT_ID"] },
+  'scout_sniper': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED"] },
+  'scout_engineer': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED"] },
+  'scout_pistoleer': { blocked: [], pending: ["ITEM_UNRESOLVED"] },
+  'scout_survivalist': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED"] },
+  'scout_infiltrator': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED"] },
+  'soldier_rifleman': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED", "ITEM_WITHOUT_ID", "TALENT_PREREQUISITES_UNMET"] },
+  'soldier_gunner': { blocked: [], pending: [] },
+  'soldier_brawler': { blocked: [], pending: ["FEAT_UNRESOLVED"] },
+  'soldier_tank': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED"] },
+  'soldier_commando': { blocked: [], pending: ["ATTRIBUTE_BASIS_UNRESOLVED"] },
+  'droid_scout_dex_recon_probe': { blocked: [], pending: [] },
+  'droid_scout_int_astromech_pathfinder': { blocked: [], pending: [] },
+  'droid_soldier_dex_security_enforcer': { blocked: [], pending: [] },
+  'droid_soldier_str_industrial_vanguard': { blocked: [], pending: [] },
+  'droid_noble_int_medical_coordinator': { blocked: [], pending: [] },
+  'droid_noble_cha_protocol_envoy': { blocked: [], pending: [] },
+  'droid_scoundrel_cha_service_operative': { blocked: [], pending: [] },
+  'droid_scoundrel_dex_systems_infiltrator': { blocked: [], pending: [] }
 };
 
 test('every one of the 41 profiles has a pinned production-service outcome', () => {
@@ -80,7 +81,8 @@ test('every one of the 41 profiles has a pinned production-service outcome', () 
 for (const p of doc.profiles) {
   test(`service: ${p.profileId} [${p.subtype}]`, async () => {
     const r = await compileVia(clone(p));
-    assert.deepEqual(codes(r), EXPECTED[p.profileId], JSON.stringify(r.blocked));
+    assert.deepEqual(codes(r), EXPECTED[p.profileId].blocked, JSON.stringify(r.blocked));
+    assert.deepEqual([...new Set(r.pending.map(b => b.code))].sort(), EXPECTED[p.profileId].pending, JSON.stringify(r.pending));
   });
 }
 
@@ -97,9 +99,11 @@ test('all eight droids pass through V2 acquisition, entitlement, quote and insta
 
 test('prerequisites are V2\'s verdict: Weapon Finesse needs BAB +1 and a level-1 Scoundrel has +0 (fail closed)', async () => {
   const r = await compileVia(byId('scoundrel_knuckledragger'));
-  const b = r.blocked.find(x => x.code === 'FEAT_PREREQUISITES_UNMET');
-  assert.ok(b, JSON.stringify(r.blocked));
+  const b = r.pending.find(x => x.code === 'FEAT_PREREQUISITES_UNMET');
+  assert.ok(b, JSON.stringify(r.pending));
   assert.match(b.detail, /Weapon Finesse: Requires BAB \+1/);
+  assert.equal(r.ok, true, 'the feat is withheld, not granted; the profile stays usable');
+  assert.equal(r.draft.feats.some(f => f.name === 'Weapon Finesse'), false);
 });
 
 test('prerequisites: an authored illegal feat blocks; the same feat is legal once its prerequisite is class-granted', async () => {
@@ -107,12 +111,12 @@ test('prerequisites: an authored illegal feat blocks; the same feat is legal onc
   const scout = byId('droid_scout_int_astromech_pathfinder');
   scout.choices.feats.push({ name: 'Force Training', sourceIds: ['9b7b869a86f39190'] });
   const bad = await compileVia(scout);
-  assert.ok(codes(bad).includes('FEAT_PREREQUISITES_UNMET') || codes(bad).includes('FEAT_SLOTS_EXCEEDED'), JSON.stringify(bad.blocked));
-  assert.ok(bad.blocked.some(b => /Force Training/.test(b.detail)));
+  assert.ok(pendingCodes(bad).includes('FEAT_PREREQUISITES_UNMET') || codes(bad).includes('FEAT_SLOTS_EXCEEDED'), JSON.stringify([bad.pending, bad.blocked]));
+  assert.equal(bad.draft.feats.some(f => f.name === 'Force Training'), false, 'an illegal feat is never granted');
   const jedi = byId('jedi_defender');
   jedi.choices.feats = [{ name: 'Force Training', sourceIds: ['9b7b869a86f39190'] }];
   const ok = await compileVia(jedi);
-  assert.equal(codes(ok).includes('FEAT_PREREQUISITES_UNMET'), false, JSON.stringify(ok.blocked));
+  assert.equal(pendingCodes(ok).includes('FEAT_PREREQUISITES_UNMET'), false, JSON.stringify(ok.pending));
   assert.equal(ok.draft.feats.some(f => f.name === 'Force Training'), true);
 });
 
@@ -132,7 +136,9 @@ test('parameterized feat choices are validated by FeatChoiceResolver: a real opt
   assert.equal(sf.system.choiceResolved, true);
   const bad = byId('droid_scout_int_astromech_pathfinder');
   bad.choices.feats = [{ name: 'Skill Focus (Basket Weaving)', sourceIds: ['skill-focus-(basket-weaving)'] }];
-  assert.ok(codes(await compileVia(bad)).includes('FEAT_UNRESOLVED'));
+  const rb = await compileVia(bad);
+  assert.ok(pendingCodes(rb).includes('FEAT_UNRESOLVED'));
+  assert.deepEqual(rb.draft.feats, []);
 });
 
 test('talents: tree access and prerequisites come from V2 (Mechanized Rider legal for a Scout; Force Focus held for the tree authority)', async () => {
@@ -144,8 +150,9 @@ test('talents: tree access and prerequisites come from V2 (Mechanized Rider lega
 
 test('GP-RD-002: Commanding Presence is blocked by V2\'s own (name-keyed) prerequisite authority, with its verdict preserved', async () => {
   const r = await compileVia(byId('soldier_rifleman'));
-  const b = r.blocked.find(x => x.code === 'TALENT_PREREQUISITES_UNMET');
-  assert.ok(b, JSON.stringify(r.blocked));
+  const b = r.pending.find(x => x.code === 'TALENT_PREREQUISITES_UNMET');
+  assert.ok(b, JSON.stringify(r.pending));
+  assert.equal(r.draft.talents.some(t => /Commanding Presence/.test(t.name)), false);
   assert.match(b.detail, /Born Leader/);   // the OTHER same-name talent's requirements: a V2 authority collision, reported not hidden
 });
 

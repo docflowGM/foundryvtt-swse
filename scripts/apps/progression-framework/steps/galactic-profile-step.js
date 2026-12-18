@@ -1,6 +1,7 @@
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { GalacticProfileRegistry } from '/systems/foundryvtt-swse/scripts/engine/progression/profile/galactic-profile-registry.js';
 import { GalacticProfileService } from '/systems/foundryvtt-swse/scripts/engine/progression/profile/galactic-profile-service.js';
+import { logProfileEvent } from '/systems/foundryvtt-swse/scripts/engine/progression/profile/galactic-profile-diagnostics.js';
 import { getProfileApplication } from '/systems/foundryvtt-swse/scripts/engine/progression/profile/galactic-profile-apply.js';
 import { getStepMentorContext, handleAskMentor, setSessionMentorContext } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/steps/mentor-step-integration.js';
 import { getMentorForClass, getMentorKey, resolveMentorData } from '/systems/foundryvtt-swse/scripts/engine/mentor/mentor-dialogues.js';
@@ -220,9 +221,42 @@ const BLOCK_COPY = {
   FEAT_AMBIGUOUS: 'A listed feat matches more than one canonical feat.',
   TALENT_UNRESOLVED: 'A listed talent could not be matched to a canonical talent.',
   TALENT_AMBIGUOUS: 'A listed talent matches more than one canonical talent.',
+  CLASS_UNRESOLVED: 'The listed class is not in the canonical class data.',
+  COMPILE_ERROR: 'This profile could not be checked right now. Try again, or choose another profile.',
+  FEAT_SLOTS_EXCEEDED: 'This profile lists more feats than a new character is entitled to.',
+  TALENT_SLOTS_EXCEEDED: 'This profile lists more talents than a new character is entitled to.',
   SUBTYPE_MISMATCH: 'This profile is for a different kind of character than the one being created.',
   UNKNOWN_SUBTYPE: 'This profile has an unknown character type.',
 };
+/** Player-facing wording for a recoverable gap: what is left for the player, never raw engine terms. */
+const PENDING_COPY = {
+  ATTRIBUTE_BASIS_UNRESOLVED: 'Ability scores: this profile\'s listed scores are not confirmed as base scores, so you will generate your own in the Attributes step.',
+  FEAT_UNRESOLVED: 'A listed feat is not available as written. Choose a feat in its place.',
+  FEAT_AMBIGUOUS: 'A listed feat matches more than one feat. Choose the one you want.',
+  FEAT_PREREQUISITES_UNMET: 'A listed feat is not legal at this point. Choose a feat you qualify for.',
+  TALENT_UNRESOLVED: 'A listed talent is not available as written. Choose a talent in its place.',
+  TALENT_AMBIGUOUS: 'A listed talent matches more than one talent. Choose the one you want.',
+  TALENT_PREREQUISITES_UNMET: 'A listed talent is not legal at this point. Choose a talent you qualify for.',
+  SKILL_KEY_UNRESOLVED: 'A listed skill does not exist in this ruleset. Pick the skill you want in the Skills step.',
+  SKILL_UNKNOWN: 'A listed skill does not exist in this ruleset. Pick the skill you want in the Skills step.',
+  FORCE_POWER_UNRESOLVED: 'A listed Force power is not available as written. Choose your Force powers in their step.',
+  BACKGROUND_UNRESOLVED: 'The listed background is not available. Choose a background.',
+  ITEM_WITHOUT_ID: 'A listed item could not be matched to the equipment lists and is left out.',
+  ITEM_UNRESOLVED: 'A listed item could not be matched to the equipment lists and is left out.',
+  ITEM_AMBIGUOUS: 'A listed item matches more than one item and is left out.',
+};
+function describePending(pending = []) {
+  const seen = new Set();
+  const out = [];
+  for (const p of pending) {
+    const text = PENDING_COPY[p.code] || 'One listed choice is left for you to make.';
+    const key = `${p.code}|${p.detail}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ code: p.code, text, detail: p.detail, stepId: p.stepId || null });
+  }
+  return out;
+}
 function describeBlocked(blocked = []) {
   return blocked.map(b => ({ code: b.code, text: BLOCK_COPY[b.code] || 'This profile cannot be applied yet.', detail: b.detail }));
 }
@@ -259,7 +293,12 @@ function formatProfileForCard(profile, state, dialogue = '') {
 }
 
 function formatProfileReview(profile, compiled, dialogue, application) {
-  const business = (compiled?.open || []).map(nodeBusiness);
+  // One row per step: several reasons for the same step are one piece of work for the player.
+  const byStep = new Map();
+  for (const o of compiled?.open || []) if (!byStep.has(o.stepId)) byStep.set(o.stepId, o);
+  const business = [...byStep.values()].map(nodeBusiness);
+  const pendingList = describePending(compiled?.pending);
+  const status = !compiled?.ok ? 'unsupported' : (compiled?.verdict === 'needsChoices' ? 'needsChoices' : 'ready');
   const isApplied = !!application && application.profileId === profile.profileId && application.revision === profile.revision && application.digest === compiled?.digest;
   const notes = [];
   for (const o of compiled?.open || []) if (REASON_COPY[o.reason]) notes.push(REASON_COPY[o.reason]);
@@ -290,6 +329,12 @@ function formatProfileReview(profile, compiled, dialogue, application) {
     isClean: !!compiled?.ok && business.length === 0,
     reconciliationNotes: notes,
     blocked: describeBlocked(compiled?.blocked),
+    pendingChoices: pendingList,
+    hasPendingChoices: pendingList.length > 0,
+    status,
+    statusLabel: status === 'ready' ? 'Ready to apply' : status === 'needsChoices' ? 'Needs your choices' : 'Unavailable',
+    isUnsupported: status === 'unsupported',
+    // Recoverable gaps never disable Apply; only an unsupported verdict does.
     canApply: !!compiled?.ok,
     isApplied,
     applyLabel: isApplied ? 'Profile Applied' : 'Apply Profile',
@@ -473,6 +518,7 @@ export class ProfileArchetypeStep extends GalacticProfileBaseStep {
       if (empty) empty.hidden = visible > 0 || cards.length === 0;
     };
 
+    this._annotateEligibility(shell, root);
     input.value = this._gallerySearch || '';
     if (input.dataset.profileSearchBound !== 'true') {
       input.dataset.profileSearchBound = 'true';
@@ -482,6 +528,37 @@ export class ProfileArchetypeStep extends GalacticProfileBaseStep {
       });
     }
     applySearch();
+  }
+
+  /**
+   * Eligibility badges from the COMPILER's own verdicts (no separate calculation). Runs after the gallery is painted,
+   * one profile at a time, updates existing DOM only (no re-render) and is bounded to the catalogue.
+   * Verdicts are cached per profile revision + subtype; a refused/failed compile is retried next time.
+   */
+  async _annotateEligibility(shell, root) {
+    const subtype = sessionSubtype(shell);
+    this._verdicts ??= new Map();
+    const run = (this._eligibilityRun = (this._eligibilityRun || 0) + 1);
+    const LABEL = { ready: 'Ready to apply', needsChoices: 'Requires your choices', unsupported: 'Unavailable' };
+    for (const profile of this._profiles) {
+      if (run !== this._eligibilityRun || !root.isConnected) return;
+      const key = `${profile.profileId}@${profile.revision}|${subtype}`;
+      let verdict = this._verdicts.get(key);
+      if (!verdict) {
+        try {
+          const compiled = await GalacticProfileService.compileForShell(shell, profile.profileId);
+          verdict = compiled?.ok ? (compiled.verdict === 'needsChoices' ? 'needsChoices' : 'ready') : 'unsupported';
+          if (compiled?.blocked?.some(b => b.code === 'NO_SESSION' || b.code === 'PROFILE_NOT_FOUND_OR_INVALID')) verdict = null;
+        } catch (err) {
+          verdict = null;
+          logProfileEvent('warn', 'eligibility.failed', { profileId: profile.profileId, code: 'COMPILE_ERROR', detail: err?.message }, `eligibility|${profile.profileId}|${err?.message}`);
+        }
+        if (verdict) this._verdicts.set(key, verdict);
+      }
+      const badge = verdict && root.querySelector(`[data-profile-template-id="${CSS.escape(profile.profileId)}"] [data-profile-status]`);
+      if (badge) { badge.textContent = LABEL[verdict]; badge.dataset.profileStatus = verdict; badge.hidden = false; }
+      await new Promise(resolve => setTimeout(resolve, 0));
+    }
   }
 
   async handleAction(action, event, target, shell) {
@@ -516,10 +593,14 @@ export class ProfileReviewStep extends GalacticProfileBaseStep {
 
   async _compiled(shell, profile) {
     const app = getProfileApplication(shell.progressionSession);
-    const key = `${profile.profileId}@${profile.revision}|${shell.progressionSession.subtype}|${app?.digest ?? ''}`;
+    // Keyed on everything a verdict can depend on: the profile, the subtype, what is applied, AND the session's last
+    // modification (a changed draft must be re-evaluated). A refused compile is never cached, so a transient
+    // authority failure cannot leave a profile permanently unavailable.
+    const session = shell.progressionSession;
+    const key = `${profile.profileId}@${profile.revision}|${session.subtype}|${app?.digest ?? ''}|${session.lastModifiedAt ?? ''}`;
     if (this._compiledCache?.key === key) return this._compiledCache.compiled;
     const compiled = await GalacticProfileService.compileForShell(shell, profile.profileId);
-    this._compiledCache = { key, compiled };
+    this._compiledCache = compiled?.ok ? { key, compiled } : null;
     return compiled;
   }
 
@@ -532,7 +613,8 @@ export class ProfileReviewStep extends GalacticProfileBaseStep {
     const dialogueData = await loadProfileDialogues();
     const compiled = await this._compiled(shell, profile).catch(err => {
       swseLogger.warn('[GalacticProfile] Review compile failed', { profileId: profile.profileId, error: err?.message || String(err) });
-      return { ok: false, blocked: [{ code: 'COMPILE_ERROR', detail: err?.message || String(err) }], open: [], diagnostics: [] };
+      logProfileEvent('error', 'compile.error', { profileId: profile.profileId, code: 'COMPILE_ERROR', detail: err?.message || String(err) }, `compile.error|${profile.profileId}|${err?.message}`);
+      return { ok: false, verdict: 'unsupported', pending: [], blocked: [{ code: 'COMPILE_ERROR', detail: err?.message || String(err) }], open: [], diagnostics: [] };
     });
     const review = formatProfileReview(profile, compiled, findProfileDialogue(dialogueData, profile, 'confirmation'), getProfileApplication(shell.progressionSession));
     review.characterName = state.characterName || '';
@@ -601,7 +683,7 @@ export class ProfileReviewStep extends GalacticProfileBaseStep {
       const result = await GalacticProfileService.applyForShell(shell, state.templateId);
       this._compiledCache = null;
       if (!result.ok) {
-        ui?.notifications?.warn?.(result.code === 'COMPILE_BLOCKED' ? 'This profile cannot be applied yet. See the reasons on the review page.' : `Profile not applied (${result.code}).`);
+        ui?.notifications?.warn?.(result.code === 'COMPILE_BLOCKED' ? 'This profile cannot be used for this character. See the reason on the review page.' : 'The profile could not be applied. Nothing was changed.');
         await shell?.requestRender?.({ preserveScroll: true, reason: 'galactic-profile-apply-blocked', structural: true });
         return false;
       }
@@ -609,7 +691,10 @@ export class ProfileReviewStep extends GalacticProfileBaseStep {
       if (result.kept?.length) note.push(`kept your edits to: ${result.kept.join(', ')}`);
       if (result.replaced?.length) note.push(`replaced: ${result.replaced.map(r => r.key).join(', ')}`);
       if (note.length) ui?.notifications?.info?.(`Profile applied — ${note.join('; ')}.`);
+      if (result.compiled?.verdict === 'needsChoices') ui?.notifications?.info?.('Profile applied. A few choices are left for you to complete.');
+      if (result.persisted === false) ui?.notifications?.warn?.('Profile applied, but your progress could not be saved for resume. Finish this session without closing it.');
       const target = (result.application?.open || []).find(o => NODE_BUSINESS_COPY[o.stepId]?.blocking !== false)?.stepId || (result.application?.open || [])[0]?.stepId || null;
+      logProfileEvent('info', 'navigate', { profileId: state.templateId, target: target || 'summary', correlationId: result.correlationId });
       await this._goToStep(shell, target);
       return true;
     } finally {

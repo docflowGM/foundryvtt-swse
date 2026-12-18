@@ -5882,3 +5882,10 @@ Given by the project owner (Doc) as an invariant of the whole feat and talent im
 - **Recommended ruling:** none.
 - **Implementation impact:** engineering defect D-12 (two disagreeing sources for one fact) is in the Playtest Bot defect queue regardless of the answer; the content of the single source waits for this ruling. Oracle claim `feats.starting-class-feats` for Scout stays an unverified-oracle disagreement.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank)
+
+
+## GP-RD-009 / 014 / 015 / 016 / 017 — implementation update (2026-12-18, Galactic Profile soft-lock repair)
+- **Status unchanged:** `DEFERRED_RULES_REVIEW`; no ruling was made. Original questions above are preserved.
+- **What changed:** these gaps no longer disable the whole profile. The affected choice is withheld (never granted or guessed) and left to the existing V2 step that owns it (Attributes, General Feat, Class Talent, Skills, Background). See `SWSE_Galactic_Profiles_v3_Softlock_Repair.md`.
+- **Still needed from the owner:** per-profile `base`/`final` for the 20 GP-RD-009 profiles (would let their arrays pre-fill instead of routing to the Attributes step); GP-RD-015 option mapping for `noble_duelist` / `soldier_brawler`; GP-RD-005 skill mapping for `laborer-worker`; item identities for "Clips" (no canonical item) and the vehicle-pack speeder bike on `scout_pistoleer`.
+- **Resolution:** (blank)

@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `0daeb6680b7b3fa6a347c55ac5f680e03d90a2f663ee71343ece9f140f15e28a`
-- Tracked files: **8563**; directories: **651**; graph nodes: **8335**; graph edges: **29787**
+- Source tree digest: `7b30905f03b02f7d0b021592cb57148b421b395fd5dcbbe8c1d1fc25bcc0a4c3`
+- Tracked files: **8567**; directories: **651**; graph nodes: **8339**; graph edges: **29806**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2253 |
-| `docs` | 1501 |
-| `tests` | 1278 |
+| `scripts` | 2254 |
+| `docs` | 1503 |
+| `tests` | 1279 |
 | `data` | 1110 |
 | `assets` | 929 |
 | `tools` | 600 |
@@ -34,7 +34,7 @@
 |---|---:|
 | feats | 784 |
 | vehicles | 776 |
-| progression | 571 |
+| progression | 573 |
 | mentor-suggestion | 552 |
 | combat | 471 |
 | droids | 466 |
@@ -46,7 +46,7 @@
 | species | 266 |
 | not-in-census | 228 |
 | actor-core | 214 |
-| galactic-profiles | 208 |
+| galactic-profiles | 210 |
 | npc-followers | 193 |
 | games | 185 |
 | store-economy | 178 |
@@ -161,16 +161,16 @@ data/  (1110)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1501)
+docs/  (1503)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1228)
+  audits/  (1230)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     droids/  (119)
     evidence/  (2)
     force-v2/  (36)
-    galactic-profiles-v3-audit-scripts/  (11)
+    galactic-profiles-v3-audit-scripts/  (12)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (20)
@@ -200,7 +200,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2253)
+scripts/  (2254)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -255,7 +255,7 @@ scripts/  (2253)
     followers/  (6)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (870)
+  engine/  (871)
     HP/  (3)
     abilities/  (36)
     actions/  (6)
@@ -290,7 +290,7 @@ scripts/  (2253)
     mentor/  (33)
     npc-legal-review/  (2)
     poison/  (3)
-    progression/  (164)
+    progression/  (165)
     registries/  (3)
     repair/  (1)
     resolution/  (1)
@@ -464,7 +464,7 @@ templates/  (513)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1278)
+tests/  (1279)
   contract-gap-specs/  (11)
   fixtures/  (15)
     skill-engine/  (1)

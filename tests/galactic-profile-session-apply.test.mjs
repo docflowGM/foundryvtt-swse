@@ -41,7 +41,7 @@ test('Apply is idempotent: same profile twice duplicates nothing and does not to
 test('Apply refuses blocked compiles and subtype mismatches and never mutates the session', async () => {
   const s = await createSession('actor');
   const before = JSON.stringify(s.draftSelections);
-  assert.equal(applyCompiledProfile(s, await compile(byId('scout_sniper'))).code, 'COMPILE_BLOCKED');
+  assert.equal(applyCompiledProfile(s, await compile(byId('beast-wolf'))).code, 'COMPILE_BLOCKED');
   const droid = await compile(byId('droid_scout_int_astromech_pathfinder'));
   assert.equal(droid.ok, true);
   assert.equal(applyCompiledProfile(s, droid).code, 'SUBTYPE_MISMATCH');

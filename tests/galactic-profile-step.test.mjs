@@ -138,14 +138,14 @@ test('Review: no onStepExit apply; Next stays blocked until the explicit Apply; 
   } finally { GalacticProfileService.applyForShell = original; }
 });
 
-test('a blocked profile cannot be applied and leaves the session untouched', async () => {
-  const { shell } = await makeShell('actor');
+test('an unsupported profile cannot be applied and leaves the session untouched', async () => {
+  const { shell } = await makeShell('beast');
   const review = step(ProfileReviewStep, 'profile-review', shell);
   await review._ensureProfileData(shell);
-  shell.progressionSession.profileSelection = { classId: 'scout', templateId: 'scout_sniper' };
+  shell.progressionSession.profileSelection = { classId: 'beast', templateId: 'beast-wolf' };
   const original = GalacticProfileService.applyForShell;
   GalacticProfileService.applyForShell = async (sh, id) => {
-    const compiled = await compileProfile(doc.profiles.find(p => p.profileId === id), { sessionSubtype: 'actor', resolvers, settings: { droidConstructionCredits: 1000 } });
+    const compiled = await compileProfile(doc.profiles.find(p => p.profileId === id), { sessionSubtype: 'beast', resolvers, settings: { droidConstructionCredits: 1000 } });
     return compiled.ok ? applyCompiledProfile(sh.progressionSession, compiled) : { ok: false, code: 'COMPILE_BLOCKED', compiled };
   };
   globalThis.ui = { notifications: { warn() {}, info() {} } };
