@@ -255,6 +255,9 @@ export class TalentStep extends ProgressionStepPlugin {
 
   /** Required selection may advance only once its canonical tree catalog is ready. */
   getHydrationState() {
+    if (this._treeLoadInFlight) {
+      return { state: 'loading', reason: 'tree-graph', message: 'Loading talent graph…' };
+    }
     return { ...this._hydration };
   }
 
@@ -3438,7 +3441,8 @@ export class TalentStep extends ProgressionStepPlugin {
 
   validate() {
     const issues = [];
-    if (this._hydration.state !== 'ready') issues.push(this._hydration.message || 'Talent trees are not ready.');
+    const hydration = this.getHydrationState();
+    if (hydration.state !== 'ready') issues.push(hydration.message || 'Talent trees are not ready.');
 
     if (!this._selectedTalentId) {
       issues.push('No talent selected');
@@ -3452,7 +3456,8 @@ export class TalentStep extends ProgressionStepPlugin {
   }
 
   getBlockingIssues() {
-    if (this._hydration.state !== 'ready') return [this._hydration.message || 'Talent trees are still loading.'];
+    const hydration = this.getHydrationState();
+    if (hydration.state !== 'ready') return [hydration.message || 'Talent trees are still loading.'];
     if (this._graphError) return [this._graphError];
     if (!this._selectedTalentId) {
       return [`Select a ${this._slotTypeLabel()} Talent`];
