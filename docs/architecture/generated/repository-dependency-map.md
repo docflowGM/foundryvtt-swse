@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `1310029906039b2e…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `c052704cecb6900e…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -19,8 +19,8 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| progression | 575 | infrastructure (201), mentor-suggestion (66), actor-core (57), force (33) | `scripts/engine/progression/utils/snapshot-manager.js` (45)<br>`scripts/apps/progression-framework/shell/progression-reconciler.js` (31)<br>`scripts/apps/progression-framework/shell/progression-finalizer.js` (27) | `docs/architecture/v2-contracts/B-PRG-progression.md` |
-| mentor-suggestion | 552 | infrastructure (107), progression (31), actor-core (14), force (8) | `scripts/engine/suggestion/SuggestionService.js` (26)<br>`scripts/engine/mentor/mentor-dialogues.js` (18)<br>`scripts/mentor/mentor-survey-v2/contract.js` (17) | `docs/architecture/v2-contracts/B-MEN-mentor-suggestion.md` |
+| progression | 579 | infrastructure (201), mentor-suggestion (66), actor-core (57), force (33) | `scripts/engine/progression/utils/snapshot-manager.js` (45)<br>`scripts/apps/progression-framework/shell/progression-reconciler.js` (31)<br>`scripts/apps/progression-framework/shell/progression-finalizer.js` (28) | `docs/architecture/v2-contracts/B-PRG-progression.md` |
+| mentor-suggestion | 553 | infrastructure (107), progression (31), actor-core (14), force (8) | `scripts/engine/suggestion/SuggestionService.js` (26)<br>`scripts/engine/mentor/mentor-dialogues.js` (18)<br>`scripts/mentor/mentor-survey-v2/contract.js` (17) | `docs/architecture/v2-contracts/B-MEN-mentor-suggestion.md` |
 
 ## Skills, feats, talents and Force
 
@@ -28,7 +28,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 |---|---:|---|---|---|
 | skills | 135 | infrastructure (8), progression (5), abilities-effects (4), houserules (4) | `scripts/engine/skills/skill-feat-resolver.js` (27)<br>`scripts/utils/skill-normalization.js` (16)<br>`scripts/engine/skills/skill-enforcement-engine.js` (13) | `docs/architecture/v2-contracts/B-SKL-skills.md` |
 | feats | 784 | infrastructure (64), actor-core (56), combat (44), abilities-effects (8) | `scripts/engine/feats/meta-resource-feat-resolver.js` (37)<br>`scripts/registries/feat-registry.js` (31)<br>`scripts/engine/feats/encounter-use-tracker.js` (9) | `docs/architecture/v2-contracts/B-FEA-feats.md` |
-| talents | 464 | infrastructure (31), force (18), actor-core (17), rolls (16) | `scripts/data/talent-tree-db.js` (29)<br>`scripts/registries/talent-registry.js` (22)<br>`scripts/data/talent-source-identity.js` (17) | `docs/architecture/v2-contracts/B-TAL-talents.md` |
+| talents | 465 | infrastructure (31), force (18), actor-core (17), rolls (16) | `scripts/data/talent-tree-db.js` (29)<br>`scripts/registries/talent-registry.js` (22)<br>`scripts/data/talent-source-identity.js` (17) | `docs/architecture/v2-contracts/B-TAL-talents.md` |
 | force | 351 | infrastructure (38), actor-core (28), combat (10), ui-shell (9) | `scripts/engine/darkside/dsp-engine.js` (33)<br>`scripts/engine/force/force-points-service.js` (18)<br>`scripts/engine/registries/force-registry.js` (16) | `docs/architecture/v2-contracts/B-FRC-force.md` |
 
 ## Combat and equipment
