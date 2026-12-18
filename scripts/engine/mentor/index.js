@@ -15,26 +15,21 @@
  * - Never influences suggestion scoring or selection
  */
 
-// Intensity atoms: weighted factors for judgment
+// Intensity atoms: the live exports of mentor-intensity-atoms.js. (calculateIntensity / isValidAtom / filterValidFactors /
+// INTENSITY_LEVEL_LIST were referenced here but never existed; intensity is computed by MentorReasonSelector.)
 export {
   INTENSITY_ATOMS,
   INTENSITY_ATOM_LIST,
   INTENSITY_LEVELS,
-  INTENSITY_LEVEL_LIST,
+  INTENSITY_SCALE,
   getIntensityLevel,
-  calculateIntensity,
-  isValidAtom,
-  filterValidFactors
+  getIntensityScale,
+  isValidIntensityAtom
 } from "/systems/foundryvtt-swse/scripts/engine/mentor/mentor-intensity-atoms.js";
 
-// Decision logging: structured capture of mentor reasoning
-export {
-  logDecision,
-  logMultipleDecisions,
-  validateRecord,
-  serializeRecord,
-  deserializeRecord
-} from "/systems/foundryvtt-swse/scripts/engine/mentor/mentor-decision-logger.js";
+// Decision logging (mentor-decision-logger.js) is intentionally NOT re-exported: it is dev tooling that depends on a
+// never-implemented calculateIntensity(factors) scoring function (owner decision pending; see
+// docs/audits/architecture-remediation-tracker.md, "Mentor/Archetype ownership"). Importing it would fail module linking.
 
 // Reason rendering: explanation formatting
 export {
