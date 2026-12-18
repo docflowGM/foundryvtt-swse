@@ -114,6 +114,7 @@ export function buildVehicleListing(entry) {
 
 let _catalog = null;
 let _catalogPromise = null;
+let _catalogVersion = 0; // invalidate stale loads on explicit refresh
 
 // The canonical store packs use stable slug ids (e.g. `weapon-axe`), so the Collection key is judged by shape (a real string key, not a positional
 // index or free text), not by Foundry's random-id format. Hydration (hydrateStoreListing) independently verifies doc.id === rawId before any purchase.
@@ -179,10 +180,22 @@ async function buildCatalog() {
     }
   }
 
+  // Every listed item/droid pack is an explicit canonical Store source, not an optional source.
+  // A missing or wrong-document-type pack must not present a partial inventory as a valid catalog.
+  // The vehicle catalog is separate: its failure is reported explicitly and does not block item browsing.
+  if (metadata.missingPacks.length) {
+    const err = new Error(`STORE_CATALOG_REQUIRED_PACKS_UNAVAILABLE: ${metadata.missingPacks.join(', ')}`);
+    err.code = 'STORE_CATALOG_REQUIRED_PACKS_UNAVAILABLE';
+    err.missingPacks = [...metadata.missingPacks];
+    throw err;
+  }
+
   try {
     const { VehiclePackDataLoader } = await import('/systems/foundryvtt-swse/scripts/core/vehicle-pack-data-loader.js');
     const vehicles = await VehiclePackDataLoader.loadVehicleIndex();
-    for (const entry of vehicles) items.push(buildVehicleListing(entry));
+    // Build atomically: a malformed later vehicle must not leak earlier vehicles into a partial catalog.
+    const stagedVehicles = vehicles.map(entry => buildVehicleListing(entry));
+    items.push(...stagedVehicles);
     metadata.vehicleCatalog = { complete: true, error: null, count: vehicles.length };
   } catch (err) {
     // A partial vehicle catalog is never shown.
@@ -202,9 +215,20 @@ async function buildCatalog() {
 
 /** The catalog for this session. Source packs are static, so it is built once; `refresh` rebuilds it. */
 export async function loadStoreCatalog({ refresh = false } = {}) {
-  if (refresh) { _catalog = null; _catalogPromise = null; }
+  if (refresh) { ++_catalogVersion; _catalog = null; _catalogPromise = null; }
   if (_catalog) return _catalog;
-  _catalogPromise ??= buildCatalog().then(c => (_catalog = c)).catch(err => { _catalogPromise = null; throw err; });
+  if (!_catalogPromise) {
+    const version = _catalogVersion;
+    _catalogPromise = buildCatalog().then(c => {
+      // An older request must not resurrect an inventory that Retry already invalidated.
+      if (version !== _catalogVersion) throw new Error('STORE_CATALOG_LOAD_SUPERSEDED: catalog refreshed during loading');
+      _catalog = c;
+      return c;
+    }).catch(err => {
+      if (version === _catalogVersion) _catalogPromise = null;
+      throw err;
+    });
+  }
   return _catalogPromise;
 }
 
