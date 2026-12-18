@@ -622,34 +622,9 @@ export class TalentStep extends ProgressionStepPlugin {
     // dispatcher. Adding click listeners here runs the same asynchronous
     // tree-hydration twice and can race graph state.
 
-    // Wire planner view controls (Stage 2)
-    shell.element.querySelectorAll('[data-action="set-talent-view"]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const mode = btn.dataset.viewMode;
-        if (['both', 'list', 'map'].includes(mode)) {
-          this._viewMode = mode;
-          this._renderPreservingScroll(shell);
-        }
-      }, { signal });
-    });
-
-    shell.element.querySelectorAll('[data-action="fit-talent-tree"]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (this._viewMode === 'list') this._viewMode = 'both';
-        this._renderPreservingScroll(shell);
-      }, { signal });
-    });
-
-    shell.element.querySelectorAll('[data-action="center-talent-node"]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        this._centerGraphAfterRender = true;
-        if (this._viewMode === 'list') this._viewMode = 'both';
-        this._renderPreservingScroll(shell);
-      }, { signal });
-    });
+    // Planner view/Fit/Center actions also use the shell's delegated dispatcher.
+    // Do not register separate click handlers: every extra listener duplicates
+    // work-surface renders and can interrupt graph hydration.
 
     // Wire talent row focus (Stage 2) -- KEYBOARD ONLY. Mouse clicks are
     // already handled by the shell's delegated [data-action] click dispatch
