@@ -88,6 +88,8 @@ test('Concurrent tree entry is single flight; empty member result never becomes 
   const duplicate = step._enterTree('test-tree', context);
   await duplicate;
   assert.equal(fetches, 1, 'duplicate tree enter did not start another fetch');
+  assert.equal(step.getHydrationState().state, 'loading', 'Next stays blocked during graph hydration');
+  assert.ok(step.getBlockingIssues().length > 0);
   resolveLoad([]);
   await first;
   assert.equal(step._stage, 'browser');
