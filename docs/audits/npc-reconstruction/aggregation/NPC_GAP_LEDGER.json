@@ -1,0 +1,3450 @@
+{
+ "ambiguousPackCandidates": [],
+ "categoryMismatch": [
+  "swse-clone-wars-campaign-guide|p122|agricorps-worker",
+  "swse-clone-wars-campaign-guide|p123|educorps-worker",
+  "swse-clone-wars-campaign-guide|p123|explorcorps-worker",
+  "swse-clone-wars-campaign-guide|p124|jedi-archivist",
+  "swse-clone-wars-campaign-guide|p124|medcorps-worker",
+  "swse-clone-wars-campaign-guide|p125|jedi-healer",
+  "swse-clone-wars-campaign-guide|p126|jedi-instructor",
+  "swse-clone-wars-campaign-guide|p148|arc-trooper",
+  "swse-clone-wars-campaign-guide|p148|clone-assassin",
+  "swse-clone-wars-campaign-guide|p149|clone-blaze-trooper",
+  "swse-clone-wars-campaign-guide|p150|clone-commando",
+  "swse-clone-wars-campaign-guide|p150|clone-jet-trooper",
+  "swse-clone-wars-campaign-guide|p151|clone-naval-officer",
+  "swse-clone-wars-campaign-guide|p151|clone-pilot",
+  "swse-clone-wars-campaign-guide|p152|clone-fighter-pilot",
+  "swse-clone-wars-campaign-guide|p153|clone-shadow-trooper",
+  "swse-clone-wars-campaign-guide|p154|galactic-marine",
+  "swse-clone-wars-campaign-guide|p155|senate-commando",
+  "swse-clone-wars-campaign-guide|p182|geonosian-elite-warrior",
+  "swse-clone-wars-campaign-guide|p182|trandoshan-bounty-hunter",
+  "swse-clone-wars-campaign-guide|p182|trandoshan-mercenary",
+  "swse-core-rulebook-2007|p280|imperial-officer",
+  "swse-core-rulebook-2007|p282|arc-trooper",
+  "swse-core-rulebook-2007|p282|assassin",
+  "swse-core-rulebook-2007|p283|bounty-hunter",
+  "swse-core-rulebook-2007|p283|crime-lord",
+  "swse-core-rulebook-2007|p284|dark-side-marauder",
+  "swse-force-unleashed-campaign-guide|p144|imperial-officer",
+  "swse-force-unleashed-campaign-guide|p172|death-star-trooper",
+  "swse-force-unleashed-campaign-guide|p172|elite-death-star-trooper",
+  "swse-force-unleashed-campaign-guide|p173|imperial-field-medic",
+  "swse-force-unleashed-campaign-guide|p174|imperial-sovereign-protector",
+  "swse-force-unleashed-campaign-guide|p175|imperial-shadow-guard",
+  "swse-force-unleashed-campaign-guide|p176|501st-legion-stormtrooper",
+  "swse-force-unleashed-campaign-guide|p178|coruscant-guard",
+  "swse-force-unleashed-campaign-guide|p180|jumptrooper",
+  "swse-force-unleashed-campaign-guide|p180|stormtrooper-commander",
+  "swse-force-unleashed-campaign-guide|p182|emperor-s-hand",
+  "swse-force-unleashed-campaign-guide|p183|imperial-dungeoneer",
+  "swse-force-unleashed-campaign-guide|p184|imperial-inquisitor",
+  "swse-force-unleashed-campaign-guide|p185|noghri-warrior",
+  "swse-force-unleashed-campaign-guide|p186|noghri-infiltrator",
+  "swse-galaxy-at-war|p178|varan-cormin",
+  "swse-galaxy-at-war|p183|ambusher-officer",
+  "swse-galaxy-at-war|p190|army-soldier",
+  "swse-galaxy-at-war|p209|geonosian-bodyguard",
+  "swse-galaxy-of-intrigue|p173|mon-calamari-radical",
+  "swse-galaxy-of-intrigue|p193|tevlun",
+  "swse-galaxy-of-intrigue|p215|sith-descendant",
+  "swse-jedi-academy-training-manual|p115|blackguard-wilder",
+  "swse-jedi-academy-training-manual|p123|massassi-abomination",
+  "swse-jedi-academy-training-manual|p124|nightsister-of-dathomir",
+  "swse-jedi-academy-training-manual|p125|prophet-of-the-dark-side",
+  "swse-jedi-academy-training-manual|p128|sorcerer-of-tund",
+  "swse-knights-of-the-old-republic|p131|gray-jedi",
+  "swse-knights-of-the-old-republic|p131|jedi-covenanter",
+  "swse-knights-of-the-old-republic|p132|jedi-shadow",
+  "swse-knights-of-the-old-republic|p133|jedi-battlemaster",
+  "swse-knights-of-the-old-republic|p134|jedi-watchman",
+  "swse-knights-of-the-old-republic|p149|sith-officer",
+  "swse-knights-of-the-old-republic|p149|sith-student",
+  "swse-knights-of-the-old-republic|p150|sith-assassin",
+  "swse-knights-of-the-old-republic|p151|sith-mage",
+  "swse-knights-of-the-old-republic|p152|dark-lord-of-the-sith",
+  "swse-knights-of-the-old-republic|p192|mandalorian-crusader",
+  "swse-knights-of-the-old-republic|p218|czerka-scientist",
+  "swse-knights-of-the-old-republic|p218|genoharadan-assassin",
+  "swse-knights-of-the-old-republic|p218|krath-adept",
+  "swse-knights-of-the-old-republic|p219|krath-commander",
+  "swse-legacy-era-campaign-guide|p132|galactic-alliance-pilot",
+  "swse-legacy-era-campaign-guide|p133|mon-calamari-resistance-member",
+  "swse-legacy-era-campaign-guide|p138|nu-toreena",
+  "swse-legacy-era-campaign-guide|p162|imperial-knight",
+  "swse-legacy-era-campaign-guide|p162|imperial-missionary",
+  "swse-legacy-era-campaign-guide|p165|knighthunter",
+  "swse-legacy-era-campaign-guide|p166|skull-squadron-pilot",
+  "swse-legacy-era-campaign-guide|p198|black-sun-lieutenant",
+  "swse-legacy-era-campaign-guide|p198|black-sun-vigo",
+  "swse-legacy-era-campaign-guide|p206|wheel-security",
+  "swse-legacy-era-campaign-guide|p207|wheel-thug",
+  "swse-legacy-era-campaign-guide|p216|niffla",
+  "swse-rebellion-era-campaign-guide|p123|spacetrooper",
+  "swse-rebellion-era-campaign-guide|p123|storm-commando",
+  "swse-rebellion-era-campaign-guide|p124|swamptrooper",
+  "swse-rebellion-era-campaign-guide|p94|rebel-honor-guard",
+  "swse-rebellion-era-campaign-guide|p94|rebel-marksman",
+  "swse-rebellion-era-campaign-guide|p95|resistance-leader",
+  "swse-rebellion-era-campaign-guide|p95|rogue-squadron-pilot",
+  "swse-rebellion-era-campaign-guide|p96|specforce-infiltrator",
+  "swse-rebellion-era-campaign-guide|p97|specforce-marine",
+  "swse-rebellion-era-campaign-guide|p98|specforce-officer",
+  "swse-scum-and-villainy|p117|blockade-runner",
+  "swse-scum-and-villainy|p117|brawler",
+  "swse-scum-and-villainy|p118|charlatan",
+  "swse-scum-and-villainy|p118|data-slicer",
+  "swse-scum-and-villainy|p119|enforcer",
+  "swse-scum-and-villainy|p120|fixer",
+  "swse-scum-and-villainy|p121|notorious-outlaw",
+  "swse-scum-and-villainy|p121|space-transport-pilot",
+  "swse-scum-and-villainy|p122|security-specialist",
+  "swse-scum-and-villainy|p123|inspector",
+  "swse-scum-and-villainy|p145|sable-dawn-assassin",
+  "swse-scum-and-villainy|p206|olev-trevina",
+  "swse-scum-and-villainy|p207|sable-dawn-thug",
+  "swse-scum-and-villainy|p211|hooligan",
+  "swse-scum-and-villainy|p212|epsis-sentry",
+  "swse-scum-and-villainy|p220|sable-dawn-lieutenant",
+  "swse-threats-of-the-galaxy|p100|technician",
+  "swse-threats-of-the-galaxy|p102|elite-warrior",
+  "swse-threats-of-the-galaxy|p103|mandalorian-supercommando",
+  "swse-threats-of-the-galaxy|p10|force-adept",
+  "swse-threats-of-the-galaxy|p11|dathomiri-witch",
+  "swse-threats-of-the-galaxy|p11|tribal-shaman",
+  "swse-threats-of-the-galaxy|p12|assassin",
+  "swse-threats-of-the-galaxy|p13|malkite-poisoner",
+  "swse-threats-of-the-galaxy|p14|bodyguard",
+  "swse-threats-of-the-galaxy|p16|bounty-hunter",
+  "swse-threats-of-the-galaxy|p22|commando",
+  "swse-threats-of-the-galaxy|p23|commando-squad-leader",
+  "swse-threats-of-the-galaxy|p23|elite-commando",
+  "swse-threats-of-the-galaxy|p24|con-artist",
+  "swse-threats-of-the-galaxy|p25|crime-lord",
+  "swse-threats-of-the-galaxy|p26|black-sun-vigo|bith",
+  "swse-threats-of-the-galaxy|p26|black-sun-vigo|rodian",
+  "swse-threats-of-the-galaxy|p27|hutt-crime-lord",
+  "swse-threats-of-the-galaxy|p28|dark-jedi",
+  "swse-threats-of-the-galaxy|p30|dark-jedi-master",
+  "swse-threats-of-the-galaxy|p32|dark-side-adept",
+  "swse-threats-of-the-galaxy|p33|primitive-dark-side-adept",
+  "swse-threats-of-the-galaxy|p35|diplomat",
+  "swse-threats-of-the-galaxy|p38|engineer",
+  "swse-threats-of-the-galaxy|p39|gambler",
+  "swse-threats-of-the-galaxy|p40|infiltrator",
+  "swse-threats-of-the-galaxy|p41|information-broker",
+  "swse-threats-of-the-galaxy|p42|jedi-knight",
+  "swse-threats-of-the-galaxy|p43|jedi-refugee",
+  "swse-threats-of-the-galaxy|p44|jedi-duelist",
+  "swse-threats-of-the-galaxy|p45|imperial-knight",
+  "swse-threats-of-the-galaxy|p46|jedi-master",
+  "swse-threats-of-the-galaxy|p47|jedi-sage-master",
+  "swse-threats-of-the-galaxy|p48|jedi-battlemaster",
+  "swse-threats-of-the-galaxy|p49|jedi-sentinel-master",
+  "swse-threats-of-the-galaxy|p50|jedi-padawan",
+  "swse-threats-of-the-galaxy|p51|jensaarai-defender",
+  "swse-threats-of-the-galaxy|p52|martial-artist",
+  "swse-threats-of-the-galaxy|p54|medic",
+  "swse-threats-of-the-galaxy|p59|mystic",
+  "swse-threats-of-the-galaxy|p62|outlaw-tech",
+  "swse-threats-of-the-galaxy|p66|pirate",
+  "swse-threats-of-the-galaxy|p67|privateer",
+  "swse-threats-of-the-galaxy|p68|pirate-captain",
+  "swse-threats-of-the-galaxy|p72|saboteur",
+  "swse-threats-of-the-galaxy|p73|twi-lek-saboteur",
+  "swse-threats-of-the-galaxy|p74|sector-ranger",
+  "swse-threats-of-the-galaxy|p75|special-enforcement-officer",
+  "swse-threats-of-the-galaxy|p76|security-specialist",
+  "swse-threats-of-the-galaxy|p77|royal-handmaiden",
+  "swse-threats-of-the-galaxy|p78|ship-captain",
+  "swse-threats-of-the-galaxy|p79|ship-gunner",
+  "swse-threats-of-the-galaxy|p80|sith-apprentice",
+  "swse-threats-of-the-galaxy|p82|sith-lord",
+  "swse-threats-of-the-galaxy|p83|fallen-jedi-sith-lord",
+  "swse-threats-of-the-galaxy|p86|slicer",
+  "swse-threats-of-the-galaxy|p88|smuggler",
+  "swse-threats-of-the-galaxy|p91|specforce-heavy-weapons-specialist",
+  "swse-threats-of-the-galaxy|p92|soldier-commander",
+  "swse-threats-of-the-galaxy|p94|elite-soldier",
+  "swse-threats-of-the-galaxy|p95|specforce-elite-soldier",
+  "swse-threats-of-the-galaxy|p96|spy",
+  "swse-threats-of-the-galaxy|p97|bothan-spy",
+  "swse-threats-of-the-galaxy|p98|swoop-gang-leader",
+  "swse-threats-of-the-galaxy|p99|swoop-gang-member",
+  "swse-unknown-regions|p155|vagaari-infiltrator",
+  "swse-unknown-regions|p193|dilta",
+  "swse-unknown-regions|p206|o-reenian-military-supervisor",
+  "swse-unknown-regions|p215|eeook-security-agent"
+ ],
+ "orphanPackRecords": [
+  {
+   "id": "2eb8fd298ffdeb4a",
+   "name": "0T-3PO",
+   "pack": "heroic"
+  },
+  {
+   "id": "9f2677a7c43ddb7f",
+   "name": "7-A39",
+   "pack": "heroic"
+  },
+  {
+   "id": "2299e21534d6568a",
+   "name": "Acaadi",
+   "pack": "heroic"
+  },
+  {
+   "id": "8269e8445c1a282e",
+   "name": "Admiral Ackbar",
+   "pack": "heroic"
+  },
+  {
+   "id": "74c4d8c1f010be0c",
+   "name": "Admiral Saul Karath",
+   "pack": "heroic"
+  },
+  {
+   "id": "b9f3ba8a94b36f0d",
+   "name": "Admiral Stazi",
+   "pack": "heroic"
+  },
+  {
+   "id": "3a4fd556d1f743b5",
+   "name": "Admiral Varth",
+   "pack": "heroic"
+  },
+  {
+   "id": "cde3301db9b1f9cb",
+   "name": "Adrian Verana",
+   "pack": "heroic"
+  },
+  {
+   "id": "c5967ec616516e3a",
+   "name": "Ahsoka Tano, Commander",
+   "pack": "heroic"
+  },
+  {
+   "id": "c3e45b60527bde6a",
+   "name": "Ahsoka Tano, The Hand of Vader",
+   "pack": "heroic"
+  },
+  {
+   "id": "354f031caec38b6d",
+   "name": "Airen Cracken, General",
+   "pack": "heroic"
+  },
+  {
+   "id": "81e3d5bf17bcb88a",
+   "name": "Aldren Dayos",
+   "pack": "heroic"
+  },
+  {
+   "id": "d8091c3e65e85eff",
+   "name": "Alpha-17",
+   "pack": "heroic"
+  },
+  {
+   "id": "3b2195d7afa66e97",
+   "name": "An'ya Kuro",
+   "pack": "heroic"
+  },
+  {
+   "id": "b105281925b4095c",
+   "name": "Anakin Solo",
+   "pack": "heroic"
+  },
+  {
+   "id": "a2cca4acf3626867",
+   "name": "Ania Solo",
+   "pack": "heroic"
+  },
+  {
+   "id": "12d9318321ff1352",
+   "name": "Anyara",
+   "pack": "heroic"
+  },
+  {
+   "id": "88c536a81268670c",
+   "name": "Armen Arandis",
+   "pack": "heroic"
+  },
+  {
+   "id": "33f405517be8343a",
+   "name": "Asajj Ventress, Strike Leader",
+   "pack": "heroic"
+  },
+  {
+   "id": "b149f1f13a0301c7",
+   "name": "Atris",
+   "pack": "heroic"
+  },
+  {
+   "id": "ef16f02ff6cf3680",
+   "name": "Atton Rand",
+   "pack": "heroic"
+  },
+  {
+   "id": "357af46ccf8342da",
+   "name": "Azrakel, The Dark Warrior",
+   "pack": "heroic"
+  },
+  {
+   "id": "26868927bd411a79",
+   "name": "Bao-Dur",
+   "pack": "heroic"
+  },
+  {
+   "id": "e973139313152401",
+   "name": "Baron Kithriss",
+   "pack": "heroic"
+  },
+  {
+   "id": "6624f5f50ebc304f",
+   "name": "Bastila Shan",
+   "pack": "heroic"
+  },
+  {
+   "id": "af5b6e962d83b0e8",
+   "name": "Bib Fortuna",
+   "pack": "heroic"
+  },
+  {
+   "id": "421e35912c9fcc20",
+   "name": "Biggs Darklighter",
+   "pack": "heroic"
+  },
+  {
+   "id": "f543527a3fe84d76",
+   "name": "Black Krrsantan",
+   "pack": "heroic"
+  },
+  {
+   "id": "9e7249ef83847d4e",
+   "name": "Blackhole",
+   "pack": "heroic"
+  },
+  {
+   "id": "11b4e1b1ab654aa7",
+   "name": "Bo-Katan Kryze, Liberator",
+   "pack": "heroic"
+  },
+  {
+   "id": "ba61dbeef4440adb",
+   "name": "Bo-Katan Kryze",
+   "pack": "heroic"
+  },
+  {
+   "id": "6abed649b780b70d",
+   "name": "Boba Fett, Avenger",
+   "pack": "heroic"
+  },
+  {
+   "id": "d0ca9926bbdfd6c9",
+   "name": "Boba Fett",
+   "pack": "heroic"
+  },
+  {
+   "id": "5a23a4233cfe604d",
+   "name": "Bonnie Reed",
+   "pack": "heroic"
+  },
+  {
+   "id": "970ff511f7f56b8b",
+   "name": "Borsk Fey'lya",
+   "pack": "heroic"
+  },
+  {
+   "id": "7d2169c7dc57fb1c",
+   "name": "Brianna, The Last Handmaiden",
+   "pack": "heroic"
+  },
+  {
+   "id": "e61b079d522676e9",
+   "name": "C-3PO",
+   "pack": "heroic"
+  },
+  {
+   "id": "b7ea07e61c305eb9",
+   "name": "Cade Skywalker, Bounty Hunter",
+   "pack": "heroic"
+  },
+  {
+   "id": "93fa143894d688da",
+   "name": "Captain Greeku",
+   "pack": "heroic"
+  },
+  {
+   "id": "94f8637cfa21e6e4",
+   "name": "Captain Panaka",
+   "pack": "heroic"
+  },
+  {
+   "id": "65971b902161f8e5",
+   "name": "Captain Vischera",
+   "pack": "heroic"
+  },
+  {
+   "id": "a44ba7b3d45c3ede",
+   "name": "Carlist Rieekan, General",
+   "pack": "heroic"
+  },
+  {
+   "id": "3a5012e4bfc1051e",
+   "name": "Carth Onasi",
+   "pack": "heroic"
+  },
+  {
+   "id": "5206416d0a210016",
+   "name": "Chalkazza",
+   "pack": "heroic"
+  },
+  {
+   "id": "c992e148c07106ed",
+   "name": "Chewbacca, Claatuvac Scout",
+   "pack": "heroic"
+  },
+  {
+   "id": "83ee05a1f1428e2d",
+   "name": "Chewbacca",
+   "pack": "heroic"
+  },
+  {
+   "id": "2c0da7b6999b3d07",
+   "name": "Chokoo Thool",
+   "pack": "heroic"
+  },
+  {
+   "id": "6644f260e1c232fc",
+   "name": "Clone Commander Cody",
+   "pack": "heroic"
+  },
+  {
+   "id": "03ab4de8d2379575",
+   "name": "Clone Commander Rex",
+   "pack": "heroic"
+  },
+  {
+   "id": "789c215cab711cd5",
+   "name": "Cobb Vanth",
+   "pack": "heroic"
+  },
+  {
+   "id": "38676fc7ae0acfb9",
+   "name": "Dallan Morvis, Captain",
+   "pack": "heroic"
+  },
+  {
+   "id": "10f7ef5e5d3409f2",
+   "name": "Darga the Hutt",
+   "pack": "heroic"
+  },
+  {
+   "id": "451fd3c7b699fcfd",
+   "name": "Darok-Tho",
+   "pack": "heroic"
+  },
+  {
+   "id": "23b39b33502ee018",
+   "name": "Darth Krayt, One Sith",
+   "pack": "heroic"
+  },
+  {
+   "id": "5463605690252108",
+   "name": "Darth Krayt, Reborn",
+   "pack": "heroic"
+  },
+  {
+   "id": "85d64855b8911548",
+   "name": "Darth Malak",
+   "pack": "heroic"
+  },
+  {
+   "id": "16d7418584e43350",
+   "name": "Darth Nihilus",
+   "pack": "heroic"
+  },
+  {
+   "id": "3a84363a76c8bead",
+   "name": "Darth Revan",
+   "pack": "heroic"
+  },
+  {
+   "id": "a04d9f639bbe2971",
+   "name": "Darth Rivan's Holocron Gatekeeper",
+   "pack": "heroic"
+  },
+  {
+   "id": "1f164ddf6a4c531d",
+   "name": "Darth Sidious",
+   "pack": "heroic"
+  },
+  {
+   "id": "779fb0e215b56d60",
+   "name": "Darth Sion",
+   "pack": "heroic"
+  },
+  {
+   "id": "a9bae630e724b1cc",
+   "name": "Darth Traya",
+   "pack": "heroic"
+  },
+  {
+   "id": "34dda16ee6d52581",
+   "name": "Darth Vader",
+   "pack": "heroic"
+  },
+  {
+   "id": "05490d92618ebb9c",
+   "name": "Deena Shan",
+   "pack": "heroic"
+  },
+  {
+   "id": "82dba3ccaea5d8c3",
+   "name": "Deliah Blue, Bounty Hunter",
+   "pack": "heroic"
+  },
+  {
+   "id": "2b29631d0c30b3b2",
+   "name": "Derek \"Hobbie\" Klivian",
+   "pack": "heroic"
+  },
+  {
+   "id": "4ddf0f74b48fbb45",
+   "name": "Dob and Del Moomo",
+   "pack": "heroic"
+  },
+  {
+   "id": "2bcabebf89b36379",
+   "name": "Doel Scherp",
+   "pack": "heroic"
+  },
+  {
+   "id": "42b14107f5f8ae03",
+   "name": "Dool Pundar",
+   "pack": "heroic"
+  },
+  {
+   "id": "b50f998735f26541",
+   "name": "Duqua Dar",
+   "pack": "heroic"
+  },
+  {
+   "id": "d4ea4c2cd23ee2fa",
+   "name": "Eetoa Ro",
+   "pack": "heroic"
+  },
+  {
+   "id": "a286a92d190f3b8f",
+   "name": "Eldewn and Elsae Sarvool",
+   "pack": "heroic"
+  },
+  {
+   "id": "a4c04e30dfce5d0f",
+   "name": "Empress Marasiah Fel",
+   "pack": "heroic"
+  },
+  {
+   "id": "c041bd6cc61da441",
+   "name": "Exar Kun",
+   "pack": "heroic"
+  },
+  {
+   "id": "9880a39153166a72",
+   "name": "Finn, Strike Commander",
+   "pack": "heroic"
+  },
+  {
+   "id": "2d62e4e99628b8c8",
+   "name": "Forn Dodonna",
+   "pack": "heroic"
+  },
+  {
+   "id": "39cae12537473177",
+   "name": "G0-T0",
+   "pack": "heroic"
+  },
+  {
+   "id": "3183170a65e05817",
+   "name": "Galen Marek, Vader's Apprentice",
+   "pack": "heroic"
+  },
+  {
+   "id": "78c02454e722d66b",
+   "name": "Galen Marek",
+   "pack": "heroic"
+  },
+  {
+   "id": "38edd6a4f9dd0618",
+   "name": "Gamma-383 \"Trench\"",
+   "pack": "heroic"
+  },
+  {
+   "id": "5327da51329d4f46",
+   "name": "Ganga Lor",
+   "pack": "heroic"
+  },
+  {
+   "id": "24b40295559b85e1",
+   "name": "Garm Bel Iblis",
+   "pack": "heroic"
+  },
+  {
+   "id": "a1c1a55c7890ea33",
+   "name": "Graaf Savraan",
+   "pack": "heroic"
+  },
+  {
+   "id": "77d3ac7420e42205",
+   "name": "HK-47",
+   "pack": "heroic"
+  },
+  {
+   "id": "4c752b53f8849b80",
+   "name": "Haden Vazzar",
+   "pack": "heroic"
+  },
+  {
+   "id": "131f6b79a0ae5142",
+   "name": "Han Solo, Galactic Hero",
+   "pack": "heroic"
+  },
+  {
+   "id": "40fedce413691bc1",
+   "name": "Han Solo, Smuggler",
+   "pack": "heroic"
+  },
+  {
+   "id": "9aa9cf3debaf22ef",
+   "name": "Han Solo, Stormtrooper Armor",
+   "pack": "heroic"
+  },
+  {
+   "id": "5b3a611fcc1e8020",
+   "name": "Han Solo",
+   "pack": "heroic"
+  },
+  {
+   "id": "e415f15b2da85052",
+   "name": "Hanna Ding",
+   "pack": "heroic"
+  },
+  {
+   "id": "0fec89ac4ddf8f0f",
+   "name": "Harno",
+   "pack": "heroic"
+  },
+  {
+   "id": "9767c137c8d29bd5",
+   "name": "Haydel Goravvus",
+   "pack": "heroic"
+  },
+  {
+   "id": "30a00d5cad7c98f1",
+   "name": "Herdr'tui",
+   "pack": "heroic"
+  },
+  {
+   "id": "e69dbd986bff3605",
+   "name": "High Inquisitor Valin Draco",
+   "pack": "heroic"
+  },
+  {
+   "id": "3af8ddbf7c9262ee",
+   "name": "High Lady Brezwalt III",
+   "pack": "heroic"
+  },
+  {
+   "id": "8af56ba01c4c0445",
+   "name": "Hondo Ohnaka",
+   "pack": "heroic"
+  },
+  {
+   "id": "c1f170ba6290d02d",
+   "name": "Igren Demos",
+   "pack": "heroic"
+  },
+  {
+   "id": "b0ed061995e2a931",
+   "name": "Inquisitor Jorad",
+   "pack": "heroic"
+  },
+  {
+   "id": "50dd290403627e3c",
+   "name": "Inquisitor Nolor",
+   "pack": "heroic"
+  },
+  {
+   "id": "a1799d173d311f65",
+   "name": "Inquisitor Valin Draco",
+   "pack": "heroic"
+  },
+  {
+   "id": "96d5bdcf68a65fe2",
+   "name": "Irek Ismaren",
+   "pack": "heroic"
+  },
+  {
+   "id": "561064dc96755204",
+   "name": "Jabba the Hutt",
+   "pack": "heroic"
+  },
+  {
+   "id": "dc57370466a64776",
+   "name": "Jacen Solo",
+   "pack": "heroic"
+  },
+  {
+   "id": "f6268fb4c7a83182",
+   "name": "Jaius Yorub",
+   "pack": "heroic"
+  },
+  {
+   "id": "405396bd9244f7a7",
+   "name": "Jan Dodonna",
+   "pack": "heroic"
+  },
+  {
+   "id": "711eb40cd64da343",
+   "name": "Jar Jar Binks",
+   "pack": "heroic"
+  },
+  {
+   "id": "328073358362cf8d",
+   "name": "Jedi Master Denia",
+   "pack": "heroic"
+  },
+  {
+   "id": "c1334b27ef1889fd",
+   "name": "Jedi Master Vhiin'Thorla",
+   "pack": "heroic"
+  },
+  {
+   "id": "50b1b7d91b718cef",
+   "name": "Jekk Seejo",
+   "pack": "heroic"
+  },
+  {
+   "id": "bbe7b6987c99c470",
+   "name": "Jhoram Bey",
+   "pack": "heroic"
+  },
+  {
+   "id": "e523e5253530ff3d",
+   "name": "Jirany Sha",
+   "pack": "heroic"
+  },
+  {
+   "id": "e978c8a6d292afb0",
+   "name": "Jolee Bindo",
+   "pack": "heroic"
+  },
+  {
+   "id": "6166b7c7db3f42c6",
+   "name": "Juhani",
+   "pack": "heroic"
+  },
+  {
+   "id": "084ce488465f5228",
+   "name": "Juno Eclipse, Imperial Graduate",
+   "pack": "heroic"
+  },
+  {
+   "id": "7df2221b9d5ac1de",
+   "name": "Juno Eclipse",
+   "pack": "heroic"
+  },
+  {
+   "id": "ca35ba2564fec6f2",
+   "name": "Kaah Ohtok",
+   "pack": "heroic"
+  },
+  {
+   "id": "6c3df7bde60b5293",
+   "name": "Kagen Brendel",
+   "pack": "heroic"
+  },
+  {
+   "id": "9b9257f2f0a4584d",
+   "name": "Kargrek and Hagark",
+   "pack": "heroic"
+  },
+  {
+   "id": "969ed87707c9b6f6",
+   "name": "Karnak Tetsu",
+   "pack": "heroic"
+  },
+  {
+   "id": "70d05543fbeaf941",
+   "name": "Kazdan Paratus, Commander",
+   "pack": "heroic"
+  },
+  {
+   "id": "7e22142dc985148a",
+   "name": "Kessra",
+   "pack": "heroic"
+  },
+  {
+   "id": "bf2a05c66e10d5ef",
+   "name": "Ki-Adi-Mundi, Jedi General",
+   "pack": "heroic"
+  },
+  {
+   "id": "b2580e77d35ae7e9",
+   "name": "Klef",
+   "pack": "heroic"
+  },
+  {
+   "id": "7d72621f6296a758",
+   "name": "Knol Ven'nari",
+   "pack": "heroic"
+  },
+  {
+   "id": "a81bdea8336a8ea4",
+   "name": "Kurka",
+   "pack": "heroic"
+  },
+  {
+   "id": "5b43ce224ef4fcdd",
+   "name": "Kyle Katarn",
+   "pack": "heroic"
+  },
+  {
+   "id": "ca96245e48b80e11",
+   "name": "Lando Calrissian, Dashing Scoundrel",
+   "pack": "heroic"
+  },
+  {
+   "id": "7659cffabc57ae3b",
+   "name": "Lando Calrissian",
+   "pack": "heroic"
+  },
+  {
+   "id": "dc1bba3ee62e62aa",
+   "name": "Leia Organa",
+   "pack": "heroic"
+  },
+  {
+   "id": "9b297f2fda12bd5d",
+   "name": "Lesan Dos",
+   "pack": "heroic"
+  },
+  {
+   "id": "b29bf8435f8c9ccf",
+   "name": "Lieutenant Aden",
+   "pack": "heroic"
+  },
+  {
+   "id": "452ef48386893c7c",
+   "name": "Lieutenant Kar'eme",
+   "pack": "heroic"
+  },
+  {
+   "id": "572d856125dd817a",
+   "name": "Lobot",
+   "pack": "heroic"
+  },
+  {
+   "id": "9e15b0bc172b9ee0",
+   "name": "Lord Arkoh Adasca",
+   "pack": "heroic"
+  },
+  {
+   "id": "cc2277033fe87b8c",
+   "name": "Luke Skywalker, Grand Master",
+   "pack": "heroic"
+  },
+  {
+   "id": "6f65deb22e0f7035",
+   "name": "Luke Skywalker, Hoth Pilot",
+   "pack": "heroic"
+  },
+  {
+   "id": "2b853a47bc1b1802",
+   "name": "Luke Skywalker",
+   "pack": "heroic"
+  },
+  {
+   "id": "81c87a6fc0172c33",
+   "name": "Mandalore the Preserver",
+   "pack": "heroic"
+  },
+  {
+   "id": "08c0cb93123290ef",
+   "name": "Mara Davos",
+   "pack": "heroic"
+  },
+  {
+   "id": "1690e305ee1c5bf2",
+   "name": "Mara Jade, Jedi",
+   "pack": "heroic"
+  },
+  {
+   "id": "b23d31bfbf956df7",
+   "name": "Mara Jade",
+   "pack": "heroic"
+  },
+  {
+   "id": "16d9e468e023a559",
+   "name": "Maris Brood, Padawan",
+   "pack": "heroic"
+  },
+  {
+   "id": "2e97d8b2d6cb2a5d",
+   "name": "Maximilian Veers",
+   "pack": "heroic"
+  },
+  {
+   "id": "26414e770f8cee13",
+   "name": "Maya",
+   "pack": "heroic"
+  },
+  {
+   "id": "61e415cdc0c564b5",
+   "name": "Meekah Hozard",
+   "pack": "heroic"
+  },
+  {
+   "id": "0ba9f2880a769f30",
+   "name": "Mira",
+   "pack": "heroic"
+  },
+  {
+   "id": "74ea7359245ce57f",
+   "name": "Misha Vekkian",
+   "pack": "heroic"
+  },
+  {
+   "id": "992a72b3213d6c22",
+   "name": "Mission Vao",
+   "pack": "heroic"
+  },
+  {
+   "id": "314dafacd900b2b9",
+   "name": "Mon Mothma",
+   "pack": "heroic"
+  },
+  {
+   "id": "1dd36dbe4fc330bf",
+   "name": "Mynock Man",
+   "pack": "heroic"
+  },
+  {
+   "id": "9e3a952c4cab6b54",
+   "name": "Nera Dantels",
+   "pack": "heroic"
+  },
+  {
+   "id": "1d11286dad6de2a8",
+   "name": "Nien Nunb",
+   "pack": "heroic"
+  },
+  {
+   "id": "3f9202e63aabcac9",
+   "name": "Nonul Weran",
+   "pack": "heroic"
+  },
+  {
+   "id": "6f6d5aa815ccce2f",
+   "name": "Nyna Calixte",
+   "pack": "heroic"
+  },
+  {
+   "id": "cc88e51ea841a249",
+   "name": "Obi-Wan Kenobi, Jedi General",
+   "pack": "heroic"
+  },
+  {
+   "id": "57afa2b332c634c9",
+   "name": "Obi-Wan Kenobi, Jedi Master",
+   "pack": "heroic"
+  },
+  {
+   "id": "cdac3f55bae69c72",
+   "name": "Obi-Wan Kenobi, Jedi Spirit",
+   "pack": "heroic"
+  },
+  {
+   "id": "d699aa0f89cf571c",
+   "name": "Oorn Noth",
+   "pack": "heroic"
+  },
+  {
+   "id": "36ce5c05d23b8726",
+   "name": "Ozzik Sturn",
+   "pack": "heroic"
+  },
+  {
+   "id": "a8985264d284b7d1",
+   "name": "Padmé Amidala",
+   "pack": "heroic"
+  },
+  {
+   "id": "7415b33a8c7c1610",
+   "name": "R2-D2",
+   "pack": "heroic"
+  },
+  {
+   "id": "9ed85f0879839b5f",
+   "name": "RX-13",
+   "pack": "heroic"
+  },
+  {
+   "id": "b0aedeef3481e572",
+   "name": "RX-7246",
+   "pack": "heroic"
+  },
+  {
+   "id": "3634d9c1cb276d60",
+   "name": "Rahm Kota",
+   "pack": "heroic"
+  },
+  {
+   "id": "1ede685bdc1c9954",
+   "name": "Raik Muun",
+   "pack": "heroic"
+  },
+  {
+   "id": "c3c4cdef01c83916",
+   "name": "Reddjak",
+   "pack": "heroic"
+  },
+  {
+   "id": "eebfb6d4e5d65f7c",
+   "name": "Regera Girawn",
+   "pack": "heroic"
+  },
+  {
+   "id": "c2175eceb4408de8",
+   "name": "Resh",
+   "pack": "heroic"
+  },
+  {
+   "id": "b8d2adc08e9974ee",
+   "name": "Revan",
+   "pack": "heroic"
+  },
+  {
+   "id": "0f605bc397a8ddde",
+   "name": "Riga Lanchenzoor",
+   "pack": "heroic"
+  },
+  {
+   "id": "d213274cfaefb1a4",
+   "name": "Sabé",
+   "pack": "heroic"
+  },
+  {
+   "id": "42b34e77399d0811",
+   "name": "Samar",
+   "pack": "heroic"
+  },
+  {
+   "id": "f3a85103476d89d7",
+   "name": "Sartok",
+   "pack": "heroic"
+  },
+  {
+   "id": "f1f1cf7b009fb254",
+   "name": "Shaak Ti",
+   "pack": "heroic"
+  },
+  {
+   "id": "997313e632e1ad32",
+   "name": "Shasa",
+   "pack": "heroic"
+  },
+  {
+   "id": "e85cab17506fa3d9",
+   "name": "Shimrra Jamaane, Supreme Overlord",
+   "pack": "heroic"
+  },
+  {
+   "id": "630bb91f951213ae",
+   "name": "Silas Draver",
+   "pack": "heroic"
+  },
+  {
+   "id": "d148a77dd7b773f9",
+   "name": "Sirona Okeefe",
+   "pack": "heroic"
+  },
+  {
+   "id": "8fbb2bec1261a5f4",
+   "name": "Sisla",
+   "pack": "heroic"
+  },
+  {
+   "id": "a91207abc63b9cd1",
+   "name": "Sugi",
+   "pack": "heroic"
+  },
+  {
+   "id": "6645d8e273262690",
+   "name": "Supreme Leader Snoke",
+   "pack": "heroic"
+  },
+  {
+   "id": "3e44c920427e845d",
+   "name": "Switch",
+   "pack": "heroic"
+  },
+  {
+   "id": "aa5ada3f434fc5f1",
+   "name": "T1-LB",
+   "pack": "heroic"
+  },
+  {
+   "id": "17e98e91ac36d82e",
+   "name": "T3-M4",
+   "pack": "heroic"
+  },
+  {
+   "id": "7a39e36faaa0c02b",
+   "name": "Tavik Moern",
+   "pack": "heroic"
+  },
+  {
+   "id": "ecb10173abb499ff",
+   "name": "Tekkur",
+   "pack": "heroic"
+  },
+  {
+   "id": "db6afc13fc09bdbe",
+   "name": "The Exile",
+   "pack": "heroic"
+  },
+  {
+   "id": "5862125fea8d61bd",
+   "name": "The Karg Brothers",
+   "pack": "heroic"
+  },
+  {
+   "id": "61d30e3d4fe81f2d",
+   "name": "Thrawn, Admiral",
+   "pack": "heroic"
+  },
+  {
+   "id": "d0bd62aa8b042d6b",
+   "name": "Two-Onebee",
+   "pack": "heroic"
+  },
+  {
+   "id": "049591789a6dd084",
+   "name": "Tycho Celchu",
+   "pack": "heroic"
+  },
+  {
+   "id": "d32600b9db6bda08",
+   "name": "Tyrnia Masak",
+   "pack": "heroic"
+  },
+  {
+   "id": "1148da39d9765bc0",
+   "name": "Ulic Qel-Droma",
+   "pack": "heroic"
+  },
+  {
+   "id": "e555981f84956b0b",
+   "name": "Vandar Tokare",
+   "pack": "heroic"
+  },
+  {
+   "id": "d7176540322071e9",
+   "name": "Visas Marr",
+   "pack": "heroic"
+  },
+  {
+   "id": "6e999db68b77db73",
+   "name": "Vodo-Siosk Baas",
+   "pack": "heroic"
+  },
+  {
+   "id": "fab9ac6dab85ccf0",
+   "name": "Vril Vrakth",
+   "pack": "heroic"
+  },
+  {
+   "id": "10bd03bd99476bb2",
+   "name": "Warrick Raden",
+   "pack": "heroic"
+  },
+  {
+   "id": "bb88747045c31d44",
+   "name": "Wat Tambor",
+   "pack": "heroic"
+  },
+  {
+   "id": "579c259edefb1c40",
+   "name": "Wedge Antilles, Red Two",
+   "pack": "heroic"
+  },
+  {
+   "id": "c58f8322a4362d69",
+   "name": "Wedge Antilles",
+   "pack": "heroic"
+  },
+  {
+   "id": "7f5f6b2a46ffeb3f",
+   "name": "Wes Janson",
+   "pack": "heroic"
+  },
+  {
+   "id": "31678f59af58a709",
+   "name": "Whirry Malreaux",
+   "pack": "heroic"
+  },
+  {
+   "id": "0d2cdade2790c503",
+   "name": "Wicket",
+   "pack": "heroic"
+  },
+  {
+   "id": "329d0aa6b38000a0",
+   "name": "Wilhuff Tarkin, Imperial Governor",
+   "pack": "heroic"
+  },
+  {
+   "id": "3aee0ebe60abd6c6",
+   "name": "Wilhuff Tarkin",
+   "pack": "heroic"
+  },
+  {
+   "id": "24615d93d230ffac",
+   "name": "Winter",
+   "pack": "heroic"
+  },
+  {
+   "id": "8b480bb31797c476",
+   "name": "Wullf Yularen, Colonel",
+   "pack": "heroic"
+  },
+  {
+   "id": "7af97a6b5256d672",
+   "name": "Yoda, Grand Master",
+   "pack": "heroic"
+  },
+  {
+   "id": "dab6761e377b6729",
+   "name": "Zaalbar",
+   "pack": "heroic"
+  },
+  {
+   "id": "9aa0863cf2ab7c6f",
+   "name": "Zayda",
+   "pack": "heroic"
+  },
+  {
+   "id": "172f41f4ddb0ea6f",
+   "name": "Zayne Carrick",
+   "pack": "heroic"
+  },
+  {
+   "id": "2d5a012b3e782954",
+   "name": "181st Imperial Pilot",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "6ea1a8613f787e11",
+   "name": "Ace Starfighter Pilot",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "a331eb3712646de0",
+   "name": "Amani Scout",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "954a52aaf630e0a3",
+   "name": "Animated Corpse",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "f01fafff35dea200",
+   "name": "Anjiliac Thug",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "88c3513d97b6fc92",
+   "name": "Aqualish Tech Specialist",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "900b95954fdd78a4",
+   "name": "Auxiliary Inquisitor",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "4ea6cd94b4d25bc1",
+   "name": "B'omarr Monk",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "a3539e13d8a60963",
+   "name": "Believer Cultist Leader",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "694f27fcfdbea2b9",
+   "name": "Believer Cultist",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "51af1c9c019c5e42",
+   "name": "Believer Zealot",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "6e94e0cfcf79ea50",
+   "name": "Bith Black Sun Vigo",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "7163ff46a9fcc187",
+   "name": "Black Sun Agent",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "b159fd0207c730f7",
+   "name": "Black Sun Pirate",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "fdca23c043fb492f",
+   "name": "Bothan Commando",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "f47fdb993838a7f1",
+   "name": "Bridge Crew",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "6aa516dc4dc1ae0a",
+   "name": "Byss Elite Stormtrooper Gunner",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "09f65ee2db0d9019",
+   "name": "Byss Elite Stormtrooper Squad",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "b5f9ac30bda951d5",
+   "name": "Byss Elite Stormtrooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "6011daae0fa4b33e",
+   "name": "COMPNOR Supporter",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "c77bafc4f309b4fe",
+   "name": "CSA Assassin",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "3eeeb7f2d63a2720",
+   "name": "CSA Commando",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "3e5ce5d0b0717fb9",
+   "name": "CSA Security Guard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "301a587f6e775d67",
+   "name": "CSA Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "1d7146b267553c28",
+   "name": "Chiss Mercenary",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "ccf60424fc472f88",
+   "name": "Citadel Guardsman",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "99dff2014a79665b",
+   "name": "Citadel Inquisitor",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "96cb42671a0ddb7f",
+   "name": "Citadel Watchman",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "fdfcac2321e9b163",
+   "name": "Citizen",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "a80282707ed19228",
+   "name": "Clone Commander",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "a0a1ba985883f2c3",
+   "name": "Clone Heavy Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "61dd5c6b058680ea",
+   "name": "Clone Trooper Squad",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "e75923ecf3ca62f0",
+   "name": "Clone Trooper with Repeating Blaster",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "50fa9becaa259532",
+   "name": "Commando Pathfinder",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "3d02ea3cd08bcf4c",
+   "name": "Commando Strike Leader",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "3f42959fa17b53c9",
+   "name": "CompForce Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "971f0c25cb128542",
+   "name": "Consortium Defiler",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "349ab77edb2eaa7c",
+   "name": "Consortium Technician",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "7c8125f68c0e526e",
+   "name": "Consortium Troubleshooter",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "578a032a51068d5c",
+   "name": "CorSec Officer",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "889e5fa1c6497143",
+   "name": "Core Craft Administrator",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "8f2dfa3fcc18f991",
+   "name": "Core Craft Construction Tech",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "31ab7110d38a04b3",
+   "name": "Core Craft Senior Tech",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "2ebe14fcd7cd1765",
+   "name": "Core Craft Sentry",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "2018b070c3660a36",
+   "name": "Core Craft Tech",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "49e8c6980ac1047a",
+   "name": "Core Fleet Commando",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "147a3bf869e1da97",
+   "name": "Core Fleet Covert Agent",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "8cf7a7cd6af11a76",
+   "name": "Corporate Miner",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "8ff5c9f1e22d8a56",
+   "name": "Corporate Security Agent",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "e9edf540ef0c0d95",
+   "name": "Corporate Technician",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "7be64ebbb2e90016",
+   "name": "Coruscant Guard Veteran",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "ab659d5521494eeb",
+   "name": "Cultist Acolyte",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "fdf7fec3beae5d6b",
+   "name": "Cultist Adept",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "8e48d1765d2f1ef4",
+   "name": "Cuy'val Dar Sergeant",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "4306cdbf11b9fd69",
+   "name": "Detective",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "1d358800aac0b5d3",
+   "name": "Detention Block Guard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "7285e590b06a6b81",
+   "name": "Devaronian Drifter",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "ceb3bfa7b58871de",
+   "name": "Devaronian Hunter",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "0ad8126b65b9ac31",
+   "name": "Dug Fringer",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "299f7def6aca3ae3",
+   "name": "Duros Scoundrel",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "c2b0501c5a123719",
+   "name": "EVO Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "925782f1a414974b",
+   "name": "Echani Handmaiden",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "96f4089d2621880d",
+   "name": "Elite Espo Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "382a66cbc3cc4356",
+   "name": "Elite Imperial Navy Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "36fb48d6d780a1c8",
+   "name": "Elite Republic Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "49b9408a2f61f1bc",
+   "name": "Elite Senate Guard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "3da268c3cc925a6a",
+   "name": "Elite Shadow Guard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "82c5effeb98fb9c8",
+   "name": "Elite Starfighter Pilot",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "520013c70d762c32",
+   "name": "Elite Stormtrooper Squad",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "03d2722e5e2847ae",
+   "name": "Elite Stormtrooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "3b23aab731ef2349",
+   "name": "Elite Wing Security Guard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "bd2a26848de3a506",
+   "name": "Emergency Crew",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "067c7c7648ed2c65",
+   "name": "Ewok Scout",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "f539aa06f527637d",
+   "name": "Felucian Chief",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "4ac7eb1ff72ba803",
+   "name": "First Order Jet Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "e280fc84a9df6f42",
+   "name": "First Order Riot Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "350e16aba556070d",
+   "name": "First Order Specialist",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "ab11cc7168097851",
+   "name": "First-Generation Imperial Sentinel",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "a7220a9f406a8583",
+   "name": "Force Hound Initiate",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "dfca66006eb43c74",
+   "name": "Force Parasite",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "faf072e596659421",
+   "name": "Force Sage",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "1357b99aec20519e",
+   "name": "Galactic Alliance Captain",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "b5c5dd03203196e0",
+   "name": "Galactic Alliance Crewmember",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "f0c09ca661035fff",
+   "name": "Galactic Alliance Gunner",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "b1f2898a1ec17fcc",
+   "name": "Galactic Alliance Junior Officer",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "f72b191538f1178a",
+   "name": "Galactic Alliance Officer",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "55fc5d814e88a83f",
+   "name": "Galactic Alliance Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "66c0fa7a5b4b7136",
+   "name": "Gamorrean Basher",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "ba1e1b9ed7ed5bdf",
+   "name": "Gamorrean Guard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "aec6f791fa4d895f",
+   "name": "Gamorrean Jailer",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "c1b109c558fa9162",
+   "name": "Gamorrean Warlord",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "dc4480812574480d",
+   "name": "Genetically Modified Felucian",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "0293666e83d91a38",
+   "name": "Goon",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "c6355a8859a14fb3",
+   "name": "Gray Jedi Adept",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "a4f65d1aad0c82eb",
+   "name": "Gray Jedi Disciple",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "51579c35dfdd2e23",
+   "name": "Gray Jedi Rogue",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "668a51887d994bed",
+   "name": "Hired Blaster Squad",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "cf4656cc17478a25",
+   "name": "Hired Blaster",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "697f010f2f833072",
+   "name": "Hired Muscle",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "b95558c3beb310ec",
+   "name": "Hired Sentry",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "e71e0f9a471c7ab3",
+   "name": "Human Force Adept",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "c7218b6960a3c64c",
+   "name": "Human Soldier of Fortune",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "ab3e783618baf43e",
+   "name": "ISB Agent",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "2d363f97f9b3a3b7",
+   "name": "ISB Informant",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "8c95de3da3c57497",
+   "name": "ISB Officer",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "403419314ea5680a",
+   "name": "ISB Special Agent",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "20e4f06abdf6e6fa",
+   "name": "ISB Tactical Agent",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "37b88e6e1f78150e",
+   "name": "Imperial Agent",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "748cea005504eab3",
+   "name": "Imperial Comm Officer",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "0522d59f394859c9",
+   "name": "Imperial Detention Guard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "60d1393d975cbc08",
+   "name": "Imperial Gunner",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "0541c9fe1e3a394d",
+   "name": "Imperial Informant",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "f44f23fa0901f181",
+   "name": "Imperial Junior Officer",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "a70ef5afc0fc2a2c",
+   "name": "Imperial Medical Researcher",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "0ec136de51be7930",
+   "name": "Imperial Royal Guard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "24ec59b1390f59b6",
+   "name": "Imperial Shadow Guard Initiate",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "f6b4a163641204f2",
+   "name": "Imperial Technician",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "846fb895d2d662aa",
+   "name": "Inquisitor Apprentice",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "a2b05ff376b57c8b",
+   "name": "Inquisitorius Recruit",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "b64176dac9cdcf4c",
+   "name": "Jawa Scavenger",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "d3d4e040e709dfa5",
+   "name": "Jawa Trader",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "18aa3bdd7b7a6658",
+   "name": "Jedi Commander",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "afcdb1f0306d5dff",
+   "name": "Jedi Crusader",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "6c56afb93acb7eb0",
+   "name": "Jedi Guardian, Knight",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "7f56877f3d741438",
+   "name": "Jedi Youngling",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "4b44b323ab5093b9",
+   "name": "Mandalorian Commando",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "6aee9adb99e6af49",
+   "name": "Mandalorian Marauder",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "af394c4e41e3f4bb",
+   "name": "Mandalorian Neo-Crusader",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "35968bd6b6421d08",
+   "name": "Mandalorian Scout",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "d5b27facdd099a04",
+   "name": "Mandalorian Soldier",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "5eefff2be853fe93",
+   "name": "Mandalorian Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "b31c1f96a53c22ee",
+   "name": "Mercenary Commander",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "91fdc90f8f752361",
+   "name": "Military Guard Commander",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "76c9e6b0373f85a6",
+   "name": "Military Guard Squad",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "e073955b242bcb58",
+   "name": "Military Guard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "785c8d6889633b59",
+   "name": "Militia Saboteur",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "1ac1880662f4a262",
+   "name": "Militia Soldier",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "adc6d5ece2fe4fd5",
+   "name": "Mine Guard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "bffc37c5084635be",
+   "name": "Mionne Escort Pilot",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "efdc563ce9185b61",
+   "name": "Mnggal-Mnggal Zombie",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "c4f82ee4fbb021bc",
+   "name": "Mnggal-Mnggal",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "d52e38e2ff66da9e",
+   "name": "Mon Calamari Outlaw Tech",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "5692183064e2bcf7",
+   "name": "Neo-Crusader Marshal",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "97b8312e61462050",
+   "name": "Neo-Crusader Mercenary",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "e01c02ac112cc853",
+   "name": "Neo-Crusader Rally Master",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "8f48a9dffb6b4568",
+   "name": "Neo-Crusader Shock Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "3b66008ac294225b",
+   "name": "New Republic Commando",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "931b8dbc9356d275",
+   "name": "Noghri Assassin",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "9bc226b044e111a7",
+   "name": "Noghri Strike Leader",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "7b0ef991ea0ca115",
+   "name": "Nyriaanan Scout",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "889f4e7a330fa5b7",
+   "name": "O'reenian Researcher",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "321083f5c0907e02",
+   "name": "Peace Brigade Thug",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "75b978b79ca8cb51",
+   "name": "Personal Guard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "ebf7bcf3c5094ec1",
+   "name": "Phase 0 Dark Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "d94e9502f9dde863",
+   "name": "Praetorite Vong Priest",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "af8a990d2ca9cd60",
+   "name": "Prisoner Squad",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "543a78b2fddc9aa4",
+   "name": "Prisoner",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "81480b63da74e56c",
+   "name": "Quarren Assassin",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "cc753f93d4fe29a9",
+   "name": "Quarren Goon",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "49cbb4bda3558c2f",
+   "name": "Quarren Isolationist",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "a2275d65ca29ab40",
+   "name": "Radtrooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "eec20d40168759ab",
+   "name": "Rebel Vanguard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "196c41fd236096d7",
+   "name": "Red Fury Pirate",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "a59b9276eea47bb7",
+   "name": "Republic Admiral",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "7cdd5ba330b6fc13",
+   "name": "Republic Brigadier",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "de9db1d1bcec4df5",
+   "name": "Republic Captain",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "ab266a7438e857b2",
+   "name": "Republic Lieutenant",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "7ba0164ffa7505cf",
+   "name": "Republic Officer",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "c322276c0b53989a",
+   "name": "Republic Recon Commando",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "8501aa5dd337d22a",
+   "name": "Republic Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "bb2fbf66388f3619",
+   "name": "Resistance Combatant",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "02f6124ea6553cb0",
+   "name": "Rodian Black Sun Vigo",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "1b04586d026b7621",
+   "name": "Rodian Thief",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "fbc6177cde26a11c",
+   "name": "Security Guard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "601ab27497e0faed",
+   "name": "Shadow Academy Student, Junior",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "61c8058351672018",
+   "name": "Shadow Academy Student, Senior",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "dfdfa9d2a3c9cf29",
+   "name": "Shadow Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "73fb2a122c2ab60e",
+   "name": "Shoretrooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "525dbee452eabaaa",
+   "name": "Sith Bladeborn",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "a7e81a323d571bcc",
+   "name": "Sith Marauder",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "c683708c5ea07533",
+   "name": "Sith Shadow Hand",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "67408f1f692b7c12",
+   "name": "Spaarti Stormtrooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "ca0d772c7aa99bad",
+   "name": "SpecForce Urban Guerrilla",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "60822a4edf592be3",
+   "name": "Squib Scavenger",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "08b63f413e1e225c",
+   "name": "Star Destroyer Officer",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "86aabcae9fa42524",
+   "name": "Starfighter Pilot",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "fdd2e3bff8ed8c49",
+   "name": "Stormtrooper Recruit",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "011c5ce09a003a0b",
+   "name": "Theelin Bodyguard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "fa9336dc06c8d19a",
+   "name": "Trandoshan Berserker",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "e19b1a2d0f72bb70",
+   "name": "Trandoshan Bodyguard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "b1338e0a50627d87",
+   "name": "Trandoshan Captain",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "66e1e147af144403",
+   "name": "Trandoshan Elite Mercenary Squad",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "29f57025a981184d",
+   "name": "Trandoshan Elite Mercenary",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "3585c388dd477a14",
+   "name": "Trandoshan Marauder",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "c18761b5f3860537",
+   "name": "Trandoshan Mercenary Commander",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "e9f037b7d86be2c5",
+   "name": "Trandoshan Mercenary Squad",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "d5cf6f8569c0d54a",
+   "name": "Trandoshan Raider",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "5e7049927a3cff1c",
+   "name": "Trandoshan Scavenger",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "5e5cc2bb2b4d7f21",
+   "name": "Trandoshan Sergeant",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "0e36f83ec3649d82",
+   "name": "Trandoshan Slaver",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "59c1c2910cc864df",
+   "name": "Trandoshan Worker",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "5a9f0db2610cb2d4",
+   "name": "Tusken Raider Scout",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "b5ba02c44d1c00c0",
+   "name": "Twi'lek Black Sun Vigo",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "1b38ccc0868da66c",
+   "name": "Twi'lek Poisoner",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "d0bc409132483099",
+   "name": "Ugnaught Boss",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "42bee71f59667d48",
+   "name": "Ugnaught Rigger",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "25f4f48800135a6d",
+   "name": "Ugnaught Worker",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "7599a6102cf11b7c",
+   "name": "Ugor Forager",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "25217f40720357c7",
+   "name": "Undercover Clone Trooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "17757e1238ed7da3",
+   "name": "Veteran Heavy Stormtrooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "bdc4a844b998207b",
+   "name": "Veteran Imperial Officer",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "25f58df161cd6b27",
+   "name": "Veteran Politician",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "13c32098dc85d208",
+   "name": "Veteran Stormtrooper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "d2d39e651c19add2",
+   "name": "Viper Swoop Gang Member",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "1b0eda923cefbd1f",
+   "name": "Whiphid Tracker",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "b725c5e5fec715cc",
+   "name": "Wing Guard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "6271ac6e7931446d",
+   "name": "Wing Security Chief",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "5fe4489b86216e49",
+   "name": "Wing Security Guard",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "ea383ee9642913a7",
+   "name": "Wookiee Freedom Fighter",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "bdf6d0d059ea401b",
+   "name": "Wookiee Slaver",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "62b11d2a0473caea",
+   "name": "Wookiee Warrior",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "ba13f53da176f940",
+   "name": "Yuuzhan Vong Advance Agent",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "b1c8b51fe1585d49",
+   "name": "Yuuzhan Vong Shaper",
+   "pack": "nonheroic"
+  },
+  {
+   "id": "fbfe64ee18d3935a",
+   "name": "Zabrak Engineer",
+   "pack": "nonheroic"
+  }
+ ],
+ "privateSourceAuthority": "Sourcebook PDFs/TXT are owner-private; source checks requiring them remain pending, not passing.",
+ "schema": "swse-npc-gap-ledger/1",
+ "sourceNoGrantLedger": [
+  "swse-clone-wars-campaign-guide|p126|jedi-instructor",
+  "swse-clone-wars-campaign-guide|p135|saesee-tiin",
+  "swse-clone-wars-campaign-guide|p214|cavik-toth",
+  "swse-clone-wars-campaign-guide|p97|clone-trooper-battalion",
+  "swse-force-unleashed-campaign-guide|p141|stormtrooper",
+  "swse-force-unleashed-campaign-guide|p144|imperial-officer",
+  "swse-force-unleashed-campaign-guide|p145|stormtrooper",
+  "swse-force-unleashed-campaign-guide|p172|elite-death-star-trooper",
+  "swse-force-unleashed-campaign-guide|p192|inquisitor-tremayne",
+  "swse-force-unleashed-campaign-guide|p193|lieutenant-maximilian-veers",
+  "swse-force-unleashed-campaign-guide|p221|felucian-shaman",
+  "swse-force-unleashed-campaign-guide|p222|drexl-s-gang-member",
+  "swse-galaxy-at-war|p194|black-sun-pirate-p",
+  "swse-galaxy-of-intrigue|p166|assassin-male-zabrak",
+  "swse-galaxy-of-intrigue|p173|mon-calamari-radical",
+  "swse-galaxy-of-intrigue|p178|duros-officials-csa-agents",
+  "swse-jedi-academy-training-manual|p121|irek-ismaren-as-lord-nyax",
+  "swse-jedi-academy-training-manual|p66|jedi-master-holocron-gatekeeper",
+  "swse-jedi-academy-training-manual|p66|sith-lord-holocron-gatekeeper",
+  "swse-knights-of-the-old-republic|p153|exar-kun-great-sith-war",
+  "swse-knights-of-the-old-republic|p154|high-lady-brezwalt-iii-restoration",
+  "swse-knights-of-the-old-republic|p155|darth-revan-jedi-civil-war",
+  "swse-knights-of-the-old-republic|p156|darth-malak-jedi-civil-war",
+  "swse-knights-of-the-old-republic|p158|darth-traya-dark-wars",
+  "swse-knights-of-the-old-republic|p160|darth-nihilus-dark-wars",
+  "swse-knights-of-the-old-republic|p160|darth-sion-dark-wars",
+  "swse-knights-of-the-old-republic|p209|lord-arkoh-adasca-mandalorian-wars",
+  "swse-knights-of-the-old-republic|p211|marn-the-gryph-hierogryph",
+  "swse-scum-and-villainy|p150|zan-dane",
+  "swse-threats-of-the-galaxy|p100|technician",
+  "swse-threats-of-the-galaxy|p101|trader",
+  "swse-threats-of-the-galaxy|p102|elite-warrior",
+  "swse-threats-of-the-galaxy|p103|mandalorian-supercommando",
+  "swse-threats-of-the-galaxy|p10|force-adept",
+  "swse-threats-of-the-galaxy|p11|dathomiri-witch",
+  "swse-threats-of-the-galaxy|p11|tribal-shaman",
+  "swse-threats-of-the-galaxy|p127|varactyl-handler",
+  "swse-threats-of-the-galaxy|p12|assassin",
+  "swse-threats-of-the-galaxy|p13|malkite-poisoner",
+  "swse-threats-of-the-galaxy|p14|bodyguard",
+  "swse-threats-of-the-galaxy|p15|captain-typho",
+  "swse-threats-of-the-galaxy|p16|bounty-hunter",
+  "swse-threats-of-the-galaxy|p17|aurra-sing",
+  "swse-threats-of-the-galaxy|p18|bossk",
+  "swse-threats-of-the-galaxy|p19|jango-fett",
+  "swse-threats-of-the-galaxy|p20|brute",
+  "swse-threats-of-the-galaxy|p21|bureaucrat",
+  "swse-threats-of-the-galaxy|p22|commando",
+  "swse-threats-of-the-galaxy|p23|commando-squad-leader",
+  "swse-threats-of-the-galaxy|p23|elite-commando",
+  "swse-threats-of-the-galaxy|p24|con-artist",
+  "swse-threats-of-the-galaxy|p25|crime-lord",
+  "swse-threats-of-the-galaxy|p26|black-sun-vigo|bith",
+  "swse-threats-of-the-galaxy|p26|black-sun-vigo|rodian",
+  "swse-threats-of-the-galaxy|p27|hutt-crime-lord",
+  "swse-threats-of-the-galaxy|p28|dark-jedi",
+  "swse-threats-of-the-galaxy|p29|the-reborn",
+  "swse-threats-of-the-galaxy|p30|dark-jedi-master",
+  "swse-threats-of-the-galaxy|p31|jerec",
+  "swse-threats-of-the-galaxy|p32|dark-side-adept",
+  "swse-threats-of-the-galaxy|p33|desann",
+  "swse-threats-of-the-galaxy|p33|primitive-dark-side-adept",
+  "swse-threats-of-the-galaxy|p35|diplomat",
+  "swse-threats-of-the-galaxy|p36|doctor",
+  "swse-threats-of-the-galaxy|p37|emergency-crew-member",
+  "swse-threats-of-the-galaxy|p38|engineer",
+  "swse-threats-of-the-galaxy|p39|gambler",
+  "swse-threats-of-the-galaxy|p40|infiltrator",
+  "swse-threats-of-the-galaxy|p41|information-broker",
+  "swse-threats-of-the-galaxy|p42|jedi-knight",
+  "swse-threats-of-the-galaxy|p43|jedi-refugee",
+  "swse-threats-of-the-galaxy|p44|jedi-duelist",
+  "swse-threats-of-the-galaxy|p45|imperial-knight",
+  "swse-threats-of-the-galaxy|p46|jedi-master",
+  "swse-threats-of-the-galaxy|p47|jedi-sage-master",
+  "swse-threats-of-the-galaxy|p48|jedi-battlemaster",
+  "swse-threats-of-the-galaxy|p49|jedi-sentinel-master",
+  "swse-threats-of-the-galaxy|p50|jedi-padawan",
+  "swse-threats-of-the-galaxy|p51|jensaarai-defender",
+  "swse-threats-of-the-galaxy|p52|martial-artist",
+  "swse-threats-of-the-galaxy|p53|master-of-teras-kasi",
+  "swse-threats-of-the-galaxy|p54|medic",
+  "swse-threats-of-the-galaxy|p55|mercenary-scout",
+  "swse-threats-of-the-galaxy|p55|mercenary-soldier",
+  "swse-threats-of-the-galaxy|p56|mercenary-heavy-infantry",
+  "swse-threats-of-the-galaxy|p58|mercenary-captain",
+  "swse-threats-of-the-galaxy|p59|mystic",
+  "swse-threats-of-the-galaxy|p60|officer",
+  "swse-threats-of-the-galaxy|p61|intelligence-officer",
+  "swse-threats-of-the-galaxy|p62|outlaw-tech",
+  "swse-threats-of-the-galaxy|p63|pilot",
+  "swse-threats-of-the-galaxy|p64|ace-pilot",
+  "swse-threats-of-the-galaxy|p65|elite-pilot",
+  "swse-threats-of-the-galaxy|p66|pirate",
+  "swse-threats-of-the-galaxy|p67|privateer",
+  "swse-threats-of-the-galaxy|p68|pirate-captain",
+  "swse-threats-of-the-galaxy|p69|police-officer",
+  "swse-threats-of-the-galaxy|p70|politician-veteran",
+  "swse-threats-of-the-galaxy|p71|bail-organa",
+  "swse-threats-of-the-galaxy|p72|saboteur",
+  "swse-threats-of-the-galaxy|p73|twi-lek-saboteur",
+  "swse-threats-of-the-galaxy|p74|sector-ranger",
+  "swse-threats-of-the-galaxy|p75|special-enforcement-officer",
+  "swse-threats-of-the-galaxy|p76|security-personnel",
+  "swse-threats-of-the-galaxy|p76|security-specialist",
+  "swse-threats-of-the-galaxy|p77|royal-handmaiden",
+  "swse-threats-of-the-galaxy|p78|ship-captain",
+  "swse-threats-of-the-galaxy|p79|ship-gunner",
+  "swse-threats-of-the-galaxy|p80|sith-apprentice",
+  "swse-threats-of-the-galaxy|p81|darth-maul",
+  "swse-threats-of-the-galaxy|p82|sith-lord",
+  "swse-threats-of-the-galaxy|p83|fallen-jedi-sith-lord",
+  "swse-threats-of-the-galaxy|p84|lumiya-dark-lady-of-the-sith",
+  "swse-threats-of-the-galaxy|p85|darth-bane",
+  "swse-threats-of-the-galaxy|p86|slicer",
+  "swse-threats-of-the-galaxy|p87|zakarisz-ghent",
+  "swse-threats-of-the-galaxy|p88|smuggler",
+  "swse-threats-of-the-galaxy|p89|talon-karrde",
+  "swse-threats-of-the-galaxy|p90|soldier",
+  "swse-threats-of-the-galaxy|p91|specforce-heavy-weapons-specialist",
+  "swse-threats-of-the-galaxy|p92|soldier-commander",
+  "swse-threats-of-the-galaxy|p93|clone-commander-cc-2224-cody",
+  "swse-threats-of-the-galaxy|p94|elite-soldier",
+  "swse-threats-of-the-galaxy|p95|specforce-elite-soldier",
+  "swse-threats-of-the-galaxy|p96|spy",
+  "swse-threats-of-the-galaxy|p97|bothan-spy",
+  "swse-threats-of-the-galaxy|p98|swoop-gang-leader",
+  "swse-threats-of-the-galaxy|p99|swoop-gang-member",
+  "swse-unknown-regions|p129|captain-ness",
+  "swse-unknown-regions|p136|lorgrombo",
+  "swse-unknown-regions|p142|elder-ruthic",
+  "swse-unknown-regions|p145|blessed-toxmalb",
+  "swse-unknown-regions|p155|vagaari-infiltrator",
+  "swse-unknown-regions|p193|dilta",
+  "swse-unknown-regions|p202|cult-acolytes",
+  "swse-unknown-regions|p202|master-cult-adept",
+  "swse-unknown-regions|p206|o-reenian-military-supervisor",
+  "swse-unknown-regions|p210|thugs",
+  "swse-unknown-regions|p210|verinos",
+  "swse-unknown-regions|p215|eeook-security-agent",
+  "swse-unknown-regions|p222|sando",
+  "swse-unknown-regions|p222|sando-s-boys",
+  "swse-unknown-regions|p223|sando-s-hired-blasters"
+ ],
+ "sourceWithoutPackCandidate": [
+  {
+   "category": "heroic",
+   "printedName": "An’ya Kuro (The Dark Woman)",
+   "publication": "Clone Wars Campaign Guide",
+   "sourceKey": "swse-clone-wars-campaign-guide|p134|an-ya-kuro-the-dark-woman"
+  },
+  {
+   "category": "heroic",
+   "printedName": "ARC Trooper Alpha-17",
+   "publication": "Clone Wars Campaign Guide",
+   "sourceKey": "swse-clone-wars-campaign-guide|p156|arc-trooper-alpha-17"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Captain Argyus",
+   "publication": "Clone Wars Campaign Guide",
+   "sourceKey": "swse-clone-wars-campaign-guide|p157|captain-argyus"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Commander Rex",
+   "publication": "Clone Wars Campaign Guide",
+   "sourceKey": "swse-clone-wars-campaign-guide|p158|commander-rex"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Boba Fett (Episode III)",
+   "publication": "Clone Wars Campaign Guide",
+   "sourceKey": "swse-clone-wars-campaign-guide|p214|boba-fett-episode-iii"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Chewbacca (Episode III)",
+   "publication": "Clone Wars Campaign Guide",
+   "sourceKey": "swse-clone-wars-campaign-guide|p215|chewbacca-episode-iii"
+  },
+  {
+   "category": "special-unit",
+   "printedName": "Clone Trooper Battalion",
+   "publication": "Clone Wars Campaign Guide",
+   "sourceKey": "swse-clone-wars-campaign-guide|p97|clone-trooper-battalion"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Darth Vader (Episode IV)",
+   "publication": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+   "sourceKey": "swse-core-rulebook-2007|p261|darth-vader-episode-iv"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Obi-Wan Kenobi (Episode III)",
+   "publication": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+   "sourceKey": "swse-core-rulebook-2007|p262|obi-wan-kenobi-episode-iii"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Senator Padmé Amidala (Episode III)",
+   "publication": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+   "sourceKey": "swse-core-rulebook-2007|p263|senator-padme-amidala-episode-iii"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Leia Organa (Episode VI)",
+   "publication": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+   "sourceKey": "swse-core-rulebook-2007|p264|leia-organa-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Luke Skywalker (Episode VI)",
+   "publication": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+   "sourceKey": "swse-core-rulebook-2007|p264|luke-skywalker-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Han Solo (Episode VI)",
+   "publication": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+   "sourceKey": "swse-core-rulebook-2007|p265|han-solo-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Chewbacca (Episode VI)",
+   "publication": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+   "sourceKey": "swse-core-rulebook-2007|p266|chewbacca-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Lando Calrissian (Episode VI)",
+   "publication": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+   "sourceKey": "swse-core-rulebook-2007|p267|lando-calrissian-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Yoda (Episode III)",
+   "publication": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+   "sourceKey": "swse-core-rulebook-2007|p268|yoda-episode-iii"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Emperor Palpatine (Episode III)",
+   "publication": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+   "sourceKey": "swse-core-rulebook-2007|p269|emperor-palpatine-episode-iii"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Boba Fett (Episode IV)",
+   "publication": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+   "sourceKey": "swse-core-rulebook-2007|p270|boba-fett-episode-iv"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Clone Trooper Commander",
+   "publication": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+   "sourceKey": "swse-core-rulebook-2007|p282|clone-trooper-commander"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Royal Guard",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p174|royal-guard"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Phase Zero Dark Trooper",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p177|phase-zero-dark-trooper"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Spaarti-Cloned Stormtrooper",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p177|spaarti-cloned-stormtrooper"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Imperial Radiation Zone Trooper (Radtrooper)",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p180|imperial-radiation-zone-trooper-radtrooper"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "CompForce Assault Trooper",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p181|compforce-assault-trooper"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Imperial Security Bureau Agent",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p181|imperial-security-bureau-agent"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Imperial Security Bureau Officer",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p182|imperial-security-bureau-officer"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Imperial Intelligence Agent",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p184|imperial-intelligence-agent"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Juno Eclipse (as of the Battle of Callos)",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p188|juno-eclipse-as-of-the-battle-of-callos"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Captain Ozzik Sturn",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p190|captain-ozzik-sturn"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Lieutenant Maximilian Veers",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p193|lieutenant-maximilian-veers"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Special Agent Wullf Yularen",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p194|special-agent-wullf-yularen"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Kota’s Militia Soldier",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p218|kota-s-militia-soldier"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Jawa",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p223|jawa"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Ugnaught",
+   "publication": "Force Unleashed Campaign Guide",
+   "sourceKey": "swse-force-unleashed-campaign-guide|p223|ugnaught"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Black Sun Pirate (P)",
+   "publication": "Galaxy at War",
+   "sourceKey": "swse-galaxy-at-war|p194|black-sun-pirate-p"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Malva Greeku",
+   "publication": "Galaxy at War",
+   "sourceKey": "swse-galaxy-at-war|p194|malva-greeku"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Joruba Consortium Troubleshooter Team Member",
+   "publication": "Galaxy of Intrigue",
+   "sourceKey": "swse-galaxy-of-intrigue|p158|joruba-consortium-troubleshooter-team-member"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Joruba Consortium Technician",
+   "publication": "Galaxy of Intrigue",
+   "sourceKey": "swse-galaxy-of-intrigue|p159|joruba-consortium-technician"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Assassin (male Zabrak)",
+   "publication": "Galaxy of Intrigue",
+   "sourceKey": "swse-galaxy-of-intrigue|p166|assassin-male-zabrak"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Koon Odan",
+   "publication": "Galaxy of Intrigue",
+   "sourceKey": "swse-galaxy-of-intrigue|p166|koon-odan"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Duros Officials / CSA Agents",
+   "publication": "Galaxy of Intrigue",
+   "sourceKey": "swse-galaxy-of-intrigue|p178|duros-officials-csa-agents"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Corporate Sector Assassin",
+   "publication": "Galaxy of Intrigue",
+   "sourceKey": "swse-galaxy-of-intrigue|p207|corporate-sector-assassin"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Malvina Clan Scout",
+   "publication": "Galaxy of Intrigue",
+   "sourceKey": "swse-galaxy-of-intrigue|p212|malvina-clan-scout"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Corporate Sector Mine Guard",
+   "publication": "Galaxy of Intrigue",
+   "sourceKey": "swse-galaxy-of-intrigue|p216|corporate-sector-mine-guard"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Corporate Sector Miner",
+   "publication": "Galaxy of Intrigue",
+   "sourceKey": "swse-galaxy-of-intrigue|p217|corporate-sector-miner"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Deluge Facility Guard",
+   "publication": "Galaxy of Intrigue",
+   "sourceKey": "swse-galaxy-of-intrigue|p218|deluge-facility-guard"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Deluge Facility Technician",
+   "publication": "Galaxy of Intrigue",
+   "sourceKey": "swse-galaxy-of-intrigue|p219|deluge-facility-technician"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Corporate Sector Commando",
+   "publication": "Galaxy of Intrigue",
+   "sourceKey": "swse-galaxy-of-intrigue|p220|corporate-sector-commando"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Grand Master Luke Skywalker",
+   "publication": "Jedi Academy Training Manual",
+   "sourceKey": "swse-jedi-academy-training-manual|p100|grand-master-luke-skywalker"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Mara Jade Skywalker",
+   "publication": "Jedi Academy Training Manual",
+   "sourceKey": "swse-jedi-academy-training-manual|p103|mara-jade-skywalker"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Azrakel",
+   "publication": "Jedi Academy Training Manual",
+   "sourceKey": "swse-jedi-academy-training-manual|p114|azrakel"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Irek Ismaren (as Lord Nyax)",
+   "publication": "Jedi Academy Training Manual",
+   "sourceKey": "swse-jedi-academy-training-manual|p121|irek-ismaren-as-lord-nyax"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Junior Student of the Shadow Academy",
+   "publication": "Jedi Academy Training Manual",
+   "sourceKey": "swse-jedi-academy-training-manual|p127|junior-student-of-the-shadow-academy"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Senior Student of the Shadow Academy",
+   "publication": "Jedi Academy Training Manual",
+   "sourceKey": "swse-jedi-academy-training-manual|p127|senior-student-of-the-shadow-academy"
+  },
+  {
+   "category": "special-unit",
+   "printedName": "Jedi Master Holocron Gatekeeper",
+   "publication": "Jedi Academy Training Manual",
+   "sourceKey": "swse-jedi-academy-training-manual|p66|jedi-master-holocron-gatekeeper"
+  },
+  {
+   "category": "special-unit",
+   "printedName": "Sith Lord Holocron Gatekeeper",
+   "publication": "Jedi Academy Training Manual",
+   "sourceKey": "swse-jedi-academy-training-manual|p66|sith-lord-holocron-gatekeeper"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Ulic Qel-Droma (Redeemed)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p135|ulic-qel-droma-redeemed"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Zayne Carrick (as of the Padawan Massacre)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p136|zayne-carrick-as-of-the-padawan-massacre"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Bastila Shan (Jedi Civil War)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p137|bastila-shan-jedi-civil-war"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Jolee Bindo (Jedi Civil War)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p138|jolee-bindo-jedi-civil-war"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Juhani (Jedi Civil War)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p139|juhani-jedi-civil-war"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Vandar Tokare (Dark Wars)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p139|vandar-tokare-dark-wars"
+  },
+  {
+   "category": "heroic",
+   "printedName": "The Jedi Exile (Dark Wars)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p140|the-jedi-exile-dark-wars"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Visas Marr (Dark Wars)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p141|visas-marr-dark-wars"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Atris (Dark Wars)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p142|atris-dark-wars"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Bladeborn",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p151|bladeborn"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Shadow Hand",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p152|shadow-hand"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Exar Kun (Great Sith War)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p153|exar-kun-great-sith-war"
+  },
+  {
+   "category": "heroic",
+   "printedName": "High Lady Brezwalt III (Restoration)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p154|high-lady-brezwalt-iii-restoration"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Darth Revan (Jedi Civil War)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p155|darth-revan-jedi-civil-war"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Darth Malak (Jedi Civil War)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p156|darth-malak-jedi-civil-war"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Saul Karath",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p157|saul-karath"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Darth Traya (Dark Wars)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p158|darth-traya-dark-wars"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Darth Nihilus (Dark Wars)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p160|darth-nihilus-dark-wars"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Darth Sion (Dark Wars)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p160|darth-sion-dark-wars"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Republic Navy Admiral",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p172|republic-navy-admiral"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Republic Navy Captain",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p172|republic-navy-captain"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Republic Navy Lieutenant",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p173|republic-navy-lieutenant"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Republic Army Brigadier",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p174|republic-army-brigadier"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Republic Army Officer",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p174|republic-army-officer"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Elite Republic Army Trooper",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p175|elite-republic-army-trooper"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Republic Army Recon Commando",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p175|republic-army-recon-commando"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Republic Army Trooper",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p175|republic-army-trooper"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Bao-Dur (Dark Wars)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p176|bao-dur-dark-wars"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Senator Haydel Goravvus",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p177|senator-haydel-goravvus"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Mandalorian Neo-Crusader Rally Master",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p193|mandalorian-neo-crusader-rally-master"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Mandalorian Neo-Crusader Soldier",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p193|mandalorian-neo-crusader-soldier"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Mandalorian Neo-Crusader Marshal",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p194|mandalorian-neo-crusader-marshal"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Mandalorian Neo-Crusader Shock Trooper",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p194|mandalorian-neo-crusader-shock-trooper"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Lord Arkoh Adasca (Mandalorian Wars)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p209|lord-arkoh-adasca-mandalorian-wars"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Brianna, the Last Handmaiden (upon joining the Exile)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p210|brianna-the-last-handmaiden-upon-joining-the-exile"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Mira (Dark Wars)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p214|mira-dark-wars"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Mission Vao (in Taris Undercity)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p215|mission-vao-in-taris-undercity"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Zaalbar (Jedi Civil War)",
+   "publication": "Knights of the Old Republic Campaign Guide",
+   "sourceKey": "swse-knights-of-the-old-republic|p217|zaalbar-jedi-civil-war"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Galactic Alliance Core Fleet Covert Agent",
+   "publication": "Legacy Era Campaign Guide",
+   "sourceKey": "swse-legacy-era-campaign-guide|p128|galactic-alliance-core-fleet-covert-agent"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Galactic Alliance Core Fleet Elite Commando",
+   "publication": "Legacy Era Campaign Guide",
+   "sourceKey": "swse-legacy-era-campaign-guide|p128|galactic-alliance-core-fleet-elite-commando"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Galactic Alliance Army Officer",
+   "publication": "Legacy Era Campaign Guide",
+   "sourceKey": "swse-legacy-era-campaign-guide|p129|galactic-alliance-army-officer"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Galactic Alliance Army Trooper",
+   "publication": "Legacy Era Campaign Guide",
+   "sourceKey": "swse-legacy-era-campaign-guide|p130|galactic-alliance-army-trooper"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Galactic Alliance Navy Captain",
+   "publication": "Legacy Era Campaign Guide",
+   "sourceKey": "swse-legacy-era-campaign-guide|p130|galactic-alliance-navy-captain"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Alliance Navy Junior Officer",
+   "publication": "Legacy Era Campaign Guide",
+   "sourceKey": "swse-legacy-era-campaign-guide|p131|alliance-navy-junior-officer"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Galactic Alliance Navy Crew",
+   "publication": "Legacy Era Campaign Guide",
+   "sourceKey": "swse-legacy-era-campaign-guide|p132|galactic-alliance-navy-crew"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Galactic Alliance Navy Gunner",
+   "publication": "Legacy Era Campaign Guide",
+   "sourceKey": "swse-legacy-era-campaign-guide|p132|galactic-alliance-navy-gunner"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Admiral Gar Stazi",
+   "publication": "Legacy Era Campaign Guide",
+   "sourceKey": "swse-legacy-era-campaign-guide|p134|admiral-gar-stazi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Commander Jhoram Bey",
+   "publication": "Legacy Era Campaign Guide",
+   "sourceKey": "swse-legacy-era-campaign-guide|p135|commander-jhoram-bey"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Captain Jaius Yorub",
+   "publication": "Legacy Era Campaign Guide",
+   "sourceKey": "swse-legacy-era-campaign-guide|p139|captain-jaius-yorub"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Nyna Calixte (Morrigan Corde)",
+   "publication": "Legacy Era Campaign Guide",
+   "sourceKey": "swse-legacy-era-campaign-guide|p167|nyna-calixte-morrigan-corde"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Tycho Celchu (Episode VI)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p100|tycho-celchu-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Airen Cracken (Episode VI)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p101|airen-cracken-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Nera Dantels (Episode V)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p101|nera-dantels-episode-v"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Biggs Darklighter (Episode IV)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p102|biggs-darklighter-episode-iv"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Wes Janson (Episode VI)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p102|wes-janson-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Derek \"Hobbie\" Klivian (Episode VI)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p103|derek-hobbie-klivian-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Nien Nunb (Episode VI)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p103|nien-nunb-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "General Carlist Rieekan (Episode V)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p104|general-carlist-rieekan-episode-v"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Deena Shan (Episode V)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p105|deena-shan-episode-v"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Wicket (Episode VI)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p105|wicket-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Winter (Episode VI)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p105|winter-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Lobot (Episode V)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p149|lobot-episode-v"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Wing Guard (Episode V)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p149|wing-guard-episode-v"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Bib Fortuna (Episode VI)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p150|bib-fortuna-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Jabba the Hutt (Episode VI)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p150|jabba-the-hutt-episode-vi"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Gamorrean Guard (Episode VI)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p151|gamorrean-guard-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Zann Consortium Defiler",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p152|zann-consortium-defiler"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Espo Elite Trooper",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p155|espo-elite-trooper"
+  },
+  {
+   "category": "heroic",
+   "printedName": "SpecForce Guerrilla",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p96|specforce-guerrilla"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Admiral Ackbar (Episode VI)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p99|admiral-ackbar-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Wedge Antilles (Episode VI)",
+   "publication": "Rebellion Era Campaign Guide",
+   "sourceKey": "swse-rebellion-era-campaign-guide|p99|wedge-antilles-episode-vi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Expert Assassin",
+   "publication": "Scum and Villainy",
+   "sourceKey": "swse-scum-and-villainy|p120|expert-assassin"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Anjiliac Clan Thugs",
+   "publication": "Scum and Villainy",
+   "sourceKey": "swse-scum-and-villainy|p141|anjiliac-clan-thugs"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Evad Court Security Guard",
+   "publication": "Scum and Villainy",
+   "sourceKey": "swse-scum-and-villainy|p215|evad-court-security-guard"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Emergency Crew Member",
+   "publication": "Threats of the Galaxy",
+   "sourceKey": "swse-threats-of-the-galaxy|p37|emergency-crew-member"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Master of Teräs Käsi",
+   "publication": "Threats of the Galaxy",
+   "sourceKey": "swse-threats-of-the-galaxy|p53|master-of-teras-kasi"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Mercenary Scout",
+   "publication": "Threats of the Galaxy",
+   "sourceKey": "swse-threats-of-the-galaxy|p55|mercenary-scout"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Mercenary Soldier",
+   "publication": "Threats of the Galaxy",
+   "sourceKey": "swse-threats-of-the-galaxy|p55|mercenary-soldier"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Mercenary Heavy Infantry",
+   "publication": "Threats of the Galaxy",
+   "sourceKey": "swse-threats-of-the-galaxy|p56|mercenary-heavy-infantry"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Mercenary Captain",
+   "publication": "Threats of the Galaxy",
+   "sourceKey": "swse-threats-of-the-galaxy|p58|mercenary-captain"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Officer",
+   "publication": "Threats of the Galaxy",
+   "sourceKey": "swse-threats-of-the-galaxy|p60|officer"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Intelligence Officer",
+   "publication": "Threats of the Galaxy",
+   "sourceKey": "swse-threats-of-the-galaxy|p61|intelligence-officer"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Pilot",
+   "publication": "Threats of the Galaxy",
+   "sourceKey": "swse-threats-of-the-galaxy|p63|pilot"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Ace Pilot",
+   "publication": "Threats of the Galaxy",
+   "sourceKey": "swse-threats-of-the-galaxy|p64|ace-pilot"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Elite Pilot",
+   "publication": "Threats of the Galaxy",
+   "sourceKey": "swse-threats-of-the-galaxy|p65|elite-pilot"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Politician, Veteran",
+   "publication": "Threats of the Galaxy",
+   "sourceKey": "swse-threats-of-the-galaxy|p70|politician-veteran"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Clone Commander CC-2224 “Cody”",
+   "publication": "Threats of the Galaxy",
+   "sourceKey": "swse-threats-of-the-galaxy|p93|clone-commander-cc-2224-cody"
+  },
+  {
+   "category": "nonheroic",
+   "printedName": "Cult Acolytes",
+   "publication": "The Unknown Regions",
+   "sourceKey": "swse-unknown-regions|p202|cult-acolytes"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Master Cult Adept",
+   "publication": "The Unknown Regions",
+   "sourceKey": "swse-unknown-regions|p202|master-cult-adept"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Thugs",
+   "publication": "The Unknown Regions",
+   "sourceKey": "swse-unknown-regions|p210|thugs"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Sando's Boys",
+   "publication": "The Unknown Regions",
+   "sourceKey": "swse-unknown-regions|p222|sando-s-boys"
+  },
+  {
+   "category": "heroic",
+   "printedName": "Sando's Hired Blasters",
+   "publication": "The Unknown Regions",
+   "sourceKey": "swse-unknown-regions|p223|sando-s-hired-blasters"
+  }
+ ],
+ "specialUnits": [
+  {
+   "blockers": [
+    "NO_GRANT_LEDGER_ENTRY",
+    "SPECIAL_SUBJECT_KIND:non_droid_ground_unit"
+   ],
+   "sourceKey": "swse-clone-wars-campaign-guide|p97|clone-trooper-battalion",
+   "subjectKind": "non_droid_ground_unit"
+  },
+  {
+   "blockers": [
+    "SPECIAL_SUBJECT_KIND:force_spirit"
+   ],
+   "sourceKey": "swse-jedi-academy-training-manual|p119|freedon-nadd-dark-side-spirit",
+   "subjectKind": "force_spirit"
+  },
+  {
+   "blockers": [
+    "NO_GRANT_LEDGER_ENTRY",
+    "SPECIAL_SUBJECT_KIND:holocron_gatekeeper"
+   ],
+   "sourceKey": "swse-jedi-academy-training-manual|p66|jedi-master-holocron-gatekeeper",
+   "subjectKind": "holocron_gatekeeper"
+  },
+  {
+   "blockers": [
+    "NO_GRANT_LEDGER_ENTRY",
+    "SPECIAL_SUBJECT_KIND:holocron_gatekeeper"
+   ],
+   "sourceKey": "swse-jedi-academy-training-manual|p66|sith-lord-holocron-gatekeeper",
+   "subjectKind": "holocron_gatekeeper"
+  },
+  {
+   "blockers": [
+    "ANOMALOUS_CLASS_KIND_UNTRAINED"
+   ],
+   "sourceKey": "swse-knights-of-the-old-republic|p175|republic-army-recon-commando",
+   "subjectKind": "organic_or_cyborg"
+  }
+ ],
+ "unrecoveredLibraryZips": [
+  "SWSE_Core_26_NPC_V2_Offline_Certification_Checkpoint_01_20261211.zip",
+  "SWSE_Core_26_NPC_V2_Offline_Certification_Checkpoint_02_DELTA_20261211.zip",
+  "SWSE_Core_26_NPC_V2_Offline_Certification_Checkpoint_03_DELTA_20261211.zip",
+  "SWSE_Core_26_NPC_V2_Offline_Certification_Checkpoint_04_DELTA_20261211.zip",
+  "SWSE_Core_26_NPC_V2_Comprehensive_Offline_Backcheck_Delta_20261211.zip",
+  "SWSE_Core26_V2_Choice_Minions_Integration_Gate05_20261211.zip",
+  "SWSE_NPC_Mechanical_Phase_3_Tranche_05_20261208.zip",
+  "SWSE_NPC_Threats_V2_UUID_Grant_Adaptation_Complete_20261208.zip"
+ ]
+}

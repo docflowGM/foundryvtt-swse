@@ -1,0 +1,2131 @@
+{
+  "schemaVersion": "galaxy-of-intrigue-pdf-verified-selected-fields-v1",
+  "bookId": "swse-galaxy-of-intrigue",
+  "sourceBook": "Galaxy of Intrigue",
+  "pdfFilename": "Galaxy of Intrigue.pdf",
+  "pdfSha256": "c43531ac33c6e6bd84c18ff8e26a472dc8ef95ebb46948beb3beb29be384da21",
+  "printedCharacterIndexPage": 223,
+  "printedCharacterIndexCharacters": 26,
+  "scope": "published non-droid leveled character statblocks; excludes printed creatures, droids, ships",
+  "recordCount": 26,
+  "heroicCount": 20,
+  "nonheroicCount": 6,
+  "sourceIndexCorrections": {
+    "recoveredNames": [
+      "Joruba Consortium Technician",
+      "Assassin (male Zabrak)",
+      "Koon Odan",
+      "Mon Calamari Radical",
+      "Tehlan Aleece"
+    ],
+    "deduplicated": {
+      "name": "Corporate Sector Assassin (A)",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline19868-corporate-sector-assassin-a",
+      "disposition": "DUPLICATE_OCR_DISCOVERY_NOT_SECOND_PRINTED_STATBLOCK",
+      "canonicalStatblockId": "swse-galaxy-of-intrigue-p207-corporate-sector-assassin",
+      "details": "Encounter references two assassin combatants, but the book character index and printed p207 give one reusable Corporate Sector Assassin statblock identity. Not a second distinct printed statblock."
+    },
+    "renamedOrReclassified": [
+      {
+        "oldName": "Kal Jorek (J)",
+        "name": "Kal Jorek",
+        "oldLevels": {
+          "heroic": 3,
+          "nonheroic": 0,
+          "total": 3,
+          "classBreakdown": [
+            {
+              "className": "Scoundrel",
+              "levels": 2
+            },
+            {
+              "className": "Noble",
+              "levels": 1
+            }
+          ]
+        },
+        "newLevels": {
+          "heroic": 3,
+          "nonheroic": 0,
+          "total": 3,
+          "classBreakdown": [
+            {
+              "className": "Scoundrel",
+              "levels": 2
+            },
+            {
+              "className": "Noble",
+              "levels": 1
+            }
+          ]
+        },
+        "oldChallengeLevel": 3,
+        "newChallengeLevel": 3
+      },
+      {
+        "oldName": "Frizz (F)",
+        "name": "Frizz",
+        "oldLevels": {
+          "heroic": 2,
+          "nonheroic": 0,
+          "total": 2,
+          "classBreakdown": [
+            {
+              "className": "Scout",
+              "levels": 1
+            },
+            {
+              "className": "Scoundrel",
+              "levels": 1
+            }
+          ]
+        },
+        "newLevels": {
+          "heroic": 2,
+          "nonheroic": 0,
+          "total": 2,
+          "classBreakdown": [
+            {
+              "className": "Scout",
+              "levels": 1
+            },
+            {
+              "className": "Scoundrel",
+              "levels": 1
+            }
+          ]
+        },
+        "oldChallengeLevel": 2,
+        "newChallengeLevel": 2
+      },
+      {
+        "oldName": "Karvas Toll (K)",
+        "name": "Karvas Toll",
+        "oldLevels": {
+          "heroic": 8,
+          "nonheroic": 0,
+          "total": 8,
+          "classBreakdown": [
+            {
+              "className": "Scoundrel",
+              "levels": 5
+            },
+            {
+              "className": "Scout",
+              "levels": 3
+            }
+          ]
+        },
+        "newLevels": {
+          "heroic": 8,
+          "nonheroic": 0,
+          "total": 8,
+          "classBreakdown": [
+            {
+              "className": "Scoundrel",
+              "levels": 5
+            },
+            {
+              "className": "Scout",
+              "levels": 3
+            }
+          ]
+        },
+        "oldChallengeLevel": 8,
+        "newChallengeLevel": 8
+      },
+      {
+        "oldName": "Loodux (L)",
+        "name": "Loodux",
+        "oldLevels": {
+          "heroic": 9,
+          "nonheroic": 0,
+          "total": 9,
+          "classBreakdown": [
+            {
+              "className": "Scoundrel",
+              "levels": 5
+            },
+            {
+              "className": "Soldier",
+              "levels": 2
+            },
+            {
+              "className": "Gunslinger",
+              "levels": 2
+            }
+          ]
+        },
+        "newLevels": {
+          "heroic": 9,
+          "nonheroic": 0,
+          "total": 9,
+          "classBreakdown": [
+            {
+              "className": "Scoundrel",
+              "levels": 5
+            },
+            {
+              "className": "Soldier",
+              "levels": 2
+            },
+            {
+              "className": "Gunslinger",
+              "levels": 2
+            }
+          ]
+        },
+        "oldChallengeLevel": 9,
+        "newChallengeLevel": 9
+      },
+      {
+        "oldName": "Duros Officials (2)",
+        "name": "Duros Officials / CSA Agents",
+        "oldLevels": {
+          "heroic": 7,
+          "nonheroic": 0,
+          "total": 7,
+          "classBreakdown": [
+            {
+              "className": "Soldier",
+              "levels": 5
+            },
+            {
+              "className": "Noble",
+              "levels": 2
+            }
+          ]
+        },
+        "newLevels": {
+          "heroic": 7,
+          "nonheroic": 0,
+          "total": 7,
+          "classBreakdown": [
+            {
+              "className": "Soldier",
+              "levels": 5
+            },
+            {
+              "className": "Noble",
+              "levels": 2
+            }
+          ]
+        },
+        "oldChallengeLevel": 7,
+        "newChallengeLevel": 7
+      },
+      {
+        "oldName": "Teviun",
+        "name": "Tevlun",
+        "oldLevels": {
+          "heroic": 0,
+          "nonheroic": 4,
+          "total": 4,
+          "classBreakdown": [
+            {
+              "className": "Nonheroic",
+              "levels": 4
+            }
+          ]
+        },
+        "newLevels": {
+          "heroic": 0,
+          "nonheroic": 4,
+          "total": 4,
+          "classBreakdown": [
+            {
+              "className": "Nonheroic",
+              "levels": 4
+            }
+          ]
+        },
+        "oldChallengeLevel": 1,
+        "newChallengeLevel": 1
+      },
+      {
+        "oldName": "Malvina Clan Scout (S)",
+        "name": "Malvina Clan Scout",
+        "oldLevels": {
+          "heroic": 3,
+          "nonheroic": 0,
+          "total": 3,
+          "classBreakdown": [
+            {
+              "className": "Scout",
+              "levels": 3
+            }
+          ]
+        },
+        "newLevels": {
+          "heroic": 3,
+          "nonheroic": 0,
+          "total": 3,
+          "classBreakdown": [
+            {
+              "className": "Scout",
+              "levels": 3
+            }
+          ]
+        },
+        "oldChallengeLevel": 3,
+        "newChallengeLevel": 3
+      },
+      {
+        "oldName": "Yrssk (Y)",
+        "name": "Yrssk",
+        "oldLevels": {
+          "heroic": 5,
+          "nonheroic": 0,
+          "total": 5,
+          "classBreakdown": [
+            {
+              "className": "Scoundrel",
+              "levels": 2
+            },
+            {
+              "className": "Scout",
+              "levels": 3
+            }
+          ]
+        },
+        "newLevels": {
+          "heroic": 5,
+          "nonheroic": 0,
+          "total": 5,
+          "classBreakdown": [
+            {
+              "className": "Scoundrel",
+              "levels": 2
+            },
+            {
+              "className": "Scout",
+              "levels": 3
+            }
+          ]
+        },
+        "oldChallengeLevel": 5,
+        "newChallengeLevel": 5
+      },
+      {
+        "oldName": "Sith Descendant (S)",
+        "name": "Sith Descendant",
+        "oldLevels": {
+          "heroic": 1,
+          "nonheroic": 3,
+          "total": 4,
+          "classBreakdown": [
+            {
+              "className": "Nonheroic",
+              "levels": 3
+            },
+            {
+              "className": "Scout",
+              "levels": 1
+            }
+          ]
+        },
+        "newLevels": {
+          "heroic": 1,
+          "nonheroic": 3,
+          "total": 4,
+          "classBreakdown": [
+            {
+              "className": "Nonheroic",
+              "levels": 3
+            },
+            {
+              "className": "Scout",
+              "levels": 1
+            }
+          ]
+        },
+        "oldChallengeLevel": 2,
+        "newChallengeLevel": 2
+      },
+      {
+        "oldName": "Corporate Sector Mine Guard (G)",
+        "name": "Corporate Sector Mine Guard",
+        "oldLevels": {
+          "heroic": 0,
+          "nonheroic": 6,
+          "total": 6,
+          "classBreakdown": [
+            {
+              "className": "Nonheroic",
+              "levels": 6
+            }
+          ]
+        },
+        "newLevels": {
+          "heroic": 0,
+          "nonheroic": 6,
+          "total": 6,
+          "classBreakdown": [
+            {
+              "className": "Nonheroic",
+              "levels": 6
+            }
+          ]
+        },
+        "oldChallengeLevel": 2,
+        "newChallengeLevel": 2
+      },
+      {
+        "oldName": "Corporate Sector Miner (M)",
+        "name": "Corporate Sector Miner",
+        "oldLevels": {
+          "heroic": 0,
+          "nonheroic": 3,
+          "total": 3,
+          "classBreakdown": [
+            {
+              "className": "Nonheroic",
+              "levels": 3
+            }
+          ]
+        },
+        "newLevels": {
+          "heroic": 0,
+          "nonheroic": 3,
+          "total": 3,
+          "classBreakdown": [
+            {
+              "className": "Nonheroic",
+              "levels": 3
+            }
+          ]
+        },
+        "oldChallengeLevel": 1,
+        "newChallengeLevel": 1
+      },
+      {
+        "oldName": "Deluge Facility Guard (G)",
+        "name": "Deluge Facility Guard",
+        "oldLevels": {
+          "heroic": 1,
+          "nonheroic": 6,
+          "total": 7,
+          "classBreakdown": [
+            {
+              "className": "Nonheroic",
+              "levels": 6
+            },
+            {
+              "className": "Soldier",
+              "levels": 1
+            }
+          ]
+        },
+        "newLevels": {
+          "heroic": 1,
+          "nonheroic": 6,
+          "total": 7,
+          "classBreakdown": [
+            {
+              "className": "Nonheroic",
+              "levels": 6
+            },
+            {
+              "className": "Soldier",
+              "levels": 1
+            }
+          ]
+        },
+        "oldChallengeLevel": 3,
+        "newChallengeLevel": 3
+      },
+      {
+        "oldName": "Deluge Facility Technician (T)",
+        "name": "Deluge Facility Technician",
+        "oldLevels": {
+          "heroic": 0,
+          "nonheroic": 4,
+          "total": 4,
+          "classBreakdown": [
+            {
+              "className": "Nonheroic",
+              "levels": 4
+            }
+          ]
+        },
+        "newLevels": {
+          "heroic": 0,
+          "nonheroic": 4,
+          "total": 4,
+          "classBreakdown": [
+            {
+              "className": "Nonheroic",
+              "levels": 4
+            }
+          ]
+        },
+        "oldChallengeLevel": 1,
+        "newChallengeLevel": 1
+      }
+    ]
+  },
+  "indexPageDiscrepancy": "Joruba Consortium Troubleshooter Team Member: index p159, actual statblock printed p158",
+  "printedPagesVisited": [
+    148,
+    149,
+    151,
+    158,
+    159,
+    162,
+    166,
+    170,
+    173,
+    174,
+    175,
+    178,
+    179,
+    182,
+    186,
+    193,
+    199,
+    207,
+    212,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    223
+  ],
+  "records": [
+    {
+      "name": "Ghia Preyssola",
+      "indexPrintedPage": 148,
+      "printedPage": 148,
+      "pdfPage": 149,
+      "challengeLevel": 6,
+      "printedClassLine": "Medium Twi'lek scoundrel 4/scout 2",
+      "classes": [
+        [
+          "Scoundrel",
+          4
+        ],
+        [
+          "Scout",
+          2
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 16,
+          "dex": 15,
+          "con": 13,
+          "int": 10,
+          "wis": 13,
+          "cha": 14
+        },
+        "hp": 43,
+        "damageThreshold": 20,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 22,
+          "fortitude": 20,
+          "will": 18
+        }
+      },
+      "printedAttackRows": [
+        "Melee unarmed +7 (ld8+6)",
+        "Ranged blaster pistol +7 (3d6+3)"
+      ],
+      "printedFeatText": "Dodge, Martial Arts I, Martial Arts II, Point Blank Shot, Running Attack, Weapon Focus (pistols). Weapon Proficiency (advanced melee weapons, pistols, rifles, simple weapons)",
+      "printedTalentText": "Evasion, Knack, Lucky Shot",
+      "printedSkillsText": "Acrobatics + 10, Deception + 10 (can reroll)' Gather Information + 10, Perception +9",
+      "printedPossessionsText": "blaster pistol, miner's outfit, comlink, breath mask, field kit, syntherope Ghia Preyssola's",
+      "sourceTextExtract": "Ghia Preyssola \nCL 6 \nMedium Twi'lek scoundrel 4/scout 2 \nDestiny 1; Force 4 \nInit +5; Senses low-light vision; Perception +9 \nLanguages Basic, Ryl \nDefenses Ref 22 (flat-footed 18). Fort 20, Will 18; Dodge \nhp 43; Threshold 20 \nSpeed 6 squares \nMelee unarmed +7 (ld8+6) \nRanged blaster pistol +7 (3d6+3) \nBase Atk +4; Grp +7 \nAtk Options Lucky Shot, Point Blank Shot, Running Attack \nSpecial Actions Knack \nAbilities Str 16, Dex 15, Con 13, Int 10, Wis 13, Cha 14 \nSpecial Qualities deceptive \nTalents Evasion, Knack, Lucky Shot \nFeats Dodge, Martial Arts I, Martial Arts II, Point Blank Shot, \nRunning Attack, Weapon Focus (pistols). Weapon Proficiency \n(advanced melee weapons, pistols, rifles, simple weapons) \nSkills Acrobatics + 10, Deception + 10 (can reroll)' \nGather Information + 10, Perception +9 \nPossessions blaster pistol, miner's outfit, comlink, breath mask, \nfield kit, syntherope \nGhia Preyssola's Tactics \nHaving lived for years in the tough mining town of Silence, Ghia Preys-\nsola is renowned for her skill at hand-to-hand combat. Few knowingly \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p148-ghia-preyssola",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline13921-ghia-preyssola",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 6,
+        "nonheroic": 0,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 4
+          },
+          {
+            "className": "Scout",
+            "levels": 2
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Amar Cros",
+      "indexPrintedPage": 149,
+      "printedPage": 149,
+      "pdfPage": 150,
+      "challengeLevel": 10,
+      "printedClassLine": "Medium Human Jedi 7/Jedi Knight 3",
+      "classes": [
+        [
+          "Jedi",
+          7
+        ],
+        [
+          "Jedi Knight",
+          3
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 12,
+          "con": 12,
+          "int": 13,
+          "wis": 15,
+          "cha": 17
+        },
+        "hp": 89,
+        "damageThreshold": 23,
+        "baseAttackBonus": 10,
+        "defenses": {
+          "reflex": 23,
+          "fortitude": 23,
+          "will": 24
+        }
+      },
+      "printedAttackRows": [
+        "Melee lightsaber +9' (2d8+ 12) or",
+        "Melee lightsaber +11/+11 (2d8+7) with Double Attack",
+        "Ranged by weapon + 11"
+      ],
+      "printedFeatText": "Cleave, Double Attack (lightsabers), Force Sensitivity, Force Training (3), Great Cleave, Power Attack, Weapon Focus (Iightsabers), Weapon Proficiency (Iightsabers, simple weapons)",
+      "printedTalentText": "Adept Negotiator, Deflect, Force Persuasion, Lightsaber Defense, Multiattack Proficiency (Iightsaber), Niman",
+      "printedSkillsText": "Endurance + 11, Initiative + 11, Knowledge (galactic lore) + 11, Persuasion +8, Use the Force + 13 (can substitute for Persuasion checks)",
+      "printedPossessionsText": "lightsaber (self-built), native Nyriaanan garb 'Includes 5 points of Power Attack Amar Cros's",
+      "sourceTextExtract": "Amar Cros \nCL 10 \nMedium Human Jedi 7/Jedi Knight 3 \nDestiny 2; Force 5; Dark Side 2 \nInit + 11; Senses Use the Force + 13 \nLanguages Basic, Nyriaanan \nDefenses Ref 23 (flat-footed 22), Fort 23, Will 24; Deflect, \nLightsaber Defense, Niman \nhp 89; Threshold 23 \nSpeed 6 squares \nMelee lightsaber +9' (2d8+ 12) or \nTapani Nobility \nWhen madilon was discovered on Nyriaan, the floodgates open up to any group \ninterested in capitalizing on the valuable metal. Word spreads as far as the \nTapani Sector, and within a few months, parties representing various noble \nhouses arrive in the Luire system, ready join in stripping Nyriaan of its assets. \nThe first of the noble houses in the Luire system is House Reena. Reena \nis well known for its profitable mining operations within its home sector. \nAlthough much of the ore that supports House Reena's economy is relatively \nmundane, House Reena does possess at least one mining operation that \nproduces madilon. House Reena's people are well spoken of, both in and out \nof the Tapani Sector, and they have few enemies even among their fellow \nnobles. Prior experience with madilon, as well as experience creating and \nmaintaining profitable mining ventures, makes House Reena one of the fast-\nest growing and most profitable of the noncorporate operations on Nyriaan. \nThe next of Tapani's noble houses to stake a claim on Nyriaan is House \nMecetti. Interested only in what it can gain by exploiting Nyriaan, House \nMecetti chooses to use thinly veiled violence to prey on small-time stake \nholders and mining groups. Although House Mecetti's mining operations \nMelee lightsaber +11/+11 (2d8+7) with Double Attack \nRanged by weapon + 11 \nBase Atk +10; Grp +12 \nAtk Options Cleave, Double Attack (Iightsabers), Great Cleave, \nPower Attack \nSpecial Actions Adept Negotiator, Force Persuasion, Lightsaber Defense \nForce Powers Known (Use the Force + 13 ): battle strike, farseeing, \nForce slam (2), mind trick, move object, rebuke (2), surge \nForce Techniques Force Power Mastery (rebuke) \nAbilities Str 14, Dex 12, Con 12, Int 13, Wis 15, Cha 17 \nTalents Adept Negotiator, Deflect, Force Persuasion, Lightsaber Defense, \nMultiattack Proficiency (Iightsaber), Niman \nFeats Cleave, Double Attack (lightsabers), Force Sensitivity, Force \nTraining (3), Great Cleave, Power Attack, Weapon Focus (Iightsabers), \nWeapon Proficiency (Iightsabers, simple weapons) \nSkills Endurance + 11, Initiative + 11, Knowledge (galactic lore) + 11, \nPersuasion +8, Use the Force + 13 (can substitute for Persuasion \nchecks) \nPossessions lightsaber (self-built), native Nyriaanan garb \n'Includes 5 points of Power Attack \nAmar Cros's Tactics \nAmar Cros uses the Force as his primary weapon, using his lightsaber when \nnecessary to lay his enemies low. He rarely fights alone, preferring to keep \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p149-amar-cros",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline14022-amar-cros",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 10,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Jedi",
+            "levels": 7
+          },
+          {
+            "className": "Jedi Knight",
+            "levels": 3
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Zerik",
+      "indexPrintedPage": 151,
+      "printedPage": 151,
+      "pdfPage": 152,
+      "challengeLevel": 8,
+      "printedClassLine": "Medium Bothan scoundrel 5/soldier 3",
+      "classes": [
+        [
+          "Scoundrel",
+          5
+        ],
+        [
+          "Soldier",
+          3
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 13,
+          "dex": 19,
+          "con": 12,
+          "int": 14,
+          "wis": 12,
+          "cha": 13
+        },
+        "hp": 56,
+        "damageThreshold": 21,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 24,
+          "fortitude": 21,
+          "will": 22
+        }
+      },
+      "printedAttackRows": [
+        "Melee unarmed +7 (1d4+5)",
+        "Ranged blaster rifle + 10 (3d8+4) or",
+        "Ranged blaster rifle + 11 (4d8+4) when aiming or",
+        "Ranged blaster rifle +8 (4d8+4) with Rapid Shot"
+      ],
+      "printedFeatText": "Careful Shot, Deadeye, Far Shot, Point Blank Shot, Precise Shot, Rapid Shot, Skill Focus (Gather Information), Sniper, Weapon Proficiency (pistols, rifles, simple weapons)",
+      "printedTalentText": "Dastardly Strike, Demolitionist, Indomitable, Skirmisher, Sneak Attack + 1 d6",
+      "printedSkillsText": "Deception + 10, Gather Information + 15, Initiative + 13, Knowledge (bureaucracy) +11, Mechanics +11 , Stealth +13",
+      "printedPossessionsText": "blaster rifle, blaster pistol, knife, 2 thermal detonators, field kit Zerik's",
+      "sourceTextExtract": "Zerik \nMedium Bothan scoundrel 5/soldier 3 \nDestiny 1; Force 4; Dark Side 3 \nInit + 13; Senses Perception+5 \nLanguages Basic, Bothese, Ryl, Nyriaanan \nDefenses Ref 24 (flat-footed 20), Fort 21, Will 22 \nhp 56; Threshold 21 \nSpeed 6 squares \nMelee unarmed +7 (1d4+5) \nRanged blaster rifle + 10 (3d8+4) or \nCL 8 \nMost Alliance agents on Nyriaan operate as sleeper agents within the \ndifferent factions on the planet. Many disguise themselves as indepen-\ndent miners or prospectors, while a few are employed by Sienar, KDY, the \nMining Guild, or the Corporate Sector Authority. Most work with criminal \norganizations to secure much-needed resources for the Alliance, while others \nkeep tabs on Imperial operations such as Operation Cloudfall. These agents \neventually form the backbone of armed resistance on Nyriaan following the \ndeath of Emperor Palpatine on the second Death Star. \nRanged blaster rifle + 11 (4d8+4) when aiming or \nRanged blaster rifle +8 (4d8+4) with Rapid Shot \nBase Atk +6; Grp +7 \nAtk Options autofire, Careful Shot, Dastardly Strike, Deadeye, \nFar Shot, Point Blank Shot, Precise Shot, Rapid Shot, Skirmisher, \nSneak Attack +1d6, Sniper \nSpecial Actions Indomitable \nAbilities Str 13, Dex 19, Con 12, Int 14, Wis 12, Cha 13 \nTalents Dastardly Strike, Demolitionist, Indomitable, Skirmisher, Sneak \nAttack + 1 d6 \nFeats Careful Shot, Deadeye, Far Shot, Point Blank Shot, Precise \nShot, Rapid Shot, Skill Focus (Gather Information), Sniper, Weapon \nProficiency (pistols, rifles, simple weapons) \nSkills Deception + 10, Gather Information + 15, Initiative + 13, Knowledge \n(bureaucracy) +11, Mechanics +11 , Stealth +13 \nPossessions blaster rifle, blaster pistol, knife, 2 thermal detonators, \nfield kit \nZerik's Tactics \nZerik prefers to remain hidden until he feels that the time is right to strike \nhis enemies. He feigns a harmless demeanor, hoping to lull his targets \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p151-zerik",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline14278-zerik",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 5
+          },
+          {
+            "className": "Soldier",
+            "levels": 3
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Joruba Consortium Troubleshooter Team Member",
+      "indexPrintedPage": 159,
+      "printedPage": 158,
+      "pdfPage": 159,
+      "challengeLevel": 2,
+      "printedClassLine": "Medium Human non heroic 6",
+      "classes": [
+        [
+          "Nonheroic",
+          6
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 13,
+          "con": 12,
+          "int": 15,
+          "wis": 14,
+          "cha": 11
+        },
+        "hp": 20,
+        "damageThreshold": 11,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 11,
+          "fortitude": 11,
+          "will": 12
+        }
+      },
+      "printedAttackRows": [
+        "Melee unarmed +4 (1d4)",
+        "Ranged blaster pistol +5 (3d6)"
+      ],
+      "printedFeatText": "Cut the Red Tape, Mechanics, Use Computer). Skill Focus (Knowledge [technology]. Skill Training (Perception). Weapon Proficiency (pistols, simple weapons)",
+      "printedTalentText": null,
+      "printedSkillsText": "Knowledge (bureaucracy) + 10, Knowledge (technology) + 15, Mechanics + 15, Perception + 10, Use Computer + 15",
+      "printedPossessionsText": null,
+      "sourceTextExtract": "Joruba Consortium Troubleshooter Team Member \nCL 2 \nMedium Human non heroic 6 \nInit +4; Senses Perception + 10 \nLanguages Basic, Bocce, 1 unassigned \nDefenses Ref 11 (flat-footed 10). Fort 11, Will 12 \nhp 20; Threshold 11 \nSpeed 6 squares \nMelee unarmed +4 (1d4) \nRanged blaster pistol +5 (3d6) \nBase Atk +4; Grp +5 \nAbilities Str 10, Dex 13, Con 12, Int 15, Wis 14, Cha 11 \nFeats Cut the Red Tape, Mechanics, Use Computer). Skill Focus \n(Knowledge [technology]. Skill Training (Perception). Weapon \nProficiency (pistols, simple weapons) \nSkills Knowledge (bureaucracy) + 10, Knowledge (technology) + 15, \nMechanics + 15, Perception + 10, Use Computer + 15 \nPossessions blaster pistol, Joruba Consortium uniform, comlink, \ncode cylinder \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "printedIndexLocatorDiscrepancy": "index says p159; visible statblock on printed p158",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p158-joruba-consortium-troubleshooter-team-member",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline14908-joruba-consortium-troubleshooter-team-member",
+      "category": "nonheroic",
+      "printedClassSplit": {
+        "heroic": 0,
+        "nonheroic": 6,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Joruba Consortium Technician",
+      "indexPrintedPage": 159,
+      "printedPage": 159,
+      "pdfPage": 160,
+      "challengeLevel": 0,
+      "printedClassLine": "Medium Human nonheroic 2",
+      "classes": [
+        [
+          "Nonheroic",
+          2
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 10,
+          "con": 10,
+          "int": 13,
+          "wis": 10,
+          "cha": 10
+        },
+        "hp": 4,
+        "damageThreshold": 10,
+        "baseAttackBonus": 1,
+        "defenses": {
+          "reflex": 10,
+          "fortitude": 10,
+          "will": 10
+        }
+      },
+      "printedAttackRows": [
+        "Melee unarmed +1 (ld4)"
+      ],
+      "printedFeatText": null,
+      "printedTalentText": null,
+      "printedSkillsText": "Knowledge (technology) + 12, Mechanics + 12, Perception + 11, Use Computer + 12",
+      "printedPossessionsText": null,
+      "sourceTextExtract": "Joruba Consortium Technician \nMedium Human nonheroic 2 \nIn it + 1; Senses Perception + 11 \nLanguages Basic, 1 unassigned \nDefenses Ref 10 (flat-footed 10), Fort 10, Will 10 \nhp 4; Threshold 10 \nSpeed 6 squares \nMelee unarmed +1 (ld4) \nBase Atk + 1; Grp + 1 \nAbilities Str 10, Dex 10, Con 10, Int 13, Wis 10, Cha 10 \nFeat s Skill Focus (Knowledge [technology], Mechanics, Perception, \nUse Computer), Skill Training (Perception) \nSkills Knowledge (technology) + 12, Mechanics + 12, Perception + 11, \nUse Computer + 12 \nPossessions datapad, Joruba Consortium uniform \nFEATURES OF THE AREA \nThe computer room has the following features: \nCL 0 \nIllumination: Any area occupied by a character is well lit unless \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p159-joruba-consortium-technician",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-printed-p159-joruba-consortium-technician",
+      "category": "nonheroic",
+      "printedClassSplit": {
+        "heroic": 0,
+        "nonheroic": 2,
+        "total": 2,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 2
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Kal Jorek",
+      "indexPrintedPage": 162,
+      "printedPage": 162,
+      "pdfPage": 163,
+      "challengeLevel": 3,
+      "printedClassLine": "Medium Human scoundrel 2/noble 1",
+      "classes": [
+        [
+          "Scoundrel",
+          2
+        ],
+        [
+          "Noble",
+          1
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 11,
+          "dex": 16,
+          "con": 10,
+          "int": 14,
+          "wis": 12,
+          "cha": 14
+        },
+        "hp": 25,
+        "damageThreshold": 14,
+        "baseAttackBonus": 1,
+        "defenses": {
+          "reflex": 19,
+          "fortitude": 14,
+          "will": 17
+        }
+      },
+      "printedAttackRows": [
+        "Melee unarmed +1 (ld4+1)",
+        "Ranged heavy blaster pistol +5 (3d8+ 1)"
+      ],
+      "printedFeatText": "Far Shot, Improved Defenses, Linguist, Point Blank Shot, Precise Shot, Weapon Focus (pistols). Weapon Proficiency (pistols, simple weapons)",
+      "printedTalentText": "Disruptive, Inspire Confidence",
+      "printedSkillsText": "Acrobatics +9, Deception +8, Initiative +9, Mechanics +8, Perception +7, Persuasion +8, Stealth +9",
+      "printedPossessionsText": "heavy blaster pistol, 1,200 credits Kal Jorek's",
+      "sourceTextExtract": "Kal Jorek (J) \nMedium Human scoundrel 2/noble 1 \nForce 1; Dark Side 2 \nInit +9; Senses Perception +7 \nLanguages Basic, Defel, Huttese, 3 unassigned \nDefenses Ref 19 (flat-footed 16), Fort 14, Will 17 \nhp 25; Threshold 14 \nSpeed 6 squares \nMelee unarmed +1 (ld4+1) \nRanged heavy blaster pistol +5 (3d8+ 1) \nBase Atk + 1; Grp +4 \nCL 3 \nAtk Options Far Shot, Point Blank Shot, Precise Shot \nSpecial Actions Disruptive, Inspire Confidence \nAbilities Str 11, Dex 16, Con 10, Int 14, Wis 12, Cha 14 \nTalents Disruptive, Inspire Confidence \nFeats Far Shot, Improved Defenses, Linguist, Point Blank Shot, \nPrecise Shot, Weapon Focus (pistols). Weapon Proficiency (pistols, \nsimple weapons) \nSkills Acrobatics +9, Deception +8, Initiative +9, Mechanics +8, \nPerception +7, Persuasion +8, Stealth +9 \nPossessions heavy blaster pistol, 1,200 credits \nKal Jorek's Tactics \nWhen he sees the heroes, Kal Jorek uses his Disruptive talent, spending 2 swift \nactions to topple the card table and the cards, drinks, and credit chips resting \non it. Until the start of his next turn, he suppresses all morale and insight \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p162-kal-jorek",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline15246-kal-jorek-j",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 3,
+        "nonheroic": 0,
+        "total": 3,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 2
+          },
+          {
+            "className": "Noble",
+            "levels": 1
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Frizz",
+      "indexPrintedPage": 162,
+      "printedPage": 162,
+      "pdfPage": 163,
+      "challengeLevel": 2,
+      "printedClassLine": "Small Defel scout l/scoundrel 1",
+      "classes": [
+        [
+          "Scout",
+          1
+        ],
+        [
+          "Scoundrel",
+          1
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 8,
+          "dex": 16,
+          "con": 13,
+          "int": 16,
+          "wis": 10,
+          "cha": 12
+        },
+        "hp": 30,
+        "damageThreshold": 14,
+        "baseAttackBonus": 0,
+        "defenses": {
+          "reflex": 18,
+          "fortitude": 14,
+          "will": 13
+        }
+      },
+      "printedAttackRows": [
+        "Melee unarmed - 1 (ld3)",
+        "Ranged blaster pistol +4 (3d6+ 1)"
+      ],
+      "printedFeatText": null,
+      "printedTalentText": null,
+      "printedSkillsText": null,
+      "printedPossessionsText": null,
+      "sourceTextExtract": "Frizz (F) \nSmall Defel scout l/scoundrel 1 \nForce 1; Dark Side 1 \nInit +9; Senses Perception +6 \nLanguages Basic, Defel, 3 unassigned \nDefenses Ref 18 (flat-footed 15), Fort 14, Will 13 \nhp 30; Threshold 14 \nSpeed 6 squares \nMelee unarmed - 1 (ld3) \nRanged blaster pistol +4 (3d6+ 1) \nBase Atk +0; Grp +3 \nAtk Options Point Blank Shot, Sneak Attack + 1 d6 \nSpecial Actions Shake It Off \nAbilities Str 8, Dex 16, Con 13, Int 16, Wis 10, Cha 12 \nSpecial Qualities partial invisibility \nTalents Improved Stealth, Sneak Attack + 1 d6 \nCL2 \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p162-frizz",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline15305-frizz-f",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 2,
+        "nonheroic": 0,
+        "total": 2,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 1
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 1
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Assassin (male Zabrak)",
+      "indexPrintedPage": 166,
+      "printedPage": 166,
+      "pdfPage": 167,
+      "challengeLevel": 4,
+      "printedClassLine": "Medium Zabrak scoundrel 4",
+      "classes": [
+        [
+          "Scoundrel",
+          4
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 16,
+          "con": 10,
+          "int": 14,
+          "wis": 12,
+          "cha": 11
+        },
+        "hp": 29,
+        "damageThreshold": 15,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 20,
+          "fortitude": 15,
+          "will": 17
+        }
+      },
+      "printedAttackRows": [
+        "Melee baton +5 (ld6+4)",
+        "Ranged blaster pistol +6 (3d6+2) or",
+        "Ranged blaster pistol +4 (4d6+2) with Rapid Shot"
+      ],
+      "printedFeatText": "Careful Shot, Far Shot, Point Blank Shot, Precise Shot, Rapid Shot, Weapon Proficiency (pistols, simple weapons)",
+      "printedTalentText": "Sneak Attack +2d6 CL 4",
+      "printedSkillsText": "Acrobatics + 10, Deception +7, Gather Information +7, Initiative + 10, Perception +3 (can reroll, keeping the second result), Stealth + 10, Use Computer +9",
+      "printedPossessionsText": null,
+      "sourceTextExtract": "Assassin (A) \nMedium Zabrak scoundrel 4 \nForce 2; Dark Side 4 \nInit + 10; Senses Perception +3 \nLanguages Basic, Zabrak, 2 unassigned \nDefenses Ref 20 (flat-footed 17), Fort 15, Will 17 \nhp 29; Threshold 15 \nSpeed 6 squares \nMelee baton +5 (ld6+4) \nRanged blaster pistol +6 (3d6+2) or \nRanged blaster pistol +4 (4d6+2) with Rapid Shot \nBase Atk +3; Grp +6 \nAtk Options Careful Shot, Far Shot, Point Blank Shot, Precise Shot, \nRapid Shot, Sneak Attack +2d6 \nAbilities Str 14, Dex 16, Con 10, Int 14, Wis 12, Cha 11 \nTalents Sneak Attack +2d6 \nCL 4 \nFeats Careful Shot, Far Shot, Point Blank Shot, Precise Shot, Rapid Shot, \nWeapon Proficiency (pistols, simple weapons) \nSkills Acrobatics + 10, Deception +7, Gather Information +7, Initiative + 10, \nPerception +3 (can reroll, keeping the second result), Stealth + 10, \nUse Computer +9 \nPossessions blaster pistol, cloak, baton, 1,600 credits \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p166-assassin-male-zabrak",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-printed-p166-assassin-male-zabrak",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 4,
+        "nonheroic": 0,
+        "total": 4,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 4
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Koon Odan",
+      "indexPrintedPage": 166,
+      "printedPage": 166,
+      "pdfPage": 167,
+      "challengeLevel": 4,
+      "printedClassLine": "Medium Zabrak scoundrel 3/noble 1",
+      "classes": [
+        [
+          "Scoundrel",
+          3
+        ],
+        [
+          "Noble",
+          1
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 18,
+          "con": 12,
+          "int": 16,
+          "wis": 12,
+          "cha": 14
+        },
+        "hp": 34,
+        "damageThreshold": 16,
+        "baseAttackBonus": 2,
+        "defenses": {
+          "reflex": 21,
+          "fortitude": 16,
+          "will": 18
+        }
+      },
+      "printedAttackRows": [
+        "Melee unarmed +2 (ld4+2)",
+        "Ranged by weapon +6"
+      ],
+      "printedFeatText": "Acrobatic Strike, Linguist, Point Blank Shot, Quick Draw, Running Attack, Weapon Proficiency (pistols, simple weapons)",
+      "printedTalentText": "Disruptive, Presence, Walk the Line",
+      "printedSkillsText": "Acrobatics + 11, Deception +9, Gather Information +9, Initiative + 11, Perception +3 (can reroll, keeping the second result), Persuasion +9, Stealth + 11, Use Computer + 10",
+      "printedPossessionsText": "noble's clothing, data pad, secu re credit chip containing 1,250 credits Koon Odan's",
+      "sourceTextExtract": "Koon Odan (0) \nCL 4 \nMedium Zabrak scoundrel 3/noble 1 \nForce 2 \nInit + 11; Senses Perception +3 \nLanguages Basic, Bothese, Durese, Ryl, Rodese, Zabrak, 3 unassigned \nDefenses Ref 21 (flat-footed 17), Fort 16, Will 18 \nhp 34; Threshold 16 \nSpeed 6 squares \nMelee unarmed +2 (ld4+2) \nRanged by weapon +6 \nBase Atk +2; Grp +6 \nAtk Options Acrobatic Strike, Point Blank Shot, Running Attack \nAbilities Str 10, Dex 18, Con 12, Int 16, Wis 12, Cha 14 \nTalents Disruptive, Presence, Walk the Line \nFeats Acrobatic Strike, Linguist, Point Blank Shot, Quick Draw, \nRunning Attack, Weapon Proficiency (pistols, simple weapons) \nSkills Acrobatics + 11, Deception +9, Gather Information +9, Initiative + 11, \nPerception +3 (can reroll, keeping the second result), Persuasion +9, \nStealth + 11, Use Computer + 10 \nPossessions noble's clothing, data pad, secu re credit chip containing \n1,250 credits \nKoon Odan's Tactics \nKoon Odan does not attack the heroes unless cornered and threatened. \nEven then, she fights unarmed unless she can somehow acquire a weapon. \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p166-koon-odan",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-printed-p166-koon-odan",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 4,
+        "nonheroic": 0,
+        "total": 4,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 3
+          },
+          {
+            "className": "Noble",
+            "levels": 1
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Karvas Toll",
+      "indexPrintedPage": 170,
+      "printedPage": 170,
+      "pdfPage": 171,
+      "challengeLevel": 8,
+      "printedClassLine": "Medium Human scoundrel 5/scout 3",
+      "classes": [
+        [
+          "Scoundrel",
+          5
+        ],
+        [
+          "Scout",
+          3
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 16,
+          "con": 13,
+          "int": 14,
+          "wis": 15,
+          "cha": 14
+        },
+        "hp": 58,
+        "damageThreshold": 20,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 24,
+          "fortitude": 20,
+          "will": 21
+        }
+      },
+      "printedAttackRows": [
+        "Melee vibroblade +8 (2d6+4)",
+        "Ranged heavy blaster pistol +8 (3d8+4) or",
+        "Ranged heavy blaster pistol +6 (4d8+4) with Rapid Shot",
+        "melee weapons, pistols, simple weapons)"
+      ],
+      "printedFeatText": "Dodge, Mobility, Point Blank Shot, Rapid Shot, Skill Focus (Perception, Stealth), Weapon Finesse, Weapon Proficiency (advanced melee weapons, pistols, simple weapons)",
+      "printedTalentText": "Hidden Movement, Improved Stealth, Knack, Skirmisher, Sneak Attack + 1d6",
+      "printedSkillsText": "Acrobatics + 12, Deception + 11, Perception + 16, Pilot + 12, Stealth + 17 (can reroll, keeping the second result), Use Computer + 11",
+      "printedPossessionsText": "heavy blaster pistol, snare pistol, vibroblade, encrypted comlink, Aratech 74-Z speeder bike Karvas Toll's",
+      "sourceTextExtract": "Karvas Toll (K) \nMedium Human scoundrel 5/scout 3 \nDark Side 8 \nInit +7; Senses Perception + 16 \nLanguages Basic, Givin, Huttese \nDefenses Ref 24 (flat-footed 20), Fort 20, Will 21; Dodge, Mobility \nhp 58; Threshold 20 \nSpeed 6 squares \nMelee vibroblade +8 (2d6+4) \nRanged heavy blaster pistol +8 (3d8+4) or \nRanged heavy blaster pistol +6 (4d8+4) with Rapid Shot \nBase Atk +5; Grp +8 \nAtk Options Point Blank Shot, Rapid Shot, Sneak Attack + 1d6 \nSpecial Actions Knack, Shake It Off \nAbilities Str 10, Dex 16, Con 13, Int 14, Wis 15, Cha 14 \nCL 8 \nTalents Hidden Movement, Improved Stealth, Knack, Skirmisher, Sneak \nAttack + 1d6 \nFeats Dodge, Mobility, Point Blank Shot, Rapid Shot, Skill Focus \n(Perception, Stealth), Weapon Finesse, Weapon Proficiency (advanced \nmelee weapons, pistols, simple weapons) \nSkills Acrobatics + 12, Deception + 11, Perception + 16, Pilot + 12, Stealth \n+ 17 (can reroll, keeping the second result), Use Computer + 11 \nPossessions heavy blaster pistol, snare pistol, vibroblade, encrypted \ncomlink, Aratech 74-Z speeder bike \nKarvas Toll's Tactics \nToll excels at sneaking into locations unnoticed and waiting for just the \nright moment to strike from the shadows. Once on board the heroes' ship, \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p170-karvas-toll",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline16083-karvas-toll-k",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 5
+          },
+          {
+            "className": "Scout",
+            "levels": 3
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Mon Calamari Radical",
+      "indexPrintedPage": 173,
+      "printedPage": 173,
+      "pdfPage": 174,
+      "challengeLevel": 5,
+      "printedClassLine": "Medium Mon Calamari scoundrel 5",
+      "classes": [
+        [
+          "Scoundrel",
+          5
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 13,
+          "con": 10,
+          "int": 12,
+          "wis": 12,
+          "cha": 13
+        },
+        "hp": 32,
+        "damageThreshold": 15,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 18,
+          "fortitude": 15,
+          "will": 17
+        }
+      },
+      "printedAttackRows": [
+        "Melee unarmed +3 (1 d4+2)",
+        "Ranged blaster pistol +4 (3d6+2)"
+      ],
+      "printedFeatText": "Grazing Shot, Master of Disguise, Point Blank Shot, Skill Focus (Deception, Initiative, Perception). Weapon Proficiency (pistols, simple weapons)",
+      "printedTalentText": "Disruptive, Sneak Attack +2d6",
+      "printedSkillsText": "Deception + 13, Gather Information +8, Initiative + 13, Perception + 13, Stealth +8",
+      "printedPossessionsText": null,
+      "sourceTextExtract": "Mon Calamari Radicals (2) \nMedium Mon Calamari scoundrel 5 \nDark Side 3 \nInit + 13; Senses low-light vision; Perception + 13 \nLanguages Basic, Mon Calamarian, 1 unassigned \nDefenses Ref 18 (flat-footed 17). Fort 15, Will 17 \nhp 32; Threshold 15 \nSpeed 6 squares (swim 4 squares) \nMelee unarmed +3 (1 d4+2) \nRanged blaster pistol +4 (3d6+2) \nBase Atk +3; Grp +4 \nAtk Options Point Blank Shot, Sneak Attack +2d6 \nSpecial Actions Disruptive \nAbilities Str 10, Dex 13, Con 10, Int 12, Wis 12, Cha 13 \nSpecial Qualities breathe underwater, expert swimmer \nTalents Disruptive, Sneak Attack +2d6 \nFeats Grazing Shot, Master of Disguise, Point Blank Shot, Skill Focus \n(Deception, Initiative, Perception). Weapon Proficiency (pistols, \nsimple weapons) \nSkills Deception + 13, Gather Information +8, Initiative + 13, \nPerception + 13, Stealth +8 \nPossessions blaster pistol (one shot only). thermal detonator (faulty) \nTHE FAILED MARTYR \nCL 5 \nAfter the assassination attempt, medical droids and additional security \npersonnel arrive in ld4 rounds to tend to the wounded. Critically injured, \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p173-mon-calamari-radical",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-printed-p173-mon-calamari-radical",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 0,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 5
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Loodux",
+      "indexPrintedPage": 174,
+      "printedPage": 174,
+      "pdfPage": 175,
+      "challengeLevel": 9,
+      "printedClassLine": "Medium Rodian scoundrel 5/soldier 2/gunslinger 2",
+      "classes": [
+        [
+          "Scoundrel",
+          5
+        ],
+        [
+          "Soldier",
+          2
+        ],
+        [
+          "Gunslinger",
+          2
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 18,
+          "con": 10,
+          "int": 14,
+          "wis": 10,
+          "cha": 13
+        },
+        "hp": 56,
+        "damageThreshold": 21,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 27,
+          "fortitude": 21,
+          "will": 21
+        }
+      },
+      "printedAttackRows": [
+        "Melee stun baton +7 (ld6+4)",
+        "Ranged heavy blaster pistol + 12 (3d8+7) or",
+        "Ranged heavy blaster pistol + 10 (4d8+7) with Rapid Shot"
+      ],
+      "printedFeatText": "Point Blank Shot, Precise Shot, Rapid Shot, Skill Focus (Deception, Initiative, Stealth, Survival)' Skill Training (Survival), Weapon Focus (pistols), Weapon Proficiency (pistols, rifles, simple weapons)",
+      "printedTalentText": "Dastardly Strike, Deceptive Shot, Sneak Attack +2d6, Weapon Specialization (pistols)",
+      "printedSkillsText": "Acrobatics + 13, Deception + 15, Initiative + 18, Perception +9 (can reroll, keeping the second result), Pilot + 13, Stealth + 18, Survival + 14",
+      "printedPossessionsText": "heavy blaster pistol with targeting scope, smoke grenade, stun baton, breath mask, concealed holster, encrypted comlink, SoroSuub JG-8 luxury landspeeder (see page 71) Loodux's",
+      "sourceTextExtract": "loodux (l) \nMedium Rodian scoundrel 5/soldier 2/gunslinger 2 \nDark Side 8 \nInit + 18; Senses low-light vision; Perception +9 \nLanguages Basic, Mon Calamarian, Quarren, Rodese \nDefenses Ref 27 (flat-footed 23), Fort 21, Wil121 \nhp 56; Threshold 21 \nSpeed 6 squares \nMelee stun baton +7 (ld6+4) \nCl9 \n\nRanged heavy blaster pistol + 12 (3d8+7) or \nRanged heavy blaster pistol + 10 (4d8+7) with Rapid Shot \nBase Atk +7; Grp + 11 \nAtk Options Dastardly Strike, Deceptive Shot, Point Blank Shot, Precise \nShot, Rapid Shot, Sneak Attack +2d6 \nAbilities Str 10, Dex 18, Con 10, Int 14, Wis 10, Cha 13 \nTalents Dastardly Strike, Deceptive Shot, Sneak Attack +2d6, Weapon \nSpecialization (pistols) \nFeats Point Blank Shot, Precise Shot, Rapid Shot, Skill Focus (Deception, \nInitiative, Stealth, Survival)' Skill Training (Survival), Weapon Focus \n(pistols), Weapon Proficiency (pistols, rifles, simple weapons) \nSkills Acrobatics + 13, Deception + 15, Initiative + 18, Perception +9 (can \nreroll, keeping the second result), Pilot + 13, Stealth + 18, Survival + 14 \nPossessions heavy blaster pistol with targeting scope, smoke grenade, \nstun baton, breath mask, concealed holster, encrypted comlink, \nSoroSuub JG-8 luxury landspeeder (see page 71) \nLoodux's Tactics \nLoodux's plan is simple and brash. He intends to blend in with the crowd until \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p174-loodux",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline16545-loodux-l",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 9,
+        "nonheroic": 0,
+        "total": 9,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 5
+          },
+          {
+            "className": "Soldier",
+            "levels": 2
+          },
+          {
+            "className": "Gunslinger",
+            "levels": 2
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Duros Officials / CSA Agents",
+      "indexPrintedPage": 178,
+      "printedPage": 178,
+      "pdfPage": 179,
+      "challengeLevel": 7,
+      "printedClassLine": "Medium Duros soldier S/noble 2",
+      "classes": [
+        [
+          "Soldier",
+          5
+        ],
+        [
+          "Noble",
+          2
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 13,
+          "dex": 18,
+          "con": 10,
+          "int": 13,
+          "wis": 12,
+          "cha": 14
+        },
+        "hp": 62,
+        "damageThreshold": 19,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 22,
+          "fortitude": 19,
+          "will": 20
+        }
+      },
+      "printedAttackRows": [
+        "Melee stun baton +7 (1d6+4) or",
+        "Melee stun baton +7 (2d6+4 stun)",
+        "Ranged blaster pistol + 11 (3d6+S) or",
+        "Ranged blaster pistol + 11 (2d6+5 stun) or",
+        "Ranged blaster pistol +9 (4d6+S) with Rapid Shot or",
+        "Ranged blaster pistol +9 (3d6+S stun) with Rapid Shot"
+      ],
+      "printedFeatText": "Armor Proficiency (light, medium), Linguist, Point Blank Shot, Precise Shot, Quick Draw, Rapid Shot, Skill Focus (Initiative), Weapon Focus (pistols), Weapon Proficiency (pistols, rifles, simple weapons)",
+      "printedTalentText": "Bolster Ally, Devastating Attack, Penetrating Attack, Weapon Specialization (pistols)",
+      "printedSkillsText": "Initiative + 17, Knowledge (tactics) +9, Perception +9, Mechanics +9",
+      "printedPossessionsText": null,
+      "sourceTextExtract": "Duros Officials (2) \nMedium Duros soldier S/noble 2 \nForce 3 \nIn it + 17; Senses Perception +9 \nLanguages Basic, Bocce, Durese, High Galactic, 1 unassigned \nDefenses Ref 22 (flat-footed 18), Fort 19, Wil120 \nhp 62; Threshold 19 \nSpeed 6 squares \nMelee stun baton +7 (1d6+4) or \nMelee stun baton +7 (2d6+4 stun) \nRanged blaster pistol + 11 (3d6+S) or \nRanged blaster pistol + 11 (2d6+5 stun) or \nRanged blaster pistol +9 (4d6+S) with Rapid Shot or \nRanged blaster pistol +9 (3d6+S stun) with Rapid Shot \nBase Atk +6; Grp +10 \nell \n\nAtk Options Devastating Attack, Penetrating Attack, Point Blank Shot, \nPrecise Shot, Rapid Shot \nSpecial Actions Bolster Ally \nAbilities Str 13, Dex 18, Con 10, Int 13, Wis 12, Cha 14 \nTalents Bolster Ally, Devastating Attack, Penetrating Attack, Weapon \nSpecialization (pistols) \nFeats Armor Proficiency (light, medium), Linguist, Point Blank Shot, \nPrecise Shot, Quick Draw, Rapid Shot, Skill Focus (Initiative), Weapon \nFocus (pistols), Weapon Proficiency (pistols, rifles, simple weapons) \nSkills Initiative + 17, Knowledge (tactics) +9, Perception +9, Mechanics +9 \nPossessions stun baton, blaster pistol, noble's clothing, 1,300 credits \nCONCL.USION \nAfter this encounter ends, the heroes need to escape. However, a tracking \ndevice planted on their ship could lead the Empire back to their allies. See \nthe \"Aftermath\" section on page 177. \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p178-duros-officials-csa-agents",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline16953-duros-officials-2",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 7,
+        "nonheroic": 0,
+        "total": 7,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 5
+          },
+          {
+            "className": "Noble",
+            "levels": 2
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Ananah Kragana",
+      "indexPrintedPage": 182,
+      "printedPage": 182,
+      "pdfPage": 183,
+      "challengeLevel": 10,
+      "printedClassLine": "Medium Bith noble 3/scoundrel 5/soldier 2",
+      "classes": [
+        [
+          "Noble",
+          3
+        ],
+        [
+          "Scoundrel",
+          5
+        ],
+        [
+          "Soldier",
+          2
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 15,
+          "con": 8,
+          "int": 15,
+          "wis": 12,
+          "cha": 16
+        },
+        "hp": 48,
+        "damageThreshold": 21,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 25,
+          "fortitude": 21,
+          "will": 23
+        }
+      },
+      "printedAttackRows": [
+        "Melee vibrodagger +7 (2d4+5)",
+        "Ranged blaster carbine + 10 (3d8+5) or",
+        "Ranged blaster carbine +8 (4d8+5) with Rapid Shot"
+      ],
+      "printedFeatText": "Coordinated Attack, Combat Reflexes, Dodge, Linguist, Point Blank Shot, Rapid Shot, Skill Focus (Deception, Mechanics), Weapon Focus (rifles), Weapon Proficiency (advanced melee weapons, pistols, rifles, simple weapons)",
+      "printedTalentText": "Born Leader, Coordinate, Dastardly Strike, Disruptive, Indomitable, Sneak Attack + 1 d6",
+      "printedSkillsText": "Deception + 18, Gather Information + 13, Initiative + 12, Mechanics +17, Perception +11, Pilot +12, Stealth +12, Treat Injury +11",
+      "printedPossessionsText": null,
+      "sourceTextExtract": "Ananah Kragana \nCL 10 \nMedium Bith noble 3/scoundrel 5/soldier 2 \nDark Side 4 \nInit + 12; Senses Perception + 11 \nLanguages Basic, Bith, Bothese, Durese, Huttese, Skakoan, 1 unassigned \nDefenses Ref 25 (flat-footed 23), Fort 21, Will 23; Dodge \nhp 48; Threshold 21 \nSpeed 6 squares \nMelee vibrodagger +7 (2d4+5) \nRanged blaster carbine + 10 (3d8+5) or \nRanged blaster carbine +8 (4d8+5) with Rapid Shot \nBase Atk +7; Grp +9 \nAtk Options Coordinated Attack, Dastardly Strike, Disruptive, Dodge, \nPoint Blank Shot, Rapid Shot \nSpecial Actions Born Leader, Combat Reflexes, Coordinate \nAbilities Str 10, Dex 15, Con 8, Int 15, Wis 12, Cha 16 \nSpecial Qualities meditative trance, microscopic vision, scent \nTalents Born Leader, Coordinate, Dastardly Strike, Disruptive, Indomitable, \nSneak Attack + 1 d6 \nFeats Coordinated Attack, Combat Reflexes, Dodge, Linguist, Point Blank \nShot, Rapid Shot, Skill Focus (Deception, Mechanics), Weapon Focus \n(rifles), Weapon Proficiency (advanced melee weapons, pistols, rifles, \nsimple weapons) \nSkills Deception + 18, Gather Information + 13, Initiative + 12, \nMechanics +17, Perception +11, Pilot +12, Stealth +12, Treat Injury +11 \nPossessions blaster carbine, vibrodagger, 2 medpacs \nMeditative Trance-Bith can enter into a trance that lasts for four \nconsecutive hours. At the end of the trance, they gain the benefits of \nhaving rested for eight consecutive hours. \nScent-Bith have an extremely strong sense of smell. At close range \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p182-ananah-kragana",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline17340-ananah-kragana",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 10,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 3
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 5
+          },
+          {
+            "className": "Soldier",
+            "levels": 2
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Tehlan Aleece",
+      "indexPrintedPage": 186,
+      "printedPage": 186,
+      "pdfPage": 187,
+      "challengeLevel": 7,
+      "printedClassLine": "Medium Human noble 7",
+      "classes": [
+        [
+          "Noble",
+          7
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 14,
+          "con": 12,
+          "int": 15,
+          "wis": 13,
+          "cha": 17
+        },
+        "hp": 47,
+        "damageThreshold": 19,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 22,
+          "fortitude": 19,
+          "will": 21
+        }
+      },
+      "printedAttackRows": [
+        "Melee unarmed +5 (ld4+3)",
+        "Ranged blaster pistol +7 (3d6+3)"
+      ],
+      "printedFeatText": "Dodge, Improved Defenses, Ling·uist, Mobility, Running Attack, Skill Focus (Deception, Gather Information, Perception). Weapon Proficiency (pistols, simple weapons) CL 7",
+      "printedTalentText": "Bolster Ally, Educated, Ignite Fervor, Inspire Confidence",
+      "printedSkillsText": "Deception + 16, Gather Information + 16, Initiative + 10, Knowledge (bureaucracy) + 10, Knowledge (galactic lore) + 10, Perception + 14, Persuasion + 11, Pilot + 10, Use Computer + 1 0",
+      "printedPossessionsText": null,
+      "sourceTextExtract": "Tehlan Aleece \nMedium Human noble 7 \nForce 4 \nInit + 10; Senses Perception + 14 \nLanguages Basic, Bocce, Bothese, High Galactic, 2 unassigned \nDefenses Ref 22 (flat-footed 19). Fort 19, Will 21; Dodge, Mobility \nhp 47; Threshold 19 \nSpeed 6 squares \nMelee unarmed +5 (ld4+3) \nRanged blaster pistol +7 (3d6+3) \nBase Atk +5; Grp +7 \nAtk Options Running Attack \nSpecial Actions Bolster Ally, Ignite Fervor, Inspire Confidence \nAbilities Str 10, Dex 14, Con 12, Int 15, Wis 13, Cha 17 \nTalents Bolster Ally, Educated, Ignite Fervor, Inspire Confidence \nFeats Dodge, Improved Defenses, Ling·uist, Mobility, Running Attack, \nSkill Focus (Deception, Gather Information, Perception). \nWeapon Proficiency (pistols, simple weapons) \nCL 7 \nSkills Deception + 16, Gather Information + 16, Initiative + 10, Knowledge \n(bureaucracy) + 10, Knowledge (galactic lore) + 10, Perception + 14, \nPersuasion + 11, Pilot + 10, Use Computer + 1 0 \nPossessions blaster pistol, noble's clothing, 2,200 credits \nLAMBDA-CLASS SHUTTLE \nThis modified Lambda-class shuttle belongs to MoffVenram Krax, who enjoys \nhaving his personal ship updated and improved. Krax has increased its speed, \nmaneuverability, and shield technology. For more details on Lambda-class \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p186-tehlan-aleece",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-printed-p186-tehlan-aleece",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 7,
+        "nonheroic": 0,
+        "total": 7,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 7
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Tevlun",
+      "indexPrintedPage": 193,
+      "printedPage": 193,
+      "pdfPage": 194,
+      "challengeLevel": 1,
+      "printedClassLine": "Small Snivvian nonheroic 4",
+      "classes": [
+        [
+          "Nonheroic",
+          4
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 10,
+          "con": 10,
+          "int": 14,
+          "wis": 12,
+          "cha": 10
+        },
+        "hp": 10,
+        "damageThreshold": 10,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 11,
+          "fortitude": 10,
+          "will": 11
+        }
+      },
+      "printedAttackRows": [
+        "Melee unarmed +3 (ld3)",
+        "Ranged blaster pistol +3 (3d6)"
+      ],
+      "printedFeatText": "Skill Focus (Knowledge [physical sciencesll, Skill Training (Pilot, Use Computer). Weapon Proficiency (pistols, simple weapons)",
+      "printedTalentText": null,
+      "printedSkillsText": "Knowledge (bureaucracy) +9, Knowledge (galactic lore) +9, Knowledge (physical sciences) + 14, Perception +3 , Pilot +7, Use Computer +9",
+      "printedPossessionsText": "navigator's uniform, bonded navigator's credentials, blaster pistol, laser transport array console Tevlun's",
+      "sourceTextExtract": "Tevlun \nSmall Snivvian nonheroic 4 \nInit +2; Senses Perception +3 \nLanguages Basic, Snivvian, Nyriaanan \nDefenses Ref 11 (flat-footed 11). Fort 10, Will 11 \nhp 10; Threshold 10 \nSpeed 4 squares \nMelee unarmed +3 (ld3) \nRanged blaster pistol +3 (3d6) \nBase Atk +3; Grp -2 \nAbilities Str 10, Dex 10, Con 10, Int 14, Wis 12, Cha 10 \nSpecial Qualities observant \nCL 1 \nFeats Skill Focus (Knowledge [physical sciencesll, Skill Training (Pilot, \nUse Computer). Weapon Proficiency (pistols, simple weapons) \nSkills Knowledge (bureaucracy) +9, Knowledge (galactic lore) +9, \nKnowledge (physical sciences) + 14, Perception +3 , Pilot +7, \nUse Computer +9 \nPossessions navigator's uniform, bonded navigator's credentials, \nblaster pistol, laser transport array console \nTevlun's Tactics \nOn the off chance that Tevlun is involved in combat with or near the \nheroes, he defends himself as best as he can. He is not a soldier and does \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p193-tevlun",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline18307-teviun",
+      "category": "nonheroic",
+      "printedClassSplit": {
+        "heroic": 0,
+        "nonheroic": 4,
+        "total": 4,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 4
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Finvarra",
+      "indexPrintedPage": 199,
+      "printedPage": 199,
+      "pdfPage": 200,
+      "challengeLevel": 3,
+      "printedClassLine": "Medium Human (Nyriaanan) scout 3",
+      "classes": [
+        [
+          "Scout",
+          3
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 13,
+          "con": 14,
+          "int": 12,
+          "wis": 14,
+          "cha": 10
+        },
+        "hp": 39,
+        "damageThreshold": 17,
+        "baseAttackBonus": 2,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 17,
+          "will": 16
+        }
+      },
+      "printedAttackRows": [
+        "Melee unarmed +3 (ld4+2)",
+        "Ranged blaster pistol +3 (3d6+ 1)"
+      ],
+      "printedFeatText": "Dodge, Improved Defenses, Mobility, Shake It Off, Skill Focus (Survival), Weapon Proficiency (pistols, rifles, simple weapons)",
+      "printedTalentText": "Fringe Savant, Long Stride",
+      "printedSkillsText": "Climb +7, Endurance +8, Perception +8, Stealth +7, Survival + 13, Swim +7",
+      "printedPossessionsText": null,
+      "sourceTextExtract": "Finvarra \nMedium Human (Nyriaanan) scout 3 \nForce 3 \nInit +2; Senses low-light vision; Perception +8 \nLanguages Basic, Nyriaanan \nCL 3 \nDefenses Ref 17 (flat-footed 16), Fort 17, Will 16; Dodge, Mobility \nhp 39; Threshold 17 \nSpeed 8 squares \nMelee unarmed +3 (ld4+2) \nRanged blaster pistol +3 (3d6+ 1) \nBase Atk +2; Grp +3 \nSpecial Actions Shake It Off \nAbilities Str 12, Dex 13, Con 14, Int 12, Wis 14, Cha 10 \nTalents Fringe Savant, Long Stride \nFeats Dodge, Improved Defenses, Mobility, Shake It Off, Skill Focus \n(Survival), Weapon Proficiency (pistols, rifles, simple weapons) \nSkills Climb +7, Endurance +8, Perception +8, Stealth +7, Survival + 13, \nSwim +7 \nPossessions blaster pistol, survival knife, native garb, all-temperature \ncloak, field kit \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p199-finvarra",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline18949-finvarra",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 3,
+        "nonheroic": 0,
+        "total": 3,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 3
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Corporate Sector Assassin",
+      "indexPrintedPage": 207,
+      "printedPage": 207,
+      "pdfPage": 208,
+      "challengeLevel": 5,
+      "printedClassLine": "Medium Hu man scoundrel 5",
+      "classes": [
+        [
+          "Scoundrel",
+          5
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 9,
+          "dex": 16,
+          "con": 10,
+          "int": 13,
+          "wis": 14,
+          "cha": 12
+        },
+        "hp": 32,
+        "damageThreshold": 15,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 21,
+          "fortitude": 15,
+          "will": 18
+        }
+      },
+      "printedAttackRows": [
+        "Melee unarmed +2 (ld6+1) or",
+        "Melee vibrodagger +2 (2d4+ 1)",
+        "Ranged blaster pistol +6 (3d6+2) or",
+        "Ranged hold-out blaster +6 (3d4+2)"
+      ],
+      "printedFeatText": "Combat Reflexes, Coordinated Attack, Martial Arts I, Point Blank Shot, Precise Shot, Weapon Proficiency (advanced melee weapons, pistols, simple weapons)",
+      "printedTalentText": "Skirmisher, Sneak Attack +2d6 CL 5",
+      "printedSkillsText": "Deception +8, Gather Information +8, Mechanics +8, Perception +9, Pilot + 10, Stealth + 10",
+      "printedPossessionsText": "blaster pistol, hold-out blaster, vibrodagger, com link Corporate Sector Assassin",
+      "sourceTextExtract": "Corporate Sector Assassin \nMedium Hu man scoundrel 5 \nDark Side 2 \nInit +5; Senses Perception +9 \nLanguages Basic, Bocce \nDefenses Ref 21 (flat-footed 17), Fort 15, Will 18 \nhp 32; Th reshold 15 \nSpeed 6 squares \nMelee unarmed +2 (ld6+1) or \nMelee vibrodagger +2 (2d4+ 1) \nRanged blaster pistol +6 (3d6+2) or \nRanged hold-out blaster +6 (3d4+2) \nBase Atk +3; Grp +6 \nAtk Options Combat Reflexes, Point Blank Shot, Precise Shot, \nSkirmisher, Sneak Attack +2d6 \nSpecial Actions Coordinated Attack \nAbilities Str 9, Dex 16, Con 10, I nt 13, Wis 14, Cha 12 \nTalents Skirmisher, Sneak Attack +2d6 \nCL 5 \nFeats Combat Reflexes, Coordinated Attack, Martial Arts I, Point Blank \nShot, Precise Shot, Weapon Proficiency (advanced melee weapons, \npistols, simple weapons) \nSkills Deception +8, Gather Information +8, Mechanics +8, \nPerception +9, Pilot + 10, Stealth + 10 \nPossessions blaster pistol, hold-out blaster, vibrodagger, com link \nCorporate Sector Assassin Tactics \nThe Corporate Sector assassins shoot to kill and attempt to evade capture \nif they are outmatched. They cover one another systematically, and if one is \nkil led the other leaves by the quickest route possible. If offered an opportu-\n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p207-corporate-sector-assassin",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline19621-corporate-sector-assassin",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 0,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 5
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Malvina Clan Scout",
+      "indexPrintedPage": 212,
+      "printedPage": 212,
+      "pdfPage": 213,
+      "challengeLevel": 3,
+      "printedClassLine": "Medium Human (Nyriaanan) scout 3",
+      "classes": [
+        [
+          "Scout",
+          3
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 13,
+          "con": 15,
+          "int": 12,
+          "wis": 16,
+          "cha": 6
+        },
+        "hp": 39,
+        "damageThreshold": 16,
+        "baseAttackBonus": 2,
+        "defenses": {
+          "reflex": 16,
+          "fortitude": 16,
+          "will": 16
+        }
+      },
+      "printedAttackRows": [
+        "Melee machete +3 (ld6+2)",
+        "Ranged sporting blaster rifle +4 (3d6+ 1)"
+      ],
+      "printedFeatText": "Pin, Shake It Off, Skill Focus (Stealth, Survival)' Weapon Focus (rifles), Weapon Proficiency (pistols, rifles, simple weapons) CL 3",
+      "printedTalentText": "Acute Senses, Improved Stealth",
+      "printedSkillsText": "Climb +7, Endurance +8, Initiative +7, Perception +9 (can reroll), Stealth + 12 (can reroll), Survival +14",
+      "printedPossessionsText": "native garb, machete, sporting blaster carbine, rations Malvina Clan Scout",
+      "sourceTextExtract": "Malvina Clan Scout (S) \nMedium Human (Nyriaanan) scout 3 \nForce 3 \nInit +7; Senses low- light vision; Perception +9 (can reroll) \nLanguages Basic, Nyriaanan \nDefenses Ref 16 (flat-footed 15), Fort 16, Will16 \nhp 39; Threshold 16 \nSpeed 6 squares \nMelee machete +3 (ld6+2) \nRanged sporting blaster rifle +4 (3d6+ 1) \nBase Atk +2; Grp +3 \nAtk Opt ions Pin \nSpecial Actions Shake It Off \nAbilities Str 12, Dex 13, Con 15, Int 12, Wis 16, Cha 6 \nTalents Acute Senses, Improved Stealth \nFeats Pin, Shake It Off, Skill Focus (Stealth, Survival)' Weapon Focus \n(rifles), Weapon Proficiency (pistols, rifles, simple weapons) \nCL 3 \nSkills Climb +7, Endurance +8, Initiative +7, Perception +9 (can reroll), \nStealth + 12 (can reroll), Survival +14 \nPossessions native garb, machete, sporting blaster carbine, rations \nMalvina Clan Scout Tactics \nThe scouts are not homicidal. They prefer to scare the heroes away rather \nthan facing off in a prolonged firefight. If the heroes return fire, the scouts \ndefend themselves as best as they can in an attempt to repel the invaders. \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p212-malvina-clan-scout",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline20151-malvina-clan-scout-s",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 3,
+        "nonheroic": 0,
+        "total": 3,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 3
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Yrssk",
+      "indexPrintedPage": 214,
+      "printedPage": 214,
+      "pdfPage": 215,
+      "challengeLevel": 5,
+      "printedClassLine": "Medium Trandoshan scoundrel 2!scout 3",
+      "classes": [
+        [
+          "Scoundrel",
+          2
+        ],
+        [
+          "Scout",
+          3
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 19,
+          "dex": 12,
+          "con": 14,
+          "int": 12,
+          "wis": 15,
+          "cha": 9
+        },
+        "hp": 45,
+        "damageThreshold": 18,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 19,
+          "fortitude": 18,
+          "will": 18
+        }
+      },
+      "printedAttackRows": [
+        "Melee knife +7 (ld4+6)",
+        "Ranged blaster carbine +4 (3d8+2) or",
+        "Ranged blaster carbine +2 (4d8+2) with Rapid Shot"
+      ],
+      "printedFeatText": "Far Shot, Point Blank Shot, Rapid Shot, Skill Training (Stealth, Survival)' Toughness, Weapon Proficiency (pistols, rifles, simple weapons)",
+      "printedTalentText": "Acute Senses, Dastardly Strike, Expert Tracker",
+      "printedSkillsText": "Deception +6, Gather Information +6, Mechanics +8, CL 5 Perception +9 (can reroll). Stealth +8, Survival +9, Use Computer +8",
+      "printedPossessionsText": "native clothing, knife, blaster carbine, 2 frag grenades, hidden datacard (DC 18 Perception check to locate) Yrssk's",
+      "sourceTextExtract": "Yrssk (Y) \nMedium Trandoshan scoundrel 2!scout 3 \nForce 3; Dark Side 1 \nInit +3; Senses darkvision; Perception +9 (can reroll) \nLanguages Basic, Dosh, Nyriaanan \nDefenses Ref 19 (flat-footed 18). Fort 18, Will 18 \nhp 45; Threshold 18 \nSpeed 6 squares \nMelee knife +7 (ld4+6) \nRanged blaster carbine +4 (3d8+2) or \nRanged blaster carbine +2 (4d8+2) with Rapid Shot \nBase Atk +3; Grp +7 \nAtk Options autofire, Dastardly Strike, Far Shot, Point Blank Shot, \nRapid Shot \nAbilities Str 19, Dex 12, Con 14, Int 12, Wis 15, Cha 9 \nTalents Acute Senses, Dastardly Strike, Expert Tracker \nFeats Far Shot, Point Blank Shot, Rapid Shot, Skill Training (Stealth, \nSurvival)' Toughness, Weapon Proficiency (pistols, rifles, simple \nweapons) \nSkills Deception +6, Gather Information +6, Mechanics +8, \nCL 5 \nPerception +9 (can reroll). Stealth +8, Survival +9, Use Computer +8 \nPossessions native clothing, knife, blaster carbine, 2 frag grenades, \nhidden datacard (DC 18 Perception check to locate) \nYrssk's Tactics \nYrssk hides until the heroes appear to be overcoming his Sith dupes. If the \ntide is turning in favor of the heroes, he pops his head up and fires with his \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p214-yrssk",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline20293-yrssk-y",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 0,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 2
+          },
+          {
+            "className": "Scout",
+            "levels": 3
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Sith Descendant",
+      "indexPrintedPage": 215,
+      "printedPage": 215,
+      "pdfPage": 216,
+      "challengeLevel": 2,
+      "printedClassLine": "Medium Human (Nyriaanan) non heroic 3/scout 1",
+      "classes": [
+        [
+          "Nonheroic",
+          3
+        ],
+        [
+          "Scout",
+          1
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 8,
+          "dex": 14,
+          "con": 12,
+          "int": 10,
+          "wis": 15,
+          "cha": 13
+        },
+        "hp": 35,
+        "damageThreshold": 13,
+        "baseAttackBonus": 2,
+        "defenses": {
+          "reflex": 15,
+          "fortitude": 13,
+          "will": 13
+        }
+      },
+      "printedAttackRows": [
+        "Melee spear +1 (ld8-1)",
+        "Ranged pulse wave pistol +4 (2d6)"
+      ],
+      "printedFeatText": "Dodge, Force Sensitivity, Force Training, Skill Training (Use the Force), Weapon Proficiency (pistols, rifles, simple weapons)",
+      "printedTalentText": "Surefooted",
+      "printedSkillsText": "Survival +9, Use the Force +8",
+      "printedPossessionsText": "dirty robes, beads and bones, spear, pulse wave pistol Sith Descendant",
+      "sourceTextExtract": "Sith Descendant (S) \nMedium Human (Nyriaanan) non heroic 3/scout 1 \nDark Side 12 \nInit +4; Senses low-light vision; Use the Force +8 \nLanguages Nyriaanan \nDefenses Ref 15 (flat-footed 13), Fort 13, Will 13;Dodge \nhp 35; Threshold 13 \nSpeed 6 squa res \nMelee spear +1 (ld8-1) \nRanged pulse wave pistol +4 (2d6) \nBase Atk +2; Grp +4 \nCL 2 \nForce Powers Known (Use the Force +8 ): dark rage, Force thrust, surge \nAbilities Str 8, Dex 14, Con 12, Int 10, Wis 15, Cha 13 \nTalents Surefooted \nFeats Dodge, Force Sensitivity, Force Training, Skill Training (Use the \nForce), Weapon Proficiency (pistols, rifles, simple weapons) \nSkills Survival +9, Use the Force +8 \nPossessions dirty robes, beads and bones, spear, pulse wave pistol \nSith Descendant Tactics \nNot ones for subtlety, the Sith descendants attack as soon as they are noticed \nby the heroes, using dark rage and surge to the best effect. They fight only \nas individuals and use their Force powers to push the heroes into pools of \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p215-sith-descendant",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline20360-sith-descendant-s",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 1,
+        "nonheroic": 3,
+        "total": 4,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Scout",
+            "levels": 1
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Corporate Sector Mine Guard",
+      "indexPrintedPage": 216,
+      "printedPage": 216,
+      "pdfPage": 217,
+      "challengeLevel": 2,
+      "printedClassLine": "Medium Human non heroic 6",
+      "classes": [
+        [
+          "Nonheroic",
+          6
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 15,
+          "dex": 14,
+          "con": 12,
+          "int": 10,
+          "wis": 14,
+          "cha": 8
+        },
+        "hp": 21,
+        "damageThreshold": 11,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 16,
+          "fortitude": 11,
+          "will": 12
+        }
+      },
+      "printedAttackRows": [
+        "Melee stun baton +6 (ld6+2)",
+        "Ranged blaster carbine +6 (3d8) or",
+        "Ranged blaster carbine + 1 (3d8) with autofire"
+      ],
+      "printedFeatText": "Armor Proficiency (light). Pin, Point Blank Shot, Running Attack, Weapon Proficiency (pistols, rifles, simple weapons)",
+      "printedTalentText": null,
+      "printedSkillsText": "Perception + 10, Pilot + 10",
+      "printedPossessionsText": "combat jumpsuit, stun baton, blaster pistol, blaster carbine, comlink Corporate Sector Mine Guard",
+      "sourceTextExtract": "Corporate Sector Mine Guard (G) \nMedium Human non heroic 6 \nInit +5: Senses Perception + 10 \nLanguages Basic \nDefenses Ref 16 (flat-footed 14). Fort 11, Will 12 \nhp 21: Threshold 11 \nSpeed 6 squares \nMelee stun baton +6 (ld6+2) \nRanged blaster carbine +6 (3d8) or \nRanged blaster carbine + 1 (3d8) with autofire \nBase Atk +4: Grp +6 \nAtk Options autofire, Pin, Point Blank Shot, Running Attack \nAbilities Str 15, Dex 14, Con 12, Int 10, Wis 14, Cha 8 \nCL 2 \nFeats Armor Proficiency (light). Pin, Point Blank Shot, Running Attack, \nWeapon Proficiency (pistols, rifles, simple weapons) \nSkills Perception + 10, Pilot + 10 \nPossessions combat jumpsuit, stun baton, blaster pistol, blaster carbine, \ncomlink \nCorporate Sector Mine Guard Tactics \nThe mine guards work in pairs to keep the mine secure. For the most part, \nthey behave like trained combat troops and do not fight to the death. If the \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p216-corporate-sector-mine-guard",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline20504-corporate-sector-mine-guard-g",
+      "category": "nonheroic",
+      "printedClassSplit": {
+        "heroic": 0,
+        "nonheroic": 6,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Corporate Sector Miner",
+      "indexPrintedPage": 217,
+      "printedPage": 217,
+      "pdfPage": 218,
+      "challengeLevel": 1,
+      "printedClassLine": "Medium Human nonheroic 3",
+      "classes": [
+        [
+          "Nonheroic",
+          3
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 10,
+          "con": 15,
+          "int": 10,
+          "wis": 10,
+          "cha": 10
+        },
+        "hp": 13,
+        "damageThreshold": 12,
+        "baseAttackBonus": 2,
+        "defenses": {
+          "reflex": 10,
+          "fortitude": 12,
+          "will": 10
+        }
+      },
+      "printedAttackRows": [
+        "Melee club +2* (ld6+6) or",
+        "Melee club +4 (2d6+4) with Mighty Swing",
+        "Ranged by weapon +2"
+      ],
+      "printedFeatText": "Bantha Rush, Mighty Swing, Power Attack, Skill Training (Endurance), Skill Training (Mechanics), Weapon Proficiency (simple weapons)",
+      "printedTalentText": null,
+      "printedSkillsText": "Climb +8, Endurance +8, Mechanics +6 CL 1",
+      "printedPossessionsText": "mining equipment, tools, satchel for ore samples, data pad, glowrod \" ncludes 2 points of Power Attack Corporate Sector Miner",
+      "sourceTextExtract": "Corporate Sector Miner (M) \nMedium Human nonheroic 3 \nInit + 1; Senses Perception + 1 \nLanguages Basic \nDefenses Ref 10 (flat-footed 10), Fort 12, Wil l 10 \nhp 13; Threshold 12 \nSpeed 6 sq ua res \nMelee club +2* (ld6+6) or \nMelee club +4 (2d6+4) with Mighty Swing \nRanged by weapon +2 \nBase Atk +2; Grp +4 \nAtk Options Bantha Rush, Mighty Swing, Power Attack \nAbilities Str 14, Dex 10, Con 15, Int 10, Wis 10, Cha 10 \nFeats Bantha Rush, Mighty Swing, Power Attack, Skill Training \n(Endurance), Skill Training (Mechanics), Weapon Proficiency \n(simple weapons) \nSkills Climb +8, Endurance +8, Mechanics +6 \nCL 1 \nPossessions mining equipment, tools, satchel for ore samples, data pad, \nglowrod \n\" ncludes 2 points of Power Attack \nCorporate Sector Miner Tactics \nThe miners are not soldiers. They surrender if offered a choice, but th ey will \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p217-corporate-sector-miner",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline20561-corporate-sector-miner-m",
+      "category": "nonheroic",
+      "printedClassSplit": {
+        "heroic": 0,
+        "nonheroic": 3,
+        "total": 3,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Deluge Facility Guard",
+      "indexPrintedPage": 218,
+      "printedPage": 218,
+      "pdfPage": 219,
+      "challengeLevel": 3,
+      "printedClassLine": "Medium Human non heroic 6/soldier 1",
+      "classes": [
+        [
+          "Nonheroic",
+          6
+        ],
+        [
+          "Soldier",
+          1
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 14,
+          "con": 15,
+          "int": 10,
+          "wis": 12,
+          "cha": 8
+        },
+        "hp": 34,
+        "damageThreshold": 17,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 21,
+          "fortitude": 17,
+          "will": 12
+        }
+      },
+      "printedAttackRows": [
+        "Melee stun baton +7 (ld6+2)",
+        "Ranged blaster pistol +7 (3d6) or",
+        "Ranged blaster pistol +5 (4d6) with Rapid Shot or",
+        "Ranged blaster rifle +7 (3d8) or",
+        "Ranged blaster rifle +5 (4d8) with Rapid Shot or"
+      ],
+      "printedFeatText": "Armor Proficiency (light, medium), Point Blank Shot, Rapid Shot, Ski ll Training (Pilot), Weapon Proficiency (pistols, rifles, simple weapons)",
+      "printedTalentText": "Indomitable CL3",
+      "printedSkillsText": "Initiative +10, Perception +11, Pilot +10",
+      "printedPossessionsText": "battle armor with helmet package, stun baton, blaster rifle, blaster pistol Deluge Facility Guard",
+      "sourceTextExtract": "Deluge Facility Guard (G) \nMedium Human non heroic 6/soldier 1 \nInit + 10; Senses low-light vision; Perception + 11 \nLanguages Basic \nDefenses Ref 21 (flat-footed 19), Fort 17, Will 12 \nhp 34; Threshold 17 \nSpeed 4 squares \nMelee stun baton +7 (ld6+2) \nRanged blaster pistol +7 (3d6) or \nRanged blaster pistol +5 (4d6) with Rapid Shot or \nRanged blaster rifle +7 (3d8) or \nRanged blaster rifle +5 (4d8) with Rapid Shot or \nBase Atk +5; Grp +7 \nAtk Options Point Blank Shot. Rapid Shot \nSpecial Actions Indomitable \nAbilities Str 14, Dex 14, Con 15, Int 10, Wis 12, Cha 8 \nTalents Indomitable \nCL3 \nFeats Armor Proficiency (light, medium), Point Blank Shot, Rapid Shot, \nSki ll Training (Pilot), Weapon Proficiency (pistols, rifles, simple \nweapons) \nSkills Initiative +10, Perception +11, Pilot +10 \nPossessions battle armor with helmet package, stun baton, blaster rifle, \nblaster pistol \nDeluge Facility Guard Tactics \nThe deluge facility guards have standing orders to repel any intruders, but \ntruth be told, they are not expecting any. Even if surprised, they put up a \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p218-deluge-facility-guard",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline20694-deluge-facility-guard-g",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 1,
+        "nonheroic": 6,
+        "total": 7,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          },
+          {
+            "className": "Soldier",
+            "levels": 1
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Deluge Facility Technician",
+      "indexPrintedPage": 219,
+      "printedPage": 219,
+      "pdfPage": 220,
+      "challengeLevel": 1,
+      "printedClassLine": "Medium Human nonheroic 4",
+      "classes": [
+        [
+          "Nonheroic",
+          4
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 13,
+          "con": 8,
+          "int": 16,
+          "wis": 14,
+          "cha": 12
+        },
+        "hp": 6,
+        "damageThreshold": 9,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 11,
+          "fortitude": 9,
+          "will": 12
+        }
+      },
+      "printedAttackRows": [
+        "Melee unarmed +3 (1d4)",
+        "Ranged by weapon +4"
+      ],
+      "printedFeatText": "Dodge, Skill Focus (Knowledge [technology], Mechanics), Skill Training (Treat Inj ury), Weapon Proficiency (pistols, simple weapons)",
+      "printedTalentText": null,
+      "printedSkillsText": "Knowledge (physical sciences) + 10, Knowledge (technology) + 15, Mechanics +15, Perception +9, Treat Injury +9, Use Computer +10",
+      "printedPossessionsText": "coveralls, tools Deluge Facility Technician",
+      "sourceTextExtract": "Deluge Facility Technician (T) \nMedium Human nonheroic 4 \nInit +3; Senses Perception +9 \nLanguages Basic, Binary, High Galactic, Sullustese \nDefenses Ref 11 (flat-footed 10), Fort 9, Will 12;Dodge \nhp 6; Threshold 9 \nSpeed 6 squares \nMelee unarmed +3 (1d4) \nRanged by weapon +4 \nBase Atk +3; Grp +4 \nAbilities Str 10, Dex 13, Con 8, Int 16, Wis 14, Cha 12 \nCL 1 \nFeats Dodge, Skill Focus (Knowledge [technology], Mechanics), Skill \nTraining (Treat Inj ury), Weapon Proficiency (pistols, simple weapons) \nSkills Knowledge (physical sciences) + 10, Knowledge (technology) + 15, \nMechanics +15, Perception +9, Treat Injury +9, Use Computer +10 \nPossessions coveralls, tools \nDeluge Facility Technician Tactics \nThe deluge facility technicians rely on their guards to fend off any attacks. \nThey hide as best they can until the blaster fire stops, at which point they \nmight poke up their heads to see who the winning side is. Although they are \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p219-deluge-facility-technician",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline20762-deluge-facility-technician-t",
+      "category": "nonheroic",
+      "printedClassSplit": {
+        "heroic": 0,
+        "nonheroic": 4,
+        "total": 4,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 4
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    },
+    {
+      "name": "Corporate Sector Commando",
+      "indexPrintedPage": 220,
+      "printedPage": 220,
+      "pdfPage": 221,
+      "challengeLevel": 4,
+      "printedClassLine": "Medium Human soldier 4",
+      "classes": [
+        [
+          "Soldier",
+          4
+        ]
+      ],
+      "statistics": {
+        "abilities": {
+          "str": 13,
+          "dex": 16,
+          "con": 14,
+          "int": 14,
+          "wis": 10,
+          "cha": 8
+        },
+        "hp": 54,
+        "damageThreshold": 25,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 21,
+          "fortitude": 20,
+          "will": 14
+        }
+      },
+      "printedAttackRows": [
+        "Melee knife +5 (ld4+3)",
+        "Ranged blaster pistol +7 (3d6+2) or",
+        "Ranged blaster pistol +5 (4d6+2) or [$TC: is this missing something?]",
+        "Ranged blaster rifle +8 (3d8+4) or",
+        "Ranged blaster rifle +6 (4d8+4) with Rapid Shot or",
+        "Ranged frag grenade +7 (4d6+2, 2-square burst) or"
+      ],
+      "printedFeatText": "Armor Proficiency (light, medium). Charging Fire, Improved Damage Threshold, Point Blank Shot, Rapid Shot, Weapon Focus (rifles). Weapon Proficiency (pistols, rifles, simple weapons)",
+      "printedTalentText": "Devastating Attack (rifles). Weapon Specialization (rifles)",
+      "printedSkillsText": "Initiative + 10, Knowledge (tactics) +9, Mechanics +9, Perception +9, Pilot + 10, Treat Injury +7",
+      "printedPossessionsText": "blaster rifle, blaster pistol, battle armor with helmet package, 2 frag grenades, medkit, data pad Corporate Sector Authority Commando",
+      "sourceTextExtract": "Corporate Sector Commando \nMedium Human soldier 4 \nInit + 1 0; Senses low-light vision; Perception +9 \nLanguages Basic, Nyriaanan, Sullustese \nDefenses Ref 21 (flat-footed 19). Fort 20, Will 14 \nhp 54; Threshold 25 \nSpeed 4 squares \nMelee knife +5 (ld4+3) \nRanged blaster pistol +7 (3d6+2) or \nCL4 \nRanged blaster pistol +5 (4d6+2) or [$TC: is this missing something?] \nRanged blaster rifle +8 (3d8+4) or \nRanged blaster rifle +6 (4d8+4) with Rapid Shot or \nRanged frag grenade +7 (4d6+2, 2-square burst) or \nBase Atk +4; Grp +6 \nAtk Options Charging Fire, Devastating Attack (rifles). Point Blank Shot, \nRapid Shot \nAbilities Str 13, Dex 16, Con 14, Int 14, Wis 10, Cha 8 \nTalents Devastating Attack (rifles). Weapon Specialization (rifles) \nFeats Armor Proficiency (light, medium). Charging Fire, Improved Damage \nThreshold, Point Blank Shot, Rapid Shot, Weapon Focus (rifles). \nWeapon Proficiency (pistols, rifles, simple weapons) \nSkills Initiative + 10, Knowledge (tactics) +9, Mechanics +9, Perception \n+9, Pilot + 10, Treat Injury +7 \nPossessions blaster rifle, blaster pistol, battle armor with helmet package, \n2 frag grenades, medkit, data pad \nCorporate Sector Authority Commando Tactics \nTake no prisoners! Upon entering the docking bay, the first two commandos \nlob frag grenades at the heroes, while the other two provide suppressing fire. \n",
+      "fieldVerificationStatus": "PDF_PAGE_RENDERED_VISUAL_REVIEW_AND_EMBEDDED_TEXT_NUMERICAL_TRANSCRIPTION_NOT_FULL_CERTIFICATION",
+      "sourceStatblockId": "swse-galaxy-of-intrigue-p220-corporate-sector-commando",
+      "sourceCandidateId": "swse-galaxy-of-intrigue-textline20945-corporate-sector-commando",
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 4,
+        "nonheroic": 0,
+        "total": 4,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 4
+          }
+        ]
+      },
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION"
+    }
+  ],
+  "selectedFieldSourcePass": true,
+  "fullMechanicalCertification": false,
+  "runtimeVerified": false,
+  "caveat": "Selected identity/class/CL/ability/HP/DT/BAB/defense numeric checks are PDF-visual reviewed. Feats/talents/inventory/attack lines are staged evidence, not exhaustively validated rule effects or level legality.",
+  "publicationYear": 2010,
+  "publicationYearSource": "PDF credits (PDF page 3): First Printing: January 2010"
+}

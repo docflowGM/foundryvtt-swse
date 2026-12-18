@@ -1,0 +1,84 @@
+{
+  "schema": "npc-source-mechanical-tranche-01-independent-qa-v1",
+  "date": "2026-12-05",
+  "baselineZip": "SWSE_NPC_Force_Clone_Two_Book_Closeout_20261130.zip",
+  "sourcePdfSha256": "63e62aa5acca70469b22a957c4e72a0a099d57fa99f7023a915ed5f584d1d62f",
+  "baselineGlobalRecords": 558,
+  "newGlobalRecords": 559,
+  "byCategory": {
+    "heroic": 482,
+    "nonheroic": 77
+  },
+  "sourceSelectedFieldsChecked": 559,
+  "sourceFullStatblocksNewlyTranscribed": 5,
+  "foundryRuntimeImportsCertified": 0,
+  "canonicalItemUuidMatchesCertified": 0,
+  "newSourceIdentityKeys": [
+    "swse-threats-of-the-galaxy-textline2475-black-sun-vigo-bith"
+  ],
+  "existingSourceIdentityKeysPreserved": 558,
+  "previouslyExistingRowsChanged": [
+    "swse-threats-of-the-galaxy-p13-malkite-poisoner",
+    "swse-threats-of-the-galaxy-textline2117-commando-squad-leader",
+    "swse-threats-of-the-galaxy-textline2128-elite-commando",
+    "swse-threats-of-the-galaxy-textline2465-black-sun-vigo"
+  ],
+  "semanticIdentityReassignmentWarning": "Existing p26/textline2465 Black Sun Vigo key now correctly represents Rodian instead of previously misassigned Bith. Old Bith now gets a new p26/textline2475 key. Downstream consumers MUST reconcile on source species/column.",
+  "printedSourceFieldRecordNames": [
+    "Commando Squad Leader",
+    "Elite Commando",
+    "Malkite Poisoner",
+    "Black Sun Vigo (Rodian)",
+    "Black Sun Vigo (Bith)"
+  ],
+  "threatsBookCounts": {
+    "active": 99,
+    "heroic": 89,
+    "nonheroic": 10,
+    "selectedFieldsChecked": 99,
+    "fullSourceTranscribedThisPass": 5
+  },
+  "immutableDroidAndOtherSourceEvidenceHashes": [
+    {
+      "filename": "SWSE_NPC_Clone_Wars_Mechanical_Evidence_Rolling.json",
+      "sha256Unchanged": "95a501e9a4456d201904fec394ed1b005dbf768d5436d941111f48f0851127ca"
+    },
+    {
+      "filename": "SWSE_NPC_Excluded_Droid_Identity_Ledger.json",
+      "sha256Unchanged": "53c6fda779b11fff20af120f983cb6eb658ae261e712f243b92e3fe935b77342"
+    },
+    {
+      "filename": "SWSE_NPC_Force_Unleashed_Mechanical_Evidence_Rolling.json",
+      "sha256Unchanged": "5ce1554f650e4de494db0244702b937bcd9a01be3b9045e033bcb250f4f380b7"
+    },
+    {
+      "filename": "SWSE_NPC_Legacy_Mechanical_Evidence_Rolling.json",
+      "sha256Unchanged": "764bc39a36020c80a680605351e6ef127afb45ed6b1b0cdbd0b84ec5d1bb35dc"
+    }
+  ],
+  "checks": {
+    "oldKeySetStillPresent": true,
+    "oneNewDistinctBithSourceCandidateId": true,
+    "oldRecordCountPlusOne": true,
+    "allOtherCatalogRowsUnchanged": true,
+    "allSourceReconciliationAndQueueKeysIdentical": true,
+    "fiveFullStatblockSourceSnapshotsMatchPrintedMechanicClaims": true,
+    "sourceLineageExplicit": true,
+    "droidsExcludedAndUnchanged": true,
+    "otherBooksEvidenceFilesByteIdentical": true,
+    "noFabricatedCanonicalUuids": true,
+    "fullMechanicalCertificationStillZero": true,
+    "FoundryRuntimeCertificationStillZero": true,
+    "bookExhaustivenessNotClaimed": true,
+    "noGitHubMutation": true
+  },
+  "limits": [
+    "Source page fields inspected visually; QA tests consistency, not automated OCR correctness.",
+    "Only five new full printed statblock source transcriptions, not five runtime-ready V2 actors.",
+    "Earlier 558/558 milestone covered known candidates and did not catch the second Black Sun Vigo.",
+    "Malkite talent-tree rules text adjacent to the NPC was excluded from NPC-owned feats/talents.",
+    "Printed possession and attack labels can differ. No silent gear remapping or UUID invention.",
+    "No exhaustive unindexed sourcebook census established.",
+    "KOTOR Untrained class exception and Clone Trooper Battalion handling are still blocked."
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "schemaVersion": "npc-phase-0-1-v3-draft-census",
+  "updatedAt": "2026-11-27",
+  "localOnly": true,
+  "repoMutation": false,
+  "sourceBooksCompleted": [
+    {
+      "id": "swse-core-rulebook-2007",
+      "title": "Star Wars Roleplaying Game: Saga Edition Core Rulebook",
+      "status": "source_identity_level_cl_complete",
+      "totalNpcStatblocks": 39
+    }
+  ],
+  "sourceBooksPending": "All 13 supplemental sourcebooks remain pending complete page-by-page print verification. OCR discovery pass performed on all; Scum visually reviewed pages 106-121; Starships currently has no classifiable NPC hits.",
+  "dataFiles": {
+    "heroic": "SWSE_NPC_Heroic_Rolling.json",
+    "nonheroic": "SWSE_NPC_Nonheroic_Rolling.json",
+    "reviewQueue": "SWSE_NPC_Phase_0_1_Review_Queue.json"
+  },
+  "counts": {
+    "allNpcStatblocks": 567,
+    "byCategory": {
+      "heroic": 437,
+      "nonheroic": 130
+    },
+    "byEvidence": {
+      "print_verified": 62,
+      "source_text_candidate_pending_pdf_verification": 505
+    },
+    "corePrintedVerified": 39,
+    "supplementaryManualPDFVerified": 23,
+    "supplementarySourceTextCandidates": 505,
+    "supplementaryReviewQueueLeads": 600,
+    "excludedBeastsInCore": 7
+  },
+  "bookScope": {
+    "included": "Named characters, NPC character archetypes, sample droid statblocks. Droid models classified by their printed class breakdown.",
+    "excluded": "Beast-class creatures, vehicle/starship statblocks, hazards, character-creation examples without ready-to-play NPC statblocks."
+  },
+  "excludedBeasts": [
+    {
+      "name": "Acklay",
+      "printedPage": 275,
+      "challengeLevel": 10
+    },
+    {
+      "name": "Dewback",
+      "printedPage": 275,
+      "challengeLevel": 2
+    },
+    {
+      "name": "Nexu",
+      "printedPage": 276,
+      "challengeLevel": 5
+    },
+    {
+      "name": "Rancor",
+      "printedPage": 276,
+      "challengeLevel": 11
+    },
+    {
+      "name": "Reek",
+      "printedPage": 276,
+      "challengeLevel": 8
+    },
+    {
+      "name": "Tauntaun",
+      "printedPage": 277,
+      "challengeLevel": 1
+    },
+    {
+      "name": "Wampa",
+      "printedPage": 277,
+      "challengeLevel": 4
+    }
+  ],
+  "validation": {
+    "uniqueSourceOrCandidateIdentifiers": true,
+    "classTotalsReconciledWithinExtractedRecords": true,
+    "heroicIfAnyHeroicClassLevel": true,
+    "nonheroicOnlyIfZeroHeroicClassLevels": true,
+    "twoActiveNpcJsonFiles": true,
+    "noInventedCanonicalItemUUIDs": true,
+    "allCorePrintVerifiedPreserved": true,
+    "allSupplementarySourcePagesVerified": false,
+    "allOtherBooksComplete": false,
+    "note": "Supplementary OCR values are provisional; do not treat equal sums as published verification."
+  },
+  "architecturalDecisions": {
+    "canonicalUuidReuse": "owner_approved_in_principle",
+    "scope": [
+      "feats",
+      "talents",
+      "force-material",
+      "weapons",
+      "armor",
+      "gear",
+      "equipment",
+      "droid-parts",
+      "species-classes-when-document-backed",
+      "skills-when-document-backed",
+      "ships-vehicles-actor-references",
+      "companions-actor-references"
+    ],
+    "contentMutation": false,
+    "verifiedUuidCrosswalk": false,
+    "policyDoc": "SWSE_NPC_Phase_0_1_Rolling_Audit.md",
+    "caveat": "No fabricated UUIDs; actor relationships for ships, item instances for owned gear, canonical registry keys for non-document mechanics.",
+    "heroicClassification": "owner_approved_2026-11-27: heroic when heroic class levels >= 1; mixed classes remain a composition subtype inside heroic, not third catalog",
+    "retainNonheroicMechanics": "Nonheroic class levels remain separate and contribute only through canonical level-split/rules. Catalog classification is not a conversion of levels.",
+    "liveRuntimeTransition": "future audit: classify imported NPCs by verified embedded class records, not source JSON filenames; preserve statblock vs progression calculation authority separately.",
+    "sourceIdentityAfterPageReview": "Book+printed page+printed statblock name; provisional OCR candidate IDs never become production identities."
+  },
+  "sourceBooksInvestigated": [
+    {
+      "bookId": "swse-threats-of-the-galaxy",
+      "title": "Threats of the Galaxy",
+      "sourceTextFile": "Threats of the Galaxy_djvu.txt",
+      "pdfFile": "SAGA EDITION - Threats of the Galaxy.pdf",
+      "classifiableCandidates": 114,
+      "heroicCandidates": 94,
+      "nonheroicCandidates": 20,
+      "excludedBeastHeadings": 24,
+      "excludedVehicleHeadings": 3,
+      "needsReviewCLCandidates": 0,
+      "additionalClassLinesWithoutCLForReview": 12,
+      "pdfSearchableText": false,
+      "status": "source_text_discovery_pending_print_verification",
+      "includedRollingHeroic": 93,
+      "includedRollingNonheroic": 20
+    },
+    {
+      "bookId": "swse-clone-wars-campaign-guide",
+      "title": "Clone Wars Campaign Guide",
+      "sourceTextFile": "Clone Wars Campaign Guide_djvu.txt",
+      "pdfFile": "SAGA EDITION - Clone Wars Campaign Guide.pdf",
+      "classifiableCandidates": 65,
+      "heroicCandidates": 48,
+      "nonheroicCandidates": 17,
+      "excludedBeastHeadings": 3,
+      "excludedVehicleHeadings": 47,
+      "needsReviewCLCandidates": 1,
+      "additionalClassLinesWithoutCLForReview": 24,
+      "pdfSearchableText": false,
+      "status": "source_text_discovery_pending_print_verification",
+      "includedRollingHeroic": 42,
+      "includedRollingNonheroic": 17
+    },
+    {
+      "bookId": "swse-force-unleashed-campaign-guide",
+      "title": "Force Unleashed Campaign Guide",
+      "sourceTextFile": "Force Unleashed Campaign Guide_djvu.txt",
+      "pdfFile": "SAGA EDITION - Force Unleashed Campaign Guide.pdf",
+      "classifiableCandidates": 55,
+      "heroicCandidates": 33,
+      "nonheroicCandidates": 22,
+      "excludedBeastHeadings": 2,
+      "excludedVehicleHeadings": 28,
+      "needsReviewCLCandidates": 0,
+      "additionalClassLinesWithoutCLForReview": 18,
+      "pdfSearchableText": false,
+      "status": "source_text_discovery_pending_print_verification",
+      "includedRollingHeroic": 33,
+      "includedRollingNonheroic": 22
+    },
+    {
+      "bookId": "swse-galaxy-at-war",
+      "title": "Galaxy at War",
+      "sourceTextFile": "Galaxy At War_djvu.txt",
+      "pdfFile": "SW_Saga_Galaxy_at_War.pdf",
+      "classifiableCandidates": 29,
+      "heroicCandidates": 15,
+      "nonheroicCandidates": 14,
+      "excludedBeastHeadings": 6,
+      "excludedVehicleHeadings": 10,
+      "needsReviewCLCandidates": 0,
+      "additionalClassLinesWithoutCLForReview": 8,
+      "pdfSearchableText": false,
+      "status": "source_text_discovery_pending_print_verification",
+      "includedRollingHeroic": 15,
+      "includedRollingNonheroic": 14
+    },
+    {
+      "bookId": "swse-galaxy-of-intrigue",
+      "title": "Galaxy of Intrigue",
+      "sourceTextFile": "Galaxy of Intrigue_djvu.txt",
+      "pdfFile": "Galaxy of Intrigue.pdf",
+      "classifiableCandidates": 27,
+      "heroicCandidates": 19,
+      "nonheroicCandidates": 8,
+      "excludedBeastHeadings": 3,
+      "excludedVehicleHeadings": 5,
+      "needsReviewCLCandidates": 0,
+      "additionalClassLinesWithoutCLForReview": 8,
+      "pdfSearchableText": true,
+      "status": "source_text_discovery_pending_print_verification",
+      "includedRollingHeroic": 19,
+      "includedRollingNonheroic": 8
+    },
+    {
+      "bookId": "swse-jedi-academy-training-manual",
+      "title": "Jedi Academy Training Manual",
+      "sourceTextFile": "Jedi Academy Training Manual_djvu.txt",
+      "pdfFile": "SW Saga - Jedi Academy Training Manual (optimized).pdf",
+      "classifiableCandidates": 31,
+      "heroicCandidates": 30,
+      "nonheroicCandidates": 1,
+      "excludedBeastHeadings": 15,
+      "excludedVehicleHeadings": 1,
+      "needsReviewCLCandidates": 0,
+      "additionalClassLinesWithoutCLForReview": 6,
+      "pdfSearchableText": false,
+      "status": "source_text_discovery_pending_print_verification",
+      "includedRollingHeroic": 30,
+      "includedRollingNonheroic": 1
+    },
+    {
+      "bookId": "swse-knights-of-the-old-republic",
+      "title": "Knights of the Old Republic Campaign Guide",
+      "sourceTextFile": "Knights of the Old Republic Campaign Guide_djvu.txt",
+      "pdfFile": "SAGA EDITION - Knights of the Old Republic Campaign Guide.pdf",
+      "classifiableCandidates": 53,
+      "heroicCandidates": 41,
+      "nonheroicCandidates": 12,
+      "excludedBeastHeadings": 2,
+      "excludedVehicleHeadings": 36,
+      "needsReviewCLCandidates": 0,
+      "additionalClassLinesWithoutCLForReview": 45,
+      "pdfSearchableText": false,
+      "status": "source_text_discovery_pending_print_verification",
+      "includedRollingHeroic": 39,
+      "includedRollingNonheroic": 12
+    },
+    {
+      "bookId": "swse-legacy-era-campaign-guide",
+      "title": "Legacy Era Campaign Guide",
+      "sourceTextFile": "Legacy Era Campaign Guide_djvu.txt",
+      "pdfFile": "Star Wars Saga Edition - Legacy Era Campaign Guide.pdf",
+      "classifiableCandidates": 71,
+      "heroicCandidates": 62,
+      "nonheroicCandidates": 9,
+      "excludedBeastHeadings": 2,
+      "excludedVehicleHeadings": 43,
+      "needsReviewCLCandidates": 0,
+      "additionalClassLinesWithoutCLForReview": 17,
+      "pdfSearchableText": false,
+      "status": "source_text_discovery_pending_print_verification",
+      "includedRollingHeroic": 62,
+      "includedRollingNonheroic": 9
+    },
+    {
+      "bookId": "swse-rebellion-era-campaign-guide",
+      "title": "Rebellion Era Campaign Guide",
+      "sourceTextFile": "Rebellion Era Campaign Guide_djvu.txt",
+      "pdfFile": "Star Wars Saga Edition - Rebellion Era Campaign Guide.pdf",
+      "classifiableCandidates": 34,
+      "heroicCandidates": 29,
+      "nonheroicCandidates": 5,
+      "excludedBeastHeadings": 1,
+      "excludedVehicleHeadings": 41,
+      "needsReviewCLCandidates": 0,
+      "additionalClassLinesWithoutCLForReview": 18,
+      "pdfSearchableText": false,
+      "status": "source_text_discovery_pending_print_verification",
+      "includedRollingHeroic": 29,
+      "includedRollingNonheroic": 5
+    },
+    {
+      "bookId": "swse-scavengers-guide-to-droids",
+      "title": "Scavenger's Guide to Droids",
+      "sourceTextFile": "Scavenger's Guide to Droids_djvu.txt",
+      "pdfFile": "SW Saga - Scavenger's Guide to Droids (optimized).pdf",
+      "classifiableCandidates": 24,
+      "heroicCandidates": 19,
+      "nonheroicCandidates": 5,
+      "excludedBeastHeadings": 0,
+      "excludedVehicleHeadings": 1,
+      "needsReviewCLCandidates": 0,
+      "additionalClassLinesWithoutCLForReview": 21,
+      "pdfSearchableText": true,
+      "status": "source_text_discovery_pending_print_verification",
+      "includedRollingHeroic": 19,
+      "includedRollingNonheroic": 5
+    },
+    {
+      "bookId": "swse-scum-and-villainy",
+      "title": "Scum and Villainy",
+      "sourceTextFile": "Scum and Villainy_djvu.txt",
+      "pdfFile": "SAGA EDITION - Scum and Villainy.pdf",
+      "classifiableCandidates": 0,
+      "heroicCandidates": 0,
+      "nonheroicCandidates": 0,
+      "excludedBeastHeadings": 0,
+      "excludedVehicleHeadings": 0,
+      "needsReviewCLCandidates": 0,
+      "additionalClassLinesWithoutCLForReview": 0,
+      "pdfSearchableText": false,
+      "status": "visual_partial_plus_ocr_pending",
+      "includedRollingHeroic": 20,
+      "includedRollingNonheroic": 0
+    },
+    {
+      "bookId": "swse-starships-of-the-galaxy",
+      "title": "Starships of the Galaxy",
+      "sourceTextFile": "Starships of the Galaxy_djvu.txt",
+      "pdfFile": "SAGA EDITION - Starships of the Galaxy.pdf",
+      "classifiableCandidates": 0,
+      "heroicCandidates": 0,
+      "nonheroicCandidates": 0,
+      "excludedBeastHeadings": 0,
+      "excludedVehicleHeadings": 92,
+      "needsReviewCLCandidates": 0,
+      "additionalClassLinesWithoutCLForReview": 0,
+      "pdfSearchableText": false,
+      "status": "no_class_track_hits_pending_review",
+      "includedRollingHeroic": 0,
+      "includedRollingNonheroic": 0
+    },
+    {
+      "bookId": "swse-unknown-regions",
+      "title": "The Unknown Regions",
+      "sourceTextFile": "Unknown Regions_djvu.txt",
+      "pdfFile": "SW_Saga_The_Unknown_Regions.pdf",
+      "classifiableCandidates": 14,
+      "heroicCandidates": 13,
+      "nonheroicCandidates": 1,
+      "excludedBeastHeadings": 21,
+      "excludedVehicleHeadings": 20,
+      "needsReviewCLCandidates": 0,
+      "additionalClassLinesWithoutCLForReview": 7,
+      "pdfSearchableText": true,
+      "status": "source_text_discovery_pending_print_verification",
+      "includedRollingHeroic": 13,
+      "includedRollingNonheroic": 1
+    }
+  ]
+}

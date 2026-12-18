@@ -1,0 +1,16 @@
+{
+  "schema": "swse.core26.gate13.feature-identity/1.0",
+  "repository": "docflowGM/foundryvtt-swse",
+  "pinnedCommit": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
+  "pack": "packs/talents.db",
+  "packBlobSha": "02df9d0d169076136229f1478ecd0ae673471052",
+  "records": [
+    {"npc":"Senator Padme Amidala (Episode III)","printedPage":263,"printed":"Wanted Alive","status":"PRINTED_UNDEFINED_RULE_REFERENCE","canonicalTalentId":null,"action":"Preserve printed claim in source manifest; do not invent a mechanical talent. Existing talent census identifies printed statblock reference without definition."},
+    {"npc":"Yoda (Episode III)","printedPage":268,"printed":"Multiattack Proficiency (lightsabers x2)","status":"EXISTING_CANONICAL_TALENT_REPEATED","canonicalTalentId":"317400e9ea2b66c7","repeatCount":2,"action":"Represent two acquisitions of the same Core lightsaber talent identity; verify V2 repeat-grant storage and application."},
+    {"npc":"Emperor Palpatine (Episode III)","printedPage":269,"printed":"Multiattack Proficiency (lightsabers x2)","status":"EXISTING_CANONICAL_TALENT_REPEATED","canonicalTalentId":"317400e9ea2b66c7","repeatCount":2,"action":"Represent two acquisitions of the same Core lightsaber talent identity; verify V2 repeat-grant storage and application."},
+    {"npc":"Boba Fett (Episode IV)","printedPage":270,"printed":"Multiattack Proficiency (rifles)","status":"EXISTING_CANONICAL_TALENT_METADATA_REVIEW","canonicalTalentId":"5ec84c7e500601e4","repeatCount":1,"action":"Use Core rifle talent identity, not same-name Legacy Era talent. Correct choice_required metadata only after validating actual V2 choice contract."},
+    {"npc":"Crime Lord","printedPage":283,"printed":"Minion","status":"PRINTED_SHORTHAND_CANDIDATE","canonicalTalentId":"2b31cb2ea7ad64b9","repeatCount":1,"action":"Attract Minion is the published Mastermind talent; printed Minion is a probable shorthand. Confirm on source page before promoting to certified mapping. Its current pack description has a level-offset discrepancy against the printed three-quarters-character-level rule."}
+  ],
+  "unresolved": ["Wanted Alive published mechanics undefined", "Crime Lord shorthand owner-PDF confirmation", "Repeatable talent representation", "Rifle talent abilityMeta choice contract", "Attract Minion canonical text/runtime correction"],
+  "productionMutations": false
+}

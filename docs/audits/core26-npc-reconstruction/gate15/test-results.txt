@@ -1,0 +1,35 @@
+test_01_gate14_hash_guard (test_gate15.Gate15SourceAndManifestTests.test_01_gate14_hash_guard) ... ok
+test_02_26_identities_preserved (test_gate15.Gate15SourceAndManifestTests.test_02_26_identities_preserved) ... ok
+test_03_387_prior_intents_preserved (test_gate15.Gate15SourceAndManifestTests.test_03_387_prior_intents_preserved) ... ok
+test_04_prior_blockers_not_falsely_resolved (test_gate15.Gate15SourceAndManifestTests.test_04_prior_blockers_not_falsely_resolved) ... ok
+test_05_14_force_training_instances (test_gate15.Gate15SourceAndManifestTests.test_05_14_force_training_instances) ... ok
+test_06_six_force_npcs (test_gate15.Gate15SourceAndManifestTests.test_06_six_force_npcs) ... ok
+test_07_force_60_source_instances (test_gate15.Gate15SourceAndManifestTests.test_07_force_60_source_instances) ... ok
+test_08_each_force_npc_matches_wisdom_formula (test_gate15.Gate15SourceAndManifestTests.test_08_each_force_npc_matches_wisdom_formula) ... ok
+test_09_per_feat_allocation_fills_quota (test_gate15.Gate15SourceAndManifestTests.test_09_per_feat_allocation_fills_quota) ... ok
+test_10_power_duplicate_instances_are_distinct (test_gate15.Gate15SourceAndManifestTests.test_10_power_duplicate_instances_are_distinct) ... ok
+test_11_yoda_rebuke_three_separate_uses (test_gate15.Gate15SourceAndManifestTests.test_11_yoda_rebuke_three_separate_uses) ... ok
+test_12_force_every_name_mapped (test_gate15.Gate15SourceAndManifestTests.test_12_force_every_name_mapped) ... ok
+test_13_dark_rage_id_shape_kept_blocking (test_gate15.Gate15SourceAndManifestTests.test_13_dark_rage_id_shape_kept_blocking) ... ok
+test_14_no_power_installed_claims (test_gate15.Gate15SourceAndManifestTests.test_14_no_power_installed_claims) ... ok
+test_15_five_linguist_acquisitions (test_gate15.Gate15SourceAndManifestTests.test_15_five_linguist_acquisitions) ... ok
+test_16_language_slots_17 (test_gate15.Gate15SourceAndManifestTests.test_16_language_slots_17) ... ok
+test_17_printed_language_totals_match_34 (test_gate15.Gate15SourceAndManifestTests.test_17_printed_language_totals_match_34) ... ok
+test_18_basic_automatic_not_assigned_to_linguist (test_gate15.Gate15SourceAndManifestTests.test_18_basic_automatic_not_assigned_to_linguist) ... ok
+test_19_printed_aliases_remain_unadjudicated (test_gate15.Gate15SourceAndManifestTests.test_19_printed_aliases_remain_unadjudicated) ... ok
+test_20_unnamed_crime_lord_language_slots_preserved (test_gate15.Gate15SourceAndManifestTests.test_20_unnamed_crime_lord_language_slots_preserved) ... ok
+test_21_language_is_not_item_inventory (test_gate15.Gate15SourceAndManifestTests.test_21_language_is_not_item_inventory) ... ok
+test_22_per_language_feat_source_unassigned (test_gate15.Gate15SourceAndManifestTests.test_22_per_language_feat_source_unassigned) ... ok
+test_23_no_premature_actor_certification (test_gate15.Gate15SourceAndManifestTests.test_23_no_premature_actor_certification) ... ok
+test_24_manifest_determinism (test_gate15.Gate15SourceAndManifestTests.test_24_manifest_determinism) ... ok
+test_25_guard_against_source_count_tampering (test_gate15.Gate15SourceAndManifestTests.test_25_guard_against_source_count_tampering) ... ok
+test_26_guard_against_language_fabrication (test_gate15.Gate15SourceAndManifestTests.test_26_guard_against_language_fabrication) ... ok
+test_27_guard_against_unverified_power_catalog (test_gate15.Gate15SourceAndManifestTests.test_27_guard_against_unverified_power_catalog) ... ok
+test_28_force_and_language_pack_blob_unchanged (test_gate15.Gate15SourceAndManifestTests.test_28_force_and_language_pack_blob_unchanged) ... ok
+test_29_feat_pack_has_drift (test_gate15.Gate15SourceAndManifestTests.test_29_feat_pack_has_drift) ... ok
+test_30_source_pdf_page_one_based_offset (test_gate15.Gate15SourceAndManifestTests.test_30_source_pdf_page_one_based_offset) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.005s
+
+OK

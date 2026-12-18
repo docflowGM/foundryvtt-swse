@@ -1,0 +1,31 @@
+{
+  "schema": "swse.core26.gate15.printed-source-assertions/1.0",
+  "source": {
+    "book": "Star Wars Roleplaying Game Saga Edition Core Rulebook",
+    "pdfFilename": "Star Wars Saga Edition.pdf",
+    "pdfSha256": "509c4a701a83cebf00ba91574eec88d60d1ea96d4849d22d2c5f1f176bc32fd9",
+    "ocrTextSha256": "54c817eac7d40a2b1465e5e95a7ba75d46f162de80f039cceffb758dc7fa91c7",
+    "pdfPageConvention": "printed page + 1 = one-based PDF physical page; verified visually for relevant pages",
+    "rulesLocators": {
+      "forceTrainingFeat": "Core p.85: 1 + Wisdom modifier (minimum 1) per acquisition; repeatable; printed Special paragraph conflicts with main Benefit, p.95 explanation and NPC examples; use 1 + WIS for each as prior feat errata authority",
+      "forceSuite": "Core p.95: repeat a known power to obtain another separate suite use; consumed uses are restored by the relevant Force power recovery rules",
+      "knownLanguages": "Core p.22: Basic and species-native languages are automatic; positive Intelligence modifier grants that many additional selected languages",
+      "linguistFeat": "Core p.86: 1 + Intelligence modifier (minimum 1) languages for each Linguist acquisition"
+    }
+  },
+  "forceSuites": [
+    {"npc":"Darth Vader (Episode IV)","printedPage":261,"wisdom":14,"printedClause":"Force Powers Known (Use the Force +17): farseeing, Force disarm, Force grip, Force slam, Force thrust, move object, negate energy, rebuke, surge","powers":[["Farseeing",1],["Force Disarm",1],["Force Grip",1],["Force Slam",1],["Force Thrust",1],["Move Object",1],["Negate Energy",1],["Rebuke",1],["Surge",1]]},
+    {"npc":"Obi-Wan Kenobi (Episode III)","printedPage":262,"wisdom":14,"printedClause":"Force Powers Known (Use the Force +19): farseeing, Force slam (2), mind trick (2), move object, rebuke, surge, vital transfer","powers":[["Farseeing",1],["Force Slam",2],["Mind Trick",2],["Move Object",1],["Rebuke",1],["Surge",1],["Vital Transfer",1]]},
+    {"npc":"Luke Skywalker (Episode VI)","printedPage":264,"wisdom":14,"printedClause":"Force Powers Known (Use the Force +16): mind trick, move object, surge","powers":[["Mind Trick",1],["Move Object",1],["Surge",1]]},
+    {"npc":"Yoda (Episode III)","printedPage":268,"wisdom":21,"printedClause":"Force Powers Known (Use the Force +24): battle strike (2), farseeing, Force disarm, Force slam (2), Force thrust, mind trick (2), move object (2), negate energy, rebuke (3), surge (2), vital transfer","powers":[["Battle Strike",2],["Farseeing",1],["Force Disarm",1],["Force Slam",2],["Force Thrust",1],["Mind Trick",2],["Move Object",2],["Negate Energy",1],["Rebuke",3],["Surge",2],["Vital Transfer",1]]},
+    {"npc":"Emperor Palpatine (Episode III)","printedPage":269,"wisdom":20,"printedClause":"Force Powers Known (Use the Force +24): dark rage, farseeing, Force disarm, Force lightning (4), Force slam, Force thrust, move object (3), rebuke (2), surge (3), vital transfer","powers":[["Dark Rage",1],["Farseeing",1],["Force Disarm",1],["Force Lightning",4],["Force Slam",1],["Force Thrust",1],["Move Object",3],["Rebuke",2],["Surge",3],["Vital Transfer",1]]},
+    {"npc":"Dark Side Marauder","printedPage":284,"wisdom":14,"printedClause":"Force Powers Known (Use the Force +8): dark rage (2), surge","powers":[["Dark Rage",2],["Surge",1]]}
+  ],
+  "languages": [
+    {"npc":"Senator Padmé Amidala (Episode III)","printedPage":263,"intelligence":15,"species":"Human","printedClause":"Languages Basic, Gran, Gungan, High Galactic, Mon Calamarian, Rodese","named":["Basic","Gran","Gungan","High Galactic","Mon Calamarian","Rodese"],"unnamedCount":0},
+    {"npc":"Leia Organa (Episode VI)","printedPage":264,"intelligence":15,"species":"Human","printedClause":"Languages Basic, Bothan, High Galactic, Mon Calamarian, Shyriiwook, Ubese","named":["Basic","Bothan","High Galactic","Mon Calamarian","Shyriiwook","Ubese"],"unnamedCount":0},
+    {"npc":"Emperor Palpatine (Episode III)","printedPage":269,"intelligence":18,"species":"Human","printedClause":"Languages Basic, Bothan, Geonosian, Gran, High Galactic, Neimoidian, Rodese, Ryl, Sith, Zabrak","named":["Basic","Bothan","Geonosian","Gran","High Galactic","Neimoidian","Rodese","Ryl","Sith","Zabrak"],"unnamedCount":0},
+    {"npc":"Imperial Officer","printedPage":280,"intelligence":12,"species":"Human","printedClause":"Languages Basic, Bocce, Durese, High Galactic","named":["Basic","Bocce","Durese","High Galactic"],"unnamedCount":0},
+    {"npc":"Crime Lord","printedPage":283,"intelligence":17,"species":"Human","printedClause":"Languages Basic, High Galactic, Huttese, plus 5 other languages","named":["Basic","High Galactic","Huttese"],"unnamedCount":5}
+  ]
+}

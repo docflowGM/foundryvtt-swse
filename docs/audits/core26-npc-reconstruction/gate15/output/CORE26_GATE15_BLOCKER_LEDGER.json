@@ -1,0 +1,137 @@
+{
+  "schema": "swse.core26.gate15.source-and-catalog-review-blockers/1.0",
+  "historicalGitCommit": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
+  "currentVerifiedMainHead": "b7b3d6c67510a9553a8d292256fcce7be1406f07",
+  "gate14SourceManifestSha256": "fccad8ba3950690bd3eed91510fca62f759063579af6e0db28bd78b656d87f41",
+  "sourcePDFSha256": "509c4a701a83cebf00ba91574eec88d60d1ea96d4849d22d2c5f1f176bc32fd9",
+  "catalogEvidence": {
+    "packs/forcepowers.db": {
+      "historical": "38464dcb0b950fd4f18369a86cf967f21757b51e",
+      "main": "38464dcb0b950fd4f18369a86cf967f21757b51e"
+    },
+    "packs/languages.db": {
+      "historical": "f0fae5b02da9b5f2da0954b2cb1e59a3783212e7",
+      "main": "f0fae5b02da9b5f2da0954b2cb1e59a3783212e7"
+    },
+    "packs/feats.db": {
+      "historical": "bde912592fb08037543f53d899ea08093f443efe",
+      "main": "a1b58f8be0e0756cc83dab0f4f3aa9a0b3ea02a4"
+    },
+    "packs/talents.db": {
+      "historical": "02df9d0d169076136229f1478ecd0ae673471052",
+      "main": "499eb9b23bb263aba639b984c0d1e3ab8144e605"
+    },
+    "data/force-powers.json": {
+      "historical": "610eed00e279c73e58954ce882a4290c926783c0",
+      "main": "610eed00e279c73e58954ce882a4290c926783c0"
+    },
+    "data/languages.json": {
+      "historical": "e694a855dcf7ee7ce74ca8f105506ac53612c93c",
+      "main": "e694a855dcf7ee7ce74ca8f105506ac53612c93c"
+    }
+  },
+  "summary": {
+    "npcs": 26,
+    "gate14FeatureItemIntents": 387,
+    "gate14ImmediateBlockers": 10,
+    "forceTrainingFeatAcquisitions": 14,
+    "forceActors": 6,
+    "printedForcePowerInstances": 60,
+    "namedForcePowerInstancesMappedToCatalog": 60,
+    "forcePowerLiveIdReviewInstances": 3,
+    "linguistFeatAcquisitions": 5,
+    "linguistActors": 5,
+    "linguistLanguageSlots": 17,
+    "intelligenceBonusLanguageSlots": 12,
+    "printedLanguageTotal": 34,
+    "printedNamedLanguages": 29,
+    "printedAliasCandidateInstances": 3,
+    "printedUnnamedLanguageSlots": 5,
+    "actorPayloadsHydrated": 0,
+    "foundryRuntimeCertified": 0,
+    "scope": "source-count/canonical-name reconciliation only; no constructed real V2 Actors"
+  },
+  "records": [
+    {
+      "npc": "Senator Padmé Amidala (Episode III)",
+      "domain": "language",
+      "printedPage": 263,
+      "printedValue": "Gungan",
+      "candidate": "Gunganese",
+      "reason": "Printed name differs from canonical language identity. Preserve printed label until alias reviewed."
+    },
+    {
+      "npc": "Leia Organa (Episode VI)",
+      "domain": "language",
+      "printedPage": 264,
+      "printedValue": "Bothan",
+      "candidate": "Bothese",
+      "reason": "Printed name differs from canonical language identity. Preserve printed label until alias reviewed."
+    },
+    {
+      "npc": "Emperor Palpatine (Episode III)",
+      "domain": "force",
+      "printedPage": 269,
+      "printedValue": "Dark Rage",
+      "reason": "Dark Rage canonical pack _id is not a conventional 16-character document ID; do not claim live embedded hydration."
+    },
+    {
+      "npc": "Emperor Palpatine (Episode III)",
+      "domain": "language",
+      "printedPage": 269,
+      "printedValue": "Bothan",
+      "candidate": "Bothese",
+      "reason": "Printed name differs from canonical language identity. Preserve printed label until alias reviewed."
+    },
+    {
+      "npc": "Crime Lord",
+      "domain": "language",
+      "printedPage": 283,
+      "printedValue": "plus 5 other languages: unknown pick 1",
+      "reason": "Five unnamed printed language choices; do not invent or choose them."
+    },
+    {
+      "npc": "Crime Lord",
+      "domain": "language",
+      "printedPage": 283,
+      "printedValue": "plus 5 other languages: unknown pick 2",
+      "reason": "Five unnamed printed language choices; do not invent or choose them."
+    },
+    {
+      "npc": "Crime Lord",
+      "domain": "language",
+      "printedPage": 283,
+      "printedValue": "plus 5 other languages: unknown pick 3",
+      "reason": "Five unnamed printed language choices; do not invent or choose them."
+    },
+    {
+      "npc": "Crime Lord",
+      "domain": "language",
+      "printedPage": 283,
+      "printedValue": "plus 5 other languages: unknown pick 4",
+      "reason": "Five unnamed printed language choices; do not invent or choose them."
+    },
+    {
+      "npc": "Crime Lord",
+      "domain": "language",
+      "printedPage": 283,
+      "printedValue": "plus 5 other languages: unknown pick 5",
+      "reason": "Five unnamed printed language choices; do not invent or choose them."
+    },
+    {
+      "npc": "Dark Side Marauder",
+      "domain": "force",
+      "printedPage": 284,
+      "printedValue": "Dark Rage",
+      "reason": "Dark Rage canonical pack _id is not a conventional 16-character document ID; do not claim live embedded hydration."
+    },
+    {
+      "npc": "Dark Side Marauder",
+      "domain": "force",
+      "printedPage": 284,
+      "printedValue": "Dark Rage",
+      "reason": "Dark Rage canonical pack _id is not a conventional 16-character document ID; do not claim live embedded hydration."
+    }
+  ],
+  "productionItemsWritten": 0
+}

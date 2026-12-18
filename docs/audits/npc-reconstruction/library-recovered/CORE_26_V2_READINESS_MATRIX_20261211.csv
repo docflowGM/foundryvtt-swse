@@ -1,0 +1,29 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: CORE_26_V2_READINESS_MATRIX_20261211.csv>
+index,sourceId,name,page,kind,sourceCorrectionCount,printedGrantCount,matchedCurrentPackIdentities,blockedIdentityClaims,numericFixtureReviewed,prerequisiteException,offlineV2Certified,runtimeCertified
+0,swse-core-rulebook-p261-darth-vader-episode-iv,Darth Vader (Episode IV),261,heroic,0,21,21,0,False,,False,False
+1,swse-core-rulebook-p262-obi-wan-kenobi-episode-iii,Obi-Wan Kenobi (Episode III),262,heroic,0,17,17,0,False,,False,False
+2,swse-core-rulebook-p263-senator-padm-amidala-episode-iii,Senator Padmé Amidala (Episode III),263,heroic,0,13,12,1,False,,False,False
+3,swse-core-rulebook-p264-luke-skywalker-episode-vi,Luke Skywalker (Episode VI),264,heroic,0,16,16,0,False,,False,False
+4,swse-core-rulebook-p264-leia-organa-episode-vi,Leia Organa (Episode VI),264,heroic,0,14,14,0,False,,False,False
+5,swse-core-rulebook-p265-han-solo-episode-vi,Han Solo (Episode VI),265,heroic,0,15,15,0,False,,False,False
+6,swse-core-rulebook-p266-chewbacca-episode-vi,Chewbacca (Episode VI),266,heroic,0,17,17,0,False,,False,False
+7,swse-core-rulebook-p267-lando-calrissian-episode-vi,Lando Calrissian (Episode VI),267,heroic,0,13,13,0,False,,False,False
+8,swse-core-rulebook-p268-yoda-episode-iii,Yoda (Episode III),268,heroic,0,22,21,1,False,,False,False
+9,swse-core-rulebook-p269-emperor-palpatine-episode-iii,Emperor Palpatine (Episode III),269,heroic,0,21,20,1,False,,False,False
+10,swse-core-rulebook-p270-boba-fett-episode-iv,Boba Fett (Episode IV),270,heroic,0,19,18,1,False,,False,False
+11,swse-core-rulebook-p271-general-grievous,General Grievous,271,heroic,0,19,19,0,False,,False,False
+12,swse-core-rulebook-p279-stormtrooper,Stormtrooper,279,nonheroic,0,4,4,0,True,,False,False
+13,swse-core-rulebook-p279-scout-trooper,Scout Trooper,279,nonheroic,3,5,5,0,True,,False,False
+14,swse-core-rulebook-p279-heavy-stormtrooper,Heavy Stormtrooper,279,nonheroic,0,5,5,0,True,,False,False
+15,swse-core-rulebook-p280-imperial-officer,Imperial Officer,280,heroic,0,10,10,0,False,,False,False
+16,swse-core-rulebook-p280-rebel-trooper,Rebel Trooper,280,nonheroic,1,4,4,0,True,,False,False
+17,swse-core-rulebook-p281-elite-rebel-trooper,Elite Rebel Trooper,281,nonheroic,0,5,5,0,True,,False,False
+18,swse-core-rulebook-p281-clone-trooper,Clone Trooper,281,nonheroic,0,6,6,0,True,,False,False
+19,swse-core-rulebook-p282-clone-trooper-commander,Clone Trooper Commander,282,heroic,0,9,9,0,False,,False,False
+20,swse-core-rulebook-p282-arc-trooper,ARC Trooper,282,heroic,0,12,12,0,False,,False,False
+21,swse-core-rulebook-p282-assassin,Assassin,282,heroic,0,8,8,0,False,,False,False
+22,swse-core-rulebook-p283-bounty-hunter,Bounty Hunter,283,heroic,0,11,11,0,False,,False,False
+23,swse-core-rulebook-p283-crime-lord,Crime Lord,283,heroic,0,15,14,1,False,,False,False
+24,swse-core-rulebook-p284-dark-side-marauder,Dark Side Marauder,284,heroic,0,9,9,0,False,,False,False
+25,swse-core-rulebook-p284-thug,Thug,284,nonheroic,0,3,3,0,True,PRINTED_CLEAVE_MISSING_POWER_ATTACK,False,False

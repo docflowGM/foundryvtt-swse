@@ -1,0 +1,991 @@
+{
+  "summary": {
+    "schema": "swse.core26.gate11.offline-bab-preflight/1.0",
+    "baseline": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
+    "scope": "26 source identities; class BAB arithmetic and Gate09 inventory plan; no actual actor construction",
+    "sourceOfPrintedBAB": "Core 26 rolling mechanical JSON, inspected in current conversation",
+    "sourceOfClassRates": "Pinned packs/classes.db class progression, confirmed fast/medium rates",
+    "sourceOfNonheroicBAB": "Pinned scripts/actors/derived/bab-calculator.js exact table",
+    "total": 26,
+    "babMatches": 24,
+    "babDifferences": 2,
+    "babDiscrepancies": [
+      {
+        "npc": "Darth Vader (Episode IV)",
+        "printed": 17,
+        "calculated": 18,
+        "delta": 1
+      },
+      {
+        "npc": "General Grievous",
+        "printed": 13,
+        "calculated": 14,
+        "delta": 1
+      }
+    ],
+    "inventoryPlannedTotals": {
+      "weapons": 64,
+      "armor": 12,
+      "equipment": 60
+    },
+    "inventoryClaimRows": {
+      "weapons": 64,
+      "armor": 12,
+      "equipment": 55
+    },
+    "certifiedOwnedActors": 0,
+    "runtimeCertifiedActors": 0
+  },
+  "actors": [
+    {
+      "sourceId": "swse-core-rulebook-p261-darth-vader-episode-iv",
+      "npc": "Darth Vader (Episode IV)",
+      "page": 261,
+      "printedBAB": 17,
+      "classHistory": [
+        {
+          "class": "Jedi",
+          "levels": 7,
+          "bab": 7
+        },
+        {
+          "class": "Jedi Knight",
+          "levels": 5,
+          "bab": 5
+        },
+        {
+          "class": "Ace Pilot",
+          "levels": 2,
+          "bab": 1
+        },
+        {
+          "class": "Sith Apprentice",
+          "levels": 2,
+          "bab": 2
+        },
+        {
+          "class": "Sith Lord",
+          "levels": 3,
+          "bab": 3
+        }
+      ],
+      "independentClassBAB": 18,
+      "delta": 1,
+      "babDisposition": "BAB_DIFFERENCE_NEEDS_RULE_REVIEW",
+      "inventoryPlan": {
+        "weapons": 1,
+        "armor": 1,
+        "equipment": 7
+      },
+      "inventoryClaimCount": 6,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p262-obi-wan-kenobi-episode-iii",
+      "npc": "Obi-Wan Kenobi (Episode III)",
+      "page": 262,
+      "printedBAB": 14,
+      "classHistory": [
+        {
+          "class": "Jedi",
+          "levels": 7,
+          "bab": 7
+        },
+        {
+          "class": "Jedi Knight",
+          "levels": 5,
+          "bab": 5
+        },
+        {
+          "class": "Jedi Master",
+          "levels": 2,
+          "bab": 2
+        }
+      ],
+      "independentClassBAB": 14,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 1,
+        "armor": 0,
+        "equipment": 3
+      },
+      "inventoryClaimCount": 4,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p263-senator-padm-amidala-episode-iii",
+      "npc": "Senator Padmé Amidala (Episode III)",
+      "page": 263,
+      "printedBAB": 7,
+      "classHistory": [
+        {
+          "class": "Noble",
+          "levels": 10,
+          "bab": 7
+        }
+      ],
+      "independentClassBAB": 7,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 1,
+        "armor": 0,
+        "equipment": 1
+      },
+      "inventoryClaimCount": 2,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p264-luke-skywalker-episode-vi",
+      "npc": "Luke Skywalker (Episode VI)",
+      "page": 264,
+      "printedBAB": 9,
+      "classHistory": [
+        {
+          "class": "Scout",
+          "levels": 1,
+          "bab": 0
+        },
+        {
+          "class": "Jedi",
+          "levels": 7,
+          "bab": 7
+        },
+        {
+          "class": "Ace Pilot",
+          "levels": 2,
+          "bab": 1
+        },
+        {
+          "class": "Jedi Knight",
+          "levels": 1,
+          "bab": 1
+        }
+      ],
+      "independentClassBAB": 9,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 2,
+        "armor": 0,
+        "equipment": 4
+      },
+      "inventoryClaimCount": 6,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 1,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p264-leia-organa-episode-vi",
+      "npc": "Leia Organa (Episode VI)",
+      "page": 264,
+      "printedBAB": 8,
+      "classHistory": [
+        {
+          "class": "Noble",
+          "levels": 8,
+          "bab": 6
+        },
+        {
+          "class": "Soldier",
+          "levels": 2,
+          "bab": 2
+        }
+      ],
+      "independentClassBAB": 8,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 1,
+        "armor": 0,
+        "equipment": 3
+      },
+      "inventoryClaimCount": 4,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p265-han-solo-episode-vi",
+      "npc": "Han Solo (Episode VI)",
+      "page": 265,
+      "printedBAB": 9,
+      "classHistory": [
+        {
+          "class": "Scoundrel",
+          "levels": 5,
+          "bab": 3
+        },
+        {
+          "class": "Soldier",
+          "levels": 2,
+          "bab": 2
+        },
+        {
+          "class": "Ace Pilot",
+          "levels": 3,
+          "bab": 2
+        },
+        {
+          "class": "Gunslinger",
+          "levels": 2,
+          "bab": 2
+        }
+      ],
+      "independentClassBAB": 9,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 1,
+        "armor": 0,
+        "equipment": 2
+      },
+      "inventoryClaimCount": 3,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p266-chewbacca-episode-vi",
+      "npc": "Chewbacca (Episode VI)",
+      "page": 266,
+      "printedBAB": 7,
+      "classHistory": [
+        {
+          "class": "Scout",
+          "levels": 6,
+          "bab": 4
+        },
+        {
+          "class": "Scoundrel",
+          "levels": 4,
+          "bab": 3
+        }
+      ],
+      "independentClassBAB": 7,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 1,
+        "armor": 0,
+        "equipment": 2
+      },
+      "inventoryClaimCount": 3,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p267-lando-calrissian-episode-vi",
+      "npc": "Lando Calrissian (Episode VI)",
+      "page": 267,
+      "printedBAB": 6,
+      "classHistory": [
+        {
+          "class": "Scoundrel",
+          "levels": 8,
+          "bab": 6
+        }
+      ],
+      "independentClassBAB": 6,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 1,
+        "armor": 0,
+        "equipment": 1
+      },
+      "inventoryClaimCount": 2,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p268-yoda-episode-iii",
+      "npc": "Yoda (Episode III)",
+      "page": 268,
+      "printedBAB": 20,
+      "classHistory": [
+        {
+          "class": "Jedi",
+          "levels": 8,
+          "bab": 8
+        },
+        {
+          "class": "Jedi Knight",
+          "levels": 7,
+          "bab": 7
+        },
+        {
+          "class": "Jedi Master",
+          "levels": 5,
+          "bab": 5
+        }
+      ],
+      "independentClassBAB": 20,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 1,
+        "armor": 0,
+        "equipment": 0
+      },
+      "inventoryClaimCount": 1,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p269-emperor-palpatine-episode-iii",
+      "npc": "Emperor Palpatine (Episode III)",
+      "page": 269,
+      "printedBAB": 18,
+      "classHistory": [
+        {
+          "class": "Noble",
+          "levels": 6,
+          "bab": 4
+        },
+        {
+          "class": "Jedi",
+          "levels": 1,
+          "bab": 1
+        },
+        {
+          "class": "Sith Apprentice",
+          "levels": 8,
+          "bab": 8
+        },
+        {
+          "class": "Sith Lord",
+          "levels": 5,
+          "bab": 5
+        }
+      ],
+      "independentClassBAB": 18,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 1,
+        "armor": 0,
+        "equipment": 1
+      },
+      "inventoryClaimCount": 2,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p270-boba-fett-episode-iv",
+      "npc": "Boba Fett (Episode IV)",
+      "page": 270,
+      "printedBAB": 14,
+      "classHistory": [
+        {
+          "class": "Scout",
+          "levels": 3,
+          "bab": 2
+        },
+        {
+          "class": "Soldier",
+          "levels": 5,
+          "bab": 5
+        },
+        {
+          "class": "Bounty Hunter",
+          "levels": 5,
+          "bab": 5
+        },
+        {
+          "class": "Elite Trooper",
+          "levels": 2,
+          "bab": 2
+        }
+      ],
+      "independentClassBAB": 14,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 10,
+        "armor": 1,
+        "equipment": 4
+      },
+      "inventoryClaimCount": 15,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p271-general-grievous",
+      "npc": "General Grievous",
+      "page": 271,
+      "printedBAB": 13,
+      "classHistory": [
+        {
+          "class": "Soldier",
+          "levels": 8,
+          "bab": 8
+        },
+        {
+          "class": "Elite Trooper",
+          "levels": 3,
+          "bab": 3
+        },
+        {
+          "class": "Officer",
+          "levels": 3,
+          "bab": 3
+        }
+      ],
+      "independentClassBAB": 14,
+      "delta": 1,
+      "babDisposition": "BAB_DIFFERENCE_NEEDS_RULE_REVIEW",
+      "inventoryPlan": {
+        "weapons": 5,
+        "armor": 0,
+        "equipment": 0
+      },
+      "inventoryClaimCount": 5,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 1,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p279-stormtrooper",
+      "npc": "Stormtrooper",
+      "page": 279,
+      "printedBAB": 3,
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 4,
+          "bab": 3
+        }
+      ],
+      "independentClassBAB": 3,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 2,
+        "armor": 1,
+        "equipment": 2
+      },
+      "inventoryClaimCount": 5,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p279-scout-trooper",
+      "npc": "Scout Trooper",
+      "page": 279,
+      "printedBAB": 4,
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 6,
+          "bab": 4
+        }
+      ],
+      "independentClassBAB": 4,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 3,
+        "armor": 1,
+        "equipment": 4
+      },
+      "inventoryClaimCount": 8,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p279-heavy-stormtrooper",
+      "npc": "Heavy Stormtrooper",
+      "page": 279,
+      "printedBAB": 6,
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 8,
+          "bab": 6
+        }
+      ],
+      "independentClassBAB": 6,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 2,
+        "armor": 1,
+        "equipment": 5
+      },
+      "inventoryClaimCount": 6,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p280-imperial-officer",
+      "npc": "Imperial Officer",
+      "page": 280,
+      "printedBAB": 6,
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 4,
+          "bab": 3
+        },
+        {
+          "class": "Noble",
+          "levels": 3,
+          "bab": 2
+        },
+        {
+          "class": "Officer",
+          "levels": 1,
+          "bab": 1
+        }
+      ],
+      "independentClassBAB": 6,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 1,
+        "armor": 0,
+        "equipment": 2
+      },
+      "inventoryClaimCount": 3,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p280-rebel-trooper",
+      "npc": "Rebel Trooper",
+      "page": 280,
+      "printedBAB": 2,
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 3,
+          "bab": 2
+        }
+      ],
+      "independentClassBAB": 2,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 1,
+        "armor": 1,
+        "equipment": 1
+      },
+      "inventoryClaimCount": 3,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p281-elite-rebel-trooper",
+      "npc": "Elite Rebel Trooper",
+      "page": 281,
+      "printedBAB": 4,
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 6,
+          "bab": 4
+        }
+      ],
+      "independentClassBAB": 4,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 3,
+        "armor": 1,
+        "equipment": 1
+      },
+      "inventoryClaimCount": 5,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p281-clone-trooper",
+      "npc": "Clone Trooper",
+      "page": 281,
+      "printedBAB": 4,
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 6,
+          "bab": 4
+        }
+      ],
+      "independentClassBAB": 4,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 1,
+        "armor": 1,
+        "equipment": 1
+      },
+      "inventoryClaimCount": 3,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p282-clone-trooper-commander",
+      "npc": "Clone Trooper Commander",
+      "page": 282,
+      "printedBAB": 7,
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 6,
+          "bab": 4
+        },
+        {
+          "class": "Soldier",
+          "levels": 2,
+          "bab": 2
+        },
+        {
+          "class": "Officer",
+          "levels": 1,
+          "bab": 1
+        }
+      ],
+      "independentClassBAB": 7,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 3,
+        "armor": 1,
+        "equipment": 3
+      },
+      "inventoryClaimCount": 7,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p282-arc-trooper",
+      "npc": "ARC Trooper",
+      "page": 282,
+      "printedBAB": 10,
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 6,
+          "bab": 4
+        },
+        {
+          "class": "Soldier",
+          "levels": 3,
+          "bab": 3
+        },
+        {
+          "class": "Elite Trooper",
+          "levels": 3,
+          "bab": 3
+        }
+      ],
+      "independentClassBAB": 10,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 8,
+        "armor": 1,
+        "equipment": 2
+      },
+      "inventoryClaimCount": 11,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p282-assassin",
+      "npc": "Assassin",
+      "page": 282,
+      "printedBAB": 3,
+      "classHistory": [
+        {
+          "class": "Scoundrel",
+          "levels": 5,
+          "bab": 3
+        }
+      ],
+      "independentClassBAB": 3,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 4,
+        "armor": 0,
+        "equipment": 4
+      },
+      "inventoryClaimCount": 8,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p283-bounty-hunter",
+      "npc": "Bounty Hunter",
+      "page": 283,
+      "printedBAB": 8,
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 4,
+          "bab": 3
+        },
+        {
+          "class": "Scout",
+          "levels": 3,
+          "bab": 2
+        },
+        {
+          "class": "Bounty Hunter",
+          "levels": 3,
+          "bab": 3
+        }
+      ],
+      "independentClassBAB": 8,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 4,
+        "armor": 1,
+        "equipment": 4
+      },
+      "inventoryClaimCount": 9,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p283-crime-lord",
+      "npc": "Crime Lord",
+      "page": 283,
+      "printedBAB": 5,
+      "classHistory": [
+        {
+          "class": "Scoundrel",
+          "levels": 4,
+          "bab": 3
+        },
+        {
+          "class": "Noble",
+          "levels": 3,
+          "bab": 2
+        },
+        {
+          "class": "Crime Lord",
+          "levels": 1,
+          "bab": 0
+        }
+      ],
+      "independentClassBAB": 5,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 2,
+        "armor": 0,
+        "equipment": 2
+      },
+      "inventoryClaimCount": 4,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p284-dark-side-marauder",
+      "npc": "Dark Side Marauder",
+      "page": 284,
+      "printedBAB": 4,
+      "classHistory": [
+        {
+          "class": "Soldier",
+          "levels": 4,
+          "bab": 4
+        }
+      ],
+      "independentClassBAB": 4,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 2,
+        "armor": 1,
+        "equipment": 1
+      },
+      "inventoryClaimCount": 4,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p284-thug",
+      "npc": "Thug",
+      "page": 284,
+      "printedBAB": 1,
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 2,
+          "bab": 1
+        }
+      ],
+      "independentClassBAB": 1,
+      "delta": 0,
+      "babDisposition": "PRINTED_MATCHES_CLASS_BAB",
+      "inventoryPlan": {
+        "weapons": 2,
+        "armor": 0,
+        "equipment": 0
+      },
+      "inventoryClaimCount": 2,
+      "inventoryNotApplied": true,
+      "classItemsVerified": false,
+      "featTalentItemsVerified": false,
+      "forceItemsVerified": false,
+      "v2DerivedStatsExecuted": false,
+      "statisticComparisonScope": "BAB_ONLY",
+      "issues": 0,
+      "ownershipStatus": "NOT_CERTIFIED"
+    }
+  ]
+}
