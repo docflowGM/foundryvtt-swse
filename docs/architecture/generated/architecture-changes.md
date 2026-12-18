@@ -1,12 +1,12 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `5ea1ab7907ebb8ad…` → `010dbfff8b10f1c3…`
+Previous source tree `c575ff2b8bedd461…` → `943a64f7273f4080…`
 
 | Change | Count |
 |---|---:|
 | Files added | 0 |
 | Files removed | 0 |
-| Files modified | 4 |
+| Files modified | 2 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
 | Dependency edges added / removed | 0 / 0 |
@@ -14,8 +14,6 @@ Previous source tree `5ea1ab7907ebb8ad…` → `010dbfff8b10f1c3…`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `docs/audits/skill-check-caller-census.md`
-- `scripts/sheets/v2/character-like-sheet.js`
-- `templates/actors/character/v2-concept/partials/panels/combat-status-compact.hbs`
+- `scripts/engine/mentor/index.js`
+- `tests/mentor-archetype-connection-integrity.test.mjs`
 
