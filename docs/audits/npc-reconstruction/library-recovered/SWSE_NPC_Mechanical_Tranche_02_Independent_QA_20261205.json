@@ -1,0 +1,53 @@
+{
+  "schema": "npc-mechanical-tranche02-independent-qa-v1",
+  "date": "2026-12-05",
+  "baseline": "SWSE_NPC_Mechanical_Phase_3_Tranche_01_20261205.zip",
+  "githubMainCommit": "25052d6c576504ba014575c14cb973bb789054cb",
+  "sourcePdfSha256": "63e62aa5acca70469b22a957c4e72a0a099d57fa99f7023a915ed5f584d1d62f",
+  "census": {
+    "npcCount": 559,
+    "heroic": 482,
+    "nonheroic": 77,
+    "threats": 99,
+    "excludedDroids": 154
+  },
+  "riskReview": {
+    "leadsReviewed": 11,
+    "pirateTalentsRestored": 6,
+    "nonheroicNoPrintedTalentLines": 7,
+    "staleAlerts": 3,
+    "printedFeatClausesCrosswalked": 65,
+    "featBaseMatches": 62,
+    "compoundArmorProficiencyClauses": 3,
+    "printedTalentClausesCrosswalked": 19
+  },
+  "baselineFilesModified": [
+    "SWSE_NPC_Phase_0_1_Manifest.json",
+    "SWSE_NPC_Threats_Mechanical_Evidence_Rolling.json",
+    "SWSE_NPC_Threats_Mechanical_Review_Queue.json"
+  ],
+  "checks": {
+    "global_559_identity_keys_unique": true,
+    "heroic_482_nonheroic_77": true,
+    "threats_99_queue_evidence_identity_parity": true,
+    "source_review_exactly_11_prior_flags": true,
+    "printed_nonheroic_no_talent_line_7": true,
+    "pirate_six_talents_restored": true,
+    "stale_CL_and_numeric_3_reconciled": true,
+    "talent_crosswalks_19_with_pack_item_ids": true,
+    "feats_62_unique_base_3_compound_armor_grants": true,
+    "zero_runtime_or_full_mechanical_certifications_claimed": true,
+    "only_three_preexisting_json_files_changed": true,
+    "only_eleven_target_evidence_rows_and_queue_rows_changed": true,
+    "catalogs_droid_ledger_and_other_books_unchanged": true,
+    "all_prior_zip_json_files_preserved": true
+  },
+  "limits": [
+    "Source print flag review is not full printed-statblock verification of 11 NPCs",
+    "The pack lookups verify identity against pinned repo main SHA, not V2 choice instantiation/effects/Foundry runtime",
+    "No actor imports, equipment binding, or actual NPC grants executed",
+    "Book-wide source-census exhaustiveness remains unproven"
+  ],
+  "githubMutation": false,
+  "foundryMutation": false
+}

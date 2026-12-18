@@ -1,0 +1,388 @@
+npc,page,claimType,sourceClause,canonicalName,canonicalId,selectedChoice,acquisitionOrdinal,acquisitionStatus,deferredEntitlement,ownedItemId
+Darth Vader (Episode IV),261,feat,Armor Proficiency (light),Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,afc23904ba0cc14c
+Darth Vader (Episode IV),261,feat,Double Attack (lightsabers),Double Attack,357807a5ceb77203,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,bb4392ef65fb1bbe
+Darth Vader (Episode IV),261,feat,Force Sensitivity,Force Sensitivity,ddbeb23013d9e917,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,64ccf67ae59eb7ee
+Darth Vader (Episode IV),261,feat,Force Training (3),Force Training,9b7b869a86f39190,,1,GRANT_ENTITLEMENT_SELECTION_PENDING,force_power_pick,15d45e31107bf06e
+Darth Vader (Episode IV),261,feat,Force Training (3),Force Training,9b7b869a86f39190,,2,GRANT_ENTITLEMENT_SELECTION_PENDING,force_power_pick,ecd4ac3e2911cd5b
+Darth Vader (Episode IV),261,feat,Force Training (3),Force Training,9b7b869a86f39190,,3,GRANT_ENTITLEMENT_SELECTION_PENDING,force_power_pick,59182028ceaebdea
+Darth Vader (Episode IV),261,feat,Rapid Strike,Rapid Strike,ccb33e58342499a3,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,89e985e0696e09fa
+Darth Vader (Episode IV),261,feat,Skill Focus (Use the Force),Skill Focus,1592aaedf4b6e40a,Use the Force,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,8720bec1b5f1a1b6
+Darth Vader (Episode IV),261,feat,Strong in the Force,Strong in the Force,71892687abbed346,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,34a813a3793050db
+Darth Vader (Episode IV),261,feat,Vehicular Combat,Vehicular Combat,1f2f70d34a17667d,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,4262a236b71c0a3d
+Darth Vader (Episode IV),261,feat,Weapon Focus (lightsabers),Weapon Focus,c41814601364b643,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,026c35b1978cf9be
+Darth Vader (Episode IV),261,feat,"Weapon Proficiency (lightsabers, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,9d04325daf75e30e
+Darth Vader (Episode IV),261,feat,"Weapon Proficiency (lightsabers, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,33da83f76a7758df
+Darth Vader (Episode IV),261,talent,Armored Defense,Armored Defense,4c236343b01ea763,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,69b61498473a704a
+Darth Vader (Episode IV),261,talent,Block,Block,9379daa94a228c04,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,44d897c0ac7c975f
+Darth Vader (Episode IV),261,talent,Dark Side Adept,Dark Side Adept,cfdd73f3d939799d,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,ba113688b3ec745b
+Darth Vader (Episode IV),261,talent,Deflect,Deflect,72c644f7a09b1186,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,5bf834a726976d5f
+Darth Vader (Episode IV),261,talent,Djem So,Djem So,9dfce712a60a097f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,513d8cd1991b3969
+Darth Vader (Episode IV),261,talent,Force Pilot,Force Pilot,443373859f1ecca3,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,58231ad249d0a37c
+Darth Vader (Episode IV),261,talent,Improved Armored Defense,Improved Armored Defense,394809ed8baff1b9,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,b16b835b39a7b74e
+Darth Vader (Episode IV),261,talent,Redirect Shot,Redirect Shot,941c1dfd00e697da,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,eae5e3690a48e4d0
+Darth Vader (Episode IV),261,talent,Severing Strike,Severing Strike,efd3308a8ccc22c6,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c653f478610483b0
+Darth Vader (Episode IV),261,talent,Vehicular Evasion,Vehicular Evasion,f0cf0ad742a5e014,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c1685255f6671ebc
+Darth Vader (Episode IV),261,talent,Weapon Specialization (lightsabers),Weapon Specialization,869168cd679ee5d1,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,fbc07f10518cc7b2
+Obi-Wan Kenobi (Episode III),262,feat,Armor Proficiency (light),Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,00de36e462e697e0
+Obi-Wan Kenobi (Episode III),262,feat,Combat Reflexes,Combat Reflexes,7146640744fdf052,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,f6baa146f55331d1
+Obi-Wan Kenobi (Episode III),262,feat,Double Attack (lightsabers),Double Attack,357807a5ceb77203,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,6ee30d92ba884839
+Obi-Wan Kenobi (Episode III),262,feat,Force Sensitivity,Force Sensitivity,ddbeb23013d9e917,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,7ffe8f386df0f9d3
+Obi-Wan Kenobi (Episode III),262,feat,Force Training (3),Force Training,9b7b869a86f39190,,1,GRANT_ENTITLEMENT_SELECTION_PENDING,force_power_pick,a049dfd3661adff3
+Obi-Wan Kenobi (Episode III),262,feat,Force Training (3),Force Training,9b7b869a86f39190,,2,GRANT_ENTITLEMENT_SELECTION_PENDING,force_power_pick,b8bf7ed4c039cf91
+Obi-Wan Kenobi (Episode III),262,feat,Force Training (3),Force Training,9b7b869a86f39190,,3,GRANT_ENTITLEMENT_SELECTION_PENDING,force_power_pick,ce23948642cffb86
+Obi-Wan Kenobi (Episode III),262,feat,Skill Focus (Use the Force),Skill Focus,1592aaedf4b6e40a,Use the Force,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,61d031ef68662d79
+Obi-Wan Kenobi (Episode III),262,feat,Weapon Finesse,Weapon Finesse,252b67d6e31c377e,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,af70495322e058b4
+Obi-Wan Kenobi (Episode III),262,feat,Weapon Focus (lightsabers),Weapon Focus,c41814601364b643,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d41772f9f39df19f
+Obi-Wan Kenobi (Episode III),262,feat,"Weapon Proficiency (lightsabers, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,fabcc3ba7613e4ed
+Obi-Wan Kenobi (Episode III),262,feat,"Weapon Proficiency (lightsabers, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,8708d9b723627537
+Obi-Wan Kenobi (Episode III),262,talent,Block,Block,9379daa94a228c04,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,3e13fa8fc0d1ab65
+Obi-Wan Kenobi (Episode III),262,talent,Deflect,Deflect,72c644f7a09b1186,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,58a25f0af0f159f8
+Obi-Wan Kenobi (Episode III),262,talent,Equilibrium,Equilibrium,328a880e60f2320f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,5cade7b09abc67dc
+Obi-Wan Kenobi (Episode III),262,talent,Greater Weapon Focus (lightsabers),Greater Weapon Focus,642c6c8643db7470,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e0e96ebce9a5bdc2
+Obi-Wan Kenobi (Episode III),262,talent,Redirect Shot,Redirect Shot,941c1dfd00e697da,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,775202931ccb6f04
+Obi-Wan Kenobi (Episode III),262,talent,Severing Strike,Severing Strike,efd3308a8ccc22c6,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,0e4f4ddf41be54b6
+Obi-Wan Kenobi (Episode III),262,talent,Soresu,Soresu,af8c6f9b6c06b448,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,9b3426e44e70bcf2
+Obi-Wan Kenobi (Episode III),262,talent,Weapon Specialization (lightsabers),Weapon Specialization,869168cd679ee5d1,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e01e7817d2e6e970
+Senator Padmé Amidala (Episode III),263,feat,Double Attack (pistols),Double Attack,357807a5ceb77203,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,53ee13ec0c982a62
+Senator Padmé Amidala (Episode III),263,feat,Improved Defenses,Improved Defenses,f8e2a30390d870e7,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,625071f7b016a47b
+Senator Padmé Amidala (Episode III),263,feat,Linguist,Linguist,5afd91fb081e576b,,1,GRANT_ENTITLEMENT_SELECTION_PENDING,language_pick,b4ddd737183bac85
+Senator Padmé Amidala (Episode III),263,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d571c19b4bcf16a9
+Senator Padmé Amidala (Episode III),263,feat,Precise Shot,Precise Shot,c180eee7d3bc29b2,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,98eb5cbc644a06a9
+Senator Padmé Amidala (Episode III),263,feat,"Skill Focus (Deception, Gather Information, Knowledge [bureaucracy], Perception, Persuasion)",Skill Focus,1592aaedf4b6e40a,Deception,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c608efce8b7683cb
+Senator Padmé Amidala (Episode III),263,feat,"Skill Focus (Deception, Gather Information, Knowledge [bureaucracy], Perception, Persuasion)",Skill Focus,1592aaedf4b6e40a,Gather Information,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,92920aff9737ce9f
+Senator Padmé Amidala (Episode III),263,feat,"Skill Focus (Deception, Gather Information, Knowledge [bureaucracy], Perception, Persuasion)",Skill Focus,1592aaedf4b6e40a,Knowledge (Bureaucracy),1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,01abd4f28ef20958
+Senator Padmé Amidala (Episode III),263,feat,"Skill Focus (Deception, Gather Information, Knowledge [bureaucracy], Perception, Persuasion)",Skill Focus,1592aaedf4b6e40a,Perception,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,5a596f164f755117
+Senator Padmé Amidala (Episode III),263,feat,"Skill Focus (Deception, Gather Information, Knowledge [bureaucracy], Perception, Persuasion)",Skill Focus,1592aaedf4b6e40a,Persuasion,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,f8d7a9b8cfc26390
+Senator Padmé Amidala (Episode III),263,feat,Strong in the Force,Strong in the Force,71892687abbed346,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c50875fa4c71d7bb
+Senator Padmé Amidala (Episode III),263,feat,"Weapon Proficiency (pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,de8e7d22fedfead4
+Senator Padmé Amidala (Episode III),263,feat,"Weapon Proficiency (pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,96bdcafa3904db66
+Senator Padmé Amidala (Episode III),263,talent,Born Leader,Born Leader,6a66ba6e0834dd6f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,ff3cd0ffc5955486
+Senator Padmé Amidala (Episode III),263,talent,Coordinate,Coordinate,a52044feeab3fe05,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,1505236e6d274e85
+Senator Padmé Amidala (Episode III),263,talent,Trust,Trust,5e1065e8f4ab39b2,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e05fbee43df779c3
+Senator Padmé Amidala (Episode III),263,talent,Wanted Alive,,,,1,PRINTED_UNDEFINED_RULE,,37a02b4b97d6443d
+Senator Padmé Amidala (Episode III),263,talent,Wealth,Wealth,37bf53b4b2c0e539,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,fe14071b6d1c22aa
+Luke Skywalker (Episode VI),264,feat,Double Attack (lightsabers),Double Attack,357807a5ceb77203,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,06ea19c2d3052ae6
+Luke Skywalker (Episode VI),264,feat,Force Sensitivity,Force Sensitivity,ddbeb23013d9e917,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,3d319f4dd477bc65
+Luke Skywalker (Episode VI),264,feat,Force Training,Force Training,9b7b869a86f39190,,1,GRANT_ENTITLEMENT_SELECTION_PENDING,force_power_pick,e8ea0802bfc4c5c6
+Luke Skywalker (Episode VI),264,feat,Melee Defense,Melee Defense,3a847230d573a623,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,07b74d97a9033365
+Luke Skywalker (Episode VI),264,feat,Skill Focus (Use the Force),Skill Focus,1592aaedf4b6e40a,Use the Force,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,433dda96af144235
+Luke Skywalker (Episode VI),264,feat,Strong in the Force,Strong in the Force,71892687abbed346,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,f811dac2f6a3cd94
+Luke Skywalker (Episode VI),264,feat,Vehicular Combat,Vehicular Combat,1f2f70d34a17667d,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,541d81ba314a0ed0
+Luke Skywalker (Episode VI),264,feat,Weapon Finesse,Weapon Finesse,252b67d6e31c377e,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,6b72b55161c06556
+Luke Skywalker (Episode VI),264,feat,Weapon Focus (lightsabers),Weapon Focus,c41814601364b643,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,9e78c101b9d717b3
+Luke Skywalker (Episode VI),264,feat,"Weapon Proficiency (lightsabers, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,13cffb866837ae5a
+Luke Skywalker (Episode VI),264,feat,"Weapon Proficiency (lightsabers, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,cd81835bee2af6b3
+Luke Skywalker (Episode VI),264,feat,"Weapon Proficiency (lightsabers, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d3a86a153659ff9e
+Luke Skywalker (Episode VI),264,feat,"Weapon Proficiency (lightsabers, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,8fe67f1bb9d2fffe
+Luke Skywalker (Episode VI),264,talent,Block,Block,9379daa94a228c04,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,5322ea2efd8c61d7
+Luke Skywalker (Episode VI),264,talent,Deflect,Deflect,72c644f7a09b1186,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,9303eb7622609b89
+Luke Skywalker (Episode VI),264,talent,Evasion,Evasion,5400bc8cb1200624,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,fb37633820b3eca9
+Luke Skywalker (Episode VI),264,talent,Redirect Shot,Redirect Shot,941c1dfd00e697da,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,3747f4b3088e524a
+Luke Skywalker (Episode VI),264,talent,Severing Strike,Severing Strike,efd3308a8ccc22c6,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,04f6b310e804f59d
+Luke Skywalker (Episode VI),264,talent,Weapon Specialization (lightsabers),Weapon Specialization,869168cd679ee5d1,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,77195bfb7243f9b0
+Leia Organa (Episode VI),264,feat,Deadeye,Deadeye,6e47c132fbedde08,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,8e910148f7fd0dab
+Leia Organa (Episode VI),264,feat,Double Attack,Double Attack,357807a5ceb77203,,1,PERSISTENT_SCOPE_UNSPECIFIED,,76d1a7b7afd2fdf1
+Leia Organa (Episode VI),264,feat,Linguist,Linguist,5afd91fb081e576b,,1,GRANT_ENTITLEMENT_SELECTION_PENDING,language_pick,2a6e6ca42fa3e004
+Leia Organa (Episode VI),264,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d48799384358f294
+Leia Organa (Episode VI),264,feat,Precise Shot,Precise Shot,c180eee7d3bc29b2,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,0630f39ca8ca45a7
+Leia Organa (Episode VI),264,feat,"Skill Focus (Deception, Knowledge [tactics], Perception, Persuasion)",Skill Focus,1592aaedf4b6e40a,Deception,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,6bb4e79fda8012dc
+Leia Organa (Episode VI),264,feat,"Skill Focus (Deception, Knowledge [tactics], Perception, Persuasion)",Skill Focus,1592aaedf4b6e40a,Knowledge (Tactics),1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,3dcb1cc43a18da0d
+Leia Organa (Episode VI),264,feat,"Skill Focus (Deception, Knowledge [tactics], Perception, Persuasion)",Skill Focus,1592aaedf4b6e40a,Perception,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,53f789b15197e470
+Leia Organa (Episode VI),264,feat,"Skill Focus (Deception, Knowledge [tactics], Perception, Persuasion)",Skill Focus,1592aaedf4b6e40a,Persuasion,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e67fbff3ba522500
+Leia Organa (Episode VI),264,feat,Strong in the Force,Strong in the Force,71892687abbed346,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,63a5abad81c9cd0b
+Leia Organa (Episode VI),264,feat,Weapon Focus (pistols),Weapon Focus,c41814601364b643,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,33d25ba7886b855f
+Leia Organa (Episode VI),264,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,249bc671a95b6ee4
+Leia Organa (Episode VI),264,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,9b8bf5c4cb921233
+Leia Organa (Episode VI),264,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c12f491d7fd9714d
+Leia Organa (Episode VI),264,talent,Bolster Ally,Bolster Ally,d6e7f7178e643717,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,5f0736c8dd3c02c4
+Leia Organa (Episode VI),264,talent,Born Leader,Born Leader,6a66ba6e0834dd6f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,4c4cea340ddadadd
+Leia Organa (Episode VI),264,talent,Inspire Confidence,Inspire Confidence,4d8882a28da30454,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c44f1958e9ee0d05
+Leia Organa (Episode VI),264,talent,Rally,Rally,962c8a24f9caaba0,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,95f39e4bf02f215f
+Leia Organa (Episode VI),264,talent,Weapon Specialization (pistols),Weapon Specialization,869168cd679ee5d1,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,7d530ddccf2594fb
+Han Solo (Episode VI),265,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,db4c5ee9e7c96367
+Han Solo (Episode VI),265,feat,Precise Shot,Precise Shot,c180eee7d3bc29b2,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,335489ee8dbaa3b1
+Han Solo (Episode VI),265,feat,Quick Draw,Quick Draw,44705a692e2f01a6,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,fa2e6538ab1e51dd
+Han Solo (Episode VI),265,feat,Rapid Shot,Rapid Shot,94b8751efb03536a,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,57e9a8ec8be553df
+Han Solo (Episode VI),265,feat,"Skill Focus (Initiative, Pilot)",Skill Focus,1592aaedf4b6e40a,Initiative,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,0646fbb4f864746e
+Han Solo (Episode VI),265,feat,"Skill Focus (Initiative, Pilot)",Skill Focus,1592aaedf4b6e40a,Pilot,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,fa123d2744051357
+Han Solo (Episode VI),265,feat,Vehicular Combat,Vehicular Combat,1f2f70d34a17667d,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,ba7dacb8b54a5278
+Han Solo (Episode VI),265,feat,"Weapon Focus (pistols, heavy weapons)",Weapon Focus,c41814601364b643,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,5842d4f936e01352
+Han Solo (Episode VI),265,feat,"Weapon Focus (pistols, heavy weapons)",Weapon Focus,c41814601364b643,heavy-weapons,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,37fca9f7b5c945f9
+Han Solo (Episode VI),265,feat,"Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,heavy-weapons,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,0de59b5a3bafcb67
+Han Solo (Episode VI),265,feat,"Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,cae88e4ea927cca4
+Han Solo (Episode VI),265,feat,"Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,67d2d33214feffa5
+Han Solo (Episode VI),265,feat,"Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d07c54d8ff485067
+Han Solo (Episode VI),265,talent,Full Throttle,Full Throttle,34ff9dc64050028d,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,1aac25702bd5ff32
+Han Solo (Episode VI),265,talent,Keep It Together,Keep It Together,b7d5a1bc3d40b964,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,15dd73d8600e460c
+Han Solo (Episode VI),265,talent,Sneak Attack +1d6,Sneak Attack,1505abc8babeeb84,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d245f68d4dbbc0d3
+Han Solo (Episode VI),265,talent,Spacehound,Spacehound,fe0c3a64ca460542,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,da0506f8416786d0
+Han Solo (Episode VI),265,talent,Stellar Warrior,Stellar Warrior,f92583cf04620d84,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e76d3d9a16e4ddf8
+Han Solo (Episode VI),265,talent,Trigger Work,Trigger Work,86c10d63bba2d9c8,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,140689f6d708dedc
+Han Solo (Episode VI),265,talent,Weapon Specialization (pistols),Weapon Specialization,869168cd679ee5d1,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,a7a5a762cc475fa5
+Chewbacca (Episode VI),266,feat,Careful Shot,Careful Shot,62fdf44c56b24507,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,b655cebdbe775196
+Chewbacca (Episode VI),266,feat,Crush,Crush,7bc21d4a74b95be5,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,4df8b03c19b55c1e
+Chewbacca (Episode VI),266,feat,Deadeye,Deadeye,6e47c132fbedde08,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,54bbb4f68ff01d16
+Chewbacca (Episode VI),266,feat,Extra Rage,Extra Rage,c01f64239af7705d,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,af55c9ea70380d76
+Chewbacca (Episode VI),266,feat,Martial Arts I,Martial Arts I,92f927c92ded9fcf,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,7f7672062469799f
+Chewbacca (Episode VI),266,feat,Pin,Pin,c238f3f722689a3a,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,893f910a9c9af787
+Chewbacca (Episode VI),266,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,093389b09ab4f8eb
+Chewbacca (Episode VI),266,feat,Powerful Charge,Powerful Charge,e73873cdc77a6451,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,dfc2d0ccc5e9f5e7
+Chewbacca (Episode VI),266,feat,Precise Shot,Precise Shot,c180eee7d3bc29b2,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,0272e7c54f9de06f
+Chewbacca (Episode VI),266,feat,Rapid Shot,Rapid Shot,94b8751efb03536a,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,7d98b8b8537755fc
+Chewbacca (Episode VI),266,feat,Skill Training (Use Computer),Skill Training,a9f6de36f24ef202,Use Computer,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,a0e800cbe708635b
+Chewbacca (Episode VI),266,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,617293960899e5f2
+Chewbacca (Episode VI),266,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,4ead1a04824ac943
+Chewbacca (Episode VI),266,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,1b90bc38554e0923
+Chewbacca (Episode VI),266,talent,Acute Senses,Acute Senses,f0166d26d9f6252a,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,a6140afb7150b2c0
+Chewbacca (Episode VI),266,talent,Extreme Effort,Extreme Effort,c7c5ac9608d29c5b,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,8aefd4b9a1228767
+Chewbacca (Episode VI),266,talent,Jury-Rigger,Jury-Rigger,e15a3408b9474354,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,b4ad006beec7e132
+Chewbacca (Episode VI),266,talent,Spacehound,Spacehound,fe0c3a64ca460542,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,90226592972b2a10
+Chewbacca (Episode VI),266,talent,Stellar Warrior,Stellar Warrior,f92583cf04620d84,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,175f1cf970b42ec8
+Lando Calrissian (Episode VI),267,feat,Dodge,Dodge,45366d4f3a5e443d,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,9b0aabb356df4c1d
+Lando Calrissian (Episode VI),267,feat,Double Attack,Double Attack,357807a5ceb77203,,1,PERSISTENT_SCOPE_UNSPECIFIED,,c15f3e7061a2fc21
+Lando Calrissian (Episode VI),267,feat,Mobility,Mobility,ff8eaa4e2f6d1cf1,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,8f3853eaf6dad554
+Lando Calrissian (Episode VI),267,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,93593c1645ef8d1a
+Lando Calrissian (Episode VI),267,feat,Running Attack,Running Attack,4d6a68d553fb0449,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,39a487efa361aaa9
+Lando Calrissian (Episode VI),267,feat,Skill Focus (Deception),Skill Focus,1592aaedf4b6e40a,Deception,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,f229409a51b59e6d
+Lando Calrissian (Episode VI),267,feat,Vehicular Combat,Vehicular Combat,1f2f70d34a17667d,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,a0cf8aac00d5d9a7
+Lando Calrissian (Episode VI),267,feat,Weapon Focus (pistols),Weapon Focus,c41814601364b643,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c444e0a77debccde
+Lando Calrissian (Episode VI),267,feat,"Weapon Proficiency (heavy weapons, pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,heavy-weapons,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,0b3b48f9b2830af5
+Lando Calrissian (Episode VI),267,feat,"Weapon Proficiency (heavy weapons, pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,2b8a83ea099991e4
+Lando Calrissian (Episode VI),267,feat,"Weapon Proficiency (heavy weapons, pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,0ebbd3eb6522c210
+Lando Calrissian (Episode VI),267,talent,Dastardly Strike,Dastardly Strike,9e4345faaaa94dd8,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,b033d69ed2b80f1d
+Lando Calrissian (Episode VI),267,talent,Fool's Luck,Fool's Luck,5319a796f2c4ff64,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e4cd51c48970aa41
+Lando Calrissian (Episode VI),267,talent,Fortune's Favor,Fortune's Favor,aacde500ec811cd4,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,24662bcc9c18037e
+Lando Calrissian (Episode VI),267,talent,Gambler,Gambler,8e4475b0f99633f3,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,20c0b0c06ffde86e
+Yoda (Episode III),268,feat,Acrobatic Strike,Acrobatic Strike,419a502e59264382,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,861a290c5a5b228b
+Yoda (Episode III),268,feat,Double Attack,Double Attack,357807a5ceb77203,,1,PERSISTENT_SCOPE_UNSPECIFIED,,ebc687ff32d2fe11
+Yoda (Episode III),268,feat,Force Sensitivity,Force Sensitivity,ddbeb23013d9e917,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,8c079c7fd9627f6b
+Yoda (Episode III),268,feat,Force Training (3),Force Training,9b7b869a86f39190,,1,GRANT_ENTITLEMENT_SELECTION_PENDING,force_power_pick,d30e2dcf493e6433
+Yoda (Episode III),268,feat,Force Training (3),Force Training,9b7b869a86f39190,,2,GRANT_ENTITLEMENT_SELECTION_PENDING,force_power_pick,cf3bf3f59388df05
+Yoda (Episode III),268,feat,Force Training (3),Force Training,9b7b869a86f39190,,3,GRANT_ENTITLEMENT_SELECTION_PENDING,force_power_pick,b5fd61b74389fb4f
+Yoda (Episode III),268,feat,Running Attack,Running Attack,4d6a68d553fb0449,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,061721973f88e42a
+Yoda (Episode III),268,feat,Skill Focus (Use the Force),Skill Focus,1592aaedf4b6e40a,Use the Force,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,45af35604c33dc28
+Yoda (Episode III),268,feat,Skill Training (Acrobatics),Skill Training,a9f6de36f24ef202,Acrobatics,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,2be123ae1731dedd
+Yoda (Episode III),268,feat,Strong in the Force,Strong in the Force,71892687abbed346,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,cb6c11b4c9d3069b
+Yoda (Episode III),268,feat,Triple Attack,Triple Attack,648a4f16669056f0,,1,PERSISTENT_SCOPE_UNSPECIFIED,,d1ae62c777352f47
+Yoda (Episode III),268,feat,Weapon Finesse,Weapon Finesse,252b67d6e31c377e,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,a411fb26a0432ae8
+Yoda (Episode III),268,feat,Weapon Focus (lightsabers),Weapon Focus,c41814601364b643,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,afe4e011cc00ab94
+Yoda (Episode III),268,feat,"Weapon Proficiency (lightsabers, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,9de225add29f651e
+Yoda (Episode III),268,feat,"Weapon Proficiency (lightsabers, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,30d8fee64c6029d5
+Yoda (Episode III),268,talent,Ataru,Ataru,0b3f4075ed84aee0,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,f58d9ee81bac0d92
+Yoda (Episode III),268,talent,Block,Block,9379daa94a228c04,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,4376e1f3b8afb17d
+Yoda (Episode III),268,talent,Deflect,Deflect,72c644f7a09b1186,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,fdfdc74f571b4b28
+Yoda (Episode III),268,talent,Force Perception,Force Perception,a358402a9fc26c02,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,317aa641cf108a16
+Yoda (Episode III),268,talent,Foresight,Foresight,d10cdcba4faae7bb,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,5e8cc6c1b9d98d73
+Yoda (Episode III),268,talent,Multiattack Proficiency (lightsabers x2),Multiattack Proficiency (lightsabers),317400e9ea2b66c7,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,ec30d1015356d4c3
+Yoda (Episode III),268,talent,Multiattack Proficiency (lightsabers x2),Multiattack Proficiency (lightsabers),317400e9ea2b66c7,,2,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,daa992451210eb2d
+Yoda (Episode III),268,talent,Redirect Shot,Redirect Shot,941c1dfd00e697da,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c0a1fe12e0384da7
+Yoda (Episode III),268,talent,Severing Strike,Severing Strike,efd3308a8ccc22c6,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,deb32e36e322c187
+Yoda (Episode III),268,talent,Skilled Advisor,Skilled Advisor,35cbdbe9c91ba1d0,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,92f06fbebbb3b681
+Yoda (Episode III),268,talent,Visions,Visions,da12fc505efc5eea,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,271e50a8a700843b
+Emperor Palpatine (Episode III),269,feat,Double Attack,Double Attack,357807a5ceb77203,,1,PERSISTENT_SCOPE_UNSPECIFIED,,620a4da46460b5df
+Emperor Palpatine (Episode III),269,feat,Force Sensitivity,Force Sensitivity,ddbeb23013d9e917,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e5318befb91b0b3b
+Emperor Palpatine (Episode III),269,feat,Force Training (3),Force Training,9b7b869a86f39190,,1,GRANT_ENTITLEMENT_SELECTION_PENDING,force_power_pick,1deb027ee0282323
+Emperor Palpatine (Episode III),269,feat,Force Training (3),Force Training,9b7b869a86f39190,,2,GRANT_ENTITLEMENT_SELECTION_PENDING,force_power_pick,4d47ee139749f61c
+Emperor Palpatine (Episode III),269,feat,Force Training (3),Force Training,9b7b869a86f39190,,3,GRANT_ENTITLEMENT_SELECTION_PENDING,force_power_pick,5e948437732372dc
+Emperor Palpatine (Episode III),269,feat,Linguist,Linguist,5afd91fb081e576b,,1,GRANT_ENTITLEMENT_SELECTION_PENDING,language_pick,86ac40fc6073287f
+Emperor Palpatine (Episode III),269,feat,Melee Defense,Melee Defense,3a847230d573a623,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c7cd549bbd91a379
+Emperor Palpatine (Episode III),269,feat,Skill Focus (Use the Force),Skill Focus,1592aaedf4b6e40a,Use the Force,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,6a3512df8a6bcd2d
+Emperor Palpatine (Episode III),269,feat,Triple Attack,Triple Attack,648a4f16669056f0,,1,PERSISTENT_SCOPE_UNSPECIFIED,,c18a1ff2d6ed9a62
+Emperor Palpatine (Episode III),269,feat,Triple Crit (lightsabers),Triple Crit,3d4a4e93ced26712,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d0882fd3e66e20f8
+Emperor Palpatine (Episode III),269,feat,Weapon Finesse,Weapon Finesse,252b67d6e31c377e,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,a19bebfc8babca5f
+Emperor Palpatine (Episode III),269,feat,"Weapon Proficiency (lightsabers, pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,6878b9c7c4ff9785
+Emperor Palpatine (Episode III),269,feat,"Weapon Proficiency (lightsabers, pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,88fdd18ed9c505a0
+Emperor Palpatine (Episode III),269,feat,"Weapon Proficiency (lightsabers, pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,2d212553dd691bed
+Emperor Palpatine (Episode III),269,feat,Whirlwind Attack,Whirlwind Attack,600f43af4edb16f7,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,016f3f42ecb93c2e
+Emperor Palpatine (Episode III),269,talent,Block,Block,9379daa94a228c04,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e13d03e41840f50a
+Emperor Palpatine (Episode III),269,talent,Connections,Connections,e58a8ad63c1d8771,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,6e79271d72f40414
+Emperor Palpatine (Episode III),269,talent,Dark Scourge,Dark Scourge,08fc3247755c5ebe,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e930c79c21b2773b
+Emperor Palpatine (Episode III),269,talent,Dark Side Adept,Dark Side Adept,cfdd73f3d939799d,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d834191967c13216
+Emperor Palpatine (Episode III),269,talent,Deflect,Deflect,72c644f7a09b1186,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e6b7d4b5f648044d
+Emperor Palpatine (Episode III),269,talent,Force Perception,Force Perception,a358402a9fc26c02,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,6680a98f3c491b97
+Emperor Palpatine (Episode III),269,talent,Multiattack Proficiency (lightsabers x2),Multiattack Proficiency (lightsabers),317400e9ea2b66c7,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,457e66958baf4405
+Emperor Palpatine (Episode III),269,talent,Multiattack Proficiency (lightsabers x2),Multiattack Proficiency (lightsabers),317400e9ea2b66c7,,2,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e619807827944f26
+Emperor Palpatine (Episode III),269,talent,Redirect Shot,Redirect Shot,941c1dfd00e697da,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,3f8c5b2dfb2c925c
+Emperor Palpatine (Episode III),269,talent,Visions,Visions,da12fc505efc5eea,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,bb7b8b66bf665f97
+Emperor Palpatine (Episode III),269,talent,Wealth,Wealth,37bf53b4b2c0e539,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,62e62a41392f8a44
+Boba Fett (Episode IV),270,feat,"Armor Proficiency (light, medium)",Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,1e6439992a2a3dc8
+Boba Fett (Episode IV),270,feat,"Armor Proficiency (light, medium)",Armor Proficiency (medium),d445051370a88a7f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,97fb6f05ea8ea353
+Boba Fett (Episode IV),270,feat,Double Attack,Double Attack,357807a5ceb77203,,1,PERSISTENT_SCOPE_UNSPECIFIED,,b0ae6a5fc62707bc
+Boba Fett (Episode IV),270,feat,Exotic Weapon Proficiency (flamethrower),Exotic Weapon Proficiency,1ea7da65feb15b18,"{'group': 'exotic', 'category': 'ranged', 'weapon': 'Flamethrower'}",1,EXOTIC_NESTED_CHOICE_CONSUMER_REVIEW,,c4b85a3c5e2f5d8a
+Boba Fett (Episode IV),270,feat,Martial Arts I,Martial Arts I,92f927c92ded9fcf,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,54aa1e3c7c7646c8
+Boba Fett (Episode IV),270,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,913dba5fbf321483
+Boba Fett (Episode IV),270,feat,Precise Shot,Precise Shot,c180eee7d3bc29b2,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,69b9792b3b1c4923
+Boba Fett (Episode IV),270,feat,Quick Draw,Quick Draw,44705a692e2f01a6,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,ad2b7a9c25316c79
+Boba Fett (Episode IV),270,feat,Running Attack,Running Attack,4d6a68d553fb0449,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,b7ffd02d15844cb1
+Boba Fett (Episode IV),270,feat,"Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,heavy-weapons,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,cacffd725a71b217
+Boba Fett (Episode IV),270,feat,"Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,4720ea4ab9ee6a49
+Boba Fett (Episode IV),270,feat,"Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,8959628d0d059cc5
+Boba Fett (Episode IV),270,feat,"Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,fa6fca5486b76637
+Boba Fett (Episode IV),270,talent,Acute Senses,Acute Senses,f0166d26d9f6252a,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,7b1ffc44ad93da7e
+Boba Fett (Episode IV),270,talent,Armored Defense,Armored Defense,4c236343b01ea763,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,2182ada83dbdc540
+Boba Fett (Episode IV),270,talent,Hunter's Mark,Hunter's Mark,74fb6b37af983a4c,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,b10aa2af5f19082d
+Boba Fett (Episode IV),270,talent,Hunter's Target,Hunter's Target,907906934ba3c563,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,83e526ad25985892
+Boba Fett (Episode IV),270,talent,Improved Armored Defense,Improved Armored Defense,394809ed8baff1b9,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,31b1d9c581913e10
+Boba Fett (Episode IV),270,talent,Juggernaut,Juggernaut,55f4a04087dacddc,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,2c21d34f6986b9d5
+Boba Fett (Episode IV),270,talent,Keen Shot,Keen Shot,aca0598e9b0eb935,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,385026db88da48cc
+Boba Fett (Episode IV),270,talent,Multiattack Proficiency (rifles),Multiattack Proficiency (rifles),5ec84c7e500601e4,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,f99c7cfd5acba9ec
+Boba Fett (Episode IV),270,talent,Notorious,Notorious,c67cbd59abd1cc53,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e6f124f4428a1194
+General Grievous,271,feat,"Armor Proficiency (light, medium)",Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e21011a84d865391
+General Grievous,271,feat,"Armor Proficiency (light, medium)",Armor Proficiency (medium),d445051370a88a7f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,0040602a91e94a16
+General Grievous,271,feat,Double Attack (lightsabers),Double Attack,357807a5ceb77203,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,fbeda7bba981a9be
+General Grievous,271,feat,Dual Weapon Mastery I,Dual Weapon Mastery I,84d8866a57381620,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,5141912387dd694e
+General Grievous,271,feat,Dual Weapon Mastery II,Dual Weapon Mastery II,c7c99a77ebee1c0c,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,5fcd4f1ecca64a85
+General Grievous,271,feat,Martial Arts I,Martial Arts I,92f927c92ded9fcf,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,2a5b0b730438ebd1
+General Grievous,271,feat,Melee Defense,Melee Defense,3a847230d573a623,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,1223091d570f9296
+General Grievous,271,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,f8db6ebe2b11a470
+General Grievous,271,feat,Triple Attack (lightsabers),Triple Attack,648a4f16669056f0,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,9f316fded0c1bcd6
+General Grievous,271,feat,"Weapon Focus (lightsabers, simple weapons)",Weapon Focus,c41814601364b643,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,f585f505ddce3ea0
+General Grievous,271,feat,"Weapon Focus (lightsabers, simple weapons)",Weapon Focus,c41814601364b643,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,16a5065053ed69ae
+General Grievous,271,feat,"Weapon Proficiency (lightsabers, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,f47915c90cea19e3
+General Grievous,271,feat,"Weapon Proficiency (lightsabers, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,40d142952846274e
+General Grievous,271,feat,"Weapon Proficiency (lightsabers, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,2aa898198b56c406
+General Grievous,271,feat,"Weapon Proficiency (lightsabers, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,4bf5ad3b5435da88
+General Grievous,271,talent,Armored Defense,Armored Defense,4c236343b01ea763,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,16ae1ba0b2d3256c
+General Grievous,271,talent,Battle Analysis,Battle Analysis,7df2e8e4f18dc909,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,926184eb845b092a
+General Grievous,271,talent,Deployment Tactics,Deployment Tactics,8a5f8b5c9b9fabaf,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d794363e513a34b8
+General Grievous,271,talent,Greater Weapon Focus (lightsabers),Greater Weapon Focus,642c6c8643db7470,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,2b2bef4776b87c70
+General Grievous,271,talent,Improved Armored Defense,Improved Armored Defense,394809ed8baff1b9,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,7108aa6c8861de3d
+General Grievous,271,talent,Outmaneuver,Outmaneuver,95697c5a4459d7e4,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,f802b66de243aa90
+General Grievous,271,talent,Tough as Nails,Tough as Nails,916b0a6197bf85a6,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,09a287cd69fd2c67
+General Grievous,271,talent,Weapon Specialization (lightsabers),Weapon Specialization,869168cd679ee5d1,lightsabers,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,3e4ab946183433fa
+Stormtrooper,279,feat,Armor Proficiency (light),Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,219cba558d97f521
+Stormtrooper,279,feat,Coordinated Attack,Coordinated Attack,964f0781b3e3fc37,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,953a2fd281302e2f
+Stormtrooper,279,feat,Weapon Focus (blaster rifles),Weapon Focus,c41814601364b643,,1,UNRECOGNIZED_WEAPON_GROUP_SCOPE,,1016465cfea11ec5
+Stormtrooper,279,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,09f97c508202d2b8
+Stormtrooper,279,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,3f368653c34d6065
+Stormtrooper,279,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,41210121d05afc0c
+Scout Trooper,279,feat,Armor Proficiency (light),Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,94d053b19b2b55f4
+Scout Trooper,279,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,294c9f1b8ef88fe0
+Scout Trooper,279,feat,Skill Training (Stealth),Skill Training,a9f6de36f24ef202,Stealth,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,5e85fc07b1e57401
+Scout Trooper,279,feat,Vehicular Combat,Vehicular Combat,1f2f70d34a17667d,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d759db2dc6ea9550
+Scout Trooper,279,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,599981af264501e1
+Scout Trooper,279,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,2146704273bb4de9
+Scout Trooper,279,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d69775bc88b6e8e6
+Heavy Stormtrooper,279,feat,Armor Proficiency (light),Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,b630d05ae14ffa32
+Heavy Stormtrooper,279,feat,Burst Fire,Burst Fire,0d4d7c147c48cdab,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d5284eb671cbd5d5
+Heavy Stormtrooper,279,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e9ba254f40fd5cf5
+Heavy Stormtrooper,279,feat,Weapon Focus (rifles),Weapon Focus,c41814601364b643,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,8eec1d12ae68b959
+Heavy Stormtrooper,279,feat,"Weapon Proficiency (heavy weapons, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,heavy-weapons,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,bb9df549e2c04663
+Heavy Stormtrooper,279,feat,"Weapon Proficiency (heavy weapons, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,a7a897b389209aff
+Heavy Stormtrooper,279,feat,"Weapon Proficiency (heavy weapons, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d9950f47009570f3
+Imperial Officer,280,feat,Armor Proficiency (light),Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,39f77a557d23445d
+Imperial Officer,280,feat,Linguist,Linguist,5afd91fb081e576b,,1,GRANT_ENTITLEMENT_SELECTION_PENDING,language_pick,e8a417144dc23073
+Imperial Officer,280,feat,Skill Focus (Persuasion),Skill Focus,1592aaedf4b6e40a,Persuasion,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,2474dcc1557ef8ee
+Imperial Officer,280,feat,"Skill Training (Deception, Pilot)",Skill Training,a9f6de36f24ef202,Deception,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,ee03fee0b79f5f28
+Imperial Officer,280,feat,"Skill Training (Deception, Pilot)",Skill Training,a9f6de36f24ef202,Pilot,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,710c45d2d384f1f1
+Imperial Officer,280,feat,Toughness,Toughness,11db29efd899c438,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,efb9a6199359b5ee
+Imperial Officer,280,feat,Vehicular Combat,Vehicular Combat,1f2f70d34a17667d,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,6dd285eb83059dd2
+Imperial Officer,280,feat,"Weapon Proficiency (pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,3120bd1c521e40f3
+Imperial Officer,280,feat,"Weapon Proficiency (pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,cb905a7f8af507ae
+Imperial Officer,280,talent,Born Leader,Born Leader,6a66ba6e0834dd6f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,7e05a6e3c7589bfc
+Imperial Officer,280,talent,Coordinate,Coordinate,a52044feeab3fe05,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,22897e8e889924d9
+Imperial Officer,280,talent,Trust,Trust,5e1065e8f4ab39b2,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,a5f5defc1e827de2
+Rebel Trooper,280,feat,Armor Proficiency (light),Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,9f147b0881d8e79d
+Rebel Trooper,280,feat,Point Blank Shot*,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,9f1629d52ded0ea6
+Rebel Trooper,280,feat,Weapon Focus (pistols),Weapon Focus,c41814601364b643,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,1175b441c7712277
+Rebel Trooper,280,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,2f1a803cdf8b88f0
+Rebel Trooper,280,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,a163ca0bc9dc25e7
+Rebel Trooper,280,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,9371e6ec5127df0c
+Elite Rebel Trooper,281,feat,Armor Proficiency (light),Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,adc198be58beaad6
+Elite Rebel Trooper,281,feat,Improved Damage Threshold,Improved Damage Threshold,96666de28ba99b64,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,822ebda66b84b455
+Elite Rebel Trooper,281,feat,Point Blank Shot*,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,8415b77e6b116028
+Elite Rebel Trooper,281,feat,Weapon Focus (pistols),Weapon Focus,c41814601364b643,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,1892aff12d43cb00
+Elite Rebel Trooper,281,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,8ad22de2213e7a02
+Elite Rebel Trooper,281,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,ee952b72d77132ba
+Elite Rebel Trooper,281,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,35fdf16138cdb64c
+Clone Trooper,281,feat,Armor Proficiency (light),Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,799ef24760921a33
+Clone Trooper,281,feat,Careful Shot,Careful Shot,62fdf44c56b24507,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,151cb092f0babaab
+Clone Trooper,281,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,f1fb9d64933c48d1
+Clone Trooper,281,feat,Weapon Proficiency (pistols),Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,54874db28ee94a96
+Clone Trooper,281,feat,Weapon Proficiency (rifles),Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,fdcdad5681ad4d31
+Clone Trooper,281,feat,Weapon Proficiency (simple weapons),Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d17ea9b835fb9e67
+Clone Trooper Commander,282,feat,Armor Proficiency (light),Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,5728d9175d025b9a
+Clone Trooper Commander,282,feat,Coordinated Attack,Coordinated Attack,964f0781b3e3fc37,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,7e879b965ca7a64b
+Clone Trooper Commander,282,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,3b37c79e2c557f4d
+Clone Trooper Commander,282,feat,"Skill Training (Perception, Pilot)",Skill Training,a9f6de36f24ef202,Perception,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,118ca3bd908b2d00
+Clone Trooper Commander,282,feat,"Skill Training (Perception, Pilot)",Skill Training,a9f6de36f24ef202,Pilot,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,01bc5a98394f3862
+Clone Trooper Commander,282,feat,Vehicular Combat,Vehicular Combat,1f2f70d34a17667d,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e0abfab4dab86381
+Clone Trooper Commander,282,feat,Weapon Focus (rifles),Weapon Focus,c41814601364b643,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,47e193aba64f4679
+Clone Trooper Commander,282,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,094a8d2741ac780c
+Clone Trooper Commander,282,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,bcca324830045da5
+Clone Trooper Commander,282,feat,"Weapon Proficiency (pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,12d43267afc0e740
+Clone Trooper Commander,282,talent,Assault Tactics,Assault Tactics,d9fe8a0c76d845d4,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,efb1810f86496ac8
+Clone Trooper Commander,282,talent,Battle Analysis,Battle Analysis,7df2e8e4f18dc909,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c12dafb0ab84f42d
+ARC Trooper,282,feat,"Armor Proficiency (light, medium)",Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,8543e2530401d6ed
+ARC Trooper,282,feat,"Armor Proficiency (light, medium)",Armor Proficiency (medium),d445051370a88a7f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,d88da5cd82b6b113
+ARC Trooper,282,feat,Burst Fire,Burst Fire,0d4d7c147c48cdab,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c9ec5406f961263b
+ARC Trooper,282,feat,Dual Weapon Mastery I,Dual Weapon Mastery I,84d8866a57381620,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c1dd50ff811d7790
+ARC Trooper,282,feat,Martial Arts I,Martial Arts I,92f927c92ded9fcf,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c09f2765768a32ab
+ARC Trooper,282,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,cdbf4267455dd9e7
+ARC Trooper,282,feat,Weapon Focus (heavy weapons),Weapon Focus,c41814601364b643,heavy-weapons,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,46c9271aa6d96598
+ARC Trooper,282,feat,"Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,heavy-weapons,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,10efd48e50054d14
+ARC Trooper,282,feat,"Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,56aa6de2ec434eba
+ARC Trooper,282,feat,"Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,6570f6027099c120
+ARC Trooper,282,feat,"Weapon Proficiency (heavy weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,af5711cd05cb3ce0
+ARC Trooper,282,talent,Armored Defense,Armored Defense,4c236343b01ea763,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,550256922db1625f
+ARC Trooper,282,talent,Controlled Burst,Controlled Burst,3e35df4fce7082a3,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,30b1622adf982cba
+ARC Trooper,282,talent,Improved Armored Defense,Improved Armored Defense,394809ed8baff1b9,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,3c9c41ec7df99627
+ARC Trooper,282,talent,Weapon Specialization (heavy weapons),Weapon Specialization,869168cd679ee5d1,heavy-weapons,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,2499e218dc18a590
+Assassin,282,feat,Careful Shot*,Careful Shot,62fdf44c56b24507,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,844fa7ea714782d1
+Assassin,282,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,ff29d4731638d447
+Assassin,282,feat,Precise Shot,Precise Shot,c180eee7d3bc29b2,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,88e23cfa739a81d5
+Assassin,282,feat,Rapid Strike,Rapid Strike,ccb33e58342499a3,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,8c2c8ec9885dd9d6
+Assassin,282,feat,Weapon Finesse,Weapon Finesse,252b67d6e31c377e,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,924a6eefd9a05261
+Assassin,282,feat,"Weapon Proficiency (advanced melee weapons, pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,advanced-melee,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,bec0c09c5eb08314
+Assassin,282,feat,"Weapon Proficiency (advanced melee weapons, pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,63d63fc74d7a2593
+Assassin,282,feat,"Weapon Proficiency (advanced melee weapons, pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,f4ad0cfcea472fec
+Assassin,282,talent,Dastardly Strike,Dastardly Strike,9e4345faaaa94dd8,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,abf3dafe8c44a06b
+Assassin,282,talent,Sneak Attack +2d6,Sneak Attack,1505abc8babeeb84,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e1a01e8378d7809f
+Assassin,282,talent,Sneak Attack +2d6,Sneak Attack,1505abc8babeeb84,,2,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,211d8020ecd38423
+Bounty Hunter,283,feat,"Armor Proficiency (light, medium)",Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,156f3ece26c8d5e6
+Bounty Hunter,283,feat,"Armor Proficiency (light, medium)",Armor Proficiency (medium),d445051370a88a7f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,3867d1f3f647d9b6
+Bounty Hunter,283,feat,Mighty Swing,Mighty Swing,dd2c0e394cdf08ba,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c6ca95fd5475583f
+Bounty Hunter,283,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,29edbf6ebeeed9b4
+Bounty Hunter,283,feat,Precise Shot*,Precise Shot,c180eee7d3bc29b2,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,52cf4dacc58adc23
+Bounty Hunter,283,feat,Rapid Shot,Rapid Shot,94b8751efb03536a,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,b289e10fce3b4cee
+Bounty Hunter,283,feat,"Weapon Proficiency (advanced melee weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,advanced-melee,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,f719249b379d7af9
+Bounty Hunter,283,feat,"Weapon Proficiency (advanced melee weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,238750320c7ec35d
+Bounty Hunter,283,feat,"Weapon Proficiency (advanced melee weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,3db20e9aeeaadaf2
+Bounty Hunter,283,feat,"Weapon Proficiency (advanced melee weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,7645fc1d1c242670
+Bounty Hunter,283,talent,Acute Senses,Acute Senses,f0166d26d9f6252a,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,63e47eca23925cd8
+Bounty Hunter,283,talent,Expert Tracker,Expert Tracker,16e18057bc92365c,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,97d6f30af938b84d
+Bounty Hunter,283,talent,Hunter's Mark,Hunter's Mark,74fb6b37af983a4c,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,944d2025e64da0c6
+Bounty Hunter,283,talent,Hunter's Target,Hunter's Target,907906934ba3c563,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,31ee4bbe4623df05
+Crime Lord,283,feat,Acrobatic Strike,Acrobatic Strike,419a502e59264382,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,41de33f2bfdb5791
+Crime Lord,283,feat,Dodge,Dodge,45366d4f3a5e443d,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,4db0763126b9ed7e
+Crime Lord,283,feat,Dual Weapon Mastery I,Dual Weapon Mastery I,84d8866a57381620,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,f6e4554fa2df52fb
+Crime Lord,283,feat,Dual Weapon Mastery II,Dual Weapon Mastery II,c7c99a77ebee1c0c,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c87b11c15e9b68a4
+Crime Lord,283,feat,Linguist,Linguist,5afd91fb081e576b,,1,GRANT_ENTITLEMENT_SELECTION_PENDING,language_pick,f9659ce56d694741
+Crime Lord,283,feat,Point Blank Shot,Point Blank Shot,05459ac4d439f229,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,e24b7e1ec1781ec1
+Crime Lord,283,feat,Running Attack,Running Attack,4d6a68d553fb0449,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,1b193b0c2dc667fe
+Crime Lord,283,feat,Skill Focus (Deception),Skill Focus,1592aaedf4b6e40a,Deception,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,ab5b35a7159dd4d5
+Crime Lord,283,feat,Toughness*,Toughness,11db29efd899c438,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,83b5d92a10aac447
+Crime Lord,283,feat,"Weapon Proficiency (pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,5e1271fedaa84dbf
+Crime Lord,283,feat,"Weapon Proficiency (pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,673783b73b8bff90
+Crime Lord,283,talent,Connections,Connections,e58a8ad63c1d8771,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,27733f7239253c83
+Crime Lord,283,talent,Dastardly Strike,Dastardly Strike,9e4345faaaa94dd8,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,a6dbce6d301765db
+Crime Lord,283,talent,Minion,Attract Minion,2b31cb2ea7ad64b9,,1,PRINTED_SHORTHAND_CORROBORATED_NOT_RUNTIME_CERTIFIED,,0c01e957b434d3f3
+Crime Lord,283,talent,Presence,Presence,ec8f2ba706cc2c05,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,70d68d45bee3c969
+Crime Lord,283,talent,Sneak Attack +1d6,Sneak Attack,1505abc8babeeb84,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,bc9c313f427c1f53
+Dark Side Marauder,284,feat,"Armor Proficiency (light, medium)",Armor Proficiency (light),773ec00effc7e96f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,ddef410f914779c9
+Dark Side Marauder,284,feat,"Armor Proficiency (light, medium)",Armor Proficiency (medium),d445051370a88a7f,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,4bc4a947838a76fa
+Dark Side Marauder,284,feat,Force Sensitivity,Force Sensitivity,ddbeb23013d9e917,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,84cb0abc66e6b18f
+Dark Side Marauder,284,feat,Force Training,Force Training,9b7b869a86f39190,,1,GRANT_ENTITLEMENT_SELECTION_PENDING,force_power_pick,66f0d13ff99ad725
+Dark Side Marauder,284,feat,Improved Damage Threshold*,Improved Damage Threshold,96666de28ba99b64,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,b772a57b076d47e7
+Dark Side Marauder,284,feat,Mighty Swing,Mighty Swing,dd2c0e394cdf08ba,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,ccc6149d08102cd2
+Dark Side Marauder,284,feat,"Weapon Proficiency (advanced melee weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,advanced-melee,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c43076d55bc4144e
+Dark Side Marauder,284,feat,"Weapon Proficiency (advanced melee weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,39ba61486895eff2
+Dark Side Marauder,284,feat,"Weapon Proficiency (advanced melee weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,rifles,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,76cc24d209a2a5dd
+Dark Side Marauder,284,feat,"Weapon Proficiency (advanced melee weapons, pistols, rifles, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,40f348a618009d2b
+Dark Side Marauder,284,talent,Indomitable,Indomitable,b8aaf500d3069938,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,47bc5cd1ece470c0
+Dark Side Marauder,284,talent,Weapon Specialization (advanced melee weapons),Weapon Specialization,869168cd679ee5d1,advanced-melee,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,2c37c010958c4de1
+Thug,284,feat,Cleave*,Cleave,32d1cd4b09ec0d3b,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,850430bcfd6bb347
+Thug,284,feat,Toughness,Toughness,11db29efd899c438,,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,4c74c19d1a2d992b
+Thug,284,feat,"Weapon Proficiency (advanced melee weapons, pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,advanced-melee,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,c9d6e4eae1a4de8b
+Thug,284,feat,"Weapon Proficiency (advanced melee weapons, pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,pistols,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,aa9ffc613fe869f6
+Thug,284,feat,"Weapon Proficiency (advanced melee weapons, pistols, simple weapons)",Weapon Proficiency,ecc2471ac96ec2d4,simple,1,CANONICAL_ID_AND_ACQUISITION_SCOPE_RESOLVED,,014e8325466c51ef

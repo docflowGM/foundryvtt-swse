@@ -1,0 +1,23 @@
+{
+  "schema": "swse.core26.combat-derived-physical-ownership-gate/1.0",
+  "pinnedCommit": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
+  "actors": 26,
+  "physicalCanonicalWeaponItemsPlanned": 64,
+  "physicalCanonicalArmorItemsPlanned": 12,
+  "physicalCanonicalEquipmentItemsPlanned": 54,
+  "sourceInventoryBlockerActors": 2,
+  "sourceInventoryBlockerCodes": {
+    "Luke Skywalker (Episode VI)": "FLIGHT_SUIT_ARMOR_SCHEMA_REVIEW",
+    "General Grievous": "UNIQUE_ARMOR_SCHEMA_REVIEW"
+  },
+  "canonicalAmmoClaimResolved": [
+    "Boba Fett (Episode IV)",
+    "ARC Trooper"
+  ],
+  "attackVariantItemsNeeded": 0,
+  "virtualUnarmedEmbeddedItemNeeded": 0,
+  "featTalentExecutionTested": false,
+  "currentRepositoryUpdated": false,
+  "realCompendiumPackStagingPerformed": false,
+  "regressionExecution": "isolated fixture stager, not Foundry"
+}

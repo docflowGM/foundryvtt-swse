@@ -1,0 +1,584 @@
+{
+  "schemaVersion": "npc-droid-owner-overlap-v0.1-local",
+  "status": "WORKING_CROSSWALK_NOT_MECHANICALLY_CERTIFIED",
+  "localOnly": true,
+  "ownerApprovedPolicy": {
+    "rule": "A published droid with Nonheroic and/or heroic class levels belongs in the NPC mechanical pipeline only if its exact sourcebook statblock is not owned by the separate droid refactor.",
+    "identityJoin": "sourcebook plus printed page plus precise statblock identity (including variant), never name alone",
+    "coveredSourcebookDroid": "retain source cross-reference, defer mechanical hydration and actor generation to canonical droid authority",
+    "provenUncoveredClassLeveledDroid": "include in heroic or nonheroic NPC catalog based on any heroic class level, and reuse canonical droid chassis/components and all other existing V2 items; do not create competing droid engine",
+    "uncertain": "retain candidate in raw census, block duplicate hydration until source ownership verified",
+    "classPolicy": "one or more heroic class levels -> heroic catalog, including for droids",
+    "vehicleScaleDroid": "route to owning droid/vehicle authority, not automatically an ordinary NPC",
+    "mechanicalHydrationNotComplete": "a registry publication listing can own a source claim even if it has not yet received full mechanical certification"
+  },
+  "existingDroidRegistry": {
+    "repo": "docflowGM/foundryvtt-swse",
+    "branch": "refactor/v2-architectural-realignment",
+    "path": "data/audits/droids/droid-publication-census.json",
+    "gitBlobSha": "695deb7d94552c3b244ab93abda23011407ca059",
+    "totalPublishedDroidClaims": 234,
+    "kotorPublishedClaims": 24,
+    "caveat": "Separate census is publication identity coverage, not 234 fully mechanically complete droids."
+  },
+  "kotorWorkingCatalog": {
+    "allEntries": 51,
+    "droidEntries": 13,
+    "droidCandidateMatches": 13,
+    "confirmedExactIdentityMatches": 0,
+    "droidCensusListingsNotInNpcWorkingCensus": 11,
+    "nonDroidNpcCandidates": 38
+  },
+  "kotorCensusListings": [
+    {
+      "droidCensusListingId": "KOTOR-DROID-001",
+      "droidCensusPrintedName": "ET-74 Communications Droid",
+      "droidCensusPrintedPage": 81,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": false
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-002",
+      "droidCensusPrintedName": "GO-TO Infrastructure-Planning Droid",
+      "droidCensusPrintedPage": 82,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": true
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-003",
+      "droidCensusPrintedName": "T3-Series Utility Droid",
+      "droidCensusPrintedPage": 82,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": false
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-004",
+      "droidCensusPrintedName": "GE3-Series Protocol Droid",
+      "droidCensusPrintedPage": 83,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": false
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-005",
+      "droidCensusPrintedName": "GG-Series Hospitality Droid",
+      "droidCensusPrintedPage": 84,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": false
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-006",
+      "droidCensusPrintedName": "HK-24 Series Assassin Droid",
+      "droidCensusPrintedPage": 84,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": true
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-007",
+      "droidCensusPrintedName": "Independent HK-Series Droid",
+      "droidCensusPrintedPage": 85,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": true
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-008",
+      "droidCensusPrintedName": "HK-50 Series Assassin Droid",
+      "droidCensusPrintedPage": 85,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": false
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-009",
+      "droidCensusPrintedName": "Juggernaut War Droid",
+      "droidCensusPrintedPage": 86,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": true
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-010",
+      "droidCensusPrintedName": "K-X12 Probe Droid",
+      "droidCensusPrintedPage": 86,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": true
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-011",
+      "droidCensusPrintedName": "Municipal Patrol Droid Mark I",
+      "droidCensusPrintedPage": 87,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": true
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-012",
+      "droidCensusPrintedName": "Devastator War Droid",
+      "droidCensusPrintedPage": 87,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": false
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-013",
+      "droidCensusPrintedName": "Sentinel Droid",
+      "droidCensusPrintedPage": 88,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": true
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-014",
+      "droidCensusPrintedName": "S6-Series Security/Maintenance Droid",
+      "droidCensusPrintedPage": 88,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": false
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-015",
+      "droidCensusPrintedName": "T1 Bulk Loader Droid",
+      "droidCensusPrintedPage": 88,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": true
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-016",
+      "droidCensusPrintedName": "R-8009 Utility Droid",
+      "droidCensusPrintedPage": 89,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": false
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-017",
+      "droidCensusPrintedName": "Mark I Assault Droid",
+      "droidCensusPrintedPage": 165,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": true
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-018",
+      "droidCensusPrintedName": "Mark IV Assault Droid",
+      "droidCensusPrintedPage": 165,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": false
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-019",
+      "droidCensusPrintedName": "Basilisk War Droid",
+      "droidCensusPrintedPage": 203,
+      "droidCensusFormat": "vehicle-scale-droid",
+      "presentAsNpcOcrCandidate": false
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-020",
+      "droidCensusPrintedName": "GO-TO (Dark Wars)",
+      "droidCensusPrintedPage": 212,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": true
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-021",
+      "droidCensusPrintedName": "HK-47 (Jedi Civil War)",
+      "droidCensusPrintedPage": 213,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": true
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-022",
+      "droidCensusPrintedName": "T3-M4 (Jedi Civil War)",
+      "droidCensusPrintedPage": 216,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": true
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-023",
+      "droidCensusPrintedName": "Krath War Droid",
+      "droidCensusPrintedPage": 222,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": false
+    },
+    {
+      "droidCensusListingId": "KOTOR-DROID-024",
+      "droidCensusPrintedName": "Rakatan Guardian Droid",
+      "droidCensusPrintedPage": 223,
+      "droidCensusFormat": "droid-actor",
+      "presentAsNpcOcrCandidate": true
+    }
+  ],
+  "kotorCandidateMatches": [
+    {
+      "npcNameAsStaged": "Czerka Corporation HK-24 Series Assassin Droid",
+      "npcCategory": "heroic",
+      "npcSourceCandidateId": "swse-knights-of-the-old-republic-textline8033-czerka-corporation-hk-24-series-assassin-droid",
+      "npcSourceStatblockId": null,
+      "npcLevelSplit": {
+        "heroic": 5,
+        "nonheroic": 6,
+        "total": 11,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          },
+          {
+            "className": "Soldier",
+            "levels": 5
+          }
+        ]
+      },
+      "npcPrintedPage": null,
+      "droidCensusListingId": "KOTOR-DROID-006",
+      "droidCensusPrintedName": "HK-24 Series Assassin Droid",
+      "droidCensusPrintedPage": 84,
+      "droidCensusFormat": "droid-actor",
+      "matchBasis": "manufacturer_prefix",
+      "status": "CANDIDATE_SAME_PUBLICATION__PAGE_CONFIRMATION_REQUIRED",
+      "finalOwnership": "PENDING",
+      "doNotHydrateInNpcLaneUntilResolved": true,
+      "notes": "OCR-based NPC candidate has no verified printed page yet. Do not elevate census proximity to certified identity or live mechanical coverage."
+    },
+    {
+      "npcNameAsStaged": "Duwani Mechanical Products Juggernaut War Droid",
+      "npcCategory": "heroic",
+      "npcSourceCandidateId": "swse-knights-of-the-old-republic-textline8232-duwani-mechanical-products-juggernaut-war-droid",
+      "npcSourceStatblockId": null,
+      "npcLevelSplit": {
+        "heroic": 2,
+        "nonheroic": 6,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          },
+          {
+            "className": "Soldier",
+            "levels": 2
+          }
+        ]
+      },
+      "npcPrintedPage": null,
+      "droidCensusListingId": "KOTOR-DROID-009",
+      "droidCensusPrintedName": "Juggernaut War Droid",
+      "droidCensusPrintedPage": 86,
+      "droidCensusFormat": "droid-actor",
+      "matchBasis": "manufacturer_prefix",
+      "status": "CANDIDATE_SAME_PUBLICATION__PAGE_CONFIRMATION_REQUIRED",
+      "finalOwnership": "PENDING",
+      "doNotHydrateInNpcLaneUntilResolved": true,
+      "notes": "OCR-based NPC candidate has no verified printed page yet. Do not elevate census proximity to certified identity or live mechanical coverage."
+    },
+    {
+      "npcNameAsStaged": "GO-TO (Dark Wars)",
+      "npcCategory": "heroic",
+      "npcSourceCandidateId": "swse-knights-of-the-old-republic-textline21651-go-to-dark-wars",
+      "npcSourceStatblockId": null,
+      "npcLevelSplit": {
+        "heroic": 5,
+        "nonheroic": 4,
+        "total": 9,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 4
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 5
+          }
+        ]
+      },
+      "npcPrintedPage": null,
+      "droidCensusListingId": "KOTOR-DROID-020",
+      "droidCensusPrintedName": "GO-TO (Dark Wars)",
+      "droidCensusPrintedPage": 212,
+      "droidCensusFormat": "droid-actor",
+      "matchBasis": "exact_name_same_book",
+      "status": "CANDIDATE_SAME_PUBLICATION__PAGE_CONFIRMATION_REQUIRED",
+      "finalOwnership": "PENDING",
+      "doNotHydrateInNpcLaneUntilResolved": true,
+      "notes": "OCR-based NPC candidate has no verified printed page yet. Do not elevate census proximity to certified identity or live mechanical coverage."
+    },
+    {
+      "npcNameAsStaged": "HK-47 (Jedi Civil War)",
+      "npcCategory": "heroic",
+      "npcSourceCandidateId": "swse-knights-of-the-old-republic-textline21768-hk-47-jedi-civil-war",
+      "npcSourceStatblockId": null,
+      "npcLevelSplit": {
+        "heroic": 9,
+        "nonheroic": 0,
+        "total": 9,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 7
+          },
+          {
+            "className": "Elite Trooper",
+            "levels": 2
+          }
+        ]
+      },
+      "npcPrintedPage": null,
+      "droidCensusListingId": "KOTOR-DROID-021",
+      "droidCensusPrintedName": "HK-47 (Jedi Civil War)",
+      "droidCensusPrintedPage": 213,
+      "droidCensusFormat": "droid-actor",
+      "matchBasis": "exact_name_same_book",
+      "status": "CANDIDATE_SAME_PUBLICATION__PAGE_CONFIRMATION_REQUIRED",
+      "finalOwnership": "PENDING",
+      "doNotHydrateInNpcLaneUntilResolved": true,
+      "notes": "OCR-based NPC candidate has no verified printed page yet. Do not elevate census proximity to certified identity or live mechanical coverage."
+    },
+    {
+      "npcNameAsStaged": "Independent HK-Series Droid",
+      "npcCategory": "heroic",
+      "npcSourceCandidateId": "swse-knights-of-the-old-republic-textline8097-independent-hk-series-droid",
+      "npcSourceStatblockId": null,
+      "npcLevelSplit": {
+        "heroic": 1,
+        "nonheroic": 0,
+        "total": 1,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 1
+          }
+        ]
+      },
+      "npcPrintedPage": null,
+      "droidCensusListingId": "KOTOR-DROID-007",
+      "droidCensusPrintedName": "Independent HK-Series Droid",
+      "droidCensusPrintedPage": 85,
+      "droidCensusFormat": "droid-actor",
+      "matchBasis": "exact_name_same_book",
+      "status": "CANDIDATE_SAME_PUBLICATION__PAGE_CONFIRMATION_REQUIRED",
+      "finalOwnership": "PENDING",
+      "doNotHydrateInNpcLaneUntilResolved": true,
+      "notes": "OCR-based NPC candidate has no verified printed page yet. Do not elevate census proximity to certified identity or live mechanical coverage."
+    },
+    {
+      "npcNameAsStaged": "MerenData K-X12 Probe Droid",
+      "npcCategory": "heroic",
+      "npcSourceCandidateId": "swse-knights-of-the-old-republic-textline8302-merendata-k-x12-probe-droid",
+      "npcSourceStatblockId": null,
+      "npcLevelSplit": {
+        "heroic": 1,
+        "nonheroic": 3,
+        "total": 4,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Scout",
+            "levels": 1
+          }
+        ]
+      },
+      "npcPrintedPage": null,
+      "droidCensusListingId": "KOTOR-DROID-010",
+      "droidCensusPrintedName": "K-X12 Probe Droid",
+      "droidCensusPrintedPage": 86,
+      "droidCensusFormat": "droid-actor",
+      "matchBasis": "manufacturer_prefix",
+      "status": "CANDIDATE_SAME_PUBLICATION__PAGE_CONFIRMATION_REQUIRED",
+      "finalOwnership": "PENDING",
+      "doNotHydrateInNpcLaneUntilResolved": true,
+      "notes": "OCR-based NPC candidate has no verified printed page yet. Do not elevate census proximity to certified identity or live mechanical coverage."
+    },
+    {
+      "npcNameAsStaged": "T3-M4 Uedi Civil War)",
+      "npcCategory": "heroic",
+      "npcSourceCandidateId": "swse-knights-of-the-old-republic-textline22222-t3-m4-uedi-civil-war",
+      "npcSourceStatblockId": null,
+      "npcLevelSplit": {
+        "heroic": 6,
+        "nonheroic": 2,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 2
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 6
+          }
+        ]
+      },
+      "npcPrintedPage": null,
+      "droidCensusListingId": "KOTOR-DROID-022",
+      "droidCensusPrintedName": "T3-M4 (Jedi Civil War)",
+      "droidCensusPrintedPage": 216,
+      "droidCensusFormat": "droid-actor",
+      "matchBasis": "ocr_corruption_requires_pdf",
+      "status": "CANDIDATE_SAME_PUBLICATION__PAGE_CONFIRMATION_REQUIRED",
+      "finalOwnership": "PENDING",
+      "doNotHydrateInNpcLaneUntilResolved": true,
+      "notes": "OCR-based NPC candidate has no verified printed page yet. Do not elevate census proximity to certified identity or live mechanical coverage."
+    },
+    {
+      "npcNameAsStaged": "Aratech GO-TO Infrastructure-Planning Droid",
+      "npcCategory": "nonheroic",
+      "npcSourceCandidateId": "swse-knights-of-the-old-republic-textline7727-aratech-go-to-infrastructure-planning-droid",
+      "npcSourceStatblockId": null,
+      "npcLevelSplit": {
+        "heroic": 0,
+        "nonheroic": 4,
+        "total": 4,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 4
+          }
+        ]
+      },
+      "npcPrintedPage": null,
+      "droidCensusListingId": "KOTOR-DROID-002",
+      "droidCensusPrintedName": "GO-TO Infrastructure-Planning Droid",
+      "droidCensusPrintedPage": 82,
+      "droidCensusFormat": "droid-actor",
+      "matchBasis": "manufacturer_prefix",
+      "status": "CANDIDATE_SAME_PUBLICATION__PAGE_CONFIRMATION_REQUIRED",
+      "finalOwnership": "PENDING",
+      "doNotHydrateInNpcLaneUntilResolved": true,
+      "notes": "OCR-based NPC candidate has no verified printed page yet. Do not elevate census proximity to certified identity or live mechanical coverage."
+    },
+    {
+      "npcNameAsStaged": "Automata Galactica Municipal Patrol Droid Mark",
+      "npcCategory": "nonheroic",
+      "npcSourceCandidateId": "swse-knights-of-the-old-republic-textline8369-automata-galactica-municipal-patrol-droid-mark",
+      "npcSourceStatblockId": null,
+      "npcLevelSplit": {
+        "heroic": 0,
+        "nonheroic": 6,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          }
+        ]
+      },
+      "npcPrintedPage": null,
+      "droidCensusListingId": "KOTOR-DROID-011",
+      "droidCensusPrintedName": "Municipal Patrol Droid Mark I",
+      "droidCensusPrintedPage": 87,
+      "droidCensusFormat": "droid-actor",
+      "matchBasis": "ocr_truncated_variant_requires_pdf",
+      "status": "CANDIDATE_SAME_PUBLICATION__PAGE_CONFIRMATION_REQUIRED",
+      "finalOwnership": "PENDING",
+      "doNotHydrateInNpcLaneUntilResolved": true,
+      "notes": "OCR-based NPC candidate has no verified printed page yet. Do not elevate census proximity to certified identity or live mechanical coverage."
+    },
+    {
+      "npcNameAsStaged": "Czerka Corporation Mark | Assault Droid",
+      "npcCategory": "nonheroic",
+      "npcSourceCandidateId": "swse-knights-of-the-old-republic-textline16671-czerka-corporation-mark-assault-droid",
+      "npcSourceStatblockId": null,
+      "npcLevelSplit": {
+        "heroic": 0,
+        "nonheroic": 12,
+        "total": 12,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 12
+          }
+        ]
+      },
+      "npcPrintedPage": null,
+      "droidCensusListingId": "KOTOR-DROID-017",
+      "droidCensusPrintedName": "Mark I Assault Droid",
+      "droidCensusPrintedPage": 165,
+      "droidCensusFormat": "droid-actor",
+      "matchBasis": "ocr_corruption_requires_pdf",
+      "status": "CANDIDATE_SAME_PUBLICATION__PAGE_CONFIRMATION_REQUIRED",
+      "finalOwnership": "PENDING",
+      "doNotHydrateInNpcLaneUntilResolved": true,
+      "notes": "OCR-based NPC candidate has no verified printed page yet. Do not elevate census proximity to certified identity or live mechanical coverage."
+    },
+    {
+      "npcNameAsStaged": "Kellenech Technologies Sentinel Droid",
+      "npcCategory": "nonheroic",
+      "npcSourceCandidateId": "swse-knights-of-the-old-republic-textline8522-kellenech-technologies-sentinel-droid",
+      "npcSourceStatblockId": null,
+      "npcLevelSplit": {
+        "heroic": 0,
+        "nonheroic": 3,
+        "total": 3,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          }
+        ]
+      },
+      "npcPrintedPage": null,
+      "droidCensusListingId": "KOTOR-DROID-013",
+      "droidCensusPrintedName": "Sentinel Droid",
+      "droidCensusPrintedPage": 88,
+      "droidCensusFormat": "droid-actor",
+      "matchBasis": "manufacturer_prefix",
+      "status": "CANDIDATE_SAME_PUBLICATION__PAGE_CONFIRMATION_REQUIRED",
+      "finalOwnership": "PENDING",
+      "doNotHydrateInNpcLaneUntilResolved": true,
+      "notes": "OCR-based NPC candidate has no verified printed page yet. Do not elevate census proximity to certified identity or live mechanical coverage."
+    },
+    {
+      "npcNameAsStaged": "Kellenech Technologies T1 Bulk Loader Droid",
+      "npcCategory": "nonheroic",
+      "npcSourceCandidateId": "swse-knights-of-the-old-republic-textline8649-kellenech-technologies-t1-bulk-loader-droid",
+      "npcSourceStatblockId": null,
+      "npcLevelSplit": {
+        "heroic": 0,
+        "nonheroic": 2,
+        "total": 2,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 2
+          }
+        ]
+      },
+      "npcPrintedPage": null,
+      "droidCensusListingId": "KOTOR-DROID-015",
+      "droidCensusPrintedName": "T1 Bulk Loader Droid",
+      "droidCensusPrintedPage": 88,
+      "droidCensusFormat": "droid-actor",
+      "matchBasis": "manufacturer_prefix",
+      "status": "CANDIDATE_SAME_PUBLICATION__PAGE_CONFIRMATION_REQUIRED",
+      "finalOwnership": "PENDING",
+      "doNotHydrateInNpcLaneUntilResolved": true,
+      "notes": "OCR-based NPC candidate has no verified printed page yet. Do not elevate census proximity to certified identity or live mechanical coverage."
+    },
+    {
+      "npcNameAsStaged": "Rakatan Guardian Droid",
+      "npcCategory": "nonheroic",
+      "npcSourceCandidateId": "swse-knights-of-the-old-republic-textline23120-rakatan-guardian-droid",
+      "npcSourceStatblockId": null,
+      "npcLevelSplit": {
+        "heroic": 0,
+        "nonheroic": 15,
+        "total": 15,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 15
+          }
+        ]
+      },
+      "npcPrintedPage": null,
+      "droidCensusListingId": "KOTOR-DROID-024",
+      "droidCensusPrintedName": "Rakatan Guardian Droid",
+      "droidCensusPrintedPage": 223,
+      "droidCensusFormat": "droid-actor",
+      "matchBasis": "exact_name_same_book",
+      "status": "CANDIDATE_SAME_PUBLICATION__PAGE_CONFIRMATION_REQUIRED",
+      "finalOwnership": "PENDING",
+      "doNotHydrateInNpcLaneUntilResolved": true,
+      "notes": "OCR-based NPC candidate has no verified printed page yet. Do not elevate census proximity to certified identity or live mechanical coverage."
+    }
+  ],
+  "otherBooks": {
+    "droidEntriesAwaitingCrossBookResolution": 140,
+    "status": "NOT_YET_CROSSED__NO_ABSENCE_ASSUMED"
+  },
+  "gate": "Before a droid enters the NPC production export, certify absence of an equivalent publication claim in the current droid registry. Before excluded as droid-owned, certify same-source identity and ensure a droid-lane import/reference exists or is explicitly pending."
+}

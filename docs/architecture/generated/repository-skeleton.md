@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `7b30905f03b02f7d0b021592cb57148b421b395fd5dcbbe8c1d1fc25bcc0a4c3`
-- Tracked files: **8567**; directories: **651**; graph nodes: **8339**; graph edges: **29806**
+- Source tree digest: `943a64f7273f40800f8ec84876cfccda40e6ea5a372cf0f5bd38ba3068e2dd0d`
+- Tracked files: **8726**; directories: **681**; graph nodes: **8497**; graph edges: **29846**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,12 +9,12 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2254 |
-| `docs` | 1503 |
-| `tests` | 1279 |
+| `scripts` | 2253 |
+| `docs` | 1659 |
+| `tests` | 1281 |
 | `data` | 1110 |
 | `assets` | 929 |
-| `tools` | 600 |
+| `tools` | 602 |
 | `templates` | 513 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -34,20 +34,20 @@
 |---|---:|
 | feats | 784 |
 | vehicles | 776 |
-| progression | 573 |
-| mentor-suggestion | 552 |
+| progression | 571 |
+| mentor-suggestion | 553 |
 | combat | 471 |
-| droids | 466 |
+| droids | 467 |
 | talents | 464 |
 | ui-shell | 428 |
 | equipment | 389 |
-| force | 346 |
+| force | 351 |
+| npc-followers | 347 |
 | dev-tooling | 307 |
 | species | 266 |
-| not-in-census | 228 |
+| not-in-census | 229 |
 | actor-core | 214 |
-| galactic-profiles | 210 |
-| npc-followers | 193 |
+| galactic-profiles | 208 |
 | games | 185 |
 | store-economy | 178 |
 | customization | 171 |
@@ -60,7 +60,7 @@
 | governance | 90 |
 | holonet | 89 |
 | compendium-packs | 77 |
-| testing | 68 |
+| testing | 69 |
 | data-registries | 66 |
 | houserules | 48 |
 | rolls | 45 |
@@ -161,19 +161,20 @@ data/  (1110)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1503)
+docs/  (1659)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1230)
+  audits/  (1386)
     architecture-census/  (17)
     combat-tab-ux/  (3)
+    core26-npc-reconstruction/  (75)
     droids/  (119)
     evidence/  (2)
     force-v2/  (36)
-    galactic-profiles-v3-audit-scripts/  (12)
+    galactic-profiles-v3-audit-scripts/  (11)
     generated/  (116)
     integration/  (3)
-    npc-reconstruction/  (20)
+    npc-reconstruction/  (103)
     reconciliation-v2-phase0-repro/  (3)
     transaction-integrity/  (60)
     vehicles/  (133)
@@ -200,7 +201,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2254)
+scripts/  (2253)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -255,7 +256,7 @@ scripts/  (2254)
     followers/  (6)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (871)
+  engine/  (870)
     HP/  (3)
     abilities/  (36)
     actions/  (6)
@@ -290,7 +291,7 @@ scripts/  (2254)
     mentor/  (33)
     npc-legal-review/  (2)
     poison/  (3)
-    progression/  (165)
+    progression/  (164)
     registries/  (3)
     repair/  (1)
     resolution/  (1)
@@ -464,7 +465,7 @@ templates/  (513)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1279)
+tests/  (1281)
   contract-gap-specs/  (11)
   fixtures/  (15)
     skill-engine/  (1)
@@ -472,8 +473,8 @@ tests/  (1279)
   helpers/  (35)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (600)
-  architecture-census/  (22)
+tools/  (602)
+  architecture-census/  (23)
   architecture-context/  (10)
   assets/  (1)
   audits/  (108)
@@ -486,6 +487,7 @@ tools/  (600)
   lib/  (33)
   mentor-survey/  (18)
   migrations/  (2)
+  npc-rebuild/  (1)
   phase-5c-ratchet/  (2)
   playtest-bot/  (32)
     core/  (7)
