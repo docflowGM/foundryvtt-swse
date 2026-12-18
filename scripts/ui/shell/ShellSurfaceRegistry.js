@@ -11,6 +11,7 @@
  */
 
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
+import { resolveSurfaceGuard } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
 
 export class ShellSurfaceRegistry {
 
@@ -392,6 +393,16 @@ export class ShellSurfaceRegistry {
   static async _buildProgressionSurfaceVm(actor, options, shellHost) {
     if (!actor) {
       return { id: 'progression', title: 'Level Up', error: 'No actor selected' };
+    }
+
+    // Independent of ShellHost.setSurface: a restored/persisted or directly-set `progression` surface still cannot render
+    // the level-up flow for a character whose chargen is incomplete or whose records conflict.
+    const guard = resolveSurfaceGuard(actor, 'progression', options ?? {});
+    if (guard.action === 'block') {
+      return { id: 'progression', title: 'Level Up', error: guard.message };
+    }
+    if (guard.action === 'redirect') {
+      return this._buildChargenSurfaceVm(actor, guard.options, shellHost);
     }
 
     try {

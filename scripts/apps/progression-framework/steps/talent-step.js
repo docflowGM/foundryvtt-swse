@@ -247,6 +247,24 @@ export class TalentStep extends ProgressionStepPlugin {
     this._lastMentorTreeSpeechId = null;
     this._treeDescriptionFallbacks = null;
     this._isHydratingTrees = false;
+    this._hydration = { state: 'idle', reason: null, message: '' };
+    this._treeLoadInFlight = null;
+    this._graphError = null;
+    this._failedTreeId = null;
+  }
+
+  /** Required selection may advance only once its canonical tree catalog is ready. */
+  getHydrationState() {
+    if (this._treeLoadInFlight) {
+      return { state: 'loading', reason: 'tree-graph', message: 'Loading talent graph…' };
+    }
+    return { ...this._hydration };
+  }
+
+  async retryHydration(shell) {
+    if (this._isHydratingTrees) return;
+    await this.onStepEnter(shell);
+    shell?.requestRender?.({ preserveScroll: true, reason: 'talent-retry-hydration', regions: ['work-surface', 'details', 'footer'] });
   }
 
   _captureStepScroll(shell) {
@@ -345,7 +363,11 @@ export class TalentStep extends ProgressionStepPlugin {
   // ---------------------------------------------------------------------------
 
   async onStepEnter(shell) {
+    if (this._isHydratingTrees) return;
     this._isHydratingTrees = true;
+    this._hydration = { state: 'loading', reason: null, message: 'Loading talent trees…' };
+    this._graphError = null;
+    this._failedTreeId = null;
     this._allTrees = [];
     this._suggestedTrees = [];
     this._treeTalentCache = new Map();
@@ -360,8 +382,8 @@ export class TalentStep extends ProgressionStepPlugin {
       // Build talent tree database if not already done
       if (!TalentTreeDB.isBuilt) {
         const treeDbResult = await TalentTreeDB.build();
-        if (!treeDbResult) {
-          console.error('[TalentStep] TalentTreeDB.build() failed. Talent trees may be unavailable.');
+        if (!treeDbResult || !TalentTreeDB.isBuilt) {
+          throw new Error('Talent tree registry did not finish initializing.');
         }
       }
 
@@ -382,16 +404,18 @@ export class TalentStep extends ProgressionStepPlugin {
 
       // Initialize TalentRegistry (fail-closed if error)
       if (!TalentRegistry.isInitialized?.()) {
-        try {
-          await TalentRegistry.initialize?.();
-        } catch (err) {
-          console.error('[TalentStep] TalentRegistry initialization failed:', err);
-        }
+        await TalentRegistry.initialize?.();
+      }
+      if (!TalentRegistry.isInitialized?.()) {
+        throw new Error('Talent registry did not finish initializing.');
       }
 
       // Filter for trees available in this context (heroic or class-specific)
       const availableTrees = await this._getAvailableTrees(shell, loadedTrees);
       SWSELogger.debug(`[TalentStep] ${availableTrees.length} trees available for ${this._slotType} slot context`);
+      if (!availableTrees.length) {
+        throw new Error('No legal talent trees could be resolved for this progression slot.');
+      }
       emitTalentStepTrace('AVAILABLE_TREES_RESULT', {
         slotType: this._slotType,
         availableCount: availableTrees.length,
@@ -422,6 +446,7 @@ export class TalentStep extends ProgressionStepPlugin {
       this._selectedTreeId = null;
 
       this._isHydratingTrees = false;
+      this._hydration = { state: 'ready', reason: null, message: '' };
 
       // Enable mentor
       shell.mentor.askMentorEnabled = true;
@@ -439,7 +464,9 @@ export class TalentStep extends ProgressionStepPlugin {
       this._focusedTreeId = null;
       this._selectedTreeId = null;
       this._isHydratingTrees = false;
+      this._hydration = { state: 'failed', reason: 'tree-catalog', message: 'Talent trees could not be loaded. Retry to continue.' };
       shell.mentor.askMentorEnabled = true;
+      shell?.requestRender?.({ preserveScroll: true, reason: 'talent-hydration-failed', regions: ['work-surface', 'footer'] });
     }
   }
 
@@ -463,6 +490,8 @@ export class TalentStep extends ProgressionStepPlugin {
       action === 'jump-talent-prerequisite' ||
       action === 'jump-prerequisite-talent' ||
       action === 'exit-tree' ||
+      action === 'retry-talent-hydration' ||
+      action === 'retry-talent-tree' ||
       action === 'set-talent-view' ||
       action === 'fit-talent-tree' ||
       action === 'center-talent-node' ||
@@ -478,6 +507,15 @@ export class TalentStep extends ProgressionStepPlugin {
 
     try {
       switch (action) {
+        case 'retry-talent-hydration': {
+          void this.retryHydration(shell);
+          return true;
+        }
+        case 'retry-talent-tree': {
+          const treeId = target?.dataset?.treeId || this._failedTreeId;
+          if (treeId) void this._enterTree(treeId, shell);
+          return true;
+        }
         case 'focus-tree': {
           const treeId = target?.dataset?.treeId || target?.closest('[data-tree-id]')?.dataset?.treeId;
           if (treeId) {
@@ -583,53 +621,13 @@ export class TalentStep extends ProgressionStepPlugin {
     // click listener here. Attaching one too caused every tree-card click to
     // schedule two focus renders for the same interaction.
 
-    // Wire tree card enter (Stage 1 → Stage 2)
-    const treeEnters = shell.element.querySelectorAll('[data-action="enter-tree"]');
-    treeEnters.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const treeId = btn.dataset.treeId;
-        this._enterTree(treeId, shell);
-      }, { signal });
-    });
+    // Enter/exit tree actions are owned by the shell's delegated [data-action]
+    // dispatcher. Adding click listeners here runs the same asynchronous
+    // tree-hydration twice and can race graph state.
 
-    // Wire exit tree button (Stage 2 → Stage 1)
-    const exitBtn = shell.element.querySelector('[data-action="exit-tree"]');
-    if (exitBtn) {
-      exitBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        this._exitTree(shell);
-      }, { signal });
-    }
-
-    // Wire planner view controls (Stage 2)
-    shell.element.querySelectorAll('[data-action="set-talent-view"]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const mode = btn.dataset.viewMode;
-        if (['both', 'list', 'map'].includes(mode)) {
-          this._viewMode = mode;
-          this._renderPreservingScroll(shell);
-        }
-      }, { signal });
-    });
-
-    shell.element.querySelectorAll('[data-action="fit-talent-tree"]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (this._viewMode === 'list') this._viewMode = 'both';
-        this._renderPreservingScroll(shell);
-      }, { signal });
-    });
-
-    shell.element.querySelectorAll('[data-action="center-talent-node"]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        this._centerGraphAfterRender = true;
-        if (this._viewMode === 'list') this._viewMode = 'both';
-        this._renderPreservingScroll(shell);
-      }, { signal });
-    });
+    // Planner view/Fit/Center actions also use the shell's delegated dispatcher.
+    // Do not register separate click handlers: every extra listener duplicates
+    // work-surface renders and can interrupt graph hydration.
 
     // Wire talent row focus (Stage 2) -- KEYBOARD ONLY. Mouse clicks are
     // already handled by the shell's delegated [data-action] click dispatch
@@ -763,6 +761,11 @@ export class TalentStep extends ProgressionStepPlugin {
   }
 
   async _enterTree(treeId, shell) {
+    if (this._treeLoadInFlight || this._hydration.state !== 'ready') return;
+    this._treeLoadInFlight = treeId;
+    this._graphError = null;
+    this._failedTreeId = null;
+    try {
     emitTalentStepTrace('ENTER_TREE_START', {
       treeId,
       slotType: this._slotType,
@@ -783,6 +786,9 @@ export class TalentStep extends ProgressionStepPlugin {
 
     // Get talents in this tree
     this._selectedTreeTalents = await this._getTalentsForTreeCached(tree, shell.actor);
+    if (!this._selectedTreeTalents.length) {
+      throw new Error('The tree has no resolved talents. Check registry readiness or canonical membership.');
+    }
     emitTalentStepTrace('TREE_TALENT_RESOLUTION', {
       treeId: tree?.id || treeId,
       treeName: tree?.name || null,
@@ -811,6 +817,18 @@ export class TalentStep extends ProgressionStepPlugin {
     // repaint too, or it keeps showing whatever was focused in the tree
     // browser stage.
     this._renderFocusPreservingScroll(shell);
+    } catch (err) {
+      this._stage = 'browser';
+      this._graphData = null;
+      this._selectedTreeTalents = [];
+      this._graphError = 'Talent graph unavailable. Retry loading this tree.';
+      this._failedTreeId = treeId;
+      emitTalentStepTrace('ENTER_TREE_FAILED', { reason: 'tree-hydration-error', treeId, error: err?.message || String(err) });
+      SWSELogger.error('[TalentStep] Tree hydration failed; no empty graph was accepted', { treeId, error: err?.message || String(err) });
+      this._renderFocusPreservingScroll(shell);
+    } finally {
+      this._treeLoadInFlight = null;
+    }
   }
 
   _exitTree(shell) {
@@ -1398,7 +1416,9 @@ export class TalentStep extends ProgressionStepPlugin {
     const cacheKey = `${key}::${HouseRuleTalentCombination.getBlockDeflectMode()}`;
     if (this._treeTalentCache.has(cacheKey)) return this._treeTalentCache.get(cacheKey) || [];
     const talents = await this._getTalentsForTree(tree, actor);
-    this._treeTalentCache.set(cacheKey, talents || []);
+    // Empty/incomplete membership is a transient load failure, not valid cache material.
+    // Do not pin it for the session: an explicit Retry must reach the authoritative source again.
+    if (Array.isArray(talents) && talents.length) this._treeTalentCache.set(cacheKey, talents);
     return talents || [];
   }
 
@@ -2312,6 +2332,18 @@ export class TalentStep extends ProgressionStepPlugin {
         isLoading: true,
       };
     }
+    if (this._hydration.state === 'failed') {
+      return {
+        stage: 'browser',
+        slotType: this._slotType,
+        allTrees: [],
+        suggestedTrees: [],
+        searchQuery: this._searchQuery,
+        orderedSelections,
+        slotProgress,
+        hydrationError: this._hydration.message,
+      };
+    }
 
     let filteredTrees = this._filterTreesBySearch(this._allTrees);
 
@@ -2362,6 +2394,8 @@ export class TalentStep extends ProgressionStepPlugin {
       })),
       searchQuery: this._searchQuery,
       orderedSelections,
+      graphError: this._graphError,
+      retryTreeId: this._failedTreeId,
       // PHASE 2 UX: Slot progress
       slotProgress,
     };
@@ -2732,8 +2766,18 @@ export class TalentStep extends ProgressionStepPlugin {
         let prereqDetails = { legal: true, missing: [], blocking: [] };
         try {
           prereqDetails = await this._getPrerequisiteDetails(evaluationActor || shell?.actor, talent, pendingAbilityData);
-        } catch (_err) {
-          prereqDetails = { legal: true, missing: [], blocking: [] };
+        } catch (err) {
+          // Failure to evaluate a prerequisite is not permission to select a talent.
+          // Keep the node visible but explicitly locked until rules evaluation succeeds.
+          prereqDetails = {
+            legal: false,
+            missing: ['Prerequisites could not be verified.'],
+            blocking: ['Prerequisites could not be verified.'],
+          };
+          SWSELogger.warn('[TalentStep] Prerequisite check unavailable; talent kept locked', {
+            talentId: talent?.id || talent?._id || null,
+            error: err?.message || String(err),
+          });
         }
         const identityKeys = this._getTalentIdentityKeys(talent);
         const isSelected = nodeId === this._selectedTalentId;
@@ -3397,6 +3441,8 @@ export class TalentStep extends ProgressionStepPlugin {
 
   validate() {
     const issues = [];
+    const hydration = this.getHydrationState();
+    if (hydration.state !== 'ready') issues.push(hydration.message || 'Talent trees are not ready.');
 
     if (!this._selectedTalentId) {
       issues.push('No talent selected');
@@ -3410,6 +3456,9 @@ export class TalentStep extends ProgressionStepPlugin {
   }
 
   getBlockingIssues() {
+    const hydration = this.getHydrationState();
+    if (hydration.state !== 'ready') return [hydration.message || 'Talent trees are still loading.'];
+    if (this._graphError) return [this._graphError];
     if (!this._selectedTalentId) {
       return [`Select a ${this._slotTypeLabel()} Talent`];
     }

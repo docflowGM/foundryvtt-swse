@@ -257,7 +257,7 @@
         {{#if catalogUnavailable}}
         <p class="empty-title">{{localize "SWSE.Progression.Feat.Empty.CatalogUnavailable"}}</p>
         <p class="empty-description">{{catalogUnavailableMessage}}</p>
-        <p class="empty-hint"><strong>{{localize "SWSE.Progression.Feat.Empty.SafeModeLabel"}}</strong> {{localize "SWSE.Progression.Feat.Empty.SafeModeBrowserBody"}}</p>
+        <button type="button" class="feat-retry" data-action="retry-feat-hydration">Retry</button>
         {{else}}
         <p class="empty-title">{{localize "SWSE.Progression.Feat.Empty.NoFeatsInView"}}</p>
         <p class="empty-description">{{localize "SWSE.Progression.Feat.Empty.NoFeatsInViewDescription"}}</p>
@@ -275,7 +275,7 @@
       {{#if catalogUnavailable}}
       <p class="empty-title">{{localize "SWSE.Progression.Feat.Empty.CatalogUnavailable"}}</p>
       <p class="empty-description">{{catalogUnavailableMessage}}</p>
-      <p class="empty-hint"><strong>{{localize "SWSE.Progression.Feat.Empty.SafeModeLabel"}}</strong> {{localize "SWSE.Progression.Feat.Empty.SafeModeContinueBody"}}</p>
+      <button type="button" class="feat-retry" data-action="retry-feat-hydration">Retry</button>
       {{else}}
       <p class="empty-title">{{#if showAll}}{{localize "SWSE.Progression.Feat.Empty.NoMoreFeats"}}{{else}}{{localize "SWSE.Progression.Feat.Empty.NoAvailableFeats"}}{{/if}}</p>
       <p class="empty-description">{{localize "SWSE.Progression.Feat.Empty.DisplayRulesDescription"}}</p>

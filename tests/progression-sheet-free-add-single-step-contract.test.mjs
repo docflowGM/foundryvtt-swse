@@ -151,7 +151,12 @@ function makeFakePack(collectionKey, docs) {
   assert.equal(step.getSelection().count, 0);
 
   step._selectedTalentId = 'some-talent-id';
-  assert.equal(step.getBlockingIssues().length, 0, 'GeneralTalentStep must unblock Confirm once a talent is selected');
+  assert.ok(step.getBlockingIssues().length > 0,
+    'a talent selection cannot bypass an unhydrated catalog');
+  // This isolated selection contract does not run onStepEnter; model the
+  // completed catalog hydration required by the production shell.
+  step._hydration = { state: 'ready', reason: null, message: '' };
+  assert.equal(step.getBlockingIssues().length, 0, 'GeneralTalentStep must unblock Confirm once a talent is selected and the catalog is ready');
   assert.equal(step.getSelection().count, 1);
 }
 

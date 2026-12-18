@@ -120,7 +120,7 @@ test('SV-18 release gate covers every selected reflection clause: approved butto
 
 test('SV-09 the release manifest keeps every scope withheld and its reasons describe the current V2 state, not the retired legacy surveys', () => {
   for (const [kind, scopes] of Object.entries(manifest.surveys)) for (const [id, c] of Object.entries(scopes)) {
-    assert.equal(c.releaseState, 'withheld', `${kind}:${id}`);
+    assert.equal(c.releaseState, kind === 'l1' ? 'alpha' : 'withheld', `${kind}:${id}`); // owner-authorised L1 alpha release
     assert.ok(!/Legacy survey still active|not yet cut over|package missing/i.test(c.reason), `${kind}:${id} reason is current`);
   }
   assert.match(manifest.surveys.prestige.ace_pilot.reason, /shared Mentor's Reflection/); assert.match(manifest.surveys.multiclass.jedi.reason, /Foundry v13/);

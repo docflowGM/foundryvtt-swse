@@ -45,7 +45,9 @@ export const MECHANICS_STATUS = Object.freeze({
   UNVERIFIED: 'unverified_mechanic',
   NONE: 'none',
 });
-export const RELEASE_STATE = Object.freeze({ WITHHELD: 'withheld', RELEASED: 'released' });
+// ALPHA: owner-authorised alpha test of the text/choice flow. Content stays draft_text, mechanics stay uncertified: alpha answers are recorded as
+// PREVIEW-provenance events (never fed to influence/recommendation weights) with releaseChannel 'alpha'.
+export const RELEASE_STATE = Object.freeze({ WITHHELD: 'withheld', ALPHA: 'alpha', RELEASED: 'released' });
 
 /** Option/response keys that may be shown to a player. Everything else is internal and never serialized to the view. */
 export const VIEW_OPTION_FIELDS = Object.freeze(['optionId', 'text', 'detail', 'kind']);

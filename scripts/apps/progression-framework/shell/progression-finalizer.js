@@ -87,6 +87,7 @@ import { applyForceKnowledgePostApply, buildForceKnowledgePostApplyEntry } from 
 import { choiceCandidates, firstScalar } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/choice-candidates.js';
 import { ProgressionMetadataPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/progression-metadata-plan-builder.js';
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
+import { assertLevelUpEligible } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
 
 /* -------------------------------------------------------------------------- */
 /* PHASE 4 consolidation helpers                                              */
@@ -421,8 +422,34 @@ export class ProgressionFinalizer {
 
       this._assertNpcProgressionAuthority(sessionState, actor);
 
+      // LEVEL-UP ELIGIBILITY (fail closed, BEFORE anything is compiled, prompted or applied): an ordinary level-up may only
+      // be finalized for a character whose chargen completion is recorded and whose class-level ledger is consistent. This is
+      // the authoritative gate; the UI routing above it is a convenience, never the boundary. Reconciliation sessions are the
+      // approved repair workflow and are exempt.
+      if (sessionState.mode === 'levelup' && !this._isReconciliationSession(sessionState)) {
+        const eligibility = assertLevelUpEligible(actor);
+        if (!eligibility.ok) {
+          swseLogger.error('[ProgressionFinalizer] Refusing level-up for an actor without verified chargen completion', { actorId: actor.id, code: eligibility.code, problems: eligibility.resolution?.problems });
+          return { success: false, committed: false, chargenIncomplete: true, code: eligibility.code, error: `${eligibility.message} Nothing was changed.` };
+        }
+      }
+
       // PHASE 1: Validate readiness
       this._validateReadiness(sessionState);
+
+      // PHASE 1b: independent chargen entitlement gate. Refuses (nothing mutated) when a mandatory selection was bypassed, whatever path
+      // got the session here (navigation race, failed hydration, profile apply, stale session).
+      if (sessionState.mode === 'chargen') {
+        const legality = await this._assessChargenEntitlements(sessionState, actor);
+        if (!legality.ok) {
+          swseLogger.error('[ProgressionFinalizer] Refusing chargen finalization: mandatory entitlements unmet', { actorId: actor?.id ?? null, issues: legality.issues.map((i) => i.code) });
+          return {
+            success: false, committed: false, chargenIncomplete: true, code: 'CHARGEN_ENTITLEMENT_INCOMPLETE',
+            issues: legality.issues, firstStepId: legality.firstStepId,
+            error: `Character creation is not finished: ${legality.issues.map((i) => i.message).join(' ')} Nothing was changed.`,
+          };
+        }
+      }
 
       // PHASE 2: Route subtype-specific readiness checks through adapter
       const adapter = sessionState.progressionSession?.subtypeAdapter;
@@ -985,6 +1012,31 @@ export class ProgressionFinalizer {
    * @param {Object} sessionState
    * @throws {Error} if progression incomplete or canonical session missing
    */
+  /**
+   * Chargen entitlement facts come from the existing authorities (class model, ActiveStepComputer applicability); the pure gate decides.
+   * A fact that cannot be established is reported as UNVERIFIABLE (refusal), never assumed satisfied. Nonheroic chargen has its own steps.
+   */
+  static async _assessChargenEntitlements(sessionState, actor) {
+    const session = sessionState.progressionSession;
+    const draft = session?.draftSelections || {};
+    const subtype = session?.subtype ?? null;
+    const [{ assessChargenLegality }, { resolveClassModel }, { isNonheroicClassRef }, { ActiveStepComputer }] = await Promise.all([
+      import('/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-legality-gate.js'),
+      import('/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js'),
+      import('/systems/foundryvtt-swse/scripts/engine/progression/utils/nonheroic-class-model.js'),
+      import('/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/active-step-computer.js'),
+    ]);
+    if (subtype === 'nonheroic' || isNonheroicClassRef(draft.class)) return { ok: true, issues: [], firstStepId: null };
+    const classModel = draft.class ? resolveClassModel(draft.class) : null;
+    const computer = new ActiveStepComputer();
+    let classFeatApplicable = null; let classTalentApplicable = null;
+    if (classModel) {
+      try { classFeatApplicable = (await computer._hasFeatChoices('class-feat', actor, session, 'chargen')) === true; } catch (_e) { classFeatApplicable = null; }
+      try { classTalentApplicable = computer._hasTalentChoices('class-talent', actor, session, 'chargen') === true; } catch (_e) { classTalentApplicable = null; }
+    } else { classFeatApplicable = false; classTalentApplicable = false; }
+    return assessChargenLegality({ draft, actor, subtype, facts: { classModel, classFeatApplicable, classTalentApplicable } });
+  }
+
   static _validateReadiness(sessionState) {
     if (!sessionState.mode || !['chargen', 'levelup', 'follower'].includes(sessionState.mode)) {
       throw new Error('Invalid progression mode');
