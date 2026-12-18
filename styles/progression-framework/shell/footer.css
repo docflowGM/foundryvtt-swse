@@ -749,3 +749,77 @@
 .progression-shell.is-shell-compact .swse-footer--attributes .swse-btn {
   height: 38px;
 }
+
+/* Global Ask Mentor action — all non-intro progression steps. The existing
+   footer status and its explanatory popover remain in the center region;
+   the action stays to their right and never competes with Back/Next. */
+.progression-shell .swse-footer--mentor .prog-footer-standard-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 8px;
+}
+.progression-shell .swse-footer--mentor .prog-footer-standard-state {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.progression-shell .swse-footer--mentor .prog-footer-status-line {
+  min-width: 0;
+  max-width: 100%;
+}
+.progression-shell .swse-footer--mentor .prog-footer-status-trigger {
+  max-width: 100%;
+}
+.progression-shell .swse-footer--mentor .prog-footer-status-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.progression-shell .prog-footer-mentor-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid rgba(40, 213, 235, 0.5);
+  border-radius: 5px;
+  background: rgba(7, 41, 56, 0.9);
+  color: #c9f5ff;
+  font: 600 10px/1.1 var(--swse-font-ui);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.progression-shell .prog-footer-mentor-btn:hover:not(:disabled) {
+  border-color: #3ee4f5;
+  background: rgba(30, 107, 135, 0.65);
+}
+.progression-shell .prog-footer-mentor-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (max-width: 1060px) {
+  .progression-shell .swse-footer--mentor .prog-footer-standard-row { gap: 5px; }
+  .progression-shell .prog-footer-mentor-btn { padding: 6px 7px; }
+}
+@media (max-width: 860px) {
+  .progression-shell .swse-footer--mentor .prog-footer-mentor-btn span { display: none; }
+}
+.progression-shell.is-shell-narrow .swse-footer--mentor .prog-footer-mentor-btn span,
+.progression-shell.is-shell-compact .swse-footer--mentor .prog-footer-mentor-btn span {
+  display: none;
+}
+.progression-shell.is-shell-compact .swse-footer--mentor .prog-footer-mentor-btn {
+  min-width: 34px;
+  min-height: 30px;
+  padding: 5px 8px;
+}

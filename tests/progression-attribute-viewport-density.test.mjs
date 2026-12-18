@@ -63,6 +63,8 @@ const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
   assert.match(footer, /data-action="attribute-lock"/, 'lock/unlock action missing from footer');
   assert.match(footer, /data-action="attribute-auto-assign"/, 'auto assign missing from footer');
   assert.match(footer, /data-action="ask-mentor"/, 'Ask Mentor missing from footer');
+  assert.doesNotMatch(read('templates/apps/progression-framework/mentor-rail.hbs'), /data-action="ask-mentor"/,
+    'mentor header must not contain a duplicate Ask Mentor control');
   assert.match(model, /currentPlugin\?\.getAttributeFooterConfig\?\.\(shell\)/, 'footer does not consume live step model');
   assert.match(plugin, /getAttributeFooterConfig\(shell = null\)/, 'Attribute step does not provide footer state');
 }

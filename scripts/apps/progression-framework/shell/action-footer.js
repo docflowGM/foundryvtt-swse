@@ -50,6 +50,10 @@ export class ActionFooter {
     const remainingPicks = currentPlugin?.getRemainingPicks?.(shell) ?? [];
     const footerOverride = currentPlugin?.getFooterConfig?.(shell) ?? {};
     const attributeControls = currentPlugin?.getAttributeFooterConfig?.(shell) ?? null;
+    const stepId = currentDescriptor?.stepId ?? shell?.steps?.[shell?.currentStepIndex]?.stepId ?? null;
+    // One global Ask Mentor action for all non-intro steps; visibility never
+    // depends on the Attribute-specific footer model or next-step legality.
+    const askMentorVisible = !!currentPlugin && stepId !== 'intro';
 
     // PHASE 3 UX: Get specific blocker explanation from plugin
     const blockerExplanation = blockingIssues.length > 0
@@ -113,6 +117,8 @@ export class ActionFooter {
         ...attributeControls,
         blocker: blockingIssues[0] || null,
       } : null,
+      askMentorVisible,
+      askMentorEnabled: askMentorVisible && !shell?.isProcessing,
       // PHASE 3 UX: Specific explanation when blocked
       blockerExplanation,
     };

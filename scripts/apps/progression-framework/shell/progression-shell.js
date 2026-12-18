@@ -2273,9 +2273,9 @@ export class ProgressionShell extends SWSEApplicationV2 {
     const enabled = !!plugin && !isIntro;
 
     this.mentor.askMentorEnabled = enabled;
-    // Attribute Step presents the SAME Ask Mentor action in the fixed action
-    // footer. Hide its top-rail duplicate only for that step.
-    this.mentor.askMentorHidden = !enabled || typeof plugin?.getAttributeFooterConfig === 'function';
+    // Ask Mentor is now presented exclusively in the shared action footer
+    // for every non-intro step. Keep this flag for downstream compatibility.
+    this.mentor.askMentorHidden = true;
     this.mentor.mentorMode = mode || 'context-only';
   }
 

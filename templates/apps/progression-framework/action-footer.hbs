@@ -9,7 +9,7 @@
   Model authority is unchanged: _buildFooterData()/_buildFooterStatus()/
   _buildFooterStatusState(). No footer rule logic lives here.
 --}}
-<footer class="swse-footer {{#if footer.attributeControls}}swse-footer--attributes{{/if}}" data-font-mode="{{fontMode}}">
+<footer class="swse-footer {{#if footer.attributeControls}}swse-footer--attributes{{else}}{{#if footer.askMentorVisible}}swse-footer--mentor{{/if}}{{/if}}" data-font-mode="{{fontMode}}">
 
   {{!-- LEFT: Back button --}}
   <div class="action-footer__nav">
@@ -39,7 +39,7 @@
             </button>
           {{/if}}
           <button type="button" class="prog-attr-footer__btn" data-action="ask-mentor"
-                  {{#unless footer.attributeControls.canLock}}disabled{{/unless}}>
+                  {{#unless footer.askMentorEnabled}}disabled{{/unless}}>
             <i class="fas fa-user-astronaut" aria-hidden="true"></i> Ask Mentor
           </button>
           <button type="button"
@@ -55,6 +55,8 @@
         <div class="prog-attr-footer__hint" title="{{footer.attributeControls.blocker}}">{{footer.attributeControls.blocker}}</div>
       {{/if}}
     {{else}}
+    <div class="prog-footer-standard-row">
+      <div class="prog-footer-standard-state">
 
     {{!-- PHASE 4 UX: Footer status readout line --}}
     {{#if footerStatus}}
@@ -103,6 +105,23 @@
         {{/each}}
       </div>
     {{/if}}
+      </div>{{!-- /regular footer state --}}
+
+      {{!-- Same shell action as the former header button; mentor content and
+            step-specific dialogue behavior remain entirely unchanged. --}}
+      {{#if footer.askMentorVisible}}
+        <button type="button"
+                class="prog-footer-mentor-btn"
+                data-action="ask-mentor"
+                aria-label="{{localize "SWSE.Progression.Common.AskMentor"}}"
+                title="{{localize "SWSE.Progression.Common.AskMentor"}}"
+                {{#unless footer.askMentorEnabled}}disabled{{/unless}}>
+          <i class="fas fa-user-astronaut" aria-hidden="true"></i>
+          <span>{{localize "SWSE.Progression.Common.AskMentor"}}</span>
+        </button>
+      {{/if}}
+    </div>{{!-- /normal footer --}}
+
     {{/if}}{{!-- end Attribute Step footer or standard footer --}}
 
   </div>
