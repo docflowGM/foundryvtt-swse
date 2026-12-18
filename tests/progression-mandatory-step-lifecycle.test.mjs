@@ -126,6 +126,8 @@ test('legal General Feat choices render before slow recommendations finish', asy
   step._refreshGroupedFeats = () => {
     step._groupedFeats = { general: { label: 'General', feats: [...step._legalFeats], isSuggested: false } };
   };
+  // Exercise the production category resolver (makeStep stubs this by default).
+  step._ensureActiveCategory = FeatStep.prototype._ensureActiveCategory;
   await step.onStepEnter(shell);
   assert.equal(step.getHydrationState().state, 'ready', 'legal-pool hydration must finish without waiting for suggestions');
   assert.equal(step._legalFeats.length, 90);
