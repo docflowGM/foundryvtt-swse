@@ -42,6 +42,8 @@ import { getStoreCurrencySymbol } from '/systems/foundryvtt-swse/scripts/apps/st
 
 // Module-level cache: actorId → SWSEStore instance
 const _instanceCache = new Map();
+// actorId -> last initialization failure ({ code, cause }); cleared on success / retry. Failed instances are never cached.
+const _initFailures = new Map();
 
 const STORE_SPLASH_COMPANIES = [
   ['Adarian government', 'ADG'], ['AestheTech Incorporated', 'ATI'], ['Arlen-Dempler Luxury Speeders', 'ADLS'],
@@ -583,10 +585,14 @@ export class StoreSurfaceService {
       // deferred so opening the store does not freeze the character sheet.
       inst._shellSkipInitialSuggestions = true;
       await inst._initialize();
+      if (!inst._loaded || !inst.storeInventory) throw new Error('STORE_INVENTORY_UNAVAILABLE: store did not finish loading');
+      _initFailures.delete(actor.id);
       _instanceCache.set(actor.id, inst);
       return inst;
     } catch (err) {
       SWSELogger.error('[StoreSurfaceService] Failed to create store instance:', err);
+      _instanceCache.delete(actor.id);
+      _initFailures.set(actor.id, { code: err?.code ?? String(err?.message ?? '').split(':')[0] ?? 'STORE_INIT_FAILED', cause: String(err?.storeCause ?? err?.message ?? err) });
       return null;
     }
   }
@@ -596,6 +602,26 @@ export class StoreSurfaceService {
    */
   static invalidate(actorId) {
     _instanceCache.delete(actorId);
+    _initFailures.delete(actorId);
+  }
+
+  /** Last initialization failure for an actor (diagnostic cause), or null. */
+  static getInitFailure(actorId) {
+    return _initFailures.get(actorId) ?? null;
+  }
+
+  /** Retry after a failed load: drop any cached/failed instance and rebuild the catalog from the source packs. */
+  static async retry(actor) {
+    if (!actor) return null;
+    StoreSurfaceService.invalidate(actor.id);
+    try {
+      const { loadStoreCatalog } = await import('/systems/foundryvtt-swse/scripts/engine/store/store-catalog.js');
+      await loadStoreCatalog({ refresh: true });
+    } catch (err) {
+      // The refreshed build is attempted again (and reported) by getOrCreateInstance; the failure is recorded there.
+      SWSELogger.warn('[StoreSurfaceService] Catalog refresh failed during retry:', err?.message ?? err);
+    }
+    return StoreSurfaceService.getOrCreateInstance(actor);
   }
 
   static buildSplashContext(actor, storeContext = {}, options = {}) {
@@ -701,7 +727,15 @@ export class StoreSurfaceService {
 
       const storeInstance = await StoreSurfaceService.getOrCreateInstance(actor);
       if (!storeInstance) {
-        return { id: 'store', title: 'Rendarr\'s Outfitters', error: 'Store unavailable' };
+        const failure = StoreSurfaceService.getInitFailure(actor.id);
+        return {
+          id: 'store', title: 'Rendarr\'s Outfitters',
+          error: 'The Store catalog could not be loaded. No purchases are possible until it loads.',
+          errorCanRetry: true,
+          // technical cause kept for the GM / diagnostics, not shown as raw exception text to players
+          errorDiagnostic: failure ? `${failure.code}: ${failure.cause}`.slice(0, 400) : null,
+          errorIsGM: game?.user?.isGM === true
+        };
       }
 
       // Sync navigation state from shell options.
@@ -909,7 +943,7 @@ export class StoreSurfaceService {
       };
     } catch (err) {
       SWSELogger.error('[StoreSurfaceService] Failed to build store view model:', err);
-      return { id: 'store', title: 'Rendarr\'s Outfitters', error: err.message };
+      return { id: 'store', title: 'Rendarr\'s Outfitters', error: 'The Store could not be displayed.', errorCanRetry: true, errorDiagnostic: String(err?.message ?? err).slice(0, 400), errorIsGM: game?.user?.isGM === true };
     }
   }
 }

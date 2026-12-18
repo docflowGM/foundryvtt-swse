@@ -568,14 +568,22 @@ export class SWSEStore extends BaseSWSEAppV2 {
 
   async _initialize() {
     if (this._loaded) {return;}
-    this._loaded = true;
+    // Single-flight: concurrent callers share one attempt. `_loaded` is set ONLY after the inventory has actually loaded, so a failed
+    // initialization is never mistaken for a ready store (and is never cached as one); the next call retries from scratch.
+    if (this._initPromise) {return this._initPromise;}
+    this._initPromise = this._runInitialize().finally(() => { this._initPromise = null; });
+    return this._initPromise;
+  }
 
+  async _runInitialize() {
     // PHASE 1: Load cart from actor
     this.cart = this._loadCartFromActor();
     this.loadingOverlay?.advancePhase?.();
 
-    // PHASE 2: Load inventory (DELEGATED TO ENGINE)
+    // PHASE 2: Load inventory (DELEGATED TO ENGINE). Throws a StoreInventoryError carrying the original cause on failure.
+    this.storeInventory = null;
     await this._loadStoreInventory();
+    this._loaded = true;
     this.loadingOverlay?.advancePhase?.();
 
     // PHASE 3: Load reviews pack
@@ -1045,9 +1053,14 @@ export class SWSEStore extends BaseSWSEAppV2 {
     // DELEGATED TO ENGINE: Get normalized, categorized, priced inventory
     const result = await StoreEngine.getInventory({ useCache: true });
 
-    if (!result.success) {
+    if (!result.success || !result.inventory?.allItems) {
       console.error('[SWSE Store] Failed to load inventory from engine:', result.error);
-      return;
+      // Preserve the ORIGINAL diagnostic cause; never continue with a null inventory (that only produces cascading null-reference errors) and
+      // never substitute an empty catalog as if it had loaded.
+      const err = new Error(`STORE_INVENTORY_UNAVAILABLE: ${result.error || 'inventory missing'}`);
+      err.code = 'STORE_INVENTORY_UNAVAILABLE';
+      err.storeCause = result.error ?? null;
+      throw err;
     }
 
     this.storeInventory = result.inventory;

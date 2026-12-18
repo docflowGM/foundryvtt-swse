@@ -73,8 +73,8 @@ const listingBase = ({ id, sourcePack, sourceUuid, rawId, name, img, type, syste
 });
 
 /** Pure: one index entry of a canonical item/droid pack -> StoreListing. */
-export function buildIndexedListing(entry, { domain, pack }) {
-  const rawId = entry._id ?? entry.id;
+export function buildIndexedListing(entry, { domain, pack, rawId: resolvedId = null }) {
+  const rawId = resolvedId ?? entry._id ?? entry.id;
   if (!rawId) throw new Error(`STORE_CATALOG_INDEX_ENTRY_WITHOUT_ID: ${pack}`);
   const system = entry.system ?? {};
   const type = entry.type ?? (domain === 'droid' ? 'droid' : domain);
@@ -115,7 +115,39 @@ export function buildVehicleListing(entry) {
 let _catalog = null;
 let _catalogPromise = null;
 
-const entriesOf = index => Array.isArray(index) ? index : Array.from(index?.values?.() ?? index ?? []);
+// The canonical store packs use stable slug ids (e.g. `weapon-axe`), so the Collection key is judged by shape (a real string key, not a positional
+// index or free text), not by Foundry's random-id format. Hydration (hydrateStoreListing) independently verifies doc.id === rawId before any purchase.
+const isUsableDocumentKey = key => {
+  if (typeof key !== 'string' || key.length === 0 || !Number.isNaN(Number(key))) return false;   // a positional/numeric key is not an identity
+  for (const ch of key) { const c = ch.codePointAt(0); if (!((c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 45 || c === 46 || c === 95)) return false; }
+  return true;
+};
+
+/**
+ * Pure: a Foundry compendium index (a Collection/Map keyed by document id, or an array) -> [{ entry, rawId }] with a VERIFIED source identity.
+ * The identity is the entry's own `_id` / `id`; when the live index carries it only as the Collection key (Foundry v13/v14 index entries are not
+ * guaranteed to repeat it), the key is accepted ONLY if it is a well-formed document key (never a positional index). Disagreeing identities, or an entry `uuid`
+ * that does not end in the id, are a conflict. Names are never used as identities. Anything unverifiable throws with the original cause.
+ */
+export function indexEntriesWithIdentity(index, pack) {
+  const pairs = Array.isArray(index) ? index.map(entry => [null, entry])
+    : (typeof index?.entries === 'function' ? Array.from(index.entries()) : Array.from(index ?? []).map(entry => [null, entry]));
+  return pairs.map(([key, entry]) => {
+    if (!entry || typeof entry !== 'object')
+      throw new Error(`STORE_CATALOG_INDEX_ENTRY_MALFORMED: ${pack} (key ${String(key)})`);
+    const own = [entry._id, entry.id].filter(v => typeof v === 'string' && v.length > 0);
+    const fromKey = isUsableDocumentKey(key) ? key : null;
+    const candidates = new Set([...own, ...(fromKey ? [fromKey] : [])]);
+    if (candidates.size === 0)
+      throw new Error(`STORE_CATALOG_INDEX_ENTRY_WITHOUT_ID: ${pack} (entry "${String(entry.name ?? '?')}", key ${key === null ? 'n/a' : JSON.stringify(String(key))}, fields: ${Object.keys(entry).slice(0, 12).join(',')})`);
+    if (candidates.size > 1)
+      throw new Error(`STORE_CATALOG_INDEX_IDENTITY_CONFLICT: ${pack} (entry "${String(entry.name ?? '?')}": ${[...candidates].join(' vs ')})`);
+    const rawId = [...candidates][0];
+    if (typeof entry.uuid === 'string' && entry.uuid && !entry.uuid.endsWith(`.${rawId}`))
+      throw new Error(`STORE_CATALOG_INDEX_IDENTITY_CONFLICT: ${pack} (entry "${String(entry.name ?? '?')}": uuid ${entry.uuid} does not end in ${rawId})`);
+    return { entry, rawId };
+  });
+}
 
 async function loadDroidCertification() {
   const res = await fetch('systems/foundryvtt-swse/data/store/stock-droid-certification.json');
@@ -134,15 +166,15 @@ async function buildCatalog() {
       if (!compendium || compendium.documentName !== spec.documentName) { metadata.missingPacks.push(pack); continue; }
       metadata.packsUsed.push(pack);
       const fields = [...INDEX_SYSTEM_KEYS[spec.domain].map(k => `system.${k}`), 'name', 'img', 'type'];
-      for (const entry of entriesOf(await compendium.getIndex({ fields }))) {
+      for (const { entry, rawId } of indexEntriesWithIdentity(await compendium.getIndex({ fields }), pack)) {
         if (spec.domain === 'droid') {
           certified ??= await loadDroidCertification();
           // Retail eligibility = source identity + import acceptance (NOT mechanical certification). The live index must still
           // match the pinned identity (id, name, degree); content hashes are enforced at the source-validation boundary.
-          const pin = certified.records?.[entry._id];
+          const pin = certified.records?.[rawId];
           if (pin?.certified !== true || pin.name !== entry.name || pin.degree !== (entry.system?.degree ?? null)) { metadata.uncertifiedDroids += 1; continue; }
         }
-        items.push(buildIndexedListing(entry, { domain: spec.domain, pack }));
+        items.push(buildIndexedListing(entry, { domain: spec.domain, pack, rawId }));
       }
     }
   }
