@@ -212,11 +212,11 @@
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "dbaca12201bfe20e61b20452ce527b74e038e971d8e0fe58b2c4c68fa8081832",
+      "sha256": "653b886a105677da937694259757c5d572d6b00dacd0712b31256c5a1ae60eed",
       "approvalRef": "P5C-RATCHET-AMEND-21",
-      "approvedBy": "owner clarified advisory-only tactical spatial policy 2026-12-18; draft pending final acceptance, no merge authorization",
-      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged.",
-      "previousSha256": "fdfa29bc64975b5e63da8dffde66be560d05b9334004cf14b086bd503b57f90f",
+      "approvedBy": "project owner clarified advisory-only spatial conditions on 2026-12-18; subject to CI and owner acceptance",
+      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged. Command Cover uses only explicitly declared ally count, no canvas geometry. Combat status stores the declaration and roll time reads it for numeric bonus.",
+      "previousSha256": "dbaca12201bfe20e61b20452ce527b74e038e971d8e0fe58b2c4c68fa8081832",
       "previousApprovalRef": "P5C-RATCHET-AMEND-21 (draft enforcing Total Cover)"
     },
     {
@@ -285,12 +285,19 @@
     },
     {
       "path": "scripts/combat/combat-status.js",
-      "sha256": "c03698cbfbb1b4ea885f06d630786cf0b58073403dba4ebd2bd8e0f824b45071",
+      "sha256": "f5c0ff42881d91c7f8a843fb530965ae2ad18378faf1a4b7564c178c5d524d59",
       "approvalRef": "P5C-RATCHET-AMEND-21",
-      "approvedBy": "owner clarified advisory-only tactical spatial policy 2026-12-18; draft pending final acceptance, no merge authorization",
-      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged.",
-      "previousSha256": "15244c7e394dab7e8210384c1ae7f898bac3e827492565955b70b43b35126fab",
+      "approvedBy": "project owner clarified advisory-only spatial conditions on 2026-12-18; subject to CI and owner acceptance",
+      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged. Command Cover uses only explicitly declared ally count, no canvas geometry. Combat status stores the declaration and roll time reads it for numeric bonus.",
+      "previousSha256": "c03698cbfbb1b4ea885f06d630786cf0b58073403dba4ebd2bd8e0f824b45071",
       "previousApprovalRef": "P5C-RATCHET-AMEND-21 (draft enforcing Total Cover)"
+    },
+    {
+      "path": "scripts/engine/combat/class-command-cover.js",
+      "sha256": "8bec909057381b15bf5797e0346420a450fe795dba508f916a354f9ec9fc0179",
+      "approvalRef": "P5C-RATCHET-AMEND-21",
+      "approvedBy": "project owner clarified no geometry or spatial auto-adjudication 2026-12-18; draft pending acceptance",
+      "reason": "Remove map-based Command Cover adjacency inference; only GM/player declared qualifying ally counts may generate the published cap-limited cover bonus."
     }
   ],
   "middlewareRegistrations": [

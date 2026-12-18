@@ -52,7 +52,7 @@ import { classifyInstalledVehicleWeapon } from "/systems/foundryvtt-swse/scripts
 import { resolveVehicleCrewStationEvidence } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-crew-station-evidence.js";
 import { GrappleStateEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/grapple-state-engine.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
-import { sceneCommandCoverBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/class-command-cover.js";
+import { declaredCommandCoverBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/class-command-cover.js";
 import { observedAttackBonus, observedReflexBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/class-target-observation.js";
 import { isDesignatedDodgeOpponent } from "/systems/foundryvtt-swse/scripts/engine/combat/dodge-designation.js";
 import { isTargetDeniedDexBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/weapon-target-gate-classifiers.js";
@@ -752,9 +752,9 @@ export function getTargetDefense(actor = null, defenseType = 'reflex', options =
   if (!Number.isFinite(base) || key !== 'reflex') return base;
   const suppressed = isSuppressCoverContext(options) || isSuppressCoverContext(options.targetContext);
   // Suppressing cover must not suppress prone, Dodge, Mobility, or other contextual defense.
-  // Command Cover is contextual to CURRENT adjacent ally positions, never persistent.
+  // Command Cover uses only the current GM/player-declared ally count.
   const declared = declaredTargetStatusFor(actor, options, options.targetContext ?? null);
-  const commandCover = suppressed ? 0 : sceneCommandCoverBonus(actor, { tokenId: options.tokenId ?? null });
+  const commandCover = suppressed ? 0 : declaredCommandCoverBonus(actor);
   const otherCover = suppressed ? 0 : Math.max(0, Number(options.existingCoverBonus) || 0, Number(options.targetContext?.coverBonus) || 0);
   const coverBonus = Math.max(commandCover, otherCover, declared.coverBonus);
   return base + coverBonus + declared.proneAdjustment + observedReflexBonus(actor, options.attackerActor ?? null) + contextualReflexBonus(actor, options); // cover does not stack
@@ -775,7 +775,7 @@ export function resolveTargetContext(options = {}, fallbackTarget = null) {
   const defenseType = normalizeDefenseKey(ctx?.defenseType || 'reflex');
   const base = getTargetDefenseValue(target, defenseType);
   const commandCover = defenseType === 'reflex' && !suppressesCover
-    ? sceneCommandCoverBonus(target, { tokenId: ctx?.tokenId || null })
+    ? declaredCommandCoverBonus(target)
     : 0;
   const ordinaryCover = defenseType === 'reflex' && !suppressesCover ? Math.max(0, Number(ctx?.coverBonus || 0)) : 0;
   const declared = defenseType === 'reflex'

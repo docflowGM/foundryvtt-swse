@@ -39,6 +39,17 @@
         </div>
       </div>
 
+      {{#if combatStatus.commandCoverCap}}
+        <div class="swse-concept-status-block swse-concept-status-block--command-cover">
+          <label>Command Cover — qualifying allies declared by GM/player
+            <input type="number" min="0" max="99" step="1"
+              data-action="swse-combat-command-cover-allies"
+              value="{{combatStatus.commandCoverAdjacentAllies}}"
+              {{#unless combatStatus.canEdit}}disabled{{/unless}}>
+          </label>
+          <small>+{{combatStatus.commandCoverBonus}} Reflex Cover (maximum +{{combatStatus.commandCoverCap}}); update when circumstances change. No map automation.</small>
+        </div>
+      {{/if}}
       <div class="swse-concept-status-block swse-concept-status-block--conditions">
         <div class="swse-concept-status-block__label"><strong>Conditions</strong><span>{{combatStatus.defensiveModeLabel}}</span></div>
         <div class="swse-concept-condition-button-grid">

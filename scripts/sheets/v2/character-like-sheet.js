@@ -76,6 +76,7 @@ import { GrappleLegalityEngine } from "/systems/foundryvtt-swse/scripts/engine/c
 import { showRollModifiersDialog } from "/systems/foundryvtt-swse/scripts/rolls/roll-config.js";
 import { SWSEActiveEffectsManager } from "/systems/foundryvtt-swse/scripts/combat/active-effects-manager.js";
 import { CombatStatusResolver } from "/systems/foundryvtt-swse/scripts/combat/combat-status.js";
+import { commandCoverLimit, declaredCommandCoverBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/class-command-cover.js";
 import { PanelContextBuilder } from "/systems/foundryvtt-swse/scripts/sheets/v2/context/PanelContextBuilder.js";
 import { XP_LEVEL_THRESHOLDS } from "/systems/foundryvtt-swse/scripts/engine/shared/xp-system.js";
 import { PANEL_REGISTRY } from "/systems/foundryvtt-swse/scripts/sheets/v2/context/PANEL_REGISTRY.js";
@@ -169,6 +170,8 @@ function buildCombatStatusViewModel(actor, { canEdit = true } = {}) {
     defensiveNormalMode,
     defensiveStanceModes,
     coverIsTotal: status.cover === 'total',
+    commandCoverCap: commandCoverLimit(actor),
+    commandCoverBonus: declaredCommandCoverBonus(actor),
     attackLocked: status.defensiveMode === 'fullDefense',
     attackLockLabel: 'Full Defense is active. Attacks are locked until this mode is cleared or the GM overrides it.',
     coverLabel: coverOptions.find((option) => option.selected)?.label || 'None',
@@ -4047,6 +4050,26 @@ const forcePoints = [];
           ui?.notifications?.error?.('Failed to update prone state.');
         }
         return;
+      }
+    }, { signal });
+
+    // A qualifying ally is a GM/player declaration, not inferred from the map.
+    html.addEventListener('change', async (event) => {
+      const input = event.target.closest?.('[data-action="swse-combat-command-cover-allies"]');
+      if (!input || input.disabled) return;
+      const count = Number(input.value);
+      if (!Number.isInteger(count) || count < 0 || count > 99) {
+        ui?.notifications?.warn?.('Declare a whole number of qualifying allies (0–99).');
+        return;
+      }
+      try {
+        await CombatStatusResolver.setStatus(this.actor, {
+          commandCoverAdjacentAllies: count, source: 'combat-tab-command-cover-declaration'
+        });
+        await this.requestSurfaceRender({ reason: 'combat-status-command-cover' });
+      } catch (err) {
+        swseLogger.warn('[SWSEV2CharacterSheet] Failed to declare Command Cover allies:', err);
+        ui?.notifications?.error?.('Failed to update Command Cover declaration.');
       }
     }, { signal });
 

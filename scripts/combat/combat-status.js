@@ -17,6 +17,7 @@ export const DEFAULT_COMBAT_STATUS = Object.freeze({
   cover: 'none',              // none | partial | cover | improved | total
   defensiveMode: 'normal',    // normal | fightingDefensively | fullDefense
   prone: false,
+  commandCoverAdjacentAllies: 0, // GM/player-declared qualifying count; no spatial inference
   fightDef: false,            // compatibility alias
   fullDef: false              // compatibility alias
 });
@@ -88,7 +89,9 @@ export const CombatStatusResolver = {
       defensiveMode,
       fightDef: defensiveMode === 'fightingDefensively',
       fullDef: defensiveMode === 'fullDefense',
-      prone: raw.prone === true
+      prone: raw.prone === true,
+      commandCoverAdjacentAllies: Number.isInteger(raw.commandCoverAdjacentAllies) && raw.commandCoverAdjacentAllies >= 0
+        ? Math.min(99, raw.commandCoverAdjacentAllies) : 0
     };
   },
 
@@ -106,7 +109,10 @@ export const CombatStatusResolver = {
       ...patch,
       cover: normalizeCover(patch.cover ?? current.cover),
       defensiveMode: resetConditions ? 'normal' : normalizeDefensiveMode(patch.defensiveMode, rawForMode),
-      prone: resetConditions ? false : (patch.prone ?? current.prone ?? false)
+      prone: resetConditions ? false : (patch.prone ?? current.prone ?? false),
+      commandCoverAdjacentAllies: Number.isInteger(patch.commandCoverAdjacentAllies)
+        ? Math.max(0, Math.min(99, patch.commandCoverAdjacentAllies))
+        : current.commandCoverAdjacentAllies
     };
     next.fightDef = next.defensiveMode === 'fightingDefensively';
     next.fullDef = next.defensiveMode === 'fullDefense';
