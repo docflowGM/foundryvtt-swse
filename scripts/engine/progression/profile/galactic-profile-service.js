@@ -41,6 +41,34 @@ import { logProfileEvent, logCompileVerdict, nextCorrelationId } from './galacti
 
 const EXCLUDED_OPEN_STEPS = new Set(['intro', 'profile-class', 'profile-archetype', 'profile-review', 'confirm', 'summary']);
 
+/**
+ * Foundry's compendium index is often a Collection whose stable document ID
+ * is the Collection key, not a repeated `_id` property on each entry.
+ * Never fall back to item names or invent IDs: conflicting/missing identity
+ * makes the snapshot untrusted and remains retryable.
+ */
+export function snapshotIndexEntriesWithIdentity(index, packKey = '(unknown pack)') {
+  const pairs = Array.isArray(index) ? index.map(entry => [null, entry])
+    : (typeof index?.entries === 'function'
+      ? Array.from(index.entries())
+      : Array.from(index ?? []).map(entry => [null, entry]));
+  return pairs.map(([key, entry]) => {
+    if (!entry || typeof entry !== 'object')
+      throw new Error(`PROFILE_INDEX_ENTRY_MALFORMED: ${packKey}`);
+    const ids = [entry._id, entry.id].filter(id => typeof id === 'string' && id.length > 0);
+    const fromKey = typeof key === 'string' && /^[A-Za-z0-9_.-]+$/.test(key) ? key : null;
+    const candidates = new Set([...ids, ...(fromKey ? [fromKey] : [])]);
+    if (candidates.size === 0)
+      throw new Error(`PROFILE_INDEX_ENTRY_WITHOUT_ID: ${packKey} (${entry.name ?? 'unnamed'})`);
+    if (candidates.size !== 1)
+      throw new Error(`PROFILE_INDEX_IDENTITY_CONFLICT: ${packKey} (${entry.name ?? 'unnamed'})`);
+    const rawId = [...candidates][0];
+    if (typeof entry.uuid === 'string' && entry.uuid && !entry.uuid.endsWith(`.${rawId}`))
+      throw new Error(`PROFILE_INDEX_IDENTITY_CONFLICT: ${packKey} uuid does not match ${rawId}`);
+    return { entry, rawId };
+  });
+}
+
 /** Canonical compendium documents used for IDENTITY resolution. Cached: pack contents are immutable per world load. */
 let _snapshotPromise = null;
 async function loadSnapshot() {
@@ -51,7 +79,11 @@ async function loadSnapshot() {
         const out = [];
         for (const key of keys.filter(k => matcher.test(k.slice('foundryvtt-swse.'.length)))) {
           const index = await game.packs.get(key).getIndex({ fields });
-          for (const e of index) out.push({ _id: e._id, name: e.name, system: e.system ? { treeId: e.system.treeId ?? null, talent_tree: e.system.talent_tree ?? null } : undefined });
+          for (const { entry: e, rawId } of snapshotIndexEntriesWithIdentity(index, key)) {
+            out.push({ _id: rawId, name: e.name, system: e.system
+              ? { treeId: e.system.treeId ?? null, talent_tree: e.system.talent_tree ?? null }
+              : undefined });
+          }
         }
         return out;
       };

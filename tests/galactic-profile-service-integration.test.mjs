@@ -14,7 +14,7 @@ import { loadProfilesDoc, loadSchema } from './helpers/galactic-profile-fixtures
 installPackShim();
 installFetchShim();
 const { GalacticProfileRegistry } = await import('../scripts/engine/progression/profile/galactic-profile-registry.js');
-const { GalacticProfileService } = await import('../scripts/engine/progression/profile/galactic-profile-service.js');
+const { GalacticProfileService, snapshotIndexEntriesWithIdentity } = await import('../scripts/engine/progression/profile/galactic-profile-service.js');
 const doc = loadProfilesDoc();
 const schema = loadSchema();
 const clone = v => JSON.parse(JSON.stringify(v));
@@ -167,4 +167,24 @@ test('skill keys use V2\'s canonical resolver (Knowledge specializations are val
   const r = await compileVia(byId('droid_noble_int_medical_coordinator'));
   assert.equal(r.blocked.some(b => b.code === 'SKILL_UNKNOWN'), false);
   assert.ok(r.draft.skills.trained.includes('knowledgeLifeSciences'));
+});
+
+test('Galactic Profile snapshot keeps identity from a Foundry Collection key', () => {
+  const pack = 'foundryvtt-swse.feats';
+  const index = new Map([
+    ['feat-alpha', { name: 'Alpha' }],
+    ['feat-beta', { _id: 'feat-beta', name: 'Beta' }]
+  ]);
+  const entries = snapshotIndexEntriesWithIdentity(index, pack);
+  assert.deepEqual(entries.map(e => e.rawId), ['feat-alpha', 'feat-beta']);
+  assert.equal(entries[0].entry.name, 'Alpha');
+  assert.equal(snapshotIndexEntriesWithIdentity([{ _id: 'feat-gamma', name: 'Gamma' }], pack)[0].rawId, 'feat-gamma');
+});
+
+test('Galactic Profile snapshot fails closed on missing or contradictory compendium identities', () => {
+  const pack = 'foundryvtt-swse.talents';
+  assert.throws(() => snapshotIndexEntriesWithIdentity([{ name: 'Without identity' }], pack), /PROFILE_INDEX_ENTRY_WITHOUT_ID/);
+  assert.throws(() => snapshotIndexEntriesWithIdentity(new Map([['talent-one', { _id: 'talent-two', name: 'Mismatch' }]]), pack), /PROFILE_INDEX_IDENTITY_CONFLICT/);
+  assert.throws(() => snapshotIndexEntriesWithIdentity(new Map([['talent-one', { name: 'Mismatch', uuid: 'Compendium.foundryvtt-swse.talents.other' }]]), pack), /PROFILE_INDEX_IDENTITY_CONFLICT/);
+  assert.throws(() => snapshotIndexEntriesWithIdentity(new Map([['not an id', { name: 'Bad key' }]]), pack), /PROFILE_INDEX_ENTRY_WITHOUT_ID/);
 });
