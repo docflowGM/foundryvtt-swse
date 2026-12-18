@@ -287,3 +287,17 @@ test('registry: a failed load is retryable and a good load is cached; catalog li
   assert.deepEqual(await GalacticProfileRegistry.listCatalog({}, { fetchJson }), []);
   GalacticProfileRegistry._clearCache();
 });
+
+test('a supplied V2 prerequisite authority must positively certify feat/talent before a profile grants them', async () => {
+  const p = structuredClone(byId('soldier_rifleman'));
+  const { resolvers: base } = await createOfflineResolvers();
+  const probe = { ...base, prerequisites: async () => ({ unresolved: ['no conclusive result'] }) };
+  const result = await compileProfile(p, { sessionSubtype: p.subtype, resolvers: probe, settings });
+  assert.equal(result.ok, true, 'the profile remains usable with withheld choices');
+  assert.equal(result.verdict, 'needsChoices');
+  assert.deepEqual(result.draft.feats, [], 'unverified feat not granted');
+  assert.deepEqual(result.draft.talents, [], 'unverified talent not granted');
+  assert.ok(result.pending.some(e => e.code === 'FEAT_PREREQUISITES_UNMET'));
+  assert.ok(result.pending.some(e => e.code === 'TALENT_PREREQUISITES_UNMET'));
+  assert.equal(result.locks.includes('class-talent'), false);
+});

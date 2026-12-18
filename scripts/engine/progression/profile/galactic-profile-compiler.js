@@ -179,7 +179,7 @@ export async function compileProfile(profile, ctx = {}) {
     // Acquisition legality is V2's (AbilityEngine/PrerequisiteChecker). Never inferred here.
     if (typeof R.prerequisites === 'function') {
       const verdict = await R.prerequisites({ kind: 'feat', id: f.id, doc: f.doc, system: f.system ?? {}, draft, classModel, speciesCtx, acceptedFeats: featDrafts, subtype: profile.subtype });
-      if (verdict?.legal === false) { defer('FEAT_PREREQUISITES_UNMET', 'choices.feats', `${entry.name}: ${(verdict.missing || []).join('; ') || 'prerequisites not met'}`, featStepId); continue; }
+      if (verdict?.legal !== true) { defer('FEAT_PREREQUISITES_UNMET', 'choices.feats', `${entry.name}: ${(verdict?.missing || []).join('; ') || 'prerequisites not verified'}`, featStepId); continue; }
       for (const u of verdict?.unresolved || []) note('FEAT_PREREQUISITE_ADVISORY', 'choices.feats', `${entry.name}: ${u}`);
     } else note('PREREQUISITES_NOT_EVALUATED', 'choices.feats', `${entry.name}: no acquisition authority supplied`);
     if (f.matchedBy === 'normalizedName') note('FEAT_MATCHED_BY_NORMALIZED_NAME', 'choices.feats', `${entry.name} -> ${f.doc?.name} (V2 registry key normalization; unique)`);
@@ -213,7 +213,7 @@ export async function compileProfile(profile, ctx = {}) {
     }
     if (typeof R.prerequisites === 'function') {
       const verdict = await R.prerequisites({ kind: 'talent', id: t.id, doc: t.doc, system: t.system ?? {}, draft: { ...draft, feats: featDrafts }, classModel, speciesCtx, acceptedFeats: featDrafts, acceptedTalents: talentDrafts, subtype: profile.subtype });
-      if (verdict?.legal === false) { talentWithheld = true; defer('TALENT_PREREQUISITES_UNMET', 'choices.talents', `${entry.name}: ${(verdict.missing || []).join('; ') || 'prerequisites not met'}`, 'class-talent'); continue; }
+      if (verdict?.legal !== true) { talentWithheld = true; defer('TALENT_PREREQUISITES_UNMET', 'choices.talents', `${entry.name}: ${(verdict?.missing || []).join('; ') || 'prerequisites not verified'}`, 'class-talent'); continue; }
       for (const u of verdict?.unresolved || []) note('TALENT_PREREQUISITE_ADVISORY', 'choices.talents', `${entry.name}: ${u}`);
     } else note('PREREQUISITES_NOT_EVALUATED', 'choices.talents', `${entry.name}: no acquisition authority supplied`);
     talentDrafts.push({ id: t.id, name: t.name, pack: 'foundryvtt-swse.talents', type: 'talent', treeId: t.treeId ?? null, system: t.system ?? {}, source: 'profile' });
