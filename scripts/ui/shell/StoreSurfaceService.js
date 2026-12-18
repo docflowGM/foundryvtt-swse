@@ -42,6 +42,10 @@ import { getStoreCurrencySymbol } from '/systems/foundryvtt-swse/scripts/apps/st
 
 // Module-level cache: actorId → SWSEStore instance
 const _instanceCache = new Map();
+// actorId -> the one initialization promise for that actor; concurrent surface renders share it.
+const _instanceInflight = new Map();
+// Version increments on invalidation so a retired request cannot restore an obsolete store or error.
+const _instanceVersion = new Map();
 // actorId -> last initialization failure ({ code, cause }); cleared on success / retry. Failed instances are never cached.
 const _initFailures = new Map();
 
@@ -570,30 +574,46 @@ export class StoreSurfaceService {
    */
   static async getOrCreateInstance(actor) {
     if (!actor) return null;
-    if (_instanceCache.has(actor.id)) return _instanceCache.get(actor.id);
+    const actorId = actor.id;
+    if (_instanceCache.has(actorId)) return _instanceCache.get(actorId);
+    if (_instanceInflight.has(actorId)) return _instanceInflight.get(actorId);
 
-    try {
-      const { SWSEStore } = await import(
-        '/systems/foundryvtt-swse/scripts/apps/store/store-main.js'
-      );
-      const inst = new SWSEStore(actor, {
-        closeAfterCheckout: false,
-        onCheckoutComplete: null,
-        onClose: null
-      });
-      // Shell browse owns its own render window.  Full suggestion scoring can be
-      // deferred so opening the store does not freeze the character sheet.
-      inst._shellSkipInitialSuggestions = true;
-      await inst._initialize();
-      if (!inst._loaded || !inst.storeInventory) throw new Error('STORE_INVENTORY_UNAVAILABLE: store did not finish loading');
-      _initFailures.delete(actor.id);
-      _instanceCache.set(actor.id, inst);
-      return inst;
-    } catch (err) {
-      SWSELogger.error('[StoreSurfaceService] Failed to create store instance:', err);
-      _instanceCache.delete(actor.id);
-      _initFailures.set(actor.id, { code: err?.code ?? String(err?.message ?? '').split(':')[0] ?? 'STORE_INIT_FAILED', cause: String(err?.storeCause ?? err?.message ?? err) });
-      return null;
+    const version = _instanceVersion.get(actorId) ?? 0;
+    const pending = (async () => {
+      try {
+        const { SWSEStore } = await import(
+          '/systems/foundryvtt-swse/scripts/apps/store/store-main.js'
+        );
+        const inst = new SWSEStore(actor, {
+          closeAfterCheckout: false,
+          onCheckoutComplete: null,
+          onClose: null
+        });
+        // Shell browse owns its own render window. Full suggestion scoring can be
+        // deferred so opening the store does not freeze the character sheet.
+        inst._shellSkipInitialSuggestions = true;
+        await inst._initialize();
+        if (!inst._loaded || !inst.storeInventory) throw new Error('STORE_INVENTORY_UNAVAILABLE: store did not finish loading');
+        if ((_instanceVersion.get(actorId) ?? 0) !== version) return null;
+        _initFailures.delete(actorId);
+        _instanceCache.set(actorId, inst);
+        return inst;
+      } catch (err) {
+        // A retired request cannot overwrite a newer retry's success or diagnostic.
+        if ((_instanceVersion.get(actorId) ?? 0) !== version) return null;
+        SWSELogger.error('[StoreSurfaceService] Failed to create store instance:', err);
+        _instanceCache.delete(actorId);
+        _initFailures.set(actorId, {
+          code: err?.code ?? String(err?.message ?? '').split(':')[0] ?? 'STORE_INIT_FAILED',
+          cause: String(err?.storeCause ?? err?.message ?? err)
+        });
+        return null;
+      }
+    })();
+    _instanceInflight.set(actorId, pending);
+    try { return await pending; }
+    finally {
+      if (_instanceInflight.get(actorId) === pending) _instanceInflight.delete(actorId);
     }
   }
 
@@ -601,6 +621,8 @@ export class StoreSurfaceService {
    * Invalidate cached instance for an actor (e.g. after actor change).
    */
   static invalidate(actorId) {
+    _instanceVersion.set(actorId, (_instanceVersion.get(actorId) ?? 0) + 1);
+    _instanceInflight.delete(actorId);
     _instanceCache.delete(actorId);
     _initFailures.delete(actorId);
   }

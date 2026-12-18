@@ -106,3 +106,54 @@ test('failed initialization is not cached as ready, preserves its cause, and a r
     StoreSurfaceService.invalidate('a1');
   }
 });
+
+test('StoreSurfaceService shares an actor initialization across concurrent browse renders', async () => {
+  const { StoreSurfaceService } = await import('/systems/foundryvtt-swse/scripts/ui/shell/StoreSurfaceService.js');
+  const { StoreEngine } = await import('/systems/foundryvtt-swse/scripts/engine/store/store-engine.js');
+  const original = StoreEngine.getInventory;
+  const actor = { id: 'store-parallel-' + Math.random().toString(36).slice(2), name: 'Buyer', system: { credits: 100 }, flags: {}, getFlag: () => null };
+  let count = 0;
+  let finishLoad;
+  try {
+    StoreEngine.getInventory = () => { count++; return new Promise(resolve => { finishLoad = resolve; }); };
+    const first = StoreSurfaceService.getOrCreateInstance(actor);
+    const second = StoreSurfaceService.getOrCreateInstance(actor);
+    for (let i = 0; i < 100 && !finishLoad; i++) await new Promise(resolve => setImmediate(resolve));
+    assert.equal(count, 1, 'only one StoreEngine initialization for the same actor');
+    finishLoad({ success: true, inventory: { allItems: [], byCategory: new Map() } });
+    const [a, b] = await Promise.all([first, second]);
+    assert.ok(a, 'inventory initialized');
+    assert.strictEqual(a, b, 'both callers receive the same Store instance');
+  } finally {
+    StoreEngine.getInventory = original;
+    StoreSurfaceService.invalidate(actor.id);
+  }
+});
+
+test('an invalidated in-flight Store instance cannot overwrite the retry cache', async () => {
+  const { StoreSurfaceService } = await import('/systems/foundryvtt-swse/scripts/ui/shell/StoreSurfaceService.js');
+  const { StoreEngine } = await import('/systems/foundryvtt-swse/scripts/engine/store/store-engine.js');
+  const original = StoreEngine.getInventory;
+  const actor = { id: 'store-retry-' + Math.random().toString(36).slice(2), name: 'Buyer', system: { credits: 100 }, flags: {}, getFlag: () => null };
+  const loads = [];
+  try {
+    StoreEngine.getInventory = () => new Promise(resolve => loads.push(resolve));
+    const stale = StoreSurfaceService.getOrCreateInstance(actor);
+    for (let i = 0; i < 100 && loads.length < 1; i++) await new Promise(resolve => setImmediate(resolve));
+    assert.equal(loads.length, 1, 'first load started');
+    StoreSurfaceService.invalidate(actor.id);
+    const fresh = StoreSurfaceService.getOrCreateInstance(actor);
+    for (let i = 0; i < 100 && loads.length < 2; i++) await new Promise(resolve => setImmediate(resolve));
+    assert.equal(loads.length, 2, 'replacement load started');
+    loads[1]({ success: true, inventory: { allItems: [], byCategory: new Map() } });
+    const newStore = await fresh;
+    assert.ok(newStore);
+    loads[0]({ success: false, inventory: null, error: 'outdated failure' });
+    assert.equal(await stale, null);
+    assert.strictEqual(await StoreSurfaceService.getOrCreateInstance(actor), newStore);
+    assert.equal(StoreSurfaceService.getInitFailure(actor.id), null, 'obsolete failure cannot poison new instance');
+  } finally {
+    StoreEngine.getInventory = original;
+    StoreSurfaceService.invalidate(actor.id);
+  }
+});
