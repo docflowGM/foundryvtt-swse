@@ -27,7 +27,7 @@ export function buildSurveyLedgerPatch({ actor, selection, transactionId, level,
     const rec = committed[key];
     if (!rec?.payload || rec.payload.surveyKind !== rec.surveyKind) continue;
     const events = buildCompletionEvents({
-      payload: rec.payload, transactionId, actorLevel: lvl, completedAt, preview: rec.preview === true,
+      payload: rec.payload, transactionId, actorLevel: lvl, completedAt, preview: rec.preview === true, releaseChannel: rec.releaseChannel ?? null,
       goals: rec.goals || [], existingEvents: ledger, answerDetails: rec.answerDetails || {}, tagEvidence: rec.tagEvidence || [], typed: rec.typed || {}, coverage: rec.coverage || null,
     });
     ledger = mergeEvents(ledger, events).events;

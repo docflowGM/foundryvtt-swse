@@ -110,7 +110,10 @@ test('SV-19 final editorial approval: exactly 77 approved phrases, 48 exclusions
   const expected = [...Object.values(a.methodKeys).map((p) => p.id), 'reflection.assessment.method', 'reflection.assessment.theme', 'mc.q6.choice.b', 'mc.q6.not.method_preference.1'].sort();
   assert.deepEqual([...approved].sort(), expected, 'no unrelated Q6 dialogue was promoted');
   assert.ok(q6c.neutral.frame.opening.editorialStatus === 'draft_text' && Object.values(q6c.mentors).every((m) => m.opening.editorialStatus === 'draft_text'), 'the neutral frame and every Mentor script stay draft');
-  const states = Object.values(man.surveys).flatMap((s) => Object.values(s)); assert.equal(states.length, 42); assert.ok(states.every((c) => c.releaseState === 'withheld'), 'all 42 scopes stay withheld');
+  const states = Object.values(man.surveys).flatMap((s) => Object.values(s)); assert.equal(states.length, 42);
+  // Owner authorisation (alpha test): exactly the five foundation-class L1 scopes are 'alpha'; every other scope stays withheld.
+  assert.deepEqual(Object.entries(man.surveys.l1).filter(([, c]) => c.releaseState === 'alpha').map(([k]) => k).sort(), ['jedi', 'noble', 'scoundrel', 'scout', 'soldier']);
+  assert.equal(states.filter((c) => c.releaseState === 'alpha').length, 5); assert.ok(states.filter((c) => c.releaseState !== 'alpha').every((c) => c.releaseState === 'withheld'), 'all other 37 scopes stay withheld');
   const Q6 = await import(u(`${dir}/resolvers/reflection-q6.js`)); const E2 = await import(u(`${dir}/actor-evidence.js`));
   const ev = E2.projectActorEvidence(actor([A, B])); const prov = { items: { [K1]: [entry(A), entry(B)] }, skills: {}, attributes: {}, snapshot: 's' };
   const r = Q6.resolveQ6({ surveyKind: 'prestige', pack: prPack, draft: { answers: {} }, qid: 'q6', ctx: { destinationClassId: 'ace_pilot', evidenceRevision: 'r' }, runtime: { evidence: ev, events: [], observedBias: { [K1]: 5 }, observedProvenance: prov }, archetypeLookup: () => null, preview: false });

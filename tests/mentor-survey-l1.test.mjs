@@ -181,8 +181,16 @@ test('L1-13 only mechanics.species.required restricts children (certified); unkn
 });
 
 test('SV-09 release gate: with no preview every class is unavailable (withheld + draft); GM-only preview is explicit', () => {
+  // Owner-authorised ALPHA release of the five foundation-class L1 surveys: playable, but as preview-provenance on the 'alpha' channel.
   for (const c of CLASSES) {
     const ctl = start(c, ['species-human'], { preview: false });
+    assert.notEqual(ctl.view().phase, 'unavailable', c); assert.equal(ctl.availability.available, true); assert.equal(ctl.availability.alpha, true);
+    assert.equal(ctl.preview, true, 'alpha answers are preview-provenance (never influence weights)');
+  }
+  // A manifest that still withholds the scope keeps it unavailable (the pre-alpha behaviour).
+  const withheldManifest = { surveys: { l1: Object.fromEntries(CLASSES.map((c) => [c, { releaseState: 'withheld', reason: 'withheld' }])) } };
+  for (const c of CLASSES) {
+    const ctl = start(c, ['species-human'], { preview: false, manifest: withheldManifest });
     assert.equal(ctl.view().phase, 'unavailable'); assert.equal(ctl.availability.available, false);
   }
   const rel = { surveys: { l1: { jedi: { releaseState: 'released' } } } };

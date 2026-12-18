@@ -358,7 +358,9 @@ export class FeatStep extends ProgressionStepPlugin {
 
     // UI state
     this._selectedFeatItem = null;       // The actual feat item for display
-    this._noChoicesAvailable = false;     // safety net for zero-option steps
+    this._noChoicesAvailable = false;     // READY with zero legal options (see _canWaiveEmpty: never for a required chargen general feat)
+    this._hydration = { state: 'idle', reason: null, message: '' };   // idle | loading | ready | failed — never collapsed into an empty array
+    this._enterToken = 0;                 // invalidates a superseded onStepEnter (stale async results cannot overwrite newer state)
     this._catalogUnavailable = false;     // true when FeatRegistry has no hydrated feat catalog
     this._catalogUnavailableMessage = ''; // player-facing explanation for catalog outages
 
@@ -379,10 +381,50 @@ export class FeatStep extends ProgressionStepPlugin {
   // Lifecycle
   // ---------------------------------------------------------------------------
 
+  /** Hydration contract read by the shell: Next/auto-advance are refused unless state === 'ready'. */
+  getHydrationState() {
+    return { ...this._hydration };
+  }
+
+  _setHydration(state, reason = null, message = '') {
+    this._hydration = { state, reason, message };
+  }
+
+  /**
+   * A READY step with zero legal options may be waived — except a required chargen general feat: zero legal choices is not a rules-based
+   * waiver, so it blocks (and the finalizer refuses it) instead of silently granting nothing.
+   */
+  _canWaiveEmpty() {
+    if (!this._noChoicesAvailable) return false;
+    const chargenGeneral = this._slotType !== 'class' && (this._mode ?? 'chargen') === 'chargen' && Number(this._requiredFeatCount || 0) > 0;
+    return !chargenGeneral;
+  }
+
+  async retryHydration(shell) {
+    await this.onStepEnter(shell);
+    await shell?.requestRender?.({ preserveScroll: true, reason: 'feat-retry-hydration', regions: ['work-surface', 'utility', 'footer'] });
+  }
+
   async onStepEnter(shell) {
+    const token = ++this._enterToken;
+    this._setHydration('loading', null, 'Loading feats…');
+    this._mode = shell?.mode || shell?.progressionSession?.mode || 'chargen';
+    try {
+      await this._hydrateStep(shell, token);
+    } catch (error) {
+      if (token !== this._enterToken) return;
+      swseLogger.error('[FeatStep] Hydration failed; the step stays blocked until it succeeds', { error: error?.message || String(error), stepId: this.descriptor?.stepId || null });
+      this._setHydration('failed', 'exception', localizeProgressionText('SWSE.Progression.Feat.Messages.CatalogHydrationFailed'));
+      this._legalFeats = [];
+      this._noChoicesAvailable = false;   // a failure is NOT "no choices"
+    }
+  }
+
+  async _hydrateStep(shell, token) {
     // Ensure registry loaded
     if (!FeatRegistry.isBuilt && typeof FeatRegistry.build === 'function') {
       await FeatRegistry.build();
+      if (token !== this._enterToken) return;
     }
 
     // Load tag/bucket mapping (cached after first load)
@@ -395,6 +437,7 @@ export class FeatStep extends ProgressionStepPlugin {
       });
       this._mapping = null;
     }
+    if (token !== this._enterToken) return;
 
     // Load canonical normalized feats from registry and reattach mapping tags for current page state
     this._allFeats = (FeatRegistry.list?.() || [])
@@ -429,12 +472,25 @@ export class FeatStep extends ProgressionStepPlugin {
     try {
       legalFeats = await this._getLegalFeats(shell.actor, shell);
     } catch (error) {
-      swseLogger.error('[FeatStep] Failed to compute legal feats; degrading to empty state instead of hard-blocking progression', {
+      if (token !== this._enterToken) return;
+      // A failed lookup is a FAILED hydration (blocking, retryable) — never "no legal choices" and never a waived entitlement.
+      swseLogger.error('[FeatStep] Failed to compute legal feats; step blocked until retry', {
         error: error?.message || String(error),
         stepId: this.descriptor?.stepId || null,
         actor: shell?.actor?.name || null,
       });
-      legalFeats = [];
+      this._legalFeats = [];
+      this._noChoicesAvailable = false;
+      this._setHydration('failed', 'legal-feats-exception', localizeProgressionText('SWSE.Progression.Feat.Messages.CatalogHydrationFailed'));
+      return;
+    }
+    if (token !== this._enterToken) return;
+    if (this._catalogUnavailable) {
+      // An empty registry is not "zero legal feats": the catalog itself did not hydrate.
+      this._legalFeats = [];
+      this._noChoicesAvailable = false;
+      this._setHydration('failed', 'catalog-empty', this._catalogUnavailableMessage || 'The feat catalog did not load.');
+      return;
     }
     this._legalFeats = legalFeats;
     this._noChoicesAvailable = legalFeats.length === 0;
@@ -448,7 +504,11 @@ export class FeatStep extends ProgressionStepPlugin {
     });
 
     // Get suggested feats (pass shell so suggestion engine sees chargen choices)
-    this._suggestedFeats = await this._getSuggestedFeats(shell.actor, legalFeats, shell);
+    // Recommendations never hide the legal pool: a failure/empty result leaves the legal feats selectable.
+    let suggested = [];
+    try { suggested = await this._getSuggestedFeats(shell.actor, legalFeats, shell); } catch (err) { swseLogger.warn('[FeatStep] Suggestions unavailable; legal feats remain selectable', err?.message || err); }
+    if (token !== this._enterToken) return;
+    this._suggestedFeats = suggested;
     this._ensureDefaultFocusedFeat();
 
     // Group feats by category. Legal-only is the default; Show All uses hydrated feats with status flags.
@@ -468,6 +528,7 @@ export class FeatStep extends ProgressionStepPlugin {
 
     // Enable mentor
     shell.mentor.askMentorEnabled = true;
+    this._setHydration('ready');
   }
 
   async onDataReady(shell) {
@@ -558,13 +619,20 @@ export class FeatStep extends ProgressionStepPlugin {
       return true;
     }
 
+    if (action === 'retry-feat-hydration') {
+      event?.preventDefault?.();
+      await this.retryHydration(shell);
+      return true;
+    }
+
     if (action === 'toggle-show-all-feats') {
       event?.preventDefault?.();
       if (!Array.isArray(this._allFeats) || this._allFeats.length === 0) {
         this._catalogUnavailable = true;
         this._catalogUnavailableMessage = localizeProgressionText('SWSE.Progression.Feat.Messages.CatalogUnavailableSkippable');
         this._showAll = false;
-        this._noChoicesAvailable = true;
+        this._noChoicesAvailable = false;
+        this._setHydration('failed', 'catalog-empty', this._catalogUnavailableMessage);
         ui?.notifications?.warn?.(localizeProgressionText('SWSE.Progression.Feat.Messages.CatalogUnavailableWarning'));
         await shell?.requestRender?.({ preserveScroll: true, reason: 'feat-show-all-catalog-unavailable', regions: ['work-surface', 'utility'] });
         return true;
@@ -1991,7 +2059,7 @@ export class FeatStep extends ProgressionStepPlugin {
   getSelection() {
     const selected = [...(this._selectedFeatIds || [])];
     const requiredCount = Math.max(0, Number(this._requiredFeatCount || 0));
-    const skippedForNoChoices = !!this._noChoicesAvailable;
+    const skippedForNoChoices = !!this._canWaiveEmpty();
     const isComplete = skippedForNoChoices || selected.length >= requiredCount;
     return {
       selected,
@@ -2603,7 +2671,8 @@ export class FeatStep extends ProgressionStepPlugin {
     // Safety net: if there are no legal choices, step is auto-valid/skippable
     const selectedCount = (this._selectedFeatIds || []).length;
     const requiredCount = Math.max(0, Number(this._requiredFeatCount || 0));
-    if (!this._noChoicesAvailable && selectedCount < requiredCount) {
+    if (this._hydration.state === 'loading' || this._hydration.state === 'failed') issues.push(this._hydration.message || 'The feat list is still loading.');
+    else if (!this._canWaiveEmpty() && selectedCount < requiredCount) {
       const remaining = requiredCount - selectedCount;
       issues.push(localizeProgressionText('SWSE.Progression.Feat.Validation.SelectMoreFeats', { count: remaining }));
     }
@@ -2616,7 +2685,15 @@ export class FeatStep extends ProgressionStepPlugin {
   }
 
   getBlockingIssues() {
-    if (this._noChoicesAvailable) {
+    // 'idle' = never entered (unit-level use); 'loading'/'failed' are the real bypass risks and always block. The shell additionally
+    // refuses Next unless getHydrationState().state === 'ready'.
+    if (this._hydration.state === 'loading' || this._hydration.state === 'failed') {
+      return [this._hydration.message || 'The feat list is still loading. Please wait or retry.'];
+    }
+    if (this._noChoicesAvailable && !this._canWaiveEmpty()) {
+      return ['No legal feats were found for a required selection. This cannot be skipped; ask your GM to review.'];
+    }
+    if (this._canWaiveEmpty()) {
       return [];
     }
     const selectedCount = (this._selectedFeatIds || []).length;
@@ -2632,7 +2709,7 @@ export class FeatStep extends ProgressionStepPlugin {
    * PHASE 3 UX: Specific, actionable explanation for why Next is blocked
    */
   getBlockerExplanation() {
-    if (this._noChoicesAvailable) {
+    if (this._canWaiveEmpty()) {
       return null;
     }
     const selectedCount = (this._selectedFeatIds || []).length;
@@ -2679,7 +2756,7 @@ export class FeatStep extends ProgressionStepPlugin {
   // ---------------------------------------------------------------------------
 
   getRemainingPicks() {
-    if (this._noChoicesAvailable) {
+    if (this._canWaiveEmpty()) {
       const slotTypeLabel = this._slotType === 'class' ? localizeProgressionText('SWSE.Progression.Feat.Slot.ClassFeat') : localizeProgressionText('SWSE.Progression.Feat.Slot.GeneralFeat');
       const reason = this._catalogUnavailable ? localizeProgressionText('SWSE.Progression.Feat.Slot.CatalogUnavailable') : localizeProgressionText('SWSE.Progression.Feat.Slot.NoLegalOptions');
       return [{ label: `${slotTypeLabel}: ${reason}`, count: 0, total: 0, selected: 0, isWarning: false }];
@@ -2700,7 +2777,7 @@ export class FeatStep extends ProgressionStepPlugin {
     const slotTypeLabel = this._slotType === 'class' ? localizeProgressionText('SWSE.Progression.Feat.Slot.Class') : localizeProgressionText('SWSE.Progression.Feat.Slot.General');
 
     let statusText = '';
-    if (this._noChoicesAvailable) {
+    if (this._canWaiveEmpty()) {
       statusText = this._catalogUnavailable
         ? localizeProgressionText('SWSE.Progression.Feat.Footer.CatalogUnavailableSafeToSkip', { type: slotTypeLabel })
         : localizeProgressionText('SWSE.Progression.Feat.Footer.NoLegalOptionsSafeToSkip', { type: slotTypeLabel });
@@ -2718,7 +2795,7 @@ export class FeatStep extends ProgressionStepPlugin {
     return {
       mode: 'feat-selection',
       statusText,
-      isComplete: this._noChoicesAvailable || selectedCount >= requiredCount,
+      isComplete: this._hydration.state === 'ready' && (this._canWaiveEmpty() || selectedCount >= requiredCount),
       slotType: this._slotType,
     };
   }
