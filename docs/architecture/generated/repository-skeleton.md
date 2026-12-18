@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `af0a76e7a2bacb43ecaa7f3ac5f78bc5cef3bfb79fa4bd80eb5145d4b3019180`
-- Tracked files: **8723**; directories: **681**; graph nodes: **8495**; graph edges: **29839**
+- Source tree digest: `0daeb6680b7b3fa6a347c55ac5f680e03d90a2f663ee71343ece9f140f15e28a`
+- Tracked files: **8563**; directories: **651**; graph nodes: **8335**; graph edges: **29787**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,11 +10,11 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2253 |
-| `docs` | 1659 |
-| `tests` | 1279 |
+| `docs` | 1501 |
+| `tests` | 1278 |
 | `data` | 1110 |
 | `assets` | 929 |
-| `tools` | 601 |
+| `tools` | 600 |
 | `templates` | 513 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -37,17 +37,17 @@
 | progression | 571 |
 | mentor-suggestion | 552 |
 | combat | 471 |
-| droids | 467 |
+| droids | 466 |
 | talents | 464 |
 | ui-shell | 428 |
 | equipment | 389 |
-| force | 351 |
-| npc-followers | 347 |
+| force | 346 |
 | dev-tooling | 307 |
 | species | 266 |
 | not-in-census | 228 |
 | actor-core | 214 |
 | galactic-profiles | 208 |
+| npc-followers | 193 |
 | games | 185 |
 | store-economy | 178 |
 | customization | 171 |
@@ -161,20 +161,19 @@ data/  (1110)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1659)
+docs/  (1501)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1386)
+  audits/  (1228)
     architecture-census/  (17)
     combat-tab-ux/  (3)
-    core26-npc-reconstruction/  (75)
     droids/  (119)
     evidence/  (2)
     force-v2/  (36)
     galactic-profiles-v3-audit-scripts/  (11)
     generated/  (116)
     integration/  (3)
-    npc-reconstruction/  (103)
+    npc-reconstruction/  (20)
     reconciliation-v2-phase0-repro/  (3)
     transaction-integrity/  (60)
     vehicles/  (133)
@@ -465,7 +464,7 @@ templates/  (513)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1279)
+tests/  (1278)
   contract-gap-specs/  (11)
   fixtures/  (15)
     skill-engine/  (1)
@@ -473,7 +472,7 @@ tests/  (1279)
   helpers/  (35)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (601)
+tools/  (600)
   architecture-census/  (22)
   architecture-context/  (10)
   assets/  (1)
@@ -487,7 +486,6 @@ tools/  (601)
   lib/  (33)
   mentor-survey/  (18)
   migrations/  (2)
-  npc-rebuild/  (1)
   phase-5c-ratchet/  (2)
   playtest-bot/  (32)
     core/  (7)
