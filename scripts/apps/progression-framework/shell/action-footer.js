@@ -49,6 +49,7 @@ export class ActionFooter {
     const warnings = currentPlugin?.getWarnings?.(shell) ?? [];
     const remainingPicks = currentPlugin?.getRemainingPicks?.(shell) ?? [];
     const footerOverride = currentPlugin?.getFooterConfig?.(shell) ?? {};
+    const attributeControls = currentPlugin?.getAttributeFooterConfig?.(shell) ?? null;
 
     // PHASE 3 UX: Get specific blocker explanation from plugin
     const blockerExplanation = blockingIssues.length > 0
@@ -108,6 +109,10 @@ export class ActionFooter {
       warnings,
       status,
       explanation,
+      attributeControls: attributeControls ? {
+        ...attributeControls,
+        blocker: blockingIssues[0] || null,
+      } : null,
       // PHASE 3 UX: Specific explanation when blocked
       blockerExplanation,
     };

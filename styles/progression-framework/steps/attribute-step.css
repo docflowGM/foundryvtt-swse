@@ -1521,3 +1521,20 @@
 .progression-shell .prog-attribute-surface--v2 > .prog-attr-v2-header {
   display: none !important;
 }
+
+/* Method selection stays first; reroll remains near its generation method,
+   while shared shell action-footer owns all remaining allocation actions. */
+.prog-attribute-surface--v2 .prog-attr-v2-method-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 5px;
+}
+.prog-attribute-surface--v2 .prog-attr-v2-reroll {
+  min-width: 72px;
+  white-space: nowrap;
+  align-self: stretch;
+}
+@container prog-attr-v2 (max-width: 390px) {
+  .prog-attribute-surface--v2 .prog-attr-v2-method-bar { grid-template-columns: 1fr; }
+}

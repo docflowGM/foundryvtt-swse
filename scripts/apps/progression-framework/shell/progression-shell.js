@@ -121,6 +121,8 @@ export class ProgressionShell extends SWSEApplicationV2 {
       'toggle-utility-bar'(e, t)  { return this._onToggleUtilityBar(e, t); },
       'toggle-summary-panel'(e, t) { return this._onToggleSummaryPanel(e, t); },
       'ask-mentor'(e, t)          { return this._onAskMentor(e, t); },
+      'attribute-lock'(e, t)      { return this._onStepAction(e, t); },
+      'attribute-auto-assign'(e, t) { return this._onStepAction(e, t); },
       'next-step'(e, t)           { return this._onNextStep(e, t); },
       'previous-step'(e, t)       { return this._onPreviousStep(e, t); },
       'confirm-step'(e, t)        { return this._onConfirmStep(e, t); },
@@ -2273,7 +2275,9 @@ export class ProgressionShell extends SWSEApplicationV2 {
     const enabled = !!plugin && !isIntro;
 
     this.mentor.askMentorEnabled = enabled;
-    this.mentor.askMentorHidden = !enabled;
+    // Attribute Step presents the SAME Ask Mentor action in the fixed action
+    // footer. Hide its top-rail duplicate only for that step.
+    this.mentor.askMentorHidden = !enabled || typeof plugin?.getAttributeFooterConfig === 'function';
     this.mentor.mentorMode = mode || 'context-only';
   }
 
