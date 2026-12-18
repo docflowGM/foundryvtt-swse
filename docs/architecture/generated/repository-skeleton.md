@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `41693f404d05fe0e471bbf1a4a04bd9fb5fc23044419d64792de2f9122a1d37a`
-- Tracked files: **8725**; directories: **681**; graph nodes: **8496**; graph edges: **29841**
+- Source tree digest: `1310029906039b2e1203a2ccac1ad87829d53cf9d6ebb6b24d2e82139390a1cf`
+- Tracked files: **8730**; directories: **681**; graph nodes: **8501**; graph edges: **29868**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2253 |
-| `docs` | 1659 |
-| `tests` | 1280 |
+| `scripts` | 2255 |
+| `docs` | 1660 |
+| `tests` | 1282 |
 | `data` | 1110 |
 | `assets` | 929 |
 | `tools` | 602 |
@@ -34,7 +34,7 @@
 |---|---:|
 | feats | 784 |
 | vehicles | 776 |
-| progression | 571 |
+| progression | 575 |
 | mentor-suggestion | 552 |
 | combat | 471 |
 | droids | 467 |
@@ -60,7 +60,7 @@
 | governance | 90 |
 | holonet | 89 |
 | compendium-packs | 77 |
-| testing | 69 |
+| testing | 70 |
 | data-registries | 66 |
 | houserules | 48 |
 | rolls | 45 |
@@ -161,10 +161,10 @@ data/  (1110)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1659)
+docs/  (1660)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1386)
+  audits/  (1387)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -201,7 +201,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2253)
+scripts/  (2255)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -256,7 +256,7 @@ scripts/  (2253)
     followers/  (6)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (870)
+  engine/  (872)
     HP/  (3)
     abilities/  (36)
     actions/  (6)
@@ -291,7 +291,7 @@ scripts/  (2253)
     mentor/  (33)
     npc-legal-review/  (2)
     poison/  (3)
-    progression/  (164)
+    progression/  (166)
     registries/  (3)
     repair/  (1)
     resolution/  (1)
@@ -465,9 +465,9 @@ templates/  (513)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1280)
+tests/  (1282)
   contract-gap-specs/  (11)
-  fixtures/  (15)
+  fixtures/  (16)
     skill-engine/  (1)
     ti4a/  (5)
   helpers/  (35)

@@ -157,6 +157,8 @@ export function resolveTelekineticProdigyBonusSlots(shell, actor, options = {}) 
  * @param {Actor} actor - The actor
  * @returns {Promise<Object>} { total, remaining, reasons, source }
  */
+const _unavailableWarned = new Set();
+
 export async function resolveForcePowerEntitlements(shell, actor) {
   const sessionId = shell?.sessionId || 'unknown';
   const actorName = actor?.name || 'unknown';
@@ -425,12 +427,17 @@ export async function resolveForcePowerEntitlements(shell, actor) {
               if (entitlements && (entitlements.selectable ?? entitlements.total)) {
                 totalEntitlements = entitlements.selectable ?? entitlements.total;
                 reasons.push(`Force Power triggers detected: ${totalEntitlements}`);
+              } else if (entitlements && typeof entitlements === 'object') {
+                // Resolver ran and reported ZERO selectable Force Powers: a valid result (e.g. a Soldier with no Force Training), not a failure.
+                diagnostics.engineDetection.message = 'engine detection succeeded: zero entitlements';
+                swseLogger.debug(`[ForceSuiteResolution.ForcePower] No Force Power entitlement for ${actorName}`, { sessionId, classModel: classModel.name });
               } else {
-                swseLogger.warn(`[ForceSuiteResolution.ForcePower] Engine detection failed for ${actorName}`, {
-                  sessionId,
-                  classModel: classModel.name,
-                  entitlements,
-                });
+                // No data at all: the resolver is unavailable / not ready. Warn once per session+class, not on every evaluation.
+                const warnKey = `${sessionId}::${classModel.name}`;
+                if (!_unavailableWarned.has(warnKey)) {
+                  _unavailableWarned.add(warnKey);
+                  swseLogger.warn(`[ForceSuiteResolution.ForcePower] Force power resolver returned no data for ${actorName}`, { sessionId, classModel: classModel.name });
+                }
               }
             } catch (engineErr) {
               diagnostics.engineDetection = {

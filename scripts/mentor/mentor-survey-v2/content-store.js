@@ -83,6 +83,7 @@ export function evaluateScopeRelease(manifest, surveyKind, scopeId, { preview = 
   const entry = manifest?.surveys?.[surveyKind]?.[scopeId];
   if (!entry) return { playable: false, reason: 'no_release_entry' };
   if (entry.releaseState === RELEASE_STATE.RELEASED) return { playable: true, reason: 'released' };
+  if (entry.releaseState === RELEASE_STATE.ALPHA) return { playable: true, reason: 'alpha_release', alpha: true };
   if (preview === true) return { playable: true, reason: 'editorial_preview' };
   return { playable: false, reason: entry.reason || 'withheld' };
 }

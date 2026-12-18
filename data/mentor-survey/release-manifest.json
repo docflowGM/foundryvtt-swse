@@ -6,24 +6,24 @@
   "surveys": {
     "l1": {
       "jedi": {
-        "releaseState": "withheld",
-        "reason": "Withheld: Q1-Q5 text is draft_text and awaiting owner line-approval; answer-to-tag mappings uncertified (see docs/design/mentor-survey-v2/06)."
+        "releaseState": "alpha",
+        "reason": "ALPHA (owner-authorised for alpha testing): Q1-Q5 text is still draft_text and answer-to-tag mappings are uncertified; answers are recorded with preview/alpha provenance and do not feed recommendation weights."
       },
       "noble": {
-        "releaseState": "withheld",
-        "reason": "Withheld: Q1-Q5 text is draft_text and awaiting owner line-approval; answer-to-tag mappings uncertified (see docs/design/mentor-survey-v2/06)."
+        "releaseState": "alpha",
+        "reason": "ALPHA (owner-authorised for alpha testing): Q1-Q5 text is still draft_text and answer-to-tag mappings are uncertified; answers are recorded with preview/alpha provenance and do not feed recommendation weights."
       },
       "scoundrel": {
-        "releaseState": "withheld",
-        "reason": "Withheld: Q1-Q5 text is draft_text and awaiting owner line-approval; answer-to-tag mappings uncertified (see docs/design/mentor-survey-v2/06)."
+        "releaseState": "alpha",
+        "reason": "ALPHA (owner-authorised for alpha testing): Q1-Q5 text is still draft_text and answer-to-tag mappings are uncertified; answers are recorded with preview/alpha provenance and do not feed recommendation weights."
       },
       "scout": {
-        "releaseState": "withheld",
-        "reason": "Withheld: Q1-Q5 text is draft_text and awaiting owner line-approval; answer-to-tag mappings uncertified (see docs/design/mentor-survey-v2/06)."
+        "releaseState": "alpha",
+        "reason": "ALPHA (owner-authorised for alpha testing): Q1-Q5 text is still draft_text and answer-to-tag mappings are uncertified; answers are recorded with preview/alpha provenance and do not feed recommendation weights."
       },
       "soldier": {
-        "releaseState": "withheld",
-        "reason": "Withheld: Q1-Q5 text is draft_text and awaiting owner line-approval; answer-to-tag mappings uncertified (see docs/design/mentor-survey-v2/06)."
+        "releaseState": "alpha",
+        "reason": "ALPHA (owner-authorised for alpha testing): Q1-Q5 text is still draft_text and answer-to-tag mappings are uncertified; answers are recorded with preview/alpha provenance and do not feed recommendation weights."
       }
     },
     "multiclass": {

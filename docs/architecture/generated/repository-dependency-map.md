@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `41693f404d05fe0e…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `1310029906039b2e…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -8,7 +8,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| actor-core | 214 | infrastructure (39), combat (25), ui-shell (25), governance (17) | `scripts/governance/actor-engine/actor-engine.js` (480)<br>`scripts/actors/derived/derived-calculator.js` (42)<br>`scripts/actors/derived/level-split.js` (35) | `docs/architecture/v2-contracts/B-ACT-actor-core.md` |
+| actor-core | 214 | infrastructure (39), combat (25), ui-shell (25), governance (17) | `scripts/governance/actor-engine/actor-engine.js` (482)<br>`scripts/actors/derived/derived-calculator.js` (42)<br>`scripts/actors/derived/level-split.js` (35) | `docs/architecture/v2-contracts/B-ACT-actor-core.md` |
 | abilities-effects | 125 | infrastructure (29), actor-core (11), combat (7), equipment (7) | `scripts/engine/abilities/AbilityEngine.js` (42)<br>`scripts/engine/effects/modifiers/ModifierEngine.js` (39)<br>`scripts/engine/effects/modifiers/ModifierTypes.js` (22) | `docs/architecture/v2-contracts/B-ABL-abilities-effects.md` |
 | classes | 129 | infrastructure (2), force (1), houserules (1), progression (1) | `scripts/data/classes-db.js` (26)<br>`scripts/engine/registries/classes-registry.js` (23)<br>`scripts/data/class-normalizer.js` (14) | `docs/architecture/v2-contracts/B-CLS-classes.md` |
 | species | 266 | infrastructure (6), actor-core (3), combat (3), skills (3) | `scripts/engine/registries/species-registry.js` (38)<br>`scripts/species/species-variant-profile.js` (23)<br>`scripts/engine/species/rage-engine.js` (11) | `docs/architecture/v2-contracts/B-SPC-species.md` |
@@ -19,7 +19,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| progression | 571 | infrastructure (201), mentor-suggestion (66), actor-core (56), force (33) | `scripts/engine/progression/utils/snapshot-manager.js` (45)<br>`scripts/apps/progression-framework/shell/progression-reconciler.js` (31)<br>`scripts/apps/progression-framework/shell/progression-finalizer.js` (26) | `docs/architecture/v2-contracts/B-PRG-progression.md` |
+| progression | 575 | infrastructure (201), mentor-suggestion (66), actor-core (57), force (33) | `scripts/engine/progression/utils/snapshot-manager.js` (45)<br>`scripts/apps/progression-framework/shell/progression-reconciler.js` (31)<br>`scripts/apps/progression-framework/shell/progression-finalizer.js` (27) | `docs/architecture/v2-contracts/B-PRG-progression.md` |
 | mentor-suggestion | 552 | infrastructure (107), progression (31), actor-core (14), force (8) | `scripts/engine/suggestion/SuggestionService.js` (26)<br>`scripts/engine/mentor/mentor-dialogues.js` (18)<br>`scripts/mentor/mentor-survey-v2/contract.js` (17) | `docs/architecture/v2-contracts/B-MEN-mentor-suggestion.md` |
 
 ## Skills, feats, talents and Force
@@ -86,7 +86,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| testing | 69 | — | — | — |
+| testing | 70 | — | — | — |
 | dev-tooling | 307 | infrastructure (7), droids (3), actor-core (2), progression (2) | `scripts/debug/item-editor-trace.js` (5)<br>`scripts/debug/contract-warning-helper.js` (2)<br>`scripts/tools/force-suggestion-utils.js` (2) | — |
 | documentation | 150 | progression (4), classes (2), testing (2) | — | — |
 | repo-config | 17 | — | — | — |

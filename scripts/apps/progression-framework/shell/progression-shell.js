@@ -376,6 +376,8 @@ export class ProgressionShell extends SWSEApplicationV2 {
     // Diagnostics: proves onDataReady is activation-scoped, not paint-scoped.
     this._onDataReadyCalls = 0;
     this._stepActivationToken = 0;
+    this._navigationInFlight = null;   // single-flight guard for Next/Back
+    this._stepHydrating = false;       // true while the active step's onStepEnter is pending
 
     // Position centering tracking — initialize EARLY so first render knows this is a new open
     this._didStartupCenter = false;
@@ -2157,6 +2159,10 @@ export class ProgressionShell extends SWSEApplicationV2 {
       return true;
     }
 
+    // The destination is "hydrating" until onStepEnter settles. Next / auto-advance are refused meanwhile, and a stale activation (the
+    // token moved on) can never clear a newer step's flag.
+    const hydrationToken = this._stepActivationToken;
+    this._stepHydrating = true;
     try {
       await plugin.onStepEnter(this);
       this._syncLegacyCommittedSelectionsFromSession();
@@ -2220,6 +2226,9 @@ export class ProgressionShell extends SWSEApplicationV2 {
       }
       this._activeStepEnterContext = null;
       return false;
+    }
+    finally {
+      if (hydrationToken === this._stepActivationToken) this._stepHydrating = false;
     }
   }
 
@@ -3825,6 +3834,8 @@ export class ProgressionShell extends SWSEApplicationV2 {
 
   _getAutoAdvanceReadiness(plugin, { stepId = null } = {}) {
     if (!plugin || this.isProcessing) return { ready: false, reason: 'no-plugin-or-processing' };
+    if (this._navigationInFlight || this._stepHydrating) return { ready: false, reason: 'navigation-in-flight' };
+    { const hydration = plugin.getHydrationState?.(); if (hydration?.state && hydration.state !== 'ready') return { ready: false, reason: 'step-not-hydrated' }; }
 
     let config = null;
     try {
@@ -3988,9 +3999,34 @@ export class ProgressionShell extends SWSEApplicationV2 {
     await this.navigateToStep(stepIndex, { source: 'footer-chip' });
   }
 
+  /**
+   * Navigation single-flight. A second Next/Back while a transition (or the destination step's asynchronous hydration) is still running is
+   * REJECTED, never queued: `currentStepIndex` moves to the destination before its `onStepEnter` finishes, so a stale duplicate request would
+   * otherwise evaluate the destination step's blocking issues against its un-hydrated defaults and skip a mandatory selection.
+   */
+  _beginNavigation(kind) {
+    if (this._navigationInFlight || this._stepHydrating) {
+      swseLogger.debug('[ProgressionShell] Navigation request rejected (transition in flight)', {
+        kind, inFlight: !!this._navigationInFlight, hydrating: !!this._stepHydrating, stepId: this.steps?.[this.currentStepIndex]?.stepId ?? null,
+      });
+      return false;
+    }
+    this._navigationInFlight = kind;
+    return true;
+  }
+
   async _onNextStep(event, target) {
     if (target) this._cancelAutoAdvance('manual-next');
     if (this.isProcessing) return;
+    if (!this._beginNavigation('next')) return;
+    try {
+      return await this._onNextStepImpl(event, target);
+    } finally {
+      this._navigationInFlight = null;
+    }
+  }
+
+  async _onNextStepImpl(event, target) {
     if (this.currentStepIndex >= this.steps.length - 1) {
       await this._onConfirmStep(event, target);
       return;
@@ -4002,6 +4038,12 @@ export class ProgressionShell extends SWSEApplicationV2 {
     if (currentPlugin) {
       let blockingIssues = [];
       try {
+        // Pending / failed hydration is a block of its own: "not loaded yet" must never read as "nothing to choose".
+        const hydration = currentPlugin.getHydrationState?.();
+        if (hydration && hydration.state && hydration.state !== 'ready') {
+          ui.notifications.warn(hydration.message || 'This step is still loading its choices. Please wait or retry.');
+          return;
+        }
         blockingIssues = currentPlugin.getBlockingIssues?.() ?? [];
       } catch (err) {
         swseLogger.error(`[ProgressionShell] getBlockingIssues failed for ${currentDescriptor?.stepId}:`, err);
@@ -4046,6 +4088,15 @@ export class ProgressionShell extends SWSEApplicationV2 {
 
   async _onPreviousStep(event, target) {
     this._cancelAutoAdvance('previous-step');
+    if (!this._beginNavigation('previous')) return;
+    try {
+      return await this._onPreviousStepImpl(event, target);
+    } finally {
+      this._navigationInFlight = null;
+    }
+  }
+
+  async _onPreviousStepImpl(event, target) {
     // Prevent back-navigation past first step
     if (this.currentStepIndex <= 0) {
       swseLogger.log('[ProgressionShell] Back-navigation blocked at first active step');
@@ -4237,6 +4288,13 @@ export class ProgressionShell extends SWSEApplicationV2 {
       } else {
         swseLogger.error('[ProgressionShell] Finalization failed', result.error);
         ui.notifications.error(`Progression failed: ${result.error}`);
+        // A refused chargen finalization names the unfinished step: take the player there (no actor mutation has occurred).
+        if (result.chargenIncomplete && result.firstStepId) {
+          const index = this.steps.findIndex((d) => d.stepId === result.firstStepId);
+          if (index >= 0 && index !== this.currentStepIndex) {
+            try { await this.navigateToStep(index, { source: 'finalize-refused' }); } catch (navErr) { swseLogger.warn('[ProgressionShell] Could not navigate to the unfinished step', navErr); }
+          }
+        }
       }
     } catch (error) {
       swseLogger.error('[ProgressionShell._onFinalizeProgression] Unexpected error', error);

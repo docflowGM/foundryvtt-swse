@@ -34,7 +34,7 @@ export function createL1Flow(classId) {
 export function l1Availability({ pack, manifest, classId, preview = false }) {
   if (!pack?.mentors?.[classId]) return { available: false, reason: 'unknown_class' };
   const rel = evaluateScopeRelease(manifest, 'l1', classId, { preview });
-  return rel.playable ? { available: true, reason: rel.reason } : { available: false, reason: rel.reason };
+  return rel.playable ? { available: true, reason: rel.reason, ...(rel.alpha ? { alpha: true } : {}) } : { available: false, reason: rel.reason };
 }
 
 /* ------------------------------ Q2 ordering ------------------------------ */
