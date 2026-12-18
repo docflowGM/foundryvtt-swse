@@ -128,7 +128,7 @@ function normalizeName(name) {
  * @param {boolean} includeStubs - Include stub archetypes
  * @returns {Object} Flattened archetypes
  */
-function flattenArchetypes(data, includeStubs = false) {
+export function flattenArchetypes(data, includeStubs = false) {
   const flat = {};
   const classes = data.classes || {};
 
