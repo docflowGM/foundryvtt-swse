@@ -479,3 +479,35 @@ untyped stack; Scion of Dorin is unchanged (+5 only against a natural hazard, ne
 Unchanged: target matching, `isModifierAllowedInContext`, predicates, dodge isolation for flat-footed (`onlyDodge`), the static-sheet policy and the call sites. Evidence: `tests/feat-amend17-defense-state-typed-stacking.test.mjs` (failure-first until this change: two equal morale Will bonuses gave +4; the greatest of two morale bonuses applies; the atlatl/cesta gate is intact).
 
 **Not claimed.** This fixes stacking only among modifiers read by this one state reader. Stacking between this reader and the other defense channels (adjustments, equipment, active effects, `getContextualReflexBonus`) is not asserted and remains an open cross-channel question. It does not certify species-bonus consumers, and it does not retype Thick Skin (that needs ECG-003 Part A to land first).
+
+## Certification amendment P5C-RATCHET-AMEND-21 — declared cover/prone consumed in attack resolution (DRAFT, 2026-12-18)
+
+**Authority and status.** The project owner requested completing the outstanding combat repair work on 2026-12-18. This is a draft implementation for final owner review, **not live Foundry certification or permission to merge without acceptance testing**. The earlier proposed amendment is superseded where its mechanical scope conflicted with this review.
+
+| Protected file | Change | Guardrail |
+|---|---|---|
+| `scripts/combat/rolls/attacks.js` | `declaredTargetStatusFor`, `getTargetDefense`, `resolveTargetContext`, and pre-spend `rollAttack` Total Cover gate | Reuses `CombatStatusResolver` as the only declared-status authority; highest cover wins; prone follows selected attack branch; no state mutation, duplicated defensive-mode effect, or new bonus calculator. |
+
+**Specific correctness safeguards.** Declared cover is read independently from optional contextual cover before the two are max-merged, preventing a contextual ordinary-cover value from hiding declared Improved Cover. Suppression zeroes only cover and leaves Dodge/Mobility/other contextual defenses and prone intact. A missing weapon/attack mode does not guess a ranged prone bonus. Both character and vehicle attack domains honor Total Cover before costs, subject to an explicit GM override or cover-suppressing context. The actual selected weapon and branch are propagated to `resolveTargetContext` for later hit resolution. Manual-target adjudication is unchanged.
+
+**Previous protection:** `P5C-RATCHET-AMEND-13` at SHA-256 `5065e6b217b796f7873632e7a56cbcaac94c87e74d4cc8137e4d9cd102cdb42e`. The exception records both prior hash and reference, with an exact new SHA-256. The fixed baseline is not rewritten.
+
+**Evidence:** `tests/combat-declared-status-attack-resolution.test.mjs` now exercises the actual attack resolver rather than skipping; `tests/class-command-cover.test.mjs` is adapted to the extended max-merge contract. The pre-spend guard receives an ordering assertion. `tests/phase-5c-ratchet-protected-contracts.test.mjs` admits only this exact-source amendment. CI and live Foundry acceptance are separate gates.
+
+**Not yet certified:** live Foundry v13/v14 combat, active-effect double-counting on the Combat display, guide-projectile post-launch target state, and broad combat regression certification.
+
+**AMEND-21 Total Cover follow-up:** Protected `scripts/combat/combat-status.js` now distinguishes ignoring a cover *bonus* from having line of effect. Declared Total Cover remains blocking even when an attack suppresses cover; an explicit GM override remains supported. Fixed baseline SHA-256 `488b2177c8c40a2f20f615a4056c7d979601188a9869105cd07673e4ed79c1ab`; exact-content exception SHA-256 `15244c7e394dab7e8210384c1ae7f898bac3e827492565955b70b43b35126fab`. Source evidence: `tests/combat-declared-status-attack-resolution.test.mjs`.
+
+### AMEND-21 owner clarification — advisory spatial adjudication (2026-12-18)
+
+The project owner explicitly directed that geometry, line of effect and spatial judgments are **advisory only** and adjudicated by the GM and players. Supersedes earlier AMEND-21 wording that automatically blocked attack resolution because Total Cover was declared. The combat status resolver now exposes `requiresAdjudication` rather than a hard attack lock. The attack pipeline shows an informational warning but does not cancel attack rolls, spend requests or resource operations for spatial reasons. Declared numerical cover and prone modifiers continue to apply to Reflex; the system does not infer those states from token placement, walls or LoS.
+
+Protected exact-source fingerprints under AMEND-21: `combat-status.js` = `c03698cbfbb1b4ea885f06d630786cf0b58073403dba4ebd2bd8e0f824b45071`; `attacks.js` = `dbaca12201bfe20e61b20452ce527b74e038e971d8e0fe58b2c4c68fa8081832`. Original fixed baselines remain unchanged. The branch remains a draft; live Foundry certification belongs to the project owner.
+
+### AMEND-21 — Command Cover uses declarations, never scene geometry
+
+The owner explicitly barred geometry/spatial computation. The previous `class-command-cover.js` measured token positions, grid sizes, elevation and disposition, and therefore violated the advisory-only tactical policy. It now applies the printed Command Cover cap using only an explicit `combatStatus.commandCoverAdjacentAllies` count set in the Combat panel (shared actor status flag via ActorEngine). No declaration means zero bonus; a player/GM can update the count as tactical circumstances change. No adjacency or range is inferred. `sceneCommandCoverBonus` remains as a deprecated compatibility alias that reads declarations, never the canvas. These bonuses are cover bonuses: they do not stack with other cover and are suppressed only when an attack ignores cover.
+
+Protected hashes (AMEND-21): `scripts/engine/combat/class-command-cover.js` `8bec909057381b15bf5797e0346420a450fe795dba508f916a354f9ec9fc0179`; `scripts/combat/combat-status.js` `f5c0ff42881d91c7f8a843fb530965ae2ad18378faf1a4b7564c178c5d524d59`; `scripts/combat/rolls/attacks.js` `653b886a105677da937694259757c5d572d6b00dacd0712b31256c5a1ae60eed`. Fixed baseline hashes are retained. `tests/class-command-cover.test.mjs` exercises cap, absent/invalid declarations, eligibility and source contract.
+
+**AMEND-21 resolved option flags follow-up:** The canonical `rollAttack` now passes `CombatOptionResolver.collectAttackModifiers` output to `resolveTargetContext`. The shared `isSuppressCoverContext` reads the resolved `flags['suppresses.coverBonus']` / `flags['suppresses.cover']` fields, removing numeric declared and Command Cover as requested by the published option. Prone and other independent Reflex contributions remain; Total Cover remains GM/player advisory. Ratchet exceptions are exact-content for `scripts/combat/rolls/attacks.js` (`b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad`) and `scripts/combat/combat-status.js` (`0d7a48694bc624ca92d18c1e455c58187bccedeb90039a16a365d9e47f4c6fa7`).

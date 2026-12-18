@@ -16,9 +16,21 @@
       </select>
     </label>
     <div class="swse-combat-status-help {{#if combatStatus.coverIsTotal}}is-warning{{/if}}">
-      <strong>Note:</strong> Cover is declared by the player or GM. The system applies the chosen defense modifier, but does not calculate line of sight, walls, or safe zones.
+      <strong>Note:</strong> Cover is declared by the player or GM. The system applies chosen numerical modifiers, not geometry or line of effect. Total Cover is advisory and never blocks an attack roll.
     </div>
   </div>
+
+  {{#if combatStatus.commandCoverCap}}
+    <div class="swse-combat-status-section">
+      <label>Command Cover — qualifying allies declared by GM/player
+        <input type="number" min="0" max="99" step="1"
+          data-action="swse-combat-command-cover-allies"
+          value="{{combatStatus.commandCoverAdjacentAllies}}"
+          {{#unless combatStatus.canEdit}}disabled{{/unless}}>
+      </label>
+      <small>+{{combatStatus.commandCoverBonus}} Reflex Cover (cap +{{combatStatus.commandCoverCap}}); update whenever circumstances change. No geometry automation.</small>
+    </div>
+  {{/if}}
 
   <div class="swse-combat-status-section">
     <div class="swse-combat-status-heading">

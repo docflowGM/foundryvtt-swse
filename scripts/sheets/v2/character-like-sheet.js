@@ -76,6 +76,7 @@ import { GrappleLegalityEngine } from "/systems/foundryvtt-swse/scripts/engine/c
 import { showRollModifiersDialog } from "/systems/foundryvtt-swse/scripts/rolls/roll-config.js";
 import { SWSEActiveEffectsManager } from "/systems/foundryvtt-swse/scripts/combat/active-effects-manager.js";
 import { CombatStatusResolver } from "/systems/foundryvtt-swse/scripts/combat/combat-status.js";
+import { commandCoverLimit, declaredCommandCoverBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/class-command-cover.js";
 import { PanelContextBuilder } from "/systems/foundryvtt-swse/scripts/sheets/v2/context/PanelContextBuilder.js";
 import { XP_LEVEL_THRESHOLDS } from "/systems/foundryvtt-swse/scripts/engine/shared/xp-system.js";
 import { PANEL_REGISTRY } from "/systems/foundryvtt-swse/scripts/sheets/v2/context/PANEL_REGISTRY.js";
@@ -150,7 +151,7 @@ function buildCombatStatusViewModel(actor, { canEdit = true } = {}) {
     { value: 'none', label: 'None', bonusLabel: '—' },
     { value: 'cover', label: 'Cover', bonusLabel: '+5 REF' },
     { value: 'improved', label: 'Improved', bonusLabel: '+10 REF' },
-    { value: 'total', label: 'Total', bonusLabel: 'BLOCK' }
+    { value: 'total', label: 'Total', bonusLabel: 'GM review' }
   ].map((option) => ({ ...option, selected: status.cover === option.value }));
 
   const defensiveModes = [
@@ -169,6 +170,8 @@ function buildCombatStatusViewModel(actor, { canEdit = true } = {}) {
     defensiveNormalMode,
     defensiveStanceModes,
     coverIsTotal: status.cover === 'total',
+    commandCoverCap: commandCoverLimit(actor),
+    commandCoverBonus: declaredCommandCoverBonus(actor),
     attackLocked: status.defensiveMode === 'fullDefense',
     attackLockLabel: 'Full Defense is active. Attacks are locked until this mode is cleared or the GM overrides it.',
     coverLabel: coverOptions.find((option) => option.selected)?.label || 'None',
@@ -193,7 +196,22 @@ function buildEffectiveDefensesViewModel(actor, defensePanel = null) {
   const rows = defenses.map((def) => {
     const defenseType = mapDefenseType(def);
     const base = Number(def?.total ?? 10) || 10;
-    const resolved = CombatStatusResolver.resolveTargetDefense(actor, defenseType, base, { attackType: 'ranged' });
+    // Cover and stance are attack-independent; prone is not (+5 ranged, -5 melee).
+    // Show both attack contexts when they differ; do not mutate the stored base defense.
+    const resolvedRanged = CombatStatusResolver.resolveTargetDefense(actor, defenseType, base, { attackType: 'ranged' });
+    const resolvedMelee = CombatStatusResolver.resolveTargetDefense(actor, defenseType, base, { attackType: 'melee' });
+    const attackDependent = defenseType === 'reflex' && resolvedRanged.value !== resolvedMelee.value;
+    const resolved = attackDependent ? {
+      ...resolvedRanged,
+      mods: resolvedRanged.mods.filter(m => m.key !== 'prone'),
+      adjustment: resolvedRanged.adjustment - (resolvedRanged.mods.find(m => m.key === 'prone')?.value ?? 0),
+      value: null
+    } : resolvedRanged;
+    if (attackDependent) resolved.value = base + resolved.adjustment;
+    const variants = attackDependent ? [
+      { label: 'vs Ranged', value: resolvedRanged.value, valueLabel: formatSignedValue(resolvedRanged.value - base) },
+      { label: 'vs Melee', value: resolvedMelee.value, valueLabel: formatSignedValue(resolvedMelee.value - base) }
+    ] : [];
     const chips = Array.isArray(resolved.mods) ? resolved.mods.map((mod) => ({
       key: mod.key || 'mod',
       label: mod.label || 'Modifier',
@@ -211,7 +229,10 @@ function buildEffectiveDefensesViewModel(actor, defensePanel = null) {
       effective: Number(resolved.value ?? base) || base,
       adjustment: Number(resolved.adjustment ?? 0) || 0,
       boosted: (Number(resolved.adjustment ?? 0) || 0) > 0,
-      blocked: resolved.blocked === true,
+      blocked: false,
+      requiresAdjudication: resolved.requiresAdjudication === true,
+      variants,
+      hasVariants: variants.length > 0,
       chips,
       parts: [
         { label: 'Base', value: 10, readonly: true },
@@ -4029,6 +4050,26 @@ const forcePoints = [];
           ui?.notifications?.error?.('Failed to update prone state.');
         }
         return;
+      }
+    }, { signal });
+
+    // A qualifying ally is a GM/player declaration, not inferred from the map.
+    html.addEventListener('change', async (event) => {
+      const input = event.target.closest?.('[data-action="swse-combat-command-cover-allies"]');
+      if (!input || input.disabled) return;
+      const count = Number(input.value);
+      if (!Number.isInteger(count) || count < 0 || count > 99) {
+        ui?.notifications?.warn?.('Declare a whole number of qualifying allies (0–99).');
+        return;
+      }
+      try {
+        await CombatStatusResolver.setStatus(this.actor, {
+          commandCoverAdjacentAllies: count, source: 'combat-tab-command-cover-declaration'
+        });
+        await this.requestSurfaceRender({ reason: 'combat-status-command-cover' });
+      } catch (err) {
+        swseLogger.warn('[SWSEV2CharacterSheet] Failed to declare Command Cover allies:', err);
+        ui?.notifications?.error?.('Failed to update Command Cover declaration.');
       }
     }, { signal });
 

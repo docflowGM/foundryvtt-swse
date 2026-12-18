@@ -212,10 +212,12 @@
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "5065e6b217b796f7873632e7a56cbcaac94c87e74d4cc8137e4d9cd102cdb42e",
-      "approvalRef": "P5C-RATCHET-AMEND-13",
-      "approvedBy": "project owner (single-attack Force Point correction authorized 2026-12-14; EXT-8 provenance 2026-12-11; ECG-025 part C 2026-12-11); ordinary attack reroll ruling and implementation authorized 2026-12-14",
-      "reason": "EXT-8: rollAttack builds the committed attack provenance (actor, execution id, weapon identity, Force Point result this call committed), passes it to the reroll-option builder and persists it on the attack message and result. Also carries the ECG-025 part C change (P5C-RATCHET-AMEND-07): resolveTargetContext and getTargetDefense add the defender's contextual Reflex bonus. EXT-8b (P5C-RATCHET-AMEND-12): rollAttack adds the Force Point die it committed (fpTx.result) to the attack total exactly once, records includedInTotal true, and keeps the die out of the formula rerolls start from. EXT-8c (P5C-RATCHET-AMEND-13): rollAttack returns rerollFormula (the formula without the committed Force Point die) so a full-attack entry records the formula an ordinary reroll starts from. Review fix (still P5C-RATCHET-AMEND-12): the committed die is added only when it is a positive integer number, the same isDieResult rule the provenance authority uses (\"4\", [4], null, 0 and fractions add nothing)."
+      "sha256": "b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad",
+      "approvalRef": "P5C-RATCHET-AMEND-21",
+      "approvedBy": "project owner clarified no spatial enforcement; this draft also threads existing option cover suppression through the shared defense authority",
+      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged. Command Cover uses only explicitly declared ally count, no canvas geometry. Combat status stores the declaration and roll time reads it for numeric bonus. The attack resolver now receives CombatOptionResolver's resolved suppresses.coverBonus/suppresses.cover flags, so numerical cover suppression is effective without losing prone, Dodge or related defenses.",
+      "previousSha256": "653b886a105677da937694259757c5d572d6b00dacd0712b31256c5a1ae60eed",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-21 (draft enforcing Total Cover)"
     },
     {
       "path": "scripts/engine/combat/dodge-designation.js",
@@ -280,6 +282,22 @@
       "approvalRef": "P5C-RATCHET-AMEND-16",
       "approvedBy": "project owner (ECG-003 Part A approved 2026-12-15)",
       "reason": "ECG-003 Part A: PassiveAdapter keeps a hardcoded validTypes list parallel to ModifierType; it gains \"species\" so a species-typed passive modifier (Thick Skin once retyped) is accepted instead of rejected. Nothing else changes."
+    },
+    {
+      "path": "scripts/combat/combat-status.js",
+      "sha256": "0d7a48694bc624ca92d18c1e455c58187bccedeb90039a16a365d9e47f4c6fa7",
+      "approvalRef": "P5C-RATCHET-AMEND-21",
+      "approvedBy": "project owner clarified no spatial enforcement; this draft also threads existing option cover suppression through the shared defense authority",
+      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged. Command Cover uses only explicitly declared ally count, no canvas geometry. Combat status stores the declaration and roll time reads it for numeric bonus. The attack resolver now receives CombatOptionResolver's resolved suppresses.coverBonus/suppresses.cover flags, so numerical cover suppression is effective without losing prone, Dodge or related defenses.",
+      "previousSha256": "f5c0ff42881d91c7f8a843fb530965ae2ad18378faf1a4b7564c178c5d524d59",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-21 (draft enforcing Total Cover)"
+    },
+    {
+      "path": "scripts/engine/combat/class-command-cover.js",
+      "sha256": "8bec909057381b15bf5797e0346420a450fe795dba508f916a354f9ec9fc0179",
+      "approvalRef": "P5C-RATCHET-AMEND-21",
+      "approvedBy": "project owner clarified no geometry or spatial auto-adjudication 2026-12-18; draft pending acceptance",
+      "reason": "Remove map-based Command Cover adjacency inference; only GM/player declared qualifying ally counts may generate the published cap-limited cover bonus."
     }
   ],
   "middlewareRegistrations": [

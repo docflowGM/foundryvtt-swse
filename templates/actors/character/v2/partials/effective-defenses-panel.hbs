@@ -24,7 +24,7 @@
         </div>
         <div class="swse-effective-defense-total">
           <strong>{{#if row.blocked}}BLOCK{{else}}{{row.effective}}{{/if}}</strong>
-          <span>{{#if row.blocked}}total cover{{else}}effective{{/if}}</span>
+          <span>{{#if row.requiresAdjudication}}GM adjudicates{{else if row.blocked}}blocked{{else}}effective{{/if}}</span>
         </div>
       </div>
     {{/each}}

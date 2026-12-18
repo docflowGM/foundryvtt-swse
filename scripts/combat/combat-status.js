@@ -17,6 +17,7 @@ export const DEFAULT_COMBAT_STATUS = Object.freeze({
   cover: 'none',              // none | partial | cover | improved | total
   defensiveMode: 'normal',    // normal | fightingDefensively | fullDefense
   prone: false,
+  commandCoverAdjacentAllies: 0, // GM/player-declared qualifying count; no spatial inference
   fightDef: false,            // compatibility alias
   fullDef: false              // compatibility alias
 });
@@ -67,7 +68,9 @@ export function isSuppressCoverContext(context = {}) {
     || context?.combatOptions?.suppressesCover === true
     || context?.combatOptions?.ignoreCover === true
     || context?.optionModifiers?.suppressesCover === true
-    || context?.optionModifiers?.ignoreCover === true;
+    || context?.optionModifiers?.ignoreCover === true
+    || context?.optionModifiers?.flags?.['suppresses.coverBonus'] === true
+    || context?.optionModifiers?.flags?.['suppresses.cover'] === true;
 }
 
 function hasFightingDefensivelyEffect(actor) {
@@ -88,7 +91,9 @@ export const CombatStatusResolver = {
       defensiveMode,
       fightDef: defensiveMode === 'fightingDefensively',
       fullDef: defensiveMode === 'fullDefense',
-      prone: raw.prone === true
+      prone: raw.prone === true,
+      commandCoverAdjacentAllies: Number.isInteger(raw.commandCoverAdjacentAllies) && raw.commandCoverAdjacentAllies >= 0
+        ? Math.min(99, raw.commandCoverAdjacentAllies) : 0
     };
   },
 
@@ -106,7 +111,10 @@ export const CombatStatusResolver = {
       ...patch,
       cover: normalizeCover(patch.cover ?? current.cover),
       defensiveMode: resetConditions ? 'normal' : normalizeDefensiveMode(patch.defensiveMode, rawForMode),
-      prone: resetConditions ? false : (patch.prone ?? current.prone ?? false)
+      prone: resetConditions ? false : (patch.prone ?? current.prone ?? false),
+      commandCoverAdjacentAllies: Number.isInteger(patch.commandCoverAdjacentAllies)
+        ? Math.max(0, Math.min(99, patch.commandCoverAdjacentAllies))
+        : current.commandCoverAdjacentAllies
     };
     next.fightDef = next.defensiveMode === 'fightingDefensively';
     next.fullDef = next.defensiveMode === 'fullDefense';
@@ -150,14 +158,15 @@ export const CombatStatusResolver = {
     const cover = reflexDefense ? this.getCover(actor, context) : 'none';
     const coverSuppressed = isSuppressCoverContext(context);
     const mods = [];
-    let blocked = false;
-
-    if (reflexDefense && !coverSuppressed) {
+    // Declared Total Cover describes the table's tactical fiction; the system
+    // never judges geometry or line of effect, and never forbids an attack on this basis.
+    const requiresAdjudication = reflexDefense && cover === 'total'
+      && context.overrideTotalCover !== true && context.gmOverrideTotalCover !== true;
+    if (reflexDefense && cover === 'total') {
+      mods.push({ key: 'cover', label: 'Total Cover — GM adjudication', value: 0, advisory: requiresAdjudication });
+    } else if (reflexDefense && !coverSuppressed) {
       const coverBonus = COVER_BONUSES[cover] ?? 0;
-      if (cover === 'total') {
-        blocked = context.overrideTotalCover !== true && context.gmOverrideTotalCover !== true;
-        mods.push({ key: 'cover', label: 'Total Cover', value: 0, blocked: true });
-      } else if (coverBonus) {
+      if (coverBonus) {
         mods.push({ key: 'cover', label: cover === 'improved' ? 'Improved Cover' : cover === 'partial' ? 'Partial Cover' : 'Cover', value: coverBonus });
       }
     }
@@ -187,7 +196,8 @@ export const CombatStatusResolver = {
       mods,
       cover,
       coverSuppressed,
-      blocked
+      requiresAdjudication,
+      blocked: false // Cover is advisory; no attack permission is inferred from spatial declarations.
     };
   },
 
