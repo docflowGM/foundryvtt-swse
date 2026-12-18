@@ -18,6 +18,7 @@
 import { registerCommandLauncher } from "/systems/foundryvtt-swse/scripts/commands/register-commands.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { computeCenteredPosition } from "/systems/foundryvtt-swse/scripts/utils/sheet-position.js";
+import { resolveChargenCompletion, isJudgedActorType, CHARGEN_STATES } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js";
 import { ProgressionDocumentTargetPolicy } from "./policies/progression-document-target-policy.js";
 import { ActorAbilityBridge } from "/systems/foundryvtt-swse/scripts/adapters/ActorAbilityBridge.js";
 import { ShellRouter } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellRouter.js";
@@ -119,6 +120,14 @@ function _isChargenIncomplete(actor, options = {}) {
   const supportedTypes = ProgressionDocumentTargetPolicy.getSupportedActorTypes();
   if (!supportedTypes.includes(actor.type)) {
     return false; // Not a progression-eligible type
+  }
+
+  // Characters and playable droids: the SHARED completion resolver decides (explicit completion evidence + a consistent
+  // class-level ledger). Level, a class item, a name or ability scores are NOT proof that chargen was finished.
+  // A conflicting record is handled by the caller (launchProgression refuses); it never counts as "incomplete".
+  if (isJudgedActorType(actor.type)) {
+    const resolution = resolveChargenCompletion(actor);
+    return !resolution.canAdvance && resolution.state !== CHARGEN_STATES.CONFLICT;
   }
 
   const system = actor.system;
@@ -322,6 +331,16 @@ export async function launchProgression(actor, options = {}) {
   }
 
   const isChargenIncomplete = _isChargenIncomplete(actor, options);
+
+  // Inconsistent progression records (e.g. level 2 with one class level) are neither chargen nor level-up material.
+  if (isJudgedActorType(actor.type) && !options.reconcile && !['follower', 'reconcile', 'freeAdd'].includes(options.mode)) {
+    const resolution = resolveChargenCompletion(actor);
+    if (resolution.state === CHARGEN_STATES.CONFLICT) {
+      ui?.notifications?.warn?.('This character\'s progression records are inconsistent. Level-up is blocked until a GM reviews it.');
+      SWSELogger.warn('[Progression Entry] Refused: conflicting progression records', { actor: actor.id, problems: resolution.problems });
+      return;
+    }
+  }
 
   if (!isChargenIncomplete && _isOwnerSyncedMinion(actor)) {
     ui?.notifications?.info?.('Minions do not level up manually. They automatically sync as nonheroic NPCs at owner heroic level - 2.');

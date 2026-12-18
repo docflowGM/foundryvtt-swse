@@ -87,6 +87,7 @@ import { applyForceKnowledgePostApply, buildForceKnowledgePostApplyEntry } from 
 import { choiceCandidates, firstScalar } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/choice-candidates.js';
 import { ProgressionMetadataPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/progression-metadata-plan-builder.js';
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
+import { assertLevelUpEligible } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
 
 /* -------------------------------------------------------------------------- */
 /* PHASE 4 consolidation helpers                                              */
@@ -420,6 +421,18 @@ export class ProgressionFinalizer {
       }
 
       this._assertNpcProgressionAuthority(sessionState, actor);
+
+      // LEVEL-UP ELIGIBILITY (fail closed, BEFORE anything is compiled, prompted or applied): an ordinary level-up may only
+      // be finalized for a character whose chargen completion is recorded and whose class-level ledger is consistent. This is
+      // the authoritative gate; the UI routing above it is a convenience, never the boundary. Reconciliation sessions are the
+      // approved repair workflow and are exempt.
+      if (sessionState.mode === 'levelup' && !this._isReconciliationSession(sessionState)) {
+        const eligibility = assertLevelUpEligible(actor);
+        if (!eligibility.ok) {
+          swseLogger.error('[ProgressionFinalizer] Refusing level-up for an actor without verified chargen completion', { actorId: actor.id, code: eligibility.code, problems: eligibility.resolution?.problems });
+          return { success: false, committed: false, chargenIncomplete: true, code: eligibility.code, error: `${eligibility.message} Nothing was changed.` };
+        }
+      }
 
       // PHASE 1: Validate readiness
       this._validateReadiness(sessionState);

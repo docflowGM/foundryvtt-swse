@@ -138,6 +138,7 @@ import { SWSEGrappling } from "/systems/foundryvtt-swse/scripts/combat/systems/g
 import { CombatWorkflowRegistry, markWorkflowRouted } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-registry.js";
 import { FULL_ATTACK_PACKAGES } from "/systems/foundryvtt-swse/scripts/combat/multi-attack.js";
 import { addItemEditorTrace, installItemEditorTrace, summarizeActorItems } from "/systems/foundryvtt-swse/scripts/debug/item-editor-trace.js";
+import { resolveProgressionAction } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
 
 
 
@@ -1673,10 +1674,10 @@ const forcePoints = [];
     // Character Level Checks
     const level = actor.system.level ?? 1;
     const isLevel0 = level === 0;
-    const chargenCompleted = actor.getFlag?.('foundryvtt-swse', 'chargen.completed') === true
-      || system?.progression?.chargenComplete === true
-      || system?.swse?.chargenComplete === true
-      || Number(level) > 0;
+    // Level > 0 is NOT proof that chargen finished. The shared resolver decides (explicit completion evidence + consistent
+    // class-level ledger); the same resolver drives the button label/route below and the central surface guard.
+    const progressionAction = resolveProgressionAction(actor);
+    const chargenCompleted = progressionAction.resolution.canAdvance;
 
     // DIAGNOSTIC: Log level info (disabled to reduce console spam)
     // swseLogger.debug('[CHARGEN DEBUG] Character level info:', {
@@ -2083,6 +2084,7 @@ const forcePoints = [];
       isGM,
       isLevel0,
       chargenCompleted,
+      progressionAction: { kind: progressionAction.surfaceId, label: progressionAction.label, state: progressionAction.resolution.state },
       buildMode,
       actionEconomy,
       combatStatus,
@@ -2182,6 +2184,7 @@ const forcePoints = [];
       isGM,
       isLevel0,
       chargenCompleted,
+      progressionAction: { kind: progressionAction.surfaceId, label: progressionAction.label, state: progressionAction.resolution.state },
       buildMode,
       actionEconomy,
       combatStatus,
@@ -3285,12 +3288,12 @@ const forcePoints = [];
           surfaceId = 'chargen';
         } else {
           // cmd-levelup: mirror Home/Training app routing
-          const sys = this.actor?.system ?? {};
-          const chargenCompleted = this.actor?.getFlag?.('foundryvtt-swse', 'chargen.completed') === true
-            || sys?.progression?.chargenComplete === true
-            || sys?.swse?.chargenComplete === true
-            || Number(sys.level ?? 1) > 0;
-          surfaceId = chargenCompleted ? 'progression' : 'chargen';
+          const action = resolveProgressionAction(this.actor);
+          if (action.surfaceId === 'review') {
+            ui?.notifications?.warn?.('This character\'s progression records are inconsistent (level vs class levels). Ask a GM to review the character record before leveling up.');
+            return;
+          }
+          surfaceId = action.surfaceId;
         }
         await this.setSurface(surfaceId, {
           source: 'sheet',

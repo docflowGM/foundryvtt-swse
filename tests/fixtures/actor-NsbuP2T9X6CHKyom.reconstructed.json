@@ -1,0 +1,29 @@
+{
+  "_note": "RECONSTRUCTED from the owner's written description of fvtt-Actor-actor-NsbuP2T9X6CHKyom.json (Foundry 14.361 / SWSE 4.3.0). The original export was not available to this session; replace this file with the verbatim export (kept unmodified) when it is committed. Only fields named in the report are modelled.",
+  "_id": "NsbuP2T9X6CHKyom",
+  "type": "character",
+  "name": "Reconstructed Affected Actor",
+  "system": {
+    "level": 2,
+    "progression": {
+      "chargenComplete": null,
+      "classLevels": [{ "classId": "noble", "level": 1 }],
+      "lastLeveledClass": { "className": "Noble", "classLevel": 1, "characterLevel": 2 }
+    },
+    "hp": { "value": 14, "max": 14 },
+    "forcePoints": { "value": 6, "max": 6 }
+  },
+  "items": [
+    { "_id": "cls1", "type": "class", "name": "Noble", "system": { "level": 1 } },
+    { "_id": "tal1", "type": "talent", "name": "Try Your Luck", "system": {} }
+  ],
+  "flags": {
+    "foundryvtt-swse": {
+      "progression": {
+        "chargen": { "session": { "currentStepId": "profile-archetype", "completedStepIds": [] } },
+        "levelup": { "completed": { "completed": true, "mode": "levelup", "source": "progression-finalizer" } }
+      },
+      "progressionCertifications": { "levelup-session": { "outcome": "certified", "grants": [{ "type": "talent", "name": "Try Your Luck", "characterLevel": 1 }] } }
+    }
+  }
+}
