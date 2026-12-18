@@ -597,7 +597,7 @@ export class ProfileReviewStep extends GalacticProfileBaseStep {
     // modification (a changed draft must be re-evaluated). A refused compile is never cached, so a transient
     // authority failure cannot leave a profile permanently unavailable.
     const session = shell.progressionSession;
-    const key = `${profile.profileId}@${profile.revision}|${session.subtype}|${app?.digest ?? ''}|${session.lastModifiedAt ?? ''}`;
+    const key = `${profile.profileId}@${profile.revision}|${session.subtype}|${app?.digest ?? ''}|${session.getSelectionRevision?.() ?? session.lastModifiedAt ?? ''}`;
     if (this._compiledCache?.key === key) return this._compiledCache.compiled;
     const compiled = await GalacticProfileService.compileForShell(shell, profile.profileId);
     this._compiledCache = compiled?.ok ? { key, compiled } : null;

@@ -297,3 +297,23 @@ test('refused business-step activation stays on Review without falsely reporting
   assert.equal(calls.persist, 0, 'a failed activation must not persist an invalid destination');
   assert.equal(calls.render, 0, 'a failed activation must not request a successful-navigation repaint');
 });
+
+test('Review compile cache is invalidated by monotonic session selection revision, even within one timestamp', async () => {
+  const { shell } = await makeShell('actor');
+  const review = step(ProfileReviewStep, 'profile-review', shell);
+  const profile = doc.profiles.find(p => p.profileId === 'noble_leader');
+  const previous = GalacticProfileService.compileForShell;
+  let calls = 0;
+  GalacticProfileService.compileForShell = async () => ({ ok: true, verdict: 'ready', calls: ++calls });
+  try {
+    shell.progressionSession.lastModifiedAt = 100;
+    assert.equal((await review._compiled(shell, profile)).calls, 1);
+    assert.equal((await review._compiled(shell, profile)).calls, 1, 'unchanged revision reused');
+    shell.progressionSession._selectionRevision = (shell.progressionSession.getSelectionRevision() || 0) + 1;
+    // Two commits can share a millisecond. Last-modified timestamp is intentionally unchanged.
+    shell.progressionSession.lastModifiedAt = 100;
+    assert.equal((await review._compiled(shell, profile)).calls, 2, 'new selection revision triggers a fresh compile');
+  } finally {
+    GalacticProfileService.compileForShell = previous;
+  }
+});
