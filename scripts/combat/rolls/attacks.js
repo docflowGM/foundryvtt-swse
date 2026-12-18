@@ -711,7 +711,7 @@ function contextualReflexBonus(target, options = {}) {
  * No persistent defense or combatStatus data is modified.
  */
 export function declaredTargetStatusFor(target, options = {}, ctx = null) {
-  if (!target) return { coverBonus: 0, proneAdjustment: 0, blocked: false, cover: 'none' };
+  if (!target) return { coverBonus: 0, proneAdjustment: 0, requiresAdjudication: false, blocked: false, cover: 'none' };
   const suppressesCover = isSuppressCoverContext(options) || isSuppressCoverContext(ctx);
   const weapon = options.weapon ?? ctx?.weapon ?? null;
   const attackType = options.attackType ?? ctx?.attackType ?? options.weaponRuntime?.branch
@@ -734,7 +734,8 @@ export function declaredTargetStatusFor(target, options = {}, ctx = null) {
   return {
     coverBonus: Math.max(coverValue(declared), coverValue(extra)),
     proneAdjustment: proneValue,
-    blocked: declared.blocked === true || extra?.blocked === true,
+    requiresAdjudication: declared.requiresAdjudication === true || extra?.requiresAdjudication === true,
+    blocked: false,
     cover: declared.cover
   };
 }
@@ -779,7 +780,7 @@ export function resolveTargetContext(options = {}, fallbackTarget = null) {
   const ordinaryCover = defenseType === 'reflex' && !suppressesCover ? Math.max(0, Number(ctx?.coverBonus || 0)) : 0;
   const declared = defenseType === 'reflex'
     ? declaredTargetStatusFor(target, options, ctx)
-    : { coverBonus: 0, proneAdjustment: 0, blocked: false, cover: 'none' };
+    : { coverBonus: 0, proneAdjustment: 0, requiresAdjudication: false, blocked: false, cover: 'none' };
   const coverBonus = Math.max(commandCover, ordinaryCover, declared.coverBonus);
   // Purely additive, opt-in adjustment on top of the canonical target
   // defense value -- e.g. a Grab/Grapple-specific Reflex resistance bonus
@@ -800,7 +801,7 @@ export function resolveTargetContext(options = {}, fallbackTarget = null) {
   const defenseValue = Number.isFinite(base) ? base + adjustment : base;
   return { target, targetName: target?.name ?? '', defenseType, defenseValue,
     mode: target ? 'token' : 'none', adjustment, coverBonus, commandCoverBonus: commandCover,
-    declaredCover: declared.cover, proneAdjustment: declared.proneAdjustment, totalCoverBlocked: declared.blocked };
+    declaredCover: declared.cover, proneAdjustment: declared.proneAdjustment, totalCoverAdvisory: declared.requiresAdjudication };
 }
 
 function buildReactionContextForAttack(attacker, defender, weapon, attackTotal) {
@@ -1079,15 +1080,14 @@ export async function rollAttack(actor, weapon, options = {}) {
     ui?.notifications?.error?.(ammoPreflight.message || `${weapon.name} does not have enough ammunition.`);
     return null;
   }
-  // An ordinary attack cannot target through declared Total Cover. Enforce this BEFORE
-  // action-option costs, preparation spends, ammo, vehicle launches or Force Point commitment.
-  // Both character and vehicle attack domains honor the same defender status authority.
+  // Total Cover is player/GM adjudication, not automatic geometry or a resource gate.
+  // Inform the table and continue the attack normally; only established mechanical
+  // costs and permissions can refuse execution.
   const coverTarget = getTargetActorFromOptions(rollOptions);
   if (coverTarget && declaredTargetStatusFor(coverTarget, {
     ...rollOptions, weapon, attackType: rollOptions.attackType ?? rollOptions.weaponRuntime?.branch ?? null
-  }, rollOptions.targetContext ?? null).blocked) {
-    ui?.notifications?.warn?.(`${coverTarget.name ?? 'The target'} has Total Cover; this attack is blocked unless the GM overrides it.`);
-    return null;
+  }, rollOptions.targetContext ?? null).requiresAdjudication) {
+    ui?.notifications?.info?.(`${coverTarget.name ?? 'The target'} has declared Total Cover. The GM and players adjudicate line of effect; the roll may proceed.`);
   }
   // WP5-C2 R4: the selection / opportunity / target-side / special-question steps above can await the player. Equipment may have changed meanwhile, so
   // the attack source is judged again, live, before the first expenditure.

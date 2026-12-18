@@ -5,7 +5,7 @@
   <div class="swse-cmb__strip">
     <div class="swse-cmb__cell is-init"><i>Init</i><b>{{numberFormat initiativeTotal decimals=0 sign=true}}</b><button type="button" class="swse-cmb__mini" data-action="roll-initiative" title="Roll initiative">Roll</button></div>
     {{#each effectiveDefenses.rows as |row|}}
-      <div class="swse-cmb__cell {{#if row.boosted}}is-boosted{{/if}} {{#if row.blocked}}is-blocked{{/if}}" title="{{row.abbrev}}: base {{row.base}}{{#if row.chips.length}}, modified by active status{{/if}}"><i>{{row.abbrev}}</i><b>{{#if row.blocked}}BLOCK{{else if row.hasVariants}}{{#each row.variants as |v|}}{{v.value}}{{#unless @last}}/{{/unless}}{{/each}}{{else}}{{row.effective}}{{/if}}</b>{{#if row.hasVariants}}<small>rng/mel</small>{{/if}}{{#if row.chips.length}}<small class="swse-cmb__modmark" aria-label="modified">±</small>{{/if}}</div>
+      <div class="swse-cmb__cell {{#if row.boosted}}is-boosted{{/if}} {{#if row.blocked}}is-blocked{{/if}}" title="{{row.abbrev}}: base {{row.base}}{{#if row.chips.length}}, modified by active status{{/if}}"><i>{{row.abbrev}}</i><b>{{#if row.blocked}}BLOCK{{else if row.hasVariants}}{{#each row.variants as |v|}}{{v.value}}{{#unless @last}}/{{/unless}}{{/each}}{{else}}{{row.effective}}{{/if}}</b>{{#if row.hasVariants}}<small>rng/mel</small>{{/if}}{{#if row.requiresAdjudication}}<small title="GM and players decide line of effect">GM review</small>{{/if}}{{#if row.chips.length}}<small class="swse-cmb__modmark" aria-label="modified">±</small>{{/if}}</div>
     {{/each}}
     <div class="swse-cmb__cell"><i>HP</i><b>{{healthPanel.hp.value}}/{{healthPanel.hp.max}}</b>{{#if healthPanel.hp.temp}}<small>+{{healthPanel.hp.temp}} temp</small>{{/if}}</div>
     <div class="swse-cmb__cell"><i>DT</i><b>{{derived.damageThreshold}}</b></div>
@@ -20,6 +20,9 @@
     <span>Stance <b>{{combatStatus.defensiveModeLabel}}</b></span>
     <span>Prone <b>{{#if combatStatus.prone}}Yes{{else}}No{{/if}}</b></span>
   </p>
+  {{#if combatStatus.coverIsTotal}}
+    <p class="swse-cmb__note" role="note">Total Cover is advisory: the GM and players decide whether an attack can reach the target. The system does not enforce geometry or block rolls.</p>
+  {{/if}}
 
   <details class="swse-cmb__more" data-cmb-details="status">
     <summary>Defensive Options</summary>

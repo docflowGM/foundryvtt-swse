@@ -497,3 +497,9 @@ Unchanged: target matching, `isModifierAllowedInContext`, predicates, dodge isol
 **Not yet certified:** live Foundry v13/v14 combat, active-effect double-counting on the Combat display, guide-projectile post-launch target state, and broad combat regression certification.
 
 **AMEND-21 Total Cover follow-up:** Protected `scripts/combat/combat-status.js` now distinguishes ignoring a cover *bonus* from having line of effect. Declared Total Cover remains blocking even when an attack suppresses cover; an explicit GM override remains supported. Fixed baseline SHA-256 `488b2177c8c40a2f20f615a4056c7d979601188a9869105cd07673e4ed79c1ab`; exact-content exception SHA-256 `15244c7e394dab7e8210384c1ae7f898bac3e827492565955b70b43b35126fab`. Source evidence: `tests/combat-declared-status-attack-resolution.test.mjs`.
+
+### AMEND-21 owner clarification — advisory spatial adjudication (2026-12-18)
+
+The project owner explicitly directed that geometry, line of effect and spatial judgments are **advisory only** and adjudicated by the GM and players. Supersedes earlier AMEND-21 wording that automatically blocked attack resolution because Total Cover was declared. The combat status resolver now exposes `requiresAdjudication` rather than a hard attack lock. The attack pipeline shows an informational warning but does not cancel attack rolls, spend requests or resource operations for spatial reasons. Declared numerical cover and prone modifiers continue to apply to Reflex; the system does not infer those states from token placement, walls or LoS.
+
+Protected exact-source fingerprints under AMEND-21: `combat-status.js` = `c03698cbfbb1b4ea885f06d630786cf0b58073403dba4ebd2bd8e0f824b45071`; `attacks.js` = `dbaca12201bfe20e61b20452ce527b74e038e971d8e0fe58b2c4c68fa8081832`. Original fixed baselines remain unchanged. The branch remains a draft; live Foundry certification belongs to the project owner.

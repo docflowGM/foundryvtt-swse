@@ -150,12 +150,12 @@ export const CombatStatusResolver = {
     const cover = reflexDefense ? this.getCover(actor, context) : 'none';
     const coverSuppressed = isSuppressCoverContext(context);
     const mods = [];
-    let blocked = false;
-
-    // Total Cover denies line of effect. Ordinary cover-bonus suppression never lifts it.
+    // Declared Total Cover describes the table's tactical fiction; the system
+    // never judges geometry or line of effect, and never forbids an attack on this basis.
+    const requiresAdjudication = reflexDefense && cover === 'total'
+      && context.overrideTotalCover !== true && context.gmOverrideTotalCover !== true;
     if (reflexDefense && cover === 'total') {
-      blocked = context.overrideTotalCover !== true && context.gmOverrideTotalCover !== true;
-      mods.push({ key: 'cover', label: 'Total Cover', value: 0, blocked });
+      mods.push({ key: 'cover', label: 'Total Cover — GM adjudication', value: 0, advisory: requiresAdjudication });
     } else if (reflexDefense && !coverSuppressed) {
       const coverBonus = COVER_BONUSES[cover] ?? 0;
       if (coverBonus) {
@@ -188,7 +188,8 @@ export const CombatStatusResolver = {
       mods,
       cover,
       coverSuppressed,
-      blocked
+      requiresAdjudication,
+      blocked: false // Cover is advisory; no attack permission is inferred from spatial declarations.
     };
   },
 

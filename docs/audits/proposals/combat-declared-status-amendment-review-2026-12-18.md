@@ -22,3 +22,7 @@ The already-proposed `docs/audits/proposals/combat-declared-status-attack-consum
 - Regression on all protected ratchet manifests/contract hashes before activating the previously skipped assertions.
 
 This review is based on the read-only `main` attack module and #1244 proposal. No live Foundry acceptance or changed combat code is claimed.
+
+## Superseding owner decision — advisory-only geometry (2026-12-18)
+
+The owner confirmed that the GM and players decide all spatial questions. No Total Cover early return or automatic line-of-effect prohibition belongs in the attack pipeline. The original proposed pre-spend Total Cover blocker is superseded. Declared numeric cover and prone values may be used for mechanical arithmetic; Total Cover is an advisory state and rolling remains available. See the AMEND-21 contract record and regression tests.

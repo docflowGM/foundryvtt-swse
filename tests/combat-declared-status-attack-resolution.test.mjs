@@ -66,11 +66,12 @@ attackTest('cover + prone combine; cover does not stack with other cover', () =>
 attackTest('cover suppression ignores declared cover but not prone', () => {
   assert.equal(getTargetReflex(defender({ cover: 'cover', prone: true }), { ...ranged, suppressesCover: true }), 17);
 });
-attackTest('total cover blocks; override lifts the block', () => {
-  const t = defender({ cover: 'total' });
-  assert.equal(declaredTargetStatusFor(t, ranged).blocked, true);
-  assert.equal(declaredTargetStatusFor(t, { ...ranged, gmOverrideTotalCover: true }).blocked, false);
-  assert.equal(declaredTargetStatusFor(t, { ...ranged, suppressesCover: true }).blocked, true, 'suppression does not create line of effect');
+attackTest('Total Cover remains advisory and never denies attack permission', () => {
+  const target = defender({ cover: 'total' });
+  assert.equal(declaredTargetStatusFor(target, ranged).requiresAdjudication, true);
+  assert.equal(declaredTargetStatusFor(target, ranged).blocked, false);
+  assert.equal(declaredTargetStatusFor(target, { ...ranged, gmOverrideTotalCover: true }).requiresAdjudication, false);
+  assert.equal(declaredTargetStatusFor(target, { ...ranged, suppressesCover: true }).requiresAdjudication, true);
 });
 attackTest('resolveTargetContext (live attack path) matches the UI resolver', () => {
   for (const status of [{}, { cover: 'cover' }, { cover: 'improved', prone: true }, { prone: true }]) {
@@ -101,10 +102,11 @@ test('resolver: cover + prone, suppression, total cover (UI authority)', () => {
   assert.equal(r({ prone: true }, melee).value, 7);
   assert.equal(r({ cover: 'cover', prone: true }, ranged).value, 22);
   assert.equal(r({ cover: 'cover' }, { ...ranged, suppressesCover: true }).value, 12);
-  assert.equal(r({ cover: 'total' }, ranged).blocked, true);
-  assert.equal(r({ cover: 'total' }, { ...ranged, gmOverrideTotalCover: true }).blocked, false);
-  assert.equal(r({ cover: 'total' }, { ...ranged, suppressesCover: true }).blocked, true);
-  assert.equal(r({ cover: 'total' }, { ...ranged, suppressesCover: true, gmOverrideTotalCover: true }).blocked, false);
+  assert.equal(r({ cover: 'total' }, ranged).requiresAdjudication, true);
+  assert.equal(r({ cover: 'total' }, ranged).blocked, false);
+  assert.equal(r({ cover: 'total' }, { ...ranged, gmOverrideTotalCover: true }).requiresAdjudication, false);
+  assert.equal(r({ cover: 'total' }, { ...ranged, suppressesCover: true }).requiresAdjudication, true);
+  assert.equal(r({ cover: 'total' }, { ...ranged, suppressesCover: true, gmOverrideTotalCover: true }).requiresAdjudication, false);
 });
 test('resolver never mutates the stored base defense', () => {
   const t = defender({ cover: 'improved', prone: true });
@@ -120,13 +122,15 @@ attackTest('contextual ordinary cover cannot replace superior declared improved 
 attackTest('without a weapon or an explicit attack mode, prone is not guessed ranged', () => {
   assert.equal(getTargetReflex(defender({ prone: true })), 12);
 });
-test('Total Cover check is before spending actions, ammunition, or launching vehicles', async () => {
+test('Total Cover advisory is before action costs and never refuses the roll', async () => {
   const fs = await import('node:fs');
   const src = fs.readFileSync(new URL('../scripts/combat/rolls/attacks.js', import.meta.url), 'utf8');
   const rollBody = src.slice(src.indexOf('export async function rollAttack('), src.indexOf('export async function rollAttackAndDamageWithNarration('));
-  const guard = rollBody.indexOf('const coverTarget = getTargetActorFromOptions(rollOptions);');
+  const advisory = rollBody.indexOf('const coverTarget = getTargetActorFromOptions(rollOptions);');
   const action = rollBody.indexOf('let actionOptionSpend = await spendCoreAttackOptionCosts');
-  const ammo = rollBody.indexOf('ammoSpend = await AmmoSystem.spendForWorkflow');
-  const vehicleLaunch = rollBody.indexOf('vehicleAmmoSpend = await VehicleAmmunitionService.spendLaunch');
-  assert.ok(guard >= 0 && guard < action && guard < ammo && guard < vehicleLaunch);
+  assert.ok(advisory >= 0 && advisory < action);
+  const section = rollBody.slice(advisory, action);
+  assert.match(section, /requiresAdjudication/);
+  assert.doesNotMatch(section, /return null;/, 'spatial declarations cannot cancel an attack');
+  assert.doesNotMatch(section, /canvas\.|ray\b|walls\.|lineOfSight/i);
 });

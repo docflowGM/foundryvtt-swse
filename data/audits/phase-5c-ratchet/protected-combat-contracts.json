@@ -212,12 +212,12 @@
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "fdfa29bc64975b5e63da8dffde66be560d05b9334004cf14b086bd503b57f90f",
+      "sha256": "dbaca12201bfe20e61b20452ce527b74e038e971d8e0fe58b2c4c68fa8081832",
       "approvalRef": "P5C-RATCHET-AMEND-21",
-      "approvedBy": "project owner (requested implementation of outstanding combat repair 2026-12-18; protected draft awaits explicit final approval before merge)",
-      "reason": "EXT-8: rollAttack builds the committed attack provenance (actor, execution id, weapon identity, Force Point result this call committed), passes it to the reroll-option builder and persists it on the attack message and result. Also carries the ECG-025 part C change (P5C-RATCHET-AMEND-07): resolveTargetContext and getTargetDefense add the defender's contextual Reflex bonus. EXT-8b (P5C-RATCHET-AMEND-12): rollAttack adds the Force Point die it committed (fpTx.result) to the attack total exactly once, records includedInTotal true, and keeps the die out of the formula rerolls start from. EXT-8c (P5C-RATCHET-AMEND-13): rollAttack returns rerollFormula (the formula without the committed Force Point die) so a full-attack entry records the formula an ordinary reroll starts from. Review fix (still P5C-RATCHET-AMEND-12): the committed die is added only when it is a positive integer number, the same isDieResult rule the provenance authority uses (\"4\", [4], null, 0 and fractions add nothing). AMEND-21 (declared combat status): attack resolution max-merges declared cover and contextual/Command Cover, applies prone per selected branch, preserves non-cover context under suppression, and rejects Total Cover before action/ammo/vehicle spend in rollAttack.",
-      "previousSha256": "5065e6b217b796f7873632e7a56cbcaac94c87e74d4cc8137e4d9cd102cdb42e",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-13"
+      "approvedBy": "owner clarified advisory-only tactical spatial policy 2026-12-18; draft pending final acceptance, no merge authorization",
+      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged.",
+      "previousSha256": "fdfa29bc64975b5e63da8dffde66be560d05b9334004cf14b086bd503b57f90f",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-21 (draft enforcing Total Cover)"
     },
     {
       "path": "scripts/engine/combat/dodge-designation.js",
@@ -285,10 +285,12 @@
     },
     {
       "path": "scripts/combat/combat-status.js",
-      "sha256": "15244c7e394dab7e8210384c1ae7f898bac3e827492565955b70b43b35126fab",
+      "sha256": "c03698cbfbb1b4ea885f06d630786cf0b58073403dba4ebd2bd8e0f824b45071",
       "approvalRef": "P5C-RATCHET-AMEND-21",
-      "approvedBy": "project owner (requested completion of #1244 combat repair 2026-12-18; protected draft pending final review)",
-      "reason": "AMEND-21 Total Cover correction: numerical cover suppression cannot create line of effect; Total Cover remains blocking except for an explicit GM override. Core Rulebook Total Cover rule. Same CombatStatusResolver authority, narrowed protected change."
+      "approvedBy": "owner clarified advisory-only tactical spatial policy 2026-12-18; draft pending final acceptance, no merge authorization",
+      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged.",
+      "previousSha256": "15244c7e394dab7e8210384c1ae7f898bac3e827492565955b70b43b35126fab",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-21 (draft enforcing Total Cover)"
     }
   ],
   "middlewareRegistrations": [
