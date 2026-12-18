@@ -1277,11 +1277,14 @@
    the summary/detail rails are accounted for. 3 columns by default; an
    intermediate 2-column mode before collapsing to 1 (each cluster keeps its
    own grid, so group boundaries are preserved at 2 columns). */
-@container prog-attr-v2 (max-width: 850px) {
+/* The center workspace is narrower than the outer Foundry window.
+   A 3-up row is usable down to ~660px; collapsing at 850px hid half the board
+   unnecessarily. Keep the vertical one-column fallback only for tiny panes. */
+@container prog-attr-v2 (max-width: 660px) {
   .prog-attr-v2-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@container prog-attr-v2 (max-width: 600px) {
+@container prog-attr-v2 (max-width: 390px) {
   .prog-attr-v2-layout { grid-template-columns: 1fr; }
   .prog-attr-v2-cells { grid-template-columns: 1fr; }
   .prog-attr-v2-methods { grid-template-columns: 1fr 1fr; }
@@ -1509,4 +1512,12 @@
   font: 700 20px/1 var(--font-display, 'Orbitron', sans-serif);
   box-shadow: 0 0 20px rgba(83, 255, 160, 0.4);
   pointer-events: none;
+}
+
+/* Attribute surface cleanup: legacy cached work templates may still contain
+   the obsolete 03/long-title panel. Hide it rather than letting it push
+   the method selector and score grid out of view. The canonical HBS no longer
+   renders this header. Scoped to attribute surface only; no shell chrome. */
+.progression-shell .prog-attribute-surface--v2 > .prog-attr-v2-header {
+  display: none !important;
 }

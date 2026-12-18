@@ -171,4 +171,37 @@ const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
   assert.match(stepJs, /_getLevelUpAbilityIncreaseCount\(shell\)\s*\{/, '_getLevelUpAbilityIncreaseCount(shell) entry point missing or renamed');
 }
 
+
+/* ------------------------------------------------------------------ *
+ * Test 7 — the playable board is the first content, without repeated
+ * "03 / Ability Scores" hero chrome or unrelated HP/Force Point cards.
+ * Shell utility bar already identifies the step. Keep lock and budget.
+ * ------------------------------------------------------------------ */
+{
+  assert.doesNotMatch(template, /<header class="prog-attr-v2-header"/,
+    'redundant header returned above attribute method selector');
+  assert.doesNotMatch(template, /prog-attr-v2-stepnum|prog-attr-v2-titleblock/,
+    'oversized number/description chrome returned');
+  assert.doesNotMatch(template, /\bHP\b|FORCE POINTS|Force Points/i,
+    'unrelated resource counters must not appear in Attribute work surface');
+  const methods = template.indexOf('class="prog-attr-v2-methods"');
+  const board = template.indexOf('class="prog-attr-v2-board"');
+  assert.ok(methods > 0 && board > methods,
+    'method selection must precede the playable attribute board');
+  const physical = template.indexOf('{{#each physicalAbilities}}');
+  const mental = template.indexOf('{{#each mentalAbilities}}');
+  assert.ok(physical > board && mental > physical, 'six ability cards retain their rendering order');
+  assert.match(css, /\.progression-shell \.prog-attribute-surface--v2 > \.prog-attr-v2-header\s*\{\s*display:\s*none\s*!important/,
+    'stale cached header needs a scoped compatibility guard');
+}
+
+/* ------------------------------------------------------------------ *
+ * Test 8 — avoid the premature three-to-two-to-one card collapse
+ * observed when the summary and detail rails narrow the workspace.
+ * ------------------------------------------------------------------ */
+{
+  assert.match(css, /@container prog-attr-v2 \(max-width: 660px\)\s*\{\s*\.prog-attr-v2-cells\s*\{\s*grid-template-columns:\s*repeat\(2,/);
+  assert.match(css, /@container prog-attr-v2 \(max-width: 390px\)[\s\S]*?\.prog-attr-v2-cells\s*\{\s*grid-template-columns:\s*1fr/);
+}
+
 console.log('progression-attribute-viewport-density: all assertions passed');
