@@ -1,6 +1,6 @@
 # Proposed Phase 5C amendment — attacks consume the defender's declared cover / prone
 
-**Status:** PROPOSED — requires project-owner approval (`attacks.js` is a protected combat contract). Nothing in this PR applies it.
+**Status:** SUPERSEDED BY DRAFT AMENDMENT P5C-RATCHET-AMEND-21. See the certification record for the corrected implementation and owner-review gate. The original proposed patch is retained as historical evidence.
 
 ## Verified gap
 `scripts/combat/rolls/attacks.js` (`getTargetDefense`, `resolveTargetContext`) never reads the defender's declared `combatStatus`

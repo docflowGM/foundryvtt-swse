@@ -479,3 +479,19 @@ untyped stack; Scion of Dorin is unchanged (+5 only against a natural hazard, ne
 Unchanged: target matching, `isModifierAllowedInContext`, predicates, dodge isolation for flat-footed (`onlyDodge`), the static-sheet policy and the call sites. Evidence: `tests/feat-amend17-defense-state-typed-stacking.test.mjs` (failure-first until this change: two equal morale Will bonuses gave +4; the greatest of two morale bonuses applies; the atlatl/cesta gate is intact).
 
 **Not claimed.** This fixes stacking only among modifiers read by this one state reader. Stacking between this reader and the other defense channels (adjustments, equipment, active effects, `getContextualReflexBonus`) is not asserted and remains an open cross-channel question. It does not certify species-bonus consumers, and it does not retype Thick Skin (that needs ECG-003 Part A to land first).
+
+## Certification amendment P5C-RATCHET-AMEND-21 — declared cover/prone consumed in attack resolution (DRAFT, 2026-12-18)
+
+**Authority and status.** The project owner requested completing the outstanding combat repair work on 2026-12-18. This is a draft implementation for final owner review, **not live Foundry certification or permission to merge without acceptance testing**. The earlier proposed amendment is superseded where its mechanical scope conflicted with this review.
+
+| Protected file | Change | Guardrail |
+|---|---|---|
+| `scripts/combat/rolls/attacks.js` | `declaredTargetStatusFor`, `getTargetDefense`, `resolveTargetContext`, and pre-spend `rollAttack` Total Cover gate | Reuses `CombatStatusResolver` as the only declared-status authority; highest cover wins; prone follows selected attack branch; no state mutation, duplicated defensive-mode effect, or new bonus calculator. |
+
+**Specific correctness safeguards.** Declared cover is read independently from optional contextual cover before the two are max-merged, preventing a contextual ordinary-cover value from hiding declared Improved Cover. Suppression zeroes only cover and leaves Dodge/Mobility/other contextual defenses and prone intact. A missing weapon/attack mode does not guess a ranged prone bonus. Both character and vehicle attack domains honor Total Cover before costs, subject to an explicit GM override or cover-suppressing context. The actual selected weapon and branch are propagated to `resolveTargetContext` for later hit resolution. Manual-target adjudication is unchanged.
+
+**Previous protection:** `P5C-RATCHET-AMEND-13` at SHA-256 `5065e6b217b796f7873632e7a56cbcaac94c87e74d4cc8137e4d9cd102cdb42e`. The exception records both prior hash and reference, with an exact new SHA-256. The fixed baseline is not rewritten.
+
+**Evidence:** `tests/combat-declared-status-attack-resolution.test.mjs` now exercises the actual attack resolver rather than skipping; `tests/class-command-cover.test.mjs` is adapted to the extended max-merge contract. The pre-spend guard receives an ordering assertion. `tests/phase-5c-ratchet-protected-contracts.test.mjs` admits only this exact-source amendment. CI and live Foundry acceptance are separate gates.
+
+**Not yet certified:** live Foundry v13/v14 combat, active-effect double-counting on the Combat display, guide-projectile post-launch target state, and broad combat regression certification.

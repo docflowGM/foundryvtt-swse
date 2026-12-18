@@ -109,3 +109,22 @@ test('resolver never mutates the stored base defense', () => {
   CombatStatusResolver.resolveTargetDefense(t, 'reflex', 12, ranged);
   assert.equal(t.system.derived.defenses.reflex.total, 12);
 });
+
+attackTest('contextual ordinary cover cannot replace superior declared improved cover', () => {
+  const t = defender({ cover: 'improved', prone: false });
+  assert.equal(getTargetReflex(t, { ...ranged, targetContext: { cover: 'cover', coverBonus: 5 } }), 22);
+  assert.equal(getTargetReflex(t, { ...ranged, targetContext: { cover: 'none', coverBonus: 5 } }), 22);
+});
+attackTest('without a weapon or an explicit attack mode, prone is not guessed ranged', () => {
+  assert.equal(getTargetReflex(defender({ prone: true })), 12);
+});
+test('Total Cover check is before spending actions, ammunition, or launching vehicles', async () => {
+  const fs = await import('node:fs');
+  const src = fs.readFileSync(new URL('../scripts/combat/rolls/attacks.js', import.meta.url), 'utf8');
+  const rollBody = src.slice(src.indexOf('export async function rollAttack('), src.indexOf('export async function rollAttackAndDamageWithNarration('));
+  const guard = rollBody.indexOf('const coverTarget = getTargetActorFromOptions(rollOptions);');
+  const action = rollBody.indexOf('let actionOptionSpend = await spendCoreAttackOptionCosts');
+  const ammo = rollBody.indexOf('ammoSpend = await AmmoSystem.spendForWorkflow');
+  const vehicleLaunch = rollBody.indexOf('vehicleAmmoSpend = await VehicleAmmunitionService.spendLaunch');
+  assert.ok(guard >= 0 && guard < action && guard < ammo && guard < vehicleLaunch);
+});

@@ -57,7 +57,7 @@ import { observedAttackBonus, observedReflexBonus } from "/systems/foundryvtt-sw
 import { isDesignatedDodgeOpponent } from "/systems/foundryvtt-swse/scripts/engine/combat/dodge-designation.js";
 import { isTargetDeniedDexBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/weapon-target-gate-classifiers.js";
 import { DefenseCalculator } from "/systems/foundryvtt-swse/scripts/actors/derived/defense-calculator.js";
-import { isSuppressCoverContext } from "/systems/foundryvtt-swse/scripts/combat/combat-status.js";
+import { isSuppressCoverContext, CombatStatusResolver } from "/systems/foundryvtt-swse/scripts/combat/combat-status.js";
 import { normalizeRangeBand } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/canonical-range.js";
 import { SIZE_RANK } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/condition-policy.js";
 import { WeaponRuntimeError, ERROR_CODES, reportWeaponRuntimeError } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/errors.js";
@@ -704,6 +704,41 @@ function contextualReflexBonus(target, options = {}) {
   });
 }
 
+/**
+ * Read only the defender's declared cover/prone through the existing CombatStatusResolver.
+ * Contextual cover is separately evaluated then max-merged; it must not override better declared cover.
+ * A defensive stance's bonus is intentionally omitted: derived Reflex already owns that active effect.
+ * No persistent defense or combatStatus data is modified.
+ */
+export function declaredTargetStatusFor(target, options = {}, ctx = null) {
+  if (!target) return { coverBonus: 0, proneAdjustment: 0, blocked: false, cover: 'none' };
+  const suppressesCover = isSuppressCoverContext(options) || isSuppressCoverContext(ctx);
+  const weapon = options.weapon ?? ctx?.weapon ?? null;
+  const attackType = options.attackType ?? ctx?.attackType ?? options.weaponRuntime?.branch
+    ?? ctx?.weaponRuntime?.branch ?? options.rangeType ?? ctx?.rangeType ?? null;
+  const context = {
+    weapon, attackType, suppressesCover,
+    overrideTotalCover: options.overrideTotalCover === true || ctx?.overrideTotalCover === true,
+    gmOverrideTotalCover: options.gmOverrideTotalCover === true || ctx?.gmOverrideTotalCover === true
+  };
+  // Do NOT pass context.cover here: explicit contextual cover would hide the defender's declared cover.
+  const declared = CombatStatusResolver.resolveTargetDefense(target, 'reflex', 0, context);
+  const contextCover = ctx?.cover ?? options.cover ?? null;
+  const extra = contextCover
+    ? CombatStatusResolver.resolveTargetDefense(target, 'reflex', 0, { ...context, cover: contextCover })
+    : null;
+  const coverValue = result => Number(result?.mods?.find(m => m.key === 'cover' && !m.blocked)?.value) || 0;
+  const proneValue = attackType || weapon
+    ? Number(declared.mods.find(m => m.key === 'prone')?.value) || 0
+    : 0; // no attack mode/weapon: do not guess ranged for a prone target
+  return {
+    coverBonus: Math.max(coverValue(declared), coverValue(extra)),
+    proneAdjustment: proneValue,
+    blocked: declared.blocked === true || extra?.blocked === true,
+    cover: declared.cover
+  };
+}
+
 export function getTargetReflex(actor = null, options = {}) {
   return getTargetDefense(actor, 'reflex', options);
 }
@@ -714,12 +749,14 @@ export function getTargetDefense(actor = null, defenseType = 'reflex', options =
   if (key === 'dc') return null;
   const base = getTargetDefenseValue(actor, key);
   if (!Number.isFinite(base) || key !== 'reflex') return base;
-  if (isSuppressCoverContext(options) || isSuppressCoverContext(options.targetContext)) return base;
-  // Command Cover is contextual to CURRENT adjacent ally positions. Do not
-  // alter or cache the actor's permanent derived Reflex Defense.
-  const commandCover = sceneCommandCoverBonus(actor, { tokenId: options.tokenId ?? null });
-  const otherCover = Math.max(0, Number(options.existingCoverBonus) || 0);
-  return base + Math.max(commandCover, otherCover) + observedReflexBonus(actor, options.attackerActor ?? null) + contextualReflexBonus(actor, options); // cover does not stack
+  const suppressed = isSuppressCoverContext(options) || isSuppressCoverContext(options.targetContext);
+  // Suppressing cover must not suppress prone, Dodge, Mobility, or other contextual defense.
+  // Command Cover is contextual to CURRENT adjacent ally positions, never persistent.
+  const declared = declaredTargetStatusFor(actor, options, options.targetContext ?? null);
+  const commandCover = suppressed ? 0 : sceneCommandCoverBonus(actor, { tokenId: options.tokenId ?? null });
+  const otherCover = suppressed ? 0 : Math.max(0, Number(options.existingCoverBonus) || 0, Number(options.targetContext?.coverBonus) || 0);
+  const coverBonus = Math.max(commandCover, otherCover, declared.coverBonus);
+  return base + coverBonus + declared.proneAdjustment + observedReflexBonus(actor, options.attackerActor ?? null) + contextualReflexBonus(actor, options); // cover does not stack
 }
 
 export function resolveTargetContext(options = {}, fallbackTarget = null) {
@@ -740,7 +777,10 @@ export function resolveTargetContext(options = {}, fallbackTarget = null) {
     ? sceneCommandCoverBonus(target, { tokenId: ctx?.tokenId || null })
     : 0;
   const ordinaryCover = defenseType === 'reflex' && !suppressesCover ? Math.max(0, Number(ctx?.coverBonus || 0)) : 0;
-  const coverBonus = Math.max(commandCover, ordinaryCover);
+  const declared = defenseType === 'reflex'
+    ? declaredTargetStatusFor(target, options, ctx)
+    : { coverBonus: 0, proneAdjustment: 0, blocked: false, cover: 'none' };
+  const coverBonus = Math.max(commandCover, ordinaryCover, declared.coverBonus);
   // Purely additive, opt-in adjustment on top of the canonical target
   // defense value -- e.g. a Grab/Grapple-specific Reflex resistance bonus
   // (Grapple Resistance, Grab Back) that must be part of the SAME hit
@@ -756,10 +796,11 @@ export function resolveTargetContext(options = {}, fallbackTarget = null) {
   // Familiar Foe: Reflex against attacks made BY the observed opponent only (the attacker is named by the caller, never inferred).
   const observed = defenseType === 'reflex' ? observedReflexBonus(target, options.attackerActor ?? null) : 0;
   const contextual = defenseType === 'reflex' ? contextualReflexBonus(target, options) : 0;
-  const adjustment = (Number(ctx?.defenseAdjustment ?? 0) || 0) + passive + coverBonus + observed + contextual;
+  const adjustment = (Number(ctx?.defenseAdjustment ?? 0) || 0) + passive + coverBonus + declared.proneAdjustment + observed + contextual;
   const defenseValue = Number.isFinite(base) ? base + adjustment : base;
   return { target, targetName: target?.name ?? '', defenseType, defenseValue,
-    mode: target ? 'token' : 'none', adjustment, coverBonus, commandCoverBonus: commandCover };
+    mode: target ? 'token' : 'none', adjustment, coverBonus, commandCoverBonus: commandCover,
+    declaredCover: declared.cover, proneAdjustment: declared.proneAdjustment, totalCoverBlocked: declared.blocked };
 }
 
 function buildReactionContextForAttack(attacker, defender, weapon, attackTotal) {
@@ -1038,6 +1079,16 @@ export async function rollAttack(actor, weapon, options = {}) {
     ui?.notifications?.error?.(ammoPreflight.message || `${weapon.name} does not have enough ammunition.`);
     return null;
   }
+  // An ordinary attack cannot target through declared Total Cover. Enforce this BEFORE
+  // action-option costs, preparation spends, ammo, vehicle launches or Force Point commitment.
+  // Both character and vehicle attack domains honor the same defender status authority.
+  const coverTarget = getTargetActorFromOptions(rollOptions);
+  if (coverTarget && declaredTargetStatusFor(coverTarget, {
+    ...rollOptions, weapon, attackType: rollOptions.attackType ?? rollOptions.weaponRuntime?.branch ?? null
+  }, rollOptions.targetContext ?? null).blocked) {
+    ui?.notifications?.warn?.(`${coverTarget.name ?? 'The target'} has Total Cover; this attack is blocked unless the GM overrides it.`);
+    return null;
+  }
   // WP5-C2 R4: the selection / opportunity / target-side / special-question steps above can await the player. Equipment may have changed meanwhile, so
   // the attack source is judged again, live, before the first expenditure.
   if (!revalidateAttackSource(actor, weapon, rollOptions, 'attack preparation')) return null;
@@ -1171,7 +1222,8 @@ export async function rollAttack(actor, weapon, options = {}) {
   const targetContextOptions = resolvedDefenseType && !rollOptions.targetContext
     ? { ...rollOptions, targetContext: { defenseType: resolvedDefenseType } }
     : rollOptions;
-  const resolvedTarget = resolveTargetContext({ ...targetContextOptions, attackerActor: actor }, getTargetActorFromOptions(rollOptions));
+  const resolvedTarget = resolveTargetContext({ ...targetContextOptions, attackerActor: actor, weapon,
+    attackType: targetContextOptions.attackType ?? targetContextOptions.weaponRuntime?.branch ?? null }, getTargetActorFromOptions(rollOptions));
   const target = resolvedTarget.target;
   const targetReflex = resolvedTarget.defenseValue;
   const d20 = roll?.dice?.[0]?.results?.[0]?.result ?? null;
