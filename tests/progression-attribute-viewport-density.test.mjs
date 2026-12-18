@@ -51,11 +51,20 @@ const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
 }
 
 /* ------------------------------------------------------------------ *
- * Test 2 — budget and lock remain in the Attribute surface.
+ * Test 2 — budget and lock now belong to the shared shell footer.
  * ------------------------------------------------------------------ */
 {
-  assert.match(template, /pointBuyStatus/, 'template no longer references pointBuyStatus -- budget readout removed');
-  assert.match(template, /data-action="attribute-lock"/, 'template no longer exposes the attribute-lock action -- Lock Attributes button removed');
+  const footer = read('templates/apps/progression-framework/action-footer.hbs');
+  const model = read('scripts/apps/progression-framework/shell/action-footer.js');
+  const plugin = read('scripts/apps/progression-framework/steps/attribute-step.js');
+  assert.doesNotMatch(template, /prog-attr-v2-dock|data-action="attribute-lock"|data-attr-auto-assign/,
+    'work surface must not have a second action dock');
+  assert.match(footer, /footer\.attributeControls\.remaining/, 'remaining points missing from footer');
+  assert.match(footer, /data-action="attribute-lock"/, 'lock/unlock action missing from footer');
+  assert.match(footer, /data-action="attribute-auto-assign"/, 'auto assign missing from footer');
+  assert.match(footer, /data-action="ask-mentor"/, 'Ask Mentor missing from footer');
+  assert.match(model, /currentPlugin\?\.getAttributeFooterConfig\?\.\(shell\)/, 'footer does not consume live step model');
+  assert.match(plugin, /getAttributeFooterConfig\(shell = null\)/, 'Attribute step does not provide footer state');
 }
 
 /* ------------------------------------------------------------------ *
@@ -131,25 +140,16 @@ const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
 }
 
 /* ------------------------------------------------------------------ *
- * Test 5 — dock sticky/resilient. The budget + Lock Attributes dock
- * must carry a persistent-visibility contract as a fallback on short
- * viewports, scoped to the Attribute surface (not the browser viewport).
+ * Test 5 — footer is the shell's own region, not an internal scroll dock.
  * ------------------------------------------------------------------ */
 {
-  // .prog-attr-v2-dock appears in more than one rule (the shared chrome
-  // selector list, the dedicated sizing/sticky rule, and the responsive
-  // column overrides) -- collect every `{...}` block whose selector list
-  // includes `.prog-attr-v2-dock` (comments already stripped so selector
-  // prefixes aren't polluted by adjacent prose) and require the sticky
-  // contract to appear in at least one of them.
-  const dockRuleBlocks = [...cssNoComments.matchAll(/([^{}]*)\{([^}]*)\}/g)]
-    .filter(m => m[1].split(',').some(sel => sel.trim() === '.prog-attr-v2-dock'));
-  assert.ok(dockRuleBlocks.length >= 1, '.prog-attr-v2-dock rule not found in stylesheet');
-  const dockContent = dockRuleBlocks.map(m => m[2]).join('\n');
-  assert.match(dockContent, /position:\s*sticky/, '.prog-attr-v2-dock is not position: sticky');
-  assert.match(dockContent, /bottom:\s*0/, '.prog-attr-v2-dock has no bottom: 0 sticky anchor');
-  assert.doesNotMatch(dockContent, /position:\s*fixed/,
-    'dock uses position: fixed against the browser viewport instead of a scoped sticky treatment');
+  const shellHbs = read('templates/apps/progression-framework/progression-shell.hbs');
+  const footerCss = read('styles/progression-framework/shell/footer.css');
+  assert.match(shellHbs, /data-region="action-footer"/, 'global shell action footer missing');
+  assert.match(footerCss, /\.swse-footer\.swse-footer--attributes/, 'Attribute footer CSS missing');
+  assert.doesNotMatch(template, /prog-attr-v2-dock/, 'internal sticky dock returned');
+  assert.match(footerCss, /\.prog-attr-footer__budget/, 'budget readout CSS missing');
+  assert.match(footerCss, /\.prog-attr-footer__btn--lock/, 'Lock action CSS missing');
 }
 
 /* ------------------------------------------------------------------ *
@@ -202,6 +202,24 @@ const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
 {
   assert.match(css, /@container prog-attr-v2 \(max-width: 660px\)\s*\{\s*\.prog-attr-v2-cells\s*\{\s*grid-template-columns:\s*repeat\(2,/);
   assert.match(css, /@container prog-attr-v2 \(max-width: 390px\)[\s\S]*?\.prog-attr-v2-cells\s*\{\s*grid-template-columns:\s*1fr/);
+}
+
+/* ------------------------------------------------------------------ *
+ * Test 9 — footer actions have one event dispatch, retain canonical handlers.
+ * ------------------------------------------------------------------ */
+{
+  const shell = read('scripts/apps/progression-framework/shell/progression-shell.js');
+  const plugin = read('scripts/apps/progression-framework/steps/attribute-step.js');
+  const footer = read('templates/apps/progression-framework/action-footer.hbs');
+  assert.match(shell, /this\._wirePluginActions\(html, plugin\)/);
+  assert.doesNotMatch(shell, /'attribute-lock'\(e, t\)/, 'Lock would fire in two dispatchers');
+  assert.doesNotMatch(shell, /'attribute-auto-assign'\(e, t\)/, 'Auto Assign would fire in two dispatchers');
+  assert.match(plugin, /action === 'attribute-auto-assign' \|\| action === 'attribute-reroll'/);
+  assert.match(shell, /'ask-mentor'\(e, t\)\s+\{ return this\._onAskMentor/);
+  assert.match(footer, /footer\.attributeControls\.canAutoAssign/);
+  assert.match(footer, /footer\.attributeControls\.lockButtonLabel/);
+  assert.match(plugin, /this\._getPointBuySpent\(this\._attributes \?\? \{\}\)/);
+  assert.match(template, /data-attr-reroll/, 'Reroll must remain with method selector');
 }
 
 console.log('progression-attribute-viewport-density: all assertions passed');

@@ -121,8 +121,6 @@ export class ProgressionShell extends SWSEApplicationV2 {
       'toggle-utility-bar'(e, t)  { return this._onToggleUtilityBar(e, t); },
       'toggle-summary-panel'(e, t) { return this._onToggleSummaryPanel(e, t); },
       'ask-mentor'(e, t)          { return this._onAskMentor(e, t); },
-      'attribute-lock'(e, t)      { return this._onStepAction(e, t); },
-      'attribute-auto-assign'(e, t) { return this._onStepAction(e, t); },
       'next-step'(e, t)           { return this._onNextStep(e, t); },
       'previous-step'(e, t)       { return this._onPreviousStep(e, t); },
       'confirm-step'(e, t)        { return this._onConfirmStep(e, t); },
