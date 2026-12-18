@@ -106,4 +106,10 @@ test('Tree browser retries are wired to the existing delegated action handler', 
   assert.match(template, /data-action="retry-talent-tree"/);
   assert.doesNotMatch(src, /treeEnters\.forEach\(/, 'the shell delegated click action must not be wired twice');
   assert.doesNotMatch(src, /exitBtn\.addEventListener\('click'/, 'exit-tree is already delegated');
+  assert.doesNotMatch(src, /querySelectorAll\('\[data-action="set-talent-view"\]'\)/,
+    'planner view controls must not register redundant delegated click handlers');
+  assert.doesNotMatch(src, /querySelectorAll\('\[data-action="fit-talent-tree"\]'\)/,
+    'Fit must not register a second click handler');
+  assert.doesNotMatch(src, /querySelectorAll\('\[data-action="center-talent-node"\]'\)/,
+    'Center must not register a second click handler');
 });
