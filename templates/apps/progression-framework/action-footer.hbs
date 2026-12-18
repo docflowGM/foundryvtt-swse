@@ -32,8 +32,9 @@
           <strong>{{footer.attributeControls.remaining}}<small> / {{footer.attributeControls.total}}</small></strong>
         </div>
         <div class="prog-attr-footer__actions">
-          {{#if footer.attributeControls.canAutoAssign}}
-            <button type="button" class="prog-attr-footer__btn" data-action="attribute-auto-assign">
+          {{#if footer.attributeControls.showAutoAssign}}
+            <button type="button" class="prog-attr-footer__btn" data-action="attribute-auto-assign"
+                    {{#unless footer.attributeControls.canAutoAssign}}disabled{{/unless}}>
               <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Auto Assign
             </button>
           {{/if}}

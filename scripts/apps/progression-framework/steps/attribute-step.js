@@ -1756,6 +1756,7 @@ export class AttributeStep extends ProgressionStepPlugin {
       total,
       remaining: Math.max(0, total - spent),
       isCommitted: this._committed === true,
+      showAutoAssign: !levelUp && !speciesFixed,
       canAutoAssign: !this._committed && !levelUp && !speciesFixed && !shell?.isProcessing,
       canLock: !shell?.isProcessing,
       lockButtonLabel: this._committed
