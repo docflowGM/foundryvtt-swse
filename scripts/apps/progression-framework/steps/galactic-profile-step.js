@@ -638,6 +638,13 @@ export class ProfileReviewStep extends GalacticProfileBaseStep {
     const app = getProfileApplication(session);
     if (!chosen) return ['Choose a Galactic Profile option before continuing.'];
     if (!app || app.profileId !== chosen) return ['Apply the profile to continue.'];
+    // A saved application is bound to one canonical revision and subtype.
+    // A catalog update or restored session with mismatched identity must reapply,
+    // never unlock Next using an obsolete profile's satisfied-step claims.
+    const selected = this._profiles.find(profile => profile.profileId === chosen);
+    if (!selected || app.revision !== selected.revision || app.subtype !== session.subtype || !app.digest) {
+      return ['Reapply the current profile before continuing.'];
+    }
     return [];
   }
   validate() { const issues = this.getBlockingIssues(); return { isValid: issues.length === 0, errors: issues, warnings: [] }; }

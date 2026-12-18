@@ -131,6 +131,16 @@ test('Review: no onStepExit apply; Next stays blocked until the explicit Apply; 
     assert.equal(await review.handleAction('profile-apply', null, null, shell), true);
     assert.deepEqual(review.getBlockingIssues(), []);
     assert.equal(getProfileApplication(shell.progressionSession).profileId, 'noble_leader');
+    const app = getProfileApplication(shell.progressionSession);
+    const recordedRevision = app.revision;
+    app.revision = 'outdated-revision';
+    assert.deepEqual(review.getBlockingIssues(), ['Reapply the current profile before continuing.'], 'stale canonical revision cannot unlock Next');
+    app.revision = recordedRevision;
+    const recordedSubtype = app.subtype;
+    app.subtype = 'droid';
+    assert.ok(review.getBlockingIssues().length > 0, 'stale subtype cannot unlock Next');
+    app.subtype = recordedSubtype;
+    assert.deepEqual(review.getBlockingIssues(), [], 'restoring a valid application unblocks Next');
     // a rapid second click while applying, or a repeat, changes nothing
     const snap = JSON.stringify(shell.progressionSession.draftSelections);
     await review.handleAction('profile-apply', null, null, shell);
