@@ -152,12 +152,13 @@ export const CombatStatusResolver = {
     const mods = [];
     let blocked = false;
 
-    if (reflexDefense && !coverSuppressed) {
+    // Total Cover denies line of effect. Ordinary cover-bonus suppression never lifts it.
+    if (reflexDefense && cover === 'total') {
+      blocked = context.overrideTotalCover !== true && context.gmOverrideTotalCover !== true;
+      mods.push({ key: 'cover', label: 'Total Cover', value: 0, blocked });
+    } else if (reflexDefense && !coverSuppressed) {
       const coverBonus = COVER_BONUSES[cover] ?? 0;
-      if (cover === 'total') {
-        blocked = context.overrideTotalCover !== true && context.gmOverrideTotalCover !== true;
-        mods.push({ key: 'cover', label: 'Total Cover', value: 0, blocked: true });
-      } else if (coverBonus) {
+      if (coverBonus) {
         mods.push({ key: 'cover', label: cover === 'improved' ? 'Improved Cover' : cover === 'partial' ? 'Partial Cover' : 'Cover', value: coverBonus });
       }
     }

@@ -70,7 +70,7 @@ attackTest('total cover blocks; override lifts the block', () => {
   const t = defender({ cover: 'total' });
   assert.equal(declaredTargetStatusFor(t, ranged).blocked, true);
   assert.equal(declaredTargetStatusFor(t, { ...ranged, gmOverrideTotalCover: true }).blocked, false);
-  assert.equal(declaredTargetStatusFor(t, { ...ranged, suppressesCover: true }).blocked, false);
+  assert.equal(declaredTargetStatusFor(t, { ...ranged, suppressesCover: true }).blocked, true, 'suppression does not create line of effect');
 });
 attackTest('resolveTargetContext (live attack path) matches the UI resolver', () => {
   for (const status of [{}, { cover: 'cover' }, { cover: 'improved', prone: true }, { prone: true }]) {
@@ -103,6 +103,8 @@ test('resolver: cover + prone, suppression, total cover (UI authority)', () => {
   assert.equal(r({ cover: 'cover' }, { ...ranged, suppressesCover: true }).value, 12);
   assert.equal(r({ cover: 'total' }, ranged).blocked, true);
   assert.equal(r({ cover: 'total' }, { ...ranged, gmOverrideTotalCover: true }).blocked, false);
+  assert.equal(r({ cover: 'total' }, { ...ranged, suppressesCover: true }).blocked, true);
+  assert.equal(r({ cover: 'total' }, { ...ranged, suppressesCover: true, gmOverrideTotalCover: true }).blocked, false);
 });
 test('resolver never mutates the stored base defense', () => {
   const t = defender({ cover: 'improved', prone: true });

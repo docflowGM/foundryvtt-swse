@@ -282,6 +282,13 @@
       "approvalRef": "P5C-RATCHET-AMEND-16",
       "approvedBy": "project owner (ECG-003 Part A approved 2026-12-15)",
       "reason": "ECG-003 Part A: PassiveAdapter keeps a hardcoded validTypes list parallel to ModifierType; it gains \"species\" so a species-typed passive modifier (Thick Skin once retyped) is accepted instead of rejected. Nothing else changes."
+    },
+    {
+      "path": "scripts/combat/combat-status.js",
+      "sha256": "15244c7e394dab7e8210384c1ae7f898bac3e827492565955b70b43b35126fab",
+      "approvalRef": "P5C-RATCHET-AMEND-21",
+      "approvedBy": "project owner (requested completion of #1244 combat repair 2026-12-18; protected draft pending final review)",
+      "reason": "AMEND-21 Total Cover correction: numerical cover suppression cannot create line of effect; Total Cover remains blocking except for an explicit GM override. Core Rulebook Total Cover rule. Same CombatStatusResolver authority, narrowed protected change."
     }
   ],
   "middlewareRegistrations": [
