@@ -802,9 +802,16 @@ export function getVehicleBooleanFeatureLabel(feature = '', key = '') {
     default: return value ? 'Yes' : 'No';
   }
 }
-export function buildStoreNavigationModel(inventory = {}, options = {}) {
+export function buildStoreNavigationModel(inventory, options = {}) {
   const { activeCategory = 'weapons', activeSubcategory = null, activeFamily = null } = options;
 
+  // A null inventory means the catalog failed to load. Fail with that cause instead of a cascading "reading 'byCategory'" TypeError;
+  // an empty catalog is NOT substituted (it would present a failed load as a successful, empty Store).
+  if (!inventory || typeof inventory !== 'object') {
+    const err = new Error('STORE_INVENTORY_UNAVAILABLE: the Store inventory has not been loaded');
+    err.code = 'STORE_INVENTORY_UNAVAILABLE';
+    throw err;
+  }
   const byCategory = inventory.byCategory || new Map();
   const allItems = inventory.allItems || [];
 

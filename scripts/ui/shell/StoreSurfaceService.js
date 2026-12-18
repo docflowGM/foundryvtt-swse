@@ -42,6 +42,12 @@ import { getStoreCurrencySymbol } from '/systems/foundryvtt-swse/scripts/apps/st
 
 // Module-level cache: actorId → SWSEStore instance
 const _instanceCache = new Map();
+// actorId -> the one initialization promise for that actor; concurrent surface renders share it.
+const _instanceInflight = new Map();
+// Version increments on invalidation so a retired request cannot restore an obsolete store or error.
+const _instanceVersion = new Map();
+// actorId -> last initialization failure ({ code, cause }); cleared on success / retry. Failed instances are never cached.
+const _initFailures = new Map();
 
 const STORE_SPLASH_COMPANIES = [
   ['Adarian government', 'ADG'], ['AestheTech Incorporated', 'ATI'], ['Arlen-Dempler Luxury Speeders', 'ADLS'],
@@ -568,26 +574,46 @@ export class StoreSurfaceService {
    */
   static async getOrCreateInstance(actor) {
     if (!actor) return null;
-    if (_instanceCache.has(actor.id)) return _instanceCache.get(actor.id);
+    const actorId = actor.id;
+    if (_instanceCache.has(actorId)) return _instanceCache.get(actorId);
+    if (_instanceInflight.has(actorId)) return _instanceInflight.get(actorId);
 
-    try {
-      const { SWSEStore } = await import(
-        '/systems/foundryvtt-swse/scripts/apps/store/store-main.js'
-      );
-      const inst = new SWSEStore(actor, {
-        closeAfterCheckout: false,
-        onCheckoutComplete: null,
-        onClose: null
-      });
-      // Shell browse owns its own render window.  Full suggestion scoring can be
-      // deferred so opening the store does not freeze the character sheet.
-      inst._shellSkipInitialSuggestions = true;
-      await inst._initialize();
-      _instanceCache.set(actor.id, inst);
-      return inst;
-    } catch (err) {
-      SWSELogger.error('[StoreSurfaceService] Failed to create store instance:', err);
-      return null;
+    const version = _instanceVersion.get(actorId) ?? 0;
+    const pending = (async () => {
+      try {
+        const { SWSEStore } = await import(
+          '/systems/foundryvtt-swse/scripts/apps/store/store-main.js'
+        );
+        const inst = new SWSEStore(actor, {
+          closeAfterCheckout: false,
+          onCheckoutComplete: null,
+          onClose: null
+        });
+        // Shell browse owns its own render window. Full suggestion scoring can be
+        // deferred so opening the store does not freeze the character sheet.
+        inst._shellSkipInitialSuggestions = true;
+        await inst._initialize();
+        if (!inst._loaded || !inst.storeInventory) throw new Error('STORE_INVENTORY_UNAVAILABLE: store did not finish loading');
+        if ((_instanceVersion.get(actorId) ?? 0) !== version) return null;
+        _initFailures.delete(actorId);
+        _instanceCache.set(actorId, inst);
+        return inst;
+      } catch (err) {
+        // A retired request cannot overwrite a newer retry's success or diagnostic.
+        if ((_instanceVersion.get(actorId) ?? 0) !== version) return null;
+        SWSELogger.error('[StoreSurfaceService] Failed to create store instance:', err);
+        _instanceCache.delete(actorId);
+        _initFailures.set(actorId, {
+          code: err?.code ?? String(err?.message ?? '').split(':')[0] ?? 'STORE_INIT_FAILED',
+          cause: String(err?.storeCause ?? err?.message ?? err)
+        });
+        return null;
+      }
+    })();
+    _instanceInflight.set(actorId, pending);
+    try { return await pending; }
+    finally {
+      if (_instanceInflight.get(actorId) === pending) _instanceInflight.delete(actorId);
     }
   }
 
@@ -595,7 +621,29 @@ export class StoreSurfaceService {
    * Invalidate cached instance for an actor (e.g. after actor change).
    */
   static invalidate(actorId) {
+    _instanceVersion.set(actorId, (_instanceVersion.get(actorId) ?? 0) + 1);
+    _instanceInflight.delete(actorId);
     _instanceCache.delete(actorId);
+    _initFailures.delete(actorId);
+  }
+
+  /** Last initialization failure for an actor (diagnostic cause), or null. */
+  static getInitFailure(actorId) {
+    return _initFailures.get(actorId) ?? null;
+  }
+
+  /** Retry after a failed load: drop any cached/failed instance and rebuild the catalog from the source packs. */
+  static async retry(actor) {
+    if (!actor) return null;
+    StoreSurfaceService.invalidate(actor.id);
+    try {
+      const { loadStoreCatalog } = await import('/systems/foundryvtt-swse/scripts/engine/store/store-catalog.js');
+      await loadStoreCatalog({ refresh: true });
+    } catch (err) {
+      // The refreshed build is attempted again (and reported) by getOrCreateInstance; the failure is recorded there.
+      SWSELogger.warn('[StoreSurfaceService] Catalog refresh failed during retry:', err?.message ?? err);
+    }
+    return StoreSurfaceService.getOrCreateInstance(actor);
   }
 
   static buildSplashContext(actor, storeContext = {}, options = {}) {
@@ -701,7 +749,15 @@ export class StoreSurfaceService {
 
       const storeInstance = await StoreSurfaceService.getOrCreateInstance(actor);
       if (!storeInstance) {
-        return { id: 'store', title: 'Rendarr\'s Outfitters', error: 'Store unavailable' };
+        const failure = StoreSurfaceService.getInitFailure(actor.id);
+        return {
+          id: 'store', title: 'Rendarr\'s Outfitters',
+          error: 'The Store catalog could not be loaded. No purchases are possible until it loads.',
+          errorCanRetry: true,
+          // technical cause kept for the GM / diagnostics, not shown as raw exception text to players
+          errorDiagnostic: failure ? `${failure.code}: ${failure.cause}`.slice(0, 400) : null,
+          errorIsGM: game?.user?.isGM === true
+        };
       }
 
       // Sync navigation state from shell options.
@@ -909,7 +965,7 @@ export class StoreSurfaceService {
       };
     } catch (err) {
       SWSELogger.error('[StoreSurfaceService] Failed to build store view model:', err);
-      return { id: 'store', title: 'Rendarr\'s Outfitters', error: err.message };
+      return { id: 'store', title: 'Rendarr\'s Outfitters', error: 'The Store could not be displayed.', errorCanRetry: true, errorDiagnostic: String(err?.message ?? err).slice(0, 400), errorIsGM: game?.user?.isGM === true };
     }
   }
 }

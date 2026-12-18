@@ -1,6 +1,14 @@
 <div class="swse-sheet">
 <form class="swse-store swse-store-ui store-shell" autocomplete="off">
 
+  {{#if storeError}}
+    <section class="store-error-state" role="alert" aria-live="polite">
+      <h2>Store unavailable</h2>
+      <p>{{storeErrorMessage}}</p>
+      {{#if storeErrorDiagnostic}}<pre class="store-error-diagnostic">{{storeErrorDiagnostic}}</pre>{{/if}}
+      <button type="button" class="holo-btn" data-action="standalone-store-retry">Retry loading the Store</button>
+    </section>
+  {{else}}
   <div class="store-header">
     <div class="store-portrait">
       <img src="{{rendarrImage}}" alt="Rendarr" class="rendarr-image"/>
@@ -492,5 +500,6 @@
 
   </div>
 
+  {{/if}}
 </form>
 </div>

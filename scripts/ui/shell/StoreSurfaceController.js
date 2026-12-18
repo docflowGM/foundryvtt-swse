@@ -58,6 +58,15 @@ export class StoreSurfaceController {
       }, { signal });
     });
 
+    root.querySelectorAll('[data-action="store-retry"]').forEach(el => {
+      el.addEventListener('click', async ev => {
+        ev.preventDefault();
+        el.disabled = true;
+        await StoreSurfaceService.retry(this._actor);
+        await this._requestRender('store-retry');
+      }, { signal });
+    });
+
     root.querySelectorAll('[data-ss-tab]').forEach(el => {
       el.addEventListener('click', ev => {
         ev.preventDefault();

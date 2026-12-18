@@ -12,6 +12,8 @@
   <div class="swse-store-surface__error">
     <i class="fas fa-exclamation-triangle"></i>
     <span>{{vm.error}}</span>
+    {{#if vm.errorCanRetry}}<button type="button" class="swse-store-surface__retry" data-action="store-retry">Retry</button>{{/if}}
+    {{#if vm.errorIsGM}}{{#if vm.errorDiagnostic}}<small class="swse-store-surface__error-detail">{{vm.errorDiagnostic}}</small>{{/if}}{{/if}}
   </div>
   {{else if vm.storeContext}}
 

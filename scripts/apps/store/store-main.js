@@ -244,7 +244,20 @@ export class SWSEStore extends BaseSWSEAppV2 {
   }
 
   async _prepareContext(_options) {
-    if (!this._loaded) {await this._initialize();}
+    if (!this._loaded) {
+      try {
+        await this._initialize();
+      } catch (err) {
+        // The legacy standalone window must fail closed just like the shell-native Store.
+        // No stock, prices, cart, or checkout controls are rendered until initialization succeeds.
+        return {
+          storeError: true,
+          storeErrorMessage: 'The Store catalog could not be loaded. No purchases are possible until it loads.',
+          storeErrorDiagnostic: game?.user?.isGM ? String(err?.storeCause ?? err?.message ?? err).slice(0,400) : '',
+          isGM: game?.user?.isGM === true
+        };
+      }
+    }
 
     const allItems = this._buildItemsWithSuggestions();
     const cartEntries = this._buildCartEntries();
@@ -568,13 +581,26 @@ export class SWSEStore extends BaseSWSEAppV2 {
 
   async _initialize() {
     if (this._loaded) {return;}
-    this._loaded = true;
+    // Single-flight: concurrent callers share one attempt. `_loaded` is set ONLY after the inventory has actually loaded, so a failed
+    // initialization is never mistaken for a ready store (and is never cached as one); the next call retries from scratch.
+    if (this._initPromise) {return this._initPromise;}
+    this._initPromise = this._runInitialize().catch(err => {
+      // An error in ANY phase cannot leave a loaded-but-unusable store cached.
+      this._loaded = false;
+      this.storeInventory = null;
+      this.itemsById.clear();
+      throw err;
+    }).finally(() => { this._initPromise = null; });
+    return this._initPromise;
+  }
 
+  async _runInitialize() {
     // PHASE 1: Load cart from actor
     this.cart = this._loadCartFromActor();
     this.loadingOverlay?.advancePhase?.();
 
-    // PHASE 2: Load inventory (DELEGATED TO ENGINE)
+    // PHASE 2: Load inventory (DELEGATED TO ENGINE). Throws a StoreInventoryError carrying the original cause on failure.
+    this.storeInventory = null;
     await this._loadStoreInventory();
     this.loadingOverlay?.advancePhase?.();
 
@@ -590,6 +616,8 @@ export class SWSEStore extends BaseSWSEAppV2 {
     }
     this.loadingOverlay?.advancePhase?.();
 
+    // Ready only after every initialization phase has settled successfully.
+    this._loaded = true;
     // PHASE 5: Mark render as complete (handled in _onRender)
   }
 
@@ -1045,9 +1073,14 @@ export class SWSEStore extends BaseSWSEAppV2 {
     // DELEGATED TO ENGINE: Get normalized, categorized, priced inventory
     const result = await StoreEngine.getInventory({ useCache: true });
 
-    if (!result.success) {
+    if (!result.success || !result.inventory?.allItems) {
       console.error('[SWSE Store] Failed to load inventory from engine:', result.error);
-      return;
+      // Preserve the ORIGINAL diagnostic cause; never continue with a null inventory (that only produces cascading null-reference errors) and
+      // never substitute an empty catalog as if it had loaded.
+      const err = new Error(`STORE_INVENTORY_UNAVAILABLE: ${result.error || 'inventory missing'}`);
+      err.code = 'STORE_INVENTORY_UNAVAILABLE';
+      err.storeCause = result.error ?? null;
+      throw err;
     }
 
     this.storeInventory = result.inventory;
@@ -1161,6 +1194,25 @@ export class SWSEStore extends BaseSWSEAppV2 {
     this._renderAbort?.abort();
     this._renderAbort = new AbortController();
     const { signal } = this._renderAbort;
+
+    if (context?.storeError) {
+      const retry = root.querySelector('[data-action="standalone-store-retry"]');
+      retry?.addEventListener('click', async ev => {
+        ev.preventDefault();
+        retry.disabled = true;
+        try {
+          const { loadStoreCatalog } = await import('/systems/foundryvtt-swse/scripts/engine/store/store-catalog.js');
+          await loadStoreCatalog({ refresh: true });
+        } catch (err) {
+          SWSELogger.warn('[SWSE Store] Retry source catalog unavailable:', err?.message ?? err);
+        }
+        this._loaded = false;
+        this.storeInventory = null;
+        this.itemsById.clear();
+        await this.render({ force: true });
+      }, { signal });
+      return;
+    }
 
     // Initialize card floating/expansion controller
     if (this.cardInteractions) {
