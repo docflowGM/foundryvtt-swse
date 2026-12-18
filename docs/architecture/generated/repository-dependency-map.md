@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `0daeb6680b7b3fa6…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `5ea1ab7907ebb8ad…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -29,7 +29,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 | skills | 135 | infrastructure (8), progression (5), abilities-effects (4), houserules (4) | `scripts/engine/skills/skill-feat-resolver.js` (27)<br>`scripts/utils/skill-normalization.js` (16)<br>`scripts/engine/skills/skill-enforcement-engine.js` (13) | `docs/architecture/v2-contracts/B-SKL-skills.md` |
 | feats | 784 | infrastructure (64), actor-core (56), combat (44), abilities-effects (8) | `scripts/engine/feats/meta-resource-feat-resolver.js` (37)<br>`scripts/registries/feat-registry.js` (31)<br>`scripts/engine/feats/encounter-use-tracker.js` (9) | `docs/architecture/v2-contracts/B-FEA-feats.md` |
 | talents | 464 | infrastructure (31), force (18), actor-core (17), rolls (16) | `scripts/data/talent-tree-db.js` (29)<br>`scripts/registries/talent-registry.js` (22)<br>`scripts/data/talent-source-identity.js` (17) | `docs/architecture/v2-contracts/B-TAL-talents.md` |
-| force | 346 | infrastructure (38), actor-core (28), combat (10), ui-shell (9) | `scripts/engine/darkside/dsp-engine.js` (33)<br>`scripts/engine/force/force-points-service.js` (18)<br>`scripts/engine/registries/force-registry.js` (16) | `docs/architecture/v2-contracts/B-FRC-force.md` |
+| force | 351 | infrastructure (38), actor-core (28), combat (10), ui-shell (9) | `scripts/engine/darkside/dsp-engine.js` (33)<br>`scripts/engine/force/force-points-service.js` (18)<br>`scripts/engine/registries/force-registry.js` (16) | `docs/architecture/v2-contracts/B-FRC-force.md` |
 
 ## Combat and equipment
 
@@ -43,8 +43,8 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| droids | 466 | actor-core (15), infrastructure (11), progression (8), ui-shell (3) | `scripts/data/droid-part-schema.js` (35)<br>`scripts/domain/droids/droid-installed-component-resolver.js` (21)<br>`scripts/data/droid-systems.js` (20) | `docs/architecture/v2-contracts/B-DRD-droids.md` |
-| npc-followers | 193 | actor-core (22), infrastructure (16), ui-shell (8), progression (7) | `scripts/allies/faction-registry-service.js` (24)<br>`scripts/apps/follower-creator.js` (16)<br>`scripts/domain/followers/follower-slot-occupancy.js` (16) | `docs/architecture/v2-contracts/B-NPC-npc-followers.md` |
+| droids | 467 | actor-core (15), infrastructure (11), progression (8), ui-shell (3) | `scripts/data/droid-part-schema.js` (35)<br>`scripts/domain/droids/droid-installed-component-resolver.js` (21)<br>`scripts/data/droid-systems.js` (20) | `docs/architecture/v2-contracts/B-DRD-droids.md` |
+| npc-followers | 347 | actor-core (22), infrastructure (16), ui-shell (8), progression (7) | `scripts/allies/faction-registry-service.js` (24)<br>`scripts/apps/follower-creator.js` (16)<br>`scripts/domain/followers/follower-slot-occupancy.js` (16) | `docs/architecture/v2-contracts/B-NPC-npc-followers.md` |
 | vehicles | 776 | actor-core (39), combat (37), infrastructure (16), rolls (9) | `scripts/domain/vehicles/vehicle-weapon-damage.js` (42)<br>`scripts/domain/vehicles/vehicle-installation-ledger.js` (41)<br>`scripts/domain/vehicles/vehicle-modification-effects.js` (28) | `docs/architecture/v2-contracts/B-VEH-vehicles.md` |
 | galactic-profiles | 208 | infrastructure (4), npc-followers (3), holonet (2), actor-core (1) | `scripts/generation/lib/weighted-random.js` (56)<br>`scripts/locations/location-registry-service.js` (27)<br>`scripts/generation/npc-concept.js` (13) | `docs/architecture/v2-contracts/B-GAL-galactic-profiles.md` |
 
@@ -86,7 +86,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| testing | 68 | — | — | — |
+| testing | 69 | — | — | — |
 | dev-tooling | 307 | infrastructure (7), droids (3), actor-core (2), progression (2) | `scripts/debug/item-editor-trace.js` (5)<br>`scripts/debug/contract-warning-helper.js` (2)<br>`scripts/tools/force-suggestion-utils.js` (2) | — |
 | documentation | 150 | progression (4), classes (2), testing (2) | — | — |
 | repo-config | 17 | — | — | — |
@@ -95,9 +95,9 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| not-in-census | 228 | — | — | — |
+| not-in-census | 229 | — | — | — |
 
 ## Files outside the census
 
-228 tracked files carry no census domain (non-source assets and generated data). They are in the skeleton but have no domain label.
+229 tracked files carry no census domain (non-source assets and generated data). They are in the skeleton but have no domain label.
 
