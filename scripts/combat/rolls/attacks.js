@@ -1222,7 +1222,7 @@ export async function rollAttack(actor, weapon, options = {}) {
   const targetContextOptions = resolvedDefenseType && !rollOptions.targetContext
     ? { ...rollOptions, targetContext: { defenseType: resolvedDefenseType } }
     : rollOptions;
-  const resolvedTarget = resolveTargetContext({ ...targetContextOptions, attackerActor: actor, weapon,
+  const resolvedTarget = resolveTargetContext({ ...targetContextOptions, attackerActor: actor, weapon, optionModifiers,
     attackType: targetContextOptions.attackType ?? targetContextOptions.weaponRuntime?.branch ?? null }, getTargetActorFromOptions(rollOptions));
   const target = resolvedTarget.target;
   const targetReflex = resolvedTarget.defenseValue;

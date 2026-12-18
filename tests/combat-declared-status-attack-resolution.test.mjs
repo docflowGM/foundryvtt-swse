@@ -148,3 +148,12 @@ test('Total Cover is labeled for GM review rather than a forced attack block', a
   assert.match(classic, /row\.requiresAdjudication/);
   assert.match(compact, /Total Cover is advisory/);
 });
+
+attackTest('resolved combat-option cover suppression reaches the canonical target defense', () => {
+  const target = defender({ cover: 'improved', prone: true });
+  const mods = { flags: { 'suppresses.coverBonus': true } };
+  assert.equal(getTargetReflex(target, { ...ranged, optionModifiers: mods }), 17);
+  assert.equal(resolveTargetContext({ ...ranged, optionModifiers: mods, targetContext: {} }, target).defenseValue, 17);
+  assert.equal(getTargetReflex(target, ranged), 27, 'without the flag, improved cover and prone still combine');
+  assert.equal(resolveTargetContext({ ...ranged, optionModifiers: { flags: { 'suppresses.cover': true } }, targetContext: {} }, target).defenseValue, 17);
+});

@@ -212,11 +212,11 @@
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "653b886a105677da937694259757c5d572d6b00dacd0712b31256c5a1ae60eed",
+      "sha256": "b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad",
       "approvalRef": "P5C-RATCHET-AMEND-21",
-      "approvedBy": "project owner clarified advisory-only spatial conditions on 2026-12-18; subject to CI and owner acceptance",
-      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged. Command Cover uses only explicitly declared ally count, no canvas geometry. Combat status stores the declaration and roll time reads it for numeric bonus.",
-      "previousSha256": "dbaca12201bfe20e61b20452ce527b74e038e971d8e0fe58b2c4c68fa8081832",
+      "approvedBy": "project owner clarified no spatial enforcement; this draft also threads existing option cover suppression through the shared defense authority",
+      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged. Command Cover uses only explicitly declared ally count, no canvas geometry. Combat status stores the declaration and roll time reads it for numeric bonus. The attack resolver now receives CombatOptionResolver's resolved suppresses.coverBonus/suppresses.cover flags, so numerical cover suppression is effective without losing prone, Dodge or related defenses.",
+      "previousSha256": "653b886a105677da937694259757c5d572d6b00dacd0712b31256c5a1ae60eed",
       "previousApprovalRef": "P5C-RATCHET-AMEND-21 (draft enforcing Total Cover)"
     },
     {
@@ -285,11 +285,11 @@
     },
     {
       "path": "scripts/combat/combat-status.js",
-      "sha256": "f5c0ff42881d91c7f8a843fb530965ae2ad18378faf1a4b7564c178c5d524d59",
+      "sha256": "0d7a48694bc624ca92d18c1e455c58187bccedeb90039a16a365d9e47f4c6fa7",
       "approvalRef": "P5C-RATCHET-AMEND-21",
-      "approvedBy": "project owner clarified advisory-only spatial conditions on 2026-12-18; subject to CI and owner acceptance",
-      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged. Command Cover uses only explicitly declared ally count, no canvas geometry. Combat status stores the declaration and roll time reads it for numeric bonus.",
-      "previousSha256": "c03698cbfbb1b4ea885f06d630786cf0b58073403dba4ebd2bd8e0f824b45071",
+      "approvedBy": "project owner clarified no spatial enforcement; this draft also threads existing option cover suppression through the shared defense authority",
+      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged. Command Cover uses only explicitly declared ally count, no canvas geometry. Combat status stores the declaration and roll time reads it for numeric bonus. The attack resolver now receives CombatOptionResolver's resolved suppresses.coverBonus/suppresses.cover flags, so numerical cover suppression is effective without losing prone, Dodge or related defenses.",
+      "previousSha256": "f5c0ff42881d91c7f8a843fb530965ae2ad18378faf1a4b7564c178c5d524d59",
       "previousApprovalRef": "P5C-RATCHET-AMEND-21 (draft enforcing Total Cover)"
     },
     {

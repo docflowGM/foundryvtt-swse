@@ -68,7 +68,9 @@ export function isSuppressCoverContext(context = {}) {
     || context?.combatOptions?.suppressesCover === true
     || context?.combatOptions?.ignoreCover === true
     || context?.optionModifiers?.suppressesCover === true
-    || context?.optionModifiers?.ignoreCover === true;
+    || context?.optionModifiers?.ignoreCover === true
+    || context?.optionModifiers?.flags?.['suppresses.coverBonus'] === true
+    || context?.optionModifiers?.flags?.['suppresses.cover'] === true;
 }
 
 function hasFightingDefensivelyEffect(actor) {
