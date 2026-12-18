@@ -2788,8 +2788,18 @@ export class TalentStep extends ProgressionStepPlugin {
         let prereqDetails = { legal: true, missing: [], blocking: [] };
         try {
           prereqDetails = await this._getPrerequisiteDetails(evaluationActor || shell?.actor, talent, pendingAbilityData);
-        } catch (_err) {
-          prereqDetails = { legal: true, missing: [], blocking: [] };
+        } catch (err) {
+          // Failure to evaluate a prerequisite is not permission to select a talent.
+          // Keep the node visible but explicitly locked until rules evaluation succeeds.
+          prereqDetails = {
+            legal: false,
+            missing: ['Prerequisites could not be verified.'],
+            blocking: ['Prerequisites could not be verified.'],
+          };
+          SWSELogger.warn('[TalentStep] Prerequisite check unavailable; talent kept locked', {
+            talentId: talent?.id || talent?._id || null,
+            error: err?.message || String(err),
+          });
         }
         const identityKeys = this._getTalentIdentityKeys(talent);
         const isSelected = nodeId === this._selectedTalentId;
