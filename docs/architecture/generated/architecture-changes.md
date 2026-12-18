@@ -1,12 +1,12 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `a1b1792166eb4b0f…` → `a5f254c4f7412cf2…`
+Previous source tree `c575ff2b8bedd461…` → `943a64f7273f4080…`
 
 | Change | Count |
 |---|---:|
 | Files added | 0 |
 | Files removed | 0 |
-| Files modified | 1 |
+| Files modified | 2 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
 | Dependency edges added / removed | 0 / 0 |
@@ -14,5 +14,6 @@ Previous source tree `a1b1792166eb4b0f…` → `a5f254c4f7412cf2…`
 
 ## Files modified
 
-- `scripts/engine/store/store-catalog.js`
+- `scripts/engine/mentor/index.js`
+- `tests/mentor-archetype-connection-integrity.test.mjs`
 
