@@ -1,0 +1,663 @@
+{
+  "schemaVersion": "gaw-selected-field-source-verification-v1",
+  "bookId": "swse-galaxy-at-war",
+  "title": "Galaxy at War",
+  "pdfFilename": "SW_Saga_Galaxy_at_War.pdf",
+  "pdfSha256": "9829bea74df5dddad946b1f5514caf1838328333979eb573f9b565334258aa4a",
+  "textFilename": "Galaxy At War_djvu.txt",
+  "textSha256": "db3b4d75db7530e1c1a894f0f0fafee68f0e8f620787d16314f4170c7fa87391",
+  "indexPrintedPage": 223,
+  "indexEntries": 11,
+  "recordCount": 11,
+  "heroicCount": 8,
+  "nonheroicCount": 3,
+  "sourceYear": 2009,
+  "firstPrinting": "September 2009",
+  "sourceIndexDifferences": [
+    {
+      "name": "Commander Zolghast",
+      "primaryPrintedPage": 208,
+      "repeatPrintedPage": 220,
+      "policy": "one publication identity; same statblock reprinted"
+    }
+  ],
+  "recoveredPreviouslyMissed": [
+    {
+      "name": "Varan Cormin",
+      "printedPage": 178
+    },
+    {
+      "name": "Ambusher Officer",
+      "printedPage": 183
+    },
+    {
+      "name": "Malva Greeku",
+      "printedPage": 194
+    }
+  ],
+  "changedPreviouslyStagedClasses": [],
+  "scope": "Non-droid printed character statblocks as enumerated in book printed character index; excludes creatures, droids, ships and other nonleveled entities",
+  "records": [
+    {
+      "name": "Varan Cormin",
+      "printedIndexPage": 178,
+      "printedPage": 178,
+      "pdfPage": 179,
+      "sourceStatblockId": "swse-galaxy-at-war-p178-varan-cormin",
+      "existingSourceCandidateId": null,
+      "indexChallengeLevel": 1,
+      "challengeLevel": 1,
+      "classLevels": {
+        "heroic": 0,
+        "nonheroic": 4,
+        "total": 4,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 4
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 8,
+          "dex": 10,
+          "con": 12,
+          "int": 15,
+          "wis": 13,
+          "cha": 14
+        },
+        "hp": 18,
+        "damageThreshold": 11,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 12,
+          "fortitude": 11,
+          "will": 11
+        }
+      },
+      "printedAttacks": [
+        "Melee welding torch +2 (1d6-1)",
+        "Ranged hold-out blaster +3 (3d4)"
+      ],
+      "sourceOcrLine": 17481,
+      "sourceDiscoverySnippetOCROnly": "Varan Cormin (V) CLT \nMedium Human nonheroic 4 \n\nDark Side 2 \n\nInit +2; Senses Perception +3 \n\nLanguages Basic, Durese, Sullustese \n\nDefenses Ref 12 (flat-footed 12), Fort 11, Will 11 \n\nhp 18; Threshold 11 \n\nSpeed 6 squares \n\nMelee welding torch +2 (1d6-1) \n\n\nRanged hold-out blaster +3 (344) \n\nBase Atk +3; Grp +3 \n\nSpecial Actions Point Blank Shot \n\nAbilities Str 8, Dex 10, Con 12, Int 15, Wis 13, Cha 14 \n\nFeats Armor Proficiency (light), Point Blank Shot, Skill Focus (Deception, \nMechanics), Weapon Proficiency (pistols, simple weapons) \n\nSkills Deception +14, Mechanics +14, Perception +3, Use Computer +9 \n\nPossessions hold-out blaster, welding torch (treat as stun baton), \nhaz-chem coveralls (treat as blast helmet and vest, +2 armor) \n\n\nTechnician Varan Cormin Tactics \n",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "sourceNotes": [
+        "Welding torch is printed as treated as stun baton; stock weapon chassis may be reused only with exact instance treatment.",
+        "Haz-chem coveralls are printed as treated as blast helmet and vest (+2 armor), not a new base armor definition.",
+        "(V) is a map/encounter label, not a second NPC identity."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Ambusher",
+      "printedIndexPage": 182,
+      "printedPage": 182,
+      "pdfPage": 183,
+      "sourceStatblockId": "swse-galaxy-at-war-p182-ambusher",
+      "existingSourceCandidateId": "swse-galaxy-at-war-textline17925-ambusher",
+      "indexChallengeLevel": 2,
+      "challengeLevel": 2,
+      "classLevels": {
+        "heroic": 0,
+        "nonheroic": 6,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 13,
+          "con": 12,
+          "int": 10,
+          "wis": 11,
+          "cha": 8
+        },
+        "hp": 21,
+        "damageThreshold": 11,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 13,
+          "fortitude": 11,
+          "will": 10
+        }
+      },
+      "printedAttacks": [
+        "Melee unarmed +4 (1d4)",
+        "Ranged blaster rifle +5 (3d8)",
+        "Ranged frag grenade +5 (4d6, 2-square burst)"
+      ],
+      "sourceOcrLine": 17925,
+      "sourceDiscoverySnippetOCROnly": "Ambusher cL2 \n\nMedium Human nonheroic 6 \n\nInit +4; Senses Perception +8 \n\nLanguages Basic \n\nDefenses Ref 13 (flat-footed 12), Fort 11, Will 10 \n\nhp 21; Threshold 11 \n\nSpeed 6 squares \n\nMelee unarmed +4 (144) \n\nRanged blaster rifle +5 (3d8) or \n\nRanged frag grenade +5 (4d6, 2-square burst) \n\nBase Atk +4; Grp +4 \n\nAtk Options autofire (blaster rifle), Point Blank Shot, Precise Shot \n\nAbilities Str 10, Dex 13, Con 12, Int 10, Wis 11, Cha 8 \n\nFeats Armor Proficiency (light), Point Blank Shot, Precise Shot, Skill \nTraining (Stealth), Weapon Proficiency (pistols, rifles, simple weapons) \n\nSkills Perception +8, Stealth +14, Survival +8 \n\nPossessions blast helmet and vest (+2 armor) with integrated comlink, \ncamouflage poncho, blaster pistol, blaster rifle, frag grenade, utility \nbelt with medpac \n\n\nAMBUSHER TACTICS ",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "sourceNotes": [
+        "Six individuals share the one printed ambusher statblock; one source identity."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Ambusher Officer",
+      "printedIndexPage": 183,
+      "printedPage": 183,
+      "pdfPage": 184,
+      "sourceStatblockId": "swse-galaxy-at-war-p183-ambusher-officer",
+      "existingSourceCandidateId": null,
+      "indexChallengeLevel": 5,
+      "challengeLevel": 5,
+      "classLevels": {
+        "heroic": 4,
+        "nonheroic": 4,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 4
+          },
+          {
+            "className": "Noble",
+            "levels": 3
+          },
+          {
+            "className": "Officer",
+            "levels": 1
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 8,
+          "con": 10,
+          "int": 13,
+          "wis": 12,
+          "cha": 14
+        },
+        "hp": 33,
+        "damageThreshold": 14,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 16,
+          "fortitude": 15,
+          "will": 20
+        }
+      },
+      "printedAttacks": [
+        "Melee unarmed +6 (1d4+2)",
+        "Ranged blaster carbine +5 (3d8+2)"
+      ],
+      "sourceOcrLine": 17984,
+      "sourceDiscoverySnippetOCROnly": "Ambusher Officer \n\nMedium Human nonheroic 4/noble 3/officer 1 \n\nForce 2 \n\nInit +8; Senses Perception +10 \n\nLanguages Basic, Bocce \n\nDefenses Ref 16 (flat-footed 16), Fort 15, Will 20 \n\nhp 33; Threshold 14 \n\nSpeed 6 squares \n\nMelee unarmed +6 (1d4+2) \n\nRanged blaster carbine +5 (3d8+2) \n\nBase Atk +6; Grp +6 \n\nAtk Options autofire, Point Blank Shot \n\nSpecial Actions Born Leader, Coordinate, Trust \n\nAbilities Str 10, Dex 8, Con 10, Int 13, Wis 12, Cha 14 \n\nTalents Born Leader, Coordinate, Trust \n\nFeats Improved Damage Threshold, Point Blank Shot, Precise \nShot, Skill Focus (Persuasion), Skill Training (Perception), Skil \nTraining (Stealth), Toughness, Weapon Proficiency (rifles, \nsimple weapons) \n\nSkills Initiative +8, Knowledge (tactics) +10, Perception +10, \nPersuasion +16, Stealth +13 \n\nPossessions comlink (encrypted), blaster carbine, camouflage \nponcho, uniform, datapad with geographic data \n\n\nAMBUSHER OFFICER \nTactics ",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "sourceNotes": [
+        "Printed CL 5 appears in page header, not OCR statblock name line.",
+        "Officer is a heroic prestige class; classify as heroic."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Army Soldier",
+      "printedIndexPage": 190,
+      "printedPage": 190,
+      "pdfPage": 191,
+      "sourceStatblockId": "swse-galaxy-at-war-p190-army-soldier",
+      "existingSourceCandidateId": "swse-galaxy-at-war-textline18556-army-soldier",
+      "indexChallengeLevel": 3,
+      "challengeLevel": 3,
+      "classLevels": {
+        "heroic": 2,
+        "nonheroic": 3,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Soldier",
+            "levels": 2
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 13,
+          "con": 15,
+          "int": 10,
+          "wis": 12,
+          "cha": 8
+        },
+        "hp": 28,
+        "damageThreshold": 16,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 14,
+          "fortitude": 16,
+          "will": 13
+        }
+      },
+      "printedAttacks": [
+        "Melee gun club +6 (1d6+3)",
+        "Melee knife +6 (1d4+3)",
+        "Ranged blaster pistol +6 (3d6+1)",
+        "Ranged blaster carbine +5 (3d8+1)",
+        "Ranged light repeating blaster +3 (3d8+1)",
+        "Ranged frag grenade +5 (4d6+1, 2-square burst)"
+      ],
+      "sourceOcrLine": 18556,
+      "sourceDiscoverySnippetOCROnly": "Army Soldier cL3 \nMedium Human nonheroic 3/soldier 2 \n\nInit +8; Senses Perception +8 \n\nLanguages Basic \n\nDefenses Ref 14 (flat-footed 13), Fort 16, Will 13 \n\nhp 28; Threshold 16 \n\n\nSpeed 6 squares \n\nMelee gun club +6 (1d6+3) or \n\nMelee knife +6 (1d4+3) \n\nRanged blaster pistol +6 (346+1) or \n\nRanged blaster carbine +5 (3d8+1) or \n\nRanged light repeating blaster +3 (3d8+1) or \n\nRanged frag grenade +5 (4d6+1, 2-square burst) \n\nBase Atk +4; Grp +6 \n\nAtk Options autofire (blaster carbine or light repeating blaster), \nGun Club, Point Blank Shot, Rapid Shot (pistols) \n\nAbilities Str 14, Dex 13, Con 15, Int 10, Wis 12, Cha 8 \n\nTalents Gun Club \n\nFeats Armor Proficiency (light), Point Blank Shot, Rapid Shot (pistol), \nSkill Training (Initiative), Weapon Focus (pistols), Weapon Proficiency \n(pistols, rifles, simple weapons) \n\nSkills Initiative +8, Perception +8, Survival +8 \n\nPossessions knife, blaster pistol, blaster carbine, light repeating blaster, \nfrag grenade \n\n\nArmy Soldier Tactics \nThe army soldiers defending the bunker complex use their knowledge of its ",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "sourceNotes": [
+        "Printed gun club is an attack mode, not a license to duplicate basic blaster chassis."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Field Medic",
+      "printedIndexPage": 190,
+      "printedPage": 190,
+      "pdfPage": 191,
+      "sourceStatblockId": "swse-galaxy-at-war-p190-field-medic",
+      "existingSourceCandidateId": "swse-galaxy-at-war-textline18623-field-medic",
+      "indexChallengeLevel": 2,
+      "challengeLevel": 2,
+      "classLevels": {
+        "heroic": 0,
+        "nonheroic": 6,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 8,
+          "dex": 12,
+          "con": 10,
+          "int": 14,
+          "wis": 15,
+          "cha": 13
+        },
+        "hp": 15,
+        "damageThreshold": 10,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 11,
+          "fortitude": 10,
+          "will": 12
+        }
+      },
+      "printedAttacks": [
+        "Melee laser scalpel +5 (1d3-1)",
+        "Ranged blaster pistol +5 (3d6)"
+      ],
+      "sourceOcrLine": 18623,
+      "sourceDiscoverySnippetOCROnly": "Field Medic cL2 \n\nMedium Human nonheroic 6 \n\nInit +4; Senses Perception +5 \n\nLanguages Basic, Bocce, Huttese \n\nDefenses Ref 11 (flat-footed 10), Fort 10, Will 12 \n\nhp 15; Threshold 10 \n\nSpeed 6 squares \n\nMelee laser scalpel +5 (143-1) \n\nRanged blaster pistol +5 (346) \n\nBase Atk +4; Grp +5 \n\nAtk Options Point Blank Shot, Weapon Finesse \n\nAbilities Str 8, Dex 12, Con 10, Int 14, Wis 15, Cha 13 \n\nFeats Point Blank Shot, Skill Focus (Knowledge [life sciences], Treat \nInjury), Surgical Expertise, Weapon Finesse, Weapon Proficiency \n(pistols, simple weapons) \n\nSkills Endurance +8, Knowledge (life sciences) +15, Perception +5, \nTreat Injury +15, Use Computer +10 \n\nPossessions laser scalpel, blaster pistol, datapad, fusion lantern, \nmedical kit, 4 medpacs, surgery kit \n\n\nField Medic Tactics \n",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "sourceNotes": [
+        "Printed laser scalpel is a unique equipment instance and needs exact identity check; do not invent a new canonical base weapon."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Black Sun Pirate (P)",
+      "printedIndexPage": 194,
+      "printedPage": 194,
+      "pdfPage": 195,
+      "sourceStatblockId": "swse-galaxy-at-war-p194-black-sun-pirate-p",
+      "existingSourceCandidateId": "swse-galaxy-at-war-textline19016-black-sun-pirate-p",
+      "indexChallengeLevel": 6,
+      "challengeLevel": 6,
+      "classLevels": {
+        "heroic": 4,
+        "nonheroic": 6,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          },
+          {
+            "className": "Scout",
+            "levels": 2
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 2
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 13,
+          "dex": 13,
+          "con": 13,
+          "int": 10,
+          "wis": 10,
+          "cha": 8
+        },
+        "hp": 42,
+        "damageThreshold": 16,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 16,
+          "will": 14
+        }
+      },
+      "printedAttacks": [
+        "Melee vibro-ax +8 (2d10+3)",
+        "Ranged heavy blaster pistol +7 (3d8+2)",
+        "Ranged stun grenade +7 (4d6 stun)"
+      ],
+      "sourceOcrLine": 19016,
+      "sourceDiscoverySnippetOCROnly": "Black Sun Pirate (P) cL6 \n\nMedium Human nonheroic 6/scout 2/scoundrel 2 \n\nForce 2 \n\nInit +5; Senses Perception +5 \n\nLanguages Basic \n\nDefenses Ref 17 (flat-footed 16), Fort 16, Will 14; Dodge \n\nhp 42; Threshold 16 \n\nSpeed 6 squares \n\nMelee vibro-ax +8 (2d10+3) \n\nRanged heavy blaster pistol +7 (3d8+2) or \n\nRanged stun grenade +7 (4d6 stun) \n\nBase Atk +6; Grp +7 \n\nAtk Options Point Blank Shot, Sneak Attack +1d6 \n\nSpecial Actions Jury-Rigger, Shake It Off \n\nAbilities Str 13, Dex 13, Con 13, Int 10, Wis 10, Cha 8 \n\nTalents Jury-Rigger, Sneak Attack +1d6 \n\nFeats Armor Proficiency (light), Dodge, Point Blank Shot, Shake It Off, \nSkill Training (Endurance, Pilot), Weapon Focus (advanced melee \nweapons), Weapon Proficiency (advanced melee weapons, pistols, \nrifles, simple weapons) \n\nSkills Deception +9, Endurance +11, Mechanics +5 (can reroll when jury- \nrigging, must take the result of the reroll), Perception +5, Pilot +11 \n\nPossessions vibro-ax, heavy blaster pistol, 2 stun grenades, utility belt, \ncomlink \n\n\nCAPTAIN MALVA GREEKU \n",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "sourceNotes": [
+        "Three Black Sun pirates use one published statblock.",
+        "(P) is encounter placement label, not a separate publication identity."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Malva Greeku",
+      "printedIndexPage": 194,
+      "printedPage": 194,
+      "pdfPage": 195,
+      "sourceStatblockId": "swse-galaxy-at-war-p194-malva-greeku",
+      "existingSourceCandidateId": null,
+      "indexChallengeLevel": 10,
+      "challengeLevel": 10,
+      "classLevels": {
+        "heroic": 10,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 6
+          },
+          {
+            "className": "Noble",
+            "levels": 3
+          },
+          {
+            "className": "Gunslinger",
+            "levels": 1
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 16,
+          "con": 10,
+          "int": 13,
+          "wis": 11,
+          "cha": 15
+        },
+        "hp": 56,
+        "damageThreshold": 20,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 28,
+          "fortitude": 20,
+          "will": 22
+        }
+      },
+      "printedAttacks": [
+        "Melee stun baton +7 (1d6+5)",
+        "Ranged heavy blaster pistol +11 (3d8+5)",
+        "Ranged heavy blaster pistol +6/+6 (3d8+5) with Double Attack",
+        "Ranged stun grenade +10 (4d6+5 stun)"
+      ],
+      "sourceOcrLine": 19073,
+      "sourceDiscoverySnippetOCROnly": "Malva Greeku (G) \n\nMedium Rodian scoundrel 6/noble 3/gunslinger 1 \n\nForce 6; Dark Side 9 \n\nInit +18; Senses low-light vision; Perception +10 \n\nLanguages Basic, Huttese, Rodese \n\nDefenses Ref 28 (flat-footed 25), Fort 20, Will 22 \n\nhp 56; Threshold 20 \n\nSpeed 6 squares \n\nMelee stun baton +7 (1d6+5) \n\nRanged heavy blaster pistol +11 (3d8+5) or \n\nRanged heavy blaster pistol +6/+6 (3d8+5) with Double Attack or \n\nRanged stun grenade +10 (4d6+5 stun) \n\nBase Atk +7; Grp +10 \n\nAtk Options Acrobatic Strike, Dastardly Strike, Deceptive Shot, Double \nAttack (pistols), Lucky Shot, Point Blank Shot, Precise Shot \n\nSpecial Actions Born Leader, Rally \n\nAbili Str 10, Dex 16, Con 10, Int 13, Wis 11, Cha 15 \n\nTalents Born Leader, Dastardly Strike, Deceptive Shot, Disruptive, \nLucky Shot, Rally \n\nFeats Acrobatic Strike, Armor Proficiency (ight), Double Attack (pistols), \nPoint Blank Shot, Precise Shot, Quick Draw, Skill Focus (Acrobatics, \nDeception, Initiative), Weapon Focus (pistols), Weapon Proficiency \n(pistols, simple weapons) \n\nSkills Acrobatics +18, Deception +17, Initiative +18, Perception +10 (can \nreroll), Pilot +13 \n\nPossessions stun baton, heavy blaster pistol, 2 stun grenades, stun cloak, \nYU-410 light freighter (the Cutting Strike), utility belt, comlink \n\n\ncL 10 \n",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "sourceNotes": [
+        "(G) marks encounter placement, not NPC identity.",
+        "YU-410 light freighter (Cutting Strike) belongs to ship authority, not an NPC-created vehicle item.",
+        "Printed double attack is an alternate profile of the SAME heavy blaster pistol."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Commander Zolghast",
+      "printedIndexPage": 208,
+      "printedPage": 208,
+      "pdfPage": 209,
+      "sourceStatblockId": "swse-galaxy-at-war-p208-commander-zolghast",
+      "existingSourceCandidateId": "swse-galaxy-at-war-textline20366-commander-zolghast",
+      "indexChallengeLevel": 5,
+      "challengeLevel": 5,
+      "classLevels": {
+        "heroic": 3,
+        "nonheroic": 6,
+        "total": 9,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          },
+          {
+            "className": "Noble",
+            "levels": 1
+          },
+          {
+            "className": "Officer",
+            "levels": 2
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 14,
+          "con": 12,
+          "int": 12,
+          "wis": 12,
+          "cha": 16
+        },
+        "hp": 46,
+        "damageThreshold": 20,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 19,
+          "fortitude": 15,
+          "will": 23
+        }
+      },
+      "printedAttacks": [
+        "Melee unarmed +6 (1d6+1)",
+        "Ranged heavy blaster pistol +8 (3d8+1)"
+      ],
+      "sourceOcrLine": 20366,
+      "sourceDiscoverySnippetOCROnly": "Commander Zolghast cL5 \n\nMale Zygerrian nonheroic 6/noble 1/officer 2 \n\nForce 3; Dark Side 6 \n\nInit +6 ; Senses Perception +5 \n\nLanguages Basic, Bocce \n\nDefenses Ref 19 (flat-footed 16), Fort 15, Will 23 \n\nhp 46; Threshold 20 \n\nImmune +5 to Fortitude/Will Defense against Use the Force checks \n\nSpeed 6 squares \n\nMelee unarmed +6 (1d6+1) \n\nRanged heavy blaster pistol +8 (3d8+1) \n\nBase Atk +6; Grp +8 \n\nSpecial Actions Anticipate Movement, Deployment Tactics \n\nAbilities Str 10, Dex 14, Con 12, Int 12, Wis 12, Cha 16 \n\nTalents Anticipate Movement, Deployment Tactics \n\nFeats Improved Damage Threshold, Improved Defenses, Martial Arts \n1, Skill Focus (Persuasion), Skill Training (Deception), Toughness, \nUnstoppable Force’, Weapon Proficiency (pistols, simple weapons) \n\nSkills Deception +12, Knowledge (Tactics) +10, Persuasion +17 \n\nPossessions heavy blaster pistol, code cylinder, comlink \n\n* Clone Wars Campaign Guide, page 31 \n\n\nCommander Zolghast Tactics ",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "sourceNotes": [
+        "The same Commander Zolghast statblock is reprinted on p220; treat as one publication identity, two source appearances.",
+        "Printed +5 to Fortitude/Will Defense against Use the Force checks is a scoped defense modifier, not blanket immunity.",
+        "Unstoppable Force feat references Clone Wars Campaign Guide p31 and must use existing canonical feat identity."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Geonosian Bodyguard",
+      "printedIndexPage": 209,
+      "printedPage": 209,
+      "pdfPage": 210,
+      "sourceStatblockId": "swse-galaxy-at-war-p209-geonosian-bodyguard",
+      "existingSourceCandidateId": "swse-galaxy-at-war-textline20434-geonosian-bodyguard",
+      "indexChallengeLevel": 3,
+      "challengeLevel": 3,
+      "classLevels": {
+        "heroic": 2,
+        "nonheroic": 3,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Soldier",
+            "levels": 2
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 11,
+          "con": 12,
+          "int": 8,
+          "wis": 10,
+          "cha": 8
+        },
+        "hp": 26,
+        "damageThreshold": 15,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 15,
+          "fortitude": 15,
+          "will": 12
+        }
+      },
+      "printedAttacks": [
+        "Melee electro-staff +6 (2d6+5, devastating 5)",
+        "Ranged sonic blaster pistol +4 (2d6+1 sonic)"
+      ],
+      "sourceOcrLine": 20434,
+      "sourceDiscoverySnippetOCROnly": "Geonosian Bodyguard cL3 \n\nMedium Geonosian nonheroic 3/soldier 2 \n\nInit +7; Senses low-light vision; Perception +2 \n\nLanguages Basic, Geonosian \n\nDefenses Ref 15 (flat-footed 15), Fort 15 (20 against radiation), Will 12; \n+4 armor \n\nhp 26; Threshold 15 \n\nSpeed 6 squares, fly 6 squares, climb 3 squares \n\nMelee electro-staff +6 (2d6+5, devastating 5) \n\nRanged sonic blaster pistol +4 (2d6+1 sonicl) \n\nBase Atk +4; Grp +6 \n\nAtk Options Devastating Attack (advanced melee weapons) \n\nAbilities Str 14, Dex 11, Con 12, Int 8, Wis 10, Cha 8 \n\nSpecial Qualities radiation resistance \n\nTalents Devastating Attack (advanced melee weapons) \n\nFeats Armor Proficiency (light), Skill Training (Stealth), Toughness, \nWeapon Proficiency (advanced melee weapons, heavy weapons, rifles, \nsimple weapons) \n\nSkills Initiative +7, Perception +2, Stealth +7 \n\nPossessions 2 electro-staffs or 1 sonic blaster pistol, warrior tunic \n(+4 armor; as combat jumpsuit) \n\n1 Sonic damage cannot be deflected by lightsabers and is considered \nenergy damage. \n",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "sourceNotes": [
+        "Geonosian electro-staff is explicitly not a double weapon; canonical Electrostaff ID is only a candidate base with instance-specific modification.",
+        "Sonic blaster cannot be deflected by lightsabers, considered energy damage.",
+        "Fortitude defense 20 against radiation; base Fortitude 15.",
+        "Two Geonosian bodyguards use one source identity."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Braxus Lyn",
+      "printedIndexPage": 220,
+      "printedPage": 220,
+      "pdfPage": 221,
+      "sourceStatblockId": "swse-galaxy-at-war-p220-braxus-lyn",
+      "existingSourceCandidateId": "swse-galaxy-at-war-textline21855-braxus-lyn",
+      "indexChallengeLevel": 4,
+      "challengeLevel": 4,
+      "classLevels": {
+        "heroic": 3,
+        "nonheroic": 3,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 14,
+          "con": 10,
+          "int": 12,
+          "wis": 12,
+          "cha": 18
+        },
+        "hp": 20,
+        "damageThreshold": 13,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 13,
+          "will": 15
+        }
+      },
+      "printedAttacks": [
+        "Melee unarmed +4 (1d4+1)",
+        "Ranged heavy blaster pistol +6 (3d8+1)",
+        "Ranged hold-out blaster pistol +6 (3d4+1)"
+      ],
+      "sourceOcrLine": 21855,
+      "sourceDiscoverySnippetOCROnly": "Braxus Lyn cL4 \n\nMedium Clawdite nonheroic 3/scoundrel 3 \n\nForce 2; Dark Side 3 \n\nInit +10 ; Senses Perception +4 \n\nLanguages Basic, Clawdite, Huttese \n\nDefenses Ref 17 (flat-footed 15), Fort 13, Will 15 \n\nhp 20; Threshold 13 \n\nSpeed 6 squares \n\nMelee unarmed +4 (1d4+1) \n\nRanged heavy blaster pistol +6 (348+1) or \n\nRanged hold-out blaster pistol +6(3d4+1) \n\nBase Atk +4; Grp +6 \n\nAtk Options Bantha Herder, Pistoleer \n\nSpecial Actions Startle \n\nForce Powers Known (Use the Force +17): Force Thrust, Rebuke \n\nAbilities Str 10, Dex 14, Con 10, Int 12, Wis 12, Cha 18 \n\nSpecial Qualities Shapeshift, Startle \n\nTalents Disruptive, Knack \n\nFeats Bantha Herder, Force Sensitivity, Force Training, Pistoleer, Skill \nFocus (Deception), Skill Focus (Use the Force), Skill Training (Use the \nForce), Weapon Proficiency (simple weapons) \n\n\nSkills Deception +17 (+27 to disguise, can disguise as a full-round action \nat no penalty), Initiative +10 , Perception +4, Use the Force +17 \n\nPossessions heavy blaster pistol, hold-out blaster pistol, comlink, datapad, \nstolen Jedi robes and lightsaber, street clothes \n\n\nStartle—Once per encounter, as a reaction to being attacked, Braxus Lyn \ncan make a Deception check against her attacker's Will Defense. If ",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "sourceNotes": [
+        "Printed Force powers Force Thrust and Rebuke need distinct canonical references and usage economy, unvalidated.",
+        "Shapeshift and Startle are species/actor-specific abilities; preserve without fabricating generic feats.",
+        "Bantha Herder and Pistoleer are Galaxy at War feats with exact canonical names."
+      ],
+      "runtimeFoundryCertified": false
+    },
+    {
+      "name": "Pleth Juun",
+      "printedIndexPage": 174,
+      "printedPage": 174,
+      "pdfPage": 175,
+      "sourceStatblockId": "swse-galaxy-at-war-p174-pleth-juun",
+      "existingSourceCandidateId": "swse-galaxy-at-war-textline16999-pleth-juun",
+      "indexChallengeLevel": 4,
+      "challengeLevel": 4,
+      "classLevels": {
+        "heroic": 4,
+        "nonheroic": 0,
+        "total": 4,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 4
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 8,
+          "dex": 12,
+          "con": 10,
+          "int": 16,
+          "wis": 14,
+          "cha": 14
+        },
+        "hp": 28,
+        "damageThreshold": 15,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 15,
+          "will": 19
+        }
+      },
+      "printedAttacks": [
+        "Melee by weapon +2",
+        "Ranged blaster pistol +4 (3d6+2)"
+      ],
+      "sourceOcrLine": 16999,
+      "sourceDiscoverySnippetOCROnly": "Pleth Juun cL4 \n\nMedium Human noble 4 \n\nForce 7; Dark Side 1 \n\nInit +8; Senses Perception +9 \n\nLanguages Basic, Bocce, Cerean, Durese, High Galactic, Huttese, Kel Dor, \nRyl \n\nDefenses Ref 17 (flat-footed 16), Fort 15, Will 19 \n\nhp 28; Threshold 15 \n\nSpeed 6 squares \n\nMelee by weapon +2 \n\nRanged blaster pistol +4 (3d6+2) \n\nBase Atk +3; Grp +4 \n\nSpecial Actions Weaken Resolve \n\nAbilities Str 8, Dex 12, Con 10, Int 16, Wis 14, Cha 14 \n\nTalents Presence, Weaken Resolve \n\nFeats Cybernetic Surgery, Improved Defenses, Linguist, Skill Focus (Treat \nInjury), Surgical Expertise, Weapon Proficiency (pistols, rifles, simple \nweapons) \n\nSkills Deception +9, Initiative +8, Knowledge (bureaucracy) +10, \nKnowledge (life sciences) +10, Knowledge (social sciences) +10, \nPerception +9, Persuasion +9, Pilot +8, Treat Injury +14, \n\nUse Computer +10 \n\nPossessions blaster pistol, officer's uniform, medical kit, surgical kit, \n\n2 medpacs \n\n\nREAD-ALOUD TExT ",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "sourceNotes": [
+        "Printed source includes Cybernetic Surgery, Surgical Expertise and Skill Focus (Treat Injury); retain scoped selections."
+      ],
+      "runtimeFoundryCertified": false
+    }
+  ],
+  "allKnownIndexedSelectedFieldsPDFVerified": true,
+  "sourceFullMechanicalCertified": false,
+  "foundryRuntimeCertified": false,
+  "bookWideBeyondIndexExhaustivenessCertified": false,
+  "caveat": "Selected printed numeric fields plus attack rows inspected on rendered source images. Feats, talents, attack effects, inventory and runtime interactions require full certification."
+}

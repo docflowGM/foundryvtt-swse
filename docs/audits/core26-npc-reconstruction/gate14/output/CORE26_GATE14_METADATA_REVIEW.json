@@ -1,0 +1,38 @@
+{
+  "schema": "swse.core26.gate14.catalog-metadata-review/1.0",
+  "pinnedCommit": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
+  "packBlobs": {
+    "feats": "bde912592fb08037543f53d899ea08093f443efe",
+    "talents": "02df9d0d169076136229f1478ecd0ae673471052"
+  },
+  "confirmedSourceDataMismatch": [
+    {
+      "canonicalTalentId": "2b31cb2ea7ad64b9",
+      "talent": "Attract Minion",
+      "productionBenefitCurrently": "heroic level minus two",
+      "printedCorePage210": "three-quarters of character level rounded down",
+      "action": "Correct canonical Item and dependent minion creator/owner contracts atomically; do not edit in this pass."
+    }
+  ],
+  "inconsistentAbilityMetadata": [
+    {
+      "canonicalTalentId": "5ec84c7e500601e4",
+      "talent": "Multiattack Proficiency (rifles)",
+      "currentMechanicsMode": "choice_required",
+      "currentRequiresSelectedChoice": true,
+      "sourceFixedScope": "rifles",
+      "sisterLightsaberIdentity": "317400e9ea2b66c7",
+      "action": "Review actual consumers and align repeatable fixed-weapon-group contract; not changed here."
+    }
+  ],
+  "possibleAcquisitionChoiceMisclassifications": [
+    {"feat":"Coordinated Attack","canonicalId":"964f0781b3e3fc37"},
+    {"feat":"Dodge","canonicalId":"45366d4f3a5e443d"},
+    {"feat":"Quick Draw","canonicalId":"44705a692e2f01a6"},
+    {"feat":"Rapid Shot","canonicalId":"94b8751efb03536a"},
+    {"feat":"Rapid Strike","canonicalId":"ccb33e58342499a3"},
+    {"feat":"Extra Rage","canonicalId":"c01f64239af7705d"}
+  ],
+  "reviewRule": "An on-use target or context question is not automatically a persistent acquisition choice. These feat records have abilityMeta.requiresSelectedChoice=true and must be inspected; do not silently clear it without tracing consumers.",
+  "productionMutations": false
+}

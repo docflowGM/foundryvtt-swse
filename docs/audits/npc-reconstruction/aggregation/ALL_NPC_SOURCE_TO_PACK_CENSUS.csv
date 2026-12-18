@@ -1,0 +1,560 @@
+sourceKey,publication,printedPage,printedName,variant,category,heroicLevels,nonheroicLevels,evidenceTier,packMatch,packCandidates,blockers
+swse-clone-wars-campaign-guide|p122|agricorps-worker,Clone Wars Campaign Guide,122,AgriCorps Worker,,heroic,1,6,grant-clauses,exact-name,nonheroic:2427f877d407543c,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p123|educorps-worker,Clone Wars Campaign Guide,123,EduCorps Worker,,heroic,1,6,grant-clauses,exact-name,nonheroic:011dcaf34c7a851b,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p123|explorcorps-worker,Clone Wars Campaign Guide,123,ExplorCorps Worker,,heroic,1,6,grant-clauses,exact-name,nonheroic:aac07e77a5d0aa12,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p124|jedi-archivist,Clone Wars Campaign Guide,124,Jedi Archivist,,heroic,10,0,grant-clauses,exact-name,nonheroic:a4588eca3221a4d6,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p124|medcorps-worker,Clone Wars Campaign Guide,124,MedCorps Worker,,heroic,1,6,grant-clauses,exact-name,nonheroic:86e659a1763dedb7,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p125|jedi-healer,Clone Wars Campaign Guide,125,Jedi Healer,,heroic,9,0,grant-clauses,exact-name,nonheroic:f2962c3ef3dcd570,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p126|jedi-instructor,Clone Wars Campaign Guide,126,Jedi Instructor,,heroic,9,0,selected-fields,exact-name,nonheroic:b403fce8efe0f572,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p127|anakin-skywalker,Clone Wars Campaign Guide,127,Anakin Skywalker,,heroic,14,0,grant-clauses,exact-name,heroic:f3313e3785950355,
+swse-clone-wars-campaign-guide|p127|obi-wan-kenobi,Clone Wars Campaign Guide,127,Obi-Wan Kenobi,,heroic,14,0,grant-clauses,exact-name,heroic:5094633abd6da531,
+swse-clone-wars-campaign-guide|p128|yoda,Clone Wars Campaign Guide,128,Yoda,,heroic,20,0,grant-clauses,exact-name,heroic:77c2e499cdf2e136,
+swse-clone-wars-campaign-guide|p129|mace-windu,Clone Wars Campaign Guide,129,Mace Windu,,heroic,19,0,grant-clauses,exact-name,heroic:1b86167818795035,
+swse-clone-wars-campaign-guide|p130|ahsoka-tano,Clone Wars Campaign Guide,130,Ahsoka Tano,,heroic,4,0,grant-clauses,exact-name,heroic:3d4e19c8bf0a1212,
+swse-clone-wars-campaign-guide|p130|kit-fisto,Clone Wars Campaign Guide,130,Kit Fisto,,heroic,13,0,grant-clauses,exact-name,heroic:dbd305ffa31620f2,
+swse-clone-wars-campaign-guide|p131|nahdar-vebb,Clone Wars Campaign Guide,131,Nahdar Vebb,,heroic,8,0,grant-clauses,exact-name,heroic:b02d2ac77e419bc6,
+swse-clone-wars-campaign-guide|p132|ki-adi-mundi,Clone Wars Campaign Guide,132,Ki-Adi-Mundi,,heroic,13,0,grant-clauses,exact-name,heroic:df3f899a0fac28ab,
+swse-clone-wars-campaign-guide|p133|k-kruhk,Clone Wars Campaign Guide,133,K'Kruhk,,heroic,13,0,grant-clauses,exact-name,heroic:90283f808ba553d3,
+swse-clone-wars-campaign-guide|p133|plo-koon,Clone Wars Campaign Guide,133,Plo Koon,,heroic,15,0,grant-clauses,exact-name,heroic:0628c6609a3385e4,
+swse-clone-wars-campaign-guide|p134|an-ya-kuro-the-dark-woman,Clone Wars Campaign Guide,134,An’ya Kuro (The Dark Woman),,heroic,16,0,grant-clauses,none,,
+swse-clone-wars-campaign-guide|p135|aayla-secura,Clone Wars Campaign Guide,135,Aayla Secura,,heroic,11,0,grant-clauses,exact-name,heroic:626efad64c581de6,
+swse-clone-wars-campaign-guide|p135|saesee-tiin,Clone Wars Campaign Guide,135,Saesee Tiin,,heroic,16,0,selected-fields,exact-name,heroic:ebbad6fce3d0f510,NO_GRANT_LEDGER_ENTRY
+swse-clone-wars-campaign-guide|p136|quinlan-vos,Clone Wars Campaign Guide,136,Quinlan Vos,,heroic,12,0,grant-clauses,exact-name,heroic:4bb916eb183ae933,
+swse-clone-wars-campaign-guide|p148|arc-trooper,Clone Wars Campaign Guide,148,ARC Trooper,,heroic,6,6,grant-clauses,exact-name,nonheroic:852bf7b5bc4dec50,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p148|clone-assassin,Clone Wars Campaign Guide,148,Clone Assassin,,heroic,6,6,grant-clauses,exact-name,nonheroic:b3a93470f4b22aa4,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p149|clone-blaze-trooper,Clone Wars Campaign Guide,149,Clone Blaze Trooper,,heroic,3,6,grant-clauses,exact-name,nonheroic:ecef8e94e6fb73fc,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p150|clone-commando,Clone Wars Campaign Guide,150,Clone Commando,,heroic,6,6,grant-clauses,exact-name,nonheroic:99593067d4169de4,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p150|clone-jet-trooper,Clone Wars Campaign Guide,150,Clone Jet Trooper,,heroic,2,6,grant-clauses,exact-name,nonheroic:5a99620c28e44ccb,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p151|clone-naval-officer,Clone Wars Campaign Guide,151,Clone Naval Officer,,heroic,1,6,grant-clauses,exact-name,nonheroic:350df18431bfc644,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p151|clone-pilot,Clone Wars Campaign Guide,151,Clone Pilot,,heroic,2,6,grant-clauses,exact-name,nonheroic:ab03db02deef5288,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p152|clone-fighter-pilot,Clone Wars Campaign Guide,152,Clone Fighter Pilot,,heroic,4,6,grant-clauses,exact-name,nonheroic:1a06b1a39523c407,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p153|clone-scout-trooper,Clone Wars Campaign Guide,153,Clone Scout Trooper,,nonheroic,0,6,grant-clauses,exact-name,nonheroic:b27cde607def06c6,
+swse-clone-wars-campaign-guide|p153|clone-shadow-trooper,Clone Wars Campaign Guide,153,Clone Shadow Trooper,,heroic,5,6,grant-clauses,exact-name,nonheroic:08ea9d623f3ebc2c,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p153|clone-shocktrooper,Clone Wars Campaign Guide,153,Clone Shocktrooper,,nonheroic,0,4,grant-clauses,exact-name,nonheroic:dac93c7a22a40d8a,
+swse-clone-wars-campaign-guide|p154|clone-subtrooper,Clone Wars Campaign Guide,154,Clone Subtrooper,,nonheroic,0,6,grant-clauses,exact-name,nonheroic:d359363ba9a05814,
+swse-clone-wars-campaign-guide|p154|galactic-marine,Clone Wars Campaign Guide,154,Galactic Marine,,heroic,4,6,grant-clauses,exact-name,nonheroic:f9e16c643f300eb0,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p155|senate-commando,Clone Wars Campaign Guide,155,Senate Commando,,heroic,3,6,grant-clauses,exact-name,nonheroic:eddcbb6493531a30,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p156|admiral-wullf-yularen,Clone Wars Campaign Guide,156,Admiral Wullf Yularen,,heroic,4,0,grant-clauses,exact-name,heroic:0d12bad6d5925a3b,
+swse-clone-wars-campaign-guide|p156|arc-trooper-alpha-17,Clone Wars Campaign Guide,156,ARC Trooper Alpha-17,,heroic,8,6,grant-clauses,none,,
+swse-clone-wars-campaign-guide|p157|captain-argyus,Clone Wars Campaign Guide,157,Captain Argyus,,heroic,9,0,grant-clauses,none,,
+swse-clone-wars-campaign-guide|p158|commander-rex,Clone Wars Campaign Guide,158,Commander Rex,,heroic,10,0,grant-clauses,none,,
+swse-clone-wars-campaign-guide|p159|mas-amedda,Clone Wars Campaign Guide,159,Mas Amedda,,heroic,5,3,grant-clauses,exact-name,heroic:db5c0222529831f6,
+swse-clone-wars-campaign-guide|p160|sly-moore,Clone Wars Campaign Guide,160,Sly Moore,,heroic,11,0,grant-clauses,exact-name,heroic:262319df9ded9076,
+swse-clone-wars-campaign-guide|p181|geonosian-warrior,Clone Wars Campaign Guide,181,Geonosian Warrior,,nonheroic,0,3,grant-clauses,exact-name,nonheroic:90478a9ae21434eb,
+swse-clone-wars-campaign-guide|p182|geonosian-elite-warrior,Clone Wars Campaign Guide,182,Geonosian Elite Warrior,,heroic,2,3,grant-clauses,exact-name,nonheroic:f08abbf9fc7e8b19,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p182|trandoshan-bounty-hunter,Clone Wars Campaign Guide,182,Trandoshan Bounty Hunter,,heroic,5,3,grant-clauses,exact-name,nonheroic:5b335b3795c57459,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p182|trandoshan-mercenary,Clone Wars Campaign Guide,182,Trandoshan Mercenary,,heroic,12,0,grant-clauses,exact-name,nonheroic:2e480709dd9b92de,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-clone-wars-campaign-guide|p184|count-dooku,Clone Wars Campaign Guide,184,Count Dooku,,heroic,18,0,grant-clauses,exact-name,heroic:57bf82adab7c3399,
+swse-clone-wars-campaign-guide|p185|asajj-ventress,Clone Wars Campaign Guide,185,Asajj Ventress,,heroic,13,0,grant-clauses,exact-name,heroic:db486dd267377ba7,
+swse-clone-wars-campaign-guide|p186|durge,Clone Wars Campaign Guide,186,Durge,,heroic,16,0,grant-clauses,exact-name,heroic:77c881f34f6855fc,
+swse-clone-wars-campaign-guide|p187|whorm-loathsom,Clone Wars Campaign Guide,187,Whorm Loathsom,,heroic,5,6,grant-clauses,exact-name,heroic:6bfc30547e3908b9,
+swse-clone-wars-campaign-guide|p214|boba-fett-episode-iii,Clone Wars Campaign Guide,214,Boba Fett (Episode III),,heroic,7,0,grant-clauses,none,,
+swse-clone-wars-campaign-guide|p214|cavik-toth,Clone Wars Campaign Guide,214,Cavik Toth,,heroic,11,0,selected-fields,exact-name,heroic:2e0b874861d3db23,NO_GRANT_LEDGER_ENTRY
+swse-clone-wars-campaign-guide|p215|chewbacca-episode-iii,Clone Wars Campaign Guide,215,Chewbacca (Episode III),,heroic,6,0,grant-clauses,none,,
+swse-clone-wars-campaign-guide|p215|merumeru,Clone Wars Campaign Guide,215,Merumeru,,heroic,6,0,grant-clauses,exact-name,heroic:a5ceba60f807f65d,
+swse-clone-wars-campaign-guide|p216|nym,Clone Wars Campaign Guide,216,Nym,,heroic,11,0,grant-clauses,exact-name,heroic:72d20ee7ef811493,
+swse-clone-wars-campaign-guide|p217|salporin,Clone Wars Campaign Guide,217,Salporin,,heroic,5,0,grant-clauses,exact-name,heroic:91971f0100eb0065,
+swse-clone-wars-campaign-guide|p217|tarfful,Clone Wars Campaign Guide,217,Tarfful,,heroic,12,0,grant-clauses,exact-name,heroic:c75644b3f412cacd,
+swse-clone-wars-campaign-guide|p218|ziro-the-hutt,Clone Wars Campaign Guide,218,Ziro the Hutt,,heroic,9,0,grant-clauses,exact-name,heroic:ef8c18666f3af454,
+swse-clone-wars-campaign-guide|p97|clone-trooper-battalion,Clone Wars Campaign Guide,97,Clone Trooper Battalion,,special-unit,0,6,selected-fields,none,,NO_GRANT_LEDGER_ENTRY;SPECIAL_SUBJECT_KIND:non_droid_ground_unit
+swse-core-rulebook-2007|p261|darth-vader-episode-iv,Star Wars Roleplaying Game: Saga Edition Core Rulebook,261,Darth Vader (Episode IV),,heroic,19,0,grant-clauses,none,,
+swse-core-rulebook-2007|p262|obi-wan-kenobi-episode-iii,Star Wars Roleplaying Game: Saga Edition Core Rulebook,262,Obi-Wan Kenobi (Episode III),,heroic,14,0,grant-clauses,none,,
+swse-core-rulebook-2007|p263|senator-padme-amidala-episode-iii,Star Wars Roleplaying Game: Saga Edition Core Rulebook,263,Senator Padmé Amidala (Episode III),,heroic,10,0,grant-clauses,none,,
+swse-core-rulebook-2007|p264|leia-organa-episode-vi,Star Wars Roleplaying Game: Saga Edition Core Rulebook,264,Leia Organa (Episode VI),,heroic,10,0,grant-clauses,none,,
+swse-core-rulebook-2007|p264|luke-skywalker-episode-vi,Star Wars Roleplaying Game: Saga Edition Core Rulebook,264,Luke Skywalker (Episode VI),,heroic,11,0,grant-clauses,none,,
+swse-core-rulebook-2007|p265|han-solo-episode-vi,Star Wars Roleplaying Game: Saga Edition Core Rulebook,265,Han Solo (Episode VI),,heroic,12,0,grant-clauses,none,,
+swse-core-rulebook-2007|p266|chewbacca-episode-vi,Star Wars Roleplaying Game: Saga Edition Core Rulebook,266,Chewbacca (Episode VI),,heroic,10,0,grant-clauses,none,,
+swse-core-rulebook-2007|p267|lando-calrissian-episode-vi,Star Wars Roleplaying Game: Saga Edition Core Rulebook,267,Lando Calrissian (Episode VI),,heroic,8,0,grant-clauses,none,,
+swse-core-rulebook-2007|p268|yoda-episode-iii,Star Wars Roleplaying Game: Saga Edition Core Rulebook,268,Yoda (Episode III),,heroic,20,0,grant-clauses,none,,
+swse-core-rulebook-2007|p269|emperor-palpatine-episode-iii,Star Wars Roleplaying Game: Saga Edition Core Rulebook,269,Emperor Palpatine (Episode III),,heroic,20,0,grant-clauses,none,,
+swse-core-rulebook-2007|p270|boba-fett-episode-iv,Star Wars Roleplaying Game: Saga Edition Core Rulebook,270,Boba Fett (Episode IV),,heroic,15,0,grant-clauses,none,,
+swse-core-rulebook-2007|p271|general-grievous,Star Wars Roleplaying Game: Saga Edition Core Rulebook,271,General Grievous,,heroic,14,0,grant-clauses,exact-name,heroic:a1140b3f27d1b873,
+swse-core-rulebook-2007|p279|heavy-stormtrooper,Star Wars Roleplaying Game: Saga Edition Core Rulebook,279,Heavy Stormtrooper,,nonheroic,0,8,grant-clauses,exact-name,nonheroic:524f2747e6312afc,
+swse-core-rulebook-2007|p279|scout-trooper,Star Wars Roleplaying Game: Saga Edition Core Rulebook,279,Scout Trooper,,nonheroic,0,6,grant-clauses,exact-name,nonheroic:24587b3004c45690,
+swse-core-rulebook-2007|p279|stormtrooper,Star Wars Roleplaying Game: Saga Edition Core Rulebook,279,Stormtrooper,,nonheroic,0,4,grant-clauses,exact-name,nonheroic:8f12a7aa9bc7277a,
+swse-core-rulebook-2007|p280|imperial-officer,Star Wars Roleplaying Game: Saga Edition Core Rulebook,280,Imperial Officer,,heroic,4,4,grant-clauses,exact-name,nonheroic:d6b760206b7aff23,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-core-rulebook-2007|p280|rebel-trooper,Star Wars Roleplaying Game: Saga Edition Core Rulebook,280,Rebel Trooper,,nonheroic,0,3,grant-clauses,exact-name,nonheroic:a81de187334045e1,
+swse-core-rulebook-2007|p281|clone-trooper,Star Wars Roleplaying Game: Saga Edition Core Rulebook,281,Clone Trooper,,nonheroic,0,6,grant-clauses,exact-name,nonheroic:6ab4e30a732acd84,
+swse-core-rulebook-2007|p281|elite-rebel-trooper,Star Wars Roleplaying Game: Saga Edition Core Rulebook,281,Elite Rebel Trooper,,nonheroic,0,6,grant-clauses,exact-name,nonheroic:765e47fbdc8d9fd9,
+swse-core-rulebook-2007|p282|arc-trooper,Star Wars Roleplaying Game: Saga Edition Core Rulebook,282,ARC Trooper,,heroic,6,6,grant-clauses,exact-name,nonheroic:852bf7b5bc4dec50,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-core-rulebook-2007|p282|assassin,Star Wars Roleplaying Game: Saga Edition Core Rulebook,282,Assassin,,heroic,5,0,grant-clauses,exact-name,nonheroic:8940d66466e6f8a6,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-core-rulebook-2007|p282|clone-trooper-commander,Star Wars Roleplaying Game: Saga Edition Core Rulebook,282,Clone Trooper Commander,,heroic,3,6,grant-clauses,none,,
+swse-core-rulebook-2007|p283|bounty-hunter,Star Wars Roleplaying Game: Saga Edition Core Rulebook,283,Bounty Hunter,,heroic,6,4,grant-clauses,exact-name,nonheroic:e5826ada69c0c894,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-core-rulebook-2007|p283|crime-lord,Star Wars Roleplaying Game: Saga Edition Core Rulebook,283,Crime Lord,,heroic,8,0,grant-clauses,exact-name,nonheroic:daf12bc7949a8cc2,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-core-rulebook-2007|p284|dark-side-marauder,Star Wars Roleplaying Game: Saga Edition Core Rulebook,284,Dark Side Marauder,,heroic,4,0,grant-clauses,exact-name,nonheroic:dd4ca38f80297a20,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-core-rulebook-2007|p284|thug,Star Wars Roleplaying Game: Saga Edition Core Rulebook,284,Thug,,nonheroic,0,2,grant-clauses,exact-name,nonheroic:7662ae798d10cfe1,
+swse-force-unleashed-campaign-guide|p141|stormtrooper,Force Unleashed Campaign Guide,141,Stormtrooper,,nonheroic,0,4,selected-fields,exact-name,nonheroic:8f12a7aa9bc7277a,NO_GRANT_LEDGER_ENTRY
+swse-force-unleashed-campaign-guide|p144|imperial-officer,Force Unleashed Campaign Guide,144,Imperial Officer,,heroic,4,4,selected-fields,exact-name,nonheroic:d6b760206b7aff23,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p145|stormtrooper,Force Unleashed Campaign Guide,145,Stormtrooper,,nonheroic,0,4,selected-fields,exact-name,nonheroic:8f12a7aa9bc7277a,NO_GRANT_LEDGER_ENTRY
+swse-force-unleashed-campaign-guide|p171|at-at-pilot,Force Unleashed Campaign Guide,171,AT-AT Pilot,,nonheroic,0,6,grant-clauses,exact-name,nonheroic:5715024e30710b27,
+swse-force-unleashed-campaign-guide|p172|at-st-pilot,Force Unleashed Campaign Guide,172,AT-ST Pilot,,nonheroic,0,6,grant-clauses,exact-name,nonheroic:de314063b5548e5b,
+swse-force-unleashed-campaign-guide|p172|death-star-trooper,Force Unleashed Campaign Guide,172,Death Star Trooper,,heroic,1,3,grant-clauses,exact-name,nonheroic:738a7bfaedfa9b6a,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p172|elite-death-star-trooper,Force Unleashed Campaign Guide,172,Elite Death Star Trooper,,heroic,5,3,discovery,exact-name,nonheroic:0d3585fa6fba5c94,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p173|imperial-army-trooper,Force Unleashed Campaign Guide,173,Imperial Army Trooper,,nonheroic,0,3,grant-clauses,exact-name,nonheroic:30746c02af3f006b,
+swse-force-unleashed-campaign-guide|p173|imperial-field-medic,Force Unleashed Campaign Guide,173,Imperial Field Medic,,heroic,3,7,grant-clauses,exact-name,nonheroic:b0a87f93119a8e37,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p173|imperial-navy-trooper,Force Unleashed Campaign Guide,173,Imperial Navy Trooper,,nonheroic,0,3,grant-clauses,exact-name,nonheroic:41308f9b5848a0b7,
+swse-force-unleashed-campaign-guide|p174|imperial-sovereign-protector,Force Unleashed Campaign Guide,174,Imperial Sovereign Protector,,heroic,12,6,grant-clauses,exact-name,nonheroic:12b34884289d038c,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p174|royal-guard,Force Unleashed Campaign Guide,174,Royal Guard,,heroic,8,6,grant-clauses,none,,
+swse-force-unleashed-campaign-guide|p175|imperial-shadow-guard,Force Unleashed Campaign Guide,175,Imperial Shadow Guard,,heroic,10,6,grant-clauses,exact-name,nonheroic:eb7afa52155ae4d3,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p176|501st-legion-stormtrooper,Force Unleashed Campaign Guide,176,501st Legion Stormtrooper,,heroic,3,9,grant-clauses,exact-name,nonheroic:fb581eea1481d067,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p176|clone-trooper-veteran,Force Unleashed Campaign Guide,176,Clone Trooper Veteran,,nonheroic,0,10,grant-clauses,exact-name,nonheroic:179d4a4d8e2ae61e,
+swse-force-unleashed-campaign-guide|p177|phase-zero-dark-trooper,Force Unleashed Campaign Guide,177,Phase Zero Dark Trooper,,nonheroic,0,10,grant-clauses,none,,
+swse-force-unleashed-campaign-guide|p177|spaarti-cloned-stormtrooper,Force Unleashed Campaign Guide,177,Spaarti-Cloned Stormtrooper,,nonheroic,0,4,grant-clauses,none,,
+swse-force-unleashed-campaign-guide|p178|coruscant-guard,Force Unleashed Campaign Guide,178,Coruscant Guard,,heroic,3,6,grant-clauses,exact-name,nonheroic:feb9722020531669,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p180|imperial-radiation-zone-trooper-radtrooper,Force Unleashed Campaign Guide,180,Imperial Radiation Zone Trooper (Radtrooper),,heroic,2,6,grant-clauses,none,,
+swse-force-unleashed-campaign-guide|p180|jumptrooper,Force Unleashed Campaign Guide,180,Jumptrooper,,heroic,6,4,grant-clauses,exact-name,nonheroic:ded52e08e4464cb0,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p180|stormtrooper-commander,Force Unleashed Campaign Guide,180,Stormtrooper Commander,,heroic,4,6,grant-clauses,exact-name,nonheroic:f874aa67a319768a,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p181|compforce-assault-trooper,Force Unleashed Campaign Guide,181,CompForce Assault Trooper,,nonheroic,0,7,grant-clauses,none,,
+swse-force-unleashed-campaign-guide|p181|imperial-security-bureau-agent,Force Unleashed Campaign Guide,181,Imperial Security Bureau Agent,,heroic,3,3,grant-clauses,none,,
+swse-force-unleashed-campaign-guide|p182|emperor-s-hand,Force Unleashed Campaign Guide,182,Emperor's Hand,,heroic,15,0,grant-clauses,exact-name,nonheroic:af4b9173b60cc49f,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p182|imperial-security-bureau-officer,Force Unleashed Campaign Guide,182,Imperial Security Bureau Officer,,heroic,9,0,grant-clauses,none,,
+swse-force-unleashed-campaign-guide|p183|imperial-dungeoneer,Force Unleashed Campaign Guide,183,Imperial Dungeoneer,,heroic,4,6,grant-clauses,exact-name,nonheroic:2973db3fbb2c8a14,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p184|imperial-inquisitor,Force Unleashed Campaign Guide,184,Imperial Inquisitor,,heroic,13,0,grant-clauses,exact-name,nonheroic:af02a74b33c682ac,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p184|imperial-intelligence-agent,Force Unleashed Campaign Guide,184,Imperial Intelligence Agent,,heroic,4,4,grant-clauses,none,,
+swse-force-unleashed-campaign-guide|p185|imperial-sentinel,Force Unleashed Campaign Guide,185,Imperial Sentinel,,nonheroic,0,6,grant-clauses,exact-name,nonheroic:f119048c2fc80ffb,
+swse-force-unleashed-campaign-guide|p185|noghri-warrior,Force Unleashed Campaign Guide,185,Noghri Warrior,,heroic,6,0,grant-clauses,exact-name,nonheroic:a35a1289ea443f04,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p186|noghri-infiltrator,Force Unleashed Campaign Guide,186,Noghri Infiltrator,,heroic,11,0,grant-clauses,exact-name,nonheroic:2567da7eff9f5679,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-force-unleashed-campaign-guide|p188|armand-isard,Force Unleashed Campaign Guide,188,Armand Isard,,heroic,6,0,grant-clauses,exact-name,heroic:c48844fd4aaca86f,
+swse-force-unleashed-campaign-guide|p188|juno-eclipse-as-of-the-battle-of-callos,Force Unleashed Campaign Guide,188,Juno Eclipse (as of the Battle of Callos),,heroic,11,0,grant-clauses,none,,
+swse-force-unleashed-campaign-guide|p189|crix-madine,Force Unleashed Campaign Guide,189,Crix Madine,,heroic,8,0,grant-clauses,exact-name,heroic:3fb110aba69afe11,
+swse-force-unleashed-campaign-guide|p190|captain-ozzik-sturn,Force Unleashed Campaign Guide,190,Captain Ozzik Sturn,,heroic,12,0,grant-clauses,none,,
+swse-force-unleashed-campaign-guide|p190|gilad-pellaeon,Force Unleashed Campaign Guide,190,Gilad Pellaeon,,heroic,6,0,grant-clauses,exact-name,heroic:a315d3bc01d51e83,
+swse-force-unleashed-campaign-guide|p192|inquisitor-tremayne,Force Unleashed Campaign Guide,192,Inquisitor Tremayne,,heroic,10,0,selected-fields,exact-name,heroic:82e99c6b8ad6c927,NO_GRANT_LEDGER_ENTRY
+swse-force-unleashed-campaign-guide|p193|lieutenant-maximilian-veers,Force Unleashed Campaign Guide,193,Lieutenant Maximilian Veers,,heroic,5,0,selected-fields,none,,NO_GRANT_LEDGER_ENTRY
+swse-force-unleashed-campaign-guide|p194|special-agent-wullf-yularen,Force Unleashed Campaign Guide,194,Special Agent Wullf Yularen,,heroic,6,0,grant-clauses,none,,
+swse-force-unleashed-campaign-guide|p214|bail-organa,Force Unleashed Campaign Guide,214,Bail Organa,,heroic,9,0,grant-clauses,exact-name,heroic:d886fc354942bdc4,
+swse-force-unleashed-campaign-guide|p218|kota-s-militia-soldier,Force Unleashed Campaign Guide,218,Kota’s Militia Soldier,,nonheroic,0,8,grant-clauses,none,,
+swse-force-unleashed-campaign-guide|p219|kazdan-paratus,Force Unleashed Campaign Guide,219,Kazdan Paratus,,heroic,14,0,grant-clauses,exact-name,heroic:ec538755fab2f333,
+swse-force-unleashed-campaign-guide|p221|felucian-shaman,Force Unleashed Campaign Guide,221,Felucian Shaman,,nonheroic,0,9,selected-fields,exact-name,nonheroic:1739dacf6fff0f84,NO_GRANT_LEDGER_ENTRY
+swse-force-unleashed-campaign-guide|p221|maris-brood,Force Unleashed Campaign Guide,221,Maris Brood,,heroic,7,0,grant-clauses,exact-name,heroic:9cc3d6fb4c0780e5,
+swse-force-unleashed-campaign-guide|p222|drexl-roosh,Force Unleashed Campaign Guide,222,Drexl Roosh,,heroic,3,6,grant-clauses,exact-name,heroic:02fd6c27b9f9ccac,
+swse-force-unleashed-campaign-guide|p222|drexl-s-gang-member,Force Unleashed Campaign Guide,222,Drexl's Gang Member,,nonheroic,0,6,selected-fields,exact-name,nonheroic:f482f0dbb419ed28,NO_GRANT_LEDGER_ENTRY
+swse-force-unleashed-campaign-guide|p222|felucian-scout,Force Unleashed Campaign Guide,222,Felucian Scout,,nonheroic,0,4,grant-clauses,exact-name,nonheroic:1f66a26f319689ae,
+swse-force-unleashed-campaign-guide|p223|jawa,Force Unleashed Campaign Guide,223,Jawa,,nonheroic,0,6,grant-clauses,none,,
+swse-force-unleashed-campaign-guide|p223|ugnaught,Force Unleashed Campaign Guide,223,Ugnaught,,nonheroic,0,6,grant-clauses,none,,
+swse-force-unleashed-campaign-guide|p224|wookiee-berserker,Force Unleashed Campaign Guide,224,Wookiee Berserker,,nonheroic,0,8,grant-clauses,exact-name,nonheroic:83af8dfed9abab3c,
+swse-galaxy-at-war|p174|pleth-juun,Galaxy at War,174,Pleth Juun,,heroic,4,0,grant-clauses,exact-name,heroic:dae6fca910b961c6,
+swse-galaxy-at-war|p178|varan-cormin,Galaxy at War,178,Varan Cormin,,nonheroic,0,4,grant-clauses,exact-name,heroic:3a008fffefd5d311,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-galaxy-at-war|p182|ambusher,Galaxy at War,182,Ambusher,,nonheroic,0,6,grant-clauses,exact-name,nonheroic:ca90f6db17efff9a,
+swse-galaxy-at-war|p183|ambusher-officer,Galaxy at War,183,Ambusher Officer,,heroic,4,4,grant-clauses,exact-name,nonheroic:d28ba91d67a38cd6,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-galaxy-at-war|p190|army-soldier,Galaxy at War,190,Army Soldier,,heroic,2,3,grant-clauses,exact-name,nonheroic:3bd91538ef36773d,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-galaxy-at-war|p190|field-medic,Galaxy at War,190,Field Medic,,nonheroic,0,6,grant-clauses,exact-name,nonheroic:9c456cc81aecc69b,
+swse-galaxy-at-war|p194|black-sun-pirate-p,Galaxy at War,194,Black Sun Pirate (P),,heroic,4,6,selected-fields,none,,NO_GRANT_LEDGER_ENTRY
+swse-galaxy-at-war|p194|malva-greeku,Galaxy at War,194,Malva Greeku,,heroic,10,0,grant-clauses,none,,
+swse-galaxy-at-war|p208|commander-zolghast,Galaxy at War,208,Commander Zolghast,,heroic,3,6,grant-clauses,exact-name,heroic:65c31e5d1da540d5,
+swse-galaxy-at-war|p209|geonosian-bodyguard,Galaxy at War,209,Geonosian Bodyguard,,heroic,2,3,grant-clauses,exact-name,nonheroic:9795e3ee9b82e967,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-galaxy-at-war|p220|braxus-lyn,Galaxy at War,220,Braxus Lyn,,heroic,3,3,grant-clauses,exact-name,heroic:72fd1ce5a7401773,
+swse-galaxy-of-intrigue|p148|ghia-preyssola,Galaxy of Intrigue,148,Ghia Preyssola,,heroic,6,0,grant-clauses,exact-name,heroic:cbbc9c844a19b571,
+swse-galaxy-of-intrigue|p149|amar-cros,Galaxy of Intrigue,149,Amar Cros,,heroic,10,0,grant-clauses,exact-name,heroic:a5b772c272984000,
+swse-galaxy-of-intrigue|p151|zerik,Galaxy of Intrigue,151,Zerik,,heroic,8,0,grant-clauses,exact-name,heroic:7514d217f64862bc,
+swse-galaxy-of-intrigue|p158|joruba-consortium-troubleshooter-team-member,Galaxy of Intrigue,158,Joruba Consortium Troubleshooter Team Member,,nonheroic,0,6,grant-clauses,none,,
+swse-galaxy-of-intrigue|p159|joruba-consortium-technician,Galaxy of Intrigue,159,Joruba Consortium Technician,,nonheroic,0,2,grant-clauses,none,,
+swse-galaxy-of-intrigue|p162|frizz,Galaxy of Intrigue,162,Frizz,,heroic,2,0,grant-clauses,exact-name,heroic:c60d0cc2109d056b,
+swse-galaxy-of-intrigue|p162|kal-jorek,Galaxy of Intrigue,162,Kal Jorek,,heroic,3,0,grant-clauses,exact-name,heroic:94d8054363299823,
+swse-galaxy-of-intrigue|p166|assassin-male-zabrak,Galaxy of Intrigue,166,Assassin (male Zabrak),,heroic,4,0,discovery,none,,NO_GRANT_LEDGER_ENTRY
+swse-galaxy-of-intrigue|p166|koon-odan,Galaxy of Intrigue,166,Koon Odan,,heroic,4,0,grant-clauses,none,,
+swse-galaxy-of-intrigue|p170|karvas-toll,Galaxy of Intrigue,170,Karvas Toll,,heroic,8,0,grant-clauses,exact-name,heroic:82615a657e0c529a,
+swse-galaxy-of-intrigue|p173|mon-calamari-radical,Galaxy of Intrigue,173,Mon Calamari Radical,,heroic,5,0,discovery,exact-name,nonheroic:68ba4528af856cd4,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-galaxy-of-intrigue|p174|loodux,Galaxy of Intrigue,174,Loodux,,heroic,9,0,grant-clauses,exact-name,heroic:c3d5cfb2557536b0,
+swse-galaxy-of-intrigue|p178|duros-officials-csa-agents,Galaxy of Intrigue,178,Duros Officials / CSA Agents,,heroic,7,0,discovery,none,,NO_GRANT_LEDGER_ENTRY
+swse-galaxy-of-intrigue|p182|ananah-kragana,Galaxy of Intrigue,182,Ananah Kragana,,heroic,10,0,grant-clauses,exact-name,heroic:024b7c1833bf4c3e,
+swse-galaxy-of-intrigue|p186|tehlan-aleece,Galaxy of Intrigue,186,Tehlan Aleece,,heroic,7,0,grant-clauses,exact-name,heroic:53e4455a30d660be,
+swse-galaxy-of-intrigue|p193|tevlun,Galaxy of Intrigue,193,Tevlun,,nonheroic,0,4,grant-clauses,exact-name,heroic:66e6999962a507ea,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-galaxy-of-intrigue|p199|finvarra,Galaxy of Intrigue,199,Finvarra,,heroic,3,0,grant-clauses,exact-name,heroic:7b7dceb58c347977,
+swse-galaxy-of-intrigue|p207|corporate-sector-assassin,Galaxy of Intrigue,207,Corporate Sector Assassin,,heroic,5,0,grant-clauses,none,,
+swse-galaxy-of-intrigue|p212|malvina-clan-scout,Galaxy of Intrigue,212,Malvina Clan Scout,,heroic,3,0,grant-clauses,none,,
+swse-galaxy-of-intrigue|p214|yrssk,Galaxy of Intrigue,214,Yrssk,,heroic,5,0,grant-clauses,exact-name,heroic:e387878c85fcb4bd,
+swse-galaxy-of-intrigue|p215|sith-descendant,Galaxy of Intrigue,215,Sith Descendant,,heroic,1,3,grant-clauses,exact-name,nonheroic:ae75d187103cd470,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-galaxy-of-intrigue|p216|corporate-sector-mine-guard,Galaxy of Intrigue,216,Corporate Sector Mine Guard,,nonheroic,0,6,grant-clauses,none,,
+swse-galaxy-of-intrigue|p217|corporate-sector-miner,Galaxy of Intrigue,217,Corporate Sector Miner,,nonheroic,0,3,grant-clauses,none,,
+swse-galaxy-of-intrigue|p218|deluge-facility-guard,Galaxy of Intrigue,218,Deluge Facility Guard,,heroic,1,6,grant-clauses,none,,
+swse-galaxy-of-intrigue|p219|deluge-facility-technician,Galaxy of Intrigue,219,Deluge Facility Technician,,nonheroic,0,4,grant-clauses,none,,
+swse-galaxy-of-intrigue|p220|corporate-sector-commando,Galaxy of Intrigue,220,Corporate Sector Commando,,heroic,4,0,grant-clauses,none,,
+swse-jedi-academy-training-manual|p100|grand-master-luke-skywalker,Jedi Academy Training Manual,100,Grand Master Luke Skywalker,,heroic,20,0,grant-clauses,none,,
+swse-jedi-academy-training-manual|p101|kieran-halcyon,Jedi Academy Training Manual,101,Kieran Halcyon,,heroic,9,0,grant-clauses,exact-name,heroic:e79d0cab82ee3f24,
+swse-jedi-academy-training-manual|p102|kyle-katarn-jedi-battlemaster,Jedi Academy Training Manual,102,"Kyle Katarn, Jedi Battlemaster",,heroic,14,0,grant-clauses,exact-name,heroic:c5e5fca01d0f9089,
+swse-jedi-academy-training-manual|p103|mara-jade-skywalker,Jedi Academy Training Manual,103,Mara Jade Skywalker,,heroic,17,0,grant-clauses,none,,
+swse-jedi-academy-training-manual|p104|nomi-sunrider,Jedi Academy Training Manual,104,Nomi Sunrider,,heroic,9,0,grant-clauses,exact-name,heroic:80a66f3a71a98f57,
+swse-jedi-academy-training-manual|p105|odan-urr,Jedi Academy Training Manual,105,Odan-Urr,,heroic,16,0,grant-clauses,exact-name,heroic:eae1f6f0787b9045,
+swse-jedi-academy-training-manual|p106|ooroo,Jedi Academy Training Manual,106,Ooroo,,heroic,15,0,grant-clauses,exact-name,heroic:f10474376c023f27,
+swse-jedi-academy-training-manual|p107|oss-willum,Jedi Academy Training Manual,107,Oss Willum,,heroic,10,0,grant-clauses,exact-name,heroic:6d53002c42dd4fd0,
+swse-jedi-academy-training-manual|p108|shoaneb-culu,Jedi Academy Training Manual,108,Shoaneb Culu,,heroic,7,0,grant-clauses,exact-name,heroic:89321991382c1f40,
+swse-jedi-academy-training-manual|p109|thon,Jedi Academy Training Manual,109,Thon,,heroic,15,0,grant-clauses,exact-name,heroic:15972b8806602e3e,
+swse-jedi-academy-training-manual|p110|tott-doneeta,Jedi Academy Training Manual,110,Tott Doneeta,,heroic,9,0,grant-clauses,exact-name,heroic:587424e1e2f3323f,
+swse-jedi-academy-training-manual|p114|azrakel,Jedi Academy Training Manual,114,Azrakel,,heroic,6,0,grant-clauses,none,,
+swse-jedi-academy-training-manual|p115|blackguard-minion,Jedi Academy Training Manual,115,Blackguard Minion,,nonheroic,0,3,grant-clauses,exact-name,nonheroic:57cd78f34c22f1f9,
+swse-jedi-academy-training-manual|p115|blackguard-wilder,Jedi Academy Training Manual,115,Blackguard Wilder,,heroic,3,3,grant-clauses,exact-name,nonheroic:8536630c5d6e8925,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-jedi-academy-training-manual|p116|brakiss,Jedi Academy Training Manual,116,Brakiss,,heroic,11,0,grant-clauses,exact-name,heroic:2387025c1a3cf852,
+swse-jedi-academy-training-manual|p117|carnor-jax,Jedi Academy Training Manual,117,Carnor Jax,,heroic,16,0,grant-clauses,exact-name,heroic:c917153f4ad6a73a,
+swse-jedi-academy-training-manual|p119|freedon-nadd-dark-side-spirit,Jedi Academy Training Manual,119,"Freedon Nadd, Dark Side Spirit",,special-unit,15,0,grant-clauses,exact-name,heroic:faf0fac1e7416aae,SPECIAL_SUBJECT_KIND:force_spirit
+swse-jedi-academy-training-manual|p120|hethrir,Jedi Academy Training Manual,120,Hethrir,,heroic,7,0,grant-clauses,exact-name,heroic:b7e72bfb7d11746e,
+swse-jedi-academy-training-manual|p121|irek-ismaren-as-lord-nyax,Jedi Academy Training Manual,121,Irek Ismaren (as Lord Nyax),,heroic,12,0,selected-fields,none,,NO_GRANT_LEDGER_ENTRY
+swse-jedi-academy-training-manual|p122|kueller,Jedi Academy Training Manual,122,Kueller,,heroic,9,0,grant-clauses,exact-name,heroic:6d0c75938c8929c8,
+swse-jedi-academy-training-manual|p123|massassi-abomination,Jedi Academy Training Manual,123,Massassi Abomination,,heroic,10,0,grant-clauses,exact-name,nonheroic:4209ce432b586f20,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-jedi-academy-training-manual|p124|nightsister-of-dathomir,Jedi Academy Training Manual,124,Nightsister of Dathomir,,heroic,12,0,grant-clauses,exact-name,nonheroic:da64bc51b7c6806f,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-jedi-academy-training-manual|p125|prophet-of-the-dark-side,Jedi Academy Training Manual,125,Prophet of the Dark Side,,heroic,9,0,grant-clauses,exact-name,nonheroic:e9d54555001caba7,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-jedi-academy-training-manual|p126|sedriss,Jedi Academy Training Manual,126,Sedriss,,heroic,14,0,grant-clauses,exact-name,heroic:41abe593ba9bc988,
+swse-jedi-academy-training-manual|p127|junior-student-of-the-shadow-academy,Jedi Academy Training Manual,127,Junior Student of the Shadow Academy,,heroic,2,0,grant-clauses,none,,
+swse-jedi-academy-training-manual|p127|senior-student-of-the-shadow-academy,Jedi Academy Training Manual,127,Senior Student of the Shadow Academy,,heroic,6,0,grant-clauses,none,,
+swse-jedi-academy-training-manual|p128|sorcerer-of-tund,Jedi Academy Training Manual,128,Sorcerer of Tund,,heroic,11,0,grant-clauses,exact-name,nonheroic:6f37382e129f8259,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-jedi-academy-training-manual|p129|tamith-kai,Jedi Academy Training Manual,129,Tamith Kai,,heroic,10,0,grant-clauses,exact-name,heroic:46714d93baa524ef,
+swse-jedi-academy-training-manual|p130|xanatos,Jedi Academy Training Manual,130,Xanatos,,heroic,9,0,grant-clauses,exact-name,heroic:ec88bcac6845bf36,
+swse-jedi-academy-training-manual|p66|jedi-master-holocron-gatekeeper,Jedi Academy Training Manual,66,Jedi Master Holocron Gatekeeper,,special-unit,15,0,selected-fields,none,,NO_GRANT_LEDGER_ENTRY;SPECIAL_SUBJECT_KIND:holocron_gatekeeper
+swse-jedi-academy-training-manual|p66|sith-lord-holocron-gatekeeper,Jedi Academy Training Manual,66,Sith Lord Holocron Gatekeeper,,special-unit,19,0,selected-fields,none,,NO_GRANT_LEDGER_ENTRY;SPECIAL_SUBJECT_KIND:holocron_gatekeeper
+swse-jedi-academy-training-manual|p94|anoon-bondara,Jedi Academy Training Manual,94,Anoon Bondara,,heroic,16,0,grant-clauses,exact-name,heroic:e7c54a285c7690a8,
+swse-jedi-academy-training-manual|p95|arca-jeth,Jedi Academy Training Manual,95,Arca Jeth,,heroic,15,0,grant-clauses,exact-name,heroic:50ecf46aafb29812,
+swse-jedi-academy-training-manual|p96|cay-qel-droma,Jedi Academy Training Manual,96,Cay Qel-Droma,,heroic,9,0,grant-clauses,exact-name,heroic:87ebc73b2c36d115,
+swse-jedi-academy-training-manual|p97|cilghal,Jedi Academy Training Manual,97,Cilghal,,heroic,13,0,grant-clauses,exact-name,heroic:82b88c6efabb67f4,
+swse-jedi-academy-training-manual|p98|corran-horn,Jedi Academy Training Manual,98,Corran Horn,,heroic,13,0,grant-clauses,exact-name,heroic:ed264e5628f6b8c3,
+swse-jedi-academy-training-manual|p99|dace-diath,Jedi Academy Training Manual,99,Dace Diath,,heroic,8,0,grant-clauses,exact-name,heroic:272c6dfad8a0f6d1,
+swse-knights-of-the-old-republic|p131|gray-jedi,Knights of the Old Republic Campaign Guide,131,Gray Jedi,,heroic,5,0,grant-clauses,exact-name,nonheroic:367195c69b72939f,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p131|jedi-covenanter,Knights of the Old Republic Campaign Guide,131,Jedi Covenanter,,heroic,7,0,grant-clauses,exact-name,nonheroic:59cbe872634e3e09,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p132|jedi-shadow,Knights of the Old Republic Campaign Guide,132,Jedi Shadow,,heroic,10,0,grant-clauses,exact-name,nonheroic:e0bf606f652fd6a3,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p133|jedi-battlemaster,Knights of the Old Republic Campaign Guide,133,Jedi Battlemaster,,heroic,12,0,grant-clauses,exact-name,nonheroic:bfb23aac911d5cd7,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p134|jedi-watchman,Knights of the Old Republic Campaign Guide,134,Jedi Watchman,,heroic,14,0,grant-clauses,exact-name,nonheroic:6e8f6a3b9e275b1f,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p135|ulic-qel-droma-redeemed,Knights of the Old Republic Campaign Guide,135,Ulic Qel-Droma (Redeemed),,heroic,17,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p136|lucien-draay,Knights of the Old Republic Campaign Guide,136,Lucien Draay,,heroic,15,0,grant-clauses,exact-name,heroic:09a2d8dd60abadd7,
+swse-knights-of-the-old-republic|p136|zayne-carrick-as-of-the-padawan-massacre,Knights of the Old Republic Campaign Guide,136,Zayne Carrick (as of the Padawan Massacre),,heroic,7,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p137|bastila-shan-jedi-civil-war,Knights of the Old Republic Campaign Guide,137,Bastila Shan (Jedi Civil War),,heroic,17,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p138|jolee-bindo-jedi-civil-war,Knights of the Old Republic Campaign Guide,138,Jolee Bindo (Jedi Civil War),,heroic,11,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p139|juhani-jedi-civil-war,Knights of the Old Republic Campaign Guide,139,Juhani (Jedi Civil War),,heroic,8,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p139|vandar-tokare-dark-wars,Knights of the Old Republic Campaign Guide,139,Vandar Tokare (Dark Wars),,heroic,17,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p140|the-jedi-exile-dark-wars,Knights of the Old Republic Campaign Guide,140,The Jedi Exile (Dark Wars),,heroic,15,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p141|visas-marr-dark-wars,Knights of the Old Republic Campaign Guide,141,Visas Marr (Dark Wars),,heroic,9,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p142|atris-dark-wars,Knights of the Old Republic Campaign Guide,142,Atris (Dark Wars),,heroic,15,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p142|celeste-morne,Knights of the Old Republic Campaign Guide,142,Celeste Morne,,heroic,12,0,grant-clauses,exact-name,heroic:91d23c8c7644d5a2,
+swse-knights-of-the-old-republic|p148|sith-commando,Knights of the Old Republic Campaign Guide,148,Sith Commando,,nonheroic,0,8,grant-clauses,exact-name,nonheroic:8023aca10a5adafd,
+swse-knights-of-the-old-republic|p148|sith-pilot,Knights of the Old Republic Campaign Guide,148,Sith Pilot,,nonheroic,0,6,grant-clauses,exact-name,nonheroic:aa810fed9fea3720,
+swse-knights-of-the-old-republic|p148|sith-trooper,Knights of the Old Republic Campaign Guide,148,Sith Trooper,,nonheroic,0,4,grant-clauses,exact-name,nonheroic:2ba9aebee46828f8,
+swse-knights-of-the-old-republic|p149|sith-officer,Knights of the Old Republic Campaign Guide,149,Sith Officer,,heroic,4,6,grant-clauses,exact-name,nonheroic:e08b21b629b5ece7,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p149|sith-student,Knights of the Old Republic Campaign Guide,149,Sith Student,,heroic,4,0,grant-clauses,exact-name,nonheroic:77d885c6016af5ad,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p150|sith-assassin,Knights of the Old Republic Campaign Guide,150,Sith Assassin,,heroic,6,0,grant-clauses,exact-name,nonheroic:c0c00c7d2eb433fd,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p151|bladeborn,Knights of the Old Republic Campaign Guide,151,Bladeborn,,heroic,10,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p151|sith-mage,Knights of the Old Republic Campaign Guide,151,Sith Mage,,heroic,8,0,grant-clauses,exact-name,nonheroic:13c6a62c1d4eb22c,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p152|dark-lord-of-the-sith,Knights of the Old Republic Campaign Guide,152,Dark Lord of the Sith,,heroic,14,0,grant-clauses,exact-name,nonheroic:91c8ab9f9d0db7b4,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p152|shadow-hand,Knights of the Old Republic Campaign Guide,152,Shadow Hand,,heroic,12,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p153|exar-kun-great-sith-war,Knights of the Old Republic Campaign Guide,153,Exar Kun (Great Sith War),,heroic,20,0,selected-fields,none,,NO_GRANT_LEDGER_ENTRY
+swse-knights-of-the-old-republic|p154|high-lady-brezwalt-iii-restoration,Knights of the Old Republic Campaign Guide,154,High Lady Brezwalt III (Restoration),,heroic,16,0,selected-fields,none,,NO_GRANT_LEDGER_ENTRY
+swse-knights-of-the-old-republic|p155|darth-revan-jedi-civil-war,Knights of the Old Republic Campaign Guide,155,Darth Revan (Jedi Civil War),,heroic,20,0,selected-fields,none,,NO_GRANT_LEDGER_ENTRY
+swse-knights-of-the-old-republic|p156|darth-bandon,Knights of the Old Republic Campaign Guide,156,Darth Bandon,,heroic,10,0,grant-clauses,exact-name,heroic:5957ad67d63a597f,
+swse-knights-of-the-old-republic|p156|darth-malak-jedi-civil-war,Knights of the Old Republic Campaign Guide,156,Darth Malak (Jedi Civil War),,heroic,20,0,selected-fields,none,,NO_GRANT_LEDGER_ENTRY
+swse-knights-of-the-old-republic|p157|saul-karath,Knights of the Old Republic Campaign Guide,157,Saul Karath,,heroic,16,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p158|darth-traya-dark-wars,Knights of the Old Republic Campaign Guide,158,Darth Traya (Dark Wars),,heroic,20,0,selected-fields,none,,NO_GRANT_LEDGER_ENTRY
+swse-knights-of-the-old-republic|p160|darth-nihilus-dark-wars,Knights of the Old Republic Campaign Guide,160,Darth Nihilus (Dark Wars),,heroic,19,0,selected-fields,none,,NO_GRANT_LEDGER_ENTRY
+swse-knights-of-the-old-republic|p160|darth-sion-dark-wars,Knights of the Old Republic Campaign Guide,160,Darth Sion (Dark Wars),,heroic,19,0,selected-fields,none,,NO_GRANT_LEDGER_ENTRY
+swse-knights-of-the-old-republic|p172|republic-navy-admiral,Knights of the Old Republic Campaign Guide,172,Republic Navy Admiral,,heroic,14,4,grant-clauses,none,,
+swse-knights-of-the-old-republic|p172|republic-navy-captain,Knights of the Old Republic Campaign Guide,172,Republic Navy Captain,,heroic,9,4,grant-clauses,none,,
+swse-knights-of-the-old-republic|p173|republic-navy-lieutenant,Knights of the Old Republic Campaign Guide,173,Republic Navy Lieutenant,,heroic,4,4,grant-clauses,none,,
+swse-knights-of-the-old-republic|p174|republic-army-brigadier,Knights of the Old Republic Campaign Guide,174,Republic Army Brigadier,,heroic,11,6,grant-clauses,none,,
+swse-knights-of-the-old-republic|p174|republic-army-officer,Knights of the Old Republic Campaign Guide,174,Republic Army Officer,,heroic,5,3,grant-clauses,none,,
+swse-knights-of-the-old-republic|p175|elite-republic-army-trooper,Knights of the Old Republic Campaign Guide,175,Elite Republic Army Trooper,,nonheroic,0,8,grant-clauses,none,,
+swse-knights-of-the-old-republic|p175|republic-army-recon-commando,Knights of the Old Republic Campaign Guide,175,Republic Army Recon Commando,,heroic,7,0,grant-clauses,none,,ANOMALOUS_CLASS_KIND_UNTRAINED
+swse-knights-of-the-old-republic|p175|republic-army-trooper,Knights of the Old Republic Campaign Guide,175,Republic Army Trooper,,nonheroic,0,3,grant-clauses,none,,
+swse-knights-of-the-old-republic|p176|bao-dur-dark-wars,Knights of the Old Republic Campaign Guide,176,Bao-Dur (Dark Wars),,heroic,9,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p177|senator-haydel-goravvus,Knights of the Old Republic Campaign Guide,177,Senator Haydel Goravvus,,heroic,12,3,grant-clauses,none,,
+swse-knights-of-the-old-republic|p192|mandalorian-crusader,Knights of the Old Republic Campaign Guide,192,Mandalorian Crusader,,heroic,3,0,grant-clauses,exact-name,nonheroic:4499f7482ae9ee55,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p193|mandalorian-neo-crusader-rally-master,Knights of the Old Republic Campaign Guide,193,Mandalorian Neo-Crusader Rally Master,,heroic,5,3,grant-clauses,none,,
+swse-knights-of-the-old-republic|p193|mandalorian-neo-crusader-soldier,Knights of the Old Republic Campaign Guide,193,Mandalorian Neo-Crusader Soldier,,nonheroic,0,4,grant-clauses,none,,
+swse-knights-of-the-old-republic|p194|mandalorian-neo-crusader-marshal,Knights of the Old Republic Campaign Guide,194,Mandalorian Neo-Crusader Marshal,,heroic,9,3,grant-clauses,none,,
+swse-knights-of-the-old-republic|p194|mandalorian-neo-crusader-shock-trooper,Knights of the Old Republic Campaign Guide,194,Mandalorian Neo-Crusader Shock Trooper,,heroic,3,6,grant-clauses,none,,
+swse-knights-of-the-old-republic|p195|bendak-starkiller,Knights of the Old Republic Campaign Guide,195,Bendak Starkiller,,heroic,12,0,grant-clauses,exact-name,heroic:ba2048a9dbcf6f06,
+swse-knights-of-the-old-republic|p196|demagol,Knights of the Old Republic Campaign Guide,196,Demagol,,heroic,15,0,grant-clauses,exact-name,heroic:81d8604f591c3123,
+swse-knights-of-the-old-republic|p197|rohlan-dyre,Knights of the Old Republic Campaign Guide,197,Rohlan Dyre,,heroic,13,0,grant-clauses,exact-name,heroic:bf9c25a2deeca1fe,
+swse-knights-of-the-old-republic|p198|cassus-fett,Knights of the Old Republic Campaign Guide,198,Cassus Fett,,heroic,17,0,grant-clauses,exact-name,heroic:99a34cccc59cede2,
+swse-knights-of-the-old-republic|p199|mandalore-the-indomitable,Knights of the Old Republic Campaign Guide,199,Mandalore the Indomitable,,heroic,19,0,grant-clauses,exact-name,heroic:a7b20cbfae14d9f2,
+swse-knights-of-the-old-republic|p200|mandalore-the-ultimate,Knights of the Old Republic Campaign Guide,200,Mandalore the Ultimate,,heroic,18,0,grant-clauses,exact-name,heroic:aa88cd3f9601f420,
+swse-knights-of-the-old-republic|p209|lord-arkoh-adasca-mandalorian-wars,Knights of the Old Republic Campaign Guide,209,Lord Arkoh Adasca (Mandalorian Wars),,heroic,13,0,selected-fields,none,,NO_GRANT_LEDGER_ENTRY
+swse-knights-of-the-old-republic|p210|brianna-the-last-handmaiden-upon-joining-the-exile,Knights of the Old Republic Campaign Guide,210,"Brianna, the Last Handmaiden (upon joining the Exile)",,heroic,10,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p211|calo-nord,Knights of the Old Republic Campaign Guide,211,Calo Nord,,heroic,13,0,grant-clauses,exact-name,heroic:27501a9a2c28717d,
+swse-knights-of-the-old-republic|p211|marn-the-gryph-hierogryph,Knights of the Old Republic Campaign Guide,211,Marn “The Gryph” Hierogryph,,heroic,8,2,selected-fields,exact-name,heroic:4768335560c62494,NO_GRANT_LEDGER_ENTRY
+swse-knights-of-the-old-republic|p214|jarael,Knights of the Old Republic Campaign Guide,214,Jarael,,heroic,8,0,grant-clauses,exact-name,heroic:e21546627059d343,
+swse-knights-of-the-old-republic|p214|mira-dark-wars,Knights of the Old Republic Campaign Guide,214,Mira (Dark Wars),,heroic,6,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p215|mission-vao-in-taris-undercity,Knights of the Old Republic Campaign Guide,215,Mission Vao (in Taris Undercity),,heroic,4,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p217|czerka-associate,Knights of the Old Republic Campaign Guide,217,Czerka Associate,,nonheroic,0,3,grant-clauses,exact-name,nonheroic:aa21b4fc65d8b1d2,
+swse-knights-of-the-old-republic|p217|zaalbar-jedi-civil-war,Knights of the Old Republic Campaign Guide,217,Zaalbar (Jedi Civil War),,heroic,4,0,grant-clauses,none,,
+swse-knights-of-the-old-republic|p218|czerka-scientist,Knights of the Old Republic Campaign Guide,218,Czerka Scientist,,heroic,1,5,grant-clauses,exact-name,nonheroic:693b6a32ae4df95b,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p218|genoharadan-assassin,Knights of the Old Republic Campaign Guide,218,Genoharadan Assassin,,heroic,10,0,grant-clauses,exact-name,nonheroic:bb118252519bbd46,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p218|krath-adept,Knights of the Old Republic Campaign Guide,218,Krath Adept,,heroic,4,0,grant-clauses,exact-name,nonheroic:3063c9a2cb4b74c1,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p219|krath-commander,Knights of the Old Republic Campaign Guide,219,Krath Commander,,heroic,6,0,grant-clauses,exact-name,nonheroic:047bec8da5680d30,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-knights-of-the-old-republic|p219|krath-warrior,Knights of the Old Republic Campaign Guide,219,Krath Warrior,,nonheroic,0,5,grant-clauses,exact-name,nonheroic:548c195cb27116bb,
+swse-legacy-era-campaign-guide|p128|galactic-alliance-core-fleet-covert-agent,Legacy Era Campaign Guide,128,Galactic Alliance Core Fleet Covert Agent,,heroic,5,0,grant-clauses,none,,
+swse-legacy-era-campaign-guide|p128|galactic-alliance-core-fleet-elite-commando,Legacy Era Campaign Guide,128,Galactic Alliance Core Fleet Elite Commando,,heroic,10,0,grant-clauses,none,,
+swse-legacy-era-campaign-guide|p129|galactic-alliance-army-officer,Legacy Era Campaign Guide,129,Galactic Alliance Army Officer,,heroic,11,0,grant-clauses,none,,
+swse-legacy-era-campaign-guide|p130|galactic-alliance-army-trooper,Legacy Era Campaign Guide,130,Galactic Alliance Army Trooper,,nonheroic,0,7,grant-clauses,none,,
+swse-legacy-era-campaign-guide|p130|galactic-alliance-navy-captain,Legacy Era Campaign Guide,130,Galactic Alliance Navy Captain,,heroic,10,0,grant-clauses,none,,
+swse-legacy-era-campaign-guide|p131|alliance-navy-junior-officer,Legacy Era Campaign Guide,131,Alliance Navy Junior Officer,,heroic,5,4,grant-clauses,none,,
+swse-legacy-era-campaign-guide|p132|galactic-alliance-navy-crew,Legacy Era Campaign Guide,132,Galactic Alliance Navy Crew,,nonheroic,0,6,grant-clauses,none,,
+swse-legacy-era-campaign-guide|p132|galactic-alliance-navy-gunner,Legacy Era Campaign Guide,132,Galactic Alliance Navy Gunner,,heroic,4,4,grant-clauses,none,,
+swse-legacy-era-campaign-guide|p132|galactic-alliance-pilot,Legacy Era Campaign Guide,132,Galactic Alliance Pilot,,heroic,4,3,grant-clauses,exact-name,nonheroic:86618766359fc26c,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-legacy-era-campaign-guide|p133|mon-calamari-resistance-member,Legacy Era Campaign Guide,133,Mon Calamari Resistance Member,,heroic,1,3,grant-clauses,exact-name,nonheroic:490faf109e2137f0,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-legacy-era-campaign-guide|p134|admiral-gar-stazi,Legacy Era Campaign Guide,134,Admiral Gar Stazi,,heroic,16,0,grant-clauses,none,,
+swse-legacy-era-campaign-guide|p134|andurgo,Legacy Era Campaign Guide,134,Andurgo,,heroic,9,0,grant-clauses,exact-name,heroic:e92430b66b2c6344,
+swse-legacy-era-campaign-guide|p135|bail-antilles,Legacy Era Campaign Guide,135,Bail Antilles,,heroic,8,6,grant-clauses,exact-name,heroic:396e73f5a9d4f4b5,
+swse-legacy-era-campaign-guide|p135|commander-jhoram-bey,Legacy Era Campaign Guide,135,Commander Jhoram Bey,,heroic,12,0,grant-clauses,none,,
+swse-legacy-era-campaign-guide|p136|anj-dahl,Legacy Era Campaign Guide,136,Anj Dahl,,heroic,8,0,grant-clauses,exact-name,heroic:cc54b3b4ed66062d,
+swse-legacy-era-campaign-guide|p137|gial-gahan,Legacy Era Campaign Guide,137,Gial Gahan,,heroic,14,0,grant-clauses,exact-name,heroic:76e8cc449c37e70e,
+swse-legacy-era-campaign-guide|p137|monia-gahan,Legacy Era Campaign Guide,137,Monia Gahan,,heroic,8,0,grant-clauses,exact-name,heroic:ca931718cfb860de,
+swse-legacy-era-campaign-guide|p138|hondo-karr,Legacy Era Campaign Guide,138,Hondo Karr,,heroic,10,0,grant-clauses,exact-name,heroic:d235e3fffafdcd58,
+swse-legacy-era-campaign-guide|p138|nu-toreena,Legacy Era Campaign Guide,138,Nu Toreena,,nonheroic,0,12,grant-clauses,exact-name,heroic:41cc8ccd90656b19,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-legacy-era-campaign-guide|p139|captain-jaius-yorub,Legacy Era Campaign Guide,139,Captain Jaius Yorub,,heroic,13,0,grant-clauses,none,,
+swse-legacy-era-campaign-guide|p139|ronto,Legacy Era Campaign Guide,139,Ronto,,heroic,8,0,grant-clauses,exact-name,heroic:0696dd3eb102b896,
+swse-legacy-era-campaign-guide|p162|imperial-knight,Legacy Era Campaign Guide,162,Imperial Knight,,heroic,11,0,grant-clauses,exact-name,nonheroic:4246c7448ea8a32b,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-legacy-era-campaign-guide|p162|imperial-missionary,Legacy Era Campaign Guide,162,Imperial Missionary,,heroic,3,3,grant-clauses,exact-name,nonheroic:d94fbe4a4d1a0256,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-legacy-era-campaign-guide|p163|joker-squad-stormtrooper,Legacy Era Campaign Guide,163,Joker Squad Stormtrooper,,nonheroic,0,9,grant-clauses,exact-name,nonheroic:ddf4b7f24c758342,
+swse-legacy-era-campaign-guide|p164|joker-squad-demolitionist,Legacy Era Campaign Guide,164,Joker Squad Demolitionist,,nonheroic,0,9,grant-clauses,exact-name,nonheroic:e13f1928e25a87c3,
+swse-legacy-era-campaign-guide|p165|joker-squad-heavy-weapons-specialist,Legacy Era Campaign Guide,165,Joker Squad Heavy Weapons Specialist,,nonheroic,0,9,grant-clauses,exact-name,nonheroic:a7179c58c4f71220,
+swse-legacy-era-campaign-guide|p165|knighthunter,Legacy Era Campaign Guide,165,Knighthunter,,heroic,5,7,grant-clauses,exact-name,nonheroic:f746a6f4632e96a9,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-legacy-era-campaign-guide|p166|sith-spy,Legacy Era Campaign Guide,166,Sith Spy,,nonheroic,0,9,grant-clauses,exact-name,nonheroic:663df34c21b678ee,
+swse-legacy-era-campaign-guide|p166|skull-squadron-pilot,Legacy Era Campaign Guide,166,Skull Squadron Pilot,,heroic,8,0,grant-clauses,exact-name,nonheroic:cb953d1fc34c8981,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-legacy-era-campaign-guide|p167|nyna-calixte-morrigan-corde,Legacy Era Campaign Guide,167,Nyna Calixte (Morrigan Corde),,heroic,15,0,grant-clauses,none,,
+swse-legacy-era-campaign-guide|p168|darth-azard,Legacy Era Campaign Guide,168,Darth Azard,,heroic,15,0,grant-clauses,exact-name,heroic:146ea9951e809b56,
+swse-legacy-era-campaign-guide|p169|darth-krayt,Legacy Era Campaign Guide,169,Darth Krayt,,heroic,20,0,grant-clauses,exact-name,heroic:6b6f5e436d667259,
+swse-legacy-era-campaign-guide|p170|darth-maladi,Legacy Era Campaign Guide,170,Darth Maladi,,heroic,15,0,grant-clauses,exact-name,heroic:b5d8300ed6d0397f,
+swse-legacy-era-campaign-guide|p171|darth-maleval,Legacy Era Campaign Guide,171,Darth Maleval,,heroic,13,0,grant-clauses,exact-name,heroic:7386eaa344d61876,
+swse-legacy-era-campaign-guide|p172|darth-nihl,Legacy Era Campaign Guide,172,Darth Nihl,,heroic,16,0,grant-clauses,exact-name,heroic:f9923a6e968fe186,
+swse-legacy-era-campaign-guide|p173|darth-talon,Legacy Era Campaign Guide,173,Darth Talon,,heroic,13,0,grant-clauses,exact-name,heroic:3728a213415bac9f,
+swse-legacy-era-campaign-guide|p174|antares-draco,Legacy Era Campaign Guide,174,Antares Draco,,heroic,15,0,grant-clauses,exact-name,heroic:606a47e0185b717d,
+swse-legacy-era-campaign-guide|p174|darth-wyyrlok,Legacy Era Campaign Guide,174,Darth Wyyrlok,,heroic,16,0,grant-clauses,exact-name,heroic:afbbd3755baff02f,
+swse-legacy-era-campaign-guide|p175|fehlaaur,Legacy Era Campaign Guide,175,Fehlaaur,,heroic,11,0,grant-clauses,exact-name,heroic:9239369564319ac3,
+swse-legacy-era-campaign-guide|p176|marasiah-fel,Legacy Era Campaign Guide,176,Marasiah Fel,,heroic,10,0,grant-clauses,exact-name,heroic:bdb4a717d50fe24f,
+swse-legacy-era-campaign-guide|p177|emperor-roan-fel,Legacy Era Campaign Guide,177,Emperor Roan Fel,,heroic,20,0,grant-clauses,exact-name,heroic:377cb42a90177f92,
+swse-legacy-era-campaign-guide|p178|oron-jaeger,Legacy Era Campaign Guide,178,Oron Jaeger,,heroic,12,0,grant-clauses,exact-name,heroic:03f935d7da31d316,
+swse-legacy-era-campaign-guide|p179|azlyn-rae,Legacy Era Campaign Guide,179,Azlyn Rae,,heroic,11,0,grant-clauses,exact-name,heroic:4a808c8b786c31df,
+swse-legacy-era-campaign-guide|p179|konrad-rus,Legacy Era Campaign Guide,179,Konrad Rus,,heroic,10,0,grant-clauses,exact-name,heroic:90078d4ac788b6dd,
+swse-legacy-era-campaign-guide|p180|astraal-vao,Legacy Era Campaign Guide,180,Astraal Vao,,heroic,5,0,grant-clauses,exact-name,heroic:757f9e45e5733ec6,
+swse-legacy-era-campaign-guide|p181|gunn-yage,Legacy Era Campaign Guide,181,Gunn Yage,,heroic,9,0,grant-clauses,exact-name,heroic:c0f30352276afc07,
+swse-legacy-era-campaign-guide|p181|morlish-veed,Legacy Era Campaign Guide,181,Morlish Veed,,heroic,15,0,grant-clauses,exact-name,heroic:0d4b18bb3067c22c,
+swse-legacy-era-campaign-guide|p182|rulf-yage,Legacy Era Campaign Guide,182,Rulf Yage,,heroic,13,0,grant-clauses,exact-name,heroic:424f0c3863241971,
+swse-legacy-era-campaign-guide|p194|hosk-trey-lis,Legacy Era Campaign Guide,194,Hosk Trey'lis,,heroic,10,0,grant-clauses,exact-name,heroic:9669fa7f8f77b1c0,
+swse-legacy-era-campaign-guide|p195|kol-skywalker,Legacy Era Campaign Guide,195,Kol Skywalker,,heroic,14,0,grant-clauses,exact-name,heroic:3a9aa3c846c4bce7,
+swse-legacy-era-campaign-guide|p196|shado-vao,Legacy Era Campaign Guide,196,Shado Vao,,heroic,10,0,grant-clauses,exact-name,heroic:60f138992c0d96c1,
+swse-legacy-era-campaign-guide|p197|wolf-sazen,Legacy Era Campaign Guide,197,Wolf Sazen,,heroic,15,0,grant-clauses,exact-name,heroic:7d380518f79c1b4a,
+swse-legacy-era-campaign-guide|p198|black-sun-lieutenant,Legacy Era Campaign Guide,198,Black Sun Lieutenant,,heroic,7,0,grant-clauses,exact-name,nonheroic:0b656841e7eb6181,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-legacy-era-campaign-guide|p198|black-sun-thug,Legacy Era Campaign Guide,198,Black Sun Thug,,nonheroic,0,6,grant-clauses,exact-name,nonheroic:42ba87afedae74a1,
+swse-legacy-era-campaign-guide|p198|black-sun-vigo,Legacy Era Campaign Guide,198,Black Sun Vigo,,heroic,14,0,grant-clauses,exact-name,nonheroic:f71b5e860c37e317,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-legacy-era-campaign-guide|p199|brogar,Legacy Era Campaign Guide,199,Brogar,,heroic,5,0,grant-clauses,exact-name,heroic:7f028001f0f87cc2,
+swse-legacy-era-campaign-guide|p201|rav,Legacy Era Campaign Guide,201,Rav,,heroic,12,0,grant-clauses,exact-name,heroic:0586842bc819d958,
+swse-legacy-era-campaign-guide|p203|jak,Legacy Era Campaign Guide,203,Jak,,heroic,6,0,grant-clauses,exact-name,heroic:67e1d3f55e96196d,
+swse-legacy-era-campaign-guide|p203|queen-jool,Legacy Era Campaign Guide,203,Queen Jool,,heroic,9,0,grant-clauses,exact-name,heroic:65227f49779c311c,
+swse-legacy-era-campaign-guide|p204|finn,Legacy Era Campaign Guide,204,Finn,,heroic,4,0,grant-clauses,exact-name,heroic:2f1aec6e24fcc2d3,
+swse-legacy-era-campaign-guide|p206|pol-temm,Legacy Era Campaign Guide,206,Pol Temm,,heroic,13,0,grant-clauses,exact-name,heroic:aef7c0cc593fe00e,
+swse-legacy-era-campaign-guide|p206|wheel-security,Legacy Era Campaign Guide,206,Wheel Security,,heroic,4,8,grant-clauses,exact-name,nonheroic:b6b058fdf8d9776e,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-legacy-era-campaign-guide|p207|wheel-thug,Legacy Era Campaign Guide,207,Wheel Thug,,heroic,3,3,grant-clauses,exact-name,nonheroic:abbf579e0bd8ecde,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-legacy-era-campaign-guide|p208|bantha-rawk,Legacy Era Campaign Guide,208,"""Bantha” Rawk",,heroic,8,0,grant-clauses,exact-name,heroic:6fcb8f85d3b64967,
+swse-legacy-era-campaign-guide|p209|cade-skywalker,Legacy Era Campaign Guide,209,Cade Skywalker,,heroic,11,0,grant-clauses,exact-name,heroic:d0179978d7f32662,
+swse-legacy-era-campaign-guide|p209|chak,Legacy Era Campaign Guide,209,Chak,,heroic,8,0,grant-clauses,exact-name,heroic:b13775f39eaee0d9,
+swse-legacy-era-campaign-guide|p210|choka-skell,Legacy Era Campaign Guide,210,Choka Skell,,heroic,7,0,grant-clauses,exact-name,heroic:0f45ade2f1c671c1,
+swse-legacy-era-campaign-guide|p211|deliah-blue,Legacy Era Campaign Guide,211,Deliah Blue,,heroic,9,0,grant-clauses,exact-name,heroic:0e5b95cea5c75f8d,
+swse-legacy-era-campaign-guide|p211|haako,Legacy Era Campaign Guide,211,Haako,,heroic,3,0,grant-clauses,exact-name,heroic:c973255fb750385a,
+swse-legacy-era-campaign-guide|p212|jariah-syn,Legacy Era Campaign Guide,212,Jariah Syn,,heroic,9,0,grant-clauses,exact-name,heroic:cd64ca6fad5a3507,
+swse-legacy-era-campaign-guide|p213|jor-torlin,Legacy Era Campaign Guide,213,Jor Torlin,,heroic,11,0,grant-clauses,exact-name,heroic:e03bd6cb501f6616,
+swse-legacy-era-campaign-guide|p214|kee,Legacy Era Campaign Guide,214,Kee,,heroic,3,0,grant-clauses,exact-name,heroic:e4c8d81a9137ed3c,
+swse-legacy-era-campaign-guide|p214|liaan-lah,Legacy Era Campaign Guide,214,Liaan Lah,,heroic,6,0,grant-clauses,exact-name,heroic:d3a305bbfadc3512,
+swse-legacy-era-campaign-guide|p215|naxy-screeger,Legacy Era Campaign Guide,215,Naxy Screeger,,heroic,1,3,grant-clauses,exact-name,heroic:a96395dce202a669,
+swse-legacy-era-campaign-guide|p216|nei-rin,Legacy Era Campaign Guide,216,Nei Rin,,heroic,12,0,grant-clauses,exact-name,heroic:48bae24d626a55c0,
+swse-legacy-era-campaign-guide|p216|niffla,Legacy Era Campaign Guide,216,Niffla,,nonheroic,0,3,grant-clauses,exact-name,heroic:681f2fdec4c31094,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-rebellion-era-campaign-guide|p100|tycho-celchu-episode-vi,Rebellion Era Campaign Guide,100,Tycho Celchu (Episode VI),,heroic,8,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p101|airen-cracken-episode-vi,Rebellion Era Campaign Guide,101,Airen Cracken (Episode VI),,heroic,10,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p101|nera-dantels-episode-v,Rebellion Era Campaign Guide,101,Nera Dantels (Episode V),,heroic,5,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p102|biggs-darklighter-episode-iv,Rebellion Era Campaign Guide,102,Biggs Darklighter (Episode IV),,heroic,4,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p102|wes-janson-episode-vi,Rebellion Era Campaign Guide,102,Wes Janson (Episode VI),,heroic,8,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p103|derek-hobbie-klivian-episode-vi,Rebellion Era Campaign Guide,103,"Derek ""Hobbie"" Klivian (Episode VI)",,heroic,8,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p103|nien-nunb-episode-vi,Rebellion Era Campaign Guide,103,Nien Nunb (Episode VI),,heroic,8,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p104|general-carlist-rieekan-episode-v,Rebellion Era Campaign Guide,104,General Carlist Rieekan (Episode V),,heroic,12,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p105|deena-shan-episode-v,Rebellion Era Campaign Guide,105,Deena Shan (Episode V),,heroic,5,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p105|wicket-episode-vi,Rebellion Era Campaign Guide,105,Wicket (Episode VI),,heroic,3,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p105|winter-episode-vi,Rebellion Era Campaign Guide,105,Winter (Episode VI),,heroic,3,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p121|blackhole-stormtrooper,Rebellion Era Campaign Guide,121,Blackhole Stormtrooper,,nonheroic,0,5,grant-clauses,exact-name,nonheroic:f00eb992c70a0933,
+swse-rebellion-era-campaign-guide|p122|novatrooper,Rebellion Era Campaign Guide,122,Novatrooper,,nonheroic,0,9,grant-clauses,exact-name,nonheroic:517f920b1e0f5401,
+swse-rebellion-era-campaign-guide|p122|seatrooper,Rebellion Era Campaign Guide,122,Seatrooper,,nonheroic,0,6,grant-clauses,exact-name,nonheroic:76d44c72dd42bf9d,
+swse-rebellion-era-campaign-guide|p123|spacetrooper,Rebellion Era Campaign Guide,123,Spacetrooper,,heroic,5,6,grant-clauses,exact-name,nonheroic:f5f311f85de094ba,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-rebellion-era-campaign-guide|p123|storm-commando,Rebellion Era Campaign Guide,123,Storm Commando,,heroic,7,6,grant-clauses,exact-name,nonheroic:1d4482d232d13811,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-rebellion-era-campaign-guide|p124|swamptrooper,Rebellion Era Campaign Guide,124,Swamptrooper,,heroic,4,4,grant-clauses,exact-name,nonheroic:bd483e33b0c8d4a0,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-rebellion-era-campaign-guide|p125|grand-moff-trachta,Rebellion Era Campaign Guide,125,Grand Moff Trachta,,heroic,5,6,grant-clauses,exact-name,heroic:a1e7897d248c0e6e,
+swse-rebellion-era-campaign-guide|p126|janek-sunber,Rebellion Era Campaign Guide,126,Janek Sunber,,heroic,6,2,grant-clauses,exact-name,heroic:47a1a6d88e315c22,
+swse-rebellion-era-campaign-guide|p145|dengar,Rebellion Era Campaign Guide,145,Dengar,,heroic,11,0,grant-clauses,exact-name,heroic:b521736ea5d8ad1b,
+swse-rebellion-era-campaign-guide|p149|lobot-episode-v,Rebellion Era Campaign Guide,149,Lobot (Episode V),,heroic,6,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p149|wing-guard-episode-v,Rebellion Era Campaign Guide,149,Wing Guard (Episode V),,heroic,3,3,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p150|bib-fortuna-episode-vi,Rebellion Era Campaign Guide,150,Bib Fortuna (Episode VI),,heroic,5,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p150|jabba-the-hutt-episode-vi,Rebellion Era Campaign Guide,150,Jabba the Hutt (Episode VI),,heroic,12,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p151|gamorrean-guard-episode-vi,Rebellion Era Campaign Guide,151,Gamorrean Guard (Episode VI),,nonheroic,0,6,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p152|zann-consortium-defiler,Rebellion Era Campaign Guide,152,Zann Consortium Defiler,,heroic,6,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p155|espo-elite-trooper,Rebellion Era Campaign Guide,155,Espo Elite Trooper,,heroic,5,6,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p155|espo-trooper,Rebellion Era Campaign Guide,155,Espo Trooper,,nonheroic,0,6,grant-clauses,exact-name,nonheroic:501bf45de5b6efa8,
+swse-rebellion-era-campaign-guide|p93|rebel-cell-member,Rebellion Era Campaign Guide,93,Rebel Cell Member,,nonheroic,0,2,grant-clauses,exact-name,nonheroic:ab7f8453ec7c5f77,
+swse-rebellion-era-campaign-guide|p94|rebel-honor-guard,Rebellion Era Campaign Guide,94,Rebel Honor Guard,,heroic,3,6,grant-clauses,exact-name,nonheroic:3bc89918793e4236,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-rebellion-era-campaign-guide|p94|rebel-marksman,Rebellion Era Campaign Guide,94,Rebel Marksman,,heroic,3,3,grant-clauses,exact-name,nonheroic:4c2a108e60b1b58d,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-rebellion-era-campaign-guide|p95|resistance-leader,Rebellion Era Campaign Guide,95,Resistance Leader,,heroic,5,0,grant-clauses,exact-name,nonheroic:5e182f484e8200c9,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-rebellion-era-campaign-guide|p95|rogue-squadron-pilot,Rebellion Era Campaign Guide,95,Rogue Squadron Pilot,,heroic,8,0,grant-clauses,exact-name,nonheroic:99b3f9aa66a8f503,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-rebellion-era-campaign-guide|p96|specforce-guerrilla,Rebellion Era Campaign Guide,96,SpecForce Guerrilla,,heroic,4,3,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p96|specforce-infiltrator,Rebellion Era Campaign Guide,96,SpecForce Infiltrator,,heroic,7,0,grant-clauses,exact-name,nonheroic:5ba46e9556d2fd68,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-rebellion-era-campaign-guide|p97|specforce-marine,Rebellion Era Campaign Guide,97,SpecForce Marine,,heroic,3,3,grant-clauses,exact-name,nonheroic:5d2f7323479119cc,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-rebellion-era-campaign-guide|p98|specforce-officer,Rebellion Era Campaign Guide,98,SpecForce Officer,,heroic,6,3,grant-clauses,exact-name,nonheroic:1e088936293cee05,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-rebellion-era-campaign-guide|p99|admiral-ackbar-episode-vi,Rebellion Era Campaign Guide,99,Admiral Ackbar (Episode VI),,heroic,11,0,grant-clauses,none,,
+swse-rebellion-era-campaign-guide|p99|wedge-antilles-episode-vi,Rebellion Era Campaign Guide,99,Wedge Antilles (Episode VI),,heroic,9,0,grant-clauses,none,,
+swse-scum-and-villainy|p106|boshek,Scum and Villainy,106,BoShek,,heroic,8,0,grant-clauses,exact-name,heroic:d6fe68e424851166,
+swse-scum-and-villainy|p107|booster-terrik,Scum and Villainy,107,Booster Terrik,,heroic,12,0,grant-clauses,exact-name,heroic:3fa5743cbe714121,
+swse-scum-and-villainy|p108|boushh,Scum and Villainy,108,Boushh,,heroic,10,0,grant-clauses,exact-name,heroic:8c9382c0c3552741,
+swse-scum-and-villainy|p109|jodo-kast,Scum and Villainy,109,Jodo Kast,,heroic,10,0,grant-clauses,exact-name,heroic:1b6dc47f725dcf55,
+swse-scum-and-villainy|p110|jorj-car-das,Scum and Villainy,110,Jorj Car'das,,heroic,12,0,grant-clauses,exact-name,heroic:2b94042528b8875a,
+swse-scum-and-villainy|p111|mirax-terrik-horn,Scum and Villainy,111,Mirax Terrik Horn,,heroic,10,0,grant-clauses,exact-name,heroic:d078665aa4e1016d,
+swse-scum-and-villainy|p111|moxin-tark,Scum and Villainy,111,Moxin Tark,,heroic,11,0,grant-clauses,exact-name,heroic:916f8773f2344478,
+swse-scum-and-villainy|p112|prince-xizor,Scum and Villainy,112,Prince Xizor,,heroic,16,0,grant-clauses,exact-name,heroic:ab3b1612d4f500b8,
+swse-scum-and-villainy|p112|snoova,Scum and Villainy,112,Snoova,,heroic,10,0,grant-clauses,exact-name,heroic:8538291e78da56aa,
+swse-scum-and-villainy|p113|tyber-zann,Scum and Villainy,113,Tyber Zann,,heroic,13,0,grant-clauses,exact-name,heroic:ff05bc356760f633,
+swse-scum-and-villainy|p114|zam-wesell,Scum and Villainy,114,Zam Wesell,,heroic,10,0,grant-clauses,exact-name,heroic:f531dd2c16c2a42c,
+swse-scum-and-villainy|p115|zardra,Scum and Villainy,115,Zardra,,heroic,8,0,grant-clauses,exact-name,heroic:92f04f1bc75f46a8,
+swse-scum-and-villainy|p116|zuckuss,Scum and Villainy,116,Zuckuss,,heroic,11,0,grant-clauses,exact-name,heroic:5f0540efd4f71e8f,
+swse-scum-and-villainy|p117|blockade-runner,Scum and Villainy,117,Blockade Runner,,heroic,8,0,grant-clauses,exact-name,nonheroic:f0052d664a0e291d,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p117|brawler,Scum and Villainy,117,Brawler,,heroic,5,0,grant-clauses,exact-name,nonheroic:75fd356702d8a4ab,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p118|charlatan,Scum and Villainy,118,Charlatan,,heroic,8,0,grant-clauses,exact-name,nonheroic:7ecc19c2aaf74510,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p118|data-slicer,Scum and Villainy,118,Data Slicer,,heroic,7,0,grant-clauses,exact-name,nonheroic:bcc9105e9ebd6bc8,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p119|enforcer,Scum and Villainy,119,Enforcer,,heroic,5,0,grant-clauses,exact-name,nonheroic:49ee241f9813cd6e,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p120|expert-assassin,Scum and Villainy,120,Expert Assassin,,heroic,8,0,grant-clauses,none,,
+swse-scum-and-villainy|p120|fixer,Scum and Villainy,120,Fixer,,heroic,7,0,grant-clauses,exact-name,nonheroic:7397423e15d2a454,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p121|notorious-outlaw,Scum and Villainy,121,Notorious Outlaw,,heroic,8,0,grant-clauses,exact-name,nonheroic:04f1c9fabb117449,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p121|space-transport-pilot,Scum and Villainy,121,Space Transport Pilot,,heroic,7,0,grant-clauses,exact-name,nonheroic:49ce46a7921e8fac,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p122|security-officer,Scum and Villainy,122,Security Officer,,nonheroic,0,4,grant-clauses,exact-name,nonheroic:b092f981f49f03e8,
+swse-scum-and-villainy|p122|security-specialist,Scum and Villainy,122,Security Specialist,,heroic,5,0,grant-clauses,exact-name,nonheroic:d876bb6f1ec1a156,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p123|inspector,Scum and Villainy,123,Inspector,,heroic,7,0,grant-clauses,exact-name,nonheroic:8222c902ae0723e8,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p140|zietta-the-hutt,Scum and Villainy,140,Zietta the Hutt,,heroic,9,0,grant-clauses,exact-name,heroic:b0ed1098280e0da6,
+swse-scum-and-villainy|p141|anjiliac-clan-thugs,Scum and Villainy,141,Anjiliac Clan Thugs,,heroic,2,3,grant-clauses,none,,
+swse-scum-and-villainy|p141|tis-dolan,Scum and Villainy,141,Tis Dolan,,heroic,13,0,grant-clauses,exact-name,heroic:560136402f711133,
+swse-scum-and-villainy|p142|liash-keane,Scum and Villainy,142,Liash Keane,,heroic,10,0,grant-clauses,exact-name,heroic:4111ecc91827a440,
+swse-scum-and-villainy|p143|yissk,Scum and Villainy,143,Yissk,,heroic,8,0,grant-clauses,exact-name,heroic:8499986aef43a5a1,
+swse-scum-and-villainy|p145|sable-dawn-assassin,Scum and Villainy,145,Sable Dawn Assassin,,heroic,9,0,grant-clauses,exact-name,nonheroic:ce62d860685d65b8,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p145|virec-xan,Scum and Villainy,145,Virec Xan,,heroic,14,0,grant-clauses,exact-name,heroic:2fed5991b188cca0,
+swse-scum-and-villainy|p150|taarna-renay,Scum and Villainy,150,Taarna Renay,,heroic,8,0,grant-clauses,exact-name,heroic:a7d1d33f272bd2f4,
+swse-scum-and-villainy|p150|zan-dane,Scum and Villainy,150,Zan Dane,,heroic,8,0,selected-fields,exact-name,heroic:07a2de25b4d29bad,NO_GRANT_LEDGER_ENTRY
+swse-scum-and-villainy|p152|fetwin-porlo,Scum and Villainy,152,Fetwin Porlo,,heroic,6,2,grant-clauses,exact-name,heroic:d44c811a02b5f2f1,
+swse-scum-and-villainy|p154|yalpor-waar,Scum and Villainy,154,Yalpor Waar,,heroic,4,3,grant-clauses,exact-name,heroic:01d24e6c9544dc03,
+swse-scum-and-villainy|p155|ferrika-lazerra,Scum and Villainy,155,Ferrika Lazerra,,heroic,5,3,grant-clauses,exact-name,heroic:528baf9dc1fa28a8,
+swse-scum-and-villainy|p166|vordell,Scum and Villainy,166,Vordell,,heroic,6,0,grant-clauses,exact-name,heroic:94005b36343f8254,
+swse-scum-and-villainy|p170|bythen-forral,Scum and Villainy,170,Bythen Forral,,heroic,8,0,grant-clauses,exact-name,heroic:2549e18a2988c585,
+swse-scum-and-villainy|p182|moff-zerex,Scum and Villainy,182,Moff Zerex,,heroic,6,4,grant-clauses,exact-name,heroic:fabb74e77123ce04,
+swse-scum-and-villainy|p186|solvek,Scum and Villainy,186,Solvek,,heroic,10,0,grant-clauses,exact-name,heroic:581c5c6f97083f6c,
+swse-scum-and-villainy|p190|pol-virten,Scum and Villainy,190,Pol Virten,,heroic,8,0,grant-clauses,exact-name,heroic:0b19e46cd6ea9913,
+swse-scum-and-villainy|p196|prello-the-hutt,Scum and Villainy,196,Prello the Hutt,,heroic,6,0,grant-clauses,exact-name,heroic:60128745a6e7c574,
+swse-scum-and-villainy|p201|puzell,Scum and Villainy,201,Puzell,,heroic,5,0,grant-clauses,exact-name,heroic:15e80c259a75d8c0,
+swse-scum-and-villainy|p206|olev-trevina,Scum and Villainy,206,Olev Trevina,,nonheroic,0,3,grant-clauses,exact-name,heroic:69d55ab6bbfcd983,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p207|sable-dawn-thug,Scum and Villainy,207,Sable Dawn Thug,,heroic,3,0,grant-clauses,exact-name,nonheroic:be35348d1569cfbd,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p210|cel-n-ero,Scum and Villainy,210,Cel N'ero,,heroic,3,0,grant-clauses,exact-name,heroic:fb4a84a0772d8012,
+swse-scum-and-villainy|p211|hooligan,Scum and Villainy,211,Hooligan,,heroic,1,3,grant-clauses,exact-name,nonheroic:e3f0afb01f371a2e,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p212|epsis-sentry,Scum and Villainy,212,Epsis Sentry,,heroic,2,0,grant-clauses,exact-name,nonheroic:e948e8c1e78bf06a,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-scum-and-villainy|p214|barin-trevina,Scum and Villainy,214,Barin Trevina,,heroic,3,0,grant-clauses,exact-name,heroic:32fe728e0fafcd41,
+swse-scum-and-villainy|p215|evad-court-security-guard,Scum and Villainy,215,Evad Court Security Guard,,heroic,1,0,grant-clauses,none,,
+swse-scum-and-villainy|p220|sable-dawn-lieutenant,Scum and Villainy,220,Sable Dawn Lieutenant,,heroic,5,0,grant-clauses,exact-name,nonheroic:646b70725febf12a,PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p100|technician,Threats of the Galaxy,100,Technician,,heroic,1,2,full-statblock,exact-name,nonheroic:e6d03272a321b088,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p101|trader,Threats of the Galaxy,101,Trader,,nonheroic,0,4,full-statblock,exact-name,nonheroic:de5e04489960124e,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p102|elite-warrior,Threats of the Galaxy,102,Elite Warrior,,heroic,13,3,full-statblock,exact-name,nonheroic:a183fa8be6759bc4,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p103|mandalorian-supercommando,Threats of the Galaxy,103,Mandalorian Supercommando,,heroic,16,0,full-statblock,exact-name,nonheroic:939d4e36692e888d,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p10|force-adept,Threats of the Galaxy,10,Force Adept,,heroic,8,0,full-statblock,exact-name,nonheroic:74b2c41f5b0d8ff8,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p11|dathomiri-witch,Threats of the Galaxy,11,Dathomiri Witch,,heroic,10,0,full-statblock,exact-name,nonheroic:c9086e726f680b70,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p11|tribal-shaman,Threats of the Galaxy,11,Tribal Shaman,,heroic,9,0,full-statblock,exact-name,nonheroic:3246358ebd60fd9e,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p127|varactyl-handler,Threats of the Galaxy,127,Varactyl Handler,,nonheroic,0,2,full-statblock,exact-name,nonheroic:d1a4a080ada9f402,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p12|assassin,Threats of the Galaxy,12,Assassin,,heroic,10,0,full-statblock,exact-name,nonheroic:8940d66466e6f8a6,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p13|malkite-poisoner,Threats of the Galaxy,13,Malkite Poisoner,,heroic,13,0,full-statblock,exact-name,nonheroic:d39e26c215e9da65,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p14|bodyguard,Threats of the Galaxy,14,Bodyguard,,heroic,5,3,full-statblock,exact-name,nonheroic:daa9bee011702c8c,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p15|captain-typho,Threats of the Galaxy,15,Captain Typho,,heroic,8,0,full-statblock,exact-name,heroic:032642d09df81c6b,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p16|bounty-hunter,Threats of the Galaxy,16,Bounty Hunter,,heroic,9,3,full-statblock,exact-name,nonheroic:e5826ada69c0c894,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p17|aurra-sing,Threats of the Galaxy,17,Aurra Sing,,heroic,12,0,full-statblock,exact-name,heroic:41b6a32668d47b46,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p18|bossk,Threats of the Galaxy,18,Bossk,,heroic,12,0,full-statblock,exact-name,heroic:6b49c27b9e2e2f9d,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p19|jango-fett,Threats of the Galaxy,19,Jango Fett,,heroic,15,0,full-statblock,exact-name,heroic:488fcbb5da937669,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p20|brute,Threats of the Galaxy,20,Brute,,nonheroic,0,3,full-statblock,exact-name,nonheroic:fd383641d01af7cf,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p21|bureaucrat,Threats of the Galaxy,21,Bureaucrat,,nonheroic,0,3,full-statblock,exact-name,nonheroic:4a9ea0246a1070a7,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p22|commando,Threats of the Galaxy,22,Commando,,heroic,4,8,full-statblock,exact-name,nonheroic:4eb62798a3d62228,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p23|commando-squad-leader,Threats of the Galaxy,23,Commando Squad Leader,,heroic,8,8,full-statblock,exact-name,nonheroic:830f6ce92b09df9f,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p23|elite-commando,Threats of the Galaxy,23,Elite Commando,,heroic,14,0,full-statblock,exact-name,nonheroic:b15ccd94713f3d3a,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p24|con-artist,Threats of the Galaxy,24,Con Artist,,heroic,2,3,full-statblock,exact-name,nonheroic:098f1b1262b6dfd2,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p25|crime-lord,Threats of the Galaxy,25,Crime Lord,,heroic,12,0,full-statblock,exact-name,nonheroic:daf12bc7949a8cc2,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p26|black-sun-vigo|bith,Threats of the Galaxy,26,Black Sun Vigo,Bith,heroic,14,0,full-statblock,exact-name,nonheroic:f71b5e860c37e317,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p26|black-sun-vigo|rodian,Threats of the Galaxy,26,Black Sun Vigo,Rodian,heroic,14,0,full-statblock,exact-name,nonheroic:f71b5e860c37e317,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p27|hutt-crime-lord,Threats of the Galaxy,27,Hutt Crime Lord,,heroic,11,0,full-statblock,exact-name,nonheroic:ae0b0912d66ac17d,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p28|dark-jedi,Threats of the Galaxy,28,Dark Jedi,,heroic,7,0,full-statblock,exact-name,nonheroic:014fd2501b414014,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p29|the-reborn,Threats of the Galaxy,29,The Reborn,,nonheroic,0,6,full-statblock,exact-name,nonheroic:6d8ebd86f1300651,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p30|dark-jedi-master,Threats of the Galaxy,30,Dark Jedi Master,,heroic,17,0,full-statblock,exact-name,nonheroic:24cb608a6edefa3f,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p31|jerec,Threats of the Galaxy,31,Jerec,,heroic,19,0,full-statblock,exact-name,heroic:c04e3bc5072fa58d,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p32|dark-side-adept,Threats of the Galaxy,32,Dark Side Adept,,heroic,5,3,full-statblock,exact-name,nonheroic:56a598c7c01f24d9,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p33|desann,Threats of the Galaxy,33,Desann,,heroic,9,0,full-statblock,exact-name,heroic:a82862a5c94cae01,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p33|primitive-dark-side-adept,Threats of the Galaxy,33,Primitive Dark Side Adept,,heroic,9,0,full-statblock,exact-name,nonheroic:3693dfa325cd7f63,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p35|diplomat,Threats of the Galaxy,35,Diplomat,,heroic,1,6,full-statblock,exact-name,nonheroic:c6d2beaaa08d5fcf,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p36|doctor,Threats of the Galaxy,36,Doctor,,nonheroic,0,3,full-statblock,exact-name,nonheroic:e2a84ab0e848d8c2,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p37|emergency-crew-member,Threats of the Galaxy,37,Emergency Crew Member,,nonheroic,0,4,full-statblock,none,,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p38|engineer,Threats of the Galaxy,38,Engineer,,heroic,1,3,full-statblock,exact-name,nonheroic:05fc94b0147f09db,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p39|gambler,Threats of the Galaxy,39,Gambler,,heroic,4,0,full-statblock,exact-name,nonheroic:0bfd171baed765d8,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p40|infiltrator,Threats of the Galaxy,40,Infiltrator,,heroic,9,0,full-statblock,exact-name,nonheroic:775b5c2c4a4124bc,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p41|information-broker,Threats of the Galaxy,41,Information Broker,,heroic,4,3,full-statblock,exact-name,nonheroic:7df615af8c0b40b1,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p42|jedi-knight,Threats of the Galaxy,42,Jedi Knight,,heroic,12,0,full-statblock,exact-name,nonheroic:6e0a06b06dc91c66,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p43|jedi-refugee,Threats of the Galaxy,43,Jedi Refugee,,heroic,12,0,full-statblock,exact-name,nonheroic:ca39f0a5a7547273,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p44|jedi-duelist,Threats of the Galaxy,44,Jedi Duelist,,heroic,13,0,full-statblock,exact-name,nonheroic:802e166de96c64c6,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p45|imperial-knight,Threats of the Galaxy,45,Imperial Knight,,heroic,10,0,full-statblock,exact-name,nonheroic:4246c7448ea8a32b,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p46|jedi-master,Threats of the Galaxy,46,Jedi Master,,heroic,15,0,full-statblock,exact-name,nonheroic:75f0365b7f8e88c4,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p47|jedi-sage-master,Threats of the Galaxy,47,Jedi Sage Master,,heroic,15,0,full-statblock,exact-name,nonheroic:35b6709fa90d5c20,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p48|jedi-battlemaster,Threats of the Galaxy,48,Jedi Battlemaster,,heroic,15,0,full-statblock,exact-name,nonheroic:bfb23aac911d5cd7,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p49|jedi-sentinel-master,Threats of the Galaxy,49,Jedi Sentinel Master,,heroic,16,0,full-statblock,exact-name,nonheroic:249f52aef357604d,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p50|jedi-padawan,Threats of the Galaxy,50,Jedi Padawan,,heroic,5,0,full-statblock,exact-name,nonheroic:90f8fb92d24f7354,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p51|jensaarai-defender,Threats of the Galaxy,51,Jensaarai Defender,,heroic,8,0,full-statblock,exact-name,nonheroic:3977ffbb48921fbf,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p52|martial-artist,Threats of the Galaxy,52,Martial Artist,,heroic,7,0,full-statblock,exact-name,nonheroic:ae1c7a317ba2ff89,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p53|master-of-teras-kasi,Threats of the Galaxy,53,Master of Teräs Käsi,,heroic,14,0,full-statblock,none,,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p54|medic,Threats of the Galaxy,54,Medic,,heroic,1,6,full-statblock,exact-name,nonheroic:0a68c2cc1df5837e,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p55|mercenary-scout,Threats of the Galaxy,55,Mercenary Scout,,heroic,2,3,full-statblock,none,,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p55|mercenary-soldier,Threats of the Galaxy,55,Mercenary Soldier,,heroic,1,6,full-statblock,none,,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p56|mercenary-heavy-infantry,Threats of the Galaxy,56,Mercenary Heavy Infantry,,heroic,4,0,full-statblock,none,,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p58|mercenary-captain,Threats of the Galaxy,58,Mercenary Captain,,heroic,5,0,full-statblock,none,,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p59|mystic,Threats of the Galaxy,59,Mystic,,heroic,3,6,full-statblock,exact-name,nonheroic:302f444c54aa27fc,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p60|officer,Threats of the Galaxy,60,Officer,,heroic,6,6,full-statblock,none,,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p61|intelligence-officer,Threats of the Galaxy,61,Intelligence Officer,,heroic,10,0,full-statblock,none,,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p62|outlaw-tech,Threats of the Galaxy,62,Outlaw Tech,,heroic,4,0,full-statblock,exact-name,nonheroic:986a246fb90a8de6,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p63|pilot,Threats of the Galaxy,63,Pilot,,heroic,4,4,full-statblock,none,,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p64|ace-pilot,Threats of the Galaxy,64,Ace Pilot,,heroic,14,0,full-statblock,none,,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p65|elite-pilot,Threats of the Galaxy,65,Elite Pilot,,heroic,10,0,full-statblock,none,,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p66|pirate,Threats of the Galaxy,66,Pirate,,heroic,4,6,full-statblock,exact-name,nonheroic:4778a2e5249d620c,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p67|privateer,Threats of the Galaxy,67,Privateer,,heroic,8,4,full-statblock,exact-name,nonheroic:7e71746a31ed3b78,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p68|pirate-captain,Threats of the Galaxy,68,Pirate Captain,,heroic,11,0,full-statblock,exact-name,nonheroic:290bdceb4369c7a9,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p69|police-officer,Threats of the Galaxy,69,Police Officer,,nonheroic,0,6,full-statblock,exact-name,nonheroic:a35f3c0224d77b05,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p70|politician-veteran,Threats of the Galaxy,70,"Politician, Veteran",,heroic,9,6,full-statblock,none,,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p71|bail-organa,Threats of the Galaxy,71,Bail Organa,,heroic,9,0,full-statblock,exact-name,heroic:d886fc354942bdc4,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p72|saboteur,Threats of the Galaxy,72,Saboteur,,heroic,8,0,full-statblock,exact-name,nonheroic:64d6790e4198c9e1,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p73|twi-lek-saboteur,Threats of the Galaxy,73,Twi'lek Saboteur,,heroic,6,0,full-statblock,exact-name,nonheroic:efe073a7bce5a8b3,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p74|sector-ranger,Threats of the Galaxy,74,Sector Ranger,,heroic,7,0,full-statblock,exact-name,nonheroic:907223a8b78a4327,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p75|special-enforcement-officer,Threats of the Galaxy,75,Special Enforcement Officer,,heroic,13,0,full-statblock,exact-name,nonheroic:e694146b8fca87af,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p76|security-personnel,Threats of the Galaxy,76,Security Personnel,,nonheroic,0,6,full-statblock,exact-name,nonheroic:9335e8f99afab344,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p76|security-specialist,Threats of the Galaxy,76,Security Specialist,,heroic,5,0,full-statblock,exact-name,nonheroic:d876bb6f1ec1a156,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p77|royal-handmaiden,Threats of the Galaxy,77,Royal Handmaiden,,heroic,6,0,full-statblock,exact-name,nonheroic:5ccf83471caf96aa,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p78|ship-captain,Threats of the Galaxy,78,Ship Captain,,heroic,13,0,full-statblock,exact-name,nonheroic:4d4b3356869c1100,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p79|ship-gunner,Threats of the Galaxy,79,Ship Gunner,,heroic,6,4,full-statblock,exact-name,nonheroic:452ec08e5d7d21d4,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p80|sith-apprentice,Threats of the Galaxy,80,Sith Apprentice,,heroic,13,0,full-statblock,exact-name,nonheroic:d6843f0366686f88,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p81|darth-maul,Threats of the Galaxy,81,Darth Maul,,heroic,15,0,full-statblock,exact-name,heroic:201291333be8a1af,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p82|sith-lord,Threats of the Galaxy,82,Sith Lord,,heroic,19,0,full-statblock,exact-name,nonheroic:25ef129bbf36b7d8,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p83|fallen-jedi-sith-lord,Threats of the Galaxy,83,Fallen Jedi Sith Lord,,heroic,18,0,full-statblock,exact-name,nonheroic:5c706c03412d9e7c,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p84|lumiya-dark-lady-of-the-sith,Threats of the Galaxy,84,"Lumiya, Dark Lady of the Sith",,heroic,19,0,full-statblock,exact-name,heroic:651cd6bb8294dafd,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p85|darth-bane,Threats of the Galaxy,85,Darth Bane,,heroic,20,0,full-statblock,exact-name,heroic:9927b72cb29567af,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p86|slicer,Threats of the Galaxy,86,Slicer,,heroic,5,0,full-statblock,exact-name,nonheroic:633bf931a8569cc7,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p87|zakarisz-ghent,Threats of the Galaxy,87,Zakarisz Ghent,,heroic,10,0,full-statblock,exact-name,heroic:0fd468e384cc0f52,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p88|smuggler,Threats of the Galaxy,88,Smuggler,,heroic,7,0,full-statblock,exact-name,nonheroic:3999268825c7f6e5,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p89|talon-karrde,Threats of the Galaxy,89,Talon Karrde,,heroic,12,0,full-statblock,exact-name,heroic:fe092af612762588,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p90|soldier,Threats of the Galaxy,90,Soldier,,nonheroic,0,6,full-statblock,exact-name,nonheroic:e443046c7de75ad5,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p91|specforce-heavy-weapons-specialist,Threats of the Galaxy,91,SpecForce Heavy Weapons Specialist,,heroic,3,6,full-statblock,exact-name,nonheroic:16f1cd3623e0c191,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p92|soldier-commander,Threats of the Galaxy,92,Soldier Commander,,heroic,4,6,full-statblock,exact-name,nonheroic:082e2ed8ee07ec72,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p93|clone-commander-cc-2224-cody,Threats of the Galaxy,93,Clone Commander CC-2224 “Cody”,,heroic,12,0,full-statblock,none,,NO_GRANT_LEDGER_ENTRY
+swse-threats-of-the-galaxy|p94|elite-soldier,Threats of the Galaxy,94,Elite Soldier,,heroic,10,0,full-statblock,exact-name,nonheroic:60884bb243d327fc,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p95|specforce-elite-soldier,Threats of the Galaxy,95,SpecForce Elite Soldier,,heroic,13,0,full-statblock,exact-name,nonheroic:1b0f5d0b2b8be600,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p96|spy,Threats of the Galaxy,96,Spy,,heroic,7,0,full-statblock,exact-name,nonheroic:c4aff31a83bb2341,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p97|bothan-spy,Threats of the Galaxy,97,Bothan Spy,,heroic,8,0,full-statblock,exact-name,nonheroic:13f9555dd549f81d,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p98|swoop-gang-leader,Threats of the Galaxy,98,Swoop Gang Leader,,heroic,7,0,full-statblock,exact-name,nonheroic:bcd7e91ce0582324,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-threats-of-the-galaxy|p99|swoop-gang-member,Threats of the Galaxy,99,Swoop Gang Member,,heroic,1,4,full-statblock,exact-name,nonheroic:55744d39293e122a,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-unknown-regions|p129|captain-ness,The Unknown Regions,129,Captain Ness,,heroic,10,0,discovery,exact-name,heroic:4f0450a5980f2474,NO_GRANT_LEDGER_ENTRY
+swse-unknown-regions|p136|lorgrombo,The Unknown Regions,136,Lorgrombo,,heroic,3,15,discovery,exact-name,heroic:17894cf38f8acaf3,NO_GRANT_LEDGER_ENTRY
+swse-unknown-regions|p142|elder-ruthic,The Unknown Regions,142,Elder Ruthic,,heroic,7,0,discovery,exact-name,heroic:2e7757d60e2399a0,NO_GRANT_LEDGER_ENTRY
+swse-unknown-regions|p145|blessed-toxmalb,The Unknown Regions,145,Blessed Toxmalb,,heroic,16,0,discovery,exact-name,heroic:b44c5f45a0d00a97,NO_GRANT_LEDGER_ENTRY
+swse-unknown-regions|p155|vagaari-infiltrator,The Unknown Regions,155,Vagaari Infiltrator,,heroic,3,6,discovery,exact-name,nonheroic:88883a9cd962005a,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-unknown-regions|p193|dilta,The Unknown Regions,193,Dilta,,nonheroic,0,1,discovery,exact-name,heroic:34e928b7ac90596a,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-unknown-regions|p202|cult-acolytes,The Unknown Regions,202,Cult Acolytes,,nonheroic,0,8,discovery,none,,NO_GRANT_LEDGER_ENTRY
+swse-unknown-regions|p202|master-cult-adept,The Unknown Regions,202,Master Cult Adept,,heroic,4,3,discovery,none,,NO_GRANT_LEDGER_ENTRY
+swse-unknown-regions|p206|o-reenian-military-supervisor,The Unknown Regions,206,O'reenian Military Supervisor,,heroic,8,0,discovery,exact-name,nonheroic:e9b42e85aeac6997,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-unknown-regions|p210|thugs,The Unknown Regions,210,Thugs,,heroic,6,0,discovery,none,,NO_GRANT_LEDGER_ENTRY
+swse-unknown-regions|p210|verinos,The Unknown Regions,210,Verinos,,heroic,8,0,discovery,exact-name,heroic:dfa494c3c9b0acf2,NO_GRANT_LEDGER_ENTRY
+swse-unknown-regions|p215|eeook-security-agent,The Unknown Regions,215,Eeook Security Agent,,heroic,6,0,discovery,exact-name,nonheroic:fc1219955aab1240,NO_GRANT_LEDGER_ENTRY;PACK_CATEGORY_DIFFERS_FROM_SOURCE
+swse-unknown-regions|p222|sando,The Unknown Regions,222,Sando,,heroic,13,0,discovery,exact-name,heroic:c350b0cd988219e5,NO_GRANT_LEDGER_ENTRY
+swse-unknown-regions|p222|sando-s-boys,The Unknown Regions,222,Sando's Boys,,heroic,5,9,discovery,none,,NO_GRANT_LEDGER_ENTRY
+swse-unknown-regions|p223|sando-s-hired-blasters,The Unknown Regions,223,Sando's Hired Blasters,,heroic,1,9,discovery,none,,NO_GRANT_LEDGER_ENTRY

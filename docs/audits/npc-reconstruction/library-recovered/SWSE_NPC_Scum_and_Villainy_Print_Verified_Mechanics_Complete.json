@@ -1,0 +1,3442 @@
+{
+  "schemaVersion": "scum-villainy-selected-field-source-verification-v1",
+  "bookId": "swse-scum-and-villainy",
+  "sourceBook": "Scum and Villainy",
+  "pdfFilename": "SAGA EDITION - Scum and Villainy.pdf",
+  "pdfSha256": "74f222e9b10c17b6c8dae13fe4c97edb49d6d3c1fc278c3653ad72050db41399",
+  "printedCharacterIndexPage": 223,
+  "printedCharacterIndexEntries": 51,
+  "indexOmissionRecovered": 1,
+  "recordCount": 52,
+  "heroicCount": 50,
+  "nonheroicCount": 2,
+  "sourceYear": 2008,
+  "firstPrinting": "November 2008",
+  "sourceIndexDifferences": [
+    {
+      "statblock": "Security Specialist",
+      "index": "Security Specialists",
+      "printedPage": 122
+    },
+    {
+      "statblock": "Sable Dawn Assassin",
+      "index": "Sable Dawn Assassins",
+      "printedPage": 145
+    },
+    {
+      "statblock": "Zan Dane",
+      "index": "Zan Dare",
+      "printedPage": 150
+    },
+    {
+      "statblock": "Sable Dawn Thug",
+      "index": "Sable Dawn Thugs",
+      "printedPage": 207
+    }
+  ],
+  "correctedPreviouslyStagedClasses": [
+    {
+      "name": "Jodo Kast",
+      "oldLevels": {
+        "heroic": 10,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 5
+          },
+          {
+            "className": "Scout",
+            "levels": 4
+          },
+          {
+            "className": "Gunslinger",
+            "levels": 1
+          }
+        ]
+      },
+      "correctedLevels": {
+        "heroic": 10,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 3
+          },
+          {
+            "className": "Scout",
+            "levels": 4
+          },
+          {
+            "className": "Gunslinger",
+            "levels": 3
+          }
+        ]
+      },
+      "printedPage": 109,
+      "reason": "Original PDF-checked working record contained a wrong class split; corrected from printed statblock header."
+    },
+    {
+      "name": "Zardra",
+      "oldLevels": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 5
+          },
+          {
+            "className": "Soldier",
+            "levels": 2
+          },
+          {
+            "className": "Bounty Hunter",
+            "levels": 1
+          }
+        ]
+      },
+      "correctedLevels": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 5
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 2
+          },
+          {
+            "className": "Bounty Hunter",
+            "levels": 1
+          }
+        ]
+      },
+      "printedPage": 115,
+      "reason": "Original PDF-checked working record contained a wrong class split; corrected from printed statblock header."
+    }
+  ],
+  "scope": "all currently identified non-droid indexed characters plus additional Tyber Zann full statblock; excluded droids, creatures, vehicles, starships",
+  "records": [
+    {
+      "name": "BoShek",
+      "indexName": "BoShek",
+      "indexPrintedPage": 106,
+      "printedPage": 106,
+      "pdfPage": 107,
+      "challengeLevel": 8,
+      "classes": [
+        [
+          "Soldier",
+          7
+        ],
+        [
+          "Ace Pilot",
+          1
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 7
+          },
+          {
+            "className": "Ace Pilot",
+            "levels": 1
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 13,
+          "dex": 17,
+          "con": 14,
+          "int": 12,
+          "wis": 10,
+          "cha": 10
+        },
+        "hp": 83,
+        "damageThreshold": 22,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 25,
+          "fortitude": 22,
+          "will": 18
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p106-boshek",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Booster Terrik",
+      "indexName": "Booster Terrik",
+      "indexPrintedPage": 107,
+      "printedPage": 107,
+      "pdfPage": 108,
+      "challengeLevel": 12,
+      "classes": [
+        [
+          "Scoundrel",
+          5
+        ],
+        [
+          "Soldier",
+          5
+        ],
+        [
+          "Crime Lord",
+          2
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 12,
+        "nonheroic": 0,
+        "total": 12,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 5
+          },
+          {
+            "className": "Soldier",
+            "levels": 5
+          },
+          {
+            "className": "Crime Lord",
+            "levels": 2
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 17,
+          "dex": 10,
+          "con": 14,
+          "int": 14,
+          "wis": 12,
+          "cha": 10
+        },
+        "hp": 96,
+        "damageThreshold": 31,
+        "baseAttackBonus": 9,
+        "defenses": {
+          "reflex": 26,
+          "fortitude": 26,
+          "will": 27
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p107-booster-terrik",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Boushh",
+      "indexName": "Boushh",
+      "indexPrintedPage": 108,
+      "printedPage": 108,
+      "pdfPage": 109,
+      "challengeLevel": 10,
+      "classes": [
+        [
+          "Scout",
+          5
+        ],
+        [
+          "Soldier",
+          2
+        ],
+        [
+          "Bounty Hunter",
+          3
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 10,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 5
+          },
+          {
+            "className": "Soldier",
+            "levels": 2
+          },
+          {
+            "className": "Bounty Hunter",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 8,
+          "dex": 18,
+          "con": 10,
+          "int": 14,
+          "wis": 14,
+          "cha": 11
+        },
+        "hp": 69,
+        "damageThreshold": 24,
+        "baseAttackBonus": 8,
+        "defenses": {
+          "reflex": 28,
+          "fortitude": 24,
+          "will": 22
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p108-boushh",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Jodo Kast",
+      "indexName": "Jodo Kast",
+      "indexPrintedPage": 109,
+      "printedPage": 109,
+      "pdfPage": 110,
+      "challengeLevel": 10,
+      "classes": [
+        [
+          "Soldier",
+          3
+        ],
+        [
+          "Scout",
+          4
+        ],
+        [
+          "Gunslinger",
+          3
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 10,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 3
+          },
+          {
+            "className": "Scout",
+            "levels": 4
+          },
+          {
+            "className": "Gunslinger",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 16,
+          "con": 14,
+          "int": 12,
+          "wis": 12,
+          "cha": 8
+        },
+        "hp": 92,
+        "damageThreshold": 26,
+        "baseAttackBonus": 9,
+        "defenses": {
+          "reflex": 32,
+          "fortitude": 26,
+          "will": 23
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p109-jodo-kast",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Jorj Car'das",
+      "indexName": "Jorj Car'das",
+      "indexPrintedPage": 110,
+      "printedPage": 110,
+      "pdfPage": 111,
+      "challengeLevel": 12,
+      "classes": [
+        [
+          "Noble",
+          7
+        ],
+        [
+          "Crime Lord",
+          5
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 12,
+        "nonheroic": 0,
+        "total": 12,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 7
+          },
+          {
+            "className": "Crime Lord",
+            "levels": 5
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 13,
+          "con": 10,
+          "int": 14,
+          "wis": 11,
+          "cha": 18
+        },
+        "hp": 61,
+        "damageThreshold": 23,
+        "baseAttackBonus": 8,
+        "defenses": {
+          "reflex": 26,
+          "fortitude": 23,
+          "will": 27
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p110-jorj-car-das",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Mirax Terrik Horn",
+      "indexName": "Mirax Terrik Horn",
+      "indexPrintedPage": 111,
+      "printedPage": 111,
+      "pdfPage": 112,
+      "challengeLevel": 10,
+      "classes": [
+        [
+          "Scoundrel",
+          7
+        ],
+        [
+          "Master Privateer",
+          3
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 10,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 7
+          },
+          {
+            "className": "Master Privateer",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 8,
+          "dex": 15,
+          "con": 12,
+          "int": 10,
+          "wis": 14,
+          "cha": 17
+        },
+        "hp": 65,
+        "damageThreshold": 21,
+        "baseAttackBonus": 8,
+        "defenses": {
+          "reflex": 24,
+          "fortitude": 21,
+          "will": 26
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p111-mirax-terrik-horn",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Moxin Tark",
+      "indexName": "Moxin Tark",
+      "indexPrintedPage": 111,
+      "printedPage": 111,
+      "pdfPage": 112,
+      "challengeLevel": 11,
+      "classes": [
+        [
+          "Soldier",
+          3
+        ],
+        [
+          "Scout",
+          3
+        ],
+        [
+          "Scoundrel",
+          1
+        ],
+        [
+          "Bounty Hunter",
+          4
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 11,
+        "nonheroic": 0,
+        "total": 11,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 3
+          },
+          {
+            "className": "Scout",
+            "levels": 3
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 1
+          },
+          {
+            "className": "Bounty Hunter",
+            "levels": 4
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 14,
+          "con": 13,
+          "int": 12,
+          "wis": 15,
+          "cha": 8
+        },
+        "hp": 85,
+        "damageThreshold": 24,
+        "baseAttackBonus": 8,
+        "defenses": {
+          "reflex": 31,
+          "fortitude": 24,
+          "will": 24
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p111-moxin-tark",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Prince Xizor",
+      "indexName": "Prince Xizor",
+      "indexPrintedPage": 112,
+      "printedPage": 112,
+      "pdfPage": 113,
+      "challengeLevel": 16,
+      "classes": [
+        [
+          "Noble",
+          7
+        ],
+        [
+          "Crime Lord",
+          9
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 16,
+        "nonheroic": 0,
+        "total": 16,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 7
+          },
+          {
+            "className": "Crime Lord",
+            "levels": 9
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 13,
+          "dex": 12,
+          "con": 10,
+          "int": 17,
+          "wis": 14,
+          "cha": 16
+        },
+        "hp": 80,
+        "damageThreshold": 26,
+        "baseAttackBonus": 12,
+        "defenses": {
+          "reflex": 32,
+          "fortitude": 26,
+          "will": 32
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p112-prince-xizor",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Snoova",
+      "indexName": "Snoova",
+      "indexPrintedPage": 112,
+      "printedPage": 112,
+      "pdfPage": 113,
+      "challengeLevel": 10,
+      "classes": [
+        [
+          "Soldier",
+          4
+        ],
+        [
+          "Scout",
+          3
+        ],
+        [
+          "Bounty Hunter",
+          3
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 10,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 4
+          },
+          {
+            "className": "Scout",
+            "levels": 3
+          },
+          {
+            "className": "Bounty Hunter",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 20,
+          "dex": 12,
+          "con": 16,
+          "int": 10,
+          "wis": 10,
+          "cha": 8
+        },
+        "hp": 115,
+        "damageThreshold": 25,
+        "baseAttackBonus": 9,
+        "defenses": {
+          "reflex": 25,
+          "fortitude": 25,
+          "will": 20
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p112-snoova",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Tyber Zann",
+      "indexName": null,
+      "indexPrintedPage": null,
+      "printedPage": 113,
+      "pdfPage": 114,
+      "challengeLevel": 13,
+      "classes": [
+        [
+          "Scoundrel",
+          5
+        ],
+        [
+          "Soldier",
+          4
+        ],
+        [
+          "Crime Lord",
+          4
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 13,
+        "nonheroic": 0,
+        "total": 13,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 5
+          },
+          {
+            "className": "Soldier",
+            "levels": 4
+          },
+          {
+            "className": "Crime Lord",
+            "levels": 4
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 14,
+          "con": 12,
+          "int": 16,
+          "wis": 16,
+          "cha": 10
+        },
+        "hp": 85,
+        "damageThreshold": 27,
+        "baseAttackBonus": 10,
+        "defenses": {
+          "reflex": 28,
+          "fortitude": 27,
+          "will": 31
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p113-tyber-zann",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Full printed statblock on page 113, but omitted from printed page 223 Character index."
+      ]
+    },
+    {
+      "name": "Zam Wesell",
+      "indexName": "Zam Wesell",
+      "indexPrintedPage": 114,
+      "printedPage": 114,
+      "pdfPage": 115,
+      "challengeLevel": 10,
+      "classes": [
+        [
+          "Soldier",
+          4
+        ],
+        [
+          "Scoundrel",
+          3
+        ],
+        [
+          "Assassin",
+          3
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 10,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 4
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 3
+          },
+          {
+            "className": "Assassin",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 17,
+          "con": 10,
+          "int": 14,
+          "wis": 15,
+          "cha": 12
+        },
+        "hp": 73,
+        "damageThreshold": 23,
+        "baseAttackBonus": 8,
+        "defenses": {
+          "reflex": 29,
+          "fortitude": 23,
+          "will": 22
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p114-zam-wesell",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Zardra",
+      "indexName": "Zardra",
+      "indexPrintedPage": 115,
+      "printedPage": 115,
+      "pdfPage": 116,
+      "challengeLevel": 8,
+      "classes": [
+        [
+          "Scout",
+          5
+        ],
+        [
+          "Scoundrel",
+          2
+        ],
+        [
+          "Bounty Hunter",
+          1
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 5
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 2
+          },
+          {
+            "className": "Bounty Hunter",
+            "levels": 1
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 16,
+          "con": 10,
+          "int": 14,
+          "wis": 14,
+          "cha": 14
+        },
+        "hp": 54,
+        "damageThreshold": 20,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 25,
+          "fortitude": 20,
+          "will": 21
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p115-zardra",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Zuckuss",
+      "indexName": "Zuckuss",
+      "indexPrintedPage": 116,
+      "printedPage": 116,
+      "pdfPage": 117,
+      "challengeLevel": 11,
+      "printedClassComposition": [
+        {
+          "className": "Scout",
+          "levels": 7
+        },
+        {
+          "className": "Bounty Hunter",
+          "levels": 4
+        }
+      ],
+      "classes": [
+        [
+          "Scout",
+          7
+        ],
+        [
+          "Bounty Hunter",
+          4
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 11,
+        "nonheroic": 0,
+        "total": 11,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 7
+          },
+          {
+            "className": "Bounty Hunter",
+            "levels": 4
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 12,
+          "con": 8,
+          "int": 14,
+          "wis": 20,
+          "cha": 15
+        },
+        "hp": 62,
+        "damageThreshold": 26,
+        "baseAttackBonus": 9,
+        "defenses": {
+          "reflex": 25,
+          "fortitude": 26,
+          "will": 26
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p116-zuckuss",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p116-zuckuss",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Blockade Runner",
+      "indexName": "Blockade Runner",
+      "indexPrintedPage": 117,
+      "printedPage": 117,
+      "pdfPage": 118,
+      "challengeLevel": 8,
+      "classes": [
+        [
+          "Scoundrel",
+          7
+        ],
+        [
+          "Master Privateer",
+          1
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 7
+          },
+          {
+            "className": "Master Privateer",
+            "levels": 1
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 8,
+          "dex": 14,
+          "con": 12,
+          "int": 10,
+          "wis": 14,
+          "cha": 16
+        },
+        "hp": 52,
+        "damageThreshold": 19,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 22,
+          "fortitude": 19,
+          "will": 24
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p117-blockade-runner",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Brawler",
+      "indexName": "Brawler",
+      "indexPrintedPage": 117,
+      "printedPage": 117,
+      "pdfPage": 118,
+      "challengeLevel": 5,
+      "classes": [
+        [
+          "Soldier",
+          5
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 0,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 5
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 16,
+          "dex": 14,
+          "con": 14,
+          "int": 8,
+          "wis": 12,
+          "cha": 10
+        },
+        "hp": 62,
+        "damageThreshold": 19,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 20,
+          "fortitude": 19,
+          "will": 16
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p117-brawler",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Charlatan",
+      "indexName": "Charlatan",
+      "indexPrintedPage": 118,
+      "printedPage": 118,
+      "pdfPage": 119,
+      "challengeLevel": 8,
+      "printedClassComposition": [
+        {
+          "className": "Noble",
+          "levels": 7
+        },
+        {
+          "className": "Charlatan",
+          "levels": 1
+        }
+      ],
+      "classes": [
+        [
+          "Noble",
+          7
+        ],
+        [
+          "Charlatan",
+          1
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 7
+          },
+          {
+            "className": "Charlatan",
+            "levels": 1
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 8,
+          "dex": 14,
+          "con": 10,
+          "int": 14,
+          "wis": 14,
+          "cha": 16
+        },
+        "hp": 49,
+        "damageThreshold": 18,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 22,
+          "fortitude": 18,
+          "will": 24
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p118-charlatan",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p118-charlatan",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Data Slicer",
+      "indexName": "Data Slicer",
+      "indexPrintedPage": 118,
+      "printedPage": 118,
+      "pdfPage": 119,
+      "challengeLevel": 7,
+      "classes": [
+        [
+          "Scoundrel",
+          7
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 7,
+        "nonheroic": 0,
+        "total": 7,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 7
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 13,
+          "con": 12,
+          "int": 16,
+          "wis": 14,
+          "cha": 9
+        },
+        "hp": 46,
+        "damageThreshold": 18,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 20,
+          "fortitude": 18,
+          "will": 20
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p118-data-slicer",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Enforcer",
+      "indexName": "Enforcer",
+      "indexPrintedPage": 119,
+      "printedPage": 119,
+      "pdfPage": 120,
+      "challengeLevel": 5,
+      "classes": [
+        [
+          "Soldier",
+          5
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 0,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 5
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 16,
+          "dex": 14,
+          "con": 14,
+          "int": 8,
+          "wis": 12,
+          "cha": 10
+        },
+        "hp": 62,
+        "damageThreshold": 21,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 21,
+          "fortitude": 21,
+          "will": 16
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p119-enforcer",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Expert Assassin",
+      "indexName": "Expert Assassin",
+      "indexPrintedPage": 120,
+      "printedPage": 120,
+      "pdfPage": 121,
+      "challengeLevel": 8,
+      "classes": [
+        [
+          "Soldier",
+          4
+        ],
+        [
+          "Scoundrel",
+          3
+        ],
+        [
+          "Assassin",
+          1
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 4
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 3
+          },
+          {
+            "className": "Assassin",
+            "levels": 1
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 16,
+          "con": 10,
+          "int": 10,
+          "wis": 14,
+          "cha": 12
+        },
+        "hp": 62,
+        "damageThreshold": 20,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 25,
+          "fortitude": 20,
+          "will": 21
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p120-expert-assassin",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Fixer",
+      "indexName": "Fixer",
+      "indexPrintedPage": 120,
+      "printedPage": 120,
+      "pdfPage": 121,
+      "challengeLevel": 7,
+      "classes": [
+        [
+          "Scoundrel",
+          4
+        ],
+        [
+          "Noble",
+          3
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 7,
+        "nonheroic": 0,
+        "total": 7,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 4
+          },
+          {
+            "className": "Noble",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 9,
+          "con": 12,
+          "int": 16,
+          "wis": 14,
+          "cha": 13
+        },
+        "hp": 46,
+        "damageThreshold": 18,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 18,
+          "fortitude": 18,
+          "will": 21
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p120-fixer",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Notorious Outlaw",
+      "indexName": "Notorious Outlaw",
+      "indexPrintedPage": 121,
+      "printedPage": 121,
+      "pdfPage": 122,
+      "challengeLevel": 8,
+      "classes": [
+        [
+          "Scoundrel",
+          3
+        ],
+        [
+          "Scout",
+          4
+        ],
+        [
+          "Gunslinger",
+          1
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 3
+          },
+          {
+            "className": "Scout",
+            "levels": 4
+          },
+          {
+            "className": "Gunslinger",
+            "levels": 1
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 17,
+          "con": 13,
+          "int": 14,
+          "wis": 8,
+          "cha": 10
+        },
+        "hp": 55,
+        "damageThreshold": 21,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 25,
+          "fortitude": 21,
+          "will": 19
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p121-notorious-outlaw",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Space Transport Pilot",
+      "indexName": "Space Transport Pilot",
+      "indexPrintedPage": 121,
+      "printedPage": 121,
+      "pdfPage": 122,
+      "challengeLevel": 7,
+      "classes": [
+        [
+          "Scoundrel",
+          7
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 7,
+        "nonheroic": 0,
+        "total": 7,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 7
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 16,
+          "con": 12,
+          "int": 10,
+          "wis": 14,
+          "cha": 14
+        },
+        "hp": 46,
+        "damageThreshold": 19,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 21,
+          "fortitude": 19,
+          "will": 21
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p121-space-transport-pilot",
+      "sourceCandidateId": null,
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Security Officer",
+      "indexName": "Security Officer",
+      "indexPrintedPage": 122,
+      "printedPage": 122,
+      "pdfPage": 123,
+      "challengeLevel": 1,
+      "printedClassComposition": [
+        {
+          "className": "Nonheroic",
+          "levels": 4
+        }
+      ],
+      "classes": [
+        [
+          "Nonheroic",
+          4
+        ]
+      ],
+      "category": "nonheroic",
+      "printedClassSplit": {
+        "heroic": 0,
+        "nonheroic": 4,
+        "total": 4,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 4
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 13,
+          "con": 11,
+          "int": 10,
+          "wis": 10,
+          "cha": 8
+        },
+        "hp": 10,
+        "damageThreshold": 10,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 14,
+          "fortitude": 10,
+          "will": 10
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p122-security-officer",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p122-security-officer",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Security Specialist",
+      "indexName": "Security Specialists",
+      "indexPrintedPage": 122,
+      "printedPage": 122,
+      "pdfPage": 123,
+      "challengeLevel": 5,
+      "printedClassComposition": [
+        {
+          "className": "Soldier",
+          "levels": 5
+        }
+      ],
+      "classes": [
+        [
+          "Soldier",
+          5
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 0,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 5
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 16,
+          "dex": 14,
+          "con": 14,
+          "int": 8,
+          "wis": 12,
+          "cha": 10
+        },
+        "hp": 62,
+        "damageThreshold": 21,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 18,
+          "fortitude": 21,
+          "will": 16
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p122-security-specialist",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p122-security-specialist",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Statblock header 'Security Specialist' differs from index presentation 'Security Specialists'"
+      ]
+    },
+    {
+      "name": "Inspector",
+      "indexName": "Inspector",
+      "indexPrintedPage": 123,
+      "printedPage": 123,
+      "pdfPage": 124,
+      "challengeLevel": 7,
+      "printedClassComposition": [
+        {
+          "className": "Scoundrel",
+          "levels": 3
+        },
+        {
+          "className": "Scout",
+          "levels": 4
+        }
+      ],
+      "classes": [
+        [
+          "Scoundrel",
+          3
+        ],
+        [
+          "Scout",
+          4
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 7,
+        "nonheroic": 0,
+        "total": 7,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 3
+          },
+          {
+            "className": "Scout",
+            "levels": 4
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 8,
+          "dex": 14,
+          "con": 12,
+          "int": 14,
+          "wis": 16,
+          "cha": 10
+        },
+        "hp": 50,
+        "damageThreshold": 20,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 21,
+          "fortitude": 20,
+          "will": 20
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p123-inspector",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p123-inspector",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Zietta the Hutt",
+      "indexName": "Zietta the Hutt",
+      "indexPrintedPage": 140,
+      "printedPage": 140,
+      "pdfPage": 141,
+      "challengeLevel": 9,
+      "printedClassComposition": [
+        {
+          "className": "Noble",
+          "levels": 3
+        },
+        {
+          "className": "Scoundrel",
+          "levels": 4
+        },
+        {
+          "className": "Crime Lord",
+          "levels": 2
+        }
+      ],
+      "classes": [
+        [
+          "Noble",
+          3
+        ],
+        [
+          "Scoundrel",
+          4
+        ],
+        [
+          "Crime Lord",
+          2
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 9,
+        "nonheroic": 0,
+        "total": 9,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 3
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 4
+          },
+          {
+            "className": "Crime Lord",
+            "levels": 2
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 15,
+          "dex": 8,
+          "con": 14,
+          "int": 14,
+          "wis": 13,
+          "cha": 11
+        },
+        "hp": 66,
+        "damageThreshold": 31,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 19,
+          "fortitude": 21,
+          "will": 24
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p140-zietta-the-hutt",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p140-zietta-the-hutt",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Anjiliac Clan Thugs",
+      "indexName": "Anjiliac Clan Thugs",
+      "indexPrintedPage": 141,
+      "printedPage": 141,
+      "pdfPage": 142,
+      "challengeLevel": 3,
+      "printedClassComposition": [
+        {
+          "className": "Nonheroic",
+          "levels": 3
+        },
+        {
+          "className": "Soldier",
+          "levels": 2
+        }
+      ],
+      "classes": [
+        [
+          "Nonheroic",
+          3
+        ],
+        [
+          "Soldier",
+          2
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 2,
+        "nonheroic": 3,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Soldier",
+            "levels": 2
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 20,
+          "dex": 12,
+          "con": 16,
+          "int": 8,
+          "wis": 10,
+          "cha": 4
+        },
+        "hp": 33,
+        "damageThreshold": 17,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 16,
+          "fortitude": 17,
+          "will": 12
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p141-anjiliac-clan-thugs",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p141-anjiliac-clan-thugs",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Tis Dolan",
+      "indexName": "Tis Dolan",
+      "indexPrintedPage": 141,
+      "printedPage": 141,
+      "pdfPage": 142,
+      "challengeLevel": 13,
+      "printedClassComposition": [
+        {
+          "className": "Noble",
+          "levels": 2
+        },
+        {
+          "className": "Scoundrel",
+          "levels": 7
+        },
+        {
+          "className": "Crime Lord",
+          "levels": 4
+        }
+      ],
+      "classes": [
+        [
+          "Noble",
+          2
+        ],
+        [
+          "Scoundrel",
+          7
+        ],
+        [
+          "Crime Lord",
+          4
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 13,
+        "nonheroic": 0,
+        "total": 13,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 2
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 7
+          },
+          {
+            "className": "Crime Lord",
+            "levels": 4
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 14,
+          "con": 9,
+          "int": 16,
+          "wis": 15,
+          "cha": 17
+        },
+        "hp": 64,
+        "damageThreshold": 23,
+        "baseAttackBonus": 9,
+        "defenses": {
+          "reflex": 28,
+          "fortitude": 23,
+          "will": 32
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p141-tis-dolan",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p141-tis-dolan",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Liash Keane",
+      "indexName": "Liash Keane",
+      "indexPrintedPage": 142,
+      "printedPage": 142,
+      "pdfPage": 143,
+      "challengeLevel": 10,
+      "printedClassComposition": [
+        {
+          "className": "Scoundrel",
+          "levels": 4
+        },
+        {
+          "className": "Scout",
+          "levels": 3
+        },
+        {
+          "className": "Soldier",
+          "levels": 1
+        },
+        {
+          "className": "Crime Lord",
+          "levels": 2
+        }
+      ],
+      "classes": [
+        [
+          "Scoundrel",
+          4
+        ],
+        [
+          "Scout",
+          3
+        ],
+        [
+          "Soldier",
+          1
+        ],
+        [
+          "Crime Lord",
+          2
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 10,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 4
+          },
+          {
+            "className": "Scout",
+            "levels": 3
+          },
+          {
+            "className": "Soldier",
+            "levels": 1
+          },
+          {
+            "className": "Crime Lord",
+            "levels": 2
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 11,
+          "dex": 17,
+          "con": 12,
+          "int": 17,
+          "wis": 15,
+          "cha": 13
+        },
+        "hp": 66,
+        "damageThreshold": 25,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 25,
+          "fortitude": 25,
+          "will": 26
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p142-liash-keane",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p142-liash-keane",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Yissk",
+      "indexName": "Yissk",
+      "indexPrintedPage": 143,
+      "printedPage": 143,
+      "pdfPage": 144,
+      "challengeLevel": 8,
+      "printedClassComposition": [
+        {
+          "className": "Soldier",
+          "levels": 8
+        }
+      ],
+      "classes": [
+        [
+          "Soldier",
+          8
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 8
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 18,
+          "dex": 12,
+          "con": 16,
+          "int": 10,
+          "wis": 6,
+          "cha": 12
+        },
+        "hp": 92,
+        "damageThreshold": 23,
+        "baseAttackBonus": 8,
+        "defenses": {
+          "reflex": 24,
+          "fortitude": 23,
+          "will": 16
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p143-yissk",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p143-yissk",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Sable Dawn Assassin",
+      "indexName": "Sable Dawn Assassins",
+      "indexPrintedPage": 145,
+      "printedPage": 145,
+      "pdfPage": 146,
+      "challengeLevel": 9,
+      "printedClassComposition": [
+        {
+          "className": "Soldier",
+          "levels": 4
+        },
+        {
+          "className": "Scoundrel",
+          "levels": 3
+        },
+        {
+          "className": "Assassin",
+          "levels": 2
+        }
+      ],
+      "classes": [
+        [
+          "Soldier",
+          4
+        ],
+        [
+          "Scoundrel",
+          3
+        ],
+        [
+          "Assassin",
+          2
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 9,
+        "nonheroic": 0,
+        "total": 9,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 4
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 3
+          },
+          {
+            "className": "Assassin",
+            "levels": 2
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 16,
+          "con": 10,
+          "int": 12,
+          "wis": 15,
+          "cha": 14
+        },
+        "hp": 62,
+        "damageThreshold": 21,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 28,
+          "fortitude": 21,
+          "will": 22
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p145-sable-dawn-assassin",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p145-sable-dawn-assassin",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Statblock header 'Sable Dawn Assassin' differs from index presentation 'Sable Dawn Assassins'"
+      ]
+    },
+    {
+      "name": "Virec Xan",
+      "indexName": "Virec Xan",
+      "indexPrintedPage": 145,
+      "printedPage": 145,
+      "pdfPage": 146,
+      "challengeLevel": 14,
+      "printedClassComposition": [
+        {
+          "className": "Noble",
+          "levels": 5
+        },
+        {
+          "className": "Force Adept",
+          "levels": 5
+        },
+        {
+          "className": "Crime Lord",
+          "levels": 4
+        }
+      ],
+      "classes": [
+        [
+          "Noble",
+          5
+        ],
+        [
+          "Force Adept",
+          5
+        ],
+        [
+          "Crime Lord",
+          4
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 14,
+        "nonheroic": 0,
+        "total": 14,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 5
+          },
+          {
+            "className": "Force Adept",
+            "levels": 5
+          },
+          {
+            "className": "Crime Lord",
+            "levels": 4
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 11,
+          "con": 14,
+          "int": 13,
+          "wis": 18,
+          "cha": 16
+        },
+        "hp": 100,
+        "damageThreshold": 28,
+        "baseAttackBonus": 9,
+        "defenses": {
+          "reflex": 26,
+          "fortitude": 28,
+          "will": 32
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p145-virec-xan",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p145-virec-xan",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Taarna Renay",
+      "indexName": "Taarna Renay",
+      "indexPrintedPage": 150,
+      "printedPage": 150,
+      "pdfPage": 151,
+      "challengeLevel": 8,
+      "printedClassComposition": [
+        {
+          "className": "Scoundrel",
+          "levels": 8
+        }
+      ],
+      "classes": [
+        [
+          "Scoundrel",
+          8
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 8
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 8,
+          "dex": 18,
+          "con": 12,
+          "int": 15,
+          "wis": 10,
+          "cha": 14
+        },
+        "hp": 50,
+        "damageThreshold": 19,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 25,
+          "fortitude": 20,
+          "will": 20
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p150-taarna-renay",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p150-taarna-renay",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Zan Dane",
+      "indexName": "Zan Dare",
+      "indexPrintedPage": 150,
+      "printedPage": 150,
+      "pdfPage": 151,
+      "challengeLevel": 8,
+      "printedClassComposition": [
+        {
+          "className": "Scoundrel",
+          "levels": 5
+        },
+        {
+          "className": "Soldier",
+          "levels": 3
+        }
+      ],
+      "classes": [
+        [
+          "Scoundrel",
+          5
+        ],
+        [
+          "Soldier",
+          3
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 5
+          },
+          {
+            "className": "Soldier",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 16,
+          "dex": 15,
+          "con": 12,
+          "int": 14,
+          "wis": 10,
+          "cha": 10
+        },
+        "hp": 56,
+        "damageThreshold": 21,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 22,
+          "fortitude": 21,
+          "will": 19
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p150-zan-dane",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p150-zan-dane",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Statblock header 'Zan Dane' differs from index presentation 'Zan Dare'"
+      ]
+    },
+    {
+      "name": "Fetwin Porlo",
+      "indexName": "Fetwin Porlo",
+      "indexPrintedPage": 152,
+      "printedPage": 152,
+      "pdfPage": 153,
+      "challengeLevel": 6,
+      "printedClassComposition": [
+        {
+          "className": "Nonheroic",
+          "levels": 2
+        },
+        {
+          "className": "Scoundrel",
+          "levels": 6
+        }
+      ],
+      "classes": [
+        [
+          "Nonheroic",
+          2
+        ],
+        [
+          "Scoundrel",
+          6
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 6,
+        "nonheroic": 2,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 2
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 6
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 6,
+          "dex": 14,
+          "con": 8,
+          "int": 16,
+          "wis": 14,
+          "cha": 12
+        },
+        "hp": 28,
+        "damageThreshold": 15,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 21,
+          "fortitude": 15,
+          "will": 19
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p152-fetwin-porlo",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p152-fetwin-porlo",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Yalpor Waar",
+      "indexName": "Yalpor Waar",
+      "indexPrintedPage": 154,
+      "printedPage": 154,
+      "pdfPage": 155,
+      "challengeLevel": 5,
+      "printedClassComposition": [
+        {
+          "className": "Nonheroic",
+          "levels": 3
+        },
+        {
+          "className": "Noble",
+          "levels": 1
+        },
+        {
+          "className": "Scout",
+          "levels": 3
+        }
+      ],
+      "classes": [
+        [
+          "Nonheroic",
+          3
+        ],
+        [
+          "Noble",
+          1
+        ],
+        [
+          "Scout",
+          3
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 4,
+        "nonheroic": 3,
+        "total": 7,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Noble",
+            "levels": 1
+          },
+          {
+            "className": "Scout",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 9,
+          "con": 16,
+          "int": 14,
+          "wis": 10,
+          "cha": 14
+        },
+        "hp": 45,
+        "damageThreshold": 18,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 15,
+          "fortitude": 18,
+          "will": 16
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p154-yalpor-waar",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p154-yalpor-waar",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Ferrika Lazerra",
+      "indexName": "Ferrika Lazerra",
+      "indexPrintedPage": 155,
+      "printedPage": 155,
+      "pdfPage": 156,
+      "challengeLevel": 6,
+      "printedClassComposition": [
+        {
+          "className": "Nonheroic",
+          "levels": 3
+        },
+        {
+          "className": "Noble",
+          "levels": 1
+        },
+        {
+          "className": "Scoundrel",
+          "levels": 4
+        }
+      ],
+      "classes": [
+        [
+          "Nonheroic",
+          3
+        ],
+        [
+          "Noble",
+          1
+        ],
+        [
+          "Scoundrel",
+          4
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 3,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Noble",
+            "levels": 1
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 4
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 13,
+          "con": 8,
+          "int": 16,
+          "wis": 12,
+          "cha": 16
+        },
+        "hp": 17,
+        "damageThreshold": 14,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 18,
+          "fortitude": 14,
+          "will": 18
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p155-ferrika-lazerra",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p155-ferrika-lazerra",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Vordell",
+      "indexName": "Vordell",
+      "indexPrintedPage": 166,
+      "printedPage": 166,
+      "pdfPage": 167,
+      "challengeLevel": 6,
+      "printedClassComposition": [
+        {
+          "className": "Scoundrel",
+          "levels": 6
+        }
+      ],
+      "classes": [
+        [
+          "Scoundrel",
+          6
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 6,
+        "nonheroic": 0,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 6
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 14,
+          "con": 14,
+          "int": 12,
+          "wis": 11,
+          "cha": 8
+        },
+        "hp": 35,
+        "damageThreshold": 8,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 20,
+          "fortitude": 18,
+          "will": 17
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p166-vordell",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p166-vordell",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Bythen Forral",
+      "indexName": "Bythen Forral",
+      "indexPrintedPage": 170,
+      "printedPage": 170,
+      "pdfPage": 171,
+      "challengeLevel": 8,
+      "printedClassComposition": [
+        {
+          "className": "Soldier",
+          "levels": 4
+        },
+        {
+          "className": "Noble",
+          "levels": 3
+        },
+        {
+          "className": "Officer",
+          "levels": 1
+        }
+      ],
+      "classes": [
+        [
+          "Soldier",
+          4
+        ],
+        [
+          "Noble",
+          3
+        ],
+        [
+          "Officer",
+          1
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 4
+          },
+          {
+            "className": "Noble",
+            "levels": 3
+          },
+          {
+            "className": "Officer",
+            "levels": 1
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 11,
+          "dex": 17,
+          "con": 13,
+          "int": 15,
+          "wis": 14,
+          "cha": 16
+        },
+        "hp": 69,
+        "damageThreshold": 21,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 22,
+          "fortitude": 21,
+          "will": 24
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p170-bythen-forral",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p170-bythen-forral",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Moff Zerex",
+      "indexName": "Moff Zerex",
+      "indexPrintedPage": 182,
+      "printedPage": 182,
+      "pdfPage": 183,
+      "challengeLevel": 7,
+      "printedClassComposition": [
+        {
+          "className": "Nonheroic",
+          "levels": 4
+        },
+        {
+          "className": "Noble",
+          "levels": 4
+        },
+        {
+          "className": "Crime Lord",
+          "levels": 2
+        }
+      ],
+      "classes": [
+        [
+          "Nonheroic",
+          4
+        ],
+        [
+          "Noble",
+          4
+        ],
+        [
+          "Crime Lord",
+          2
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 6,
+        "nonheroic": 4,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 4
+          },
+          {
+            "className": "Noble",
+            "levels": 4
+          },
+          {
+            "className": "Crime Lord",
+            "levels": 2
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 8,
+          "dex": 11,
+          "con": 10,
+          "int": 17,
+          "wis": 15,
+          "cha": 18
+        },
+        "hp": 33,
+        "damageThreshold": 22,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 19,
+          "fortitude": 17,
+          "will": 23
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p182-moff-zerex",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p182-moff-zerex",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Solvek",
+      "indexName": "Solvek",
+      "indexPrintedPage": 186,
+      "printedPage": 186,
+      "pdfPage": 187,
+      "challengeLevel": 10,
+      "printedClassComposition": [
+        {
+          "className": "Soldier",
+          "levels": 4
+        },
+        {
+          "className": "Scout",
+          "levels": 3
+        },
+        {
+          "className": "Bounty Hunter",
+          "levels": 3
+        }
+      ],
+      "classes": [
+        [
+          "Soldier",
+          4
+        ],
+        [
+          "Scout",
+          3
+        ],
+        [
+          "Bounty Hunter",
+          3
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 10,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 4
+          },
+          {
+            "className": "Scout",
+            "levels": 3
+          },
+          {
+            "className": "Bounty Hunter",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 18,
+          "con": 16,
+          "int": 12,
+          "wis": 13,
+          "cha": 14
+        },
+        "hp": 107,
+        "damageThreshold": 25,
+        "baseAttackBonus": 9,
+        "defenses": {
+          "reflex": 28,
+          "fortitude": 25,
+          "will": 21
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p186-solvek",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p186-solvek",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Pol Virten",
+      "indexName": "Pol Virten",
+      "indexPrintedPage": 190,
+      "printedPage": 190,
+      "pdfPage": 191,
+      "challengeLevel": 9,
+      "printedClassComposition": [
+        {
+          "className": "Scoundrel",
+          "levels": 7
+        },
+        {
+          "className": "Sith Apprentice",
+          "levels": 1
+        }
+      ],
+      "classes": [
+        [
+          "Scoundrel",
+          7
+        ],
+        [
+          "Sith Apprentice",
+          1
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 7
+          },
+          {
+            "className": "Sith Apprentice",
+            "levels": 1
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 17,
+          "con": 12,
+          "int": 13,
+          "wis": 9,
+          "cha": 13
+        },
+        "hp": 52,
+        "damageThreshold": 21,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 23,
+          "fortitude": 21,
+          "will": 19
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p190-pol-virten",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p190-pol-virten",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Prello the Hutt",
+      "indexName": "Prello the Hutt",
+      "indexPrintedPage": 196,
+      "printedPage": 196,
+      "pdfPage": 197,
+      "challengeLevel": 6,
+      "printedClassComposition": [
+        {
+          "className": "Noble",
+          "levels": 3
+        },
+        {
+          "className": "Scoundrel",
+          "levels": 3
+        }
+      ],
+      "classes": [
+        [
+          "Noble",
+          3
+        ],
+        [
+          "Scoundrel",
+          3
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 6,
+        "nonheroic": 0,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 3
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 8,
+          "con": 12,
+          "int": 16,
+          "wis": 12,
+          "cha": 16
+        },
+        "hp": 41,
+        "damageThreshold": 22,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 16,
+          "fortitude": 17,
+          "will": 19
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p196-prello-the-hutt",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p196-prello-the-hutt",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Puzell",
+      "indexName": "Puzell",
+      "indexPrintedPage": 201,
+      "printedPage": 201,
+      "pdfPage": 202,
+      "challengeLevel": 5,
+      "printedClassComposition": [
+        {
+          "className": "Scout",
+          "levels": 5
+        }
+      ],
+      "classes": [
+        [
+          "Scout",
+          5
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 0,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 5
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 10,
+          "con": 10,
+          "int": 16,
+          "wis": 16,
+          "cha": 10
+        },
+        "hp": 34,
+        "damageThreshold": 16,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 16,
+          "will": 18
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p201-puzell",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p201-puzell",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Olev Trevina",
+      "indexName": "Olev Trevina",
+      "indexPrintedPage": 206,
+      "printedPage": 206,
+      "pdfPage": 207,
+      "challengeLevel": 1,
+      "printedClassComposition": [
+        {
+          "className": "Nonheroic",
+          "levels": 3
+        }
+      ],
+      "classes": [
+        [
+          "Nonheroic",
+          3
+        ]
+      ],
+      "category": "nonheroic",
+      "printedClassSplit": {
+        "heroic": 0,
+        "nonheroic": 3,
+        "total": 3,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 8,
+          "dex": 17,
+          "con": 8,
+          "int": 14,
+          "wis": 10,
+          "cha": 15
+        },
+        "hp": 4,
+        "damageThreshold": 9,
+        "baseAttackBonus": 2,
+        "defenses": {
+          "reflex": 13,
+          "fortitude": 9,
+          "will": 10
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p206-olev-trevina",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p206-olev-trevina",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Sable Dawn Thug",
+      "indexName": "Sable Dawn Thugs",
+      "indexPrintedPage": 207,
+      "printedPage": 207,
+      "pdfPage": 208,
+      "challengeLevel": 3,
+      "printedClassComposition": [
+        {
+          "className": "Scoundrel",
+          "levels": 1
+        },
+        {
+          "className": "Soldier",
+          "levels": 2
+        }
+      ],
+      "classes": [
+        [
+          "Scoundrel",
+          1
+        ],
+        [
+          "Soldier",
+          2
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 3,
+        "nonheroic": 0,
+        "total": 3,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 1
+          },
+          {
+            "className": "Soldier",
+            "levels": 2
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 13,
+          "con": 8,
+          "int": 12,
+          "wis": 15,
+          "cha": 14
+        },
+        "hp": 36,
+        "damageThreshold": 14,
+        "baseAttackBonus": 2,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 14,
+          "will": 16
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p207-sable-dawn-thug",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p207-sable-dawn-thug",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": [
+        "Statblock header 'Sable Dawn Thug' differs from index presentation 'Sable Dawn Thugs'"
+      ]
+    },
+    {
+      "name": "Cel N'ero",
+      "indexName": "Cel N'ero",
+      "indexPrintedPage": 210,
+      "printedPage": 210,
+      "pdfPage": 211,
+      "challengeLevel": 3,
+      "printedClassComposition": [
+        {
+          "className": "Scoundrel",
+          "levels": 3
+        }
+      ],
+      "classes": [
+        [
+          "Scoundrel",
+          3
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 3,
+        "nonheroic": 0,
+        "total": 3,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 14,
+          "con": 15,
+          "int": 13,
+          "wis": 6,
+          "cha": 12
+        },
+        "hp": 31,
+        "damageThreshold": 17,
+        "baseAttackBonus": 2,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 17,
+          "will": 12
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p210-cel-n-ero",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p210-cel-n-ero",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Hooligan",
+      "indexName": "Hooligan",
+      "indexPrintedPage": 211,
+      "printedPage": 211,
+      "pdfPage": 212,
+      "challengeLevel": 2,
+      "printedClassComposition": [
+        {
+          "className": "Nonheroic",
+          "levels": 3
+        },
+        {
+          "className": "Scoundrel",
+          "levels": 1
+        }
+      ],
+      "classes": [
+        [
+          "Nonheroic",
+          3
+        ],
+        [
+          "Scoundrel",
+          1
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 1,
+        "nonheroic": 3,
+        "total": 4,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 1
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 13,
+          "dex": 12,
+          "con": 13,
+          "int": 10,
+          "wis": 10,
+          "cha": 10
+        },
+        "hp": 15,
+        "damageThreshold": 17,
+        "baseAttackBonus": 2,
+        "defenses": {
+          "reflex": 13,
+          "fortitude": 12,
+          "will": 12
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p211-hooligan",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p211-hooligan",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Epsis Sentry",
+      "indexName": "Epsis Sentry",
+      "indexPrintedPage": 212,
+      "printedPage": 212,
+      "pdfPage": 213,
+      "challengeLevel": 2,
+      "printedClassComposition": [
+        {
+          "className": "Scout",
+          "levels": 1
+        },
+        {
+          "className": "Soldier",
+          "levels": 1
+        }
+      ],
+      "classes": [
+        [
+          "Scout",
+          1
+        ],
+        [
+          "Soldier",
+          1
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 2,
+        "nonheroic": 0,
+        "total": 2,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 1
+          },
+          {
+            "className": "Soldier",
+            "levels": 1
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 15,
+          "dex": 12,
+          "con": 10,
+          "int": 13,
+          "wis": 14,
+          "cha": 8
+        },
+        "hp": 34,
+        "damageThreshold": 14,
+        "baseAttackBonus": 1,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 14,
+          "will": 14
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p212-epsis-sentry",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p212-epsis-sentry",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Barin Trevina",
+      "indexName": "Barin Trevina",
+      "indexPrintedPage": 214,
+      "printedPage": 214,
+      "pdfPage": 215,
+      "challengeLevel": 3,
+      "printedClassComposition": [
+        {
+          "className": "Scoundrel",
+          "levels": 3
+        }
+      ],
+      "classes": [
+        [
+          "Scoundrel",
+          3
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 3,
+        "nonheroic": 0,
+        "total": 3,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 10,
+          "con": 8,
+          "int": 12,
+          "wis": 10,
+          "cha": 15
+        },
+        "hp": 31,
+        "damageThreshold": 14,
+        "baseAttackBonus": 2,
+        "defenses": {
+          "reflex": 15,
+          "fortitude": 14,
+          "will": 14
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p214-barin-trevina",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p214-barin-trevina",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Evad Court Security Guard",
+      "indexName": "Evad Court Security Guard",
+      "indexPrintedPage": 215,
+      "printedPage": 215,
+      "pdfPage": 216,
+      "challengeLevel": 1,
+      "printedClassComposition": [
+        {
+          "className": "Soldier",
+          "levels": 1
+        }
+      ],
+      "classes": [
+        [
+          "Soldier",
+          1
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 1,
+        "nonheroic": 0,
+        "total": 1,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 1
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 13,
+          "dex": 15,
+          "con": 10,
+          "int": 12,
+          "wis": 14,
+          "cha": 8
+        },
+        "hp": 30,
+        "damageThreshold": 13,
+        "baseAttackBonus": 1,
+        "defenses": {
+          "reflex": 15,
+          "fortitude": 13,
+          "will": 13
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p215-evad-court-security-guard",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p215-evad-court-security-guard",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    },
+    {
+      "name": "Sable Dawn Lieutenant",
+      "indexName": "Sable Dawn Lieutenant",
+      "indexPrintedPage": 220,
+      "printedPage": 220,
+      "pdfPage": 221,
+      "challengeLevel": 5,
+      "printedClassComposition": [
+        {
+          "className": "Scoundrel",
+          "levels": 2
+        },
+        {
+          "className": "Soldier",
+          "levels": 3
+        }
+      ],
+      "classes": [
+        [
+          "Scoundrel",
+          2
+        ],
+        [
+          "Soldier",
+          3
+        ]
+      ],
+      "category": "heroic",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 0,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 2
+          },
+          {
+            "className": "Soldier",
+            "levels": 3
+          }
+        ]
+      },
+      "statistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 14,
+          "con": 9,
+          "int": 12,
+          "wis": 15,
+          "cha": 14
+        },
+        "hp": 43,
+        "damageThreshold": 16,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 20,
+          "fortitude": 16,
+          "will": 18
+        }
+      },
+      "sourceStatblockId": "swse-scum-and-villainy-p220-sable-dawn-lieutenant",
+      "sourceCandidateId": "swse-scum-and-villainy-index-p220-sable-dawn-lieutenant",
+      "sourceStatus": "PRINTED_PDF_VISUAL_SELECTED_NUMERICS_VERIFIED_NOT_FULL_MECHANICAL_CERTIFICATION",
+      "specialEditorialNotes": []
+    }
+  ],
+  "allSelectedFieldsSourceChecked": true,
+  "allFeatTalentAttackMechanicsCertified": false,
+  "foundryRuntimeCertified": false,
+  "caveat": "Source-level verification of selected numbers and printed class data is not certification of every source effect, equipment variant, scoped feat, Force power, or import runtime. Additional unindexed statblocks are not ruled out."
+}

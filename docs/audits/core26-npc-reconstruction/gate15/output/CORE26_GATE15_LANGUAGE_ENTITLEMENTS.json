@@ -1,0 +1,216 @@
+{
+  "schema": "swse.core26.gate15.language-entitlements/1.0",
+  "historicalGitCommit": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
+  "currentVerifiedMainHead": "b7b3d6c67510a9553a8d292256fcce7be1406f07",
+  "gate14SourceManifestSha256": "fccad8ba3950690bd3eed91510fca62f759063579af6e0db28bd78b656d87f41",
+  "sourcePDFSha256": "509c4a701a83cebf00ba91574eec88d60d1ea96d4849d22d2c5f1f176bc32fd9",
+  "catalogEvidence": {
+    "packs/forcepowers.db": {
+      "historical": "38464dcb0b950fd4f18369a86cf967f21757b51e",
+      "main": "38464dcb0b950fd4f18369a86cf967f21757b51e"
+    },
+    "packs/languages.db": {
+      "historical": "f0fae5b02da9b5f2da0954b2cb1e59a3783212e7",
+      "main": "f0fae5b02da9b5f2da0954b2cb1e59a3783212e7"
+    },
+    "packs/feats.db": {
+      "historical": "bde912592fb08037543f53d899ea08093f443efe",
+      "main": "a1b58f8be0e0756cc83dab0f4f3aa9a0b3ea02a4"
+    },
+    "packs/talents.db": {
+      "historical": "02df9d0d169076136229f1478ecd0ae673471052",
+      "main": "499eb9b23bb263aba639b984c0d1e3ab8144e605"
+    },
+    "data/force-powers.json": {
+      "historical": "610eed00e279c73e58954ce882a4290c926783c0",
+      "main": "610eed00e279c73e58954ce882a4290c926783c0"
+    },
+    "data/languages.json": {
+      "historical": "e694a855dcf7ee7ce74ca8f105506ac53612c93c",
+      "main": "e694a855dcf7ee7ce74ca8f105506ac53612c93c"
+    }
+  },
+  "summary": {
+    "npcs": 26,
+    "gate14FeatureItemIntents": 387,
+    "gate14ImmediateBlockers": 10,
+    "forceTrainingFeatAcquisitions": 14,
+    "forceActors": 6,
+    "printedForcePowerInstances": 60,
+    "namedForcePowerInstancesMappedToCatalog": 60,
+    "forcePowerLiveIdReviewInstances": 3,
+    "linguistFeatAcquisitions": 5,
+    "linguistActors": 5,
+    "linguistLanguageSlots": 17,
+    "intelligenceBonusLanguageSlots": 12,
+    "printedLanguageTotal": 34,
+    "printedNamedLanguages": 29,
+    "printedAliasCandidateInstances": 3,
+    "printedUnnamedLanguageSlots": 5,
+    "actorPayloadsHydrated": 0,
+    "foundryRuntimeCertified": 0,
+    "scope": "source-count/canonical-name reconciliation only; no constructed real V2 Actors"
+  },
+  "records": [
+    {
+      "npc": "Senator Padmé Amidala (Episode III)",
+      "sourceId": "swse-core-rulebook-p263-senator-padm-amidala-episode-iii",
+      "printedPage": 263,
+      "species": "Human",
+      "intelligence": 15,
+      "intelligenceModifier": 2,
+      "linguistAcquisitions": 1,
+      "linguistFeatOwnedIds": [
+        "b4ddd737183bac85"
+      ],
+      "automaticBasic": 1,
+      "intelligenceBonusLanguageSlots": 2,
+      "linguistBonusSlotsPerFeat": 3,
+      "linguistTotalGrantedSlots": 3,
+      "totalExpectedKnown": 6,
+      "totalPrinted": 6,
+      "printedNamed": [
+        "Basic",
+        "Gran",
+        "Gungan",
+        "High Galactic",
+        "Mon Calamarian",
+        "Rodese"
+      ],
+      "printedUnnamed": 0,
+      "printedClause": "Languages Basic, Gran, Gungan, High Galactic, Mon Calamarian, Rodese",
+      "identityAliasCandidates": 1,
+      "exactPrintedCatalogMatches": 5,
+      "countReconciliation": "MATCH",
+      "status": "SOURCE_AND_COUNT_RECONCILED__PER_LANGUAGE_GRANT_ATTRIBUTION_UNPRINTED__ACTOR_PERSISTENCE_PENDING"
+    },
+    {
+      "npc": "Leia Organa (Episode VI)",
+      "sourceId": "swse-core-rulebook-p264-leia-organa-episode-vi",
+      "printedPage": 264,
+      "species": "Human",
+      "intelligence": 15,
+      "intelligenceModifier": 2,
+      "linguistAcquisitions": 1,
+      "linguistFeatOwnedIds": [
+        "2a6e6ca42fa3e004"
+      ],
+      "automaticBasic": 1,
+      "intelligenceBonusLanguageSlots": 2,
+      "linguistBonusSlotsPerFeat": 3,
+      "linguistTotalGrantedSlots": 3,
+      "totalExpectedKnown": 6,
+      "totalPrinted": 6,
+      "printedNamed": [
+        "Basic",
+        "Bothan",
+        "High Galactic",
+        "Mon Calamarian",
+        "Shyriiwook",
+        "Ubese"
+      ],
+      "printedUnnamed": 0,
+      "printedClause": "Languages Basic, Bothan, High Galactic, Mon Calamarian, Shyriiwook, Ubese",
+      "identityAliasCandidates": 1,
+      "exactPrintedCatalogMatches": 5,
+      "countReconciliation": "MATCH",
+      "status": "SOURCE_AND_COUNT_RECONCILED__PER_LANGUAGE_GRANT_ATTRIBUTION_UNPRINTED__ACTOR_PERSISTENCE_PENDING"
+    },
+    {
+      "npc": "Emperor Palpatine (Episode III)",
+      "sourceId": "swse-core-rulebook-p269-emperor-palpatine-episode-iii",
+      "printedPage": 269,
+      "species": "Human",
+      "intelligence": 18,
+      "intelligenceModifier": 4,
+      "linguistAcquisitions": 1,
+      "linguistFeatOwnedIds": [
+        "86ac40fc6073287f"
+      ],
+      "automaticBasic": 1,
+      "intelligenceBonusLanguageSlots": 4,
+      "linguistBonusSlotsPerFeat": 5,
+      "linguistTotalGrantedSlots": 5,
+      "totalExpectedKnown": 10,
+      "totalPrinted": 10,
+      "printedNamed": [
+        "Basic",
+        "Bothan",
+        "Geonosian",
+        "Gran",
+        "High Galactic",
+        "Neimoidian",
+        "Rodese",
+        "Ryl",
+        "Sith",
+        "Zabrak"
+      ],
+      "printedUnnamed": 0,
+      "printedClause": "Languages Basic, Bothan, Geonosian, Gran, High Galactic, Neimoidian, Rodese, Ryl, Sith, Zabrak",
+      "identityAliasCandidates": 1,
+      "exactPrintedCatalogMatches": 9,
+      "countReconciliation": "MATCH",
+      "status": "SOURCE_AND_COUNT_RECONCILED__PER_LANGUAGE_GRANT_ATTRIBUTION_UNPRINTED__ACTOR_PERSISTENCE_PENDING"
+    },
+    {
+      "npc": "Imperial Officer",
+      "sourceId": "swse-core-rulebook-p280-imperial-officer",
+      "printedPage": 280,
+      "species": "Human",
+      "intelligence": 12,
+      "intelligenceModifier": 1,
+      "linguistAcquisitions": 1,
+      "linguistFeatOwnedIds": [
+        "e8a417144dc23073"
+      ],
+      "automaticBasic": 1,
+      "intelligenceBonusLanguageSlots": 1,
+      "linguistBonusSlotsPerFeat": 2,
+      "linguistTotalGrantedSlots": 2,
+      "totalExpectedKnown": 4,
+      "totalPrinted": 4,
+      "printedNamed": [
+        "Basic",
+        "Bocce",
+        "Durese",
+        "High Galactic"
+      ],
+      "printedUnnamed": 0,
+      "printedClause": "Languages Basic, Bocce, Durese, High Galactic",
+      "identityAliasCandidates": 0,
+      "exactPrintedCatalogMatches": 4,
+      "countReconciliation": "MATCH",
+      "status": "SOURCE_AND_COUNT_RECONCILED__PER_LANGUAGE_GRANT_ATTRIBUTION_UNPRINTED__ACTOR_PERSISTENCE_PENDING"
+    },
+    {
+      "npc": "Crime Lord",
+      "sourceId": "swse-core-rulebook-p283-crime-lord",
+      "printedPage": 283,
+      "species": "Human",
+      "intelligence": 17,
+      "intelligenceModifier": 3,
+      "linguistAcquisitions": 1,
+      "linguistFeatOwnedIds": [
+        "f9659ce56d694741"
+      ],
+      "automaticBasic": 1,
+      "intelligenceBonusLanguageSlots": 3,
+      "linguistBonusSlotsPerFeat": 4,
+      "linguistTotalGrantedSlots": 4,
+      "totalExpectedKnown": 8,
+      "totalPrinted": 8,
+      "printedNamed": [
+        "Basic",
+        "High Galactic",
+        "Huttese"
+      ],
+      "printedUnnamed": 5,
+      "printedClause": "Languages Basic, High Galactic, Huttese, plus 5 other languages",
+      "identityAliasCandidates": 0,
+      "exactPrintedCatalogMatches": 3,
+      "countReconciliation": "MATCH",
+      "status": "SOURCE_AND_COUNT_RECONCILED__PER_LANGUAGE_GRANT_ATTRIBUTION_UNPRINTED__ACTOR_PERSISTENCE_PENDING"
+    }
+  ],
+  "productionItemsWritten": 0
+}

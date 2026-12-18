@@ -20,6 +20,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { scopeOf, countRuntimeCloneGroups } from './scope.mjs';
 import { DOMAINS, classifyDomain, inferRole, keywordDomain } from './taxonomy.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -660,7 +661,7 @@ const exactClones = group('exact').map(g => ({ tokens: g[0].tokens, lines: g[0].
 const exactKeys = new Set(fp.filter(x => exactClones.length).map(() => null));
 const structClones = group('struct').filter(g => new Set(g.map(x => x.exact)).size > 1).map(g => ({ tokens: g[0].tokens, lines: g[0].lines, sites: g.map(x => ({ path: x.file, line: x.line, name: x.name })) })).sort((a, b) => b.tokens * b.sites.length - a.tokens * a.sites.length);
 void exactKeys;
-const scopeOf = p => /^(tests)\//.test(p) ? 'test' : /^(tools|scripts\/dev|scripts\/build|build|helpers)\//.test(p) ? 'tool' : 'runtime';
+// scopeOf lives in ./scope.mjs (shared with its regression test)
 
 // hooks inventory
 const hookIndex = new Map();
@@ -807,7 +808,7 @@ const baseline = {
   },
   complexity: {
     duplicateExportedSymbolNames: duplicateSymbols.length,
-    exactFunctionCloneGroups: { runtime: exactClones.filter(c => c.sites.some(s => scopeOf(s.path) === 'runtime')).length, all: exactClones.length },
+    exactFunctionCloneGroups: { runtime: countRuntimeCloneGroups(exactClones), all: exactClones.length },
     structuralFunctionCloneGroups: { runtime: structClones.filter(c => c.sites.filter(s => scopeOf(s.path) === 'runtime').length > 1).length, all: structClones.length },
     reachableModulesWithUnusedNamedExports: unusedExports.length,
     unusedNamedExports: unusedExports.reduce((s, x) => s + x.unusedNamedExports.length, 0),

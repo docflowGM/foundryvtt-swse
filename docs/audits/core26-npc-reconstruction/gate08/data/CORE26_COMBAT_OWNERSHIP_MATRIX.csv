@@ -1,0 +1,27 @@
+name,compendiumPack,compendiumName,existingActorId,physicalWeaponItems,armorItems,equipmentItems,unresolvedPhysicalInventoryBlocks,blockerCodes,ownershipPlanStatus,runtimeStatus,repoModified
+Darth Vader (Episode IV),heroic,Darth Vader,34dda16ee6d52581,1,1,4,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Obi-Wan Kenobi (Episode III),heroic,Obi-Wan Kenobi,5094633abd6da531,1,0,3,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Senator Padmé Amidala (Episode III),heroic,Padmé Amidala,a8985264d284b7d1,1,0,1,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Luke Skywalker (Episode VI),heroic,Luke Skywalker,2b853a47bc1b1802,2,0,3,1,FLIGHT_SUIT_ARMOR_SCHEMA_REVIEW,REVIEW,NOT_TESTED,NO
+Leia Organa (Episode VI),heroic,Leia Organa,dc1bba3ee62e62aa,1,0,3,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Han Solo (Episode VI),heroic,Han Solo,5b3a611fcc1e8020,1,0,2,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Chewbacca (Episode VI),heroic,Chewbacca,83ee05a1f1428e2d,1,0,2,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Lando Calrissian (Episode VI),heroic,Lando Calrissian,7659cffabc57ae3b,1,0,1,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Yoda (Episode III),heroic,Yoda,77c2e499cdf2e136,1,0,0,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Emperor Palpatine (Episode III),heroic,Darth Sidious,1f164ddf6a4c531d,1,0,1,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Boba Fett (Episode IV),heroic,Boba Fett,d0ca9926bbdfd6c9,10,1,4,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+General Grievous,heroic,General Grievous,a1140b3f27d1b873,5,0,0,1,UNIQUE_ARMOR_SCHEMA_REVIEW,REVIEW,NOT_TESTED,NO
+Stormtrooper,nonheroic,Stormtrooper,8f12a7aa9bc7277a,2,1,2,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Scout Trooper,nonheroic,Scout Trooper,24587b3004c45690,3,1,4,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Heavy Stormtrooper,nonheroic,Heavy Stormtrooper,524f2747e6312afc,2,1,3,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Imperial Officer,nonheroic,Imperial Officer,d6b760206b7aff23,1,0,2,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Rebel Trooper,nonheroic,Rebel Trooper,a81de187334045e1,1,1,1,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Elite Rebel Trooper,nonheroic,Elite Rebel Trooper,765e47fbdc8d9fd9,3,1,1,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Clone Trooper,nonheroic,Clone Trooper,6ab4e30a732acd84,1,1,1,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Clone Trooper Commander,nonheroic,Clone Commander,a80282707ed19228,3,1,3,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+ARC Trooper,nonheroic,ARC Trooper,852bf7b5bc4dec50,8,1,2,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Assassin,nonheroic,Assassin,8940d66466e6f8a6,4,0,4,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Bounty Hunter,nonheroic,Bounty Hunter,e5826ada69c0c894,4,1,4,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Crime Lord,nonheroic,Crime Lord,daf12bc7949a8cc2,2,0,2,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Dark Side Marauder,nonheroic,Dark Side Marauder,dd4ca38f80297a20,2,1,1,0,,SOURCE_PLAN_READY,NOT_TESTED,NO
+Thug,nonheroic,Thug,7662ae798d10cfe1,2,0,0,0,,SOURCE_PLAN_READY,NOT_TESTED,NO

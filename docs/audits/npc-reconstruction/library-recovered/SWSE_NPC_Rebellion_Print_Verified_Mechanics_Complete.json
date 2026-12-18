@@ -1,0 +1,2681 @@
+{
+  "schemaVersion": "npc-rebellion-print-verified-selected-fields-v1",
+  "bookId": "swse-rebellion-era-campaign-guide",
+  "sourceBook": "Rebellion Era Campaign Guide",
+  "pdfFilename": "Star Wars Saga Edition - Rebellion Era Campaign Guide.pdf",
+  "pdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8",
+  "scope": "NON_DROID_ONLY",
+  "bookCharacterIndexSize": 41,
+  "excludedIndexDroids": [
+    "4-LOM",
+    "IG-88"
+  ],
+  "recordCount": 39,
+  "recoveredStatblocks": [
+    "Blackhole Stormtrooper",
+    "Espo Trooper",
+    "SpecForce Marine",
+    "SpecForce Guerrilla",
+    "Espo Elite Trooper",
+    "Spacetrooper",
+    "Derek \"Hobbie\" Klivian (Episode VI)",
+    "Tycho Celchu (Episode VI)",
+    "Wes Janson (Episode VI)",
+    "Wedge Antilles (Episode VI)",
+    "Admiral Ackbar (Episode VI)",
+    "Dengar"
+  ],
+  "correctedRecords": [
+    {
+      "name": "Janek Sunber",
+      "issue": "Printed soldier 5 OCR-detected as soldier S; restores five Soldier levels and Officer 1",
+      "oldLevels": {
+        "heroic": 1,
+        "nonheroic": 2,
+        "total": 3,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 2
+          },
+          {
+            "className": "Officer",
+            "levels": 1
+          }
+        ]
+      },
+      "printedLevels": {
+        "heroic": 6,
+        "nonheroic": 2,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 2
+          },
+          {
+            "className": "Soldier",
+            "levels": 5
+          },
+          {
+            "className": "Officer",
+            "levels": 1
+          }
+        ]
+      }
+    }
+  ],
+  "printedPagesVisited": [
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    145,
+    149,
+    150,
+    151,
+    152,
+    155
+  ],
+  "records": [
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p121-blackhole-stormtrooper",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline11438-blackhole-stormtrooper",
+      "name": "Blackhole Stormtrooper",
+      "category": "nonheroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 0,
+        "nonheroic": 5,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 5
+          }
+        ]
+      },
+      "challengeLevel": 1,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 121,
+        "pdfPage": 122,
+        "textLineHint": 11438,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 11,
+          "con": 11,
+          "int": 10,
+          "wis": 10,
+          "cha": 10
+        },
+        "hp": 12,
+        "damageThreshold": 12,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 12,
+          "will": 10
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human nonheroic 5",
+      "representativePrintedAttackRows": [
+        "Ranged blaster rifle +4 (3d8)",
+        "Ranged frag grenade +3 (4d6, 2-square burst)"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p93-rebel-cell-member",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline8389-rebel-cell-member",
+      "name": "Rebel Cell Member",
+      "category": "nonheroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 0,
+        "nonheroic": 2,
+        "total": 2,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 2
+          }
+        ]
+      },
+      "challengeLevel": 1,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 93,
+        "pdfPage": 94,
+        "textLineHint": 8389,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 9,
+          "dex": 10,
+          "con": 10,
+          "int": 12,
+          "wis": 12,
+          "cha": 10
+        },
+        "hp": 5,
+        "damageThreshold": 10,
+        "baseAttackBonus": 1,
+        "defenses": {
+          "reflex": 10,
+          "fortitude": 10,
+          "will": 11
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human nonheroic 2",
+      "representativePrintedAttackRows": [
+        "Melee unarmed +0 (1d4-1)",
+        "Ranged hold-out blaster +1 (3d4)"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p155-espo-trooper",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline15148-espo-trooper",
+      "name": "Espo Trooper",
+      "category": "nonheroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 0,
+        "nonheroic": 6,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          }
+        ]
+      },
+      "challengeLevel": 2,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 155,
+        "pdfPage": 156,
+        "textLineHint": 15148,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 13,
+          "dex": 12,
+          "con": 11,
+          "int": 9,
+          "wis": 8,
+          "cha": 10
+        },
+        "hp": 14,
+        "damageThreshold": 10,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 15,
+          "fortitude": 11,
+          "will": 9
+        }
+      },
+      "sourceClassLineAsOCR": null,
+      "representativePrintedAttackRows": [
+        "Ranged riot gun +4 (3d8)"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p151-gamorrean-guard-episode-vi",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline14601-gamorrean-guard-episode-vi",
+      "name": "Gamorrean Guard (Episode VI)",
+      "category": "nonheroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 0,
+        "nonheroic": 6,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          }
+        ]
+      },
+      "challengeLevel": 2,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 151,
+        "pdfPage": 152,
+        "textLineHint": 14601,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 10,
+          "con": 14,
+          "int": 10,
+          "wis": 9,
+          "cha": 9
+        },
+        "hp": 27,
+        "damageThreshold": 21,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 15,
+          "fortitude": 16,
+          "will": 9
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Gamorrean nonheroic 6",
+      "representativePrintedAttackRows": [
+        "Melee vibro-ax +6 (2d10+4)",
+        "Ranged blaster pistol +4 (3d6)"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p122-seatrooper",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline11540-seatrooper",
+      "name": "Seatrooper",
+      "category": "nonheroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 0,
+        "nonheroic": 6,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          }
+        ]
+      },
+      "challengeLevel": 2,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 122,
+        "pdfPage": 123,
+        "textLineHint": 11540,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 13,
+          "con": 12,
+          "int": 10,
+          "wis": 9,
+          "cha": 8
+        },
+        "hp": 21,
+        "damageThreshold": 13,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 15,
+          "fortitude": 13,
+          "will": 9
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human nonheroic 6",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p122-novatrooper",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline11495-novatrooper",
+      "name": "Novatrooper",
+      "category": "nonheroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 0,
+        "nonheroic": 9,
+        "total": 9,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 9
+          }
+        ]
+      },
+      "challengeLevel": 3,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 122,
+        "pdfPage": 123,
+        "textLineHint": 11495,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 12,
+          "con": 12,
+          "int": 10,
+          "wis": 10,
+          "cha": 10
+        },
+        "hp": 22,
+        "damageThreshold": 13,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 18,
+          "fortitude": 13,
+          "will": 10
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human nonheroic 9",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p105-wicket-episode-vi",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline9696-wicket-episode-vi",
+      "name": "Wicket (Episode VI)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 3,
+        "nonheroic": 0,
+        "total": 3,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 3
+          }
+        ]
+      },
+      "challengeLevel": 3,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 105,
+        "pdfPage": 106,
+        "textLineHint": 9696,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 13,
+          "dex": 16,
+          "con": 11,
+          "int": 11,
+          "wis": 13,
+          "cha": 9
+        },
+        "hp": 33,
+        "damageThreshold": 14,
+        "baseAttackBonus": 2,
+        "defenses": {
+          "reflex": 19,
+          "fortitude": 14,
+          "will": 14
+        }
+      },
+      "sourceClassLineAsOCR": null,
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p105-winter-episode-vi",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline9749-winter-episode-vi",
+      "name": "Winter (Episode VI)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 3,
+        "nonheroic": 0,
+        "total": 3,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 1
+          },
+          {
+            "className": "Scout",
+            "levels": 2
+          }
+        ]
+      },
+      "challengeLevel": 3,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 105,
+        "pdfPage": 106,
+        "textLineHint": 9749,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 9,
+          "dex": 15,
+          "con": 10,
+          "int": 16,
+          "wis": 12,
+          "cha": 16
+        },
+        "hp": 27,
+        "damageThreshold": 15,
+        "baseAttackBonus": 1,
+        "defenses": {
+          "reflex": 18,
+          "fortitude": 15,
+          "will": 17
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human noble 1/scout 2",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p102-biggs-darklighter-episode-iv",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline9344-biggs-darklighter-episode-iv",
+      "name": "Biggs Darklighter (Episode IV)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 4,
+        "nonheroic": 0,
+        "total": 4,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 1
+          },
+          {
+            "className": "Soldier",
+            "levels": 3
+          }
+        ]
+      },
+      "challengeLevel": 4,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 102,
+        "pdfPage": 103,
+        "textLineHint": 9344,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 15,
+          "con": 10,
+          "int": 11,
+          "wis": 12,
+          "cha": 10
+        },
+        "hp": 41,
+        "damageThreshold": 17,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 18,
+          "fortitude": 17,
+          "will": 15
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human scout 1/soldier 3",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p94-rebel-marksman",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline8511-rebel-marksman",
+      "name": "Rebel Marksman",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 3,
+        "nonheroic": 3,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Scout",
+            "levels": 3
+          }
+        ]
+      },
+      "challengeLevel": 4,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 94,
+        "pdfPage": 95,
+        "textLineHint": 8511,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 11,
+          "dex": 14,
+          "con": 12,
+          "int": 9,
+          "wis": 10,
+          "cha": 8
+        },
+        "hp": 27,
+        "damageThreshold": 15,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 15,
+          "will": 13
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human nonheroic 3/scout 3",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p97-specforce-marine",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline8796-specforce-marine",
+      "name": "SpecForce Marine",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 3,
+        "nonheroic": 3,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Soldier",
+            "levels": 3
+          }
+        ]
+      },
+      "challengeLevel": 4,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 97,
+        "pdfPage": 98,
+        "textLineHint": 8796,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 11,
+          "dex": 14,
+          "con": 14,
+          "int": 9,
+          "wis": 10,
+          "cha": 8
+        },
+        "hp": 41,
+        "damageThreshold": 17,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 16,
+          "fortitude": 17,
+          "will": 13
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human nonheroic 3/soldier 3",
+      "representativePrintedAttackRows": [
+        "Ranged blaster rifle +8 (3d8+1)",
+        "Ranged blaster rifle +3 (4d8+1) with Rapid Shot"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p149-wing-guard-episode-v",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline14392-wing-guard-episode-v",
+      "name": "Wing Guard (Episode V)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 3,
+        "nonheroic": 3,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Soldier",
+            "levels": 3
+          }
+        ]
+      },
+      "challengeLevel": 4,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 149,
+        "pdfPage": 150,
+        "textLineHint": 14392,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 12,
+          "con": 11,
+          "int": 12,
+          "wis": 15,
+          "cha": 10
+        },
+        "hp": 24,
+        "damageThreshold": 15,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 16,
+          "fortitude": 15,
+          "will": 15
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human nonheroic 3/soldier 3",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p150-bib-fortuna-episode-vi",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline14547-bib-fortuna-episode-vi",
+      "name": "Bib Fortuna (Episode VI)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 0,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 2
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 3
+          }
+        ]
+      },
+      "challengeLevel": 5,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 150,
+        "pdfPage": 151,
+        "textLineHint": 14547,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 10,
+          "con": 12,
+          "int": 14,
+          "wis": 14,
+          "cha": 14
+        },
+        "hp": 37,
+        "damageThreshold": 18,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 18,
+          "will": 19
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Twi'lek noble 2/scoundrel 3",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p105-deena-shan-episode-v",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline9643-deena-shan-episode-v",
+      "name": "Deena Shan (Episode V)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 0,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 1
+          },
+          {
+            "className": "Scout",
+            "levels": 4
+          }
+        ]
+      },
+      "challengeLevel": 5,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 105,
+        "pdfPage": 106,
+        "textLineHint": 9643,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 13,
+          "con": 10,
+          "int": 13,
+          "wis": 14,
+          "cha": 16
+        },
+        "hp": 36,
+        "damageThreshold": 16,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 18,
+          "fortitude": 16,
+          "will": 18
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human scoundrel 1/ scout 4",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p101-nera-dantels-episode-v",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline9251-nera-dantels-episode-v",
+      "name": "Nera Dantels (Episode V)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 0,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 5
+          }
+        ]
+      },
+      "challengeLevel": 5,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 101,
+        "pdfPage": 102,
+        "textLineHint": 9251,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 14,
+          "con": 10,
+          "int": 11,
+          "wis": 13,
+          "cha": 15
+        },
+        "hp": 55,
+        "damageThreshold": 15,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 19,
+          "fortitude": 15,
+          "will": 17
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human scoundrel 5",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p94-rebel-honor-guard",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline8448-rebel-honor-guard",
+      "name": "Rebel Honor Guard",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 3,
+        "nonheroic": 6,
+        "total": 9,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          },
+          {
+            "className": "Soldier",
+            "levels": 3
+          }
+        ]
+      },
+      "challengeLevel": 5,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 94,
+        "pdfPage": 95,
+        "textLineHint": 8448,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 14,
+          "con": 12,
+          "int": 10,
+          "wis": 10,
+          "cha": 10
+        },
+        "hp": 41,
+        "damageThreshold": 21,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 16,
+          "will": 13
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human nonheroic 6/soldier 3",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p95-resistance-leader",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline8548-resistance-leader",
+      "name": "Resistance Leader",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 0,
+        "total": 5,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 3
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 2
+          }
+        ]
+      },
+      "challengeLevel": 5,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 95,
+        "pdfPage": 96,
+        "textLineHint": 8548,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 12,
+          "con": 11,
+          "int": 13,
+          "wis": 14,
+          "cha": 15
+        },
+        "hp": 32,
+        "damageThreshold": 15,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 18,
+          "fortitude": 15,
+          "will": 19
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human noble 3/scoundrel 2",
+      "representativePrintedAttackRows": [
+        "Melee unarmed +3 (1d4+2)",
+        "Ranged heavy blaster pistol +4 (3d8+2)"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p96-specforce-guerrilla",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline8675-specforce-guerrilla",
+      "name": "SpecForce Guerrilla",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 4,
+        "nonheroic": 3,
+        "total": 7,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Scout",
+            "levels": 4
+          }
+        ]
+      },
+      "challengeLevel": 5,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 96,
+        "pdfPage": 97,
+        "textLineHint": 8675,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 14,
+          "con": 13,
+          "int": 10,
+          "wis": 12,
+          "cha": 8
+        },
+        "hp": 33,
+        "damageThreshold": 16,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 19,
+          "fortitude": 16,
+          "will": 15
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human nonheroic 3/scout 4",
+      "representativePrintedAttackRows": [
+        "Ranged blaster carbine +7 (3d8+2)",
+        "Ranged blaster carbine +2 (4d8+2) with Rapid Shot"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p124-swamptrooper",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline11728-swamptrooper",
+      "name": "Swamptrooper",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 4,
+        "nonheroic": 4,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 4
+          },
+          {
+            "className": "Scout",
+            "levels": 4
+          }
+        ]
+      },
+      "challengeLevel": 5,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 124,
+        "pdfPage": 125,
+        "textLineHint": 11728,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 13,
+          "con": 12,
+          "int": 10,
+          "wis": 11,
+          "cha": 8
+        },
+        "hp": 40,
+        "damageThreshold": 16,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 16,
+          "will": 14
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human nonheroic 4/scout 4",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p126-janek-sunber",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline11930-janek-sunber",
+      "name": "Janek Sunber",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 6,
+        "nonheroic": 2,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 2
+          },
+          {
+            "className": "Soldier",
+            "levels": 5
+          },
+          {
+            "className": "Officer",
+            "levels": 1
+          }
+        ]
+      },
+      "challengeLevel": 6,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 126,
+        "pdfPage": 127,
+        "textLineHint": 11930,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 17,
+          "dex": 11,
+          "con": 18,
+          "int": 13,
+          "wis": 13,
+          "cha": 12
+        },
+        "hp": 77,
+        "damageThreshold": 22,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 19,
+          "fortitude": 22,
+          "will": 21
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human nonheroic 2/soldier S/officer 1",
+      "representativePrintedAttackRows": [
+        "Ranged blaster pistol +7 (3d6+3)"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": [
+        "OCR_SOLDIER_S_CORRECTED_FROM_PRINTED_SOLDIER_5"
+      ]
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p149-lobot-episode-v",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline14333-lobot-episode-v",
+      "name": "Lobot (Episode V)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 6,
+        "nonheroic": 0,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 5
+          },
+          {
+            "className": "Noble",
+            "levels": 1
+          }
+        ]
+      },
+      "challengeLevel": 6,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 149,
+        "pdfPage": 150,
+        "textLineHint": 14333,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 11,
+          "dex": 13,
+          "con": 12,
+          "int": 16,
+          "wis": 15,
+          "cha": 10
+        },
+        "hp": 42,
+        "damageThreshold": 18,
+        "baseAttackBonus": 3,
+        "defenses": {
+          "reflex": 20,
+          "fortitude": 18,
+          "will": 21
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human scoundrel 5/noble 1",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": [
+        "CYBERNETIC_AJ6_BORGCYBERNETIC_AUGMENTATION_AND_LINK_BENEFITS_REQUIRE_EQUIPMENT_INSTANCE_REF"
+      ]
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p152-zann-consortium-defiler",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline14742-zann-consortium-defiler",
+      "name": "Zann Consortium Defiler",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 6,
+        "nonheroic": 0,
+        "total": 6,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 4
+          },
+          {
+            "className": "Noble",
+            "levels": 1
+          },
+          {
+            "className": "Soldier",
+            "levels": 1
+          }
+        ]
+      },
+      "challengeLevel": 6,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 152,
+        "pdfPage": 153,
+        "textLineHint": 14742,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 15,
+          "con": 13,
+          "int": 14,
+          "wis": 14,
+          "cha": 12
+        },
+        "hp": 44,
+        "damageThreshold": 21,
+        "baseAttackBonus": 4,
+        "defenses": {
+          "reflex": 22,
+          "fortitude": 21,
+          "will": 20
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human scoundrel 4/noble 1/soldier 1",
+      "representativePrintedAttackRows": [
+        "Ranged blaster rifle +6 (3d8+3)",
+        "Ranged thermal detonator +6 (8d6+3, 4-square burst)"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p155-espo-elite-trooper",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline15195-espo-elite-trooper",
+      "name": "Espo Elite Trooper",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 6,
+        "total": 11,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          },
+          {
+            "className": "Soldier",
+            "levels": 5
+          }
+        ]
+      },
+      "challengeLevel": 7,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 155,
+        "pdfPage": 156,
+        "textLineHint": 15195,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 13,
+          "con": 11,
+          "int": 9,
+          "wis": 8,
+          "cha": 10
+        },
+        "hp": 41,
+        "damageThreshold": 18,
+        "baseAttackBonus": 9,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 18,
+          "will": 14
+        }
+      },
+      "sourceClassLineAsOCR": null,
+      "representativePrintedAttackRows": [
+        "Ranged riot gun +9 (3d8+2)",
+        "Ranged riot gun +7 (3d8+2) with autofire"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p125-grand-moff-trachta",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline11837-grand-moff-trachta",
+      "name": "Grand Moff Trachta",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 6,
+        "total": 11,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          },
+          {
+            "className": "Noble",
+            "levels": 4
+          },
+          {
+            "className": "Officer",
+            "levels": 1
+          }
+        ]
+      },
+      "challengeLevel": 7,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 125,
+        "pdfPage": 126,
+        "textLineHint": 11837,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 11,
+          "con": 9,
+          "int": 16,
+          "wis": 13,
+          "cha": 15
+        },
+        "hp": 35,
+        "damageThreshold": 14,
+        "baseAttackBonus": 8,
+        "defenses": {
+          "reflex": 17,
+          "fortitude": 14,
+          "will": 20
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human nonheroic 6/noble 4/officer 1",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p123-spacetrooper",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline11589-spacetrooper",
+      "name": "Spacetrooper",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 5,
+        "nonheroic": 6,
+        "total": 11,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          },
+          {
+            "className": "Soldier",
+            "levels": 4
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 1
+          }
+        ]
+      },
+      "challengeLevel": 7,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 123,
+        "pdfPage": 124,
+        "textLineHint": 11589,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 15,
+          "dex": 12,
+          "con": 14,
+          "int": 10,
+          "wis": 12,
+          "cha": 9
+        },
+        "hp": 30,
+        "damageThreshold": 23,
+        "baseAttackBonus": 8,
+        "defenses": {
+          "reflex": 23,
+          "fortitude": 23,
+          "will": 16
+        }
+      },
+      "sourceClassLineAsOCR": "Large Human nonheroic 6/soldier 4/scoundrel 1",
+      "representativePrintedAttackRows": [
+        "Ranged blaster cannon +9 (3d12+2)",
+        "Ranged mini-proton torpedo launcher +9 (6d10+2)"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": [
+        "ZERO_GRAVITY_STORMTROOPER_ARMOR_CONFERRED_LARGE_SIZE_AND_WEAPON_ACTION_MODES_REQUIRES_DROID_VEHICLE_FREE_HYDRATION"
+      ]
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p96-specforce-infiltrator",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline8731-specforce-infiltrator",
+      "name": "SpecForce Infiltrator",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 7,
+        "nonheroic": 0,
+        "total": 7,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 4
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 3
+          }
+        ]
+      },
+      "challengeLevel": 7,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 96,
+        "pdfPage": 97,
+        "textLineHint": 8731,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 14,
+          "con": 15,
+          "int": 10,
+          "wis": 11,
+          "cha": 8
+        },
+        "hp": 62,
+        "damageThreshold": 20,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 23,
+          "fortitude": 20,
+          "will": 18
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human scout 4/scoundrel 3",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p98-specforce-officer",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline8865-specforce-officer",
+      "name": "SpecForce Officer",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 6,
+        "nonheroic": 3,
+        "total": 9,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 3
+          },
+          {
+            "className": "Scout",
+            "levels": 1
+          },
+          {
+            "className": "Soldier",
+            "levels": 3
+          },
+          {
+            "className": "Officer",
+            "levels": 2
+          }
+        ]
+      },
+      "challengeLevel": 7,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 98,
+        "pdfPage": 99,
+        "textLineHint": 8865,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 13,
+          "con": 14,
+          "int": 15,
+          "wis": 13,
+          "cha": 14
+        },
+        "hp": 56,
+        "damageThreshold": 25,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 20,
+          "fortitude": 20,
+          "will": 19
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human nonheroic 3/scout 1/soldier 3/officer 2",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p103-derek-hobbie-klivian-episode-vi",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline9447-derek-hobbie-klivian-episode-vi",
+      "name": "Derek \"Hobbie\" Klivian (Episode VI)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 6
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 1
+          },
+          {
+            "className": "Ace Pilot",
+            "levels": 1
+          }
+        ]
+      },
+      "challengeLevel": 8,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 103,
+        "pdfPage": 104,
+        "textLineHint": 9447,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 14,
+          "dex": 15,
+          "con": 12,
+          "int": 10,
+          "wis": 13,
+          "cha": 10
+        },
+        "hp": 74,
+        "damageThreshold": 22,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 25,
+          "fortitude": 22,
+          "will": 20
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human soldier 6/scoundrel 1/ace pilot 1",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p103-nien-nunb-episode-vi",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline9502-nien-nunb-episode-vi",
+      "name": "Nien Nunb (Episode VI)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 7
+          },
+          {
+            "className": "Ace Pilot",
+            "levels": 1
+          }
+        ]
+      },
+      "challengeLevel": 8,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 103,
+        "pdfPage": 104,
+        "textLineHint": 9502,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 15,
+          "con": 10,
+          "int": 12,
+          "wis": 13,
+          "cha": 11
+        },
+        "hp": 56,
+        "damageThreshold": 21,
+        "baseAttackBonus": 5,
+        "defenses": {
+          "reflex": 24,
+          "fortitude": 21,
+          "will": 19
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Sullustan scout 7/ace pilot 1",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p95-rogue-squadron-pilot",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline8568-rogue-squadron-pilot",
+      "name": "Rogue Squadron Pilot",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 3
+          },
+          {
+            "className": "Soldier",
+            "levels": 4
+          },
+          {
+            "className": "Ace Pilot",
+            "levels": 1
+          }
+        ]
+      },
+      "challengeLevel": 8,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 95,
+        "pdfPage": 96,
+        "textLineHint": 8568,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 14,
+          "con": 13,
+          "int": 10,
+          "wis": 12,
+          "cha": 11
+        },
+        "hp": 60,
+        "damageThreshold": 22,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 24,
+          "fortitude": 22,
+          "will": 20
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human scoundrel 3/soldier 4/ace pilot 1",
+      "representativePrintedAttackRows": [
+        "Ranged blaster pistol +8 (3d6+4)",
+        "Ranged blaster pistol +3 (4d6+4) with Rapid Shot"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p100-tycho-celchu-episode-vi",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline9108-tycho-celchu-episode-vi",
+      "name": "Tycho Celchu (Episode VI)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 7
+          },
+          {
+            "className": "Ace Pilot",
+            "levels": 1
+          }
+        ]
+      },
+      "challengeLevel": 8,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 100,
+        "pdfPage": 101,
+        "textLineHint": 9108,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 11,
+          "dex": 15,
+          "con": 13,
+          "int": 12,
+          "wis": 13,
+          "cha": 11
+        },
+        "hp": 103,
+        "damageThreshold": 22,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 24,
+          "fortitude": 22,
+          "will": 19
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human soldier 7/ace pilot 1",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p102-wes-janson-episode-vi",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline9393-wes-janson-episode-vi",
+      "name": "Wes Janson (Episode VI)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 8,
+        "nonheroic": 0,
+        "total": 8,
+        "classBreakdown": [
+          {
+            "className": "Soldier",
+            "levels": 7
+          },
+          {
+            "className": "Ace Pilot",
+            "levels": 1
+          }
+        ]
+      },
+      "challengeLevel": 8,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 102,
+        "pdfPage": 103,
+        "textLineHint": 9393,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 14,
+          "con": 10,
+          "int": 12,
+          "wis": 11,
+          "cha": 11
+        },
+        "hp": 103,
+        "damageThreshold": 21,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 25,
+          "fortitude": 21,
+          "will": 18
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human soldier 7/ace pilot 1",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p123-storm-commando",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline11621-storm-commando",
+      "name": "Storm Commando",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 7,
+        "nonheroic": 6,
+        "total": 13,
+        "classBreakdown": [
+          {
+            "className": "Nonheroic",
+            "levels": 6
+          },
+          {
+            "className": "Soldier",
+            "levels": 3
+          },
+          {
+            "className": "Scout",
+            "levels": 4
+          }
+        ]
+      },
+      "challengeLevel": 9,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 123,
+        "pdfPage": 124,
+        "textLineHint": 11621,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 12,
+          "dex": 14,
+          "con": 11,
+          "int": 10,
+          "wis": 12,
+          "cha": 8
+        },
+        "hp": 62,
+        "damageThreshold": 19,
+        "baseAttackBonus": 10,
+        "defenses": {
+          "reflex": 22,
+          "fortitude": 19,
+          "will": 18
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human nonheroic 6/soldier 3/scout 4",
+      "representativePrintedAttackRows": [
+        "Ranged blaster carbine +12 (3d8+3)",
+        "Ranged blaster carbine +7/+7 (3d8+3) with Double Attack"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p99-wedge-antilles-episode-vi",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline9024-wedge-antilles-episode-vi",
+      "name": "Wedge Antilles (Episode VI)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 9,
+        "nonheroic": 0,
+        "total": 9,
+        "classBreakdown": [
+          {
+            "className": "Scoundrel",
+            "levels": 1
+          },
+          {
+            "className": "Soldier",
+            "levels": 6
+          },
+          {
+            "className": "Ace Pilot",
+            "levels": 2
+          }
+        ]
+      },
+      "challengeLevel": 9,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 99,
+        "pdfPage": 100,
+        "textLineHint": 9024,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 16,
+          "con": 10,
+          "int": 12,
+          "wis": 12,
+          "cha": 11
+        },
+        "hp": 56,
+        "damageThreshold": 22,
+        "baseAttackBonus": 7,
+        "defenses": {
+          "reflex": 27,
+          "fortitude": 22,
+          "will": 21
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human scoundrel 1/soldier 6/ace pilot 2",
+      "representativePrintedAttackRows": [
+        "Ranged blaster pistol +10 (3d6+4)"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p101-airen-cracken-episode-vi",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline9186-airen-cracken-episode-vi",
+      "name": "Airen Cracken (Episode VI)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 10,
+        "nonheroic": 0,
+        "total": 10,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 3
+          },
+          {
+            "className": "Scout",
+            "levels": 1
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 5
+          },
+          {
+            "className": "Soldier",
+            "levels": 1
+          }
+        ]
+      },
+      "challengeLevel": 10,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 101,
+        "pdfPage": 102,
+        "textLineHint": 9186,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 14,
+          "con": 10,
+          "int": 16,
+          "wis": 15,
+          "cha": 14
+        },
+        "hp": 53,
+        "damageThreshold": 22,
+        "baseAttackBonus": 6,
+        "defenses": {
+          "reflex": 24,
+          "fortitude": 22,
+          "will": 24
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human noble 3/scout 1/scoundrel 5/soldier 1",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p99-admiral-ackbar-episode-vi",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline8952-admiral-ackbar-episode-vi",
+      "name": "Admiral Ackbar (Episode VI)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 11,
+        "nonheroic": 0,
+        "total": 11,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 5
+          },
+          {
+            "className": "Soldier",
+            "levels": 2
+          },
+          {
+            "className": "Officer",
+            "levels": 4
+          }
+        ]
+      },
+      "challengeLevel": 11,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 99,
+        "pdfPage": 100,
+        "textLineHint": 8952,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 12,
+          "con": 10,
+          "int": 15,
+          "wis": 15,
+          "cha": 14
+        },
+        "hp": 61,
+        "damageThreshold": 23,
+        "baseAttackBonus": 9,
+        "defenses": {
+          "reflex": 24,
+          "fortitude": 23,
+          "will": 27
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Mon Calamari noble 5/soldier 2/officer 4",
+      "representativePrintedAttackRows": [
+        "Ranged blaster pistol +10 (3d6+5)"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p145-dengar",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline13949-dengar",
+      "name": "Dengar",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 11,
+        "nonheroic": 0,
+        "total": 11,
+        "classBreakdown": [
+          {
+            "className": "Scout",
+            "levels": 5
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 1
+          },
+          {
+            "className": "Soldier",
+            "levels": 1
+          },
+          {
+            "className": "Bounty Hunter",
+            "levels": 4
+          }
+        ]
+      },
+      "challengeLevel": 11,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 145,
+        "pdfPage": 146,
+        "textLineHint": 13949,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 15,
+          "dex": 16,
+          "con": 14,
+          "int": 14,
+          "wis": 13,
+          "cha": 10
+        },
+        "hp": 86,
+        "damageThreshold": 25,
+        "baseAttackBonus": 8,
+        "defenses": {
+          "reflex": 28,
+          "fortitude": 25,
+          "will": 23
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human scout 5/scoundrel 1/soldier 1/bounty hunter 4",
+      "representativePrintedAttackRows": [
+        "Ranged blaster rifle +12 (2d6+7)",
+        "Ranged blaster rifle +10 (4d8+5) with Rapid Shot"
+      ],
+      "attackReviewStatus": "explicit_rows_pdf_visual_checked",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": [
+        "PRINTED_BLASTER_RIFLE_DAMAGE_MODES_REQUIRE_SPECIAL_MODE_RECONCILIATION"
+      ]
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p104-general-carlist-rieekan-episode-v",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline9579-general-carlist-rieekan-episode-v",
+      "name": "General Carlist Rieekan (Episode V)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 12,
+        "nonheroic": 0,
+        "total": 12,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 7
+          },
+          {
+            "className": "Officer",
+            "levels": 5
+          }
+        ]
+      },
+      "challengeLevel": 12,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 104,
+        "pdfPage": 105,
+        "textLineHint": 9579,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 10,
+          "dex": 13,
+          "con": 12,
+          "int": 15,
+          "wis": 16,
+          "cha": 16
+        },
+        "hp": 74,
+        "damageThreshold": 24,
+        "baseAttackBonus": 10,
+        "defenses": {
+          "reflex": 26,
+          "fortitude": 24,
+          "will": 30
+        }
+      },
+      "sourceClassLineAsOCR": "Medium Human noble 7/officer 5",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    },
+    {
+      "sourceStatblockId": "swse-rebellion-era-campaign-guide-p150-jabba-the-hutt-episode-vi",
+      "sourceCandidateId": "swse-rebellion-era-campaign-guide-textline14481-jabba-the-hutt-episode-vi",
+      "name": "Jabba the Hutt (Episode VI)",
+      "category": "heroic",
+      "subjectKind": "organic_or_cyborg",
+      "printedClassSplit": {
+        "heroic": 12,
+        "nonheroic": 0,
+        "total": 12,
+        "classBreakdown": [
+          {
+            "className": "Noble",
+            "levels": 3
+          },
+          {
+            "className": "Scoundrel",
+            "levels": 4
+          },
+          {
+            "className": "Crime Lord",
+            "levels": 5
+          }
+        ]
+      },
+      "challengeLevel": 12,
+      "provenance": {
+        "bookId": "swse-rebellion-era-campaign-guide",
+        "printedPage": 150,
+        "pdfPage": 151,
+        "textLineHint": 14481,
+        "sourceBookPdfSha256": "60248fe2cb17e40c3245b28e99722ac858b2762cb21560170058ceeb30d8fee8"
+      },
+      "printedStatistics": {
+        "abilities": {
+          "str": 11,
+          "dex": 7,
+          "con": 16,
+          "int": 15,
+          "wis": 14,
+          "cha": 14
+        },
+        "hp": 98,
+        "damageThreshold": 31,
+        "baseAttackBonus": 8,
+        "defenses": {
+          "reflex": 22,
+          "fortitude": 26,
+          "will": 29
+        }
+      },
+      "sourceClassLineAsOCR": "Large Hutt noble 3/scoundrel 4/crime lord 5",
+      "representativePrintedAttackRows": [],
+      "attackReviewStatus": "attack_rows_pending_complete_transcription",
+      "printVerifiedFields": [
+        "name",
+        "class_levels",
+        "challenge_level",
+        "ability_scores",
+        "hp",
+        "damage_threshold",
+        "base_attack_bonus",
+        "defenses"
+      ],
+      "reviewStatus": "PRINTED_PDF_VISUAL_SELECTED_FIELDS_CHECKED__NOT_FULL_MECHANICAL_CERTIFICATION",
+      "runtimeVerified": false,
+      "blockers": []
+    }
+  ],
+  "selectedFieldSourcePass": "complete_for_39_indexed_non_droid_statblocks",
+  "fullMechanicalCertification": 0,
+  "runtimeVerified": 0,
+  "caveat": "Numerical fields manually reconciled against rendered pages; attacks represented only for selected examples. Full feat, talent, scoped choice, all attacks, gear, effects and runtime validation not certified."
+}

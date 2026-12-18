@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "npc-phase3-tranche05-independent-qa-20261208",
+  "status": "PASS",
+  "immutableBaselineArchive": "SWSE_NPC_Mechanical_Phase_3_Tranche_04_20261207.zip",
+  "checksPassed": 41,
+  "checks": {
+    "primary source SHA matches": {
+      "passed": true
+    },
+    "all original 99 Threats identities present": {
+      "passed": true
+    },
+    "review queue identities preserved": {
+      "passed": true
+    },
+    "exactly eleven new full-source statblocks": {
+      "passed": true
+    },
+    "only intended evidence records changed": {
+      "passed": true,
+      "details": [
+        "swse-threats-of-the-galaxy-p36-doctor",
+        "swse-threats-of-the-galaxy-p37-emergency-crew-member",
+        "swse-threats-of-the-galaxy-p38-engineer",
+        "swse-threats-of-the-galaxy-p39-gambler",
+        "swse-threats-of-the-galaxy-p40-infiltrator",
+        "swse-threats-of-the-galaxy-p41-information-broker",
+        "swse-threats-of-the-galaxy-p42-jedi-knight",
+        "swse-threats-of-the-galaxy-p43-jedi-refugee",
+        "swse-threats-of-the-galaxy-p45-imperial-knight",
+        "swse-threats-of-the-galaxy-p46-jedi-master",
+        "swse-threats-of-the-galaxy-p47-jedi-sage-master"
+      ]
+    },
+    "only intended queue records changed": {
+      "passed": true,
+      "details": [
+        "swse-threats-of-the-galaxy-p36-doctor",
+        "swse-threats-of-the-galaxy-p37-emergency-crew-member",
+        "swse-threats-of-the-galaxy-p38-engineer",
+        "swse-threats-of-the-galaxy-p39-gambler",
+        "swse-threats-of-the-galaxy-p40-infiltrator",
+        "swse-threats-of-the-galaxy-p41-information-broker",
+        "swse-threats-of-the-galaxy-p42-jedi-knight",
+        "swse-threats-of-the-galaxy-p43-jedi-refugee",
+        "swse-threats-of-the-galaxy-p45-imperial-knight",
+        "swse-threats-of-the-galaxy-p46-jedi-master",
+        "swse-threats-of-the-galaxy-p47-jedi-sage-master"
+      ]
+    },
+    "no unrelated evidence rows changed": {
+      "passed": true
+    },
+    "no unrelated queue rows changed": {
+      "passed": true
+    },
+    "all 11 were previously unstamped": {
+      "passed": true
+    },
+    "total verified full-statblock evidence 33": {
+      "passed": true
+    },
+    "total full-statblock queue 33": {
+      "passed": true
+    },
+    "queue and evidence full-source identity sets identical": {
+      "passed": true
+    },
+    "sources pages correct and not silently reassigned": {
+      "passed": true
+    },
+    "challenges unchanged": {
+      "passed": true
+    },
+    "printed classes unchanged": {
+      "passed": true
+    },
+    "existing stat arrays retained": {
+      "passed": true
+    },
+    "source numerics independently compared with printed pages": {
+      "passed": true
+    },
+    "all target source image crops retained": {
+      "passed": true
+    },
+    "no original heroic catalog change": {
+      "passed": true
+    },
+    "no original nonheroic catalog change": {
+      "passed": true
+    },
+    "all 559 global identities unique": {
+      "passed": true
+    },
+    "154 excluded droid identities untouched": {
+      "passed": true
+    },
+    "all 11 printed evidence records have canonical resolution disabled": {
+      "passed": true
+    },
+    "none of the 11 has fabricated claim UUIDs": {
+      "passed": true
+    },
+    "none of the attack rows has an invented weapon ID or UUID": {
+      "passed": true
+    },
+    "original printed feat and talent arrays reproduced in evidence": {
+      "passed": true
+    },
+    "attack rows split and counted exactly": {
+      "passed": true
+    },
+    "double attack has precisely two strikes": {
+      "passed": true
+    },
+    "Imperial Knight Power Attack footnote retained": {
+      "passed": true
+    },
+    "Jedi Refugee missing talents recovered": {
+      "passed": true
+    },
+    "Engineer duplicate fusion lantern retained": {
+      "passed": true
+    },
+    "Engineer Tech Specialist source note exists": {
+      "passed": true
+    },
+    "two nonheroic-only records have no printed talents": {
+      "passed": true
+    },
+    "all 132 printed feat/talent clauses appear in crosswalk": {
+      "passed": true
+    },
+    "crosswalk valid Git doc IDs": {
+      "passed": true
+    },
+    "crosswalk no runtime or instance certifications": {
+      "passed": true
+    },
+    "source Tech Specialist provenance conflict isolated": {
+      "passed": true
+    },
+    "compound armor feat qualifiers preserved": {
+      "passed": true
+    },
+    "no name collapse of distinct Black Sun Vigo variants": {
+      "passed": true
+    },
+    "no Foundry/import certification set": {
+      "passed": true
+    },
+    "all historical archive files byte-identical": {
+      "passed": true
+    }
+  },
+  "newSourceRecordIds": [
+    "swse-threats-of-the-galaxy-p36-doctor",
+    "swse-threats-of-the-galaxy-p37-emergency-crew-member",
+    "swse-threats-of-the-galaxy-p38-engineer",
+    "swse-threats-of-the-galaxy-p39-gambler",
+    "swse-threats-of-the-galaxy-p40-infiltrator",
+    "swse-threats-of-the-galaxy-p41-information-broker",
+    "swse-threats-of-the-galaxy-p42-jedi-knight",
+    "swse-threats-of-the-galaxy-p43-jedi-refugee",
+    "swse-threats-of-the-galaxy-p45-imperial-knight",
+    "swse-threats-of-the-galaxy-p46-jedi-master",
+    "swse-threats-of-the-galaxy-p47-jedi-sage-master"
+  ],
+  "changedEvidenceIds": [
+    "swse-threats-of-the-galaxy-p36-doctor",
+    "swse-threats-of-the-galaxy-p37-emergency-crew-member",
+    "swse-threats-of-the-galaxy-p38-engineer",
+    "swse-threats-of-the-galaxy-p39-gambler",
+    "swse-threats-of-the-galaxy-p40-infiltrator",
+    "swse-threats-of-the-galaxy-p41-information-broker",
+    "swse-threats-of-the-galaxy-p42-jedi-knight",
+    "swse-threats-of-the-galaxy-p43-jedi-refugee",
+    "swse-threats-of-the-galaxy-p45-imperial-knight",
+    "swse-threats-of-the-galaxy-p46-jedi-master",
+    "swse-threats-of-the-galaxy-p47-jedi-sage-master"
+  ],
+  "changedQueueIds": [
+    "swse-threats-of-the-galaxy-p36-doctor",
+    "swse-threats-of-the-galaxy-p37-emergency-crew-member",
+    "swse-threats-of-the-galaxy-p38-engineer",
+    "swse-threats-of-the-galaxy-p39-gambler",
+    "swse-threats-of-the-galaxy-p40-infiltrator",
+    "swse-threats-of-the-galaxy-p41-information-broker",
+    "swse-threats-of-the-galaxy-p42-jedi-knight",
+    "swse-threats-of-the-galaxy-p43-jedi-refugee",
+    "swse-threats-of-the-galaxy-p45-imperial-knight",
+    "swse-threats-of-the-galaxy-p46-jedi-master",
+    "swse-threats-of-the-galaxy-p47-jedi-sage-master"
+  ],
+  "totalActiveNonDroidNPCs": 559,
+  "threatsKnownNonDroidNPCs": 99,
+  "threatsFullPrintedStatblockSourcesCompleted": 33,
+  "threatsFullPrintedStatblockSourcesRemaining": 66,
+  "liveFoundryActorImportsCertified": 0,
+  "newFullMechanicalCertifications": 0,
+  "bookWideCensusExhaustivenessCertified": false,
+  "gitMutation": "NONE"
+}

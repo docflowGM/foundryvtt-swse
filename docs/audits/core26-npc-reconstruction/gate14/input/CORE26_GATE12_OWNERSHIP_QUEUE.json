@@ -1,0 +1,2748 @@
+{
+  "schema": "swse.core26.gate12.ownership-queue/1.0",
+  "baseline": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
+  "sourceArtifacts": [
+    "Gate09 inventory plan",
+    "Gate11 BAB matrix"
+  ],
+  "counts": {
+    "npcs": 26,
+    "weapons": 64,
+    "armor": 12,
+    "equipmentClaimRows": 55,
+    "equipmentUnits": 60,
+    "attachments": 8,
+    "ownershipCertified": 0,
+    "babDifferences": 2,
+    "reviewClaims": 1,
+    "sourceNotes": 26
+  },
+  "records": [
+    {
+      "sourceId": "swse-core-rulebook-p261-darth-vader-episode-iv",
+      "npc": "Darth Vader (Episode IV)",
+      "classHistory": [
+        {
+          "class": "Jedi",
+          "levels": 7,
+          "bab": 7
+        },
+        {
+          "class": "Jedi Knight",
+          "levels": 5,
+          "bab": 5
+        },
+        {
+          "class": "Ace Pilot",
+          "levels": 2,
+          "bab": 1
+        },
+        {
+          "class": "Sith Apprentice",
+          "levels": 2,
+          "bab": 2
+        },
+        {
+          "class": "Sith Lord",
+          "levels": 3,
+          "bab": 3
+        }
+      ],
+      "bab": {
+        "printed": 17,
+        "classDerivedPreflight": 18,
+        "difference": 1,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "custom armor (armored flight suit with helmet package; +8 armor bonus)",
+            "category": "armor",
+            "catalogPack": "armor",
+            "catalogName": "Flight Suit, Armored",
+            "exactCanonicalItemId": "armor-armored-flight-suit",
+            "quantity": 1,
+            "sourceClaimId": "07ddbb021430e909",
+            "annotations": [
+              "printed armor variant: keep canonical schema; source appearance/bonuses must be checked"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Helmet Package [part of custom armor (armored flight suit with helmet package; +8 armor bonus)]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Helmet Package",
+            "exactCanonicalItemId": "accessory-helmet-package",
+            "quantity": 1,
+            "sourceClaimId": "bb8190f3b3d768b9",
+            "annotations": [
+              "mount to armor; do not double apply perception bonus"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG",
+            "sourceAttachment": {
+              "hostClaimId": "07ddbb021430e909",
+              "relation": "armor-upgrade",
+              "authority": "printed Core statblock",
+              "status": "RELATIONSHIP_INTENT_REQUIRES_V2_INSTALLATION_AUTHORITY"
+            }
+          },
+          {
+            "sourceClause": "lightsaber (self-built)",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Lightsaber",
+            "exactCanonicalItemId": "weapon-lightsaber",
+            "quantity": 1,
+            "sourceClaimId": "4019db2f7eaf6ae9",
+            "annotations": [
+              "self-built lightsaber: source modifier not silently inferred"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "four cybernetic prostheses (both arms and legs)",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Cybernetic Prosthesis",
+            "exactCanonicalItemId": "cyber-prosthesis",
+            "quantity": 4,
+            "sourceClaimId": "e0554c52197edb17",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "utility belt with medpac",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Utility Belt",
+            "exactCanonicalItemId": "tool-utility-belt-standard",
+            "quantity": 1,
+            "sourceClaimId": "413bc8d8f2e92f36",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Medpac [contained in utility belt with medpac]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Medpac",
+            "exactCanonicalItemId": "medical-medpac",
+            "quantity": 1,
+            "sourceClaimId": "b2f203a45d9c56cf",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "Sith robes",
+            "classification": "SOURCE_ONLY_GARMENT_OR_UNMATCHED_GEAR",
+            "severity": "review"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p262-obi-wan-kenobi-episode-iii",
+      "npc": "Obi-Wan Kenobi (Episode III)",
+      "classHistory": [
+        {
+          "class": "Jedi",
+          "levels": 7,
+          "bab": 7
+        },
+        {
+          "class": "Jedi Knight",
+          "levels": 5,
+          "bab": 5
+        },
+        {
+          "class": "Jedi Master",
+          "levels": 2,
+          "bab": 2
+        }
+      ],
+      "bab": {
+        "printed": 14,
+        "classDerivedPreflight": 14,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "lightsaber (self-built)",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Lightsaber",
+            "exactCanonicalItemId": "weapon-lightsaber",
+            "quantity": 1,
+            "sourceClaimId": "a56547524ec675e5",
+            "annotations": [
+              "self-built lightsaber: source modifier not silently inferred"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "comlink (encrypted)",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Comlink, Short-Range",
+            "exactCanonicalItemId": "comms-comlink-short-range",
+            "quantity": 1,
+            "sourceClaimId": "13491683f3ba915f",
+            "annotations": [
+              "printed capabilities/attachments require review"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "utility belt with medpac",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Utility Belt",
+            "exactCanonicalItemId": "tool-utility-belt-standard",
+            "quantity": 1,
+            "sourceClaimId": "29b618938bee924e",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Medpac [contained in utility belt with medpac]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Medpac",
+            "exactCanonicalItemId": "medical-medpac",
+            "quantity": 1,
+            "sourceClaimId": "cc7ca4e0ffd85110",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "Jedi robes",
+            "classification": "SOURCE_ONLY_GARMENT_OR_UNMATCHED_GEAR",
+            "severity": "review"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p263-senator-padm-amidala-episode-iii",
+      "npc": "Senator Padmé Amidala (Episode III)",
+      "classHistory": [
+        {
+          "class": "Noble",
+          "levels": 10,
+          "bab": 7
+        }
+      ],
+      "bab": {
+        "printed": 7,
+        "classDerivedPreflight": 7,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "sporting blaster pistol",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol, Sporting",
+            "exactCanonicalItemId": "weapon-sporting-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "a1b1104de87c57b8",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "comlink",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Comlink, Short-Range",
+            "exactCanonicalItemId": "comms-comlink-short-range",
+            "quantity": 1,
+            "sourceClaimId": "a5f9cf6331b3ad8a",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "senatorial wardrobe",
+            "classification": "SOURCE_ONLY_GARMENT_OR_UNMATCHED_GEAR",
+            "severity": "review"
+          },
+          {
+            "sourceClause": "astromech droid R2-D2 (companion reference)",
+            "classification": "COMPANION_OR_VEHICLE_REFERENCE",
+            "severity": "info"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p264-luke-skywalker-episode-vi",
+      "npc": "Luke Skywalker (Episode VI)",
+      "classHistory": [
+        {
+          "class": "Scout",
+          "levels": 1,
+          "bab": 0
+        },
+        {
+          "class": "Jedi",
+          "levels": 7,
+          "bab": 7
+        },
+        {
+          "class": "Ace Pilot",
+          "levels": 2,
+          "bab": 1
+        },
+        {
+          "class": "Jedi Knight",
+          "levels": 1,
+          "bab": 1
+        }
+      ],
+      "bab": {
+        "printed": 9,
+        "classDerivedPreflight": 9,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "blaster pistol",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol",
+            "exactCanonicalItemId": "weapon-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "3c1dec5c87a9985a",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "lightsaber (self-built)",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Lightsaber",
+            "exactCanonicalItemId": "weapon-lightsaber",
+            "quantity": 1,
+            "sourceClaimId": "67230e315e373085",
+            "annotations": [
+              "self-built lightsaber: source modifier not silently inferred"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "cybernetic prosthesis (right hand)",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Cybernetic Prosthesis",
+            "exactCanonicalItemId": "cyber-prosthesis",
+            "quantity": 1,
+            "sourceClaimId": "8e23b1325cec3ba1",
+            "annotations": [
+              "printed categorization normalized to equipment"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "utility belt with medpac",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Utility Belt",
+            "exactCanonicalItemId": "tool-utility-belt-standard",
+            "quantity": 1,
+            "sourceClaimId": "1c80edaf4ca92ceb",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Medpac [contained in utility belt with medpac]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Medpac",
+            "exactCanonicalItemId": "medical-medpac",
+            "quantity": 1,
+            "sourceClaimId": "9f8c2ac29968a5b1",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "flight suit (ordinary, worn; +1 equipment Fortitude bonus under Core p137)",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Flight Suit",
+            "exactCanonicalItemId": "life-flight-suit",
+            "quantity": 1,
+            "sourceClaimId": "3a155213db3289e6",
+            "annotations": [
+              "This is ordinary Core p137 equipment, not Padded Flight Suit armor.",
+              "Pinned life-flight-suit Item does not yet encode printed +1 equipment Fortitude bonus; catalog repair required."
+            ],
+            "review": [
+              {
+                "code": "FLIGHT_SUIT_CANONICAL_FORTITUDE_METADATA_GAP",
+                "severity": "blocker"
+              }
+            ],
+            "status": "MATCH_CANONICAL_CATALOG_BUT_MECHANICAL_METADATA_GAP",
+            "wornOnImport": true
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "robes",
+            "classification": "SOURCE_ONLY_GARMENT_OR_UNMATCHED_GEAR",
+            "severity": "review"
+          },
+          {
+            "sourceClause": "ordinary Flight Suit +1 Fortitude",
+            "classification": "FLIGHT_SUIT_CANONICAL_FORTITUDE_METADATA_GAP",
+            "severity": "blocker",
+            "reason": "Owned canonical equipment exists; its pinned Item lacks printed +1 Fortitude metadata. Do not create counterfeit padded armor or post-hoc actor total bonus."
+          }
+        ],
+        "reviewClaims": [
+          {
+            "claim": "flight suit (ordinary, worn; +1 equipment Fortitude bonus under Core p137)",
+            "status": "MATCH_CANONICAL_CATALOG_BUT_MECHANICAL_METADATA_GAP",
+            "review": [
+              {
+                "code": "FLIGHT_SUIT_CANONICAL_FORTITUDE_METADATA_GAP",
+                "severity": "blocker"
+              }
+            ]
+          }
+        ]
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p264-leia-organa-episode-vi",
+      "npc": "Leia Organa (Episode VI)",
+      "classHistory": [
+        {
+          "class": "Noble",
+          "levels": 8,
+          "bab": 6
+        },
+        {
+          "class": "Soldier",
+          "levels": 2,
+          "bab": 2
+        }
+      ],
+      "bab": {
+        "printed": 8,
+        "classDerivedPreflight": 8,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "sporting blaster pistol",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol, Sporting",
+            "exactCanonicalItemId": "weapon-sporting-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "725dfee120f59ddb",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "datapad",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Datapad",
+            "exactCanonicalItemId": "computer-datapad-standard",
+            "quantity": 1,
+            "sourceClaimId": "9abd699447a50649",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "utility belt with medpac",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Utility Belt",
+            "exactCanonicalItemId": "tool-utility-belt-standard",
+            "quantity": 1,
+            "sourceClaimId": "563103ea5b636264",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Medpac [contained in utility belt with medpac]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Medpac",
+            "exactCanonicalItemId": "medical-medpac",
+            "quantity": 1,
+            "sourceClaimId": "34b1192f87948fae",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "Rebel uniform",
+            "classification": "SOURCE_ONLY_GARMENT_OR_UNMATCHED_GEAR",
+            "severity": "review"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p265-han-solo-episode-vi",
+      "npc": "Han Solo (Episode VI)",
+      "classHistory": [
+        {
+          "class": "Scoundrel",
+          "levels": 5,
+          "bab": 3
+        },
+        {
+          "class": "Soldier",
+          "levels": 2,
+          "bab": 2
+        },
+        {
+          "class": "Ace Pilot",
+          "levels": 3,
+          "bab": 2
+        },
+        {
+          "class": "Gunslinger",
+          "levels": 2,
+          "bab": 2
+        }
+      ],
+      "bab": {
+        "printed": 9,
+        "classDerivedPreflight": 9,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "heavy blaster pistol with targeting scope",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol, Heavy",
+            "exactCanonicalItemId": "weapon-heavy-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "f25038db621865f2",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Targeting Scope, Standard [attached to heavy blaster pistol with targeting scope]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Targeting Scope, Standard",
+            "exactCanonicalItemId": "accessory-targeting-scope-standard",
+            "quantity": 1,
+            "sourceClaimId": "ee0205100b9b6cfd",
+            "annotations": [
+              "requires explicit attachment relation"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG",
+            "sourceAttachment": {
+              "hostClaimId": "f25038db621865f2",
+              "relation": "weapon-accessory",
+              "authority": "printed Core statblock",
+              "status": "RELATIONSHIP_INTENT_REQUIRES_V2_INSTALLATION_AUTHORITY"
+            }
+          },
+          {
+            "sourceClause": "tool kit",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Tool Kit",
+            "exactCanonicalItemId": "tool-kit",
+            "quantity": 1,
+            "sourceClaimId": "e8148e3933b2a371",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "modified YT-1300 transport Millennium Falcon (vehicle reference)",
+            "classification": "COMPANION_OR_VEHICLE_REFERENCE",
+            "severity": "info"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p266-chewbacca-episode-vi",
+      "npc": "Chewbacca (Episode VI)",
+      "classHistory": [
+        {
+          "class": "Scout",
+          "levels": 6,
+          "bab": 4
+        },
+        {
+          "class": "Scoundrel",
+          "levels": 4,
+          "bab": 3
+        }
+      ],
+      "bab": {
+        "printed": 7,
+        "classDerivedPreflight": 7,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "bowcaster",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Bowcaster",
+            "exactCanonicalItemId": "weapon-bowcaster",
+            "quantity": 1,
+            "sourceClaimId": "9102fede4b5f3484",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "bandolier",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Bandolier",
+            "exactCanonicalItemId": "accessory-bandolier",
+            "quantity": 1,
+            "sourceClaimId": "883899024aea6af8",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "tool kit",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Tool Kit",
+            "exactCanonicalItemId": "tool-kit",
+            "quantity": 1,
+            "sourceClaimId": "6c7b0d62b5cab689",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p267-lando-calrissian-episode-vi",
+      "npc": "Lando Calrissian (Episode VI)",
+      "classHistory": [
+        {
+          "class": "Scoundrel",
+          "levels": 8,
+          "bab": 6
+        }
+      ],
+      "bab": {
+        "printed": 6,
+        "classDerivedPreflight": 6,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "blaster pistol",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol",
+            "exactCanonicalItemId": "weapon-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "8a0ab15fc7317034",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "comlink",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Comlink, Short-Range",
+            "exactCanonicalItemId": "comms-comlink-short-range",
+            "quantity": 1,
+            "sourceClaimId": "ef440276b3bec443",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "expensive clothes",
+            "classification": "SOURCE_ONLY_GARMENT_OR_UNMATCHED_GEAR",
+            "severity": "review"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p268-yoda-episode-iii",
+      "npc": "Yoda (Episode III)",
+      "classHistory": [
+        {
+          "class": "Jedi",
+          "levels": 8,
+          "bab": 8
+        },
+        {
+          "class": "Jedi Knight",
+          "levels": 7,
+          "bab": 7
+        },
+        {
+          "class": "Jedi Master",
+          "levels": 5,
+          "bab": 5
+        }
+      ],
+      "bab": {
+        "printed": 20,
+        "classDerivedPreflight": 20,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "lightsaber (self-built)",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Lightsaber",
+            "exactCanonicalItemId": "weapon-lightsaber",
+            "quantity": 1,
+            "sourceClaimId": "0414c01aafbc1767",
+            "annotations": [
+              "self-built lightsaber: source modifier not silently inferred"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "cane",
+            "classification": "SOURCE_ONLY_GARMENT_OR_UNMATCHED_GEAR",
+            "severity": "review"
+          },
+          {
+            "sourceClause": "Jedi robes",
+            "classification": "SOURCE_ONLY_GARMENT_OR_UNMATCHED_GEAR",
+            "severity": "review"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p269-emperor-palpatine-episode-iii",
+      "npc": "Emperor Palpatine (Episode III)",
+      "classHistory": [
+        {
+          "class": "Noble",
+          "levels": 6,
+          "bab": 4
+        },
+        {
+          "class": "Jedi",
+          "levels": 1,
+          "bab": 1
+        },
+        {
+          "class": "Sith Apprentice",
+          "levels": 8,
+          "bab": 8
+        },
+        {
+          "class": "Sith Lord",
+          "levels": 5,
+          "bab": 5
+        }
+      ],
+      "bab": {
+        "printed": 18,
+        "classDerivedPreflight": 18,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "lightsaber (self-built)",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Lightsaber",
+            "exactCanonicalItemId": "weapon-lightsaber",
+            "quantity": 1,
+            "sourceClaimId": "d0e28f6470f4e8e5",
+            "annotations": [
+              "self-built lightsaber: source modifier not silently inferred"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "comlink (encrypted)",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Comlink, Short-Range",
+            "exactCanonicalItemId": "comms-comlink-short-range",
+            "quantity": 1,
+            "sourceClaimId": "f93b61124f7264f1",
+            "annotations": [
+              "printed capabilities/attachments require review"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "Sith robes",
+            "classification": "SOURCE_ONLY_GARMENT_OR_UNMATCHED_GEAR",
+            "severity": "review"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p270-boba-fett-episode-iv",
+      "npc": "Boba Fett (Episode IV)",
+      "classHistory": [
+        {
+          "class": "Scout",
+          "levels": 3,
+          "bab": 2
+        },
+        {
+          "class": "Soldier",
+          "levels": 5,
+          "bab": 5
+        },
+        {
+          "class": "Bounty Hunter",
+          "levels": 5,
+          "bab": 5
+        },
+        {
+          "class": "Elite Trooper",
+          "levels": 2,
+          "bab": 2
+        }
+      ],
+      "bab": {
+        "printed": 14,
+        "classDerivedPreflight": 14,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "Mandalorian armor (+8 armor; +2 equipment; battle armor with helmet package; 4 weapon attachments)",
+            "category": "armor",
+            "catalogPack": "armor",
+            "catalogName": "Battle Armor",
+            "exactCanonicalItemId": "armor-battle-armor",
+            "quantity": 1,
+            "sourceClaimId": "496118aa957383ae",
+            "annotations": [
+              "printed armor variant: keep canonical schema; source appearance/bonuses must be checked"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Helmet Package [part of Mandalorian armor (+8 armor; +2 equipment; battle armor with helmet package; 4 weapon attachments)]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Helmet Package",
+            "exactCanonicalItemId": "accessory-helmet-package",
+            "quantity": 1,
+            "sourceClaimId": "132255cf5027f246",
+            "annotations": [
+              "mount to armor; do not double apply perception bonus"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG",
+            "sourceAttachment": {
+              "hostClaimId": "496118aa957383ae",
+              "relation": "armor-upgrade",
+              "authority": "printed Core statblock",
+              "status": "RELATIONSHIP_INTENT_REQUIRES_V2_INSTALLATION_AUTHORITY"
+            }
+          },
+          {
+            "sourceClause": "blaster carbine with mounted grenade launcher",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Carbine",
+            "exactCanonicalItemId": "weapon-blaster-carbine",
+            "quantity": 1,
+            "sourceClaimId": "e29b3797c983508a",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Grenade Launcher [mounted to blaster carbine with mounted grenade launcher]",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade Launcher",
+            "exactCanonicalItemId": "weapon-grenade-launcher",
+            "quantity": 1,
+            "sourceClaimId": "38679d87b0e22d3e",
+            "annotations": [
+              "requires explicit host/mount relation",
+              "source weapon has attached grenade launcher"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG",
+            "sourceAttachment": {
+              "hostClaimId": "e29b3797c983508a",
+              "relation": "mounted-weapon",
+              "authority": "printed Core statblock",
+              "status": "RELATIONSHIP_INTENT_REQUIRES_V2_INSTALLATION_AUTHORITY"
+            }
+          },
+          {
+            "sourceClause": "four stun grenades",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Stun",
+            "exactCanonicalItemId": "weapon-stun-grenade",
+            "quantity": 1,
+            "sourceClaimId": "946cb14ecee1c720",
+            "annotations": [
+              "physical instance 1 of 4"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "four stun grenades",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Stun",
+            "exactCanonicalItemId": "weapon-stun-grenade",
+            "quantity": 1,
+            "sourceClaimId": "f84a470e4fd57418",
+            "annotations": [
+              "physical instance 2 of 4"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "four stun grenades",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Stun",
+            "exactCanonicalItemId": "weapon-stun-grenade",
+            "quantity": 1,
+            "sourceClaimId": "af69e3cf939ca5a0",
+            "annotations": [
+              "physical instance 3 of 4"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "four stun grenades",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Stun",
+            "exactCanonicalItemId": "weapon-stun-grenade",
+            "quantity": 1,
+            "sourceClaimId": "a8e78c01edf57369",
+            "annotations": [
+              "physical instance 4 of 4"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "flamethrower (5 shots)",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Flamethrower",
+            "exactCanonicalItemId": "weapon-flamethrower",
+            "quantity": 1,
+            "sourceClaimId": "be818272ce5b110d",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "missile launcher",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Missile Launcher",
+            "exactCanonicalItemId": "weapon-missile-launcher",
+            "quantity": 1,
+            "sourceClaimId": "d8b93ae3d9ddc873",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "whipcord (treat as net)",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Net",
+            "exactCanonicalItemId": "weapon-net",
+            "quantity": 1,
+            "sourceClaimId": "1244797539c8e8fe",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "blaster gauntlet (treat as hold-out blaster)",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol, Hold-Out",
+            "exactCanonicalItemId": "weapon-hold-out-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "856ef1e6c6096ef9",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "jet pack (10 charges)",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Jet Pack",
+            "exactCanonicalItemId": "survival-jetpack",
+            "quantity": 1,
+            "sourceClaimId": "77158100c58da8b4",
+            "annotations": [
+              "printed capabilities/attachments require review"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "utility belt with medpac",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Utility Belt",
+            "exactCanonicalItemId": "tool-utility-belt-standard",
+            "quantity": 1,
+            "sourceClaimId": "53efb450dc57d7b8",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Medpac [contained in utility belt with medpac]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Medpac",
+            "exactCanonicalItemId": "medical-medpac",
+            "quantity": 1,
+            "sourceClaimId": "035160cff697b25c",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "Mandalorian armor (+8 armor; +2 equipment; battle armor with helmet package; 4 weapon attachments)",
+            "classification": "ARMOR_WEAPON_MOUNT_CAPACITY",
+            "severity": "review",
+            "quantity": 4
+          },
+          {
+            "sourceClause": "flamethrower (5 shots)",
+            "classification": "WEAPON_AMMUNITION_CHARGES",
+            "severity": "review"
+          },
+          {
+            "sourceClause": "four missiles",
+            "classification": "MISSILES_REPRESENTED_BY_CANONICAL_LAUNCHER_AMMUNITION",
+            "severity": "info",
+            "quantity": 4,
+            "resolution": "Pinned weapons.db Missile Launcher has ammunition.type=missile-magazine, current=4, max=4. No duplicate missile or attack Item. Guarded by stager."
+          },
+          {
+            "sourceClause": "jet pack (10 charges)",
+            "classification": "EQUIPMENT_CHARGE_POOL",
+            "severity": "review"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p271-general-grievous",
+      "npc": "General Grievous",
+      "classHistory": [
+        {
+          "class": "Soldier",
+          "levels": 8,
+          "bab": 8
+        },
+        {
+          "class": "Elite Trooper",
+          "levels": 3,
+          "bab": 3
+        },
+        {
+          "class": "Officer",
+          "levels": 3,
+          "bab": 3
+        }
+      ],
+      "bab": {
+        "printed": 13,
+        "classDerivedPreflight": 14,
+        "difference": 1,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "four lightsabers",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Lightsaber",
+            "exactCanonicalItemId": "weapon-lightsaber",
+            "quantity": 1,
+            "sourceClaimId": "d93b4653ddbeb5f9",
+            "annotations": [
+              "physical instance 1 of 4"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "four lightsabers",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Lightsaber",
+            "exactCanonicalItemId": "weapon-lightsaber",
+            "quantity": 1,
+            "sourceClaimId": "c5fb7a4bc378a62e",
+            "annotations": [
+              "physical instance 2 of 4"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "four lightsabers",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Lightsaber",
+            "exactCanonicalItemId": "weapon-lightsaber",
+            "quantity": 1,
+            "sourceClaimId": "4e11b409e113982b",
+            "annotations": [
+              "physical instance 3 of 4"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "four lightsabers",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Lightsaber",
+            "exactCanonicalItemId": "weapon-lightsaber",
+            "quantity": 1,
+            "sourceClaimId": "5f729f36a8d57a75",
+            "annotations": [
+              "physical instance 4 of 4"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "heavy blaster pistol",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol, Heavy",
+            "exactCanonicalItemId": "weapon-heavy-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "151c6ce97dc7dd43",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "cloak",
+            "classification": "SOURCE_ONLY_GARMENT_OR_UNMATCHED_GEAR",
+            "severity": "review"
+          },
+          {
+            "sourceClause": "Grievous cyborg Systems (including unique armor +8)",
+            "classification": "CYBORG_INTEGRATED_SYSTEMS_NOT_MATERIALIZED",
+            "severity": "blocker",
+            "reason": "Core p271 lists hardware in Systems; physical-only Gear/Armor stager cannot install canonical droid-part Items and installedSystems ledger. Must use canonical droid-part authorities."
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p279-stormtrooper",
+      "npc": "Stormtrooper",
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 4,
+          "bab": 3
+        }
+      ],
+      "bab": {
+        "printed": 3,
+        "classDerivedPreflight": 3,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "stormtrooper armor (+6 armor; +2 equipment)",
+            "category": "armor",
+            "catalogPack": "armor",
+            "catalogName": "Stormtrooper Armor",
+            "exactCanonicalItemId": "armor-stormtrooper-armor",
+            "quantity": 1,
+            "sourceClaimId": "0f0794338db3feac",
+            "annotations": [
+              "printed armor variant: keep canonical schema; source appearance/bonuses must be checked"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "blaster rifle",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Rifle",
+            "exactCanonicalItemId": "weapon-blaster-rifle",
+            "quantity": 1,
+            "sourceClaimId": "652cf0b0807c17cc",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "frag grenade",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Frag",
+            "exactCanonicalItemId": "weapon-frag-grenade",
+            "quantity": 1,
+            "sourceClaimId": "77c5eff0fd302fe8",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "utility belt with medpac",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Utility Belt",
+            "exactCanonicalItemId": "tool-utility-belt-standard",
+            "quantity": 1,
+            "sourceClaimId": "ac5ffb33313f40c4",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Medpac [contained in utility belt with medpac]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Medpac",
+            "exactCanonicalItemId": "medical-medpac",
+            "quantity": 1,
+            "sourceClaimId": "610e22f89687a788",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p279-scout-trooper",
+      "npc": "Scout Trooper",
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 6,
+          "bab": 4
+        }
+      ],
+      "bab": {
+        "printed": 4,
+        "classDerivedPreflight": 4,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "scout trooper armor (+4 armor; combat jumpsuit with helmet package)",
+            "category": "armor",
+            "catalogPack": "armor",
+            "catalogName": "Combat Jumpsuit",
+            "exactCanonicalItemId": "armor-combat-jumpsuit",
+            "quantity": 1,
+            "sourceClaimId": "a246cdcf98500917",
+            "annotations": [
+              "printed armor variant: keep canonical schema; source appearance/bonuses must be checked"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Helmet Package [part of scout trooper armor (+4 armor; combat jumpsuit with helmet package)]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Helmet Package",
+            "exactCanonicalItemId": "accessory-helmet-package",
+            "quantity": 1,
+            "sourceClaimId": "6cfd7feebe9178a5",
+            "annotations": [
+              "mount to armor; do not double apply perception bonus"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG",
+            "sourceAttachment": {
+              "hostClaimId": "a246cdcf98500917",
+              "relation": "armor-upgrade",
+              "authority": "printed Core statblock",
+              "status": "RELATIONSHIP_INTENT_REQUIRES_V2_INSTALLATION_AUTHORITY"
+            }
+          },
+          {
+            "sourceClause": "blaster pistol",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol",
+            "exactCanonicalItemId": "weapon-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "ef325f94ee5d97a5",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "blaster rifle with standard targeting scope",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Rifle",
+            "exactCanonicalItemId": "weapon-blaster-rifle",
+            "quantity": 1,
+            "sourceClaimId": "ad5b081efc1f2ec8",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Targeting Scope, Standard [attached to blaster rifle with standard targeting scope]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Targeting Scope, Standard",
+            "exactCanonicalItemId": "accessory-targeting-scope-standard",
+            "quantity": 1,
+            "sourceClaimId": "46b1e91b4c85c557",
+            "annotations": [
+              "requires explicit attachment relation"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG",
+            "sourceAttachment": {
+              "hostClaimId": "ad5b081efc1f2ec8",
+              "relation": "weapon-accessory",
+              "authority": "printed Core statblock",
+              "status": "RELATIONSHIP_INTENT_REQUIRES_V2_INSTALLATION_AUTHORITY"
+            }
+          },
+          {
+            "sourceClause": "frag grenade",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Frag",
+            "exactCanonicalItemId": "weapon-frag-grenade",
+            "quantity": 1,
+            "sourceClaimId": "c381cba2fe3799f0",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "utility belt with medpac",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Utility Belt",
+            "exactCanonicalItemId": "tool-utility-belt-standard",
+            "quantity": 1,
+            "sourceClaimId": "e17845b668a29130",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Medpac [contained in utility belt with medpac]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Medpac",
+            "exactCanonicalItemId": "medical-medpac",
+            "quantity": 1,
+            "sourceClaimId": "c3579fb8117aa46c",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "Aratech 74-Z military speeder bike (vehicle reference)",
+            "classification": "COMPANION_OR_VEHICLE_REFERENCE",
+            "severity": "info"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p279-heavy-stormtrooper",
+      "npc": "Heavy Stormtrooper",
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 8,
+          "bab": 6
+        }
+      ],
+      "bab": {
+        "printed": 6,
+        "classDerivedPreflight": 6,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "stormtrooper armor (+6 armor; +2 equipment)",
+            "category": "armor",
+            "catalogPack": "armor",
+            "catalogName": "Stormtrooper Armor",
+            "exactCanonicalItemId": "armor-stormtrooper-armor",
+            "quantity": 1,
+            "sourceClaimId": "f7d54c979696068d",
+            "annotations": [
+              "printed armor variant: keep canonical schema; source appearance/bonuses must be checked"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "light repeating blaster",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Rifle, Light Repeating",
+            "exactCanonicalItemId": "weapon-light-repeating-blaster",
+            "quantity": 1,
+            "sourceClaimId": "4e90d632b7aa8e3b",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "three explosive charges",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Explosive Charge",
+            "exactCanonicalItemId": "explosive-charge",
+            "quantity": 3,
+            "sourceClaimId": "325e457d02e66109",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "frag grenade",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Frag",
+            "exactCanonicalItemId": "weapon-frag-grenade",
+            "quantity": 1,
+            "sourceClaimId": "f580576bc70f7321",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "utility belt with medpac",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Utility Belt",
+            "exactCanonicalItemId": "tool-utility-belt-standard",
+            "quantity": 1,
+            "sourceClaimId": "d636c765e4bb5880",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Medpac [contained in utility belt with medpac]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Medpac",
+            "exactCanonicalItemId": "medical-medpac",
+            "quantity": 1,
+            "sourceClaimId": "88c23d1c80c8c1ec",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "three explosive charges",
+            "classification": "EQUIPMENT_CHARGE_POOL",
+            "severity": "review"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p280-imperial-officer",
+      "npc": "Imperial Officer",
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 4,
+          "bab": 3
+        },
+        {
+          "class": "Noble",
+          "levels": 3,
+          "bab": 2
+        },
+        {
+          "class": "Officer",
+          "levels": 1,
+          "bab": 1
+        }
+      ],
+      "bab": {
+        "printed": 6,
+        "classDerivedPreflight": 6,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "blaster pistol",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol",
+            "exactCanonicalItemId": "weapon-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "e90a68a3aa517f47",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "code cylinder",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Code Cylinder",
+            "exactCanonicalItemId": "computer-code-cylinder",
+            "quantity": 1,
+            "sourceClaimId": "c9ceb9e3aeb4882c",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "comlink (encrypted)",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Comlink, Short-Range",
+            "exactCanonicalItemId": "comms-comlink-short-range",
+            "quantity": 1,
+            "sourceClaimId": "2dd9a71f9cae8654",
+            "annotations": [
+              "printed capabilities/attachments require review"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "officer's uniform",
+            "classification": "SOURCE_ONLY_GARMENT_OR_UNMATCHED_GEAR",
+            "severity": "review"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p280-rebel-trooper",
+      "npc": "Rebel Trooper",
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 3,
+          "bab": 2
+        }
+      ],
+      "bab": {
+        "printed": 2,
+        "classDerivedPreflight": 2,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "blast helmet and vest (+2 armor)",
+            "category": "armor",
+            "catalogPack": "armor",
+            "catalogName": "Blast Helmet and Vest",
+            "exactCanonicalItemId": "armor-blast-helmet-and-vest",
+            "quantity": 1,
+            "sourceClaimId": "c94d93b4b49e73db",
+            "annotations": [
+              "printed armor variant: keep canonical schema; source appearance/bonuses must be checked"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "blaster pistol",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol",
+            "exactCanonicalItemId": "weapon-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "59a327f140414fe6",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "comlink (encrypted)",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Comlink, Short-Range",
+            "exactCanonicalItemId": "comms-comlink-short-range",
+            "quantity": 1,
+            "sourceClaimId": "c5a88b28478833eb",
+            "annotations": [
+              "printed capabilities/attachments require review"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p281-elite-rebel-trooper",
+      "npc": "Elite Rebel Trooper",
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 6,
+          "bab": 4
+        }
+      ],
+      "bab": {
+        "printed": 4,
+        "classDerivedPreflight": 4,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "blast helmet and vest (+2 armor)",
+            "category": "armor",
+            "catalogPack": "armor",
+            "catalogName": "Blast Helmet and Vest",
+            "exactCanonicalItemId": "armor-blast-helmet-and-vest",
+            "quantity": 1,
+            "sourceClaimId": "03f1330ae94e168e",
+            "annotations": [
+              "printed armor variant: keep canonical schema; source appearance/bonuses must be checked"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "blaster pistol",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol",
+            "exactCanonicalItemId": "weapon-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "91167b6fa740e8cd",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "two frag grenades",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Frag",
+            "exactCanonicalItemId": "weapon-frag-grenade",
+            "quantity": 1,
+            "sourceClaimId": "005c3c9d15523dba",
+            "annotations": [
+              "physical instance 1 of 2"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "two frag grenades",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Frag",
+            "exactCanonicalItemId": "weapon-frag-grenade",
+            "quantity": 1,
+            "sourceClaimId": "460920a8c67a887c",
+            "annotations": [
+              "physical instance 2 of 2"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "comlink (encrypted)",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Comlink, Short-Range",
+            "exactCanonicalItemId": "comms-comlink-short-range",
+            "quantity": 1,
+            "sourceClaimId": "83bf23a8213a211f",
+            "annotations": [
+              "printed capabilities/attachments require review"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p281-clone-trooper",
+      "npc": "Clone Trooper",
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 6,
+          "bab": 4
+        }
+      ],
+      "bab": {
+        "printed": 4,
+        "classDerivedPreflight": 4,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "clone trooper armor (+6 armor; +2 equipment)",
+            "category": "armor",
+            "catalogPack": "armor",
+            "catalogName": "Stormtrooper Armor",
+            "exactCanonicalItemId": "armor-stormtrooper-armor",
+            "quantity": 1,
+            "sourceClaimId": "ea9a0d3eeb2d168f",
+            "annotations": [
+              "printed armor variant: keep canonical schema; source appearance/bonuses must be checked"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "blaster rifle",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Rifle",
+            "exactCanonicalItemId": "weapon-blaster-rifle",
+            "quantity": 1,
+            "sourceClaimId": "7b4ecf74c342507e",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "comlink",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Comlink, Short-Range",
+            "exactCanonicalItemId": "comms-comlink-short-range",
+            "quantity": 1,
+            "sourceClaimId": "a2c3c08406d19750",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p282-clone-trooper-commander",
+      "npc": "Clone Trooper Commander",
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 6,
+          "bab": 4
+        },
+        {
+          "class": "Soldier",
+          "levels": 2,
+          "bab": 2
+        },
+        {
+          "class": "Officer",
+          "levels": 1,
+          "bab": 1
+        }
+      ],
+      "bab": {
+        "printed": 7,
+        "classDerivedPreflight": 7,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "clone trooper armor (+6 armor; +2 equipment)",
+            "category": "armor",
+            "catalogPack": "armor",
+            "catalogName": "Stormtrooper Armor",
+            "exactCanonicalItemId": "armor-stormtrooper-armor",
+            "quantity": 1,
+            "sourceClaimId": "ee72251262a872bf",
+            "annotations": [
+              "printed armor variant: keep canonical schema; source appearance/bonuses must be checked"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "heavy blaster rifle",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Rifle, Heavy",
+            "exactCanonicalItemId": "weapon-heavy-blaster-rifle",
+            "quantity": 1,
+            "sourceClaimId": "aaab51fd8101c983",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "frag grenade",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Frag",
+            "exactCanonicalItemId": "weapon-frag-grenade",
+            "quantity": 1,
+            "sourceClaimId": "d1753e1123e2bd78",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "ion grenade",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Ion",
+            "exactCanonicalItemId": "weapon-ion-grenade",
+            "quantity": 1,
+            "sourceClaimId": "a9624970f5952576",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "comlink (encrypted; miniaturized long-range; holo capability)",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Comlink, Long-Range",
+            "exactCanonicalItemId": "comms-comlink-long-range",
+            "quantity": 1,
+            "sourceClaimId": "b9bbb146fc75dacc",
+            "annotations": [
+              "printed capabilities/attachments require review"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "utility belt with medpac",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Utility Belt",
+            "exactCanonicalItemId": "tool-utility-belt-standard",
+            "quantity": 1,
+            "sourceClaimId": "305f447fda18360e",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Medpac [contained in utility belt with medpac]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Medpac",
+            "exactCanonicalItemId": "medical-medpac",
+            "quantity": 1,
+            "sourceClaimId": "e6fbb7b41970c42f",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p282-arc-trooper",
+      "npc": "ARC Trooper",
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 6,
+          "bab": 4
+        },
+        {
+          "class": "Soldier",
+          "levels": 3,
+          "bab": 3
+        },
+        {
+          "class": "Elite Trooper",
+          "levels": 3,
+          "bab": 3
+        }
+      ],
+      "bab": {
+        "printed": 10,
+        "classDerivedPreflight": 10,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "ARC trooper armor (+6 armor; +2 equipment)",
+            "category": "armor",
+            "catalogPack": "armor",
+            "catalogName": "Stormtrooper Armor",
+            "exactCanonicalItemId": "armor-stormtrooper-armor",
+            "quantity": 1,
+            "sourceClaimId": "3488ced058a5f611",
+            "annotations": [
+              "printed armor variant: keep canonical schema; source appearance/bonuses must be checked"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "heavy repeating blaster",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Heavy Repeating Blaster",
+            "exactCanonicalItemId": "weapon-heavy-repeating-blaster",
+            "quantity": 1,
+            "sourceClaimId": "1a3b6134fc235d9e",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "missile launcher",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Missile Launcher",
+            "exactCanonicalItemId": "weapon-missile-launcher",
+            "quantity": 1,
+            "sourceClaimId": "05921ea33ac061ac",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "two heavy blaster pistols",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol, Heavy",
+            "exactCanonicalItemId": "weapon-heavy-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "5e4765d62664e5d0",
+            "annotations": [
+              "physical instance 1 of 2"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "two heavy blaster pistols",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol, Heavy",
+            "exactCanonicalItemId": "weapon-heavy-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "7679d916fa3cbc2d",
+            "annotations": [
+              "physical instance 2 of 2"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "two frag grenades",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Frag",
+            "exactCanonicalItemId": "weapon-frag-grenade",
+            "quantity": 1,
+            "sourceClaimId": "16588199fc5e07dd",
+            "annotations": [
+              "physical instance 1 of 2"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "two frag grenades",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Frag",
+            "exactCanonicalItemId": "weapon-frag-grenade",
+            "quantity": 1,
+            "sourceClaimId": "51adc5bec5ff84f3",
+            "annotations": [
+              "physical instance 2 of 2"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "two ion grenades",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Ion",
+            "exactCanonicalItemId": "weapon-ion-grenade",
+            "quantity": 1,
+            "sourceClaimId": "8b03d8aa9a4a6b46",
+            "annotations": [
+              "physical instance 1 of 2"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "two ion grenades",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Ion",
+            "exactCanonicalItemId": "weapon-ion-grenade",
+            "quantity": 1,
+            "sourceClaimId": "f841fa99123b301b",
+            "annotations": [
+              "physical instance 2 of 2"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "utility belt with medpac",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Utility Belt",
+            "exactCanonicalItemId": "tool-utility-belt-standard",
+            "quantity": 1,
+            "sourceClaimId": "c894b629f435fc01",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Medpac [contained in utility belt with medpac]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Medpac",
+            "exactCanonicalItemId": "medical-medpac",
+            "quantity": 1,
+            "sourceClaimId": "a26b5bcf25872373",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "four missiles",
+            "classification": "MISSILES_REPRESENTED_BY_CANONICAL_LAUNCHER_AMMUNITION",
+            "severity": "info",
+            "quantity": 4,
+            "resolution": "Pinned weapons.db Missile Launcher has ammunition.type=missile-magazine, current=4, max=4. No duplicate missile or attack Item. Guarded by stager."
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p282-assassin",
+      "npc": "Assassin",
+      "classHistory": [
+        {
+          "class": "Scoundrel",
+          "levels": 5,
+          "bab": 3
+        }
+      ],
+      "bab": {
+        "printed": 3,
+        "classDerivedPreflight": 3,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "blaster rifle with enhanced targeting scope",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Rifle",
+            "exactCanonicalItemId": "weapon-blaster-rifle",
+            "quantity": 1,
+            "sourceClaimId": "dfc6368a5729d375",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Targeting Scope, Enhanced Low-Light [attached to blaster rifle with enhanced targeting scope]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Targeting Scope, Enhanced Low-Light",
+            "exactCanonicalItemId": "accessory-targeting-scope-enhanced-low-light",
+            "quantity": 1,
+            "sourceClaimId": "d9f6d98481728293",
+            "annotations": [
+              "requires explicit attachment relation"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG",
+            "sourceAttachment": {
+              "hostClaimId": "dfc6368a5729d375",
+              "relation": "weapon-accessory",
+              "authority": "printed Core statblock",
+              "status": "RELATIONSHIP_INTENT_REQUIRES_V2_INSTALLATION_AUTHORITY"
+            }
+          },
+          {
+            "sourceClause": "hold-out blaster",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol, Hold-Out",
+            "exactCanonicalItemId": "weapon-hold-out-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "983ee7bce75d64ed",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "vibroblade",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Vibroblade",
+            "exactCanonicalItemId": "weapon-vibroblade",
+            "quantity": 1,
+            "sourceClaimId": "f05a8c23a9a71c17",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "vibrodagger",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Vibrodagger",
+            "exactCanonicalItemId": "weapon-vibrodagger",
+            "quantity": 1,
+            "sourceClaimId": "1ea28e869002c5e6",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "comlink (encrypted)",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Comlink, Short-Range",
+            "exactCanonicalItemId": "comms-comlink-short-range",
+            "quantity": 1,
+            "sourceClaimId": "a4aab0dead78cd59",
+            "annotations": [
+              "printed capabilities/attachments require review"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "utility belt with medpac",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Utility Belt",
+            "exactCanonicalItemId": "tool-utility-belt-standard",
+            "quantity": 1,
+            "sourceClaimId": "bc8354815d3d9c6b",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Medpac [contained in utility belt with medpac]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Medpac",
+            "exactCanonicalItemId": "medical-medpac",
+            "quantity": 1,
+            "sourceClaimId": "7c737ce796c1dd6e",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p283-bounty-hunter",
+      "npc": "Bounty Hunter",
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 4,
+          "bab": 3
+        },
+        {
+          "class": "Scout",
+          "levels": 3,
+          "bab": 2
+        },
+        {
+          "class": "Bounty Hunter",
+          "levels": 3,
+          "bab": 3
+        }
+      ],
+      "bab": {
+        "printed": 8,
+        "classDerivedPreflight": 8,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "Corellian powersuit (+7 armor) with helmet package",
+            "category": "armor",
+            "catalogPack": "armor",
+            "catalogName": "Corellian Powersuit",
+            "exactCanonicalItemId": "armor-corellian-powersuit",
+            "quantity": 1,
+            "sourceClaimId": "1b1a3b136dbbecd9",
+            "annotations": [
+              "printed armor variant: keep canonical schema; source appearance/bonuses must be checked"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Helmet Package [part of Corellian powersuit (+7 armor) with helmet package]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Helmet Package",
+            "exactCanonicalItemId": "accessory-helmet-package",
+            "quantity": 1,
+            "sourceClaimId": "4728062bce14b9cd",
+            "annotations": [
+              "mount to armor; do not double apply perception bonus"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG",
+            "sourceAttachment": {
+              "hostClaimId": "1b1a3b136dbbecd9",
+              "relation": "armor-upgrade",
+              "authority": "printed Core statblock",
+              "status": "RELATIONSHIP_INTENT_REQUIRES_V2_INSTALLATION_AUTHORITY"
+            }
+          },
+          {
+            "sourceClause": "blaster carbine",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Carbine",
+            "exactCanonicalItemId": "weapon-blaster-carbine",
+            "quantity": 1,
+            "sourceClaimId": "74a0654bc5cba257",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "vibrobayonet",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Vibrobayonet",
+            "exactCanonicalItemId": "weapon-vibrobayonet",
+            "quantity": 1,
+            "sourceClaimId": "a4bbef3511614381",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "two stun grenades",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Stun",
+            "exactCanonicalItemId": "weapon-stun-grenade",
+            "quantity": 1,
+            "sourceClaimId": "fd4ed81792f4ac21",
+            "annotations": [
+              "physical instance 1 of 2"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "two stun grenades",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Grenade, Stun",
+            "exactCanonicalItemId": "weapon-stun-grenade",
+            "quantity": 1,
+            "sourceClaimId": "2d17d2df6720f42c",
+            "annotations": [
+              "physical instance 2 of 2"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "utility belt with medpac",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Utility Belt",
+            "exactCanonicalItemId": "tool-utility-belt-standard",
+            "quantity": 1,
+            "sourceClaimId": "1930ea411efd8f11",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "Medpac [contained in utility belt with medpac]",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Medpac",
+            "exactCanonicalItemId": "medical-medpac",
+            "quantity": 1,
+            "sourceClaimId": "54b8ead98cc9710a",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "datapad",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Datapad",
+            "exactCanonicalItemId": "computer-datapad-standard",
+            "quantity": 1,
+            "sourceClaimId": "016013d480c8bf60",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "bounty hunter's license",
+            "classification": "SOURCE_ONLY_GARMENT_OR_UNMATCHED_GEAR",
+            "severity": "review"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p283-crime-lord",
+      "npc": "Crime Lord",
+      "classHistory": [
+        {
+          "class": "Scoundrel",
+          "levels": 4,
+          "bab": 3
+        },
+        {
+          "class": "Noble",
+          "levels": 3,
+          "bab": 2
+        },
+        {
+          "class": "Crime Lord",
+          "levels": 1,
+          "bab": 0
+        }
+      ],
+      "bab": {
+        "printed": 5,
+        "classDerivedPreflight": 5,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "two heavy blaster pistols",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol, Heavy",
+            "exactCanonicalItemId": "weapon-heavy-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "7937e40d70bb84fe",
+            "annotations": [
+              "physical instance 1 of 2"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "two heavy blaster pistols",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol, Heavy",
+            "exactCanonicalItemId": "weapon-heavy-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "e53f344d015b7800",
+            "annotations": [
+              "physical instance 2 of 2"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "datapad",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Datapad",
+            "exactCanonicalItemId": "computer-datapad-standard",
+            "quantity": 1,
+            "sourceClaimId": "b46d159a5751ce38",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "comlink (encrypted)",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Comlink, Short-Range",
+            "exactCanonicalItemId": "comms-comlink-short-range",
+            "quantity": 1,
+            "sourceClaimId": "d2cdfb1fb33f26a7",
+            "annotations": [
+              "printed capabilities/attachments require review"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "enforcers (including several thugs and a 6th-level minion; companion references)",
+            "classification": "COMPANION_OR_VEHICLE_REFERENCE",
+            "severity": "info"
+          },
+          {
+            "sourceClause": "1,000 credits",
+            "classification": "CURRENCY_NOT_EQUIPMENT",
+            "severity": "info"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p284-dark-side-marauder",
+      "npc": "Dark Side Marauder",
+      "classHistory": [
+        {
+          "class": "Soldier",
+          "levels": 4,
+          "bab": 4
+        }
+      ],
+      "bab": {
+        "printed": 4,
+        "classDerivedPreflight": 4,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "battle armor (+8 armor; +2 equipment)",
+            "category": "armor",
+            "catalogPack": "armor",
+            "catalogName": "Battle Armor",
+            "exactCanonicalItemId": "armor-battle-armor",
+            "quantity": 1,
+            "sourceClaimId": "c4539894a4b06e44",
+            "annotations": [
+              "printed armor variant: keep canonical schema; source appearance/bonuses must be checked"
+            ],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "vibro-ax",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Vibro-Ax",
+            "exactCanonicalItemId": "weapon-vibro-ax",
+            "quantity": 1,
+            "sourceClaimId": "a7a6730b983486d1",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "hold-out blaster",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol, Hold-Out",
+            "exactCanonicalItemId": "weapon-hold-out-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "b92da5bf07e5f6c4",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "comlink",
+            "category": "equipment",
+            "catalogPack": "equipment",
+            "catalogName": "Comlink, Short-Range",
+            "exactCanonicalItemId": "comms-comlink-short-range",
+            "quantity": 1,
+            "sourceClaimId": "d60c994ea54ea573",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [
+          {
+            "sourceClause": "100 credits",
+            "classification": "CURRENCY_NOT_EQUIPMENT",
+            "severity": "info"
+          }
+        ],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    },
+    {
+      "sourceId": "swse-core-rulebook-p284-thug",
+      "npc": "Thug",
+      "classHistory": [
+        {
+          "class": "Nonheroic",
+          "levels": 2,
+          "bab": 1
+        }
+      ],
+      "bab": {
+        "printed": 1,
+        "classDerivedPreflight": 1,
+        "difference": 0,
+        "runtimeV2": null,
+        "independentRawReview": "PENDING"
+      },
+      "inventory": {
+        "planned": [
+          {
+            "sourceClause": "blaster pistol",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Blaster Pistol",
+            "exactCanonicalItemId": "weapon-blaster-pistol",
+            "quantity": 1,
+            "sourceClaimId": "5200b71bcdb3e0e2",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          },
+          {
+            "sourceClause": "vibro-ax",
+            "category": "weapon",
+            "catalogPack": "weapons",
+            "catalogName": "Vibro-Ax",
+            "exactCanonicalItemId": "weapon-vibro-ax",
+            "quantity": 1,
+            "sourceClaimId": "5430ddec83fe9856",
+            "annotations": [],
+            "review": [],
+            "status": "MATCH_CANONICAL_CATALOG"
+          }
+        ],
+        "unmaterializedSourceNotes": [],
+        "reviewClaims": []
+      },
+      "gateStatus": "BLOCKED_NOT_MATERIALIZED"
+    }
+  ]
+}
