@@ -19,6 +19,7 @@ import { registerCommandLauncher } from "/systems/foundryvtt-swse/scripts/comman
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { computeCenteredPosition } from "/systems/foundryvtt-swse/scripts/utils/sheet-position.js";
 import { resolveChargenCompletion, isJudgedActorType, CHARGEN_STATES } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js";
+import { attestChargenComplete } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-reconciliation.js";
 import { ProgressionDocumentTargetPolicy } from "./policies/progression-document-target-policy.js";
 import { ActorAbilityBridge } from "/systems/foundryvtt-swse/scripts/adapters/ActorAbilityBridge.js";
 import { ShellRouter } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellRouter.js";
@@ -210,6 +211,19 @@ function _createTransientProgressionActor({ actorType = 'character', subtype = n
     system: baseSystem,
   }, { parent: null });
 }
+
+/**
+ * GM-only reconciliation entry point for legacy/ambiguous actors (see chargen-reconciliation.js).
+ * Reachable from the console as SWSE.progression.attestChargenComplete(actor, { reason }).
+ * It never infers completion; it records an explicit, reasoned GM attestation through ActorEngine.
+ */
+export function registerChargenReconciliationApi() {
+  const root = globalThis;
+  root.SWSE ??= {};
+  root.SWSE.progression ??= {};
+  root.SWSE.progression.attestChargenComplete = (actor, options = {}) => attestChargenComplete(actor, options);
+}
+registerChargenReconciliationApi();
 
 export async function launchNewProgression(options = {}) {
   // NPC identity comes from explicit creation data, never inference: a new NPC
