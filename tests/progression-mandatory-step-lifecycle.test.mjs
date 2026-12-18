@@ -118,3 +118,52 @@ test('shell refuses Next when the current step reports non-ready hydration', asy
   assert.ok(warnings.length >= 1);
   await entering;
 });
+
+test('legal General Feat choices render before slow recommendations finish', async () => {
+  const { step, shell } = makeStep();
+  let resolveSuggestions;
+  step._getSuggestedFeats = () => new Promise(resolve => { resolveSuggestions = resolve; });
+  step._refreshGroupedFeats = () => {
+    step._groupedFeats = { general: { label: 'General', feats: [...step._legalFeats], isSuggested: false } };
+  };
+  // Exercise the production category resolver (makeStep stubs this by default).
+  step._ensureActiveCategory = FeatStep.prototype._ensureActiveCategory;
+  await step.onStepEnter(shell);
+  assert.equal(step.getHydrationState().state, 'ready', 'legal-pool hydration must finish without waiting for suggestions');
+  assert.equal(step._legalFeats.length, 90);
+  assert.equal(step._groupedFeats.general.feats.length, 90, 'all selectable feats are already available in the category browser');
+  assert.equal(step._activeCategory, 'general');
+  assert.equal(step._suggestedFeats.length, 0, 'slow advisory data does not block the legal pool');
+  assert.equal(step.getBlockingIssues().length, 1, 'mandatory selection still blocks Next until a feat is chosen');
+  resolveSuggestions([{ id: 'f0', name: 'Feat 0' }]);
+  await sleep(0);
+  assert.equal(step._suggestedFeats.length, 1);
+  assert.equal(step._groupedFeats.general.feats.length, 90);
+  assert.equal(step.getHydrationState().state, 'ready');
+});
+
+test('late recommendations from a prior feat entry cannot overwrite the current entry', async () => {
+  const { step, shell } = makeStep();
+  let resolveOld;
+  let calls = 0;
+  step._getSuggestedFeats = () => ++calls === 1
+    ? new Promise(resolve => { resolveOld = resolve; })
+    : Promise.resolve([{ id: 'current', name: 'Current' }]);
+  await step.onStepEnter(shell);
+  await step.onStepEnter(shell);
+  await sleep(0);
+  assert.deepEqual(step._suggestedFeats.map(f => f.id), ['current']);
+  resolveOld([{ id: 'stale', name: 'Stale' }]);
+  await sleep(0);
+  assert.deepEqual(step._suggestedFeats.map(f => f.id), ['current'], 'stale advisory result ignored');
+});
+
+test('recommendation failure cannot turn a ready required feat step into a failed or skipped step', async () => {
+  const { step, shell } = makeStep();
+  step._getSuggestedFeats = async () => { throw new Error('recommendations down'); };
+  await step.onStepEnter(shell);
+  await sleep(0);
+  assert.equal(step.getHydrationState().state, 'ready');
+  assert.equal(step._legalFeats.length, 90);
+  assert.equal(step.getBlockingIssues().length, 1);
+});

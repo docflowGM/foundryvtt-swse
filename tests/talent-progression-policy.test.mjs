@@ -106,6 +106,9 @@ await check('A4. Talent Wiki ON: existing Class/Heroic terminology is kept', asy
   const step = new H.ClassTalentStep({ stepId: 'class-talent' });
   await step._getAvailableTrees({ actor: H.actorOf({ Soldier: 2 }), progressionSession: H.sessionFor('Soldier') }, H.ALL_TREES);
   assert.equal(step.getRemainingPicks()[0].label, 'Class Talent');
+  assert.deepEqual(step.getBlockingIssues(), ['Talent trees are still loading.'],
+    'pool lookup alone does not satisfy the UI hydration lifecycle');
+  step._hydration = { state: 'ready', reason: null, message: '' }; // lifecycle not run by this policy harness
   assert.deepEqual(step.getBlockingIssues(), ['Select a Class Talent']);
   const general = new H.GeneralTalentStep({ stepId: 'general-talent' });
   assert.equal(general.getRemainingPicks()[0].label, 'Heroic Talent');
@@ -201,6 +204,8 @@ await check('B10. UI labels the granting class and class level', async () => {
   const step = new H.ClassTalentStep({ stepId: 'class-talent' });
   await step._getAvailableTrees({ actor: H.actorOf({ Soldier: 2 }), progressionSession: H.sessionFor('Soldier') }, H.ALL_TREES);
   assert.equal(step.getRemainingPicks()[0].label, 'Soldier Talent — Soldier Level 3');
+  assert.deepEqual(step.getBlockingIssues(), ['Talent trees are still loading.']);
+  step._hydration = { state: 'ready', reason: null, message: '' }; // caller normally awaits onStepEnter
   assert.deepEqual(step.getBlockingIssues(), ['Select a Soldier Talent']);
   assert.equal(step.getFooterConfig().statusText, 'Soldier Talent not yet chosen');
 });

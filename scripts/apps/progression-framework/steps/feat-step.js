@@ -503,32 +503,62 @@ export class FeatStep extends ProgressionStepPlugin {
       sampleLegalFeats: legalFeats.slice(0, 10).map(f => f?.name || f?.id || '(unknown)'),
     });
 
-    // Get suggested feats (pass shell so suggestion engine sees chargen choices)
-    // Recommendations never hide the legal pool: a failure/empty result leaves the legal feats selectable.
-    let suggested = [];
-    try { suggested = await this._getSuggestedFeats(shell.actor, legalFeats, shell); } catch (err) { swseLogger.warn('[FeatStep] Suggestions unavailable; legal feats remain selectable', err?.message || err); }
-    if (token !== this._enterToken) return;
-    this._suggestedFeats = suggested;
-    this._ensureDefaultFocusedFeat();
-
-    // Group feats by category. Legal-only is the default; Show All uses hydrated feats with status flags.
+    // P0: the legal feat catalog is a required progression input; recommendations
+    // are optional. Never await recommendation scoring before building the actual
+    // selector. The live 2026-12-18 trace found 90 legal feats, but the shell
+    // advanced past a blank General Feat workspace while suggestions were pending.
+    this._suggestedFeats = [];
     this._refreshGroupedFeats();
+    this._expandedCategories.clear();
+    this._ensureActiveCategory();
+    this._ensureDefaultFocusedFeat();
+    this._categorySidebarCollapsed = false;
     emitFeatStepTrace('GROUPING_COMPLETE', {
       groups: Object.fromEntries(Object.entries(this._groupedFeats || {}).map(([key, group]) => [key, group?.feats?.length || 0])),
-      suggestedCount: this._suggestedFeats.length,
+      suggestedCount: 0,
+      legalPoolReady: true,
     });
 
-    // Category-browser default: suggested first when present, otherwise first hydrated category.
-    this._expandedCategories.clear();
-    if (this._suggestedFeats.length > 0) {
-      this._expandedCategories.add('suggested');
-    }
-    this._ensureActiveCategory();
-    this._categorySidebarCollapsed = false;
-
-    // Enable mentor
+    // Enable the player to choose as soon as the canonical legal pool is ready.
     shell.mentor.askMentorEnabled = true;
     this._setHydration('ready');
+    // Recommendation orchestration is deliberately asynchronous and advisory.
+    // It must not hold the shell's step-hydration gate or block required choices.
+    void this._loadRecommendationsAfterLegalPool(shell, token, legalFeats);
+  }
+
+  async _loadRecommendationsAfterLegalPool(shell, token, legalFeats) {
+    let suggested = [];
+    try {
+      suggested = await this._getSuggestedFeats(shell.actor, legalFeats, shell);
+    } catch (err) {
+      swseLogger.warn('[FeatStep] Suggestions unavailable; legal feats remain selectable', err?.message || err);
+      return;
+    }
+    if (token !== this._enterToken || this._hydration.state !== 'ready') return;
+    // The player may already have moved on. No late recommendation is allowed
+    // to mutate the active workspace or repaint a different progression step.
+    const activeId = shell?.steps?.[shell?.currentStepIndex]?.stepId;
+    const myId = this.descriptor?.stepId;
+    if (activeId && myId && activeId !== myId) return;
+    this._suggestedFeats = Array.isArray(suggested) ? suggested : [];
+    this._refreshGroupedFeats();
+    if (this._suggestedFeats.length) this._expandedCategories.add('suggested');
+    // Preserve the category the player is already browsing. Do not reset focus.
+    this._ensureActiveCategory();
+    emitFeatStepTrace('RECOMMENDATIONS_READY', {
+      stepId: myId || null,
+      count: this._suggestedFeats.length,
+      legalCount: this._legalFeats.length,
+    });
+    // Safe even without a mounted shell; do not force a structural render.
+    if (shell?.element) {
+      shell.requestRender?.({
+        preserveScroll: true,
+        reason: 'feat-recommendations-ready',
+        regions: ['work-surface', 'details'],
+      });
+    }
   }
 
   async onDataReady(shell) {
