@@ -244,7 +244,20 @@ export class SWSEStore extends BaseSWSEAppV2 {
   }
 
   async _prepareContext(_options) {
-    if (!this._loaded) {await this._initialize();}
+    if (!this._loaded) {
+      try {
+        await this._initialize();
+      } catch (err) {
+        // The legacy standalone window must fail closed just like the shell-native Store.
+        // No stock, prices, cart, or checkout controls are rendered until initialization succeeds.
+        return {
+          storeError: true,
+          storeErrorMessage: 'The Store catalog could not be loaded. No purchases are possible until it loads.',
+          storeErrorDiagnostic: game?.user?.isGM ? String(err?.storeCause ?? err?.message ?? err).slice(0,400) : '',
+          isGM: game?.user?.isGM === true
+        };
+      }
+    }
 
     const allItems = this._buildItemsWithSuggestions();
     const cartEntries = this._buildCartEntries();
@@ -1174,6 +1187,25 @@ export class SWSEStore extends BaseSWSEAppV2 {
     this._renderAbort?.abort();
     this._renderAbort = new AbortController();
     const { signal } = this._renderAbort;
+
+    if (context?.storeError) {
+      const retry = root.querySelector('[data-action="standalone-store-retry"]');
+      retry?.addEventListener('click', async ev => {
+        ev.preventDefault();
+        retry.disabled = true;
+        try {
+          const { loadStoreCatalog } = await import('/systems/foundryvtt-swse/scripts/engine/store/store-catalog.js');
+          await loadStoreCatalog({ refresh: true });
+        } catch (err) {
+          SWSELogger.warn('[SWSE Store] Retry source catalog unavailable:', err?.message ?? err);
+        }
+        this._loaded = false;
+        this.storeInventory = null;
+        this.itemsById.clear();
+        await this.render({ force: true });
+      }, { signal });
+      return;
+    }
 
     // Initialize card floating/expansion controller
     if (this.cardInteractions) {

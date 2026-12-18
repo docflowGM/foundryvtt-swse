@@ -157,3 +157,22 @@ test('an invalidated in-flight Store instance cannot overwrite the retry cache',
     StoreSurfaceService.invalidate(actor.id);
   }
 });
+
+test('legacy standalone Store has a safe retryable error state when the same inventory load fails', async () => {
+  const { SWSEStore } = await import('/systems/foundryvtt-swse/scripts/apps/store/store-main.js');
+  const { StoreEngine } = await import('/systems/foundryvtt-swse/scripts/engine/store/store-engine.js');
+  const original = StoreEngine.getInventory;
+  const actor = { id: 'standalone-store-failure', name: 'Buyer', system: { credits: 100 }, flags: {}, getFlag: () => null };
+  try {
+    StoreEngine.getInventory = async () => ({ success: false, inventory: null, error: 'STORE_CATALOG_REQUIRED_PACKS_UNAVAILABLE' });
+    const store = new SWSEStore(actor, {});
+    const vm = await store._prepareContext({});
+    assert.equal(vm.storeError, true);
+    assert.match(vm.storeErrorMessage, /could not be loaded/);
+    assert.equal(store._loaded, false);
+    assert.equal(store.storeInventory, null);
+    assert.match(vm.storeErrorDiagnostic ?? '', /REQUIRED_PACKS_UNAVAILABLE/);
+  } finally {
+    StoreEngine.getInventory = original;
+  }
+});
