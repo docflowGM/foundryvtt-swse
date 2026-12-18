@@ -222,4 +222,17 @@ const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
   assert.match(template, /data-attr-reroll/, 'Reroll must remain with method selector');
 }
 
+/* ------------------------------------------------------------------ *
+ * Test 10 — responsive shell modes must not clip required footer actions.
+ * ------------------------------------------------------------------ */
+{
+  const footerCss = read('styles/progression-framework/shell/footer.css');
+  assert.match(footerCss, /data-step-id="attribute"\]\.is-shell-compact[\s\S]*?--prog-footer-height:\s*60px\s*!important/,
+    'compact Attribute Step must reserve space for its action buttons');
+  assert.match(footerCss, /\.is-shell-compact \.swse-footer\.swse-footer--attributes[\s\S]*?grid-template-columns:[^;]+!important/,
+    'compact shell must not replace the Attribute footer layout');
+  assert.match(footerCss, /\.is-shell-compact \.swse-footer--attributes \.action-footer__status\s*\{\s*overflow:\s*visible\s*!important/,
+    'compact shell must not clip footer actions');
+}
+
 console.log('progression-attribute-viewport-density: all assertions passed');

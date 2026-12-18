@@ -731,3 +731,21 @@
   .progression-shell .prog-attr-footer__btn { flex: 0 0 auto; padding: 6px; font-size: 9px; }
   .progression-shell .prog-attr-footer__budget strong { font-size: 15px; }
 }
+
+/* In compact/tiny modes the generic shell normally shrinks the footer to
+   42–44px and clips its center. The Attribute Step has several required
+   controls, so reserve a compact but usable 60px only on this step. */
+.progression-shell[data-step-id="attribute"].is-shell-compact,
+.progression-shell[data-step-id="attribute"].is-shell-tiny {
+  --prog-footer-height: 60px !important;
+}
+.progression-shell.is-shell-compact .swse-footer.swse-footer--attributes,
+.progression-shell.is-shell-narrow .swse-footer.swse-footer--attributes {
+  grid-template-columns: minmax(72px, 88px) minmax(0, 1fr) minmax(72px, 88px) !important;
+}
+.progression-shell.is-shell-compact .swse-footer--attributes .action-footer__status {
+  overflow: visible !important;
+}
+.progression-shell.is-shell-compact .swse-footer--attributes .swse-btn {
+  height: 38px;
+}
