@@ -14,6 +14,9 @@
  * and can be called from anywhere (engine, UI, tests, etc.)
  */
 
+// NON-OPERATIONAL (dev tooling): calculateIntensity has never existed in mentor-intensity-atoms.js, so this module cannot link.
+// Intensity is computed by MentorReasonSelector. Preserved, not repaired, pending an owner decision on a factor-scoring contract
+// (docs/audits/architecture-remediation-tracker.md). The module-disposition review (H1) classifies it as dev tooling.
 import { calculateIntensity, getIntensityLevel } from "/systems/foundryvtt-swse/scripts/engine/mentor/mentor-intensity-atoms.js";
 
 /**
