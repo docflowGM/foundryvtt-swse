@@ -1,18 +1,16 @@
 /**
- * MENTOR JUDGMENT ENGINE - Main Entry Point
+ * MENTOR JUDGMENT ENGINE - Entry Point (barrel)
  *
- * Exports all mentor judgment subsystems:
- * - Intensity Atoms: Weighted factors for confidence judgment
- * - Decision Logger: Structured judgment capture
- * - Reason Renderer: Explanation formatting
+ * Re-exports:
+ * - Intensity atoms: the live exports of mentor-intensity-atoms.js (constants and level/scale helpers)
+ * - Reason renderer: explanation formatting (mentor-reason-renderer.js)
  *
- * This is an ENGINE-LAYER module. It has no side-effects on import
- * and can be used headlessly (no UI required).
+ * NOT re-exported: mentor-decision-logger.js (non-operational dev tooling; see the note below).
  *
- * INTEGRATION:
- * - Called from SuggestionService to explain suggestions
- * - Optional: UI can consume explanations for tooltips/panels
- * - Never influences suggestion scoring or selection
+ * STATUS: this barrel currently has NO importers. SuggestionService and the mentor modules import the specific modules
+ * they use. Intensity is computed by MentorReasonSelector, not here. Preserved as an entry point, not a runtime dependency.
+ *
+ * This is an ENGINE-LAYER module with no side-effects on import.
  */
 
 // Intensity atoms: the live exports of mentor-intensity-atoms.js. (calculateIntensity / isValidAtom / filterValidFactors /

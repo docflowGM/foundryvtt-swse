@@ -30,6 +30,10 @@ test('ArchetypeAffinityEngine exports flattenArchetypes for ArchetypeSuggestionI
   assert.equal(typeof m.flattenArchetypes, 'function');
   assert.deepEqual(m.flattenArchetypes({ classes: {} }), {});
 });
+test('ArchetypeSuggestionIntegration (the actual importer of flattenArchetypes) links', async () => {
+  const m = await import(`${SYS}scripts/engine/suggestion/ArchetypeSuggestionIntegration.js`);
+  assert.ok(Object.keys(m).length > 0, 'module namespace is populated, so all of its named imports resolved');
+});
 test('MentorReflectiveDialog links (default import of SWSEFormApplicationV2)', async () => {
   const m = await import(`${SYS}scripts/mentor/mentor-reflective-dialog.js`);
   assert.equal(typeof m.MentorReflectiveDialog, 'function');
