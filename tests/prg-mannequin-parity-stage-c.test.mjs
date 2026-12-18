@@ -110,6 +110,8 @@ function levelUpActor(classes, { hp = { max: 30, value: 30 }, attrs = { str: 14,
   a.system.hp = { ...hp };
   a.system.size = 'medium';
   a.system.secondWind = { uses: 1, max: 1 };
+  // A legitimate level-up subject has finished chargen (the finalizer's completion marker); level alone is not proof.
+  a.system.progression = { ...(a.system.progression || {}), chargenComplete: true };
   return withDocMethods(a);
 }
 function chargenActor() {

@@ -28,8 +28,22 @@ import { ProgressionReconciler } from './shell/progression-reconciler.js';
 import { NullStepPlugin } from './steps/null-step-plugin.js';
 import { getNpcProfileState } from '/systems/foundryvtt-swse/scripts/actors/npc/npc-mode-adapter.js';
 
+import { assertLevelUpEligible } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
+
+const NON_LEVELUP_MODES_FOR_OPEN = new Set(['follower', 'reconcile', 'freeAdd']);
+
 export class LevelupShell extends ProgressionShell {
   static async open(actor, options = {}) {
+    // PROGRESSION INTEGRITY: independent of the launcher and the sheet. An unfinished character may not enter level-up,
+    // whichever code path reached this method (including a reconciliation-less direct call).
+    if (!NON_LEVELUP_MODES_FOR_OPEN.has(options?.mode)) {
+      const eligibility = assertLevelUpEligible(actor);
+      if (!eligibility.ok) {
+        console.warn(`[LevelupShell] Refused: ${eligibility.code}`, eligibility.resolution?.problems);
+        ui?.notifications?.warn?.(eligibility.message);
+        return null;
+      }
+    }
     // PHASE 4 STEP 2: Check if unified level-up is allowed in current rollout mode
     const rolloutMode = RolloutSettings.getRolloutMode();
     const canUseUnified = RolloutSettings.shouldUseUnifiedProgressionByDefault();

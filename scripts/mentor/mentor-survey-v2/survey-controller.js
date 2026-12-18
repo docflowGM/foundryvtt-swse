@@ -38,7 +38,9 @@ export class SurveyController {
     this.pack = deps.pack;
     this.manifest = deps.manifest;
     this.lookup = deps.archetypeLookup;
-    this.preview = deps.preview === true;
+    this._basePreview = deps.preview === true;
+    this.preview = this._basePreview;
+    this.alpha = false;
     this.index = adapter.buildRecordIndex(deps.pack);
     this._stored = stored;
     this.scopeKey = null;
@@ -57,7 +59,10 @@ export class SurveyController {
     const { ctx, scopeKey, scopeId } = n;
     this.runtime = n.runtime ?? null;
     this.scopeKey = scopeKey;
-    this.availability = this.adapter.availability({ pack: this.pack, manifest: this.manifest, ctx, preview: this.preview });
+    this.availability = this.adapter.availability({ pack: this.pack, manifest: this.manifest, ctx, preview: this._basePreview });
+    // An alpha-released scope plays its draft text, but its answers are PREVIEW-provenance (never influence weights) on the 'alpha' channel.
+    this.alpha = this.availability.alpha === true;
+    this.preview = this._basePreview || this.alpha;
     this.ctx = ctx;
     if (!this.availability.available) { this.flow = null; return this; }
     this.flow = this.adapter.createFlow(ctx);
@@ -243,6 +248,7 @@ export class SurveyController {
       typed: this.adapter.typed(this.pack, this.draft, this.ctx),
       reflection: this.adapter.reflection?.({ pack: this.pack, draft: this.draft, ctx: this.ctx, runtime: this.runtime, archetypeLookup: this.lookup }) ?? null,
       preview: this.preview || draftContent, // any unapproved content makes the event a preview event
+      releaseChannel: this.alpha ? 'alpha' : null,
     };
     return this.committed;
   }

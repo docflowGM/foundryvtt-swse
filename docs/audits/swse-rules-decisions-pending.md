@@ -5883,6 +5883,11 @@ Given by the project owner (Doc) as an invariant of the whole feat and talent im
 - **Implementation impact:** engineering defect D-12 (two disagreeing sources for one fact) is in the Playtest Bot defect queue regardless of the answer; the content of the single source waits for this ruling. Oracle claim `feats.starting-class-feats` for Scout stays an unverified-oracle disagreement.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank)
 
+## PG-RD-001 — Minimum trained skills at chargen (opened 2026-12-18)
+- Status: `DEFERRED_RULES_REVIEW`; Domain: Skills / chargen; Decision authority: project owner. Recommended ruling: none.
+- Established: the Skills step computes an allowance (`resolveTrainedSkillAllowance`: class trained skills + INT mod + Human/species bonus, min 1); the existing step warns but does not require using every slot; exceeding the allowance is an error.
+- Unresolved: must a character spend ALL trained-skill slots at chargen, or may slots be left unused? The finalizer therefore enforces only the upper bound. The stabilization request lists "missing required trained skills" as blocking; that needs an owner ruling.
+- Impact: finalizer minimum-skills check withheld.
 
 ## GP-RD-009 / 014 / 015 / 016 / 017 — implementation update (2026-12-18, Galactic Profile soft-lock repair)
 - **Status unchanged:** `DEFERRED_RULES_REVIEW`; no ruling was made. Original questions above are preserved.

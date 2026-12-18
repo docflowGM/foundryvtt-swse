@@ -57,7 +57,7 @@ export function reduceLedger(events, { includePreview = false } = {}) {
  *   goal declarations the RESOLVER derived from explicit affirmative selections (never from browsing or defaults)
  * @param {object[]} [p.existingEvents]
  */
-export function buildCompletionEvents({ payload, transactionId, actorLevel, completedAt, preview = false, goals = [], existingEvents = [], answerDetails = {}, tagEvidence = [], typed = {}, coverage = null }) {
+export function buildCompletionEvents({ payload, transactionId, actorLevel, completedAt, preview = false, releaseChannel = null, goals = [], existingEvents = [], answerDetails = {}, tagEvidence = [], typed = {}, coverage = null }) {
   if (!payload || !transactionId) return [];
   const base = {
     surveyKind: payload.surveyKind,
@@ -67,7 +67,7 @@ export function buildCompletionEvents({ payload, transactionId, actorLevel, comp
     contextRevision: payload.contextRevision,
     actorLevel: actorLevel ?? null,
     completedAt,
-    provenance: { source: 'player_declared', ...(preview ? { preview: true } : {}) },
+    provenance: { source: 'player_declared', ...(preview ? { preview: true } : {}), ...(releaseChannel ? { releaseChannel } : {}) },
   };
   const events = [];
   let ordinal = 0;
