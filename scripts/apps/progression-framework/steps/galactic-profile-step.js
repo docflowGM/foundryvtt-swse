@@ -702,8 +702,8 @@ export class ProfileReviewStep extends GalacticProfileBaseStep {
       if (result.persisted === false) ui?.notifications?.warn?.('Profile applied, but your progress could not be saved for resume. Finish this session without closing it.');
       const target = (result.application?.open || []).find(o => NODE_BUSINESS_COPY[o.stepId]?.blocking !== false)?.stepId || (result.application?.open || [])[0]?.stepId || null;
       logProfileEvent('info', 'navigate', { profileId: state.templateId, target: target || 'summary', correlationId: result.correlationId });
-      await this._goToStep(shell, target);
-      return true;
+      // A refused destination activation must not be reported as completed navigation.
+      return await this._goToStep(shell, target);
     } finally {
       this._applying = false;
     }
@@ -714,7 +714,11 @@ export class ProfileReviewStep extends GalacticProfileBaseStep {
     const index = shell.steps?.findIndex?.(d => d.stepId === preferred) ?? -1;
     const fallback = shell.steps?.findIndex?.(d => !['intro', 'profile-archetype', 'profile-review'].includes(d.stepId)) ?? 0;
     const target = index >= 0 ? index : Math.max(0, fallback);
-    await shell._activateStep?.(target, { source: 'galactic-profile-business', restoreIndex: shell.currentStepIndex });
+    const entered = await shell._activateStep?.(target, { source: 'galactic-profile-business', restoreIndex: shell.currentStepIndex });
+    if (entered === false) {
+      ui?.notifications?.warn?.('The destination step is unavailable. Your profile was saved; select a step to continue.');
+      return false;
+    }
     await shell._persistSessionSnapshot?.(shell.progressionSession.currentStepId || 'galactic-profile-business');
     shell.requestRender?.({ preserveScroll: false, reason: 'galactic-profile-business-activate', structural: true });
     return true;

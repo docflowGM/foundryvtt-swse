@@ -286,3 +286,14 @@ test('browse filter and selection never apply a profile or touch the actor', asy
   assert.equal(calls.persist, 0, 'no snapshot writes from browsing');
   assert.ok(calls.render >= 3, 'each browse/select requests a re-render');
 });
+
+test('refused business-step activation stays on Review without falsely reporting navigation success', async () => {
+  const { shell, calls } = await makeShell('actor');
+  shell.steps = [{ stepId: 'profile-review' }, { stepId: 'summary' }];
+  shell.currentStepIndex = 0;
+  shell._activateStep = async () => false;
+  const review = step(ProfileReviewStep, 'profile-review', shell);
+  assert.equal(await review._goToStep(shell, 'summary'), false);
+  assert.equal(calls.persist, 0, 'a failed activation must not persist an invalid destination');
+  assert.equal(calls.render, 0, 'a failed activation must not request a successful-navigation repaint');
+});
