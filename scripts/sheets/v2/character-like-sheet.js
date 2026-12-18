@@ -150,7 +150,7 @@ function buildCombatStatusViewModel(actor, { canEdit = true } = {}) {
     { value: 'none', label: 'None', bonusLabel: '—' },
     { value: 'cover', label: 'Cover', bonusLabel: '+5 REF' },
     { value: 'improved', label: 'Improved', bonusLabel: '+10 REF' },
-    { value: 'total', label: 'Total', bonusLabel: 'BLOCK' }
+    { value: 'total', label: 'Total', bonusLabel: 'GM review' }
   ].map((option) => ({ ...option, selected: status.cover === option.value }));
 
   const defensiveModes = [

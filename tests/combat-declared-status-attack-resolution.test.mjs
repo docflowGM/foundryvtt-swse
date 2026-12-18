@@ -134,3 +134,13 @@ test('Total Cover advisory is before action costs and never refuses the roll', a
   assert.doesNotMatch(section, /return null;/, 'spatial declarations cannot cancel an attack');
   assert.doesNotMatch(section, /canvas\.|ray\b|walls\.|lineOfSight/i);
 });
+
+test('Total Cover is labeled for GM review rather than a forced attack block', async () => {
+  const fs = await import('node:fs');
+  const sheet = fs.readFileSync(new URL('../scripts/sheets/v2/character-like-sheet.js', import.meta.url), 'utf8');
+  const classic = fs.readFileSync(new URL('../templates/actors/character/v2/partials/effective-defenses-panel.hbs', import.meta.url), 'utf8');
+  const compact = fs.readFileSync(new URL('../templates/actors/character/v2-concept/partials/panels/combat-status-compact.hbs', import.meta.url), 'utf8');
+  assert.match(sheet, /value: 'total', label: 'Total', bonusLabel: 'GM review'/);
+  assert.match(classic, /row\.requiresAdjudication/);
+  assert.match(compact, /Total Cover is advisory/);
+});
