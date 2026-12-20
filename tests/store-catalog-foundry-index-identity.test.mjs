@@ -139,11 +139,15 @@ test('an invalidated in-flight Store instance cannot overwrite the retry cache',
   try {
     StoreEngine.getInventory = () => new Promise(resolve => loads.push(resolve));
     const stale = StoreSurfaceService.getOrCreateInstance(actor);
-    for (let i = 0; i < 100 && loads.length < 1; i++) await new Promise(resolve => setImmediate(resolve));
+    // Store startup crosses an asynchronous module-import boundary. Wait for
+    // its actual load request, not an arbitrary count of event-loop turns.
+    const until = Date.now() + 5000;
+    while (loads.length < 1 && Date.now() < until) await new Promise(resolve => setTimeout(resolve, 10));
     assert.equal(loads.length, 1, 'first load started');
     StoreSurfaceService.invalidate(actor.id);
     const fresh = StoreSurfaceService.getOrCreateInstance(actor);
-    for (let i = 0; i < 100 && loads.length < 2; i++) await new Promise(resolve => setImmediate(resolve));
+    const retryUntil = Date.now() + 5000;
+    while (loads.length < 2 && Date.now() < retryUntil) await new Promise(resolve => setTimeout(resolve, 10));
     assert.equal(loads.length, 2, 'replacement load started');
     loads[1]({ success: true, inventory: { allItems: [], byCategory: new Map() } });
     const newStore = await fresh;
