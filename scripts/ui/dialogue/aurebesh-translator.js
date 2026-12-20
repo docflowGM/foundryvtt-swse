@@ -258,6 +258,9 @@ export class AurebeshTranslator {
           const glyph = glyphs[index++];
           currentScan?.classList.remove?.('is-decoding');
           glyph.classList.add('is-revealed');
+          // Detect a late supersession that happens at the DOM write boundary.
+          // The pre-write guard above still prevents normal obsolete frames.
+          if (!isCurrent() || signal?.aborted) this._stats.supersededFramesAfterAbort += 1;
           glyph.classList.add('is-decoding');
           currentScan = glyph;
         }
