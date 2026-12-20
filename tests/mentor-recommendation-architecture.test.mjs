@@ -862,11 +862,13 @@ const rec = (targetId, dialogue = `${targetId} suits this build.`) => Object.fre
 
   const translator = fs.readFileSync(path.join(ROOT, 'scripts/ui/dialogue/aurebesh-translator.js'), 'utf8');
   assert.match(translator, /supersededFramesAfterAbort: 0/);
-  // The superseded-frame counter must be measured after the DOM write, or it
-  // would be a formality that can never trip.
-  assert.match(translator,
-    /container\.innerHTML = this\._buildMarkup\(revealed[\s\S]{0,400}supersededFramesAfterAbort \+= 1/,
-    'supersededFramesAfterAbort must be measured after the write it guards');
+  // Instrument the stable-glyph DOM mutation, not the retired innerHTML
+  // typewriter. The diagnostic counter must be sampled immediately AFTER a
+  // glyph becomes revealed so a write made by an obsolete frame is observable.
+  const animated = translator.slice(translator.indexOf('static _animateReveal('), translator.indexOf('static _isSuperseded('));
+  assert.match(animated,
+    /glyph\.classList\.add\('is-revealed'\);[\s\S]{0,250}this\._stats\.supersededFramesAfterAbort \+= 1/,
+    'supersededFramesAfterAbort must be measured after the stable-glyph write it guards');
 }
 
 /* ------------------------------------------------------------------ *
