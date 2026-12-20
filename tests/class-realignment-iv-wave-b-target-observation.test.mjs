@@ -303,7 +303,7 @@ test('rolls and hooks consume the observation authority exactly once each', () =
   assert.match(attacks, /buildInvocationLedgerEntry\('observed-target'/);
   assert.match(attacks, /observedReflexBonus\(actor, options\.attackerActor/);
   assert.match(attacks, /observedReflexBonus\(target, options\.attackerActor/);
-  assert.match(attacks, /resolveTargetContext\(\{ \.\.\.targetContextOptions, attackerActor: actor \}/);
+  assert.match(attacks, /resolveTargetContext\(\{ \.\.\.targetContextOptions, attackerActor: actor, weapon, optionModifiers,/);
   const skills = read('scripts/rolls/skills.js');
   assert.match(skills, /options\?\.observedTarget === true/);
   // Skill Engine hard cutover: the Targeted Suspect bonus is exactly one ledger contribution of the check
