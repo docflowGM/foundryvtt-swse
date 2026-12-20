@@ -104,7 +104,14 @@ function main() {
       fail += 1;
       failures.push(name);
       console.log(`  FAIL  ${name}`);
-      console.log((result.stdout + result.stderr).split('\n').slice(-15).map(l => `        ${l}`).join('\n'));
+      // Print the assertion itself as well as the tail. Printing only the
+      // last 15 lines hid the failing subtest name and actual/expected values,
+      // making unrelated baseline CI failures impossible to diagnose.
+      const output = (result.stdout + result.stderr).split('\n');
+      const head = output.slice(0, 35);
+      const tail = output.length > 65 ? output.slice(-30) : output.slice(35);
+      console.log([...head, ...(output.length > 65 ? ['... [intermediate output omitted] ...'] : []), ...tail]
+        .map(l => `        ${l}`).join('\n'));
     }
   }
 

@@ -38,8 +38,8 @@ Rows marked (reviewed) were read by hand; the note is in the JSON.
 | VERIFIED_CALLER | SKILL_CHECK_CANONICAL | vehicles | canonicalEntry | `scripts/engine/vehicles/vehicle-operating-context-service.js:69` | `rollSensorCheck` | reachable |
 | VERIFIED_CALLER | SKILL_CHECK_ROLLCORE | skill-engine | rollCoreSkillDomain | `scripts/rolls/skills.js:498` | `rollSkillWithConfig` | reachable |
 | VERIFIED_CALLER | SKILL_CHECK_CANONICAL | skill-engine | canonicalEntry | `scripts/rolls/skills.js:510` | `rollSkillWithConfig` | reachable |
-| VERIFIED_CALLER | SKILL_CHECK_CANONICAL | actor-shell | canonicalEntry | `scripts/sheets/v2/character-like-sheet.js:6528` | `_runCanonicalSkillCheck` | reachable |
-| VERIFIED_CALLER | SKILL_CHECK_CANONICAL | actor-shell | canonicalEntry | `scripts/sheets/v2/character-like-sheet.js:7222` | `_runCanonicalCombatAction` | reachable |
+| VERIFIED_CALLER | SKILL_CHECK_CANONICAL | actor-shell | canonicalEntry | `scripts/sheets/v2/character-like-sheet.js:6569` | `_runCanonicalSkillCheck` | reachable |
+| VERIFIED_CALLER | SKILL_CHECK_CANONICAL | actor-shell | canonicalEntry | `scripts/sheets/v2/character-like-sheet.js:7263` | `_runCanonicalCombatAction` | reachable |
 | VERIFIED_CALLER | SKILL_CHECK_CANONICAL | vehicles | canonicalEntry | `scripts/sheets/v2/vehicle-sheet/crew-skill-router.js:221` | `rollVehicleCrewSkill` | reachable |
 | VERIFIED_CALLER | SKILL_CHECK_CANONICAL | vehicles | skillUseEntry | `scripts/sheets/v2/vehicle-sheet/crew-skill-router.js:285` | `rollVehicleRechargeShields` | reachable |
 | VERIFIED_CALLER | SKILL_CHECK_CANONICAL | skill-engine | skillUseEntry | `scripts/utils/skill-use-filter.js:372` | `rollSkillUseApplication` | reachable |
@@ -75,9 +75,9 @@ Rows marked (reviewed) were read by hand; the note is in the JSON.
 | CANDIDATE | SKILL_CHECK_CANONICAL | vehicles | canonicalEntry | `scripts/engine/vehicles/vehicle-installation-service.js:39` | `canonicalSkillCheck` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | vehicles | canonicalEntry | `scripts/engine/vehicles/vehicle-mine-service.js:182` | `rollNoticeCheck` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | vehicles | canonicalEntry | `scripts/engine/vehicles/vehicle-operating-context-service.js:55` | `rollAstrogationCheck` | reachable |
-| CANDIDATE | SKILL_CHECK_CANONICAL | actor-shell | skillUseEntry | `scripts/sheets/v2/character-like-sheet.js:6590` | `_runCanonicalExtraSkillUse` | reachable |
-| CANDIDATE | SKILL_CHECK_CANONICAL | actor-shell | canonicalEntry | `scripts/sheets/v2/character-like-sheet.js:6593` | `_runCanonicalExtraSkillUse` | reachable |
-| CANDIDATE | SKILL_CHECK_CANONICAL | actor-shell | canonicalEntry | `scripts/sheets/v2/character-like-sheet.js:6970` | `_executeSkillActionCombatWorkflow` | reachable |
+| CANDIDATE | SKILL_CHECK_CANONICAL | actor-shell | skillUseEntry | `scripts/sheets/v2/character-like-sheet.js:6631` | `_runCanonicalExtraSkillUse` | reachable |
+| CANDIDATE | SKILL_CHECK_CANONICAL | actor-shell | canonicalEntry | `scripts/sheets/v2/character-like-sheet.js:6634` | `_runCanonicalExtraSkillUse` | reachable |
+| CANDIDATE | SKILL_CHECK_CANONICAL | actor-shell | canonicalEntry | `scripts/sheets/v2/character-like-sheet.js:7011` | `_executeSkillActionCombatWorkflow` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | holopad-shell | canonicalEntry | `scripts/ui/shell/AtlasSurfaceController.js:129` | `_attemptFact` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | skill-engine | canonicalEntry | `scripts/utils/skill-use-filter.js:443` | `perform` | reachable |
 | DORMANT | FORCE_POWER_CHECK | skill-engine | rollCoreSkillDomain | `scripts/rolls/force-powers.js:174` | `narrateForcePowerResult` | unreachable-importers-only |
