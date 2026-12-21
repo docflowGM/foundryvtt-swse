@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 
 // Offline V2 Attribute Step UI contract: one shell footer, live allocation
 // values, and no separate auto-assign/lock mechanics.
@@ -20,7 +21,24 @@ foundry.applications.api ??= {
   HandlebarsApplicationMixin: Base => Base,
   DialogV2: class {}
 };
-const { AttributeStep } = await import('/systems/foundryvtt-swse/scripts/apps/progression-framework/steps/attribute-step.js');
+// Import the production class through a self-contained ESM data URL. The real
+// module uses Foundry's browser-only /systems/ import paths, which Node cannot
+// resolve in the offline CI runner. Strip dependency imports only; do not
+// rewrite or duplicate any AttributeStep implementation under test.
+const attributeSource = fs.readFileSync(
+  new URL('../scripts/apps/progression-framework/steps/attribute-step.js', import.meta.url),
+  'utf8'
+);
+const offlineAttributeSource = attributeSource.replace(
+  /^\\s*import\\s[\\s\\S]*?\\sfrom\\s['\"][^'\"]+['\"];?\\s*$/gm,
+  ''
+);
+assert.match(offlineAttributeSource, /export class AttributeStep extends ProgressionStepPlugin/);
+const { AttributeStep } = await import(
+  'data:text/javascript;charset=utf-8,' + encodeURIComponent(
+    'class ProgressionStepPlugin {}\n' + offlineAttributeSource
+  )
+);
 const { ActionFooter } = await import('../scripts/apps/progression-framework/shell/action-footer.js');
 
 const shell = {
