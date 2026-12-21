@@ -1742,40 +1742,63 @@
 
 .swse-concept-dsp-track {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
-  gap: 8px;
-  /* Large house-rule maximums (Wisdom x multiplier can exceed 20+) must
-     stay within the panel rather than growing the sheet unboundedly. */
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 6px;
+  /* Large house-rule maximums (Wisdom x multiplier can exceed 20+) stay within the panel and scroll; positions are never truncated. */
   max-height: 220px;
   overflow-y: auto;
+  overflow-x: hidden;
+  padding: 3px;
 }
 
+/* Every position carries its own gradient color (--dsp-color from getDSPColor: green at 0 -> dark red at the maximum), whatever the
+   current score. Positions already reached are lit more strongly; the current position has an outline, glow and a marker. */
 .swse-concept-dsp-track__segment {
-  min-height: 44px;
-  border-radius: 12px;
-  border: 1px solid rgba(111, 215, 255, 0.14);
-  background: rgba(5, 11, 18, 0.72);
-  color: var(--swse-concept-text-dim);
+  position: relative;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--dsp-color, #3a4a55) 70%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--dsp-color, #3a4a55) 52%, rgba(5, 11, 18, 0.9)), color-mix(in srgb, var(--dsp-color, #3a4a55) 30%, rgba(5, 11, 18, 0.95)));
+  color: #f4f7fa;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
 
-.swse-concept-dsp-track__segment.filled {
-  border-color: rgba(255, 116, 116, 0.34);
-  color: #ffd3d3;
-  box-shadow: inset 0 0 0 1px rgba(255, 116, 116, 0.14);
+.swse-concept-dsp-track__segment.is-reached {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--dsp-color) 92%, #ffffff 8%), color-mix(in srgb, var(--dsp-color) 75%, #000000 25%));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 6px color-mix(in srgb, var(--dsp-color) 55%, transparent);
 }
 
 .swse-concept-dsp-track__segment.is-current {
-  outline: 2px solid #ffe08a;
+  outline: 3px solid #ffe08a;
   outline-offset: 1px;
+  box-shadow: 0 0 10px 2px rgba(255, 224, 138, 0.55);
+  z-index: 1;
 }
 
+.swse-concept-dsp-track__marker {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  line-height: 1;
+  color: #ffe08a;
+}
+
+.swse-concept-dsp-track .swse-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Read-only viewers still see the full gradient and the current position; only the interaction is disabled. */
 .swse-concept-dsp-track__segment--readonly {
-  opacity: 0.55;
   cursor: not-allowed;
 }
 
-.swse-concept-dsp-track.is-danger .swse-concept-dsp-track__segment.filled {
-  background: rgba(72, 10, 10, 0.82);
+.swse-concept-dsp-note {
+  margin: 0 0 6px;
+  font-size: 11px;
+  color: #ffb4a8;
 }
 
 .swse-concept-relationship-grid {
