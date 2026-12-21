@@ -11,7 +11,6 @@
  * A held weapon that is not readied is listed, marked "not drawn", and cannot be rolled from here. One two-handed weapon is one card.
  */
 import { boundsOfDiceExpression } from '/systems/foundryvtt-swse/scripts/engine/combat/dice-expression-bounds.js';
-import { buildComponentMiscColumn } from '/systems/foundryvtt-swse/scripts/sheets/v2/context/misc-column.js';
 
 const asArray = (v) => (Array.isArray(v) ? v : []);
 const signed = (n) => { const v = Number(n); return Number.isFinite(v) ? (v >= 0 ? `+${v}` : `${v}`) : '—'; };
@@ -34,9 +33,10 @@ function weaponCard({ weaponId, name, preview, view, ready, attackLocked }) {
     ready, stateLabel: ready ? 'Readied' : 'Held · not drawn', stateTone: ready ? 'ready' : 'held',
     gripLabel: pv?.gripLabel ?? '',
     toHitLabel: established ? signed(pv.attackBonus) : '—',
-    // Unified Misc (owner display contract): dedicated components, then Misc with its sources -- from the preview's own composition.
-    toHitBreakdown: established && Array.isArray(pv.attackBreakdown) ? buildComponentMiscColumn(pv.attackBreakdown, { kind: 'attack', total: pv.attackBonus }).summary : '',
-    damageBreakdown: established && Array.isArray(pv.damageBreakdown) && pv.damageBreakdown.length ? `${(pv.damageBreakdown.find((p) => p.label === 'Weapon dice')?.value) || ''} ${buildComponentMiscColumn(pv.damageBreakdown, { kind: 'damage' }).summary}`.trim() : '',
+    // The preview's own composition components, for the sheet's unified Misc tooltip (formatted by the sheet layer, misc-column.js).
+    attackParts: established && Array.isArray(pv.attackBreakdown) ? pv.attackBreakdown : [],
+    attackTotal: established ? pv.attackBonus : null,
+    damageParts: established && Array.isArray(pv.damageBreakdown) ? pv.damageBreakdown : [],
     damageRangeLabel: hasRange ? `${pv.minimumDamage}–${pv.maximumDamage}` : '—',
     damageFormula: established ? (pv.damageFormula ?? '') : '',
     profileNote: pv?.profileLabel ? `${pv.profileLabel}${pv.profileIsDefault === false ? '' : (pv.otherProfileCount > 0 ? ' (default)' : '')}${pv.otherProfileCount > 0 ? ` · +${pv.otherProfileCount} mode${pv.otherProfileCount === 1 ? '' : 's'}` : ''}` : '',

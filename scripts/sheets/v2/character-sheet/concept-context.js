@@ -22,7 +22,7 @@ import { isClassFeatureItem } from "/systems/foundryvtt-swse/scripts/utils/item-
 import { ProgressionReconciler } from "/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-reconciler.js";
 import { getForceAlchemyLaunchForTalentName, getForceAlchemyRite } from "/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-data.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
-import { buildAttributeMiscColumn, buildSkillMiscColumn, reportUnreconciledMisc } from '/systems/foundryvtt-swse/scripts/sheets/v2/context/misc-column.js';
+import { buildAttributeMiscColumn, buildComponentMiscColumn, buildSkillMiscColumn, reportUnreconciledMisc } from '/systems/foundryvtt-swse/scripts/sheets/v2/context/misc-column.js';
 function toSignedClass(value) {
   const n = Number(value) || 0;
   return n > 0 ? 'mod--positive' : n < 0 ? 'mod--negative' : 'mod--zero';
@@ -1802,7 +1802,16 @@ export function buildActorCombatLoadout(actor, { conceptCombat = null, previews 
   const readyIds = new Set(readyViews.map((v) => v?.weaponId));
   const heldViews = new Map();
   if (previews instanceof Map) for (const [id, pv] of previews) if (!readyIds.has(id)) heldViews.set(id, buildView({ weaponId: id, name: pv?.name }));
-  return buildCombatLoadout({ readyViews, heldViews, unarmed: conceptCombat?.unarmedAttack ?? null, previews, attackLocked, attackLockLabel });
+  const loadout = buildCombatLoadout({ readyViews, heldViews, unarmed: conceptCombat?.unarmedAttack ?? null, previews, attackLocked, attackLockLabel });
+  // Unified Misc tooltips for To hit / Damage: dedicated components, then Misc with its sources (the preview's own composition).
+  for (const card of asArray(loadout?.cards)) {
+    if (asArray(card.attackParts).length) card.toHitBreakdown = buildComponentMiscColumn(card.attackParts, { kind: 'attack', total: card.attackTotal }).summary;
+    if (asArray(card.damageParts).length) {
+      const dice = card.damageParts.find((p) => p.label === 'Weapon dice')?.value || '';
+      card.damageBreakdown = `${dice} ${buildComponentMiscColumn(card.damageParts, { kind: 'damage' }).summary}`.trim();
+    }
+  }
+  return loadout;
 }
 
 /**

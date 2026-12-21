@@ -33,7 +33,7 @@ import { evaluateStatePredicates } from "/systems/foundryvtt-swse/scripts/engine
 import { MutationIntegrityLayer } from "/systems/foundryvtt-swse/scripts/governance/sentinel/mutation-integrity-layer.js";
 import { actorHasSkillFocusForSkill } from "/systems/foundryvtt-swse/scripts/actors/derived/skill-focus-identity.js";
 import { getHalfCharacterLevel, getLevelSplit } from "/systems/foundryvtt-swse/scripts/actors/derived/level-split.js";
-import { CANONICAL_SKILL_DEFS, normalizeSkillMap } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
+import { CANONICAL_SKILL_DEFS, canonicalizeSkillKey, normalizeSkillMap } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
 import { SkillRules } from "/systems/foundryvtt-swse/scripts/engine/skills/SkillRules.js";
 import { isRankedModeEnabled, deriveTrainedFromRanks } from "/systems/foundryvtt-swse/scripts/engine/skills/ranked-skills-engine.js";
 import { getDamageThresholdSizeBonus, getGrappleSizeModifier, computeGrappleBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
@@ -560,6 +560,13 @@ export class DerivedCalculator {
       }
       // Static modifiers per target BEFORE stacking: the skill ledger resolves stacking once over every contribution.
       const staticModifiersByTarget = await ModifierEngine.getStaticModifiersByTarget(actor, { signature: modifierSignature });
+      // Occupation untrained-competence modifiers target skill.<display name>.untrained_competence; index them by canonical skill key.
+      const untrainedCompetenceBySkill = new Map();
+      for (const [target, mods] of staticModifiersByTarget) {
+        const m = /^skill\.(.+)\.untrained_competence$/.exec(String(target));
+        const key = m ? canonicalizeSkillKey(m[1]) : null;
+        if (key) untrainedCompetenceBySkill.set(key, [...(untrainedCompetenceBySkill.get(key) || []), ...mods]);
+      }
       const isSkillFocusModifier = (mod) => /skill\s*focus|skill[_-]?focus/i.test(`${mod?.sourceName || ''} ${mod?.description || ''} ${mod?.id || ''} ${mod?.sourceId || ''}`);
 
       for (const [skillKey, skillDef] of Object.entries(skillData)) {
@@ -658,7 +665,7 @@ export class DerivedCalculator {
         // (target skill.<key>.untrained_competence, materialized flags.foundryvtt-swse.occupationUntrainedBonuses). The legacy
         // flags.foundryvtt-swse.occupationBonus shape is honoured only when no canonical modifier exists for this skill (never both).
         let hasOccupationBonus = false;
-        const occupationModifiers = staticModifiersByTarget.get(`${ledgerTarget}.untrained_competence`) || [];
+        const occupationModifiers = untrainedCompetenceBySkill.get(skillKey) || [];
         if (!isTrained) {
           if (occupationModifiers.length) {
             for (const mod of occupationModifiers) addModifier(mod, 'occupation');
