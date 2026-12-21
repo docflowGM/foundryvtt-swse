@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `dc338cd841142cd6caa9a1d6b7276dd10482807d03504f2981922be971a154b8`
-- Tracked files: **8764**; directories: **682**; graph nodes: **8535**; graph edges: **30115**
+- Source tree digest: `a21c21bf589f992f18ab8e1cb2af96e02944ff07ae9b870476e453bac34ad6ad`
+- Tracked files: **8775**; directories: **682**; graph nodes: **8546**; graph edges: **30173**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,13 +9,13 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2257 |
-| `docs` | 1669 |
-| `tests` | 1302 |
+| `scripts` | 2258 |
+| `docs` | 1672 |
+| `tests` | 1308 |
 | `data` | 1110 |
 | `assets` | 929 |
 | `tools` | 604 |
-| `templates` | 513 |
+| `templates` | 514 |
 | `styles` | 212 |
 | `packs` | 77 |
 | `lang` | 25 |
@@ -38,20 +38,20 @@
 | mentor-suggestion | 557 |
 | combat | 475 |
 | droids | 467 |
-| talents | 466 |
-| ui-shell | 428 |
+| talents | 467 |
+| ui-shell | 430 |
 | equipment | 389 |
 | force | 351 |
 | npc-followers | 347 |
 | dev-tooling | 307 |
 | species | 266 |
 | not-in-census | 229 |
-| actor-core | 214 |
+| actor-core | 217 |
 | galactic-profiles | 211 |
 | games | 185 |
-| store-economy | 180 |
+| store-economy | 182 |
 | customization | 171 |
-| documentation | 150 |
+| documentation | 152 |
 | skills | 135 |
 | classes | 129 |
 | abilities-effects | 125 |
@@ -63,7 +63,7 @@
 | testing | 70 |
 | data-registries | 66 |
 | houserules | 48 |
-| rolls | 45 |
+| rolls | 46 |
 | migration | 28 |
 | localization | 25 |
 | chat | 21 |
@@ -161,10 +161,10 @@ data/  (1110)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1669)
+docs/  (1672)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1396)
+  audits/  (1399)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -202,7 +202,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2257)
+scripts/  (2258)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -363,8 +363,8 @@ scripts/  (2257)
   sentinel/  (1)
   services/  (1)
   settings/  (5)
-  sheets/  (75)
-    v2/  (75)
+  sheets/  (76)
+    v2/  (76)
   species/  (11)
   state/  (1)
   suggestions/  (2)
@@ -421,9 +421,9 @@ styles/  (212)
   themes/  (7)
   ui/  (9)
   utils/  (3)
-templates/  (513)
-  actors/  (209)
-    character/  (123)
+templates/  (514)
+  actors/  (210)
+    character/  (124)
     droid/  (35)
     npc/  (16)
     shared/  (4)
@@ -466,7 +466,7 @@ templates/  (513)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1302)
+tests/  (1308)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

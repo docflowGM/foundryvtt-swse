@@ -7,7 +7,7 @@
  */
 
 /** Skill columns with their own display (everything else is Misc). Ledger origins as written by DerivedCalculator. */
-export const SKILL_DEDICATED_ORIGINS = Object.freeze(['ability', 'level', 'training', 'focus']);
+const SKILL_DEDICATED_ORIGINS = Object.freeze(['ability', 'level', 'training', 'focus']);
 /** Derived skill breakdown keys with their own display. */
 const SKILL_DEDICATED_KEYS = new Set(['ability', 'halfLevel', 'trained', 'focus']);
 
