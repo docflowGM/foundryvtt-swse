@@ -462,3 +462,126 @@
 .progression-shell .prog-l1-survey-stage__command-row .prog-l1-survey-stage__command {
   flex: 0 1 auto;
 }
+
+/* ===========================================================================================================
+   Compact interview layout (owner direction 2026-12-21): a small Mentor portrait in the upper-right corner, the
+   survey title centred to its left, the Mentor's question directly beneath, then the answers. The answer buttons'
+   markup, typography and styling above are unchanged; only the surrounding layout is reorganised here.
+   =========================================================================================================== */
+.progression-shell .prog-l1-survey-stage__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+  padding: 10px 20px 8px;
+  border-bottom: 1px solid oklch(var(--sheet-accent-primary) / 0.22);
+}
+
+.progression-shell .prog-l1-survey-stage__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  align-self: center;
+  text-align: center;
+}
+
+.progression-shell .prog-l1-survey-stage__title {
+  margin: 0;
+  font-size: clamp(22px, 1.8vw, 28px);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.progression-shell .prog-l1-survey-stage__preview-flag {
+  font-family: var(--swse-font-mono, monospace);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--prog-ink-dim);
+  border: 1px dashed oklch(var(--sheet-accent-primary) / 0.30);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+/* The portrait frame sizes to its content: no reserved minimum height. The nameplate sits on the portrait's foot. */
+.progression-shell .prog-l1-survey-stage__mentor-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.progression-shell .prog-l1-survey-stage__mentor-frame::before,
+.progression-shell .prog-l1-survey-stage__mentor-frame::after { display: none; }
+
+.progression-shell .prog-l1-survey-stage__mentor-portrait {
+  width: clamp(125px, 8vw, 150px);
+  aspect-ratio: 0.85;
+  max-height: 176px;
+}
+
+.progression-shell .prog-l1-survey-stage__mentor-image { border-radius: 12px; }
+
+.progression-shell .prog-l1-survey-stage__mentor-nameplate {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  flex-direction: column;
+  gap: 1px;
+  padding: 2px 6px;
+  width: calc(100% - 8px);
+  max-width: none;
+  white-space: nowrap;
+  text-align: center;
+  z-index: 2;
+}
+
+.progression-shell .prog-l1-survey-stage__mentor-frame .prog-l1-survey-stage__mentor-name,
+.progression-shell .prog-l1-survey-stage__mentor-frame .prog-l1-survey-stage__mentor-title {
+  display: block;
+  letter-spacing: 0.1em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progression-shell .prog-l1-survey-stage__dialogue-panel {
+  flex: 1 1 auto;
+  gap: 10px;
+  padding: 10px 24px 14px;
+  border-top: 0;
+}
+
+.progression-shell .prog-l1-survey-stage__dialogue-panel::before { display: none; }
+
+.progression-shell .prog-l1-survey-stage__question-block { gap: 6px; }
+.progression-shell .prog-l1-survey-stage__dialogue-panel .prog-l1-survey-stage__choices { gap: 6px; }
+
+.progression-shell .prog-l1-survey-stage__skip-link {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 6px 4px;
+  margin-right: auto;
+  font-size: 0.85rem;
+  color: var(--prog-ink-dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.progression-shell .prog-l1-survey-stage__skip-link:hover,
+.progression-shell .prog-l1-survey-stage__skip-link:focus-visible { color: var(--prog-accent); }
+
+@media (max-width: 720px) {
+  .progression-shell .prog-l1-survey-stage__header { padding: 10px 14px 8px; gap: 10px; }
+  .progression-shell .prog-l1-survey-stage__mentor-portrait { width: 96px; }
+  .progression-shell .prog-l1-survey-stage__mentor-frame { min-height: 0; padding: 0; }
+  .progression-shell .prog-l1-survey-stage__dialogue-panel { padding: 12px 14px 16px; }
+}

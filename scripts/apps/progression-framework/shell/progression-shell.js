@@ -2273,7 +2273,9 @@ export class ProgressionShell extends SWSEApplicationV2 {
     const enabled = !!plugin && !isIntro;
 
     this.mentor.askMentorEnabled = enabled;
-    this.mentor.askMentorHidden = !enabled;
+    // Ask Mentor is now presented exclusively in the shared action footer
+    // for every non-intro step. Keep this flag for downstream compatibility.
+    this.mentor.askMentorHidden = true;
     this.mentor.mentorMode = mode || 'context-only';
   }
 
@@ -4052,6 +4054,16 @@ export class ProgressionShell extends SWSEApplicationV2 {
       if (blockingIssues.length > 0) {
         ui.notifications.warn(blockingIssues[0]);
         return;
+      }
+      // Optional step hook: a step may confirm or settle its own state before the player leaves it forward
+      // (e.g. the Mentor Survey asks before skipping an unfinished interview). false keeps the player on the step.
+      if (typeof currentPlugin.beforeAdvance === 'function') {
+        let proceed = false;
+        try { proceed = (await currentPlugin.beforeAdvance(this)) !== false; } catch (err) {
+          swseLogger.error(`[ProgressionShell] beforeAdvance failed for ${currentDescriptor?.stepId}:`, err);
+          proceed = false;
+        }
+        if (!proceed) return;
       }
       await currentPlugin.onStepExit(this, { direction: 'forward' });
       this._syncLegacyCommittedSelectionsFromSession();

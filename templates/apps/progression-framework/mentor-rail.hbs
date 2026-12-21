@@ -37,12 +37,8 @@
     </div>
   </div>
 
-  {{! Ask Mentor button (only when enabled) }}
-  {{#unless mentor.askMentorHidden}}
-    <button class="prog-btn swse-ui-button prog-mentor__ask" data-action="ask-mentor" type="button">
-      {{localize "SWSE.Progression.Common.AskMentor"}}
-    </button>
-  {{/unless}}
+  {{!-- Ask Mentor is a persistent progression action in the shared footer.
+        This rail dedicates the former button column to spoken dialogue. --}}
 
   {{! Collapse button — always visible }}
   <button class="prog-mentor__collapse" data-action="toggle-mentor" type="button"

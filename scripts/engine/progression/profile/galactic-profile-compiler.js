@@ -234,13 +234,17 @@ export async function compileProfile(profile, ctx = {}) {
 
   // ── 10. Force powers: preserved as intent; applied only where V2 says the entitlement legally exists ──────────
   if (c.forcePowers.length) {
-    const ent = R.forceEntitlement({ draft, subtype: profile.subtype, classModel, featIds: resolved.feats, featNames: [...autoGrantKeys, ...featDrafts.map(f => nameKey(f.name))], skills: goodSkills, attributes: knownBase, speciesCtx });
+    const ent = await R.forceEntitlement({ draft, subtype: profile.subtype, classModel, featIds: resolved.feats, featNames: [...autoGrantKeys, ...featDrafts.map(f => nameKey(f.name))], skills: goodSkills, attributes: knownBase, speciesCtx });
     const powers = [];
     for (const fp of c.forcePowers) {
       const item = await R.forcePower(fp);
       if (item.status !== 'resolved') defer('FORCE_POWER_UNRESOLVED', 'choices.forcePowers', fp.name, 'force-powers'); else powers.push({ id: item.id, name: fp.name });
     }
-    if (ent.slots >= powers.length && ent.slots > 0) {
+    if (ent?.ok === false) {
+      // The V2 entitlement authority could not be evaluated: that is not a zero. Powers are held as intent, never granted.
+      deferred = { ...(deferred || {}), forcePowers: powers };
+      defer('FORCE_ENTITLEMENT_UNAVAILABLE', 'choices.forcePowers', `Force Power entitlement could not be verified (${ent.error || 'authority unavailable'}); powers held as intent`, 'force-powers');
+    } else if (ent.slots >= powers.length && ent.slots > 0) {
       draft.forcePowers = powers;
       resolved.forcePowers = powers.map(p => p.id);
     } else {
@@ -268,8 +272,12 @@ export async function compileProfile(profile, ctx = {}) {
   for (const e of c.equipment) {
     if (!e.sourceId) { defer('ITEM_WITHOUT_ID', 'choices.equipment', e.name); continue; }
     const item = await R.item(e);
-    if (item.status !== 'resolved') { defer(item.status === 'ambiguous' ? 'ITEM_AMBIGUOUS' : 'ITEM_UNRESOLVED', 'choices.equipment', e.name); continue; }
-    equipment.push({ itemId: item.id, pack: item.pack ?? e.pack, name: e.name, qty: e.qty, provenance: 'galactic-profile' });
+    if (item.status !== 'resolved') {
+      const code = { ambiguous: 'ITEM_AMBIGUOUS', packMismatch: 'ITEM_PACK_MISMATCH', packMissing: 'ITEM_PACK_MISSING' }[item.status] ?? 'ITEM_UNRESOLVED';
+      defer(code, 'choices.equipment', item.status === 'packMismatch' ? `${e.name}: not in ${e.pack} (found in ${item.foundIn.join(', ')})` : e.name);
+      continue;
+    }
+    equipment.push({ itemId: item.id, pack: item.pack, name: e.name, qty: e.qty, provenance: 'galactic-profile' });
   }
   economy = {
     schema: 'swse-profile-economy-v1',

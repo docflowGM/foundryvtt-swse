@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `6f819b2eddadc79e4542e423f9dc7282c92098f6927758ced6d3db046fb52847`
-- Tracked files: **8754**; directories: **682**; graph nodes: **8525**; graph edges: **30023**
+- Source tree digest: `3d76560f2ac4efe8a921dc219fd802fb548a47b5abe01e399d28335c418d2f88`
+- Tracked files: **8761**; directories: **682**; graph nodes: **8532**; graph edges: **30088**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,11 +10,11 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2257 |
-| `docs` | 1667 |
-| `tests` | 1295 |
+| `docs` | 1668 |
+| `tests` | 1300 |
 | `data` | 1110 |
 | `assets` | 929 |
-| `tools` | 603 |
+| `tools` | 604 |
 | `templates` | 513 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -34,8 +34,8 @@
 |---|---:|
 | feats | 785 |
 | vehicles | 776 |
-| progression | 584 |
-| mentor-suggestion | 555 |
+| progression | 588 |
+| mentor-suggestion | 557 |
 | combat | 475 |
 | droids | 467 |
 | talents | 466 |
@@ -47,7 +47,7 @@
 | species | 266 |
 | not-in-census | 229 |
 | actor-core | 214 |
-| galactic-profiles | 210 |
+| galactic-profiles | 211 |
 | games | 185 |
 | store-economy | 180 |
 | customization | 171 |
@@ -161,10 +161,10 @@ data/  (1110)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1667)
+docs/  (1668)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1394)
+  audits/  (1395)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -466,7 +466,7 @@ templates/  (513)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1295)
+tests/  (1300)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
@@ -474,7 +474,7 @@ tests/  (1295)
   helpers/  (35)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (603)
+tools/  (604)
   architecture-census/  (23)
   architecture-context/  (10)
   assets/  (1)

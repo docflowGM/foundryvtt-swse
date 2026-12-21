@@ -1,86 +1,89 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `39cd7450c6ff73ac…` → `6f819b2eddadc79e…`
+Previous source tree `6c17bd4084f06e58…` → `3d76560f2ac4efe8…`
 
 | Change | Count |
 |---|---:|
-| Files added | 3 |
+| Files added | 4 |
 | Files removed | 0 |
-| Files modified | 9 |
+| Files modified | 21 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 51 / 0 |
-| Doctor findings new / resolved | 0 / 0 |
+| Dependency edges added / removed | 31 / 3 |
+| Doctor findings new / resolved | 1 / 0 |
 
 ## Files added
 
-- `tests/progression-finalizer-force-power-budget.test.mjs`
-- `tests/progression-force-training-soldier-entitlement.test.mjs`
-- `tools/progression-offline-bench.mjs`
+- `tests/mentor-aurebesh-typography.test.mjs`
+- `tests/progression-attribute-footer-rail.test.mjs`
+- `tests/progression-global-ask-mentor-footer.test.mjs`
+- `tools/verify-mentor-dialogue-typography.mjs`
 
 ## Files modified
 
-- `data/canonical/feats.json`
-- `data/feat-catalog.json`
-- `data/generated/canonical-prerequisite-index.json`
-- `docs/audits/progression-engine-stabilization.md`
-- `docs/audits/swse-rules-decisions-pending.md`
-- `packs/feats.db`
-- `packs/feats.db.sha256`
-- `scripts/data/authority/feat-prerequisite-authority.js`
-- `tests/ability-engine-acquisition.test.mjs`
+- `scripts/apps/progression-framework/dialogs/attribute-mentor-dialog.js`
+- `scripts/apps/progression-framework/shell/action-footer.js`
+- `scripts/apps/progression-framework/shell/progression-shell.js`
+- `scripts/apps/progression-framework/steps/attribute-step.js`
+- `scripts/apps/progression-framework/steps/mentor-survey-step.js`
+- `scripts/mentor/mentor-translation-integration.js`
+- `scripts/ui/dialogue/aurebesh-translator.js`
+- `scripts/ui/dialogue/dialogue-effects.css`
+- `styles/progression-framework/mentor-rail.css`
+- `styles/progression-framework/shell/footer.css`
+- `styles/progression-framework/shell/rails.css`
+- `styles/progression-framework/steps/attribute-step.css`
+- `styles/progression-framework/steps/mentor-survey-step.css`
+- `templates/apps/progression-framework/action-footer.hbs`
+- `templates/apps/progression-framework/mentor-rail.hbs`
+- `templates/apps/progression-framework/steps/attribute-work-surface.hbs`
+- `templates/apps/progression-framework/steps/mentor-survey-work-surface.hbs`
+- `tests/attribute-mentor-accordion.test.mjs`
+- `tests/mentor-survey-step.test.mjs`
+- `tests/progression-attribute-viewport-density.test.mjs`
+- `tests/store-catalog-foundry-index-identity.test.mjs`
 
 ## Dependency edges added
 
-- `docs/audits/swse-rules-decisions-pending.md -> data/generated/canonical-prerequisite-index.json [source-string-reference]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/apps/progression-framework/shell/progression-finalizer.js [import:dynamic]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/apps/progression-framework/shell/progression-finalizer.js [test-import]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/apps/progression-framework/shell/progression-session.js [import:dynamic]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/apps/progression-framework/shell/progression-session.js [test-import]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/data/classes-db.js [import:dynamic]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/data/classes-db.js [test-import]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/engine/feats/force-training-entitlement-runtime-patches.js [import:dynamic]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/engine/feats/force-training-entitlement-runtime-patches.js [test-import]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/engine/progression/content/progression-content-authority.js [import:dynamic]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/engine/progression/content/progression-content-authority.js [test-import]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/engine/progression/feats/feat-grant-entitlement-resolver.js [import:dynamic]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/engine/progression/feats/feat-grant-entitlement-resolver.js [test-import]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/engine/progression/utils/force-suite-resolution.js [import:dynamic]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/engine/progression/utils/force-suite-resolution.js [test-import]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/engine/progression/utils/snapshot-manager.js [import:dynamic]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/engine/progression/utils/snapshot-manager.js [test-import]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> tests/helpers/recon-fixture.mjs [import:dynamic]`
-- `tests/progression-finalizer-force-power-budget.test.mjs -> tests/helpers/recon-fixture.mjs [test-import]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> scripts/apps/progression-framework/shell/progression-session.js [import:dynamic]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> scripts/apps/progression-framework/shell/progression-session.js [test-import]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> scripts/data/classes-db.js [import:dynamic]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> scripts/data/classes-db.js [test-import]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> scripts/engine/abilities/AbilityEngine.js [import:dynamic]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> scripts/engine/abilities/AbilityEngine.js [test-import]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> scripts/engine/feats/force-training-entitlement-runtime-patches.js [import:dynamic]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> scripts/engine/feats/force-training-entitlement-runtime-patches.js [test-import]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> scripts/engine/progression/feats/feat-grant-entitlement-resolver.js [import:dynamic]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> scripts/engine/progression/feats/feat-grant-entitlement-resolver.js [test-import]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> scripts/engine/progression/utils/force-suite-resolution.js [import:dynamic]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> scripts/engine/progression/utils/force-suite-resolution.js [test-import]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> tests/helpers/recon-fixture.mjs [import:dynamic]`
-- `tests/progression-force-training-soldier-entitlement.test.mjs -> tests/helpers/recon-fixture.mjs [test-import]`
-- `tools/progression-offline-bench.mjs -> scripts/apps/progression-framework/shell/progression-session.js [import:dynamic]`
-- `tools/progression-offline-bench.mjs -> scripts/data/classes-db.js [import:dynamic]`
-- `tools/progression-offline-bench.mjs -> scripts/engine/abilities/AbilityEngine.js [import:dynamic]`
-- `tools/progression-offline-bench.mjs -> scripts/engine/feats/force-training-entitlement-runtime-patches.js [import:dynamic]`
-- `tools/progression-offline-bench.mjs -> scripts/engine/progression/utils/force-suite-resolution.js [import:dynamic]`
-- `tools/progression-offline-bench.mjs -> tests/helpers/foundry-shim/globals.mjs [import:dynamic]`
-- `tools/progression-offline-bench.mjs -> tests/helpers/foundry-shim/register.mjs [import:dynamic]`
-- `tools/progression-offline-bench.mjs -> tests/helpers/recon-fixture.mjs [import:dynamic]`
+- `templates/apps/progression-framework/action-footer.hbs -> scripts/apps/progression-framework/steps/attribute-step.js [ui-action-candidate:action:attribute-auto-assign]`
+- `templates/apps/progression-framework/action-footer.hbs -> scripts/ui/shell/ProgressionSurfaceAdapter.js [ui-action-candidate:action:ask-mentor]`
+- `tests/mentor-aurebesh-typography.test.mjs -> scripts/ui/dialogue/aurebesh-translator.js [import:dynamic]`
+- `tests/mentor-aurebesh-typography.test.mjs -> scripts/ui/dialogue/aurebesh-translator.js [test-import]`
+- `tests/mentor-aurebesh-typography.test.mjs -> scripts/ui/dialogue/dialogue-effects.css [source-string-reference]`
+- `tests/mentor-aurebesh-typography.test.mjs -> styles/progression-framework/shell/rails.css [source-string-reference]`
+- `tests/mentor-aurebesh-typography.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:dynamic]`
+- `tests/mentor-aurebesh-typography.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tests/mentor-survey-step.test.mjs -> templates/apps/progression-framework/steps/mentor-survey-details.hbs [source-string-reference]`
+- `tests/mentor-survey-step.test.mjs -> templates/apps/progression-framework/steps/mentor-survey-details.hbs [template-reference]`
+- `tests/progression-attribute-footer-rail.test.mjs -> scripts/apps/progression-framework/shell/action-footer.js [import:dynamic]`
+- `tests/progression-attribute-footer-rail.test.mjs -> scripts/apps/progression-framework/shell/action-footer.js [test-import]`
+- `tests/progression-attribute-viewport-density.test.mjs -> styles/progression-framework/shell/footer.css [source-string-reference]`
+- `tests/progression-attribute-viewport-density.test.mjs -> templates/apps/progression-framework/action-footer.hbs [source-string-reference]`
+- `tests/progression-attribute-viewport-density.test.mjs -> templates/apps/progression-framework/action-footer.hbs [template-reference]`
+- `tests/progression-attribute-viewport-density.test.mjs -> templates/apps/progression-framework/mentor-rail.hbs [source-string-reference]`
+- `tests/progression-attribute-viewport-density.test.mjs -> templates/apps/progression-framework/mentor-rail.hbs [template-reference]`
+- `tests/progression-attribute-viewport-density.test.mjs -> templates/apps/progression-framework/progression-shell.hbs [source-string-reference]`
+- `tests/progression-attribute-viewport-density.test.mjs -> templates/apps/progression-framework/progression-shell.hbs [template-reference]`
+- `tests/progression-global-ask-mentor-footer.test.mjs -> scripts/apps/progression-framework/shell/action-footer.js [import:static]`
+- `tests/progression-global-ask-mentor-footer.test.mjs -> scripts/apps/progression-framework/shell/action-footer.js [test-import]`
+- `tests/progression-global-ask-mentor-footer.test.mjs -> styles/progression-framework/mentor-rail.css [source-string-reference]`
+- `tests/progression-global-ask-mentor-footer.test.mjs -> styles/progression-framework/shell/footer.css [source-string-reference]`
+- `tests/progression-global-ask-mentor-footer.test.mjs -> templates/apps/progression-framework/action-footer.hbs [source-string-reference]`
+- `tests/progression-global-ask-mentor-footer.test.mjs -> templates/apps/progression-framework/action-footer.hbs [template-reference]`
+- `tests/progression-global-ask-mentor-footer.test.mjs -> templates/apps/progression-framework/mentor-rail.hbs [source-string-reference]`
+- `tests/progression-global-ask-mentor-footer.test.mjs -> templates/apps/progression-framework/mentor-rail.hbs [template-reference]`
+- `tools/verify-mentor-dialogue-typography.mjs -> scripts/ui/dialogue/dialogue-effects.css [source-string-reference]`
+- `tools/verify-mentor-dialogue-typography.mjs -> styles/progression-framework/mentor-rail-stability.css [source-string-reference]`
+- `tools/verify-mentor-dialogue-typography.mjs -> styles/progression-framework/mentor-rail.css [source-string-reference]`
+- `tools/verify-mentor-dialogue-typography.mjs -> styles/progression-framework/shell/rails.css [source-string-reference]`
+
+## Dependency edges removed
+
+- `templates/apps/progression-framework/mentor-rail.hbs -> scripts/ui/shell/ProgressionSurfaceAdapter.js [ui-action-candidate:action:ask-mentor]`
+- `templates/apps/progression-framework/steps/attribute-work-surface.hbs -> scripts/apps/progression-framework/steps/attribute-step.js [ui-action-candidate:action:attribute-override-species-fixed]`
+- `templates/apps/progression-framework/steps/mentor-survey-work-surface.hbs -> scripts/apps/progression-framework/steps/mentor-survey-step.js [ui-action-candidate:action:msurvey-skip-survey]`
+
+## New Doctor findings
+
+- `UNUSED_EXPORT_CANDIDATE scripts/apps/progression-framework/steps/mentor-survey-step.js`
 

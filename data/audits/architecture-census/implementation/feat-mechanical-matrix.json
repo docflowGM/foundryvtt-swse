@@ -19439,9 +19439,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "ability-engine-acquisition.test.mjs",
+     "galactic-profile-final-correctness.test.mjs",
      "galactic-profile-mutation-plan.test.mjs",
-     "galactic-profile-service-integration.test.mjs",
-     "mentor-recommendation-architecture.test.mjs"
+     "galactic-profile-service-integration.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
