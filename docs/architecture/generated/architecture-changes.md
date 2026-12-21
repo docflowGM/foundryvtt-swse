@@ -1,15 +1,15 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `078c780ba19788be…` → `610d7f540e608c4d…`
+Previous source tree `6f819b2eddadc79e…` → `6c17bd4084f06e58…`
 
 | Change | Count |
 |---|---:|
 | Files added | 3 |
 | Files removed | 0 |
-| Files modified | 0 |
+| Files modified | 11 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 37 / 1 |
+| Dependency edges added / removed | 38 / 1 |
 | Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
@@ -18,8 +18,23 @@ Previous source tree `078c780ba19788be…` → `610d7f540e608c4d…`
 - `tests/galactic-profile-final-correctness.test.mjs`
 - `tests/galactic-profile-manual-equivalence.test.mjs`
 
+## Files modified
+
+- `data/audits/architecture-census/implementation/feat-mechanical-matrix.json`
+- `data/galactic-profiles/v3/galactic-profiles.json`
+- `docs/audits/swse-rules-decisions-pending.md`
+- `scripts/apps/progression-framework/shell/progression-finalizer.js`
+- `scripts/apps/progression-framework/shell/progression-session.js`
+- `scripts/engine/progression/profile/galactic-profile-apply.js`
+- `scripts/engine/progression/profile/galactic-profile-compiler.js`
+- `scripts/engine/progression/profile/galactic-profile-resolvers.js`
+- `scripts/engine/progression/profile/galactic-profile-service.js`
+- `tests/helpers/galactic-profile-fixtures.mjs`
+- `tools/build-galactic-profiles.mjs`
+
 ## Dependency edges added
 
+- `scripts/engine/progression/profile/galactic-profile-service.js -> scripts/engine/progression/utils/force-suite-resolution.js [import:dynamic]`
 - `tests/galactic-profile-final-correctness.test.mjs -> data/canonical/weapons.json [source-string-reference]`
 - `tests/galactic-profile-final-correctness.test.mjs -> scripts/apps/progression-framework/shell/progression-finalizer.js [import:dynamic]`
 - `tests/galactic-profile-final-correctness.test.mjs -> scripts/apps/progression-framework/shell/progression-finalizer.js [test-import]`

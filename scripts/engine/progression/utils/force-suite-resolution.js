@@ -192,6 +192,7 @@ export async function resolveForcePowerEntitlements(shell, actor) {
   );
 
   const asFiniteNumber = (value) => {
+    if (value === null || value === undefined || value === '') return null; // Number(null) is 0, not a modifier
     const number = Number(value);
     return Number.isFinite(number) ? number : null;
   };
@@ -676,6 +677,57 @@ export async function resolveForcePowerEntitlements(shell, actor) {
 }
 
 /**
+ * Finalization budget check for Force Power selections (consumed by ProgressionFinalizer before any mutation).
+ *
+ * Uses the same authorities as the Force Power step: resolveForcePowerEntitlements (current-event entitlement: Force
+ * Training packets, the optional Force Sensitivity house setting) and resolveTelekineticProdigyBonusSlots. Uses of an
+ * owned power released for reselection (removeCount) return to the budget exactly as the step's effective budget does.
+ * Previously owned powers are never counted: the draft holds only this event's selections.
+ *
+ * A verified zero is a valid zero. Over budget with a failed sub-resolution is reported as UNVERIFIABLE (fail closed).
+ * @returns {Promise<{ok: boolean, code: string, selected: number, budget: number|null, entitlement?: object, prodigySlots?: number, failures?: string[], message?: string}>}
+ */
+export async function assessForcePowerSelectionBudget(session, actor) {
+  const entries = forceSelectionEntries(session?.draftSelections?.forcePowers ?? session?.getSelection?.('forcePowers'));
+  const selected = entries.reduce((sum, entry) => sum + Math.max(0, Number(entry?.count ?? 1) || 0), 0);
+  const released = entries.reduce((sum, entry) => sum + Math.max(0, Number(entry?.removeCount ?? 0) || 0), 0);
+  if (selected === 0) return { ok: true, code: 'NO_FORCE_POWER_SELECTIONS', selected: 0, budget: null };
+
+  let entitlement;
+  let prodigy;
+  try {
+    entitlement = await resolveForcePowerEntitlements(session, actor);
+    prodigy = resolveTelekineticProdigyBonusSlots(session, actor);
+  } catch (err) {
+    return {
+      ok: false, code: 'FORCE_POWER_ENTITLEMENT_UNVERIFIABLE', selected, budget: null, failures: [err?.message || String(err)],
+      message: 'Your Force Power choices could not be checked against your Force Training. Nothing was changed.',
+    };
+  }
+  const diagnostics = entitlement?.diagnostics || {};
+  const failures = [
+    entitlement?.source === 'error' ? (entitlement.reasons || []).join('; ') || 'entitlement resolver failed' : null,
+    diagnostics.classResolution?.success === false ? `class resolution: ${diagnostics.classResolution.error || diagnostics.classResolution.message}` : null,
+    diagnostics.engineDetection?.success === false ? `force power engine: ${diagnostics.engineDetection.error || diagnostics.engineDetection.message}` : null,
+    diagnostics.forceTrainingEntitlements?.error ? `force training: ${diagnostics.forceTrainingEntitlements.error}` : null,
+    diagnostics.forceSensitivityAccess?.error ? `force sensitivity: ${diagnostics.forceSensitivityAccess.error}` : null,
+  ].filter(Boolean);
+  const prodigySlots = Math.max(0, Number(prodigy?.slots || 0) || 0);
+  const budget = Math.max(0, Number(entitlement?.total || 0) || 0) + prodigySlots + released;
+  if (selected <= budget) return { ok: true, code: 'WITHIN_ENTITLEMENT', selected, budget, entitlement, prodigySlots, failures };
+
+  const unverifiable = failures.length > 0;
+  return {
+    ok: false,
+    code: unverifiable ? 'FORCE_POWER_ENTITLEMENT_UNVERIFIABLE' : 'FORCE_POWER_ENTITLEMENT_EXCEEDED',
+    selected, budget, entitlement, prodigySlots, failures,
+    message: unverifiable
+      ? `Your Force Power choices (${selected}) could not be verified against your Force Training. Nothing was changed.`
+      : `You chose ${selected} Force Power use${selected === 1 ? '' : 's'}, but this ${session?.mode === 'levelup' ? 'level' : 'character'} is entitled to ${budget}. Remove ${selected - budget} on the Force Powers step. Nothing was changed.`,
+  };
+}
+
+/**
  * Resolve Force Secret entitlements from class progression features
  *
  * @param {Object} shell - Progression shell with committedSelections
@@ -995,6 +1047,7 @@ export function resolveForceTechniqueEntitlements(shell, engine, actor) {
 }
 
 export default {
+  assessForcePowerSelectionBudget,
   resolveForcePowerEntitlements,
   resolveForceSecretEntitlements,
   resolveForceTechniqueEntitlements,

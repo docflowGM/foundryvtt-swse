@@ -55,7 +55,8 @@ function getAbilityScore(actor, key, shell = null) {
     ?? (Number.isFinite(Number(draft?.baseValues?.[key])) && Number.isFinite(Number(draft?.speciesMods?.[key]))
       ? Number(draft.baseValues[key]) + Number(draft.speciesMods[key])
       : null);
-  if (Number.isFinite(Number(draftScore))) return Number(draftScore);
+  // null/undefined means no draft score (Number(null) is 0, which is not a score).
+  if (draftScore !== null && draftScore !== undefined && Number.isFinite(Number(draftScore))) return Number(draftScore);
 
   const ability = getAbilityData(actor, key);
   const explicitScore = ability.score ?? ability.total ?? ability.value;
