@@ -1094,15 +1094,19 @@ function buildTalentsTab(context, options = {}) {
     virtual: ability?.virtual === true
   }));
 
+  const talentGroupMeta = context.talentPanel?.groupMeta ?? {};
   const talentGroups = Object.entries(context.talentPanel?.grouped ?? {})
     .map(([label, entries]) => ({
       label,
+      subtitle: talentGroupMeta[label]?.subtitle || '',
+      resolution: talentGroupMeta[label]?.resolution || '',
       count: asArray(entries).length,
       entries: asArray(entries).map((talent) => ({
         id: talent?.id || '',
         name: talent?.name || 'Unnamed Talent',
         source: talent?.source || '',
         description: excerpt(talent?.description, 160),
+        alsoInTrees: asArray(talent?.alsoInTrees),
         virtual: talent?.virtual === true
       }))
     }))

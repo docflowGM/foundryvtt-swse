@@ -10276,3 +10276,8 @@ form.swse-character-sheet-form-root .swse-concept-skill-row__math input,
 .swse-sheet-v2-shell--concept .swse-misc-cell__manual input { width: 56px; }
 .swse-sheet-v2-shell--concept .swse-misc-cell.is-unreconciled > summary strong,
 .swse-sheet-v2-shell--concept .swse-misc-cell__warning { color: oklch(0.72 0.18 60); }
+
+/* Talent tree containers: canonical tree name with its class / resolution subtitle. */
+.swse-sheet-v2-shell--concept .swse-concept-action-group__subtitle { display: block; font-size: 10px; font-weight: 400; letter-spacing: 0.04em; opacity: 0.72; }
+.swse-sheet-v2-shell--concept .swse-concept-action-group__subtitle[data-tree-resolution="unresolved"] { color: oklch(0.72 0.18 60); opacity: 1; }
+.swse-sheet-v2-shell--concept .swse-concept-action-row__also { display: block; font-size: 10px; opacity: 0.65; }

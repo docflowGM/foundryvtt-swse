@@ -33,6 +33,50 @@ import { buildDarkSidePanelContext } from '/systems/foundryvtt-swse/scripts/shee
 import { resolveGrappleBonus } from '/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js';
 
 import { buildDefenseMiscColumn, reportUnreconciledMisc } from './misc-column.js';
+import { TalentTreeDB } from '/systems/foundryvtt-swse/scripts/data/talent-tree-db.js';
+import { sourceIdentityOf } from '/systems/foundryvtt-swse/scripts/data/talent-source-identity.js';
+
+const treeKey = (v) => String(v ?? '').trim().toLowerCase();
+
+/**
+ * Canonical tree membership of an owned talent: its certified source identity -> TalentTreeDB (multi-tree aware). The embedded tree
+ * name is used only when no canonical identity resolves (custom/homebrew talents); a talent with neither is reported unresolved,
+ * never guessed into "General". When a talent belongs to several certified trees, the embedded name (if it is one of them) picks
+ * the container and the others are listed.
+ */
+export function resolveTalentTreeMembership(item) {
+  const embeddedRaw = item?.system?.tree ?? item?.system?.talentTree ?? item?.system?.talent_tree;
+  const embedded = typeof embeddedRaw === 'string' && embeddedRaw.trim() && treeKey(embeddedRaw) !== 'general' ? embeddedRaw.trim() : null;
+  let trees = [];
+  try {
+    const canonicalId = String(sourceIdentityOf(item)?.uuid ?? '').split('.').pop();
+    if (canonicalId && TalentTreeDB?.isBuilt) {
+      trees = TalentTreeDB.getTreeIdsForTalentId(canonicalId).map((id) => TalentTreeDB.get?.(id) ?? TalentTreeDB.byId?.(id)).filter(Boolean);
+    }
+  } catch (_err) { trees = []; }
+  if (trees.length) {
+    const sorted = [...trees].sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    const chosen = (embedded && sorted.find((t) => treeKey(t.name) === treeKey(embedded))) || sorted[0];
+    return { tree: chosen.name, treeSourceId: chosen.sourceId ?? null, alsoInTrees: sorted.filter((t) => t !== chosen).map((t) => t.name), treeResolution: 'canonical' };
+  }
+  if (embedded) return { tree: embedded, treeSourceId: null, alsoInTrees: [], treeResolution: 'embedded' };
+  return { tree: 'Unresolved talent tree', treeSourceId: null, alsoInTrees: [], treeResolution: 'unresolved' };
+}
+
+/** tree source id -> names of the actor's classes that list it (class items' talentTreeSourceIds / talentTreeIds). */
+export function talentTreeClassOwners(items = []) {
+  const owners = new Map();
+  for (const item of items || []) {
+    if (item?.type !== 'class') continue;
+    const ids = [...(item.system?.talentTreeSourceIds ?? []), ...(item.system?.talentTreeIds ?? [])];
+    for (const id of new Set(ids.map(String))) {
+      if (!owners.has(id)) owners.set(id, []);
+      if (!owners.get(id).includes(item.name)) owners.get(id).push(item.name);
+    }
+  }
+  return owners;
+}
+
 
 function safePanelNumber(value, fallback = 0) {
   let candidate = value;
@@ -756,19 +800,31 @@ export class PanelContextBuilder {
     const itemRows = items
       .filter(item => isTalentLikeItem(item))
       .filter(item => !isPlaceholderSheetItem(item, 'talent'))
-      .map(item => RowTransformers.toTalentRow(item, this.sheet.isEditable));
+      .map(item => ({ ...RowTransformers.toTalentRow(item, this.sheet.isEditable), ...resolveTalentTreeMembership(item) }))
+      .map(row => ({ ...row, group: row.tree }));
     const entries = this._appendManifestRows(itemRows, this._manifestExpectedNames('talents'), {
       type: 'talent',
       source: 'Progression Record',
       group: 'Progression Record'
     });
 
-    // Group by tree if available
+    // Group by canonical talent tree (TalentTreeDB membership by certified identity; embedded tree name only for custom content).
     const grouped = {};
+    const groupMeta = {};
+    const classTreeOwners = talentTreeClassOwners(items);
     entries.forEach(entry => {
       const group = entry.group || 'Unclassified';
       grouped[group] ??= [];
       grouped[group].push(entry);
+      if (!groupMeta[group]) {
+        const owners = entry.treeSourceId ? (classTreeOwners.get(entry.treeSourceId) || []) : [];
+        groupMeta[group] = {
+          label: group,
+          subtitle: entry.treeResolution === 'unresolved' ? 'Tree membership could not be verified'
+            : owners.length ? `${owners.join(' / ')} Talent Tree` : 'Talent Tree',
+          resolution: entry.treeResolution || 'embedded'
+        };
+      }
     });
 
     addItemEditorTrace('panel-hydration-talents', {
@@ -781,6 +837,7 @@ export class PanelContextBuilder {
     const panel = {
       entries,
       grouped,
+      groupMeta,
       hasEntries: entries.length > 0,
       totalCount: entries.length,
       emptyMessage: 'No talents known yet.',
