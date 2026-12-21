@@ -1797,10 +1797,10 @@ export class FeatStep extends ProgressionStepPlugin {
     const nameQuery = this._normalizeSearchText(rawQuery);
     const compiled = compileProgressionSearchQuery(rawQuery);
 
-    // Search should be a reliable lookup, not another collapsed category filter.
-    // Use the full evaluated catalog so unavailable feats still appear with their
-    // lock reason; on commit, existing legality checks still prevent illegal picks.
-    const source = this._allFeats?.length ? this._allFeats : this._legalFeats;
+    // Search honours the Available Only / Show All filter: Available Only searches the selectable pool for
+    // this slot; Show All searches the full evaluated catalog, where unavailable feats keep their lock reason
+    // and selection-time legality checks still refuse them.
+    const source = (this._showAll && this._allFeats?.length) ? this._allFeats : this._legalFeats;
     const seen = new Set();
     const scoreMatch = (feat) => {
       if (!this._searchMatchesFeat(feat, compiled)) return 999;
@@ -2257,6 +2257,31 @@ export class FeatStep extends ProgressionStepPlugin {
     return result;
   }
 
+  /**
+   * Re-evaluate one feat's prerequisites against the live actor + pending build, using the same inputs as
+   * _getLegalFeats (the canonical AbilityEngine legality authority). Fails closed when evaluation throws.
+   */
+  async _revalidateFeatPrerequisitesAtSelection(feat, shell) {
+    try {
+      const actor = shell?.actor;
+      if (!actor) return { legal: false, reason: 'No actor to evaluate.' };
+      const pendingAbilityData = this._buildPendingAbilityData(shell);
+      if (this._isLevelupMulticlassStartingFeatSlot(shell)) {
+        this._stripMulticlassStartingFeatPoolFromPending(pendingAbilityData, this._getAllowedMulticlassStartingFeatNames(shell));
+      }
+      const evaluationActor = await this._buildEvaluationActorForPrereqs(actor, shell);
+      const assessment = AbilityEngine.evaluateAcquisition(evaluationActor || actor, feat, pendingAbilityData) || {};
+      if (assessment.legal) return { legal: true };
+      return {
+        legal: false,
+        reason: this._formatUnavailableReason(assessment.missingPrereqs || [], assessment.blockingReasons || [], 'Prerequisites not met'),
+      };
+    } catch (error) {
+      swseLogger.warn('[FeatStep] Selection-time prerequisite revalidation failed', { featName: feat?.name || null, error: error?.message || String(error) });
+      return { legal: false, reason: 'Could not verify this feat\'s prerequisites.' };
+    }
+  }
+
   async _onItemCommittedBase(item, shell) {
     if (!item) return;
 
@@ -2290,6 +2315,20 @@ export class FeatStep extends ProgressionStepPlugin {
     // Repeatable feats such as Force Training can fill multiple picks in the same
     // multi-feat budget. Only toggle them off when there is no remaining slot to add.
     const isTogglingOff = matchingCurrentSelections.length > 0 && !(isRepeatableFeat && hasRemainingMultiSlot);
+    if (!isTogglingOff) {
+      // Selection-time revalidation: the cached availability flag can be stale (pending build edited since the
+      // list was classified, or a direct event dispatch), so re-check the prerequisites against live state.
+      const recheck = await this._revalidateFeatPrerequisitesAtSelection(feat, shell);
+      if (!recheck.legal) {
+        ui.notifications?.warn?.(recheck.reason || localizeProgressionText('SWSE.Progression.Feat.Messages.NotCurrentlyAvailable'));
+        emitFeatStepTrace('ITEM_COMMIT_REJECTED_REVALIDATION', {
+          featId,
+          featName: feat?.name || null,
+          reason: recheck.reason || null,
+        });
+        return;
+      }
+    }
     let nextSelection = isTogglingOff ? null : this._buildCanonicalFeatSelection(feat, shell);
     if (nextSelection) {
       const choiceMeta = FeatChoiceResolver.getChoiceMeta(feat);

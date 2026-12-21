@@ -45,6 +45,11 @@ const CANONICAL_SKILL_DEFS = {
   athletics: { label: 'Athletics', defaultAbility: 'dex', untrained: true, armorPenalty: true, _consolidated: true }
 };
 
+// Compact lowercase form of each canonical key ("usetheforce" -> "useTheForce"); see canonicalizeSkillKey.
+const CANONICAL_SKILL_KEY_BY_COMPACT = Object.freeze(
+  Object.fromEntries(Object.keys(CANONICAL_SKILL_DEFS).map((k) => [k.toLowerCase(), k]))
+);
+
 const SKILL_KEY_ALIASES = {
   'Acrobatics': 'acrobatics',
   'Climb': 'climb',
@@ -112,6 +117,39 @@ function inferLegacyTotal(value) {
   return Number.isFinite(n) ? n : null;
 }
 
+// Canonical skill document ids (packs/skills.db) -> runtime skill keys. Compiled prerequisite structures and some authored data reference
+// skills by these ids; resolving them here keeps every consumer on one table and keeps raw ids out of player-facing text.
+export const CANONICAL_SKILL_ID_TO_KEY = Object.freeze({
+  '2b9e43f710664b31': 'useTheForce',
+  '34a9c3f170eb9f40': 'climb',
+  '35df8faa4878f2c5': 'endurance',
+  '426945d1fc765a5d': 'survival',
+  '43c5941072ec78af': 'perception',
+  '633a13c5fa6101d7': 'treatInjury',
+  '6d2ac22d9fcf402f': 'stealth',
+  '745a5686d6f21e8c': 'mechanics',
+  '8f5e21f92d6d976b': 'useComputer',
+  '9410ce2dfb6cefcb': 'deception',
+  '97f68d85ad68b921': 'jump',
+  'a3855d8f08016487': 'knowledge',
+  'a6c5e98148aad9a9': 'acrobatics',
+  'b554f3e5a55ad53f': 'persuasion',
+  'b8dad0c963f046c6': 'pilot',
+  'c9bf381579013b18': 'gatherInformation',
+  'cb5493f65f0bdb62': 'initiative',
+  'd0b0f5e45327b476': 'ride',
+  'f77c3576d22552fe': 'swim',
+});
+
+/** Player-facing label for a skill key or canonical skill id ("6d2ac22d9fcf402f" -> "Stealth"). Null when unknown. */
+export function skillDisplayLabel(keyOrId) {
+  const raw = String(keyOrId ?? '').trim();
+  if (!raw) return null;
+  const key = CANONICAL_SKILL_ID_TO_KEY[raw] ?? canonicalizeSkillKey(raw);
+  if (key === 'knowledge') return 'Knowledge';
+  return CANONICAL_SKILL_DEFS[key]?.label ?? null;
+}
+
 export function canonicalizeSkillKey(rawKey) {
   if (!rawKey) {
     return null;
@@ -126,6 +164,10 @@ export function canonicalizeSkillKey(rawKey) {
     return null;
   }
 
+  if (CANONICAL_SKILL_ID_TO_KEY[key]) {
+    return CANONICAL_SKILL_ID_TO_KEY[key];
+  }
+
   const knowledgeMatch = key.match(/^Knowledge\s*\((.+)\)$/i);
   if (knowledgeMatch) {
     const suffix = String(knowledgeMatch[1] || '')
@@ -138,8 +180,13 @@ export function canonicalizeSkillKey(rawKey) {
     .replace(/[^a-zA-Z0-9]+(.)/g, (_, ch) => ch.toUpperCase())
     .replace(/[^a-zA-Z0-9]/g, '');
 
+  // Compact lowercase slugs used by authored data ("usetheforce", "treatinjury") name canonical skills too.
+  const compact = CANONICAL_SKILL_KEY_BY_COMPACT[normalized.toLowerCase()];
+  if (compact) return compact;
+
   return normalized ? normalized.charAt(0).toLowerCase() + normalized.slice(1) : null;
 }
+
 
 function normalizeSkillEntry(skillKey, rawValue) {
   const defaultAbility = CANONICAL_SKILL_DEFS[skillKey]?.defaultAbility || '';
