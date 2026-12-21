@@ -61,7 +61,8 @@ function getAbilityModifier(actor, abilityKey, shell = null) {
     const number = Number(value);
     if (Number.isFinite(number)) return number;
   }
-  if (Number.isFinite(Number(draftValue))) return Math.floor((Number(draftValue) - 10) / 2);
+  // A missing draft score is null, and Number(null) is 0: never read it as a score of 0 (that yields -5 and collapses Force Training to its minimum).
+  if (draftValue !== null && draftValue !== undefined && Number.isFinite(Number(draftValue))) return Math.floor((Number(draftValue) - 10) / 2);
 
   // Score reconstruction: system.attributes never carries .total/.value on
   // the real schema (only .base/.racial/.enhancement/.temp), so the

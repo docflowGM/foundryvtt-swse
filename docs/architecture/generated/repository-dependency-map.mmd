@@ -1,30 +1,30 @@
 %% SWSE domain dependency overview: top 45 domain-to-domain static import weights (tests and tools excluded).
-%% sourceTreeDigest 943a64f7273f40800f8ec84876cfccda40e6ea5a372cf0f5bd38ba3068e2dd0d
+%% sourceTreeDigest 6f819b2eddadc79e4542e423f9dc7282c92098f6927758ced6d3db046fb52847
 flowchart LR
   abilities_effects["abilities-effects (125)"]
   actor_core["actor-core (214)"]
   chat["chat (21)"]
   classes["classes (129)"]
-  combat["combat (471)"]
+  combat["combat (475)"]
   equipment["equipment (389)"]
-  feats["feats (784)"]
+  feats["feats (785)"]
   force["force (351)"]
-  galactic_profiles["galactic-profiles (208)"]
+  galactic_profiles["galactic-profiles (210)"]
   games["games (185)"]
   governance["governance (90)"]
   holonet["holonet (89)"]
   houserules["houserules (48)"]
   infrastructure["infrastructure (115)"]
-  mentor_suggestion["mentor-suggestion (553)"]
+  mentor_suggestion["mentor-suggestion (555)"]
   npc_followers["npc-followers (347)"]
-  progression["progression (571)"]
+  progression["progression (584)"]
   rolls["rolls (45)"]
   species["species (266)"]
-  store_economy["store-economy (178)"]
-  talents["talents (464)"]
+  store_economy["store-economy (180)"]
+  talents["talents (466)"]
   ui_shell["ui-shell (428)"]
   vehicles["vehicles (776)"]
-  progression -->|201| infrastructure
+  progression -->|202| infrastructure
   mentor_suggestion -->|107| infrastructure
   combat -->|103| equipment
   ui_shell -->|88| holonet
@@ -32,9 +32,9 @@ flowchart LR
   progression -->|66| mentor_suggestion
   feats -->|64| infrastructure
   combat -->|62| actor_core
+  progression -->|57| actor_core
   feats -->|56| actor_core
-  progression -->|56| actor_core
-  ui_shell -->|51| combat
+  ui_shell -->|52| combat
   combat -->|50| infrastructure
   feats -->|44| combat
   ui_shell -->|40| equipment
@@ -43,13 +43,13 @@ flowchart LR
   force -->|38| infrastructure
   vehicles -->|37| combat
   combat -->|36| vehicles
+  ui_shell -->|34| progression
   combat -->|33| abilities_effects
   progression -->|33| force
   progression -->|32| talents
   combat -->|31| chat
   mentor_suggestion -->|31| progression
   talents -->|31| infrastructure
-  ui_shell -->|31| progression
   progression -->|30| houserules
   abilities_effects -->|29| infrastructure
   governance -->|29| infrastructure
