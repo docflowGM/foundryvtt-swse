@@ -124,30 +124,69 @@ const isUsableDocumentKey = key => {
   return true;
 };
 
+/** Pure: resolve one index entry's verified source identity, or throw with the original cause. Names are never identities. */
+function resolveIndexEntryIdentity(key, entry, pack) {
+  if (!entry || typeof entry !== 'object')
+    throw Object.assign(new Error(`STORE_CATALOG_INDEX_ENTRY_MALFORMED: ${pack} (key ${String(key)})`), { code: 'STORE_CATALOG_INDEX_ENTRY_MALFORMED' });
+  const own = [entry._id, entry.id].filter(v => typeof v === 'string' && v.length > 0);
+  const fromKey = isUsableDocumentKey(key) ? key : null;
+  const candidates = new Set([...own, ...(fromKey ? [fromKey] : [])]);
+  if (candidates.size === 0)
+    throw Object.assign(new Error(`STORE_CATALOG_INDEX_ENTRY_WITHOUT_ID: ${pack} (entry "${String(entry.name ?? '?')}", key ${key === null ? 'n/a' : JSON.stringify(String(key))}, fields: ${Object.keys(entry).slice(0, 12).join(',')})`), { code: 'STORE_CATALOG_INDEX_ENTRY_WITHOUT_ID' });
+  if (candidates.size > 1)
+    throw Object.assign(new Error(`STORE_CATALOG_INDEX_IDENTITY_CONFLICT: ${pack} (entry "${String(entry.name ?? '?')}": ${[...candidates].join(' vs ')})`), { code: 'STORE_CATALOG_INDEX_IDENTITY_CONFLICT' });
+  const rawId = [...candidates][0];
+  if (typeof entry.uuid === 'string' && entry.uuid && !entry.uuid.endsWith(`.${rawId}`))
+    throw Object.assign(new Error(`STORE_CATALOG_INDEX_IDENTITY_CONFLICT: ${pack} (entry "${String(entry.name ?? '?')}": uuid ${entry.uuid} does not end in ${rawId})`), { code: 'STORE_CATALOG_INDEX_IDENTITY_CONFLICT' });
+  return rawId;
+}
+
+const indexPairs = (index) => Array.isArray(index) ? index.map(entry => [null, entry])
+  : (typeof index?.entries === 'function' ? Array.from(index.entries()) : Array.from(index ?? []).map(entry => [null, entry]));
+
 /**
- * Pure: a Foundry compendium index (a Collection/Map keyed by document id, or an array) -> [{ entry, rawId }] with a VERIFIED source identity.
- * The identity is the entry's own `_id` / `id`; when the live index carries it only as the Collection key (Foundry v13/v14 index entries are not
- * guaranteed to repeat it), the key is accepted ONLY if it is a well-formed document key (never a positional index). Disagreeing identities, or an entry `uuid`
- * that does not end in the id, are a conflict. Names are never used as identities. Anything unverifiable throws with the original cause.
+ * Pure, fault-isolated: a Foundry compendium index (a Collection/Map keyed by document id, or an array) -> accepted entries with a VERIFIED
+ * source identity, and quarantined entries with a structured diagnostic. The identity rules are those of resolveIndexEntryIdentity (own
+ * `_id` / `id`, or a well-formed Collection key; conflicts and a `uuid` that does not end in the id are rejected). Two entries resolving to
+ * one identity are both quarantined (neither is trustworthy). Nothing is fabricated: an unverifiable entry is excluded, never renamed.
  */
+export function partitionIndexEntries(index, pack) {
+  const accepted = []; const quarantined = [];
+  const pairs = indexPairs(index);
+  for (const [key, entry] of pairs) {
+    try {
+      accepted.push({ entry, rawId: resolveIndexEntryIdentity(key, entry, pack) });
+    } catch (err) {
+      quarantined.push({ pack, name: String(entry?.name ?? '?'), code: err.code ?? 'STORE_CATALOG_INDEX_ENTRY_INVALID', reason: String(err.message),
+        sourceIdentity: (typeof entry?._id === 'string' && entry._id) || (typeof entry?.id === 'string' && entry.id) || (isUsableDocumentKey(key) ? key : null) });
+    }
+  }
+  const counts = new Map();
+  for (const a of accepted) counts.set(a.rawId, (counts.get(a.rawId) ?? 0) + 1);
+  const kept = [];
+  for (const a of accepted) {
+    if (counts.get(a.rawId) > 1) {
+      quarantined.push({ pack, name: String(a.entry?.name ?? '?'), code: 'STORE_CATALOG_INDEX_DUPLICATE_IDENTITY', reason: `STORE_CATALOG_INDEX_DUPLICATE_IDENTITY: ${pack} (${a.rawId} is claimed by ${counts.get(a.rawId)} entries)`, sourceIdentity: a.rawId });
+    } else kept.push(a);
+  }
+  return { accepted: kept, quarantined, total: pairs.length };
+}
+
+/**
+ * Pure: is a pack's identity failure systemic (the source cannot provide reliable identities) rather than isolated data defects?
+ * Systemic when nothing verified, or when at least half of the entries failed (and at least two did). A systemic source is reported
+ * unavailable -- never shown as a healthy pack with most of its stock silently missing.
+ */
+export function isSystemicIndexFailure({ accepted, quarantined, total }) {
+  if (!quarantined.length) return false;
+  if (!accepted.length) return true;
+  return quarantined.length >= 2 && quarantined.length * 2 >= total;
+}
+
+/** Strict form (callers that must not accept any unverifiable entry): the first quarantined entry's original error is thrown. */
 export function indexEntriesWithIdentity(index, pack) {
-  const pairs = Array.isArray(index) ? index.map(entry => [null, entry])
-    : (typeof index?.entries === 'function' ? Array.from(index.entries()) : Array.from(index ?? []).map(entry => [null, entry]));
-  return pairs.map(([key, entry]) => {
-    if (!entry || typeof entry !== 'object')
-      throw new Error(`STORE_CATALOG_INDEX_ENTRY_MALFORMED: ${pack} (key ${String(key)})`);
-    const own = [entry._id, entry.id].filter(v => typeof v === 'string' && v.length > 0);
-    const fromKey = isUsableDocumentKey(key) ? key : null;
-    const candidates = new Set([...own, ...(fromKey ? [fromKey] : [])]);
-    if (candidates.size === 0)
-      throw new Error(`STORE_CATALOG_INDEX_ENTRY_WITHOUT_ID: ${pack} (entry "${String(entry.name ?? '?')}", key ${key === null ? 'n/a' : JSON.stringify(String(key))}, fields: ${Object.keys(entry).slice(0, 12).join(',')})`);
-    if (candidates.size > 1)
-      throw new Error(`STORE_CATALOG_INDEX_IDENTITY_CONFLICT: ${pack} (entry "${String(entry.name ?? '?')}": ${[...candidates].join(' vs ')})`);
-    const rawId = [...candidates][0];
-    if (typeof entry.uuid === 'string' && entry.uuid && !entry.uuid.endsWith(`.${rawId}`))
-      throw new Error(`STORE_CATALOG_INDEX_IDENTITY_CONFLICT: ${pack} (entry "${String(entry.name ?? '?')}": uuid ${entry.uuid} does not end in ${rawId})`);
-    return { entry, rawId };
-  });
+  const pairs = indexPairs(index);
+  return pairs.map(([key, entry]) => ({ entry, rawId: resolveIndexEntryIdentity(key, entry, pack) }));
 }
 
 async function loadDroidCertification() {
@@ -158,38 +197,82 @@ async function loadDroidCertification() {
 
 async function buildCatalog() {
   const items = [];
-  const metadata = { version: 8, loadedAt: Date.now(), packsUsed: [], missingPacks: [], uncertifiedDroids: 0, unclassified: 0, vehicleCatalog: { complete: false, error: null } };
+  const metadata = { version: 9, loadedAt: Date.now(), packsUsed: [], missingPacks: [], uncertifiedDroids: 0, unclassified: 0,
+    vehicleCatalog: { complete: false, error: null }, sources: [], quarantined: [], health: 'ok' };
   let certified = null;
 
+  // Fault isolation: one unverifiable entry is quarantined and its pack keeps loading; a pack that cannot provide reliable identities
+  // (or is missing, or fails to index) is reported unavailable at the source level. Purchases still verify identity at hydration.
   for (const spec of STORE_ITEM_DOMAINS) {
     for (const pack of spec.packs) {
+      const source = { pack, domain: spec.domain, status: 'ok', available: 0, excluded: 0, reason: null };
+      metadata.sources.push(source);
       const compendium = game.packs.get(pack);
-      if (!compendium || compendium.documentName !== spec.documentName) { metadata.missingPacks.push(pack); continue; }
+      if (!compendium || compendium.documentName !== spec.documentName) {
+        metadata.missingPacks.push(pack);
+        Object.assign(source, { status: 'unavailable', reason: 'STORE_CATALOG_SOURCE_PACK_UNAVAILABLE' });
+        continue;
+      }
       metadata.packsUsed.push(pack);
       const fields = [...INDEX_SYSTEM_KEYS[spec.domain].map(k => `system.${k}`), 'name', 'img', 'type'];
-      for (const { entry, rawId } of indexEntriesWithIdentity(await compendium.getIndex({ fields }), pack)) {
-        if (spec.domain === 'droid') {
-          certified ??= await loadDroidCertification();
-          // Retail eligibility = source identity + import acceptance (NOT mechanical certification). The live index must still
-          // match the pinned identity (id, name, degree); content hashes are enforced at the source-validation boundary.
-          const pin = certified.records?.[rawId];
-          if (pin?.certified !== true || pin.name !== entry.name || pin.degree !== (entry.system?.degree ?? null)) { metadata.uncertifiedDroids += 1; continue; }
-        }
-        items.push(buildIndexedListing(entry, { domain: spec.domain, pack, rawId }));
+      let partition;
+      try {
+        partition = partitionIndexEntries(await compendium.getIndex({ fields }), pack);
+      } catch (err) {
+        Object.assign(source, { status: 'unavailable', reason: `STORE_CATALOG_SOURCE_INDEX_FAILED: ${String(err?.message ?? err)}` });
+        continue;
       }
+      if (isSystemicIndexFailure(partition)) {
+        Object.assign(source, { status: 'unavailable', excluded: partition.total,
+          reason: `STORE_CATALOG_SOURCE_IDENTITIES_UNRELIABLE: ${partition.quarantined.length} of ${partition.total} index entries have no verifiable identity (first: ${partition.quarantined[0]?.reason ?? 'n/a'})` });
+        metadata.quarantined.push(...partition.quarantined);
+        continue;
+      }
+      metadata.quarantined.push(...partition.quarantined);
+      source.excluded = partition.quarantined.length;
+      const staged = [];
+      try {
+        for (const { entry, rawId } of partition.accepted) {
+          if (spec.domain === 'droid') {
+            certified ??= await loadDroidCertification();
+            // Retail eligibility = source identity + import acceptance (NOT mechanical certification). The live index must still
+            // match the pinned identity (id, name, degree); content hashes are enforced at the source-validation boundary.
+            const pin = certified.records?.[rawId];
+            if (pin?.certified !== true || pin.name !== entry.name || pin.degree !== (entry.system?.degree ?? null)) { metadata.uncertifiedDroids += 1; continue; }
+          }
+          try {
+            staged.push(buildIndexedListing(entry, { domain: spec.domain, pack, rawId }));
+          } catch (err) {
+            source.excluded += 1;
+            metadata.quarantined.push({ pack, name: String(entry?.name ?? '?'), code: 'STORE_CATALOG_LISTING_INVALID', reason: String(err?.message ?? err), sourceIdentity: rawId });
+          }
+        }
+      } catch (err) {
+        // Droid certification unavailable: the droid source cannot be verified, so none of it is offered.
+        Object.assign(source, { status: 'unavailable', excluded: partition.total, reason: String(err?.message ?? err) });
+        continue;
+      }
+      items.push(...staged);
+      source.available = staged.length;
+      if (source.excluded) source.status = 'partial';
     }
   }
 
-  // Every listed item/droid pack is an explicit canonical Store source, not an optional source.
-  // A missing or wrong-document-type pack must not present a partial inventory as a valid catalog.
-  // The vehicle catalog is separate: its failure is reported explicitly and does not block item browsing.
-  if (metadata.missingPacks.length) {
-    const err = new Error(`STORE_CATALOG_REQUIRED_PACKS_UNAVAILABLE: ${metadata.missingPacks.join(', ')}`);
-    err.code = 'STORE_CATALOG_REQUIRED_PACKS_UNAVAILABLE';
-    err.missingPacks = [...metadata.missingPacks];
+  if (!metadata.sources.some(s => s.status !== 'unavailable')) {
+    const err = new Error(`STORE_CATALOG_UNAVAILABLE: no Store source could be loaded (${metadata.sources.map(s => `${s.pack}: ${s.reason}`).join('; ')})`);
+    err.code = 'STORE_CATALOG_UNAVAILABLE';
+    err.sources = metadata.sources;
     throw err;
   }
+  const unhealthy = metadata.sources.filter(s => s.status !== 'ok');
+  if (unhealthy.length) metadata.health = unhealthy.some(s => s.status === 'unavailable') ? 'degraded' : 'partial';
+  if (unhealthy.length) {
+    try {
+      if (game.user?.isGM) ui?.notifications?.warn?.(`SWSE Store: ${unhealthy.length} source(s) incomplete, ${metadata.quarantined.length} item(s) excluded. Other stock remains available; see the Store catalog diagnostic.`);
+    } catch (_e) { /* no UI */ }
+  }
 
+  // The vehicle catalog is separate: its failure is reported explicitly and does not block item browsing.
   try {
     const { VehiclePackDataLoader } = await import('/systems/foundryvtt-swse/scripts/core/vehicle-pack-data-loader.js');
     const vehicles = await VehiclePackDataLoader.loadVehicleIndex();

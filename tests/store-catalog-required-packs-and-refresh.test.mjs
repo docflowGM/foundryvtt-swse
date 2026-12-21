@@ -13,25 +13,26 @@ installFoundryShimGlobals({game: {
 }});
 const catalog = await import('/systems/foundryvtt-swse/scripts/engine/store/store-catalog.js');
 
-// These are REQUIRED data sources; the vehicle loader is an independently reported optional domain.
-test('missing canonical packs fail before any partial inventory is returned', async () => {
+// Owner direction (shakedown, 2026-12-21): Store sources are fault-isolated. A missing or wrong-type pack is reported unavailable at the
+// source level; only when NO source can load is the catalog unavailable (never an empty catalog presented as healthy).
+test('when every canonical pack is missing, the catalog is unavailable and names each source', async () => {
   const original = game.packs;
   try {
     game.packs = new Map();
     await assert.rejects(() => catalog.loadStoreCatalog({refresh: true}),
-      err => err?.code === 'STORE_CATALOG_REQUIRED_PACKS_UNAVAILABLE'
-        && catalog.STORE_ITEM_DOMAINS.every(domain => domain.packs.every(pack => err.missingPacks.includes(pack))));
-    await assert.rejects(() => catalog.loadStoreCatalog(), /STORE_CATALOG_REQUIRED_PACKS_UNAVAILABLE/);
+      err => err?.code === 'STORE_CATALOG_UNAVAILABLE'
+        && catalog.STORE_ITEM_DOMAINS.every(domain => domain.packs.every(pack => err.sources.some(s => s.pack === pack && s.status === 'unavailable' && s.reason === 'STORE_CATALOG_SOURCE_PACK_UNAVAILABLE'))));
+    await assert.rejects(() => catalog.loadStoreCatalog(), /STORE_CATALOG_UNAVAILABLE/);
   } finally {
     game.packs = original;
   }
 });
 
-test('wrong compendium document type also fails closed', async () => {
+test('wrong compendium document type is an unavailable source, never accepted stock', async () => {
   const original = game.packs;
   try {
     game.packs = {get: () => ({ documentName: 'Macro' })};
-    await assert.rejects(() => catalog.loadStoreCatalog({refresh: true}), /STORE_CATALOG_REQUIRED_PACKS_UNAVAILABLE/);
+    await assert.rejects(() => catalog.loadStoreCatalog({refresh: true}), /STORE_CATALOG_UNAVAILABLE/);
   } finally {
     game.packs = original;
   }

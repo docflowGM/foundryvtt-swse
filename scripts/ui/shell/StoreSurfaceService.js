@@ -892,6 +892,7 @@ export class StoreSurfaceService {
         hasMoreItems,
         nextRenderLimit: Math.min(visibleItems.length, renderLimit + 36),
         credits,
+        catalogHealth: buildCatalogHealthView(storeInstance.storeInventory?.metadata, game?.user?.isGM === true),
         cartCount: checkoutState.cartCount,
         cartTotal,
         cartEntries: rawCartEntries,
@@ -968,4 +969,28 @@ export class StoreSurfaceService {
       return { id: 'store', title: 'Rendarr\'s Outfitters', error: 'The Store could not be displayed.', errorCanRetry: true, errorDiagnostic: String(err?.message ?? err).slice(0, 400), errorIsGM: game?.user?.isGM === true };
     }
   }
+}
+
+/**
+ * Pure: the Store surface's catalog-health notice. Null when every source loaded cleanly. Players see counts; the GM also sees the
+ * per-source reason and the excluded items (pack, name, cause) -- the same diagnostics the catalog recorded, nothing recomputed.
+ */
+export function buildCatalogHealthView(metadata, isGM = false) {
+  if (!metadata || !Array.isArray(metadata.sources)) return null;
+  const unhealthy = metadata.sources.filter((s) => s.status && s.status !== 'ok');
+  const quarantined = Array.isArray(metadata.quarantined) ? metadata.quarantined : [];
+  if (!unhealthy.length && !quarantined.length) return null;
+  const unavailable = unhealthy.filter((s) => s.status === 'unavailable').length;
+  const summary = [
+    quarantined.length ? `${quarantined.length} item${quarantined.length === 1 ? '' : 's'} could not be verified and ${quarantined.length === 1 ? 'is' : 'are'} not for sale` : null,
+    unavailable ? `${unavailable} stock source${unavailable === 1 ? ' is' : 's are'} unavailable` : null,
+  ].filter(Boolean).join('; ');
+  return {
+    status: metadata.health || (unavailable ? 'degraded' : 'partial'),
+    summary: `${summary}. All other verified stock is available.`,
+    isGM,
+    sources: isGM ? unhealthy.map((s) => ({ pack: s.pack, status: s.status, available: s.available ?? 0, excluded: s.excluded ?? 0, reason: s.reason || null })) : [],
+    excluded: isGM ? quarantined.slice(0, 50).map((q) => ({ pack: q.pack, name: q.name, code: q.code, sourceIdentity: q.sourceIdentity || null })) : [],
+    excludedOverflow: isGM ? Math.max(0, quarantined.length - 50) : 0,
+  };
 }

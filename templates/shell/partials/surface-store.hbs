@@ -17,6 +17,24 @@
   </div>
   {{else if vm.storeContext}}
 
+  {{#if vm.catalogHealth}}
+  <div class="swse-store-surface__catalog-health" data-catalog-health="{{vm.catalogHealth.status}}" role="status">
+    <i class="fas fa-circle-exclamation"></i>
+    <span>{{vm.catalogHealth.summary}}</span>
+    <button type="button" class="swse-store-surface__retry" data-action="store-retry">Retry</button>
+    {{#if vm.catalogHealth.isGM}}
+    <details class="swse-store-surface__catalog-health-detail">
+      <summary>Catalog diagnostic</summary>
+      <ul>
+        {{#each vm.catalogHealth.sources}}<li><code>{{pack}}</code> — {{status}} ({{available}} available, {{excluded}} excluded){{#if reason}}: {{reason}}{{/if}}</li>{{/each}}
+        {{#each vm.catalogHealth.excluded}}<li>{{name}} <code>{{pack}}</code> {{code}}{{#if sourceIdentity}} ({{sourceIdentity}}){{/if}}</li>{{/each}}
+        {{#if vm.catalogHealth.excludedOverflow}}<li>…and {{vm.catalogHealth.excludedOverflow}} more</li>{{/if}}
+      </ul>
+    </details>
+    {{/if}}
+  </div>
+  {{/if}}
+
   {{!-- Store splash is intentionally bypassed for stability. Deprecated path retained in templates/apps/store/store-splash.hbs. --}}
   <section class="swse-store-surface"
            data-theme="{{vm.sheetTheme}}"

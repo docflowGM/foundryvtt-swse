@@ -33,6 +33,27 @@
   letter-spacing: 0.2em;
 }
 
+/* Catalog health: some stock excluded or a source unavailable; the rest of the Store works normally. */
+.swse-store-surface__catalog-health {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-bottom: 1px solid oklch(0.45 0.12 75 / 0.5);
+  color: oklch(0.80 0.13 80);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.swse-store-surface__catalog-health-detail {
+  flex-basis: 100%;
+  max-height: 160px;
+  overflow: auto;
+  font-size: 10px;
+  color: oklch(0.72 0.06 200);
+}
+.swse-store-surface__catalog-health-detail ul { margin: 4px 0 0; padding-left: 16px; }
+
 /* ═══ HUD bar ═══ */
 .swse-store-surface__hud {
   display: flex;
