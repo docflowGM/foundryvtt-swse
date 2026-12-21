@@ -137,12 +137,8 @@
 }
 
 @keyframes forcevision-flicker {
-  0%, 100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 0.25;
-  }
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.25; }
 }
 
 .revealed-forcevision {
@@ -154,14 +150,8 @@
 }
 
 @keyframes forcevision-glow {
-  0% {
-    opacity: 0;
-    text-shadow: 0 0 2px rgba(0, 217, 255, 0.2);
-  }
-  100% {
-    opacity: 1;
-    text-shadow: 0 0 10px rgba(0, 217, 255, 0.4), 0 0 20px rgba(127, 179, 213, 0.2);
-  }
+  0% { opacity: 0; text-shadow: 0 0 2px rgba(0, 217, 255, 0.2); }
+  100% { opacity: 1; text-shadow: 0 0 10px rgba(0, 217, 255, 0.4), 0 0 20px rgba(127, 179, 213, 0.2); }
 }
 
 /* ===== INTERACTIVE STATES ===== */
@@ -171,37 +161,122 @@
   transition: all 0.2s ease;
 }
 
-.aurebesh-dialogue-wrapper[data-skippable="true"]:hover {
-  filter: brightness(1.05);
+.aurebesh-dialogue-wrapper[data-skippable="true"]:hover { filter: brightness(1.05); }
+
+/*
+ * Stable-glyph cinematic decode. Existing mentor color presets continue to
+ * style the source and destination layers; no additional font is introduced.
+ * The grid tracks the wider of both glyphs, preventing horizontal movement
+ * when the fonts have different metrics.
+ */
+.aurebesh-dialogue-wrapper--stable {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-/* Accessibility: reduced motion */
+.aurebesh-reveal-visual { white-space: inherit; }
+.aurebesh-reveal-word { display: inline; white-space: normal; }
+
+.aurebesh-reveal-cell {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: max-content;
+  grid-template-rows: minmax(1em, auto);
+  vertical-align: baseline;
+  white-space: nowrap;
+  isolation: isolate;
+}
+
+.aurebesh-reveal-source,
+.aurebesh-reveal-target {
+  grid-column: 1;
+  grid-row: 1;
+  white-space: pre;
+  pointer-events: none;
+  transition: opacity 145ms ease-out, filter 145ms ease-out, transform 145ms ease-out;
+}
+
+.aurebesh-reveal-source {
+  opacity: 0.75;
+  user-select: none;
+  transform: translateY(0);
+}
+
+.aurebesh-reveal-target {
+  opacity: 0;
+  user-select: text;
+  filter: blur(2px);
+  transform: translateY(0.12em);
+}
+
+/* A legacy Force-vision keyframe also animates opacity. On glyph layers,
+ * that would expose untranslated Basic before the scan reaches its cell. */
+.aurebesh-reveal-target.revealed-forcevision { animation: none; }
+
+.aurebesh-reveal-cell.is-revealed > .aurebesh-reveal-source {
+  opacity: 0;
+  user-select: text;
+  filter: blur(2px);
+  transform: translateY(-0.12em);
+}
+
+.aurebesh-reveal-cell.is-revealed > .aurebesh-reveal-target {
+  opacity: 1;
+  filter: none;
+  transform: translateY(0);
+}
+
+/* The decoding edge follows the current glyph, including wrapped lines. */
+.aurebesh-reveal-cell.is-decoding::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -1px;
+  width: 2px;
+  background: currentColor;
+  color: var(--swse-accent, #00d9ff);
+  box-shadow: 0 0 6px currentColor, 0 0 12px currentColor;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* The visual layers cannot be exposed as two duplicate spoken sentences. */
+.aurebesh-reveal-announcement {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.aurebesh-dialogue-wrapper--stable[data-reveal-state="complete"] { cursor: text; }
+.aurebesh-dialogue-wrapper--stable[data-reveal-state="complete"]:hover { filter: none; }
+
+.aurebesh-dialogue-wrapper--stable:focus-visible {
+  outline: 2px solid var(--swse-accent, #00d9ff);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Both CSS and JS honor the user preference. No invisible Aurebesh remains. */
 @media (prefers-reduced-motion: reduce) {
-  .aurebesh-cursor {
-    animation: none;
-    opacity: 0.5;
-  }
+  .aurebesh-cursor { animation: none; opacity: 0.5; }
+  .aurebesh-mentor, .aurebesh-sith, .aurebesh-droid,
+  .aurebesh-holocron, .aurebesh-forcevision, .revealed-forcevision { animation: none; }
 
-  .aurebesh-mentor,
-  .aurebesh-sith,
-  .aurebesh-droid,
-  .aurebesh-holocron,
-  .aurebesh-forcevision {
-    animation: none;
-  }
-
-  .revealed-forcevision {
-    animation: none;
-  }
-
-  .aurebesh-dialogue-wrapper {
-    /* Show everything instantly */
-  }
+  .aurebesh-reveal-source { opacity: 0 !important; }
+  .aurebesh-reveal-target { opacity: 1 !important; filter: none !important; transform: none !important; }
+  .aurebesh-reveal-cell.is-decoding::after { display: none; }
+  .aurebesh-reveal-source, .aurebesh-reveal-target { transition: none !important; }
 }
 
-/* Print styles (hide animation indicators) */
 @media print {
-  .aurebesh-cursor {
-    display: none;
-  }
+  .aurebesh-cursor, .aurebesh-reveal-cell.is-decoding::after { display: none; }
+  .aurebesh-reveal-source { opacity: 0; }
+  .aurebesh-reveal-target { opacity: 1; filter: none; transform: none; }
 }

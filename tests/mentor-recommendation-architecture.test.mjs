@@ -536,10 +536,18 @@ const rec = (targetId, dialogue = `${targetId} suits this build.`) => Object.fre
   const translator = fs.readFileSync(path.join(ROOT, 'scripts/ui/dialogue/aurebesh-translator.js'), 'utf8');
   assert.match(translator, /static _generations = new WeakMap\(\)/, 'no generation token on the translator');
   assert.match(translator, /_isSuperseded\(/, 'the reveal loop has no supersession check');
-  // The check must happen inside the per-character loop, not only around it.
-  const loop = translator.slice(translator.indexOf('for (let i = 0; i < chars.length'));
-  assert.match(loop.slice(0, 400), /if \(superseded\(\)\) return;/,
-    'the per-character reveal loop does not stop when superseded');
+  // The modern stable-glyph renderer replaces the old per-character HTML
+  // reconstruction. Both the frame tick and its catch-up loop must stop when
+  // the current message is skipped, aborted, or superseded. Behavioral
+  // cancellation is also covered by mentor-aurebesh-stable-reveal.test.mjs.
+  const revealStart = translator.indexOf('static _animateReveal(');
+  const guardStart = translator.indexOf('static _isSuperseded(', revealStart);
+  assert.ok(revealStart > -1 && guardStart > revealStart, 'the frame reveal loop is missing');
+  const reveal = translator.slice(revealStart, guardStart);
+  assert.match(reveal, /if \(settled \|\| shouldStop\(\) \|\| !isCurrent\(\) \|\| signal\?\.aborted\) return finish\(\);/,
+    'frame tick does not stop after cancellation or supersession');
+  assert.match(reveal, /while \(index < target\) \{[\s\S]*?if \(shouldStop\(\) \|\| !isCurrent\(\) \|\| signal\?\.aborted\) return finish\(\);/,
+    'catch-up loop writes glyphs after cancellation or supersession');
 
   const integration = fs.readFileSync(path.join(ROOT, 'scripts/mentor/mentor-translation-integration.js'), 'utf8');
   assert.match(integration, /signal,/, 'the abort signal is not forwarded to the translator');
@@ -854,11 +862,13 @@ const rec = (targetId, dialogue = `${targetId} suits this build.`) => Object.fre
 
   const translator = fs.readFileSync(path.join(ROOT, 'scripts/ui/dialogue/aurebesh-translator.js'), 'utf8');
   assert.match(translator, /supersededFramesAfterAbort: 0/);
-  // The superseded-frame counter must be measured after the DOM write, or it
-  // would be a formality that can never trip.
-  assert.match(translator,
-    /container\.innerHTML = this\._buildMarkup\(revealed[\s\S]{0,400}supersededFramesAfterAbort \+= 1/,
-    'supersededFramesAfterAbort must be measured after the write it guards');
+  // Instrument the stable-glyph DOM mutation, not the retired innerHTML
+  // typewriter. The diagnostic counter must be sampled immediately AFTER a
+  // glyph becomes revealed so a write made by an obsolete frame is observable.
+  const animated = translator.slice(translator.indexOf('static _animateReveal('), translator.indexOf('static _isSuperseded('));
+  assert.match(animated,
+    /glyph\.classList\.add\('is-revealed'\);[\s\S]{0,250}this\._stats\.supersededFramesAfterAbort \+= 1/,
+    'supersededFramesAfterAbort must be measured after the stable-glyph write it guards');
 }
 
 /* ------------------------------------------------------------------ *

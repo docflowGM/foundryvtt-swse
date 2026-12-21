@@ -1,0 +1,64 @@
+name: SWSE CI Failure Triage
+
+# Temporary developer diagnostic: provides full failing subtest output quickly
+# while the required rolling-system-validation workflow continues unchanged.
+# Only runs on the working feature branch, never on main.
+on:
+  push:
+    branches: [feat/aurebesh-stable-glyph-reveal]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  focused-failures:
+    name: Focused CI failure diagnostics
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Reproduce known failing tests with full output
+        shell: bash
+        run: |
+          set +e
+          failed=0
+          for file in \
+            tests/mentor-recommendation-architecture.test.mjs \
+            tests/mentor-aurebesh-stable-reveal.test.mjs \
+            tests/class-realignment-iv-wave-b-target-observation.test.mjs \
+            tests/galactic-profile-softlock-repair.test.mjs \
+            tests/h1-module-review-current.test.mjs \
+            tests/skill-engine-r0-caller-census.test.mjs \
+            tests/store-catalog-foundry-index-identity.test.mjs; do
+            echo "::group::${file}"
+            node "${file}" 2>&1
+            exit_code=$?
+            echo "DIAGNOSTIC: ${file} => ${exit_code}"
+            if [ ${exit_code} -ne 0 ]; then failed=$((failed+1)); fi
+            echo "::endgroup::"
+          done
+          echo "Focused diagnostic failures: ${failed}"
+          test "${failed}" -eq 0
+      - name: Rebuild H1 audit evidence (in-memory branch diagnostic only)
+        if: always()
+        shell: bash
+        run: |
+          node tools/architecture-census/h1-module-review.mjs --write
+          git diff --stat -- data/audits/architecture-census/implementation/module-disposition-ledger.json data/audits/architecture-census/implementation/module-disposition-evidence.json docs/audits/h1-module-disposition-review.md
+          git diff --check
+      - name: Upload regenerated H1 evidence for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: swse-h1-generated-evidence
+          if-no-files-found: error
+          retention-days: 3
+          path: |
+            data/audits/architecture-census/implementation/module-disposition-ledger.json
+            data/audits/architecture-census/implementation/module-disposition-evidence.json
+            docs/audits/h1-module-disposition-review.md
