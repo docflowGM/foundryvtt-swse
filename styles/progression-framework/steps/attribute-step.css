@@ -715,8 +715,7 @@
 
 .prog-attr-v2-header,
 .prog-attr-v2-methods,
-.prog-attr-v2-pool,
-.prog-attr-v2-dock {
+.prog-attr-v2-pool {
   border: 1px solid var(--attr-v2-line);
   background: var(--attr-v2-panel);
   box-shadow: inset 0 0 22px rgba(18, 234, 255, 0.045);
@@ -1200,53 +1199,6 @@
   border-top: 1px dashed rgba(25, 234, 255, 0.22);
 }
 
-/* DENSITY PASS: the dock (Point Budget + Lock Attributes) is the one region
-   that must never require hunting for -- sticky to the bottom of the
-   surface's own scroll container (NOT the browser viewport) so it stays
-   visible as a resilience fallback on short viewports, while normal desktop
-   sizing keeps it in-flow and visible without any scrolling at all. */
-.prog-attr-v2-dock {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 10px;
-  align-items: center;
-  padding: 7px 10px;
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-  box-shadow: 0 -6px 14px rgba(0, 0, 0, 0.35), inset 0 0 22px rgba(18, 234, 255, 0.045);
-}
-.prog-attr-v2-meter-label {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  color: var(--attr-v2-cyan);
-  font-size: 9px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.prog-attr-v2-meter-label b { color: var(--attr-v2-text); }
-.prog-attr-v2-meter-bar {
-  position: relative;
-  height: 5px;
-  margin-top: 4px;
-  border: 1px solid rgba(25, 234, 255, 0.28);
-  background: rgba(0, 0, 0, 0.42);
-  overflow: hidden;
-}
-.prog-attr-v2-meter-bar i {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, rgba(25, 234, 255, 0.35), var(--attr-v2-cyan));
-}
-.prog-attr-v2-meter em { font-size: 9px; }
-.prog-attr-v2-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-}
 .prog-attr-v2-btn i { margin-right: 5px; }
 .prog-attr-v2-btn {
   padding: 6px 9px;
@@ -1277,15 +1229,17 @@
    the summary/detail rails are accounted for. 3 columns by default; an
    intermediate 2-column mode before collapsing to 1 (each cluster keeps its
    own grid, so group boundaries are preserved at 2 columns). */
-@container prog-attr-v2 (max-width: 850px) {
+/* The center workspace is narrower than the outer Foundry window.
+   A 3-up row is usable down to ~660px; collapsing at 850px hid half the board
+   unnecessarily. Keep the vertical one-column fallback only for tiny panes. */
+@container prog-attr-v2 (max-width: 660px) {
   .prog-attr-v2-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@container prog-attr-v2 (max-width: 600px) {
+@container prog-attr-v2 (max-width: 390px) {
   .prog-attr-v2-layout { grid-template-columns: 1fr; }
   .prog-attr-v2-cells { grid-template-columns: 1fr; }
   .prog-attr-v2-methods { grid-template-columns: 1fr 1fr; }
-  .prog-attr-v2-dock { grid-template-columns: 1fr; }
 }
 
 /* Fallback for browsers/contexts without container query support: keep the
@@ -1297,7 +1251,6 @@
     .prog-attr-v2-layout { grid-template-columns: 1fr; }
     .prog-attr-v2-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .prog-attr-v2-methods { grid-template-columns: 1fr 1fr; }
-    .prog-attr-v2-dock { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 620px) {
@@ -1509,4 +1462,29 @@
   font: 700 20px/1 var(--font-display, 'Orbitron', sans-serif);
   box-shadow: 0 0 20px rgba(83, 255, 160, 0.4);
   pointer-events: none;
+}
+
+/* Attribute surface cleanup: legacy cached work templates may still contain
+   the obsolete 03/long-title panel. Hide it rather than letting it push
+   the method selector and score grid out of view. The canonical HBS no longer
+   renders this header. Scoped to attribute surface only; no shell chrome. */
+.progression-shell .prog-attribute-surface--v2 > .prog-attr-v2-header {
+  display: none !important;
+}
+
+/* Method selection stays first; reroll remains near its generation method,
+   while shared shell action-footer owns all remaining allocation actions. */
+.prog-attribute-surface--v2 .prog-attr-v2-method-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 5px;
+}
+.prog-attribute-surface--v2 .prog-attr-v2-reroll {
+  min-width: 72px;
+  white-space: nowrap;
+  align-self: stretch;
+}
+@container prog-attr-v2 (max-width: 390px) {
+  .prog-attribute-surface--v2 .prog-attr-v2-method-bar { grid-template-columns: 1fr; }
 }

@@ -1,17 +1,13 @@
 <div class="prog-attribute-surface prog-attribute-surface--v2 {{#if isCommitted}}is-locked{{/if}}" data-attribute-method="{{method}}">
-  <header class="prog-attr-v2-header">
-    <div class="prog-attr-v2-stepnum">{{#if attributeIncreaseMode}}LV{{else}}03{{/if}}</div>
-    <div class="prog-attr-v2-titleblock">
-      <h3>{{#if attributeIncreaseMode}}Ability Increase Calibration{{else}}Ability Scores{{/if}}</h3>
-      <p>{{stepSubtitle}}</p>
-    </div>
-    <div class="prog-attr-v2-status-chip {{lockButtonTone}}">
-      <i class="fas {{lockButtonIcon}}"></i>
-      <span>{{#if isCommitted}}Locked{{else}}Unlocked{{/if}}</span>
-    </div>
-  </header>
+  {{!--
+    Attribute calibration is intentionally workspace-first: the shell already
+    identifies the step and supplies the mentor, so the duplicated 03 / long
+    instructional header is omitted. Keep generation method, six scores and
+    the Lock/point-budget dock as the primary controls. No unrelated resource counters.
+  --}}
 
   {{#if showMethodSelector}}
+    <div class="prog-attr-v2-method-bar">
     <div class="prog-attr-v2-methods" role="tablist" aria-label="Attribute generation method">
       {{#each methodCards}}
         <button class="prog-attr-v2-method attr-method-btn {{#if isActive}}active{{/if}}" data-method="{{id}}" type="button" role="tab" aria-selected="{{#if isActive}}true{{else}}false{{/if}}" title="{{sub}}" {{#if disabled}}disabled{{/if}}>
@@ -20,6 +16,14 @@
           <span class="sub">{{sub}}</span>
         </button>
       {{/each}}
+    </div>
+    {{#if showUtilityActions}}
+      {{#unless isSpeciesFixed}}
+        <button class="prog-attr-v2-btn prog-attr-v2-reroll" data-attr-reroll type="button" {{#if isCommitted}}disabled{{/if}} title="Regenerate or randomize the current method">
+          <i class="fas fa-rotate-right"></i>{{rerollButtonLabel}}
+        </button>
+      {{/unless}}
+    {{/if}}
     </div>
   {{/if}}
 
@@ -156,28 +160,5 @@
     </section>
   </main>
 
-  <footer class="prog-attr-v2-dock">
-    <div class="prog-attr-v2-meter">
-      {{#if showPointBuy}}
-        <div class="prog-attr-v2-meter-label"><span>Point Budget</span><b>{{pointBuyStatus.spent}} / {{pointBuyPool}}</b></div>
-        <div class="prog-attr-v2-meter-bar"><i style="width: {{pointBuyStatus.percent}}%"></i></div>
-        <em>{{pointBuyStatus.status}}</em>
-      {{else}}
-        <div class="prog-attr-v2-meter-label"><span>{{methodCopy.label}}</span><b>{{#if hasGeneratedPool}}{{poolAssigned}} / {{poolTotal}}{{else}}{{#if attributeIncreaseMode}}{{pointBuyStatus.spent}}{{else}}{{methodCopy.sub}}{{/if}}{{/if}}</b></div>
-        <div class="prog-attr-v2-meter-bar"><i style="width: {{#if hasGeneratedPool}}{{poolPercent}}{{else}}{{#if pointBuyStatus.percent}}{{pointBuyStatus.percent}}{{else}}100{{/if}}{{/if}}%"></i></div>
-        <em>{{poolInstruction}}</em>
-      {{/if}}
-    </div>
-
-    <div class="prog-attr-v2-actions">
-      {{#if showUtilityActions}}{{#unless isSpeciesFixed}}
-        <button class="prog-attr-v2-btn" data-attr-reroll type="button"><i class="fas fa-rotate-right"></i>{{rerollButtonLabel}}</button>
-        <button class="prog-attr-v2-btn" data-attr-auto-assign type="button"><i class="fas fa-wand-magic-sparkles"></i>Auto Assign</button>
-      {{/unless}}{{/if}}
-      {{#if showSpeciesFixedOverride}}
-        <button class="prog-attr-v2-btn warn" data-action="attribute-override-species-fixed" type="button"><i class="fas fa-user-shield"></i>Override</button>
-      {{/if}}
-      <button class="prog-attr-v2-btn primary {{lockButtonTone}}" data-action="attribute-lock" type="button"><i class="fas {{lockButtonIcon}}"></i>{{lockButtonLabel}}</button>
-    </div>
-  </footer>
+  {{!-- Global action-footer owns the live budget, Auto Assign, Ask Mentor and Lock/Unlock. --}}
 </div>
