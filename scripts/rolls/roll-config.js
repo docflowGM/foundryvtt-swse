@@ -578,13 +578,15 @@ function signNumber(value) {
   return `${n >= 0 ? '+' : ''}${n}`;
 }
 
+// The established ability identity palette (styles/system/secondary-surfaces.css --swse-ability-*: Argent, Teal, Rust, Magenta,
+// Purple, Blue), as sRGB triples of those exact OKLCH values, so the pre-roll dialog matches the sheet's attribute colours.
 const ABILITY_ROLL_ACCENTS = Object.freeze({
-  str: '255,138,61',
-  dex: '97,214,111',
-  con: '255,209,102',
-  int: '76,201,240',
-  wis: '199,125,255',
-  cha: '255,92,190'
+  str: '214,209,191', // oklch(0.86 0.025 96)
+  dex: '0,212,204',   // oklch(0.78 0.145 190)
+  con: '229,116,63',  // oklch(0.68 0.155 44)
+  int: '239,115,231', // oklch(0.74 0.205 330)
+  wis: '171,145,255', // oklch(0.73 0.165 292)
+  cha: '49,189,255'   // oklch(0.76 0.155 238)
 });
 
 function normalizeAbilityKey(abilityKey) {

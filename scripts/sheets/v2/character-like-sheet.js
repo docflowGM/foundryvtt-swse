@@ -2952,7 +2952,8 @@ const forcePoints = [];
       if (!abilityKey) return;
 
       try {
-        const result = await SWSERoll.rollAbility(this.actor, abilityKey, { sourceElement: button, companionSource: button, sheet: this, showRollCompanion: true });
+        // Pre-roll modifier dialog (custom/situational modifiers, roll mode, Take 10/20, Force Point); cancel returns null and rolls nothing.
+        await SWSERoll.rollAbility(this.actor, abilityKey, { showDialog: true, sourceElement: button, companionSource: button, sheet: this, showRollCompanion: true });
 
       } catch (err) {
         // console.error("Ability roll failed:", err);
