@@ -1,0 +1,38 @@
+{{!--
+  Dimensional segmented resource gauge (HP / Force Points). Presentation only: `gauge` is buildResourceGauge() over the sheet's canonical
+  values. Lit cells carry their own colour (--seg-color) and lit fraction (--seg-lit); depleted cells stay as recessed frames. Temporary
+  HP is a separate cyan shield layer (TEMP +N) above the channel, never part of the HP cells.
+  Params: gauge, kind ("hp" | "fp"), label, icon (Font Awesome class), [fpControls] (the existing Spend / +1 Force Point actions).
+--}}
+<div class="swse-gauge swse-gauge--{{kind}} is-{{gauge.state}}"
+     data-resource-visual="{{kind}}"
+     data-resource-current="{{gauge.current}}" data-resource-max="{{gauge.max}}"{{#if gauge.hasTemp}} data-resource-temp="{{gauge.temp}}"{{/if}}
+     role="meter" aria-valuemin="0" aria-valuemax="{{gauge.max}}" aria-valuenow="{{gauge.current}}" aria-label="{{gauge.ariaLabel}}">
+  <div class="swse-gauge__head">
+    <span class="swse-gauge__title">{{label}}</span>
+    {{#if gauge.hasTemp}}<span class="swse-gauge__temp-label" data-gauge-temp>TEMP +{{gauge.temp}}</span>{{/if}}
+    <strong class="swse-gauge__value" data-gauge-value>{{gauge.current}} <small>/ {{gauge.max}}</small></strong>
+  </div>
+  <div class="swse-gauge__frame">
+    <span class="swse-gauge__icon" aria-hidden="true"><i class="{{icon}}"></i></span>
+    <div class="swse-gauge__body">
+      {{#if gauge.hasTemp}}
+        <div class="swse-gauge__shield" data-gauge-shield title="Temporary HP +{{gauge.temp}} (absorbs damage first)">
+          <span class="swse-gauge__shield-fill" style="width: {{gauge.tempPercent}}%;"></span>
+        </div>
+      {{/if}}
+      <div class="swse-gauge__channel" style="--seg-count: {{gauge.segmentCount}};">
+        {{#each gauge.segments as |seg|}}
+          <span class="swse-gauge__seg{{#if seg.filled}} is-lit{{else if seg.partial}} is-partial{{else}} is-depleted{{/if}}"
+                data-seg-index="{{seg.index}}" style="--seg-color: {{seg.color}}; --seg-lit: {{seg.lit}};"></span>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+  {{#if fpControls}}
+    <div class="swse-gauge__controls">
+      <button type="button" class="swse-concept-mini-btn" data-action="spend-force-point" {{#unless gauge.current}}disabled{{/unless}} title="Spend 1 Force Point">Spend</button>
+      <button type="button" class="swse-concept-mini-btn" data-action="gain-force-point" {{#if (gte gauge.current gauge.max)}}disabled{{/if}} title="Restore 1 Force Point">+1</button>
+    </div>
+  {{/if}}
+</div>

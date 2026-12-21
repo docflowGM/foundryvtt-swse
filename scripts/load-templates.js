@@ -19,6 +19,7 @@ const CHARACTER_V2_CONCEPT_TEMPLATES = [
   'systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/header-block.hbs',
   'systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/hud-bar.hbs',
   'systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/resource-strip.hbs',
+  'systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/resource-gauge.hbs',
   'systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/sheet-surface.hbs',
   'systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/sidebar.hbs',
   'systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/tabs-bar.hbs',

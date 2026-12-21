@@ -81,7 +81,7 @@ import { PanelContextBuilder } from "/systems/foundryvtt-swse/scripts/sheets/v2/
 import { XP_LEVEL_THRESHOLDS } from "/systems/foundryvtt-swse/scripts/engine/shared/xp-system.js";
 import { PANEL_REGISTRY } from "/systems/foundryvtt-swse/scripts/sheets/v2/context/PANEL_REGISTRY.js";
 import { PostRenderAssertions } from "/systems/foundryvtt-swse/scripts/sheets/v2/context/PostRenderAssertions.js";
-import { buildHpViewModel, buildDefensesViewModel, buildHeaderHpSegments } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/context.js";
+import { buildHpViewModel, buildDefensesViewModel, buildHeaderHpSegments, buildResourceGauge } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/context.js";
 import { SkillEnforcementEngine } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-enforcement-engine.js";
 import { rollSkillCheck } from "/systems/foundryvtt-swse/scripts/rolls/skills.js";
 import { SkillUseFilter } from "/systems/foundryvtt-swse/scripts/utils/skill-use-filter.js";
@@ -1646,6 +1646,10 @@ const forcePoints = [];
     // PHASE 7.5: HEADER SEGMENTS: Consume canonical HP view-model
     // buildHeaderHpSegments() uses the same HP data as all other HP displays
     const headerHpSegments = buildHeaderHpSegments(actor);
+    // Resource gauges (presentation only): the same canonical HP and Force Point values every other display uses.
+    const hpGaugeVm = buildHpViewModel(actor);
+    const hpGauge = buildResourceGauge({ resource: 'hp', current: hpGaugeVm.current, max: hpGaugeVm.max, temp: hpGaugeVm.temp });
+    const fpGauge = buildResourceGauge({ resource: 'fp', current: fpValue, max: fpMax });
 
     // panelContexts is declared at the top of _prepareContext so early references
     // (e.g. equipped-weapon checks) don't throw "cannot access before initialization".
@@ -2122,6 +2126,8 @@ const forcePoints = [];
       xpData,
       headerHpSegments,
       headerXpSegments,
+      hpGauge,
+      fpGauge,
       speed,
       initiativeTotal,
       perceptionTotal,
@@ -2262,6 +2268,8 @@ const forcePoints = [];
       hasAvailableDependentSlots,   // Any dependent actor slot
       xpData,                       // XP progress data for display
       headerHpSegments,             // 20-step segmented HP bar
+      hpGauge,                      // HP gauge view model (segments, temp shield)
+      fpGauge,                      // Force Point gauge view model
       headerXpSegments,             // 20-step segmented XP bar
       // Inventory categorized items (for inventory panel legacy support)
       equipment: Object.values(actor.items).filter(i => i.type === 'equipment'),

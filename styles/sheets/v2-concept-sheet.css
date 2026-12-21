@@ -4122,7 +4122,8 @@ form.swse-character-sheet-form-root .swse-concept-header {
 
 form.swse-character-sheet-form-root .swse-concept-resource-strip {
   display: grid !important;
-  grid-template-columns: 2fr 1fr 1fr !important;
+  /* HP and Force Points (live, changing every fight) lead; XP and Destiny/Condition are secondary. */
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important;
   gap: 14px !important;
   margin: 0 0 16px !important;
 }
@@ -10304,3 +10305,125 @@ form.swse-character-sheet-form-root .swse-concept-skill-row__math input,
 .swse-sheet-v2-shell--concept .swse-concept-action-group__subtitle { display: block; font-size: 10px; font-weight: 400; letter-spacing: 0.04em; opacity: 0.72; }
 .swse-sheet-v2-shell--concept .swse-concept-action-group__subtitle[data-tree-resolution="unresolved"] { color: oklch(0.72 0.18 60); opacity: 1; }
 .swse-sheet-v2-shell--concept .swse-concept-action-row__also { display: block; font-size: 10px; opacity: 0.65; }
+
+
+/* ═══ Resource gauges (HP / Force Points): dimensional segmented instruments ═══
+   Beveled metallic frame, round icon housing, recessed dark channel; lit cells use their own colour (--seg-color) with a top highlight
+   and a darker base; depleted cells stay as recessed frames. Temporary HP is a cyan shield layer above the channel. */
+@property --seg-lit { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+.swse-concept-resource-card--hp { grid-column: 1; }
+.swse-concept-resource-card--fp { grid-column: 2; }
+
+.swse-gauge { display: grid; gap: 6px; min-width: 0; }
+.swse-gauge__head { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.swse-gauge__title { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--swse-concept-text-dim, #9fb4c4); }
+.swse-gauge__value { margin-left: auto; font-size: 18px; font-variant-numeric: tabular-nums; color: #eef6ff; }
+.swse-gauge__value small { font-size: 12px; opacity: 0.7; }
+.swse-gauge__temp-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #8ff4ff; text-shadow: 0 0 6px rgba(80, 230, 255, 0.7); }
+
+.swse-gauge__frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 4px;
+  border-radius: 999px 12px 12px 999px;
+  border: 1px solid #5d7590;
+  background: linear-gradient(180deg, #3b4d63 0%, #1d2a3a 48%, #111a26 52%, #2b3a4d 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 3px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.swse-gauge__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #6f88a5;
+  background: radial-gradient(circle at 40% 35%, #2a3b51, #0b121c 70%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.18), inset 0 -3px 6px rgba(0, 0, 0, 0.7), 0 0 8px rgba(0, 0, 0, 0.5);
+  font-size: 17px;
+}
+.swse-gauge--hp .swse-gauge__icon { color: #ff5b6b; text-shadow: 0 0 8px rgba(255, 80, 100, 0.75); }
+.swse-gauge--fp .swse-gauge__icon { color: #8fd8ff; text-shadow: 0 0 8px rgba(120, 140, 255, 0.8); }
+
+.swse-gauge__body { position: relative; flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
+
+.swse-gauge__channel {
+  display: grid;
+  grid-template-columns: repeat(var(--seg-count, 20), minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  border-radius: 6px;
+  background: #050a12;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.swse-gauge__seg {
+  position: relative;
+  height: 18px;
+  min-width: 0;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  /* depleted: recessed frame */
+  background: linear-gradient(180deg, #1e2938, #0b111b);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+/* lit portion (whole cell, or the boundary cell's fraction) */
+.swse-gauge__seg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: calc(var(--seg-lit) * 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--seg-color) 55%, #ffffff) 0%, var(--seg-color) 42%, color-mix(in srgb, var(--seg-color) 62%, #000000) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 3px rgba(0, 0, 0, 0.35);
+  transition: width 420ms cubic-bezier(.2, .8, .3, 1);
+}
+.swse-gauge__seg.is-lit { box-shadow: 0 0 6px color-mix(in srgb, var(--seg-color) 70%, transparent); border-color: rgba(0, 0, 0, 0.6); }
+.swse-gauge__seg.is-depleted { opacity: 0.8; }
+
+/* Temporary HP: a separate cyan shield layer above the HP cells (proportional to max HP, never overflowing). */
+.swse-gauge__shield {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(20, 60, 80, 0.55);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+.swse-gauge__shield-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #d9fdff, #45e3ff 55%, #1294b8);
+  box-shadow: 0 0 8px rgba(80, 230, 255, 0.85);
+  transition: width 450ms cubic-bezier(.2, .8, .3, 1);
+}
+.swse-gauge.is-zero .swse-gauge__value { color: #ff7b7b; }
+.swse-gauge.is-critical .swse-gauge__value { color: #ffb08a; }
+
+.swse-gauge__controls { display: flex; gap: 6px; justify-content: flex-end; }
+
+/* Restrained change feedback (fired by resource-bar-animations on committed changes only). */
+.swse-gauge.swse-resource-flash--damage .swse-gauge__frame { animation: swse-gauge-hit 420ms ease-out; }
+.swse-gauge.swse-resource-flash--heal .swse-gauge__frame { animation: swse-gauge-heal 600ms ease-out; }
+.swse-gauge.swse-resource-flash--fp-spend .swse-gauge__frame { animation: swse-gauge-fp 500ms ease-out; }
+@keyframes swse-gauge-hit { 0% { box-shadow: 0 0 0 rgba(255, 60, 60, 0); } 30% { box-shadow: 0 0 14px rgba(255, 60, 60, 0.75); } 100% { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55); } }
+@keyframes swse-gauge-heal { 0% { box-shadow: 0 0 0 rgba(90, 255, 140, 0); } 40% { box-shadow: 0 0 14px rgba(90, 255, 140, 0.65); } 100% { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55); } }
+@keyframes swse-gauge-fp { 0% { box-shadow: 0 0 0 rgba(130, 140, 255, 0); } 40% { box-shadow: 0 0 14px rgba(130, 140, 255, 0.7); } 100% { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .swse-gauge__seg::before, .swse-gauge__shield-fill { transition: none; }
+  .swse-gauge .swse-gauge__frame { animation: none !important; }
+}
+
+@container (max-width: 420px) {
+  .swse-gauge__icon { width: 30px; height: 30px; font-size: 14px; }
+  .swse-gauge__seg { height: 14px; }
+}
+@media (max-width: 760px) {
+  form.swse-character-sheet-form-root .swse-concept-resource-strip { grid-template-columns: minmax(0, 1fr) !important; }
+  .swse-concept-resource-card--hp, .swse-concept-resource-card--fp { grid-column: auto; }
+}
