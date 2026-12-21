@@ -186,7 +186,89 @@ test('SV-01/PR-01 prestige cutover: the legacy four-question survey, its pruning
 test('SV-18 the work-surface template drops the Mentor portrait, scan, voice-keyed text and "Mentor Interview" heading when the frame is neutral, and keeps them otherwise', () => {
   const t = fs.readFileSync(path.join(ROOT, 'templates/apps/progression-framework/steps/mentor-survey-work-surface.hbs'), 'utf8');
   assert.match(t, /\{\{#unless neutralFrame\}\}\{\{\{mentorPortraitMarkup\}\}\}[\s\S]*?mentor-scan[\s\S]*?\{\{\/unless\}\}/);
-  assert.match(t, /\{\{#if neutralFrame\}\}Reflection\{\{else\}\}Mentor Interview\{\{\/if\}\}/);
+  // Owner direction 2026-12-21: the "Mentor Interview" eyebrow is gone from the player-facing surface (the neutral frame is still
+  // labelled "Reflection" through the nameplate, and preview provenance stays in the details panel + GM flag).
+  assert.doesNotMatch(t, /Mentor Interview/);
   const src = fs.readFileSync(path.join(ROOT, 'scripts/apps/progression-framework/steps/mentor-survey-step.js'), 'utf8');
   assert.match(src, /if \(v\.view\?\.neutralFrame === true\) return;[^\n]*\n\s*const key =/, 'the Mentor-keyed Aurebesh translation sidecar is skipped for the neutral frame');
+});
+
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// Compact layout + footer Next (owner direction 2026-12-21)
+// ---------------------------------------------------------------------------------------------------------------------------
+test('SV-30 compact header: small upper-right portrait, centred smaller title, no eyebrow/subtitle, answers unchanged', () => {
+  const t = fs.readFileSync(path.join(ROOT, 'templates/apps/progression-framework/steps/mentor-survey-work-surface.hbs'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'styles/progression-framework/steps/mentor-survey-step.css'), 'utf8');
+  assert.ok(t.indexOf('prog-l1-survey-stage__title') < t.indexOf('prog-l1-survey-stage__mentor-frame'), 'title column first, portrait to its right');
+  assert.ok(t.indexOf('prog-l1-survey-stage__mentor-frame') < t.indexOf('prog-l1-survey-stage__dialogue-panel'), 'dialogue below the header');
+  assert.doesNotMatch(t, /prog-l1-survey-stage__eyebrow/);
+  assert.doesNotMatch(t, /Optional\. You can skip any question/);
+  assert.doesNotMatch(t, /msurvey-skip-survey/, 'whole-interview skip is the footer Next with a confirmation');
+  assert.match(t, /class="prog-l1-survey-stage__skip-link" data-action="msurvey-skip-question"[^>]*>Prefer not to answer</);
+  assert.match(t, /data-action="msurvey-back"[^>]*>Previous question</);
+  assert.match(t, /\{\{#if preview\}\}\{\{#if isGM\}\}<span class="prog-l1-survey-stage__preview-flag"/, 'preview provenance: GM flag');
+  // the answer markup itself is untouched: same classes, same label span, no added index/letter labels
+  assert.match(t, /<button type="button" class="prog-l1-survey-stage__choice \{\{#if \(eq this\.optionId \.\.\/selectedOptionId\)\}\}is-selected\{\{\/if\}\}"/);
+  assert.doesNotMatch(t, /choice-index/);
+  const tail = css.slice(css.indexOf('Compact interview layout'));
+  assert.match(tail, /\.prog-l1-survey-stage__mentor-portrait \{[^}]*width: clamp\(125px, 8vw, 150px\);[^}]*max-height: 176px;/s);
+  assert.match(tail, /\.prog-l1-survey-stage__mentor-frame \{[^}]*min-height: 0;/s);
+  assert.match(tail, /\.prog-l1-survey-stage__title \{[^}]*font-size: clamp\(22px, 1\.8vw, 28px\);[^}]*text-align: center;/s);
+  const details = fs.readFileSync(path.join(ROOT, 'templates/apps/progression-framework/steps/mentor-survey-details.hbs'), 'utf8');
+  assert.match(details, /Editorial preview:/, 'provenance still shown in the details panel');
+});
+
+test('SV-31 footer Next: unfinished -> confirm (No stays, Yes skips with no intent); ready -> finish; complete/skipped -> no prompt', async () => {
+  const shell = fakeShell({ cls: 'Jedi', actorClasses: { Noble: 3 } });
+  const step = new MulticlassSurveyStep({ stepId: 'base-class-survey' });
+  await step.onStepEnter(shell);
+  let prompts = 0; let answer = false;
+  step._confirmSkipInterview = async () => { prompts += 1; return answer; };
+  let d = await step.getStepData({ shell });
+  assert.equal(d.phase, 'question');
+  await click(step, shell, 'msurvey-choose', { questionId: 'q1', optionId: d.view.options[0].optionId, seq: String(d.seq) });
+  const before = JSON.stringify(shell.progressionSession.store.mentorSurvey);
+  assert.equal(await step.beforeAdvance(shell), false, 'No / dismiss keeps the player here');
+  assert.equal(prompts, 1);
+  assert.equal(JSON.stringify(shell.progressionSession.store.mentorSurvey), before, 'cancel changes nothing');
+  answer = true;
+  assert.equal(await step.beforeAdvance(shell), true, 'Yes advances');
+  d = await step.getStepData({ shell });
+  assert.equal(d.phase, 'skipped');
+  assert.equal(step.getSelection().isComplete, false, 'a skipped interview stages no commit');
+  const patch = buildSurveyLedgerPatch({ actor: shell.actor, selection: shell.progressionSession.store.mentorSurvey, transactionId: 's', level: 4, completedAt: 'now' });
+  assert.equal((patch['flags.foundryvtt-swse.mentorSurvey.events'] || []).some((e) => e.type === 'survey_completed'), false, 'no survey intent recorded');
+  assert.equal(await step.beforeAdvance(shell), true); assert.equal(prompts, 2, 'already skipped: no further prompt');
+
+  // ready -> finish through the controller
+  const s2 = fakeShell({ cls: 'Jedi', actorClasses: { Noble: 3 } });
+  const st2 = new MulticlassSurveyStep({ stepId: 'base-class-survey' });
+  await st2.onStepEnter(s2);
+  let p2 = 0; st2._confirmSkipInterview = async () => { p2 += 1; return false; };
+  for (let i = 0; i < 12; i++) {
+    const v = await st2.getStepData({ shell: s2 });
+    if (v.phase !== 'question') break;
+    const opt = v.view.options.find((o) => /undecided/.test(o.optionId)) ?? v.view.options[0];
+    await click(st2, s2, 'msurvey-choose', { questionId: v.view.questionId, optionId: opt.optionId, seq: String(v.seq) });
+  }
+  assert.equal((await st2.getStepData({ shell: s2 })).phase, 'ready');
+  assert.equal(await st2.beforeAdvance(s2), true);
+  assert.equal(p2, 0, 'no skip prompt for a finished interview');
+  assert.equal(st2.getSelection().isComplete, true, 'finish() staged the commit record');
+  const staged = JSON.stringify(s2.progressionSession.store.mentorSurvey);
+  assert.equal(await st2.beforeAdvance(s2), true, 'complete: advance without prompt');
+  assert.equal(JSON.stringify(s2.progressionSession.store.mentorSurvey), staged, 'no duplicate commit');
+});
+
+test('SV-32 the shell asks the step before advancing (inside single-flight Next), and survey reveal is fast', async () => {
+  const shellSrc = fs.readFileSync(path.join(ROOT, 'scripts/apps/progression-framework/shell/progression-shell.js'), 'utf8');
+  const impl = shellSrc.slice(shellSrc.indexOf('async _onNextStepImpl('), shellSrc.indexOf('async _onNextStepImpl(') + 4000);
+  assert.ok(impl.indexOf('beforeAdvance') > 0 && impl.indexOf('beforeAdvance') < impl.indexOf('onStepExit(this'), 'hook runs before the step is left');
+  const step = fs.readFileSync(path.join(ROOT, 'scripts/apps/progression-framework/steps/mentor-survey-step.js'), 'utf8');
+  assert.match(step, /export const SURVEY_REVEAL_MS = 600;/);
+  assert.match(step, /Dialog\.confirm\(\{\s*window: \{ title: 'Skip the Mentor Interview\?' \}/);
+  assert.match(step, /yes: \{ label: 'Yes, Skip Interview'/); assert.match(step, /no: \{ label: 'No, Stay Here'/);
+  const tr = fs.readFileSync(path.join(ROOT, 'scripts/ui/dialogue/aurebesh-translator.js'), 'utf8');
+  assert.match(tr, /static _pacing\(config, glyphCount, durationMs\)/);
 });

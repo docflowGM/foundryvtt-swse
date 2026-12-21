@@ -4055,6 +4055,16 @@ export class ProgressionShell extends SWSEApplicationV2 {
         ui.notifications.warn(blockingIssues[0]);
         return;
       }
+      // Optional step hook: a step may confirm or settle its own state before the player leaves it forward
+      // (e.g. the Mentor Survey asks before skipping an unfinished interview). false keeps the player on the step.
+      if (typeof currentPlugin.beforeAdvance === 'function') {
+        let proceed = false;
+        try { proceed = (await currentPlugin.beforeAdvance(this)) !== false; } catch (err) {
+          swseLogger.error(`[ProgressionShell] beforeAdvance failed for ${currentDescriptor?.stepId}:`, err);
+          proceed = false;
+        }
+        if (!proceed) return;
+      }
       await currentPlugin.onStepExit(this, { direction: 'forward' });
       this._syncLegacyCommittedSelectionsFromSession();
       this._markStepCompleted(currentDescriptor?.stepId);

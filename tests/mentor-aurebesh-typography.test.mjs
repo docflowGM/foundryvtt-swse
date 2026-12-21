@@ -59,3 +59,17 @@ test('reduced motion and print show readable text with no decoder overlay', () =
   assert.match(reduced, /\.aurebesh-reveal-target \{ opacity: 1 !important; \}/);
   assert.match(reduced, /\.aurebesh-reveal-cell\.is-decoding::after \{ display: none; \}/);
 });
+
+test('optional total-duration pacing (survey): a line finishes in about durationMs; presets are unchanged without it', async () => {
+  const { registerFoundryPathLoader } = await import('./helpers/foundry-shim/register.mjs');
+  registerFoundryPathLoader();
+  const { AurebeshTranslator } = await import('/systems/foundryvtt-swse/scripts/ui/dialogue/aurebesh-translator.js');
+  const preset = { speed: 30, aurebeshClass: 'x', revealedClass: 'y' };
+  assert.equal(AurebeshTranslator._pacing(preset, 100, null), preset, 'no override: preset speed');
+  const fast = AurebeshTranslator._pacing(preset, 100, 600);
+  assert.equal(fast.holdMs, 120);
+  assert.ok(Math.abs(fast.holdMs + fast.speed * 100 - 600) < 1, 'hold + glyphs ~= 600ms');
+  assert.equal(fast.revealedClass, 'y', 'preset styling kept');
+  const long = AurebeshTranslator._pacing(preset, 2000, 600);
+  assert.ok(long.speed >= 0.5, 'bounded per-glyph rate');
+});
