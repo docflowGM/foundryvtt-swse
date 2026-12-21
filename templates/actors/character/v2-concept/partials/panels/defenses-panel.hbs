@@ -71,31 +71,9 @@
             </div>
           {{/if}}
 
-          <label class="swse-concept-defense-field">
-            <span>Misc</span>
-            <input type="number"
-                   name="{{def.miscPath}}"
-                   value="{{def.miscMod}}"
-                   {{#unless def.canEdit}}disabled{{/unless}}>
-          </label>
-
-          {{#if def.speciesBonus}}
-            <div class="swse-concept-defense-field swse-concept-defense-field--readonly">
-              <span>{{#if @root.conceptLayout.isDroidActor}}Chassis{{else}}Species{{/if}}</span>
-              <strong class="{{def.speciesBonusClass}}">{{numberFormat def.speciesBonus decimals=0 sign=true}}</strong>
-            </div>
-          {{/if}}
-
-          {{#if def.rulesBonus}}
-            <div class="swse-concept-defense-field swse-concept-defense-field--readonly">
-              <span>Rules</span>
-              <strong class="{{def.rulesBonusClass}}">{{numberFormat def.rulesBonus decimals=0 sign=true}}</strong>
-            </div>
-          {{/if}}
-
-          <div class="swse-concept-defense-field swse-concept-defense-field--readonly">
-            <span>Condition</span>
-            <strong>{{numberFormat def.conditionPenalty decimals=0 sign=true}}</strong>
+          {{!-- Unified Misc: species, effects, size, condition, implant and the manual value (edited inside the breakdown). --}}
+          <div class="swse-concept-defense-field swse-concept-defense-field--misc">
+            {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/panels/misc-column-cell.hbs" misc=def.misc canEdit=def.canEdit}}
           </div>
 
           <div class="swse-concept-defense-field swse-concept-defense-field--total">

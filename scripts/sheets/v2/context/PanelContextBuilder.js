@@ -32,6 +32,8 @@ import { EncumbranceEngine } from '/systems/foundryvtt-swse/scripts/engine/encum
 import { buildDarkSidePanelContext } from '/systems/foundryvtt-swse/scripts/sheets/v2/context/dark-side-panel-context.js';
 import { resolveGrappleBonus } from '/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js';
 
+import { buildDefenseMiscColumn, reportUnreconciledMisc } from './misc-column.js';
+
 function safePanelNumber(value, fallback = 0) {
   let candidate = value;
   if (candidate && typeof candidate === 'object' && !Array.isArray(candidate)) {
@@ -338,7 +340,7 @@ export class PanelContextBuilder {
       const rulesBonusClass = rulesBonus > 0 ? 'mod--positive' : rulesBonus < 0 ? 'mod--negative' : 'mod--zero';
       const sizeModClass = sizeModifier > 0 ? 'mod--positive' : sizeModifier < 0 ? 'mod--negative' : 'mod--zero';
 
-      return {
+      const row = {
         key,
         systemKey,
         label,
@@ -348,6 +350,7 @@ export class PanelContextBuilder {
         levelContribution,
         speciesBonus,
         speciesBonusClass,
+        speciesSource: speciesBonus !== 0 ? (derivedDefense?.speciesSource || 'Species') : null,
         rulesBonus,
         rulesBonusClass,
         sizeModifier,
@@ -370,6 +373,11 @@ export class PanelContextBuilder {
         hasImplantWillPenalty: implantWillPenalty !== 0,
         canEdit: this.sheet.isEditable
       };
+      // Unified Misc display: species, rules/effects, size, condition, implant and the manual value (separately editable).
+      row.misc = { ...buildDefenseMiscColumn(row), manualPath: row.miscPath, manualValue: row.miscMod };
+      row.miscDisplayClass = row.misc.value > 0 ? 'mod--positive' : row.misc.value < 0 ? 'mod--negative' : 'mod--zero';
+      reportUnreconciledMisc('defense', systemKey, row.misc, total);
+      return row;
     });
 
     const implantState = this.derived?.implants ?? null;

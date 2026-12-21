@@ -661,6 +661,16 @@ export class DefenseCalculator {
    *   array isn't re-filtered per defense type for identical actor state.
    */
   static _collectSpeciesDefenseBonus(actor, defenseType, speciesItems = null) {
+    return this._collectSpeciesDefenseBonusDetail(actor, defenseType, speciesItems).value;
+  }
+
+  /**
+   * Same lookup as _collectSpeciesDefenseBonus, plus a display provenance label for the breakdown (e.g. "Twi'lek — Great Fortitude").
+   * The value is unchanged; the label is presentation only.
+   */
+  static _collectSpeciesDefenseBonusDetail(actor, defenseType, speciesItems = null) {
+    const speciesName = String(actor?.system?.species?.name ?? actor?.system?.species ?? actor?.system?.details?.species ?? '').trim()
+      || (actor?.items || []).find(item => item?.type === 'species')?.name || 'Species';
     const key = this._normalizeDefenseKey(defenseType);
     const defensesState = actor?.system?.defenses ?? {};
     const defenseState = defensesState?.[key] ?? {};
@@ -670,9 +680,10 @@ export class DefenseCalculator {
       + this._numberOrZero(defenseState?.misc?.auto?.species)
       + this._numberOrZero(actor?.system?.speciesTraitBonuses?.defenses?.[key])
       + this._numberOrZero(actor?.system?.speciesCombatBonuses?.defenses?.[key]);
-    if (direct !== 0) return direct;
+    if (direct !== 0) return { value: direct, source: speciesName };
 
     let ruleTotal = 0;
+    const ruleSources = [];
     if (!speciesItems) speciesItems = (actor?.items || []).filter(item => item?.type === 'species');
     // The embedded species item is the base compendium document. A snapshot-resolved actor takes
     // its species defenses only from the resolved flags below, never from base traits or prose.
@@ -692,11 +703,14 @@ export class DefenseCalculator {
           const ruleDefense = this._normalizeDefenseKey(rule?.defense || rule?.target || '');
           if (type !== 'defensemodifier' && type !== 'defense_modifier') continue;
           if (ruleDefense !== key) continue;
-          ruleTotal += this._numberOrZero(rule?.value ?? rule?.bonus ?? rule?.modifier);
+          const ruleValue = this._numberOrZero(rule?.value ?? rule?.bonus ?? rule?.modifier);
+          ruleTotal += ruleValue;
+          const traitName = String(trait?.name ?? trait?.label ?? '').trim();
+          if (ruleValue !== 0) ruleSources.push(traitName ? `${item?.name || speciesName} — ${traitName}` : (item?.name || speciesName));
         }
       }
     }
-    if (ruleTotal !== 0) return ruleTotal;
+    if (ruleTotal !== 0) return { value: ruleTotal, source: [...new Set(ruleSources)].join(', ') || speciesName };
 
     // Legacy/manual species items may only carry rules in prose. Scan once as a
     // fallback so Neimoidian-style species penalties are still honored after
@@ -717,7 +731,7 @@ export class DefenseCalculator {
       for (const pattern of patterns) {
         const match = text.match(pattern);
         const value = Number(match?.[1]);
-        if (Number.isFinite(value)) return value;
+        if (Number.isFinite(value)) return { value, source: item?.name || speciesName };
       }
     }
 
@@ -726,9 +740,12 @@ export class DefenseCalculator {
     const passiveBonuses = actor?.flags?.['foundryvtt-swse']?.speciesPassiveBonuses || {};
     const passiveEntries = passiveBonuses[key] || [];
     const passiveTotal = passiveEntries.reduce((sum, b) => sum + (Number(b.value) || 0), 0);
-    if (passiveTotal !== 0) return passiveTotal;
+    if (passiveTotal !== 0) {
+      const labels = [...new Set(passiveEntries.map(b => String(b?.trait ?? b?.label ?? '').trim()).filter(Boolean))];
+      return { value: passiveTotal, source: labels.length ? `${speciesName} — ${labels.join(', ')}` : speciesName };
+    }
 
-    return 0;
+    return { value: 0, source: null };
   }
 
   /**
@@ -833,9 +850,12 @@ export class DefenseCalculator {
     // Pre-filter species items once for the fort/ref/will trio below instead of
     // re-scanning actor.items per defense type for identical actor state.
     const speciesItemsForDefense = (actor?.items || []).filter(item => item?.type === 'species');
-    const reflexSpeciesBonus = this._collectSpeciesDefenseBonus(actor, 'reflex', speciesItemsForDefense);
-    const fortSpeciesBonus = this._collectSpeciesDefenseBonus(actor, 'fortitude', speciesItemsForDefense);
-    const willSpeciesBonus = this._collectSpeciesDefenseBonus(actor, 'will', speciesItemsForDefense);
+    const reflexSpeciesDetail = this._collectSpeciesDefenseBonusDetail(actor, 'reflex', speciesItemsForDefense);
+    const fortSpeciesDetail = this._collectSpeciesDefenseBonusDetail(actor, 'fortitude', speciesItemsForDefense);
+    const willSpeciesDetail = this._collectSpeciesDefenseBonusDetail(actor, 'will', speciesItemsForDefense);
+    const reflexSpeciesBonus = reflexSpeciesDetail.value;
+    const fortSpeciesBonus = fortSpeciesDetail.value;
+    const willSpeciesBonus = willSpeciesDetail.value;
 
     let reflexAbilityKey = String(reflexState.ability || 'dex').toLowerCase();
     let reflexAbilityResolution = this._resolveDefenseAbilityFromProfile(actor, 'reflex', reflexAbilityKey, getAbilityMod, defenseProfile);
@@ -994,6 +1014,7 @@ export class DefenseCalculator {
         heroicLevel,
         levelContribution: heroicLevel,
         speciesBonus: fortSpeciesBonus,
+        speciesSource: fortSpeciesDetail.source,
         miscBonus: fortMiscBonus,
         armorBonus: fortArmorBonus,
         abilityKey: fortAbilityKey,
@@ -1009,6 +1030,7 @@ export class DefenseCalculator {
         heroicLevel,
         levelContribution: reflexLevelTerm,
         speciesBonus: reflexSpeciesBonus,
+        speciesSource: reflexSpeciesDetail.source,
         miscBonus: reflexMiscBonus,
         armorBonus: reflexArmorBonus,
         armorContribution: reflexLevelTerm,
@@ -1038,6 +1060,7 @@ export class DefenseCalculator {
         heroicLevel,
         levelContribution: heroicLevel,
         speciesBonus: willSpeciesBonus,
+        speciesSource: willSpeciesDetail.source,
         miscBonus: willMiscBonus,
         armorBonus: willArmorBonus,
         psychicCitadelBonus,
@@ -1055,6 +1078,7 @@ export class DefenseCalculator {
         heroicLevel,
         levelContribution: reflexLevelTerm,
         speciesBonus: reflexSpeciesBonus,
+        speciesSource: reflexSpeciesDetail.source,
         miscBonus: reflexMiscBonus,
         armorBonus: reflexArmorBonus,
         armorContribution: reflexLevelTerm,

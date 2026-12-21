@@ -255,7 +255,11 @@ function buildEffectiveDefensesViewModel(actor, defensePanel = null) {
           ].map(o => ({ ...o, selected: o.value === (def?.abilityKey ?? '') }))
         },
         { label: 'Class', value: Number(def?.classDef ?? 0), path: def?.classBonusPath || '' },
-        { label: 'Misc', value: Number(def?.miscMod ?? 0), path: def?.miscPath || '' }
+        // Unified Misc: every contribution without its own column (species, effects, size, condition, implant, manual), from the
+        // defense panel's projection of the authoritative components; the manual value stays separately editable inside it.
+        { label: 'Misc', value: Number(def?.misc?.value ?? def?.miscMod ?? 0), valueClass: def?.misc?.valueClass || 'mod--zero', isMisc: true, readonly: true,
+          entries: def?.misc?.entries || [], tooltip: def?.misc?.tooltip || '', reconciled: def?.misc?.reconciled !== false,
+          manualPath: def?.miscPath || '', manualValue: Number(def?.miscMod ?? 0) }
       ].filter((part) => part.readonly || part.path || part.isSelect),
       canEdit: def?.canEdit !== false
     };

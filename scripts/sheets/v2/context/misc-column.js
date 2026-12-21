@@ -1,0 +1,108 @@
+/**
+ * Unified Misc column (owner display contract, 2026-12-21): every applicable bonus or penalty WITHOUT a dedicated column is shown in Misc,
+ * for skills and defenses alike. This is a presentation aggregation over the authoritative calculation (skill ledger / DefenseCalculator),
+ * never a calculation of its own: values come from the engine's effective contributions (stacking and suppression already resolved),
+ * automatic bonuses are never written into the editable manual miscMod field, and a row whose columns do not add up to the authoritative
+ * total is flagged (`reconciled: false`), never balanced with a filler entry.
+ */
+
+/** Skill columns with their own display (everything else is Misc). Ledger origins as written by DerivedCalculator. */
+export const SKILL_DEDICATED_ORIGINS = Object.freeze(['ability', 'level', 'training', 'focus']);
+/** Derived skill breakdown keys with their own display. */
+const SKILL_DEDICATED_KEYS = new Set(['ability', 'halfLevel', 'trained', 'focus']);
+
+const signed = (n) => `${n > 0 ? '+' : ''}${n}`;
+
+function finalize(entries, dedicatedSum, total) {
+  const value = entries.reduce((n, e) => n + (e.applied === false ? 0 : Number(e.value) || 0), 0);
+  const reconciled = Number.isFinite(Number(total)) ? dedicatedSum + value === Number(total) : true;
+  const lines = entries.map((e) => `${e.label}: ${e.applied === false ? `${signed(Number(e.rawValue ?? e.value) || 0)} (suppressed${e.suppressedBy ? ` by ${e.suppressedBy}` : ''})` : signed(Number(e.value) || 0)}${e.type ? ` ${e.type}` : ''}${e.note ? ` — ${e.note}` : ''}`);
+  const valueClass = value > 0 ? 'mod--positive' : value < 0 ? 'mod--negative' : 'mod--zero';
+  return { value, valueClass, entries, reconciled, tooltip: lines.length ? lines.join('\n') : 'No miscellaneous modifiers' };
+}
+
+/**
+ * Skill Misc from a derived skill (system.derived.skills.<key>): its ledger receipts (`contributions`) when present -- applied and
+ * suppressed, with types -- else the derived breakdown parts. Dedicated columns: ability, 1/2 level, trained, focus.
+ */
+export function buildSkillMiscColumn(skill = {}) {
+  const contributions = Array.isArray(skill?.contributions) ? skill.contributions : [];
+  const dedicatedFrom = (origins) => contributions.filter((c) => origins.includes(c.origin)).reduce((n, c) => n + (Number(c.effectiveValue) || 0), 0);
+  let entries; let dedicatedSum;
+  if (contributions.length) {
+    entries = contributions.filter((c) => !SKILL_DEDICATED_ORIGINS.includes(c.origin) && (Number(c.value) || 0) !== 0).map((c) => ({
+      label: c.origin === 'misc' ? 'Manual adjustment' : (c.sourceName || c.sourceId || 'Modifier'),
+      value: c.applied === false ? 0 : Number(c.effectiveValue ?? c.value) || 0,
+      rawValue: Number(c.value) || 0,
+      type: c.type && c.type !== 'untyped' ? c.type : '',
+      applied: c.applied !== false,
+      suppressedBy: c.suppressedBy || null,
+      note: c.origin === 'occupation' ? 'untrained only' : (c.note || ''),
+      origin: c.origin,
+    }));
+    dedicatedSum = dedicatedFrom(SKILL_DEDICATED_ORIGINS);
+  } else {
+    const parts = Array.isArray(skill?.breakdown) ? skill.breakdown : [];
+    entries = parts.filter((p) => !SKILL_DEDICATED_KEYS.has(p.key) && (Number(p.value) || 0) !== 0)
+      .map((p) => ({ label: p.key === 'misc' ? 'Manual adjustment' : p.label, value: Number(p.value) || 0, type: '', applied: true, origin: p.key }));
+    dedicatedSum = parts.filter((p) => SKILL_DEDICATED_KEYS.has(p.key)).reduce((n, p) => n + (Number(p.value) || 0), 0);
+  }
+  return { ...finalize(entries, dedicatedSum, skill?.total), dedicatedSum, manual: Number(skill?.miscMod) || 0 };
+}
+
+/**
+ * Defense Misc from the DefenseCalculator components carried on a defense view model. Dedicated columns: base 10, heroic level (and, for
+ * Fortitude/Will, the armor equipment bonus shown with it, or the panel's Armor column), ability, class.
+ */
+export function buildDefenseMiscColumn(def = {}, { armorDedicated = true } = {}) {
+  const isReflex = String(def?.systemKey || '').toLowerCase() === 'reflex';
+  const num = (v) => Number(v ?? 0) || 0;
+  const entries = [
+    num(def.speciesBonus) && { label: def.speciesSource || 'Species', value: num(def.speciesBonus), type: 'species', applied: true, origin: 'species' },
+    num(def.rulesBonus) && { label: 'Feats, talents and effects', value: num(def.rulesBonus), type: '', applied: true, origin: 'rules' },
+    num(def.sizeModifier) && { label: 'Size', value: num(def.sizeModifier), type: 'size', applied: true, origin: 'size' },
+    num(def.conditionPenalty) && { label: 'Condition track', value: num(def.conditionPenalty), type: 'penalty', applied: true, origin: 'condition' },
+    num(def.implantWillPenalty) && { label: 'Implant', value: num(def.implantWillPenalty), type: 'penalty', applied: true, origin: 'implant' },
+    num(def.miscMod) && { label: 'Manual adjustment', value: num(def.miscMod), type: '', applied: true, origin: 'manual' },
+    !armorDedicated && !isReflex && num(def.armorBonus) && { label: 'Armor', value: num(def.armorBonus), type: 'equipment', applied: true, origin: 'armor' },
+  ].filter(Boolean);
+  const dedicatedSum = 10 + num(def.levelContribution) + (isReflex || !armorDedicated ? 0 : num(def.armorBonus)) + num(def.abilityMod) + num(def.classDef);
+  return { ...finalize(entries, dedicatedSum, def.total), dedicatedSum, manual: num(def.miscMod) };
+}
+
+const _reported = new Set();
+/** Development diagnostic: a row whose displayed columns do not reconcile to its authoritative total is logged once (never balanced). */
+export function reportUnreconciledMisc(kind, key, column, total) {
+  if (column?.reconciled !== false) return;
+  const id = `${kind}:${key}:${total}:${column.value}`;
+  if (_reported.has(id)) return;
+  _reported.add(id);
+  try { console.warn(`[SWSE Misc] ${kind} "${key}": displayed columns (${column.dedicatedSum} + Misc ${column.value}) do not reconcile to the authoritative total ${total}`); } catch (_e) { /* no console */ }
+}
+
+/**
+ * Ability-score Misc (Base + Misc = effective score): the DerivedCalculator components that are not Base -- the permanent species
+ * adjustment (`racial`), enhancement and temporary adjustments -- each named with the active effects that write it, so permanent species
+ * adjustments stay distinct from temporary effects. Attack/damage/check bonuses (e.g. Rage) are never ability-score changes and are not here.
+ * `effects`: [{ name, disabled, isSuppressed, changes: [{ key, value }] }] (the actor's effects; only active ones are named).
+ */
+export function buildAttributeMiscColumn(ability = {}, { speciesLabel = 'Species', effects = [] } = {}) {
+  const key = ability.key;
+  const num = (v) => Number(v ?? 0) || 0;
+  const writers = (field) => (Array.isArray(effects) ? effects : [])
+    .filter((e) => e && e.disabled !== true && e.isSuppressed !== true && e.active !== false)
+    .filter((e) => (Array.isArray(e.changes) ? e.changes : []).some((c) => c?.key === `system.attributes.${key}.${field}`))
+    .map((e) => e.name || 'Effect');
+  const fieldEntry = (field, label, type, permanent) => {
+    const value = num(ability[field]);
+    if (!value) return null;
+    const names = writers(field);
+    return { label, value, type, applied: true, origin: field, note: [permanent ? 'permanent' : 'while active', names.length ? `from ${names.join(', ')}` : ''].filter(Boolean).join(' · ') };
+  };
+  const entries = [
+    fieldEntry('racial', `${speciesLabel} adjustment`, 'species', true),
+    fieldEntry('enhancement', 'Enhancement', 'enhancement', false),
+    fieldEntry('temp', 'Temporary adjustment', 'temporary', false),
+  ].filter(Boolean);
+  return { ...finalize(entries, num(ability.base), ability.total), dedicatedSum: num(ability.base) };
+}

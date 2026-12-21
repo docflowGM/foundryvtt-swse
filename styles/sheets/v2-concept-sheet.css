@@ -9078,6 +9078,17 @@ form.swse-character-sheet-form-root .swse-sheet-v2-shell--concept .swse-tablet-c
   text-overflow: ellipsis;
 }
 
+/* Provenance of a read-only defense component, e.g. "Twi'lek — Great Fortitude". */
+.swse-sheet-v2-shell--concept .swse-concept-defense-formula-chip__source {
+  font-size: 8px;
+  font-style: normal;
+  line-height: 1.1;
+  opacity: 0.72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .swse-sheet-v2-shell--concept .swse-concept-defense-formula-chip strong {
   color: rgba(232, 252, 255, 0.95);
   font-size: 0.78rem;
@@ -10226,3 +10237,42 @@ form.swse-character-sheet-form-root .swse-concept-skill-row__math input,
   z-index: 2;
   pointer-events: auto;
 }
+
+/* ═══ Unified Misc cell (skills, defenses, attributes) ═══
+   Shows the effective combined value of every contribution without its own column; expands to the source breakdown and the
+   separately editable manual value. */
+.swse-sheet-v2-shell--concept .swse-misc-cell { position: relative; min-width: 0; }
+.swse-sheet-v2-shell--concept .swse-misc-cell > summary {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+.swse-sheet-v2-shell--concept .swse-misc-cell > summary::-webkit-details-marker { display: none; }
+.swse-sheet-v2-shell--concept .swse-misc-cell > summary small { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+.swse-sheet-v2-shell--concept .swse-misc-cell > summary strong { text-decoration: underline dotted; text-underline-offset: 2px; }
+.swse-sheet-v2-shell--concept .swse-misc-cell[open] > .swse-misc-cell__breakdown {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  right: 0;
+  min-width: 220px;
+  max-width: 300px;
+  padding: 8px 10px;
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  border-radius: 8px;
+  background: rgba(4, 12, 20, 0.96);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  font-size: 11px;
+  text-align: left;
+}
+.swse-sheet-v2-shell--concept .swse-misc-cell__breakdown ul { margin: 0 0 6px; padding: 0; list-style: none; display: grid; gap: 3px; }
+.swse-sheet-v2-shell--concept .swse-misc-cell__breakdown li { display: flex; flex-wrap: wrap; gap: 4px; align-items: baseline; }
+.swse-sheet-v2-shell--concept .swse-misc-cell__breakdown li span { flex: 1 1 auto; }
+.swse-sheet-v2-shell--concept .swse-misc-cell__breakdown li em { flex-basis: 100%; font-style: normal; font-size: 10px; opacity: 0.7; }
+.swse-sheet-v2-shell--concept .swse-misc-cell__breakdown li.is-suppressed { opacity: 0.55; text-decoration: line-through; }
+.swse-sheet-v2-shell--concept .swse-misc-cell__manual { display: flex; gap: 6px; align-items: center; justify-content: space-between; margin-top: 4px; }
+.swse-sheet-v2-shell--concept .swse-misc-cell__manual input { width: 56px; }
+.swse-sheet-v2-shell--concept .swse-misc-cell.is-unreconciled > summary strong,
+.swse-sheet-v2-shell--concept .swse-misc-cell__warning { color: oklch(0.72 0.18 60); }

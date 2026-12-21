@@ -1,0 +1,97 @@
+// Unified Misc display contract (owner, 2026-12-21): every applicable modifier without a dedicated column is shown in Misc, for
+// attributes, skills and defenses; Misc is a projection of the authoritative calculation (skill ledger / DefenseCalculator / derived
+// attributes), the manual value stays separately editable, and dedicated columns + Misc reconcile exactly to the total (never balanced).
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
+import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
+
+registerFoundryPathLoader();
+installFoundryShimGlobals();
+globalThis.game = { ...(globalThis.game ?? {}), settings: { get: () => false }, user: { isGM: true }, actors: { get: () => null } };
+for (const l of ['log', 'info', 'debug', 'warn']) console[l] = () => {};
+const { DerivedCalculator } = await import('/systems/foundryvtt-swse/scripts/actors/derived/derived-calculator.js');
+const { createLedgerEntry, resolveSkillLedger } = await import('/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-ledger.js');
+const M = await import('/systems/foundryvtt-swse/scripts/sheets/v2/context/misc-column.js');
+
+let uid = 0;
+const yarek = ({ trained = [], miscMods = {}, fortMisc = 0, effects = [] } = {}) => ({
+  id: `um${++uid}`, type: 'character', _stats: { modifiedTime: uid }, effects,
+  flags: { 'foundryvtt-swse': { occupationUntrainedBonuses: [{ value: 2, applicableSkills: ['Endurance', 'Ride', 'Treat Injury'], type: 'untrained_competence' }] } },
+  items: [{ type: 'class', name: 'Scoundrel', system: { level: 1, isNonheroic: false } },
+    { type: 'species', name: "Twi'lek", system: { structuralTraits: [{ name: 'Great Fortitude', rules: [{ type: 'defenseModifier', defense: 'fortitude', value: 2 }] }] } }],
+  system: { level: 1, size: 'medium', species: "Twi'lek", profession: 'Military', hp: { max: 20, value: 20 }, progression: {}, conditionTrack: { current: 0 },
+    defenses: { fortitude: { misc: { user: { extra: fortMisc } } } },
+    attributes: { str: { base: 8 }, dex: { base: 14 }, con: { base: 14 }, int: { base: 8 }, wis: { base: 11, racial: -2 }, cha: { base: 16, racial: 2 } },
+    skills: Object.fromEntries([...new Set([...trained, ...Object.keys(miscMods)])].map((k) => [k, { trained: trained.includes(k), focused: false, miscMod: miscMods[k] ?? 0 }])) },
+});
+const derive = (a) => DerivedCalculator.computeAll(a);
+// Mirror of the PanelContextBuilder defense row fields the projector reads (authoritative DefenseCalculator output).
+const defenseRow = (d, systemKey) => ({ systemKey, total: d.total, levelContribution: d.levelContribution ?? d.heroicLevel, armorBonus: d.armorBonus ?? 0,
+  abilityMod: d.abilityMod, classDef: d.classBonus ?? 0, speciesBonus: d.speciesBonus, speciesSource: d.speciesSource,
+  rulesBonus: (d.stateBonus ?? 0) + (d.adjustment ?? 0), sizeModifier: d.sizeModifier ?? 0, conditionPenalty: d.conditionPenalty ?? 0,
+  implantWillPenalty: d.implantWillPenalty ?? 0, miscMod: d.miscBonus ?? 0 });
+
+test('skill: untrained Ride = DEX +2, Level 0, Trained 0, Focus 0, Misc +2 (Military — Occupation, competence, untrained only)', async () => {
+  const u = await derive(yarek());
+  const ride = u['system.derived.skills'].ride;
+  const misc = M.buildSkillMiscColumn(ride);
+  assert.equal(ride.total, 4);
+  assert.equal(misc.value, 2); assert.equal(misc.dedicatedSum, 2); assert.equal(misc.reconciled, true);
+  assert.deepEqual(misc.entries.map((e) => [e.label, e.value, e.type, e.note]), [['Military — Occupation', 2, 'competence', 'untrained only']]);
+  assert.equal(misc.manual, 0, 'automatic bonus is not the manual value');
+});
+
+test('skill: trained Treat Injury drops the occupation bonus from Misc; manual and negative adjustments stay distinct', async () => {
+  const u = await derive(yarek({ trained: ['treatInjury'], miscMods: { stealth: -3 } }));
+  const ti = M.buildSkillMiscColumn(u['system.derived.skills'].treatInjury);
+  assert.equal(ti.value, 0); assert.equal(ti.reconciled, true);
+  const st = M.buildSkillMiscColumn(u['system.derived.skills'].stealth);
+  assert.equal(st.value, -3); assert.equal(st.manual, -3);
+  assert.deepEqual(st.entries.map((e) => e.label), ['Manual adjustment']);
+  assert.equal(st.dedicatedSum + st.value, u['system.derived.skills'].stealth.total);
+});
+
+test('skill: stacking suppression is shown, not counted (two competence bonuses -> Misc +2, one suppressed)', () => {
+  const t = 'skill.ride';
+  const resolved = resolveSkillLedger([
+    createLedgerEntry({ sourceId: 'ability', sourceName: 'DEX modifier', type: 'untyped', value: 2, origin: 'ability', target: t }),
+    createLedgerEntry({ sourceId: 'background.occupation', sourceName: 'Military — Occupation', type: 'competence', value: 2, origin: 'occupation', target: t }),
+    createLedgerEntry({ sourceId: 'item.saddle', sourceName: 'Riding Rig', type: 'competence', value: 2, origin: 'modifierEngine', target: t }),
+  ]);
+  const misc = M.buildSkillMiscColumn({ total: resolved.total, contributions: resolved.entries });
+  assert.equal(resolved.total, 4);
+  assert.equal(misc.value, 2); assert.equal(misc.reconciled, true);
+  assert.equal(misc.entries.filter((e) => e.applied === false).length, 1, 'one competence bonus suppressed and listed');
+});
+
+test('defense: Fortitude 15 = Base 10, Level +1, CON +2, Class 0, Misc +2 (Twi\'lek — Great Fortitude); manual adjustment separate', async () => {
+  const u = await derive(yarek());
+  const fort = defenseRow(u['system.derived.defenses'].fortitude, 'fortitude');
+  const misc = M.buildDefenseMiscColumn(fort);
+  assert.equal(fort.total, 15);
+  assert.equal(misc.value, 2); assert.equal(misc.reconciled, true);
+  assert.deepEqual(misc.entries.map((e) => [e.label, e.value]), [["Twi'lek — Great Fortitude", 2]]);
+  const withManual = M.buildDefenseMiscColumn(defenseRow((await derive(yarek({ fortMisc: 1 })))['system.derived.defenses'].fortitude, 'fortitude'));
+  assert.equal(withManual.value, 3); assert.equal(withManual.manual, 1); assert.equal(withManual.reconciled, true);
+});
+
+test('attributes: Base + Misc = score; permanent species adjustment and active temporary effect are named separately', async () => {
+  const u = await derive(yarek());
+  const wis = { key: 'wis', ...u['system.derived.attributes'].wis };
+  const misc = M.buildAttributeMiscColumn(wis, { speciesLabel: "Twi'lek" });
+  assert.equal(wis.total, 9); assert.equal(misc.value, -2); assert.equal(misc.reconciled, true);
+  assert.deepEqual(misc.entries.map((e) => [e.label, e.value, e.note]), [["Twi'lek adjustment", -2, 'permanent']]);
+  const str = { key: 'str', base: 8, racial: 0, enhancement: 0, temp: 4, total: 12 };
+  const effects = [{ name: 'Example Strength effect', changes: [{ key: 'system.attributes.str.temp', value: 4 }] }, { name: 'Expired', disabled: true, changes: [{ key: 'system.attributes.str.temp', value: 4 }] }];
+  const sm = M.buildAttributeMiscColumn(str, { effects });
+  assert.equal(sm.value, 4);
+  assert.deepEqual(sm.entries.map((e) => e.note), ['while active · from Example Strength effect'], 'only active effects are named');
+});
+
+test('reconciliation is reported, never balanced: a missing contribution is flagged', () => {
+  const misc = M.buildDefenseMiscColumn({ systemKey: 'will', total: 14, levelContribution: 1, abilityMod: 1, classDef: 0 });
+  assert.equal(misc.reconciled, false);
+  assert.equal(misc.value, 0, 'no filler entry');
+  assert.equal(misc.entries.length, 0);
+});
