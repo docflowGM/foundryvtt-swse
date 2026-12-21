@@ -1,5 +1,9 @@
 /**
- * Canned-character equivalence (offline; production path, not FOUNDRY_TESTED).
+ * Normalized draft and mutation-plan equivalence (offline; production path, not FOUNDRY_TESTED).
+ *
+ * Scope: the manual side receives the already-compiled, normalized selections through ordinary commitSelection calls; it
+ * does not drive the step UIs. This proves the same selections yield the same mechanical plan, not that every selection
+ * is reachable and valid through each manual step interface (a live Foundry acceptance item).
  *
  * Contract: applying a Galactic Profile must have the same mechanical result as a player making those exact choices
  * through ordinary chargen. For every profile the production GalacticProfileService can apply, this builds:

@@ -1,4 +1,4 @@
-# Galactic Profiles — final static correctness and equivalence pass (2026-12-21)
+# Galactic Profiles — final static correctness and draft/plan equivalence pass (2026-12-21)
 
 **Contract.** A Galactic Profile is a predefined character build. Applying it must have the same mechanical result as a
 player making those exact choices through ordinary V2 chargen. The profile supplies selections; V2 validates and
@@ -10,13 +10,22 @@ finalizes them (one ProgressionSession, one finalizer plan, one ActorEngine tran
 > Can every applicable Galactic Profile be applied as ordinary V2 player selections, without accidental differences,
 > stale choices, duplicate grants, or hidden missing selections?
 
-**Yes, for the 39 applicable profiles, offline.** `tests/galactic-profile-manual-equivalence.test.mjs` compiles each
-applied profile and the same choices committed through ordinary step commits into finalizer plans and finds **no
-mechanical difference** (class, species, attributes, skills, feats incl. automatic grants, talents, Force powers,
-languages, background, droid build). The only differences are intentional: the authored kit and exact final wallet,
-the class starter lightsaber that a kit lightsaber supersedes (never two), and timestamps. 16 profiles are fully
-canned; 23 apply a verified portion and leave the listed choices to the player (labelled `NEEDS_PLAYER_CHOICES`, never
-certified as canned). 2 remain unsupported. Live Foundry v13/v14 acceptance is still outstanding.
+**Normalized draft and mutation-plan equivalence: yes, for the 39 applicable profiles, offline.**
+`tests/galactic-profile-manual-equivalence.test.mjs` commits each applied profile's compiled draft into a fresh session
+through ordinary `commitSelection` calls (normal step-commit semantics, no profile bookkeeping) and compiles both
+sessions with the production finalizer. The plans show **no mechanical difference** (class, species, attributes,
+skills, feats incl. automatic grants, talents, Force powers, languages, background, droid build). The only differences
+are intentional: the authored kit and exact final wallet, the class starter lightsaber that a kit lightsaber
+supersedes (never two), and timestamps.
+
+**What this does not prove.** The manual side receives the already-compiled, normalized selections; it does not drive
+the step interfaces. It therefore does not show that a player could reach every selection through each step's UI,
+pass every step-level validation, and finalize the character. Full manual-UI and finalization equivalence remains a
+live Foundry acceptance item, and the `NEEDS_PLAYER_CHOICES` classifications keep their meaning.
+
+16 profiles are fully canned; 23 apply a verified portion and leave the listed choices to the player (labelled
+`NEEDS_PLAYER_CHOICES`, never certified as canned). 2 remain unsupported. Live Foundry v13/v14 acceptance is still
+outstanding.
 
 ## Code defects fixed
 
@@ -63,3 +72,4 @@ certified as canned). 2 remain unsupported. Live Foundry v13/v14 acceptance is s
   the strict loader refuses them at finalization ("could not be loaded … aborted before any mutation"). Re-applying
   the profile (new digest) writes the corrected pack.
 - The Force-entitlement failure markers in `force-suite-resolution.js` are byte-identical to PR #1251's.
+- This PR includes the regenerated architecture snapshots (`docs/architecture/generated/`), as the repository workflow requires; they will need regenerating again when combined with #1251 (generated-file conflicts only).
