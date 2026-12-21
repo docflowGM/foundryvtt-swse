@@ -418,6 +418,72 @@ class GalacticProfileBaseStep extends ProgressionStepPlugin {
   }
 }
 
+/**
+ * "Back to Character Setup": leave the Galactic Profile picker and return to the already-completed splash in the same
+ * ProgressionShell, with the normal chargen route restored. Pure navigation: no actor write, no draft selection change.
+ *   - Refused while a profile is applied (switching away from an applied profile is a separate, confirmed workflow).
+ *   - Clears only picker routing state (profilePickerMode / profileStepsComplete / profileSelection) and the mentor
+ *     context the gallery preview set; canonical draftSelections are untouched.
+ *   - Single-flight per shell; on any failure the picker state is restored and the gallery re-entered.
+ * @returns {Promise<{ok:boolean, code?:string}>}
+ */
+export async function returnToCharacterSetup(shell) {
+  const session = shell?.progressionSession;
+  if (!session || typeof shell?._initializeSteps !== 'function') return { ok: false, code: 'NO_SHELL' };
+  if (shell._returningToSetup) return { ok: false, code: 'IN_PROGRESS' };
+  if (getProfileApplication(session)) {
+    ui?.notifications?.warn?.('A Galactic Profile is already applied. Use the profile review to change or remove it.');
+    return { ok: false, code: 'PROFILE_APPLIED' };
+  }
+  shell._returningToSetup = true;
+  const prior = {
+    pickerMode: session.profilePickerMode,
+    stepsComplete: session.profileStepsComplete,
+    selection: session.profileSelection ? JSON.parse(JSON.stringify(session.profileSelection)) : session.profileSelection,
+    mentorContext: session.mentorContext ? { ...session.mentorContext } : session.mentorContext,
+  };
+  try {
+    session.profilePickerMode = false;
+    session.profileStepsComplete = false;
+    session.profileSelection = {};
+    // A gallery preview forces the previewed class mentor; that is not a manual choice, so drop it.
+    if (session.mentorContext?.reason === 'galactic profile class selection') {
+      session.mentorContext = session._createDefaultMentorContext?.('returned from galactic profiles') ?? null;
+    }
+    shell._introReturnCompleted = true;   // one-shot: IntroStep enters its completed state without replaying the boot
+    shell._targetStepId = 'intro';
+    await shell._initializeSteps();
+    const introIndex = shell.steps.findIndex(d => d.stepId === 'intro');
+    if (introIndex < 0) throw new Error('the normal chargen route has no intro step');
+    const entered = await shell._activateStep(introIndex, { source: 'profile-back-to-setup' });
+    if (!entered) throw new Error('intro step could not be entered');
+    logProfileEvent('info', 'picker.returned-to-setup', { subtype: session.subtype });
+    void shell._persistSessionSnapshot?.('profile-back-to-setup');
+    shell.requestRender?.({ preserveScroll: false, reason: 'profile-back-to-setup', structural: true, force: true });
+    return { ok: true };
+  } catch (err) {
+    swseLogger.error('[GalacticProfile] Return to character setup failed; restoring the profile picker', { error: err?.message || String(err) });
+    shell._introReturnCompleted = false;
+    session.profilePickerMode = prior.pickerMode;
+    session.profileStepsComplete = prior.stepsComplete;
+    session.profileSelection = prior.selection;
+    session.mentorContext = prior.mentorContext;
+    try {
+      shell._targetStepId = 'profile-archetype';
+      await shell._initializeSteps();
+      const galleryIndex = shell.steps.findIndex(d => d.stepId === 'profile-archetype');
+      if (galleryIndex >= 0) await shell._activateStep(galleryIndex, { source: 'profile-back-to-setup-restore' });
+      shell.requestRender?.({ preserveScroll: false, reason: 'profile-back-to-setup-restore', structural: true, force: true });
+    } catch (restoreErr) {
+      swseLogger.error('[GalacticProfile] Could not restore the profile picker after a failed return', { error: restoreErr?.message || String(restoreErr) });
+    }
+    ui?.notifications?.error?.('Could not return to Character Setup. The profile gallery is still open.');
+    return { ok: false, code: 'NAVIGATION_FAILED', detail: err?.message || String(err) };
+  } finally {
+    shell._returningToSetup = false;
+  }
+}
+
 export class ProfileArchetypeStep extends GalacticProfileBaseStep {
   constructor(descriptor) {
     super(descriptor);
@@ -451,6 +517,8 @@ export class ProfileArchetypeStep extends GalacticProfileBaseStep {
       selectedPreview: selectedProfile ? toCard(selectedProfile) : null,
       archetypes: visibleProfiles.map(toCard),
       gallerySearch: this._gallerySearch,
+      // "Back to Character Setup" is a navigation action before Apply. An applied profile is never discarded from here.
+      canReturnToSetup: !getProfileApplication(shell?.progressionSession),
       route: {
         classDone: !!state.classId,
         archetypeDone: !!state.templateId,
@@ -562,6 +630,12 @@ export class ProfileArchetypeStep extends GalacticProfileBaseStep {
   }
 
   async handleAction(action, event, target, shell) {
+    if (action === 'profile-back-to-setup') {
+      event?.preventDefault?.();
+      event?.stopPropagation?.();
+      await returnToCharacterSetup(shell);
+      return true;
+    }
     if (action === 'profile-filter-class') {
       event?.preventDefault?.();
       event?.stopPropagation?.();
