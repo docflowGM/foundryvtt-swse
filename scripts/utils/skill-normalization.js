@@ -119,7 +119,7 @@ function inferLegacyTotal(value) {
 
 // Canonical skill document ids (packs/skills.db) -> runtime skill keys. Compiled prerequisite structures and some authored data reference
 // skills by these ids; resolving them here keeps every consumer on one table and keeps raw ids out of player-facing text.
-export const CANONICAL_SKILL_ID_TO_KEY = Object.freeze({
+const CANONICAL_SKILL_ID_TO_KEY = Object.freeze({
   '2b9e43f710664b31': 'useTheForce',
   '34a9c3f170eb9f40': 'climb',
   '35df8faa4878f2c5': 'endurance',
