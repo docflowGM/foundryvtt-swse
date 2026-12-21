@@ -5894,3 +5894,13 @@ Given by the project owner (Doc) as an invariant of the whole feat and talent im
 - **What changed:** these gaps no longer disable the whole profile. The affected choice is withheld (never granted or guessed) and left to the existing V2 step that owns it (Attributes, General Feat, Class Talent, Skills, Background). See `SWSE_Galactic_Profiles_v3_Softlock_Repair.md`.
 - **Still needed from the owner:** per-profile `base`/`final` for the 20 GP-RD-009 profiles (would let their arrays pre-fill instead of routing to the Attributes step); GP-RD-015 option mapping for `noble_duelist` / `soldier_brawler`; GP-RD-005 skill mapping for `laborer-worker`; item identities for "Clips" (no canonical item) and the vehicle-pack speeder bike on `scout_pistoleer`.
 - **Resolution:** (blank)
+
+## PG-RD-002 — Force Training prerequisite: two production sources disagree (opened 2026-12-21, Force Training Soldier regression)
+- **Decision ID:** PG-RD-002 · **Rules domain:** feats / Force · **Feature:** Force Training (feat) · **Source:** Saga Edition Core Rulebook (printed page to be confirmed by the owner; not asserted here).
+- **Evidence (paraphrased):** `packs/feats.db` (Force Training, `system.prerequisites`) lists *Force Sensitivity* **and** *Trained in Use the Force*. The canonical prerequisite authority the engine evaluates (`scripts/data/authority/feat-prerequisite-authority.js`, key `force_training`) lists *Force Sensitivity* only, and `PrerequisiteChecker._checkFeatCore` prefers that canonical text. Offline, `AbilityEngine.evaluateAcquisition` therefore accepts Force Training for an actor with Force Sensitivity but without trained Use the Force.
+- **Confirmed behavior:** Force Sensitivity is required in both sources and is enforced (pinned in `tests/progression-force-training-soldier-entitlement.test.mjs`, test D). Benefit: 1 + Wisdom modifier Force Powers (minimum 1), repeatable, each instance adds new powers (both sources agree).
+- **Unresolved question:** is *Trained in Use the Force* a prerequisite of Force Training (i.e. which source matches the printed feat)?
+- **Options (source-supported):** (a) the pack text: Force Sensitivity + Trained in Use the Force; (b) the canonical authority text: Force Sensitivity only. The printed entry decides.
+- **Recommended ruling:** none.
+- **Implementation impact:** no change made. If (a), the canonical authority entry gains the skill clause and the existing prerequisite re-check at finalization enforces it; the regression test then gains an assertion. If (b), the pack text is corrected. Either way one production source is wrong today (two sources for one fact).
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank)

@@ -4288,8 +4288,9 @@ export class ProgressionShell extends SWSEApplicationV2 {
       } else {
         swseLogger.error('[ProgressionShell] Finalization failed', result.error);
         ui.notifications.error(`Progression failed: ${result.error}`);
-        // A refused chargen finalization names the unfinished step: take the player there (no actor mutation has occurred).
-        if (result.chargenIncomplete && result.firstStepId) {
+        // A refused finalization names the step to fix (unfinished chargen, or an over-budget selection): take the player there.
+        // No actor mutation has occurred and the draft is kept.
+        if ((result.chargenIncomplete || result.selectionRefused) && result.firstStepId) {
           const index = this.steps.findIndex((d) => d.stepId === result.firstStepId);
           if (index >= 0 && index !== this.currentStepIndex) {
             try { await this.navigateToStep(index, { source: 'finalize-refused' }); } catch (navErr) { swseLogger.warn('[ProgressionShell] Could not navigate to the unfinished step', navErr); }

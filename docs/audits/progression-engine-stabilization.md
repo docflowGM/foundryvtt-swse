@@ -35,9 +35,27 @@ excluded from survey influence (`activeSurveyEvents`), so no uncertified tag/wei
 
 ## Not done in this pass (honest scope)
 - Talent picker runtime readiness states + retry UI (same pattern as FeatStep) — NOT implemented; blocked-with-error behaviour for the talent step is unverified.
-- Force: Soldier-with-Force-Training entitlement test and a `forcePowers > entitlement` finalizer check — not added.
+- Force: Soldier-with-Force-Training entitlement test and a `forcePowers > entitlement` finalizer check — not added. **Closed 2026-12-21** (see the follow-up section below).
 - Trained-skill **minimum**: see PG-RD-001; only the upper bound is enforceable without a ruling, and the finalizer does not yet pass `skillAllowance` (avoids false refusals).
 - Performance measurements (render/hydration/grouping costs) — not measured; no live runtime.
 - Attribute-step regression: this clone is shallow (493 commits) so the November design cannot be diffed. Current template has the Lock control (`attribute-lock`) and an `attr-method-btn` tab row
   rather than four method cards; recommended follow-up: restore from the November commit once history is available. No cosmetic change made.
 - Live Foundry v13/v14 verification: NOT run.
+
+## Follow-up 2026-12-21 — Force Training entitlement and the finalizer Force Power budget
+- **Finalizer gate (new, PHASE 1c, chargen and level-up):** `ProgressionFinalizer._assessForcePowerBudget` calls
+  `assessForcePowerSelectionBudget` in `force-suite-resolution.js` (the same authority the Force Power step and ActiveStepComputer use:
+  `resolveForcePowerEntitlements` + `resolveTelekineticProdigyBonusSlots`; released owned uses (`removeCount`) return to the budget as on
+  the step). Over budget → refused before compile/apply with `FORCE_POWER_ENTITLEMENT_EXCEEDED`; over budget while a sub-resolution
+  failed → `FORCE_POWER_ENTITLEMENT_UNVERIFIABLE` (fail closed). The draft is kept and the shell navigates to `force-powers`
+  (`selectionRefused`). A verified zero with no selections is valid. Previously an over-allocation was persisted with a "This is allowed
+  but should be reviewed" ledger note.
+- **Defect fixed:** a missing draft attribute record (`null`) was read as an ability score of 0 (`Number(null) === 0`) in
+  `FeatGrantEntitlementResolver`'s ability lookup, the Jedi Heritage runtime patch, and the force-suite formula label, giving WIS −5 and
+  collapsing Force Training to its minimum of 1 when no derived modifier existed. Production actors normally carry a derived modifier, so
+  the live impact is unconfirmed (latent); the fix only stops `null` being treated as a number.
+- **Rules question registered:** PG-RD-002 (Force Training's "Trained in Use the Force" prerequisite: pack vs canonical authority).
+- **Not changed:** the finalizer's own `_countForcePowerSlotsFromSelections` (used only to write `freeForcePowers.max` after the gate) is a
+  second Force Training formula; consolidating it onto the canonical resolver is a follow-up, not done here. The Telekinetic Prodigy
+  slot's [Telekinetic]-descriptor restriction is enforced by the step only; the finalizer enforces the count.
+- Tests: `tests/progression-force-training-soldier-entitlement.test.mjs` (11), `tests/progression-finalizer-force-power-budget.test.mjs` (11).
