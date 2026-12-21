@@ -14,7 +14,7 @@
 import { GalacticProfileRegistry } from './galactic-profile-registry.js';
 import { compileProfile } from './galactic-profile-compiler.js';
 import { createGalacticProfileResolvers } from './galactic-profile-resolvers.js';
-import { applyCompiledProfile, getProfileApplication } from './galactic-profile-apply.js';
+import { applyCompiledProfile, getProfileApplication, revalidateRetainedSelections } from './galactic-profile-apply.js';
 import { ProgressionSubtypeAdapterRegistry } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/adapters/progression-subtype-adapter-registry.js';
 import { ClassesRegistry } from '/systems/foundryvtt-swse/scripts/engine/registries/classes-registry.js';
 import { SpeciesRegistry } from '/systems/foundryvtt-swse/scripts/engine/registries/species-registry.js';
@@ -80,7 +80,7 @@ async function loadSnapshot() {
         for (const key of keys.filter(k => matcher.test(k.slice('foundryvtt-swse.'.length)))) {
           const index = await game.packs.get(key).getIndex({ fields });
           for (const { entry: e, rawId } of snapshotIndexEntriesWithIdentity(index, key)) {
-            out.push({ _id: rawId, name: e.name, system: e.system
+            out.push({ _id: rawId, pack: key, name: e.name, system: e.system
               ? { treeId: e.system.treeId ?? null, talent_tree: e.system.talent_tree ?? null }
               : undefined });
           }
@@ -212,13 +212,29 @@ function buildDeps(shell, snapshot) {
     featEntitlement: ({ draft }) => getChargenGeneralFeatCount({ draft, actor, subtype }),
     talentEntitlement: () => TalentCadenceEngine.calculateChargenTalentsRequired(),
 
-    /** V2's own Force Training entitlement, evaluated against a TRANSIENT shell holding only the compiled draft. */
-    forceEntitlement({ draft }) {
+    /**
+     * V2's own Force Power entitlement — the SAME authority the manual Force Power step uses (resolveForcePowerEntitlements) —
+     * evaluated against a TRANSIENT chargen session holding only the compiled draft. Three outcomes, never conflated:
+     * a verified zero, a verified positive count, or { ok:false } when the authority could not be evaluated (an
+     * unavailable resolver is not evidence of zero entitlement).
+     */
+    async forceEntitlement({ draft }) {
       try {
-        const transient = { actor, progressionSession: { draftSelections: { ...draft }, subtype } };
-        return { slots: Number(FeatGrantEntitlementResolver.totalForGrantType(actor, 'forcePowerSlots', { shell: transient })) || 0 };
-      } catch (_err) {
-        return { slots: 0 };
+        const { resolveForcePowerEntitlements } = await import('/systems/foundryvtt-swse/scripts/engine/progression/utils/force-suite-resolution.js');
+        const transient = { mode: 'chargen', subtype, actor, sessionId: 'galactic-profile-compile', draftSelections: { ...draft } };
+        const result = await resolveForcePowerEntitlements(transient, actor);
+        const d = result?.diagnostics || {};
+        const failures = [
+          result?.source === 'error' ? (result.reasons || []).join('; ') || 'resolver failed' : null,
+          d.classResolution?.success === false ? `class resolution: ${d.classResolution.error || d.classResolution.message}` : null,
+          d.engineDetection?.success === false ? `force power engine: ${d.engineDetection.error || d.engineDetection.message}` : null,
+          d.forceTrainingEntitlements?.error ? `force training: ${d.forceTrainingEntitlements.error}` : null,
+          d.forceSensitivityAccess?.error ? `force sensitivity: ${d.forceSensitivityAccess.error}` : null,
+        ].filter(Boolean);
+        if (failures.length) return { ok: false, slots: null, error: failures.join('; ') };
+        return { ok: true, slots: Math.max(0, Number(result?.total) || 0) };
+      } catch (err) {
+        return { ok: false, slots: null, error: err?.message || String(err) };
       }
     },
 
@@ -233,6 +249,9 @@ function buildDeps(shell, snapshot) {
     }
   };
 }
+
+/** Resolvers built by the last compile for a shell (same V2 dependencies), reused for retained-edit revalidation. */
+const _resolversByShell = new WeakMap();
 
 export class GalacticProfileService {
   /** Compile without touching the session or actor. */
@@ -251,6 +270,7 @@ export class GalacticProfileService {
       return { ok: false, verdict: 'unsupported', profileId, pending: [], blocked: [{ code: 'PROFILE_NOT_FOUND_OR_INVALID', path: 'profileId', detail: String(profileId) }] };
     }
     const resolvers = createGalacticProfileResolvers(buildDeps(shell, await loadSnapshot()));
+    _resolversByShell.set(shell, resolvers);
     const compiled = await compileProfile(profile, {
       sessionSubtype: session.subtype,
       resolvers,
@@ -272,16 +292,49 @@ export class GalacticProfileService {
       logProfileEvent('warn', 'apply.refused', { profileId, code: 'COMPILE_BLOCKED', blocked: (compiled.blocked || []).map(b => ({ code: b.code, path: b.path })), correlationId: cid }, `apply.refused|${profileId}|${compiled.digest ?? ''}`);
       return { ok: false, code: 'COMPILE_BLOCKED', compiled };
     }
-    const result = applyCompiledProfile(shell.progressionSession, compiled);
+    const session = shell.progressionSession;
+    // Revalidate the player's retained edits against the NEW character with the same V2 authorities the compiler
+    // used (async; the verdicts are then read synchronously by the atomic apply).
+    const resolvers = _resolversByShell.get(shell) ?? createGalacticProfileResolvers(buildDeps(shell, await loadSnapshot()));
+    const verdicts = await revalidateRetainedSelections(session, compiled, resolvers);
+    const revalidate = key => verdicts.get(key)?.legal !== false;
+
+    // One selection transaction spans the draft writes AND the step rebuild: observers and the autosave queue see the
+    // result only once it is consistent, and a failure anywhere restores the previous draft with no side effects.
+    const txn = typeof session.beginSelectionTransaction === 'function' ? session.beginSelectionTransaction() : null;
+    const priorFlags = { profilePickerMode: session.profilePickerMode, profileStepsComplete: session.profileStepsComplete };
+    const result = applyCompiledProfile(session, compiled, { revalidate });
     if (!result.ok) {
+      if (txn) session.rollbackSelectionTransaction(txn);
       logProfileEvent('warn', 'apply.refused', { profileId, code: result.code, detail: result.detail, correlationId: cid });
-      return { ...result, compiled };
+      return { ...result, compiled, changed: false };
     }
+    if (result.changed) {
+      session.profilePickerMode = false;
+      session.profileStepsComplete = true;
+      try {
+        await shell._initializeSteps?.();
+      } catch (err) {
+        if (txn) session.rollbackSelectionTransaction(txn);
+        session.profilePickerMode = priorFlags.profilePickerMode;
+        session.profileStepsComplete = priorFlags.profileStepsComplete;
+        let stepsRestored = true;
+        try { await shell._initializeSteps?.(); } catch (_restoreErr) { stepsRestored = false; }
+        const restoredDraft = !!txn;
+        logProfileEvent('error', 'apply.rolled-back', { profileId, code: 'STEP_INIT_FAILED', detail: err?.message || String(err), draftRestored: restoredDraft, stepsRestored, correlationId: cid });
+        return {
+          ok: false, code: 'STEP_INIT_FAILED', compiled, changed: !restoredDraft, draftRestored: restoredDraft, stepsRestored,
+          detail: err?.message || String(err),
+          // Honest outcome: the draft is back to the previous character, but the step list may need a reload.
+          error: restoredDraft
+            ? (stepsRestored ? 'The profile could not be applied; your previous selections are unchanged.' : 'The profile could not be applied; your previous selections were restored, but the step list could not be rebuilt. Reopen character creation to continue.')
+            : 'The profile could not be applied and your previous selections could not be restored.',
+        };
+      }
+    }
+    if (txn) session.commitSelectionTransaction(txn);   // one net observer notification + one autosave pass
     let persisted = true;
     if (result.changed) {
-      shell.progressionSession.profilePickerMode = false;
-      shell.progressionSession.profileStepsComplete = true;
-      await shell._initializeSteps?.();
       try {
         await shell._persistSessionSnapshot?.('galactic-profile-apply');
       } catch (err) {
@@ -290,11 +343,12 @@ export class GalacticProfileService {
         logProfileEvent('error', 'persist.failed', { profileId, code: 'SNAPSHOT_PERSIST_FAILED', detail: err?.message || String(err), correlationId: cid });
       }
     }
+    if (verdicts.size) logProfileEvent('info', 'apply.revalidated', { profileId, kept: result.kept, replaced: result.replaced, verdicts: Object.fromEntries([...verdicts].map(([k, v]) => [k, { legal: v.legal, reasons: v.reasons.slice(0, 5) }])), correlationId: cid });
     logProfileEvent('info', 'apply.accepted', {
       profileId, revision: compiled.revision, verdict: compiled.verdict, changed: result.changed,
       applied: result.applied?.length ?? 0, kept: result.kept?.length ?? 0, replaced: result.replaced?.length ?? 0,
       pending: (compiled.pending || []).map(p => p.code), persisted, correlationId: cid
     });
-    return { ...result, compiled, persisted, correlationId: cid, application: getProfileApplication(shell.progressionSession) };
+    return { ...result, compiled, persisted, revalidation: Object.fromEntries(verdicts), correlationId: cid, application: getProfileApplication(shell.progressionSession) };
   }
 }

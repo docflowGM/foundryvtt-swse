@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `943a64f7273f40800f8ec84876cfccda40e6ea5a372cf0f5bd38ba3068e2dd0d`
-- Tracked files: **8726**; directories: **681**; graph nodes: **8497**; graph edges: **29846**
+- Source tree digest: `078c780ba19788be0465fa54717827a27573594c3011d6d2a3fb0fd1a6c34bf9`
+- Tracked files: **8751**; directories: **682**; graph nodes: **8522**; graph edges: **29972**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2253 |
-| `docs` | 1659 |
-| `tests` | 1281 |
+| `scripts` | 2257 |
+| `docs` | 1667 |
+| `tests` | 1293 |
 | `data` | 1110 |
 | `assets` | 929 |
 | `tools` | 602 |
@@ -23,7 +23,7 @@
 | `(root)` | 13 |
 | `build` | 12 |
 | `helpers` | 11 |
-| `.github` | 7 |
+| `.github` | 8 |
 | `schemas` | 4 |
 | `Config` | 2 |
 | `design-docs` | 1 |
@@ -32,13 +32,13 @@
 
 | Domain | Files |
 |---|---:|
-| feats | 784 |
+| feats | 785 |
 | vehicles | 776 |
-| progression | 571 |
-| mentor-suggestion | 553 |
-| combat | 471 |
+| progression | 581 |
+| mentor-suggestion | 555 |
+| combat | 475 |
 | droids | 467 |
-| talents | 464 |
+| talents | 466 |
 | ui-shell | 428 |
 | equipment | 389 |
 | force | 351 |
@@ -47,9 +47,9 @@
 | species | 266 |
 | not-in-census | 229 |
 | actor-core | 214 |
-| galactic-profiles | 208 |
+| galactic-profiles | 210 |
 | games | 185 |
-| store-economy | 178 |
+| store-economy | 180 |
 | customization | 171 |
 | documentation | 150 |
 | skills | 135 |
@@ -60,22 +60,22 @@
 | governance | 90 |
 | holonet | 89 |
 | compendium-packs | 77 |
-| testing | 69 |
+| testing | 70 |
 | data-registries | 66 |
 | houserules | 48 |
 | rolls | 45 |
 | migration | 28 |
 | localization | 25 |
 | chat | 21 |
-| repo-config | 17 |
+| repo-config | 18 |
 | compat-patches | 16 |
 | settings-config | 12 |
 
 ## Directory tree (depth ≤ 3, file counts include subdirectories)
 
 ```
-.github/  (7)
-  workflows/  (6)
+.github/  (8)
+  workflows/  (7)
 Config/  (2)
 assets/  (929)
   backgrounds/  (1)
@@ -161,20 +161,21 @@ data/  (1110)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1659)
+docs/  (1667)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1386)
+  audits/  (1394)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
     droids/  (119)
     evidence/  (2)
     force-v2/  (36)
-    galactic-profiles-v3-audit-scripts/  (11)
+    galactic-profiles-v3-audit-scripts/  (12)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
+    proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     transaction-integrity/  (60)
     vehicles/  (133)
@@ -201,7 +202,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2253)
+scripts/  (2257)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -256,7 +257,7 @@ scripts/  (2253)
     followers/  (6)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (870)
+  engine/  (874)
     HP/  (3)
     abilities/  (36)
     actions/  (6)
@@ -291,7 +292,7 @@ scripts/  (2253)
     mentor/  (33)
     npc-legal-review/  (2)
     poison/  (3)
-    progression/  (164)
+    progression/  (168)
     registries/  (3)
     repair/  (1)
     resolution/  (1)
@@ -465,9 +466,9 @@ templates/  (513)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1281)
+tests/  (1293)
   contract-gap-specs/  (11)
-  fixtures/  (15)
+  fixtures/  (16)
     skill-engine/  (1)
     ti4a/  (5)
   helpers/  (35)

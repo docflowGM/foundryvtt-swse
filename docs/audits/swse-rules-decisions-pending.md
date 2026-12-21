@@ -5894,3 +5894,8 @@ Given by the project owner (Doc) as an invariant of the whole feat and talent im
 - **What changed:** these gaps no longer disable the whole profile. The affected choice is withheld (never granted or guessed) and left to the existing V2 step that owns it (Attributes, General Feat, Class Talent, Skills, Background). See `SWSE_Galactic_Profiles_v3_Softlock_Repair.md`.
 - **Still needed from the owner:** per-profile `base`/`final` for the 20 GP-RD-009 profiles (would let their arrays pre-fill instead of routing to the Attributes step); GP-RD-015 option mapping for `noble_duelist` / `soldier_brawler`; GP-RD-005 skill mapping for `laborer-worker`; item identities for "Clips" (no canonical item) and the vehicle-pack speeder bike on `scout_pistoleer`.
 - **Resolution:** (blank)
+
+### GP-RD-013 — evidence update (appended 2026-12-21, Galactic Profiles final correctness pass; no ruling made)
+- "Clips" (scoundrel_brigand x2, soldier_rifleman x10): still no canonical item with that name; `Power Pack` (`tool-power-pack`) is a distinct item and is **not** substituted.
+- "FC-20 Speeder Bike (Used)" (scout_pistoleer): the authored pack `foundryvtt-swse.vehicles` is not a declared pack; the document `b647cb328647970d` is in `foundryvtt-swse.vehicles-speeders`. The only existing V2 vehicle-ownership path is the Store vehicle purchase (a post-chargen TransactionEngine purchase that creates a vehicle actor); the chargen mutation plan has no vehicle destination. The bike is left out of the kit and reported as pending, not forced into inventory.
+- Status unchanged: `DEFERRED_RULES_REVIEW`. **Resolution:** (blank)

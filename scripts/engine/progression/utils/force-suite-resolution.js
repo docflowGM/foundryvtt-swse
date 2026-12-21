@@ -497,6 +497,7 @@ export async function resolveForcePowerEntitlements(shell, actor) {
         }
       }
     } catch (forceSensitivityErr) {
+      diagnostics.forceSensitivityAccess = { ...(diagnostics.forceSensitivityAccess || {}), error: forceSensitivityErr.message };
       swseLogger.error(`[ForceSuiteResolution.ForcePower] Force Sensitive access exception for ${actorName}`, {
         sessionId,
         error: forceSensitivityErr.message,
@@ -571,6 +572,7 @@ export async function resolveForcePowerEntitlements(shell, actor) {
         };
       }
     } catch (entitlementErr) {
+      diagnostics.forceTrainingEntitlements = { ...(diagnostics.forceTrainingEntitlements || {}), error: entitlementErr.message };
       swseLogger.error(`[ForceSuiteResolution.ForcePower] Force Training entitlement exception for ${actorName}`, {
         sessionId,
         error: entitlementErr.message,
