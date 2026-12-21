@@ -33133,11 +33133,16 @@
         "type": "all",
         "conditions": [
           {
+            "type": "feat",
+            "uuid": "Compendium.foundryvtt-swse.feats.Item.ddbeb23013d9e917",
+            "name": "Force Sensitivity"
+          },
+          {
             "type": "skillTrained",
             "skill": "usetheforce"
           }
         ],
-        "_source": "canonical-csv"
+        "_source": "pg-rd-002-owner-ruling-2026-12-21"
       },
       "benefit": "You add to your Force Power Suite a number of Force Powers equal to 1 + your Wisdom modifier (Minimum 1). You can add the same Force Power more than once.",
       "effect": "You add to your\nForce Power Suite\na number of\nForce Powers\nequal to 1 + your\nWisdom\nmodifier (Minimum 1). You can add the same\nForce Power\nmore than once.",

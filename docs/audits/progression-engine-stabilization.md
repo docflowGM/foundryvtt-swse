@@ -54,7 +54,7 @@ excluded from survey influence (`activeSurveyEvents`), so no uncertified tag/wei
   `FeatGrantEntitlementResolver`'s ability lookup, the Jedi Heritage runtime patch, and the force-suite formula label, giving WIS −5 and
   collapsing Force Training to its minimum of 1 when no derived modifier existed. Production actors normally carry a derived modifier, so
   the live impact is unconfirmed (latent); the fix only stops `null` being treated as a number.
-- **Rules question registered:** PG-RD-002 (Force Training's "Trained in Use the Force" prerequisite: pack vs canonical authority).
+- **Rules question registered:** PG-RD-002 (Force Training's "Trained in Use the Force" prerequisite: pack vs canonical authority). **Resolved by the owner 2026-12-21:** both prerequisites apply (Core p. 85); implemented in the canonical authority and structured data.
 - **Not changed:** the finalizer's own `_countForcePowerSlotsFromSelections` (used only to write `freeForcePowers.max` after the gate) is a
   second Force Training formula; consolidating it onto the canonical resolver is a follow-up, not done here. The Telekinetic Prodigy
   slot's [Telekinetic]-descriptor restriction is enforced by the step only; the finalizer enforces the count.

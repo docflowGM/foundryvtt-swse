@@ -87,19 +87,34 @@ test('C2. the configured Force Training ability is honoured (CHA house setting)'
 });
 
 // D. The resolver counts the Force Training it is shown; legality belongs to the acquisition authority (AbilityEngine).
-// Only the established prerequisite is pinned here: Force Sensitivity. Whether "Trained in Use the Force" also applies is
-// PG-RD-002 (packs/feats.db and the canonical prerequisite authority disagree) and is deliberately NOT asserted either way.
-test('D. the acquisition authority refuses Force Training without Force Sensitivity', async () => {
+// PG-RD-002 owner ruling 2026-12-21 (Core Rulebook p. 85): Force Training requires Force Sensitivity AND trained Use the Force.
+// Both evaluation paths are pinned: the compiled canonical-index entry (item carries its compendium UUID) and the canonical text.
+test('D. Force Training requires Force Sensitivity and trained Use the Force (PG-RD-002)', async () => {
   const { AbilityEngine } = await import('/systems/foundryvtt-swse/scripts/engine/abilities/AbilityEngine.js');
   const nodeFs = await import('node:fs');
-  const featDoc = nodeFs.readFileSync(new URL('../packs/feats.db', import.meta.url), 'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse).find((d) => d.name === 'Force Training');
-  assert.ok(featDoc, 'Force Training in packs/feats.db');
-  const ordinary = { ...chargen().actor, id: 'soldier-d1' };
-  const trainedNoFs = { ...chargen().actor, id: 'soldier-d2', system: { ...chargen().actor.system, skills: { useTheForce: { trained: true } } } };
-  for (const actor of [ordinary, trainedNoFs]) {
-    const assessment = AbilityEngine.evaluateAcquisition(actor, featDoc, {});
-    assert.equal(assessment.legal, false);
-    assert.ok(assessment.missingPrereqs.some((m) => /force sensitivity/i.test(m)), 'refused for the missing Force Sensitivity');
+  const record = nodeFs.readFileSync(new URL('../packs/feats.db', import.meta.url), 'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse).find((d) => d.name === 'Force Training');
+  assert.ok(record, 'Force Training in packs/feats.db');
+  const docs = {
+    compiled: { ...record, uuid: `Compendium.foundryvtt-swse.feats.Item.${record._id}` },
+    text: { name: record.name, type: 'feat', system: { prerequisite: record.system.prerequisite } },
+  };
+  let n = 0;
+  const actor = ({ fs: hasFs, trained }) => {
+    const a = chargen().actor;
+    return { ...a, id: `soldier-d-${++n}`, items: hasFs ? [item('feat', 'Force Sensitivity')] : [], system: { ...a.system, skills: trained ? { useTheForce: { trained: true } } : {} } };
+  };
+  for (const [path, doc] of Object.entries(docs)) {
+    const check = (o) => AbilityEngine.evaluateAcquisition(actor(o), doc, {});
+    const neither = check({ fs: false, trained: false });
+    const fsOnly = check({ fs: true, trained: false });
+    const trainedOnly = check({ fs: false, trained: true });
+    const both = check({ fs: true, trained: true });
+    assert.equal(neither.legal, false, `${path}: neither`);
+    assert.equal(fsOnly.legal, false, `${path}: Force Sensitivity without trained Use the Force is refused`);
+    assert.ok(fsOnly.missingPrereqs.some((m) => /use the force/i.test(m)), `${path}: refused for the missing skill (${fsOnly.missingPrereqs})`);
+    assert.equal(trainedOnly.legal, false, `${path}: trained Use the Force without Force Sensitivity is refused`);
+    assert.ok(trainedOnly.missingPrereqs.some((m) => /force sensitiv/i.test(m)), `${path}: refused for the missing feat (${trainedOnly.missingPrereqs})`);
+    assert.equal(both.legal, true, `${path}: both prerequisites met (${both.missingPrereqs})`);
   }
 });
 

@@ -165,7 +165,8 @@ export const FEAT_PREREQUISITE_AUTHORITY = {
   },
   "force_training": {
     "name": "Force Training",
-    "prerequisite": "Force Sensitivity",
+    // PG-RD-002 / PRQ-SRC-005 owner ruling 2026-12-21 (Core Rulebook p. 85): both prerequisites apply.
+    "prerequisite": "Force Sensitivity, Trained in Use the Force",
     "benefit": "Learn a number of Force Powers equal to 1 + your Wisdom modifier (minimum 1).",
     "description": "Learn a number of Force Powers equal to 1 + your Wisdom modifier (minimum 1).",
     "isForceFeat": true,
