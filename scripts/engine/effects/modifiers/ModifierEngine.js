@@ -19,6 +19,7 @@ import { EncumbranceEngine } from "/systems/foundryvtt-swse/scripts/engine/encum
 import { WeaponsEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/weapons-engine.js";
 import { StructuredRuleEvaluator } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/StructuredRuleEvaluator.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
+import { canonicalizeSkillKey } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
 import { ConditionEvaluator } from "/systems/foundryvtt-swse/scripts/engine/abilities/passive/condition-evaluator.js";
 import { evaluateStatePredicates } from "/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-state.js";
 import {
@@ -1026,16 +1027,18 @@ export class ModifierEngine {
 
         // Create a modifier for EACH applicable skill
         // Type: competence (+2 to untrained checks)
-        for (const skillKey of bonus.applicableSkills) {
+        for (const rawSkill of bonus.applicableSkills) {
           try {
-            // Key: "skill.skillName.untrained_competence"
-            // This allows skill calculators to specifically apply only to untrained checks
+            // Materialized backgrounds store skill display names ("Treat Injury"); the skill ledger keys skills canonically
+            // ("treatInjury"). Key: "skill.<canonicalKey>.untrained_competence" -- the ledger consumes it only while untrained.
+            const skillKey = canonicalizeSkillKey(rawSkill);
+            if (!skillKey) continue;
             const modifierTarget = `skill.${skillKey}.untrained_competence`;
 
             modifiers.push(createModifier({
               source: ModifierSource.BACKGROUND,
               sourceId: backgroundId,
-              sourceName: `${backgroundName} (Occupation)`,
+              sourceName: `${backgroundName} — Occupation`,
               target: modifierTarget,
               type: ModifierType.COMPETENCE,
               value: bonus.value,

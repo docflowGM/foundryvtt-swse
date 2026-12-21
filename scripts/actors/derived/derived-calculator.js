@@ -650,13 +650,19 @@ export class DerivedCalculator {
         // equipment); only the highest applies (ECG-008, owner-approved acceptance requirement of the V2 Skill Engine).
         add({ sourceId: 'skill-focus', ruleId: 'skill-focus', sourceName: 'Skill Focus', type: 'competence', value: focusBonus, origin: 'focus' });
 
-        // Occupation bonus (only to untrained checks)
+        // Occupation bonus (only to untrained checks). Canonical source: the background's typed competence modifier from ModifierEngine
+        // (target skill.<key>.untrained_competence, materialized flags.foundryvtt-swse.occupationUntrainedBonuses). The legacy
+        // flags.foundryvtt-swse.occupationBonus shape is honoured only when no canonical modifier exists for this skill (never both).
         let hasOccupationBonus = false;
-        let occupationBonusValue = 0;
-        if (!isTrained && occupationBonus?.skills?.includes(skillKey)) {
-          occupationBonusValue = Number(occupationBonus.value || 2) || 0;
-          add({ sourceId: 'occupation', sourceName: 'Occupation', value: occupationBonusValue, origin: 'occupation' });
-          hasOccupationBonus = true;
+        const occupationModifiers = staticModifiersByTarget.get(`${ledgerTarget}.untrained_competence`) || [];
+        if (!isTrained) {
+          if (occupationModifiers.length) {
+            for (const mod of occupationModifiers) addModifier(mod, 'occupation');
+            hasOccupationBonus = true;
+          } else if (occupationBonus?.skills?.includes(skillKey)) {
+            add({ sourceId: 'occupation', sourceName: 'Occupation', type: 'competence', value: Number(occupationBonus.value || 2) || 0, origin: 'occupation' });
+            hasOccupationBonus = true;
+          }
         }
 
         // Feat / equipment / effect modifiers from ModifierEngine, unstacked (the ledger stacks them with everything else).
@@ -693,6 +699,7 @@ export class DerivedCalculator {
         const speciesBonus = sumOrigin('species');
         const featBonus = sumOrigin('modifierEngine');
         const stateBonus = sumOrigin('passiveState');
+        const occupationBonusValue = sumOrigin('occupation');
 
         // Determine if skill can be used untrained
         let canUseUntrained = skillDef.untrained;
