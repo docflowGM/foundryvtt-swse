@@ -136,7 +136,7 @@
     </div>
 
     <div class="swse-concept-command-strip">
-      <div class="swse-concept-command-chip">HP {{conceptLayout.vitals.hpValue}} / {{conceptLayout.vitals.hpMax}}</div>
+      {{!-- HP is shown by the Health card in the resource strip; the duplicate HP chip was removed (shakedown 2026-12-21). --}}
       <div class="swse-concept-command-chip">CT {{conceptLayout.vitals.conditionLabel}}</div>
       <div class="swse-concept-command-chip">Init {{numberFormat initiativeTotal decimals=0 sign=true}}</div>
       <div class="swse-concept-command-chip">Speed {{conceptLayout.vitals.speed}}sq</div>

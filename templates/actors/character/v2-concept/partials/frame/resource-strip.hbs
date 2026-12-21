@@ -32,10 +32,7 @@
   </div>
 
   <div class="swse-concept-resource-card swse-concept-resource-card--compact">
-    <div class="swse-concept-compact-resource">
-      <span>Force</span>
-      <strong class="{{#if (gt forcePointsValue 0)}}mod--positive{{else if (lt forcePointsValue 0)}}mod--negative{{else}}mod--zero{{/if}}">{{forcePointsValue}} / {{forcePointsMax}}</strong>
-    </div>
+    {{!-- Force Points are shown (with Spend / +1) by the header's Force Points card; the duplicate readout was removed (shakedown 2026-12-21). --}}
     <div class="swse-concept-compact-resource">
       <span>Destiny</span>
       <strong class="{{#if (gt destinyPointsValue 0)}}mod--positive{{else if (lt destinyPointsValue 0)}}mod--negative{{else}}mod--zero{{/if}}">{{destinyPointsValue}} / {{destinyPointsMax}}</strong>
