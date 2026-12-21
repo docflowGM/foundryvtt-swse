@@ -511,3 +511,20 @@ The owner explicitly barred geometry/spatial computation. The previous `class-co
 Protected hashes (AMEND-21): `scripts/engine/combat/class-command-cover.js` `8bec909057381b15bf5797e0346420a450fe795dba508f916a354f9ec9fc0179`; `scripts/combat/combat-status.js` `f5c0ff42881d91c7f8a843fb530965ae2ad18378faf1a4b7564c178c5d524d59`; `scripts/combat/rolls/attacks.js` `653b886a105677da937694259757c5d572d6b00dacd0712b31256c5a1ae60eed`. Fixed baseline hashes are retained. `tests/class-command-cover.test.mjs` exercises cap, absent/invalid declarations, eligibility and source contract.
 
 **AMEND-21 resolved option flags follow-up:** The canonical `rollAttack` now passes `CombatOptionResolver.collectAttackModifiers` output to `resolveTargetContext`. The shared `isSuppressCoverContext` reads the resolved `flags['suppresses.coverBonus']` / `flags['suppresses.cover']` fields, removing numeric declared and Command Cover as requested by the published option. Prone and other independent Reflex contributions remain; Total Cover remains GM/player advisory. Ratchet exceptions are exact-content for `scripts/combat/rolls/attacks.js` (`b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad`) and `scripts/combat/combat-status.js` (`0d7a48694bc624ca92d18c1e455c58187bccedeb90039a16a365d9e47f4c6fa7`).
+
+
+## Certification amendment P5C-RATCHET-AMEND-22 — shakedown corrections in protected files (APPROVED, 2026-12-21)
+
+**Authority.** The project owner approved this amendment on 2026-12-21, in the consolidated shakedown PR session. The proposal and evidence are in `docs/audits/proposed-p5c-ratchet-amendment-22.md`. Approval covers these exact contents; live Foundry acceptance is a separate gate.
+
+**Protected files changed (four).** Each exception entry carries the new exact hash plus `previousSha256` and `previousApprovalRef`.
+- `scripts/actors/derived/derived-calculator.js`: the skill ledger indexes `skill.<display name>.untrained_competence` by canonical skill key and consumes it only while the skill is untrained. This is the Occupation +2 competence bonus (Yarek: Endurance 2→4, Ride 2→4, Treat Injury −1→+1). The legacy `occupationBonus` flag applies only when no canonical modifier exists, so the bonus is never applied twice. `speciesSource` is passed through for display.
+- `scripts/actors/derived/defense-calculator.js`: `_collectSpeciesDefenseBonusDetail` adds a display provenance label. The values and `_collectSpeciesDefenseBonus` are unchanged.
+- `scripts/engine/effects/modifiers/ModifierEngine.js`: the occupation source label "<profession> — Occupation" (display only).
+- `scripts/rolls/roll-config.js`: the ability pre-roll dialog accents use the established `--swse-ability-*` palette (presentation only).
+
+**Evidence.**
+- `tests/occupation-untrained-competence-ledger.test.mjs` (failure-first).
+- `tests/unified-misc-column.test.mjs`.
+- `tests/ability-check-pre-roll-dialog.test.mjs`.
+- Existing `tests/defense-calculator-species-bonus-hoist.test.mjs`.

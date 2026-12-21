@@ -1,6 +1,6 @@
 # PROPOSED Phase 5C ratchet amendment 22: shakedown corrections in protected files
 
-**Status: proposal awaiting owner approval. Not approved, and not entered in the ratchet manifest or the approved-amendment list.**
+**Status: APPROVED by the project owner on 2026-12-21.** It is recorded in the ratchet manifest, the approved-amendment list and `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`. The original proposal text is kept below.
 Until the owner approves it, `tests/phase-5c-ratchet-protected-contracts.test.mjs` reports these four files as modified. That is the
 correct, intended signal.
 

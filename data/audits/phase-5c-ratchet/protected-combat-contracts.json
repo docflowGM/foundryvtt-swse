@@ -58,10 +58,12 @@
   "exceptions": [
     {
       "path": "scripts/actors/derived/derived-calculator.js",
-      "sha256": "cc8bc6ef1a56b291b3778612de2708bba7b94ac19afa5748bc77903e0a1c5cda",
-      "approvalRef": "P5C-RATCHET-AMEND-02",
-      "approvedBy": "project owner (ECG-008 protected correction authorized 2026-12-09)",
-      "reason": "Skill Engine cutover 1b+2 (34b7aa81b, certified under P5C-RATCHET-AMEND-01 at sha256 04534743f6c1882b34d21d8103b133151e3d166b3a727462d093821af80a446a) plus ECG-008 (P5C-RATCHET-AMEND-02): the Skill Focus contribution carries its printed competence type (Core p.88), so only the highest competence bonus to a skill applies."
+      "sha256": "e647cfeee59810f751deaae185ad98d62c5ba6c8a1307fabb4f15f54399365f4",
+      "approvalRef": "P5C-RATCHET-AMEND-22",
+      "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
+      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the skill ledger indexes skill.<display name>.untrained_competence modifiers by canonical skill key and consumes them only while the skill is untrained (Occupation +2 competence never reached a total); the legacy occupationBonus flag applies only when no canonical modifier exists. Defense speciesSource passed through for display.",
+      "previousSha256": "cc8bc6ef1a56b291b3778612de2708bba7b94ac19afa5748bc77903e0a1c5cda",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-02"
     },
     {
       "path": "scripts/combat/rolls/enhanced-rolls.js",
@@ -135,10 +137,12 @@
     },
     {
       "path": "scripts/engine/effects/modifiers/ModifierEngine.js",
-      "sha256": "675f1bd64bc730d6a2d0cedb579a8e27b44aaae17408614020916b6750684fe8",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
-      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
-      "reason": "Cutover 1b+2 (34b7aa81b): skill modifiers aggregate through the skill ledger with the shared stacking authority."
+      "sha256": "2f1fed1d7695d5f571f80ccd32adae36897be0219af7ed7398a2a8a8d5116ca4",
+      "approvalRef": "P5C-RATCHET-AMEND-22",
+      "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
+      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): occupation modifier source label \"<profession> \u2014 Occupation\" (display only; target, value and type unchanged).",
+      "previousSha256": "675f1bd64bc730d6a2d0cedb579a8e27b44aaae17408614020916b6750684fe8",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
     },
     {
       "path": "scripts/engine/effects/modifiers/ModifierTypes.js",
@@ -158,10 +162,12 @@
     },
     {
       "path": "scripts/rolls/roll-config.js",
-      "sha256": "9d48ebe28192ce21f87c61cda33367d6ccb257320ad05a4e8d5943d62d76f2f6",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
-      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
-      "reason": "Cutover 1b+2 (34b7aa81b): Use the Force skill checks may Take 10 but never Take 20 (AUD-RQ-SKL-001, Core pp.60/77), mirroring the permission gate."
+      "sha256": "76df76716c0ce0517885acc670b63f22d8b8dda61a01d0033b0675ddb52199b8",
+      "approvalRef": "P5C-RATCHET-AMEND-22",
+      "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
+      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): ability pre-roll dialog accents use the established --swse-ability-* palette. Presentation only.",
+      "previousSha256": "9d48ebe28192ce21f87c61cda33367d6ccb257320ad05a4e8d5943d62d76f2f6",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
     },
     {
       "path": "scripts/rolls/skills-reference.js",
@@ -203,12 +209,12 @@
     },
     {
       "path": "scripts/actors/derived/defense-calculator.js",
-      "sha256": "d6c7f506136ee7e81ea56bc491fd0ead515326cd8184a4461846798a36b2d0e1",
-      "approvalRef": "P5C-RATCHET-AMEND-17",
-      "approvedBy": "project owner (ECG-003 Part B: separate draft approved and id reserved 2026-12-16; earlier approvals AMEND-06 and AMEND-07, ECG-025 2026-12-11)",
-      "previousSha256": "efd6382301bc96af5b21dfc6169e87d22571bb9e242699df2d4b97c84744b829",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-06",
-      "reason": "ECG-025 part A: flat-footed Reflex now also strips the dodge-typed share of the Reflex adjustment (timed Moving Target and any other dodge-typed EffectIntent/ModifierEngine Reflex bonus), per Core flat-footed rule that dodge bonuses are lost with the Dexterity bonus. Calculation only; no signature or middleware change. ECG-025 part C (P5C-RATCHET-AMEND-07), same file: ECG-025 part C: DefenseCalculator.getContextualReflexBonus collects attack-time contextual Reflex modifiers (Dodge, Mobility) from owned PASSIVE feats and evaluates them through PassiveState with typed stacking and Dex-denial; the static Reflex path is unchanged. AMEND-17 (ECG-003 Part B): _sumPassiveStateDefenseModifiers resolves the applicable PASSIVE/STATE defense modifiers through ModifierUtils.resolveStacking instead of a raw sum; the gating (context, predicates, dodge isolation) is unchanged."
+      "sha256": "ad6aff17e0b2cf9287861bc74a151b88353f3c7915f1d163dfe468b66d84723d",
+      "approvalRef": "P5C-RATCHET-AMEND-22",
+      "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
+      "previousSha256": "d6c7f506136ee7e81ea56bc491fd0ead515326cd8184a4461846798a36b2d0e1",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-17",
+      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek \u2014 Great Fortitude\"). Values and lookup order unchanged."
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
