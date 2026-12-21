@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 // Final contract of the mentor build accordion (the branch's last design: the ORIGINAL expanded card is preserved untouched;
 // a minimized card shows only the title toggle, final score + modifier with labels, and Apply Build). Exactly one card is
-// expanded; the recommended build opens by default. This test was brought up to that final contract during consolidation
+// expanded at a time, and every card starts minimized (owner direction 2026-12-21; the Recommended badge still marks one).
+// This test was brought up to that final contract during consolidation
 // (issue #1166): its earlier revision asserted an intermediate "breakdown" design that the later commits removed.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -37,12 +38,14 @@ for (const field of ['reasons', 'cautions', 'forecasts']) {
   assert.ok(template.includes('{{#each ' + field + '}}'), 'the expanded details show ' + field);
 }
 
-// Script: exclusive expansion, recommended build opens first, clicking the open title minimizes it, Apply still works.
+// Script: exclusive expansion, every build starts collapsed, clicking the open title minimizes it, Apply still works.
 assert.match(js, /const showBuild = \(selected, \{ allowCollapse = true \} = \{\}\) =>/);
 assert.match(js, /const open = toggle === selected && !collapseSelected/);
 assert.match(js, /toggle\.setAttribute\('aria-expanded', String\(open\)\)/);
 assert.match(js, /panel\.hidden = !open/);
-assert.match(js, /showBuild\(recommended \|\| toggles\[0\], \{ allowCollapse: false \}\)/);
+assert.match(js, /showBuild\(null, \{ allowCollapse: false \}\)/, 'initial state: no build expanded');
+assert.doesNotMatch(js, /showBuild\(recommended/, 'the recommended build is not auto-expanded');
+assert.doesNotMatch(js, /showBuild\([^)]*toggles\[0\]/, 'the first build is not auto-expanded');
 assert.match(js, /await this\.onApply\(build\)/);
 
 // Style: minimized cards swap the four-column display for the compact one; the expanded layout is not restyled.
