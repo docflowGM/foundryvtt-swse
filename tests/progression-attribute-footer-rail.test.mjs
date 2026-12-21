@@ -30,7 +30,7 @@ const attributeSource = fs.readFileSync(
   'utf8'
 );
 const offlineAttributeSource = attributeSource.replace(
-  /^\\s*import\\s[\\s\\S]*?\\sfrom\\s['\"][^'\"]+['\"];?\\s*$/gm,
+  /^\s*import\s[\s\S]*?\sfrom\s['"][^'"]+['"];?\s*$/gm,
   ''
 );
 assert.match(offlineAttributeSource, /export class AttributeStep extends ProgressionStepPlugin/);
