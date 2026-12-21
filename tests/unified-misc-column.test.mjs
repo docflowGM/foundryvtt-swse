@@ -95,3 +95,14 @@ test('reconciliation is reported, never balanced: a missing contribution is flag
   assert.equal(misc.value, 0, 'no filler entry');
   assert.equal(misc.entries.length, 0);
 });
+
+test('attack / damage: dedicated components stay separate, everything else is Misc (e.g. Rage +2 while active)', () => {
+  const atk = M.buildComponentMiscColumn([{ label: 'BAB', value: 1 }, { label: 'Ability (STR)', value: 2 }, { label: 'Rage', value: 2 }, { label: 'CT Penalty', value: -1 }], { kind: 'attack', total: 4 });
+  assert.equal(atk.value, 1); assert.equal(atk.dedicatedSum, 3); assert.equal(atk.reconciled, true);
+  assert.deepEqual(atk.entries.map((e) => [e.label, e.value]), [['Rage', 2], ['CT Penalty', -1]]);
+  assert.match(atk.summary, /^BAB \+1 · Ability \(STR\) \+2 · Misc \+1 \(Rage \+2, CT Penalty -1\)$/);
+  const dmg = M.buildComponentMiscColumn([{ label: 'Weapon dice', value: '2d8' }, { label: '½ Level', value: 0 }, { label: 'Ability', value: 2 }, { label: 'Rage', value: 2 }], { kind: 'damage' });
+  assert.equal(dmg.value, 2); assert.deepEqual(dmg.entries.map((e) => e.label), ['Rage']);
+  const off = M.buildComponentMiscColumn([{ label: 'BAB', value: 1 }], { kind: 'attack', total: 3 });
+  assert.equal(off.reconciled, false, 'a missing component is flagged, not balanced');
+});

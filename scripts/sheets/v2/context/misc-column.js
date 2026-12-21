@@ -106,3 +106,22 @@ export function buildAttributeMiscColumn(ability = {}, { speciesLabel = 'Species
   ].filter(Boolean);
   return { ...finalize(entries, num(ability.base), ability.total), dedicatedSum: num(ability.base) };
 }
+
+/** Attack/damage components with their own display (combat-roll-math component labels); everything else is Misc. */
+const ATTACK_DEDICATED = /^(BAB|Ability \([A-Z]{3}\)|Published Statblock Total|NPC Flat)$/;
+const DAMAGE_DEDICATED = /^(Weapon dice|½ Level|Ability)$/;
+
+/**
+ * Misc for a labelled component list from a production composition (loadout preview attackBreakdown / damageBreakdown: [{label, value}]).
+ * `kind` 'attack' or 'damage'. Numeric components only; the dice term is a dedicated display. `total` (attack only) is reconciled.
+ */
+export function buildComponentMiscColumn(parts = [], { kind = 'attack', total = null } = {}) {
+  const dedicated = kind === 'damage' ? DAMAGE_DEDICATED : ATTACK_DEDICATED;
+  const numeric = (Array.isArray(parts) ? parts : []).filter((p) => Number.isFinite(Number(p?.value)));
+  const entries = numeric.filter((p) => !dedicated.test(String(p.label))).map((p) => ({ label: p.label, value: Number(p.value), type: '', applied: true, origin: 'composition' }));
+  const dedicatedParts = numeric.filter((p) => dedicated.test(String(p.label)));
+  const dedicatedSum = dedicatedParts.reduce((n, p) => n + Number(p.value), 0);
+  const col = finalize(entries, dedicatedSum, total);
+  const describe = (p) => `${p.label} ${signed(Number(p.value))}`;
+  return { ...col, dedicatedSum, summary: [...dedicatedParts.map(describe), `Misc ${signed(col.value)}${entries.length ? ` (${entries.map(describe).join(', ')})` : ''}`].join(' · ') };
+}

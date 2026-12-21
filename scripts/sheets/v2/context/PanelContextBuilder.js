@@ -1515,6 +1515,12 @@ export class PanelContextBuilder {
       ? grappleCandidate
       : resolveGrappleBonus(this.actor);
     const damageThreshold = Number(derived.damageThreshold) || 0;
+    // Unified Misc (tooltip surface): grapple's stored parts are the core (BAB + Str/Dex + size + species, computeGrappleBonus) and the
+    // static grapple modifiers (Misc). Contextual grapple modifiers apply at roll time and are not part of this total.
+    const gp = derived.grappleBonusParts;
+    const grappleBreakdown = gp && Number.isFinite(Number(gp.core))
+      ? `Core (BAB + Str/Dex + size + species) ${Number(gp.core) >= 0 ? '+' : ''}${Number(gp.core)} · Misc ${Number(gp.staticModifiers) >= 0 ? '+' : ''}${Number(gp.staticModifiers) || 0} (feats, talents, equipment, effects)${Number(gp.total) === grappleBonus ? '' : ' · does not reconcile'}`
+      : '';
 
     // HEROIC RESOURCES - engine-owned sources
     const forcePointsValue = Number(system.forcePoints?.value) || 0;
@@ -1541,6 +1547,7 @@ export class PanelContextBuilder {
         perceptionTotal,
         bab,
         grappleBonus,
+        grappleBreakdown,
         damageThreshold,
         canEdit: this.sheet.isEditable
       },

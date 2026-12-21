@@ -25,7 +25,7 @@
     </article>
     <article class="swse-concept-info-card swse-concept-info-card--stat">
       <span>Grapple</span>
-      <strong>{{numberFormat resourcesPanel.combatMetrics.grappleBonus decimals=0 sign=true}}</strong>
+      <strong{{#if resourcesPanel.combatMetrics.grappleBreakdown}} title="{{resourcesPanel.combatMetrics.grappleBreakdown}}"{{/if}}>{{numberFormat resourcesPanel.combatMetrics.grappleBonus decimals=0 sign=true}}</strong>
     </article>
     <article class="swse-concept-info-card swse-concept-info-card--stat">
       <span>Threshold</span>
