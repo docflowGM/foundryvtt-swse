@@ -75,9 +75,9 @@ export class AttributeMentorDialog extends SWSEApplicationV2 {
       toggle.addEventListener('click', () => showBuild(toggle));
     });
 
-    // Open the recommended build by default; keep the others minimized.
-    const recommended = root.querySelector('[data-build-card].is-recommended [data-build-toggle]');
-    if (toggles.length) showBuild(recommended || toggles[0], { allowCollapse: false });
+    // Start with every suggested build minimized (the Recommended badge still marks one). Players expand a build to read
+    // its reasoning; Apply Build works from a minimized card.
+    showBuild(null, { allowCollapse: false });
 
     root.querySelectorAll('[data-build-apply]').forEach((button) => {
       button.addEventListener('click', async (event) => {

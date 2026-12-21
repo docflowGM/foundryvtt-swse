@@ -9,7 +9,7 @@
   Model authority is unchanged: _buildFooterData()/_buildFooterStatus()/
   _buildFooterStatusState(). No footer rule logic lives here.
 --}}
-<footer class="swse-footer" data-font-mode="{{fontMode}}">
+<footer class="swse-footer {{#if footer.attributeControls}}swse-footer--attributes{{else}}{{#if footer.askMentorVisible}}swse-footer--mentor{{/if}}{{/if}}" data-font-mode="{{fontMode}}">
 
   {{!-- LEFT: Back button --}}
   <div class="action-footer__nav">
@@ -23,6 +23,40 @@
 
   {{!-- CENTER: Status indicators only (no step chips here) --}}
   <div class="action-footer__status">
+
+    {{#if footer.attributeControls}}
+      <div class="prog-attr-footer" aria-label="Attribute allocation and actions">
+        <div class="prog-attr-footer__budget" aria-live="polite"
+             aria-label="{{footer.attributeControls.remaining}} {{footer.attributeControls.label}} out of {{footer.attributeControls.total}}">
+          <span>{{footer.attributeControls.label}}</span>
+          <strong>{{footer.attributeControls.remaining}}<small> / {{footer.attributeControls.total}}</small></strong>
+        </div>
+        <div class="prog-attr-footer__actions">
+          {{#if footer.attributeControls.showAutoAssign}}
+            <button type="button" class="prog-attr-footer__btn" data-action="attribute-auto-assign"
+                    {{#unless footer.attributeControls.canAutoAssign}}disabled{{/unless}}>
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Auto Assign
+            </button>
+          {{/if}}
+          <button type="button" class="prog-attr-footer__btn" data-action="ask-mentor"
+                  {{#unless footer.askMentorEnabled}}disabled{{/unless}}>
+            <i class="fas fa-user-astronaut" aria-hidden="true"></i> Ask Mentor
+          </button>
+          <button type="button"
+                  class="prog-attr-footer__btn prog-attr-footer__btn--lock {{#if footer.attributeControls.isCommitted}}is-locked{{/if}}"
+                  data-action="attribute-lock"
+                  {{#unless footer.attributeControls.canLock}}disabled{{/unless}}>
+            <i class="fas {{#if footer.attributeControls.isCommitted}}fa-lock{{else}}fa-lock-open{{/if}}" aria-hidden="true"></i>
+            {{footer.attributeControls.lockButtonLabel}}
+          </button>
+        </div>
+      </div>
+      {{#if footer.attributeControls.blocker}}
+        <div class="prog-attr-footer__hint" title="{{footer.attributeControls.blocker}}">{{footer.attributeControls.blocker}}</div>
+      {{/if}}
+    {{else}}
+    <div class="prog-footer-standard-row">
+      <div class="prog-footer-standard-state">
 
     {{!-- PHASE 4 UX: Footer status readout line --}}
     {{#if footerStatus}}
@@ -71,6 +105,24 @@
         {{/each}}
       </div>
     {{/if}}
+      </div>{{!-- /regular footer state --}}
+
+      {{!-- Same shell action as the former header button; mentor content and
+            step-specific dialogue behavior remain entirely unchanged. --}}
+      {{#if footer.askMentorVisible}}
+        <button type="button"
+                class="prog-footer-mentor-btn"
+                data-action="ask-mentor"
+                aria-label="{{localize "SWSE.Progression.Common.AskMentor"}}"
+                title="{{localize "SWSE.Progression.Common.AskMentor"}}"
+                {{#unless footer.askMentorEnabled}}disabled{{/unless}}>
+          <i class="fas fa-user-astronaut" aria-hidden="true"></i>
+          <span>{{localize "SWSE.Progression.Common.AskMentor"}}</span>
+        </button>
+      {{/if}}
+    </div>{{!-- /normal footer --}}
+
+    {{/if}}{{!-- end Attribute Step footer or standard footer --}}
 
   </div>
 

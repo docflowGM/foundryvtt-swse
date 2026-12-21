@@ -445,6 +445,18 @@
   animation: mentor-dialogue-flare 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
+/* One authoritative animation for translated dialogue: when the Aurebesh decoder owns the line, the paragraph-level
+   clip/glow sweep (mentor-text-reveal) must not run on top of the per-glyph reveal. The dialogue-box flare and the
+   decoder's own scan edge keep the holographic feel; the finished text stays plain. Placed after the mood rules so it
+   wins at equal specificity. */
+.progression-shell .prog-mentor__text:has(.aurebesh-dialogue-wrapper--stable),
+.progression-shell [data-mood] .prog-mentor__text:has(.aurebesh-dialogue-wrapper--stable) {
+  animation: none;
+  clip-path: none;
+  text-shadow: none;
+  letter-spacing: normal;
+}
+
 /* ============================================================================
    EDGE CASE HANDLING — Special characters, long words, narrow contexts
    ============================================================================ */

@@ -164,10 +164,13 @@
 .aurebesh-dialogue-wrapper[data-skippable="true"]:hover { filter: brightness(1.05); }
 
 /*
- * Stable-glyph cinematic decode. Existing mentor color presets continue to
- * style the source and destination layers; no additional font is introduced.
- * The grid tracks the wider of both glyphs, preventing horizontal movement
- * when the fonts have different metrics.
+ * Stable-glyph cinematic decode.
+ *
+ * Typography contract: the ENGLISH layer is ordinary inline text in normal flow. It establishes the line geometry from
+ * the first frame (natural font metrics, kerning, word spacing and wrapping; no reflow while decoding). The Aurebesh
+ * layer is a purely visual overlay positioned over each English glyph and clipped to it, so it never contributes to
+ * character width. Mentor presets keep their colours; letter-spacing, glow and blur are not applied to the readable
+ * text, and once decoding completes the Aurebesh layer is removed from display.
  */
 .aurebesh-dialogue-wrapper--stable {
   white-space: pre-wrap;
@@ -177,54 +180,48 @@
 .aurebesh-reveal-visual { white-space: inherit; }
 .aurebesh-reveal-word { display: inline; white-space: normal; }
 
-.aurebesh-reveal-cell {
+.aurebesh-dialogue-wrapper--stable .aurebesh-reveal-cell {
   position: relative;
-  display: inline-grid;
-  grid-template-columns: max-content;
-  grid-template-rows: minmax(1em, auto);
-  vertical-align: baseline;
-  white-space: nowrap;
-  isolation: isolate;
+  display: inline;
 }
 
-.aurebesh-reveal-source,
-.aurebesh-reveal-target {
-  grid-column: 1;
-  grid-row: 1;
-  white-space: pre;
-  pointer-events: none;
-  transition: opacity 145ms ease-out, filter 145ms ease-out, transform 145ms ease-out;
-}
-
-.aurebesh-reveal-source {
-  opacity: 0.75;
-  user-select: none;
-  transform: translateY(0);
-}
-
-.aurebesh-reveal-target {
+.aurebesh-dialogue-wrapper--stable .aurebesh-reveal-target {
+  position: static;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-shadow: none;
+  filter: none;
+  transform: none;
   opacity: 0;
   user-select: text;
-  filter: blur(2px);
-  transform: translateY(0.12em);
+  pointer-events: none;
+  transition: opacity 120ms linear;
+}
+
+.aurebesh-dialogue-wrapper--stable .aurebesh-reveal-source {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  text-align: center;
+  white-space: pre;
+  letter-spacing: 0;
+  line-height: inherit;
+  opacity: 0.75;
+  user-select: none;
+  pointer-events: none;
+  transition: opacity 120ms linear;
 }
 
 /* A legacy Force-vision keyframe also animates opacity. On glyph layers,
  * that would expose untranslated Basic before the scan reaches its cell. */
 .aurebesh-reveal-target.revealed-forcevision { animation: none; }
 
-.aurebesh-reveal-cell.is-revealed > .aurebesh-reveal-source {
-  opacity: 0;
-  user-select: text;
-  filter: blur(2px);
-  transform: translateY(-0.12em);
-}
+.aurebesh-dialogue-wrapper--stable .aurebesh-reveal-cell.is-revealed > .aurebesh-reveal-source { opacity: 0; }
+.aurebesh-dialogue-wrapper--stable .aurebesh-reveal-cell.is-revealed > .aurebesh-reveal-target { opacity: 1; }
 
-.aurebesh-reveal-cell.is-revealed > .aurebesh-reveal-target {
-  opacity: 1;
-  filter: none;
-  transform: translateY(0);
-}
+/* Decoding finished: only the crisp English text remains. */
+.aurebesh-dialogue-wrapper--stable[data-reveal-state="complete"] .aurebesh-reveal-source { display: none; }
+.aurebesh-dialogue-wrapper--stable[data-reveal-state="complete"] .aurebesh-reveal-target { opacity: 1; transition: none; }
 
 /* The decoding edge follows the current glyph, including wrapped lines. */
 .aurebesh-reveal-cell.is-decoding::after {
@@ -270,7 +267,7 @@
   .aurebesh-holocron, .aurebesh-forcevision, .revealed-forcevision { animation: none; }
 
   .aurebesh-reveal-source { opacity: 0 !important; }
-  .aurebesh-reveal-target { opacity: 1 !important; filter: none !important; transform: none !important; }
+  .aurebesh-reveal-target { opacity: 1 !important; }
   .aurebesh-reveal-cell.is-decoding::after { display: none; }
   .aurebesh-reveal-source, .aurebesh-reveal-target { transition: none !important; }
 }
@@ -278,5 +275,5 @@
 @media print {
   .aurebesh-cursor, .aurebesh-reveal-cell.is-decoding::after { display: none; }
   .aurebesh-reveal-source { opacity: 0; }
-  .aurebesh-reveal-target { opacity: 1; filter: none; transform: none; }
+  .aurebesh-reveal-target { opacity: 1; }
 }

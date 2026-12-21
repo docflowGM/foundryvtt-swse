@@ -88,7 +88,7 @@
             "name": "Lightsaber",
             "sourceId": "weapon-lightsaber",
             "qty": 1,
-            "pack": "foundryvtt-swse.weapons-simple"
+            "pack": "foundryvtt-swse.weapons-lightsabers"
           },
           {
             "name": "Medpac",
@@ -267,7 +267,7 @@
             "name": "Lightsaber",
             "sourceId": "weapon-lightsaber",
             "qty": 1,
-            "pack": "foundryvtt-swse.weapons-simple"
+            "pack": "foundryvtt-swse.weapons-lightsabers"
           },
           {
             "name": "Medpac",
@@ -426,7 +426,7 @@
             "name": "Lightsaber",
             "sourceId": "weapon-lightsaber",
             "qty": 1,
-            "pack": "foundryvtt-swse.weapons-simple"
+            "pack": "foundryvtt-swse.weapons-lightsabers"
           },
           {
             "name": "Medpac",
@@ -599,7 +599,7 @@
             "name": "Lightsaber",
             "sourceId": "weapon-lightsaber",
             "qty": 1,
-            "pack": "foundryvtt-swse.weapons-simple"
+            "pack": "foundryvtt-swse.weapons-lightsabers"
           },
           {
             "name": "Medpac",

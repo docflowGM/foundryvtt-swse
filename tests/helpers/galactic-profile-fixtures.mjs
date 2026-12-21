@@ -29,7 +29,7 @@ export async function createOfflineResolvers(overrides = {}) {
   const snapshot = {
     feats: lines('feats'),
     talents: lines('talents'),
-    items: itemPacks.flatMap(lines),
+    items: itemPacks.flatMap(p => lines(p).map(d => ({ ...d, pack: `foundryvtt-swse.${p}` }))),
     forcepowers: lines('forcepowers')
   };
   // The real registry's import graph needs Foundry's ApplicationV2; the strict lookup it delegates to is pure.

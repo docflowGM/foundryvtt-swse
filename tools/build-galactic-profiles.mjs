@@ -45,6 +45,11 @@ export const AUTHORING_CORRECTIONS = Object.freeze({
     'Energy Cell': { id: 'tool-energy-cell', reason: 'PC-1: authored with id:null; exactly one exact-name V2 equipment document exists', verify: { pack: 'equipment', name: 'Energy Cell' } },
     'Datapad, Basic': { id: 'computer-datapad-basic', reason: 'authored with id:null and resolution sourceNameLookupRequired; exactly one exact-name V2 equipment document exists', verify: { pack: 'equipment', name: 'Datapad, Basic' } }
   },
+  // Authored pack references that do not hold the document. Each is verified by a test: the document exists in the
+  // corrected pack, the canonical corpus names that pack as its category pack, and it is absent from the authored pack.
+  itemPacks: {
+    'weapon-lightsaber': { pack: 'foundryvtt-swse.weapons-lightsabers', reason: 'authored pack foundryvtt-swse.weapons-simple does not contain weapon-lightsaber; the canonical weapons corpus places it in category pack "lightsabers" (the weapons aggregate is a mirror, not inventory)', verify: { canonicalWeapon: 'weapon-lightsaber', categoryPack: 'lightsabers' } }
+  },
   // GP-RD-002 (owner-approved): Commanding Presence for soldier_rifleman is the Mercenary-tree talent.
   talents: {
     soldier_rifleman: { 'Commanding Presence': { id: '438e13c99c7b53a6', reason: 'GP-RD-002: owner-approved Mercenary-tree identity (Force Unleashed Campaign Guide p.28); V2 access/prerequisites still decide legality', verify: { name: 'Commanding Presence', treeName: 'Mercenary' } } }
@@ -121,7 +126,7 @@ function buildChoices(p, subtype) {
       name: it.displayName,
       sourceId: it.item.canonicalIdCandidate ?? corr?.id ?? null,
       qty: it.quantity,
-      pack: it.item.sourceRef.pack
+      pack: AUTHORING_CORRECTIONS.itemPacks[it.item.canonicalIdCandidate ?? '']?.pack ?? it.item.sourceRef.pack
     };
   });
 

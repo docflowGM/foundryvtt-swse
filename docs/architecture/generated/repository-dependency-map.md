@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `6f819b2eddadc79e…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `3d76560f2ac4efe8…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -19,8 +19,8 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| progression | 584 | infrastructure (202), mentor-suggestion (66), actor-core (57), force (33) | `scripts/engine/progression/utils/snapshot-manager.js` (46)<br>`scripts/apps/progression-framework/shell/progression-reconciler.js` (31)<br>`scripts/apps/progression-framework/shell/progression-finalizer.js` (29) | `docs/architecture/v2-contracts/B-PRG-progression.md` |
-| mentor-suggestion | 555 | infrastructure (107), progression (31), actor-core (14), force (8) | `scripts/engine/suggestion/SuggestionService.js` (26)<br>`scripts/engine/mentor/mentor-dialogues.js` (18)<br>`scripts/mentor/mentor-survey-v2/contract.js` (17) | `docs/architecture/v2-contracts/B-MEN-mentor-suggestion.md` |
+| progression | 588 | infrastructure (202), mentor-suggestion (66), actor-core (57), force (33) | `scripts/engine/progression/utils/snapshot-manager.js` (46)<br>`scripts/apps/progression-framework/shell/progression-finalizer.js` (31)<br>`scripts/apps/progression-framework/shell/progression-reconciler.js` (31) | `docs/architecture/v2-contracts/B-PRG-progression.md` |
+| mentor-suggestion | 557 | infrastructure (107), progression (31), actor-core (14), force (8) | `scripts/engine/suggestion/SuggestionService.js` (26)<br>`scripts/engine/mentor/mentor-dialogues.js` (18)<br>`scripts/mentor/mentor-survey-v2/contract.js` (17) | `docs/architecture/v2-contracts/B-MEN-mentor-suggestion.md` |
 
 ## Skills, feats, talents and Force
 
@@ -46,7 +46,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 | droids | 467 | actor-core (15), infrastructure (11), progression (8), ui-shell (3) | `scripts/data/droid-part-schema.js` (35)<br>`scripts/domain/droids/droid-installed-component-resolver.js` (21)<br>`scripts/data/droid-systems.js` (20) | `docs/architecture/v2-contracts/B-DRD-droids.md` |
 | npc-followers | 347 | actor-core (22), infrastructure (16), ui-shell (8), progression (7) | `scripts/allies/faction-registry-service.js` (24)<br>`scripts/apps/follower-creator.js` (16)<br>`scripts/domain/followers/follower-slot-occupancy.js` (16) | `docs/architecture/v2-contracts/B-NPC-npc-followers.md` |
 | vehicles | 776 | actor-core (39), combat (37), infrastructure (16), rolls (9) | `scripts/domain/vehicles/vehicle-weapon-damage.js` (42)<br>`scripts/domain/vehicles/vehicle-installation-ledger.js` (41)<br>`scripts/domain/vehicles/vehicle-modification-effects.js` (28) | `docs/architecture/v2-contracts/B-VEH-vehicles.md` |
-| galactic-profiles | 210 | infrastructure (4), npc-followers (3), holonet (2), actor-core (1) | `scripts/generation/lib/weighted-random.js` (56)<br>`scripts/locations/location-registry-service.js` (27)<br>`scripts/generation/npc-concept.js` (13) | `docs/architecture/v2-contracts/B-GAL-galactic-profiles.md` |
+| galactic-profiles | 211 | infrastructure (4), npc-followers (3), holonet (2), actor-core (1) | `scripts/generation/lib/weighted-random.js` (56)<br>`scripts/locations/location-registry-service.js` (27)<br>`scripts/generation/npc-concept.js` (13) | `docs/architecture/v2-contracts/B-GAL-galactic-profiles.md` |
 
 ## Economy and transactions
 

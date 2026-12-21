@@ -28,6 +28,9 @@ import { loadSurveyContent } from '/systems/foundryvtt-swse/scripts/mentor/mento
 import { SESSION_SELECTION_KEY } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/contract.js';
 import { canUseEditorialPreview } from '/systems/foundryvtt-swse/scripts/settings/mentor-survey-preview.js';
 
+/** Total Aurebesh-to-Basic decode time for one survey question (all of its lines), in ms. */
+export const SURVEY_REVEAL_MS = 600;
+
 const slug = (s) => String(s ?? '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const esc = (v) => String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
@@ -108,15 +111,19 @@ export class MentorSurveyStep extends ProgressionStepPlugin {
     if (this._lastTranslationKey === key) return;
     this._lastTranslationKey = key;
     const signal = this._renderAbort?.signal ?? null;
-    for (const element of shell.element.querySelectorAll('[data-l1-survey-dialogue-text]')) {
+    const elements = [...shell.element.querySelectorAll('[data-l1-survey-dialogue-text]')];
+    // Survey pacing: the whole question decodes in about SURVEY_REVEAL_MS, shared across its lines by length.
+    const totalChars = elements.reduce((n, el) => n + (el?.textContent?.trim()?.length || 0), 0) || 1;
+    for (const element of elements) {
       if (signal?.aborted) return;
       if (!element || element._translationApplied) continue;
       const text = element.textContent?.trim();
       if (!text) continue;
       element._translationApplied = true;
+      const durationMs = Math.max(120, Math.round(SURVEY_REVEAL_MS * (text.length / totalChars)));
       try {
         // mentor-sidecar-await-ok: runs inside the fire-and-forgotten sidecar started by onDataReady().
-        await MentorTranslationIntegration.render({ text, container: element, mentor: this._ctl?.ctx?.classId || this._ctl?.ctx?.destinationClassId || 'default', topic: 'l1-survey', force: true, signal });
+        await MentorTranslationIntegration.render({ text, container: element, mentor: this._ctl?.ctx?.classId || this._ctl?.ctx?.destinationClassId || 'default', topic: 'l1-survey', force: true, signal, durationMs });
       } catch (err) { console.warn('[MentorSurveyStep] translation failed, keeping plain text', err); }
     }
   }
@@ -177,6 +184,7 @@ export class MentorSurveyStep extends ProgressionStepPlugin {
       canGoBack: v.canGoBack === true, progress: v.progress || { answered: 0, resolved: 0, total },
       progressDots: numbers.map((n) => ({ index: n, isDone: Boolean(this._ctl?.draft) && resolvedNum(n), isActive: n === v.questionNumber })),
       title: this._title,
+      isGM: globalThis.game?.user?.isGM === true,
       unavailableText: 'The Mentor interview is not available for this character right now. It is optional; continue when you are ready.',
     };
   }
@@ -197,7 +205,50 @@ export class MentorSurveyStep extends ProgressionStepPlugin {
     };
   }
 
-  /** The survey is optional: it never blocks progression. */
+  /**
+   * Shared-footer Next on the survey (ProgressionShell calls this once, inside its single-flight Next, before leaving):
+   *   - unfinished interview  -> confirm "Skip the Mentor Interview?"; No/dismiss stays (nothing changes), Yes records the
+   *                              skip through the controller's skipSurvey() (no intent recorded) and lets Next advance;
+   *   - all questions resolved -> finish() through the controller (staged commit record) and advance;
+   *   - complete / skipped / unavailable -> advance without a prompt.
+   * State is only ever written through the controller and the session draft (_persist); never on the actor.
+   * @returns {Promise<boolean>} false keeps the player on the survey.
+   */
+  async beforeAdvance(shell) {
+    const ctl = this._ctl;
+    if (!ctl) return true;
+    const v = ctl.view?.() || {};
+    if (v.phase === 'question') {
+      if (!(await this._confirmSkipInterview())) return false;
+      if (ctl.skipSurvey(v.seq)) this._persist(shell);
+      return true;
+    }
+    if (v.phase === 'ready') {
+      if (!ctl.finish(v.seq)) {
+        globalThis.ui?.notifications?.warn?.('The interview could not be finished. Please try again.');
+        return false;
+      }
+      this._persist(shell);
+      return true;
+    }
+    return true;
+  }
+
+  /** Foundry V13 confirmation (DialogV2). Without a dialog authority the interview is never skipped silently. */
+  async _confirmSkipInterview() {
+    const Dialog = globalThis.foundry?.applications?.api?.DialogV2;
+    if (typeof Dialog?.confirm !== 'function') return false;
+    const answer = await Dialog.confirm({
+      window: { title: 'Skip the Mentor Interview?' },
+      content: '<p>You haven\'t completed the interview. Do you want to skip the remaining questions and continue character creation?</p><p>Your unfinished survey answers will not be recorded.</p>',
+      yes: { label: 'Yes, Skip Interview', default: false },
+      no: { label: 'No, Stay Here', default: true },
+      rejectClose: false,
+    });
+    return answer === true;
+  }
+
+  /** The survey is optional: it never blocks progression (leaving an unfinished one is confirmed in beforeAdvance). */
   validate() { return { isValid: true, errors: [], warnings: [] }; }
   getBlockingIssues() { return []; }
 }

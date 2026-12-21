@@ -118,12 +118,18 @@ test('StoreSurfaceService shares an actor initialization across concurrent brows
     StoreEngine.getInventory = () => { count++; return new Promise(resolve => { finishLoad = resolve; }); };
     const first = StoreSurfaceService.getOrCreateInstance(actor);
     const second = StoreSurfaceService.getOrCreateInstance(actor);
-    for (let i = 0; i < 100 && !finishLoad; i++) await new Promise(resolve => setImmediate(resolve));
+    // Wait for the (single) inventory request on a real deadline. Before StoreEngine.getInventory runs, the service awaits a
+    // dynamic import of store-main.js; with Node's module-loader hooks that resolution happens off the main thread, so a fixed
+    // number of setImmediate turns is not a bound on it (under CI load the old 100-turn budget expired first: count was 0).
+    const deadline = Date.now() + 10000;
+    while (!finishLoad && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 5));
+    assert.ok(finishLoad, 'the inventory load was requested');
     assert.equal(count, 1, 'only one StoreEngine initialization for the same actor');
     finishLoad({ success: true, inventory: { allItems: [], byCategory: new Map() } });
     const [a, b] = await Promise.all([first, second]);
     assert.ok(a, 'inventory initialized');
     assert.strictEqual(a, b, 'both callers receive the same Store instance');
+    assert.equal(count, 1, 'still exactly one initialization after both callers settle');
   } finally {
     StoreEngine.getInventory = original;
     StoreSurfaceService.invalidate(actor.id);

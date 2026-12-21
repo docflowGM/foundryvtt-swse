@@ -3082,15 +3082,12 @@ export class ProgressionFinalizer {
     });
   }
 
+  /** Loads the item from its compiled (pack, id) identity only. No cross-pack search: a wrong pack fails closed. */
   static async _loadCanonicalItemData(entry) {
-    const packs = [entry.pack, ...Array.from(globalThis.game?.packs?.keys?.() || []).filter(k => /^foundryvtt-swse\.(equipment|weapons|armor)/.test(k))]
-      .filter(Boolean);
-    for (const key of new Set(packs)) {
-      const pack = globalThis.game?.packs?.get?.(key);
-      const doc = pack && typeof pack.getDocument === 'function' ? await pack.getDocument(entry.itemId).catch(() => null) : null;
-      if (doc) return doc.toObject ? doc.toObject() : foundry.utils.deepClone(doc);
-    }
-    return null;
+    if (!entry?.pack || !entry?.itemId) return null;
+    const pack = globalThis.game?.packs?.get?.(entry.pack);
+    const doc = pack && typeof pack.getDocument === 'function' ? await pack.getDocument(entry.itemId).catch(() => null) : null;
+    return doc ? (doc.toObject ? doc.toObject() : foundry.utils.deepClone(doc)) : null;
   }
 
   /**

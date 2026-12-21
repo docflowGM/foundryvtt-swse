@@ -37,6 +37,8 @@ export class AurebeshTranslator {
    * @param {Function} [options.onComplete] - Fires exactly once for a visible full line.
    * @param {boolean} [options.enableSkip] - Allow click/Enter/Space to finish.
    * @param {AbortSignal} [options.signal] - Retires obsolete dialogue immediately.
+   * @param {number} [options.durationMs] - Optional total reveal time (e.g. the faster survey pacing). Overrides the
+   *   preset's per-glyph speed for this line only; the preset's colours and personality are unchanged.
    * @returns {Promise<HTMLElement|undefined>}
    */
   static async render(options = {}) {
@@ -47,6 +49,7 @@ export class AurebeshTranslator {
       onComplete = () => {},
       enableSkip = true,
       signal = null,
+      durationMs = null,
     } = options;
 
     if (!text || !container) {
@@ -85,6 +88,7 @@ export class AurebeshTranslator {
     announcement.setAttribute?.('aria-atomic', 'true');
 
     const glyphs = this._buildGlyphs(visual, String(text), config);
+    const pacing = this._pacing(config, glyphs.length, durationMs);
     wrapper.appendChild(visual);
     wrapper.appendChild(announcement);
     container.appendChild(wrapper);
@@ -138,7 +142,7 @@ export class AurebeshTranslator {
     try {
       if (motion?.matches) finish();
       if (!finished) {
-        await this._animateReveal(glyphs, config, {
+        await this._animateReveal(glyphs, pacing, {
           signal: localAbort.signal,
           isCurrent,
           shouldStop: () => finished || skipped,
@@ -215,6 +219,17 @@ export class AurebeshTranslator {
     return glyphs;
   }
 
+  /**
+   * Reveal pacing. Without durationMs the preset's per-glyph speed applies (unchanged). With durationMs, a short hold
+   * plus an even per-glyph rate so the whole line finishes in about that time.
+   */
+  static _pacing(config, glyphCount, durationMs) {
+    const total = Number(durationMs);
+    if (!Number.isFinite(total) || total <= 0 || glyphCount <= 0) return config;
+    const holdMs = Math.min(120, Math.round(total * 0.2));
+    return { ...config, holdMs, speed: Math.max(0.5, (total - holdMs) / glyphCount) };
+  }
+
   static _graphemes(text) {
     if (typeof Intl?.Segmenter === 'function') {
       const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
@@ -229,8 +244,8 @@ export class AurebeshTranslator {
    */
   static _animateReveal(glyphs, config, { signal, isCurrent, shouldStop, registerStop }) {
     if (!glyphs.length || shouldStop() || !isCurrent()) return Promise.resolve();
-    const speed = Math.max(1, Number(config.speed) || 25);
-    const holdMs = Math.max(140, speed * 6);
+    const speed = Math.max(0.5, Number(config.speed) || 25);
+    const holdMs = Number.isFinite(config.holdMs) ? config.holdMs : Math.max(140, speed * 6);
     const now = () => globalThis.performance?.now?.() ?? Date.now();
     const started = now();
     let index = 0;
