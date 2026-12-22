@@ -1,12 +1,12 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `11b371cdf087fd01…` → `e798a45a107cd2ff…`
+Previous source tree `e798a45a107cd2ff…` → `6d2f03fcada1ed5d…`
 
 | Change | Count |
 |---|---:|
 | Files added | 0 |
 | Files removed | 0 |
-| Files modified | 1 |
+| Files modified | 3 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
 | Dependency edges added / removed | 0 / 0 |
@@ -14,5 +14,7 @@ Previous source tree `11b371cdf087fd01…` → `e798a45a107cd2ff…`
 
 ## Files modified
 
-- `scripts/engine/combat/SWSEInitiative.js`
+- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
+- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
 

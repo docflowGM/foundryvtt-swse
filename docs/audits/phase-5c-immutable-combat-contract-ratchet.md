@@ -576,3 +576,12 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 **Not covered (recorded in the register).**
 - Hover and glide are not treated as flying under a heavy load (SPD-RD-004).
 - Species with no printed land speed (SPD-LIM-001): **closed 2026-12-22**, outside the protected files. The synchronous actor mirror (`character-actor.js`), the single writer of that speed state, applies the same resolver to the printed modes.
+
+## Certification amendment P5C-RATCHET-AMEND-25 — Take 10 Initiative roll evaluation (APPROVED, 2026-12-22)
+
+**Authority.** The project owner approved the protected change in PR #1262 on 2026-12-22.
+
+**Protected file changed (one).**
+- `scripts/engine/combat/SWSEInitiative.js`: the deterministic Take 10 chat roll calls `Roll#evaluate()` without the removed `async` option. No mechanical change.
+
+**Evidence.** The rolling suite; no dedicated runtime test exists, and live Foundry verification is outstanding.
