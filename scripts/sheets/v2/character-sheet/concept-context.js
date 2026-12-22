@@ -837,7 +837,7 @@ function buildSkillsTab(context, abilities, identity) {
   const highlights = [...entries]
     .sort((a, b) => b.total - a.total || a.label.localeCompare(b.label))
     .slice(0, 6)
-    .map((skill) => ({ label: skill.label, total: skill.total, totalClass: skill.totalClass }));
+    .map((skill) => ({ key: skill.key, label: skill.label, total: skill.total, totalClass: skill.totalClass }));
 
   const level = Number(identity?.level) || Number(context.actor?.system?.level) || 1;
   const halfLevel = Math.floor(level / 2);

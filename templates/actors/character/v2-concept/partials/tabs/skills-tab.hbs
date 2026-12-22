@@ -46,9 +46,17 @@
 
     <div class="swse-concept-chip-row swse-concept-chip-row--skills">
       {{#each conceptLayout.skills.highlights as |skill|}}
-        <span class="swse-concept-chip swse-concept-chip--neutral">{{skill.label}} {{numberFormat skill.total decimals=0 sign=true}}</span>
+        <button type="button"
+                class="swse-concept-chip swse-concept-chip--neutral skill-roll-btn"
+                data-action="roll-skill"
+                data-skill="{{skill.key}}"
+                data-mod-dialog="true"
+                title="Roll {{skill.label}}"
+                aria-label="Roll {{skill.label}} skill check">{{skill.label}} {{numberFormat skill.total decimals=0 sign=true}}</button>
       {{/each}}
     </div>
+
+    <p class="swse-concept-panel__hint" data-skills-empty role="status" hidden></p>
 
     <div class="skills-list swse-concept-skills-list">
       {{#each conceptLayout.skills.entries as |skill|}}
@@ -228,7 +236,7 @@
     {{#if conceptLayout.skills.customEntries.length}}
       <div class="swse-concept-ledger swse-concept-custom-skills__list">
         {{#each conceptLayout.skills.customEntries as |skill|}}
-          <article class="swse-concept-ledger-row swse-concept-custom-skill-row {{skill.abilityAccentClass}}" data-custom-skill-id="{{skill.id}}">
+          <article class="swse-concept-ledger-row swse-concept-custom-skill-row {{skill.abilityAccentClass}}" data-custom-skill-id="{{skill.id}}" data-label="{{skill.label}}" data-total="{{skill.total}}" data-trained="{{#if skill.trained}}true{{else}}false{{/if}}" data-focused="{{#if skill.focused}}true{{else}}false{{/if}}" data-ability="{{skill.ability}}">
             <div class="swse-concept-ledger-row__main">
               <label class="swse-concept-toolfield swse-concept-custom-skill-row__name">
                 <span>Name</span>
@@ -300,7 +308,7 @@
       </div>
     {{else}}
       <div class="swse-concept-empty-state swse-concept-empty-state--guided">
-        <span class="swse-concept-empty-state__eyebrow">No custom skills yet</span>
+        <span class="swse-concept-empty-state__eyebrow">No custom skills have been added.</span>
         <strong>Custom skills are useful for campaign-specific checks, professions, and house rules.</strong>
         {{#if @root.editable}}<button type="button" class="swse-concept-btn swse-concept-btn--primary" data-action="add-custom-skill">Add Custom Skill</button>{{/if}}
       </div>
