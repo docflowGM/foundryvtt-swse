@@ -361,21 +361,9 @@ export class SuggestionEngine {
             }
         }
 
-        // Get primary archetype for character (Phase 4: Archetype Integration)
-        let primaryArchetype = null;
-        let archetypeRecommendedFeatIds = [];
-        try {
-            primaryArchetype = await getPrimaryArchetypeForActor(actor);
-            if (primaryArchetype) {
-                archetypeRecommendedFeatIds = await getArchetypeFeats(actor);
-                logSuggestionTrace(options,
-                    `[SuggestionEngine] ${actor.name} matches archetype: ${primaryArchetype.name}`
-                );
-            }
-        } catch (err) {
-            SWSELogger.debug('[SuggestionEngine] Archetype retrieval failed (optional):', err);
-            // Graceful fallback - continue without archetype
-        }
+        // One archetype lookup per request; every candidate below uses the same answer.
+        const { primaryArchetype, recommendedIds: archetypeRecommendedFeatIds, declaredArchetype, evidence: archetypeEvidence } =
+            await this._resolveArchetypeContext(actor, getArchetypeFeats, options);
 
         const equipmentProfile = options.equipmentProfile || getEquipmentLoadoutProfile(actor);
         const routeConfidenceProfile = options.routeConfidenceProfile || buildRouteConfidenceProfile(actor, buildIntent || {}, {
@@ -422,8 +410,9 @@ export class SuggestionEngine {
 
             const suggestion = this._evaluateFeat(
                 enrichedFeat, actorState, featMetadata, buildIntent, actor, pendingData,
-                primaryArchetype, archetypeRecommendedFeatIds,
+                primaryArchetype ?? declaredArchetype, archetypeRecommendedFeatIds,
                 {
+                    declaredArchetype,
                     choiceContext: options.choiceContext || null,
                     featSuggestionContext: options.featSuggestionContext || null,
                     identityBias,
@@ -435,9 +424,31 @@ export class SuggestionEngine {
             return {
                 ...enrichedFeat,
                 suggestion,
+                ...(archetypeEvidence === 'unavailable' ? { archetypeEvidence } : {}),
                 isSuggested: suggestion.tier > 0
             };
         }));
+    }
+
+    /**
+     * The archetype facts for one request, read once after the archetype data has loaded.
+     * `evidence` is 'unavailable' when the data could not be loaded, which is not the same as "no archetype matches".
+     * @private
+     */
+    static async _resolveArchetypeContext(actor, getRecommendedIds, options = {}) {
+        const context = { primaryArchetype: null, recommendedIds: [], declaredArchetype: null, evidence: 'available' };
+        const readiness = await ArchetypeRegistry.ensureReady();
+        if (!readiness.legacy) context.evidence = 'unavailable';
+        else {
+            context.declaredArchetype = ArchetypeRegistry.get(actor?.system?.buildIntent?.archetypeId);
+            context.primaryArchetype = await getPrimaryArchetypeForActor(actor);
+            if (context.primaryArchetype) context.recommendedIds = await getRecommendedIds(actor);
+        }
+        logSuggestionTrace(options, '[SuggestionEngine] Archetype context', {
+            registry: readiness, evidence: context.evidence, lane: 'legacy',
+            declared: context.declaredArchetype?.id ?? null, primary: context.primaryArchetype?.id ?? null, recommended: context.recommendedIds.length
+        });
+        return context;
     }
 
     /**
@@ -488,21 +499,9 @@ export class SuggestionEngine {
             }
         }
 
-        // Get primary archetype for character (Phase 4: Archetype Integration)
-        let primaryArchetype = null;
-        let archetypeRecommendedTalentIds = [];
-        try {
-            primaryArchetype = await getPrimaryArchetypeForActor(actor);
-            if (primaryArchetype) {
-                archetypeRecommendedTalentIds = await getArchetypeTalents(actor);
-                logSuggestionTrace(options,
-                    `[SuggestionEngine] ${actor.name} matches archetype: ${primaryArchetype.name}`
-                );
-            }
-        } catch (err) {
-            SWSELogger.debug('[SuggestionEngine] Archetype retrieval failed (optional):', err);
-            // Graceful fallback - continue without archetype
-        }
+        // One archetype lookup per request; every candidate below uses the same answer.
+        const { primaryArchetype, recommendedIds: archetypeRecommendedTalentIds, declaredArchetype, evidence: archetypeEvidence } =
+            await this._resolveArchetypeContext(actor, getArchetypeTalents, options);
 
         const normalizeTreeAccessKey = (value) => String(value ?? '')
             .toLowerCase()
@@ -598,8 +597,9 @@ export class SuggestionEngine {
 
             const suggestion = this._evaluateTalent(
                 talent, actorState, buildIntent, actor, pendingData,
-                primaryArchetype, archetypeRecommendedTalentIds,
+                primaryArchetype ?? declaredArchetype, archetypeRecommendedTalentIds,
                 {
+                    declaredArchetype,
                     choiceContext: options.choiceContext || null,
                     identityBias,
                     equipmentProfile,
@@ -610,6 +610,7 @@ export class SuggestionEngine {
             return {
                 ...talent,
                 suggestion,
+                ...(archetypeEvidence === 'unavailable' ? { archetypeEvidence } : {}),
                 isSuggested: suggestion.tier > 0
             };
         }));
@@ -1309,7 +1310,7 @@ export class SuggestionEngine {
             primaryMatch.type,
             primaryMatch.sourceId,
             feat,
-            actor ? ArchetypeRegistry.get(actor.system?.buildIntent?.archetypeId) : null,
+            buildSuggestionOptions.declaredArchetype ?? null,
             {
                 ...buildSuggestionOptions,
                 tier3Matches: matches,
@@ -1419,7 +1420,7 @@ export class SuggestionEngine {
             primaryMatch.type,
             primaryMatch.sourceId,
             talent,
-            actor ? ArchetypeRegistry.get(actor.system?.buildIntent?.archetypeId) : null,
+            buildSuggestionOptions.declaredArchetype ?? null,
             {
                 ...buildSuggestionOptions,
                 tier3Matches: matches,
@@ -1780,12 +1781,7 @@ export class SuggestionEngine {
      * @returns {Object} Suggestion metadata with archetype alignment applied
      */
     static _evaluateFeat(feat, actorState, metadata = {}, buildIntent = null, actor = null, pendingData = {}, primaryArchetype = null, archetypeRecommendedFeatIds = [], contextOptions = {}) {
-        // Use provided archetype or try to retrieve from registry (backwards compatibility)
-        let archetype = primaryArchetype;
-        if (!archetype) {
-            const archetypeId = actor?.system?.buildIntent?.archetypeId;
-            archetype = archetypeId ? ArchetypeRegistry.get(archetypeId) : null;
-        }
+        const archetype = primaryArchetype;
 
         // PHASE 1: Build options object with context for SuggestionV2 retrofit
         // This is threaded through all _buildSuggestionWithArchetype calls
@@ -1802,6 +1798,7 @@ export class SuggestionEngine {
             choiceContext: contextOptions.choiceContext || null,
             featSuggestionContext: contextOptions.featSuggestionContext || null,
             identityBias: contextOptions.identityBias || null,
+            declaredArchetype: contextOptions.declaredArchetype ?? null,
             equipmentProfile: contextOptions.equipmentProfile || getEquipmentLoadoutProfile(actor),
             routeConfidenceProfile: contextOptions.routeConfidenceProfile || buildRouteConfidenceProfile(actor, buildIntent || {}, { pendingData, equipmentProfile: contextOptions.equipmentProfile || getEquipmentLoadoutProfile(actor) }),
             slotContext: contextOptions.slotContext || contextOptions.choiceContext?.activeSlotContext || null,
@@ -1963,12 +1960,7 @@ export class SuggestionEngine {
      * @returns {Object} Suggestion metadata with archetype alignment applied
      */
     static _evaluateTalent(talent, actorState, buildIntent = null, actor = null, pendingData = {}, primaryArchetype = null, archetypeRecommendedTalentIds = [], contextOptions = {}) {
-        // Use provided archetype or try to retrieve from registry (backwards compatibility)
-        let archetype = primaryArchetype;
-        if (!archetype) {
-            const archetypeId = actor?.system?.buildIntent?.archetypeId;
-            archetype = archetypeId ? ArchetypeRegistry.get(archetypeId) : null;
-        }
+        const archetype = primaryArchetype;
 
         // PHASE 1: Build options object with context for SuggestionV2 retrofit
         const choiceAdjustments = this._getChoiceContextSuggestionAdjustments(
@@ -1983,6 +1975,7 @@ export class SuggestionEngine {
             pendingData,
             choiceContext: contextOptions.choiceContext || null,
             identityBias: contextOptions.identityBias || null,
+            declaredArchetype: contextOptions.declaredArchetype ?? null,
             equipmentProfile: contextOptions.equipmentProfile || getEquipmentLoadoutProfile(actor),
             routeConfidenceProfile: contextOptions.routeConfidenceProfile || buildRouteConfidenceProfile(actor, buildIntent || {}, { pendingData, equipmentProfile: contextOptions.equipmentProfile || getEquipmentLoadoutProfile(actor) }),
             slotContext: contextOptions.slotContext || contextOptions.choiceContext?.activeSlotContext || null,

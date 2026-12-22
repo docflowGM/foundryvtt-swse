@@ -11,6 +11,7 @@
  * - Cache results and invalidate on actor changes
  * - Optionally persist minimal SuggestionState in actor flags
  */
+import { ArchetypeRegistry } from "/systems/foundryvtt-swse/scripts/engine/archetype/archetype-registry.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { withShellDocumentMutationPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
@@ -218,6 +219,7 @@ export class SuggestionService {
       context ?? 'sheet',
       options.domain ?? 'all',
       revision,
+      `archetypes:${ArchetypeRegistry.getReadiness().legacy}`, // an answer given without archetype data is not reused once it loads
       `focus:${options.focus ?? ''}`,
       `class:${options.className ?? ''}`,
       `pool:${this._candidatePoolIdentity(options.available)}`,
@@ -315,6 +317,7 @@ export class SuggestionService {
    */
   static async getSuggestions(actorOrData, context = 'sheet', options = {}) {
     const actor = await _ensureActorDoc(actorOrData);
+    await ArchetypeRegistry.ensureReady();
 
     // Reuse the exact identity the calculation itself uses, so an in-flight
     // request and its cached result can never disagree about what they are.

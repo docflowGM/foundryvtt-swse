@@ -40,46 +40,74 @@ export class ArchetypeRegistry {
     static #ssotMeta = null;
     static #ssotLoaded = false;
 
+    // One load at a time; everyone who asks meanwhile waits for the same one.
+    static #loading = null;
+    static #lastError = null;
+    static #failures = 0;
+    static #retryAt = 0;
+    static #warnedNotReady = false;
+    static #RETRY_DELAY_MS = 30000;
+
     /**
-     * Initialize the registry by loading all archetype items
-     * Called once on game ready
-     * @returns {Promise<void>}
+     * Load whatever is not loaded yet. Called at system ready; safe to call again, and concurrent calls share one load.
+     * Never throws: read the returned readiness (or getReadiness()).
+     * @returns {Promise<{status:string, legacy:boolean, ssot:boolean, error:string|null}>}
      */
     static async initialize() {
-        if (this.#initialized) {
-            SWSELogger.log('[ArchetypeRegistry] Already initialized, skipping');
-            return;
-        }
+        if (this.#initialized && this.#ssotLoaded) return this.getReadiness();
+        this.#loading ??= this._load().finally(() => { this.#loading = null; });
+        await this.#loading;
+        return this.getReadiness();
+    }
 
-        try {
-            // Load archetypes from class-archetypes.json
-            await this._loadFromJSON();
+    /**
+     * What a suggestion request awaits: the running load, or nothing when ready. After a failed load the next request retries, but
+     * not more often than every 30 seconds, so a missing file does not cause a reload per request.
+     * @returns {Promise<{status:string, legacy:boolean, ssot:boolean, error:string|null}>}
+     */
+    static async ensureReady() {
+        if (!this.#loading && this.#failures > 0 && Date.now() < this.#retryAt) return this.getReadiness();
+        return this.initialize();
+    }
 
-            // Phase 12A: load the class-independent SSOT lane. Failure here must
-            // never break the legacy lane, so it is isolated and fail-closed.
-            await this._loadSSOT();
+    /**
+     * ready: both datasets loaded. degraded: only the scoring (legacy) dataset loaded. failed: a load ran and scoring data is missing.
+     * uninitialized: no load has finished yet.
+     */
+    static getReadiness() {
+        const status = this.#initialized ? (this.#ssotLoaded ? 'ready' : 'degraded') : (this.#failures > 0 ? 'failed' : 'uninitialized');
+        return { status, legacy: this.#initialized, ssot: this.#ssotLoaded, error: this.#lastError };
+    }
 
-            // Load custom archetypes from world items
-            const archetypeItems = game.items.filter(item => item.type === 'archetype');
-            SWSELogger.log(`[ArchetypeRegistry] Loading ${archetypeItems.length} custom archetypes from world`);
-
-            for (const item of archetypeItems) {
-                const archetype = this._parseArchetypeItem(item);
-                if (archetype) {
-                    this.#archetypes.set(item.id, archetype);
-                    SWSELogger.log(
-                        `[ArchetypeRegistry] Loaded (custom): "${item.name}" ` +
-                        `(id: ${item.id}, class: ${archetype.baseClassId})`
-                    );
+    /** @private */
+    static async _load() {
+        this.#lastError = null;
+        if (!this.#initialized) {
+            try {
+                const loaded = await this._loadFromJSON();
+                const archetypeItems = game.items?.filter?.(item => item.type === 'archetype') ?? [];
+                for (const item of archetypeItems) {
+                    const archetype = this._parseArchetypeItem(item);
+                    if (archetype) loaded.set(item.id, archetype);
                 }
+                this.#archetypes = loaded;
+                this.#initialized = true;
+            } catch (err) {
+                this.#lastError = `class-archetypes.json: ${err?.message ?? err}`;
+                SWSELogger.error('[ArchetypeRegistry] Initialization failed; suggestions run without archetype evidence:', err);
             }
-
-            this.#initialized = true;
-            SWSELogger.log(`[ArchetypeRegistry] Initialization complete. Total: ${this.#archetypes.size}`);
-        } catch (err) {
-            SWSELogger.error('[ArchetypeRegistry] Initialization failed:', err);
-            this.#initialized = false;
         }
+        // Phase 12A: the class-independent lane loads on its own; its failure never breaks the legacy lane, or the reverse.
+        if (!this.#ssotLoaded && !(await this._loadSSOT())) this.#lastError ??= `${ARCHETYPE_SSOT_PATH} not loaded`;
+
+        if (this.#initialized && this.#ssotLoaded) {
+            this.#failures = 0;
+            SWSELogger.log(`[ArchetypeRegistry] Ready: ${this.#archetypes.size} class archetypes, ${this.#ssot.size} class-independent archetypes`);
+        } else {
+            this.#failures += 1;
+            this.#retryAt = Date.now() + this.#RETRY_DELAY_MS;
+        }
+        this.#warnedNotReady = false;
     }
 
     /**
@@ -180,35 +208,24 @@ export class ArchetypeRegistry {
     }
 
     /**
-     * Load archetypes from class-archetypes.json
+     * Load archetypes from class-archetypes.json. Throws when the file cannot be read or holds no archetypes.
      * @private
-     * @returns {Promise<void>}
+     * @returns {Promise<Map<string, Object>>}
      */
     static async _loadFromJSON() {
-        try {
-            const response = await fetch('/systems/foundryvtt-swse/data/class-archetypes.json');
-            const data = await response.json();
-
-            SWSELogger.log(`[ArchetypeRegistry] Loading archetypes from class-archetypes.json`);
-
-            // Iterate through classes and archetypes
-            for (const [className, classData] of Object.entries(data.classes || {})) {
-                for (const [archId, archData] of Object.entries(classData.archetypes || {})) {
-                    const archetype = this._parseJSONArchetype(className, archId, archData);
-                    if (archetype) {
-                        // Use class-id format as key to avoid conflicts with world items
-                        const key = `${className}-${archId}`;
-                        this.#archetypes.set(key, archetype);
-                        SWSELogger.log(
-                            `[ArchetypeRegistry] Loaded (json): "${archetype.name}" ` +
-                            `(class: ${className})`
-                        );
-                    }
-                }
+        const response = await fetch('/systems/foundryvtt-swse/data/class-archetypes.json');
+        if (!response?.ok) throw new Error(`HTTP ${response?.status}`);
+        const data = await response.json();
+        const loaded = new Map();
+        for (const [className, classData] of Object.entries(data.classes || {})) {
+            for (const [archId, archData] of Object.entries(classData.archetypes || {})) {
+                const archetype = this._parseJSONArchetype(className, archId, archData);
+                // Use class-id format as key to avoid conflicts with world items
+                if (archetype) loaded.set(`${className}-${archId}`, archetype);
             }
-        } catch (err) {
-            SWSELogger.error('[ArchetypeRegistry] Failed to load from class-archetypes.json:', err);
         }
+        if (!loaded.size) throw new Error('no archetypes in the file');
+        return loaded;
     }
 
     /**
@@ -279,8 +296,12 @@ export class ArchetypeRegistry {
      * @returns {Object|null} Archetype data or null if not found
      */
     static get(archetypeId) {
+        if (!archetypeId) return null;
         if (!this.#initialized) {
-            SWSELogger.warn('[ArchetypeRegistry] Not yet initialized');
+            if (!this.#warnedNotReady) {
+                this.#warnedNotReady = true;
+                SWSELogger.warn(`[ArchetypeRegistry] Looked up "${archetypeId}" before the archetypes were loaded (${this.getReadiness().status})`);
+            }
             return null;
         }
 
