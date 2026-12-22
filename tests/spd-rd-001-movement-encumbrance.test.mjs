@@ -30,11 +30,20 @@ const mk = ({ speed = 6, str = 12, items = [], profs = ['light', 'medium', 'heav
 const derive = async (a) => DerivedCalculator.computeAll(a);
 const speedOf = async (a) => (await derive(a))['system.derived.speed'];
 
-test('capacity: Strength 12 -> heavy load above 36 kg, normal lift 72 kg, strained 144 kg', () => {
+test('capacity: Strength 12 -> heavy load AT 36 kg (>=), normal lift 72 kg, strained 144 kg; both sides of each boundary', () => {
   const c = calculateCarryingCapacity(12, 'medium');
   assert.deepEqual([c.heavyThreshold, c.normalLift, c.strainedLift], [36, 72, 144]);
   const st = (kg) => EncumbranceEngine.calculateEncumbrance(mk({ items: [gear(kg)] })).state;
-  assert.equal(st(36), 'light'); assert.equal(st(37), 'heavy'); assert.equal(st(72), 'heavy'); assert.equal(st(73), 'overloaded'); assert.equal(st(145), 'beyond');
+  assert.equal(st(35.99), 'light'); assert.equal(st(36), 'heavy', 'exactly the threshold is a heavy load');
+  assert.equal(st(72), 'heavy'); assert.equal(st(72.01), 'overloaded'); assert.equal(st(144), 'overloaded'); assert.equal(st(144.01), 'beyond');
+});
+
+test('SPD-RD-002: printed size multipliers apply to all three thresholds', () => {
+  const expected = { fine: 0.01, diminutive: 0.25, tiny: 0.5, small: 0.75, medium: 1, large: 2, huge: 5, gargantuan: 10, colossal: 20 };
+  for (const [size, mult] of Object.entries(expected)) {
+    const c = calculateCarryingCapacity(12, size);
+    assert.deepEqual([c.heavyThreshold, c.normalLift, c.strainedLift].map((v) => Math.round(v * 1e6) / 1e6), [36 * mult, 72 * mult, 144 * mult].map((v) => Math.round(v * 1e6) / 1e6), size);
+  }
 });
 
 test('armor: medium and heavy both three-quarters (6->4, 4->3, 8->6); a stored 2 is not applied flat; heavy limits running', async () => {
@@ -57,6 +66,8 @@ test('certified item rules: pressure suits -1 additional, magnetic-boot light ar
 test('Juggernaut: negates the armor restriction only while proficient; never a heavy load', async () => {
   assert.equal((await speedOf(mk({ items: [armorItem('h', 'heavy', 2)], talents: ['Juggernaut'] }))).total, 6, 'proficient');
   assert.equal((await speedOf(mk({ items: [armorItem('h', 'heavy', 2)], talents: ['Juggernaut'], profs: ['light'] }))).total, 4, 'not proficient');
+  assert.equal((await speedOf(mk({ items: [armorItem('Marine Armor', 'light', 2, 'armor-marine-armor')], talents: ['Juggernaut'] }))).total, 6, 'any armor: light armor printed reduction negated');
+  assert.equal((await speedOf(mk({ items: [armorItem('Marine Armor', 'light', 2, 'armor-marine-armor')], talents: ['Juggernaut'], profs: [] }))).total, 4, 'not proficient with light armor');
   const both = await speedOf(mk({ items: [armorItem('h', 'heavy', 2), gear(50)], talents: ['Juggernaut'] }));
   assert.equal(both.total, 4, 'heavy load still restricts'); assert.equal(both.runMultiplier, 3);
 });
@@ -83,7 +94,13 @@ test('heavy load: -10 to the seven skills, no Dexterity loss, no flight, running
   const over = mk({ items: [gear(100)] });
   const s = await speedOf(over);
   assert.equal(s.overloaded, true); assert.deepEqual([s.restriction.maxSquaresPerRound, s.restriction.action], [1, 'full-round']);
-  assert.ok((await ModifierEngine.getAllModifiers(over)).some((m) => m.type === 'dexterityLoss'), 'overloaded loses Dex');
+  assert.equal(s.canRun, false, 'no ordinary Run while overloaded'); assert.equal(s.runMultiplier, 0); assert.equal(s.restriction.canMoveAction, false);
+  const overMods = await ModifierEngine.getAllModifiers(over);
+  assert.ok(overMods.some((m) => m.type === 'dexterityLoss'), 'overloaded loses Dex');
+  assert.equal(overMods.filter((m) => String(m.sourceId).startsWith('encumbrance.') && m.value === -10).length, 7, 'SPD-RD-003: -10 kept while overloaded');
+  const beyond = await speedOf(mk({ items: [gear(200)] }));
+  assert.equal(beyond.exceedsCapacity, true); assert.equal(beyond.overloaded, false, 'over the strained limit is not a valid overloaded carry');
+  assert.equal(beyond.restriction.key, 'exceeds-capacity'); assert.equal(beyond.canRun, false);
 });
 
 test('zero floor; unequipping armor restores movement; speed overrides add to the restricted total', async () => {
@@ -95,4 +112,17 @@ test('zero floor; unequipping armor restores movement; speed overrides add to th
   const fast = mk({ items: [armorItem('h', 'heavy', 2), { type: 'talent', name: 'Fleet', id: 'fl', system: { executionModel: 'PASSIVE', subType: 'DERIVED_OVERRIDE', abilityMeta: { overrides: [{ target: 'speed.base', operation: 'ADD', value: { type: 'STATIC', amount: 2 }, sourceName: 'Fleet' }] } } }] });
   const u = await derive(fast);
   assert.equal(u['system.derived.speed'].total, 6, '4 (armor) + 2 (override), not 2'); assert.equal(u['system.derived.speed'].walk, 6);
+});
+
+test('other movement modes: the same restriction applies; heavy load blocks flying; no land speed invented', async () => {
+  const withModes = (extra) => { const a = mk(extra); a.system.speciesMovement = { walk: 6, swim: 8, fly: 12, climb: 4 }; return a; };
+  const armored = await speedOf(withModes({ items: [armorItem('m', 'medium', 2)] }));
+  assert.deepEqual(armored.altModes, { swim: 6, fly: 9, climb: 3 }); assert.deepEqual(armored.altModesBase, { swim: 8, fly: 12, climb: 4 });
+  const loaded = await speedOf(withModes({ items: [gear(50)] }));
+  assert.equal(loaded.altModes.fly, undefined); assert.match(loaded.blockedModes.fly, /cannot fly/); assert.equal(loaded.altModes.swim, 6);
+  const both = await speedOf(withModes({ items: [armorItem('m', 'medium', 2), gear(50)] }));
+  assert.equal(both.altModes.swim, 6, 'applied once, not 8 -> 6 -> 4');
+  assert.deepEqual(resolveMovement(mk(), { baseSpeed: 6, encumbrance: {}, modes: {} }).modes, {});
+  const noLand = mk(); noLand.system.speciesLandSpeedUnspecified = true; noLand.system.speciesMovement = { fly: 6 };
+  assert.equal((await derive(noLand))['system.derived.speed'], undefined, 'species with no printed land speed: walk speed not invented');
 });

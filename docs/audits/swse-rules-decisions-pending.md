@@ -5967,3 +5967,21 @@ Source cited by the owner: Saga Edition Core Rulebook pp. 131–132 (Armor), 140
 - **Confirmed (owner ruling):** heavy load gives −10 on seven skills; overloaded limits movement and removes the Dexterity bonus.
 - **Unresolved:** does the −10 also apply while overloaded? The code applies it, as the more severe state.
 - **Recommended ruling:** none. **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank)
+
+### Owner rulings 2026-12-22 (appended; nothing above is rewritten)
+- **SPD-RD-002 — `RESOLVED_PUBLISHED_RULE`** (Core Rulebook p. 140). Size multipliers: fine ×0.01, diminutive ×0.25, tiny ×0.5, small ×0.75, medium ×1, large ×2, huge ×5, gargantuan ×10, colossal ×20, applied to all three thresholds.
+- **Heavy-load boundary (owner correction to SPD-RD-001):** a heavy load begins when carried weight is greater than or equal to (Str/2)².
+- **SPD-RD-003 — `RESOLVED_PUBLISHED_RULE`:** the −10 to the seven skills stays while overloaded.
+- **Juggernaut (owner correction):** it negates qualifying armor's movement restriction whether the armor is light, medium or heavy. It never negates carried weight.
+- Implemented in PR #1254 under P5C-RATCHET-AMEND-24.
+
+## SPD-RD-004: hover / glide under a heavy load (opened 2026-12-22)
+- **Feature:** heavy load, flying prohibition · **Source:** Core Rulebook p. 140.
+- **Confirmed:** a heavy load prevents flying.
+- **Unresolved:** do the hover and glide movement modes count as flying for this rule? The code blocks only `fly`; hover and glide are reduced to three-quarters like other modes.
+- **Recommended ruling:** none. **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank)
+
+## SPD-LIM-001: alternate modes of species with no printed land speed (engineering limitation, 2026-12-22)
+- Not a rules question. The movement resolver can reduce any mode. For species with no printed land speed, the synchronous actor mirror (`character-actor.js`, `describeLandSpeed`) rebuilds the speed state on every prepare, so the asynchronous restricted modes would be overwritten.
+- Their armor and load reductions are therefore not yet displayed or enforced on alternate modes. Land-speed species are covered (`altModes`).
+- Follow-up: let the mirror keep the derived restricted modes. Status: OPEN (engineering).

@@ -1048,7 +1048,10 @@ export class DerivedCalculator {
           updates['system.derived.speed'] = {
             ...(actor.system?.derived?.speed && typeof actor.system.derived.speed === 'object' ? actor.system.derived.speed : {}),
             base: movement.base, total: movement.total, walk: movement.walk, adjustment: movement.total - movement.base, mode: 'walk',
-            runMultiplier: movement.runMultiplier, canFly: movement.canFly, overloaded: movement.overloaded, restriction: movement.mode
+            runMultiplier: movement.runMultiplier, canRun: movement.canRun, canFly: movement.canFly, overloaded: movement.overloaded,
+            exceedsCapacity: movement.exceedsCapacity, restriction: movement.mode,
+            // other printed modes, reduced by the same rule (a heavy load blocks flying); land-speed actors only, see the resolver
+            altModes: movement.modes, altModesBase: movement.modesBase, blockedModes: movement.blockedModes
           };
           speedContributions.push(...movement.contributions);
         } catch (err) {

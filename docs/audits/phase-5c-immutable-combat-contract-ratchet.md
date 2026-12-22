@@ -554,3 +554,25 @@ Approval covers presentation provenance only. It does not authorize changes to t
 Existing DerivedCalculator and override-engine suites pass unchanged.
 
 **Not covered.** The armor and encumbrance speed-penalty gap is a separate mechanical amendment: see `docs/audits/proposed-mechanical-amendment-speed-penalties.md`.
+
+## Certification amendment P5C-RATCHET-AMEND-24 — Movement and encumbrance per owner rulings SPD-RD-001..003 (APPROVED, 2026-12-22)
+
+**Authority.** The project owner approved the mechanical direction and protected-file scope on 2026-12-22, conditionally. Hashes were recorded only after the conditions were met:
+- published size multipliers (fine ×0.01 … huge ×5, gargantuan ×10, colossal ×20) on all three thresholds;
+- heavy load begins at or above (Str/2)² (Str 12: 36 kg is heavy);
+- −10 to the seven skills kept while overloaded (SPD-RD-003);
+- Juggernaut (proficient) negates any armor's restriction, light armor included, never carried weight;
+- overloaded: no move action and no Run, 1 square per round as a full-round action; over the strained lift: identified as exceeding carrying capacity, not an overloaded carry;
+- other printed movement modes reduced by the same rule; a heavy load blocks flying.
+
+This amendment **changes gameplay calculations**. Proposal and evidence: `docs/audits/proposed-p5c-ratchet-amendment-24.md`.
+
+**Protected files changed (two).**
+- `scripts/actors/derived/derived-calculator.js` (on top of AMEND-23): `system.derived.speed` is seeded from `scripts/engine/encumbrance/movement-resolver.js` before DERIVED_OVERRIDE abilities add to it. It records `runMultiplier`, `canRun`, `canFly`, `overloaded`, `exceedsCapacity`, `restriction`, `altModes`, `altModesBase` and `blockedModes`, and the resolver's provenance in `speedContributions`.
+- `scripts/engine/effects/modifiers/ModifierEngine.js` (on top of AMEND-22): the wrong, never-applied armor and encumbrance `speed.base` modifiers are removed. Encumbrance skill penalties and Dexterity loss follow the corrected load state.
+
+**Evidence.** `tests/spd-rd-001-movement-encumbrance.test.mjs` (9 tests, through the real DerivedCalculator). Updated to the rulings: `talent-f14-armor-talents`, `talent-f14-equipment-talents`, `equipment-weight-convergence`, `unified-misc-column`.
+
+**Not covered (recorded in the register).**
+- Hover and glide are not treated as flying under a heavy load (SPD-RD-004).
+- Species with no printed land speed: their alternate modes are not yet reduced, because the synchronous actor mirror rebuilds that speed state every prepare (SPD-LIM-001).

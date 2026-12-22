@@ -1,7 +1,6 @@
 # PROPOSED Phase 5C ratchet amendment 24: movement and encumbrance correction (SPD-RD-001)
 
-**Status: proposal awaiting owner approval.** It is not entered in the ratchet manifest or the approved list. Until it is approved,
-`phase-5c-ratchet-protected-contracts` reports the two protected files below. This **changes gameplay calculations**, as ruled by the
+**Status: APPROVED (owner, conditional, 2026-12-22); conditions met and recorded** in the manifest, the approved list and the ratchet doc. The corrections made under the conditions are listed at the end. This **changes gameplay calculations**, as ruled by the
 owner on 2026-12-22 (SPD-RD-001, Core Rulebook pp. 131–132, 140, 159). It is separate from AMEND-23 (display provenance).
 
 ## Protected files
@@ -48,3 +47,14 @@ owner on 2026-12-22 (SPD-RD-001, Core Rulebook pp. 131–132, 140, 159). It is s
 
 - SPD-RD-002: printed size multipliers (the existing table is kept, unverified).
 - SPD-RD-003: whether the −10 skill penalty also applies while overloaded (kept as the more severe state).
+
+## Corrections made under the owner's conditions (2026-12-22)
+
+1. **Size multipliers (SPD-RD-002, ruled):** fine ×0.01, diminutive ×0.25, tiny ×0.5, small ×0.75, medium ×1, large ×2, huge ×5, gargantuan ×10, colossal ×20.
+2. **Heavy-load boundary:** heavy at ≥ (Str/2)². Tested at 35.99 / 36 kg, 72 / 72.01 kg and 144 / 144.01 kg.
+3. **SPD-RD-003, ruled:** the −10 skill penalty is kept while overloaded.
+4. **Juggernaut:** while proficient, it negates any armor's restriction, including light armor such as Marine Armor; not proficient, the restriction applies. It never negates carried weight.
+5. **Overloaded:** `canRun: false`, `runMultiplier: 0`, `restriction.canMoveAction: false`, 1 square per round as a full-round action. Over the strained lift: `exceedsCapacity: true`, `restriction.key: 'exceeds-capacity'`, not reported as overloaded.
+6. **Other movement modes:** the species' printed alternate modes (`system.speciesMovement`) are reduced by the same rule, applied once, as `altModes`. A heavy load blocks `fly` (`blockedModes`). No land speed is invented for species without one.
+
+Limitations recorded in the register: SPD-RD-004 (hover/glide under heavy load) and SPD-LIM-001 (alternate modes of species with no printed land speed).
