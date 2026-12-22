@@ -1,12 +1,12 @@
 %% SWSE domain dependency overview: top 45 domain-to-domain static import weights (tests and tools excluded).
-%% sourceTreeDigest 877cf28efad1e7efc353421bf3c6a756b6b9dcfbacc6a6dfbed1b04e8752b9c0
+%% sourceTreeDigest dba859709ca5a69910b6ca2e60651169ff4c9b642ff966ac272f8161acc61bf7
 flowchart LR
   abilities_effects["abilities-effects (125)"]
-  actor_core["actor-core (220)"]
+  actor_core["actor-core (219)"]
   chat["chat (21)"]
   classes["classes (129)"]
   combat["combat (475)"]
-  equipment["equipment (389)"]
+  equipment["equipment (391)"]
   feats["feats (785)"]
   force["force (352)"]
   galactic_profiles["galactic-profiles (211)"]
@@ -14,10 +14,10 @@ flowchart LR
   governance["governance (91)"]
   holonet["holonet (89)"]
   houserules["houserules (48)"]
-  infrastructure["infrastructure (115)"]
+  infrastructure["infrastructure (116)"]
   mentor_suggestion["mentor-suggestion (558)"]
   npc_followers["npc-followers (347)"]
-  progression["progression (594)"]
+  progression["progression (593)"]
   rolls["rolls (46)"]
   species["species (266)"]
   store_economy["store-economy (183)"]
@@ -28,7 +28,7 @@ flowchart LR
   mentor_suggestion -->|107| infrastructure
   combat -->|103| equipment
   ui_shell -->|88| holonet
-  ui_shell -->|75| infrastructure
+  ui_shell -->|79| infrastructure
   progression -->|66| mentor_suggestion
   feats -->|64| infrastructure
   combat -->|62| actor_core
@@ -37,7 +37,7 @@ flowchart LR
   ui_shell -->|52| combat
   combat -->|50| infrastructure
   feats -->|44| combat
-  ui_shell -->|40| equipment
+  ui_shell -->|41| equipment
   actor_core -->|39| infrastructure
   vehicles -->|39| actor_core
   force -->|38| infrastructure
@@ -47,9 +47,9 @@ flowchart LR
   combat -->|33| abilities_effects
   progression -->|33| force
   progression -->|32| talents
+  talents -->|32| infrastructure
   combat -->|31| chat
   mentor_suggestion -->|31| progression
-  talents -->|31| infrastructure
   progression -->|30| houserules
   abilities_effects -->|29| infrastructure
   governance -->|29| infrastructure

@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `877cf28efad1e7efc353421bf3c6a756b6b9dcfbacc6a6dfbed1b04e8752b9c0`
-- Tracked files: **8793**; directories: **683**; graph nodes: **8564**; graph edges: **30303**
+- Source tree digest: `dba859709ca5a69910b6ca2e60651169ff4c9b642ff966ac272f8161acc61bf7`
+- Tracked files: **8792**; directories: **682**; graph nodes: **8563**; graph edges: **30332**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,12 +9,12 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2258 |
+| `scripts` | 2259 |
 | `docs` | 1678 |
-| `tests` | 1318 |
+| `tests` | 1317 |
 | `data` | 1110 |
 | `assets` | 929 |
-| `tools` | 605 |
+| `tools` | 604 |
 | `templates` | 515 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -34,33 +34,33 @@
 |---|---:|
 | feats | 785 |
 | vehicles | 776 |
-| progression | 594 |
+| progression | 593 |
 | mentor-suggestion | 558 |
 | combat | 475 |
 | droids | 467 |
 | talents | 467 |
 | ui-shell | 431 |
-| equipment | 389 |
+| equipment | 391 |
 | force | 352 |
 | npc-followers | 347 |
 | dev-tooling | 307 |
 | species | 266 |
 | not-in-census | 229 |
-| actor-core | 220 |
+| actor-core | 219 |
 | galactic-profiles | 211 |
 | games | 185 |
 | store-economy | 183 |
 | customization | 171 |
 | documentation | 157 |
-| skills | 136 |
+| skills | 135 |
 | classes | 129 |
 | abilities-effects | 125 |
-| infrastructure | 115 |
+| infrastructure | 116 |
 | assets | 110 |
 | governance | 91 |
 | holonet | 89 |
 | compendium-packs | 77 |
-| testing | 71 |
+| testing | 70 |
 | data-registries | 66 |
 | houserules | 48 |
 | rolls | 46 |
@@ -202,7 +202,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2258)
+scripts/  (2259)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -384,7 +384,7 @@ scripts/  (2258)
     text/  (2)
     theme/  (2)
     utils/  (3)
-  utils/  (52)
+  utils/  (53)
     flags/  (1)
   validate/  (1)
   validation/  (4)
@@ -466,15 +466,15 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1318)
+tests/  (1317)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
     ti4a/  (5)
-  helpers/  (36)
+  helpers/  (35)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (605)
+tools/  (604)
   architecture-census/  (23)
   architecture-context/  (10)
   assets/  (1)
@@ -486,7 +486,6 @@ tools/  (605)
   feat-scope/  (2)
   foundry-runtime-probes/  (1)
   lib/  (33)
-  macros/  (1)
   mentor-survey/  (18)
   migrations/  (2)
   npc-rebuild/  (1)
