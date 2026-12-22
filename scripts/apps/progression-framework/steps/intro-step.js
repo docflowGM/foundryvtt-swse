@@ -469,7 +469,28 @@ export class IntroStep extends ProgressionStepPlugin {
     this._startClock();
     this._startSignalAnimation();
 
+    // One-shot return from the Galactic Profile picker ("Back to Character Setup"): show the already-completed, translated
+    // splash immediately. The boot cinematic is not replayed (afterRender only starts it in the ANIMATING state).
+    if (shell?._introReturnCompleted === true) {
+      shell._introReturnCompleted = false;
+      this._enterCompletedSplash();
+      swseLogger.debug('[IntroStep.onStepEnter] Returned to the completed splash (no cinematic replay)');
+      return;
+    }
+
     swseLogger.debug('[IntroStep.onStepEnter] Initialization complete, waiting for afterRender');
+  }
+
+  /** The completed splash state (final boot line, translated, last actor-v2/droid-v2 stage) without any animation. */
+  _enterCompletedSplash() {
+    this._skipIntro();
+    this._isSkipping = false;
+    this._actorV2StageIndex = 7;  // actor-v2 boot: 8 stages
+    this._droidV2StageIndex = 6;  // droid-v2 boot: 7 stages
+    this._introRunning = false;
+    this._animationSequenceStarted = true;
+    this._transitionInProgress = false;
+    this._continueClicked = false;
   }
 
   async onStepExit(shell) {

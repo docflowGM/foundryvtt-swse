@@ -8,6 +8,14 @@
     <span class="gpux-stage" aria-label="Profile selection, stage one of two">01 / 02</span>
   </header>
 
+  {{#if canReturnToSetup}}
+  <div class="gpux-setup-return">
+    <button type="button" class="gpux-back-to-setup" data-action="profile-back-to-setup">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Character Setup
+    </button>
+  </div>
+  {{/if}}
+
   <div class="gpux-toolbar">
     <nav class="gpux-class-filters" aria-label="Browse profiles by starting class">
       <button type="button" class="gpux-filter {{#if allClassesBrowsing}}is-active{{/if}}"
