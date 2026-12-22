@@ -49,7 +49,7 @@ console.log('PASS pending skill training dependency');
   const { KNOWLEDGE_SKILL_KEYS } = await import(`${S}utils/skill-normalization.js`);
   const skills = Object.fromEntries([...KNOWLEDGE_SKILL_KEYS, 'stealth', 'deception'].map((key) => [key, { trained: false }]));
   const noble = { selectedClass: { name: 'Noble', classSkills: ['Deception', 'Knowledge (all skills, taken individually)'] } };
-  const ids = R._resolveFixedOptions({ system: { skills }, items: [] }, noble, {}, 'skill_training', { name: 'Skill Training' }, {}).map((o) => String(o.id).toLowerCase());
+  const ids = R._resolveFixedOptions({ system: { skills }, items: [] }, {}, {}, 'skill_training', { name: 'Skill Training' }, noble).map((o) => String(o.id).toLowerCase());
   SkillRules.crossClassSkillTrainingEnabled = was;
   assert.equal(ids.filter((id) => id.startsWith('knowledge')).length, 7, ids.join());
   assert.ok(!ids.includes('stealth'));
