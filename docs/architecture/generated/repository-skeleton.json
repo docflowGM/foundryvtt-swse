@@ -1,4 +1,4 @@
-{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"11b371cdf087fd01e790501b92c8b0a89a252eb6b0084de737c3a9e5291cb4a7","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8789,"directories":682,"bytes":410032076},
+{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"f562ef9d944f49898205cb5c096920c136db057b4ae03044cdd0b1049e459ee7","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8789,"directories":682,"bytes":410032472},
 "files": [
 [".eslintrc.json",7823,"file","100644","231f59842bf0f86f61e3011c25d581fba9e3b376","repo-config","data","unreferenced"],
 [".gitattributes",1744,"file","100644","926d27fcd6d099e80dc94335a5e9c931543dfcc6","repo-config","configuration","unreferenced"],
@@ -3138,7 +3138,7 @@
 ["docs/audits/species-starships-of-the-galaxy-source-scope.md",3086,"file","100644","21123d0c93abcdbb079fd8b62dd8f26d3b766eaa","vehicles","evidence-or-doc","doc-or-data-referenced-only"],
 ["docs/audits/startup-regression-root-cause.md",1684,"file","100644","3ae7bce82ef9801e330512b131a916c482bd3550","documentation","evidence-or-doc","unreferenced"],
 ["docs/audits/store-catalog-fault-isolation-2026-12-21.md",2864,"file","100644","b4f2c0f2c79f78c0f23ea3c3c29fde7d2e95e27c","store-economy","evidence-or-doc","unreferenced"],
-["docs/audits/store-compendium-identity-investigation-2026-12-22.md",6823,"file","100644","f6f4976dc04378b346b1229e3e0c8cd05ad74ca4","store-economy","evidence-or-doc","doc-or-data-referenced-only"],
+["docs/audits/store-compendium-identity-investigation-2026-12-22.md",7219,"file","100644","a4477709cd0295d74321b64b5c6063f1984d12ab","store-economy","evidence-or-doc","doc-or-data-referenced-only"],
 ["docs/audits/store-npc-compendium-ssot-audit.md",11229,"file","100644","bb67e8d3122acd4422eb30bebd69aef6e1c96bae","store-economy","evidence-or-doc","unreferenced"],
 ["docs/audits/store-v2-final-merge-readiness.md",8741,"file","100644","e040a263879b7c4b43a38e0d1a7a53e8bfd178ba","store-economy","evidence-or-doc","unreferenced"],
 ["docs/audits/store-v2-foundry-acceptance-checklist.md",12796,"file","100644","09dc0b0fde96da045532488eb4ee9fbdcb622b67","store-economy","evidence-or-doc","unreferenced"],
@@ -8791,7 +8791,7 @@
 ["tools/weapon-damage-packet-smoke-test.mjs",10240,"file","100644","af2cfab098bd4c1758968cc952211c687a261306","combat","tool","node-tool"]
 ],
 "directories": [
-["",8789,410032076],
+["",8789,410032472],
 [".github",8,45159],
 [".github/workflows",7,42090],
 ["Config",2,1436],
@@ -8936,10 +8936,10 @@
 ["data/weapons",1,2195195],
 ["data/worlds",1,180],
 ["design-docs",1,1335],
-["docs",1678,59038239],
+["docs",1678,59038635],
 ["docs/architecture",73,988450],
 ["docs/architecture/v2-contracts",48,628221],
-["docs/audits",1405,46960533],
+["docs/audits",1405,46960929],
 ["docs/audits/architecture-census",17,262537],
 ["docs/audits/combat-tab-ux",3,259242],
 ["docs/audits/core26-npc-reconstruction",75,1584134],
