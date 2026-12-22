@@ -6016,3 +6016,11 @@ Hovering and gliding do not universally count as flying; use the published mecha
 - Not a rules question. A droid's speed comes from its single speed value; the locomotion type (`system.droidSystems.locomotion`: walking, wheeled, tracked, hovering, flying, …) is never consulted by derived speed.
 - Consequence: a hovering droid gets the ordinary three-quarters reduction, which matches SPD-RD-004 rule 2. A flying droid's speed is not recognised as a fly speed, so the heavy-load flight prohibition (rule 1) is **not enforced** for flying-locomotion droids.
 - Follow-up: expose the primary locomotion's mode to the movement resolver (droid-actor / DerivedCalculator) and block it like `fly`. Altitude and terrain limits for hovering remain table-resolved. Status: OPEN (engineering).
+
+## RULING-EQ-HELD-IS-DRAWN — A weapon in the hand is drawn (owner, 2026-12-22)
+
+- Domain: equipment posture / attack readiness. Related: EQ-001 (its question about moving a weapon between drawn configurations stays open and deferred).
+- Ruling: a weapon legitimately occupying a hand and usable there counts as drawn/readied. Attacking with it needs no further Draw or Ready and spends no second draw action; the draw itself keeps its cost. A stowed weapon is not drawn by attacking. Illegal grips, missing hands, activation, ammunition, unresolved transactions and unreadable journals still block.
+- Implementation: `combat-readiness.js` treats an EQUIPPED weapon as ready when `heldReadyItemIds` (equipment-state-reader.js) establishes READIED for its present hands and grip. When no grip choice was recorded, the number of hands holding the weapon is the grip. No record is written.
+- Consequence recorded for review: readiness is one answer for every consumer, so a held weapon also qualifies for Full Attack, dual wielding and reactions.
+- Tests: `tests/equipment-gear-hand-workflow.test.mjs`, `tests/equipment-e4c1-wp5-combat-readiness.test.mjs`.

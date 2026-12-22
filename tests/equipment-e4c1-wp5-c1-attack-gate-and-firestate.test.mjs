@@ -68,8 +68,14 @@ const pistol = (id, o = {}) => F.readiedWeapon(id, { key: F.PISTOL_KEY, ...o });
   assert.ok(c.rolls >= 1, 'the narrated entry point progresses too');
   ok('A1: a verified READIED weapon passes the gate in rollAttack and rollAttackAndDamageWithNarration');
 }
+{
+  const w = F.equippedWeapon('p1b', { key: F.PISTOL_KEY }); const a = makeActor([w]); const before = JSON.stringify(w.system);
+  zero(); assert.ok(await A_.rollAttack(a, w, opts), 'a pistol held in a hand fires without a separate Draw (owner ruling 2026-12-22)'); assert.ok(c.rolls >= 1);
+  assert.equal(JSON.stringify(w.system), before, 'attacking neither moves the weapon nor writes a posture');
+  ok('A1b: a weapon verified in the hand attacks as drawn');
+}
 for (const [label, make, re] of [
-  ['A2: EQUIPPED (held, not ready)', () => F.equippedWeapon('p2', { key: F.PISTOL_KEY }), /not verified ready \(equipped\)/],
+  ['A2: held in a grip the hands contradict', () => F.equippedWeapon('p2', { key: F.PISTOL_KEY, wielded: 'two-handed' }), /not verified ready \(equipped\)/],
   ['A3: STOWED', () => F.weaponItem('p3', { key: F.PISTOL_KEY }), /not verified ready \(stowed\)/],
   ['A4: declared READIED that fails verification (nonexistent appendage)', () => pistol('p4', { appendageIds: ['natural-arm-9'] }), /not verified ready/],
   ['A4b: declared READIED with no chosen grip', () => pistol('p4b', { wielded: null }), /not verified ready/],

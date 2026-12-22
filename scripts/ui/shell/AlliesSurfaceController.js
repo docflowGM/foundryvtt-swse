@@ -2,6 +2,7 @@
  * AlliesSurfaceController — delegated interactions for the Holopad Allies app.
  */
 
+import { getDragEventData } from '/systems/foundryvtt-swse/scripts/utils/drag-data.js';
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 import { AlliesSurfaceService } from '/systems/foundryvtt-swse/scripts/ui/shell/AlliesSurfaceService.js';
 import { requestShellRender } from '/systems/foundryvtt-swse/scripts/ui/shell/request-shell-render.js';
@@ -722,7 +723,7 @@ export class AlliesSurfaceController {
   async _handleDrop(ev) {
     let data = null;
     try {
-      data = TextEditor.getDragEventData(ev);
+      data = getDragEventData(ev);
     } catch {
       try { data = JSON.parse(ev.dataTransfer?.getData('text/plain') || '{}'); } catch { data = null; }
     }

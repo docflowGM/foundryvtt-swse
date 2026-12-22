@@ -8,7 +8,7 @@
   {{#if ws.notices.length}}
   <div class="swse-eqw__bulletins" role="list">
     {{#each ws.notices as |n|}}
-      <p class="swse-eqw__notice is-{{n.tone}}" role="listitem"><i class="fa-solid {{#if (eq n.tone 'conflict')}}fa-circle-exclamation{{else if (eq n.tone 'info')}}fa-circle-info{{else}}fa-triangle-exclamation{{/if}}" aria-hidden="true"></i><span>{{n.text}}</span></p>
+      <p class="swse-eqw__notice is-{{n.tone}}" role="listitem"><i class="fa-solid {{#if (eq n.tone 'conflict')}}fa-circle-exclamation{{else if (eq n.tone 'info')}}fa-circle-info{{else}}fa-triangle-exclamation{{/if}}" aria-hidden="true"></i><span>{{n.text}}</span>{{#if n.journalAction}} <button type="button" class="swse-concept-btn" data-eqw-journal>Inspect equipment journal</button>{{/if}}</p>
     {{/each}}
   </div>
   {{/if}}
@@ -122,7 +122,7 @@
               </button>
             </li>
             {{else}}
-            <li class="swse-eqw__row is-tone-{{it.status.tone}}" data-eqw-entry data-eqw-row="{{it.id}}" data-eqw-cat="{{it.tab}}" data-eqw-text="{{it.searchText}}" data-eqw-status="{{it.statusLabel}}" data-eqw-name="{{it.sortName}}" data-eqw-weight="{{it.weight}}" data-eqw-qty="{{it.quantity}}" data-eqw-order="{{it.order}}">
+            <li class="swse-eqw__row is-tone-{{it.status.tone}}"{{#if it.canPlace}} draggable="true" data-eqw-drag="{{it.id}}" title="Drag onto a hand to draw it there"{{/if}} data-eqw-entry data-eqw-row="{{it.id}}" data-eqw-cat="{{it.tab}}" data-eqw-text="{{it.searchText}}" data-eqw-status="{{it.statusLabel}}" data-eqw-name="{{it.sortName}}" data-eqw-weight="{{it.weight}}" data-eqw-qty="{{it.quantity}}" data-eqw-order="{{it.order}}">
               <button type="button" class="swse-eqw__row-main" data-eqw-select="{{it.id}}" aria-pressed="false" aria-controls="eqw-inspector">
                 {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/panels/equipment-art.hbs" art=it.art size="sm"}}
                 <span class="swse-eqw__row-copy">

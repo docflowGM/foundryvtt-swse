@@ -17,6 +17,8 @@ export const PLACEMENT_VERDICT = Object.freeze({
   INCOMPATIBLE: 'incompatible',    // plan refused / not established
   DEFERRED: 'deferred',            // plan DEFERRED_RULES_REVIEW (e.g. EQ-001): no established rule, nothing written
   CHOICE: 'choice',                // plan CHOICE_REQUIRED: the caller must still choose
+  BLOCKED: 'blocked',              // refused for a reason that has nothing to do with this hand (journal, pending transaction, missing evidence)
+  SETUP: 'setup',                  // the weapon has no recorded position yet; recording it as stowed is free
   UNKNOWN: 'unknown',              // anything else: never presented as legal
 });
 
@@ -27,6 +29,8 @@ const VERDICT_LABEL = Object.freeze({
   [PLACEMENT_VERDICT.INCOMPATIBLE]: 'Incompatible',
   [PLACEMENT_VERDICT.DEFERRED]: 'Deferred for rules review',
   [PLACEMENT_VERDICT.CHOICE]: 'Needs a choice',
+  [PLACEMENT_VERDICT.BLOCKED]: 'Blocked',
+  [PLACEMENT_VERDICT.SETUP]: 'Not set up',
   [PLACEMENT_VERDICT.UNKNOWN]: 'Not established',
 });
 
@@ -38,13 +42,21 @@ const VERDICT_BY_STATUS = Object.freeze({
   [OUTCOME.CHOICE_REQUIRED]: PLACEMENT_VERDICT.CHOICE,
   [OUTCOME.NOT_ESTABLISHED]: PLACEMENT_VERDICT.INCOMPATIBLE,
   [OUTCOME.REJECTED_PRECONDITION]: PLACEMENT_VERDICT.INCOMPATIBLE,
-  [OUTCOME.UNRESOLVED_TRANSACTION]: PLACEMENT_VERDICT.INCOMPATIBLE,
+  [OUTCOME.UNRESOLVED_TRANSACTION]: PLACEMENT_VERDICT.BLOCKED,
+});
+const VERDICT_BY_CODE = Object.freeze({
+  'weapon-record-absent': PLACEMENT_VERDICT.SETUP,
+  'equipment-journal-unreadable': PLACEMENT_VERDICT.BLOCKED,
+  'weapon-record-invalid': PLACEMENT_VERDICT.BLOCKED,
+  'weapon-identity-uncertified': PLACEMENT_VERDICT.BLOCKED,
+  'species-evidence-unavailable': PLACEMENT_VERDICT.BLOCKED,
+  'droid-classification-contradictory': PLACEMENT_VERDICT.BLOCKED,
 });
 
 /** Pure: display verdict of a coordinator plan. Reasons are the plan's own messages and codes. */
 export function verdictOfPlan(plan) {
-  const verdict = VERDICT_BY_STATUS[plan?.status] ?? PLACEMENT_VERDICT.UNKNOWN;
   const issues = Array.isArray(plan?.issues) ? plan.issues : [];
+  const verdict = issues.map((i) => VERDICT_BY_CODE[i?.code]).find(Boolean) ?? VERDICT_BY_STATUS[plan?.status] ?? PLACEMENT_VERDICT.UNKNOWN;
   const reasons = issues.filter((i) => i && i.severity !== 'info').map((i) => ({ code: i.code, message: i.message, details: i.details ?? {} }));
   const reasonCodes = issues.flatMap((i) => Array.isArray(i?.details?.reasons) ? i.details.reasons : []);
   const affectedItemIds = [...new Set(issues.flatMap((i) => Array.isArray(i?.details?.affectedItemIds) ? i.details.affectedItemIds : []))];
@@ -78,10 +90,22 @@ export async function assessPlacement(actor, itemId, appendageIds, { grip = null
   return { itemId, appendageIds: [...appendageIds], results };
 }
 
+/**
+ * Every way the coordinator could draw `itemId` into the hand `slotId`: one-handed there, and two-handed there with each other hand.
+ * @param {string[]} otherSlotIds the actor's other usable appendages
+ * @returns {Promise<Array<{grip:string, appendageIds:string[], ...verdict}>>}
+ */
+export async function assessHand(actor, itemId, slotId, otherSlotIds = [], options = {}) {
+  const combos = [['one-handed', [slotId]], ...(otherSlotIds.length ? otherSlotIds.map((o) => ['two-handed', [slotId, o]]) : [['two-handed', [slotId]]])];
+  const results = [];
+  for (const [grip, appendageIds] of combos) results.push({ appendageIds, ...(await assessPlacement(actor, itemId, appendageIds, { ...options, grip })).results[0] });
+  return results;
+}
+
 /** Submit a placement through the inventory entry point. The coordinator decides; this only forwards and returns the authoritative result. */
 export async function submitPlacement(actor, itemId, appendageIds, grip, { requestId = null, deps = undefined, engine = null } = {}) {
   const InventoryEngine = engine ?? (await import('/systems/foundryvtt-swse/scripts/engine/inventory/InventoryEngine.js')).InventoryEngine;
   return InventoryEngine.requestWeaponPosture(actor, { type: 'ready', itemId, appendageIds: [...appendageIds], grip }, { requestId, deps });
 }
 
-export default { PLACEMENT_VERDICT, verdictOfPlan, assessPlacement, submitPlacement };
+export default { PLACEMENT_VERDICT, verdictOfPlan, assessPlacement, assessHand, submitPlacement };

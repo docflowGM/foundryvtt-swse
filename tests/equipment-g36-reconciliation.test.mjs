@@ -60,7 +60,7 @@ const reconcile = (w, id, opts = {}) => InventoryEngine.reconcileWeaponRequest(w
   assert.equal(done.status, 'RECONCILED'); assert.equal(done.phaseAfter, 'NOT_APPLIED'); assert.equal(done.resolved, true);
   assert.equal(w.posture(), 'STOWED', 'the owned fields are restored');
   const e = w.entry(first.requestId);
-  assert.equal(e.items[0].target['system.weaponPosture'], 'READIED', 'the recorded target is preserved');
+  assert.equal(e.items[0].target.find((f) => f.path === 'system.weaponPosture').value, 'READIED', 'the recorded target is preserved');
   const note = e.notes.find((x) => x?.kind === 'gm-reconcile');
   assert.equal(note.by, 'gm-1'); assert.equal(note.phaseBefore, 'INDETERMINATE'); assert.equal(note.resolution, 'compensate'); assert.equal(note.gmNote, 'table call: no draw happened');
   assert.ok(note.compensation.restoredPaths.length > 0);

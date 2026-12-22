@@ -1,6 +1,7 @@
+import { getDragEventData } from '/systems/foundryvtt-swse/scripts/utils/drag-data.js';
 import { TransactionEngine } from '/systems/foundryvtt-swse/scripts/engine/store/transaction-engine.js';
 import { activateCombatTab } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-tab-ui.js";
-import { activateEquipmentWorkspace } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/equipment-workspace-ui.js";
+import { activateEquipmentWorkspace, EQW_DRAG_TYPE } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/equipment-workspace-ui.js";
 import { authorizeDroidComponentOperation } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-component-operation-gate.js";
 import { isIntegratedWeaponItem } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-item-classification.js";
 import { normalizeDroidPartId, getDroidPartDefinition } from "/systems/foundryvtt-swse/scripts/data/droid-part-schema.js";
@@ -28,7 +29,7 @@ import { resolveFinding } from "/systems/foundryvtt-swse/scripts/apps/progressio
 import { getAcquisitionMode, isGatedAcquisitionType, recordAcquisitionEvidence, resolveGmOverride, validateAcquisition } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/acquisition-authority.js";
 import { requestWithPostureChoices } from "/systems/foundryvtt-swse/scripts/sheets/v2/weapon-posture-choice-dialog.js";
 import { reconcileItemTransactions } from "/systems/foundryvtt-swse/scripts/sheets/v2/equipment-reconcile-dialog.js";
-import { getReadiedWeapons, isWeaponHeld } from "/systems/foundryvtt-swse/scripts/engine/equipment/combat-readiness.js";
+import { describeAttackBlock, getReadiedWeapons, isWeaponHeld } from "/systems/foundryvtt-swse/scripts/engine/equipment/combat-readiness.js";
 import { LightsaberConstructionEngine } from "/systems/foundryvtt-swse/scripts/engine/crafting/lightsaber-construction-engine.js";
 import { openItemCustomization } from "/systems/foundryvtt-swse/scripts/apps/customization/item-customization-router.js";
 import { openForceAlchemyWorkbench } from "/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-workbench-app.js";
@@ -3227,7 +3228,7 @@ const forcePoints = [];
 
       try {
         const weapon = this.actor.items.get(itemId);
-        if (!weapon) return;
+        if (!weapon || this._warnAttackBlocked(weapon)) return;
 
         await this._runCanonicalAttackWithPreroll(weapon, {
           customModifier: 0,
@@ -3518,6 +3519,8 @@ const forcePoints = [];
       if (e.target?.closest?.('[data-drop-zone="crew-station"][data-crew-station]')) {
         return;
       }
+      // An owned weapon dragged inside the Gear tab means "put it in this hand": the workspace handles it, and it is never acquired again.
+      if (Array.from(e.dataTransfer?.types ?? []).includes(EQW_DRAG_TYPE)) return;
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation?.();
@@ -4157,7 +4160,7 @@ const forcePoints = [];
           || weapon.system?.damage
           || weapon.system?.damageFormula
           || weapon.system?.weapon?.damage);
-        if (!isRollableWeapon) return;
+        if (!isRollableWeapon || this._warnAttackBlocked(weapon)) return;
 
         await this._runCanonicalAttackWithPreroll(weapon, {
           source: "combat-tab",
@@ -7856,6 +7859,13 @@ const forcePoints = [];
      DROP HANDLING (TAB-AGNOSTIC)
   ============================================================ */
 
+  /** Say why a weapon cannot attack BEFORE the roll dialog opens. Advice only: the attack gate re-checks at execution. */
+  _warnAttackBlocked(weapon) {
+    const reason = describeAttackBlock(this.actor, weapon);
+    if (reason) ui?.notifications?.warn?.(`${weapon.name} cannot attack: ${reason}.`);
+    return !!reason;
+  }
+
   async _onDrop(event) {
     if (event.target?.closest?.('[data-drop-zone="crew-station"][data-crew-station]')) {
       return;
@@ -7867,7 +7877,7 @@ const forcePoints = [];
     if (event.dataTransfer?.files?.length) return;
 
     // Extract drag data
-    const data = TextEditor.getDragEventData(event);
+    const data = getDragEventData(event);
     if (!data) return;
 
     // Check if this is an actor drop. Resolved via DropResolutionEngine's

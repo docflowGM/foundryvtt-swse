@@ -1,3 +1,4 @@
+import { getDragEventData } from '/systems/foundryvtt-swse/scripts/utils/drag-data.js';
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { resolveVehicleCrewStations } from "/systems/foundryvtt-swse/scripts/actors/vehicle/crew-resolver.js";
@@ -141,7 +142,7 @@ export class VehicleCrewAssignmentService {
 
   static getDropDataFromEvent(event) {
     try {
-      const data = globalThis.TextEditor?.getDragEventData?.(event);
+      const data = getDragEventData(event);
       if (data) return data;
     } catch (_err) { /* fall through to raw dataTransfer parsing */ }
 

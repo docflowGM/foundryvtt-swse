@@ -1,3 +1,4 @@
+import { getDragEventData } from '/systems/foundryvtt-swse/scripts/utils/drag-data.js';
 import { SWSEDialogV2 } from '/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js';
 import {
   createBlankCustomTalentTree,
@@ -514,7 +515,7 @@ async function resolveAddTalentPayload(actor, tree) {
 
 async function documentFromDropEvent(event) {
   let data = null;
-  try { data = TextEditor?.getDragEventData?.(event) || null; } catch (_err) { data = null; }
+  try { data = getDragEventData(event); } catch (_err) { data = null; }
   if (!data) {
     try { data = JSON.parse(event.dataTransfer?.getData('text/plain') || '{}'); } catch (_err) { data = null; }
   }

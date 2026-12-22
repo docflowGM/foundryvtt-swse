@@ -4,6 +4,7 @@
  * Handles actor and item drops, relationships, and adoption
  */
 
+import { getDragEventData } from '/systems/foundryvtt-swse/scripts/utils/drag-data.js';
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { DropResolutionEngine } from "/systems/foundryvtt-swse/scripts/engine/interactions/drop-resolution-engine.js";
 import { AdoptionEngine } from "/systems/foundryvtt-swse/scripts/engine/interactions/adoption-engine.js";
@@ -129,7 +130,7 @@ async function addSemanticForcePower(sheet, item) {
 export async function onDrop(sheet, event) {
   event.preventDefault();
 
-  const data = TextEditor.getDragEventData(event);
+  const data = getDragEventData(event);
   if (!data) return;
 
   let droppedDocument = null;

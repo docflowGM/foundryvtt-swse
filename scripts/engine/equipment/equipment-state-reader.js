@@ -339,4 +339,22 @@ export function readWeaponEffectivePosture(actor, itemId, deps) {
   return readActorEquipmentState(actor, deps).weapons.find((w) => w.itemId === itemId) ?? null;
 }
 
-export default { readActorEquipmentState, readWeaponEffectivePosture, EquipmentStateInputError };
+/**
+ * Ids of EQUIPPED weapons whose present hands and grip already establish READIED, without disturbing any other weapon: the same evaluation, with the
+ * posture read as drawn. Hypothetical only; no record is written.
+ */
+export function heldReadyItemIds(actor, state, deps = {}) {
+  const ids = [];
+  for (const w of state.weapons) {
+    if (w.effectivePosture !== 'EQUIPPED' || w.pending || w.gates.length) continue;
+    const system = { weaponPosture: 'READIED', weaponOccupancy: { ...clone(w.record.occupancy), purpose: 'wield' } };
+    // a hold records no grip choice; the hands that hold the weapon are the grip. A recorded choice is evaluated as it is.
+    const recorded = (deps.readFireState ?? readFireState)(readWeapons(actor).find((i) => i.id === w.itemId))?.wielded;
+    const grip = recorded ? null : { 1: 'one-handed', 2: 'two-handed' }[w.record.occupancy.appendageIds.length];
+    const drawn = readActorEquipmentState(actor, { ...deps, overlay: { [w.itemId]: { system, ...(grip ? { fireState: { wielded: grip } } : {}) } } });
+    if (drawn.weapons.every((x) => x.effectivePosture === (x.itemId === w.itemId ? 'READIED' : state.weapons.find((y) => y.itemId === x.itemId).effectivePosture))) ids.push(w.itemId);
+  }
+  return Object.freeze(ids);
+}
+
+export default { readActorEquipmentState, heldReadyItemIds, readWeaponEffectivePosture, EquipmentStateInputError };
