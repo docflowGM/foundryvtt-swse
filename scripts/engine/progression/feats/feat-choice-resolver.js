@@ -10,6 +10,9 @@
  * - avoid UI implementation and avoid writing choices without explicit caller input
  */
 
+import { chosenSkillsForFeat, skillIdentity } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-shape.js';
+import { SkillRules } from '/systems/foundryvtt-swse/scripts/engine/skills/SkillRules.js';
+import { getClassSkills } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js';
 import { choiceCandidates, hasValue } from "/systems/foundryvtt-swse/scripts/engine/progression/feats/choice-candidates.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { FeatDiagnostics } from "/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-diagnostics.js";
@@ -561,11 +564,28 @@ export class FeatChoiceResolver {
     }
 
     if (kind === 'skill_focus') {
-      return this._resolveSkillChoiceOptions(actor, context, { trainedOnly: true });
+      // Each Skill Focus applies to a different skill: drop the ones another instance (owned or pending) already holds.
+      const pending = context?.pending || context || {};
+      const itemId = itemOrFeat?.id || itemOrFeat?._id;
+      const held = new Set(chosenSkillsForFeat(
+        [...Array.from(actor?.items || []), ...asArray(pending.selectedFeats)].filter(feat => !itemId || (feat?.id || feat?._id) !== itemId),
+        'skill focus'
+      ).map(skillIdentity));
+      const trainedOptions = this._resolveSkillChoiceOptions(actor, context, { trainedOnly: true });
+      SWSELogger.debug('[SkillFocus] options', { trained: trainedOptions.map(o => `${o.id}:${o.source}`), alreadyFocused: [...held] });
+      return trainedOptions
+        .filter(option => !held.has(skillIdentity(option.id)));
     }
 
     if (kind === 'skill_training') {
-      return this._resolveSkillChoiceOptions(actor, context, { excludeTrained: true });
+      const options = this._resolveSkillChoiceOptions(actor, context, { excludeTrained: true });
+      if (SkillRules.crossClassSkillTrainingEnabled()) return options;
+      // RAW: Skill Training picks from the class-skill list (the actor's, plus the class being taken now).
+      const pendingClass = (context?.pending || context)?.selectedClass;
+      const pendingClassSkills = new Set(asArray(pendingClass ? getClassSkills(pendingClass) : [])
+        .map(ref => skillIdentity(typeof ref === 'string' ? ref : ref?.name || ref?.key || ref?.id)));
+      return options.filter(option => option.classSkill === true
+        || pendingClassSkills.has(skillIdentity(option.id)) || pendingClassSkills.has(skillIdentity(option.label)));
     }
 
     if (kind === 'skill') {

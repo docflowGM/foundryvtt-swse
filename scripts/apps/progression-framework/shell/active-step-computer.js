@@ -23,6 +23,7 @@
  *   );
  */
 
+import { chosenSkillsForFeat } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-shape.js';
 import { prestigeTrigger } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/resolvers/prestige.js';
 import { multiclassTrigger } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/resolvers/multiclass.js';
 import { getManifestSync } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/content-loader.js';
@@ -316,6 +317,7 @@ export class ActiveStepComputer {
     const featSlots = pendingFeats.reduce((sum, feat) => {
       const name = String(feat?.name || feat?.label || feat?.id || feat || '').toLowerCase();
       if (name !== 'skill training' && !name.includes('skill training')) return sum;
+      if (chosenSkillsForFeat([feat], 'skill training').length) return sum;
       return sum + Math.max(1, Number(feat?.count || 1));
     }, 0);
 

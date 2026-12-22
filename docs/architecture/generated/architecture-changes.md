@@ -1,45 +1,39 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `9eab8b2d87c4350d…` → `f1faa05d92ac1494…`
+Previous source tree `e3a2ddc933f73806…` → `882c9ab2a4abc9c1…`
 
 | Change | Count |
 |---|---:|
-| Files added | 1 |
+| Files added | 2 |
 | Files removed | 0 |
 | Files modified | 5 |
 | Possible moves (identical content) | 0 |
-| Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 7 / 2 |
-| Doctor findings new / resolved | 1 / 0 |
+| Directories added / removed | 1 / 0 |
+| Dependency edges added / removed | 5 / 0 |
+| Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `tests/class-starting-feat-invariant.test.mjs`
+- `tests/pending-skill-training-dependency.test.mjs`
+- `tools/macros/repair-skill-training.js`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `docs/audits/skill-check-caller-census.md`
-- `scripts/data/prerequisite-checker.js`
-- `scripts/engine/progression/engine/autogrants/class-autogrants.js`
-- `scripts/engine/progression/utils/class-grant-ledger-builder.js`
+- `scripts/apps/progression-framework/shell/progression-finalizer.js`
+- `scripts/apps/progression-framework/steps/feat-step.js`
+- `scripts/engine/progression/feats/feat-choice-resolver.js`
+- `scripts/engine/progression/validation/finalization-prerequisite-validator.js`
+- `tests/npc-pr1158-review-corrections.test.mjs`
+
+## Directories added
+
+- `tools/macros/`
 
 ## Dependency edges added
 
-- `scripts/engine/progression/engine/autogrants/class-autogrants.js -> scripts/engine/progression/ProgressionRules.js [import:static]`
-- `tests/class-starting-feat-invariant.test.mjs -> scripts/engine/registries/classes-registry.js [import:dynamic]`
-- `tests/class-starting-feat-invariant.test.mjs -> scripts/engine/registries/classes-registry.js [test-import]`
-- `tests/class-starting-feat-invariant.test.mjs -> scripts/registries/feat-registry.js [import:dynamic]`
-- `tests/class-starting-feat-invariant.test.mjs -> scripts/registries/feat-registry.js [test-import]`
-- `tests/class-starting-feat-invariant.test.mjs -> tools/playtest-bot/offline/offline-env.mjs [import:static]`
-- `tests/class-starting-feat-invariant.test.mjs -> tools/playtest-bot/offline/offline-env.mjs [test-import]`
-
-## Dependency edges removed
-
-- `scripts/data/prerequisite-checker.js -> scripts/engine/progression/ProgressionRules.js [import:static]`
-- `scripts/engine/progression/utils/class-grant-ledger-builder.js -> scripts/engine/progression/ProgressionRules.js [import:static]`
-
-## New Doctor findings
-
-- `BROKEN_IMPORT tests/class-starting-feat-invariant.test.mjs /systems/foundryvtt-swse/scripts/registries/classes-registry.js`
+- `tests/pending-skill-training-dependency.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/pending-skill-training-dependency.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/pending-skill-training-dependency.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/pending-skill-training-dependency.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tools/macros/repair-skill-training.js -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
 

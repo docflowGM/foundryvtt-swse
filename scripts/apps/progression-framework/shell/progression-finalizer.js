@@ -14,6 +14,7 @@
  * UI (Confirm) → ProgressionFinalizer → ActorEngine → Persistence
  */
 
+import { chosenSkillsForFeat } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-shape.js';
 import { buildSurveyLedgerPatch } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/finalization.js';
 import { projectActorEvidence } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/actor-evidence.js';
 import { swseLogger } from '../../../utils/logger.js';
@@ -1805,6 +1806,12 @@ export class ProgressionFinalizer {
     }
 
 
+    for (const choice of chosenSkillsForFeat(selections.feats, 'skill training')) {
+      const key = this._canonicalSkillKey(choice);
+      if (key) set[`system.skills.${key}.trained`] = true;
+      swseLogger.debug('[SkillTraining] finalizer materialization', { choice, key });
+    }
+
     const skillFocusKeys = this._extractSkillFocusKeysFromSelections(selections);
     for (const key of skillFocusKeys) {
       if (!key) continue;
@@ -2316,9 +2323,6 @@ export class ProgressionFinalizer {
         if (key) keys.push(key);
       }
 
-      const selectedChoice = feat?.system?.selectedChoice || feat?.selectedChoice || feat?.choice || feat?.choiceValue || null;
-      const choiceKey = this._canonicalSkillKey(selectedChoice);
-      if (choiceKey) keys.push(choiceKey);
     }
     return Array.from(new Set(keys));
   }

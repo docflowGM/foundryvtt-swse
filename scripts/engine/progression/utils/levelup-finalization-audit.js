@@ -12,6 +12,8 @@
  * incomplete character.
  */
 
+import { chosenSkillsForFeat, skillIdentity } from '../feats/feat-shape.js';
+
 const FORCE_ARRAY_KEYS = Object.freeze([
   ['forcePowers', 'Force power'],
   ['forceSecrets', 'Force secret'],
@@ -426,6 +428,13 @@ export function auditTransactionMaterialization(actor, selections = {}, sessionI
         if (hit) claimed.add(hit);
         else errors.push(`This transaction's ${type} did not materialize as a persisted item: ${name}`);
       }
+    }
+  }
+  // A Skill Training / Skill Focus item is only half the grant: the chosen skill must show the benefit.
+  for (const [featName, flag] of [['skill training', 'trained'], ['skill focus', 'focused']]) {
+    for (const choice of chosenSkillsForFeat(selections?.feats, featName)) {
+      const hit = Object.entries(actor?.system?.skills || {}).find(([key]) => skillIdentity(key) === skillIdentity(choice));
+      if (hit?.[1]?.[flag] !== true) errors.push(`This transaction's ${featName} did not leave ${choice} ${flag}.`);
     }
   }
   return { ok: errors.length === 0 && checked > 0, vacuous: checked === 0, kind: 'transaction-materialization', checked, errors, warnings: [] };

@@ -33,7 +33,7 @@ import { extractDescriptionText, normalizeDetailPanelData } from '../detail-rail
 import { resolveClassModel, resolveSelectedClassFromShell, getClassBonusFeatsLookupKeys } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js';
 import { ProgressionContentAuthority } from '/systems/foundryvtt-swse/scripts/engine/progression/content/progression-content-authority.js';
 import { buildClassGrantLedger, mergeLedgerIntoPending } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-grant-ledger-builder.js';
-import { FEAT_TYPE_LABELS, getFeatTypeLabel, loadFeatBucketsMapping, normalizeFeatRuntime, normalizeFeatTypeKey } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-shape.js';
+import { FEAT_TYPE_LABELS, getFeatTypeLabel, loadFeatBucketsMapping, normalizeFeatRuntime, normalizeFeatTypeKey, chosenSkillsForFeat } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-shape.js';
 import { swseLogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 import { FeatChoiceResolver } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-choice-resolver.js';
 import { FeatChoiceDialog } from '/systems/foundryvtt-swse/scripts/apps/choices/feat-choice-dialog.js';
@@ -1343,6 +1343,13 @@ export class FeatStep extends ProgressionStepPlugin {
 
     const selectedClass = characterData.classes?.[0] || shell?.committedSelections?.get?.('class') || null;
 
+    // Skill Training picked earlier in this session trains its skill. A single-pick slot's own current selection is about to be
+    // replaced, so it cannot satisfy its replacement.
+    const replaceable = this._getRequiredFeatCount(shell) > 1 ? [] : (characterData.feats || []).filter(entry => this._isFeatSelectionForThisSlot(entry));
+    for (const key of chosenSkillsForFeat((characterData.feats || []).filter(entry => !replaceable.includes(entry)), 'skill training')) {
+      selectedSkills.push({ key });
+    }
+
     // Build provisional pending state for grant derivation
     const basePending = {
       selectedClass,
@@ -2359,7 +2366,8 @@ export class FeatStep extends ProgressionStepPlugin {
       const choiceSource = FeatChoiceResolver.inferChoiceSource(feat);
       if (choiceMeta?.required && choiceSource !== 'grantPool' && !feat.system?.startingFeatLabel) {
         const pendingForChoice = this._buildPendingAbilityData(shell);
-        pendingForChoice.selectedFeats = currentSlotSelections;
+        // Earlier slots stay visible; only a single-pick slot's replaced selection drops out.
+        pendingForChoice.selectedFeats = requiredCount > 1 ? [...otherSlotSelections, ...currentSlotSelections] : otherSlotSelections;
         const evaluationActor = await this._buildEvaluationActorForPrereqs(shell.actor, shell);
         const selectedChoice = await FeatChoiceDialog.prompt(evaluationActor || shell.actor, feat, {
           title: localizeProgressionText('SWSE.Progression.Feat.Messages.ChooseTitle', { feat: feat.name }),
@@ -2578,6 +2586,8 @@ export class FeatStep extends ProgressionStepPlugin {
     const name = String(feat?.name || feat?.label || feat?.id || feat?._id || '').trim().toLowerCase();
     const slug = name.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+    // A Skill Training with its skill already chosen needs no Skills-step slot: the choice is the training.
+    if (chosenSkillsForFeat([feat], 'skill training').length) return null;
     if (name === 'skill training' || slug === 'skill-training') return 'skill_training_slot';
     if (name === 'linguist' || slug === 'linguist') return 'language_pick';
     if (name === 'force training' || slug === 'force-training') return 'force_power_pick';
