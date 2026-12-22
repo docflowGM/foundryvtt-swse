@@ -46,6 +46,7 @@ import { getLevelSplit } from '/systems/foundryvtt-swse/scripts/actors/derived/l
 import { pendingEnforcerResources, planEnforcerResourceEntitlement } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/enforcer-resources-entitlement.js';
 import { ChargenRules } from '/systems/foundryvtt-swse/scripts/engine/chargen/ChargenRules.js';
 import {
+  auditClassStartingGrants,
   auditLevelUpActorAfterFinalization,
   auditTransactionMaterialization,
   buildLevelUpFinalizationReceipt,
@@ -3807,6 +3808,18 @@ export class ProgressionFinalizer {
       } else {
         verification = materialization;
       }
+      // The free class starting feats must be exactly the ones this transaction awarded, or the transaction is not certified.
+      const startingGrants = auditClassStartingGrants(actor, mutationPlan?.add?.items, sessionId);
+      if (verification && !startingGrants.vacuous) {
+        verification = {
+          ...verification,
+          ok: startingGrants.ok && (verification.vacuous === true || verification.ok !== false),
+          // A level-up without a manifest was never verified; these grants alone do not change that.
+          vacuous: mode === 'levelup' && verification.vacuous === true,
+          checked: (verification.checked || 0) + startingGrants.planned.length,
+          errors: [...new Set([...(verification.errors || []), ...startingGrants.errors])],
+        };
+      }
       const record = buildProgressionCertification({ actor, sessionId, mode, manifest, audit: verification, fallbackClass });
       if (!record) return { certified: false, reason: 'no-session-identity' };
       if (!record.grants.length && record.outcome !== 'audit-failed') return { certified: false, reason: 'nothing-to-certify' };
@@ -3822,7 +3835,9 @@ export class ProgressionFinalizer {
       || sessionState?.progressionSession?.levelUpEntitlementManifest
       || null;
     if (!manifest) return { ok: true, vacuous: true, errors: [], warnings: [] };
-    return auditLevelUpActorAfterFinalization(actor, manifest, sessionState?.progressionSession || null);
+    const audit = auditLevelUpActorAfterFinalization(actor, manifest, sessionState?.progressionSession || null);
+    const errors = [...audit.errors, ...auditClassStartingGrants(actor, mutationPlan?.add?.items, sessionState?.sessionId || 'unknown').errors];
+    return { ...audit, ok: errors.length === 0, errors };
   }
 
   /**

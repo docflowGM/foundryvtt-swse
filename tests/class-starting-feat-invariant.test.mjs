@@ -83,4 +83,34 @@ assert.ok(offered(two({ con: 13, endurance: true }), 'Scout').includes('Shake It
 const atThree = offer(two({}), 'Jedi');
 assert.equal(atThree.multiclassStartingFeat.required, true);
 assert.equal(atThree.generalFeat.required ?? atThree.generalFeat.count > 0, true, 'level 3 still owes its general feat');
+
+// Every foundation class in every way of gaining a level, as the finalizer materializes it. RAW offers one pick and grants nothing itself;
+// a prestige class has no starting package.
+const conditions = { int: 13, con: 13, endurance: true };
+const eligible = { Jedi: 3, Noble: 3, Scoundrel: 3, Scout: 4, Soldier: 5 };
+const grantsFor = async (a, cls, mode) => (await F._compileClassAutoGrantItems(a, { class: { name: cls, id: cls.toLowerCase() }, feats: [] },
+  { mode, sessionId: 's', progressionSession: { draftSelections: { class: { name: cls, id: cls.toLowerCase() }, feats: [] }, getSelection: () => ({ name: cls }) } })).items;
+for (const cls of Object.keys(eligible)) {
+  const other = cls === 'Soldier' ? 'Noble' : 'Soldier';
+  house = { enhanced: false, full: false };
+  assert.equal((await grantsFor(actor(conditions), cls, 'chargen')).length, eligible[cls], `${cls} first class`);
+  assert.equal((await grantsFor(actor({ ...conditions, items: [klass(other)] }), cls, 'levelup')).length, 0, `${cls} RAW multiclass`);
+  assert.equal((await grantsFor(actor({ ...conditions, items: [klass(cls)] }), cls, 'levelup')).length, 0, `${cls} returning`);
+  house = { enhanced: true, full: true };
+  const full = await grantsFor(actor({ ...conditions, items: [klass(other)] }), cls, 'levelup');
+  assert.equal(full.length, eligible[cls], `${cls} multiclass, full package: ${full.map((i) => i.name)}`);
+  assert.ok(full.every((i) => i.flags['foundryvtt-swse'].progression.selectionKey === 'class-auto-grants'), 'never a feat-slot pick');
+  assert.equal((await grantsFor(actor({ ...conditions, items: [klass(cls)] }), cls, 'levelup')).length, 0, `${cls} returning under the house rule`);
+}
+for (const cls of ['Jedi Knight', 'Elite Trooper']) assert.equal((await grantsFor(actor({ ...conditions, items: [klass('Soldier', 7)] }), cls, 'levelup')).length, 0, `${cls} prestige entry`);
+house = { enhanced: false, full: false };
+
+// Certification: exactly the awarded grants, no more and no fewer, and only this transaction's.
+const { auditClassStartingGrants: audit } = await import(`${S}engine/progression/utils/levelup-finalization-audit.js`);
+const jedi = await grantsFor(actor(), 'Jedi', 'chargen');
+assert.equal(audit({ items: jedi }, jedi, 's').ok, true);
+assert.match(audit({ items: jedi.slice(1) }, jedi, 's').errors.join(), /not materialized/);
+assert.match(audit({ items: jedi }, jedi.slice(1), 's').errors.join(), /without being awarded/);
+assert.match(audit({ items: [...jedi, jedi[0]] }, jedi, 's').errors.join(), /without being awarded/, 'a duplicate');
+assert.equal(audit({ items: jedi }, [], 'another-session').vacuous, true, 'grants from an earlier level are not this transaction');
 process.stdout.write('PASS class starting feat invariant\n');
