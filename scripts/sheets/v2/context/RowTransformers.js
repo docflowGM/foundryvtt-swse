@@ -1,6 +1,7 @@
 import { WeaponVisualProfileResolver } from "/systems/foundryvtt-swse/scripts/engine/visuals/weapon-visual-profile-resolver.js";
 import { ImplantRules } from "/systems/foundryvtt-swse/scripts/engine/implants/ImplantRules.js";
 import { isAlwaysReadiedWeapon } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
+import { recordedPosture } from "/systems/foundryvtt-swse/scripts/engine/equipment/equipment-state-reader.js";
 import { EncumbranceEngine } from "/systems/foundryvtt-swse/scripts/engine/encumbrance/EncumbranceEngine.js";
 import { resolveArmorData } from "/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js";
 
@@ -142,7 +143,7 @@ export class RowTransformers {
       item?.name ?? '',
       item?.img ?? '',
       item?.system?.equipped ?? '',
-      item?.system?.weaponPosture ?? '',
+      recordedPosture(item) ?? '',
       item?.system?.quantity ?? '',
       item?.system?.uses?.value ?? '',
       item?.system?.ammo?.value ?? item?.system?.ammunition?.value ?? '',
@@ -218,8 +219,8 @@ export class RowTransformers {
     const canToggleActivated = isLightsaber || isEnergyShield || typeof item.system?.activated === 'boolean';
     const activated = visualProfile.active || item.system?.activated === true || item.system?.active === true || (isEnergyShield && armorStats?.activated === true);
     // A weapon's recorded position decides whether it is equipped; the old equipped markers are not updated by a draw or stow.
-    const heldRecord = ['weapon', 'lightsaber'].includes(item.type) && !!item.system?.weaponPosture;
-    const equipped = (heldRecord ? ['EQUIPPED', 'READIED'].includes(item.system.weaponPosture) : (truthy(item.system?.equipped)
+    const posture = ['weapon', 'lightsaber'].includes(item.type) ? recordedPosture(item) : null;
+    const equipped = (posture ? ['EQUIPPED', 'READIED'].includes(posture) : (truthy(item.system?.equipped)
       || truthy(item.system?.isEquipped)
       || truthy(item.system?.readied)
       || truthy(item.system?.equippable?.equipped)
