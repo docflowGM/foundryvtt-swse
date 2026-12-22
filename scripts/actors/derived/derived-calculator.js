@@ -910,7 +910,9 @@ export class DerivedCalculator {
           ? (thresholdFeatRules.useBestFortitudeOrWill ? Math.max(fortitudeTotal, willTotal) : willTotal)
           : fortitudeTotal;
         const damageThresholdAdjustment = (modifierMap['defense.damageThreshold'] || 0) + (thresholdFeatRules.flatBonus || 0);
-        let damageThreshold = thresholdDefenseBase + getDamageThresholdSizeBonus(actor) + damageThresholdAdjustment;
+        const damageThresholdSize = getDamageThresholdSizeBonus(actor);
+        let damageThreshold = thresholdDefenseBase + damageThresholdSize + damageThresholdAdjustment;
+        let damageThresholdHouseRule = 0;
 
         // OPTIONAL house rule (enableEnhancedMassiveDamage + modifyDamageThresholdFormula; not published RAW). Owner ruling F-CMB-003: add the selected level
         // modifier ONCE to the correctly calculated RAW threshold above (which already holds Fortitude/substituted defense, the size bonus and published
@@ -919,10 +921,21 @@ export class DerivedCalculator {
         if (enableEnhanced && modifyFormula) {
           const formulaType = safeGet('damageThresholdFormulaType', 'fullLevel');
           const enhancedHeroicLevel = Math.max(0, Number(heroicLevel) || 0);
-          damageThreshold += formulaType === 'halfLevel' ? Math.floor(enhancedHeroicLevel / 2) : enhancedHeroicLevel;
+          damageThresholdHouseRule = formulaType === 'halfLevel' ? Math.floor(enhancedHeroicLevel / 2) : enhancedHeroicLevel;
+          damageThreshold += damageThresholdHouseRule;
         }
 
         updates['system.derived.damageThreshold'] = damageThreshold;
+        // Display provenance only (unified Misc, P5C-RATCHET-AMEND-23): the exact terms summed above.
+        updates['system.derived.damageThresholdParts'] = {
+          basisLabel: thresholdFeatRules.useWillAsBase ? (thresholdFeatRules.useBestFortitudeOrWill && fortitudeTotal >= willTotal ? 'Fortitude' : 'Will') : 'Fortitude',
+          basis: thresholdDefenseBase,
+          size: damageThresholdSize,
+          modifiers: modifierMap['defense.damageThreshold'] || 0,
+          featFlat: thresholdFeatRules.flatBonus || 0,
+          houseRuleLevel: damageThresholdHouseRule,
+          total: damageThreshold
+        };
 
       } catch (err) {
         swseLogger.error(
@@ -1001,7 +1014,9 @@ export class DerivedCalculator {
       const allTargets = [
         ...skillTargets,
         'defense.fortitude', 'defense.reflex', 'defense.will',
-        'hp.max', 'bab.total', 'initiative.total', 'grapple'
+        'hp.max', 'bab.total', 'initiative.total', 'grapple',
+        // Unified Misc display (P5C-RATCHET-AMEND-23): per-source ledgers for Damage Threshold and speed.
+        'defense.damageThreshold', 'speed.base'
       ];
       const modifierBreakdown = await ModifierEngine.buildModifierBreakdown(actor, allTargets, { signature: modifierSignature });
 

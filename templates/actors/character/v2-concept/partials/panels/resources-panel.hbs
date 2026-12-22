@@ -9,7 +9,7 @@
   <div class="swse-concept-card-grid swse-concept-card-grid--summary">
     <article class="swse-concept-info-card swse-concept-info-card--stat">
       <span>Speed</span>
-      <strong>{{resourcesPanel.combatMetrics.speed}}</strong>
+      <strong{{#if resourcesPanel.combatMetrics.speedBreakdown}} title="{{resourcesPanel.combatMetrics.speedBreakdown}}"{{/if}}>{{resourcesPanel.combatMetrics.speed}}</strong>
     </article>
     <article class="swse-concept-info-card swse-concept-info-card--stat">
       <span>Initiative</span>
@@ -29,7 +29,7 @@
     </article>
     <article class="swse-concept-info-card swse-concept-info-card--stat">
       <span>Threshold</span>
-      <strong>{{resourcesPanel.combatMetrics.damageThreshold}}</strong>
+      <strong{{#if resourcesPanel.combatMetrics.damageThresholdBreakdown}} title="{{resourcesPanel.combatMetrics.damageThresholdBreakdown}}"{{/if}}>{{resourcesPanel.combatMetrics.damageThreshold}}</strong>
     </article>
   </div>
 

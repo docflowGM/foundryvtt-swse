@@ -106,3 +106,24 @@ test('attack / damage: dedicated components stay separate, everything else is Mi
   const off = M.buildComponentMiscColumn([{ label: 'BAB', value: 1 }], { kind: 'attack', total: 3 });
   assert.equal(off.reconciled, false, 'a missing component is flagged, not balanced');
 });
+
+test('damage threshold: Fortitude basis dedicated; size, typed modifiers, feat flat and house rule in Misc; reconciles', async () => {
+  const u = await derive(yarek());
+  const parts = u['system.derived.damageThresholdParts'];
+  assert.equal(parts.basisLabel, 'Fortitude'); assert.equal(parts.basis, 15); assert.equal(parts.total, u['system.derived.damageThreshold']);
+  const dt = M.buildDamageThresholdMiscColumn(parts, u['system.derived.modifiers']?.breakdown?.['defense.damageThreshold'] ?? null, u['system.derived.damageThreshold']);
+  assert.equal(dt.reconciled, true); assert.equal(dt.dedicatedSum + dt.value, u['system.derived.damageThreshold']);
+  const big = M.buildDamageThresholdMiscColumn({ basisLabel: 'Fortitude', basis: 15, size: 5, modifiers: 2, featFlat: 5, houseRuleLevel: 0, total: 27 }, { applied: [{ sourceName: 'Improved Damage Threshold', value: 2, type: 'untyped' }] }, 27);
+  assert.equal(big.value, 12); assert.equal(big.reconciled, true);
+  assert.deepEqual(big.entries.map((e) => e.label), ['Size', 'Improved Damage Threshold', 'Feats and talents']);
+  assert.match(big.summary, /^Fortitude 15 · Misc \+12/);
+});
+
+test('speed: base dedicated; ability overrides in Misc; unapplied typed penalties are noted as an engine gap, never counted', () => {
+  const s = M.buildSpeedMiscColumn({ base: 6, total: 8, contributions: [{ label: 'Long Stride', value: 2 }] });
+  assert.equal(s.value, 2); assert.equal(s.reconciled, true); assert.match(s.summary, /Long Stride \+2/);
+  const armored = M.buildSpeedMiscColumn({ base: 6, total: 6, contributions: [], detail: { applied: [{ sourceName: 'Battle Armor', value: -2 }] } });
+  assert.equal(armored.value, 0); assert.equal(armored.reconciled, true);
+  assert.match(armored.summary, /Not applied to speed \(engine gap\): Battle Armor -2/);
+  assert.equal(M.buildSpeedMiscColumn({ base: 6, total: 4, contributions: [] }).reconciled, false, 'unexplained difference flagged');
+});

@@ -123,6 +123,10 @@ export class DerivedOverrideEngine {
 
         // Apply to target
         this._applyToTarget(updates, override.target, computedValue);
+        // Display provenance only (unified Misc, P5C-RATCHET-AMEND-23): which ability changed speed, and by how much.
+        if (['speed.base', 'speed', 'speed.total'].includes(override.target)) {
+          (updates['system.derived.speedContributions'] ??= []).push({ label: override.sourceName || override.label || override.source || 'Ability', value: computedValue });
+        }
 
         swseLogger.debug(
           `[DerivedOverrideEngine] Applied override to ${override.target}: +${computedValue}`

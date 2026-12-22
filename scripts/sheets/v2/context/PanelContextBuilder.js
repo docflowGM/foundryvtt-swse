@@ -32,7 +32,7 @@ import { EncumbranceEngine } from '/systems/foundryvtt-swse/scripts/engine/encum
 import { buildDarkSidePanelContext } from '/systems/foundryvtt-swse/scripts/sheets/v2/context/dark-side-panel-context.js';
 import { resolveGrappleBonus } from '/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js';
 
-import { buildDefenseMiscColumn, reportUnreconciledMisc } from './misc-column.js';
+import { buildDamageThresholdMiscColumn, buildDefenseMiscColumn, buildSpeedMiscColumn, reportUnreconciledMisc } from './misc-column.js';
 import { TalentTreeDB } from '/systems/foundryvtt-swse/scripts/data/talent-tree-db.js';
 import { sourceIdentityOf } from '/systems/foundryvtt-swse/scripts/data/talent-source-identity.js';
 
@@ -1522,6 +1522,13 @@ export class PanelContextBuilder {
       ? `Core (BAB + Str/Dex + size + species) ${Number(gp.core) >= 0 ? '+' : ''}${Number(gp.core)} · Misc ${Number(gp.staticModifiers) >= 0 ? '+' : ''}${Number(gp.staticModifiers) || 0} (feats, talents, equipment, effects)${Number(gp.total) === grappleBonus ? '' : ' · does not reconcile'}`
       : '';
 
+    // Unified Misc (tooltip surface) for Damage Threshold and speed, from the derived parts and per-source ledgers.
+    const breakdowns = derived.modifiers?.breakdown ?? {};
+    const dtMisc = buildDamageThresholdMiscColumn(derived.damageThresholdParts ?? null, breakdowns['defense.damageThreshold'] ?? null, damageThreshold);
+    const damageThresholdBreakdown = dtMisc?.summary ?? '';
+    const speedMisc = buildSpeedMiscColumn({ base: derived.speed?.base, total: derived.speed?.total, contributions: derived.speedContributions ?? [], detail: breakdowns['speed.base'] ?? null });
+    const speedBreakdown = speedMisc?.summary ?? '';
+
     // HEROIC RESOURCES - engine-owned sources
     const forcePointsValue = Number(system.forcePoints?.value) || 0;
     const forcePointsMax = Number(system.forcePoints?.max) || 0;
@@ -1548,6 +1555,8 @@ export class PanelContextBuilder {
         bab,
         grappleBonus,
         grappleBreakdown,
+        damageThresholdBreakdown,
+        speedBreakdown,
         damageThreshold,
         canEdit: this.sheet.isEditable
       },

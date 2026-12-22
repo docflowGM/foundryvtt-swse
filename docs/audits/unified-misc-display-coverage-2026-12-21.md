@@ -16,8 +16,8 @@ Shared code:
 | Attack | BAB, ability (or published statblock / NPC flat total) | Loadout-preview composition components (talents, state, Rage, conditions, penalties, ...) | Attack card "To hit" tooltip | Done (tooltip) |
 | Damage | Weapon dice, ½ level, ability | Composition bonus components | Attack card "Damage" tooltip | Done (tooltip) |
 | Grapple | Core (BAB + Str/Dex + size + species) | Static grapple modifiers (`grappleBonusParts.staticModifiers`) | Grapple stat tooltip | Done (tooltip). The core is one stored value; splitting it would need a protected DerivedCalculator change. |
-| Damage Threshold | — | — | — | **Follow-up.** The DerivedCalculator stores only the total. Exposing its parts (Fortitude basis, size, adjustment, feat/talent additions) needs a protected-file change (ratchet amendment). |
-| Speed | — | — | — | **Follow-up.** No stored component breakdown. Same reason. |
+| Damage Threshold | Fortitude basis (Will when a feat substitutes it) | Size, typed modifiers (per-source ledger), feat flat bonus, house-rule level (`damageThresholdParts`) | Damage Threshold tooltip | Done (tooltip). Needs approval of protected amendment 23. |
+| Speed | Base movement | DERIVED_OVERRIDE contributions (`speedContributions`) | Speed tooltip | Done (tooltip). Needs approval of protected amendment 23. Typed armor/encumbrance speed penalties are not applied to the total (engine gap, backlog #2) and are shown as such. |
 
 Rage (`scripts/engine/species/rage-engine.js`) grants melee attack and damage bonuses only. It appears in attack/damage Misc and never as a
 Strength score change.
