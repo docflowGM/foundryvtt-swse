@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `134854455d239d350c5478d517d2eba3c7161b0d427be521d5390573b92513b5`
-- Tracked files: **8789**; directories: **682**; graph nodes: **8560**; graph edges: **30282**
+- Source tree digest: `3430cf8e4e43ccb6099c38003239eda558800d3ac36bc9248ac8dae9655e2252`
+- Tracked files: **8793**; directories: **682**; graph nodes: **8564**; graph edges: **30312**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,10 +9,10 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2258 |
-| `docs` | 1678 |
-| `tests` | 1315 |
-| `data` | 1110 |
+| `scripts` | 2259 |
+| `docs` | 1679 |
+| `tests` | 1316 |
+| `data` | 1111 |
 | `assets` | 929 |
 | `tools` | 604 |
 | `templates` | 515 |
@@ -50,7 +50,7 @@
 | galactic-profiles | 211 |
 | games | 185 |
 | store-economy | 183 |
-| customization | 171 |
+| customization | 175 |
 | documentation | 157 |
 | skills | 135 |
 | classes | 129 |
@@ -107,12 +107,12 @@ assets/  (929)
 build/  (12)
   vehicle-phase4b/  (12)
     sources/  (12)
-data/  (1110)
+data/  (1111)
   archetypes/  (6)
   armor/  (3)
   assets/  (1)
   audit/  (1)
-  audits/  (700)
+  audits/  (701)
     archetype-phase-11-2/  (8)
     architecture-census/  (141)
     droids/  (128)
@@ -161,7 +161,7 @@ data/  (1110)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1678)
+docs/  (1679)
   architecture/  (73)
     v2-contracts/  (48)
   audits/  (1405)
@@ -192,7 +192,7 @@ docs/  (1678)
   reports/  (1)
   systems/  (6)
   templates/  (1)
-  testing/  (6)
+  testing/  (7)
     examples/  (3)
 helpers/  (11)
   handlebars/  (11)
@@ -202,7 +202,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2258)
+scripts/  (2259)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -257,7 +257,7 @@ scripts/  (2258)
     followers/  (6)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (874)
+  engine/  (875)
     HP/  (3)
     abilities/  (36)
     actions/  (6)
@@ -271,7 +271,7 @@ scripts/  (2258)
     core/  (1)
     crafting/  (3)
     crew/  (10)
-    customization/  (32)
+    customization/  (33)
     darkside/  (3)
     droids/  (1)
     effects/  (24)
@@ -466,7 +466,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1315)
+tests/  (1316)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
