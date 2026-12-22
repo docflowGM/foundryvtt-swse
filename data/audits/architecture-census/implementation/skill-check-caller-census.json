@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "124121c26ee186795c7e2218a9a7e2482349a09f",
+ "reachabilityCommit": "1e74639406bc39dd5f0a5de8bef5233ba4933d4e",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -616,7 +616,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-sheet/grapple-workflow.js",
-   "line": 123,
+   "line": 122,
    "kind": "independentD20",
    "enclosing": "rollManualCheck",
    "responsibility": "NOT_SKILL_COMBAT",
