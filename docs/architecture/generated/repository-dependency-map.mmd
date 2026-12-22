@@ -1,12 +1,12 @@
 %% SWSE domain dependency overview: top 45 domain-to-domain static import weights (tests and tools excluded).
-%% sourceTreeDigest dba859709ca5a69910b6ca2e60651169ff4c9b642ff966ac272f8161acc61bf7
+%% sourceTreeDigest 0c4e63d3ab55bf2122aa574d29740a39655db12b1ef90878363fe6ebfc8e2c8d
 flowchart LR
   abilities_effects["abilities-effects (125)"]
   actor_core["actor-core (219)"]
   chat["chat (21)"]
   classes["classes (129)"]
   combat["combat (475)"]
-  equipment["equipment (391)"]
+  equipment["equipment (389)"]
   feats["feats (785)"]
   force["force (352)"]
   galactic_profiles["galactic-profiles (211)"]
@@ -14,21 +14,21 @@ flowchart LR
   governance["governance (91)"]
   holonet["holonet (89)"]
   houserules["houserules (48)"]
-  infrastructure["infrastructure (116)"]
-  mentor_suggestion["mentor-suggestion (558)"]
+  infrastructure["infrastructure (115)"]
+  mentor_suggestion["mentor-suggestion (559)"]
   npc_followers["npc-followers (347)"]
   progression["progression (593)"]
   rolls["rolls (46)"]
   species["species (266)"]
   store_economy["store-economy (183)"]
-  talents["talents (467)"]
+  talents["talents (468)"]
   ui_shell["ui-shell (431)"]
   vehicles["vehicles (776)"]
   progression -->|202| infrastructure
   mentor_suggestion -->|107| infrastructure
   combat -->|103| equipment
   ui_shell -->|88| holonet
-  ui_shell -->|79| infrastructure
+  ui_shell -->|75| infrastructure
   progression -->|66| mentor_suggestion
   feats -->|64| infrastructure
   combat -->|62| actor_core
@@ -37,7 +37,7 @@ flowchart LR
   ui_shell -->|52| combat
   combat -->|50| infrastructure
   feats -->|44| combat
-  ui_shell -->|41| equipment
+  ui_shell -->|40| equipment
   actor_core -->|39| infrastructure
   vehicles -->|39| actor_core
   force -->|38| infrastructure
@@ -47,9 +47,9 @@ flowchart LR
   combat -->|33| abilities_effects
   progression -->|33| force
   progression -->|32| talents
-  talents -->|32| infrastructure
   combat -->|31| chat
   mentor_suggestion -->|31| progression
+  talents -->|31| infrastructure
   progression -->|30| houserules
   abilities_effects -->|29| infrastructure
   governance -->|29| infrastructure
