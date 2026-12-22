@@ -18,8 +18,7 @@ import { ProgressionContentAuthority } from '../content/progression-content-auth
 import TalentCadenceEngine from '../talents/talent-cadence-engine.js';
 import { AbilityEngine } from '../../abilities/AbilityEngine.js';
 import { FeatEngine } from '../feats/feat-engine.js';
-import { CANONICAL_WEAPON_PROFICIENCY_ID, startingFeatWeaponGroup } from '../../feats/legacy-weapon-proficiency-alias.js';
-import { extractActorEntitlements } from '../../../items/weapon-runtime/proficiency-resolver.js';
+import { CANONICAL_WEAPON_PROFICIENCY_ID, ownedWeaponGroups, startingFeatWeaponGroup } from '../../feats/legacy-weapon-proficiency-alias.js';
 import { SWSELogger } from '../../../utils/logger.js';
 
 const CHOICE_TYPES = Object.freeze({
@@ -320,7 +319,7 @@ function evaluateStartingFeatOptions(actor, progressionSession, startingFeatOpti
   const assessments = [];
 
   // Groups already held: the actor's own entitlements plus earlier picks in this session (never the offered pool itself).
-  const heldGroups = new Set(extractActorEntitlements(actor).groups);
+  const heldGroups = ownedWeaponGroups(actor);
   for (const entry of pending.selectedFeats) {
     const choice = entry?.system?.selectedChoice ?? entry?.selectedChoice;
     const group = choice?.group || (typeof choice === 'string' ? choice : null) || startingFeatWeaponGroup(entry?.name);
