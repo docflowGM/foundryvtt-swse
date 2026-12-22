@@ -1129,7 +1129,7 @@
           "TalentTreeMap": "Talent tree map",
           "TreeHolomap": "Tree Holomap",
           "TreeHolomapInstructions": "Drag to move · Scroll to zoom · Hover to reveal prerequisite flow · Double-click a legal node to activate.",
-          "LegalActivations": "Legal Activations"
+          "LegalActivations": "Available Talents"
         },
         "Tree": {
           "BuildRead": "Build Read",

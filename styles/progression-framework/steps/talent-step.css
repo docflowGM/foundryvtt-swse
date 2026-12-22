@@ -3382,3 +3382,14 @@
 .talent-details-panel .suggestion-evidence-group--caution h5 {
   color: var(--talent-gold, #f2c95a);
 }
+
+/* List view: expandable chains of locked talents an available talent leads to (prerequisites still apply; nothing here is selectable). */
+.talent-chain { margin-top: 6px; }
+.talent-chain__summary { cursor: pointer; font-size: 11px; letter-spacing: 0.06em; opacity: 0.8; list-style: none; }
+.talent-chain__summary::-webkit-details-marker { display: none; }
+.talent-chain__summary::before { content: '▸ '; }
+.talent-chain[open] > .talent-chain__summary::before { content: '▾ '; }
+.talent-chain__list { list-style: none; margin: 4px 0 0; padding: 0 0 0 12px; border-left: 1px solid rgba(140, 170, 200, 0.25); display: grid; gap: 2px; }
+.talent-chain__item { display: inline-flex; gap: 6px; align-items: center; background: none; border: 0; padding: 2px 4px; color: inherit; opacity: 0.6; font-size: 12px; cursor: pointer; text-align: left; }
+.talent-chain__item:hover, .talent-chain__item:focus-visible { opacity: 0.95; outline: 1px dotted currentColor; }
+.talent-details__description--mentor { font-style: italic; }

@@ -7,11 +7,9 @@
       {{#if isOwned}}
       <span class="talent-meta-badge owned-badge"><i class="fa-solid fa-check"></i> {{localize "SWSE.Progression.Common.Known"}}</span>
       {{else}}
-        {{#if meetsPrereqs}}
-        <span class="talent-meta-badge available-badge"><i class="fa-solid fa-circle-check"></i> {{localize "SWSE.Progression.Common.Legal"}}</span>
-        {{else}}
+        {{#unless meetsPrereqs}}
         <span class="talent-meta-badge blocked-badge"><i class="fa-solid fa-circle-xmark"></i> {{localize "SWSE.Progression.Common.Locked"}}</span>
-        {{/if}}
+        {{/unless}}
       {{/if}}
       {{#if isSelected}}
       <span class="talent-meta-badge selected-badge"><i class="fa-solid fa-diamond"></i> {{localize "SWSE.Progression.Common.Pending"}}</span>
@@ -22,15 +20,16 @@
     </div>
   </div>
 
+  {{!-- One canonical rules text (the separate Benefit block repeated it). --}}
   <div class="talent-details__section talent-details__section--terminal">
-    <h3 class="talent-details__section-title">{{localize "SWSE.Progression.Common.Detail"}}</h3>
+    <h3 class="talent-details__section-title">Talent Details</h3>
     <p class="talent-details__description">{{canonicalDescription}}</p>
   </div>
 
-  {{#if mechanicalBenefit}}
-  <div class="talent-details__section talent-details__section--terminal talent-details__section--benefit">
-    <h3 class="talent-details__section-title">{{localize "SWSE.Progression.Common.Benefit"}}</h3>
-    <p class="talent-details__description talent-details__description--benefit">{{mechanicalBenefit}}</p>
+  {{#if mentorTake.text}}
+  <div class="talent-details__section talent-details__section--terminal talent-details__section--mentor-take">
+    <h3 class="talent-details__section-title">{{mentorTake.name}}'s Take</h3>
+    <p class="talent-details__description talent-details__description--mentor">{{mentorTake.text}}</p>
   </div>
   {{/if}}
 
@@ -89,8 +88,7 @@
 
   {{#if recommendationText}}
   <div class="talent-details__section talent-details__section--terminal talent-details__section--recommendation suggestion-evidence-note">
-    <h3 class="talent-details__section-title">{{localize "SWSE.Progression.Talent.Details.MentorRead"}}</h3>
-    <p class="talent-details__description">{{recommendationText}}</p>
+    <h3 class="talent-details__section-title">Why it fits</h3>
 
     {{#if recommendationPrimaryReasons.length}}
     <div class="suggestion-evidence-group suggestion-evidence-group--primary">
