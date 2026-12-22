@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `9a792afaff2da7ef133cae9e4e65b5bdba7fb397794558303ba29e642a5f07c7`
-- Tracked files: **8794**; directories: **682**; graph nodes: **8565**; graph edges: **30320**
+- Source tree digest: `877cf28efad1e7efc353421bf3c6a756b6b9dcfbacc6a6dfbed1b04e8752b9c0`
+- Tracked files: **8793**; directories: **683**; graph nodes: **8564**; graph edges: **30303**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -11,10 +11,10 @@
 |---|---:|
 | `scripts` | 2258 |
 | `docs` | 1678 |
-| `tests` | 1320 |
+| `tests` | 1318 |
 | `data` | 1110 |
 | `assets` | 929 |
-| `tools` | 604 |
+| `tools` | 605 |
 | `templates` | 515 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -32,7 +32,7 @@
 
 | Domain | Files |
 |---|---:|
-| feats | 787 |
+| feats | 785 |
 | vehicles | 776 |
 | progression | 594 |
 | mentor-suggestion | 558 |
@@ -46,14 +46,14 @@
 | dev-tooling | 307 |
 | species | 266 |
 | not-in-census | 229 |
-| actor-core | 219 |
+| actor-core | 220 |
 | galactic-profiles | 211 |
 | games | 185 |
 | store-economy | 183 |
 | customization | 171 |
 | documentation | 157 |
-| skills | 135 |
-| classes | 130 |
+| skills | 136 |
+| classes | 129 |
 | abilities-effects | 125 |
 | infrastructure | 115 |
 | assets | 110 |
@@ -466,7 +466,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1320)
+tests/  (1318)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
@@ -474,7 +474,7 @@ tests/  (1320)
   helpers/  (36)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (604)
+tools/  (605)
   architecture-census/  (23)
   architecture-context/  (10)
   assets/  (1)
@@ -486,6 +486,7 @@ tools/  (604)
   feat-scope/  (2)
   foundry-runtime-probes/  (1)
   lib/  (33)
+  macros/  (1)
   mentor-survey/  (18)
   migrations/  (2)
   npc-rebuild/  (1)
