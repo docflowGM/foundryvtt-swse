@@ -1,26 +1,35 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `dc86375038edf998…` → `11b371cdf087fd01…`
+Previous source tree `11b371cdf087fd01…` → `d71f2380eecd4cfa…`
 
 | Change | Count |
 |---|---:|
-| Files added | 0 |
+| Files added | 1 |
 | Files removed | 0 |
-| Files modified | 4 |
+| Files modified | 3 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 2 / 0 |
+| Dependency edges added / removed | 8 / 0 |
 | Doctor findings new / resolved | 0 / 0 |
+
+## Files added
+
+- `tests/attribute-build-differentiation.test.mjs`
 
 ## Files modified
 
-- `scripts/commands/command-parser.js`
-- `styles/progression-framework/steps/intro.css`
-- `tests/command-registration.test.mjs`
-- `tests/progression-intro-datapad-containment.test.mjs`
+- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
+- `docs/audits/skill-check-caller-census.md`
+- `scripts/engine/suggestion/attribute-planner.js`
 
 ## Dependency edges added
 
-- `tests/command-registration.test.mjs -> scripts/commands/command-parser.js [import:dynamic]`
-- `tests/command-registration.test.mjs -> scripts/commands/command-parser.js [test-import]`
+- `tests/attribute-build-differentiation.test.mjs -> scripts/engine/registries/classes-registry.js [import:dynamic]`
+- `tests/attribute-build-differentiation.test.mjs -> scripts/engine/registries/classes-registry.js [test-import]`
+- `tests/attribute-build-differentiation.test.mjs -> scripts/engine/suggestion/attribute-planner.js [import:dynamic]`
+- `tests/attribute-build-differentiation.test.mjs -> scripts/engine/suggestion/attribute-planner.js [test-import]`
+- `tests/attribute-build-differentiation.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/attribute-build-differentiation.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/attribute-build-differentiation.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/attribute-build-differentiation.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
 
