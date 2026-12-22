@@ -1,39 +1,37 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `e3a2ddc933f73806…` → `882c9ab2a4abc9c1…`
+Previous source tree `882c9ab2a4abc9c1…` → `877cf28efad1e7ef…`
 
 | Change | Count |
 |---|---:|
 | Files added | 2 |
 | Files removed | 0 |
-| Files modified | 5 |
+| Files modified | 2 |
 | Possible moves (identical content) | 0 |
-| Directories added / removed | 1 / 0 |
-| Dependency edges added / removed | 5 / 0 |
+| Directories added / removed | 0 / 0 |
+| Dependency edges added / removed | 10 / 0 |
 | Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `tests/pending-skill-training-dependency.test.mjs`
-- `tools/macros/repair-skill-training.js`
+- `tests/helpers/level-chain.mjs`
+- `tests/skill-training-across-levels.test.mjs`
 
 ## Files modified
 
-- `scripts/apps/progression-framework/shell/progression-finalizer.js`
-- `scripts/apps/progression-framework/steps/feat-step.js`
-- `scripts/engine/progression/feats/feat-choice-resolver.js`
-- `scripts/engine/progression/validation/finalization-prerequisite-validator.js`
-- `tests/npc-pr1158-review-corrections.test.mjs`
-
-## Directories added
-
-- `tools/macros/`
+- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
+- `docs/audits/skill-check-caller-census.md`
 
 ## Dependency edges added
 
-- `tests/pending-skill-training-dependency.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/pending-skill-training-dependency.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/pending-skill-training-dependency.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/pending-skill-training-dependency.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tools/macros/repair-skill-training.js -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
+- `tests/helpers/level-chain.mjs -> tests/helpers/recon-fixture.mjs [import:dynamic]`
+- `tests/helpers/level-chain.mjs -> tests/helpers/recon-fixture.mjs [test-import]`
+- `tests/helpers/level-chain.mjs -> tools/playtest-bot/offline/levelup-chain.mjs [import:static]`
+- `tests/helpers/level-chain.mjs -> tools/playtest-bot/offline/levelup-chain.mjs [test-import]`
+- `tests/helpers/level-chain.mjs -> tools/playtest-bot/offline/offline-env.mjs [import:static]`
+- `tests/helpers/level-chain.mjs -> tools/playtest-bot/offline/offline-env.mjs [test-import]`
+- `tests/skill-training-across-levels.test.mjs -> scripts/engine/progression/feats/feat-choice-resolver.js [import:dynamic]`
+- `tests/skill-training-across-levels.test.mjs -> scripts/engine/progression/feats/feat-choice-resolver.js [test-import]`
+- `tests/skill-training-across-levels.test.mjs -> tests/helpers/level-chain.mjs [import:static]`
+- `tests/skill-training-across-levels.test.mjs -> tests/helpers/level-chain.mjs [test-import]`
 
