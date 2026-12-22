@@ -108,7 +108,7 @@ export const SkillState = {
      */
     getBackgroundClassSkills(actor) {
         const flags = actor?.flags?.['foundryvtt-swse'] || {};
-        return backgroundClassSkillKeys({ classSkills: flags.backgroundClassSkills, ledger: flags.backgroundLedger });
+        return backgroundClassSkillKeys({ classSkills: flags.backgroundClassSkills, ledger: flags.backgroundLedger }, { saved: true });
     },
 
     /**

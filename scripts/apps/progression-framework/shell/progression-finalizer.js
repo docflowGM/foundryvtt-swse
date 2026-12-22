@@ -81,7 +81,7 @@ import { AbilityScorePlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/p
 import { stampAcquisitionLevels } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/acquisition-levels.js';
 import { FeatTalentPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/feat-talent-plan-builder.js';
 import { ForcePlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/force-plan-builder.js';
-import { backgroundClassSkillSources } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
+import { backgroundClassSkillSources, unnamedKnowledgeIssue } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
 import { skillDisplayLabel } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
 import { SkillsLanguagesPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/skills-languages-plan-builder.js';
 import { SpeciesBackgroundPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/species-background-plan-builder.js';
@@ -1056,7 +1056,10 @@ export class ProgressionFinalizer {
       import('/systems/foundryvtt-swse/scripts/engine/progression/utils/nonheroic-class-model.js'),
       import('/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/active-step-computer.js'),
     ]);
-    if (subtype === 'nonheroic' || isNonheroicClassRef(draft.class)) return { ok: true, issues: [], firstStepId: null };
+    if (subtype === 'nonheroic' || isNonheroicClassRef(draft.class)) {
+      const unnamed = unnamedKnowledgeIssue(draft.pendingBackgroundContext ?? draft.background?.pendingContext);
+      return unnamed ? { ok: false, issues: [{ code: 'CHARGEN_BACKGROUND_KNOWLEDGE_UNNAMED', stepId: 'background', message: unnamed }], firstStepId: 'background' } : { ok: true, issues: [], firstStepId: null };
+    }
     const classModel = draft.class ? resolveClassModel(draft.class) : null;
     const computer = new ActiveStepComputer();
     let classFeatApplicable = null; let classTalentApplicable = null;

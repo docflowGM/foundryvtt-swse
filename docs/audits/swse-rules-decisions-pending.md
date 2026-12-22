@@ -6038,6 +6038,10 @@ Hovering and gliding do not universally count as flying; use the published mecha
 | Options | None recorded: no exact number has been verified from the book. |
 | Recommended ruling | None |
 | Implementation impact | The editor, the sheet and attacks all show and use the standard Pistols bands until this is ruled. |
+| Status | `RESOLVED` (2026-12-22) |
+| Decision authority | Project owner |
+| Resolution | The owner checked *Clone Wars Campaign Guide* p. 61: the text describes the pistol as giving up range for reliability, but the weapon table gives no other range bands and does not mark it Inaccurate. It keeps the standard Pistols bands unless a published erratum sets a different range. The older "15 squares" text in the pack record is not evidence of a rule. |
+| Implementing commit | None needed: this is what the system already does. |
 
 ## BG-RQ-001: which skills a background's "Knowledge (Any)" grants (opened 2026-12-22, Yarek level 1–4 review)
 
@@ -6053,6 +6057,25 @@ Hovering and gliding do not universally count as flying; use the published mecha
 | Options | (a) all seven, as the Skills step already treated the choice before this change; (b) one named Knowledge skill |
 | Recommended ruling | None |
 | Implementation impact | The saved class skills now match what the Skills step already offered (a). No new choice was added. Option (b) would need a Knowledge picker in the Background step |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | Ruled 2026-12-22: option (b). *Rebellion Era Campaign Guide* prints "Knowledge (any one skill)" for Academic and "Knowledge (any one)" for Alderaan, so the player names one Knowledge skill and only that one becomes a class skill. Existing characters are not changed. |
+| Implementing commit | Branch `fix/background-knowledge-specialty`: the Background step asks for the skill, and an unnamed choice stops the step and finalization. The status above is kept as history; the current status is `RESOLVED`. Tests: `tests/background-knowledge-specialty.test.mjs`. |
+
+## BG-RQ-002: which untrained Knowledge checks Academic's +2 covers (opened 2026-12-22, found while implementing BG-RQ-001)
+
+| Field | Record |
+|---|---|
+| Decision ID | BG-RQ-002 |
+| Rules domain | Backgrounds / skill checks |
+| Feature | Academic (occupation): +2 competence bonus on untrained checks with its relevant skills |
+| Source | *Rebellion Era Campaign Guide*, Academic (printed page not recorded) |
+| Evidence | The bonus covers the occupation's relevant skills, and the Knowledge entry in that list is "Knowledge (any one skill)" |
+| Confirmed behavior | The bonus applies to untrained checks with Persuasion and Use Computer |
+| Unresolved question | Which Knowledge skill does the +2 cover: the one named as the class skill, and what if the player took Persuasion or Use Computer as the class skill instead? |
+| Options | None recorded from the book |
+| Recommended ruling | None |
+| Implementation impact | The +2 reaches no Knowledge check today, because the saved target "Knowledge (Any)" names no skill. BG-RQ-001 did not change this |
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |

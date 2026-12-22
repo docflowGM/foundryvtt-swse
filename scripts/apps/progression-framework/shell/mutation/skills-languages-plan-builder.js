@@ -223,7 +223,7 @@ export class SkillsLanguagesPlanBuilder {
       : { ledger: actor?.flags?.['foundryvtt-swse']?.backgroundLedger };
     const entries = [
       ...(chargen ? getStartingClassSkillEntries(selections.class) : (levelUpManifest?.classSkills || [])),
-      ...backgroundClassSkillSources(background, skillDisplayLabel),
+      ...backgroundClassSkillSources(background, skillDisplayLabel, { saved: !chargen }),
     ];
     if (!entries.length) return {};
 
