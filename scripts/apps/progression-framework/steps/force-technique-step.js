@@ -690,6 +690,7 @@ export class ForceTechniqueStep extends ProgressionStepPlugin {
    */
   _buildPendingStateWithClassGrants(actor, shell = null) {
     const basePending = {
+      attributes: shell?.progressionSession?.draftSelections?.attributes || null,
       selectedClass: shell?.committedSelections?.get?.('class') || null,
       selectedFeats: [],
       selectedTalents: [],

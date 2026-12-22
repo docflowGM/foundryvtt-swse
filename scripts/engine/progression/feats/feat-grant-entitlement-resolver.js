@@ -1,4 +1,4 @@
-import { buildClassGrantLedger } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-grant-ledger-builder.js';
+import { buildClassGrantLedger, buildClassGrantPendingState } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-grant-ledger-builder.js';
 
 /**
  * FeatGrantEntitlementResolver
@@ -282,10 +282,7 @@ function getPendingFeatEntries(shell) {
 
   const classSelection = getClassSelection(shell);
   if (actor && classSelection) {
-    const pendingState = {
-      ...(shell?.progressionSession?.draftSelections || {}),
-      attributes: shell?.progressionSession?.draftSelections?.attributes,
-    };
+    const pendingState = buildClassGrantPendingState(shell?.progressionSession?.draftSelections || {}, classSelection);
     try {
       const ledger = buildClassGrantLedger(actor, classSelection, pendingState);
       for (const grant of ledger?.grantedFeats || []) {
@@ -312,12 +309,12 @@ export class FeatGrantEntitlementResolver {
     return getAbilityModifier(actor, abilityKey, shell);
   }
 
-  static getIntBonusLanguageCount(actor) {
-    return Math.max(0, getAbilityModifier(actor, 'int'));
+  static getIntBonusLanguageCount(actor, shell = null) {
+    return Math.max(0, getAbilityModifier(actor, 'int', shell));
   }
 
-  static getLinguistSlotsPerInstance(actor) {
-    return Math.max(1, 1 + getAbilityModifier(actor, 'int'));
+  static getLinguistSlotsPerInstance(actor, shell = null) {
+    return Math.max(1, 1 + getAbilityModifier(actor, 'int', shell));
   }
 
   static getForceTrainingSlotsPerInstance(actor, shell = null) {
@@ -368,7 +365,7 @@ export class FeatGrantEntitlementResolver {
     const sourceType = featEntry?.sourceType === 'pending' || featEntry?.source === 'pending' ? 'pendingFeat' : 'feat';
 
     if (name === 'linguist') {
-      const count = this.getLinguistSlotsPerInstance(actor);
+      const count = this.getLinguistSlotsPerInstance(actor, options.shell || null);
       return [{
         grantType: 'languageSlots',
         registry: 'language',
