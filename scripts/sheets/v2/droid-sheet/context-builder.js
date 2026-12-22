@@ -27,6 +27,7 @@
  *     drift, it does not throw).
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { AbilityEngine } from "/systems/foundryvtt-swse/scripts/engine/abilities/AbilityEngine.js";
 import { buildDroidComponentBrowser } from "/systems/foundryvtt-swse/scripts/sheets/v2/droid-sheet/droid-component-browser.js";
 import { DroidValidationEngine } from "/systems/foundryvtt-swse/scripts/engine/droid-validation-engine.js";
@@ -1125,7 +1126,7 @@ export class DroidSheetContextBuilder {
   /* ---------------- Droid game logic helpers ---------------- */
 
   _calculateMaxModPoints() {
-    const intMod = Number(this.system?.abilities?.int?.mod ?? this.system?.abilities?.intelligence?.modifier ?? 0);
+    const intMod = SchemaAdapters.getAbilityMod({ system: this.system }, 'int');
     const level = Number(this.system?.level ?? 1);
     return Math.floor((intMod * 3) + (level / 2));
   }

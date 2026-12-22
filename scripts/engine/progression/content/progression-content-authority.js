@@ -14,6 +14,7 @@
  * - force powers / techniques / secrets: ForceRegistry
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { ClassesRegistry } from "/systems/foundryvtt-swse/scripts/engine/registries/classes-registry.js";
 import { SpeciesRegistry } from "/systems/foundryvtt-swse/scripts/engine/registries/species-registry.js";
 import { FeatRegistry } from "/systems/foundryvtt-swse/scripts/registries/feat-registry.js";
@@ -273,7 +274,8 @@ export class ProgressionContentAuthority {
   static getClassSkillAllowance(classSelection, attributes = null, actor = null) {
     const classModel = this.resolveClass(classSelection);
     const base = Number(classModel?.trainedSkills ?? classSelection?.grants?.trainedSkills ?? 0);
-    const intMod = Number(attributes?.int?.modifier ?? attributes?.int?.mod ?? attributes?.int?.score ? Math.floor(((attributes?.int?.score ?? 10) - 10) / 2) : actor?.system?.abilities?.int?.mod ?? actor?.system?.attributes?.int?.mod ?? 0);
+    const intMod = Number(attributes?.int?.modifier ?? attributes?.int?.mod
+      ?? (attributes?.int?.score ? Math.floor((attributes.int.score - 10) / 2) : SchemaAdapters.getAbilityMod(actor, 'int')));
     return Math.max(1, base + Math.max(0, intMod));
   }
 

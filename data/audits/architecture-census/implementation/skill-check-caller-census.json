@@ -366,7 +366,7 @@
   },
   {
    "file": "scripts/engine/talent/sentinel-talent-actions.js",
-   "line": 350,
+   "line": 339,
    "kind": "canonicalEntry",
    "enclosing": "promptForceHaze",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -376,7 +376,7 @@
   },
   {
    "file": "scripts/engine/talent/sentinel-talent-actions.js",
-   "line": 397,
+   "line": 386,
    "kind": "canonicalEntry",
    "enclosing": "promptDampenPresence",
    "responsibility": "SKILL_CHECK_CANONICAL",

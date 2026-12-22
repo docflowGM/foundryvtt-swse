@@ -18,6 +18,7 @@
  * coherent build direction advice.
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { logSuggestionTrace, summarizeSuggestionResults } from "/systems/foundryvtt-swse/scripts/engine/suggestion/suggestion-trace-controls.js";
 import { BASE_CLASSES, calculateTotalBAB } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/class-suggestion-utilities.js";
@@ -1136,8 +1137,7 @@ export class ClassSuggestionEngine {
             pendingData?.abilityScores?.[key],
             actor?.system?.attributes?.[key]?.total,
             actor?.system?.attributes?.[key]?.value,
-            actor?.system?.abilities?.[key]?.value,
-            actor?.system?.abilities?.[key]?.base,
+            actor ? SchemaAdapters.getAbilityScore(actor, key) : null,
         ];
         for (const candidate of candidates) {
             const score = Number(candidate);

@@ -66,17 +66,7 @@ function hasFeat(actor, featName) {
 }
 
 function getConModifier(actor) {
-  const candidates = [
-    actor?.system?.attributes?.constitution?.modifier,
-    actor?.system?.attributes?.con?.modifier,
-    actor?.system?.abilities?.con?.mod,
-    actor?.system?.derived?.attributes?.con?.mod
-  ];
-  for (const value of candidates) {
-    const numeric = Number(value);
-    if (Number.isFinite(numeric)) return numeric;
-  }
-  return 0;
+  return SchemaAdapters.getAbilityMod(actor, 'con');
 }
 
 // Math Integrity Freeze, Batch 2B: delegated to the canonical branch

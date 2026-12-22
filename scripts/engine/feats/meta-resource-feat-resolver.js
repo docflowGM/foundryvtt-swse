@@ -8,6 +8,7 @@
  * rows that have not been normalized yet.
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { distinctFeatInstances } from "/systems/foundryvtt-swse/scripts/utils/canonical-ability-identity.js";
 import { EncounterUseTracker } from "/systems/foundryvtt-swse/scripts/engine/feats/encounter-use-tracker.js";
 import { modificationAttackRerollRules } from "/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-effects.js";
@@ -309,7 +310,7 @@ export class MetaResourceFeatResolver {
           case 'EXTRA_HEALING_CON_MOD_MULTIPLIER': {
             const multiplier = Number(rule.multiplier ?? 1) || 1;
             const minimum = Number(rule.minimum ?? 0) || 0;
-            const conMod = Number(actor?.system?.derived?.attributes?.con?.mod ?? actor?.system?.abilities?.con?.mod ?? actor?.system?.attributes?.con?.mod ?? 0) || 0;
+            const conMod = SchemaAdapters.getAbilityMod(actor, 'con');
             rules.extraHealing += Math.max(minimum, conMod * multiplier);
             break;
           }

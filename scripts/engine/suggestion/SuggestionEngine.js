@@ -25,6 +25,7 @@
  * It outputs UI-ready metadata: tier, icon, and human-readable reason.
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { logSuggestionTrace } from "/systems/foundryvtt-swse/scripts/engine/suggestion/suggestion-trace-controls.js";
 import { applySuggestionRouteCoherenceGuard } from "/systems/foundryvtt-swse/scripts/engine/suggestion/suggestion-route-coherence-guard.js";
@@ -824,8 +825,7 @@ export class SuggestionEngine {
 
         for (const abilityKey of abilityKeys) {
             const attr = actor.system?.attributes?.[abilityKey];
-            const ab = actor.system?.abilities?.[abilityKey];
-            const score = Number(attr?.total ?? attr?.value ?? attr?.score ?? attr ?? ab?.total ?? ab?.value ?? ab?.score ?? ab ?? 10);
+            const score = Number(attr?.total ?? attr?.value ?? attr?.score ?? SchemaAdapters.getAbilityScore(actor, abilityKey));
             if (score > highestScore) {
                 highestScore = score;
                 highestAbility = abilityKey.toLowerCase();

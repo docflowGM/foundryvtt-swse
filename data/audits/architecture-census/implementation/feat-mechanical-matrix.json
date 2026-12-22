@@ -19339,9 +19339,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "ability-engine-acquisition.test.mjs",
+     "ability-scores-legacy-mirror-readers.test.mjs",
      "attack-dialog-context-authority-correction.test.mjs",
-     "class-phase-6i-force-prestige-convergence.test.mjs",
-     "damage-modifier-ssot.test.mjs"
+     "class-phase-6i-force-prestige-convergence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -19446,9 +19446,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "ability-engine-acquisition.test.mjs",
+     "ability-scores-legacy-mirror-readers.test.mjs",
      "galactic-profile-final-correctness.test.mjs",
-     "galactic-profile-mutation-plan.test.mjs",
-     "galactic-profile-service-integration.test.mjs"
+     "galactic-profile-mutation-plan.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

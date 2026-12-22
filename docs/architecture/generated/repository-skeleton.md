@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `96abf3736012aaf6e3b7e7bb29fa7ca8d1c4bb8929ec6046ad76bac5ac611da7`
-- Tracked files: **8792**; directories: **682**; graph nodes: **8563**; graph edges: **30303**
+- Source tree digest: `d43c3a4d1c82dbec09e86947cc0ffed4f149946947a26896609bd1e3ce155bbf`
+- Tracked files: **8790**; directories: **682**; graph nodes: **8561**; graph edges: **30316**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,7 +9,7 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2260 |
+| `scripts` | 2258 |
 | `docs` | 1678 |
 | `tests` | 1316 |
 | `data` | 1110 |
@@ -34,7 +34,7 @@
 |---|---:|
 | feats | 785 |
 | vehicles | 776 |
-| progression | 595 |
+| progression | 593 |
 | mentor-suggestion | 558 |
 | combat | 475 |
 | droids | 467 |
@@ -52,9 +52,9 @@
 | store-economy | 183 |
 | customization | 171 |
 | documentation | 157 |
-| skills | 136 |
+| skills | 135 |
 | classes | 129 |
-| abilities-effects | 125 |
+| abilities-effects | 126 |
 | infrastructure | 115 |
 | assets | 110 |
 | governance | 91 |
@@ -202,7 +202,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2260)
+scripts/  (2258)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -215,7 +215,7 @@ scripts/  (2260)
   applications/  (3)
     lightsaber/  (2)
     vehicle/  (1)
-  apps/  (239)
+  apps/  (238)
     allies/  (1)
     base/  (3)
     choices/  (1)
@@ -227,7 +227,7 @@ scripts/  (2260)
     levelup/  (1)
     mentor/  (2)
     mentor-notes/  (1)
-    progression-framework/  (167)
+    progression-framework/  (166)
     store/  (13)
     talent-tree-workbench/  (8)
   assets/  (1)
@@ -257,7 +257,7 @@ scripts/  (2260)
     followers/  (6)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (875)
+  engine/  (874)
     HP/  (3)
     abilities/  (36)
     actions/  (6)
@@ -292,7 +292,7 @@ scripts/  (2260)
     mentor/  (33)
     npc-legal-review/  (2)
     poison/  (3)
-    progression/  (169)
+    progression/  (168)
     registries/  (3)
     repair/  (1)
     resolution/  (1)

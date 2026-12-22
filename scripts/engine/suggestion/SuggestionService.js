@@ -11,6 +11,7 @@
  * - Cache results and invalidate on actor changes
  * - Optionally persist minimal SuggestionState in actor flags
  */
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { withShellDocumentMutationPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
@@ -92,8 +93,7 @@ function _pendingDataHash(pendingData) {
 function _actorRevisionKey(actor, pendingData = null) {
   // Cheap + stable: level + abilities + item ids + item system-level-like fields.
   const lvl = actor?.system?.level ?? 0;
-  const abilities = actor?.system?.abilities ?? {};
-  const ab = ['str','dex','con','int','wis','cha'].map(k => `${k}:${abilities?.[k]?.value ?? ''}`).join('|');
+  const ab = ['str','dex','con','int','wis','cha'].map(k => `${k}:${SchemaAdapters.getAbilityScore(actor, k)}`).join('|');
 
   const items = (actor?.items ?? []).map(i => {
     const ty = i.type;

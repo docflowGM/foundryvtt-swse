@@ -42,16 +42,7 @@ export async function scoreAttributeAllocations(actor, buildIntent = {}) {
   SWSELogger.log(`[AttributeIncreaseScorer] Scoring allocations: ${availablePoints} points available (heroic: ${heroicLevel > 0})`);
 
   // Get current ability scores
-  // Phase 3A: Canonical path is .base, but support legacy .value for migration
-  const abilities = actor.system?.abilities || {};
-  const currentScores = {
-    str: abilities.str?.base ?? abilities.str?.value ?? 10,
-    dex: abilities.dex?.base ?? abilities.dex?.value ?? 10,
-    con: abilities.con?.base ?? abilities.con?.value ?? 10,
-    int: abilities.int?.base ?? abilities.int?.value ?? 10,
-    wis: abilities.wis?.base ?? abilities.wis?.value ?? 10,
-    cha: abilities.cha?.base ?? abilities.cha?.value ?? 10
-  };
+  const currentScores = Object.fromEntries(['str', 'dex', 'con', 'int', 'wis', 'cha'].map((key) => [key, SchemaAdapters.getAbilityScore(actor, key)]));
 
   // Generate allocation candidates
   const candidates = _generateAllocations(availablePoints);

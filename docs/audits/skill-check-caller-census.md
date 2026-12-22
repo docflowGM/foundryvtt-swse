@@ -29,8 +29,8 @@ Rows marked (reviewed) were read by hand; the note is in the JSON.
 | VERIFIED_CALLER | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/consular-talent-actions.js:777` | `promptWatchCircleInitiate` | reachable |
 | VERIFIED_CALLER | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/consular-talent-actions.js:802` | `promptAcrobaticRecovery` | reachable |
 | VERIFIED_CALLER | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/consular-talent-actions.js:960` | `promptGrenadeDefense` | reachable |
-| VERIFIED_CALLER | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/sentinel-talent-actions.js:350` | `promptForceHaze` | reachable |
-| VERIFIED_CALLER | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/sentinel-talent-actions.js:397` | `promptDampenPresence` | reachable |
+| VERIFIED_CALLER | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/sentinel-talent-actions.js:339` | `promptForceHaze` | reachable |
+| VERIFIED_CALLER | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/sentinel-talent-actions.js:386` | `promptDampenPresence` | reachable |
 | VERIFIED_CALLER | SKILL_CHECK_BYPASS | vehicles | independentD20 | `scripts/engine/vehicles/vehicle-mine-service.js:49` | `deploy` | reachable |
 | VERIFIED_CALLER | NOT_SKILL_COMBAT | vehicles | independentD20 | `scripts/engine/vehicles/vehicle-mine-service.js:114` | `detonate` | reachable |
 | VERIFIED_CALLER | SKILL_CHECK_CANONICAL | vehicles | canonicalEntry | `scripts/engine/vehicles/vehicle-operating-context-service.js:38` | `rollPilotCheck` | reachable |

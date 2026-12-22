@@ -1,3 +1,4 @@
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 
 let registered = false;
@@ -30,29 +31,7 @@ function actorHasFeat(actor, featName) {
 }
 
 function abilityMod(actor, ability) {
-  const key = normalizeKey(ability);
-  const aliases = {
-    dexterity: ['dexterity', 'dex', 'dexterity-modifier', 'dex-modifier', 'dexmod'],
-    strength: ['strength', 'str', 'strength-modifier', 'str-modifier', 'strmod']
-  };
-  const candidates = aliases[key] ?? [key];
-  for (const candidate of candidates) {
-    const normalized = normalizeKey(candidate);
-    const values = [
-      actor?.system?.abilities?.[normalized]?.mod,
-      actor?.system?.abilities?.[normalized]?.modifier,
-      actor?.system?.abilities?.[normalized]?.value,
-      actor?.system?.abilities?.[candidate]?.mod,
-      actor?.system?.abilities?.[candidate]?.modifier,
-      actor?.system?.attributes?.[normalized]?.mod,
-      actor?.system?.stats?.[normalized]?.mod
-    ];
-    for (const value of values) {
-      const number = Number(value);
-      if (Number.isFinite(number)) return number;
-    }
-  }
-  return 0;
+  return SchemaAdapters.getAbilityMod(actor, normalizeKey(ability).slice(0, 3));
 }
 
 function hasReactionRule(actor, ruleKey) {

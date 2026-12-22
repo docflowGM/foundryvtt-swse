@@ -5,6 +5,7 @@
  * Level-up: delta review surface showing only what changed.
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { ProgressionEconomyPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js';
 import { getMannequinProjection } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mannequin/mannequin-builder.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
@@ -856,15 +857,7 @@ export class SummaryStep extends ProgressionStepPlugin {
   }
 
   _getCurrentAttributeScores(actor) {
-    const system = actor?.system || {};
-    return {
-      str: Number(system?.abilities?.str?.base ?? system?.attributes?.str?.value ?? 10),
-      dex: Number(system?.abilities?.dex?.base ?? system?.attributes?.dex?.value ?? 10),
-      con: Number(system?.abilities?.con?.base ?? system?.attributes?.con?.value ?? 10),
-      int: Number(system?.abilities?.int?.base ?? system?.attributes?.int?.value ?? 10),
-      wis: Number(system?.abilities?.wis?.base ?? system?.attributes?.wis?.value ?? 10),
-      cha: Number(system?.abilities?.cha?.base ?? system?.attributes?.cha?.value ?? 10),
-    };
+    return Object.fromEntries(['str', 'dex', 'con', 'int', 'wis', 'cha'].map((key) => [key, SchemaAdapters.getAbilityScore(actor, key)]));
   }
 
   _getProjectedAttributeScores(projection, fallback) {
@@ -1080,12 +1073,7 @@ export class SummaryStep extends ProgressionStepPlugin {
   _getConModifier(actor) {
     const isDroid = actor?.type === 'droid' || actor?.system?.isDroid;
     if (isDroid) return 0;
-    return Number(
-      actor?.system?.derived?.attributes?.con?.mod
-      ?? actor?.system?.abilities?.con?.mod
-      ?? actor?.system?.attributes?.con?.mod
-      ?? 0
-    ) || 0;
+    return SchemaAdapters.getAbilityMod(actor, 'con');
   }
 
   _extractHitDie(classData) {
@@ -1574,7 +1562,7 @@ export class SummaryStep extends ProgressionStepPlugin {
     const baseMap = { jedi: 30, soldier: 30, scout: 24, noble: 18, scoundrel: 18, force_adept: 24 };
     const base = Number(classModel?.baseHp || classModel?.system?.baseHp || classModel?.system?.base_hp || baseMap[name] || 18) || 18;
     const isDroid = !!droidBuild || actor?.type === 'droid' || actor?.system?.isDroid;
-    const conMod = isDroid ? 0 : Number(attributes?.con?.modifier ?? actor?.system?.abilities?.con?.mod ?? actor?.system?.attributes?.con?.mod ?? 0) || 0;
+    const conMod = isDroid ? 0 : Number(attributes?.con?.modifier ?? SchemaAdapters.getAbilityMod(actor, 'con')) || 0;
     const total = Math.max(1, base + conMod);
     return {
       base,

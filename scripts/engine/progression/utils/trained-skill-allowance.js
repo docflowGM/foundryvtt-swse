@@ -34,10 +34,11 @@ export function resolveTrainedSkillAllowance({
   const selectedInt = Number(
     attributeSelection?.values?.int
     ?? attributeSelection?.int
+    ?? character?.attributes?.int?.base
+    ?? character?.attributes?.int?.value
     ?? character?.abilities?.int?.base
     ?? character?.abilities?.int?.value
     ?? character?.abilities?.int?.total
-    ?? character?.attributes?.int?.value
     ?? 10
   ) || 10;
 
