@@ -1,55 +1,45 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `67b6d6f6096e5df2…` → `9eab8b2d87c4350d…`
+Previous source tree `9eab8b2d87c4350d…` → `f1faa05d92ac1494…`
 
 | Change | Count |
 |---|---:|
 | Files added | 1 |
 | Files removed | 0 |
-| Files modified | 16 |
+| Files modified | 5 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 11 / 1 |
-| Doctor findings new / resolved | 0 / 0 |
+| Dependency edges added / removed | 7 / 2 |
+| Doctor findings new / resolved | 1 / 0 |
 
 ## Files added
 
-- `tests/multiclass-scoped-starting-feats.test.mjs`
+- `tests/class-starting-feat-invariant.test.mjs`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/feat-mechanical-matrix.json`
-- `docs/audits/swse-rules-decisions-pending.md`
-- `scripts/apps/progression-framework/shell/mutation/feat-talent-plan-builder.js`
-- `scripts/apps/progression-framework/shell/progression-finalizer.js`
-- `scripts/apps/progression-framework/steps/feat-step.js`
+- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
+- `docs/audits/skill-check-caller-census.md`
 - `scripts/data/prerequisite-checker.js`
-- `scripts/engine/feats/legacy-weapon-proficiency-alias.js`
-- `scripts/engine/progression/ProgressionRules.js`
-- `scripts/engine/progression/content/progression-content-authority.js`
 - `scripts/engine/progression/engine/autogrants/class-autogrants.js`
-- `scripts/engine/progression/feats/feat-choice-resolver.js`
 - `scripts/engine/progression/utils/class-grant-ledger-builder.js`
-- `scripts/engine/progression/utils/levelup-entitlement-manifest.js`
-- `scripts/sheets/v2/character-like-sheet.js`
-- `scripts/sheets/v2/character-sheet/concept-context.js`
-- `tests/prg-mannequin-parity-stage-c.test.mjs`
 
 ## Dependency edges added
 
-- `scripts/apps/progression-framework/steps/feat-step.js -> scripts/engine/progression/content/progression-content-authority.js [import:static]`
-- `scripts/data/prerequisite-checker.js -> scripts/engine/progression/ProgressionRules.js [import:static]`
-- `scripts/engine/progression/utils/class-grant-ledger-builder.js -> scripts/engine/progression/ProgressionRules.js [import:static]`
-- `scripts/engine/progression/utils/levelup-entitlement-manifest.js -> scripts/engine/feats/legacy-weapon-proficiency-alias.js [import:static]`
-- `scripts/engine/progression/utils/levelup-entitlement-manifest.js -> scripts/utils/logger.js [import:static]`
-- `tests/multiclass-scoped-starting-feats.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/multiclass-scoped-starting-feats.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/multiclass-scoped-starting-feats.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/multiclass-scoped-starting-feats.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/multiclass-scoped-starting-feats.test.mjs -> tests/helpers/pack-shim.mjs [import:static]`
-- `tests/multiclass-scoped-starting-feats.test.mjs -> tests/helpers/pack-shim.mjs [test-import]`
+- `scripts/engine/progression/engine/autogrants/class-autogrants.js -> scripts/engine/progression/ProgressionRules.js [import:static]`
+- `tests/class-starting-feat-invariant.test.mjs -> scripts/engine/registries/classes-registry.js [import:dynamic]`
+- `tests/class-starting-feat-invariant.test.mjs -> scripts/engine/registries/classes-registry.js [test-import]`
+- `tests/class-starting-feat-invariant.test.mjs -> scripts/registries/feat-registry.js [import:dynamic]`
+- `tests/class-starting-feat-invariant.test.mjs -> scripts/registries/feat-registry.js [test-import]`
+- `tests/class-starting-feat-invariant.test.mjs -> tools/playtest-bot/offline/offline-env.mjs [import:static]`
+- `tests/class-starting-feat-invariant.test.mjs -> tools/playtest-bot/offline/offline-env.mjs [test-import]`
 
 ## Dependency edges removed
 
-- `scripts/engine/progression/feats/feat-choice-resolver.js -> scripts/engine/progression/engine/autogrants/class-autogrants.js [import:static]`
+- `scripts/data/prerequisite-checker.js -> scripts/engine/progression/ProgressionRules.js [import:static]`
+- `scripts/engine/progression/utils/class-grant-ledger-builder.js -> scripts/engine/progression/ProgressionRules.js [import:static]`
+
+## New Doctor findings
+
+- `BROKEN_IMPORT tests/class-starting-feat-invariant.test.mjs /systems/foundryvtt-swse/scripts/registries/classes-registry.js`
 

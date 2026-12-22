@@ -78,7 +78,6 @@ import { getCanonicalBenefitText, getCanonicalContentAuthority, getCanonicalPrer
 import { FeatChoiceResolver, normalizeFeatChoiceKey } from "/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-choice-resolver.js";
 import { PROGRESSION_RULES } from "/systems/foundryvtt-swse/scripts/engine/progression/data/progression-data.js";
 import { getClassAutoGrants, receivesClassStartingPackage } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/autogrants/class-autogrants.js";
-import { ProgressionRules } from "/systems/foundryvtt-swse/scripts/engine/progression/ProgressionRules.js";
 import { CANONICAL_SKILL_DEFS, skillDisplayLabel } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
 import { collectKnownForcePowers, collectKnownForceSecrets, collectKnownForceTechniques, forceKnowledgeEntryMatchesName, forceKnowledgeKey, resolveCanonicalForcePowerName } from "/systems/foundryvtt-swse/scripts/utils/force-knowledge.js";
 import { actorMeetsDroidSystemRequirement, resolveDroidSystemIdentity } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-part-schema.js";
@@ -3590,8 +3589,7 @@ function collectCoreClassStartingFeatNames(actor, pending = {}) {
     // Owning a class proves nothing about its starting feats: the actor's own feat items do. Only a class being taken NOW,
     // and only when it grants its whole package, contributes (conditional "*" grants come through the grant ledger).
     const pendingClass = getPendingClassEntry(pending);
-    const extraStartingFeats = ProgressionRules.multiclassFullStartingFeatsEnabled?.() === true;
-    if (pendingClass && receivesClassStartingPackage(actor, pendingClass, { extraStartingFeats })) {
+    if (pendingClass && receivesClassStartingPackage(actor, pendingClass)) {
         const model = resolveClassModel(pendingClass);
         const className = String(model?.name || pendingClass.name || pendingClass.className || '').trim();
         for (const feat of getClassAutoGrants(className)) {

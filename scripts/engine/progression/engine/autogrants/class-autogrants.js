@@ -3,6 +3,8 @@
  * Defines starting feats and proficiencies automatically granted by each class
  */
 
+import { ProgressionRules } from '/systems/foundryvtt-swse/scripts/engine/progression/ProgressionRules.js';
+
 export const ClassAutoGrants = {
   'Jedi': [
     'Force Sensitivity',
@@ -49,7 +51,7 @@ const classKey = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]
  * Whether taking this class grants its whole starting-feat package. A class definition lists what CAN be acquired, never what was:
  * only the first class does (or a new class under the Extra Starting Feats house rule). RAW multiclassing picks one feat.
  */
-export function receivesClassStartingPackage(actor, classSelection, { extraStartingFeats = false } = {}) {
+export function receivesClassStartingPackage(actor, classSelection) {
   const owned = [
     ...Array.from(actor?.items ?? []).filter((item) => item?.type === 'class' && Number(item.system?.level ?? 1) > 0)
       .flatMap((item) => [item.name, item.system?.classId]),
@@ -61,5 +63,5 @@ export function receivesClassStartingPackage(actor, classSelection, { extraStart
   const taken = [classSelection?.name, classSelection?.className, classSelection?.id, classSelection?.classId,
     typeof classSelection === 'string' ? classSelection : null].map(classKey).filter(Boolean);
   if (taken.some((key) => owned.includes(key))) return false;
-  return extraStartingFeats === true;
+  return ProgressionRules.multiclassFullStartingFeatsEnabled?.() === true;
 }
