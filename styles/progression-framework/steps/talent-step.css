@@ -39,22 +39,6 @@
   padding: 0 1.25rem;
 }
 
-.talent-browser-title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--sheet-text-strong);
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.talent-browser-title i {
-  font-size: 1.1rem;
-}
-
 .talent-browser-hint {
   font-size: 0.85rem;
   color: var(--sheet-text-body);
@@ -277,62 +261,6 @@
 /* ====================================================================
    STAGE 2 — TREE GRAPH
    ==================================================================== */
-
-.talent-graph-header {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0 1.25rem;
-}
-
-.talent-graph-header__title-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.talent-graph-header__title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--sheet-accent-primary);
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.talent-graph-header__subtitle {
-  font-size: 0.8rem;
-  color: #a0c0d0;
-  margin: 0;
-}
-
-.talent-graph-header__exit-btn {
-  padding: 0.625rem 1rem;
-  border: 1px solid oklch(0.85 0.18 200 / 0.2);
-  background: oklch(0.85 0.18 200 / 0.2);
-  color: var(--sheet-accent-primary);
-  border-radius: 3px;
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  transition: all 0.2s ease;
-}
-
-.talent-graph-header__exit-btn:hover {
-  background: oklch(0.85 0.18 200 / 0.3);
-  border-color: oklch(0.85 0.18 200 / 0.3);
-  box-shadow: 0 0 8px oklch(0.85 0.18 200 / 0.15);
-}
-
 /* Graph Container */
 
 .talent-graph-container {
@@ -955,19 +883,6 @@
   overflow: hidden;
 }
 
-.talent-planner-header {
-  flex: 0 0 auto;
-  min-height: 0;
-}
-
-.talent-planner-controls {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
 .talent-planner-control {
   border: 1px solid rgba(0, 200, 255, 0.25);
   background: rgba(0, 80, 120, 0.24);
@@ -1122,14 +1037,14 @@
 
 .talent-map-panel .talent-graph-container {
   flex: 1 1 auto;
-  min-height: 340px;
+  min-height: 0;
   overflow: hidden;
   padding: 0.75rem;
 }
 
 .talent-map-panel .talent-graph-viewport {
   margin: 0;
-  min-height: 320px;
+  min-height: 0;
   height: 100%;
   overflow: auto;
 }
@@ -1138,7 +1053,7 @@
   position: relative;
   inset: auto;
   min-width: 720px;
-  min-height: 420px;
+  min-height: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
@@ -1148,20 +1063,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 420px;
-}
-
-@media (max-height: 760px) {
-  .talent-planner-grid {
-    gap: 0.65rem;
-    padding-bottom: 0.65rem;
-  }
-  .talent-map-panel .talent-graph-container {
-    min-height: 280px;
-  }
-  .talent-map-panel .talent-graph-viewport {
-    min-height: 260px;
-  }
+  min-height: 0;
 }
 
 /* ============================================================================
@@ -1205,8 +1107,7 @@
   opacity: 0.9;
 }
 
-.talent-browser-header--holomap,
-.talent-planner-header--holomap {
+.talent-browser-header--holomap{
   position: relative;
   padding: 0.75rem 1.25rem 0.6rem;
   border: 1px solid rgba(127, 223, 230, 0.13);
@@ -1218,8 +1119,7 @@
   overflow: hidden;
 }
 
-.talent-browser-header--holomap::after,
-.talent-planner-header--holomap::after {
+.talent-browser-header--holomap::after{
   content: "";
   position: absolute;
   inset: 0;
@@ -1229,26 +1129,7 @@
   animation: talent-holo-scan 5.8s linear infinite;
 }
 
-.talent-browser-header__eyebrow {
-  color: var(--talent-cyan);
-  font-family: var(--swse-font-mono, "JetBrains Mono", monospace);
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  opacity: 0.78;
-}
-
-.talent-browser-title,
-.talent-graph-header__title {
-  color: #f7fdff;
-  font-size: clamp(0.95rem, 1.25vw, 1.22rem);
-  letter-spacing: 0.13em;
-  text-shadow: 0 0 14px rgba(127, 223, 230, 0.28);
-}
-
-.talent-browser-hint,
-.talent-graph-header__subtitle {
+.talent-browser-hint{
   max-width: 78ch;
   color: var(--talent-text-soft);
 }
@@ -1548,8 +1429,7 @@
   text-transform: uppercase;
 }
 
-.talent-planner-control,
-.talent-graph-header__exit-btn {
+.talent-planner-control{
   border-radius: 999px;
   border-color: rgba(127, 223, 230, 0.22);
   background: rgba(10, 32, 64, 0.62);
@@ -1560,7 +1440,6 @@
 }
 
 .talent-planner-control:hover,
-.talent-graph-header__exit-btn:hover,
 .talent-planner-control.is-active {
   border-color: rgba(127, 223, 230, 0.62);
   background: rgba(127, 223, 230, 0.14);
@@ -1680,7 +1559,7 @@
 .talent-graph-canvas--holomap,
 .talent-map-panel .talent-tree-graph-container.talent-graph-canvas--holomap {
   min-width: 0;
-  min-height: 430px;
+  min-height: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -1692,7 +1571,7 @@
   width: 100%;
   height: 100%;
   min-width: 0;
-  min-height: 430px;
+  min-height: 0;
 }
 
 .prog-talent-tree-svg--holomap {
@@ -2055,23 +1934,19 @@
 @keyframes talent-node-dash {
   to { stroke-dashoffset: -72; }
 }
-
 .progression-shell[data-motion-style="off"] .talent-browser-header--holomap::after,
-.progression-shell[data-motion-style="off"] .talent-planner-header--holomap::after,
 .progression-shell[data-motion-style="off"] .talent-tree-card__scan,
 .progression-shell[data-motion-style="off"] .talent-graph-viewport--holomap::after,
 .progression-shell[data-motion-style="off"] .prog-talent-tree-link--legal,
 .progression-shell[data-motion-style="off"] .prog-talent-tree-link--available,
 .progression-shell[data-motion-style="off"] .prog-talent-orb-node--legal .prog-talent-orb-node__ring,
 .progression-shell[data-motion-style="none"] .talent-browser-header--holomap::after,
-.progression-shell[data-motion-style="none"] .talent-planner-header--holomap::after,
 .progression-shell[data-motion-style="none"] .talent-tree-card__scan,
 .progression-shell[data-motion-style="none"] .talent-graph-viewport--holomap::after,
 .progression-shell[data-motion-style="none"] .prog-talent-tree-link--legal,
 .progression-shell[data-motion-style="none"] .prog-talent-tree-link--available,
 .progression-shell[data-motion-style="none"] .prog-talent-orb-node--legal .prog-talent-orb-node__ring,
 .progression-shell[data-motion-style="reduced"] .talent-browser-header--holomap::after,
-.progression-shell[data-motion-style="reduced"] .talent-planner-header--holomap::after,
 .progression-shell[data-motion-style="reduced"] .talent-tree-card__scan,
 .progression-shell[data-motion-style="reduced"] .talent-graph-viewport--holomap::after,
 .progression-shell[data-motion-style="reduced"] .prog-talent-tree-link--legal,
@@ -2082,7 +1957,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .talent-browser-header--holomap::after,
-  .talent-planner-header--holomap::after,
   .talent-tree-card__scan,
   .talent-graph-viewport--holomap::after,
   .prog-talent-tree-link--legal,
@@ -2092,8 +1966,7 @@
   }
   .talent-tree-card--holomap,
   .talent-choice-card,
-  .talent-planner-control,
-  .talent-graph-header__exit-btn {
+  .talent-planner-control{
     transition: none !important;
   }
 }
@@ -2440,24 +2313,6 @@
   border-color: color-mix(in srgb, var(--tree-accent-2, var(--tree-accent)) 34%, transparent);
   background: color-mix(in srgb, var(--tree-accent-2, var(--tree-accent)) 10%, transparent);
   color: color-mix(in srgb, var(--tree-accent-2, var(--tree-accent)) 78%, white 14%);
-}
-
-.talent-graph-header__title {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.talent-graph-header__sigil {
-  display: inline-grid;
-  place-items: center;
-  width: 1.85rem;
-  height: 1.85rem;
-  border: 1px solid color-mix(in srgb, var(--tree-accent, var(--talent-cyan)) 48%, transparent);
-  border-radius: 999px;
-  color: #fff;
-  text-shadow: 0 0 12px var(--tree-accent, var(--talent-cyan));
-  background: radial-gradient(circle, color-mix(in srgb, var(--tree-accent, var(--talent-cyan)) 25%, transparent), rgba(0,0,0,0.32) 70%);
 }
 
 .prog-talent-tree-svg__grid-line {
@@ -2985,102 +2840,66 @@
 }
 
 
-/* Progression talent picker must remain scrollable inside the shell. */
+/* Talent step layout. The step body is the ONLY vertical scroll owner: the toolbar sits above it in the work-surface column, so it
+   stays put without sticky offsets. The choice list and panels take their natural height; in the split view the map stays in sight
+   beside a long list. The graph viewport keeps its own drag/zoom behavior. */
+.progression-shell[data-step-id*="talent"] [data-region="work-surface"] {
+  overflow: hidden;
+}
+
+.progression-shell[data-step-id*="talent"] [data-prog-region-body="work-surface"] {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  container: talent-body / size;
+  contain-intrinsic-height: 560px; /* size containment hides the content height; this applies only if nothing above bounds the column */
+}
+
 .progression-shell .talent-work-surface {
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.progression-shell .talent-stage-browser,
-.progression-shell .talent-stage-graph {
-  display: flex;
-  flex-direction: column;
-}
-
-.progression-shell .talent-browser-all-trees,
-.progression-shell .talent-planner-grid,
-.progression-shell .talent-choice-panel,
-.progression-shell .talent-map-panel {
-  min-height: 0;
-}
-
-.progression-shell .talent-browser-all-trees {
-  overflow: auto;
-}
-
-.progression-shell .talent-planner-grid {
-  overflow: hidden;
-}
-
-.progression-shell .talent-choice-panel {
-  overflow: auto;
-  max-height: 100%;
-}
-
-.progression-shell .talent-choice-list {
+  height: auto;
+  min-height: 100%;
   max-height: none;
   overflow: visible;
 }
 
-/* Droid/class talent planner: keep list and graph on the same hydration source and make the choice rail scrollable. */
-.progression-shell .talent-stage-graph.talent-planner-stage {
-  min-height: 0;
-  overflow: hidden;
+.progression-shell .talent-planner-grid--holomap {
+  overflow: visible;
+  align-items: start;
 }
 
-.progression-shell .talent-stage-graph .talent-planner-grid--holomap {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.progression-shell .talent-stage-graph .talent-choice-panel--holomap {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.progression-shell .talent-stage-graph .talent-choice-section {
-  min-height: 0;
-}
-
-.progression-shell .talent-stage-graph .talent-choice-section--available,
-.progression-shell .talent-stage-graph .talent-choice-section--locked[open] {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.progression-shell .talent-stage-graph .talent-choice-list {
-  min-height: 0;
+.progression-shell .talent-browser-all-trees,
+.progression-shell .talent-choice-panel--holomap,
+.progression-shell .talent-choice-list {
   max-height: none;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding-right: 0.35rem;
-}
-
-.progression-shell .talent-stage-graph .talent-choice-section--available .talent-choice-list {
-  flex: 1 1 auto;
-}
-
-.progression-shell .talent-stage-graph .talent-choice-panel__header {
-  flex: 0 0 auto;
-}
-
-/* Progression polish: give talent list mode enough vertical room for readable names. */
-.progression-shell .talent-planner-stage--list .talent-choice-panel--holomap {
-  min-height: min(68vh, 620px);
-}
-
-.progression-shell .talent-planner-stage--list .talent-choice-section--available {
-  flex: 1 1 auto;
   min-height: 0;
+  overflow: visible;
 }
 
-.progression-shell .talent-planner-stage--list .talent-choice-section--available .talent-choice-list {
+.progression-shell .talent-map-panel--holomap {
+  position: sticky;
+  top: 0;
+  height: max(350px, calc(100cqh - 1rem));
   max-height: none;
-  overflow-y: auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.progression-shell .talent-graph-viewport--holomap {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Stacked when the step body itself is too narrow for two columns (a wide window can still have a narrow body). */
+@container talent-body (max-width: 720px) {
+  .progression-shell .talent-planner-grid--holomap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .progression-shell .talent-map-panel--holomap {
+    position: relative;
+  }
 }
 
 .progression-shell .talent-choice-card {
@@ -3103,143 +2922,6 @@
 .progression-shell .talent-planner-stage--list .talent-choice-card__main p {
   -webkit-line-clamp: 3;
 }
-
-
-/* Runtime tuning: give the talent holomap/list stage enough vertical room.
-   The concept shell can leave the planner grid with too little remaining height,
-   so the graph and legal-choice list need their own minimum working area. */
-.talent-holomap-stage .talent-planner-grid--holomap {
-  min-height: clamp(520px, calc(100vh - 430px), 740px);
-  align-items: stretch;
-}
-
-.talent-holomap-stage .talent-choice-panel--holomap,
-.talent-holomap-stage .talent-map-panel--holomap {
-  min-height: clamp(520px, calc(100vh - 430px), 740px);
-}
-
-.talent-holomap-stage .talent-choice-section--available {
-  flex: 1 1 64%;
-  display: flex;
-  flex-direction: column;
-}
-
-.talent-holomap-stage .talent-choice-section--locked {
-  flex: 0 1 36%;
-  min-height: 2.8rem;
-}
-
-.talent-holomap-stage .talent-choice-list {
-  flex: 1 1 auto;
-}
-
-.talent-holomap-stage .talent-graph-container--holomap {
-  min-height: clamp(430px, calc(100vh - 540px), 640px);
-}
-
-.talent-holomap-stage .talent-graph-viewport--holomap,
-.talent-holomap-stage .talent-graph-canvas--holomap,
-.talent-holomap-stage .prog-talent-tree-svg--holomap {
-  min-height: clamp(410px, calc(100vh - 570px), 610px);
-}
-
-.talent-planner-stage--list.talent-holomap-stage .talent-choice-panel--holomap,
-.talent-planner-stage--map.talent-holomap-stage .talent-map-panel--holomap {
-  min-height: clamp(600px, calc(100vh - 360px), 820px);
-}
-
-.talent-planner-stage--map.talent-holomap-stage .talent-graph-container--holomap,
-.talent-planner-stage--map.talent-holomap-stage .talent-graph-viewport--holomap,
-.talent-planner-stage--map.talent-holomap-stage .talent-graph-canvas--holomap,
-.talent-planner-stage--map.talent-holomap-stage .prog-talent-tree-svg--holomap {
-  min-height: clamp(510px, calc(100vh - 470px), 730px);
-}
-
-@media (max-height: 760px) {
-  .talent-holomap-stage .talent-planner-grid--holomap,
-  .talent-holomap-stage .talent-choice-panel--holomap,
-  .talent-holomap-stage .talent-map-panel--holomap {
-    min-height: 460px;
-  }
-
-  .talent-holomap-stage .talent-graph-container--holomap,
-  .talent-holomap-stage .talent-graph-viewport--holomap,
-  .talent-holomap-stage .talent-graph-canvas--holomap,
-  .talent-holomap-stage .prog-talent-tree-svg--holomap {
-    min-height: 350px;
-  }
-}
-
-/* Talent planner scroll hardening: the full body and the choice rails must remain usable
-   even when the holomap is tall. The graph viewport keeps its own drag/zoom behavior. */
-.progression-shell[data-step-id*="talent"] [data-region="work-surface"] {
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-gutter: stable;
-  overscroll-behavior: contain;
-}
-
-.progression-shell[data-step-id*="talent"] .talent-work-surface {
-  min-height: 0;
-  max-height: none;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding-right: 0.2rem;
-  scrollbar-gutter: stable;
-}
-
-.progression-shell[data-step-id*="talent"] .talent-stage-graph.talent-planner-stage {
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-.progression-shell[data-step-id*="talent"] .talent-planner-grid--holomap {
-  overflow: visible;
-}
-
-.progression-shell[data-step-id*="talent"] .talent-choice-panel--holomap,
-.progression-shell[data-step-id*="talent"] .talent-map-panel--holomap {
-  max-height: none;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-gutter: stable;
-}
-
-.progression-shell[data-step-id*="talent"] .talent-choice-section--available,
-.progression-shell[data-step-id*="talent"] .talent-choice-section--locked[open] {
-  min-height: 0;
-}
-
-.progression-shell[data-step-id*="talent"] .talent-choice-section--available .talent-choice-list,
-.progression-shell[data-step-id*="talent"] .talent-choice-section--locked[open] .talent-choice-list {
-  min-height: 0;
-  max-height: min(54vh, 560px);
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-gutter: stable;
-}
-
-.progression-shell[data-step-id*="talent"] .talent-planner-stage--list .talent-choice-section--available .talent-choice-list {
-  max-height: min(72vh, 760px);
-}
-
-.progression-shell[data-step-id*="talent"] .talent-graph-container--holomap {
-  overflow: visible;
-}
-
-.progression-shell[data-step-id*="talent"] .talent-graph-viewport--holomap {
-  overflow: hidden;
-  overscroll-behavior: contain;
-}
-
-@media (max-height: 760px) {
-  .progression-shell[data-step-id*="talent"] .talent-choice-section--available .talent-choice-list,
-  .progression-shell[data-step-id*="talent"] .talent-choice-section--locked[open] .talent-choice-list {
-    max-height: 44vh;
-  }
-}
-
 
 /* Compact the list rail only when the talent planner is in split Both mode.
    List-only mode keeps descriptions because the detail rail is not competing with the graph. */

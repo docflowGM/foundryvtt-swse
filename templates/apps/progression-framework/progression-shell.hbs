@@ -165,19 +165,20 @@
       <div data-region="work-surface">
 
         {{!-- PHASE 1 UX: Step context indicator --}}
-        {{#if stepContext}}
+        {{#if stepContext}}{{#unless utilityBarConfig.toolbar}}
         <div class="prog-step-context-banner">
           <span class="prog-step-counter">{{stepContext.displayText}}</span>
           {{#if currentDescriptor.label}}
             <span class="prog-step-label">— {{currentDescriptor.label}}</span>
           {{/if}}
         </div>
-        {{/if}}
+        {{/unless}}{{/if}}
 
         {{!-- Inline utility rail: step search/filter/sort now lives at the top of the body rail. --}}
         <div class="prog-inline-utility-region"
              data-region="utility-bar"
              data-collapsed="{{utilityBarCollapsed}}"
+             {{#if utilityBarConfig.toolbar}}data-has-toolbar="true"{{/if}}
              data-mode="{{utilityBarConfig.mode}}">
           {{{parts.utilityBar}}}
         </div>{{!-- /utility-bar --}}
@@ -186,7 +187,7 @@
              so a scoped work-surface repaint can replace this wrapper's
              innerHTML without destroying the step-context banner or the
              nested utility-bar region above it. --}}
-        <div data-prog-region-body="work-surface">
+        <div data-prog-region-body="work-surface" data-prog-scroll-key="step-body">
         {{#if workSurfaceHtml}}
           {{{workSurfaceHtml}}}
         {{else}}

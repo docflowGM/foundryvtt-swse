@@ -265,6 +265,8 @@ export class TalentStep extends ProgressionStepPlugin {
     this._selectedTalentId = null;   // Committed talent for this slot
     this._prereqNavigationBanner = null;
     this._viewMode = 'both';         // 'both', 'list', or 'map'
+    this._stageScrollTop = null;     // set once by a stage change, applied by the next afterRender
+    this._browserScrollTop = 0;
     this._lastGraphNodeStates = {};  // Async legality cache for the SVG renderer
     this._centerGraphAfterRender = false;
 
@@ -376,6 +378,14 @@ export class TalentStep extends ProgressionStepPlugin {
       shell._pendingScrollSnapshots = this._captureStepScroll(shell);
       shell.requestRender?.({ preserveScroll: true, reason: 'talent-step:render-focus-preserving-scroll', regions: ['work-surface', 'details'] });
     }
+  }
+
+  /** Entering or leaving a tree changes the toolbar too, and starts the new view at its own scroll position. */
+  _renderStageChange(shell, scrollTop = 0) {
+    this._stageScrollTop = scrollTop;
+    const body = shell?.element?.querySelector?.('[data-prog-scroll-key="step-body"]');
+    if (body) body.scrollTop = 0; // otherwise the shell's own snapshot would put the old stage's position back
+    shell?.requestRender?.({ preserveScroll: false, reason: 'talent-step:stage-change', regions: ['work-surface', 'utility', 'details'] });
   }
 
   /** Single entry point for "the player focused talent X" — every click/keyboard path funnels through here so there is exactly one render call per interaction. */
@@ -677,6 +687,11 @@ export class TalentStep extends ProgressionStepPlugin {
 
   async afterRender(shell, workSurfaceEl) {
     if (!workSurfaceEl) return;
+    if (this._stageScrollTop !== null) {
+      const body = workSurfaceEl.querySelector('[data-prog-scroll-key="step-body"]');
+      if (body) body.scrollTop = this._stageScrollTop;
+      this._stageScrollTop = null;
+    }
 
     // Render graph visualization when in graph stage
     if (this._stage === 'graph') {
@@ -851,6 +866,8 @@ export class TalentStep extends ProgressionStepPlugin {
       emptyGraph: !this._graphData || (this._graphData?.nodes?.size || 0) === 0,
     });
 
+    this._browserScrollTop = shell?.element?.querySelector?.('[data-prog-scroll-key="step-body"]')?.scrollTop || 0;
+
     // Enter planner stage. Default to the hybrid list + map view.
     this._stage = 'graph';
     this._viewMode = 'both';
@@ -861,7 +878,7 @@ export class TalentStep extends ProgressionStepPlugin {
     // Resets focus (nulls it) as well as the stage -- the details rail must
     // repaint too, or it keeps showing whatever was focused in the tree
     // browser stage.
-    this._renderFocusPreservingScroll(shell);
+    this._renderStageChange(shell);
     } catch (err) {
       this._stage = 'browser';
       this._graphData = null;
@@ -891,7 +908,7 @@ export class TalentStep extends ProgressionStepPlugin {
     // Same reasoning as _enterTree(): stage + focus both reset, so details
     // must repaint (it falls back to the tree-browser's _focusedTreeId
     // branch, which may itself be stale/empty without this).
-    this._renderFocusPreservingScroll(shell);
+    this._renderStageChange(shell, this._browserScrollTop);
   }
 
   // ---------------------------------------------------------------------------
@@ -3551,9 +3568,34 @@ export class TalentStep extends ProgressionStepPlugin {
     return isBrowser ? `Search ${slotLabel} talent trees…` : `Search ${slotLabel} talents…`;
   }
 
+  /** Title and actions for the always-visible step toolbar (rendered by the shell's utility bar, above the scrolling content). */
+  _getToolbarConfig() {
+    const t = (key) => game.i18n?.localize?.(`SWSE.Progression.Talent.${key}`) ?? key;
+    const context = this._entitlementLabel();
+    if (this._stage !== 'graph') return { context, title: t('Stage.ChooseTalentTree'), icon: 'fa-solid fa-sitemap' };
+    const tree = this._getTree(this._selectedTreeId);
+    const visual = this._getTreeVisualIdentity(tree || {});
+    const view = (viewMode, icon, label) => ({ action: 'set-talent-view', viewMode, icon, label: t(label), active: this._viewMode === viewMode });
+    return {
+      context,
+      title: tree?.name || '',
+      sigil: visual.icon,
+      themeClass: visual.themeClass,
+      actionsLabel: t('Stage.PlannerControls'),
+      actions: [
+        view('both', 'fa-solid fa-table-columns', 'View.Both'),
+        view('list', 'fa-solid fa-list', 'View.List'),
+        view('map', 'fa-solid fa-sitemap', 'View.Map'),
+        { action: 'fit-talent-tree', icon: 'fa-solid fa-up-right-and-down-left-from-center', label: t('Actions.Fit'), hint: t('Actions.FitTitle') },
+        { action: 'exit-tree', icon: 'fa-solid fa-arrow-left', label: t('Actions.BackToTrees'), hint: t('Actions.ReturnToTreeBrowser') },
+      ],
+    };
+  }
+
   getUtilityBarConfig() {
     return {
       mode: 'rich',
+      toolbar: this._getToolbarConfig(),
       search: { enabled: true, placeholder: this._getTalentSearchPlaceholder() },
       sorts: [
         { id: 'alpha', label: 'A–Z' },
