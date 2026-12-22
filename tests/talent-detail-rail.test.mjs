@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { progressionRoot } from '../scripts/apps/progression-framework/shell/shell-root.js';
 const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const step = read('scripts/apps/progression-framework/steps/talent-step.js');
 const tree = read('templates/apps/progression-framework/details-panel/talent-tree-details.hbs');
@@ -27,7 +28,7 @@ test('access follows the slot, and the rail keeps one primary action without the
 test('the details rail resets only when its subject changes', async () => {
   const start = step.indexOf('  _resetDetailsScrollFor(');
   const source = step.slice(start, step.indexOf('  /** A recommendation counts', start));
-  const holder = new Function(`return ({ ${source.trim()} })`)();
+  const holder = new Function('progressionRoot', `return ({ ${source.trim()} })`)(progressionRoot);
   const host = { scrollTop: 0, querySelectorAll: () => [] };
   const shell = { element: { querySelector: () => host } };
   holder._resetDetailsScrollFor('tree:a', shell);
