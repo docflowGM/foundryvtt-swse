@@ -2565,7 +2565,8 @@ export class FeatStep extends ProgressionStepPlugin {
     const slug = name.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
     // A Skill Training with its skill already chosen needs no Skills-step slot: the choice is the training.
-    if (name === 'skill training' || slug === 'skill-training') return chosenSkillsForFeat([feat], 'skill training').length ? null : 'skill_training_slot';
+    if (chosenSkillsForFeat([feat], 'skill training').length) return null;
+    if (name === 'skill training' || slug === 'skill-training') return 'skill_training_slot';
     if (name === 'linguist' || slug === 'linguist') return 'language_pick';
     if (name === 'force training' || slug === 'force-training') return 'force_power_pick';
     if (name === 'starship tactics' || slug === 'starship-tactics') return 'maneuver_pick';

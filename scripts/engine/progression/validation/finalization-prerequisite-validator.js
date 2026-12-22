@@ -343,6 +343,13 @@ export async function validateFinalProgressionPrerequisites({
 
   // Skill Focus needs a skill that is still trained: on the actor, or by a selection in the final draft.
   const trained = new Set((pending.selectedSkills || []).map((entry) => skillIdentity(entry.key)));
+  // Draft skills arrive as {trained:[...]}, a list, or a keyed record.
+  const drafted = getDomainEntries('skills').flatMap((entry) => (entry?.trained && Array.isArray(entry.trained) ? entry.trained : [entry]));
+  for (const entry of drafted) {
+    if (typeof entry === 'string') trained.add(skillIdentity(entry));
+    else if (entry?.key || entry?.id) trained.add(skillIdentity(entry.key || entry.id));
+    else for (const [key, value] of Object.entries(entry || {})) if (value === true || value?.trained === true) trained.add(skillIdentity(key));
+  }
   for (const [key, skill] of Object.entries(actor.system?.skills || {})) {
     if (skill?.trained === true) trained.add(skillIdentity(key));
   }

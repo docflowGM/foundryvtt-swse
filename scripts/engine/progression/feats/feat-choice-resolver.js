@@ -606,7 +606,9 @@ export class FeatChoiceResolver {
         [...Array.from(actor?.items || []), ...asArray(pending.selectedFeats)].filter(feat => !itemId || (feat?.id || feat?._id) !== itemId),
         'skill focus'
       ).map(skillIdentity));
-      return this._resolveSkillChoiceOptions(actor, context, { trainedOnly: true })
+      const trainedOptions = this._resolveSkillChoiceOptions(actor, context, { trainedOnly: true });
+      SWSELogger.debug('[SkillFocus] options', { trained: trainedOptions.map(o => `${o.id}:${o.source}`), alreadyFocused: [...held] });
+      return trainedOptions
         .filter(option => !held.has(skillIdentity(option.id)));
     }
 

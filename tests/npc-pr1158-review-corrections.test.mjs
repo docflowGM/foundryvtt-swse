@@ -123,8 +123,9 @@ async function withEngine(engine, fn) {
 async function nonheroicChargenSession(actor) {
   const session = new ProgressionSession({ actor, mode: 'chargen', subtype: 'nonheroic' });
   await seedNonheroicSession(session, actor, 'chargen');
-  session.commitSelection('t', 'attributes', { values: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 } });
+  session.commitSelection('t', 'attributes', { values: { str: 10, dex: 10, con: 10, int: 12, wis: 10, cha: 10 } });
   session.commitSelection('t', 'survey', { characterName: 'Persisted Pete', startingLevel: 1, startingCredits: 100, startingCreditsResolved: true });
+  session.commitSelection('t', 'skills', { trained: ['perception', 'stealth'] }); // Skill Focus needs trained skills
   session.commitSelection('t', 'feats', [feat('Skill Focus', 'perception'), feat('Skill Focus', 'stealth'), feat('Armor Proficiency (Light)')], { replace: true });
   return session;
 }

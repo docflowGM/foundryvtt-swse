@@ -1809,6 +1809,7 @@ export class ProgressionFinalizer {
     for (const choice of chosenSkillsForFeat(selections.feats, 'skill training')) {
       const key = this._canonicalSkillKey(choice);
       if (key) set[`system.skills.${key}.trained`] = true;
+      swseLogger.debug('[SkillTraining] finalizer materialization', { choice, key });
     }
 
     const skillFocusKeys = this._extractSkillFocusKeysFromSelections(selections);
