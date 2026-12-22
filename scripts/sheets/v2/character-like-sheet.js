@@ -355,7 +355,6 @@ function hasForceSensitivityAccess(actor) {
       const classTags = [
         ...(Array.isArray(item.system?.tags) ? item.system.tags : []),
         ...(Array.isArray(item.system?.metadata?.tags) ? item.system.metadata.tags : []),
-        ...(Array.isArray(item.system?.startingFeats) ? item.system.startingFeats : []),
         ...(Array.isArray(item.system?.features) ? item.system.features : [])
       ];
       if (item.system?.forceSensitive === true || classTags.some((entry) => isForcePositiveText(entry?.name || entry?.label || entry))) return true;

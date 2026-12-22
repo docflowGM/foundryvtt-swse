@@ -6017,3 +6017,10 @@ Hovering and gliding do not universally count as flying; use the published mecha
 - Not a rules question. A droid's speed comes from its single speed value; the locomotion type (`system.droidSystems.locomotion`: walking, wheeled, tracked, hovering, flying, …) is never consulted by derived speed.
 - Consequence: a hovering droid gets the ordinary three-quarters reduction, which matches SPD-RD-004 rule 2. A flying droid's speed is not recognised as a fly speed, so the heavy-load flight prohibition (rule 1) is **not enforced** for flying-locomotion droids.
 - Follow-up: expose the primary locomotion's mode to the movement resolver (droid-actor / DerivedCalculator) and block it like `fly`. Altitude and terrain limits for hovering remain table-resolved. Status: OPEN (engineering).
+
+## RULING-CLASS-START-FREE — Class starting feats are free and never implied by class membership (owner, 2026-12-22)
+
+- Domain: progression / class starting feats. Source cited by the owner: Star Wars Saga Edition Core Rulebook (foundation class descriptions and multiclassing).
+- Ruling: every legitimately awarded class starting feat is free and consumes no other feat entitlement. First class: all eligible starting feats. New base class, RAW: one eligible unowned starting feat. New base class with the full-grants house rule: all eligible unowned ones. Existing class and prestige entry: none. A class's published list is never ownership. Linguist needs Intelligence 13; Shake It Off needs Constitution 13 and trained Endurance; no compensating feat when they fail.
+- Implementation: PR #1265. Enforced by `tests/class-starting-feat-invariant.test.mjs`. "Full-grants house rule" is read as Enhanced Multiclass AND Full Starting Feats (the setting's own hint).
+- Not yet implemented: certification postconditions for free-grant provenance and counts.

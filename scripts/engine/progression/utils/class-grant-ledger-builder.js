@@ -17,7 +17,7 @@
  * - All AbilityEngine calls receive the grant ledger in pending object
  */
 
-import { getClassAutoGrants } from '/systems/foundryvtt-swse/scripts/engine/progression/engine/autogrants/class-autogrants.js';
+import { getClassAutoGrants, receivesClassStartingPackage } from '/systems/foundryvtt-swse/scripts/engine/progression/engine/autogrants/class-autogrants.js';
 import { PrerequisiteChecker } from '/systems/foundryvtt-swse/scripts/data/prerequisite-checker.js';
 import { resolveClassModel } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js';
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
@@ -110,6 +110,11 @@ export function buildClassGrantLedger(actor, classSelection, pendingState = {}) 
 
     ledger.classId = classModel.id || classModel.classId || null;
     ledger.className = classModel.name || null;
+
+    if (!receivesClassStartingPackage(actor, classModel)) {
+      SWSELogger.debug('[ClassGrantLedger] No starting package: not an initial class', { className: classModel.name });
+      return ledger;
+    }
 
     // Get raw grants from ClassAutoGrants (name-based lookup)
     const rawGrants = getClassAutoGrants(classModel.name);

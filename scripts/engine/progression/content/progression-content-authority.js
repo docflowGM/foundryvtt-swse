@@ -170,7 +170,7 @@ export class ProgressionContentAuthority {
     if (typeof ref === 'string') {
       return FeatRegistry.getById?.(ref) || FeatRegistry.getByName?.(ref) || null;
     }
-    return FeatRegistry.getById?.(ref.id || ref._id || ref.internalId) || FeatRegistry.getByName?.(ref.name || ref.label) || null;
+    return FeatRegistry.getById?.(ref.system?.canonicalFeatId || ref.id || ref._id || ref.internalId) || FeatRegistry.getByName?.(ref.name || ref.label) || null;
   }
 
   static resolveTalent(ref) {

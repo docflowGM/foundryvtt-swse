@@ -3366,7 +3366,7 @@
      "armor-proficiency-feats.test.mjs",
      "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "conditional-starting-feat-grants.test.mjs"
+     "class-starting-feat-invariant.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -19336,7 +19336,7 @@
      "ability-engine-acquisition.test.mjs",
      "attack-dialog-context-authority-correction.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "conditional-starting-feat-grants.test.mjs"
+     "class-starting-feat-invariant.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -28859,6 +28859,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "class-starting-feat-invariant.test.mjs",
      "conditional-starting-feat-grants.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -42590,6 +42591,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "class-starting-feat-invariant.test.mjs",
      "conditional-starting-feat-grants.test.mjs",
      "feat-tags-skill-completeness.test.mjs",
      "shake-it-off-condition-recovery.test.mjs"
@@ -54311,7 +54313,7 @@
      "ability-engine-acquisition.test.mjs",
      "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "conditional-starting-feat-grants.test.mjs"
+     "class-starting-feat-invariant.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

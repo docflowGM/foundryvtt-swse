@@ -18,6 +18,8 @@ import { ProgressionContentAuthority } from '../content/progression-content-auth
 import TalentCadenceEngine from '../talents/talent-cadence-engine.js';
 import { AbilityEngine } from '../../abilities/AbilityEngine.js';
 import { FeatEngine } from '../feats/feat-engine.js';
+import { CANONICAL_WEAPON_PROFICIENCY_ID, ownedWeaponGroups, startingFeatWeaponGroup } from '../../feats/legacy-weapon-proficiency-alias.js';
+import { SWSELogger } from '../../../utils/logger.js';
 
 const CHOICE_TYPES = Object.freeze({
   feat_choice: 'classFeatChoices',
@@ -130,11 +132,15 @@ function getOwnedClassSkillEntries(actor, selectedClassModel = null) {
 }
 
 function normalizeStartingFeature(feature, classModel) {
-  const name = feature?.name || feature?.label || String(feature || '').trim();
+  // A trailing "*" marks a conditional grant; its prerequisites come from the feat record itself.
+  const name = String(feature?.name || feature?.label || feature || '').trim().replace(/\*$/, '');
   if (!name) return null;
+  // One canonical Weapon Proficiency feat; the starting option is that feat with a fixed group.
+  const group = startingFeatWeaponGroup(name);
   return {
-    id: feature?.id || feature?._id || feature?.slug || name,
+    id: group ? `${CANONICAL_WEAPON_PROFICIENCY_ID}::${group}` : (feature?.id || feature?._id || feature?.slug || name),
     name,
+    weaponGroup: group,
     type: 'feat',
     sourceType: 'multiclass-starting-feat',
     classId: normalizeClassKey(classModel),
@@ -146,6 +152,11 @@ function normalizeStartingFeature(feature, classModel) {
       multiclassStartingFeat: true,
       locked: true,
       choiceEditable: false,
+      ...(group ? {
+        canonicalFeatId: CANONICAL_WEAPON_PROFICIENCY_ID,
+        startingFeatLabel: name,
+        selectedChoice: { group, value: group, label: name.replace(/^.*\((.*)\)$/, '$1') },
+      } : {}),
     },
   };
 }
@@ -171,7 +182,7 @@ function getStartingFeatOptions(classModel) {
   const byName = new Map();
   for (const feature of sourceFeatures) {
     const type = featureType(feature);
-    const name = normalizeName(feature);
+    const name = normalizeName(feature).replace(/\*$/, '');
     if (!name || NON_MATERIALIZED_FEATURES.has(name) || name === 'talent') continue;
     const isStartingFeatType = type === 'feat'
       || type === 'proficiency'
@@ -308,8 +319,16 @@ function evaluateStartingFeatOptions(actor, progressionSession, startingFeatOpti
   const available = [];
   const assessments = [];
 
+  // Groups already held: the actor's own entitlements plus earlier picks in this session (never the offered pool itself).
+  const heldGroups = ownedWeaponGroups(actor);
+  for (const entry of pending.selectedFeats) {
+    const choice = entry?.system?.selectedChoice ?? entry?.selectedChoice;
+    const group = choice?.group || (typeof choice === 'string' ? choice : null) || startingFeatWeaponGroup(entry?.name);
+    if (group) heldGroups.add(group);
+  }
+
   for (const option of startingFeatOptions) {
-    const resolved = ProgressionContentAuthority.resolveFeat?.(option?.id || option?.name)
+    const resolved = ProgressionContentAuthority.resolveFeat?.(option.weaponGroup ? CANONICAL_WEAPON_PROFICIENCY_ID : (option?.id || option?.name))
       || ProgressionContentAuthority.resolveFeat?.(option?.name)
       || null;
     if (!resolved) {
@@ -324,14 +343,15 @@ function evaluateStartingFeatOptions(actor, progressionSession, startingFeatOpti
     const candidate = {
       ...option,
       ...resolved,
+      name: option.weaponGroup ? option.name : (resolved.name || option.name),
       type: 'feat',
       system: {
-        ...(option?.system || {}),
         ...(resolved?.system || {}),
+        ...(option?.system || {}),
       },
     };
 
-    if (actorOwnsNonrepeatableFeat(actor, candidate)) {
+    if (option.weaponGroup ? heldGroups.has(option.weaponGroup) : actorOwnsNonrepeatableFeat(actor, candidate)) {
       assessments.push({
         name: candidate.name,
         legal: false,
@@ -352,6 +372,8 @@ function evaluateStartingFeatOptions(actor, progressionSession, startingFeatOpti
     if (legal) available.push(option);
   }
 
+  SWSELogger.debug('[MulticlassStartingFeat] options', { held: [...heldGroups], assessments });
+
   return { available, assessments };
 }
 
@@ -365,7 +387,7 @@ export function buildLevelUpEntitlementManifest(actor, progressionSession = null
   const startingFeatOptions = getStartingFeatOptions(classModel);
   const baseMulticlassStartingFeatRequired = context.isNewBaseClass
     && startingFeatOptions.length > 0
-    && ProgressionRules.multiclassExtraStartingFeatsEnabled?.() !== true;
+    && ProgressionRules.multiclassFullStartingFeatsEnabled?.() !== true;
   const selectedStartingFeat = (Array.isArray(progressionSession?.draftSelections?.feats)
     ? progressionSession.draftSelections.feats
     : []).find(isMulticlassStartingFeatSelection) || null;
@@ -374,7 +396,9 @@ export function buildLevelUpEntitlementManifest(actor, progressionSession = null
     : { available: [], assessments: [] };
   const multiclassStartingFeatWaived = baseMulticlassStartingFeatRequired
     && !selectedStartingFeat
-    && startingFeatEvaluation.available.length === 0;
+    && startingFeatEvaluation.available.length === 0
+    // Content that failed to resolve is a load problem, not an ineligible character: never waive on it.
+    && !startingFeatEvaluation.assessments.some(entry => entry.reason === 'feat-catalog-entry-unavailable');
   const multiclassStartingFeatRequired = baseMulticlassStartingFeatRequired
     && !multiclassStartingFeatWaived;
 

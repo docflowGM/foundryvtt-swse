@@ -77,7 +77,7 @@ import { SkillRegistry } from "/systems/foundryvtt-swse/scripts/engine/progressi
 import { getCanonicalBenefitText, getCanonicalContentAuthority, getCanonicalPrerequisiteText } from "/systems/foundryvtt-swse/scripts/data/authority/prerequisite-text-helpers.js";
 import { FeatChoiceResolver, normalizeFeatChoiceKey } from "/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-choice-resolver.js";
 import { PROGRESSION_RULES } from "/systems/foundryvtt-swse/scripts/engine/progression/data/progression-data.js";
-import { getClassAutoGrants } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/autogrants/class-autogrants.js";
+import { getClassAutoGrants, receivesClassStartingPackage } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/autogrants/class-autogrants.js";
 import { CANONICAL_SKILL_DEFS, skillDisplayLabel } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
 import { collectKnownForcePowers, collectKnownForceSecrets, collectKnownForceTechniques, forceKnowledgeEntryMatchesName, forceKnowledgeKey, resolveCanonicalForcePowerName } from "/systems/foundryvtt-swse/scripts/utils/force-knowledge.js";
 import { actorMeetsDroidSystemRequirement, resolveDroidSystemIdentity } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-part-schema.js";
@@ -3586,36 +3586,16 @@ function collectCoreClassStartingFeatNames(actor, pending = {}) {
         names.add(name);
     };
 
-    const addClassEntry = (entry) => {
-        if (!entry || Number(entry.level ?? 1) <= 0) return;
-        const model = resolveClassModel(entry);
-        const className = String(
-            model?.name || entry.name || entry.className || entry.classId || entry.id || ''
-        ).trim();
-        const classId = normalizeClassKey(model?.id || entry.classId || entry.id || className);
-        const classData = PROGRESSION_RULES?.classes?.[className]
-            || PROGRESSION_RULES?.classes?.[Object.keys(PROGRESSION_RULES?.classes || {}).find(key => normalizeClassKey(key) === classId)]
-            || null;
-
-        // Use every available SSOT for level-1 class route grants. Prestige
-        // prerequisites need to recognize grants whether the actor owns a feat
-        // item, stores it in progression data, or only carries a class item.
-        for (const feat of getClassAutoGrants(className)) add(feat);
-        for (const feat of classData?.startingFeats || []) add(feat);
-        for (const feat of model?.startingFeatures || []) add(feat);
-        for (const feat of model?.startingFeats || []) add(feat);
-        for (const feat of entry.system?.startingFeats || []) add(feat);
-        for (const feat of entry.system?.startingFeatures || []) add(feat);
-        for (const feat of entry.system?.grantedFeats || []) add(feat);
-        for (const feat of entry.system?.grantedProficiencies || []) add(feat);
-        for (const feat of entry.system?.grants?.startingFeats || []) add(feat);
-        for (const feat of entry.system?.grants?.grantedFeats || []) add(feat);
-        for (const feat of entry.system?.grants?.grantedProficiencies || []) add(feat);
-    };
-
-    for (const entry of collectBaseClassEntries(actor)) addClassEntry(entry);
+    // Owning a class proves nothing about its starting feats: the actor's own feat items do. Only a class being taken NOW,
+    // and only when it grants its whole package, contributes (conditional "*" grants come through the grant ledger).
     const pendingClass = getPendingClassEntry(pending);
-    if (pendingClass) addClassEntry(pendingClass);
+    if (pendingClass && receivesClassStartingPackage(actor, pendingClass)) {
+        const model = resolveClassModel(pendingClass);
+        const className = String(model?.name || pendingClass.name || pendingClass.className || '').trim();
+        for (const feat of getClassAutoGrants(className)) {
+            if (!String(feat).endsWith('*')) add(feat);
+        }
+    }
 
     return Array.from(names);
 }
