@@ -195,6 +195,7 @@ export class MentorRail {
         // The abort signal now reaches the reveal loop itself, so a superseded
         // line stops animating instead of merely having its completion ignored.
         signal,
+        revealed: options?.revealed === true,
         onComplete: () => {
           // [DEBUG] Callback execution logging
           mentorTrace(`[SWSE Mentor Debug] [Speak #${speakNum}] onComplete callback fired`, {
@@ -332,6 +333,10 @@ export class MentorRail {
       return false;
     }
 
+    // The same line, already read to its end, is being put back after a render
+    // replaced the rail: restore its finished translated form without retyping.
+    const alreadyRead = this.shell.mentor.animationState === 'complete' && this.shell.mentor.currentDialogue === text;
+
     // Mood is a paint-only attribute swap on the mounted rail.
     this.setMood(mood);
 
@@ -341,6 +346,7 @@ export class MentorRail {
     this.queueSpeak(text, mood, {
       bypassSuppression: true,
       source: message?.source ?? 'mentor-message',
+      revealed: alreadyRead,
     });
 
     return true;
@@ -419,7 +425,7 @@ export class MentorRail {
    */
   setMood(mood) {
     this.shell.mentor.mood = mood;
-    const region = this.shell.element?.querySelector('[data-region="mentor-rail"]');
+    const region = (this.shell.getRootElement?.() ?? this.shell.element)?.querySelector?.('[data-region="mentor-rail"]');
     if (region) {
       region.setAttribute('data-mood', mood);
       region.querySelector('.prog-mentor-rail')?.setAttribute('data-mood', mood);
@@ -560,7 +566,6 @@ export class MentorRail {
 
   /**
    * Called by shell._onRender() after every render.
-   * Restores static dialogue text if animation was complete before re-render.
    * Applies message-length classes for responsive text scaling.
    * @param {HTMLElement} regionEl
    */
@@ -569,18 +574,12 @@ export class MentorRail {
 
     this._syncIdentityFromSessionContext(regionEl);
 
-    const { currentDialogue, animationState } = this.shell.mentor;
+    const { currentDialogue } = this.shell.mentor;
     const textEl = regionEl.querySelector('[data-mentor-text]');
 
-    // Restore static text if animation was already complete (avoids re-animation).
-    // If a render replaced the rail while an animation was pending/typing, the
-    // template now has a plain-text fallback; immediately replay the queued
-    // animation against the live DOM instead of leaving the panel blank.
-    if (textEl && currentDialogue && animationState === 'complete') {
-      textEl.textContent = currentDialogue;
-    }
-
-    // Replay is NOT done here.
+    // Neither dialogue text nor replay is written here: the template already
+    // carries a plain-text fallback, and writing text again would strip the
+    // translated markup from a line that is on screen.
     //
     // The rail used to keep its own pendingDialogue and flush it from a
     // microtask, while MentorRecommendationController separately replayed its
