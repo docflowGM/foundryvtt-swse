@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `04d53aae75ba15dced63183c45e35d61ce75a632eee233c7b6973b8cd98c7f0a`
-- Tracked files: **8791**; directories: **682**; graph nodes: **8562**; graph edges: **30289**
+- Source tree digest: `1874b9eb6f05ac3ab88c6f36f85242010adcc3324fd038ea05ce7065af2bc467`
+- Tracked files: **8790**; directories: **682**; graph nodes: **8561**; graph edges: **30286**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,7 +10,7 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2258 |
-| `docs` | 1679 |
+| `docs` | 1678 |
 | `tests` | 1316 |
 | `data` | 1110 |
 | `assets` | 929 |
@@ -32,7 +32,7 @@
 
 | Domain | Files |
 |---|---:|
-| feats | 787 |
+| feats | 785 |
 | vehicles | 776 |
 | progression | 593 |
 | mentor-suggestion | 558 |
@@ -57,7 +57,7 @@
 | abilities-effects | 125 |
 | infrastructure | 115 |
 | assets | 110 |
-| governance | 91 |
+| governance | 92 |
 | holonet | 89 |
 | compendium-packs | 77 |
 | testing | 70 |
@@ -161,10 +161,10 @@ data/  (1110)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1679)
+docs/  (1678)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1406)
+  audits/  (1405)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)

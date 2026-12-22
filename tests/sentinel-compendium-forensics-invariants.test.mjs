@@ -47,7 +47,7 @@ const REPAIR_PATH = 'scripts/core/compendium-directory-click-repair.js';
   const forensics = read(FORENSICS_PATH);
   assert.match(
     forensics,
-    /SentinelEngine\.registerLayer\(\s*LAYER\s*,\s*\{\s*init:\s*_attachInstrumentation\s*\}\s*\)/,
+    /SentinelEngine\.registerLayer\(\s*LAYER\s*,\s*\{\s*init:\s*_attachInstrumentation\s*,\s*enabledByDefault:\s*false\s*\}\s*\)/,
     'sentinel-compendium-forensics.js must register itself via SentinelEngine.registerLayer(...) so Sentinel — not this module — decides whether/when it activates.'
   );
 
