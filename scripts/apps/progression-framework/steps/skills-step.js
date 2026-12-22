@@ -1406,6 +1406,29 @@ renderDetailsPanel(focusedItem) {
     };
   }
 
+  /**
+   * The trained picks in a creation draft that the step itself would no longer let the player train. Empty when the legal list cannot be
+   * established (the step then offers the full chart).
+   */
+  static async findUntrainableDraftSkills(shell) {
+    const draft = shell?.progressionSession?.draftSelections?.skills;
+    const picks = Array.isArray(draft) ? draft : (draft?.selected ?? draft?.trained ?? []);
+    const keys = picks.filter((p) => p?.trained !== false).map((p) => (typeof p === 'string' ? p : p?.key || p?.id || p?.skill)).filter(Boolean);
+    if (!keys.length) return [];
+    if (!SkillRegistry.isBuilt) await SkillRegistry.build?.();
+    const step = new SkillsStep({ stepId: 'skills' });
+    step._allSkills = (SkillRegistry.list?.() || []).map((skill) => step._normalizeSkillRecord(skill)).filter(Boolean);
+    step._isDroid = !!shell.progressionSession.draftSelections.droid;
+    const derived = step._deriveAvailableSkills(shell);
+    if (derived.mode === 'fallback-full-chart') return [];
+    const trainable = new Set(derived.skills.filter((s) => s.canTrain !== false).map((s) => s.id));
+    // The consolidated Athletics skill has no class-list entry of its own to check against.
+    return keys.filter((key) => step._skillLookupKey(key) !== 'athletics')
+      .map((key) => step._matchSkillsFromRefs([key]))
+      .filter((matches) => matches.length && !matches.some((s) => trainable.has(s.id)))
+      .map((matches) => matches[0].name);
+  }
+
   _pruneInvalidTrainedSkills(shell) {
     const trainableKeys = new Set();
     for (const skill of this._availableSkills || []) {
