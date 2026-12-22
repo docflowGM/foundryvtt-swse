@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `1874b9eb6f05ac3ab88c6f36f85242010adcc3324fd038ea05ce7065af2bc467`
-- Tracked files: **8790**; directories: **682**; graph nodes: **8561**; graph edges: **30286**
+- Source tree digest: `7ab460d94f5d55c83a4fb1dcddf6f83431238a8bc459016b44072b662f1dc420`
+- Tracked files: **8790**; directories: **682**; graph nodes: **8561**; graph edges: **30287**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -57,8 +57,8 @@
 | abilities-effects | 125 |
 | infrastructure | 115 |
 | assets | 110 |
-| governance | 92 |
-| holonet | 89 |
+| governance | 91 |
+| holonet | 90 |
 | compendium-packs | 77 |
 | testing | 70 |
 | data-registries | 66 |
