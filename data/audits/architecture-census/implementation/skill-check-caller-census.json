@@ -366,7 +366,7 @@
   },
   {
    "file": "scripts/engine/talent/sentinel-talent-actions.js",
-   "line": 339,
+   "line": 350,
    "kind": "canonicalEntry",
    "enclosing": "promptForceHaze",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -376,7 +376,7 @@
   },
   {
    "file": "scripts/engine/talent/sentinel-talent-actions.js",
-   "line": 386,
+   "line": 397,
    "kind": "canonicalEntry",
    "enclosing": "promptDampenPresence",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -566,7 +566,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6487,
+   "line": 6581,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -576,7 +576,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6549,
+   "line": 6643,
    "kind": "skillUseEntry",
    "enclosing": "_runCanonicalExtraSkillUse",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -586,7 +586,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6552,
+   "line": 6646,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalExtraSkillUse",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -596,7 +596,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6929,
+   "line": 6931,
    "kind": "canonicalEntry",
    "enclosing": "_executeSkillActionCombatWorkflow",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -606,13 +606,23 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 7181,
+   "line": 7183,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalCombatAction",
    "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "actor-shell",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/sheets/v2/character-sheet/grapple-workflow.js",
+   "line": 123,
+   "kind": "independentD20",
+   "enclosing": "rollManualCheck",
+   "responsibility": "NOT_SKILL_COMBAT",
+   "domainOwner": "actor-shell",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
   },
   {
    "file": "scripts/sheets/v2/vehicle-sheet/crew-skill-router.js",
