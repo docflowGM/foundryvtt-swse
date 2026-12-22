@@ -381,6 +381,7 @@ export class TalentStep extends ProgressionStepPlugin {
   /** Single entry point for "the player focused talent X" — every click/keyboard path funnels through here so there is exactly one render call per interaction. */
   _focusTalentAndRender(talentId, shell) {
     if (!talentId) return;
+    this._resetDetailsScrollFor(`talent:${talentId}`, shell);
     this._focusedTalentId = talentId;
     this._renderFocusPreservingScroll(shell);
   }
@@ -759,7 +760,25 @@ export class TalentStep extends ProgressionStepPlugin {
   // Stage Navigation
   // ---------------------------------------------------------------------------
 
+  /** A different tree or talent starts the details rail at its top; re-rendering the same one keeps the reader's place. */
+  _resetDetailsScrollFor(identity, shell) {
+    if (identity === this._detailsIdentity) return;
+    this._detailsIdentity = identity;
+    const root = shell?.getRootElement?.() ?? shell?.element ?? shell?._inlineElement;
+    const host = root?.querySelector?.('[data-region="details-panel"]');
+    if (!host) return;
+    // Reset before scroll positions are captured, so no restore pass can bring the old offset back.
+    for (const node of [host, ...(host.querySelectorAll?.('*') ?? [])]) node.scrollTop = 0;
+  }
+
+  /** A recommendation counts as evaluated only when eligibility was actually computed (quick browser hints carry null). */
+  _evaluatedTreeRecommendation(tree) {
+    const found = this._treeRecommendationById.get(tree?.id) || this._treeRecommendationById.get(tree?.name) || null;
+    return Number.isFinite(found?.legalChoiceCount) ? found : null;
+  }
+
   _focusTree(treeId, shell, { speak = true } = {}) {
+    this._resetDetailsScrollFor(`tree:${treeId}`, shell);
     this._focusedTreeId = treeId;
     if (speak) this._speakTreeMentorCommentary(treeId, shell);
     // Tree-browser focus, like talent focus, changes what renderDetailsPanel()
@@ -775,11 +794,10 @@ export class TalentStep extends ProgressionStepPlugin {
     if (this._lastMentorTreeSpeechId === treeKey) return;
     this._lastMentorTreeSpeechId = treeKey;
 
-    const recommendation = this._treeRecommendationById.get(tree?.id) || this._treeRecommendationById.get(tree?.name) || null;
+    const recommendation = this._evaluatedTreeRecommendation(tree);
     const mentorRead = this._buildMentorTreeCommentary(tree, shell, recommendation);
     if (!mentorRead?.text) return;
 
-    shell.mentorRecommendations?.presentGuidance?.({ text: mentorRead.text });
     try {
       shell.mentorRecommendations?.presentGuidance({ text: mentorRead.text, mood: mentorRead.tone || 'thoughtful' });
     } catch (_err) {
@@ -2382,9 +2400,10 @@ export class TalentStep extends ProgressionStepPlugin {
         const visual = this._getTreeVisualIdentity(tree);
         const nodeCount = tree.talentCount || (tree.talentNames || []).length || (tree.talentIds || []).length;
         const investmentCount = this._getTreeInvestmentCount(tree, committedTalents, context?.shell?.actor);
-        const treeRecommendation = this._treeRecommendationById.get(tree.id) || this._treeRecommendationById.get(tree.name) || null;
-        const isSuggested = !!treeRecommendation?.isTopSuggestion || this._suggestedTrees.some(s => s.id === tree.id);
-        const cardSlotType = tree.category === 'droid' || tree.tags?.includes('class-only') ? 'class' : 'heroic';
+        const treeRecommendation = this._evaluatedTreeRecommendation(tree);
+        const isSuggested = !!treeRecommendation?.isTopSuggestion;
+        // Access is the slot being filled, not a property inferred from the tree's category or tags.
+        const cardSlotType = this._slotType === 'class' ? 'class' : 'heroic';
         return {
           // Use canonical tree.id field (normalized trees always have this)
           id: tree.id,
@@ -3005,9 +3024,8 @@ export class TalentStep extends ProgressionStepPlugin {
       const committedTalents = shell?.progressionSession?.draftSelections?.talents || [];
       const investmentCount = this._getTreeInvestmentCount(tree, committedTalents, shell?.actor);
       const nodeCount = tree.talentCount || (tree.talentNames || []).length || (tree.talentIds || []).length;
-      const treeRecommendation = this._treeRecommendationById.get(tree.id) || this._treeRecommendationById.get(tree.name) || null;
-      const isSuggested = !!treeRecommendation?.isTopSuggestion || this._suggestedTrees.some(s => s.id === tree.id);
-      const cardSlotType = tree.category === 'droid' || tree.tags?.includes('class-only') ? 'class' : 'heroic';
+      const treeRecommendation = this._evaluatedTreeRecommendation(tree);
+      const cardSlotType = this._slotType === 'class' ? 'class' : 'heroic';
       const mentorRead = this._buildMentorTreeCommentary(tree, shell, treeRecommendation);
       return {
         template: 'systems/foundryvtt-swse/templates/apps/progression-framework/details-panel/talent-tree-details.hbs',
@@ -3015,15 +3033,12 @@ export class TalentStep extends ProgressionStepPlugin {
           tree,
           treeId: tree.id,
           treeName: tree.name,
-          summary: this._truncateDisplayText(this._getTreeDescription(tree) || `${tree.name} talent tree. Open the holomap to inspect legal talents and prerequisite paths.`, 320),
+          summary: this._truncateDisplayText(this._getTreeDescription(tree) || `${tree.name} talent tree. Open the holomap to inspect legal talents and prerequisite paths.`, 220),
           nodeCount,
           investmentCount,
-          isSuggested,
+          isSuggested: !!treeRecommendation?.isTopSuggestion,
+          isEvaluated: treeRecommendation !== null,
           legalChoiceCount: treeRecommendation?.legalChoiceCount ?? null,
-          recommendationLabel: treeRecommendation?.label || '',
-          recommendationReason: treeRecommendation?.reason || '',
-          recommendationTalentName: treeRecommendation?.topTalentName || '',
-          recommendationReasons: treeRecommendation?.reasons || [],
           mentorRead,
           slotTypeLabel: cardSlotType === 'class' ? 'Class' : 'Heroic',
           visualKey: visual.key,
@@ -3032,11 +3047,6 @@ export class TalentStep extends ProgressionStepPlugin {
           visualMotion: visual.motion,
           visualSignal: visual.signal,
           visualThemeClass: visual.themeClass,
-          statusText: isSuggested
-            ? `Your mentor currently sees this tree as a strong fit. ${treeRecommendation?.topTalentName ? `${treeRecommendation.topTalentName} is the cleanest legal next pick from this tree.` : ''}`
-            : (investmentCount > 0
-              ? 'You already have momentum in this discipline. Opening the holomap will show the next legal branches.'
-              : 'This discipline is available. Opening the holomap will reveal legal activations and locked future branches.'),
         },
       };
     }
