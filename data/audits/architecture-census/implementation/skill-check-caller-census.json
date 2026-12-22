@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "1e74639406bc39dd5f0a5de8bef5233ba4933d4e",
+ "reachabilityCommit": "9baa6438891f01701e71e56d77ff8ed3da9250b1",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -566,7 +566,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6581,
+   "line": 6582,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -576,7 +576,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6643,
+   "line": 6644,
    "kind": "skillUseEntry",
    "enclosing": "_runCanonicalExtraSkillUse",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -586,7 +586,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6646,
+   "line": 6647,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalExtraSkillUse",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -596,7 +596,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6931,
+   "line": 7024,
    "kind": "canonicalEntry",
    "enclosing": "_executeSkillActionCombatWorkflow",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -606,23 +606,13 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 7183,
+   "line": 7276,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalCombatAction",
    "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "actor-shell",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
-  },
-  {
-   "file": "scripts/sheets/v2/character-sheet/grapple-workflow.js",
-   "line": 122,
-   "kind": "independentD20",
-   "enclosing": "rollManualCheck",
-   "responsibility": "NOT_SKILL_COMBAT",
-   "domainOwner": "actor-shell",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
   },
   {
    "file": "scripts/sheets/v2/vehicle-sheet/crew-skill-router.js",
