@@ -64,7 +64,8 @@ test('every data-action in the two templates has a handler (step plugin or the s
   const shellSrc = read('scripts/apps/progression-framework/shell/progression-shell.js');
   const actions = new Set();
   for (const tpl of [gallery, review]) for (const m of tpl.matchAll(/data-action="([^"]+)"/g)) actions.add(m[1]);
-  assert.deepEqual([...actions].sort(), ['previous-step', 'profile-apply', 'profile-filter-class', 'profile-resolve', 'profile-select-template']);
+  // profile-back-to-setup: "Back to Character Setup" (returns to the completed splash; galactic-profile-back-to-setup.test.mjs).
+  assert.deepEqual([...actions].sort(), ['previous-step', 'profile-apply', 'profile-back-to-setup', 'profile-filter-class', 'profile-resolve', 'profile-select-template']);
   for (const action of actions) {
     const inStep = step.includes(`action === '${action}'`);
     const inShell = new RegExp(`'${action}'\\(e, t\\)`).test(shellSrc);
