@@ -1,13 +1,26 @@
-# Shakedown backlog: tracked, not done in PR #1254 (2026-12-22)
+# Shakedown backlog — final disposition for PR #1254 (updated 2026-12-22)
 
-These items are listed so that nothing drops out of the backlog. Each needs either owner input or live Foundry access.
+Statuses:
+- **FIXED:** implemented, with automated verification.
+- **LIVE ACCEPTANCE REQUIRED:** implemented; real Foundry execution not yet verified.
+- **OWNER DECISION REQUIRED:** a ruling or approval is missing.
+- **DEFERRED:** documented for a later workstream; owner acknowledgement needed.
 
-| # | Item | Status / why it is open | Next action |
+Nothing is FIXED merely because it is documented.
+
+| # | Item | Status | Evidence / remaining action |
 |---|---|---|---|
-| 1 | **Store: slug document ids** | Fault isolation is done; the root cause is unconfirmed. 1,229 documents in 35 packs use ids like `weapon-war-sword`. If Foundry v14 rejects them, those packs report "identities unreliable" and their stock cannot be bought. | Run the console check in `docs/audits/store-catalog-fault-isolation-2026-12-21.md`. If confirmed, approve an identity migration (new 16-character ids plus every UUID reference, including existing world actors). |
-| 2 | **Armor / encumbrance speed penalties not applied** | ModifierEngine emits typed `speed.base` penalties (e.g. Battle Armor −2), but `system.derived.speed.total` never includes them. The sheet shows them as "Not applied to speed (engine gap)". | Ruled (SPD-RD-001..003) and implemented; AMEND-24 approved and recorded (`docs/audits/proposed-p5c-ratchet-amendment-24.md`). SPD-RD-004 resolved and implemented; SPD-LIM-001 closed. Open: SPD-LIM-002 (droid locomotion not modelled as movement modes, so a flying droid's heavy-load flight ban isn't enforced). |
-| 3 | **Credit-settlement concurrency** ("Credit adjustment already in progress", Yarek chargen) | Not addressed. `credit-grant-settlement.js` can race a second settlement while one is in flight. | Serialize settlement through the existing TransactionEngine lock, with a regression test. Planned as a separate PR because it is credit/transaction code. |
-| 4 | **Feat / talent suggestion engine context** | Not addressed: `BuildIntent` ignores pending class and attributes; `CandidatePoolBuilder` re-filters without pending selections; IdentityEngine primitive registries are not initialized at startup; talent suggestions report "no allowed trees for talent slot class". | A suggestion-context PR, kept advisory. Legality is unaffected (selection and finalization revalidate). |
-| 5 | **Dark Side explicit maximum** | A positive `system.darkSide.max` is treated as an intentional override, as before. No runtime path writes one (imports and the migration write 0 = derive), so a stale value can only come from manual or legacy data. | Owner policy: keep honouring it, or add a GM-visible "override active" marker. |
-| 6 | **Dark Side score above maximum** | `DSPEngine.getNextValue` does not cap at the maximum. The tracker reports it; the rules are unchanged. | Owner rules ruling (register). |
-| 7 | **Live Foundry acceptance (v13 / v14)** | Not possible from this environment. | Yarek replay: Store open and purchase; Ride +4 (Misc +2); Fortitude 15 (Misc +2); Wisdom Misc −2; ability dialogs; Knack under Fortune; Dark Side 0–9 gradient and clicks as player and GM; HP / Force gauges, Temp HP and animations; Summary portrait and readiness; Talent List-view chains. |
+| 1 | **Store: slug document ids** (War Sword) | **OWNER DECISION REQUIRED** + **LIVE ACCEPTANCE REQUIRED** — merge-relevant | Fault isolation and fail-closed purchasing are FIXED (store-catalog tests). The root cause is strongly indicated but not live-confirmed: 1,229 non-16-character ids in 33 packs (`docs/audits/store-compendium-identity-investigation-2026-12-22.md`). Next: run the §4 console check (v13 and v14). If confirmed, approve the §5 migration as its own workstream. Until then most Store stock is expected to be unpurchasable live. |
+| 2 | **Movement / encumbrance** (SPD-RD-001..004) | **FIXED** + **LIVE ACCEPTANCE REQUIRED** | AMEND-24 recorded; SPD-LIM-001 closed. `tests/spd-rd-001-movement-encumbrance.test.mjs` (12). |
+| 2a | SPD-LIM-002: droid locomotion not modelled as movement modes | **DEFERRED** (engineering) | A flying-locomotion droid's speed isn't recognised as a fly speed, so the heavy-load flight ban is not enforced for it. Hover droids already match the ruling. Owner acknowledgement needed. |
+| 3 | **Credit-settlement concurrency** ("Credit adjustment already in progress") | **FIXED** + **LIVE ACCEPTANCE REQUIRED** | Single-flight per grant; the render hook skips in-flight grants. `progression-credit-settlement` #11, against the real TransactionEngine: paid once, record COMPLETED, no warning; repeated requests make no second payment or ledger entry; distinct grants are both paid. |
+| 4a | Suggestions: BuildIntent ignored the pending class and attributes | **FIXED** | `tests/suggestion-pending-context.test.mjs` #1 |
+| 4b | Suggestions: cache hash blind to the pending class (`classId`) and attributes (`abilityIncreases`) | **FIXED** | same file, #2 |
+| 4c | Suggestions: CandidatePoolBuilder re-filtered the legal pool against the bare actor | **FIXED** | same file, #3 (the feat step declares its pool pre-validated) |
+| 4d | Suggestions: "No allowed trees for talent slot class" | **FIXED** | same file, #4 (reproduces the symptom, then the fix) |
+| 4e | Suggestions: `IdentityEngine.initialize()` never called ("primitive registries not initialized") | **OWNER DECISION REQUIRED** | Wiring it activates observed-behaviour bias in feat/talent ranking and offers multiclass/prestige survey Q2, which is intentionally not offered today. A behaviour change in owner-approved surfaces, not a narrow fix. |
+| 4f | Suggestions: live ranking quality (Yarek: Scoundrel, Dex 14 / Cha 18) | **LIVE ACCEPTANCE REQUIRED** | Offline tests prove the context reaches the engine; ranking quality needs a live look. |
+| 5 | **Dark Side explicit maximum** | **OWNER DECISION REQUIRED** | Mechanics unchanged: a positive `system.darkSide.max` is honoured as an intentional override. No runtime path writes one. Options: keep, or add a GM-visible "override active" marker. |
+| 6 | **Dark Side score above maximum** | **OWNER DECISION REQUIRED** | Not clamped: earned points are never silently removed. The tracker reports the overflow. A rules ruling is needed. |
+| 7 | **Live Foundry acceptance (v13 primary, v14 secondary)** | **LIVE ACCEPTANCE REQUIRED** | `docs/audits/pr-1254-live-acceptance-checklist.md` |
+| 8 | **Repository protection for `main`** | **OWNER DECISION REQUIRED** (settings) | `main` has no branch protection or ruleset. The documented sole-maintainer mode needs `rolling-system-validation` required and up to date, merge restricted to the owner, no bypass, and no force pushes or deletions. Only the owner can change repository settings. |
