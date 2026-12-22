@@ -953,6 +953,7 @@ export class ProgressionFinalizer {
         ...(_actor?.system?.progression?.classSkillSources || []).filter((entry) => entry?.source !== 'background'),
         ...backgroundClassSkillSources(pendingBackgroundContext, skillDisplayLabel),
       ];
+      Object.assign(set, await SkillsLanguagesPlanBuilder.buildBackgroundLanguagesSet({ actor: _actor, background: pendingBackgroundContext }));
       return set;
     }
     if (!background) throw new Error('Choose a background before confirming.');

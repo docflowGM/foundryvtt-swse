@@ -67,4 +67,23 @@ const OWN = 'knowledgeTactics';
 const knowledge = (actor) => KNOWLEDGE_SKILL_KEYS.filter((k) => k !== OWN && actor.system.skills[k]?.classSkill === true);
 const offered = (shell) => Object.create(SkillsStep.prototype)._getBackgroundSkillRefs(shell);
 
-export { ANY, BackgroundRegistry, BackgroundStep, F, FLAG, KNOWLEDGE_SKILL_KEYS, OWN, S, SETTINGS, SkillState, all, answer, apply, applyBg, assessChargenLegality, character, finish, knowledge, levelUp, offered, open, prompts };
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const mergeObject = (target, source) => { for (const [k, v] of Object.entries(source)) { if (isObject(v) && isObject(target[k])) mergeObject(target[k], v); else target[k] = structuredClone(v); } };
+/** Like a Foundry document update: dotted paths, and object values MERGE into what is there (arrays replace). */
+const foundryUpdate = (actor, set) => {
+  for (const [path, value] of Object.entries(set)) {
+    const keys = path.split('.'); const last = keys.pop();
+    let node = actor; for (const key of keys) node = node[key] ??= {};
+    if (isObject(value) && isObject(node[last])) mergeObject(node[last], value); else node[last] = structuredClone(value);
+  }
+  return actor;
+};
+/** Replaces a finished character's background through the real single-step plan. */
+const replaceBackground = async (actor, id, ...answers) => {
+  const ctx = open({ actor });
+  answer(...answers);
+  await ctx.step.onItemCommitted(id, ctx.shell);
+  return foundryUpdate(actor, await F._compileSingleStepBackgroundSet(actor, ctx.session.draftSelections));
+};
+
+export { ANY, BackgroundRegistry, BackgroundStep, F, FLAG, KNOWLEDGE_SKILL_KEYS, OWN, S, SETTINGS, SkillState, all, answer, apply, applyBg, assessChargenLegality, character, finish, foundryUpdate, knowledge, levelUp, offered, open, prompts, replaceBackground };

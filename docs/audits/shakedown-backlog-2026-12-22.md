@@ -34,7 +34,7 @@ Nothing is FIXED merely because it is documented.
 |---|---|
 | `WPN-RNG-001` (DH-23 range), `BG-RQ-001` (background Knowledge) | Ruled 2026-12-22, see the rules register |
 | `BG-RQ-002` (Academic +2 on untrained Knowledge checks) | Ruled 2026-12-22, see the rules register |
-| Changing a finished character's background can leave the old background's languages, passive effects and flat bonuses saved on the character | **DEFERRED** (engineering, seen in code, not yet reproduced) |
+| Changing a finished character's background left the old background's flat bonus, event ability and labels on the character; homeworld languages were never saved | Reproduced and fixed offline; remaining risks in `background-replacement-reconciliation.md` |
 | Galactic Profiles apply a background without asking for its class-skill pick | **DEFERRED** (engineering, seen in code, not yet reproduced) |
 | `WPN-RNG-LIM-001`, `WPN-MOD-LIM-001`, `ABIL-DECL-LIM-001`, `REACT-ABIL-LIM-001` (rules register) | **OWNER DECISION REQUIRED** (protected-file amendments) |
 | Archetype affinity in suggestions: `system.details.class` is never written, template archetype names match no id, `PrestigeLayerRegistry` is never initialized | **OWNER DECISION REQUIRED** (changes recommendation scoring) |

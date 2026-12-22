@@ -7,6 +7,7 @@
  * ProgressionContentAuthority to resolve granted chargen languages.
  */
 
+import { reconcileBackgroundLanguages } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-reconciliation.js';
 import { ProgressionContentAuthority } from '/systems/foundryvtt-swse/scripts/engine/progression/content/progression-content-authority.js';
 import { ChargenRules } from '/systems/foundryvtt-swse/scripts/engine/chargen/ChargenRules.js';
 import { getStartingClassSkillEntries } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/levelup-entitlement-manifest.js';
@@ -266,13 +267,20 @@ export class SkillsLanguagesPlanBuilder {
   static async buildLanguagesSet({ actor, selections = {}, sessionState = {} } = {}) {
     const set = {};
     const selectedLanguageEntries = Array.isArray(selections.languages) ? selections.languages : [];
+    const backgroundSelection = ChargenRules.backgroundsEnabled() ? (selections.background || null) : null;
     let grantedLanguageEntries = [];
+    let ownedByBackground = [];
     if (sessionState.mode === 'chargen') {
       try {
         grantedLanguageEntries = await ProgressionContentAuthority.getGrantedLanguageEntries({
           speciesSelection: selections.species,
-          backgroundSelection: selections.background,
+          backgroundSelection,
         }) || [];
+        const others = [...(await ProgressionContentAuthority.getGrantedLanguageEntries({ speciesSelection: selections.species }) || []), ...selectedLanguageEntries];
+        ownedByBackground = reconcileBackgroundLanguages({
+          known: others.map(languageName).filter(Boolean),
+          granted: backgroundSelection ? await ProgressionContentAuthority.getBackgroundLanguageNames(backgroundSelection) : [],
+        }).owned;
       } catch (_err) {
         grantedLanguageEntries = [];
       }
@@ -287,7 +295,30 @@ export class SkillsLanguagesPlanBuilder {
     const existingLanguageIds = sessionState.mode === 'levelup' ? extractActorLanguageIds(actor) : [];
     set['system.languages'] = Array.from(new Set([...existingLanguageNames, ...languageNames]));
     set['system.languageIds'] = Array.from(new Set([...existingLanguageIds, ...languageIds]));
+    // A character that was reset keeps its flags, so an old record is replaced even by an empty one.
+    if (sessionState.mode === 'chargen' && (ownedByBackground.length || actor?.flags?.['foundryvtt-swse']?.backgroundGrantedLanguages)) {
+      set['flags.foundryvtt-swse.backgroundGrantedLanguages'] = ownedByBackground;
+    }
     return set;
+  }
+
+  /** Languages after a background is applied to a finished character: the new one's are added, the ones only the old one added go. */
+  static async buildBackgroundLanguagesSet({ actor, background }) {
+    const known = extractActorLanguageNames(actor);
+    const result = reconcileBackgroundLanguages({
+      known,
+      owned: actor?.flags?.['foundryvtt-swse']?.backgroundGrantedLanguages || [],
+      granted: await ProgressionContentAuthority.getBackgroundLanguageNames(background),
+    });
+    if (!result.added.length && !result.removed.length) return {};
+    const idOf = async (name) => languageId(await ProgressionContentAuthority.resolveLanguage(name)) || name;
+    const dropped = new Set([...result.removed, ...(await Promise.all(result.removed.map(idOf)))]);
+    const ids = extractActorLanguageIds(actor).filter((id) => !dropped.has(id));
+    return {
+      'system.languages': result.languages,
+      'system.languageIds': Array.from(new Set([...ids, ...(await Promise.all(result.added.map(idOf)))])),
+      'flags.foundryvtt-swse.backgroundGrantedLanguages': result.owned,
+    };
   }
 
   static async buildSet({ actor, selections = {}, sessionState = {}, levelUpManifest = null } = {}) {
