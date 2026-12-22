@@ -1255,10 +1255,13 @@
 }
 
 .prog-intro-surface--actor-v2 .big-banner {
+  /* `inset` is a shorthand: it must precede top/left or it resets them to auto
+     and the banner collapses into the top-left corner (clipped to "SLATED"). */
+  inset: auto;
   top: 42%;
   left: 50%;
-  inset: auto;
   transform: translate(-50%, -50%);
+  white-space: nowrap;
   padding: 14px 34px;
   font-family: var(--font-display);
   font-size: 48px;

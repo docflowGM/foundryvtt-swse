@@ -43,6 +43,19 @@ assert.match(scoped, /\.prog-intro-surface--droid-v2 \.screen-inner\s*\{[^}]*hei
 assert.match(scoped, /position:\s*sticky;\s*bottom:\s*0;/,
   'Continue actions must stay accessible at the bottom of the scrollable screen');
 
+// Translation banner: `inset: auto` after top/left resets them and pins the banner to the
+// top-left corner. The shorthand must come first so the centering offsets survive.
+const bannerRule = css.match(/\.prog-intro-surface--actor-v2 \.big-banner\s*\{([^}]*)\}/);
+assert.ok(bannerRule, 'actor-v2 .big-banner base rule must exist');
+const bannerBody = bannerRule[1];
+const insetAt = bannerBody.search(/(^|\s)inset:\s*auto/);
+const topAt = bannerBody.search(/(^|\s)top:\s*42%/);
+const leftAt = bannerBody.search(/(^|\s)left:\s*50%/);
+assert.ok(insetAt >= 0 && topAt > insetAt && leftAt > insetAt,
+  'inset: auto must precede top/left in .big-banner so centering is not reset');
+assert.match(bannerBody, /transform:\s*translate\(-50%,\s*-50%\)/);
+assert.match(bannerBody, /white-space:\s*nowrap/, 'Banner text must not wrap when centered');
+
 // No changes to source data, splash animation, or progression behavior.
 assert.ok(!scoped.includes('display: none'), 'Do not hide splash panels to make the frame fit');
 console.log('progression-intro-datapad-containment: all assertions passed');
