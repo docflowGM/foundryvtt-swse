@@ -1181,8 +1181,8 @@ export class ModifierEngine {
     try {
       const encState = EncumbranceEngine.calculateEncumbrance(actor);
 
-      // Only apply modifiers for heavy load or overloaded states
-      if (!encState || (encState.state !== 'heavy' && encState.state !== 'overloaded')) {
+      // Only heavy load or worse carries penalties (SPD-RD-001: -10 to seven skills; Dexterity loss only when overloaded).
+      if (!encState || !['heavy', 'overloaded', 'beyond'].includes(encState.state)) {
         return modifiers;
       }
 
@@ -1210,24 +1210,7 @@ export class ModifierEngine {
         }
       }
 
-      // Speed penalty (if applicable)
-      if (encState.speedMultiplier !== 1) {
-        try {
-          modifiers.push(createModifier({
-            source: ModifierSource.ENCUMBRANCE,
-            sourceId: `encumbrance.${encState.state}`,
-            sourceName: `Encumbrance (${encState.label})`,
-            target: 'speed.base',
-            type: ModifierType.PENALTY,
-            value: Math.round((encState.speedMultiplier - 1) * 100), // As percentage
-            enabled: true,
-            priority: 10,
-            description: `${encState.label} speed`
-          }));
-        } catch (err) {
-          swseLogger.warn(`Failed to create encumbrance speed modifier:`, err);
-        }
-      }
+      // Speed: resolved once by the movement resolver (SPD-RD-001); no percentage speed modifier here.
 
       // Meta-modifier for dexterity loss (special handling in DefenseCalculator)
       if (encState.removeDexToReflex === true) {
@@ -1370,7 +1353,6 @@ export class ModifierEngine {
       let hasImprovedArmoredDefense = isProficient && (talentFlags.improvedArmoredDefense === true || hasNamedTalent('Improved Armored Defense'));
       let hasArmorMastery = isProficient && (talentFlags.armorMastery === true || hasArmorSpecialistArmorMasteryItem);
       const hasSecondSkin = isProficient && hasNamedTalent('Second Skin');
-      const hasJuggernaut = isProficient && hasNamedTalent('Juggernaut');
 
       // ===== DEFENSE CONTRIBUTION =====
       // DefenseCalculator is the single source of truth for armor Reflex/Fortitude
@@ -1414,44 +1396,9 @@ export class ModifierEngine {
       // armorUsageEffects authority -- it also covers active Energy
       // Shields, which this equippedArmor lookup deliberately excludes.
 
-      // ===== SPEED PENALTY =====
-      let speedPenalty = armorSystem.speedPenalty || 0;
-      // Apply SWSE standard speed penalties if not specified
-      if (speedPenalty === 0) {
-        const baseSpeed = actor.system?.derivedSpeed?.base || actor.system?.speed || 6;
-        if (baseSpeed >= 6) {
-          if (armorType === 'medium') {
-            speedPenalty = -2;
-          } else if (armorType === 'heavy') {
-            speedPenalty = -4;
-          }
-        }
-      } else {
-        // Negate the penalty for modifier (which adds to speed)
-        speedPenalty = -speedPenalty;
-      }
-
-      if (hasJuggernaut) {
-        speedPenalty = 0;
-      }
-
-      if (speedPenalty !== 0) {
-        try {
-          modifiers.push(createModifier({
-            source: ModifierSource.ITEM,
-            sourceId: armorId,
-            sourceName: `${armorName} (Speed Penalty)`,
-            target: 'speed.base',
-            type: ModifierType.PENALTY,
-            value: speedPenalty, // Negative value
-            enabled: true,
-            priority: 30,
-            description: `${armorName} reduces speed by ${Math.abs(speedPenalty)} squares`
-          }));
-        } catch (err) {
-          swseLogger.warn(`Failed to create armor speed modifier:`, err);
-        }
-      }
+      // ===== SPEED =====
+      // Armor movement restriction is resolved once, with carried load, by scripts/engine/encumbrance/movement-resolver.js
+      // (owner ruling SPD-RD-001, P5C-RATCHET-AMEND-24). No speed.base modifier is emitted here (it was never applied and used the wrong values).
 
       // ===== LEGACY REFLEX EQUIPMENT BONUS (deprecated ambiguous field) =====
       // Also handled by resolveArmorData() and DefenseCalculator.  Keeping it in

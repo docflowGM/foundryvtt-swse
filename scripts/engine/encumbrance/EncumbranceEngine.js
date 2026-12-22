@@ -1,30 +1,25 @@
 /**
  * Encumbrance Engine — Weight & Load Calculation
  *
- * Calculates character encumbrance based on:
- * 1. Total carried weight in kg (all carried gear incl. unworn armor; see calculateCarriedWeight)
- * 2. Strength-based carrying capacity
- * 3. Load category (light/medium/heavy/overloaded)
- * 4. Movement and skill penalties from encumbrance
+ * SWSE Core Rulebook p. 140 / p. 159 (owner ruling SPD-RD-001, 2026-12-22). Effective Strength, kilograms:
+ * - Normal: up to the heavy-load threshold (Str / 2)^2.
+ * - Heavy load: above the threshold, up to the normal lift Str^2 x 0.5.
+ *     -10 to Acrobatics, Climb, Endurance, Initiative, Jump, Stealth, Swim; movement three-quarters (rounded down, squares);
+ *     running limited to 3x reduced speed; no flying. Dexterity bonus to Reflex is kept.
+ * - Overloaded: above the normal lift, up to the strained lift Str^2. Moves at most 1 square per round as a full-round action and loses
+ *     the Dexterity bonus to Reflex. (The -10 skill penalty is kept while overloaded: SPD-RD-003.)
+ * - Beyond the strained lift: cannot be lifted (reported, same restrictions as overloaded).
  *
- * SWSE Rules:
- * - Light Load: 0 to capacity (Str×10)
- * - Medium Load: capacity+1 to capacity×2 (Str×20)
- * - Heavy Load: capacity×2+1 to capacity×3 (Str×30)
- * - Overloaded: capacity×3+1 and beyond
- *
- * Effects:
- * - Light/Medium: No penalties
- * - Heavy: -1 speed penalty, remove Dex bonus from Reflex
- * - Overloaded: -2 speed penalty, remove Dex bonus, skill penalties
- *
- * Integration:
- * - Speed penalties register as modifiers to speed.base
- * - Skill penalties register as modifiers to skill.* domains
- * - Reflex Dex removal handled separately
+ * Movement itself is resolved once by resolveMovement() (armor + load restrictions do not stack); this engine reports the load state.
+ * Skill penalties and Dexterity loss reach the sheet through ModifierEngine._getEncumbranceModifiers (typed modifiers).
  */
 
 import { calculateCarryingCapacity } from "/systems/foundryvtt-swse/scripts/utils/math-utils.js";
+import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
+
+/** Skills a heavy load penalizes (-10), Core p. 140. */
+export const HEAVY_LOAD_SKILLS = Object.freeze(['acrobatics', 'climb', 'endurance', 'initiative', 'jump', 'stealth', 'swim']);
+export const HEAVY_LOAD_SKILL_PENALTY = -10;
 
 export class EncumbranceEngine {
   /**
@@ -37,85 +32,39 @@ export class EncumbranceEngine {
       return this._defaultEncumbranceState();
     }
 
-    // ========================================================================
-    // STEP 1: Calculate total weight
-    // ========================================================================
     const totalWeight = this._calculateTotalWeight(actor);
-
-    // ========================================================================
-    // STEP 2: Calculate carrying capacity
-    // ========================================================================
-    const strength = actor.system.attributes?.str?.total || 10;
+    const strength = Number(SchemaAdapters.getAbilityScore(actor, 'str')) || 10;
     const size = actor.system.size || 'medium';
     const capacity = calculateCarryingCapacity(strength, size);
-
-    // ========================================================================
-    // STEP 3: Determine load category
-    // ========================================================================
     const loadCategory = this._determineLoadCategory(totalWeight, capacity);
+    const heavyOrWorse = loadCategory === 'heavy' || loadCategory === 'overloaded' || loadCategory === 'beyond';
+    const overloaded = loadCategory === 'overloaded' || loadCategory === 'beyond';
 
-    // ========================================================================
-    // STEP 4: Calculate penalties based on load
-    // ========================================================================
-    const skillPenalty = this._calculateSkillPenalty(loadCategory);
-    const removeDexToReflex = loadCategory === 'heavy' || loadCategory === 'overloaded';
-
-    // ========================================================================
-    // STEP 5: Calculate speed multiplier (as decimal: 1.0 = normal speed)
-    // SWSE Standard Speed: 30 feet (6 squares)
-    // Heavy Load: -10 feet (-1 speed = 0.67x)
-    // Overloaded: -20 feet (-2 speed = 0.33x)
-    // ========================================================================
-    const standardSpeed = 30; // Default SWSE speed
-    let speedPenaltyFeet = 0;
-    if (loadCategory === 'heavy') {
-      speedPenaltyFeet = -10;  // -1 speed
-    } else if (loadCategory === 'overloaded') {
-      speedPenaltyFeet = -20;  // -2 speed
-    }
-    const speedMultiplier = 1.0 + (speedPenaltyFeet / standardSpeed);
-
-    // ========================================================================
-    // STEP 6: Calculate run multiplier (4× speed as base)
-    // ========================================================================
-    const runMultiplier = 4; // Standard: can run 4× speed
-    let adjustedRunMultiplier = runMultiplier;
-    if (loadCategory === 'heavy') {
-      adjustedRunMultiplier = 3; // Heavy load: 3× speed
-    } else if (loadCategory === 'overloaded') {
-      adjustedRunMultiplier = 2; // Overloaded: 2× speed (or slower)
-    }
-
-    // ========================================================================
-    // STEP 7: For backward compatibility, calculate speedPenalty in feet
-    // ========================================================================
-    const speedPenalty = speedPenaltyFeet;
-
-    // ========================================================================
-    // STEP 7: Determine affected skills
-    // ========================================================================
-    const affectedSkills = (loadCategory === 'heavy' || loadCategory === 'overloaded')
-      ? ['acrobatics', 'climb', 'escapeArtist', 'jump', 'sleightOfHand', 'stealth', 'swim', 'useRope']
-      : [];
-
-    // ========================================================================
-    // RETURN: Encumbrance state
-    // ========================================================================
     return {
       state: loadCategory,
       label: this._getLoadLabel(loadCategory),
-      totalWeight: totalWeight,
-      lightLoad: capacity.light,
-      mediumLoad: capacity.medium,
-      heavyLoad: capacity.heavy,
-      overloadThreshold: capacity.heavy, // Everything over heavy is overloaded
-      skillPenalty: skillPenalty,
-      speedMultiplier: speedMultiplier,
-      speedPenalty: speedPenalty,
-      runMultiplier: adjustedRunMultiplier,
-      removeDexToReflex: removeDexToReflex,
-      affectedSkills: affectedSkills,
-      capacity: capacity
+      totalWeight,
+      strength,
+      heavyThreshold: capacity.heavyThreshold,
+      normalLift: capacity.normalLift,
+      strainedLift: capacity.strainedLift,
+      // legacy field names (no SWSE "medium load" band): light = heavy-load threshold, heavy = normal lift, overload = strained lift
+      lightLoad: capacity.heavyThreshold,
+      mediumLoad: capacity.heavyThreshold,
+      heavyLoad: capacity.normalLift,
+      overloadThreshold: capacity.normalLift,
+      skillPenalty: heavyOrWorse ? HEAVY_LOAD_SKILL_PENALTY : 0,
+      affectedSkills: heavyOrWorse ? [...HEAVY_LOAD_SKILLS] : [],
+      // movement consequences (applied once, with armor, by resolveMovement)
+      movementRestricted: heavyOrWorse,
+      runMultiplier: heavyOrWorse ? 3 : 4,
+      canFly: !heavyOrWorse,
+      overloaded,
+      removeDexToReflex: overloaded,
+      // retained for readers of the old shape; movement no longer uses a multiplier or feet
+      speedMultiplier: 1.0,
+      speedPenalty: 0,
+      capacity
     };
   }
 
@@ -200,33 +149,10 @@ export class EncumbranceEngine {
    * @private
    */
   static _determineLoadCategory(totalWeight, capacity) {
-    if (totalWeight <= capacity.light) {
-      return 'light';
-    } else if (totalWeight <= capacity.medium) {
-      return 'medium';
-    } else if (totalWeight <= capacity.heavy) {
-      return 'heavy';
-    } else {
-      return 'overloaded';
-    }
-  }
-
-  /**
-   * Calculate skill penalty based on load category
-   * @private
-   */
-  static _calculateSkillPenalty(loadCategory) {
-    switch (loadCategory) {
-      case 'light':
-      case 'medium':
-        return 0; // No penalty
-      case 'heavy':
-        return -1; // -1 skill penalty
-      case 'overloaded':
-        return -2; // -2 skill penalty
-      default:
-        return 0;
-    }
+    if (totalWeight <= capacity.heavyThreshold) return 'light';
+    if (totalWeight <= capacity.normalLift) return 'heavy';
+    if (totalWeight <= capacity.strainedLift) return 'overloaded';
+    return 'beyond';
   }
 
   /**
@@ -235,10 +161,10 @@ export class EncumbranceEngine {
    */
   static _getLoadLabel(loadCategory) {
     const labels = {
-      'light': 'Light Load',
-      'medium': 'Medium Load',
+      'light': 'Normal Load',
       'heavy': 'Heavy Load',
-      'overloaded': 'Overloaded'
+      'overloaded': 'Overloaded',
+      'beyond': 'Over Lift Limit'
     };
     return labels[loadCategory] || 'Unknown';
   }
@@ -249,24 +175,12 @@ export class EncumbranceEngine {
    */
   static _defaultEncumbranceState() {
     return {
-      state: 'light',
-      label: 'Light Load',
-      totalWeight: 0,
-      lightLoad: 100,
-      mediumLoad: 200,
-      heavyLoad: 300,
-      overloadThreshold: 300,
-      skillPenalty: 0,
-      speedMultiplier: 1.0,
-      speedPenalty: 0,
-      runMultiplier: 4,
-      removeDexToReflex: false,
-      affectedSkills: [],
-      capacity: {
-        light: 100,
-        medium: 200,
-        heavy: 300
-      }
+      state: 'light', label: 'Normal Load', totalWeight: 0, strength: 10,
+      heavyThreshold: 25, normalLift: 50, strainedLift: 100,
+      lightLoad: 25, mediumLoad: 25, heavyLoad: 50, overloadThreshold: 50,
+      skillPenalty: 0, affectedSkills: [], movementRestricted: false, runMultiplier: 4, canFly: true, overloaded: false,
+      removeDexToReflex: false, speedMultiplier: 1.0, speedPenalty: 0,
+      capacity: { heavyThreshold: 25, normalLift: 50, strainedLift: 100, light: 25, medium: 25, heavy: 50 }
     };
   }
 }

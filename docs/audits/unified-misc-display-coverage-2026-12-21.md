@@ -17,7 +17,7 @@ Shared code:
 | Damage | Weapon dice, ½ level, ability | Composition bonus components | Attack card "Damage" tooltip | Done (tooltip) |
 | Grapple | Core (BAB + Str/Dex + size + species) | Static grapple modifiers (`grappleBonusParts.staticModifiers`) | Grapple stat tooltip | Done (tooltip). The core is one stored value; splitting it would need a protected DerivedCalculator change. |
 | Damage Threshold | Fortitude basis (Will when a feat substitutes it) | Size, typed modifiers (per-source ledger), feat flat bonus, house-rule level (`damageThresholdParts`) | Damage Threshold tooltip | Done (tooltip). Needs approval of protected amendment 23. |
-| Speed | Base movement | DERIVED_OVERRIDE contributions (`speedContributions`) | Speed tooltip | Done (tooltip). Needs approval of protected amendment 23. Typed armor/encumbrance speed penalties are not applied to the total (engine gap, backlog #2) and are shown as such. |
+| Speed | Base movement | DERIVED_OVERRIDE contributions (`speedContributions`) | Speed tooltip | Done (tooltip). Needs approval of protected amendment 23. Armor and heavy-load restrictions come from the single movement resolver (SPD-RD-001): one applied, the other listed as not stacking. The overloaded mode is shown. |
 
 Rage (`scripts/engine/species/rage-engine.js`) grants melee attack and damage bonuses only. It appears in attack/damage Misc and never as a
 Strength score change.

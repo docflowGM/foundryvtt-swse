@@ -1526,7 +1526,7 @@ export class PanelContextBuilder {
     const breakdowns = derived.modifiers?.breakdown ?? {};
     const dtMisc = buildDamageThresholdMiscColumn(derived.damageThresholdParts ?? null, breakdowns['defense.damageThreshold'] ?? null, damageThreshold);
     const damageThresholdBreakdown = dtMisc?.summary ?? '';
-    const speedMisc = buildSpeedMiscColumn({ base: derived.speed?.base, total: derived.speed?.total, contributions: derived.speedContributions ?? [], detail: breakdowns['speed.base'] ?? null });
+    const speedMisc = buildSpeedMiscColumn({ base: derived.speed?.base, total: derived.speed?.total, contributions: derived.speedContributions ?? [], restriction: derived.speed?.restriction ?? null });
     const speedBreakdown = speedMisc?.summary ?? '';
 
     // HEROIC RESOURCES - engine-owned sources

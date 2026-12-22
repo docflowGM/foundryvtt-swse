@@ -5933,3 +5933,37 @@ Given by the project owner (Doc) as an invariant of the whole feat and talent im
 - **Recommended ruling:** none.
 - **Implementation impact:** the mechanical fix (applying `speed.base` modifiers to derived speed) is blocked until these are ruled. Display only: the sheet's speed tooltip lists the unapplied penalties as an engine gap.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank)
+
+### Owner ruling 2026-12-22 (appended; nothing above is rewritten): SPD-RD-001 — `RESOLVED_PUBLISHED_RULE`
+Source cited by the owner: Saga Edition Core Rulebook pp. 131–132 (Armor), 140 (Encumbrance), 159 (Encumbrance and Speed).
+
+1. **Armor.**
+   - Medium and heavy armor both reduce normal movement to three-quarters, rounded down (6→4, 4→3, 8→6). Heavy armor gets no extra universal reduction.
+   - Heavy armor limits running to 3× the reduced speed; medium armor alone does not change running.
+   - Juggernaut negates armor movement and running restrictions while proficient. It does not negate carried weight.
+   - A verified item-specific published exception takes precedence. A stored penalty of 2 may only encode the standard 6→4 and is not applied flat.
+2. **Heavy load.** Three-quarters normal movement, rounded down, in squares (no foot conversions). Running is limited to 3× reduced speed, and flying is not allowed.
+3. **Stacking.** The standard armor and heavy-load reductions do not stack; the three-quarter restriction applies once. A more restrictive certified item rule is honoured, not added.
+4. **Floor and overloading.**
+   - Ordinary calculated movement has a zero floor; there is no invented minimum of 1.
+   - Overloaded is a separate mode: at most 1 square per round, as a full-round action, and the Dexterity bonus to Reflex is lost.
+5. **Encumbrance audit (owner direction).**
+   - Heavy-load threshold (Str/2)² kg; normal lift Str² × 0.5 kg; strained lift Str² kg; effective Strength.
+   - Heavy load: −10 to Acrobatics, Climb, Endurance, Initiative, Jump, Stealth and Swim. No Dexterity loss for an ordinary heavy load.
+   - Size multipliers per the printed table.
+
+**Implementation notes (no new ruling):**
+- The printed size-multiplier table was not supplied with this ruling. The existing table (fine 1/8 … colossal ×16) is kept and flagged unverified (SPD-RD-002 below).
+- Whether the −10 heavy-load skill penalty also applies while overloaded is not stated. It is kept for overloaded, as the more severe load state, and flagged for confirmation (SPD-RD-003).
+- Implementing commit: PR #1254, branch `fix/prerequisite-integrity`. Protected-file changes are proposed as P5C-RATCHET-AMEND-24.
+
+## SPD-RD-002: carrying-capacity size multipliers (opened 2026-12-22)
+- **Feature:** carrying capacity by creature size · **Source:** Core Rulebook p. 140 (printed table; values not in this repository's evidence).
+- **Confirmed:** capacity scales by size. **Unresolved:** the printed multipliers. The code keeps its existing table (fine ⅛, diminutive ¼, tiny ½, small ¾, medium 1, large 2, huge 4, gargantuan 8, colossal 16).
+- **Recommended ruling:** none. **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank)
+
+## SPD-RD-003: heavy-load skill penalty while overloaded (opened 2026-12-22)
+- **Feature:** overloaded state · **Source:** Core Rulebook p. 140.
+- **Confirmed (owner ruling):** heavy load gives −10 on seven skills; overloaded limits movement and removes the Dexterity bonus.
+- **Unresolved:** does the −10 also apply while overloaded? The code applies it, as the more severe state.
+- **Recommended ruling:** none. **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank)

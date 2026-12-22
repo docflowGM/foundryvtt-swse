@@ -1,6 +1,6 @@
 # PROPOSED mechanical amendment: armor and encumbrance speed penalties (owner review required)
 
-**Status: proposal only. Nothing in this document is implemented.** This changes gameplay calculations, so it is scoped separately from
+**Status (2026-12-22): ruled by the owner (SPD-RD-001) and implemented in PR #1254; the protected-file part awaits approval as P5C-RATCHET-AMEND-24** (`docs/audits/proposed-p5c-ratchet-amendment-24.md`). The original analysis follows. This changes gameplay calculations, so it is scoped separately from
 P5C-RATCHET-AMEND-23 (display provenance), as the owner directed on 2026-12-22.
 
 ## Defect (verified in code)

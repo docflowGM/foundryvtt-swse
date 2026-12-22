@@ -81,7 +81,10 @@ export function halfLevel(level) {
  * @returns {object} Carrying capacity limits
  */
 export function calculateCarryingCapacity(strength, size = 'medium') {
-    const baseCapacity = strength * 10;
+    // SWSE Core Rulebook p. 140 (owner ruling SPD-RD-001, 2026-12-22), effective Strength, kilograms:
+    //   heavy-load threshold = (Str / 2)^2; normal lift = Str^2 x 0.5; strained lift (overloaded) = Str^2.
+    // Size multipliers: existing table, printed values unverified (SPD-RD-002).
+    const str = Math.max(0, Number(strength) || 0);
     const sizeMultipliers = {
         fine: 0.125,
         diminutive: 0.25,
@@ -93,13 +96,18 @@ export function calculateCarryingCapacity(strength, size = 'medium') {
         gargantuan: 8,
         colossal: 16
     };
-
-    const multiplier = sizeMultipliers[size.toLowerCase()] || 1;
-    const capacity = baseCapacity * multiplier;
-
+    const multiplier = sizeMultipliers[String(size || 'medium').toLowerCase()] || 1;
+    const heavyThreshold = ((str / 2) ** 2) * multiplier;
+    const normalLift = (str ** 2) * 0.5 * multiplier;
+    const strainedLift = (str ** 2) * multiplier;
     return {
-        light: capacity,
-        medium: capacity * 2,
-        heavy: capacity * 3
+        heavyThreshold,
+        normalLift,
+        strainedLift,
+        // Legacy keys kept for existing readers: light = up to the heavy-load threshold, medium = (no SWSE medium band) same,
+        // heavy = up to normal lift.
+        light: heavyThreshold,
+        medium: heavyThreshold,
+        heavy: normalLift
     };
 }

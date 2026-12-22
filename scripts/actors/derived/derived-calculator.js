@@ -41,6 +41,7 @@ import { DamageTypeRules } from "/systems/foundryvtt-swse/scripts/engine/combat/
 import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js";
 import { ActorPerfDiagnostics } from "/systems/foundryvtt-swse/scripts/utils/actor-perf-diagnostics.js";
 import { isPerformanceDiagnosticsEnabled } from "/systems/foundryvtt-swse/scripts/utils/performance-utils.js";
+import { resolveMovement } from "/systems/foundryvtt-swse/scripts/engine/encumbrance/movement-resolver.js";
 
 export class DerivedCalculator {
   static _computeCache = new Map();
@@ -1035,6 +1036,25 @@ export class DerivedCalculator {
       // leaves no stale contribution behind.
       const speedContributions = [];
       updates['system.derived.speedContributions'] = speedContributions;
+
+      // Movement (owner ruling SPD-RD-001; P5C-RATCHET-AMEND-24): armor and carried load restrict movement ONCE, through the single
+      // movement resolver, before DERIVED_OVERRIDE abilities add to it (they previously added to an unseeded total). A species with no
+      // printed land speed is left alone (no walk speed to restrict).
+      if (actor?.system?.speciesLandSpeedUnspecified !== true) {
+        try {
+          const sys = actor.system ?? {};
+          const baseSpeed = Number(sys.speed?.base ?? sys.speed?.value ?? (typeof sys.speed === 'number' ? sys.speed : undefined) ?? sys.movement?.walk ?? sys.movement?.speed ?? 6) || 0;
+          const movement = resolveMovement(actor, { baseSpeed });
+          updates['system.derived.speed'] = {
+            ...(actor.system?.derived?.speed && typeof actor.system.derived.speed === 'object' ? actor.system.derived.speed : {}),
+            base: movement.base, total: movement.total, walk: movement.walk, adjustment: movement.total - movement.base, mode: 'walk',
+            runMultiplier: movement.runMultiplier, canFly: movement.canFly, overloaded: movement.overloaded, restriction: movement.mode
+          };
+          speedContributions.push(...movement.contributions);
+        } catch (err) {
+          swseLogger.warn('DerivedCalculator: movement resolution failed; speed left as prepared', err);
+        }
+      }
       if (derivedOverrides.length > 0) {
         DerivedOverrideEngine.apply(actor, derivedOverrides, updates, {
           onApplied: ({ target, value, label }) => { if (['speed.base', 'speed', 'speed.total'].includes(target)) speedContributions.push({ label, value }); }
@@ -1042,6 +1062,11 @@ export class DerivedCalculator {
         swseLogger.debug(
           `[DerivedCalculator] Applied ${derivedOverrides.length} derived overrides to ${actor.name}`
         );
+      }
+      // Keep walk in step with the final total (overrides adjust total).
+      if (updates['system.derived.speed'] && typeof updates['system.derived.speed'] === 'object') {
+        updates['system.derived.speed'].walk = updates['system.derived.speed'].total;
+        updates['system.derived.speed'].adjustment = updates['system.derived.speed'].total - updates['system.derived.speed'].base;
       }
 
         swseLogger.debug(`DerivedCalculator computed for ${actor.name}`, { updates });

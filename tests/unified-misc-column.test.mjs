@@ -119,12 +119,13 @@ test('damage threshold: Fortitude basis dedicated; size, typed modifiers, feat f
   assert.match(big.summary, /^Fortitude 15 · Misc \+12/);
 });
 
-test('speed: base dedicated; ability overrides in Misc; unapplied typed penalties are noted as an engine gap, never counted', () => {
+test('speed: base dedicated; movement restrictions and ability overrides in Misc; a non-stacking restriction is listed, not counted', () => {
   const s = M.buildSpeedMiscColumn({ base: 6, total: 8, contributions: [{ label: 'Long Stride', value: 2 }] });
   assert.equal(s.value, 2); assert.equal(s.reconciled, true); assert.match(s.summary, /Long Stride \+2/);
-  const armored = M.buildSpeedMiscColumn({ base: 6, total: 6, contributions: [], detail: { applied: [{ sourceName: 'Battle Armor', value: -2 }] } });
-  assert.equal(armored.value, 0); assert.equal(armored.reconciled, true);
-  assert.match(armored.summary, /Not applied to speed \(engine gap\): Battle Armor -2/);
+  const armored = M.buildSpeedMiscColumn({ base: 6, total: 4, contributions: [
+    { label: 'Battle Armor (medium armor)', value: -2, applied: true }, { label: 'Heavy Load', value: -2, applied: false, note: 'already represented by the armor restriction (does not stack)' }] });
+  assert.equal(armored.value, -2); assert.equal(armored.reconciled, true);
+  assert.match(armored.summary, /Heavy Load \(already represented by the armor restriction \(does not stack\)\)/);
   assert.equal(M.buildSpeedMiscColumn({ base: 6, total: 4, contributions: [] }).reconciled, false, 'unexplained difference flagged');
 });
 
