@@ -10,6 +10,7 @@
  *   4. An unavailable Force entitlement authority is never read as zero.
  */
 import test from 'node:test';
+import { nativeId } from '../tools/lib/compendium-document-id.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createSession } from './helpers/session-harness.mjs';
@@ -216,39 +217,40 @@ test('3a. every authored equipment reference exists in its declared pack (except
   assert.deepEqual(new Set(unresolved), GP_RD_013);
 });
 
+const SABER = nativeId('weapons-lightsabers', 'weapon-lightsaber'); // the document id profiles load
 test('3b. the lightsaber pack correction is verified against the canonical corpus, not a guess', () => {
   const corr = AUTHORING_CORRECTIONS.itemPacks['weapon-lightsaber'];
   assert.equal(corr.pack, 'foundryvtt-swse.weapons-lightsabers');
-  assert.equal(packIds('weapons-lightsabers').has('weapon-lightsaber'), true);
-  assert.equal(packIds('weapons-simple').has('weapon-lightsaber'), false, 'the authored pack really lacks it');
+  assert.equal(packIds('weapons-lightsabers').has(SABER), true);
+  assert.equal(packIds('weapons-simple').has(nativeId('weapons-simple', 'weapon-lightsaber')), false, 'the authored pack really lacks it');
   const corpus = JSON.parse(fs.readFileSync(new URL('../data/canonical/weapons.json', import.meta.url), 'utf8'));
   let record = null;
   const walk = (o) => { if (record || !o || typeof o !== 'object') return; if (o.production?.id === 'weapon-lightsaber') { record = o; return; } for (const v of Object.values(o)) walk(v); };
   walk(corpus);
   assert.equal(record?.production?.categoryPack, 'lightsabers', 'canonical categoryPack for weapon-lightsaber');
   for (const id of ['jedi_guardian', 'jedi_consular', 'jedi_defender', 'jedi_sentinel']) {
-    assert.equal(byId(id).choices.equipment.find(e => e.sourceId === 'weapon-lightsaber').pack, corr.pack, id);
+    assert.equal(byId(id).choices.equipment.find(e => e.sourceId === SABER).pack, corr.pack, id);
   }
 });
 
 test('3c. the resolver requires the declared pack: wrong pack -> ITEM_PACK_MISMATCH, no pack -> ITEM_PACK_MISSING', async () => {
   const { resolvers } = await createOfflineResolvers();
-  assert.deepEqual(await resolvers.item({ sourceId: 'weapon-lightsaber', pack: 'foundryvtt-swse.weapons-lightsabers' }), { status: 'resolved', id: 'weapon-lightsaber', pack: 'foundryvtt-swse.weapons-lightsabers' });
-  const wrong = await resolvers.item({ sourceId: 'weapon-lightsaber', pack: 'foundryvtt-swse.weapons-simple' });
+  assert.deepEqual(await resolvers.item({ sourceId: SABER, pack: 'foundryvtt-swse.weapons-lightsabers' }), { status: 'resolved', id: SABER, pack: 'foundryvtt-swse.weapons-lightsabers' });
+  const wrong = await resolvers.item({ sourceId: SABER, pack: 'foundryvtt-swse.weapons-simple' });
   assert.equal(wrong.status, 'packMismatch'); assert.ok(wrong.foundIn.includes('foundryvtt-swse.weapons-lightsabers'));
-  assert.equal((await resolvers.item({ sourceId: 'weapon-lightsaber' })).status, 'packMissing');
+  assert.equal((await resolvers.item({ sourceId: SABER })).status, 'packMissing');
   const { compileProfile } = await import('../scripts/engine/progression/profile/galactic-profile-compiler.js');
-  const p = byId('jedi_defender'); p.choices.equipment.find(e => e.sourceId === 'weapon-lightsaber').pack = 'foundryvtt-swse.weapons-simple';
+  const p = byId('jedi_defender'); p.choices.equipment.find(e => e.sourceId === SABER).pack = 'foundryvtt-swse.weapons-simple';
   const c = await compileProfile(p, { sessionSubtype: 'actor', resolvers, settings: { droidConstructionCredits: 1000 } });
   assert.ok(c.pending.some(x => x.code === 'ITEM_PACK_MISMATCH'));
-  assert.equal((c.economy?.equipment || []).some(i => i.itemId === 'weapon-lightsaber'), false, 'never re-homed into the kit');
+  assert.equal((c.economy?.equipment || []).some(i => i.itemId === SABER), false, 'never re-homed into the kit');
 });
 
 test('3d. the finalizer loads profile items from their compiled pack only (no cross-pack fallback)', async () => {
-  const good = await ProgressionFinalizer._loadCanonicalItemData({ itemId: 'weapon-lightsaber', pack: 'foundryvtt-swse.weapons-lightsabers', name: 'Lightsaber' });
+  const good = await ProgressionFinalizer._loadCanonicalItemData({ itemId: SABER, pack: 'foundryvtt-swse.weapons-lightsabers', name: 'Lightsaber' });
   assert.equal(good?.name, 'Lightsaber');
-  assert.equal(await ProgressionFinalizer._loadCanonicalItemData({ itemId: 'weapon-lightsaber', pack: 'foundryvtt-swse.weapons-simple', name: 'Lightsaber' }), null, 'a wrong pack is not rescued by searching other packs');
-  assert.equal(await ProgressionFinalizer._loadCanonicalItemData({ itemId: 'weapon-lightsaber', name: 'Lightsaber' }), null);
+  assert.equal(await ProgressionFinalizer._loadCanonicalItemData({ itemId: SABER, pack: 'foundryvtt-swse.weapons-simple', name: 'Lightsaber' }), null, 'a wrong pack is not rescued by searching other packs');
+  assert.equal(await ProgressionFinalizer._loadCanonicalItemData({ itemId: SABER, name: 'Lightsaber' }), null);
 });
 
 test('3e. a Jedi profile plan has exactly one lightsaber, from the kit, with the authored quantity and no duplicate kit items', async () => {

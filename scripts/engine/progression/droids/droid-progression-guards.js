@@ -60,7 +60,8 @@ const DROID_ONLY_TALENT_TREE_KEYS = new Set([
   '01cb1ca2a10640b3',
   '73814706c00849c6',
   '9688ed3500084dca',
-  '9fe73a3703fa45fca628fd43cae6bf7f',
+  '9fe73a3703fa45fca628fd43cae6bf7f', // Independent Droid on items created before the compendium id migration
+  'Z6WVwShCaZMe1XLJ',
   'a212850887fe41da',
   'ad499981ddb8450e',
   'af077700c1b8433f',

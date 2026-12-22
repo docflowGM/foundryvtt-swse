@@ -18,6 +18,7 @@
  *   node tools/build-galactic-profiles.mjs --check   fail if the committed files differ from a fresh build
  */
 import fs from 'node:fs';
+import { documentIdFor } from './lib/compendium-document-id.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -122,11 +123,14 @@ function buildChoices(p, subtype) {
 
   const equipment = b.startingPackage.items.map(it => {
     const corr = it.item.canonicalIdCandidate ? null : AUTHORING_CORRECTIONS.items[it.displayName];
+    const contentKey = it.item.canonicalIdCandidate ?? corr?.id ?? null;
+    const pack = AUTHORING_CORRECTIONS.itemPacks[it.item.canonicalIdCandidate ?? '']?.pack ?? it.item.sourceRef.pack;
     return {
       name: it.displayName,
-      sourceId: it.item.canonicalIdCandidate ?? corr?.id ?? null,
+      // an item is loaded by (pack, document id); the authored key stays in the evidence file
+      sourceId: contentKey && pack ? documentIdFor(pack.replace(/^foundryvtt-swse\./, ''), contentKey) : contentKey,
       qty: it.quantity,
-      pack: AUTHORING_CORRECTIONS.itemPacks[it.item.canonicalIdCandidate ?? '']?.pack ?? it.item.sourceRef.pack
+      pack
     };
   });
 

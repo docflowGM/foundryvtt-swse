@@ -10,7 +10,7 @@ export async function installSpeciesRegistryFixture(names = ['Human', 'Codru-Ji'
     if (!names.includes(d.name)) continue;
     const s = d.system;
     entries.push({
-      id: d._id, name: d.name, type: 'species', category: 'species', tags: s.tags, pack: 'species', canonicalName: s.canonicalName,
+      id: d.flags?.['foundryvtt-swse']?.legacyId ?? d._id, documentId: d._id, name: d.name, type: 'species', category: 'species', tags: s.tags, pack: 'species', canonicalName: s.canonicalName,
       variants: SpeciesRegistry._normalizeVariants(JSON.parse(JSON.stringify(s.variants ?? [])), d.name),
       speed: s.speed, size: s.size, abilityScores: {}, skillBonuses: [], abilities: [], canonicalTraits: s.canonicalTraits, languages: [], naturalWeapons: [],
     });

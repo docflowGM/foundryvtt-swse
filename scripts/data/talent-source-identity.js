@@ -18,8 +18,8 @@
 // ============================================
 
 export const TALENT_PACK = 'foundryvtt-swse.talents';
-// Production ids are 16 hex; nine legacy records carry 32-hex ids — both are real compendium _ids.
-const PACK_ID = /^(?:[0-9a-f]{16}|[0-9a-f]{32})$/;
+// A compendium _id is 16 alphanumeric characters. Actors created before the document-id migration can still name one of nine 32-hex ids.
+const PACK_ID = /^(?:[0-9a-zA-Z]{16}|[0-9a-f]{32})$/;
 const UUID = /^Compendium\.([^.]+\.[^.]+)\.(?:Item\.)?([0-9a-zA-Z]{16}|[0-9a-f]{32})$/;
 
 /** @returns {string|null} the canonical talent `_id` for a bare pack id or either UUID form; null for anything else. */

@@ -15,6 +15,7 @@
  * Matching is exact; there is no fuzzy resolution.
  */
 import fs from 'node:fs';
+import { contentKeyOf } from './compendium-document-id.mjs';
 import path from 'node:path';
 
 const readJson = (root, rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
@@ -58,7 +59,7 @@ export function loadArchetypeAuthorities(root) {
     talentTrees: set(readJson(root, 'data/audits/talent-canonical-tree-registry.json').entries.map((e) => e.canonicalTreeKey)),
     talents: set(readJson(root, 'data/canonical/talents.json').records.map((r) => r.canonicalIdentity)),
     feats: set(featManifest.records.map((r) => slugUnderscore(r.displayName))),
-    species: set(readDb(root, 'packs/species.db').map((s) => s._id)),
+    species: set(readDb(root, 'packs/species.db').map(contentKeyOf)),
     backgrounds: set(Object.values(backgrounds).flat().map((b) => b.id)),
     forcePowers: set([...forcePowerIds, ...formPowerIds])
   };

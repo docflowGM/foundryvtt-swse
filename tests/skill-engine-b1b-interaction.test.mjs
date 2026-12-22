@@ -3,6 +3,7 @@
 // docs/audits/skill-engine-v2-stage-a-architecture.md K.2a for where their requirements now live.
 // Owner Stage B1 review (2026-12-08). Pure unit tests; non-mutating; no actor documents.
 import assert from 'node:assert/strict';
+import { preMigrationText } from '../tools/lib/pre-migration-view.mjs';
 import fs from 'node:fs';
 import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
 import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
@@ -24,7 +25,7 @@ t('representative feat, talent, species and equipment declarations validate', ()
 });
 
 t('fixture values match their repository records (data parity, not rules certification)', () => {
-  const rec = (file, id) => fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).find(r => r._id === id);
+  const rec = (file, id) => preMigrationText(fs.readFileSync(file, 'utf8')).split('\n').filter(Boolean).map(l => JSON.parse(l)).find(r => r._id === id);
   const feat = rec('packs/feats.db', '0053d97632b02e4a');
   // Phase 5C (#1191) moved the bonus into a TEAM_FEAT_SKILL_BONUS rule (+3 base, +1 per ally, max +7 total)
   const b = feat.system.abilityMeta.rules.find(r => r.id === REPRESENTATIVE_DECLARATIONS[0].source.ruleId);

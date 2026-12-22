@@ -10,6 +10,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { preMigrationText } from './pre-migration-view.mjs';
 
 export const CLASS_MECHANICS_BASELINE = 'data/audits/class-mechanics-protected-baseline.json';
 
@@ -35,7 +36,7 @@ export function verifyClassPackProtectedState(root) {
   const report = { ok: false, failures: [] };
   try {
     const baseline = JSON.parse(fs.readFileSync(path.join(root, CLASS_MECHANICS_BASELINE), 'utf8'));
-    const actual = fs.readFileSync(path.join(root, 'packs/classes.db'), 'utf8')
+    const actual = preMigrationText(fs.readFileSync(path.join(root, 'packs/classes.db'), 'utf8'))
       .split(/\r?\n/).filter(Boolean).map(JSON.parse);
     if (baseline.records?.length !== 37 || actual.length !== 37) {
       report.failures.push('expected exactly 37 certified classes');

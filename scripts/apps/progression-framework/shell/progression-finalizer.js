@@ -15,6 +15,7 @@
  */
 
 import { chosenSkillsForFeat } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-shape.js';
+import { findDocumentIdByContentKey } from '/systems/foundryvtt-swse/scripts/utils/compendium-content-key.js';
 import { buildSurveyLedgerPatch } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/finalization.js';
 import { projectActorEvidence } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/actor-evidence.js';
 import { swseLogger } from '../../../utils/logger.js';
@@ -3129,17 +3130,18 @@ export class ProgressionFinalizer {
 
   static async _loadStarterLightsaberItemData() {
     const packCandidates = [
-      { pack: 'foundryvtt-swse.weapons', ids: ['weapon-lightsaber'], names: ['Lightsaber'] },
-      { pack: 'foundryvtt-swse.weapons-simple', ids: ['weapon-lightsaber'], names: ['Lightsaber'] },
-      { pack: 'foundryvtt-swse.weapons-lightsabers', ids: ['weapon-lightsaber'], names: ['Lightsaber'] },
+      { pack: 'foundryvtt-swse.weapons', contentKeys: ['weapon-lightsaber'], names: ['Lightsaber'] },
+      { pack: 'foundryvtt-swse.weapons-simple', contentKeys: ['weapon-lightsaber'], names: ['Lightsaber'] },
+      { pack: 'foundryvtt-swse.weapons-lightsabers', contentKeys: ['weapon-lightsaber'], names: ['Lightsaber'] },
     ];
 
     for (const candidate of packCandidates) {
       const pack = globalThis.game?.packs?.get?.(candidate.pack);
       if (!pack) continue;
 
-      for (const id of candidate.ids) {
-        const doc = typeof pack.getDocument === 'function'
+      for (const contentKey of candidate.contentKeys) {
+        const id = await findDocumentIdByContentKey(pack, contentKey).catch(() => null);
+        const doc = id && typeof pack.getDocument === 'function'
           ? await pack.getDocument(id).catch(() => null)
           : null;
         if (doc) return doc.toObject ? doc.toObject() : foundry.utils.deepClone(doc);

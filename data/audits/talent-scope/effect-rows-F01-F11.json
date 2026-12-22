@@ -669,24 +669,6 @@
    ]
   },
   {
-   "effectId": "2739921a657a49a496885c456bcace65:CONDITION_TRACK_STEP:1",
-   "featureType": "TALENT",
-   "canonicalId": "2739921a657a49a496885c456bcace65",
-   "name": "Soft Reset",
-   "tree": "9fe73a3703fa45fca628fd43cae6bf7f",
-   "family": "F11",
-   "kind": "CONDITION_TRACK_STEP",
-   "evidence": "If you are moved to the bottom of the condition track by any means other than taking damage exceeding your damage threshold, you automatically move +1 step along the condition track after being disabled for 2 rounds.",
-   "runtimeDeclared": {
-    "structuredRule": true,
-    "namedHandler": false,
-    "actionCard": true,
-    "manualFlag": true
-   },
-   "status": "EXTRACTED_NOT_VERIFIED",
-   "featMatrix": null
-  },
-  {
    "effectId": "28a02f0e5412dd53:BONUS_HIT_POINTS:1",
    "featureType": "FEAT",
    "canonicalId": "28a02f0e5412dd53",
@@ -4138,6 +4120,24 @@
    "featMatrix": [
     "resourceRules.secondWind:IGNORE_ENCOUNTER_CAP=CERTIFIED_OFFLINE/AUTOMATED"
    ]
+  },
+  {
+   "effectId": "LlZhXobrpQBkfieI:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "LlZhXobrpQBkfieI",
+   "name": "Soft Reset",
+   "tree": "Z6WVwShCaZMe1XLJ",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "If you are moved to the bottom of the condition track by any means other than taking damage exceeding your damage threshold, you automatically move +1 step along the condition track after being disabled for 2 rounds.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
   }
  ]
 }

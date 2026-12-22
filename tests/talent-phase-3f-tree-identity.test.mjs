@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { preMigrationText } from '../tools/lib/pre-migration-view.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,7 @@ import { runtimeId, assignRuntimeIds, projectNormalization, reverseNormalization
 // (TalentTreeDB, ClassesDB, normalizeTalent) and the real packs, before AND after the normalization projection.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = rel => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
-const readPack = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse);
+const readPack = rel => preMigrationText(fs.readFileSync(path.join(ROOT, rel), 'utf8')).split(/\r?\n/).filter(Boolean).map(JSON.parse);
 const census = readJson('data/audits/talent-phase-3f-tree-identity-census.json');
 const packs = { talents: readPack('packs/talents.db'), trees: readPack('packs/talent_trees.db'), classes: readPack('packs/classes.db') };
 const applied = packs.trees.every(t => !census.driftTrees.some(d => d.treeId === t._id && t.name === d.currentName)); // packs already normalized?

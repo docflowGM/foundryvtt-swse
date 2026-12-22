@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { preMigrationText } from '../tools/lib/pre-migration-view.mjs';
 import { readFileSync } from 'node:fs';
 import {
   installForceDefinitions, clearForceDefinitions, isForceDefinitionRegistryLoaded, loadForceDefinitions,
@@ -33,7 +34,7 @@ assert(FORCE_DEFINITION_DOMAINS.every((d) => listForceDefinitions({ domain: d })
 assert.equal(getForceDefinition('cwcg/force-power/cloak').printedName, 'Cloak');
 
 // Item linkage against the real packs: pack id is strong evidence; name fallback is labelled and refuses ambiguity.
-const readPack = (p) => readFileSync(`packs/${p}.db`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const readPack = (p) => preMigrationText(readFileSync(`packs/${p}.db`, 'utf8')).split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const packs = { 'force-power': ['forcepowers', 'force-power'], 'force-technique': ['forcetechniques', 'force-technique'], 'force-secret': ['forcesecrets', 'force-secret'], 'force-regimen': ['forceregimens', 'force-regimen'], 'lightsaber-form-power': ['lightsaberformpowers', 'lightsaber-form-power'] };
 const KNOWN_GAPS = new Set(['fucg/force-technique/improved-force-storm']); // definition with no pack record at all (runtime: cannot be learned from the pack)
 const KNOWN_NAME_DIFF = new Set(['fucg/force-power/force-storm']);          // pack record is named "Force Storm (FUCG)"; id matches

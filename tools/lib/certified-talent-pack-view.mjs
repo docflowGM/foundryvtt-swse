@@ -4,7 +4,11 @@ import fs from 'node:fs';
 import { syncBuiltinESMExports } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { toCertifiedLegacyView, PACKS_PATTERN } from './certified-talent-pack-view-core.mjs';
+import { preMigrationText } from './pre-migration-view.mjs';
 import { installTalentCertificationEvidence } from './talent-certification-evidence.mjs';
+
+/** Files the verifiers join to the talent packs by document id: only their ids are read back, so both sides of the join use the same ids. */
+const ID_JOINED = /(^|[\\/])(packs[\\/]classes\.db|talent-trees\.registry\.json)$/;
 
 export function installCertifiedPackView() {
   if (fs.__swseCertifiedPackView) return;
@@ -18,6 +22,7 @@ export function installCertifiedPackView() {
       const text = Buffer.isBuffer(out) ? out.toString('utf8') : out;
       if (text.includes('"foundryvtt-swse"')) { const view = toCertifiedLegacyView(text); return Buffer.isBuffer(out) ? Buffer.from(view) : view; }
     }
+    if (name && ID_JOINED.test(name)) { const text = preMigrationText(Buffer.isBuffer(out) ? out.toString('utf8') : out); return Buffer.isBuffer(out) ? Buffer.from(text) : text; }
     return out;
   };
   syncBuiltinESMExports(); // `import { readFileSync } from 'node:fs'` consumers see the view too

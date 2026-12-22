@@ -3694,7 +3694,7 @@
       "audit": null
     },
     {
-      "id": "commsdecrypt01",
+      "id": "6uBclEjpRDThgJ00",
       "application": "Decrypt Scrambled Transmission",
       "source": {
         "sourcebook": "Saga Edition Core Rulebook",
@@ -3746,7 +3746,7 @@
       "audit": null
     },
     {
-      "id": "commsjam01",
+      "id": "Z2mAtxM91menJNKi",
       "application": "Overcome Communication Jamming",
       "source": {
         "sourcebook": "Galaxy at War",
@@ -4437,7 +4437,7 @@
       "audit": null
     },
     {
-      "id": "medical-treat-disease",
+      "id": "4bBY5PJZIPiNOY0V",
       "application": "Treat Disease (trained, medical kit, 8 hours)",
       "source": {
         "sourcebook": "Saga Edition",
@@ -4466,7 +4466,7 @@
       "audit": null
     },
     {
-      "id": "medical-treat-poison",
+      "id": "QCUWIDHaBfegETkj",
       "application": "Treat Poison (trained, medical kit)",
       "source": {
         "sourcebook": "Saga Edition",
@@ -4495,7 +4495,7 @@
       "audit": null
     },
     {
-      "id": "medical-treat-radiation",
+      "id": "VSCpP1gIL0e1q78Z",
       "application": "Treat Radiation (trained, medical kit, 8 hours)",
       "source": {
         "sourcebook": "Saga Edition",

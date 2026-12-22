@@ -1,5 +1,6 @@
 import '../tools/lib/certified-talent-pack-view.mjs'; // D-4: certification test evaluates the certified legacy view of the talent packs
 import assert from 'node:assert/strict';
+import { preMigrationText } from '../tools/lib/pre-migration-view.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,7 +13,7 @@ import {
 // (IDs read from the Phase 3B closeout) and nothing else. Runs on scratch directories; repo packs are read-only here.
 
 const readJson = rel => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
-const readPack = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse);
+const readPack = rel => preMigrationText(fs.readFileSync(path.join(ROOT, rel), 'utf8')).split(/\r?\n/).filter(Boolean).map(JSON.parse);
 const closeout = readJson(CLOSEOUT_PATH);
 const onDisk = { talents: readPack('packs/talents.db'), trees: readPack('packs/talent_trees.db'), classes: readPack('packs/classes.db') };
 const projected = detectPackState().state === 'PRE_STATE'

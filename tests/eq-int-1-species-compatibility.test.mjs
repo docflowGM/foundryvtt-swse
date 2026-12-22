@@ -18,6 +18,7 @@
  * Regenerate the baseline only deliberately:  node tests/eq-int-1-species-compatibility.test.mjs --write-baseline
  */
 import assert from 'node:assert/strict';
+import { preMigrationText } from '../tools/lib/pre-migration-view.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
@@ -51,10 +52,10 @@ const stable = (v) => {
   return JSON.stringify(v);
 };
 const sha = (v) => createHash('sha256').update(typeof v === 'string' ? v : stable(v)).digest('hex');
-/** Deep copy with every `anatomy` key removed (the one field the integration is allowed to add). */
+/** Deep copy without the fields added since the baseline: `anatomy`, and the registry entry's `documentId` (document-id migration, 2026-12-22). */
 const withoutAnatomy = (v) => {
   if (Array.isArray(v)) return v.map(withoutAnatomy);
-  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'anatomy').map(([k, x]) => [k, withoutAnatomy(x)]));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'anatomy' && k !== 'documentId').map(([k, x]) => [k, withoutAnatomy(x)]));
   return v;
 };
 const rawWithoutAnatomy = (rec) => {
@@ -64,7 +65,7 @@ const rawWithoutAnatomy = (rec) => {
   return JSON.stringify(c);
 };
 
-const lines = readFileSync(new URL('packs/species.db', ROOT), 'utf8').split('\n').filter(Boolean);
+const lines = preMigrationText(readFileSync(new URL('packs/species.db', ROOT), 'utf8')).split('\n').filter(Boolean);
 const records = lines.map((l) => JSON.parse(l));
 const asDoc = (r) => ({ ...r, id: r._id, uuid: `Compendium.foundryvtt-swse.species.${r._id}`, pack: 'foundryvtt-swse.species' });
 

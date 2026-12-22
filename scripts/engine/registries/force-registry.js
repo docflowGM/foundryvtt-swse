@@ -150,7 +150,8 @@ function resolveForcePowerImage(doc, type) {
 /**
  * Internal normalized force entry
  * @typedef {Object} ForceRegistryEntry
- * @property {string} id - Stable identifier (usually _id from compendium)
+ * @property {string} id - Stable content key (the compendium document's legacyId, else its _id)
+ * @property {string} documentId - Compendium document id, used only to load the document
  * @property {string} uuid - Compendium UUID
  * @property {string} name - Human-readable name
  * @property {string} type - Type: "power", "regimen", "technique", or "secret"
@@ -307,6 +308,7 @@ export class ForceRegistry {
 
     this._entries.push(entry);
     this._byId.set(entry.id, entry);
+    if (entry.documentId) this._byId.set(entry.documentId, entry);
     this._byName.set(entry.name.toLowerCase(), entry);
 
     if (!this._byType.has(normalizedType)) {
@@ -409,7 +411,9 @@ export class ForceRegistry {
 
     // Create normalized entry
     return {
-      id: doc._id,
+      // the content key names the power everywhere else (tags, definitions, saved picks); the document id only fetches
+      id: doc.flags?.['foundryvtt-swse']?.legacyId ?? doc._id,
+      documentId: doc._id,
       uuid: doc.uuid || null,
       name: doc.name,
       type: type, // power, technique, or secret
@@ -446,7 +450,7 @@ export class ForceRegistry {
     const pack = game?.packs?.get(resolved.pack);
     if (!pack) return null;
     try {
-      return await pack.getDocument(resolved.id);
+      return await pack.getDocument(resolved.documentId ?? resolved.id);
     } catch (err) {
       SWSELogger.warn(`[ForceRegistry] Failed to fetch document ${resolved.id} from ${resolved.pack}:`, err);
       return null;
@@ -525,7 +529,7 @@ export class ForceRegistry {
     const pack = game?.packs?.get(resolved.pack);
     if (!pack) return null;
     try {
-      return await pack.getDocument(resolved.id);
+      return await pack.getDocument(resolved.documentId ?? resolved.id);
     } catch (err) {
       SWSELogger.warn(`[ForceRegistry] Failed to fetch document ${resolved.id} from ${resolved.pack}:`, err);
       return null;
@@ -585,7 +589,7 @@ export class ForceRegistry {
     const pack = game?.packs?.get(resolved.pack);
     if (!pack) return null;
     try {
-      return await pack.getDocument(resolved.id);
+      return await pack.getDocument(resolved.documentId ?? resolved.id);
     } catch (err) {
       SWSELogger.warn(`[ForceRegistry] Failed to fetch document ${resolved.id} from ${resolved.pack}:`, err);
       return null;
@@ -645,7 +649,7 @@ export class ForceRegistry {
     const pack = game?.packs?.get(resolved.pack);
     if (!pack) return null;
     try {
-      return await pack.getDocument(resolved.id);
+      return await pack.getDocument(resolved.documentId ?? resolved.id);
     } catch (err) {
       SWSELogger.warn(`[ForceRegistry] Failed to fetch document ${resolved.id} from ${resolved.pack}:`, err);
       return null;
@@ -818,7 +822,7 @@ export class ForceRegistry {
     }
 
     try {
-      return await pack.getDocument(id);
+      return await pack.getDocument(entry.documentId ?? id);
     } catch (err) {
       SWSELogger.warn(`[ForceRegistry] Failed to fetch document ${id} from ${selectedPackKey}:`, err);
       return null;

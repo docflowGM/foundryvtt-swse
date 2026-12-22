@@ -1,6 +1,7 @@
 // Phase 5C-18..27: parity verification of the two operational canonical corpora against everything generated from them.
 // Pure over an `io` object ({ read(rel) -> string, exists(rel) -> bool }) so the negative tests can feed mutated inputs.
 import crypto from 'node:crypto';
+import { contentKeyOf } from './compendium-document-id.mjs';
 import { verifyLossless as verifyFeatCorpus, EXPECTED as FEATS } from '../build-canonical-feats.mjs';
 import { generate as generateFeats, OUT as FEAT_OUT } from '../build-feat-production.mjs';
 import { verifyLossless as verifyWeaponCorpus, EXPECTED as WEAPONS } from '../build-canonical-weapons.mjs';
@@ -38,7 +39,7 @@ export function verifyFeats(io, opts = {}) {
   const vocab = new Set(JSON.parse(io.read('data/audits/talent-feat-phase3-final-semantic-authority.json')).vocabulary ?? []);
   let semantic = 0;
   for (const d of docs) {
-    const c = byId.get(d._id);
+    const c = byId.get(contentKeyOf(d));
     if (!c) continue;
     const st = d.flags?.['foundryvtt-swse']?.canonicalFeat;
     if (st?.identityKey !== c.identityKey || st?.canonicalId !== c.canonicalId) errs.push(`feat ${d.name}: missing/wrong flags.foundryvtt-swse.canonicalFeat identity stamp`);
@@ -102,13 +103,13 @@ export function verifyWeapons(io, opts = {}) {
   for (const [f, t] of Object.entries(files)) if (!io.exists(f) || io.read(f) !== t) errs.push(`generated weapon output ${f} differs from data/canonical/weapons.json (hand-edited or stale)`);
   const master = lines(io.read(MASTER_PACK)).map((l) => JSON.parse(l));
   const weaponDocs = master.filter((d) => d.flags?.['foundryvtt-swse']?.canonicalWeapon);
-  const packIds = weaponDocs.map((d) => d._id);
+  const packIds = weaponDocs.map(contentKeyOf);
   if (new Set(packIds).size !== packIds.length) errs.push('weapon pack: duplicate _id');
   for (const id of ids) if (!packIds.includes(id)) errs.push(`weapon pack: missing canonical weapon ${id}`);
   for (const id of packIds) if (!ids.includes(id)) errs.push(`weapon pack: unexpected weapon ${id}`);
   const byId = new Map(corpus.identities.map((x) => [x.production.id, x]));
   for (const d of weaponDocs) {
-    const c = byId.get(d._id);
+    const c = byId.get(contentKeyOf(d));
     if (c && d.flags['foundryvtt-swse'].canonicalWeapon.identityKey !== c.identityKey) errs.push(`weapon ${d.name}: lost/changed identity stamp`);
     if (c && d.name !== c.canonicalName) errs.push(`weapon ${d.name}: name differs from canonical name`);
   }

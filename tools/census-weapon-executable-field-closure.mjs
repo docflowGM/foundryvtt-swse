@@ -10,6 +10,7 @@
  * to manufacture a zero. Audit / verification artifact ONLY: no runtime module reads it and it is not a gameplay authority.
  */
 import fs from 'node:fs';
+import { contentKeyOf } from './lib/compendium-document-id.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -158,7 +159,7 @@ async function relationCensus(registryData, RELATION_POLICY) {
 // ---- section: legacy text-rule manifest ------------------------------------------------------------------------------------------
 const NON_CANONICAL_DOMAIN = new Set(['unarmed', 'tool-appendage', 'appendage', 'weapon-emplacement', 'weapon-system', 'vehicle-weapon', 'vehicle', 'improvised']);
 async function legacyManifest(rt, registry, registryData, descriptorMod) {
-  const docs = new Map(ndjson('packs/weapons.db').map((d) => [d._id, d]));
+  const docs = new Map(ndjson('packs/weapons.db').map((d) => [contentKeyOf(d), d]));
   const cls = await import('/systems/foundryvtt-swse/scripts/engine/combat/weapon-target-gate-classifiers.js');
   const { descriptorMatchesAny, identitySlugSet, groupVocabSet } = descriptorMod;
   const opts = { wielderSize: 'medium', identitySlugs: identitySlugSet(registry), groupVocab: groupVocabSet(registry) };
@@ -212,7 +213,7 @@ async function legacyManifest(rt, registry, registryData, descriptorMod) {
 async function relationConsistency(rt, registry, registryData, descriptorMod, APPLIC) {
   const { descriptorMatchesAny, identitySlugSet, groupVocabSet } = descriptorMod;
   const opts = { wielderSize: 'medium', identitySlugs: identitySlugSet(registry), groupVocab: groupVocabSet(registry) };
-  const docs = new Map(ndjson('packs/weapons.db').map((d) => [d._id, d]));
+  const docs = new Map(ndjson('packs/weapons.db').map((d) => [contentKeyOf(d), d]));
   const abilities = [...ndjson('packs/feats.db'), ...ndjson('packs/talents.db')];
   const slugOf = (d) => { const id = d.flags?.['foundryvtt-swse']?.id; const m = typeof id === 'string' ? /^swse\.(?:feat|talent)\.(.+)$/.exec(id) : null; return m ? m[1].replace(/_/g, '-') : tok(d.name); };
   const scopeTokens = (d) => {
