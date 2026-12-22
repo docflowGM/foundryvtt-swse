@@ -7,6 +7,7 @@
  * Manages utility bar search/filter/sort.
  */
 
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { buildOptionCardAction } from '../shell/option-card-action.js';
 import { ClassesRegistry } from '/systems/foundryvtt-swse/scripts/engine/registries/classes-registry.js';
@@ -145,7 +146,7 @@ export class ClassStep extends ProgressionStepPlugin {
   }
 
   async onDataReady(shell) {
-    if (!shell.element) return;
+    if (!progressionRoot(shell)) return;
 
     // Clean up old listeners before attaching new ones
     this._renderAbort?.abort();
@@ -169,14 +170,14 @@ export class ClassStep extends ProgressionStepPlugin {
       this._requestStepRender(shell, 'class-sort');
     };
 
-    shell.element.addEventListener('prog:utility:search', onSearch, { signal });
-    shell.element.addEventListener('prog:utility:filter', onFilter, { signal });
-    shell.element.addEventListener('prog:utility:sort', onSort, { signal });
+    progressionRoot(shell).addEventListener('prog:utility:search', onSearch, { signal });
+    progressionRoot(shell).addEventListener('prog:utility:filter', onFilter, { signal });
+    progressionRoot(shell).addEventListener('prog:utility:sort', onSort, { signal });
 
     this._utilityUnlisteners = [
-      () => shell.element.removeEventListener('prog:utility:search', onSearch),
-      () => shell.element.removeEventListener('prog:utility:filter', onFilter),
-      () => shell.element.removeEventListener('prog:utility:sort', onSort),
+      () => progressionRoot(shell)?.removeEventListener('prog:utility:search', onSearch),
+      () => progressionRoot(shell)?.removeEventListener('prog:utility:filter', onFilter),
+      () => progressionRoot(shell)?.removeEventListener('prog:utility:sort', onSort),
     ];
   }
 

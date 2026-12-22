@@ -15,6 +15,7 @@
  * and should not make the rail chatter.
  */
 
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { swseLogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 import { SuggestionService } from '/systems/foundryvtt-swse/scripts/engine/suggestion/SuggestionService.js';
 import { REASON_ATOMS } from '/systems/foundryvtt-swse/scripts/engine/mentor/mentor-reason-atoms.js';
@@ -1061,7 +1062,7 @@ export class MentorChoiceReactionRouter {
   }
 
   _flashRail(mood = 'neutral') {
-    const root = this.shell?.element?.querySelector?.('[data-region="mentor-rail"]');
+    const root = progressionRoot(this.shell)?.querySelector?.('[data-region="mentor-rail"]');
     const rail = root?.querySelector?.('.prog-mentor-rail') || root;
     if (!rail) return;
     rail.setAttribute('data-choice-reaction', 'true');

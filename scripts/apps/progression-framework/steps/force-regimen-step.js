@@ -7,6 +7,7 @@
  * Training second, with Vo'ren's cadences ordered I-V.
  */
 
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { buildOptionCardAction } from '../shell/option-card-action.js';
 import { ForceRegistry } from '../../../engine/registries/force-registry.js';
@@ -77,7 +78,7 @@ export class ForceRegimenStep extends ProgressionStepPlugin {
   }
 
   async onDataReady(shell) {
-    if (!shell.element) return;
+    if (!progressionRoot(shell)) return;
     this._renderAbort?.abort();
     this._renderAbort = new AbortController();
     const { signal } = this._renderAbort;
@@ -90,14 +91,14 @@ export class ForceRegimenStep extends ProgressionStepPlugin {
     const onFilter = () => { this._applyFilters(); shell.requestRender({ preserveScroll: true, reason: 'force-regimen-step:onFilter', regions: ['work-surface', 'utility'] }); };
     const onSort = () => { this._applyFilters(); shell.requestRender({ preserveScroll: true, reason: 'force-regimen-step:onSort', regions: ['work-surface', 'utility'] }); };
 
-    shell.element.addEventListener('prog:utility:search', onSearch, { signal });
-    shell.element.addEventListener('prog:utility:filter', onFilter, { signal });
-    shell.element.addEventListener('prog:utility:sort', onSort, { signal });
+    progressionRoot(shell).addEventListener('prog:utility:search', onSearch, { signal });
+    progressionRoot(shell).addEventListener('prog:utility:filter', onFilter, { signal });
+    progressionRoot(shell).addEventListener('prog:utility:sort', onSort, { signal });
 
     this._utilityUnlisteners = [
-      () => shell.element?.removeEventListener('prog:utility:search', onSearch),
-      () => shell.element?.removeEventListener('prog:utility:filter', onFilter),
-      () => shell.element?.removeEventListener('prog:utility:sort', onSort),
+      () => progressionRoot(shell)?.removeEventListener('prog:utility:search', onSearch),
+      () => progressionRoot(shell)?.removeEventListener('prog:utility:filter', onFilter),
+      () => progressionRoot(shell)?.removeEventListener('prog:utility:sort', onSort),
     ];
   }
 

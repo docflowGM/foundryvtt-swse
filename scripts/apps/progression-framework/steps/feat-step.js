@@ -18,6 +18,7 @@
  * legality filtering default ON, optional Show All.
  */
 
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { FeatRegistry } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-registry.js';
 import { FeatSlotValidator } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-slot-validator.js';
@@ -553,7 +554,7 @@ export class FeatStep extends ProgressionStepPlugin {
       legalCount: this._legalFeats.length,
     });
     // Safe even without a mounted shell; do not force a structural render.
-    if (shell?.element) {
+    if (progressionRoot(shell)) {
       shell.requestRender?.({
         preserveScroll: true,
         reason: 'feat-recommendations-ready',
@@ -563,7 +564,7 @@ export class FeatStep extends ProgressionStepPlugin {
   }
 
   async onDataReady(shell) {
-    if (!shell.element) return;
+    if (!progressionRoot(shell)) return;
 
     // Clean up old listeners before attaching new ones
     this._renderAbort?.abort();
@@ -589,12 +590,12 @@ export class FeatStep extends ProgressionStepPlugin {
       shell?.requestRender?.({ preserveScroll: true, reason: 'feat-sort', regions: ['work-surface', 'utility'] });
     };
 
-    shell.element.addEventListener('prog:utility:search', onSearch, { signal });
-    shell.element.addEventListener('prog:utility:filter', onFilter, { signal });
-    shell.element.addEventListener('prog:utility:sort', onSort, { signal });
+    progressionRoot(shell).addEventListener('prog:utility:search', onSearch, { signal });
+    progressionRoot(shell).addEventListener('prog:utility:filter', onFilter, { signal });
+    progressionRoot(shell).addEventListener('prog:utility:sort', onSort, { signal });
 
     // Wire filter checkboxes (type & tag)
-    const filterCheckboxes = shell.element.querySelectorAll('[data-filter-group]');
+    const filterCheckboxes = progressionRoot(shell).querySelectorAll('[data-filter-group]');
     filterCheckboxes.forEach(cb => {
       cb.addEventListener('change', () => {
         const group = cb.dataset.filterGroup;

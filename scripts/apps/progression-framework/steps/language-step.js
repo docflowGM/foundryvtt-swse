@@ -16,6 +16,7 @@
  */
 
 import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { LanguageRegistry } from '/systems/foundryvtt-swse/scripts/registries/language-registry.js';
 import { LanguageEngine } from '/systems/foundryvtt-swse/scripts/engine/progression/engine/language-engine.js';
@@ -75,7 +76,7 @@ export class LanguageStep extends ProgressionStepPlugin {
 
 
   _captureStepScroll(shell) {
-    const root = shell?.element;
+    const root = progressionRoot(shell);
     if (!(root instanceof HTMLElement)) return [];
     const scrollCandidateSelector = [
         '[data-prog-scroll-key]',
@@ -156,7 +157,7 @@ export class LanguageStep extends ProgressionStepPlugin {
   _attachUtilityListeners(shell, signal) {
     const roots = [
       shell?._inlineElement,
-      shell?.element,
+      progressionRoot(shell),
       shell?.getRootElement?.(),
       document,
     ].filter((root, index, list) => root && list.indexOf(root) === index);
@@ -306,7 +307,7 @@ export class LanguageStep extends ProgressionStepPlugin {
   }
 
   async onDataReady(shell) {
-    if (!shell.element) return;
+    if (!progressionRoot(shell)) return;
 
     // Clean up old listeners before attaching new ones
     this._renderAbort?.abort();
@@ -321,7 +322,7 @@ export class LanguageStep extends ProgressionStepPlugin {
     this._scheduleNoChoiceAutoAdvance(shell);
 
     // Legacy in-surface search input support, if older templates still render it.
-    const searchInput = shell.element.querySelector('.lang-search-input');
+    const searchInput = progressionRoot(shell).querySelector('.lang-search-input');
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         this._searchQuery = e.target.value;
@@ -330,7 +331,7 @@ export class LanguageStep extends ProgressionStepPlugin {
     }
 
     // Wire clear search button
-    const clearBtn = shell.element.querySelector('.lang-clear-search');
+    const clearBtn = progressionRoot(shell).querySelector('.lang-clear-search');
     if (clearBtn) {
       clearBtn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -341,7 +342,7 @@ export class LanguageStep extends ProgressionStepPlugin {
     }
 
     // Wire add/remove buttons in work surface
-    const addBtns = shell.element.querySelectorAll('[data-action="select-language"], [data-action="add-language"]');
+    const addBtns = progressionRoot(shell).querySelectorAll('[data-action="select-language"], [data-action="add-language"]');
     addBtns.forEach(btn => {
       btn.addEventListener('click', async (e) => {
         e.preventDefault();
@@ -352,7 +353,7 @@ export class LanguageStep extends ProgressionStepPlugin {
       }, { signal });
     });
 
-    const removeBtns = shell.element.querySelectorAll('[data-action="remove-language"], [data-action="remove-bonus-language"]');
+    const removeBtns = progressionRoot(shell).querySelectorAll('[data-action="remove-language"], [data-action="remove-bonus-language"]');
     removeBtns.forEach(btn => {
       btn.addEventListener('click', async (e) => {
         e.preventDefault();
@@ -363,7 +364,7 @@ export class LanguageStep extends ProgressionStepPlugin {
       }, { signal });
     });
 
-    const customBtns = shell.element.querySelectorAll('[data-action="add-custom-language"]');
+    const customBtns = progressionRoot(shell).querySelectorAll('[data-action="add-custom-language"]');
     customBtns.forEach(btn => {
       btn.addEventListener('click', async (e) => {
         e.preventDefault();

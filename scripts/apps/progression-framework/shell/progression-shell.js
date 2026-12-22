@@ -375,6 +375,7 @@ export class ProgressionShell extends SWSEApplicationV2 {
     // runs once per token, not once per paint.
     this._stepDataRevision = 0;
     this._dataReadyToken = new Map();
+    this._dataReadyRoot = null;
     // Diagnostics: proves onDataReady is activation-scoped, not paint-scoped.
     this._onDataReadyCalls = 0;
     this._stepActivationToken = 0;
@@ -805,13 +806,16 @@ export class ProgressionShell extends SWSEApplicationV2 {
       return false;
     }
 
-    // Swapping innerHTML is safe here: every interactive control in the details
-    // templates is a [data-action] element, and both the plugin-action and
-    // double-click handlers are delegated from the shell root rather than bound
-    // to individual nodes, so they keep working across the swap.
+    // Swapping innerHTML is safe for [data-action] controls: the plugin-action and double-click handlers are delegated from the shell root.
+    // A step with fields that are not (the Summary step's name and level) rebinds them in afterDetailsRender().
     const scrollTop = host.scrollTop;
     host.innerHTML = html;
     host.scrollTop = scrollTop;
+    try {
+      await plugin.afterDetailsRender?.(this, host);
+    } catch (err) {
+      swseLogger.error('ProgressionShell: plugin.afterDetailsRender failed', { err });
+    }
 
     this._markFocusedRow(root);
     return true;
@@ -1144,6 +1148,13 @@ export class ProgressionShell extends SWSEApplicationV2 {
    */
   async _maybeRunOnDataReady(descriptor, plugin) {
     if (!descriptor || typeof plugin?.onDataReady !== 'function') return;
+    // Inside the holopad the hosting sheet can replace the whole surface. Listeners bound to the previous root are gone with it, so a new
+    // root hydrates once even though the step's data has not changed.
+    const root = this.getRootElement?.() ?? null;
+    if (root !== this._dataReadyRoot) {
+      this._dataReadyRoot = root;
+      this._dataReadyToken.clear();
+    }
     if (!this._shouldRunDataReady(descriptor.stepId)) return;
     try {
       this._dataReadyToken.set(descriptor.stepId, this._stepDataRevision);

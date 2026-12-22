@@ -5,6 +5,7 @@
  * CONDITIONAL — unlocked by engine-defined rules.
  */
 
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { ForceRegistry } from '../../../engine/registries/force-registry.js';
 import { AbilityEngine } from '/systems/foundryvtt-swse/scripts/engine/abilities/AbilityEngine.js';
@@ -291,7 +292,7 @@ export class ForceTechniqueStep extends ProgressionStepPlugin {
   }
 
   async onDataReady(shell) {
-    if (!shell.element) return;
+    if (!progressionRoot(shell)) return;
 
     // Clean up old listeners before attaching new ones
     this._renderAbort?.abort();
@@ -316,14 +317,14 @@ export class ForceTechniqueStep extends ProgressionStepPlugin {
       shell?.requestRender?.({ preserveScroll: true, reason: 'force-technique-sort', regions: ['work-surface', 'utility'] });
     };
 
-    shell.element.addEventListener('prog:utility:search', onSearch, { signal });
-    shell.element.addEventListener('prog:utility:filter', onFilter, { signal });
-    shell.element.addEventListener('prog:utility:sort', onSort, { signal });
+    progressionRoot(shell).addEventListener('prog:utility:search', onSearch, { signal });
+    progressionRoot(shell).addEventListener('prog:utility:filter', onFilter, { signal });
+    progressionRoot(shell).addEventListener('prog:utility:sort', onSort, { signal });
 
     this._utilityUnlisteners = [
-      () => shell.element?.removeEventListener('prog:utility:search', onSearch),
-      () => shell.element?.removeEventListener('prog:utility:filter', onFilter),
-      () => shell.element?.removeEventListener('prog:utility:sort', onSort),
+      () => progressionRoot(shell)?.removeEventListener('prog:utility:search', onSearch),
+      () => progressionRoot(shell)?.removeEventListener('prog:utility:filter', onFilter),
+      () => progressionRoot(shell)?.removeEventListener('prog:utility:sort', onSort),
     ];
   }
 

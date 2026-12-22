@@ -15,6 +15,7 @@
  * Key principle: The graph shows structure. The details panel explains meaning.
  */
 
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { getFollowerTalentConfig } from '/systems/foundryvtt-swse/scripts/engine/crew/follower-talent-config.js';
 import { pendingSourceFields } from '/systems/foundryvtt-swse/scripts/data/talent-source-identity.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
@@ -297,7 +298,7 @@ export class TalentStep extends ProgressionStepPlugin {
   }
 
   _captureStepScroll(shell) {
-    const root = shell?.element;
+    const root = progressionRoot(shell);
     if (!(root instanceof HTMLElement)) return [];
     const scrollCandidateSelector = [
         '[data-prog-scroll-key]',
@@ -488,7 +489,7 @@ export class TalentStep extends ProgressionStepPlugin {
 
       // Enable mentor
       shell.mentor.askMentorEnabled = true;
-      if (shell?.element) this._renderPreservingScroll(shell);
+      if (progressionRoot(shell)) this._renderPreservingScroll(shell);
     } catch (err) {
       emitTalentStepTrace('STEP_ENTER_FAILED', {
         error: err?.message || String(err),
@@ -638,7 +639,7 @@ export class TalentStep extends ProgressionStepPlugin {
   }
 
   async onDataReady(shell) {
-    if (!shell.element) return;
+    if (!progressionRoot(shell)) return;
 
     // Clean up old listeners before attaching new ones
     this._renderAbort?.abort();
@@ -650,7 +651,7 @@ export class TalentStep extends ProgressionStepPlugin {
       this._searchQuery = e.detail?.query || '';
       this._renderPreservingScroll(shell);
     };
-    shell.element.addEventListener('prog:utility:search', onSearch, { signal });
+    progressionRoot(shell).addEventListener('prog:utility:search', onSearch, { signal });
 
 
     // Tree card focus (Stage 1) is wired generically by the shell's
@@ -674,7 +675,7 @@ export class TalentStep extends ProgressionStepPlugin {
     // with no native keydown-to-click activation, so Enter/Space still needs
     // an explicit listener here. A separate click listener used to duplicate
     // the delegated one, scheduling two focus renders per click.
-    const talentNodes = shell.element.querySelectorAll('[data-action="focus-talent"]');
+    const talentNodes = progressionRoot(shell).querySelectorAll('[data-action="focus-talent"]');
     talentNodes.forEach(node => {
       node.addEventListener('keydown', (e) => {
         if (e?.target?.closest?.('button')) return;

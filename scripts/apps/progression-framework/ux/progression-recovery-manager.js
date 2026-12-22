@@ -9,6 +9,7 @@
  * - Safe resume from interrupted sessions
  */
 
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { RecoveryCoordinator } from './recovery-coordinator.js';
 import { RecoveryDisplay } from './recovery-display.js';
 import { swseLogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
@@ -234,7 +235,7 @@ export class ProgressionRecoveryManager {
   _showDirtyNodePanel(recoveryPlan) {
     const panel = RecoveryDisplay.renderRecoveryPanel(recoveryPlan);
 
-    const workSurface = this.shell.element?.querySelector('[data-region="work-surface"]');
+    const workSurface = progressionRoot(this.shell)?.querySelector('[data-region="work-surface"]');
     if (workSurface) {
       // Remove old recovery panel if exists
       workSurface.querySelector('.recovery-panel')?.remove();
@@ -282,7 +283,7 @@ export class ProgressionRecoveryManager {
   _showTemplateConflictPanel(recoveryPlan) {
     const panel = RecoveryDisplay.renderRecoveryPanel(recoveryPlan);
 
-    const workSurface = this.shell.element?.querySelector('[data-region="work-surface"]');
+    const workSurface = progressionRoot(this.shell)?.querySelector('[data-region="work-surface"]');
     if (workSurface) {
       // Remove old recovery panel if exists
       workSurface.querySelector('.recovery-panel')?.remove();
