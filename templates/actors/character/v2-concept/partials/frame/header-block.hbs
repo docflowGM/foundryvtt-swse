@@ -1,4 +1,4 @@
-<header class="swse-concept-header" data-character-resource-mount>
+<header class="swse-concept-header">
   <div class="swse-concept-portrait-card">
     <div class="swse-concept-portrait-frame" data-role="actor-portrait-dropzone">
       <img class="swse-concept-portrait"
@@ -103,13 +103,6 @@
           <span class="half">Half Level {{derived.identity.halfLevel}}</span>
         </div>
       </div>
-      <div class="swse-concept-xp-bar">
-        <span class="swse-concept-xp-fill" style="width: {{xpData.percentRounded}}%;"></span>
-      </div>
-      <div class="swse-concept-xp-text">
-        <span>{{xpData.total}} XP</span>
-        <span>{{#if xpLevelReady}}Promotion Ready{{else}}{{xpData.percentRounded}}% to next level{{/if}}</span>
-      </div>
     </div>
 
     <div class="swse-concept-stat-stack">
@@ -121,16 +114,9 @@
         <span class="swse-concept-stat-card__label">Credits</span>
         <strong>{{numberFormat conceptLayout.gear.credits decimals=0}}</strong>
       </div>
-      {{!-- Force Points (with Spend / +1) are shown by the Force Points gauge in the resource strip. --}}
-      <div class="swse-concept-stat-card">
-        <span class="swse-concept-stat-card__label">Destiny</span>
-        <strong>{{destinyPointsValue}} / {{destinyPointsMax}}</strong>
-      </div>
     </div>
 
     <div class="swse-concept-command-strip">
-      {{!-- HP is shown by the Health card in the resource strip; the duplicate HP chip was removed (shakedown 2026-12-21). --}}
-      <div class="swse-concept-command-chip">CT {{conceptLayout.vitals.conditionLabel}}</div>
       <div class="swse-concept-command-chip">Init {{numberFormat initiativeTotal decimals=0 sign=true}}</div>
       <div class="swse-concept-command-chip">Speed {{conceptLayout.vitals.speed}}sq</div>
     </div>
@@ -144,4 +130,7 @@
       {{/each}}
     </div>
   </div>
+
+  {{!-- One full-width resource band: the only HP, Force Point, XP, Destiny and Condition displays in the dossier. --}}
+  {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/resource-strip.hbs"}}
 </header>

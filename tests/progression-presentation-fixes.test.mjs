@@ -84,12 +84,43 @@ test('no generic header fallback: hosted workspaces (Species ... Level-Up) never
   }
 });
 
-test('the normal character, NPC and vehicle sheet headers own the mount', () => {
+test('the NPC and vehicle sheet headers own the mount', () => {
   for (const file of [
-    'templates/actors/character/v2-concept/partials/frame/header-block.hbs',
     'templates/actors/npc/v2/partials/npc-header-dossier.hbs',
     'templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs',
   ]) assert.match(read(file), /<header [^>]*data-character-resource-mount>/, file);
+});
+
+test('dossier gauge inputs: enabled only for editors, committed through ActorEngine, GM FP maximum recorded as an override', async () => {
+  const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
+  const writes = []; const real = ActorEngine.updateActor; ActorEngine.updateActor = async (a, patch) => { writes.push(patch); };
+  try {
+    const gauges = () => {
+      const root = sheetRoot({ mount: false });
+      const inputs = ['system.hp.value', 'system.forcePoints.value', 'system.forcePoints.max'].map((path) => {
+        const input = root.ownerDocument.createElement('input'); input.className = 'swse-gauge__input'; input.dataset.resourcePath = path; input.disabled = true; root.append(input); return input;
+      });
+      root.querySelectorAll = () => inputs;
+      return { root, inputs };
+    };
+    const locked = gauges();
+    bindCharacterResourceEditor({ ...sheet('sheet'), isEditable: false }, locked.root);
+    assert.ok(locked.inputs.every((i) => i.disabled));
+    const hosted = gauges();
+    assert.equal(bindCharacterResourceEditor(sheet('chargen'), hosted.root), false);
+    assert.ok(hosted.inputs.every((i) => i.disabled));
+
+    const live = gauges();
+    assert.equal(bindCharacterResourceEditor(sheet('sheet'), live.root), true);
+    assert.ok(live.inputs.every((i) => !i.disabled));
+    live.inputs[0].value = '7'; live.inputs[0].emit('change');
+    await new Promise((r) => setImmediate(r));
+    live.inputs[2].value = '8'; live.inputs[2].emit('change');
+    await new Promise((r) => setImmediate(r));
+    assert.deepEqual(writes[0], { 'system.hp.value': 7 });
+    assert.equal(writes[1]['system.forcePoints.max'], 8);
+    assert.ok(Object.keys(writes[1]).length > 1, 'override provenance travels with the GM maximum edit');
+  } finally { ActorEngine.updateActor = real; }
 });
 
 function modalFixture() {

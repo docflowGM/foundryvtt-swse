@@ -40,7 +40,6 @@
   gap: var(--swse-actor-compact-gap) !important;
   margin-bottom: var(--swse-actor-compact-gap) !important;
   flex: 0 0 auto !important;
-  max-height: 172px !important;
   overflow: hidden !important;
 }
 
@@ -124,9 +123,6 @@
 
 .application.swse-shell-responsive.is-shell-compact:has(.swse-concept-body) .swse-concept-resource-strip {
   flex: 0 0 auto !important;
-  max-height: 70px !important;
-  overflow-x: auto !important;
-  overflow-y: hidden !important;
   gap: var(--swse-actor-compact-gap) !important;
 }
 
@@ -216,4 +212,22 @@
   overflow-x: auto !important;
   overflow-y: hidden !important;
   flex-wrap: nowrap !important;
+}
+
+/* The resource band is part of the header: cap the top row (as the header cap did) so the band is never clipped. */
+.application.swse-shell-responsive.is-shell-compact:has(.swse-concept-body) .swse-concept-header > .swse-concept-portrait-card,
+.application.swse-shell-responsive.is-shell-compact:has(.swse-concept-body) .swse-concept-header > .swse-concept-identity-card,
+.application.swse-shell-responsive.is-shell-compact:has(.swse-concept-body) .swse-concept-header > .swse-concept-readouts-card {
+  max-height: 172px !important;
+  overflow-y: auto !important;
+}
+
+.application.swse-shell-responsive.is-shell-compact:has(.swse-concept-body) .swse-concept-header .swse-gauge__seg {
+  height: 12px;
+}
+
+.application.swse-shell-responsive.is-shell-compact:has(.swse-concept-body) .swse-concept-header .swse-gauge__icon {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
 }

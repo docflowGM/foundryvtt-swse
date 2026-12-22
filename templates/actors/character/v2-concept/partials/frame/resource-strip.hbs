@@ -1,14 +1,14 @@
 <section class="swse-concept-resource-strip">
   {{!-- HP and Force Points are the primary, live resources: dimensional segmented gauges (resource-gauge.hbs). --}}
   <div class="swse-concept-resource-card swse-concept-resource-card--hp">
-    {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/resource-gauge.hbs" gauge=hpGauge kind="hp" label="Health" icon="fa-solid fa-heart-pulse"}}
+    {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/resource-gauge.hbs" gauge=hpGauge kind="hp" label="Health" icon="fa-solid fa-heart-pulse" currentPath="system.hp.value"}}
     <div class="swse-concept-resource-card__meta">
       <span>{{healthPanel.stateLabel}}</span>
     </div>
   </div>
 
   <div class="swse-concept-resource-card swse-concept-resource-card--fp">
-    {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/resource-gauge.hbs" gauge=fpGauge kind="fp" label="Force Points" icon="fa-solid fa-jedi" fpControls=true}}
+    {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/resource-gauge.hbs" gauge=fpGauge kind="fp" label="Force Points" icon="fa-solid fa-jedi" fpControls=true currentPath="system.forcePoints.value" maxPath="system.forcePoints.max"}}
   </div>
 
   <div class="swse-concept-resource-card swse-concept-resource-card--xp">
@@ -22,8 +22,7 @@
       {{/each}}
     </div>
     <div class="swse-concept-resource-card__meta">
-      <span>{{xpData.percentRounded}}% to next level</span>
-      <span>{{#if xpLevelReady}}Ready{{else}}Advancing{{/if}}</span>
+      <span>{{#if xpLevelReady}}Promotion Ready{{else}}{{xpData.percentRounded}}% to next level{{/if}}</span>
     </div>
   </div>
 
