@@ -159,4 +159,29 @@ let gw = await S.grantExactWallet(buyer, 250, { mode: 'follower-materialize' });
 assert.equal(gw.status, ST.COMPLETED, JSON.stringify(gw.result)); assert.equal(buyer.system.credits, 250);
 assert.equal((await S.grantExactWallet(buyer, 250, { mode: 'follower-materialize' })).status, ST.NONE);
 ok('exact-wallet grants settle through TransactionEngine');
+// 11. concurrency (shakedown 2026-12-22, Yarek chargen "Credit adjustment already in progress"): the finalizer's settlement and the sheet render hook's
+//     surfacing of the same PENDING grant overlap. One payment, the record ends COMPLETED (never overwritten FAILED), no false warning.
+reset(1000); ({ rec } = compile(1250, { sessionId: 'race1' })); commitRecord(rec);
+const raceNotes = []; const raceNotify = { info: (m) => raceNotes.push(['info', m]), warn: (m) => raceNotes.push(['warn', m]) };
+const finalizerSettle = S.settleProgressionCredits(buyer, rec);
+assert.equal(S.isProgressionCreditSettlementInFlight(buyer, rec.grantId), true);
+const [fin, surf, again] = await Promise.all([finalizerSettle, S.surfaceCreditSettlements(buyer, { user: { isGM: true }, notify: raceNotify }), S.settleProgressionCredits(buyer, rec.grantId)]);
+assert.equal(fin.status, ST.COMPLETED, JSON.stringify(fin.result)); assert.equal(again, fin, 'a concurrent direct call shares the in-flight settlement (same outcome object)');
+assert.equal(again.status, ST.COMPLETED); assert.deepEqual(surf, [], 'the render hook skips a grant that is being settled');
+assert.equal(buyer.system.credits, 1250, 'paid exactly once');
+assert.equal(buyer.flags['foundryvtt-swse'].progressionCreditSettlements[rec.grantId].status, ST.COMPLETED, 'record not overwritten FAILED');
+assert.equal(raceNotes.length, 0, 'no "already in progress" or FAILED warning');
+assert.equal(S.isProgressionCreditSettlementInFlight(buyer, rec.grantId), false, 'flight released');
+// repeated finalization requests after completion: no second payment, no second ledger entry
+const ledgerBefore = Object.keys(buyer.flags['foundryvtt-swse'].transactions ?? {}).length;
+const rep2 = await Promise.all([S.settleProgressionCredits(buyer, rec), S.settleProgressionCredits(buyer, rec)]);
+assert.ok(rep2.every((r) => r.status === ST.COMPLETED)); assert.equal(buyer.system.credits, 1250);
+assert.equal(Object.keys(buyer.flags['foundryvtt-swse'].transactions ?? {}).length, ledgerBefore, 'no extra ledger entry');
+// two different grants on one actor are not coalesced (no lost award)
+reset(1000); const ga = compile(1100, { sessionId: 'raceA' }).rec; commitRecord(ga);
+const [ra] = await Promise.all([S.settleProgressionCredits(buyer, ga)]);
+const gb = compile(1300, { sessionId: 'raceB' }).rec; commitRecord(gb);
+const rb = await S.settleProgressionCredits(buyer, gb);
+assert.equal(ra.status, ST.COMPLETED); assert.equal(rb.status, ST.COMPLETED); assert.equal(buyer.system.credits, 1300, 'both distinct grants paid');
+ok('concurrent and repeated settlement of one grant pays once without a false failure; distinct grants are not lost');
 process.stdout.write('progression-credit-settlement: ok\n');
