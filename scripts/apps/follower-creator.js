@@ -1387,6 +1387,13 @@ npcLevelUp: {
 
         const { actorData, speciesName, templateType, persistentChoices, followerState, targetHeroicLevel, fixedProfile } = preflight;
 
+        // A species follower needs its canonical species document. Fail before creating anything when it cannot be retrieved.
+        if (speciesName && !fixedProfile?.noSpeciesSelection && !(await SpeciesRegistry.getDocumentByRef?.(speciesName))) {
+            swseLogger.error(`[FollowerCreator] Species document for "${speciesName}" could not be retrieved from the species compendium; follower not created.`);
+            ui?.notifications?.error?.(`The species compendium entry for "${speciesName}" could not be loaded, so the follower was not created. Your follower slot is unchanged.`);
+            return null;
+        }
+
         // ADDENDUM — commit: create the follower Actor, materialize its
         // content, then link it to the owner, as one coordinated sequence.
         // A failure at any step rolls back everything already committed, in

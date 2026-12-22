@@ -1,39 +1,26 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `e3a2ddc933f73806…` → `882c9ab2a4abc9c1…`
+Previous source tree `11b371cdf087fd01…` → `3c7e99537c1aef42…`
 
 | Change | Count |
 |---|---:|
-| Files added | 2 |
+| Files added | 0 |
 | Files removed | 0 |
 | Files modified | 5 |
 | Possible moves (identical content) | 0 |
-| Directories added / removed | 1 / 0 |
-| Dependency edges added / removed | 5 / 0 |
+| Directories added / removed | 0 / 0 |
+| Dependency edges added / removed | 1 / 0 |
 | Doctor findings new / resolved | 0 / 0 |
-
-## Files added
-
-- `tests/pending-skill-training-dependency.test.mjs`
-- `tools/macros/repair-skill-training.js`
 
 ## Files modified
 
-- `scripts/apps/progression-framework/shell/progression-finalizer.js`
-- `scripts/apps/progression-framework/steps/feat-step.js`
-- `scripts/engine/progression/feats/feat-choice-resolver.js`
-- `scripts/engine/progression/validation/finalization-prerequisite-validator.js`
-- `tests/npc-pr1158-review-corrections.test.mjs`
-
-## Directories added
-
-- `tools/macros/`
+- `scripts/apps/follower-creator.js`
+- `scripts/apps/progression-framework/progression-entry.js`
+- `scripts/domain/followers/follower-slot-occupancy.js`
+- `scripts/engine/crew/follower-slot-service.js`
+- `scripts/ui/shell/AlliesSurfaceService.js`
 
 ## Dependency edges added
 
-- `tests/pending-skill-training-dependency.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/pending-skill-training-dependency.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/pending-skill-training-dependency.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/pending-skill-training-dependency.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tools/macros/repair-skill-training.js -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
+- `scripts/apps/progression-framework/progression-entry.js -> scripts/engine/crew/follower-slot-service.js [import:dynamic]`
 
