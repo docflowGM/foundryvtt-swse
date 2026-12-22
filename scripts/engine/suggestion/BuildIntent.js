@@ -79,6 +79,7 @@ export class BuildIntent {
      */
     static async analyze(actor, pendingData = {}) {
         SWSELogger.log(`[BUILD-INTENT] analyze() START - Actor: ${actor.id} (${actor.name})`);
+        await ArchetypeRegistry.ensureReady();
         const state = await this._buildActorState(actor, pendingData);
         SWSELogger.log(`[BUILD-INTENT] analyze() - Actor state built:`, {
             ownedFeats: state.ownedFeats.size,
