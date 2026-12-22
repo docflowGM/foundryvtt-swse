@@ -460,3 +460,11 @@
   .swse-eqw *, .swse-eqw *::before, .swse-eqw *::after { animation: none !important; transition: none !important; }
 }
 :is([data-motion-style="off"], [data-motion-style="reduced"], .swse-reduced-motion) .swse-eqw :is(*, *::before, *::after) { animation: none !important; transition: none !important; }
+
+/* drag an owned weapon onto a hand: each hand shows the coordinator's verdict while dragging */
+.swse-eqw .swse-eqw__row[draggable="true"] { cursor: grab; }
+.swse-eqw.is-dragging .swse-eqw__slot { border-style: dashed; }
+.swse-eqw .swse-eqw__slot[data-eqw-drop="available"] { border-color: var(--eqw-ok); }
+.swse-eqw .swse-eqw__slot:is([data-eqw-drop="requires-change"], [data-eqw-drop="setup"], [data-eqw-drop="deferred"], [data-eqw-drop="current"]) { border-color: var(--eqw-warn); }
+.swse-eqw .swse-eqw__slot:is([data-eqw-drop="incompatible"], [data-eqw-drop="blocked"], [data-eqw-drop="unknown"]) { border-color: var(--eqw-danger); }
+.swse-eqw .swse-eqw__slot.is-drop-over { background: var(--eqw-fill-strong); }

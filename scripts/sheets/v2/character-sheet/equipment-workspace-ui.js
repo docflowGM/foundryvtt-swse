@@ -10,18 +10,22 @@
  *     (equipment-workspace-placement.js); the UI renders the confirmed result only after that call returns
  *   - Reload routes to the sheet's existing reload workflow
  */
-import { assessPlacement, submitPlacement, PLACEMENT_VERDICT as V } from '/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/equipment-workspace-placement.js';
+import { assessHand, submitPlacement, PLACEMENT_VERDICT as V } from '/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/equipment-workspace-placement.js';
 
-const RANK = [V.AVAILABLE, V.CURRENT, V.REQUIRES_CHANGE, V.DEFERRED, V.CHOICE, V.UNKNOWN, V.INCOMPATIBLE];
+/** Drag type of an owned weapon inside the Gear tab. It means "put this in a hand", never "add this Item"; the sheet's document drop ignores it. */
+export const EQW_DRAG_TYPE = 'application/x-swse-equipment';
+const RANK = [V.AVAILABLE, V.CURRENT, V.SETUP, V.REQUIRES_CHANGE, V.DEFERRED, V.CHOICE, V.BLOCKED, V.UNKNOWN, V.INCOMPATIBLE];
 const bestOf = (results) => results.map((r) => r.verdict).sort((a, b) => RANK.indexOf(a) - RANK.indexOf(b))[0] ?? V.UNKNOWN;
-const LABEL = { [V.AVAILABLE]: 'Available', [V.CURRENT]: 'Already set', [V.REQUIRES_CHANGE]: 'Requires change', [V.DEFERRED]: 'Deferred', [V.CHOICE]: 'Needs a choice', [V.UNKNOWN]: 'Not established', [V.INCOMPATIBLE]: 'Incompatible' };
+const LABEL = { [V.AVAILABLE]: 'Available', [V.CURRENT]: 'Already set', [V.REQUIRES_CHANGE]: 'Requires change', [V.DEFERRED]: 'Deferred', [V.CHOICE]: 'Needs a choice', [V.BLOCKED]: 'Blocked', [V.SETUP]: 'Not set up', [V.UNKNOWN]: 'Not established', [V.INCOMPATIBLE]: 'Incompatible' };
 const ACTION_LABEL = (a) => (a ? `${String(a.direction ?? 'draw').replace(/^./, (c) => c.toUpperCase())} costs a ${String(a.actionType)} action.` : 'No action cost.');
 // Plain one-line reading of each coordinator verdict category for the card face; the engine's own wording sits under "Details".
 const PLAIN = {
   [V.AVAILABLE]: (r) => ACTION_LABEL(r.action),
   [V.CURRENT]: () => 'Already set up this way.',
   [V.REQUIRES_CHANGE]: () => 'Another item is in the way.',
-  [V.DEFERRED]: () => 'Not available yet: this change is waiting on a rules ruling.',
+  [V.DEFERRED]: () => 'It is already in hand. To move it, stow it and draw it again.',
+  [V.BLOCKED]: (r) => `Can’t be drawn right now. ${r.reasons[0]?.message ?? ''}`.trim(),
+  [V.SETUP]: () => 'This weapon has no recorded position yet. Setting it up as stowed costs nothing.',
   [V.CHOICE]: () => 'Needs a choice before it can be done.',
   [V.UNKNOWN]: () => 'Can’t be confirmed right now.',
   [V.INCOMPATIBLE]: () => 'Can’t be held this way here.',
@@ -86,6 +90,12 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
   const searchEl = $('[data-eqw-search]');
   const rowName = (id) => $(`[data-eqw-row="${CSS.escape(id)}"] strong`)?.childNodes?.[0]?.textContent?.trim() ?? id;
   const catOf = (id) => $(`[data-eqw-row="${CSS.escape(id)}"]`)?.dataset.eqwCat ?? null;
+  // Posture changes run only on a GM client (equipment-state coordinator); other viewers see the outcome but get no control that must fail.
+  const canAct = globalThis.game?.user?.isGM === true;
+  const GM_ONLY = 'Drawing and stowing are carried out by the GM.';
+  if (!canAct) $$('[data-action="toggle-weapon-readiness"], [data-action="draw-and-ignite-lightsaber"]').forEach((b) => { b.disabled = true; b.title = GM_ONLY; });
+  const usableSlots = () => $$('[data-eqw-slot]').filter((b) => b.getAttribute('aria-disabled') !== 'true').map((b) => b.dataset.eqwSlot);
+  const assess = (itemId, slotId) => assessHand(actor, itemId, slotId, usableSlots().filter((x) => x !== slotId));
   const slotLabel = (id) => $(`[data-eqw-slot="${CSS.escape(id)}"]`)?.dataset.eqwSlotLabel ?? id;
 
   // ------------------------------------------------------------------ view application (DOM only)
@@ -200,34 +210,43 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
     }
     const token = ++st.token;
     host.append(el('p', 'swse-eqw__hint', `Checking ${slotLabel(st.slotId)}…`));
-    const res = await assessPlacement(actor, itemId, [st.slotId]);
+    const results = await assess(itemId, st.slotId);
     if (token !== st.token || !host.isConnected) return;
-    st.verdicts[itemId] = { best: bestOf(res.results), results: res.results };
+    st.verdicts[itemId] = { best: bestOf(results), results };
     host.replaceChildren();
     if (st.message?.itemId === itemId) host.append(el('p', `swse-eqw__result is-${st.message.tone}`, st.message.text));
-    host.append(el('h4', 'swse-eqw__sub', `Placement · ${slotLabel(st.slotId)}`));
-    for (const r of res.results) host.append(verdictCard(itemId, r));
-    host.append(el('p', 'swse-eqw__hint', 'To use more than one hand, choose Draw above.'));
+    host.append(el('h4', 'swse-eqw__sub', `${rowName(itemId)} → ${slotLabel(st.slotId)}`));
+    // a reason that is the same for every grip is said once; grips that cannot work are left out while another can
+    const usable = results.filter((r) => ![V.INCOMPATIBLE, V.UNKNOWN].includes(r.verdict));
+    const shown = usable.length ? usable : results;
+    const single = shown.every((r) => r.verdict === shown[0].verdict) && shown[0].verdict !== V.AVAILABLE;
+    for (const r of single ? shown.slice(0, 1) : shown) host.append(verdictCard(itemId, r, { hideGrip: single }));
     apply();
+    if (st.focusPlacement) { st.focusPlacement = false; const go = $('[data-eqw-place], [data-eqw-stow]', host); host.scrollIntoView?.({ block: 'nearest' }); go?.focus?.({ preventScroll: true }); }
   }
 
   /**
    * One compact card per coordinator result: grip + verdict label up front, a one-line summary, the authorised control (if any),
    * and every engine reason available on demand. Labels, reasons and decision ids are the coordinator's own; nothing is reinterpreted.
    */
-  function verdictCard(itemId, r) {
+  function verdictCard(itemId, r, { hideGrip = false } = {}) {
     const card = el('div', `swse-eqw__vcard is-${r.verdict}`);
     const head = el('div', 'swse-eqw__vhead');
-    head.append(el('strong', '', GRIP_LABEL(r.grip)), el('span', '', LABEL[r.verdict] ?? r.label));
+    const extra = r.appendageIds.slice(1).map(slotLabel).join(' + ');
+    head.append(el('strong', '', hideGrip ? rowName(itemId) : `${GRIP_LABEL(r.grip)}${extra ? ` with ${extra}` : ''}`), el('span', '', LABEL[r.verdict] ?? r.label));
     card.append(head);
     const reasons = r.reasons.map((x) => x.message).filter(Boolean);
     const summary = PLAIN[r.verdict]?.(r) ?? '';
     if (summary) card.append(el('p', 'swse-eqw__vsum', summary));
-    if (r.verdict === V.AVAILABLE) {
+    if (!canAct && [V.AVAILABLE, V.SETUP, V.REQUIRES_CHANGE, V.DEFERRED].includes(r.verdict)) card.append(el('p', 'swse-eqw__hint', GM_ONLY));
+    if (canAct && r.verdict === V.AVAILABLE) {
       const go = btn('swse-concept-btn swse-concept-btn--primary', `Draw ${GRIP_LABEL(r.grip).toLowerCase()}`, 'fa-hand');
-      go.dataset.eqwPlace = `${itemId}|${st.slotId}|${r.grip}`; go.disabled = st.busy; card.append(go);
+      go.dataset.eqwPlace = `${itemId}|${r.appendageIds.join(',')}|${r.grip}`; go.disabled = st.busy; card.append(go);
     }
-    if (r.verdict === V.REQUIRES_CHANGE) {
+    if (canAct && [V.SETUP, V.DEFERRED].includes(r.verdict)) {
+      const b = btn('swse-concept-btn', r.verdict === V.SETUP ? 'Set up as stowed' : 'Stow', 'fa-box-archive'); b.dataset.eqwStow = itemId; b.disabled = st.busy; card.append(b);
+    }
+    if (canAct && r.verdict === V.REQUIRES_CHANGE) {
       const block = el('div', 'swse-eqw__vblock');
       block.append(el('span', 'swse-eqw__hint', 'Stow first (nothing moves automatically):'));
       for (const id of r.blockingItemIds.filter((x) => x !== itemId)) {
@@ -253,9 +272,9 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
     apply();
     const weapons = $$('[data-eqw-row][data-eqw-cat="weapons"]').map((r) => r.dataset.eqwRow);
     for (const id of weapons) {
-      const res = await assessPlacement(actor, id, [slotId]);
+      const results = await assess(id, slotId);
       if (token !== st.token || slotId !== st.slotId || !ws.isConnected) return;
-      st.verdicts[id] = { best: bestOf(res.results), results: res.results };
+      st.verdicts[id] = { best: bestOf(results), results };
     }
     apply();
     if (st.itemId && catOf(st.itemId) === 'weapons') renderPlacement(st.itemId);
@@ -270,12 +289,12 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
   }
 
   /** Selection is UI state only. `keyboard` moves focus into the inspector heading so keyboard users land on what they opened. */
-  function selectItem(id, { fromSlot = false, keyboard = false } = {}) {
+  function selectItem(id, { fromSlot = false, keyboard = false, assess: check = true } = {}) {
     st.itemId = id; st.message = null;
     const cat = catOf(id);
     st.itab = cat === 'weapons' && (st.slotId || fromSlot) ? 'operations' : st.itab === 'operations' && cat !== 'weapons' ? 'details' : st.itab;
     apply();
-    if (cat === 'weapons') renderPlacement(id);
+    if (cat === 'weapons' && check) renderPlacement(id);
     if (keyboard) $(`[data-eqw-detail="${CSS.escape(id)}"] [data-eqw-heading]`)?.focus({ preventScroll: false });
   }
 
@@ -326,9 +345,9 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
     if ((b = t.closest('[data-eqw-place-slot]'))) { st.slotId = b.dataset.eqwPlaceSlot; apply(); if (st.itemId) renderPlacement(st.itemId); runEligibility(); return; }
     if ((b = t.closest('[data-eqw-place]'))) {
       if (st.busy) return;
-      const [itemId, slotId, grip] = b.dataset.eqwPlace.split('|');
+      const [itemId, slotIds, grip] = b.dataset.eqwPlace.split('|');
       st.busy = true; apply();
-      let result; try { result = await submitPlacement(actor, itemId, [slotId], grip); } catch (err) { result = { ok: false, message: String(err?.message ?? err) }; }
+      let result; try { result = await submitPlacement(actor, itemId, slotIds.split(','), grip); } catch (err) { result = { ok: false, message: String(err?.message ?? err) }; }
       await afterAuthoritative(result?.ok === true, itemId, result); return;
     }
     if ((b = t.closest('[data-eqw-stow]'))) {
@@ -338,6 +357,11 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
       let result; try { result = await InventoryEngine.setWeaponReadied(actor, b.dataset.eqwStow, false); } catch (err) { result = { ok: false, message: String(err?.message ?? err) }; }
       await afterAuthoritative(result?.ok === true, st.itemId, result); return;
     }
+    if (t.closest('[data-eqw-journal]')) {
+      const { inspectEquipmentJournal } = await import('/systems/foundryvtt-swse/scripts/sheets/v2/equipment-reconcile-dialog.js');
+      if (await inspectEquipmentJournal(actor)) await sheet.requestSurfaceRender?.({ reason: 'equipment-journal-recovered' });
+      return;
+    }
     if ((b = t.closest('[data-eqw-action="reload"]'))) {
       if (st.busy) return;
       const id = b.dataset.itemId; st.busy = true; apply();
@@ -345,6 +369,45 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
       st.busy = false; apply();
       if (result && result.skipped !== true) await sheet.requestSurfaceRender?.({ reason: 'equipment-workspace-reload' });
     }
+  }, { signal });
+
+  // ------------------------------------------------------------------ drag an owned weapon onto a hand
+  // The drop only opens the same confirmation the click path uses: it names the action cost, and nothing is drawn until the button is pressed.
+  let drag = null;
+  const clearDrag = () => { drag = null; ws.classList.remove('is-dragging'); $$('[data-eqw-drop]').forEach((b) => { delete b.dataset.eqwDrop; b.classList.remove('is-drop-over'); }); };
+  const dropSlot = (event) => { const b = event.target instanceof Element ? event.target.closest('[data-eqw-slot]') : null; return b && b.getAttribute('aria-disabled') !== 'true' ? b : null; };
+  const isWeaponDrag = (event) => Array.from(event.dataTransfer?.types ?? []).includes(EQW_DRAG_TYPE);
+  ws.addEventListener('dragstart', async (event) => {
+    const row = event.target instanceof Element ? event.target.closest('[data-eqw-drag]') : null;
+    if (!row || !event.dataTransfer) return;
+    const itemId = row.dataset.eqwDrag; const token = drag = { itemId };
+    event.dataTransfer.setData(EQW_DRAG_TYPE, JSON.stringify({ actorId: actor.id, itemId }));
+    event.dataTransfer.effectAllowed = 'move';
+    ws.classList.add('is-dragging');
+    for (const slotId of usableSlots()) {
+      const best = bestOf(await assess(itemId, slotId));
+      if (drag !== token) return;
+      const b = $(`[data-eqw-slot="${CSS.escape(slotId)}"]`); if (b) b.dataset.eqwDrop = best;
+    }
+  }, { signal });
+  ws.addEventListener('dragover', (event) => {
+    if (!isWeaponDrag(event)) return;
+    const slot = dropSlot(event);
+    $$('.is-drop-over').forEach((b) => { if (b !== slot) b.classList.remove('is-drop-over'); });
+    if (slot) { event.preventDefault(); event.dataTransfer.dropEffect = 'move'; slot.classList.add('is-drop-over'); }
+  }, { signal });
+  ws.addEventListener('dragend', clearDrag, { signal });
+  ws.addEventListener('drop', (event) => {
+    if (!isWeaponDrag(event)) return;
+    event.preventDefault(); event.stopPropagation();
+    const slot = dropSlot(event);
+    let data = null; try { data = JSON.parse(event.dataTransfer.getData(EQW_DRAG_TYPE)); } catch (_e) { /* not ours */ }
+    clearDrag();
+    if (!slot || st.busy || data?.actorId !== actor.id || catOf(data.itemId ?? '') !== 'weapons') return;
+    st.slotId = slot.dataset.eqwSlot; st.tab = 'weapons'; st.focusKey = `[data-eqw-select="${CSS.escape(data.itemId)}"]`;
+    selectItem(data.itemId, { fromSlot: true, assess: false });
+    st.focusPlacement = true;
+    runEligibility();
   }, { signal });
 
   ws.addEventListener('error', (event) => { if (event.target instanceof HTMLImageElement && event.target.matches('[data-eqw-img]')) markBrokenArt(event.target); }, { capture: true, signal });

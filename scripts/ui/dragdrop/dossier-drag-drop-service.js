@@ -5,6 +5,7 @@
  * any data; it only serializes links so existing authorities can decide what a
  * drop means.
  */
+import { getDragEventData } from '/systems/foundryvtt-swse/scripts/utils/drag-data.js';
 
 const MIME = 'application/x-swse-dossier-link';
 
@@ -109,7 +110,7 @@ export class DossierDragDropService {
     if (explicit?.kind) return explicit;
 
     try {
-      const data = TextEditor.getDragEventData?.(event);
+      const data = getDragEventData(event);
       const normalized = normalizeFoundryPayload(data || {});
       if (normalized) return normalized;
     } catch (_err) {

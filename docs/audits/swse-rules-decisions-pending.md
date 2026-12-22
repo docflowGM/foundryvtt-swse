@@ -6051,3 +6051,11 @@ Hovering and gliding do not universally count as flying; use the published mecha
 ## WPN-MOD-LIM-001: Tech Specialist attack and damage traits are written into the weapon's base values (engineering limitation, 2026-12-22)
 - Not a rules question. The Tech Specialist service adds these traits to `system.attackBonus` and `system.flatDamageBonus` when installed and subtracts them on removal. The owner's 2026-12-22 direction is that installed modifications never change base statistics.
 - The editor labels these traits "Included in the base values". Converting them to derived effects needs a consumer in protected combat code and a migration of existing weapons, so nothing was changed. Status: OPEN (engineering).
+
+## RULING-EQ-HELD-IS-DRAWN — A weapon in the hand is drawn (owner, 2026-12-22)
+
+- Domain: equipment posture / attack readiness. Related: EQ-001 (its question about moving a weapon between drawn configurations stays open and deferred).
+- Ruling: a weapon legitimately occupying a hand and usable there counts as drawn/readied. Attacking with it needs no further Draw or Ready and spends no second draw action; the draw itself keeps its cost. A stowed weapon is not drawn by attacking. Illegal grips, missing hands, activation, ammunition, unresolved transactions and unreadable journals still block.
+- Implementation: `combat-readiness.js` treats an EQUIPPED weapon as ready when `heldReadyItemIds` (equipment-state-reader.js) establishes READIED for its present hands and grip. When no grip choice was recorded, the number of hands holding the weapon is the grip. No record is written.
+- Consequence recorded for review: readiness is one answer for every consumer, so a held weapon also qualifies for Full Attack, dual wielding and reactions.
+- Tests: `tests/equipment-gear-hand-workflow.test.mjs`, `tests/equipment-e4c1-wp5-combat-readiness.test.mjs`.

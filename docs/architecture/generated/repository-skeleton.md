@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `cb4b46e5b9e700d9f44e6c1001c55a9a8525684e5d36fb4eef5ef4911d47b8ba`
-- Tracked files: **8794**; directories: **682**; graph nodes: **8565**; graph edges: **30341**
+- Source tree digest: `ac91eb205c4b38448de5e59a43800926e133f74014c9c0a3f94d062f89dacc09`
+- Tracked files: **8792**; directories: **682**; graph nodes: **8563**; graph edges: **30329**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,9 +10,9 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2259 |
-| `docs` | 1679 |
+| `docs` | 1678 |
 | `tests` | 1317 |
-| `data` | 1111 |
+| `data` | 1110 |
 | `assets` | 929 |
 | `tools` | 604 |
 | `templates` | 515 |
@@ -40,7 +40,7 @@
 | droids | 467 |
 | talents | 467 |
 | ui-shell | 431 |
-| equipment | 390 |
+| equipment | 391 |
 | force | 352 |
 | npc-followers | 347 |
 | dev-tooling | 307 |
@@ -50,12 +50,12 @@
 | galactic-profiles | 211 |
 | games | 185 |
 | store-economy | 183 |
-| customization | 175 |
+| customization | 171 |
 | documentation | 157 |
 | skills | 135 |
 | classes | 129 |
 | abilities-effects | 125 |
-| infrastructure | 115 |
+| infrastructure | 116 |
 | assets | 110 |
 | governance | 91 |
 | holonet | 89 |
@@ -107,12 +107,12 @@ assets/  (929)
 build/  (12)
   vehicle-phase4b/  (12)
     sources/  (12)
-data/  (1111)
+data/  (1110)
   archetypes/  (6)
   armor/  (3)
   assets/  (1)
   audit/  (1)
-  audits/  (701)
+  audits/  (700)
     archetype-phase-11-2/  (8)
     architecture-census/  (141)
     droids/  (128)
@@ -161,7 +161,7 @@ data/  (1111)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1679)
+docs/  (1678)
   architecture/  (73)
     v2-contracts/  (48)
   audits/  (1405)
@@ -192,7 +192,7 @@ docs/  (1679)
   reports/  (1)
   systems/  (6)
   templates/  (1)
-  testing/  (7)
+  testing/  (6)
     examples/  (3)
 helpers/  (11)
   handlebars/  (11)
@@ -257,7 +257,7 @@ scripts/  (2259)
     followers/  (6)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (875)
+  engine/  (874)
     HP/  (3)
     abilities/  (36)
     actions/  (6)
@@ -271,7 +271,7 @@ scripts/  (2259)
     core/  (1)
     crafting/  (3)
     crew/  (10)
-    customization/  (33)
+    customization/  (32)
     darkside/  (3)
     droids/  (1)
     effects/  (24)
@@ -384,7 +384,7 @@ scripts/  (2259)
     text/  (2)
     theme/  (2)
     utils/  (3)
-  utils/  (52)
+  utils/  (53)
     flags/  (1)
   validate/  (1)
   validation/  (4)

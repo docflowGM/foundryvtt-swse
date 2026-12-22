@@ -53,14 +53,14 @@ const reset = () => { spent.length = 0; h.log.itemWrites.length = 0; h.log.actor
   const w = F.equippedWeapon('w1', { appendageIds: ['natural-arm-1'] });
   const a = F.actorOf([w]);
   const r = CR.getWeaponReadiness(a, 'w1');
-  assert.equal(r.effectivePosture, 'EQUIPPED'); assert.equal(r.ready, false, 'EQUIPPED is held, not ready');
-  assert.equal(CR.isWeaponHeld(a, w), true); assert.equal(CR.isWeaponReadied(a, w), false); assert.deepEqual(CR.getReadiedWeapons(a), []);
+  assert.equal(r.effectivePosture, 'EQUIPPED'); assert.equal(r.ready, true, 'owner ruling 2026-12-22: a weapon verified in the hand is drawn'); assert.equal(r.heldAsDrawn, true);
+  assert.equal(CR.isWeaponHeld(a, w), true); assert.equal(CR.isWeaponReadied(a, w), true); assert.deepEqual(CR.getReadiedWeapons(a).map((x) => x.id), ['w1']);
   reset();
   const res = await InventoryEngine.setWeaponReadied(a, 'w1', true, { ...opts, appendageIds: ['natural-arm-1'], grip: 'one-handed' });
   assert.equal(res.ok, false); assert.equal(res.status, 'DEFERRED_RULES_REVIEW');
   assert.equal(h.log.itemWrites.length, 0); assert.equal(h.log.actorWrites.length, 0); assert.equal(spent.length, 0, 'EQ-001: no write, journal entry or spend');
   assert.equal(w.system.weaponPosture, 'EQUIPPED');
-  ok('1: EQUIPPED is held but not READIED; the EQUIPPED->READIED request stays DEFERRED_RULES_REVIEW (EQ-001) with no mutation or spend');
+  ok('1: a held weapon counts as drawn without a write; an explicit EQUIPPED->READIED request stays DEFERRED_RULES_REVIEW (EQ-001) with no mutation or spend');
 }
 
 // ------------------------------------------------------------------------------------------------ 2: invalid declared READIED is not ready
@@ -119,13 +119,13 @@ const reset = () => { spent.length = 0; h.log.itemWrites.length = 0; h.log.actor
 
 // ------------------------------------------------------------------------------------------------ 5/6: Full Attack selection: only ready weapons; no inferred off-hand
 {
-  const pistol = F.readiedWeapon('pst', { key: PISTOL }), rifle = F.weaponItem('rif', { key: 'weapon-blaster-rifle' }), held = F.equippedWeapon('hld', { key: PISTOL });
+  const pistol = F.readiedWeapon('pst', { key: PISTOL }), rifle = F.weaponItem('rif', { key: 'weapon-blaster-rifle' }), held = F.equippedWeapon('hld', { key: PISTOL, wielded: 'two-handed' }); // recorded two-handed, one hand on it
   const a = F.actorOf([held, rifle, pistol]);
   const sel = ma.getReadiedWeaponSelection(a);
   assert.equal(sel.primary?.id, 'pst'); assert.equal(sel.offhand, null); assert.equal(sel.ready.length, 1);
   assert.equal(ma.buildFullAttackSequence(a, { requestedPackage: ma.FULL_ATTACK_PACKAGES.NORMAL, primaryWeapon: pistol }).legal, true);
   assert.equal(ma.buildFullAttackSequence(a, { requestedPackage: ma.FULL_ATTACK_PACKAGES.NORMAL, primaryWeapon: rifle }).legal, false, 'a stowed weapon cannot be the Full Attack primary');
-  assert.equal(ma.buildFullAttackSequence(a, { requestedPackage: ma.FULL_ATTACK_PACKAGES.NORMAL, primaryWeapon: held }).legal, false, 'an EQUIPPED (held, not ready) weapon cannot be the primary');
+  assert.equal(ma.buildFullAttackSequence(a, { requestedPackage: ma.FULL_ATTACK_PACKAGES.NORMAL, primaryWeapon: held }).legal, false, 'a weapon held in an unusable grip cannot be the primary');
   assert.equal(DW.resolve(a, { primaryWeapon: held }).usingTwoWeapons, false, 'an unready explicit primary is not used');
   ok('5: Full Attack and dual-wield selection use only READIED weapons (stowed and merely-held weapons are refused)');
 
@@ -203,12 +203,14 @@ const reset = () => { spent.length = 0; h.log.itemWrites.length = 0; h.log.actor
   const a = F.actorOf([lit, unlit]);
   const d = CR.getWeaponReadiness(a, 'unlit'); assert.equal(d.ready, true); assert.equal(d.activation.activated, false); assert.equal(d.activation.independentOfPosture, true);
   const b = F.actorOf([heldLit]);
-  assert.equal(CR.getWeaponReadiness(b, 'heldlit').activation.activated, true); assert.equal(CR.isWeaponReadied(b, 'heldlit'), false, 'activation does not make a held weapon READIED');
-  assert.deepEqual(RWC.equippedReactionWeapons(b).weapons.map((x) => x.item.id), [], 'a merely activated weapon is not a reaction weapon');
+  assert.equal(CR.getWeaponReadiness(b, 'heldlit').activation.activated, true); assert.equal(CR.isWeaponReadied(b, 'heldlit'), true, 'a weapon verified in the hand is drawn (owner ruling 2026-12-22)');
+  assert.deepEqual(RWC.equippedReactionWeapons(b).weapons.map((x) => x.item.id), ['heldlit']);
+  const stowedLit = F.weaponItem('stowedlit', { key: SABER }); stowedLit.system.activated = true;
+  assert.deepEqual(RWC.equippedReactionWeapons(F.actorOf([stowedLit])).weapons.map((x) => x.item.id), [], 'a merely activated weapon is not a reaction weapon');
   assert.deepEqual(RWC.equippedReactionWeapons(a).weapons.map((x) => x.item.id).sort(), ['lit', 'unlit'], 'READIED weapons are candidates; activation is checked by the talent separately');
   const talent = strip(read('scripts/engine/talent/lightsaber-talent-actions.js'));
   assert.ok(/isWeaponReadied\(actor, w\)\s*&&\s*isItemActivated\(w\)/.test(talent), 'Lightsaber Defense requires BOTH readiness and activation, independently');
-  ok('10: reactions use effective READIED; activation is a separate fact (activated-but-held is not ready, ready-but-unlit is not active)');
+  ok('10: reactions use effective READIED; activation is a separate fact (activated-but-stowed is not ready, ready-but-unlit is not active)');
 }
 
 // ------------------------------------------------------------------------------------------------ 11/12: FireStateStore cannot independently write the grip
