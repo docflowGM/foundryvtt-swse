@@ -35,7 +35,7 @@ assert.equal(E.calculateCarriedWeight(actor([it('feat', { weight: 99 }), it('tal
 assert.equal(E.calculateCarriedWeight(actor([])), 0); assert.equal(E.calculateCarriedWeight(null), 0); ok('empty / null actor');
 
 // encumbrance state uses the same total
-const heavy = actor([it('armor', { weight: 150 }), it('equipment', { weight: 60 })], 10); // capacity light 100, medium 200
+const heavy = actor([it('armor', { weight: 20 }), it('equipment', { weight: 10 })], 10); // SPD-RD-001: Str 10 -> heavy load above 25 kg, normal lift 50 kg
 const st = E.calculateEncumbrance(heavy);
 assert.equal(st.totalWeight, E.calculateCarriedWeight(heavy)); assert.equal(st.state, 'heavy'); ok('encumbrance state total == carried weight (unworn armor now loads the actor)');
 

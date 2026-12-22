@@ -45,6 +45,33 @@ import { TalentCadenceEngine } from '/systems/foundryvtt-swse/scripts/engine/pro
 import { buildLevelUpEventContext } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/levelup-event-context.js';
 import { PrereqAdapter } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/prereq-adapter.js';
 
+/**
+ * List-view dependency chains (presentation only): for each available talent, the LOCKED talents whose graph prerequisites include it,
+ * nested by the same relation (graph `dependents`, built from canonical talent identities). Cycle-safe, depth-limited; a locked talent
+ * appears once (under its first available ancestor). Never makes anything selectable.
+ * @returns {{byParent: Map<string, object[]>, attached: Set<string>}}
+ */
+export function buildTalentDependencyChains(availableRows = [], lockedRows = [], graphData = null, maxDepth = 4) {
+  const lockedById = new Map((lockedRows || []).map((row) => [row.id, row]));
+  const attached = new Set();
+  const byParent = new Map();
+  const dependentsOf = (id) => (graphData?.nodes?.get?.(id)?.dependents || []).filter((d) => lockedById.has(d));
+  const expand = (id, depth, path) => {
+    if (depth > maxDepth) return [];
+    const out = [];
+    for (const childId of dependentsOf(id)) {
+      if (path.has(childId) || attached.has(childId)) continue;
+      attached.add(childId);
+      const row = lockedById.get(childId);
+      out.push({ id: row.id, name: row.name, lockReason: row.lockReason || '', depth, children: expand(childId, depth + 1, new Set([...path, childId])) });
+    }
+    return out;
+  };
+  for (const row of availableRows || []) byParent.set(row.id, expand(row.id, 1, new Set([row.id])));
+  return { byParent, attached };
+}
+
+
 function emitTalentStepTrace(label, payload = {}) {
   // Only emit traces if debug mode is explicitly enabled
   if (!game?.settings?.get?.('foundryvtt-swse', 'debugMode')) {
@@ -2868,6 +2895,14 @@ export class TalentStep extends ProgressionStepPlugin {
     this._lastGraphNodeStates = nodeStates;
     const recommendedTalentCount = talentRecommendations.size;
 
+    // List view only: each available talent expands to the locked talents it leads to (graph dependents), nested; locked talents shown
+    // in a chain are not repeated in the flat Locked list. Talents with no verified parent stay in the Locked / Future section.
+    const listChains = this._viewMode === 'list'
+      ? buildTalentDependencyChains(availableTalents, lockedTalents, this._graphData)
+      : { byParent: new Map(), attached: new Set() };
+    if (this._viewMode === 'list') for (const row of availableTalents) row.chain = listChains.byParent.get(row.id) || [];
+    const lockedTalentsShown = this._viewMode === 'list' ? lockedTalents.filter((row) => !listChains.attached.has(row.id)) : lockedTalents;
+
     emitTalentStepTrace('GRAPH_DATA_READY', {
       selectedTreeId: this._selectedTreeId,
       selectedTreeName: selectedTree?.name || null,
@@ -2899,8 +2934,8 @@ export class TalentStep extends ProgressionStepPlugin {
       viewMode: this._viewMode,
       showTalentListDescriptions: this._viewMode === 'list',
       availableTalents,
-      lockedTalents,
-      lockedTalentCount: lockedTalents.length,
+      lockedTalents: lockedTalentsShown,
+      lockedTalentCount: lockedTalentsShown.length,
       selectedTalent,
       recommendedTalentCount,
       // PHASE 2 UX: Slot progress
@@ -3080,6 +3115,15 @@ export class TalentStep extends ProgressionStepPlugin {
       domain: 'talent',
       fallbackSummary: recommendationText,
     });
+    // "[Mentor]'s Take": the talent-specific suggestion summary when the engine has one, otherwise the mentor's authored read of
+    // this talent's tree (talent-tree-mentor-commentary.js). No new dialogue is generated here.
+    const treeRead = this._buildMentorTreeCommentary(selectedTree || {}, shell, treeRecommendation);
+    const talentSpecificTake = suggestionExplanation.summary || recommendationText;
+    const mentorTake = {
+      name: treeRead?.mentorName || this._getMentorIdentity(shell).name,
+      text: talentSpecificTake || treeRead?.text || '',
+      isTalentSpecific: !!talentSpecificTake,
+    };
     const statusText = isSelected
       ? 'This talent is selected for the current slot.'
       : meetsPrereqs
@@ -3129,6 +3173,7 @@ export class TalentStep extends ProgressionStepPlugin {
         prerequisitePath,
         prerequisiteLinks,
         recommendationText: suggestionExplanation.summary || recommendationText,
+        mentorTake,
         recommendation: talentRecommendation,
         isSuggestedTalent: !!talentRecommendation,
         hasSuggestionAnalysis: !!talentRecommendation && suggestionExplanation.hasReasons,

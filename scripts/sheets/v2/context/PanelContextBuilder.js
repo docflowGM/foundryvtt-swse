@@ -32,6 +32,52 @@ import { EncumbranceEngine } from '/systems/foundryvtt-swse/scripts/engine/encum
 import { buildDarkSidePanelContext } from '/systems/foundryvtt-swse/scripts/sheets/v2/context/dark-side-panel-context.js';
 import { resolveGrappleBonus } from '/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js';
 
+import { buildDamageThresholdMiscColumn, buildDefenseMiscColumn, buildSpeedMiscColumn, reportUnreconciledMisc } from './misc-column.js';
+import { TalentTreeDB } from '/systems/foundryvtt-swse/scripts/data/talent-tree-db.js';
+import { sourceIdentityOf } from '/systems/foundryvtt-swse/scripts/data/talent-source-identity.js';
+
+const treeKey = (v) => String(v ?? '').trim().toLowerCase();
+
+/**
+ * Canonical tree membership of an owned talent: its certified source identity -> TalentTreeDB (multi-tree aware). The embedded tree
+ * name is used only when no canonical identity resolves (custom/homebrew talents); a talent with neither is reported unresolved,
+ * never guessed into "General". When a talent belongs to several certified trees, the embedded name (if it is one of them) picks
+ * the container and the others are listed.
+ */
+export function resolveTalentTreeMembership(item) {
+  const embeddedRaw = item?.system?.tree ?? item?.system?.talentTree ?? item?.system?.talent_tree;
+  const embedded = typeof embeddedRaw === 'string' && embeddedRaw.trim() && treeKey(embeddedRaw) !== 'general' ? embeddedRaw.trim() : null;
+  let trees = [];
+  try {
+    const canonicalId = String(sourceIdentityOf(item)?.uuid ?? '').split('.').pop();
+    if (canonicalId && TalentTreeDB?.isBuilt) {
+      trees = TalentTreeDB.getTreeIdsForTalentId(canonicalId).map((id) => TalentTreeDB.get?.(id) ?? TalentTreeDB.byId?.(id)).filter(Boolean);
+    }
+  } catch (_err) { trees = []; }
+  if (trees.length) {
+    const sorted = [...trees].sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    const chosen = (embedded && sorted.find((t) => treeKey(t.name) === treeKey(embedded))) || sorted[0];
+    return { tree: chosen.name, treeSourceId: chosen.sourceId ?? null, alsoInTrees: sorted.filter((t) => t !== chosen).map((t) => t.name), treeResolution: 'canonical' };
+  }
+  if (embedded) return { tree: embedded, treeSourceId: null, alsoInTrees: [], treeResolution: 'embedded' };
+  return { tree: 'Unresolved talent tree', treeSourceId: null, alsoInTrees: [], treeResolution: 'unresolved' };
+}
+
+/** tree source id -> names of the actor's classes that list it (class items' talentTreeSourceIds / talentTreeIds). */
+export function talentTreeClassOwners(items = []) {
+  const owners = new Map();
+  for (const item of items || []) {
+    if (item?.type !== 'class') continue;
+    const ids = [...(item.system?.talentTreeSourceIds ?? []), ...(item.system?.talentTreeIds ?? [])];
+    for (const id of new Set(ids.map(String))) {
+      if (!owners.has(id)) owners.set(id, []);
+      if (!owners.get(id).includes(item.name)) owners.get(id).push(item.name);
+    }
+  }
+  return owners;
+}
+
+
 function safePanelNumber(value, fallback = 0) {
   let candidate = value;
   if (candidate && typeof candidate === 'object' && !Array.isArray(candidate)) {
@@ -338,7 +384,7 @@ export class PanelContextBuilder {
       const rulesBonusClass = rulesBonus > 0 ? 'mod--positive' : rulesBonus < 0 ? 'mod--negative' : 'mod--zero';
       const sizeModClass = sizeModifier > 0 ? 'mod--positive' : sizeModifier < 0 ? 'mod--negative' : 'mod--zero';
 
-      return {
+      const row = {
         key,
         systemKey,
         label,
@@ -348,6 +394,7 @@ export class PanelContextBuilder {
         levelContribution,
         speciesBonus,
         speciesBonusClass,
+        speciesSource: speciesBonus !== 0 ? (derivedDefense?.speciesSource || 'Species') : null,
         rulesBonus,
         rulesBonusClass,
         sizeModifier,
@@ -370,6 +417,11 @@ export class PanelContextBuilder {
         hasImplantWillPenalty: implantWillPenalty !== 0,
         canEdit: this.sheet.isEditable
       };
+      // Unified Misc display: species, rules/effects, size, condition, implant and the manual value (separately editable).
+      row.misc = { ...buildDefenseMiscColumn(row), manualPath: row.miscPath, manualValue: row.miscMod };
+      row.miscDisplayClass = row.misc.value > 0 ? 'mod--positive' : row.misc.value < 0 ? 'mod--negative' : 'mod--zero';
+      reportUnreconciledMisc('defense', systemKey, row.misc, total);
+      return row;
     });
 
     const implantState = this.derived?.implants ?? null;
@@ -748,19 +800,31 @@ export class PanelContextBuilder {
     const itemRows = items
       .filter(item => isTalentLikeItem(item))
       .filter(item => !isPlaceholderSheetItem(item, 'talent'))
-      .map(item => RowTransformers.toTalentRow(item, this.sheet.isEditable));
+      .map(item => ({ ...RowTransformers.toTalentRow(item, this.sheet.isEditable), ...resolveTalentTreeMembership(item) }))
+      .map(row => ({ ...row, group: row.tree }));
     const entries = this._appendManifestRows(itemRows, this._manifestExpectedNames('talents'), {
       type: 'talent',
       source: 'Progression Record',
       group: 'Progression Record'
     });
 
-    // Group by tree if available
+    // Group by canonical talent tree (TalentTreeDB membership by certified identity; embedded tree name only for custom content).
     const grouped = {};
+    const groupMeta = {};
+    const classTreeOwners = talentTreeClassOwners(items);
     entries.forEach(entry => {
       const group = entry.group || 'Unclassified';
       grouped[group] ??= [];
       grouped[group].push(entry);
+      if (!groupMeta[group]) {
+        const owners = entry.treeSourceId ? (classTreeOwners.get(entry.treeSourceId) || []) : [];
+        groupMeta[group] = {
+          label: group,
+          subtitle: entry.treeResolution === 'unresolved' ? 'Tree membership could not be verified'
+            : owners.length ? `${owners.join(' / ')} Talent Tree` : 'Talent Tree',
+          resolution: entry.treeResolution || 'embedded'
+        };
+      }
     });
 
     addItemEditorTrace('panel-hydration-talents', {
@@ -773,6 +837,7 @@ export class PanelContextBuilder {
     const panel = {
       entries,
       grouped,
+      groupMeta,
       hasEntries: entries.length > 0,
       totalCount: entries.length,
       emptyMessage: 'No talents known yet.',
@@ -1450,6 +1515,19 @@ export class PanelContextBuilder {
       ? grappleCandidate
       : resolveGrappleBonus(this.actor);
     const damageThreshold = Number(derived.damageThreshold) || 0;
+    // Unified Misc (tooltip surface): grapple's stored parts are the core (BAB + Str/Dex + size + species, computeGrappleBonus) and the
+    // static grapple modifiers (Misc). Contextual grapple modifiers apply at roll time and are not part of this total.
+    const gp = derived.grappleBonusParts;
+    const grappleBreakdown = gp && Number.isFinite(Number(gp.core))
+      ? `Core (BAB + Str/Dex + size + species) ${Number(gp.core) >= 0 ? '+' : ''}${Number(gp.core)} · Misc ${Number(gp.staticModifiers) >= 0 ? '+' : ''}${Number(gp.staticModifiers) || 0} (feats, talents, equipment, effects)${Number(gp.total) === grappleBonus ? '' : ' · does not reconcile'}`
+      : '';
+
+    // Unified Misc (tooltip surface) for Damage Threshold and speed, from the derived parts and per-source ledgers.
+    const breakdowns = derived.modifiers?.breakdown ?? {};
+    const dtMisc = buildDamageThresholdMiscColumn(derived.damageThresholdParts ?? null, breakdowns['defense.damageThreshold'] ?? null, damageThreshold);
+    const damageThresholdBreakdown = dtMisc?.summary ?? '';
+    const speedMisc = buildSpeedMiscColumn({ base: derived.speed?.base, total: derived.speed?.total, contributions: derived.speedContributions ?? [], restriction: derived.speed?.restriction ?? null });
+    const speedBreakdown = speedMisc?.summary ?? '';
 
     // HEROIC RESOURCES - engine-owned sources
     const forcePointsValue = Number(system.forcePoints?.value) || 0;
@@ -1476,6 +1554,9 @@ export class PanelContextBuilder {
         perceptionTotal,
         bab,
         grappleBonus,
+        grappleBreakdown,
+        damageThresholdBreakdown,
+        speedBreakdown,
         damageThreshold,
         canEdit: this.sheet.isEditable
       },

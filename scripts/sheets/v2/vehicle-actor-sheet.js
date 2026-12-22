@@ -533,7 +533,7 @@ export class SWSEV2VehicleSheet extends SWSEV2ActorSheetBase {
         const abilityKey = button.dataset.ability;
         if (!abilityKey) return;
         try {
-          await SWSERoll.rollAbility(this.actor, abilityKey, { sourceElement: button, companionSource: button, sheet: this, showRollCompanion: true });
+          await SWSERoll.rollAbility(this.actor, abilityKey, { showDialog: true, sourceElement: button, companionSource: button, sheet: this, showRollCompanion: true });
         } catch (err) {
           ui?.notifications?.error?.(`Ability roll failed: ${err.message}`);
         }

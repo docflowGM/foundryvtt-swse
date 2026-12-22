@@ -22,6 +22,7 @@ import { isClassFeatureItem } from "/systems/foundryvtt-swse/scripts/utils/item-
 import { ProgressionReconciler } from "/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-reconciler.js";
 import { getForceAlchemyLaunchForTalentName, getForceAlchemyRite } from "/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-data.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
+import { buildAttributeMiscColumn, buildComponentMiscColumn, buildSkillMiscColumn, reportUnreconciledMisc } from '/systems/foundryvtt-swse/scripts/sheets/v2/context/misc-column.js';
 function toSignedClass(value) {
   const n = Number(value) || 0;
   return n > 0 ? 'mod--positive' : n < 0 ? 'mod--negative' : 'mod--zero';
@@ -664,7 +665,9 @@ function buildValidationIndicator(actor) {
   };
 }
 
-function buildAbilityTab(abilities) {
+function buildAbilityTab(abilities, actor = null) {
+  const speciesLabel = String(actor?.system?.species?.name ?? actor?.system?.species ?? '').trim() || 'Species';
+  const effects = Array.from(actor?.effects ?? []).map((e) => ({ name: e?.name, disabled: e?.disabled, isSuppressed: e?.isSuppressed, active: e?.active, changes: e?.changes }));
   const entries = asArray(abilities)
     .map((ability) => ({
       key: ability.key,
@@ -677,6 +680,16 @@ function buildAbilityTab(abilities) {
       mod: Number(ability.mod) || 0,
       modClass: ability.modClass || toSignedClass(ability.mod)
     }))
+    .map((entry) => {
+      // Unified Misc: Base + Misc = effective score. Species and temporary adjustments stay separately editable inside the breakdown.
+      const misc = buildAttributeMiscColumn(entry, { speciesLabel, effects });
+      misc.manualFields = [
+        { label: `${speciesLabel} adjustment`, path: `system.attributes.${entry.key}.racial`, value: entry.racial },
+        { label: 'Temporary', path: `system.attributes.${entry.key}.temp`, value: entry.temp },
+      ];
+      reportUnreconciledMisc('ability', entry.key, misc, entry.total);
+      return { ...entry, misc };
+    })
     .sort((a, b) => b.total - a.total || a.label.localeCompare(b.label));
 
   const primary = entries[0] ?? null;
@@ -763,6 +776,10 @@ function buildSkillsTab(context, abilities, identity) {
       const trained = systemSkill?.trained === true || skill?.trained === true;
       const focused = systemSkill?.focused === true || skill?.focused === true;
       const breakdownParts = normalizeSkillBreakdownParts(skill, { selectedAbility, abilityMod, halfLevel, trained, focused, miscMod });
+      // Unified Misc: every effective contribution without its own column (species, background/occupation, feats, talents, equipment,
+      // effects, condition, manual), projected from the skill ledger receipts. The manual value stays separately editable.
+      const miscColumn = { ...buildSkillMiscColumn({ ...skill, total, miscMod }), manualPath: isConsolidatedAthletics ? '' : `system.skills.${key}.miscMod`, manualValue: miscMod };
+      reportUnreconciledMisc('skill', key, miscColumn, total);
       const mathTooltip = buildSkillMathTooltip({
         label: CANONICAL_SKILL_DEFS[key]?.label || humanizeSkillLabel(key, skill?.label),
         total,
@@ -785,6 +802,7 @@ function buildSkillsTab(context, abilities, identity) {
         halfLevelClass: toSignedClass(halfLevel),
         miscMod,
         miscModClass: toSignedClass(miscMod),
+        misc: miscColumn,
         tooltipKey: skillTooltipKey,
         breakdownParts,
         mathTooltip,
@@ -794,7 +812,8 @@ function buildSkillsTab(context, abilities, identity) {
           halfLevel,
           trained: Number(skill?.trainedBonus) || (trained ? 5 : 0),
           focus: Number(skill?.focusBonus) || (focused ? 5 : 0),
-          misc: miscMod,
+          misc: miscColumn.value,
+          manualMisc: miscMod,
           armor: Number(skill?.armorPenalty) || 0,
           condition: Number(skill?.conditionPenalty) || 0,
           feat: Number(skill?.featBonus) || 0,
@@ -1075,15 +1094,19 @@ function buildTalentsTab(context, options = {}) {
     virtual: ability?.virtual === true
   }));
 
+  const talentGroupMeta = context.talentPanel?.groupMeta ?? {};
   const talentGroups = Object.entries(context.talentPanel?.grouped ?? {})
     .map(([label, entries]) => ({
       label,
+      subtitle: talentGroupMeta[label]?.subtitle || '',
+      resolution: talentGroupMeta[label]?.resolution || '',
       count: asArray(entries).length,
       entries: asArray(entries).map((talent) => ({
         id: talent?.id || '',
         name: talent?.name || 'Unnamed Talent',
         source: talent?.source || '',
         description: excerpt(talent?.description, 160),
+        alsoInTrees: asArray(talent?.alsoInTrees),
         virtual: talent?.virtual === true
       }))
     }))
@@ -1779,7 +1802,16 @@ export function buildActorCombatLoadout(actor, { conceptCombat = null, previews 
   const readyIds = new Set(readyViews.map((v) => v?.weaponId));
   const heldViews = new Map();
   if (previews instanceof Map) for (const [id, pv] of previews) if (!readyIds.has(id)) heldViews.set(id, buildView({ weaponId: id, name: pv?.name }));
-  return buildCombatLoadout({ readyViews, heldViews, unarmed: conceptCombat?.unarmedAttack ?? null, previews, attackLocked, attackLockLabel });
+  const loadout = buildCombatLoadout({ readyViews, heldViews, unarmed: conceptCombat?.unarmedAttack ?? null, previews, attackLocked, attackLockLabel });
+  // Unified Misc tooltips for To hit / Damage: dedicated components, then Misc with its sources (the preview's own composition).
+  for (const card of asArray(loadout?.cards)) {
+    if (asArray(card.attackParts).length) card.toHitBreakdown = buildComponentMiscColumn(card.attackParts, { kind: 'attack', total: card.attackTotal }).summary;
+    if (asArray(card.damageParts).length) {
+      const dice = card.damageParts.find((p) => p.label === 'Weapon dice')?.value || '';
+      card.damageBreakdown = `${dice} ${buildComponentMiscColumn(card.damageParts, { kind: 'damage' }).summary}`.trim();
+    }
+  }
+  return loadout;
 }
 
 /**
@@ -1898,7 +1930,7 @@ export function buildConceptSheetViewModel(context = {}) {
   const profileSummary = flags?.profileSummary || '';
   const forceAccess = hasForceSensitivityAccess(context, identity);
   const validationIndicator = buildValidationIndicator(actor);
-  const abilitiesTab = buildAbilityTab(abilities);
+  const abilitiesTab = buildAbilityTab(abilities, actor);
   const skills = buildSkillsTab(context, abilities, identity);
   const talents = buildTalentsTab(context, { isDroidActor });
   const force = buildForceTab(context);

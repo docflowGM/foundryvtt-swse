@@ -20,6 +20,8 @@ function _snapshot(actor) {
     hp: Math.max(0, _num(system?.hp?.value)),
     hpMax: Math.max(1, _num(system?.hp?.max) || 1),
     temp: Math.max(0, _num(system?.hp?.temp)),
+    fp: Math.max(0, _num(system?.forcePoints?.value)),
+    fpMax: Math.max(0, _num(system?.forcePoints?.max)),
     shield: Math.max(0, _num(derived?.shield?.current)),
     shieldMax: Math.max(0, _num(derived?.shield?.max)),
     xp: Math.max(0, _num(xp?.total)),
@@ -79,8 +81,40 @@ function _animateTempOverlay(container, previous, current) {
   });
 }
 
+function _reducedMotion() {
+  try { return window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true; } catch (_e) { return false; }
+}
+
+/**
+ * Segmented gauge (resource-gauge.hbs): each cell's rendered --seg-lit is the committed state; start it from the previous ratio and let
+ * the CSS transition carry it to the committed value (cells extinguish right-to-left on loss, light left-to-right on recovery).
+ */
+function _animateGaugeSegments(container, prevRatio, currRatio) {
+  if (!(container instanceof HTMLElement) || _reducedMotion()) return;
+  const cells = Array.from(container.querySelectorAll('.swse-gauge__seg'));
+  const n = cells.length;
+  if (!n || prevRatio === currRatio) return;
+  const targets = cells.map((cell) => cell.style.getPropertyValue('--seg-lit'));
+  cells.forEach((cell, i) => cell.style.setProperty('--seg-lit', String(Math.max(0, Math.min(1, prevRatio * n - i)))));
+  void container.offsetWidth;
+  window.requestAnimationFrame(() => cells.forEach((cell, i) => cell.style.setProperty('--seg-lit', targets[i])));
+}
+
+function _ratio(value, max) {
+  const m = _num(max);
+  return m > 0 ? Math.max(0, Math.min(1, _num(value) / m)) : 0;
+}
+
 function _animateHp(root, previous, current) {
-  _forEach(root, '[data-resource-visual="hp"]', container => {
+  _forEach(root, '.swse-gauge[data-resource-visual="hp"]', gauge => {
+    _animateGaugeSegments(gauge, _ratio(previous.hp, previous.hpMax), _ratio(current.hp, current.hpMax));
+    const shield = gauge.querySelector('.swse-gauge__shield-fill');
+    if (shield && !_reducedMotion()) _animateWidth(shield, _pct(previous.temp, previous.hpMax), _pct(current.temp, current.hpMax), 450);
+  });
+  _forEach(root, '.swse-gauge[data-resource-visual="fp"]', gauge => {
+    _animateGaugeSegments(gauge, _ratio(previous.fp, previous.fpMax), _ratio(current.fp, current.fpMax));
+  });
+  _forEach(root, '[data-resource-visual="hp"]:not(.swse-gauge)', container => {
     const fill = container.querySelector('.resource-bar__fill, .swse-hp-visual__fill');
     _animateWidth(fill, _pct(previous.hp, previous.hpMax), _pct(current.hp, current.hpMax), 650);
     _animateTempOverlay(container, previous, current);
@@ -153,6 +187,12 @@ export function applyResourceBarAnimations(sheet, root) {
     _forEach(root, '[data-resource-visual="hp"]', el => _bounceClass(el, 'swse-resource-flash--damage', 650));
   } else if (current.hp > previous.hp) {
     _forEach(root, '[data-resource-visual="hp"]', el => _bounceClass(el, 'swse-resource-flash--heal', 700));
+  }
+
+  if (current.fp < previous.fp) {
+    _forEach(root, '[data-resource-visual="fp"]', el => _bounceClass(el, 'swse-resource-flash--fp-spend', 520));
+  } else if (current.fp > previous.fp) {
+    _forEach(root, '[data-resource-visual="fp"]', el => _bounceClass(el, 'swse-resource-flash--heal', 600));
   }
 
   if (current.temp > previous.temp) {

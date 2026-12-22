@@ -1280,3 +1280,7 @@
 .prog-summary-surface--follower .follower-summary-name-input::placeholder {
   color: rgba(255, 215, 102, 0.72);
 }
+
+/* Compact Business Items heading in the narrow detail rail (shakedown 2026-12-21). */
+.summary-business-details .details-header--compact { margin: 0 0 6px; padding: 0 0 4px; }
+.summary-business-details .details-header--compact .details-title { font-size: 14px; letter-spacing: 0.12em; margin: 0; }

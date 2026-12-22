@@ -5916,3 +5916,103 @@ Given by the project owner (Doc) as an invariant of the whole feat and talent im
 - "Clips" (scoundrel_brigand x2, soldier_rifleman x10): still no canonical item with that name; `Power Pack` (`tool-power-pack`) is a distinct item and is **not** substituted.
 - "FC-20 Speeder Bike (Used)" (scout_pistoleer): the authored pack `foundryvtt-swse.vehicles` is not a declared pack; the document `b647cb328647970d` is in `foundryvtt-swse.vehicles-speeders`. The only existing V2 vehicle-ownership path is the Store vehicle purchase (a post-chargen TransactionEngine purchase that creates a vehicle actor); the chargen mutation plan has no vehicle destination. The bike is left out of the kit and reported as pending, not forced into inventory.
 - Status unchanged: `DEFERRED_RULES_REVIEW`. **Resolution:** (blank)
+
+## SPD-RD-001: armor and encumbrance speed penalties (opened 2026-12-22, shakedown PR #1254)
+- **Decision ID:** SPD-RD-001 · **Rules domain:** equipment / movement · **Feature:** armor speed reduction; carrying-load speed reduction · **Source:** Saga Edition Core Rulebook armor and carrying-capacity rules (printed pages to be confirmed by the owner; not asserted here).
+- **Evidence (code, paraphrased):**
+  - `ModifierEngine` falls back to −2 (medium) / −4 (heavy) squares at base speed ≥ 6 when an armor item has no authored `speedPenalty`, and uses 0 with Juggernaut.
+  - `EncumbranceEngine` computes heavy load −10 ft and overloaded −20 ft against a 30 ft standard (feet, not squares).
+  - None of these penalties is applied to the derived speed today (engine gap; see `docs/audits/proposed-mechanical-amendment-speed-penalties.md`).
+- **Confirmed behavior:** armor and load can reduce speed (the code and its comments agree that they should). The values, units, stacking and floor are not verified against print.
+- **Unresolved questions:**
+  1. the published medium/heavy reductions, and whether an authored `speedPenalty` overrides them;
+  2. the square-based heavy-load / overloaded reductions;
+  3. whether armor and load stack, or only the worse applies;
+  4. the minimum speed.
+- **Options:** none asserted; the printed tables decide.
+- **Recommended ruling:** none.
+- **Implementation impact:** the mechanical fix (applying `speed.base` modifiers to derived speed) is blocked until these are ruled. Display only: the sheet's speed tooltip lists the unapplied penalties as an engine gap.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank)
+
+### Owner ruling 2026-12-22 (appended; nothing above is rewritten): SPD-RD-001 — `RESOLVED_PUBLISHED_RULE`
+Source cited by the owner: Saga Edition Core Rulebook pp. 131–132 (Armor), 140 (Encumbrance), 159 (Encumbrance and Speed).
+
+1. **Armor.**
+   - Medium and heavy armor both reduce normal movement to three-quarters, rounded down (6→4, 4→3, 8→6). Heavy armor gets no extra universal reduction.
+   - Heavy armor limits running to 3× the reduced speed; medium armor alone does not change running.
+   - Juggernaut negates armor movement and running restrictions while proficient. It does not negate carried weight.
+   - A verified item-specific published exception takes precedence. A stored penalty of 2 may only encode the standard 6→4 and is not applied flat.
+2. **Heavy load.** Three-quarters normal movement, rounded down, in squares (no foot conversions). Running is limited to 3× reduced speed, and flying is not allowed.
+3. **Stacking.** The standard armor and heavy-load reductions do not stack; the three-quarter restriction applies once. A more restrictive certified item rule is honoured, not added.
+4. **Floor and overloading.**
+   - Ordinary calculated movement has a zero floor; there is no invented minimum of 1.
+   - Overloaded is a separate mode: at most 1 square per round, as a full-round action, and the Dexterity bonus to Reflex is lost.
+5. **Encumbrance audit (owner direction).**
+   - Heavy-load threshold (Str/2)² kg; normal lift Str² × 0.5 kg; strained lift Str² kg; effective Strength.
+   - Heavy load: −10 to Acrobatics, Climb, Endurance, Initiative, Jump, Stealth and Swim. No Dexterity loss for an ordinary heavy load.
+   - Size multipliers per the printed table.
+
+**Implementation notes (no new ruling):**
+- The printed size-multiplier table was not supplied with this ruling. The existing table (fine 1/8 … colossal ×16) is kept and flagged unverified (SPD-RD-002 below).
+- Whether the −10 heavy-load skill penalty also applies while overloaded is not stated. It is kept for overloaded, as the more severe load state, and flagged for confirmation (SPD-RD-003).
+- Implementing commit: PR #1254, branch `fix/prerequisite-integrity`. Protected-file changes are proposed as P5C-RATCHET-AMEND-24.
+
+## SPD-RD-002: carrying-capacity size multipliers (opened 2026-12-22)
+- **Feature:** carrying capacity by creature size · **Source:** Core Rulebook p. 140 (printed table; values not in this repository's evidence).
+- **Confirmed:** capacity scales by size. **Unresolved:** the printed multipliers. The code keeps its existing table (fine ⅛, diminutive ¼, tiny ½, small ¾, medium 1, large 2, huge 4, gargantuan 8, colossal 16).
+- **Recommended ruling:** none. **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank)
+
+## SPD-RD-003: heavy-load skill penalty while overloaded (opened 2026-12-22)
+- **Feature:** overloaded state · **Source:** Core Rulebook p. 140.
+- **Confirmed (owner ruling):** heavy load gives −10 on seven skills; overloaded limits movement and removes the Dexterity bonus.
+- **Unresolved:** does the −10 also apply while overloaded? The code applies it, as the more severe state.
+- **Recommended ruling:** none. **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank)
+
+### Owner rulings 2026-12-22 (appended; nothing above is rewritten)
+- **SPD-RD-002 — `RESOLVED_PUBLISHED_RULE`** (Core Rulebook p. 140). Size multipliers: fine ×0.01, diminutive ×0.25, tiny ×0.5, small ×0.75, medium ×1, large ×2, huge ×5, gargantuan ×10, colossal ×20, applied to all three thresholds.
+- **Heavy-load boundary (owner correction to SPD-RD-001):** a heavy load begins when carried weight is greater than or equal to (Str/2)².
+- **SPD-RD-003 — `RESOLVED_PUBLISHED_RULE`:** the −10 to the seven skills stays while overloaded.
+- **Juggernaut (owner correction):** it negates qualifying armor's movement restriction whether the armor is light, medium or heavy. It never negates carried weight.
+- Implemented in PR #1254 under P5C-RATCHET-AMEND-24.
+
+## SPD-RD-004: hover / glide under a heavy load (opened 2026-12-22)
+- **Feature:** heavy load, flying prohibition · **Source:** Core Rulebook p. 140.
+- **Confirmed:** a heavy load prevents flying.
+- **Unresolved:** do the hover and glide movement modes count as flying for this rule? The code blocks only `fly`; hover and glide are reduced to three-quarters like other modes.
+- **Recommended ruling:** none. **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank)
+
+## SPD-LIM-001: alternate modes of species with no printed land speed (engineering limitation, 2026-12-22)
+- Not a rules question. The movement resolver can reduce any mode. For species with no printed land speed, the synchronous actor mirror (`character-actor.js`, `describeLandSpeed`) rebuilds the speed state on every prepare, so the asynchronous restricted modes would be overwritten.
+- Their armor and load reductions are therefore not yet displayed or enforced on alternate modes. Land-speed species are covered (`altModes`).
+- Follow-up: let the mirror keep the derived restricted modes. Status: OPEN (engineering).
+
+### SPD-LIM-001 — CLOSED 2026-12-22 (appended; entry above preserved)
+The synchronous actor mirror (`computeCharacterDerived` in `scripts/actors/v2/character-actor.js`) is the single writer of a no-land-speed species' speed state. It now runs the same movement resolver over the species' printed modes:
+- armor and heavy load reduce each mode once;
+- a heavy load blocks `fly`, and the primary mode moves to the next printed mode;
+- Juggernaut applies;
+- the overloaded contract is recorded.
+
+No walk speed is invented. No protected file changed. Test: `tests/spd-rd-001-movement-encumbrance.test.mjs` #10.
+
+### SPD-RD-004 — Owner ruling 2026-12-22 (appended; entry above preserved): `RESOLVED`
+Hovering and gliding do not universally count as flying; use the published mechanical classification, not the movement's name.
+1. A genuine fly speed is unavailable under a heavy load, including one printed as "Fly 6 (hover)".
+2. Independent hovering locomotion (e.g. a droid's repulsorlift hovering) stays available at three-quarters speed, rounded down, with its normal altitude and terrain limits.
+3. Gliding resolved through Jump (e.g. the Strill, *The Unknown Regions*) is not prohibited by the flying rule. The heavy-load −10 Jump penalty and the ability's own requirements apply.
+4. A gliding ability that uses a fly speed inherits the flight prohibition.
+5. Overloaded and over-capacity restrictions take precedence: no ordinary hover or glide move.
+
+**Implementation** (PR #1254, `resolveMovement` in `scripts/engine/encumbrance/EncumbranceEngine.js`):
+- The species records keep "Fly N (hover)" as `fly` plus `hover` for provenance (Celegian, Toydarian).
+- A `hover`/`glide` entry recorded alongside `fly` is read as that fly speed's flight type and blocked with it under a heavy load, so the duplicate can't bypass the prohibition.
+- A `hover`/`glide` entry without `fly` is independent locomotion: reduced, not blocked.
+- Overloaded and over-capacity block ordinary movement in every mode.
+- Jump-based gliding is a skill check: the −10 Jump penalty reaches it through the skill modifiers.
+- A data-contract test fails if a species ever ships a hover/glide speed without fly, so its classification gets checked first.
+- Tests: `tests/spd-rd-001-movement-encumbrance.test.mjs` #11, #12.
+
+## SPD-LIM-002: droid locomotion is not modelled as movement modes (engineering limitation, 2026-12-22)
+- Not a rules question. A droid's speed comes from its single speed value; the locomotion type (`system.droidSystems.locomotion`: walking, wheeled, tracked, hovering, flying, …) is never consulted by derived speed.
+- Consequence: a hovering droid gets the ordinary three-quarters reduction, which matches SPD-RD-004 rule 2. A flying droid's speed is not recognised as a fly speed, so the heavy-load flight prohibition (rule 1) is **not enforced** for flying-locomotion droids.
+- Follow-up: expose the primary locomotion's mode to the movement resolver (droid-actor / DerivedCalculator) and block it like `fly`. Altitude and terrain limits for hovering remain table-resolved. Status: OPEN (engineering).

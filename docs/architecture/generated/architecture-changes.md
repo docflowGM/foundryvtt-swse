@@ -1,89 +1,58 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `6c17bd4084f06e58…` → `3d76560f2ac4efe8…`
+Previous source tree `676cd7acca721850…` → `4938f77b9d527683…`
 
 | Change | Count |
 |---|---:|
-| Files added | 4 |
+| Files added | 3 |
 | Files removed | 0 |
-| Files modified | 21 |
+| Files modified | 8 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 31 / 3 |
-| Doctor findings new / resolved | 1 / 0 |
+| Dependency edges added / removed | 19 / 2 |
+| Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `tests/mentor-aurebesh-typography.test.mjs`
-- `tests/progression-attribute-footer-rail.test.mjs`
-- `tests/progression-global-ask-mentor-footer.test.mjs`
-- `tools/verify-mentor-dialogue-typography.mjs`
+- `docs/audits/pr-1254-live-acceptance-checklist.md`
+- `docs/audits/store-compendium-identity-investigation-2026-12-22.md`
+- `tests/suggestion-pending-context.test.mjs`
 
 ## Files modified
 
-- `scripts/apps/progression-framework/dialogs/attribute-mentor-dialog.js`
-- `scripts/apps/progression-framework/shell/action-footer.js`
-- `scripts/apps/progression-framework/shell/progression-shell.js`
-- `scripts/apps/progression-framework/steps/attribute-step.js`
-- `scripts/apps/progression-framework/steps/mentor-survey-step.js`
-- `scripts/mentor/mentor-translation-integration.js`
-- `scripts/ui/dialogue/aurebesh-translator.js`
-- `scripts/ui/dialogue/dialogue-effects.css`
-- `styles/progression-framework/mentor-rail.css`
-- `styles/progression-framework/shell/footer.css`
-- `styles/progression-framework/shell/rails.css`
-- `styles/progression-framework/steps/attribute-step.css`
-- `styles/progression-framework/steps/mentor-survey-step.css`
-- `templates/apps/progression-framework/action-footer.hbs`
-- `templates/apps/progression-framework/mentor-rail.hbs`
-- `templates/apps/progression-framework/steps/attribute-work-surface.hbs`
-- `templates/apps/progression-framework/steps/mentor-survey-work-surface.hbs`
-- `tests/attribute-mentor-accordion.test.mjs`
-- `tests/mentor-survey-step.test.mjs`
-- `tests/progression-attribute-viewport-density.test.mjs`
-- `tests/store-catalog-foundry-index-identity.test.mjs`
+- `docs/audits/shakedown-backlog-2026-12-22.md`
+- `scripts/apps/progression-framework/steps/feat-step.js`
+- `scripts/engine/store/credit-grant-settlement.js`
+- `scripts/engine/suggestion/BuildIntent.js`
+- `scripts/engine/suggestion/CandidatePoolBuilder.js`
+- `scripts/engine/suggestion/SnapshotBuilder.js`
+- `scripts/engine/suggestion/SuggestionEngineCoordinator.js`
+- `tests/progression-credit-settlement.test.mjs`
 
 ## Dependency edges added
 
-- `templates/apps/progression-framework/action-footer.hbs -> scripts/apps/progression-framework/steps/attribute-step.js [ui-action-candidate:action:attribute-auto-assign]`
-- `templates/apps/progression-framework/action-footer.hbs -> scripts/ui/shell/ProgressionSurfaceAdapter.js [ui-action-candidate:action:ask-mentor]`
-- `tests/mentor-aurebesh-typography.test.mjs -> scripts/ui/dialogue/aurebesh-translator.js [import:dynamic]`
-- `tests/mentor-aurebesh-typography.test.mjs -> scripts/ui/dialogue/aurebesh-translator.js [test-import]`
-- `tests/mentor-aurebesh-typography.test.mjs -> scripts/ui/dialogue/dialogue-effects.css [source-string-reference]`
-- `tests/mentor-aurebesh-typography.test.mjs -> styles/progression-framework/shell/rails.css [source-string-reference]`
-- `tests/mentor-aurebesh-typography.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:dynamic]`
-- `tests/mentor-aurebesh-typography.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/mentor-survey-step.test.mjs -> templates/apps/progression-framework/steps/mentor-survey-details.hbs [source-string-reference]`
-- `tests/mentor-survey-step.test.mjs -> templates/apps/progression-framework/steps/mentor-survey-details.hbs [template-reference]`
-- `tests/progression-attribute-footer-rail.test.mjs -> scripts/apps/progression-framework/shell/action-footer.js [import:dynamic]`
-- `tests/progression-attribute-footer-rail.test.mjs -> scripts/apps/progression-framework/shell/action-footer.js [test-import]`
-- `tests/progression-attribute-viewport-density.test.mjs -> styles/progression-framework/shell/footer.css [source-string-reference]`
-- `tests/progression-attribute-viewport-density.test.mjs -> templates/apps/progression-framework/action-footer.hbs [source-string-reference]`
-- `tests/progression-attribute-viewport-density.test.mjs -> templates/apps/progression-framework/action-footer.hbs [template-reference]`
-- `tests/progression-attribute-viewport-density.test.mjs -> templates/apps/progression-framework/mentor-rail.hbs [source-string-reference]`
-- `tests/progression-attribute-viewport-density.test.mjs -> templates/apps/progression-framework/mentor-rail.hbs [template-reference]`
-- `tests/progression-attribute-viewport-density.test.mjs -> templates/apps/progression-framework/progression-shell.hbs [source-string-reference]`
-- `tests/progression-attribute-viewport-density.test.mjs -> templates/apps/progression-framework/progression-shell.hbs [template-reference]`
-- `tests/progression-global-ask-mentor-footer.test.mjs -> scripts/apps/progression-framework/shell/action-footer.js [import:static]`
-- `tests/progression-global-ask-mentor-footer.test.mjs -> scripts/apps/progression-framework/shell/action-footer.js [test-import]`
-- `tests/progression-global-ask-mentor-footer.test.mjs -> styles/progression-framework/mentor-rail.css [source-string-reference]`
-- `tests/progression-global-ask-mentor-footer.test.mjs -> styles/progression-framework/shell/footer.css [source-string-reference]`
-- `tests/progression-global-ask-mentor-footer.test.mjs -> templates/apps/progression-framework/action-footer.hbs [source-string-reference]`
-- `tests/progression-global-ask-mentor-footer.test.mjs -> templates/apps/progression-framework/action-footer.hbs [template-reference]`
-- `tests/progression-global-ask-mentor-footer.test.mjs -> templates/apps/progression-framework/mentor-rail.hbs [source-string-reference]`
-- `tests/progression-global-ask-mentor-footer.test.mjs -> templates/apps/progression-framework/mentor-rail.hbs [template-reference]`
-- `tools/verify-mentor-dialogue-typography.mjs -> scripts/ui/dialogue/dialogue-effects.css [source-string-reference]`
-- `tools/verify-mentor-dialogue-typography.mjs -> styles/progression-framework/mentor-rail-stability.css [source-string-reference]`
-- `tools/verify-mentor-dialogue-typography.mjs -> styles/progression-framework/mentor-rail.css [source-string-reference]`
-- `tools/verify-mentor-dialogue-typography.mjs -> styles/progression-framework/shell/rails.css [source-string-reference]`
+- `docs/audits/pr-1254-live-acceptance-checklist.md -> docs/audits/store-compendium-identity-investigation-2026-12-22.md [source-string-reference]`
+- `docs/audits/shakedown-backlog-2026-12-22.md -> docs/audits/pr-1254-live-acceptance-checklist.md [source-string-reference]`
+- `docs/audits/shakedown-backlog-2026-12-22.md -> docs/audits/store-compendium-identity-investigation-2026-12-22.md [source-string-reference]`
+- `tests/suggestion-pending-context.test.mjs -> scripts/engine/abilities/AbilityEngine.js [import:dynamic]`
+- `tests/suggestion-pending-context.test.mjs -> scripts/engine/abilities/AbilityEngine.js [test-import]`
+- `tests/suggestion-pending-context.test.mjs -> scripts/engine/progression/talents/tree-authority.js [import:dynamic]`
+- `tests/suggestion-pending-context.test.mjs -> scripts/engine/progression/talents/tree-authority.js [test-import]`
+- `tests/suggestion-pending-context.test.mjs -> scripts/engine/suggestion/BuildIntent.js [import:dynamic]`
+- `tests/suggestion-pending-context.test.mjs -> scripts/engine/suggestion/BuildIntent.js [test-import]`
+- `tests/suggestion-pending-context.test.mjs -> scripts/engine/suggestion/CandidatePoolBuilder.js [import:dynamic]`
+- `tests/suggestion-pending-context.test.mjs -> scripts/engine/suggestion/CandidatePoolBuilder.js [test-import]`
+- `tests/suggestion-pending-context.test.mjs -> scripts/engine/suggestion/SnapshotBuilder.js [import:dynamic]`
+- `tests/suggestion-pending-context.test.mjs -> scripts/engine/suggestion/SnapshotBuilder.js [test-import]`
+- `tests/suggestion-pending-context.test.mjs -> scripts/engine/suggestion/SuggestionEngineCoordinator.js [import:dynamic]`
+- `tests/suggestion-pending-context.test.mjs -> scripts/engine/suggestion/SuggestionEngineCoordinator.js [test-import]`
+- `tests/suggestion-pending-context.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/suggestion-pending-context.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/suggestion-pending-context.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/suggestion-pending-context.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
 
 ## Dependency edges removed
 
-- `templates/apps/progression-framework/mentor-rail.hbs -> scripts/ui/shell/ProgressionSurfaceAdapter.js [ui-action-candidate:action:ask-mentor]`
-- `templates/apps/progression-framework/steps/attribute-work-surface.hbs -> scripts/apps/progression-framework/steps/attribute-step.js [ui-action-candidate:action:attribute-override-species-fixed]`
-- `templates/apps/progression-framework/steps/mentor-survey-work-surface.hbs -> scripts/apps/progression-framework/steps/mentor-survey-step.js [ui-action-candidate:action:msurvey-skip-survey]`
-
-## New Doctor findings
-
-- `UNUSED_EXPORT_CANDIDATE scripts/apps/progression-framework/steps/mentor-survey-step.js`
+- `docs/audits/shakedown-backlog-2026-12-22.md -> docs/audits/proposed-p5c-ratchet-amendment-24.md [source-string-reference]`
+- `docs/audits/shakedown-backlog-2026-12-22.md -> docs/audits/store-catalog-fault-isolation-2026-12-21.md [source-string-reference]`
 

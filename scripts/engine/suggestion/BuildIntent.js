@@ -273,7 +273,18 @@ export class BuildIntent {
         ]);
         let highestAbility = null;
         let highestScore = 0;
-        for (const key of abilityKeys) {
+        // Pending attribute step (chargen): finalValues already include species modifiers. They describe the character being built,
+        // which the bare actor does not yet hold (shakedown 2026-12-22: suggestions ignored a pending Dex 14 / Cha 18).
+        const pendingFinal = pendingData?.abilityIncreases?.finalValues;
+        const pendingScores = pendingFinal && typeof pendingFinal === 'object'
+            ? Object.fromEntries(Object.entries(pendingFinal).filter(([, v]) => Number.isFinite(Number(v))).map(([k, v]) => [k.toLowerCase(), Number(v)]))
+            : null;
+        if (pendingScores && Object.keys(pendingScores).length) {
+            for (const [key, score] of Object.entries(pendingScores)) {
+                if (score > highestScore) { highestScore = score; highestAbility = key; }
+            }
+        }
+        for (const key of (pendingScores && Object.keys(pendingScores).length ? [] : abilityKeys)) {
             const attr = actor.system?.attributes?.[key];
             const ab = actor.system?.abilities?.[key];
             const score = Number(attr?.total ?? attr?.value ?? attr?.score ?? attr ?? ab?.total ?? ab?.value ?? ab?.score ?? ab ?? 10);
@@ -291,6 +302,10 @@ export class BuildIntent {
             .forEach(c => {
                 classes[c.name] = c.system?.level || 1;
             });
+        // Pending class (chargen / multiclass): counted so class-driven themes see the class being taken. An owned class keeps its level.
+        const pendingClass = pendingData?.selectedClass;
+        const pendingClassName = typeof pendingClass === 'string' ? pendingClass : (pendingClass?.name ?? pendingClass?.className ?? null);
+        if (pendingClassName && !(pendingClassName in classes)) classes[pendingClassName] = 1;
 
         return {
             ownedFeats,

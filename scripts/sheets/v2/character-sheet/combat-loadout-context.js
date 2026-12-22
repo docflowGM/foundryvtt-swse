@@ -33,6 +33,10 @@ function weaponCard({ weaponId, name, preview, view, ready, attackLocked }) {
     ready, stateLabel: ready ? 'Readied' : 'Held · not drawn', stateTone: ready ? 'ready' : 'held',
     gripLabel: pv?.gripLabel ?? '',
     toHitLabel: established ? signed(pv.attackBonus) : '—',
+    // The preview's own composition components, for the sheet's unified Misc tooltip (formatted by the sheet layer, misc-column.js).
+    attackParts: established && Array.isArray(pv.attackBreakdown) ? pv.attackBreakdown : [],
+    attackTotal: established ? pv.attackBonus : null,
+    damageParts: established && Array.isArray(pv.damageBreakdown) ? pv.damageBreakdown : [],
     damageRangeLabel: hasRange ? `${pv.minimumDamage}–${pv.maximumDamage}` : '—',
     damageFormula: established ? (pv.damageFormula ?? '') : '',
     profileNote: pv?.profileLabel ? `${pv.profileLabel}${pv.profileIsDefault === false ? '' : (pv.otherProfileCount > 0 ? ' (default)' : '')}${pv.otherProfileCount > 0 ? ` · +${pv.otherProfileCount} mode${pv.otherProfileCount === 1 ? '' : 's'}` : ''}` : '',

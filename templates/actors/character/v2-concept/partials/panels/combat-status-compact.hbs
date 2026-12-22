@@ -81,6 +81,8 @@
                     <select name="{{part.path}}" {{#unless ../canEdit}}disabled{{/unless}}>{{#each part.options as |opt|}}<option value="{{opt.value}}" {{#if opt.selected}}selected{{/if}}>{{opt.label}}</option>{{/each}}</select>
                     <strong>{{numberFormat part.value decimals=0 sign=true}}</strong>
                   </label>
+                {{else if part.isMisc}}
+                  {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/panels/misc-column-cell.hbs" misc=part canEdit=../canEdit}}
                 {{else}}
                   {{#if part.readonly}}
                     <span class="swse-concept-defense-formula-chip"><small>{{part.label}}</small><strong>{{numberFormat part.value decimals=0 sign=true}}</strong></span>

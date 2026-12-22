@@ -6,6 +6,7 @@
 import { ForceRules } from "/systems/foundryvtt-swse/scripts/engine/force/ForceRules.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
+import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
 
 export class ForceTrainingEngine {
   /**
@@ -45,15 +46,14 @@ export class ForceTrainingEngine {
 
   /**
    * Get the maximum Dark Side Score for an actor.
-   * Formula: Wisdom × darkSideMaxMultiplier
-   *
+   * @deprecated Use DSPEngine.getMax(actor), the canonical authority (effective Wisdom score x darkSideMaxMultiplier, rounded up,
+   * honouring an explicit system.darkSide.max). This alias used the Wisdom MODIFIER, which disagreed with every other consumer; it has
+   * no callers and now delegates.
    * @param {Actor} actor - The actor to calculate for
    * @returns {number} Maximum DSS
    */
   static getMaxDarkSideScore(actor) {
-    const wisdomMod = actor.system.attributes.wis?.mod || 0;
-    const multiplier = ForceRules.getDarkSideMaxMultiplier();
-    return Math.max(0, wisdomMod * multiplier);
+    return DSPEngine.getMax(actor);
   }
 
   /**

@@ -46,7 +46,12 @@ export function describeLandSpeed(system, fallbackBase) {
 /** Player-facing speed line, e.g. "Fly 6 sq, Swim 10 sq" (no land speed) or "6 sq". */
 export function formatSpeedLine(speed) {
   if (speed?.landSpeedSpecified === false) {
-    const parts = MODE_ORDER.filter(m => isSpeed(speed.modes?.[m])).map(m => `${m[0].toUpperCase()}${m.slice(1)} ${speed.modes[m]} sq`);
+    const cap = m => `${m[0].toUpperCase()}${m.slice(1)}`;
+    const parts = MODE_ORDER.filter(m => isSpeed(speed.modes?.[m])).map(m => {
+      const base = speed.modesBase?.[m];
+      return isSpeed(base) && base !== speed.modes[m] ? `${cap(m)} ${speed.modes[m]} sq (from ${base})` : `${cap(m)} ${speed.modes[m]} sq`;
+    });
+    for (const m of MODE_ORDER) if (speed.blockedModes?.[m]) parts.push(`${cap(m)} blocked (${speed.blockedModes[m]})`);
     return parts.length ? parts.join(', ') : 'No land speed';
   }
   return `${Number(speed?.walk ?? speed?.total ?? 0) || 0} sq`;

@@ -18,8 +18,8 @@
             <span class="swse-cmb__state is-{{card.stateTone}}">{{card.stateLabel}}{{#if card.gripLabel}} · {{card.gripLabel}}{{/if}}</span>
           </header>
           <dl class="swse-cmb__stats">
-            <div class="swse-cmb__stat"><dt>To hit</dt><dd data-cmb-tohit>{{card.toHitLabel}}</dd></div>
-            <div class="swse-cmb__stat"><dt>Damage</dt><dd data-cmb-damage>{{card.damageRangeLabel}}</dd></div>
+            <div class="swse-cmb__stat"><dt>To hit</dt><dd data-cmb-tohit{{#if card.toHitBreakdown}} title="{{card.toHitBreakdown}}"{{/if}}>{{card.toHitLabel}}</dd></div>
+            <div class="swse-cmb__stat"><dt>Damage</dt><dd data-cmb-damage{{#if card.damageBreakdown}} title="{{card.damageBreakdown}}"{{/if}}>{{card.damageRangeLabel}}</dd></div>
             <div class="swse-cmb__stat swse-cmb__stat--formula"><dt>Formula</dt><dd data-cmb-formula>{{#if card.damageFormula}}{{card.damageFormula}}{{else}}—{{/if}}</dd></div>
           </dl>
           <p class="swse-cmb__meta">

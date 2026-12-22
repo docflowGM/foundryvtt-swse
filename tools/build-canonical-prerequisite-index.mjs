@@ -29,12 +29,16 @@ const load = (p) => fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map((
 const featUuid = (id) => `Compendium.${FEAT_PACK}.Item.${id}`;
 const parseUuid = (u) => { const m = /^Compendium\.([^.]+\.[^.]+)\.Item\.([0-9a-zA-Z]{16}|[0-9a-f]{32})$/.exec(String(u ?? '')); return m ? { pack: m[1], id: m[2] } : null; };
 
-export function buildIndex({ feats = load('packs/feats.db'), talents = load('packs/talents.db') } = {}) {
+export function buildIndex({ feats = load('packs/feats.db'), talents = load('packs/talents.db'), skills = load('packs/skills.db') } = {}) {
   const errors = [];
   const entries = {};
   const owners = new Map();
   const featIds = new Set(feats.map((r) => r._id)); const talentIds = new Set(talents.map((r) => r._id));
   const counts = { feat: {}, talent: {} };
+  // Canonical names, used ONLY to detect a structure that omits a prerequisite its own text names (demotion, never a grant).
+  const refNames = { feats: new Set(feats.map((r) => String(r.name).toLowerCase())), talents: new Set(talents.map((r) => String(r.name).toLowerCase())),
+    // canonical skill ids and compact lowercase skill names ("usetheforce"), the two spellings skill leaves use
+    skills: new Set(skills.flatMap((r) => [String(r._id).toLowerCase(), String(r.name).toLowerCase().replace(/[^a-z0-9]/g, '')])) };
   const add = (domain, rec, uuid) => {
     if (!uuid) { errors.push(`${domain} ${rec._id} (${rec.name}): cannot form a canonical UUID`); return; }
     if (owners.has(uuid)) { errors.push(`duplicate owner for ${uuid}: ${owners.get(uuid)} and ${rec.name}`); return; }
@@ -79,11 +83,17 @@ export function buildIndex({ feats = load('packs/feats.db'), talents = load('pac
       // table, is NOT trusted as compiled: which representation is the published prerequisite is an owner source ruling (rules register PRQ-SRC-001..005).
       // Demotion never makes anything eligible; the runtime keeps its previous behavior for these records.
       if (entry.state === 'COMPILED') {
-        const conflicts = textStructureDisagreements(text, st);
+        const conflicts = textStructureDisagreements(text, st, refNames);
         const auth = (domain === 'feat' ? FEAT_PREREQUISITE_AUTHORITY : TALENT_PREREQUISITE_AUTHORITY)[normalizeAuthorityKey(rec.name)];
         const authDiffers = auth && clauseBag(text) !== clauseBag(auth.prerequisite);
-        if (conflicts.length) { entry.state = 'TEXT_STRUCTURE_CONFLICT'; entry.reasons.push(...conflicts.map((c) => `text/structure disagreement (${c}); source ruling pending (PRQ-SRC-001..004)`)); }
-        else if (authDiffers) { entry.state = 'SOURCE_REVIEW_REQUIRED'; entry.reasons.push('production text differs in substance from the name-keyed authority table; source ruling pending (PRQ-SRC-005)'); }
+        // A structure that omits a feat / talent / trained-skill clause its own text names is incomplete, not a source dispute: it is demoted
+        // to STRUCTURE_INCOMPLETE and the runtime evaluates the full prerequisite text (which enforces the omitted clause).
+        const omissions = conflicts.filter((c) => /absent from structure|^trained skills:|names no canonical skill/.test(c));
+        const disputes = conflicts.filter((c) => !omissions.includes(c));
+        if (disputes.length) { entry.state = 'TEXT_STRUCTURE_CONFLICT'; entry.reasons.push(...disputes.map((c) => `text/structure disagreement (${c}); source ruling pending (PRQ-SRC-001..004)`)); }
+        else if (omissions.length) entry.state = 'STRUCTURE_INCOMPLETE';
+        entry.reasons.push(...omissions.map((c) => `structure incomplete (${c}); the runtime evaluates the full prerequisite text instead`));
+        if (!conflicts.length && authDiffers) { entry.state = 'SOURCE_REVIEW_REQUIRED'; entry.reasons.push('production text differs in substance from the name-keyed authority table; source ruling pending (PRQ-SRC-005)'); }
       }
     } else if (text === undefined || text === null) {
       entry.state = 'SOURCE_MISSING';

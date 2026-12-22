@@ -106,6 +106,7 @@ export function normalizeAbilityKey(value) {
 }
 
 export function getSkillAbility(value) {
+  if (KNOWLEDGE_WILDCARD_COMPACT && String(value?.name ?? value ?? '').toLowerCase().replace(/[^a-z]/g, '').startsWith(KNOWLEDGE_WILDCARD_COMPACT)) return 'int';
   if (value && typeof value === 'object') {
     const direct = normalizeAbilityKey(value.ability || value.abilityKey || value.system?.ability || value.defaultAbility);
     if (direct) return direct;
@@ -118,7 +119,16 @@ export function getSkillAbility(value) {
   return SKILL_ABILITY_FALLBACK[normalizeSkillKey(value)] || '';
 }
 
+// Class data writes "Knowledge(all skills, taken individually)" for classes with every Knowledge skill as a class skill; players see
+// "Knowledge". Display only: keys, the class-skill registry and the individual Knowledge skills are unchanged.
+const KNOWLEDGE_WILDCARD_COMPACT = 'knowledgeallskills';
+const displayKnowledgeWildcard = (label) => (String(label || '').toLowerCase().replace(/[^a-z]/g, '').startsWith(KNOWLEDGE_WILDCARD_COMPACT) ? 'Knowledge' : label);
+
 export function getSkillLabel(value) {
+  return displayKnowledgeWildcard(getSkillLabelRaw(value));
+}
+
+function getSkillLabelRaw(value) {
   if (value === null || value === undefined) return '';
   const registryMatch = resolveSkillEntry(value);
   if (registryMatch?.name) return String(registryMatch.name).trim();

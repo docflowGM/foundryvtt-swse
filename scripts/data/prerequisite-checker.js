@@ -69,7 +69,7 @@ import { normalizeTalentTreeId } from "/systems/foundryvtt-swse/scripts/data/tal
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { normalizeClassPrerequisites } from "/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/class-prereq-normalizer.js";
 import { ClassesDB } from "/systems/foundryvtt-swse/scripts/data/classes-db.js";
-import { actorIsDroidLike, actorMeetsMinimumSize, getActorSpeciesNames, namesMatchLoosely, normalizeLooseLookupKey, normalizePendingSkillKeys, parseRegistryBackedLegacyPrerequisite, resolveCanonicalFeatName, resolveCanonicalSkillKey, resolveCanonicalTalentName } from "/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/legacy-prereq-registry.js";
+import { actorIsDroidLike, actorMeetsMinimumSize, getActorSpeciesNames, isCanonicalFeatRegistryReady, namesMatchLoosely, normalizeLooseLookupKey, normalizePendingSkillKeys, parseRegistryBackedLegacyPrerequisite, resolveCanonicalFeatName, resolveCanonicalSkillKey, resolveCanonicalTalentName } from "/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/legacy-prereq-registry.js";
 import { countForceTalents } from "/systems/foundryvtt-swse/scripts/engine/progression/talents/tree-authority.js";
 import { actorIsCyborgLike, getOrganicDroidAcquisitionBlockReason, isForceSensitivityName } from "/systems/foundryvtt-swse/scripts/engine/progression/droids/droid-progression-guards.js";
 import { resolveClassModel } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js";
@@ -78,7 +78,7 @@ import { getCanonicalBenefitText, getCanonicalContentAuthority, getCanonicalPrer
 import { FeatChoiceResolver, normalizeFeatChoiceKey } from "/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-choice-resolver.js";
 import { PROGRESSION_RULES } from "/systems/foundryvtt-swse/scripts/engine/progression/data/progression-data.js";
 import { getClassAutoGrants } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/autogrants/class-autogrants.js";
-import { CANONICAL_SKILL_DEFS } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
+import { CANONICAL_SKILL_DEFS, skillDisplayLabel } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
 import { collectKnownForcePowers, collectKnownForceSecrets, collectKnownForceTechniques, forceKnowledgeEntryMatchesName, forceKnowledgeKey, resolveCanonicalForcePowerName } from "/systems/foundryvtt-swse/scripts/utils/force-knowledge.js";
 import { actorMeetsDroidSystemRequirement, resolveDroidSystemIdentity } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-part-schema.js";
 
@@ -1335,7 +1335,7 @@ export class PrerequisiteChecker {
                 const trained = skillKey && this._actorSkillTrained(actor, skillKey, pendingSkillKeys);
                 return {
                     met: !!trained,
-                    message: !trained ? `Requires training in ${prereq.skillName || prereq.name || skillKey}` : ''
+                    message: !trained ? `Requires training in ${skillDisplayLabel(prereq.skillName || prereq.name || skillKey) || prereq.skillName || prereq.name || skillKey}` : ''
                 };
             }
             case 'skill_ranks': {
@@ -1506,6 +1506,8 @@ export class PrerequisiteChecker {
             case 'advisory':
             case 'unknown_advisory':
                 return { met: true, message: '' };
+            case 'unresolved_registry':
+                return { met: false, message: `Prerequisite data is still loading: ${prereq.label}` };
             case 'species':
                 return this._checkSpeciesLegacy(prereq, actor, pending);
             case 'non_droid':
@@ -1703,7 +1705,7 @@ export class PrerequisiteChecker {
         const trained = skillKey && this._actorSkillTrained(actor, skillKey, pendingSkillKeys);
         return {
             met: !!trained,
-            message: !trained ? `Requires training in ${prereq.skillName || prereq.name || skillKey}` : ''
+            message: !trained ? `Requires training in ${skillDisplayLabel(prereq.skillName || prereq.name || skillKey) || prereq.skillName || prereq.name || skillKey}` : ''
         };
     }
 
@@ -2658,7 +2660,17 @@ export class PrerequisiteChecker {
             }
         }
 
+        // Fail closed while the canonical feat registry is not loaded: an unparsed clause may then be a feat
+        // ("Martial Arts I") that simply could not be resolved yet, and must not silently grant eligibility.
+        if (!this._canonicalFeatRegistryReady()) {
+            return { type: 'unresolved_registry', label: part, reason: 'canonical-feat-registry-not-ready' };
+        }
+
         return { type: 'unknown_advisory', label: part, reason: 'unparsed-legacy-prerequisite' };
+    }
+
+    static _canonicalFeatRegistryReady() {
+        return isCanonicalFeatRegistryReady();
     }
 
     static _checkOrGroupLegacy(prereq, actor, pending) {

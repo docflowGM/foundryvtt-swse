@@ -287,6 +287,12 @@ export class SnapshotBuilder {
       .sort();
   }
 
+  static _pendingClassKey(value) {
+    if (value === null || value === undefined || value === '') return null;
+    if (typeof value === 'string') return value;
+    return value.id ?? value.classId ?? value._id ?? value.name ?? null;
+  }
+
   static _buildPendingSnapshot(pendingData) {
     if (!pendingData || typeof pendingData !== 'object') {
       return {
@@ -311,7 +317,9 @@ export class SnapshotBuilder {
     // which meant the suggestion cache revision did not change as the player
     // made selections, and cached advice went stale within a step. Accept both.
     return {
-      selectedClass: pendingData.selectedClass?.id ?? pendingData.class?.id ?? pendingData.class ?? null,
+      // Class selections carry `classId` (progression) or `id`/`name`; a string is a class key. Reading only `.id` made the hash blind to
+      // the pending class, so cached suggestions survived a class change (shakedown 2026-12-22).
+      selectedClass: this._pendingClassKey(pendingData.selectedClass ?? pendingData.class),
       // Aliases are merged, not chosen with `||`. An empty legacy array is
       // truthy, so `pendingData.feats || pendingData.selectedFeats` returned []
       // and hid a populated canonical array — the snapshot hash then failed to
@@ -326,7 +334,8 @@ export class SnapshotBuilder {
       selectedForceTechniques: this._pendingIds(pendingData.selectedForceTechniques || pendingData.forceTechniques).sort(),
       selectedSpecies: pendingData.selectedSpecies?.id ?? pendingData.species?.id ?? pendingData.species ?? null,
       selectedBackground: pendingData.selectedBackground?.id ?? pendingData.background?.id ?? pendingData.background ?? null,
-      selectedAttributes: this._stablePlainObject(pendingData.attributeIncreases || pendingData.selectedAttributes || pendingData.attributeChoices || pendingData.attributes || {}),
+      // `abilityIncreases` is the key SuggestionContextBuilder.buildPendingData sends (the attribute step's selection, incl. finalValues).
+      selectedAttributes: this._stablePlainObject(pendingData.abilityIncreases || pendingData.attributeIncreases || pendingData.selectedAttributes || pendingData.attributeChoices || pendingData.attributes || {}),
       activeSlotContext: this._stablePlainObject(pendingData.activeSlotContext || pendingData.slotContext || {})
     };
   }

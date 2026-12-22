@@ -8,17 +8,19 @@
     </div>
   </header>
 
-  <div class="swse-concept-dsp-track {{#if darkSidePanel.danger}}is-danger{{/if}}">
+  {{#if darkSidePanel.overMax}}<p class="swse-concept-dsp-note" role="status">Dark Side Score {{darkSidePanel.value}} is above the maximum of {{darkSidePanel.max}}.</p>{{/if}}
+  <div class="swse-concept-dsp-track {{#if darkSidePanel.danger}}is-danger{{/if}}" role="group" aria-label="Dark Side Score track, 0 to {{darkSidePanel.max}}, current {{darkSidePanel.value}}">
     {{#each darkSidePanel.segments as |segment|}}
       <button type="button"
-              class="swse-concept-dsp-track__segment {{#if segment.filled}}filled{{/if}} {{#if segment.current}}is-current{{/if}} {{#unless ../darkSidePanel.canEdit}}swse-concept-dsp-track__segment--readonly{{/unless}}"
+              class="swse-concept-dsp-track__segment {{#if segment.reached}}is-reached{{/if}} {{#if segment.current}}is-current{{/if}} {{#unless ../darkSidePanel.canEdit}}swse-concept-dsp-track__segment--readonly{{/unless}}"
               data-action="set-dark-side-score"
               data-index="{{segment.index}}"
+              style="--dsp-color: {{segment.color}};"
               aria-label="{{#if ../darkSidePanel.canEdit}}Set Dark Side Score to {{segment.index}}{{else}}Dark Side Score {{segment.index}}{{/if}}"
               {{#if segment.current}}aria-current="true"{{/if}}
               title="{{#if ../darkSidePanel.canEdit}}Set Dark Side Score to {{segment.index}}{{else}}{{../darkSidePanel.readOnlyReason}}{{/if}}"
               {{#unless ../darkSidePanel.canEdit}}disabled aria-disabled="true"{{/unless}}>
-        <span>{{segment.index}}</span>
+        <span>{{segment.index}}</span>{{#if segment.current}}<span class="swse-concept-dsp-track__marker" aria-hidden="true">▲</span><span class="swse-sr-only"> (current)</span>{{/if}}
       </button>
     {{/each}}
   </div>

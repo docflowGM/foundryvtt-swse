@@ -81,11 +81,12 @@ export class CandidatePoolBuilder {
     ].join('::');
   }
 
-  static _buildCacheKey(actor, slotContext, allCandidates) {
+  static _buildCacheKey(actor, slotContext, allCandidates, options = {}) {
     return [
       this._actorCacheSignature(actor),
       this._slotCacheSignature(slotContext),
-      this._candidatesCacheSignature(allCandidates)
+      this._candidatesCacheSignature(allCandidates),
+      options?.candidatesPreValidated === true ? 'prevalidated' : 'actor-checked'
     ].join('||');
   }
 
@@ -137,7 +138,7 @@ export class CandidatePoolBuilder {
       return { slotContext, filteredCandidates: [] };
     }
 
-    const cacheKey = options?.disableCandidatePoolCache ? null : this._buildCacheKey(actor, slotContext, allCandidates);
+    const cacheKey = options?.disableCandidatePoolCache ? null : this._buildCacheKey(actor, slotContext, allCandidates, options);
     const cachedIds = this._getCachedCandidateIds(cacheKey);
     if (cachedIds) {
       const cachedCandidates = this._resolveCachedCandidates(allCandidates, cachedIds, slotContext);
@@ -156,7 +157,8 @@ export class CandidatePoolBuilder {
         filteredCandidates = await this._filterFeatCandidates(
           actor,
           slotContext,
-          allCandidates
+          allCandidates,
+          options
         );
         break;
 
@@ -202,7 +204,7 @@ export class CandidatePoolBuilder {
    * Filter feat candidates based on feat slot rules
    * @private
    */
-  static async _filterFeatCandidates(actor, slotContext, allCandidates) {
+  static async _filterFeatCandidates(actor, slotContext, allCandidates, options = {}) {
     if (slotContext.slotType === "class") {
       // Class bonus feat slot: only feats in registry for this class
       return this._filterClassBonusFeats(actor, slotContext, allCandidates);
@@ -210,7 +212,7 @@ export class CandidatePoolBuilder {
 
     if (slotContext.slotType === "heroic") {
       // General feat slot: all feats passing prerequisites
-      return this._filterHeroicFeats(actor, allCandidates);
+      return this._filterHeroicFeats(actor, allCandidates, options);
     }
 
     return [];
@@ -262,7 +264,12 @@ export class CandidatePoolBuilder {
    * PHASE 2: Uses AbilityEngine for legality evaluation, not direct PrerequisiteChecker
    * @private
    */
-  static async _filterHeroicFeats(actor, allCandidates) {
+  static async _filterHeroicFeats(actor, allCandidates, options = {}) {
+    // A pool the caller already evaluated through the canonical legality engine WITH the pending build (the feat step passes its
+    // AbilityEngine.evaluateAcquisition result and sets candidatesPreValidated) is not re-checked against the bare actor: during chargen
+    // that recheck dropped feats that are legal for the pending class / attributes / skills. Suggestions stay advisory; selection and
+    // finalization revalidate independently, so this never grants eligibility.
+    if (options?.candidatesPreValidated === true) return [...allCandidates];
     const filtered = [];
 
     for (const candidate of allCandidates) {
