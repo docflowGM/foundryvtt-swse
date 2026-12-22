@@ -22,37 +22,6 @@
   </div>
   {{/if}}
 
-  <div class="talent-graph-header talent-planner-header talent-planner-header--holomap">
-    <div class="talent-graph-header__title-wrap">
-      <div class="talent-browser-header__eyebrow">{{localize "SWSE.Progression.Talent.Stage.ActiveTree"}}</div>
-      <h3 class="talent-graph-header__title">
-        <span class="talent-graph-header__sigil" aria-hidden="true">{{visualIcon}}</span>
-        <span>{{selectedTreeName}}</span>
-      </h3>
-      <p class="talent-graph-header__subtitle">
-{{localize "SWSE.Progression.Talent.Stage.MapInstructions"}}
-      </p>
-    </div>
-
-    <div class="talent-planner-controls" role="toolbar" aria-label='{{localize "SWSE.Progression.Talent.Stage.PlannerControls"}}'>
-      <button class="talent-planner-control {{#if (eq viewMode "both")}}is-active{{/if}}" data-action="set-talent-view" data-view-mode="both" type="button">
-        <i class="fa-solid fa-table-columns"></i> {{localize "SWSE.Progression.Talent.View.Both"}}
-      </button>
-      <button class="talent-planner-control {{#if (eq viewMode "list")}}is-active{{/if}}" data-action="set-talent-view" data-view-mode="list" type="button">
-        <i class="fa-solid fa-list"></i> {{localize "SWSE.Progression.Talent.View.List"}}
-      </button>
-      <button class="talent-planner-control {{#if (eq viewMode "map")}}is-active{{/if}}" data-action="set-talent-view" data-view-mode="map" type="button">
-        <i class="fa-solid fa-sitemap"></i> {{localize "SWSE.Progression.Talent.View.Map"}}
-      </button>
-      <button class="talent-planner-control" data-action="fit-talent-tree" type="button" title='{{localize "SWSE.Progression.Talent.Actions.FitTitle"}}'>
-        <i class="fa-solid fa-up-right-and-down-left-from-center"></i> {{localize "SWSE.Progression.Talent.Actions.Fit"}}
-      </button>
-      <button class="talent-graph-header__exit-btn" data-action="exit-tree" type="button" title='{{localize "SWSE.Progression.Talent.Actions.ReturnToTreeBrowser"}}'>
-        <i class="fa-solid fa-arrow-left"></i> {{localize "SWSE.Progression.Talent.Actions.BackToTrees"}}
-      </button>
-    </div>
-  </div>
-
   <div class="talent-planner-grid talent-planner-grid--holomap">
     <section class="talent-choice-panel talent-choice-panel--holomap" data-prog-scroll-key="talent-choice-panel" aria-label='{{localize "SWSE.Progression.Talent.Stage.TalentChoices"}}'>
       <div class="talent-choice-panel__header">

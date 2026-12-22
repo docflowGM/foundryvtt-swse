@@ -2688,6 +2688,8 @@ export class ProgressionShell extends SWSEApplicationV2 {
     // Utility bar config — shared with the scoped utility updater via
     // _renderUtilityBarHtml(), which also computes this same config.
     const utilityBarConfig = currentPlugin?.getUtilityBarConfig() ?? { mode: 'minimal' };
+    // A step toolbar holds the step's title and navigation, so the saved collapse preference does not hide it.
+    const utilityBarCollapsed = this.utilityBarCollapsed && !utilityBarConfig?.toolbar;
 
     // Details panel
     ProgressionDebugCapture.log('Progression Debug', `[Render #${renderNum}] Calling renderDetailsPanel()`, {
@@ -2845,8 +2847,8 @@ export class ProgressionShell extends SWSEApplicationV2 {
         isFirstStep: this.currentStepIndex === 0,
         isLastStep: this.currentStepIndex === this.steps.length - 1,
         displayText: currentDescriptor?.reconciliationContext?.characterLevel
-          ? `Recovery Level  — Step  of `
-          : `Step  of `,
+          ? `Recovery Level ${currentDescriptor.reconciliationContext.characterLevel} — Step ${this.currentStepIndex + 1} of ${this.steps.length}`
+          : `Step ${this.currentStepIndex + 1} of ${this.steps.length}`,
         recovery: currentDescriptor?.reconciliationContext || null,
       },
 
@@ -2854,9 +2856,9 @@ export class ProgressionShell extends SWSEApplicationV2 {
       mentor: this.mentor,
       mentorCollapsed: this.mentorCollapsed,
       progressRailCollapsed: this.progressRailCollapsed,
-      utilityBarCollapsed: this.utilityBarCollapsed,
+      utilityBarCollapsed,
       summaryPanelCollapsed: this.summaryPanelCollapsed,
-      hasCollapsedTopRail: Boolean(this.mentorCollapsed || this.progressRailCollapsed || this.utilityBarCollapsed),
+      hasCollapsedTopRail: Boolean(this.mentorCollapsed || this.progressRailCollapsed || utilityBarCollapsed),
       utilityBarConfig,
 
       // Focus/selection
