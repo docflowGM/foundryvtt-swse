@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `19ca9fef92e6bef77e278eaa5dc91f7e19ea07590af9dd044f3bbcd60773dbfd`
-- Tracked files: **8785**; directories: **682**; graph nodes: **8556**; graph edges: **30245**
+- Source tree digest: `2d2d1f537681b8e0784063710db5e6a440a82e22c497918cbeef3a56fbacd3e0`
+- Tracked files: **8785**; directories: **682**; graph nodes: **8556**; graph edges: **30249**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -40,13 +40,13 @@
 | droids | 467 |
 | talents | 467 |
 | ui-shell | 431 |
-| equipment | 390 |
+| equipment | 389 |
 | force | 352 |
 | npc-followers | 347 |
 | dev-tooling | 307 |
 | species | 266 |
 | not-in-census | 229 |
-| actor-core | 218 |
+| actor-core | 219 |
 | galactic-profiles | 211 |
 | games | 185 |
 | store-economy | 182 |
