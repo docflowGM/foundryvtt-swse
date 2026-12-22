@@ -103,4 +103,13 @@ for (const raw of [undefined, { schemaVersion: 1, entries: [] }, { schemaVersion
 const lossy = actorOf(pistol('p')); const keep = ActorEngine.updateActor; ActorEngine.updateActor = async () => {};
 const failed = await draw(lossy); ActorEngine.updateActor = keep;
 assert.equal(failed.status, 'JOURNAL_WRITE_FAILED'); assert.equal(lossy.items.get('p').system.weaponPosture, 'STOWED'); assert.equal(ready(lossy).ready, false);
+// 6. an inventory row says "equipped" for a held weapon (not for the old markers, which a draw never updates)
+{
+  const { RowTransformers } = await import('/systems/foundryvtt-swse/scripts/sheets/v2/context/RowTransformers.js');
+  const x = actorOf({ ...pistol('p'), system: { ...REC('STOWED', null, []), equipped: false } }, { ...pistol('q'), system: { ...REC('STOWED', null, []), equipped: true } });
+  for (const i of x.items) i.actor = x;
+  assert.equal((await draw(x)).ok, true);
+  assert.equal(RowTransformers.toInventoryRow(x.items.get('p'), true).equipped, true, 'drawn');
+  assert.equal(RowTransformers.toInventoryRow(x.items.get('q'), true).equipped, false, 'stowed despite the old marker');
+}
 console.log('PASS equipment journal persistence and recovery');
