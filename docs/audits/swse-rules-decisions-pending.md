@@ -6060,7 +6060,7 @@ Hovering and gliding do not universally count as flying; use the published mecha
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | Ruled 2026-12-22: option (b). *Rebellion Era Campaign Guide* prints "Knowledge (any one skill)" for Academic and "Knowledge (any one)" for Alderaan, so the player names one Knowledge skill and only that one becomes a class skill. Existing characters are not changed. |
-| Implementing commit | Branch `fix/background-knowledge-specialty`: the Background step asks for the skill, and an unnamed choice stops the step and finalization. The status above is kept as history; the current status is `RESOLVED`. Tests: `tests/background-knowledge-specialty.test.mjs`. |
+| Implementing commit | #1284, merged as `24aac4ed8`: the Background step asks for the skill, and an unnamed choice stops the step and finalization. The status above is kept as history; the current status is `RESOLVED`. Tests: `tests/background-knowledge-specialty.test.mjs`. |
 
 ## BG-RQ-002: which untrained Knowledge checks Academic's +2 covers (opened 2026-12-22, found while implementing BG-RQ-001)
 
@@ -6078,7 +6078,8 @@ Hovering and gliding do not universally count as flying; use the published mecha
 | Implementation impact | The +2 reaches no Knowledge check today, because the saved target "Knowledge (Any)" names no skill. BG-RQ-001 did not change this |
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
-| Resolution | |
+| Resolution | Ruled 2026-12-22. *Rebellion Era Campaign Guide*, occupation backgrounds: the +2 competence bonus covers untrained checks with all the occupation's relevant skills, not only the class-skill pick. For Academic that is Persuasion, Use Computer and ONE named Knowledge skill. If Knowledge was the class-skill pick, it is that same skill; otherwise the player names one, which grants no class skill. A class skill is not a trained skill, trained checks do not get this +2, and Alderaan does not get an occupation bonus. |
+| Implementing commit | Branch `fix/academic-untrained-knowledge-bonus`. The status above is kept as history; the current status is `RESOLVED`. Tests: `tests/academic-untrained-knowledge-bonus.test.mjs`. Characters already saved are not changed. |
 
 ## WPN-RNG-LIM-001: range changes from installed modifications do not reach attacks (engineering limitation, 2026-12-22)
 - Not a rules question. Tech Specialist *Superior Range* stores `flags.foundryvtt-swse.rangeMultiplier` and *Superior Capacity* stores `capacityMultiplier`. Nothing reads either flag. The Modification V2 catalog has no certified operation that changes range bands or range penalties.

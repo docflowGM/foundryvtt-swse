@@ -50,7 +50,7 @@
  *   └─ _ensureIdempotence()
  */
 
-import { backgroundClassSkillKeys, unnamedKnowledgeIssue } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
+import { backgroundClassSkillKeys, occupationUntrainedSkills, unnamedKnowledgeIssue } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
 import { expandClassSkillKeys } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 
@@ -258,12 +258,13 @@ function _materializeSkillBonuses(actor, pendingContext) {
 
   for (const choice of pendingChoices) {
     if (choice && choice.occupationUntrainedBonus) {
-      occupationUntrainedBonuses.push(choice.occupationUntrainedBonus);
+      occupationUntrainedBonuses.push({ ...choice.occupationUntrainedBonus, applicableSkills: occupationUntrainedSkills(choice) });
     }
   }
 
-  // Store Occupation bonuses separately for skill calculators to consume
-  if (occupationUntrainedBonuses.length > 0) {
+  // Store Occupation bonuses separately for skill calculators to consume. A background without one clears what an earlier occupation left.
+  const hadOccupationBonus = (actor.flags?.['foundryvtt-swse']?.occupationUntrainedBonuses || []).length > 0;
+  if (occupationUntrainedBonuses.length > 0 || (hadOccupationBonus && pendingContext.selectedIds?.length)) {
     mutations['flags.foundryvtt-swse.occupationUntrainedBonuses'] = occupationUntrainedBonuses;
   }
 
@@ -344,11 +345,8 @@ function _ensureIdempotence(actor, pendingContext, proposedMutations) {
       backgrounds: newIds,
       mode: newMode,
     });
-    // Still apply identity updates (in case names changed)
-    // but skip bonus mutations to prevent duplication (class skills are a set and cannot duplicate)
-    if (proposedMutations['flags.foundryvtt-swse.occupationUntrainedBonuses']) {
-      delete proposedMutations['flags.foundryvtt-swse.occupationUntrainedBonuses'];
-    }
+    // Every mutation replaces its whole value, so reapplying cannot duplicate a bonus. The occupation bonus is written again because the
+    // player can name a different Knowledge skill for the same occupation (BG-RQ-002).
   }
 
   // If switching between single and multi mode, or changing background selection,

@@ -50,7 +50,7 @@ const apply = (actor, plan) => { for (const [k, v] of Object.entries(plan.set)) 
 async function background(id, chosen) {
   const context = await buildPendingBackgroundContext([bg(id)], { multiMode: false });
   const step = Object.create(BackgroundStep.prototype);
-  step._backgroundSkillChoices = { [id]: chosen }; step._backgroundLanguageChoices = {};
+  step._backgroundSkillChoices = { [id]: chosen }; step._backgroundLanguageChoices = {}; step._occupationKnowledge = {};
   return step._applyBackgroundSkillChoiceResolution(context);
 }
 async function chargen({ cls = 'Scoundrel', bgId = 'military', chosen = ['Treat Injury'], skills = [{ key: 'deception' }] } = {}) {
