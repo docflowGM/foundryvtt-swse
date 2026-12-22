@@ -271,7 +271,8 @@ export function getCandidatePrerequisiteText(candidate = null) {
 export function candidateRequiresConstitution(candidate = null) {
   const text = getCandidatePrerequisiteText(candidate);
   if (!text) return false;
-  const normalized = ` ${normalizeProgressionName(text)} `;
+  // "Droid with Strength 13 or Cyborg Hybrid with Constitution 13": the Constitution score belongs to the cyborg alternative, not to the droid's.
+  const normalized = ` ${normalizeProgressionName(text)} `.replace(/\bcyborg hybrid (?:with |and )?constitution \d+/g, ' ');
   // Prerequisite fields only: any CON/Constitution mention here is a hard stop
   // because droids have no Constitution score to satisfy it.
   return /\b(con|constitution)\b/.test(normalized);

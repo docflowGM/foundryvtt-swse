@@ -69,7 +69,7 @@ import { normalizeTalentTreeId } from "/systems/foundryvtt-swse/scripts/data/tal
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { normalizeClassPrerequisites } from "/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/class-prereq-normalizer.js";
 import { ClassesDB } from "/systems/foundryvtt-swse/scripts/data/classes-db.js";
-import { actorIsDroidLike, actorMeetsMinimumSize, getActorSpeciesNames, isCanonicalFeatRegistryReady, namesMatchLoosely, normalizeLooseLookupKey, normalizePendingSkillKeys, parseRegistryBackedLegacyPrerequisite, resolveCanonicalFeatName, resolveCanonicalSkillKey, resolveCanonicalTalentName } from "/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/legacy-prereq-registry.js";
+import { actorHasSpeciesTrait, actorIsDroidLike, actorMeetsMinimumSize, getActorSpeciesNames, isCanonicalFeatRegistryReady, isCanonicalSpeciesRegistryReady, namesMatchLoosely, normalizeLooseLookupKey, normalizePendingSkillKeys, parseRegistryBackedLegacyPrerequisite, resolveCanonicalFeatName, resolveCanonicalSkillKey, resolveCanonicalTalentName } from "/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/legacy-prereq-registry.js";
 import { countForceTalents } from "/systems/foundryvtt-swse/scripts/engine/progression/talents/tree-authority.js";
 import { actorIsCyborgLike, getOrganicDroidAcquisitionBlockReason, isForceSensitivityName } from "/systems/foundryvtt-swse/scripts/engine/progression/droids/droid-progression-guards.js";
 import { resolveClassModel } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js";
@@ -1196,18 +1196,21 @@ export class PrerequisiteChecker {
 
         const missing = [];
         const prereqs = this._parseLegacyPrerequisites(prereqString, type);
+        // Species, species-trait and droid clauses that failed: finalization never downgrades these to a warning.
+        const speciesEntitlement = [];
 
         for (const prereq of prereqs) {
             const result = this._checkLegacyCondition(prereq, actor, pending);
             if (!result.met) {
                 missing.push(result.message);
+                if (['species', 'species_trait', 'isDroid', 'is_droid', 'non_droid'].includes(prereq.type)) speciesEntitlement.push(result.message);
             }
         }
 
         return {
             met: missing.length === 0,
             missing,
-            details: { legacy: true, original: prereqString }
+            details: { legacy: true, original: prereqString, ...(speciesEntitlement.length ? { speciesEntitlement } : {}) }
         };
     }
 
@@ -2048,16 +2051,7 @@ export class PrerequisiteChecker {
     }
 
     static _checkSpeciesTraitCondition(prereq, actor, pending) {
-        // PHASE 5: Read from Phase 3 canonical actor state (flags.foundryvtt-swse.speciesTraitIds)
-        // Fallback to old system.speciesTraits for backward compatibility
-        const traitIds = actor.flags?.['foundryvtt-swse']?.speciesTraitIds || [];
-        const traitMetadata = actor.flags?.['foundryvtt-swse']?.speciesTraits || {};
-
-        // Check if trait exists by ID or name in metadata
-        const hasTrait = traitIds.includes(prereq.trait) ||
-                        traitMetadata.hasOwnProperty(prereq.trait) ||
-                        (actor.system?.speciesTraits || []).includes(prereq.trait); // Fallback
-
+        const hasTrait = actorHasSpeciesTrait(actor, prereq.trait, pending);
         return {
             met: hasTrait,
             message: !hasTrait ? `Requires species trait: ${prereq.trait}` : ''
@@ -2257,6 +2251,13 @@ export class PrerequisiteChecker {
             label: 'Shield Generator'
         }));
 
+        // "Small or larger Droid" (the word "Droid" was already removed above).
+        working = working.replace(/\b(fine|diminutive|tiny|small|medium|large|huge|gargantuan|colossal)\s+or\s+larger\b/ig, (_m, size) => addSystem({
+            type: 'size_at_least',
+            minimum: String(size).toLowerCase(),
+            label: `${size} size or larger`
+        }));
+
         working = working.replace(/(fine|diminutive|tiny|small|medium|large|huge|gargantuan|colossal)\s+size\s+or\s+larger/ig, (_m, size) => addSystem({
             type: 'size_at_least',
             minimum: String(size).toLowerCase(),
@@ -2264,7 +2265,7 @@ export class PrerequisiteChecker {
         }));
 
         const cleaned = working
-            .replace(/\bor\b/ig, ' ')
+            .replace(/\b(?:or|with)\b/ig, ' ')
             .replace(/\s+/g, ' ')
             .replace(/^[,;\s]+|[,;\s]+$/g, '')
             .trim();
@@ -2282,7 +2283,9 @@ export class PrerequisiteChecker {
 
         // FIX MEDIUM #2: Normalize whitespace before parsing
         // Collapse multiple spaces to single space for consistent parsing
-        const normalized = prereqString.replace(/\s+/g, ' ').trim();
+        // "Droid with Strength 13 or Cyborg Hybrid with Constitution 13": each alternative is two requirements, not one unknown phrase.
+        const normalized = prereqString.replace(/\s+/g, ' ').trim()
+            .replace(/\(?\b(droid|cyborg hybrid)\s+(?:with|and)\s+((?:strength|dexterity|constitution|intelligence|wisdom|charisma)\s+\d+)\)?/ig, '$1, $2');
 
         // Choice-scoped weapon prerequisites contain prose such as
         // "Weapon Focus with chosen Exotic Weapon or Weapon Group". Do not split
@@ -2314,6 +2317,16 @@ export class PrerequisiteChecker {
 
         if (/\bdroid\b/i.test(normalized) && /(appendage|locomotion|processor|shield\s+generator)/i.test(normalized)) {
             return this._parseDroidSystemPrerequisiteString(normalized, owningType);
+        }
+
+        // A leading size or "Droid or Cyborg Hybrid" clause is one requirement; the clauses after the comma apply on top of it (the same reading
+        // as the certified "Double Attack or Dual Weapon Mastery I, Base Attack Bonus +6"), never only to its second alternative.
+        const leadingChoice = normalized.match(/^(droid\s+or\s+cyborg\s+hybrid|(?:fine|diminutive|tiny|small|medium|large|huge|gargantuan|colossal)\s+or\s+larger(?:\s+sized?)?)\s*[,;]\s*(.+)$/i);
+        if (leadingChoice) {
+            return [...this._parseLegacyPrerequisites(leadingChoice[1], owningType), ...this._parseLegacyPrerequisites(leadingChoice[2], owningType)];
+        }
+        if (/^(?:fine|diminutive|tiny|small|medium|large|huge|gargantuan|colossal)\s+or\s+larger(?:\s+sized?)?$/i.test(normalized)) {
+            return [this._parseLegacyPrerequisitePart(normalized, owningType)];
         }
 
         // Check for OR logic (case-insensitive, handles multiple spaces)
@@ -2664,6 +2677,10 @@ export class PrerequisiteChecker {
         // ("Martial Arts I") that simply could not be resolved yet, and must not silently grant eligibility.
         if (!this._canonicalFeatRegistryReady()) {
             return { type: 'unresolved_registry', label: part, reason: 'canonical-feat-registry-not-ready' };
+        }
+        // Likewise a clause may be a species name ("Wookiee") that cannot be recognized until the species registry is loaded.
+        if (!isCanonicalSpeciesRegistryReady()) {
+            return { type: 'unresolved_registry', label: part, reason: 'canonical-species-registry-not-ready' };
         }
 
         return { type: 'unknown_advisory', label: part, reason: 'unparsed-legacy-prerequisite' };

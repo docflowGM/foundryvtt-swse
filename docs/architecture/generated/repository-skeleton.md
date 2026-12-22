@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `62472f4edc4e260c2dc24dec19871451eca6fd927a3a7539c6d2b990ce95603d`
-- Tracked files: **8793**; directories: **682**; graph nodes: **8564**; graph edges: **30331**
+- Source tree digest: `04d53aae75ba15dced63183c45e35d61ce75a632eee233c7b6973b8cd98c7f0a`
+- Tracked files: **8791**; directories: **682**; graph nodes: **8562**; graph edges: **30289**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2259 |
-| `docs` | 1678 |
-| `tests` | 1318 |
+| `scripts` | 2258 |
+| `docs` | 1679 |
+| `tests` | 1316 |
 | `data` | 1110 |
 | `assets` | 929 |
 | `tools` | 604 |
@@ -32,15 +32,15 @@
 
 | Domain | Files |
 |---|---:|
-| feats | 785 |
+| feats | 787 |
 | vehicles | 776 |
 | progression | 593 |
 | mentor-suggestion | 558 |
 | combat | 475 |
 | droids | 467 |
 | talents | 467 |
-| ui-shell | 432 |
-| equipment | 391 |
+| ui-shell | 431 |
+| equipment | 389 |
 | force | 352 |
 | npc-followers | 347 |
 | dev-tooling | 307 |
@@ -55,7 +55,7 @@
 | skills | 135 |
 | classes | 129 |
 | abilities-effects | 125 |
-| infrastructure | 116 |
+| infrastructure | 115 |
 | assets | 110 |
 | governance | 91 |
 | holonet | 89 |
@@ -161,10 +161,10 @@ data/  (1110)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1678)
+docs/  (1679)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1405)
+  audits/  (1406)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -202,7 +202,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2259)
+scripts/  (2258)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -384,7 +384,7 @@ scripts/  (2259)
     text/  (2)
     theme/  (2)
     utils/  (3)
-  utils/  (53)
+  utils/  (52)
     flags/  (1)
   validate/  (1)
   validation/  (4)
@@ -466,7 +466,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1318)
+tests/  (1316)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
