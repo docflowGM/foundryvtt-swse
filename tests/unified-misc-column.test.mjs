@@ -134,3 +134,22 @@ test('speed: a real DERIVED_OVERRIDE speed bonus is recorded with its source by 
   const u = await derive(a);
   assert.deepEqual(u['system.derived.speedContributions'], [{ label: 'Fleet Footed Test', value: 2 }]);
 });
+
+test('speed provenance resets every computation: removing the speed-granting talent leaves no stale contribution', async () => {
+  const a = yarek();
+  a.items.push({ type: 'talent', name: 'Fleet Footed Test', id: 'tff2', system: { executionModel: 'PASSIVE', subType: 'DERIVED_OVERRIDE', abilityMeta: { overrides: [{ target: 'speed.base', operation: 'ADD', value: { type: 'STATIC', amount: 2 }, sourceName: 'Fleet Footed Test' }] } } });
+  assert.equal((await derive(a))['system.derived.speedContributions'].length, 1);
+  a.items = a.items.filter((i) => i.id !== 'tff2'); a._stats = { modifiedTime: ++uid }; a.id = `um${uid}`;
+  assert.deepEqual((await derive(a))['system.derived.speedContributions'], [], 'explicitly reset to [] with no overrides');
+});
+
+test('speed provenance reports the EFFECTIVE change after the zero floor (Speed 1, -3 requested -> -1 applied)', async () => {
+  const { DerivedOverrideEngine } = await import('/systems/foundryvtt-swse/scripts/engine/abilities/passive/derived-override-engine.js');
+  const updates = { 'system.derived.speed.total': 1 };
+  const seen = [];
+  DerivedOverrideEngine.apply({ system: {} }, [{ target: 'speed.base', operation: 'ADD', value: { type: 'STATIC', amount: -3 }, sourceName: 'Heavy Burden Test' }], updates, { onApplied: (e) => seen.push(e) });
+  assert.equal(updates['system.derived.speed.total'], 0, 'movement rule unchanged: floored at 0');
+  assert.deepEqual(seen.map((e) => [e.label, e.value, e.requested]), [['Heavy Burden Test', -1, -3]]);
+  const misc = M.buildSpeedMiscColumn({ base: 1, total: 0, contributions: seen.map(({ label, value }) => ({ label, value })) });
+  assert.equal(misc.reconciled, true, 'Misc reconciles with the displayed total');
+});

@@ -1031,13 +1031,14 @@ export class DerivedCalculator {
       // Collect and apply derived overrides from PASSIVE DERIVED_OVERRIDE abilities
       // Overrides augment calculated values (ADD-only in Phase 3)
       const derivedOverrides = DerivedOverrideEngine.collectOverrides(actor);
+      // Display provenance only (unified Misc, P5C-RATCHET-AMEND-23): reset on EVERY computation, so a removed speed-granting ability
+      // leaves no stale contribution behind.
+      const speedContributions = [];
+      updates['system.derived.speedContributions'] = speedContributions;
       if (derivedOverrides.length > 0) {
-        const speedContributions = [];
         DerivedOverrideEngine.apply(actor, derivedOverrides, updates, {
           onApplied: ({ target, value, label }) => { if (['speed.base', 'speed', 'speed.total'].includes(target)) speedContributions.push({ label, value }); }
         });
-        // Display provenance only (unified Misc, P5C-RATCHET-AMEND-23).
-        updates['system.derived.speedContributions'] = speedContributions;
         swseLogger.debug(
           `[DerivedCalculator] Applied ${derivedOverrides.length} derived overrides to ${actor.name}`
         );

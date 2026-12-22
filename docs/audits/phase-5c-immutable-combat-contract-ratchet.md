@@ -528,3 +528,29 @@ Protected hashes (AMEND-21): `scripts/engine/combat/class-command-cover.js` `8be
 - `tests/unified-misc-column.test.mjs`.
 - `tests/ability-check-pre-roll-dialog.test.mjs`.
 - Existing `tests/defense-calculator-species-bonus-hoist.test.mjs`.
+
+
+## Certification amendment P5C-RATCHET-AMEND-23 — Damage Threshold and Speed provenance for the unified Misc display (APPROVED, 2026-12-22)
+
+**Authority.** The project owner approved this amendment on 2026-12-22, conditionally. Both conditions were met before the hashes were recorded:
+- `system.derived.speedContributions` is reset on every computation, so removing a speed-granting ability leaves no stale contribution;
+- the override provenance reports the effective change after the existing zero floor (Speed 1 with −3 requested reports −1).
+
+Approval covers presentation provenance only. It does not authorize changes to the Damage Threshold formula, movement rules, stacking, or resource calculations. Proposal: `docs/audits/proposed-p5c-ratchet-amendment-23.md`.
+
+**Protected files changed (two).**
+- `scripts/actors/derived/derived-calculator.js`, on top of AMEND-22:
+  - `defense.damageThreshold` and `speed.base` join the per-source modifier breakdown;
+  - `system.derived.damageThresholdParts` records the terms already summed;
+  - `system.derived.speedContributions` is reset every computation and filled from the override callback.
+- `scripts/engine/abilities/passive/derived-override-engine.js`: `apply()` takes an optional read-only `onApplied` callback, and `_applyToTarget` returns the effective applied change. Applied values and floors are unchanged, and no derived state is written outside `scripts/actors` (A-03).
+
+**Evidence.** `tests/unified-misc-column.test.mjs` covers:
+- Damage Threshold reconciles (Yarek 15);
+- a speed override is recorded;
+- removing the talent resets the contributions;
+- the clamped delta is reported as −1 and the Misc reconciles.
+
+Existing DerivedCalculator and override-engine suites pass unchanged.
+
+**Not covered.** The armor and encumbrance speed-penalty gap is a separate mechanical amendment: see `docs/audits/proposed-mechanical-amendment-speed-penalties.md`.

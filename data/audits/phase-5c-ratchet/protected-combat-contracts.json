@@ -58,12 +58,12 @@
   "exceptions": [
     {
       "path": "scripts/actors/derived/derived-calculator.js",
-      "sha256": "e647cfeee59810f751deaae185ad98d62c5ba6c8a1307fabb4f15f54399365f4",
-      "approvalRef": "P5C-RATCHET-AMEND-22",
-      "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
-      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the skill ledger indexes skill.<display name>.untrained_competence modifiers by canonical skill key and consumes them only while the skill is untrained (Occupation +2 competence never reached a total); the legacy occupationBonus flag applies only when no canonical modifier exists. Defense speciesSource passed through for display.",
-      "previousSha256": "cc8bc6ef1a56b291b3778612de2708bba7b94ac19afa5748bc77903e0a1c5cda",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-02"
+      "sha256": "631d41f3ad3ef6561370ebd2714fefeb3d0af637584ea8c7c571e1888d52dcd6",
+      "approvalRef": "P5C-RATCHET-AMEND-23",
+      "approvedBy": "project owner (conditional approval 2026-12-22, conditions met: speed provenance reset every computation; effective clamped delta reported)",
+      "reason": "P5C-RATCHET-AMEND-23 (unified Misc provenance, display only) on top of AMEND-22: defense.damageThreshold and speed.base join the per-source modifier breakdown; system.derived.damageThresholdParts records the terms already summed; system.derived.speedContributions is reset every computation and records the effective speed change per DERIVED_OVERRIDE source. Damage Threshold formula, movement rules and stacking unchanged.",
+      "previousSha256": "e647cfeee59810f751deaae185ad98d62c5ba6c8a1307fabb4f15f54399365f4",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-22"
     },
     {
       "path": "scripts/combat/rolls/enhanced-rolls.js",
@@ -304,6 +304,15 @@
       "approvalRef": "P5C-RATCHET-AMEND-21",
       "approvedBy": "project owner clarified no geometry or spatial auto-adjudication 2026-12-18; draft pending acceptance",
       "reason": "Remove map-based Command Cover adjacency inference; only GM/player declared qualifying ally counts may generate the published cap-limited cover bonus."
+    },
+    {
+      "path": "scripts/engine/abilities/passive/derived-override-engine.js",
+      "sha256": "afa4301247c4d59f8c4c91999b9be3532fe034f0d31b0556419519ccd91f509f",
+      "approvalRef": "P5C-RATCHET-AMEND-23",
+      "approvedBy": "project owner (conditional approval 2026-12-22, conditions met: speed provenance reset every computation; effective clamped delta reported)",
+      "previousSha256": "75395526a3e89859a40c0d9eecb2ce1d798d93f93f6a7101b953e5dfb72812fd",
+      "previousApprovalRef": "baseline",
+      "reason": "P5C-RATCHET-AMEND-23 (display provenance only): apply() accepts an optional read-only onApplied callback reporting each override's EFFECTIVE change (after the existing zero/one floors) and source; _applyToTarget returns that change. Applied values and movement/HP floors are unchanged; no derived state is written here (A-03)."
     }
   ],
   "middlewareRegistrations": [

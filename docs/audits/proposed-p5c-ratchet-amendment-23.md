@@ -1,7 +1,6 @@
 # PROPOSED Phase 5C ratchet amendment 23: Damage Threshold and Speed provenance for the unified Misc display
 
-**Status: proposal awaiting owner approval.** It is not entered in the ratchet manifest or the approved list. Until it is approved,
-`phase-5c-ratchet-protected-contracts` reports the two files below.
+**Status: APPROVED by the project owner on 2026-12-22, with conditions that have been met** (provenance reset on every computation; effective clamped delta reported). It is recorded in the ratchet manifest, the approved list and `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`. The original proposal follows.
 
 These are display-provenance additions only. No total, formula, stacking rule or rule interaction changes.
 

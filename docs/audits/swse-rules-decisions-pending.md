@@ -5916,3 +5916,20 @@ Given by the project owner (Doc) as an invariant of the whole feat and talent im
 - "Clips" (scoundrel_brigand x2, soldier_rifleman x10): still no canonical item with that name; `Power Pack` (`tool-power-pack`) is a distinct item and is **not** substituted.
 - "FC-20 Speeder Bike (Used)" (scout_pistoleer): the authored pack `foundryvtt-swse.vehicles` is not a declared pack; the document `b647cb328647970d` is in `foundryvtt-swse.vehicles-speeders`. The only existing V2 vehicle-ownership path is the Store vehicle purchase (a post-chargen TransactionEngine purchase that creates a vehicle actor); the chargen mutation plan has no vehicle destination. The bike is left out of the kit and reported as pending, not forced into inventory.
 - Status unchanged: `DEFERRED_RULES_REVIEW`. **Resolution:** (blank)
+
+## SPD-RD-001: armor and encumbrance speed penalties (opened 2026-12-22, shakedown PR #1254)
+- **Decision ID:** SPD-RD-001 · **Rules domain:** equipment / movement · **Feature:** armor speed reduction; carrying-load speed reduction · **Source:** Saga Edition Core Rulebook armor and carrying-capacity rules (printed pages to be confirmed by the owner; not asserted here).
+- **Evidence (code, paraphrased):**
+  - `ModifierEngine` falls back to −2 (medium) / −4 (heavy) squares at base speed ≥ 6 when an armor item has no authored `speedPenalty`, and uses 0 with Juggernaut.
+  - `EncumbranceEngine` computes heavy load −10 ft and overloaded −20 ft against a 30 ft standard (feet, not squares).
+  - None of these penalties is applied to the derived speed today (engine gap; see `docs/audits/proposed-mechanical-amendment-speed-penalties.md`).
+- **Confirmed behavior:** armor and load can reduce speed (the code and its comments agree that they should). The values, units, stacking and floor are not verified against print.
+- **Unresolved questions:**
+  1. the published medium/heavy reductions, and whether an authored `speedPenalty` overrides them;
+  2. the square-based heavy-load / overloaded reductions;
+  3. whether armor and load stack, or only the worse applies;
+  4. the minimum speed.
+- **Options:** none asserted; the printed tables decide.
+- **Recommended ruling:** none.
+- **Implementation impact:** the mechanical fix (applying `speed.base` modifiers to derived speed) is blocked until these are ruled. Display only: the sheet's speed tooltip lists the unapplied penalties as an engine gap.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank)
