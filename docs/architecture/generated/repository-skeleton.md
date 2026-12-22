@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `16f1e0702debbc61411080e2ae0c355fa8b6685323e36b56468ee00e02f634b9`
-- Tracked files: **8783**; directories: **682**; graph nodes: **8554**; graph edges: **30227**
+- Source tree digest: `54338b94786df35cc7fe702853facd0551e3cc8fb081d673e1e7512e2e536dac`
+- Tracked files: **8786**; directories: **682**; graph nodes: **8557**; graph edges: **30247**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2258 |
-| `docs` | 1675 |
-| `tests` | 1312 |
+| `scripts` | 2259 |
+| `docs` | 1676 |
+| `tests` | 1313 |
 | `data` | 1110 |
 | `assets` | 929 |
 | `tools` | 604 |
@@ -40,7 +40,7 @@
 | droids | 467 |
 | talents | 467 |
 | ui-shell | 431 |
-| equipment | 389 |
+| equipment | 391 |
 | force | 352 |
 | npc-followers | 347 |
 | dev-tooling | 307 |
@@ -51,7 +51,7 @@
 | games | 185 |
 | store-economy | 182 |
 | customization | 171 |
-| documentation | 155 |
+| documentation | 156 |
 | skills | 135 |
 | classes | 129 |
 | abilities-effects | 125 |
@@ -161,10 +161,10 @@ data/  (1110)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1675)
+docs/  (1676)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1402)
+  audits/  (1403)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -202,7 +202,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2258)
+scripts/  (2259)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -257,7 +257,7 @@ scripts/  (2258)
     followers/  (6)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (874)
+  engine/  (875)
     HP/  (3)
     abilities/  (36)
     actions/  (6)
@@ -275,7 +275,7 @@ scripts/  (2258)
     darkside/  (3)
     droids/  (1)
     effects/  (24)
-    encumbrance/  (1)
+    encumbrance/  (2)
     equipment/  (21)
     execution/  (3)
     feat/  (1)
@@ -466,7 +466,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1312)
+tests/  (1313)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
