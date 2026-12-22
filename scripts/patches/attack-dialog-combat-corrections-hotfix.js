@@ -57,6 +57,10 @@ function inferWeaponBranch(weapon) {
 function normalizeWeaponForCombat(weapon) {
   const branch = inferWeaponBranch(weapon);
   if (!branch || !weapon?.system) return branch;
+  // The virtual unarmed strike is authenticated by its exact content and is already built as a melee weapon: writing the branch fields onto it
+  // would make the readiness gate refuse it. Skipping the write grants nothing; a forged record still fails authentication.
+  const flags = weapon.flags?.['foundryvtt-swse'];
+  if (flags?.virtual === true && flags?.unarmed === true) return branch;
 
   try {
     weapon.system.meleeOrRanged = branch;
