@@ -857,6 +857,7 @@ export class ForcePowerStep extends ProgressionStepPlugin {
   _buildPendingStateWithClassGrants(actor, shell = null) {
     const characterData = shell?.buildIntent?.toCharacterData?.() || shell?.progressionSession?.toCharacterData?.() || {};
     const basePending = {
+      attributes: shell?.progressionSession?.draftSelections?.attributes || null,
       selectedClass: this._getPendingClassSelection(shell, characterData),
       selectedFeats: this._collectPendingSelections(shell, 'feats', characterData.feats),
       selectedTalents: this._collectPendingSelections(shell, 'talents', characterData.talents),

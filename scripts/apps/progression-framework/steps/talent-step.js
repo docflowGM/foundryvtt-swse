@@ -1045,7 +1045,7 @@ export class TalentStep extends ProgressionStepPlugin {
     try {
       const sel = this._getSelectedClassForTreeAuthority(shell);
       if (!sel || !actor) return false;
-      const ledger = buildClassGrantLedger(actor, sel, {});
+      const ledger = buildClassGrantLedger(actor, sel, { attributes: shell?.progressionSession?.draftSelections?.attributes || null });
       return ledger?.forceSensitive === true
         || Array.from(ledger?.grantedFeats || []).some(g => isForceSensitivity(g?.name));
     } catch { return false; }
@@ -1754,6 +1754,7 @@ export class TalentStep extends ProgressionStepPlugin {
 
     // Build provisional pending state for grant derivation
     const basePending = {
+      attributes: shell?.progressionSession?.draftSelections?.attributes || null,
       selectedClass,
       selectedFeats: characterData.feats || [],
       selectedTalents: characterData.talents || [],

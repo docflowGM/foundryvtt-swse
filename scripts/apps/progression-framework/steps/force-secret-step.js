@@ -504,6 +504,7 @@ export class ForceSecretStep extends ProgressionStepPlugin {
 
   _buildPendingStateWithClassGrants(actor, shell = null) {
     const basePending = {
+      attributes: shell?.progressionSession?.draftSelections?.attributes || null,
       selectedClass: this._getSelectedClassForPendingState(shell),
       selectedFeats: [],
       selectedTalents: [],

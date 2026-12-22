@@ -24,6 +24,30 @@ import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 import { isDroidProgressionActor, isForceSensitivityName } from '/systems/foundryvtt-swse/scripts/engine/progression/droids/droid-progression-guards.js';
 
 /**
+ * The ONE pending-state contract for class grant evaluation from a progression draft. Preview, entitlement and
+ * finalization must all pass the same character facts, or a conditional (*) grant can be counted by one and dropped by
+ * another. Ability scores come from draft `attributes` (finalValues include species adjustments).
+ *
+ * @param {Object} draft - progressionSession.draftSelections (or the finalizer's selections)
+ * @param {Object|string} [classSelection] - defaults to draft.class
+ */
+export function buildClassGrantPendingState(draft = {}, classSelection = draft?.class || null) {
+  return {
+    selectedClass: classSelection,
+    selectedFeats: draft?.feats || [],
+    selectedTalents: draft?.talents || [],
+    selectedSkills: draftTrainedSkills(draft?.skills),
+    attributes: draft?.attributes || null,
+    pendingSpeciesContext: draft?.pendingSpeciesContext || draft?.species?.pendingContext || null,
+  };
+}
+
+/** The skills step commits `{ trained: [...] }`; prerequisite checks read a list or a key map. */
+function draftTrainedSkills(skills) {
+  return Array.isArray(skills?.trained) ? skills.trained : (skills || []);
+}
+
+/**
  * Build a provisional grant ledger from class selection.
  *
  * This is the CANONICAL SOURCE for class-granted features during a progression session.

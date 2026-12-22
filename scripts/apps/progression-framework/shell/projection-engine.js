@@ -4,7 +4,7 @@
 
 import { swseLogger } from '../../../utils/logger.js';
 import { ProgressionContentAuthority } from '/systems/foundryvtt-swse/scripts/engine/progression/content/progression-content-authority.js';
-import { buildClassGrantLedger } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-grant-ledger-builder.js';
+import { buildClassGrantLedger, buildClassGrantPendingState } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-grant-ledger-builder.js';
 
 export class ProjectionEngine {
   static async buildProjection(progressionSession, actor) {
@@ -158,13 +158,7 @@ export class ProjectionEngine {
     if (!draftSelections?.class || !actor) return [];
 
     try {
-      const pendingState = {
-        selectedClass: draftSelections.class,
-        selectedFeats: draftSelections.feats || [],
-        selectedTalents: draftSelections.talents || [],
-        selectedSkills: draftSelections.skills || [],
-        pendingSpeciesContext: draftSelections.pendingSpeciesContext || draftSelections.species?.pendingContext || null,
-      };
+      const pendingState = buildClassGrantPendingState(draftSelections);
       const ledger = buildClassGrantLedger(actor, draftSelections.class, pendingState);
       const grants = [
         ...(Array.isArray(ledger?.grantedFeats) ? ledger.grantedFeats : []),

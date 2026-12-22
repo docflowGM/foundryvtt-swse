@@ -54,8 +54,9 @@ test('apply → plan: exact wallet, class + V2 class-granted feats exactly once,
   assert.ok(names(p, 'feat').includes('Improved Defenses') && names(p, 'talent').includes('Born Leader'));
   for (const t of ['feat', 'talent', 'class']) assert.deepEqual(dupes(names(p, t)), [], `no duplicate ${t}`);
   assert.equal(p.add.items.filter(i => i.flags?.['foundryvtt-swse']?.progression?.selectionKey === 'galactic-profile-equipment').length, 3);
-  // V2 itself leaves the Human's second general feat to the player: the step is OPEN, not silently filled
-  assert.deepEqual(getProfileApplication(b.session).open.map(o => o.stepId), ['general-feat']);
+  // V2 itself leaves the Human's second general feat to the player: the step is OPEN, not silently filled.
+  // Languages is OPEN too: INT 12 is owed one bonus pick and the profile authors only the automatic Basic.
+  assert.deepEqual(getProfileApplication(b.session).open.map(o => o.stepId), ['general-feat', 'languages']);
 });
 
 test('player edits after Apply win in the plan and release their step lock; unedited profile values remain', async () => {

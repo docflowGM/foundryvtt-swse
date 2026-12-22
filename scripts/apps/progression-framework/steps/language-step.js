@@ -976,7 +976,7 @@ export class LanguageStep extends ProgressionStepPlugin {
   }
 
   _buildLanguageRuleBreakdown(shell) {
-    const intMod = FeatGrantEntitlementResolver.getIntBonusLanguageCount(shell?.actor || null);
+    const intMod = FeatGrantEntitlementResolver.getIntBonusLanguageCount(shell?.actor || null, shell || null);
     const entitlements = FeatGrantEntitlementResolver.resolve(shell?.actor || null, { shell, includePending: true }) || [];
     const linguistEntries = entitlements.filter(entry => String(entry?.sourceName || '').toLowerCase() === 'linguist');
     const linguist = linguistEntries
