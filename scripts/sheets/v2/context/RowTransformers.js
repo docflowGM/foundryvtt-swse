@@ -142,6 +142,7 @@ export class RowTransformers {
       item?.name ?? '',
       item?.img ?? '',
       item?.system?.equipped ?? '',
+      item?.system?.weaponPosture ?? '',
       item?.system?.quantity ?? '',
       item?.system?.uses?.value ?? '',
       item?.system?.ammo?.value ?? item?.system?.ammunition?.value ?? '',
@@ -216,11 +217,13 @@ export class RowTransformers {
     const implantStatusLabel = isActiveImplant ? 'Active Implant' : isImplant ? 'Implant' : '';
     const canToggleActivated = isLightsaber || isEnergyShield || typeof item.system?.activated === 'boolean';
     const activated = visualProfile.active || item.system?.activated === true || item.system?.active === true || (isEnergyShield && armorStats?.activated === true);
-    const equipped = truthy(item.system?.equipped)
+    // A weapon's recorded position decides whether it is equipped; the old equipped markers are not updated by a draw or stow.
+    const heldRecord = ['weapon', 'lightsaber'].includes(item.type) && !!item.system?.weaponPosture;
+    const equipped = (heldRecord ? ['EQUIPPED', 'READIED'].includes(item.system.weaponPosture) : (truthy(item.system?.equipped)
       || truthy(item.system?.isEquipped)
       || truthy(item.system?.readied)
       || truthy(item.system?.equippable?.equipped)
-      || truthy(item.flags?.['foundryvtt-swse']?.equipped)
+      || truthy(item.flags?.['foundryvtt-swse']?.equipped)))
       || (isNaturalWeapon && truthy(item.flags?.['foundryvtt-swse']?.autoEquipped))
       || isNaturalWeapon
       || alwaysReadied;
