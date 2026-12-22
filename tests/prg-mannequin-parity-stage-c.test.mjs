@@ -125,6 +125,7 @@ function session(actor, mode, draft) {
 }
 const PRESTIGE_PREREQ_ITEMS = () => [
   item('feat', 'Martial Arts I', {}), item('feat', 'Point-Blank Shot', {}),
+  item('feat', 'Armor Proficiency (Medium)', {}), // a real Soldier holds this as a granted feat item, not through class membership
   item('talent', 'Armored Defense', { talent_tree: 'Armor Specialist' }),
 ];
 const SCENARIOS = {

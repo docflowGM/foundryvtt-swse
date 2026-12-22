@@ -2849,7 +2849,7 @@ export class ProgressionFinalizer {
       // RAW multiclassing: when taking the first level in a new base class,
       // the player chooses ONE starting feat. Do not auto-grant the whole
       // starting proficiency package unless the explicit house rule is enabled.
-      if (levelContext.isNewBaseClass && ProgressionRules.multiclassExtraStartingFeatsEnabled?.() !== true) {
+      if (levelContext.isNewBaseClass && ProgressionRules.multiclassFullStartingFeatsEnabled?.() !== true) {
         return { items: [], suppressed: [] };
       }
     }

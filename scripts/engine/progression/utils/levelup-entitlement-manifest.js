@@ -132,7 +132,8 @@ function getOwnedClassSkillEntries(actor, selectedClassModel = null) {
 }
 
 function normalizeStartingFeature(feature, classModel) {
-  const name = feature?.name || feature?.label || String(feature || '').trim();
+  // A trailing "*" marks a conditional grant; its prerequisites come from the feat record itself.
+  const name = String(feature?.name || feature?.label || feature || '').trim().replace(/\*$/, '');
   if (!name) return null;
   // One canonical Weapon Proficiency feat; the starting option is that feat with a fixed group.
   const group = startingFeatWeaponGroup(name);
@@ -181,7 +182,7 @@ function getStartingFeatOptions(classModel) {
   const byName = new Map();
   for (const feature of sourceFeatures) {
     const type = featureType(feature);
-    const name = normalizeName(feature);
+    const name = normalizeName(feature).replace(/\*$/, '');
     if (!name || NON_MATERIALIZED_FEATURES.has(name) || name === 'talent') continue;
     const isStartingFeatType = type === 'feat'
       || type === 'proficiency'
@@ -386,7 +387,7 @@ export function buildLevelUpEntitlementManifest(actor, progressionSession = null
   const startingFeatOptions = getStartingFeatOptions(classModel);
   const baseMulticlassStartingFeatRequired = context.isNewBaseClass
     && startingFeatOptions.length > 0
-    && ProgressionRules.multiclassExtraStartingFeatsEnabled?.() !== true;
+    && ProgressionRules.multiclassFullStartingFeatsEnabled?.() !== true;
   const selectedStartingFeat = (Array.isArray(progressionSession?.draftSelections?.feats)
     ? progressionSession.draftSelections.feats
     : []).find(isMulticlassStartingFeatSelection) || null;
