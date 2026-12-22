@@ -59,34 +59,6 @@ function debounce(fn, ms = 500) {
   };
 }
 
-const SHEET_MODE_STORAGE_PREFIX = 'swse.sheetMode';
-
-function getSheetModeStorageKey(actor) {
-  return `${SHEET_MODE_STORAGE_PREFIX}.${actor?.id || actor?.uuid || 'unknown'}`;
-}
-
-function getStoredSheetMode(actor) {
-  try {
-    const stored = globalThis.localStorage?.getItem?.(getSheetModeStorageKey(actor));
-    return stored === 'edit' ? 'edit' : 'play';
-  } catch (_err) {
-    return 'play';
-  }
-}
-
-/**
- * Exported so character-sheet.js (SWSEV2CharacterSheet) can persist the
- * play/edit toggle from its own non-vehicle listener wiring; vehicles do not
- * currently expose this toggle, matching pre-split behavior.
- */
-export function setStoredSheetMode(actor, mode) {
-  try {
-    globalThis.localStorage?.setItem?.(getSheetModeStorageKey(actor), mode === 'edit' ? 'edit' : 'play');
-  } catch (_err) {
-    // localStorage may be unavailable in some embedded contexts; mode still works for this render.
-  }
-}
-
 /**
  * Exported for reuse by character-sheet.js, which also calls this directly
  * from non-shared (character/npc/droid-only) listener-wiring code.
@@ -95,29 +67,7 @@ export function canUseActorSheetEditControls(sheet, actor) {
   return game?.user?.isGM === true
     || actor?.isOwner === true
     || actor?.testUserPermission?.(game?.user, 'OWNER') === true
-    || sheet?.isEditable !== false;
-}
-
-/**
- * Exported for reuse by character-sheet.js, which also calls this directly
- * from its own (non-shared) sheet-mode toggle listener.
- */
-export function applySheetInteractionMode(root, mode = 'play') {
-  if (!root) return;
-  const normalizedMode = mode === 'edit' ? 'edit' : 'play';
-  root.classList.toggle('swse-sheet-mode--edit', normalizedMode === 'edit');
-  root.classList.toggle('swse-sheet-mode--play', normalizedMode !== 'edit');
-  root.dataset.sheetInteractionMode = normalizedMode;
-
-  root.querySelectorAll('[data-action="toggle-sheet-mode"]').forEach((button) => {
-    button.dataset.mode = normalizedMode;
-    button.setAttribute('aria-pressed', normalizedMode === 'edit' ? 'true' : 'false');
-    const label = button.querySelector('.swse-sheet-mode-toggle__label') || button;
-    label.textContent = normalizedMode === 'edit' ? 'Edit Mode' : 'Play Mode';
-    button.title = normalizedMode === 'edit'
-      ? 'Edit Mode is active. Click to return to Play Mode.'
-      : 'Play Mode is active. Click to expose editable datapad controls.';
-  });
+    || sheet?.isEditable === true;
 }
 
 /**
@@ -1688,9 +1638,6 @@ export class SWSEV2ActorSheetBase extends
         motionStyleInline: sheetThemeContext.motionStyleInline
       });
     }
-
-    const forceNpcEditableInteraction = root.dataset.actorSheetMode === 'npc' || root.classList.contains('swse-sheet-actor-mode--npc');
-    applySheetInteractionMode(root, forceNpcEditableInteraction ? 'edit' : getStoredSheetMode(this.document));
 
     await this._onRenderActorSheet(root, signal);
   }

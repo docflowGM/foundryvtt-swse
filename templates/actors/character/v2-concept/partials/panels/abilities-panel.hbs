@@ -6,14 +6,14 @@
     </div>
     <div class="swse-concept-ledger-row__actions">
       {{#if (eq actor.type "character")}}
-        <button type="button" class="swse-concept-btn swse-edit-only" data-action="roll-attributes">Roll for Attributes</button>
+        {{#if @root.editable}}<button type="button" class="swse-concept-btn" data-action="roll-attributes">Roll for Attributes</button>{{/if}}
       {{/if}}
-      <button type="button"
-              class="swse-concept-btn swse-edit-only"
+      {{#if @root.editable}}<button type="button"
+              class="swse-concept-btn"
               data-action="toggle-abilities"
               aria-expanded="false">
         Edit Stats
-      </button>
+      </button>{{/if}}
     </div>
   </header>
 

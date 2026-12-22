@@ -1,86 +1,54 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `4c6f41e97f1ebc50…` → `ac91eb205c4b3844…`
+Previous source tree `ac91eb205c4b3844…` → `62472f4edc4e260c…`
 
 | Change | Count |
 |---|---:|
-| Files added | 3 |
+| Files added | 1 |
 | Files removed | 0 |
-| Files modified | 6 |
+| Files modified | 21 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 43 / 0 |
-| Doctor findings new / resolved | 0 / 8 |
+| Dependency edges added / removed | 4 / 2 |
+| Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `scripts/utils/drag-data.js`
-- `tests/equipment-gear-hand-workflow.test.mjs`
-- `tests/equipment-journal-persistence.test.mjs`
+- `tests/unified-sheet-no-modes.test.mjs`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `docs/audits/h1-module-disposition-review.md`
 - `docs/audits/skill-check-caller-census.md`
+- `scripts/sheets/v2/actor-sheet-base.js`
+- `scripts/sheets/v2/character-like-sheet.js`
+- `scripts/sheets/v2/character-sheet/actor-sheet-mode.js`
+- `scripts/sheets/v2/character-sheet/equipment-workspace-context.js`
 - `scripts/sheets/v2/character-sheet/equipment-workspace-ui.js`
-- `scripts/sheets/v2/equipment-reconcile-dialog.js`
+- `styles/sheets/v2-concept-sheet.css`
+- `styles/system/app-responsive-character-sheet.css`
+- `templates/actors/character/v2-concept/partials/frame/tabs-bar.hbs`
+- `templates/actors/character/v2-concept/partials/panels/abilities-panel.hbs`
+- `templates/actors/character/v2-concept/partials/panels/combat-attacks-panel.hbs`
+- `templates/actors/character/v2-concept/partials/panels/defenses-panel.hbs`
+- `templates/actors/character/v2-concept/partials/panels/equipment-workspace.hbs`
+- `templates/actors/character/v2-concept/partials/panels/force-powers-known-panel.hbs`
+- `templates/actors/character/v2-concept/partials/tabs/abilities-tab.hbs`
+- `templates/actors/character/v2-concept/partials/tabs/gear-tab.hbs`
+- `templates/actors/character/v2-concept/partials/tabs/skills-tab.hbs`
+- `templates/actors/character/v2-concept/partials/tabs/starship-suite-tab.hbs`
+- `templates/actors/shared/v2-concept/partials/panels/abilities-panel.hbs`
+- `tests/equipment-possessions-browser.test.mjs`
 
 ## Dependency edges added
 
-- `scripts/apps/talent-tree-workbench/custom-talent-tree-workbench.js -> scripts/utils/drag-data.js [import:static]`
-- `scripts/engine/crew/vehicle-crew-assignment-service.js -> scripts/utils/drag-data.js [import:static]`
-- `scripts/services/drop-service.js -> scripts/utils/drag-data.js [import:static]`
-- `scripts/sheets/v2/character-like-sheet.js -> scripts/utils/drag-data.js [import:static]`
-- `scripts/sheets/v2/character-sheet/drop-ui.js -> scripts/utils/drag-data.js [import:static]`
-- `scripts/sheets/v2/character-sheet/equipment-workspace-ui.js -> scripts/sheets/v2/equipment-reconcile-dialog.js [import:dynamic]`
-- `scripts/sheets/v2/equipment-reconcile-dialog.js -> scripts/engine/equipment/equipment-state-coordinator.js [import:static]`
-- `scripts/ui/dragdrop/dossier-drag-drop-service.js -> scripts/utils/drag-data.js [import:static]`
-- `scripts/ui/shell/AlliesSurfaceController.js -> scripts/utils/drag-data.js [import:static]`
-- `tests/equipment-gear-hand-workflow.test.mjs -> scripts/combat/rolls/attack-readiness-gate.js [import:dynamic]`
-- `tests/equipment-gear-hand-workflow.test.mjs -> scripts/combat/rolls/attack-readiness-gate.js [test-import]`
-- `tests/equipment-gear-hand-workflow.test.mjs -> scripts/engine/equipment/combat-readiness.js [import:dynamic]`
-- `tests/equipment-gear-hand-workflow.test.mjs -> scripts/engine/equipment/combat-readiness.js [test-import]`
-- `tests/equipment-gear-hand-workflow.test.mjs -> scripts/sheets/v2/character-sheet/equipment-workspace-placement.js [import:dynamic]`
-- `tests/equipment-gear-hand-workflow.test.mjs -> scripts/sheets/v2/character-sheet/equipment-workspace-placement.js [test-import]`
-- `tests/equipment-gear-hand-workflow.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/equipment-gear-hand-workflow.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/equipment-gear-hand-workflow.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/equipment-gear-hand-workflow.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/equipment-gear-hand-workflow.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [import:dynamic]`
-- `tests/equipment-gear-hand-workflow.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [test-import]`
-- `tests/equipment-journal-persistence.test.mjs -> scripts/engine/equipment/combat-readiness.js [import:dynamic]`
-- `tests/equipment-journal-persistence.test.mjs -> scripts/engine/equipment/combat-readiness.js [test-import]`
-- `tests/equipment-journal-persistence.test.mjs -> scripts/engine/equipment/equipment-state-coordinator.js [import:dynamic]`
-- `tests/equipment-journal-persistence.test.mjs -> scripts/engine/equipment/equipment-state-coordinator.js [test-import]`
-- `tests/equipment-journal-persistence.test.mjs -> scripts/engine/equipment/equipment-transaction-journal.js [import:dynamic]`
-- `tests/equipment-journal-persistence.test.mjs -> scripts/engine/equipment/equipment-transaction-journal.js [test-import]`
-- `tests/equipment-journal-persistence.test.mjs -> scripts/engine/inventory/InventoryEngine.js [import:dynamic]`
-- `tests/equipment-journal-persistence.test.mjs -> scripts/engine/inventory/InventoryEngine.js [test-import]`
-- `tests/equipment-journal-persistence.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
-- `tests/equipment-journal-persistence.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
-- `tests/equipment-journal-persistence.test.mjs -> scripts/items/weapon-runtime/index.js [import:dynamic]`
-- `tests/equipment-journal-persistence.test.mjs -> scripts/items/weapon-runtime/index.js [test-import]`
-- `tests/equipment-journal-persistence.test.mjs -> scripts/sheets/v2/equipment-reconcile-dialog.js [import:dynamic]`
-- `tests/equipment-journal-persistence.test.mjs -> scripts/sheets/v2/equipment-reconcile-dialog.js [test-import]`
-- `tests/equipment-journal-persistence.test.mjs -> tests/helpers/equipment-coordinator-harness.mjs [import:dynamic]`
-- `tests/equipment-journal-persistence.test.mjs -> tests/helpers/equipment-coordinator-harness.mjs [test-import]`
-- `tests/equipment-journal-persistence.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/equipment-journal-persistence.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/equipment-journal-persistence.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/equipment-journal-persistence.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/equipment-journal-persistence.test.mjs -> tests/helpers/weapon-runtime-fixture.mjs [import:dynamic]`
-- `tests/equipment-journal-persistence.test.mjs -> tests/helpers/weapon-runtime-fixture.mjs [test-import]`
+- `templates/actors/character/v2-concept/partials/panels/equipment-workspace.hbs -> scripts/sheets/v2/character-sheet/equipment-workspace-ui.js [ui-action-candidate:selector:data-eqw-draw-label]`
+- `templates/actors/character/v2-concept/partials/panels/equipment-workspace.hbs -> scripts/sheets/v2/character-sheet/equipment-workspace-ui.js [ui-action-candidate:selector:data-eqw-draw]`
+- `tests/unified-sheet-no-modes.test.mjs -> templates/actors/character/v2-concept/partials/panels/equipment-workspace.hbs [source-string-reference]`
+- `tests/unified-sheet-no-modes.test.mjs -> templates/actors/character/v2-concept/partials/panels/equipment-workspace.hbs [template-reference]`
 
-## Resolved Doctor findings
+## Dependency edges removed
 
-- `IMPORT_OUTSIDE_GRAPH scripts/apps/talent-tree-workbench/custom-talent-tree-workbench.js /systems/foundryvtt-swse/scripts/utils/drag-data.js`
-- `IMPORT_OUTSIDE_GRAPH scripts/engine/crew/vehicle-crew-assignment-service.js /systems/foundryvtt-swse/scripts/utils/drag-data.js`
-- `IMPORT_OUTSIDE_GRAPH scripts/services/drop-service.js /systems/foundryvtt-swse/scripts/utils/drag-data.js`
-- `IMPORT_OUTSIDE_GRAPH scripts/sheets/v2/character-like-sheet.js /systems/foundryvtt-swse/scripts/utils/drag-data.js`
-- `IMPORT_OUTSIDE_GRAPH scripts/sheets/v2/character-sheet/drop-ui.js /systems/foundryvtt-swse/scripts/utils/drag-data.js`
-- `IMPORT_OUTSIDE_GRAPH scripts/sheets/v2/character-sheet/equipment-workspace-ui.js /systems/foundryvtt-swse/scripts/sheets/v2/equipment-journal-dialog.js`
-- `IMPORT_OUTSIDE_GRAPH scripts/ui/dragdrop/dossier-drag-drop-service.js /systems/foundryvtt-swse/scripts/utils/drag-data.js`
-- `IMPORT_OUTSIDE_GRAPH scripts/ui/shell/AlliesSurfaceController.js /systems/foundryvtt-swse/scripts/utils/drag-data.js`
+- `templates/actors/character/v2-concept/partials/frame/tabs-bar.hbs -> scripts/sheets/v2/actor-sheet-base.js [ui-action-candidate:action:toggle-sheet-mode]`
+- `templates/actors/character/v2-concept/partials/frame/tabs-bar.hbs -> scripts/sheets/v2/character-like-sheet.js [ui-action-candidate:action:toggle-sheet-mode]`
 

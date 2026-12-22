@@ -169,6 +169,7 @@ export function buildEquipmentWorkspace(actor, { groups = [], attackViews = new 
       gripLabel: r?.grip?.requiredHands ? `${r.grip.requiredHands}-handed` : '',
       attackReady: r?.ready === true,
       effectivePosture: r?.effectivePosture ?? null,
+      quickDraw: isWeapon && wr?.canDrawStow === true && wr.drawn !== true && wr.needsSetup !== true,
       canPlace: isWeapon && row.isNaturalWeapon !== true && wr?.alwaysReadied !== true,
       activated: row.activated === true,
       activationStateLabel: row.activationStateLabel || '',

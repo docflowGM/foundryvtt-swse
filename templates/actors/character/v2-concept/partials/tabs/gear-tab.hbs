@@ -17,19 +17,19 @@
       <i class="fa-solid fa-coins" aria-hidden="true"></i>
       <span class="swse-eqw-strip__label">Credits</span>
       <strong>{{numberFormat conceptLayout.gear.credits decimals=0}}</strong>
-      <label class="swse-concept-toolfield swse-concept-toolfield--compact swse-concept-toolfield--number swse-edit-reveal">
+      {{#if @root.editable}}<label class="swse-concept-toolfield swse-concept-toolfield--compact swse-concept-toolfield--number">
         <span>Edit credits</span>
         <input type="number" name="system.credits" value="{{conceptLayout.gear.credits}}" min="0">
-      </label>
+      </label>{{/if}}
     </div>
     <div class="swse-eqw-strip__stat"><i class="fa-solid fa-weight-hanging" aria-hidden="true"></i><span class="swse-eqw-strip__label">Weight</span><strong>{{numberFormat conceptLayout.gear.totalWeight decimals=1}} kg</strong>{{#if conceptLayout.gear.weightUnverifiedCount}}<span class="swse-eqw-strip__flag" title="{{conceptLayout.gear.weightUnverifiedCount}} carried item(s) have no recorded weight and are not included in this total.">+{{conceptLayout.gear.weightUnverifiedCount}} unweighed</span>{{/if}}</div>
     <div class="swse-eqw-strip__stat"><i class="fa-solid fa-box-open" aria-hidden="true"></i><span class="swse-eqw-strip__label">Items</span><strong>{{conceptLayout.gear.totalItems}}</strong></div>
     <div class="swse-eqw-strip__stat"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><span class="swse-eqw-strip__label">Workshop</span><strong>{{#if conceptLayout.gear.hasUpgradeableItems}}Upgrade ready{{else}}No eligible mods{{/if}}</strong></div>
-    <div class="swse-eqw-strip__actions swse-edit-reveal">
+    {{#if @root.editable}}<div class="swse-eqw-strip__actions">
       <button type="button" class="swse-concept-btn" data-action="add-item" data-item-type="weapon"><i class="fa-solid fa-plus" aria-hidden="true"></i> Weapon</button>
       <button type="button" class="swse-concept-btn" data-action="add-item" data-item-type="armor"><i class="fa-solid fa-plus" aria-hidden="true"></i> Armor</button>
       <button type="button" class="swse-concept-btn" data-action="add-item" data-item-type="equipment"><i class="fa-solid fa-plus" aria-hidden="true"></i> Gear</button>
-    </div>
+    </div>{{/if}}
   </section>
 
   {{!-- Equipment workspace: the single equipment surface of this tab (loadout, armor, ledger and per-item controls all live in it). --}}

@@ -92,7 +92,9 @@ ok('static: one list and toolbar, seven tabs, association via the Asset Bay, no 
   assert.ok(tpl.includes('data-eqw-detail="asset:{{it.id}}"') && tpl.includes('data-eqw-open-asset'));
   assert.ok(tpl.includes('swse-eqw__quick'), 'quick actions');
   const quick = tpl.slice(tpl.indexOf('QUICK ACTIONS'), tpl.indexOf('role="tablist" aria-label="Inspector sections"'));
-  for (const a of [...quick.matchAll(/data-action="([a-z-]+)"/g)].map((m) => m[1])) assert.ok(tpl.indexOf(`data-action="${a}"`) !== tpl.lastIndexOf(`data-action="${a}"`), `quick action ${a} reuses the Operations handler (same data-action)`);
+  // owner decision 2026-12-22 (unified sheet): a weapon's primary actions live once, in the quick row; each still reuses the sheet's one handler
+  const sheetJs = fs.readFileSync('scripts/sheets/v2/character-like-sheet.js', 'utf8') + fs.readFileSync('scripts/sheets/v2/character-sheet/listeners.js', 'utf8');
+  for (const a of new Set([...quick.matchAll(/data-action="([a-z-]+)"/g)].map((m) => m[1]))) assert.ok(sheetJs.includes(a), `quick action ${a} has a sheet handler`);
   assert.ok(ui.includes('function closeInspector') && ui.includes('selectionExists') && ui.includes("'ArrowRight'") && ui.includes('tabIndex'), 'close, invalid-selection cleanup, keyboard tab navigation');
   assert.ok(!/\.update\(|setFlag|ActorEngine/.test(ui));
 }
