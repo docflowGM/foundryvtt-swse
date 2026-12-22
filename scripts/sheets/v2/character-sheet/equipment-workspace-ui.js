@@ -358,7 +358,7 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
       await afterAuthoritative(result?.ok === true, st.itemId, result); return;
     }
     if (t.closest('[data-eqw-journal]')) {
-      const { inspectEquipmentJournal } = await import('/systems/foundryvtt-swse/scripts/sheets/v2/equipment-journal-dialog.js');
+      const { inspectEquipmentJournal } = await import('/systems/foundryvtt-swse/scripts/sheets/v2/equipment-reconcile-dialog.js');
       if (await inspectEquipmentJournal(actor)) await sheet.requestSurfaceRender?.({ reason: 'equipment-journal-recovered' });
       return;
     }

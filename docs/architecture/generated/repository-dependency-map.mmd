@@ -1,12 +1,12 @@
 %% SWSE domain dependency overview: top 45 domain-to-domain static import weights (tests and tools excluded).
-%% sourceTreeDigest 4c6f41e97f1ebc507613c6240c2a3bc45e1666cc1546a1dd949d972617c4e9b2
+%% sourceTreeDigest ac91eb205c4b38448de5e59a43800926e133f74014c9c0a3f94d062f89dacc09
 flowchart LR
   abilities_effects["abilities-effects (125)"]
   actor_core["actor-core (219)"]
   chat["chat (21)"]
   classes["classes (129)"]
   combat["combat (475)"]
-  equipment["equipment (389)"]
+  equipment["equipment (391)"]
   feats["feats (785)"]
   force["force (352)"]
   galactic_profiles["galactic-profiles (211)"]
@@ -14,7 +14,7 @@ flowchart LR
   governance["governance (91)"]
   holonet["holonet (89)"]
   houserules["houserules (48)"]
-  infrastructure["infrastructure (115)"]
+  infrastructure["infrastructure (116)"]
   mentor_suggestion["mentor-suggestion (558)"]
   npc_followers["npc-followers (347)"]
   progression["progression (593)"]
@@ -28,7 +28,7 @@ flowchart LR
   mentor_suggestion -->|107| infrastructure
   combat -->|103| equipment
   ui_shell -->|88| holonet
-  ui_shell -->|75| infrastructure
+  ui_shell -->|79| infrastructure
   progression -->|66| mentor_suggestion
   feats -->|64| infrastructure
   combat -->|62| actor_core
@@ -47,9 +47,9 @@ flowchart LR
   combat -->|33| abilities_effects
   progression -->|33| force
   progression -->|32| talents
+  talents -->|32| infrastructure
   combat -->|31| chat
   mentor_suggestion -->|31| progression
-  talents -->|31| infrastructure
   progression -->|30| houserules
   abilities_effects -->|29| infrastructure
   governance -->|29| infrastructure

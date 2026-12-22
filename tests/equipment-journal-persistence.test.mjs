@@ -12,7 +12,7 @@ const { InventoryEngine } = await import('/systems/foundryvtt-swse/scripts/engin
 const C = await import('/systems/foundryvtt-swse/scripts/engine/equipment/equipment-state-coordinator.js');
 const J = await import('/systems/foundryvtt-swse/scripts/engine/equipment/equipment-transaction-journal.js');
 const CR = await import('/systems/foundryvtt-swse/scripts/engine/equipment/combat-readiness.js');
-const D = await import('/systems/foundryvtt-swse/scripts/sheets/v2/equipment-journal-dialog.js');
+const D = await import('/systems/foundryvtt-swse/scripts/sheets/v2/equipment-reconcile-dialog.js');
 const rt = await import('/systems/foundryvtt-swse/scripts/items/weapon-runtime/index.js');
 const { registry } = await import('./helpers/weapon-runtime-fixture.mjs');
 rt.setSharedWeaponAuthorityRegistry(registry);
