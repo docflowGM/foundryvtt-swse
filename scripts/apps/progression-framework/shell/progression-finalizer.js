@@ -1676,8 +1676,13 @@ export class ProgressionFinalizer {
         timestamp: new Date().toISOString(),
       };
 
+      // A portrait the player chose on the Summary step (staged in the draft, never written before Confirm) wins; otherwise the
+      // species portrait fills an actor that has none.
+      const stagedPortrait = typeof summary.portraitImg === 'string' ? summary.portraitImg.trim() : '';
       const speciesPortrait = this._resolveSpeciesPortrait(species, pendingSpeciesContext);
-      if (this._actorNeedsPortrait(actor) && speciesPortrait) {
+      if (stagedPortrait) {
+        set.img = stagedPortrait;
+      } else if (this._actorNeedsPortrait(actor) && speciesPortrait) {
         set.img = speciesPortrait;
       }
     }
