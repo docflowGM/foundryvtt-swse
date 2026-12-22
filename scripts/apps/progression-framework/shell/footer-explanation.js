@@ -12,7 +12,7 @@
  * used only as a display readout of the values the step already computed.
  */
 
-import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
+import { SchemaAdapters } from '../../../utils/schema-adapters.js';
 
 const NUMBER_CLASS = Object.freeze({
   positive: 'prog-explain-number--positive',
