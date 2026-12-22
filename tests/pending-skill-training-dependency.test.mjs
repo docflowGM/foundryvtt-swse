@@ -41,3 +41,14 @@ const state = (trained) => ({ items: [made], system: { skills: { useTheForce: { 
 assert.equal(audit(state(false), { feats: [training] }, 's1').ok, false);
 assert.equal(audit(state(true), { feats: [training] }, 's1').ok, true);
 console.log('PASS pending skill training dependency');
+// With the cross-class rule off, "Knowledge (all skills, taken individually)" on the class being taken offers each Knowledge skill.
+{
+  const { SkillRules } = await import(`${S}engine/skills/SkillRules.js`);
+  const was = SkillRules.crossClassSkillTrainingEnabled;
+  SkillRules.crossClassSkillTrainingEnabled = () => false;
+  const noble = { selectedClass: { name: 'Noble', classSkills: ['Deception', 'Knowledge (all skills, taken individually)'] } };
+  const ids = R._resolveFixedOptions({ system: { skills: {} }, items: [] }, noble, {}, 'skill_training', { name: 'Skill Training' }, {}).map((o) => String(o.id).toLowerCase());
+  SkillRules.crossClassSkillTrainingEnabled = was;
+  assert.equal(ids.filter((id) => id.startsWith('knowledge')).length, 7, ids.join());
+  assert.ok(!ids.includes('stealth'));
+}

@@ -12,7 +12,8 @@
 
 import { chosenSkillsForFeat, skillIdentity } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-shape.js';
 import { SkillRules } from '/systems/foundryvtt-swse/scripts/engine/skills/SkillRules.js';
-import { getClassSkills } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js';
+import { expandClassSkillKeys } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
+import { getClassSkills, resolveClassModel } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js';
 import { choiceCandidates, hasValue } from "/systems/foundryvtt-swse/scripts/engine/progression/feats/choice-candidates.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { FeatDiagnostics } from "/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-diagnostics.js";
@@ -582,8 +583,8 @@ export class FeatChoiceResolver {
       if (SkillRules.crossClassSkillTrainingEnabled()) return options;
       // RAW: Skill Training picks from the class-skill list (the actor's, plus the class being taken now).
       const pendingClass = (context?.pending || context)?.selectedClass;
-      const pendingClassSkills = new Set(asArray(pendingClass ? getClassSkills(pendingClass) : [])
-        .map(ref => skillIdentity(typeof ref === 'string' ? ref : ref?.name || ref?.key || ref?.id)));
+      const pendingClassSkills = new Set(expandClassSkillKeys(asArray(pendingClass ? getClassSkills(pendingClass.classSkills ? pendingClass : resolveClassModel(pendingClass)) : []))
+        .map(skillIdentity));
       return options.filter(option => option.classSkill === true
         || pendingClassSkills.has(skillIdentity(option.id)) || pendingClassSkills.has(skillIdentity(option.label)));
     }
