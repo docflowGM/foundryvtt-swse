@@ -26,7 +26,7 @@ import { SuggestionContextBuilder } from '/systems/foundryvtt-swse/scripts/engin
 import { BeastSubtypeAdapter } from '../adapters/beast-subtype-adapter.js';
 import { resolveClassModel, resolveSelectedClassFromShell, getClassSkills } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js';
 import { SkillState } from '/systems/foundryvtt-swse/scripts/engine/progression/skills/skill-state.js';
-import { skillDisplayLabel } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
+import { isKnowledgeWildcard, skillDisplayLabel } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
 import { getPendingBackgroundClassSkills } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-pending-context-builder.js';
 import { BackgroundLedgerCompatibility } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-ledger-compatibility.js';
 import { extractDescriptionText, normalizeDetailPanelData } from '../detail-rail-normalizer.js';
@@ -1711,7 +1711,8 @@ renderDetailsPanel(focusedItem) {
       }
     }
 
-    const result = Array.from(skillRefs).filter(Boolean);
+    // A background's "Knowledge (Any)" is one named skill (BG-RQ-001); until it is named it offers none.
+    const result = Array.from(skillRefs).filter((ref) => ref && !isKnowledgeWildcard(ref));
 
     if (result.length > 0) {
       swseLogger.debug('[SkillsStep] Collected background skill refs:', {

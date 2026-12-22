@@ -20,8 +20,10 @@ import { SuggestionContextBuilder } from '/systems/foundryvtt-swse/scripts/engin
 import { normalizeDetailPanelData } from '../detail-rail-normalizer.js';
 import { resolveSelectedClassFromShell, getClassSkills } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js';
 import { buildPendingBackgroundContext } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-pending-context-builder.js';
+import { unnamedKnowledgeIssue } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
 import SkillRegistry from '/systems/foundryvtt-swse/scripts/engine/progression/skills/skill-registry.js';
 import { buildClassSkillKeySet, buildSkillDisplay, buildSkillDisplays, normalizeSkillKey } from '/systems/foundryvtt-swse/scripts/engine/progression/skills/skill-display.js';
+import { KNOWLEDGE_SKILL_KEYS, isKnowledgeWildcard, skillDisplayLabel } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
 import { LanguageRegistry } from '/systems/foundryvtt-swse/scripts/registries/language-registry.js';
 import { compileProgressionSearchQuery, buildProgressionSearchText } from '../utils/progression-search.js';
 import { CustomPlanetBackgroundDialog } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/dialogs/custom-planet-background-dialog.js';
@@ -305,14 +307,18 @@ async onStepExit(shell) {
     const background = this._allBackgrounds.find(b => b.id === id);
     if (!background) return;
 
-    const requiredSkillChoices = Number(background.skillChoiceCount || background.mechanicalEffect?.count || 0) || 0;
     const skillOptions = Array.isArray(background.relevantSkills) ? background.relevantSkills.filter(Boolean) : [];
-    if (requiredSkillChoices > 0 && skillOptions.length > requiredSkillChoices) {
-      const chosenSkills = await this._promptForBackgroundSkillChoices(background, requiredSkillChoices, skillOptions);
+    // The grant-all house rule grants every listed skill, so there is nothing to pick from the list.
+    const grantAll = HouseRuleService.getString('backgroundSkillGrantMode', 'raw_choice') === 'grant_all_listed_skills';
+    const requiredSkillChoices = grantAll ? skillOptions.length : Number(background.skillChoiceCount || background.mechanicalEffect?.count || 0) || 0;
+    let chosenSkills = null;
+    if (requiredSkillChoices > 0) {
+      chosenSkills = skillOptions.length > requiredSkillChoices
+        ? await this._promptForBackgroundSkillChoices(background, requiredSkillChoices, skillOptions)
+        : skillOptions.slice(0, requiredSkillChoices);
+      // "Knowledge (Any)" is one Knowledge skill the player names (owner ruling BG-RQ-001). Cancelling either prompt changes nothing.
+      if (chosenSkills?.some(isKnowledgeWildcard)) chosenSkills = await this._nameKnowledgeSkill(background, chosenSkills, shell);
       if (!chosenSkills) return;
-      this._backgroundSkillChoices[id] = chosenSkills;
-    } else if (requiredSkillChoices > 0) {
-      this._backgroundSkillChoices[id] = skillOptions.slice(0, requiredSkillChoices);
     }
 
     const languageOptions = this._extractBackgroundLanguageChoiceOptions(background);
@@ -323,6 +329,7 @@ async onStepExit(shell) {
     } else if (languageOptions.length === 1) {
       this._backgroundLanguageChoices[id] = [languageOptions[0]];
     }
+    if (chosenSkills) this._backgroundSkillChoices[id] = chosenSkills;
 
     // Single mode: replace selection
     if (this._maxBackgrounds === 1) {
@@ -417,11 +424,12 @@ async onStepExit(shell) {
 
   validate() {
     const count = this._committedBackgroundIds.length;
-    const isValid = count > 0 && count <= this._maxBackgrounds;
+    const unnamed = count > 0 ? this._unnamedKnowledgeIssue() : null;
+    const isValid = count > 0 && count <= this._maxBackgrounds && !unnamed;
 
     return {
       isValid,
-      errors: isValid ? [] : ['Select a background to continue'],
+      errors: isValid ? [] : [unnamed || 'Select a background to continue'],
       warnings: [],
     };
   }
@@ -434,7 +442,18 @@ async onStepExit(shell) {
     if (count > this._maxBackgrounds) {
       return [`Too many backgrounds selected (${count} > ${this._maxBackgrounds})`];
     }
-    return [];
+    const unnamed = this._unnamedKnowledgeIssue();
+    return unnamed ? [unnamed] : [];
+  }
+
+  /** A draft restored from before the Knowledge picker can still hold "Knowledge (Any)"; the player has to name the skill. */
+  _unnamedKnowledgeIssue() {
+    return unnamedKnowledgeIssue({
+      pendingChoices: this._committedBackgroundIds.map((bgId) => ({
+        sourceBackgroundName: this._allBackgrounds?.find((bg) => bg.id === bgId)?.name,
+        resolved: this._backgroundSkillChoices[bgId],
+      })),
+    });
   }
 
   getRemainingPicks() {
@@ -1027,6 +1046,7 @@ _getCategoryChips(shell = null) {
         return {
           value: label,
           label,
+          hint: isKnowledgeWildcard(skill) ? 'You name one Knowledge skill next' : '',
           ability: display.ability,
           abilityLabel: display.abilityLabel,
           abilityClass: display.abilityClass,
@@ -1048,6 +1068,38 @@ _getCategoryChips(shell = null) {
     });
 
     return Array.isArray(result) ? result : null;
+  }
+
+  /** Replaces "Knowledge (Any)" in the chosen skills with the one Knowledge skill the player names; null when cancelled. */
+  async _nameKnowledgeSkill(background, chosenSkills, shell) {
+    const coverage = this._getClassSkillCoverage(shell);
+    const previous = this._backgroundSkillChoices[background?.id] || [];
+    const choices = KNOWLEDGE_SKILL_KEYS.map((key) => {
+      const label = skillDisplayLabel(key);
+      const display = buildSkillDisplay(label);
+      return {
+        value: label,
+        label,
+        hint: this._skillIsCoveredByClass(label, coverage) ? 'Already a class skill' : '',
+        ability: display.ability,
+        abilityLabel: display.abilityLabel,
+        abilityClass: display.abilityClass,
+        checked: previous.includes(label)
+      };
+    });
+    const result = await BackgroundChoiceDialog.prompt({
+      title: 'Name One Knowledge Skill',
+      backgroundName: String(background?.name || 'Background'),
+      prompt: 'makes one Knowledge skill of your choice a class skill.',
+      choices,
+      requiredCount: 1,
+      inputType: 'radio',
+      fieldName: 'backgroundKnowledge',
+      confirmLabel: 'Confirm Knowledge',
+      cancelLabel: 'Cancel'
+    });
+    const named = Array.isArray(result) ? result[0] : null;
+    return named ? chosenSkills.map((skill) => (isKnowledgeWildcard(skill) ? named : skill)) : null;
   }
 
   _extractBackgroundLanguageChoiceOptions(background) {

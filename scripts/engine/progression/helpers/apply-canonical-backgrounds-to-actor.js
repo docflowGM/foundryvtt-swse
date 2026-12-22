@@ -50,7 +50,7 @@
  *   └─ _ensureIdempotence()
  */
 
-import { backgroundClassSkillKeys } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
+import { backgroundClassSkillKeys, unnamedKnowledgeIssue } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
 import { expandClassSkillKeys } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 
@@ -74,6 +74,9 @@ export async function applyCanonicalBackgroundsToActor(actor, pendingContext) {
     SWSELogger.error('[CanonicalBackgrounds] applyCanonicalBackgroundsToActor called with invalid context');
     return { success: false, error: 'Invalid pending background context' };
   }
+
+  const unnamed = unnamedKnowledgeIssue(pendingContext);
+  if (unnamed) return { success: false, error: unnamed };
 
   try {
     const mutations = {};
