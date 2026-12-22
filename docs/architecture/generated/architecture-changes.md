@@ -1,26 +1,45 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `4938f77b9d527683…` → `22df07c57884dd52…`
+Previous source tree `4938f77b9d527683…` → `dc86375038edf998…`
 
 | Change | Count |
 |---|---:|
-| Files added | 0 |
+| Files added | 1 |
 | Files removed | 0 |
-| Files modified | 4 |
+| Files modified | 5 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 2 / 0 |
-| Doctor findings new / resolved | 0 / 0 |
+| Dependency edges added / removed | 12 / 0 |
+| Doctor findings new / resolved | 1 / 0 |
+
+## Files added
+
+- `tests/galactic-profile-back-to-setup.test.mjs`
 
 ## Files modified
 
-- `scripts/commands/command-parser.js`
+- `scripts/apps/progression-framework/steps/galactic-profile-step.js`
+- `scripts/apps/progression-framework/steps/intro-step.js`
 - `styles/progression-framework/steps/intro.css`
-- `tests/command-registration.test.mjs`
-- `tests/progression-intro-datapad-containment.test.mjs`
+- `templates/apps/progression-framework/steps/galactic-profile-archetype-work-surface.hbs`
+- `tests/galactic-profile-gallery-ux.test.mjs`
 
 ## Dependency edges added
 
-- `tests/command-registration.test.mjs -> scripts/commands/command-parser.js [import:dynamic]`
-- `tests/command-registration.test.mjs -> scripts/commands/command-parser.js [test-import]`
+- `templates/apps/progression-framework/steps/galactic-profile-archetype-work-surface.hbs -> scripts/apps/progression-framework/steps/galactic-profile-step.js [ui-action-candidate:action:profile-back-to-setup]`
+- `tests/galactic-profile-back-to-setup.test.mjs -> scripts/apps/progression-framework/chargen-shell.js [import:dynamic]`
+- `tests/galactic-profile-back-to-setup.test.mjs -> scripts/apps/progression-framework/chargen-shell.js [test-import]`
+- `tests/galactic-profile-back-to-setup.test.mjs -> scripts/apps/progression-framework/shell/session-storage.js [import:dynamic]`
+- `tests/galactic-profile-back-to-setup.test.mjs -> scripts/apps/progression-framework/shell/session-storage.js [test-import]`
+- `tests/galactic-profile-back-to-setup.test.mjs -> scripts/apps/progression-framework/steps/galactic-profile-step.js [import:dynamic]`
+- `tests/galactic-profile-back-to-setup.test.mjs -> scripts/apps/progression-framework/steps/galactic-profile-step.js [test-import]`
+- `tests/galactic-profile-back-to-setup.test.mjs -> templates/apps/progression-framework/steps/galactic-profile-archetype-work-surface.hbs [source-string-reference]`
+- `tests/galactic-profile-back-to-setup.test.mjs -> tests/helpers/pack-shim.mjs [import:static]`
+- `tests/galactic-profile-back-to-setup.test.mjs -> tests/helpers/pack-shim.mjs [test-import]`
+- `tests/galactic-profile-back-to-setup.test.mjs -> tests/helpers/session-harness.mjs [import:static]`
+- `tests/galactic-profile-back-to-setup.test.mjs -> tests/helpers/session-harness.mjs [test-import]`
+
+## New Doctor findings
+
+- `UNUSED_EXPORT_CANDIDATE scripts/apps/progression-framework/steps/galactic-profile-step.js`
 
