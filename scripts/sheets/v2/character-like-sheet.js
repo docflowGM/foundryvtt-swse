@@ -126,6 +126,7 @@ import { ShellRouter } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellRout
 import { ShellSurfaceRegistry } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellSurfaceRegistry.js";
 import { ThemeResolutionService } from "/systems/foundryvtt-swse/scripts/ui/theme/theme-resolution-service.js";
 import { activateCustomSkillsUI } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/custom-skills-ui.js";
+import { activateSkillsTools } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/skills-tools-ui.js";
 import { FeatChoiceDialog } from "/systems/foundryvtt-swse/scripts/apps/choices/feat-choice-dialog.js";
 import { FeatChoiceResolver } from "/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-choice-resolver.js";
 import { isForcePowerItem } from "/systems/foundryvtt-swse/scripts/utils/item-classification.js";
@@ -3101,13 +3102,7 @@ const forcePoints = [];
           } else if (!nextFavorite && favoriteChip) {
             favoriteChip.remove();
           }
-          const filterControl = html.querySelector('[data-action="filter-skills"]');
-          if (filterControl?.value === 'favorited') {
-            row.style.display = nextFavorite ? '' : 'none';
-            const escapedSkill = globalThis.CSS?.escape ? globalThis.CSS.escape(skillKey) : skillKey;
-            const extraUsesSection = html.querySelector(`.skill-extra-uses[data-skill="${escapedSkill}"]`);
-            if (extraUsesSection) extraUsesSection.style.display = nextFavorite ? '' : 'none';
-          }
+          this._applySkillsTools?.();
         }
         button.setAttribute('aria-pressed', nextFavorite ? 'true' : 'false');
 
@@ -4192,10 +4187,8 @@ const forcePoints = [];
   ============================================================ */
 
   _activateSkillsUI(html, { signal } = {}) {
-    const skillsList = html.querySelector('.skills-list');
-    const getRows = () => Array.from(html.querySelectorAll('.skill-row-container'));
-    const filterControls = Array.from(html.querySelectorAll('[data-action="filter-skills"]'));
-    const sortControls = Array.from(html.querySelectorAll('[data-action="sort-skills"]'));
+    this._skillsToolsState ??= { filter: 'all', sort: 'name' };
+    const applyFiltersAndSort = this._applySkillsTools = activateSkillsTools(html, this._skillsToolsState, { signal });
     const escapeSkillKey = (value) => {
       if (globalThis.CSS?.escape) return globalThis.CSS.escape(String(value));
       return String(value);
@@ -4204,65 +4197,6 @@ const forcePoints = [];
       if (!skillKey) return null;
       return html.querySelector(`.skill-extra-uses[data-skill="${escapeSkillKey(skillKey)}"]`);
     };
-
-    const applyFiltersAndSort = () => {
-      const activeFilter = filterControls[0]?.value || 'all';
-      const activeSort = sortControls[0]?.value || 'name';
-      const rowPairs = getRows().map(row => ({
-        row,
-        extraUsesSection: findExtraUsesSection(row.dataset.skill)
-      }));
-      const visiblePairs = [];
-
-      for (const pair of rowPairs) {
-        const { row, extraUsesSection } = pair;
-        const trained = row.dataset.trained === 'true';
-        const favorite = row.dataset.favorite === 'true';
-        const focused = row.dataset.focused === 'true';
-        let matches = true;
-        if (activeFilter === 'trained') matches = trained;
-        else if (activeFilter === 'favorited') matches = favorite;
-        else if (activeFilter === 'focused') matches = focused;
-
-        row.style.display = matches ? '' : 'none';
-        if (extraUsesSection) {
-          extraUsesSection.style.display = matches ? '' : 'none';
-        }
-        if (matches) visiblePairs.push(pair);
-      }
-
-      if (!skillsList) return;
-      visiblePairs.sort((a, b) => {
-        const rowA = a.row;
-        const rowB = b.row;
-        switch (activeSort) {
-          case 'ability':
-            return (rowA.dataset.ability || '').localeCompare(rowB.dataset.ability || '') || (rowA.dataset.label || '').localeCompare(rowB.dataset.label || '');
-          case 'total-desc':
-            return Number(rowB.dataset.total || 0) - Number(rowA.dataset.total || 0) || (rowA.dataset.label || '').localeCompare(rowB.dataset.label || '');
-          case 'total-asc':
-            return Number(rowA.dataset.total || 0) - Number(rowB.dataset.total || 0) || (rowA.dataset.label || '').localeCompare(rowB.dataset.label || '');
-          case 'name':
-          default:
-            return (rowA.dataset.label || '').localeCompare(rowB.dataset.label || '');
-        }
-      });
-
-      for (const { row, extraUsesSection } of visiblePairs) {
-        skillsList.appendChild(row);
-        if (extraUsesSection) {
-          skillsList.appendChild(extraUsesSection);
-        }
-      }
-    };
-
-    filterControls.forEach(select => {
-      select.addEventListener('change', applyFiltersAndSort, { signal });
-    });
-
-    sortControls.forEach(select => {
-      select.addEventListener('change', applyFiltersAndSort, { signal });
-    });
 
     const syncSkillAbilitySelectorState = (select) => {
       const nextAbility = String(select?.value || '').trim();
@@ -4283,33 +4217,6 @@ const forcePoints = [];
       select.addEventListener('pointerdown', (event) => event.stopPropagation(), { signal });
       select.addEventListener('change', () => syncSkillAbilitySelectorState(select), { signal });
     });
-
-    // Phase 5A fix: the "All / Trained / Custom" segmented quick-filter buttons
-    // render in skills-tab.hbs alongside the Filter <select> but previously had
-    // no listener at all. They control the exact same filter state as the
-    // <select> (values overlap: all/trained/custom) — route them to the
-    // authoritative filter/sort function instead of inventing new behavior.
-    const skillsSegmentedButtons = Array.from(html.querySelectorAll('[data-action="set-skills-filter"]'));
-    skillsSegmentedButtons.forEach(button => {
-      button.addEventListener('click', (event) => {
-        event.preventDefault();
-        const filterValue = button.dataset.filter || 'all';
-        if (filterControls[0]) filterControls[0].value = filterValue;
-        skillsSegmentedButtons.forEach(other => other.classList.toggle('is-active', other === button));
-        applyFiltersAndSort();
-      }, { signal });
-    });
-
-    html.querySelectorAll('[data-action="reset-skills-tools"]').forEach(button => {
-      button.addEventListener('click', (event) => {
-        event.preventDefault();
-        filterControls.forEach(select => { select.value = 'all'; });
-        sortControls.forEach(select => { select.value = 'name'; });
-        skillsSegmentedButtons.forEach(other => other.classList.toggle('is-active', other.dataset.filter === 'all'));
-        applyFiltersAndSort();
-      }, { signal });
-    });
-
 
     html.querySelectorAll('[data-action="toggle-skill-expand"]').forEach(button => {
       button.addEventListener('click', (event) => {
@@ -4381,8 +4288,6 @@ const forcePoints = [];
         });
       }, { signal });
     });
-
-    applyFiltersAndSort();
   }
 
   /* ============================================================

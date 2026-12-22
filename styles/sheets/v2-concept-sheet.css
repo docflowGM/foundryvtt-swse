@@ -1173,6 +1173,26 @@
   color: var(--swse-concept-text-dim);
 }
 
+button.swse-concept-chip.skill-roll-btn {
+  width: auto;
+  height: auto;
+  margin: 0;
+  font-family: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+button.swse-concept-chip.skill-roll-btn:hover,
+button.swse-concept-chip.skill-roll-btn:focus-visible {
+  border-color: var(--swse-concept-theme-accent, #6fd7ff);
+  color: var(--swse-concept-text);
+}
+
+button.swse-concept-chip.skill-roll-btn:focus-visible {
+  outline: 2px solid var(--swse-concept-theme-accent, #6fd7ff);
+  outline-offset: 2px;
+}
+
 .swse-concept-textarea {
   width: 100%;
   min-height: 150px;
@@ -4287,7 +4307,7 @@ form.swse-character-sheet-form-root .swse-concept-skills-list {
 }
 
 form.swse-character-sheet-form-root .swse-concept-skill-row {
-  display: grid !important;
+  display: grid;
   grid-template-columns: minmax(210px, 1fr) minmax(520px, 1.8fr) !important;
   gap: 8px !important;
   align-items: center !important;
@@ -5728,7 +5748,7 @@ form.swse-character-sheet-form-root .skill-extra-uses.skill-extra-uses--collapse
 form.swse-character-sheet-form-root .skill-extra-uses.skill-extra-uses--expanded,
 .swse.sheet.actor.character.v2 .skill-extra-uses.skill-extra-uses--expanded,
 .swse-character-sheet .skill-extra-uses.skill-extra-uses--expanded {
-  display: block !important;
+  display: block;
   margin: -4px 0 10px 34px !important;
   padding: 10px 12px !important;
   border-left: 2px solid var(--swse-skill-accent, var(--vapor-cyan)) !important;
@@ -7552,7 +7572,7 @@ form.swse-character-sheet-form-root .swse-concept-checkpill input[type="checkbox
 }
 
 form.swse-character-sheet-form-root .extra-use-row {
-  display: grid !important;
+  display: grid;
   grid-template-columns: minmax(0, 1fr) 138px 82px !important;
   gap: 12px !important;
   align-items: center !important;
