@@ -6038,6 +6038,21 @@ Hovering and gliding do not universally count as flying; use the published mecha
 | Options | None recorded: no exact number has been verified from the book. |
 | Recommended ruling | None |
 | Implementation impact | The editor, the sheet and attacks all show and use the standard Pistols bands until this is ruled. |
+
+## BG-RQ-001: which skills a background's "Knowledge (Any)" grants (opened 2026-12-22, Yarek level 1–4 review)
+
+| Field | Record |
+|---|---|
+| Decision ID | BG-RQ-001 |
+| Rules domain | Backgrounds / class skills |
+| Feature | "Knowledge (Any)" in a background's relevant skills: Academic (occupation), Alderaan Origin (planet) |
+| Source | `data/backgrounds.json` records; the printed page is not recorded there and has not been checked |
+| Evidence | The records list "Knowledge (Any)" as one relevant skill and give a number of skills to choose (Academic 1, Alderaan Origin 2). They do not say whether the player names one Knowledge skill |
+| Confirmed behavior | The player chooses from the background's relevant skills, and the chosen skill becomes a class skill |
+| Unresolved question | When the player chooses "Knowledge (Any)", do all seven Knowledge skills become class skills, or only one that the player names? |
+| Options | (a) all seven, as the Skills step already treated the choice before this change; (b) one named Knowledge skill |
+| Recommended ruling | None |
+| Implementation impact | The saved class skills now match what the Skills step already offered (a). No new choice was added. Option (b) would need a Knowledge picker in the Background step |
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
@@ -6059,3 +6074,5 @@ Hovering and gliding do not universally count as flying; use the published mecha
 - Implementation: `combat-readiness.js` treats an EQUIPPED weapon as ready when `heldReadyItemIds` (equipment-state-reader.js) establishes READIED for its present hands and grip. When no grip choice was recorded, the number of hands holding the weapon is the grip. No record is written.
 - Consequence recorded for review: readiness is one answer for every consumer, so a held weapon also qualifies for Full Attack, dual wielding and reactions.
 - Tests: `tests/equipment-gear-hand-workflow.test.mjs`, `tests/equipment-e4c1-wp5-combat-readiness.test.mjs`.
+
+The class wording `Knowledge(all skills, taken individually)` is not part of this question: it names every Knowledge skill.

@@ -20,6 +20,7 @@ import { AbilityEngine } from '../../abilities/AbilityEngine.js';
 import { FeatEngine } from '../feats/feat-engine.js';
 import { CANONICAL_WEAPON_PROFICIENCY_ID, ownedWeaponGroups, startingFeatWeaponGroup } from '../../feats/legacy-weapon-proficiency-alias.js';
 import { SWSELogger } from '../../../utils/logger.js';
+import { KNOWLEDGE_SKILL_KEYS, isKnowledgeWildcard, skillDisplayLabel } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
 
 const CHOICE_TYPES = Object.freeze({
   feat_choice: 'classFeatChoices',
@@ -94,6 +95,8 @@ function classSkillEntriesFromClass(model, source = 'class') {
   const classId = normalizeClassKey(model);
   const skills = model?.classSkills || model?.system?.classSkills || model?.system?.class_skills || [];
   return (Array.isArray(skills) ? skills : [])
+    // "Knowledge(all skills, taken individually)" is seven class skills, not one unknown skill.
+    .flatMap(skill => (isKnowledgeWildcard(skill) ? KNOWLEDGE_SKILL_KEYS.map(key => ({ key, name: skillDisplayLabel(key) })) : [skill]))
     .map(skill => {
       const resolved = ProgressionContentAuthority.resolveSkill?.(skill) || null;
       const id = String(resolved?.id || resolved?._id || skill?.id || skill?._id || skill?.key || skill?.name || skill || '').trim();
@@ -113,6 +116,12 @@ function classSkillEntriesFromClass(model, source = 'class') {
 
 function actorClassItems(actor) {
   return actor?.items?.filter?.(item => item?.type === 'class') || [];
+}
+
+/** Class skills granted by the first class. Level-up reads them from the manifest instead. */
+export function getStartingClassSkillEntries(selectedClass) {
+  const model = resolveClassModel(selectedClass) || (selectedClass && typeof selectedClass === 'object' ? selectedClass : null);
+  return model ? classSkillEntriesFromClass(model, 'selected-class') : [];
 }
 
 function getOwnedClassSkillEntries(actor, selectedClassModel = null) {

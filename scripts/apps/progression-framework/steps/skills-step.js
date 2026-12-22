@@ -24,6 +24,8 @@ import { SuggestionService } from '/systems/foundryvtt-swse/scripts/engine/sugge
 import { SuggestionContextBuilder } from '/systems/foundryvtt-swse/scripts/engine/progression/suggestion/suggestion-context-builder.js';
 import { BeastSubtypeAdapter } from '../adapters/beast-subtype-adapter.js';
 import { resolveClassModel, resolveSelectedClassFromShell, getClassSkills } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js';
+import { SkillState } from '/systems/foundryvtt-swse/scripts/engine/progression/skills/skill-state.js';
+import { skillDisplayLabel } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
 import { getPendingBackgroundClassSkills } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-pending-context-builder.js';
 import { BackgroundLedgerCompatibility } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-ledger-compatibility.js';
 import { extractDescriptionText, normalizeDetailPanelData } from '../detail-rail-normalizer.js';
@@ -1669,10 +1671,8 @@ renderDetailsPanel(focusedItem) {
       pendingContext = shell.buildIntent.background;
     }
 
-    // If still no context, return empty
-    if (!pendingContext) {
-      return [];
-    }
+    // Later level-ups have no background step: use what the background granted at character creation.
+    if (!pendingContext) return SkillState.getBackgroundClassSkills(shell?.actor).map(skillDisplayLabel);
 
     // Try to collect from multiple possible fields in the context
     const pendingChoices = pendingContext.pendingChoices || [];

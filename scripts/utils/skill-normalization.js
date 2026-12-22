@@ -246,4 +246,25 @@ export function normalizeSkillMap(rawSkills, options = {}) {
   return normalized;
 }
 
+/** The individual Knowledge skills. Each one is its own trainable skill (Core Rulebook printed p.68). */
+export const KNOWLEDGE_SKILL_KEYS = Object.freeze(Object.keys(CANONICAL_SKILL_DEFS).filter((key) => key.startsWith('knowledge')));
+
+/** "Knowledge(all skills, taken individually)", "Knowledge (All)" or "Knowledge (Any)": a class-skill entry that names no single skill. */
+export function isKnowledgeWildcard(ref) {
+  const raw = ref && typeof ref === 'object' ? (ref.name || ref.label || ref.key || ref.id || '') : ref;
+  return /^knowledge(all|any)(skills(takenindividually)?)?$/.test(String(raw ?? '').toLowerCase().replace(/[^a-z0-9]/g, ''));
+}
+
+/** Class-skill entries as published -> canonical skill keys, with a Knowledge wildcard expanded. The published entry is never rewritten. */
+export function expandClassSkillKeys(refs = []) {
+  const keys = new Set();
+  for (const ref of Array.isArray(refs) ? refs : [refs]) {
+    if (isKnowledgeWildcard(ref)) { KNOWLEDGE_SKILL_KEYS.forEach((key) => keys.add(key)); continue; }
+    const candidates = ref && typeof ref === 'object' ? [ref.key, ref.name, ref.label, ref.id, ref._id] : [ref];
+    const key = candidates.map((candidate) => canonicalizeSkillKey(candidate)).find((candidate) => CANONICAL_SKILL_DEFS[candidate]);
+    if (key) keys.add(key);
+  }
+  return Array.from(keys);
+}
+
 export { CANONICAL_SKILL_DEFS };

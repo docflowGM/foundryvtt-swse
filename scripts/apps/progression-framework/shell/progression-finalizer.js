@@ -27,7 +27,7 @@ import { applyCanonicalSpeciesToActor } from '/systems/foundryvtt-swse/scripts/e
 import { applyCanonicalBackgroundsToActor } from '/systems/foundryvtt-swse/scripts/engine/progression/helpers/apply-canonical-backgrounds-to-actor.js';
 import { ProgressionContentAuthority } from '/systems/foundryvtt-swse/scripts/engine/progression/content/progression-content-authority.js';
 import { buildClassGrantLedger, buildClassGrantPendingState } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-grant-ledger-builder.js';
-import { buildLevelUpEventContext } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/levelup-event-context.js';
+import { buildLevelUpEventContext, normalizeClassKey } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/levelup-event-context.js';
 import { MedicalSecretRegistry } from '/systems/foundryvtt-swse/scripts/engine/progression/medical/medical-secret-registry.js';
 import { TalentDB } from '/systems/foundryvtt-swse/scripts/data/talent-db.js';
 import { TalentTreeDB } from '/systems/foundryvtt-swse/scripts/data/talent-tree-db.js';
@@ -76,8 +76,11 @@ import { validateFinalProgressionPrerequisites } from '/systems/foundryvtt-swse/
 // equipment). The class domain therefore stays inline — see the TODO at the class
 // block in _compileMutationPlanBase.
 import { AbilityScorePlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/ability-score-plan-builder.js';
+import { stampAcquisitionLevels } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/acquisition-levels.js';
 import { FeatTalentPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/feat-talent-plan-builder.js';
 import { ForcePlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/force-plan-builder.js';
+import { backgroundClassSkillSources } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
+import { skillDisplayLabel } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
 import { SkillsLanguagesPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/skills-languages-plan-builder.js';
 import { SpeciesBackgroundPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/species-background-plan-builder.js';
 import { compileProfileEquipmentItems, hasResolvedProfileWallet, profileKitProvidesLightsaber } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/profile-economy-plan-builder.js';
@@ -184,7 +187,8 @@ function phase4ShouldCompileSkillsLanguages(sessionState = {}) {
 }
 function phase4RemoveInlineSkillLanguageKeys(set = {}) {
   for (const key of Object.keys(set || {})) {
-    if (key.startsWith('system.skills.')) delete set[key];
+    // Use the Force access comes from Force Sensitivity, which the skills builder does not compile.
+    if (key.startsWith('system.skills.') && key !== 'system.skills.useTheForce.classSkill') delete set[key];
   }
   delete set['system.languages'];
   delete set['system.languageIds'];
@@ -943,6 +947,10 @@ export class ProgressionFinalizer {
       for (const [key, value] of Object.entries(materialization.mutations || {})) {
         if (key.startsWith('system.') || key.startsWith('flags.')) set[key] = value;
       }
+      set['system.progression.classSkillSources'] = [
+        ...(_actor?.system?.progression?.classSkillSources || []).filter((entry) => entry?.source !== 'background'),
+        ...backgroundClassSkillSources(pendingBackgroundContext, skillDisplayLabel),
+      ];
       return set;
     }
     if (!background) throw new Error('Choose a background before confirming.');
@@ -1819,23 +1827,7 @@ export class ProgressionFinalizer {
       set[`system.skills.${key}.focused`] = true;
     }
 
-    if (sessionState.mode === 'levelup' && levelUpManifest?.classSkills?.length) {
-      const classSkillSources = Array.isArray(actor?.system?.progression?.classSkillSources)
-        ? [...actor.system.progression.classSkillSources]
-        : [];
-      const seenClassSkillSources = new Set(classSkillSources.map(entry => `${entry?.id || entry?.key || entry?.name}::${entry?.classId || ''}`));
-      for (const entry of levelUpManifest.classSkills) {
-        const rawKey = entry.key || entry.id || entry.name;
-        const skillKey = this._canonicalSkillKey(rawKey);
-        if (skillKey) set[`system.skills.${skillKey}.classSkill`] = true;
-        const sourceKey = `${entry.id || entry.key || entry.name}::${entry.classId || ''}`;
-        if (!seenClassSkillSources.has(sourceKey)) {
-          classSkillSources.push(entry);
-          seenClassSkillSources.add(sourceKey);
-        }
-      }
-      set['system.progression.classSkillSources'] = classSkillSources;
-    }
+    Object.assign(set, SkillsLanguagesPlanBuilder.buildClassSkillSet({ actor, selections, sessionState, levelUpManifest }));
 
     // PHASE 3: Add natural weapons from species materialization
     for (const nw of (sessionState.mode === 'chargen' ? itemsToCreate : [])) {
@@ -2017,6 +2009,14 @@ export class ProgressionFinalizer {
         userId: globalThis.game?.user?.id ?? null,
       }));
     }
+
+    const acquisitionEvent = !clazz ? null : (sessionState.mode === 'levelup' ? buildLevelUpEventContext(actor, sessionState.progressionSession, { selectedClass: clazz }) : null);
+    stampAcquisitionLevels(add.items, {
+      characterLevel: acquisitionEvent?.enteringLevel ?? (sessionState.mode === 'chargen' ? 1 : null),
+      classId: acquisitionEvent?.selectedClassId ?? (clazz ? normalizeClassKey(clazz) : null),
+      className: acquisitionEvent?.selectedClassName ?? clazz?.name ?? null,
+      classLevel: acquisitionEvent?.selectedClassNextLevel ?? (clazz ? 1 : null),
+    });
 
     return {
       create: {},

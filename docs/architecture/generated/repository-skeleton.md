@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `19c054eb364d6abe512b87361e9ab56b9d2cdb269d0601059521098e76f8fac6`
-- Tracked files: **8791**; directories: **682**; graph nodes: **8562**; graph edges: **30288**
+- Source tree digest: `96abf3736012aaf6e3b7e7bb29fa7ca8d1c4bb8929ec6046ad76bac5ac611da7`
+- Tracked files: **8792**; directories: **682**; graph nodes: **8563**; graph edges: **30303**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,7 +9,7 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2259 |
+| `scripts` | 2260 |
 | `docs` | 1678 |
 | `tests` | 1316 |
 | `data` | 1110 |
@@ -34,12 +34,12 @@
 |---|---:|
 | feats | 785 |
 | vehicles | 776 |
-| progression | 593 |
+| progression | 595 |
 | mentor-suggestion | 558 |
 | combat | 475 |
 | droids | 467 |
 | talents | 467 |
-| ui-shell | 432 |
+| ui-shell | 431 |
 | equipment | 389 |
 | force | 352 |
 | npc-followers | 347 |
@@ -202,7 +202,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2259)
+scripts/  (2260)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -215,7 +215,7 @@ scripts/  (2259)
   applications/  (3)
     lightsaber/  (2)
     vehicle/  (1)
-  apps/  (238)
+  apps/  (239)
     allies/  (1)
     base/  (3)
     choices/  (1)
@@ -227,7 +227,7 @@ scripts/  (2259)
     levelup/  (1)
     mentor/  (2)
     mentor-notes/  (1)
-    progression-framework/  (166)
+    progression-framework/  (167)
     store/  (13)
     talent-tree-workbench/  (8)
   assets/  (1)
@@ -257,7 +257,7 @@ scripts/  (2259)
     followers/  (6)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (874)
+  engine/  (875)
     HP/  (3)
     abilities/  (36)
     actions/  (6)
@@ -292,7 +292,7 @@ scripts/  (2259)
     mentor/  (33)
     npc-legal-review/  (2)
     poison/  (3)
-    progression/  (168)
+    progression/  (169)
     registries/  (3)
     repair/  (1)
     resolution/  (1)
@@ -363,8 +363,8 @@ scripts/  (2259)
   sentinel/  (1)
   services/  (1)
   settings/  (5)
-  sheets/  (77)
-    v2/  (77)
+  sheets/  (76)
+    v2/  (76)
   species/  (11)
   state/  (1)
   suggestions/  (2)
