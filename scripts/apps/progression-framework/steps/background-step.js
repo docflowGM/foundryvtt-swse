@@ -20,7 +20,7 @@ import { SuggestionContextBuilder } from '/systems/foundryvtt-swse/scripts/engin
 import { normalizeDetailPanelData } from '../detail-rail-normalizer.js';
 import { resolveSelectedClassFromShell, getClassSkills } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js';
 import { buildPendingBackgroundContext } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-pending-context-builder.js';
-import { unnamedKnowledgeIssue } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
+import { occupationUntrainedSkills, unnamedKnowledgeIssue } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
 import SkillRegistry from '/systems/foundryvtt-swse/scripts/engine/progression/skills/skill-registry.js';
 import { buildClassSkillKeySet, buildSkillDisplay, buildSkillDisplays, normalizeSkillKey } from '/systems/foundryvtt-swse/scripts/engine/progression/skills/skill-display.js';
 import { KNOWLEDGE_SKILL_KEYS, isKnowledgeWildcard, skillDisplayLabel } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
@@ -62,6 +62,7 @@ export class BackgroundStep extends ProgressionStepPlugin {
     this._customBackgrounds = [];
     this._backgroundSkillChoices = {};
     this._backgroundLanguageChoices = {};
+    this._occupationKnowledge = {}; // the Knowledge skill an occupation's untrained +2 covers
 
     // House rule state
     this._maxBackgrounds = 1;        // from backgroundSelectionCount setting
@@ -115,6 +116,10 @@ export class BackgroundStep extends ProgressionStepPlugin {
         for (const choice of pendingChoices) {
           const bgId = choice?.sourceBackgroundId || choice?.backgroundId || choice?.id;
           if (bgId && Array.isArray(choice?.resolved)) this._backgroundSkillChoices[bgId] = [...choice.resolved];
+          const covered = bgId && (choice?.allowedSkills || []).some(isKnowledgeWildcard)
+            ? occupationUntrainedSkills(choice).find((skill) => !isKnowledgeWildcard(skill) && !choice.allowedSkills.includes(skill))
+            : null;
+          if (covered) this._occupationKnowledge[bgId] = covered;
         }
         console.log('[BackgroundStep] Hydrated draft background selection:', {
           count: this._committedBackgroundIds.length,
@@ -307,21 +312,32 @@ async onStepExit(shell) {
     const background = this._allBackgrounds.find(b => b.id === id);
     if (!background) return;
 
-    const skillOptions = Array.isArray(background.relevantSkills) ? background.relevantSkills.filter(Boolean) : [];
+    // Clicking a selected background removes it when several are allowed; there is nothing to ask then.
+    const removing = this._maxBackgrounds > 1 && this._committedBackgroundIds.includes(id);
+    const skillOptions = !removing && Array.isArray(background.relevantSkills) ? background.relevantSkills.filter(Boolean) : [];
     // The grant-all house rule grants every listed skill, so there is nothing to pick from the list.
     const grantAll = HouseRuleService.getString('backgroundSkillGrantMode', 'raw_choice') === 'grant_all_listed_skills';
-    const requiredSkillChoices = grantAll ? skillOptions.length : Number(background.skillChoiceCount || background.mechanicalEffect?.count || 0) || 0;
+    const requiredSkillChoices = grantAll || removing ? skillOptions.length : Number(background.skillChoiceCount || background.mechanicalEffect?.count || 0) || 0;
     let chosenSkills = null;
+    let occupationKnowledge = null;
     if (requiredSkillChoices > 0) {
       chosenSkills = skillOptions.length > requiredSkillChoices
         ? await this._promptForBackgroundSkillChoices(background, requiredSkillChoices, skillOptions)
         : skillOptions.slice(0, requiredSkillChoices);
       // "Knowledge (Any)" is one Knowledge skill the player names (owner ruling BG-RQ-001). Cancelling either prompt changes nothing.
-      if (chosenSkills?.some(isKnowledgeWildcard)) chosenSkills = await this._nameKnowledgeSkill(background, chosenSkills, shell);
       if (!chosenSkills) return;
+      if (chosenSkills.some(isKnowledgeWildcard)) {
+        occupationKnowledge = await this._nameKnowledgeSkill(background, shell);
+        if (!occupationKnowledge) return;
+        chosenSkills = chosenSkills.map((skill) => (isKnowledgeWildcard(skill) ? occupationKnowledge : skill));
+      } else if (background.category === 'occupation' && skillOptions.some(isKnowledgeWildcard)) {
+        // The +2 on untrained checks still covers one Knowledge skill, which does not become a class skill (owner ruling BG-RQ-002).
+        occupationKnowledge = await this._nameKnowledgeSkill(background, shell, { bonusOnly: true });
+        if (!occupationKnowledge) return;
+      }
     }
 
-    const languageOptions = this._extractBackgroundLanguageChoiceOptions(background);
+    const languageOptions = removing ? [] : this._extractBackgroundLanguageChoiceOptions(background);
     if (languageOptions.length > 1) {
       const chosenLanguage = await this._promptForBackgroundLanguageChoice(background, languageOptions);
       if (!chosenLanguage) return;
@@ -330,6 +346,7 @@ async onStepExit(shell) {
       this._backgroundLanguageChoices[id] = [languageOptions[0]];
     }
     if (chosenSkills) this._backgroundSkillChoices[id] = chosenSkills;
+    if (occupationKnowledge) this._occupationKnowledge[id] = occupationKnowledge;
 
     // Single mode: replace selection
     if (this._maxBackgrounds === 1) {
@@ -337,6 +354,7 @@ async onStepExit(shell) {
         if (previousId !== id) {
           delete this._backgroundSkillChoices[previousId];
           delete this._backgroundLanguageChoices[previousId];
+          delete this._occupationKnowledge[previousId];
         }
       }
       this._committedBackgroundIds = [id];
@@ -348,6 +366,7 @@ async onStepExit(shell) {
         this._committedBackgroundIds.splice(idx, 1);
         delete this._backgroundSkillChoices[id];
         delete this._backgroundLanguageChoices[id];
+        delete this._occupationKnowledge[id];
       } else if (this._committedBackgroundIds.length < this._maxBackgrounds) {
         // Add
         this._committedBackgroundIds.push(id);
@@ -449,10 +468,12 @@ async onStepExit(shell) {
   /** A draft restored from before the Knowledge picker can still hold "Knowledge (Any)"; the player has to name the skill. */
   _unnamedKnowledgeIssue() {
     return unnamedKnowledgeIssue({
-      pendingChoices: this._committedBackgroundIds.map((bgId) => ({
-        sourceBackgroundName: this._allBackgrounds?.find((bg) => bg.id === bgId)?.name,
-        resolved: this._backgroundSkillChoices[bgId],
-      })),
+      pendingChoices: this._committedBackgroundIds.map((bgId) => {
+        const background = this._allBackgrounds?.find((bg) => bg.id === bgId);
+        const choice = { sourceBackgroundName: background?.name, resolved: this._backgroundSkillChoices[bgId] };
+        if (background?.category === 'occupation') choice.occupationUntrainedBonus = { applicableSkills: background.relevantSkills };
+        return { ...choice, occupationUntrainedBonus: { applicableSkills: occupationUntrainedSkills(choice, this._occupationKnowledge[bgId]) } };
+      }),
     });
   }
 
@@ -995,6 +1016,10 @@ _getCategoryChips(shell = null) {
         choice.resolved = [...chosen];
         choice.isResolved = true;
       }
+      if (choice.occupationUntrainedBonus) {
+        const applicableSkills = occupationUntrainedSkills(choice, this._occupationKnowledge[bgId]);
+        choice.occupationUntrainedBonus = { ...choice.occupationUntrainedBonus, applicableSkills };
+      }
       const granted = Array.isArray(choice.resolved) ? choice.resolved : [];
       granted.forEach(skill => {
         if (skill) {
@@ -1070,17 +1095,17 @@ _getCategoryChips(shell = null) {
     return Array.isArray(result) ? result : null;
   }
 
-  /** Replaces "Knowledge (Any)" in the chosen skills with the one Knowledge skill the player names; null when cancelled. */
-  async _nameKnowledgeSkill(background, chosenSkills, shell) {
+  /** The one Knowledge skill the player names for "Knowledge (Any)"; null when cancelled. `bonusOnly`: for the untrained +2 alone. */
+  async _nameKnowledgeSkill(background, shell, { bonusOnly = false } = {}) {
     const coverage = this._getClassSkillCoverage(shell);
-    const previous = this._backgroundSkillChoices[background?.id] || [];
+    const previous = [...(this._backgroundSkillChoices[background?.id] || []), this._occupationKnowledge[background?.id]];
     const choices = KNOWLEDGE_SKILL_KEYS.map((key) => {
       const label = skillDisplayLabel(key);
       const display = buildSkillDisplay(label);
       return {
         value: label,
         label,
-        hint: this._skillIsCoveredByClass(label, coverage) ? 'Already a class skill' : '',
+        hint: !bonusOnly && this._skillIsCoveredByClass(label, coverage) ? 'Already a class skill' : '',
         ability: display.ability,
         abilityLabel: display.abilityLabel,
         abilityClass: display.abilityClass,
@@ -1090,7 +1115,9 @@ _getCategoryChips(shell = null) {
     const result = await BackgroundChoiceDialog.prompt({
       title: 'Name One Knowledge Skill',
       backgroundName: String(background?.name || 'Background'),
-      prompt: 'makes one Knowledge skill of your choice a class skill.',
+      prompt: bonusOnly
+        ? 'gives +2 on untrained checks with one Knowledge skill of your choice. It does not become a class skill.'
+        : 'makes one Knowledge skill of your choice a class skill.',
       choices,
       requiredCount: 1,
       inputType: 'radio',
@@ -1098,8 +1125,7 @@ _getCategoryChips(shell = null) {
       confirmLabel: 'Confirm Knowledge',
       cancelLabel: 'Cancel'
     });
-    const named = Array.isArray(result) ? result[0] : null;
-    return named ? chosenSkills.map((skill) => (isKnowledgeWildcard(skill) ? named : skill)) : null;
+    return (Array.isArray(result) && result[0]) || null;
   }
 
   _extractBackgroundLanguageChoiceOptions(background) {

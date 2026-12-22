@@ -1,4 +1,4 @@
-import { expandClassSkillKeys, isKnowledgeWildcard } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
+import { KNOWLEDGE_SKILL_KEYS, expandClassSkillKeys, isKnowledgeWildcard } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
 
 const asArray = (value) => (Array.isArray(value) ? value : []);
 
@@ -24,11 +24,24 @@ export function backgroundClassSkillKeys(context, { saved = false } = {}) {
   return expandClassSkillKeys(saved ? refs : refs.filter((ref) => !isKnowledgeWildcard(ref)));
 }
 
-/** Why a pending background cannot be applied yet: "Knowledge (Any)" was taken but no Knowledge skill was named. Null when it can. */
+/**
+ * The skills an occupation's +2 on untrained checks covers: all its relevant skills, where "Knowledge (Any)" is one named Knowledge skill
+ * (owner ruling BG-RQ-002). The Knowledge skill taken as the class skill is that skill; otherwise the player names one (`named`), which
+ * grants no class skill. Until one is named the entry stays "Knowledge (Any)". Never says anything about class skills or training.
+ */
+export function occupationUntrainedSkills(choice, named = null) {
+  const listed = asArray(choice?.occupationUntrainedBonus?.applicableSkills);
+  const classPick = asArray(choice?.resolved).find((skill) => !isKnowledgeWildcard(skill) && !listed.includes(skill)
+    && KNOWLEDGE_SKILL_KEYS.includes(expandClassSkillKeys([skill])[0]));
+  return listed.map((skill) => (isKnowledgeWildcard(skill) ? classPick || named || skill : skill));
+}
+
+/** Why a pending background cannot be applied yet: it has "Knowledge (Any)" but no Knowledge skill was named. Null when it can. */
 export function unnamedKnowledgeIssue(context) {
-  if (!backgroundClassSkillRefs(context).some(isKnowledgeWildcard)) return null;
+  const unnamedBonus = (choice) => occupationUntrainedSkills(choice).some(isKnowledgeWildcard);
+  if (!backgroundClassSkillRefs(context).some(isKnowledgeWildcard) && !asArray(context?.pendingChoices).some(unnamedBonus)) return null;
   const names = asArray(context.pendingChoices)
-    .filter((choice) => asArray(choice?.resolved).some(isKnowledgeWildcard))
+    .filter((choice) => asArray(choice?.resolved).some(isKnowledgeWildcard) || unnamedBonus(choice))
     .map((choice) => choice.sourceBackgroundName).filter(Boolean);
   return `Select ${names.join(' and ') || 'the background'} again and name one Knowledge skill.`;
 }
