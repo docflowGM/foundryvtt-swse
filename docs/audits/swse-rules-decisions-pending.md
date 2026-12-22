@@ -6016,3 +6016,30 @@ Hovering and gliding do not universally count as flying; use the published mecha
 - Not a rules question. A droid's speed comes from its single speed value; the locomotion type (`system.droidSystems.locomotion`: walking, wheeled, tracked, hovering, flying, …) is never consulted by derived speed.
 - Consequence: a hovering droid gets the ordinary three-quarters reduction, which matches SPD-RD-004 rule 2. A flying droid's speed is not recognised as a fly speed, so the heavy-load flight prohibition (rule 1) is **not enforced** for flying-locomotion droids.
 - Follow-up: expose the primary locomotion's mode to the movement resolver (droid-actor / DerivedCalculator) and block it like `fly`. Altitude and terrain limits for hovering remain table-resolved. Status: OPEN (engineering).
+
+## WPN-RNG-001: BlasTech DH-23 Outback — range different from other pistols
+
+| Field | Value |
+|---|---|
+| Rules domain | Equipment / combat range |
+| Feature | BlasTech DH-23 "Outback" Blaster Pistol, range |
+| Source | *Clone Wars Campaign Guide* p. 61 (as noted in the weapon registry) |
+| Evidence | The registry note says the text describes the weapon as giving up range. The pack record also carries an older range text of "15 squares". |
+| Confirmed behavior | It is a pistol. The registry resolves its attacks with the standard Pistols bands (0–20 / 21–40 / 41–60 / 61–80). |
+| Unresolved question | Does the published entry give this pistol shorter range bands than other pistols, and if so, which? |
+| Options | None recorded: no exact number has been verified from the book. |
+| Recommended ruling | None |
+| Implementation impact | The editor, the sheet and attacks all show and use the standard Pistols bands until this is ruled. |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
+## WPN-RNG-LIM-001: range changes from installed modifications do not reach attacks (engineering limitation, 2026-12-22)
+- Not a rules question. Tech Specialist *Superior Range* stores `flags.foundryvtt-swse.rangeMultiplier` and *Superior Capacity* stores `capacityMultiplier`. Nothing reads either flag. The Modification V2 catalog has no certified operation that changes range bands or range penalties.
+- The weapon editor lists both as "Not applied automatically" and shows no modified range.
+- Applying them needs an owner-approved Phase 5C amendment. Proposal: `resolveCanonicalRange` (`scripts/items/weapon-runtime/canonical-range.js`, protected) takes an effect input from the Modification V2 effect authority, scales `bandSquares` for distance effects, and changes penalties only for penalty effects. The editor would then show the same result.
+- Before that, the rounding of scaled band boundaries needs its published rule or a ruling. Status: OPEN (engineering, protected contract).
+
+## WPN-MOD-LIM-001: Tech Specialist attack and damage traits are written into the weapon's base values (engineering limitation, 2026-12-22)
+- Not a rules question. The Tech Specialist service adds these traits to `system.attackBonus` and `system.flatDamageBonus` when installed and subtracts them on removal. The owner's 2026-12-22 direction is that installed modifications never change base statistics.
+- The editor labels these traits "Included in the base values". Converting them to derived effects needs a consumer in protected combat code and a migration of existing weapons, so nothing was changed. Status: OPEN (engineering).

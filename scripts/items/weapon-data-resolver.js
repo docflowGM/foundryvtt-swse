@@ -7,7 +7,7 @@
  * cards into one stable dialog shape so the template does not guess raw paths.
  */
 
-import { resolveWeaponBranchFamily } from '/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js';
+import { normalizeWeaponForWrite, resolveWeaponBranchFamily } from '/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js';
 
 const ATTRIBUTE_LABELS = Object.freeze({
   str: 'Strength',
@@ -142,7 +142,7 @@ function formatRangeSummary(ranges = {}) {
 function withCustomOption(options, value) {
   const stringValue = String(value ?? '').trim();
   if (!stringValue || options.some((option) => option.value === stringValue)) return options;
-  return [...options, { value: stringValue, label: stringValue }];
+  return [...options, { value: stringValue, label: stringValue === 'grenade' ? 'Grenades' : stringValue.replace(/(^|[-_ ])([a-z])/g, (_m, s, c) => `${s ? ' ' : ''}${c.toUpperCase()}`) }];
 }
 
 export function resolveWeaponData(itemOrSystem = {}) {
@@ -154,7 +154,7 @@ export function resolveWeaponData(itemOrSystem = {}) {
   // weapon's "Group" display label instead of its real family). subcategory
   // is the canonical family field going forward; category/proficiency stay
   // as compatibility fallbacks for records not yet touched by the fix.
-  const category = String(system.subcategory ?? system.category ?? system.proficiency ?? 'simple').trim() || 'simple';
+  const category = normalizeWeaponForWrite({}, { meleeOrRanged: branch, subcategory: system.subcategory || resolveWeaponBranchFamily(itemOrSystem).family || 'simple' }).subcategory;
   const ranges = normalizeRanges(system);
   const rangeSummary = String(system.range ?? '').trim() || formatRangeSummary(ranges) || (branch === 'melee' ? 'Melee' : 'Unspecified');
   const properties = normalizeProperties(system.properties);

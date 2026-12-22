@@ -156,5 +156,37 @@ export function modificationAttackRerollRules(weapon, naturalD20, options = {}) 
   return rules;
 }
 
+/**
+ * What is installed on a weapon and what it changes, for display. Statistics listed under `changes` come from the consumers above, so a modified
+ * value is shown only when play uses it. The weapon's own (base) fields are never touched.
+ * @returns {{entries:Array<{name:string, effect:string, applied:boolean, status:string}>, changes:Array<{label:string, base:number, modified:number, sources:string[]}>}}
+ */
+export function describeInstalledChanges(item, options = {}) {
+  const flags = item?.flags?.['foundryvtt-swse'] ?? {};
+  const data = options.data ?? getVerifiedModificationData();
+  const ops = activeEffectOperations(item, null, options);
+  const entries = [];
+  for (const inst of Array.isArray(flags.customization?.installedUpgrades) ? flags.customization.installedUpgrades : []) {
+    if (!inst) continue;
+    const found = typeof inst.typedDefinitionId === 'string' ? data?.catalog?.getTyped?.(inst.typedDefinitionId) : null;
+    const mine = ops.filter((op) => op.instanceId === inst.instanceId);
+    const run = mine.filter(isExecutedOperation).length;
+    const status = inst.state && inst.state !== 'installed' ? 'Inactive' : run && run === mine.length ? 'Applied in play' : run ? 'Partly applied' : 'Not applied automatically';
+    entries.push({ name: found?.parent?.name ?? inst.name ?? inst.upgradeKey ?? 'Unknown modification', effect: found?.parent?.display?.summary ?? '', applied: run > 0, status });
+  }
+  for (const trait of Array.isArray(flags.techSpecialist?.traits) ? flags.techSpecialist.traits : []) {
+    if (!trait) continue;
+    const baked = ['weaponAttack', 'weaponDamage', 'upgradeSlot'].includes(trait.update?.kind);
+    entries.push({ name: trait.name ?? 'Tech Specialist modification', effect: trait.benefit ?? '', applied: baked, status: baked ? 'Included in the base values' : 'Not applied automatically' });
+  }
+  const changes = [];
+  const base = Number(item?.system?.ammunition?.max);
+  if (Number.isFinite(base) && base > 0) {
+    const modified = effectiveShotCapacity(item, base, options);
+    if (modified !== base) changes.push({ label: 'Shots', base, modified, sources: ops.filter((op) => op.target === TARGETS.SHOTS_PER_POWER_PACK && isExecutedOperation(op)).map((op) => data?.catalog?.getTyped?.(op.typedDefinitionId)?.parent?.name).filter(Boolean) });
+  }
+  return { entries, changes };
+}
+
 export { TARGETS as EFFECT_TARGETS };
 export default { activeEffectOperations, effectiveShotCapacity, wornArmorStunThresholdBonus, wornArmorDamageTypeReductions, criticalPostMultiplierDice, modificationAttackRerollRules, isExecutedOperation, implementationStatus, EFFECT_TARGETS: TARGETS };

@@ -17,7 +17,7 @@ import { getSwseFlag } from "/systems/foundryvtt-swse/scripts/utils/flags/swse-f
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { openItemCustomization } from "/systems/foundryvtt-swse/scripts/apps/customization/item-customization-router.js";
 import { normalizeItemSystem, sanitizeItemSheetUpdate } from "/systems/foundryvtt-swse/scripts/items/item-defaults.js";
-import { WeaponRangeProfileResolver } from "/systems/foundryvtt-swse/scripts/items/weapon-range-profile-resolver.js";
+import { applyRangeToSubmission, describeWeaponRange, rangeSummaryHtml, withClassification } from "/systems/foundryvtt-swse/scripts/items/weapon-range-profile-resolver.js";
 import { MELEE_WEAPON_CATEGORY_OPTIONS, RANGED_WEAPON_CATEGORY_OPTIONS } from "/systems/foundryvtt-swse/scripts/items/weapon-data-resolver.js";
 import { getWeaponBranch, isRangedWeapon as isCanonicalRangedWeapon } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
 import { addItemEditorTrace, installItemEditorTrace, summarizeActorItems, summarizeItem } from "/systems/foundryvtt-swse/scripts/debug/item-editor-trace.js";
@@ -1558,7 +1558,9 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const entityMode = this.#getEntityDialogMode();
     const editable = baseEditable && entityMode !== 'view';
 
+    const weaponRange = itemData.type === 'weapon' ? await describeWeaponRange({ ...itemData, system: this.item?.system ?? {} }, systemData) : null;
     const entityDialog = buildEntityDialogContext({
+      weaponRange,
       item: itemData,
       system: systemData,
       editable,
@@ -2322,6 +2324,13 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       weaponCategorySelect.addEventListener('change', this.#onWeaponCategoryChange.bind(this));
     }
 
+    root.querySelector('[name="rangeCustom"]')?.addEventListener('change', () => this.#refreshWeaponRange());
+    root.querySelector('[data-range-restore]')?.addEventListener('click', (event) => {
+      event.preventDefault();
+      this.#refreshWeaponRange({ restore: true });
+      this.#markEntityDialogDirty(root.querySelector('form.swse-entity-dialog'));
+    });
+
     // Intercept native form submission — AppV2 does not set tag:'form' so the
     // browser would navigate away (hard-crashing Foundry) without this guard.
     const innerForm = root.querySelector('form.swse-item-editor-form');
@@ -2381,53 +2390,36 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (hadRangeSection !== willHaveRangeSection) {
       await this.#renderPreservingEntityView({ force: true });
     }
-    window.setTimeout(() => this.#hydrateCurrentWeaponRange({ overwrite: true }), 0);
+    await this.#refreshWeaponRange();
   }
 
   async #onWeaponCategoryChange(event) {
     event.preventDefault();
-    await this.#hydrateCurrentWeaponRange({ overwrite: true });
+    await this.#refreshWeaponRange();
   }
 
-  async #hydrateCurrentWeaponRange({ overwrite = false } = {}) {
+  /** Show the base range for the classification currently in the form, and refill the band inputs unless they are customized. */
+  async #refreshWeaponRange({ restore = false } = {}) {
     try {
       const form = this.element?.querySelector?.('form.swse-item-editor-form');
-      if (!form || this.item?.type !== 'weapon') return false;
-      // Math Integrity Freeze, Batch 2B: the live form dropdown value (the
-      // user's current in-progress selection) still wins when present --
-      // that is genuinely authoritative UI state, not a stale read. The
-      // fallback is now the canonical branch authority instead of the raw,
-      // often schema-defaulted meleeOrRanged field, so a freshly-opened
-      // sheet for an already-ranged item (e.g. a real "Bluebolt" case)
-      // shows its range bands immediately, before any manual branch toggle.
-      const formBranch = form.querySelector('[name="system.meleeOrRanged"]')?.value;
-      const branch = formBranch || getWeaponBranch(this.item ?? {});
-      if (String(branch || '').toLowerCase() !== 'ranged') return false;
-      // Batch 2B correction #2: the live Category selector now submits
-      // system.subcategory (the canonical family field), not
-      // system.weaponCategory (a pure branch mirror now -- passing the
-      // stale/wrong field here would feed a family lookup with a branch
-      // literal like "ranged" instead of e.g. "pistol").
+      const box = form?.querySelector?.('[data-range-summary]');
+      if (!box || this.item?.type !== 'weapon') return false;
+      const branch = form.querySelector('[name="system.meleeOrRanged"]')?.value || getWeaponBranch(this.item ?? {});
       const category = form.querySelector('[name="system.subcategory"]')?.value ?? this.item?.system?.subcategory;
-      // proficiency/category are also overridden here (not just subcategory)
-      // because resolveWeaponBranchFamily()'s family-candidate scan checks
-      // proficiency FIRST -- leaving the item's stale, pre-edit proficiency
-      // in place would win over the live, just-changed Category selection
-      // for this preview lookup, even though subcategory is the more
-      // current signal.
-      const rangeData = await WeaponRangeProfileResolver.resolveForWeapon({
-        system: {
-          ...(this.item?.system ?? {}),
-          meleeOrRanged: branch,
-          subcategory: category,
-          category,
-          proficiency: category
-        }
-      });
-      if (!rangeData) return false;
-      return WeaponRangeProfileResolver.applyToForm(form, rangeData, { overwrite });
+      const info = await describeWeaponRange(this.item, withClassification(this.item?.system, { branch, category }));
+      const toggle = form.querySelector('[name="rangeCustom"]');
+      if (restore && toggle) toggle.checked = false;
+      const custom = toggle?.checked === true;
+      for (const input of form.querySelectorAll('[name^="system.ranges."]')) {
+        input.disabled = !custom;
+        if (custom || !info.standard) continue;
+        const [, , band, field] = input.name.split('.');
+        input.value = info.standard.ranges[band]?.[field] ?? 0;
+      }
+      box.innerHTML = rangeSummaryHtml({ ...info, custom: custom && info.custom }, { categoryChanged: category !== box.dataset.category });
+      return true;
     } catch (err) {
-      SWSELogger.warn('[SWSEItemSheet] Failed to hydrate weapon range profile', err);
+      SWSELogger.warn('[SWSEItemSheet] Failed to refresh the weapon range profile', err);
       return false;
     }
   }
@@ -2696,32 +2688,13 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
           .filter(Boolean);
       }
 
-      // If a ranged weapon does not yet have range-band data, hydrate it from the
-      // canonical actor weapon range profiles before sanitizing. Explicit player
-      // overrides submitted in the form are preserved.
-      // Math Integrity Freeze, Batch 2B: branch gate delegated to the
-      // canonical authority instead of a raw meleeOrRanged read, so a
-      // submit that doesn't touch meleeOrRanged directly (e.g. renaming a
-      // real ranged item that never had it explicitly set) still hydrates
-      // range bands correctly.
+      // Range bands: the standard profile unless the player customized them (a blank band input is not a customization).
+      const rangeToggle = form?.querySelector?.('[name="rangeCustom"]') ?? null;
+      delete data.rangeCustom;
       if ((app.item?.type === 'weapon' || data?.type === 'weapon')
           && isCanonicalRangedWeapon({ system: { ...(app.item?.system ?? {}), ...(data?.system ?? {}) } })) {
-        const rangeData = await WeaponRangeProfileResolver.resolveForWeapon({
-          system: {
-            ...(app.item?.system ?? {}),
-            ...(data?.system ?? {})
-          }
-        });
-        if (rangeData) {
-          data.system.rangeProfile = data.system.rangeProfile || rangeData.profileSlug || rangeData.profileId;
-          data.system.rangeProfileName = data.system.rangeProfileName || rangeData.profileName;
-          data.system.range = data.system.range || rangeData.range;
-          data.system.ranges = foundry.utils.mergeObject(
-            foundry.utils.deepClone(rangeData.ranges ?? {}),
-            data.system.ranges ?? {},
-            { inplace: false }
-          );
-        }
+        data.system ??= {};
+        await applyRangeToSubmission(app.item, data, rangeToggle ? rangeToggle.checked === true : null);
       }
 
       // If a shield is toggled off via form edits, ensure derived UI doesn't remain "active".

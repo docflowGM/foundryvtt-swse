@@ -11,8 +11,11 @@
           </div>
 
           <div class="item-editor__identity-row">
+            {{#if (and itemId (eq item.type "weapon"))}}
+            <div class="form-field"><label>Item Type</label><span class="swse-entity-dialog__static">Weapon</span></div>
+            {{else}}
             <div class="form-field">
-              <label>Type</label>
+              <label>Item Type</label>
               <select name="type" class="item-type-select" {{#if itemId}}disabled{{/if}}>
                 <option value="weapon" {{#if (eq item.type "weapon")}}selected{{/if}}>Weapon</option>
                 <option value="armor" {{#if (eq item.type "armor")}}selected{{/if}}>Armor</option>
@@ -27,14 +30,26 @@
                 {{/unless}}
               </select>
             </div>
+            {{/if}}
 
             {{!-- WEAPON: Melee or Ranged (first selector) --}}
             {{#if (eq item.type "weapon")}}
             <div class="form-field">
-              <label>Branch</label>
+              <label>Weapon Type</label>
               <select name="system.meleeOrRanged" class="melee-or-ranged-select">
-                <option value="melee" {{#if (eq system.meleeOrRanged "melee")}}selected{{/if}}>Melee</option>
-                <option value="ranged" {{#if (eq system.meleeOrRanged "ranged")}}selected{{/if}}>Ranged</option>
+                {{#each entityDialog.weapon.branchOptions}}
+                <option value="{{this.value}}" {{#if (eq ../entityDialog.weapon.branch this.value)}}selected{{/if}}>{{this.label}}</option>
+                {{/each}}
+              </select>
+            </div>
+            {{!-- Bound to system.subcategory (the family), never system.weaponCategory (the melee/ranged mirror); see weapon-branch-resolver.js.
+                 A stored family the list lacks (grenade) is offered too, so opening and saving never reclassifies a weapon. --}}
+            <div class="form-field">
+              <label>Weapon Category</label>
+              <select name="system.subcategory" class="weapon-category-select">
+                {{#each entityDialog.weapon.categoryOptions}}
+                <option value="{{this.value}}" {{#if (eq ../entityDialog.weapon.category this.value)}}selected{{/if}}>{{this.label}}</option>
+                {{/each}}
               </select>
             </div>
             {{else if (eq item.type "armor")}}
@@ -76,38 +91,6 @@
             </div>
             {{/if}}
           </div>
-
-          {{!-- WEAPON: Weapon Family/Category (second selector, filtered by melee/ranged).
-               Batch 2B correction #2: bound to system.subcategory, NOT
-               system.weaponCategory -- weaponCategory is now a pure
-               branch mirror ("melee"/"ranged", matching 100% of shipped
-               pack data's existing convention) and must never again
-               receive a family value from this selector. Option values
-               use the real shipped-data singular vocabulary (pistol,
-               rifle, exotic, heavy, advanced, lightsaber, natural,
-               simple) so a record edited here reads identically to one
-               authored directly in a pack. See weapon-branch-resolver.js
-               for the full field contract. --}}
-          {{#if (eq item.type "weapon")}}
-          <div class="form-field">
-            <label>Category</label>
-            <select name="system.subcategory" class="weapon-category-select">
-              {{#if (eq system.meleeOrRanged "melee")}}
-              <option value="advanced" {{#if (eq system.subcategory "advanced")}}selected{{/if}}>Advanced</option>
-              <option value="lightsaber" {{#if (eq system.subcategory "lightsaber")}}selected{{/if}}>Lightsaber</option>
-              <option value="exotic" {{#if (eq system.subcategory "exotic")}}selected{{/if}}>Melee Exotic</option>
-              <option value="natural" {{#if (eq system.subcategory "natural")}}selected{{/if}}>Natural</option>
-              <option value="simple" {{#if (eq system.subcategory "simple")}}selected{{/if}}>Simple</option>
-              {{else}}
-              <option value="heavy" {{#if (eq system.subcategory "heavy")}}selected{{/if}}>Heavy</option>
-              <option value="pistol" {{#if (eq system.subcategory "pistol")}}selected{{/if}}>Pistols</option>
-              <option value="exotic" {{#if (eq system.subcategory "exotic")}}selected{{/if}}>Ranged Exotic</option>
-              <option value="rifle" {{#if (eq system.subcategory "rifle")}}selected{{/if}}>Rifles</option>
-              <option value="simple" {{#if (eq system.subcategory "simple")}}selected{{/if}}>Simple</option>
-              {{/if}}
-            </select>
-          </div>
-          {{/if}}
 
           {{!-- Weapon posture is changed only through the equipment-state coordinator, never by this form. --}}
           {{#if (or (eq item.type "armor") (eq item.type "equipment"))}}

@@ -8,6 +8,7 @@ import { getWeaponReadiness } from "/systems/foundryvtt-swse/scripts/engine/equi
 import { buildEquipmentWorkspace } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/equipment-workspace-context.js";
 import { EncumbranceEngine } from "/systems/foundryvtt-swse/scripts/engine/encumbrance/EncumbranceEngine.js";
 import { listOwnedAssets } from "/systems/foundryvtt-swse/scripts/ui/shell/AssetBaySurfaceService.js";
+import { publishedRangeLabel } from "/systems/foundryvtt-swse/scripts/items/weapon-range-profile-resolver.js";
 import { effectiveShotCapacity } from "/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-effects.js";
 import { resolveActionCost } from "/systems/foundryvtt-swse/scripts/engine/feats/action-speed-runtime-patches.js";
 import { WeaponVisualProfileResolver } from "/systems/foundryvtt-swse/scripts/engine/visuals/weapon-visual-profile-resolver.js";
@@ -1763,7 +1764,8 @@ function createAttackViewBuilder(actor, itemById) {
     const item = weaponId ? itemById.get(weaponId) : null;
     const visualProfile = item ? WeaponVisualProfileResolver.resolve(item, { actor }) : null;
     const railHex = visualProfile?.primaryHex || attack?.visualColorHex || attack?.colorHex || '';
-    const rangeLabel = normalizeText(attack?.range || attack?.rangeLabel || item?.system?.rangeFormatted || item?.system?.range?.label || item?.system?.range?.value || 'Melee');
+    // a published weapon shows its base range bands; the older one-number text on the record disagrees with the range its attacks use
+    const rangeLabel = normalizeText((item ? publishedRangeLabel(item) : '') || attack?.range || attack?.rangeLabel || item?.system?.rangeFormatted || item?.system?.range?.label || item?.system?.range?.value || 'Melee');
     const ammoCurrent = item?.system?.ammo?.current ?? item?.system?.ammunition?.current ?? item?.system?.charges?.value ?? item?.system?.charges?.current ?? attack?.ammoCurrent;
     // the tracked pool shows its EFFECTIVE capacity (Modification V2 effects are derived, never written into the Item)
     const ammoMax = item?.system?.ammo?.max ?? (item?.system?.ammunition?.max !== undefined && item?.system?.ammunition?.max !== null ? effectiveShotCapacity(item, item.system.ammunition.max) : undefined) ?? item?.system?.charges?.max ?? attack?.ammoMax;
