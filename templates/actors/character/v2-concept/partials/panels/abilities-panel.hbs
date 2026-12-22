@@ -47,23 +47,10 @@
                    value="{{ability.base}}">
           </label>
 
-          <label class="swse-concept-ability-field">
-            <span>{{ability.sourceLabel}}</span>
-            <input type="number"
-                   data-field="racial"
-                     title="Edit the persisted {{ability.sourceLabel}} adjustment."
-                   name="system.attributes.{{ability.key}}.racial"
-                   value="{{ability.racial}}">
-          </label>
-
-          <label class="swse-concept-ability-field">
-            <span>Temp</span>
-            <input type="number"
-                   data-field="temp"
-                     title="Edit the temporary ability adjustment."
-                   name="system.attributes.{{ability.key}}.temp"
-                   value="{{ability.temp}}">
-          </label>
+          {{!-- Unified Misc: Base + Misc = Total. Species, enhancement and temporary adjustments, each with its source. --}}
+          <div class="swse-concept-ability-field swse-concept-ability-field--misc">
+            {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/panels/misc-column-cell.hbs" misc=ability.misc canEdit=@root.editable}}
+          </div>
 
           <div class="swse-concept-ability-result">
             <span>Total</span>

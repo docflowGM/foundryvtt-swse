@@ -58,10 +58,31 @@ async function writeRecord(actor, record, patch) {
 }
 
 /**
- * Runs (or resumes) the settlement for one grant. Safe to call repeatedly: TransactionEngine dedupes on grantId. Never throws; the outcome is in the record
- * and the returned status. INDETERMINATE and reconciliation-held outcomes are NOT retried automatically.
+ * Single-flight per grant (shakedown 2026-12-22, "Credit adjustment already in progress" during chargen): the finalizer settles the grant while the sheet's
+ * render hook (surfaceCreditSettlements) sees the still-PENDING record and starts a second settlement of the SAME grant. TransactionEngine's same-client lock
+ * refused the second call, and that refusal was recorded as FAILED, possibly over the COMPLETED record the first call had just written (a false warning;
+ * idempotency already prevented a double payment). Concurrent requests for one grant now share the one in-flight settlement.
  */
-export async function settleProgressionCredits(actor, grantIdOrRecord, { user = globalThis.game?.user } = {}) {
+const inFlightSettlements = new Map();
+const flightKey = (actor, grantId) => `${actor?.id ?? '?'}:${grantId}`;
+export function isProgressionCreditSettlementInFlight(actor, grantId) { return inFlightSettlements.has(flightKey(actor, grantId)); }
+
+/**
+ * Runs (or resumes) the settlement for one grant. Safe to call repeatedly: TransactionEngine dedupes on grantId, and concurrent calls for the same grant
+ * share one in-flight settlement. Never throws; the outcome is in the record and the returned status. INDETERMINATE and reconciliation-held outcomes are
+ * NOT retried automatically.
+ */
+export function settleProgressionCredits(actor, grantIdOrRecord, options = {}) {
+  const grantId = typeof grantIdOrRecord === 'string' ? grantIdOrRecord : grantIdOrRecord?.grantId;
+  const key = flightKey(actor, grantId);
+  const existing = inFlightSettlements.get(key);
+  if (existing) return existing;
+  const flight = settleOnce(actor, grantIdOrRecord, options).finally(() => inFlightSettlements.delete(key));
+  inFlightSettlements.set(key, flight);
+  return flight;
+}
+
+async function settleOnce(actor, grantIdOrRecord, { user = globalThis.game?.user } = {}) {
   const grantId = typeof grantIdOrRecord === 'string' ? grantIdOrRecord : grantIdOrRecord?.grantId;
   const record = creditSettlementRecords(actor)[recordKey(grantId)] ?? (typeof grantIdOrRecord === 'object' ? grantIdOrRecord : null);
   if (!record) return { status: CREDIT_SETTLEMENT_STATUS.NONE };
@@ -126,6 +147,8 @@ export async function surfaceCreditSettlements(actor, { user = globalThis.game?.
   const out = [];
   for (const record of Object.values(creditSettlementRecords(actor))) {
     if (!record || record.status === CREDIT_SETTLEMENT_STATUS.COMPLETED) continue;
+    // The finalizer (or another caller) is settling this grant right now and reports its own outcome: do not start, await or announce a second one.
+    if (isProgressionCreditSettlementInFlight(actor, record.grantId)) continue;
     const tag = `${actor.id}:${record.grantId}:${record.status}`;
     if (record.status === CREDIT_SETTLEMENT_STATUS.INDETERMINATE) {
       if (!announced.has(tag)) { announced.add(tag); notify?.warn?.(`${actor.name}: a progression credit grant (${record.amount} cr) has an indeterminate outcome and was NOT retried. A GM must review the wallet ledger.`); }

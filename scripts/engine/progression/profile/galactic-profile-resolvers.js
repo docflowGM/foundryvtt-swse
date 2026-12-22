@@ -128,11 +128,18 @@ export function createGalacticProfileResolvers(deps) {
       return r.status === 'resolved' ? { status: 'resolved', id: r.doc._id } : { status: r.status };
     },
 
+    /**
+     * Item identity is (pack, id): the document must exist IN the authored pack. A document found only elsewhere is a
+     * pack mismatch (fail closed), never silently re-homed; the returned pack is the one the document was found in.
+     */
     async item(e) {
-      const hit = distinct(idx.items.byId.get(e.sourceId) || []);
-      if (hit.length === 1) return { status: 'resolved', id: hit[0]._id, pack: e.pack };
-      if (hit.length > 1) return { status: 'ambiguous' };
-      return { status: 'unresolved' };
+      if (!e?.pack) return { status: 'packMissing' };
+      const all = idx.items.byId.get(e.sourceId) || [];
+      if (!all.length) return { status: 'unresolved' };
+      const inPack = all.filter(d => d.pack === e.pack);
+      if (!inPack.length) return { status: 'packMismatch', foundIn: [...new Set(all.map(d => d.pack).filter(Boolean))] };
+      if (distinct(inPack).length > 1) return { status: 'ambiguous' };
+      return { status: 'resolved', id: inPack[0]._id, pack: e.pack };
     },
 
     automaticLanguages(speciesCtx, backgroundCtx) {

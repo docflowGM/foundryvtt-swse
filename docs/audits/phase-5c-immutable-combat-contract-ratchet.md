@@ -511,3 +511,68 @@ The owner explicitly barred geometry/spatial computation. The previous `class-co
 Protected hashes (AMEND-21): `scripts/engine/combat/class-command-cover.js` `8bec909057381b15bf5797e0346420a450fe795dba508f916a354f9ec9fc0179`; `scripts/combat/combat-status.js` `f5c0ff42881d91c7f8a843fb530965ae2ad18378faf1a4b7564c178c5d524d59`; `scripts/combat/rolls/attacks.js` `653b886a105677da937694259757c5d572d6b00dacd0712b31256c5a1ae60eed`. Fixed baseline hashes are retained. `tests/class-command-cover.test.mjs` exercises cap, absent/invalid declarations, eligibility and source contract.
 
 **AMEND-21 resolved option flags follow-up:** The canonical `rollAttack` now passes `CombatOptionResolver.collectAttackModifiers` output to `resolveTargetContext`. The shared `isSuppressCoverContext` reads the resolved `flags['suppresses.coverBonus']` / `flags['suppresses.cover']` fields, removing numeric declared and Command Cover as requested by the published option. Prone and other independent Reflex contributions remain; Total Cover remains GM/player advisory. Ratchet exceptions are exact-content for `scripts/combat/rolls/attacks.js` (`b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad`) and `scripts/combat/combat-status.js` (`0d7a48694bc624ca92d18c1e455c58187bccedeb90039a16a365d9e47f4c6fa7`).
+
+
+## Certification amendment P5C-RATCHET-AMEND-22 — shakedown corrections in protected files (APPROVED, 2026-12-21)
+
+**Authority.** The project owner approved this amendment on 2026-12-21, in the consolidated shakedown PR session. The proposal and evidence are in `docs/audits/proposed-p5c-ratchet-amendment-22.md`. Approval covers these exact contents; live Foundry acceptance is a separate gate.
+
+**Protected files changed (four).** Each exception entry carries the new exact hash plus `previousSha256` and `previousApprovalRef`.
+- `scripts/actors/derived/derived-calculator.js`: the skill ledger indexes `skill.<display name>.untrained_competence` by canonical skill key and consumes it only while the skill is untrained. This is the Occupation +2 competence bonus (Yarek: Endurance 2→4, Ride 2→4, Treat Injury −1→+1). The legacy `occupationBonus` flag applies only when no canonical modifier exists, so the bonus is never applied twice. `speciesSource` is passed through for display.
+- `scripts/actors/derived/defense-calculator.js`: `_collectSpeciesDefenseBonusDetail` adds a display provenance label. The values and `_collectSpeciesDefenseBonus` are unchanged.
+- `scripts/engine/effects/modifiers/ModifierEngine.js`: the occupation source label "<profession> — Occupation" (display only).
+- `scripts/rolls/roll-config.js`: the ability pre-roll dialog accents use the established `--swse-ability-*` palette (presentation only).
+
+**Evidence.**
+- `tests/occupation-untrained-competence-ledger.test.mjs` (failure-first).
+- `tests/unified-misc-column.test.mjs`.
+- `tests/ability-check-pre-roll-dialog.test.mjs`.
+- Existing `tests/defense-calculator-species-bonus-hoist.test.mjs`.
+
+
+## Certification amendment P5C-RATCHET-AMEND-23 — Damage Threshold and Speed provenance for the unified Misc display (APPROVED, 2026-12-22)
+
+**Authority.** The project owner approved this amendment on 2026-12-22, conditionally. Both conditions were met before the hashes were recorded:
+- `system.derived.speedContributions` is reset on every computation, so removing a speed-granting ability leaves no stale contribution;
+- the override provenance reports the effective change after the existing zero floor (Speed 1 with −3 requested reports −1).
+
+Approval covers presentation provenance only. It does not authorize changes to the Damage Threshold formula, movement rules, stacking, or resource calculations. Proposal: `docs/audits/proposed-p5c-ratchet-amendment-23.md`.
+
+**Protected files changed (two).**
+- `scripts/actors/derived/derived-calculator.js`, on top of AMEND-22:
+  - `defense.damageThreshold` and `speed.base` join the per-source modifier breakdown;
+  - `system.derived.damageThresholdParts` records the terms already summed;
+  - `system.derived.speedContributions` is reset every computation and filled from the override callback.
+- `scripts/engine/abilities/passive/derived-override-engine.js`: `apply()` takes an optional read-only `onApplied` callback, and `_applyToTarget` returns the effective applied change. Applied values and floors are unchanged, and no derived state is written outside `scripts/actors` (A-03).
+
+**Evidence.** `tests/unified-misc-column.test.mjs` covers:
+- Damage Threshold reconciles (Yarek 15);
+- a speed override is recorded;
+- removing the talent resets the contributions;
+- the clamped delta is reported as −1 and the Misc reconciles.
+
+Existing DerivedCalculator and override-engine suites pass unchanged.
+
+**Not covered.** The armor and encumbrance speed-penalty gap is a separate mechanical amendment: see `docs/audits/proposed-mechanical-amendment-speed-penalties.md`.
+
+## Certification amendment P5C-RATCHET-AMEND-24 — Movement and encumbrance per owner rulings SPD-RD-001..003 (APPROVED, 2026-12-22)
+
+**Authority.** The project owner approved the mechanical direction and protected-file scope on 2026-12-22, conditionally. Hashes were recorded only after the conditions were met:
+- published size multipliers (fine ×0.01 … huge ×5, gargantuan ×10, colossal ×20) on all three thresholds;
+- heavy load begins at or above (Str/2)² (Str 12: 36 kg is heavy);
+- −10 to the seven skills kept while overloaded (SPD-RD-003);
+- Juggernaut (proficient) negates any armor's restriction, light armor included, never carried weight;
+- overloaded: no move action and no Run, 1 square per round as a full-round action; over the strained lift: identified as exceeding carrying capacity, not an overloaded carry;
+- other printed movement modes reduced by the same rule; a heavy load blocks flying.
+
+This amendment **changes gameplay calculations**. Proposal and evidence: `docs/audits/proposed-p5c-ratchet-amendment-24.md`.
+
+**Protected files changed (two).**
+- `scripts/actors/derived/derived-calculator.js` (on top of AMEND-23): `system.derived.speed` is seeded from `resolveMovement (scripts/engine/encumbrance/EncumbranceEngine.js, via ModifierEngine.resolveMovement)` before DERIVED_OVERRIDE abilities add to it. It records `runMultiplier`, `canRun`, `canFly`, `overloaded`, `exceedsCapacity`, `restriction`, `altModes`, `altModesBase` and `blockedModes`, and the resolver's provenance in `speedContributions`.
+- `scripts/engine/effects/modifiers/ModifierEngine.js` (on top of AMEND-22): the wrong, never-applied armor and encumbrance `speed.base` modifiers are removed. Encumbrance skill penalties and Dexterity loss follow the corrected load state. A one-line `resolveMovement` delegate lets DerivedCalculator reach the resolver over existing dependency edges, so the architecture ratchet stays within its limits.
+
+**Evidence.** `tests/spd-rd-001-movement-encumbrance.test.mjs` (9 tests, through the real DerivedCalculator). Updated to the rulings: `talent-f14-armor-talents`, `talent-f14-equipment-talents`, `equipment-weight-convergence`, `unified-misc-column`.
+
+**Not covered (recorded in the register).**
+- Hover and glide are not treated as flying under a heavy load (SPD-RD-004).
+- Species with no printed land speed (SPD-LIM-001): **closed 2026-12-22**, outside the protected files. The synchronous actor mirror (`character-actor.js`), the single writer of that speed state, applies the same resolver to the printed modes.

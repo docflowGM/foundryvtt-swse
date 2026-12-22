@@ -42,6 +42,15 @@ function getCanonicalSpeciesEntries() {
   return Array.isArray(entries) ? entries : [];
 }
 
+/** True once the canonical feat registry is loaded and non-empty (prerequisite text can then be resolved against it). */
+export function isCanonicalFeatRegistryReady() {
+  try {
+    return CanonicalFeatRegistry.isInitialized?.() === true && (CanonicalFeatRegistry.getAll?.() || []).length > 0;
+  } catch (_err) {
+    return false;
+  }
+}
+
 export function resolveCanonicalFeatName(rawName) {
   const input = String(rawName ?? '').trim();
   if (!input) return '';

@@ -121,14 +121,7 @@
         <span class="swse-concept-stat-card__label">Credits</span>
         <strong>{{numberFormat conceptLayout.gear.credits decimals=0}}</strong>
       </div>
-      <div class="swse-concept-stat-card swse-concept-stat-card--force-points">
-        <span class="swse-concept-stat-card__label">Force Points</span>
-        <strong>{{forcePointsValue}} / {{forcePointsMax}}</strong>
-        <div class="swse-concept-stat-card__actions">
-          <button type="button" class="swse-concept-mini-btn" data-action="spend-force-point" {{#unless forcePointsValue}}disabled{{/unless}} title="Spend 1 Force Point">Spend</button>
-          <button type="button" class="swse-concept-mini-btn" data-action="gain-force-point" {{#if (gte forcePointsValue forcePointsMax)}}disabled{{/if}} title="Restore 1 Force Point">+1</button>
-        </div>
-      </div>
+      {{!-- Force Points (with Spend / +1) are shown by the Force Points gauge in the resource strip. --}}
       <div class="swse-concept-stat-card">
         <span class="swse-concept-stat-card__label">Destiny</span>
         <strong>{{destinyPointsValue}} / {{destinyPointsMax}}</strong>
@@ -136,7 +129,7 @@
     </div>
 
     <div class="swse-concept-command-strip">
-      <div class="swse-concept-command-chip">HP {{conceptLayout.vitals.hpValue}} / {{conceptLayout.vitals.hpMax}}</div>
+      {{!-- HP is shown by the Health card in the resource strip; the duplicate HP chip was removed (shakedown 2026-12-21). --}}
       <div class="swse-concept-command-chip">CT {{conceptLayout.vitals.conditionLabel}}</div>
       <div class="swse-concept-command-chip">Init {{numberFormat initiativeTotal decimals=0 sign=true}}</div>
       <div class="swse-concept-command-chip">Speed {{conceptLayout.vitals.speed}}sq</div>

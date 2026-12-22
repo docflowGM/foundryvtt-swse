@@ -93,7 +93,7 @@ export class DerivedOverrideEngine {
    * @param {Object} updates - Update object with calculated values (keys like 'system.derived.hp.total')
    * @returns {Object} Same updates object (modified in-place)
    */
-  static apply(actor, overrides = [], updates = {}) {
+  static apply(actor, overrides = [], updates = {}, options = {}) {
     if (!Array.isArray(overrides) || overrides.length === 0) {
       return updates; // No overrides to apply
     }
@@ -122,7 +122,11 @@ export class DerivedOverrideEngine {
         const computedValue = this._computeValue(actor, override.value);
 
         // Apply to target
-        this._applyToTarget(updates, override.target, computedValue);
+        const appliedChange = this._applyToTarget(updates, override.target, computedValue);
+        // Provenance for the caller (unified Misc, P5C-RATCHET-AMEND-23): the EFFECTIVE change (after zero/one floors), by source.
+        if (typeof options?.onApplied === 'function' && appliedChange) {
+          try { options.onApplied({ target: override.target, value: appliedChange, requested: computedValue, label: override.sourceName || override.label || override.source || 'Ability' }); } catch (_e) { /* display provenance only */ }
+        }
 
         swseLogger.debug(
           `[DerivedOverrideEngine] Applied override to ${override.target}: +${computedValue}`
@@ -218,7 +222,7 @@ export class DerivedOverrideEngine {
    */
   static _applyToTarget(updates, target, value) {
     if (typeof value !== 'number' || value === 0) {
-      return; // No change
+      return 0; // No change
     }
 
     // Whitelist validation: fail fast on invalid targets
@@ -234,40 +238,50 @@ export class DerivedOverrideEngine {
       const defenseType = target.replace('defense.', '');
       const updateKey = `system.derived.defenses.${defenseType}.total`;
       const slot = resolveDerivedSlot(updates, updateKey);
-      slot.set((slot.get() ?? 10) + value);
-      return;
+      const before = slot.get() ?? 10;
+      const after = (slot.get() ?? 10) + value;
+      slot.set(after);
+      return after - before; // effective applied change (after any floor)
     }
 
     // HP target: hp.max, hp.total
     if (target === 'hp.max' || target === 'hp.total') {
       const updateKey = 'system.derived.hp.total';
       const slot = resolveDerivedSlot(updates, updateKey);
-      slot.set(Math.max(1, (slot.get() ?? 1) + value));
-      return;
+      const before = slot.get() ?? 1;
+      const after = Math.max(1, (slot.get() ?? 1) + value);
+      slot.set(after);
+      return after - before; // effective applied change (after any floor)
     }
 
     // BAB target: bab.total, bab
     if (target === 'bab.total' || target === 'bab') {
       const updateKey = 'system.derived.bab';
       const slot = resolveDerivedSlot(updates, updateKey);
-      slot.set((slot.get() ?? 0) + value);
-      return;
+      const before = slot.get() ?? 0;
+      const after = (slot.get() ?? 0) + value;
+      slot.set(after);
+      return after - before; // effective applied change (after any floor)
     }
 
     // Initiative target: initiative.total, initiative
     if (target === 'initiative.total' || target === 'initiative') {
       const updateKey = 'system.derived.initiative.total';
       const slot = resolveDerivedSlot(updates, updateKey);
-      slot.set((slot.get() ?? 0) + value);
-      return;
+      const before = slot.get() ?? 0;
+      const after = (slot.get() ?? 0) + value;
+      slot.set(after);
+      return after - before; // effective applied change (after any floor)
     }
 
     // Speed target: speed.base, speed, speed.total
     if (target === 'speed.base' || target === 'speed' || target === 'speed.total') {
       const updateKey = 'system.derived.speed.total';
       const slot = resolveDerivedSlot(updates, updateKey);
-      slot.set(Math.max(0, (slot.get() ?? 0) + value));
-      return;
+      const before = slot.get() ?? 0;
+      const after = Math.max(0, (slot.get() ?? 0) + value);
+      slot.set(after);
+      return after - before; // effective applied change (after any floor)
     }
 
     // Unreachable: whitelist validation above catches all invalid targets

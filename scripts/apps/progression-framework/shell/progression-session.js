@@ -523,6 +523,59 @@ export class ProgressionSession {
    * @param {Function} callback - Called with (session, stepId, selectionKey)
    * @returns {Function} Unregister function
    */
+  /**
+   * Selection transaction: a multi-key write (Galactic Profile Apply) that becomes observable only as a whole.
+   * While open, watchers and persistence hooks are deferred; commit flushes one net notification per changed key and
+   * one persistence pass; rollback restores the exact previous draft (and droid context) and discards every deferred
+   * notification. Nested begin/commit pairs join the outer transaction; any rollback aborts the whole transaction.
+   * This is not a second state store: draftSelections stays the only selection state.
+   * @returns {object} transaction token
+   */
+  beginSelectionTransaction() {
+    if (this._selectionTxn) { this._selectionTxn.depth += 1; return this._selectionTxn; }
+    const copy = (v) => { try { return structuredClone(v); } catch (_e) { return JSON.parse(JSON.stringify(v ?? null)); } };
+    this._selectionTxn = {
+      depth: 1,
+      draft: copy(this.draftSelections),
+      droidContext: this.droidContext === undefined ? undefined : copy(this.droidContext),
+      lastModifiedAt: this.lastModifiedAt,
+      watcherQueue: new Map(),
+      persistPending: null,
+    };
+    return this._selectionTxn;
+  }
+
+  /** Commit a selection transaction (outermost commit flushes deferred notifications). @returns {boolean} */
+  commitSelectionTransaction(txn) {
+    if (!txn || this._selectionTxn !== txn) return false;
+    txn.depth -= 1;
+    if (txn.depth > 0) return true;
+    this._selectionTxn = null;
+    for (const [key, oldValue] of txn.watcherQueue) {
+      const current = this.draftSelections[key];
+      if (!this._selectionValuesEqual(oldValue, current)) this._notifyWatchers(key, current, oldValue);
+    }
+    if (txn.persistPending) this._triggerPersistenceHooks(txn.persistPending.stepId, txn.persistPending.selectionKey);
+    return true;
+  }
+
+  /** Abort a selection transaction: restore the previous draft exactly; deferred notifications are discarded. @returns {boolean} */
+  rollbackSelectionTransaction(txn) {
+    if (!txn || this._selectionTxn !== txn) return false;
+    this._selectionTxn = null;
+    this.draftSelections = txn.draft;
+    if (txn.droidContext !== undefined) this.droidContext = txn.droidContext;
+    this.lastModifiedAt = txn.lastModifiedAt;
+    // The revision stays monotonic: the restored state is a new state for anything that cached an intermediate one.
+    this._selectionRevision = (this._selectionRevision || 0) + 1;
+    return true;
+  }
+
+  /** True while a selection transaction is open. */
+  isInSelectionTransaction() {
+    return !!this._selectionTxn;
+  }
+
   onPersist(callback) {
     if (typeof callback !== 'function') {
       swseLogger.warn('[ProgressionSession] Invalid persistence hook');
@@ -886,6 +939,17 @@ export class ProgressionSession {
     // request for the state already on screen.
     this._selectionRevision = (this._selectionRevision || 0) + 1;
 
+    // Inside a selection transaction, observers see nothing until it commits (and nothing at all if it rolls back).
+    // The first old value per key is kept so the flush reports the net change.
+    if (this._selectionTxn) {
+      if (!this._selectionTxn.watcherQueue.has(selectionKey)) this._selectionTxn.watcherQueue.set(selectionKey, oldValue);
+      return;
+    }
+    this._notifyWatchers(selectionKey, newValue, oldValue);
+  }
+
+  /** @private Call the registered watchers for one key (no revision change). */
+  _notifyWatchers(selectionKey, newValue, oldValue) {
     if (this._watchers.has(selectionKey)) {
       this._watchers.get(selectionKey).forEach(callback => {
         try {
@@ -906,6 +970,12 @@ export class ProgressionSession {
    * @private
    */
   _triggerPersistenceHooks(stepId, selectionKey) {
+    // Inside a selection transaction, intermediate states are never queued for save (the save queue compiles its
+    // snapshot when queued). One pass runs when the transaction commits; none if it rolls back.
+    if (this._selectionTxn) {
+      this._selectionTxn.persistPending = { stepId, selectionKey };
+      return;
+    }
     for (const hook of this._persistenceHooks) {
       try {
         hook(this, stepId, selectionKey);

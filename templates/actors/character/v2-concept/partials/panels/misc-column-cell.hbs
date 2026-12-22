@@ -1,0 +1,36 @@
+{{!--
+  Unified Misc cell (skills and defenses). Shows the effective combined value of every contribution without its own column; the
+  breakdown lists each source (amount, type, suppression, conditions). The manual value is edited here and is never written by automation.
+  Params: misc = { value, valueClass, entries[], tooltip, reconciled, manualPath, manualValue, manualFields[] }, canEdit.
+--}}
+<details class="swse-misc-cell{{#unless misc.reconciled}} is-unreconciled{{/unless}}" data-misc-cell>
+  <summary title="{{misc.tooltip}}"><small>Misc</small><strong class="{{misc.valueClass}}">{{numberFormat misc.value decimals=0 sign=true}}</strong></summary>
+  <div class="swse-misc-cell__breakdown" role="group" aria-label="Misc breakdown">
+    {{#if misc.entries.length}}
+      <ul>
+        {{#each misc.entries as |entry|}}
+          <li class="{{#unless entry.applied}}is-suppressed{{/unless}}">
+            <span>{{entry.label}}</span>
+            <strong>{{#if entry.applied}}{{numberFormat entry.value decimals=0 sign=true}}{{else}}{{numberFormat entry.rawValue decimals=0 sign=true}}{{/if}}</strong>
+            {{#if entry.type}}<em>{{entry.type}}</em>{{/if}}
+            {{#unless entry.applied}}<em>suppressed{{#if entry.suppressedBy}} by {{entry.suppressedBy}}{{/if}}</em>{{/unless}}
+            {{#if entry.note}}<em>{{entry.note}}</em>{{/if}}
+          </li>
+        {{/each}}
+      </ul>
+    {{else}}
+      <p>No miscellaneous modifiers.</p>
+    {{/if}}
+    {{#each misc.manualFields as |field|}}
+      <label class="swse-misc-cell__manual"><span>{{field.label}}</span>
+        <input type="number" name="{{field.path}}" value="{{field.value}}" {{#unless ../canEdit}}disabled{{/unless}}>
+      </label>
+    {{/each}}
+    {{#if misc.manualPath}}
+      <label class="swse-misc-cell__manual"><span>Manual adjustment</span>
+        <input type="number" name="{{misc.manualPath}}" value="{{misc.manualValue}}" {{#unless canEdit}}disabled{{/unless}}>
+      </label>
+    {{/if}}
+    {{#unless misc.reconciled}}<p class="swse-misc-cell__warning">Displayed columns do not add up to the total.</p>{{/unless}}
+  </div>
+</details>

@@ -1005,14 +1005,14 @@
           "ClearSearchAndFilters": "Clear feat search and filters",
           "CollapseCategories": "Collapse Categories",
           "FeatCategories": "Feat categories",
-          "LegalOnly": "Legal Only",
+          "LegalOnly": "Available Only",
           "LegalStartingFeats": "Legal Starting Feats",
           "SearchLabel": "Search: {query}",
           "SearchResults": "Search Results",
           "SearchResultsHint": "Only feats related to your search are shown here.",
           "SelectInspectHint": "Select a feat to inspect it in the detail rail.",
           "ShowCategories": "Show Categories",
-          "ShowingAll": "Showing All",
+          "ShowingAll": "Show All",
           "ToggleShowAllTitle": "Toggle between legal selectable feats and the full hydrated feat browser"
         },
         "Mentor": {
@@ -1129,7 +1129,7 @@
           "TalentTreeMap": "Talent tree map",
           "TreeHolomap": "Tree Holomap",
           "TreeHolomapInstructions": "Drag to move · Scroll to zoom · Hover to reveal prerequisite flow · Double-click a legal node to activate.",
-          "LegalActivations": "Legal Activations"
+          "LegalActivations": "Available Talents"
         },
         "Tree": {
           "BuildRead": "Build Read",

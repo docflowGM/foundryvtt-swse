@@ -9,16 +9,18 @@ import { DarkSideScoreAccessPolicy } from "/systems/foundryvtt-swse/scripts/engi
  */
 
 /**
- * Generate a DSP segment color from a gradient: dark green (0) to dark red (max).
+ * DSP segment color by position on the track, scaled to the maximum: green (0) -> yellow-green (~25%) -> yellow (~50%) ->
+ * orange (~75%) -> dark red (max). Hue falls linearly 120 -> 0; lightness lifts through the middle (so yellow reads as yellow, not
+ * olive) and drops at the end for a dark-red endpoint. Every position keeps its color whatever the current score.
  * @param {number} index - Segment index (0-based)
  * @param {number} maxDSP - Maximum DSP value
  * @returns {string} HSL color string
  */
 export function getDSPColor(index, maxDSP) {
-  const ratio = maxDSP > 0 ? index / maxDSP : 0;
-  const hue = 120 - (120 * ratio);
-  const saturation = 80;
-  const lightness = 45 - (ratio * 20);
+  const ratio = maxDSP > 0 ? Math.min(1, Math.max(0, index / maxDSP)) : 0;
+  const hue = Math.round(120 - (120 * ratio));
+  const saturation = 78;
+  const lightness = Math.round(40 + 12 * Math.sin(Math.PI * ratio) - 14 * ratio);
   return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
 }
 
@@ -35,6 +37,8 @@ export function buildDarkSideSegments(value, max, colorResolver = getDSPColor) {
     segments.push({
       index: i,
       filled: i <= value,
+      // Dark Side Points actually gained (1..score); position 0 is "no Dark Side Points", never a point gained.
+      reached: i >= 1 && i <= value,
       current: i === value,
       color: colorResolver(i, max)
     });
@@ -60,6 +64,8 @@ export function buildDarkSidePanelContext(actor, { sheetEditable = true, user = 
   return {
     value,
     max,
+    // A score above the maximum is shown as such (no rules change here: DSPEngine does not cap increases).
+    overMax: value > max,
     segments: buildDarkSideSegments(value, max),
     danger: value >= max - 2,
     canEdit: DarkSideScoreAccessPolicy.canEdit(actor, accessOptions),

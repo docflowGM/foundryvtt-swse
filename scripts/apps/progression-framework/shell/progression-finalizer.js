@@ -451,6 +451,24 @@ export class ProgressionFinalizer {
         }
       }
 
+      // PHASE 1c: independent Force Power budget gate (chargen and level-up). The Force Power step's UI budget is not trusted:
+      // the selections in the draft must fit the entitlement the canonical Force authority resolves for this event. Refuses
+      // (nothing compiled or mutated; the draft is kept) on over-allocation, and fails closed when the entitlement cannot be verified.
+      if (sessionState.mode === 'chargen' || sessionState.mode === 'levelup') {
+        const forceBudget = await this._assessForcePowerBudget(sessionState, actor);
+        if (!forceBudget.ok) {
+          swseLogger.error('[ProgressionFinalizer] Refusing finalization: Force Power selections exceed or cannot be verified against entitlement', {
+            actorId: actor?.id ?? null, code: forceBudget.code, selected: forceBudget.selected, budget: forceBudget.budget, failures: forceBudget.failures,
+          });
+          return {
+            success: false, committed: false, selectionRefused: true, chargenIncomplete: sessionState.mode === 'chargen',
+            code: forceBudget.code, selected: forceBudget.selected, budget: forceBudget.budget, firstStepId: 'force-powers',
+            issues: [{ code: forceBudget.code, stepId: 'force-powers', message: forceBudget.message }],
+            error: forceBudget.message,
+          };
+        }
+      }
+
       // PHASE 2: Route subtype-specific readiness checks through adapter
       const adapter = sessionState.progressionSession?.subtypeAdapter;
       if (adapter) {
@@ -1035,6 +1053,12 @@ export class ProgressionFinalizer {
       try { classTalentApplicable = computer._hasTalentChoices('class-talent', actor, session, 'chargen') === true; } catch (_e) { classTalentApplicable = null; }
     } else { classFeatApplicable = false; classTalentApplicable = false; }
     return assessChargenLegality({ draft, actor, subtype, facts: { classModel, classFeatApplicable, classTalentApplicable } });
+  }
+
+  /** Force Power budget facts come from the canonical Force authority (force-suite-resolution); the finalizer only enforces them. */
+  static async _assessForcePowerBudget(sessionState, actor) {
+    const { assessForcePowerSelectionBudget } = await import('/systems/foundryvtt-swse/scripts/engine/progression/utils/force-suite-resolution.js');
+    return assessForcePowerSelectionBudget(sessionState.progressionSession, actor);
   }
 
   static _validateReadiness(sessionState) {
@@ -1652,8 +1676,13 @@ export class ProgressionFinalizer {
         timestamp: new Date().toISOString(),
       };
 
+      // A portrait the player chose on the Summary step (staged in the draft, never written before Confirm) wins; otherwise the
+      // species portrait fills an actor that has none.
+      const stagedPortrait = typeof summary.portraitImg === 'string' ? summary.portraitImg.trim() : '';
       const speciesPortrait = this._resolveSpeciesPortrait(species, pendingSpeciesContext);
-      if (this._actorNeedsPortrait(actor) && speciesPortrait) {
+      if (stagedPortrait) {
+        set.img = stagedPortrait;
+      } else if (this._actorNeedsPortrait(actor) && speciesPortrait) {
         set.img = speciesPortrait;
       }
     }
@@ -3058,15 +3087,12 @@ export class ProgressionFinalizer {
     });
   }
 
+  /** Loads the item from its compiled (pack, id) identity only. No cross-pack search: a wrong pack fails closed. */
   static async _loadCanonicalItemData(entry) {
-    const packs = [entry.pack, ...Array.from(globalThis.game?.packs?.keys?.() || []).filter(k => /^foundryvtt-swse\.(equipment|weapons|armor)/.test(k))]
-      .filter(Boolean);
-    for (const key of new Set(packs)) {
-      const pack = globalThis.game?.packs?.get?.(key);
-      const doc = pack && typeof pack.getDocument === 'function' ? await pack.getDocument(entry.itemId).catch(() => null) : null;
-      if (doc) return doc.toObject ? doc.toObject() : foundry.utils.deepClone(doc);
-    }
-    return null;
+    if (!entry?.pack || !entry?.itemId) return null;
+    const pack = globalThis.game?.packs?.get?.(entry.pack);
+    const doc = pack && typeof pack.getDocument === 'function' ? await pack.getDocument(entry.itemId).catch(() => null) : null;
+    return doc ? (doc.toObject ? doc.toObject() : foundry.utils.deepClone(doc)) : null;
   }
 
   /**

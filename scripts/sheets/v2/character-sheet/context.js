@@ -173,10 +173,48 @@ export function buildHeaderHpSegments(actor) {
     return "seg--green";
   };
 
+  const gauge = buildResourceGauge({ resource: 'hp', current: hp.current, max: hp.max, temp: hp.temp });
   return Array.from({ length: 20 }, (_, index) => ({
     filled: index < hp.filledSegments,
-    colorClass: hpColorClassForIndex(index)
+    colorClass: hpColorClassForIndex(index),
+    color: gauge.segments[index].color,
+    lit: gauge.segments[index].lit
   }));
+}
+
+/**
+ * Presentation-only resource gauge (HP / Force Points). Reads the values it is given (the sheet's canonical HP and Force Point
+ * numbers); it owns no resource state. HP: 20 proportional cells coloured by POSITION (critical red at the left -> healthy green at the
+ * right), lit from the left, the boundary cell partially lit (`lit` 0..1) so small changes show. Force Points: one cell per point (up to
+ * 20; larger pools are shown proportionally), coloured deep violet -> electric blue -> bright cyan. Temporary HP is a separate shield
+ * layer, never added to the HP cells or the maximum.
+ */
+export function buildResourceGauge({ resource = 'hp', current = 0, max = 0, temp = 0 } = {}) {
+  const cur = Math.max(0, Number(current) || 0);
+  const mx = Math.max(0, Number(max) || 0);
+  const isHp = resource === 'hp';
+  const count = isHp ? 20 : Math.max(1, Math.min(20, Math.round(mx) || 1));
+  const litCells = mx > 0 ? Math.min(count, (Math.min(cur, mx) / mx) * count) : 0;
+  const colorAt = (pos) => {
+    if (isHp) return `hsl(${Math.round(120 * pos)}, 85%, ${Math.round(48 + 6 * Math.sin(Math.PI * pos))}%)`;
+    const hue = Math.round(275 - 90 * pos); // 275 violet -> 220 blue -> 185 cyan
+    return `hsl(${hue}, 88%, ${Math.round(56 + 10 * pos)}%)`;
+  };
+  const segments = Array.from({ length: count }, (_, index) => {
+    const lit = Math.max(0, Math.min(1, litCells - index));
+    return { index, color: colorAt(count <= 1 ? 1 : index / (count - 1)), lit: Math.round(lit * 1000) / 1000, filled: lit >= 1, partial: lit > 0 && lit < 1 };
+  });
+  const tempValue = isHp ? Math.max(0, Number(temp) || 0) : 0;
+  const ratio = mx > 0 ? Math.min(1, cur / mx) : 0;
+  const state = !isHp ? (cur <= 0 ? 'empty' : cur >= mx ? 'full' : 'partial')
+    : cur <= 0 ? 'zero' : ratio <= 0.25 ? 'critical' : ratio < 1 ? 'wounded' : 'full';
+  return {
+    resource, current: cur, max: mx, segments, segmentCount: count, ratio,
+    temp: tempValue, hasTemp: tempValue > 0, tempRatio: tempValue > 0 && mx > 0 ? Math.min(1, tempValue / mx) : 0,
+    tempPercent: tempValue > 0 && mx > 0 ? Math.round(Math.min(1, tempValue / mx) * 1000) / 10 : 0,
+    state, label: `${cur} / ${mx}`,
+    ariaLabel: isHp ? `Hit points ${cur} of ${mx}${tempValue > 0 ? `, plus ${tempValue} temporary` : ''}` : `Force Points ${cur} of ${mx}`,
+  };
 }
 
 /**

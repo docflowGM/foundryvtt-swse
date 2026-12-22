@@ -33,7 +33,7 @@ import { evaluateStatePredicates } from "/systems/foundryvtt-swse/scripts/engine
 import { MutationIntegrityLayer } from "/systems/foundryvtt-swse/scripts/governance/sentinel/mutation-integrity-layer.js";
 import { actorHasSkillFocusForSkill } from "/systems/foundryvtt-swse/scripts/actors/derived/skill-focus-identity.js";
 import { getHalfCharacterLevel, getLevelSplit } from "/systems/foundryvtt-swse/scripts/actors/derived/level-split.js";
-import { CANONICAL_SKILL_DEFS, normalizeSkillMap } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
+import { CANONICAL_SKILL_DEFS, canonicalizeSkillKey, normalizeSkillMap } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
 import { SkillRules } from "/systems/foundryvtt-swse/scripts/engine/skills/SkillRules.js";
 import { isRankedModeEnabled, deriveTrainedFromRanks } from "/systems/foundryvtt-swse/scripts/engine/skills/ranked-skills-engine.js";
 import { getDamageThresholdSizeBonus, getGrappleSizeModifier, computeGrappleBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
@@ -417,6 +417,7 @@ export class DerivedCalculator {
           heroicLevel: defenses.fortitude.heroicLevel ?? 0,
           levelContribution: defenses.fortitude.levelContribution ?? defenses.fortitude.heroicLevel ?? 0,
           speciesBonus: defenses.fortitude.speciesBonus ?? 0,
+          speciesSource: defenses.fortitude.speciesSource ?? null,
           miscBonus: defenses.fortitude.miscBonus ?? 0,
           armorBonus: defenses.fortitude.armorBonus ?? 0,
           abilityKey: defenses.fortitude.abilityKey ?? 'con',
@@ -435,6 +436,7 @@ export class DerivedCalculator {
           heroicLevel: defenses.reflex.heroicLevel ?? 0,
           levelContribution: defenses.reflex.levelContribution ?? defenses.reflex.armorContribution ?? defenses.reflex.heroicLevel ?? 0,
           speciesBonus: defenses.reflex.speciesBonus ?? 0,
+          speciesSource: defenses.reflex.speciesSource ?? null,
           miscBonus: defenses.reflex.miscBonus ?? 0,
           armorBonus: defenses.reflex.armorBonus ?? 0,
           armorContribution: defenses.reflex.armorContribution ?? 0,
@@ -455,6 +457,7 @@ export class DerivedCalculator {
           heroicLevel: defenses.will.heroicLevel ?? 0,
           levelContribution: defenses.will.levelContribution ?? defenses.will.heroicLevel ?? 0,
           speciesBonus: defenses.will.speciesBonus ?? 0,
+          speciesSource: defenses.will.speciesSource ?? null,
           miscBonus: defenses.will.miscBonus ?? 0,
           armorBonus: defenses.will.armorBonus ?? 0,
           abilityKey: defenses.will.abilityKey ?? 'wis',
@@ -473,6 +476,7 @@ export class DerivedCalculator {
           heroicLevel: defenses.flatFooted.heroicLevel ?? 0,
           levelContribution: defenses.flatFooted.levelContribution ?? defenses.flatFooted.armorContribution ?? defenses.flatFooted.heroicLevel ?? 0,
           speciesBonus: defenses.flatFooted.speciesBonus ?? 0,
+          speciesSource: defenses.flatFooted.speciesSource ?? null,
           miscBonus: defenses.flatFooted.miscBonus ?? 0,
           armorBonus: defenses.flatFooted.armorBonus ?? 0,
           armorContribution: defenses.flatFooted.armorContribution ?? 0,
@@ -556,6 +560,13 @@ export class DerivedCalculator {
       }
       // Static modifiers per target BEFORE stacking: the skill ledger resolves stacking once over every contribution.
       const staticModifiersByTarget = await ModifierEngine.getStaticModifiersByTarget(actor, { signature: modifierSignature });
+      // Occupation untrained-competence modifiers target skill.<display name>.untrained_competence; index them by canonical skill key.
+      const untrainedCompetenceBySkill = new Map();
+      for (const [target, mods] of staticModifiersByTarget) {
+        const m = /^skill\.(.+)\.untrained_competence$/.exec(String(target));
+        const key = m ? canonicalizeSkillKey(m[1]) : null;
+        if (key) untrainedCompetenceBySkill.set(key, [...(untrainedCompetenceBySkill.get(key) || []), ...mods]);
+      }
       const isSkillFocusModifier = (mod) => /skill\s*focus|skill[_-]?focus/i.test(`${mod?.sourceName || ''} ${mod?.description || ''} ${mod?.id || ''} ${mod?.sourceId || ''}`);
 
       for (const [skillKey, skillDef] of Object.entries(skillData)) {
@@ -650,13 +661,19 @@ export class DerivedCalculator {
         // equipment); only the highest applies (ECG-008, owner-approved acceptance requirement of the V2 Skill Engine).
         add({ sourceId: 'skill-focus', ruleId: 'skill-focus', sourceName: 'Skill Focus', type: 'competence', value: focusBonus, origin: 'focus' });
 
-        // Occupation bonus (only to untrained checks)
+        // Occupation bonus (only to untrained checks). Canonical source: the background's typed competence modifier from ModifierEngine
+        // (target skill.<key>.untrained_competence, materialized flags.foundryvtt-swse.occupationUntrainedBonuses). The legacy
+        // flags.foundryvtt-swse.occupationBonus shape is honoured only when no canonical modifier exists for this skill (never both).
         let hasOccupationBonus = false;
-        let occupationBonusValue = 0;
-        if (!isTrained && occupationBonus?.skills?.includes(skillKey)) {
-          occupationBonusValue = Number(occupationBonus.value || 2) || 0;
-          add({ sourceId: 'occupation', sourceName: 'Occupation', value: occupationBonusValue, origin: 'occupation' });
-          hasOccupationBonus = true;
+        const occupationModifiers = untrainedCompetenceBySkill.get(skillKey) || [];
+        if (!isTrained) {
+          if (occupationModifiers.length) {
+            for (const mod of occupationModifiers) addModifier(mod, 'occupation');
+            hasOccupationBonus = true;
+          } else if (occupationBonus?.skills?.includes(skillKey)) {
+            add({ sourceId: 'occupation', sourceName: 'Occupation', type: 'competence', value: Number(occupationBonus.value || 2) || 0, origin: 'occupation' });
+            hasOccupationBonus = true;
+          }
         }
 
         // Feat / equipment / effect modifiers from ModifierEngine, unstacked (the ledger stacks them with everything else).
@@ -693,6 +710,7 @@ export class DerivedCalculator {
         const speciesBonus = sumOrigin('species');
         const featBonus = sumOrigin('modifierEngine');
         const stateBonus = sumOrigin('passiveState');
+        const occupationBonusValue = sumOrigin('occupation');
 
         // Determine if skill can be used untrained
         let canUseUntrained = skillDef.untrained;
@@ -892,7 +910,9 @@ export class DerivedCalculator {
           ? (thresholdFeatRules.useBestFortitudeOrWill ? Math.max(fortitudeTotal, willTotal) : willTotal)
           : fortitudeTotal;
         const damageThresholdAdjustment = (modifierMap['defense.damageThreshold'] || 0) + (thresholdFeatRules.flatBonus || 0);
-        let damageThreshold = thresholdDefenseBase + getDamageThresholdSizeBonus(actor) + damageThresholdAdjustment;
+        const damageThresholdSize = getDamageThresholdSizeBonus(actor);
+        let damageThreshold = thresholdDefenseBase + damageThresholdSize + damageThresholdAdjustment;
+        let damageThresholdHouseRule = 0;
 
         // OPTIONAL house rule (enableEnhancedMassiveDamage + modifyDamageThresholdFormula; not published RAW). Owner ruling F-CMB-003: add the selected level
         // modifier ONCE to the correctly calculated RAW threshold above (which already holds Fortitude/substituted defense, the size bonus and published
@@ -901,10 +921,21 @@ export class DerivedCalculator {
         if (enableEnhanced && modifyFormula) {
           const formulaType = safeGet('damageThresholdFormulaType', 'fullLevel');
           const enhancedHeroicLevel = Math.max(0, Number(heroicLevel) || 0);
-          damageThreshold += formulaType === 'halfLevel' ? Math.floor(enhancedHeroicLevel / 2) : enhancedHeroicLevel;
+          damageThresholdHouseRule = formulaType === 'halfLevel' ? Math.floor(enhancedHeroicLevel / 2) : enhancedHeroicLevel;
+          damageThreshold += damageThresholdHouseRule;
         }
 
         updates['system.derived.damageThreshold'] = damageThreshold;
+        // Display provenance only (unified Misc, P5C-RATCHET-AMEND-23): the exact terms summed above.
+        updates['system.derived.damageThresholdParts'] = {
+          basisLabel: thresholdFeatRules.useWillAsBase ? (thresholdFeatRules.useBestFortitudeOrWill && fortitudeTotal >= willTotal ? 'Fortitude' : 'Will') : 'Fortitude',
+          basis: thresholdDefenseBase,
+          size: damageThresholdSize,
+          modifiers: modifierMap['defense.damageThreshold'] || 0,
+          featFlat: thresholdFeatRules.flatBonus || 0,
+          houseRuleLevel: damageThresholdHouseRule,
+          total: damageThreshold
+        };
 
       } catch (err) {
         swseLogger.error(
@@ -983,7 +1014,9 @@ export class DerivedCalculator {
       const allTargets = [
         ...skillTargets,
         'defense.fortitude', 'defense.reflex', 'defense.will',
-        'hp.max', 'bab.total', 'initiative.total', 'grapple'
+        'hp.max', 'bab.total', 'initiative.total', 'grapple',
+        // Unified Misc display (P5C-RATCHET-AMEND-23): per-source ledgers for Damage Threshold and speed.
+        'defense.damageThreshold', 'speed.base'
       ];
       const modifierBreakdown = await ModifierEngine.buildModifierBreakdown(actor, allTargets, { signature: modifierSignature });
 
@@ -998,11 +1031,44 @@ export class DerivedCalculator {
       // Collect and apply derived overrides from PASSIVE DERIVED_OVERRIDE abilities
       // Overrides augment calculated values (ADD-only in Phase 3)
       const derivedOverrides = DerivedOverrideEngine.collectOverrides(actor);
+      // Display provenance only (unified Misc, P5C-RATCHET-AMEND-23): reset on EVERY computation, so a removed speed-granting ability
+      // leaves no stale contribution behind.
+      const speedContributions = [];
+      updates['system.derived.speedContributions'] = speedContributions;
+
+      // Movement (owner ruling SPD-RD-001; P5C-RATCHET-AMEND-24): armor and carried load restrict movement ONCE, through the single
+      // movement resolver, before DERIVED_OVERRIDE abilities add to it (they previously added to an unseeded total). A species with no
+      // printed land speed is left alone (no walk speed to restrict).
+      if (actor?.system?.speciesLandSpeedUnspecified !== true) {
+        try {
+          const sys = actor.system ?? {};
+          const baseSpeed = Number(sys.speed?.base ?? sys.speed?.value ?? (typeof sys.speed === 'number' ? sys.speed : undefined) ?? sys.movement?.walk ?? sys.movement?.speed ?? 6) || 0;
+          const movement = ModifierEngine.resolveMovement(actor, { baseSpeed });
+          updates['system.derived.speed'] = {
+            ...(actor.system?.derived?.speed && typeof actor.system.derived.speed === 'object' ? actor.system.derived.speed : {}),
+            base: movement.base, total: movement.total, walk: movement.walk, adjustment: movement.total - movement.base, mode: 'walk',
+            runMultiplier: movement.runMultiplier, canRun: movement.canRun, canFly: movement.canFly, overloaded: movement.overloaded,
+            exceedsCapacity: movement.exceedsCapacity, restriction: movement.mode,
+            // other printed modes, reduced by the same rule (a heavy load blocks flying); land-speed actors only, see the resolver
+            altModes: movement.modes, altModesBase: movement.modesBase, blockedModes: movement.blockedModes
+          };
+          speedContributions.push(...movement.contributions);
+        } catch (err) {
+          swseLogger.warn('DerivedCalculator: movement resolution failed; speed left as prepared', err);
+        }
+      }
       if (derivedOverrides.length > 0) {
-        DerivedOverrideEngine.apply(actor, derivedOverrides, updates);
+        DerivedOverrideEngine.apply(actor, derivedOverrides, updates, {
+          onApplied: ({ target, value, label }) => { if (['speed.base', 'speed', 'speed.total'].includes(target)) speedContributions.push({ label, value }); }
+        });
         swseLogger.debug(
           `[DerivedCalculator] Applied ${derivedOverrides.length} derived overrides to ${actor.name}`
         );
+      }
+      // Keep walk in step with the final total (overrides adjust total).
+      if (updates['system.derived.speed'] && typeof updates['system.derived.speed'] === 'object') {
+        updates['system.derived.speed'].walk = updates['system.derived.speed'].total;
+        updates['system.derived.speed'].adjustment = updates['system.derived.speed'].total - updates['system.derived.speed'].base;
       }
 
         swseLogger.debug(`DerivedCalculator computed for ${actor.name}`, { updates });

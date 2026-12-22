@@ -135,15 +135,11 @@
               <span>Focus</span>
             </label>
 
-            <label class="swse-concept-toolfield swse-concept-toolfield--compact swse-concept-toolfield--number">
-              <span>Misc</span>
-              <input type="number"
-                     class="misc-input {{skill.miscModClass}}"
-                     name="system.skills.{{skill.key}}.miscMod"
-                     value="{{skill.miscMod}}">
-            </label>
+            <div class="swse-concept-toolfield swse-concept-toolfield--compact swse-concept-toolfield--misc">
+              {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/panels/misc-column-cell.hbs" misc=skill.misc canEdit=@root.editable}}
+            </div>
 
-            <div class="swse-concept-skill-stat swse-concept-skill-stat--total" title="{{skill.selectedAbilityLabel}} {{numberFormat skill.breakdown.abilityMod decimals=0 sign=true}} + ½ level {{numberFormat skill.breakdown.halfLevel decimals=0 sign=true}} + trained {{numberFormat skill.breakdown.trained decimals=0 sign=true}} + focus {{numberFormat skill.breakdown.focus decimals=0 sign=true}} + misc {{numberFormat skill.breakdown.misc decimals=0 sign=true}} + armor {{numberFormat skill.breakdown.armor decimals=0 sign=true}}">
+            <div class="swse-concept-skill-stat swse-concept-skill-stat--total" title="{{skill.selectedAbilityLabel}} {{numberFormat skill.breakdown.abilityMod decimals=0 sign=true}} + ½ level {{numberFormat skill.breakdown.halfLevel decimals=0 sign=true}} + trained {{numberFormat skill.breakdown.trained decimals=0 sign=true}} + focus {{numberFormat skill.breakdown.focus decimals=0 sign=true}} + misc {{numberFormat skill.breakdown.misc decimals=0 sign=true}}">
               <span>Total</span>
               <strong class="{{skill.totalClass}}">{{numberFormat skill.total decimals=0 sign=true}}</strong>
             </div>
@@ -155,8 +151,7 @@
               <span>½ Lvl {{numberFormat skill.breakdown.halfLevel decimals=0 sign=true}}</span>
               {{#if skill.trained}}<span>Trained +5</span>{{/if}}
               {{#if skill.focused}}<span>Focus +5</span>{{/if}}
-              <span>Misc {{numberFormat skill.breakdown.misc decimals=0 sign=true}}</span>
-              {{#if skill.armorPenalty}}<span>Armor {{numberFormat skill.breakdown.armor decimals=0 sign=true}}</span>{{/if}}
+              <span title="{{skill.misc.tooltip}}">Misc {{numberFormat skill.breakdown.misc decimals=0 sign=true}}</span>
             </div>
           </div>
         </article>

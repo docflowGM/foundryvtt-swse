@@ -58,10 +58,12 @@
   "exceptions": [
     {
       "path": "scripts/actors/derived/derived-calculator.js",
-      "sha256": "cc8bc6ef1a56b291b3778612de2708bba7b94ac19afa5748bc77903e0a1c5cda",
-      "approvalRef": "P5C-RATCHET-AMEND-02",
-      "approvedBy": "project owner (ECG-008 protected correction authorized 2026-12-09)",
-      "reason": "Skill Engine cutover 1b+2 (34b7aa81b, certified under P5C-RATCHET-AMEND-01 at sha256 04534743f6c1882b34d21d8103b133151e3d166b3a727462d093821af80a446a) plus ECG-008 (P5C-RATCHET-AMEND-02): the Skill Focus contribution carries its printed competence type (Core p.88), so only the highest competence bonus to a skill applies."
+      "sha256": "0bfaa51f863541e3076e3a800b611bac554a2e426384cbb7c6862b9c7640b796",
+      "approvalRef": "P5C-RATCHET-AMEND-24",
+      "approvedBy": "project owner (conditional approval 2026-12-22 of the revised scope; conditions met: published size multipliers, heavy load at >= threshold, -10 kept while overloaded, Juggernaut for any armor, overloaded/over-capacity movement contract, other movement modes)",
+      "reason": "P5C-RATCHET-AMEND-24 (owner rulings SPD-RD-001..003, mechanical) on top of AMEND-23: system.derived.speed is seeded from the single movement resolver (armor and heavy-load restrictions applied once, running, flight, overloaded and over-capacity restrictions, restricted alternate modes) before DERIVED_OVERRIDE abilities add to it. AMEND-23 provenance behaviour preserved.",
+      "previousSha256": "631d41f3ad3ef6561370ebd2714fefeb3d0af637584ea8c7c571e1888d52dcd6",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-23"
     },
     {
       "path": "scripts/combat/rolls/enhanced-rolls.js",
@@ -135,10 +137,12 @@
     },
     {
       "path": "scripts/engine/effects/modifiers/ModifierEngine.js",
-      "sha256": "675f1bd64bc730d6a2d0cedb579a8e27b44aaae17408614020916b6750684fe8",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
-      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
-      "reason": "Cutover 1b+2 (34b7aa81b): skill modifiers aggregate through the skill ledger with the shared stacking authority."
+      "sha256": "31c863331c6504e13032dedb3f7fd4cf6774466951c55e23d67b442169c5be94",
+      "approvalRef": "P5C-RATCHET-AMEND-24",
+      "approvedBy": "project owner (conditional approval 2026-12-22 of the revised scope; conditions met: published size multipliers, heavy load at >= threshold, -10 kept while overloaded, Juggernaut for any armor, overloaded/over-capacity movement contract, other movement modes)",
+      "reason": "P5C-RATCHET-AMEND-24 (owner rulings SPD-RD-001..003, mechanical): the wrong, never-applied armor and encumbrance speed.base modifiers are removed (movement has one authority, the movement resolver); encumbrance skill penalties and Dexterity loss follow the corrected load state (heavy or worse: -10 to seven skills; Dexterity loss only when overloaded). AMEND-22 occupation label preserved.",
+      "previousSha256": "2f1fed1d7695d5f571f80ccd32adae36897be0219af7ed7398a2a8a8d5116ca4",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-22"
     },
     {
       "path": "scripts/engine/effects/modifiers/ModifierTypes.js",
@@ -158,10 +162,12 @@
     },
     {
       "path": "scripts/rolls/roll-config.js",
-      "sha256": "9d48ebe28192ce21f87c61cda33367d6ccb257320ad05a4e8d5943d62d76f2f6",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
-      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
-      "reason": "Cutover 1b+2 (34b7aa81b): Use the Force skill checks may Take 10 but never Take 20 (AUD-RQ-SKL-001, Core pp.60/77), mirroring the permission gate."
+      "sha256": "76df76716c0ce0517885acc670b63f22d8b8dda61a01d0033b0675ddb52199b8",
+      "approvalRef": "P5C-RATCHET-AMEND-22",
+      "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
+      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): ability pre-roll dialog accents use the established --swse-ability-* palette. Presentation only.",
+      "previousSha256": "9d48ebe28192ce21f87c61cda33367d6ccb257320ad05a4e8d5943d62d76f2f6",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
     },
     {
       "path": "scripts/rolls/skills-reference.js",
@@ -203,12 +209,12 @@
     },
     {
       "path": "scripts/actors/derived/defense-calculator.js",
-      "sha256": "d6c7f506136ee7e81ea56bc491fd0ead515326cd8184a4461846798a36b2d0e1",
-      "approvalRef": "P5C-RATCHET-AMEND-17",
-      "approvedBy": "project owner (ECG-003 Part B: separate draft approved and id reserved 2026-12-16; earlier approvals AMEND-06 and AMEND-07, ECG-025 2026-12-11)",
-      "previousSha256": "efd6382301bc96af5b21dfc6169e87d22571bb9e242699df2d4b97c84744b829",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-06",
-      "reason": "ECG-025 part A: flat-footed Reflex now also strips the dodge-typed share of the Reflex adjustment (timed Moving Target and any other dodge-typed EffectIntent/ModifierEngine Reflex bonus), per Core flat-footed rule that dodge bonuses are lost with the Dexterity bonus. Calculation only; no signature or middleware change. ECG-025 part C (P5C-RATCHET-AMEND-07), same file: ECG-025 part C: DefenseCalculator.getContextualReflexBonus collects attack-time contextual Reflex modifiers (Dodge, Mobility) from owned PASSIVE feats and evaluates them through PassiveState with typed stacking and Dex-denial; the static Reflex path is unchanged. AMEND-17 (ECG-003 Part B): _sumPassiveStateDefenseModifiers resolves the applicable PASSIVE/STATE defense modifiers through ModifierUtils.resolveStacking instead of a raw sum; the gating (context, predicates, dodge isolation) is unchanged."
+      "sha256": "ad6aff17e0b2cf9287861bc74a151b88353f3c7915f1d163dfe468b66d84723d",
+      "approvalRef": "P5C-RATCHET-AMEND-22",
+      "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
+      "previousSha256": "d6c7f506136ee7e81ea56bc491fd0ead515326cd8184a4461846798a36b2d0e1",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-17",
+      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek \u2014 Great Fortitude\"). Values and lookup order unchanged."
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
@@ -298,6 +304,15 @@
       "approvalRef": "P5C-RATCHET-AMEND-21",
       "approvedBy": "project owner clarified no geometry or spatial auto-adjudication 2026-12-18; draft pending acceptance",
       "reason": "Remove map-based Command Cover adjacency inference; only GM/player declared qualifying ally counts may generate the published cap-limited cover bonus."
+    },
+    {
+      "path": "scripts/engine/abilities/passive/derived-override-engine.js",
+      "sha256": "afa4301247c4d59f8c4c91999b9be3532fe034f0d31b0556419519ccd91f509f",
+      "approvalRef": "P5C-RATCHET-AMEND-23",
+      "approvedBy": "project owner (conditional approval 2026-12-22, conditions met: speed provenance reset every computation; effective clamped delta reported)",
+      "previousSha256": "75395526a3e89859a40c0d9eecb2ce1d798d93f93f6a7101b953e5dfb72812fd",
+      "previousApprovalRef": "baseline",
+      "reason": "P5C-RATCHET-AMEND-23 (display provenance only): apply() accepts an optional read-only onApplied callback reporting each override's EFFECTIVE change (after the existing zero/one floors) and source; _applyToTarget returns that change. Applied values and movement/HP floors are unchanged; no derived state is written here (A-03)."
     }
   ],
   "middlewareRegistrations": [

@@ -1,7 +1,6 @@
 <div class="summary-business-details prog-details-panel">
-  <div class="details-header">
+  <div class="details-header details-header--compact">
     <h2 class="details-title">Business Items</h2>
-    <div class="details-subtitle">Finalize the character record.</div>
   </div>
 
   <div class="prog-summary-section prog-summary-card">
@@ -34,13 +33,17 @@
   </div>
 
   <div class="prog-summary-section prog-summary-card">
-    <div class="prog-section-header"><span><i class="fas fa-image"></i> Portrait</span></div>
+    <div class="prog-section-header"><span><i class="fas fa-image"></i> Portrait <small class="prog-muted-copy">(optional)</small></span></div>
     {{#if summary.portrait}}
       <img class="prog-summary-portrait-preview" src="{{summary.portrait}}" alt="Character portrait" />
-      <p class="prog-muted-copy">Using the actor portrait, or the selected species portrait as a fallback.</p>
+      <p class="prog-muted-copy">{{#if summary.portraitStaged}}Applied when the character is created.{{else}}Using the actor portrait, or the species portrait as a fallback.{{/if}}</p>
     {{else}}
-      <p class="prog-placeholder">No portrait available.</p>
+      <p class="prog-placeholder">No portrait chosen.</p>
     {{/if}}
+    <div class="prog-random-name-buttons">
+      <button class="prog-btn prog-btn--small" data-action="summary-choose-portrait" type="button"><i class="fas fa-upload"></i> {{#if summary.portraitStaged}}Change Portrait{{else}}Choose Portrait{{/if}}</button>
+      {{#if summary.portraitStaged}}<button class="prog-btn prog-btn--small" data-action="summary-clear-portrait" type="button"><i class="fas fa-times"></i> Clear</button>{{/if}}
+    </div>
   </div>
 
   {{#if issuesSummary}}
@@ -51,7 +54,7 @@
       {{else if issuesSummary.hasErrors}}
         <i class="fas fa-exclamation-circle"></i><span class="prog-status-text">{{issuesSummary.errorCount}} Issue{{#unless (eq issuesSummary.errorCount 1)}}s{{/unless}} to Fix</span>
       {{else}}
-        <i class="fas fa-circle-notch"></i><span class="prog-status-text">Incomplete</span>
+        <i class="fas fa-circle-notch"></i><span class="prog-status-text">{{#if issuesSummary.finalizationStatus}}{{issuesSummary.finalizationStatus}}{{else}}Incomplete{{/if}}</span>
       {{/if}}
     </div>
     {{#if issuesSummary.hasErrors}}

@@ -113,7 +113,7 @@
           {{#each conceptLayout.talents.talentGroups as |group|}}
             <article class="swse-concept-action-group swse-concept-action-group--tree">
               <div class="swse-concept-action-group__header">
-                <strong>{{group.label}}</strong>
+                <strong>{{group.label}}{{#if group.subtitle}}<small class="swse-concept-action-group__subtitle" data-tree-resolution="{{group.resolution}}">{{group.subtitle}}</small>{{/if}}</strong>
                 <span>{{group.count}}</span>
               </div>
 
@@ -122,7 +122,7 @@
                   <div class="swse-concept-action-row swse-concept-action-row--talent">
                     <div class="swse-concept-action-row__copy">
                       <strong>{{talent.name}}</strong>
-                      <small>{{talent.description}}</small>
+                      <small>{{talent.description}}</small>{{#if talent.alsoInTrees.length}}<small class="swse-concept-action-row__also">Also in: {{#each talent.alsoInTrees}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</small>{{/if}}
                     </div>
                     <div class="swse-concept-action-row__actions">
                       {{#if talent.source}}<span class="swse-concept-chip swse-concept-chip--neutral">{{talent.source}}</span>{{/if}}

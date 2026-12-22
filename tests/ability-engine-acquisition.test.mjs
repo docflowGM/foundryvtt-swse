@@ -149,7 +149,7 @@ function nextId() {
 
 // ---------------------------------------------------------------------
 // 5. Force: Force Sensitivity is permanently blocked for droids; Force
-// Training requires Force Sensitivity and is not satisfied by merely
+// Training requires Force Sensitivity and trained Use the Force (PG-RD-002) and is not satisfied by merely
 // having a feat literally named "Force Training".
 // ---------------------------------------------------------------------
 {
@@ -178,11 +178,19 @@ function nextId() {
     'Having "Force Training" itself must not satisfy Force Training\'s "requires Force Sensitivity" prerequisite'
   );
 
+  // PG-RD-002 owner ruling 2026-12-21 (Core Rulebook p. 85): Force Training requires Force Sensitivity AND trained Use the Force.
+  // Force Sensitivity alone used to pass here; the ruling makes it insufficient.
   const withForceSensitivity = makeActor({ id: nextId(), items: [featItem('Force Sensitivity')] });
   assert.equal(
     AbilityEngine.evaluateAcquisition(withForceSensitivity, forceTrainingCandidate).legal,
+    false,
+    'Force Sensitivity without trained Use the Force must fail Force Training\'s prerequisite (PG-RD-002)'
+  );
+  const withBoth = makeActor({ id: nextId(), items: [featItem('Force Sensitivity')], skills: { useTheForce: { trained: true } } });
+  assert.equal(
+    AbilityEngine.evaluateAcquisition(withBoth, forceTrainingCandidate).legal,
     true,
-    'Owning Force Sensitivity must pass Force Training\'s prerequisite'
+    'Force Sensitivity plus trained Use the Force must pass Force Training\'s prerequisite'
   );
 }
 

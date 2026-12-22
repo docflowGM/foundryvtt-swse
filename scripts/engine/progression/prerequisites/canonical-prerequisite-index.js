@@ -9,6 +9,7 @@
  *  - Identity is the canonical compendium UUID of the item (embedded source link or compendium document); a display name is never a key.
  */
 import { sourceIdentityOf } from '/systems/foundryvtt-swse/scripts/data/talent-source-identity.js';
+import { skillDisplayLabel } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
 
 const FEAT_PACK = 'foundryvtt-swse.feats';
 const FEAT_UUID = /^Compendium\.foundryvtt-swse\.feats\.(?:Item\.)?([0-9a-zA-Z]{16}|[0-9a-f]{32})$/;
@@ -70,7 +71,7 @@ export function compiledLeafToRequirement(leaf, skillKeyOf = (id) => id) {
       if (members.length === 0 || members.some((m) => m === null)) return null;
       return { type: leaf.type, conditions: members };
     }
-    case 'skillTrained': { const key = skillKeyOf(leaf.skill); return key ? { type: 'skill', key, name: key, trained: true } : null; }
+    case 'skillTrained': { const key = skillKeyOf(leaf.skill); return key ? { type: 'skill', key, name: skillDisplayLabel(key) ?? skillDisplayLabel(leaf.skill) ?? key, trained: true } : null; }
     case 'attribute': return { type: 'ability', ability: leaf.ability, min: leaf.min };
     case 'bab': return { type: 'bab', min: leaf.min };
     case 'species': {

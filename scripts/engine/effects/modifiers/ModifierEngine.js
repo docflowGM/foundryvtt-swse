@@ -15,7 +15,7 @@ import { followsDroidRules, resolveDroidRulesProfile, componentMayContributeDroi
 import { legacyInstalledSystemsMayModify } from '/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-legacy-modifier-gate.js';
 import { ModifierType, ModifierSource, createModifier, isValidModifier } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierTypes.js";
 import ModifierUtils from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierUtils.js";
-import { EncumbranceEngine } from "/systems/foundryvtt-swse/scripts/engine/encumbrance/EncumbranceEngine.js";
+import { EncumbranceEngine, resolveMovement } from "/systems/foundryvtt-swse/scripts/engine/encumbrance/EncumbranceEngine.js";
 import { WeaponsEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/weapons-engine.js";
 import { StructuredRuleEvaluator } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/StructuredRuleEvaluator.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -1028,14 +1028,14 @@ export class ModifierEngine {
         // Type: competence (+2 to untrained checks)
         for (const skillKey of bonus.applicableSkills) {
           try {
-            // Key: "skill.skillName.untrained_competence"
-            // This allows skill calculators to specifically apply only to untrained checks
+            // Key: "skill.<skill>.untrained_competence". Materialized backgrounds store display names ("Treat Injury"); the skill ledger
+            // (DerivedCalculator) matches the target to its canonical key and consumes it only while the skill is untrained.
             const modifierTarget = `skill.${skillKey}.untrained_competence`;
 
             modifiers.push(createModifier({
               source: ModifierSource.BACKGROUND,
               sourceId: backgroundId,
-              sourceName: `${backgroundName} (Occupation)`,
+              sourceName: `${backgroundName} — Occupation`,
               target: modifierTarget,
               type: ModifierType.COMPETENCE,
               value: bonus.value,
@@ -1170,6 +1170,16 @@ export class ModifierEngine {
   }
 
   /**
+   * Movement as restricted by armor and carried load (owner rulings SPD-RD-001..003). The single movement resolver lives in
+   * EncumbranceEngine.js; this delegate is how actor-core (DerivedCalculator) reaches it without a new upward layer edge.
+   * @param {Actor} actor
+   * @param {{ baseSpeed: number, encumbrance?: object, modes?: object }} options
+   */
+  static resolveMovement(actor, options = {}) {
+    return resolveMovement(actor, options);
+  }
+
+  /**
    * Collect modifiers from encumbrance state
    * @private
    * @param {Actor} actor
@@ -1181,8 +1191,8 @@ export class ModifierEngine {
     try {
       const encState = EncumbranceEngine.calculateEncumbrance(actor);
 
-      // Only apply modifiers for heavy load or overloaded states
-      if (!encState || (encState.state !== 'heavy' && encState.state !== 'overloaded')) {
+      // Only heavy load or worse carries penalties (SPD-RD-001: -10 to seven skills; Dexterity loss only when overloaded).
+      if (!encState || !['heavy', 'overloaded', 'beyond'].includes(encState.state)) {
         return modifiers;
       }
 
@@ -1210,24 +1220,7 @@ export class ModifierEngine {
         }
       }
 
-      // Speed penalty (if applicable)
-      if (encState.speedMultiplier !== 1) {
-        try {
-          modifiers.push(createModifier({
-            source: ModifierSource.ENCUMBRANCE,
-            sourceId: `encumbrance.${encState.state}`,
-            sourceName: `Encumbrance (${encState.label})`,
-            target: 'speed.base',
-            type: ModifierType.PENALTY,
-            value: Math.round((encState.speedMultiplier - 1) * 100), // As percentage
-            enabled: true,
-            priority: 10,
-            description: `${encState.label} speed`
-          }));
-        } catch (err) {
-          swseLogger.warn(`Failed to create encumbrance speed modifier:`, err);
-        }
-      }
+      // Speed: resolved once by the movement resolver (SPD-RD-001); no percentage speed modifier here.
 
       // Meta-modifier for dexterity loss (special handling in DefenseCalculator)
       if (encState.removeDexToReflex === true) {
@@ -1370,7 +1363,6 @@ export class ModifierEngine {
       let hasImprovedArmoredDefense = isProficient && (talentFlags.improvedArmoredDefense === true || hasNamedTalent('Improved Armored Defense'));
       let hasArmorMastery = isProficient && (talentFlags.armorMastery === true || hasArmorSpecialistArmorMasteryItem);
       const hasSecondSkin = isProficient && hasNamedTalent('Second Skin');
-      const hasJuggernaut = isProficient && hasNamedTalent('Juggernaut');
 
       // ===== DEFENSE CONTRIBUTION =====
       // DefenseCalculator is the single source of truth for armor Reflex/Fortitude
@@ -1414,44 +1406,9 @@ export class ModifierEngine {
       // armorUsageEffects authority -- it also covers active Energy
       // Shields, which this equippedArmor lookup deliberately excludes.
 
-      // ===== SPEED PENALTY =====
-      let speedPenalty = armorSystem.speedPenalty || 0;
-      // Apply SWSE standard speed penalties if not specified
-      if (speedPenalty === 0) {
-        const baseSpeed = actor.system?.derivedSpeed?.base || actor.system?.speed || 6;
-        if (baseSpeed >= 6) {
-          if (armorType === 'medium') {
-            speedPenalty = -2;
-          } else if (armorType === 'heavy') {
-            speedPenalty = -4;
-          }
-        }
-      } else {
-        // Negate the penalty for modifier (which adds to speed)
-        speedPenalty = -speedPenalty;
-      }
-
-      if (hasJuggernaut) {
-        speedPenalty = 0;
-      }
-
-      if (speedPenalty !== 0) {
-        try {
-          modifiers.push(createModifier({
-            source: ModifierSource.ITEM,
-            sourceId: armorId,
-            sourceName: `${armorName} (Speed Penalty)`,
-            target: 'speed.base',
-            type: ModifierType.PENALTY,
-            value: speedPenalty, // Negative value
-            enabled: true,
-            priority: 30,
-            description: `${armorName} reduces speed by ${Math.abs(speedPenalty)} squares`
-          }));
-        } catch (err) {
-          swseLogger.warn(`Failed to create armor speed modifier:`, err);
-        }
-      }
+      // ===== SPEED =====
+      // Armor movement restriction is resolved once, with carried load, by resolveMovement in scripts/engine/encumbrance/EncumbranceEngine.js
+      // (owner ruling SPD-RD-001, P5C-RATCHET-AMEND-24). No speed.base modifier is emitted here (it was never applied and used the wrong values).
 
       // ===== LEGACY REFLEX EQUIPMENT BONUS (deprecated ambiguous field) =====
       // Also handled by resolveArmorData() and DefenseCalculator.  Keeping it in

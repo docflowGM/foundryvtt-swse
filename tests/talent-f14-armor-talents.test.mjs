@@ -60,12 +60,13 @@ assert.equal(await ref(mk({ items: [talent('Armor Mastery', soldierArmorMastery)
 const ik = await ref(mk({ items: [...proficient, talent('Armor Mastery', (d) => !soldierArmorMastery(d))] }));
 assert.equal(ik - base, 5, 'Armor Mastery (Imperial Knight): level + half armor bonus, no max-Dex change');
 
-// Juggernaut: medium armor Speed penalty removed for a proficient wearer only.
-const spd = async (a) => ((await DerivedCalculator.computeAll(a))['system.derived.modifiers'].all.filter((m) => m.target === 'speed.base' && m.sourceId === 'a1').reduce((n, m) => n + m.value, 0));
-assert.equal(await spd(mk({ items: proficient })), -2, 'medium armor reduces Speed by 2 for a proficient wearer without Juggernaut');
-assert.equal(await spd(mk({ items: [...proficient, talent('Juggernaut')] })), 0, 'Juggernaut removes the armor Speed penalty for a proficient wearer');
+// Juggernaut: the armor movement restriction is removed for a proficient wearer only. SPD-RD-001 (owner ruling 2026-12-22): medium armor
+// is three-quarters speed (6 -> 4), resolved once by the movement resolver and read from the derived speed (no speed.base modifier).
+const spd = async (a) => { const s = (await DerivedCalculator.computeAll(a))['system.derived.speed']; return s.total - s.base; };
+assert.equal(await spd(mk({ items: proficient })), -2, 'medium armor: 6 -> 4 for a proficient wearer without Juggernaut');
+assert.equal(await spd(mk({ items: [...proficient, talent('Juggernaut')] })), 0, 'Juggernaut removes the armor restriction for a proficient wearer');
 assert.equal(await spd(mk({ items: [talent('Juggernaut')] })), -2, 'Juggernaut does nothing for a non-proficient wearer');
-// Printed text also covers distance moved while Running; the engine has no separate run-distance armor penalty to remove (recorded: nothing to suppress).
+// Running: heavy armor limits running to 3x reduced speed and Juggernaut removes it (tests/spd-rd-001-movement-encumbrance.test.mjs).
 
 // Armored Spacer: DefenseCalculator treats an armored space suit as proficient (armor Fortitude equipment bonus, Second Skin / Armored Defense gating).
 const mkSuit = (items) => { const a = mk({ armorType: 'heavy', armor: { armorCheckPenalty: -5, armor: { checkPenalty: -5 } }, items }); a.items[1].name = 'Armored Space Suit'; return a; };

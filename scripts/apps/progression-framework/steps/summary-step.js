@@ -51,6 +51,7 @@ export class SummaryStep extends ProgressionStepPlugin {
       hpCalculation: { base: 0, modifiers: 0, total: 0, formula: '' },
     };
     this._characterName = '';
+    this._portraitImg = '';
     this._startingLevel = 1;
     this._isReviewComplete = false;
     this._renderAbort = null;
@@ -161,6 +162,20 @@ export class SummaryStep extends ProgressionStepPlugin {
         }, { signal });
       }
 
+      // Optional portrait: Foundry's FilePicker (browse or upload). The choice is staged in the draft only.
+      shell.element.querySelectorAll('[data-action="summary-choose-portrait"]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          this._openPortraitPicker(shell);
+        }, { signal });
+      });
+      shell.element.querySelectorAll('[data-action="summary-clear-portrait"]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          this._setStagedPortrait('', shell);
+        }, { signal });
+      });
+
       const randomNameBtn = shell.element.querySelector('.summary-step-random-name-btn');
       if (randomNameBtn) {
         randomNameBtn.addEventListener('click', async (e) => {
@@ -226,7 +241,8 @@ export class SummaryStep extends ProgressionStepPlugin {
 
     const orderedFeats = canonicallyOrderSelections(this._summary.featSelections);
     const orderedTalents = canonicallyOrderSelections(this._summary.talentSelections);
-    const validation = this.validate(context?.shell);
+    const readiness = this.getFinalizationReadiness(context?.shell);
+    const validation = readiness.validation;
     const issuesSummary = {
       hasErrors: validation.errors.length > 0,
       errorCount: validation.errors.length,
@@ -234,12 +250,8 @@ export class SummaryStep extends ProgressionStepPlugin {
       hasCaution: validation.warnings.caution.length > 0,
       cautionCount: validation.warnings.caution.length,
       cautions: validation.warnings.caution,
-      isReadyToFinalize: validation.isValid && this._isReviewComplete,
-      finalizationStatus: validation.isValid && this._isReviewComplete
-        ? 'Ready to create character'
-        : validation.errors.length > 0
-          ? `${validation.errors.length} error${validation.errors.length === 1 ? '' : 's'} to fix`
-          : 'Incomplete',
+      isReadyToFinalize: readiness.ready,
+      finalizationStatus: readiness.label,
     };
 
     return {
@@ -251,6 +263,22 @@ export class SummaryStep extends ProgressionStepPlugin {
       orderedFeats,
       orderedTalents,
       issuesSummary,
+    };
+  }
+
+  /**
+   * The ONE finalization-readiness contract for the Summary step (badge, footer, Confirm). Derived from validate() only -- never from
+   * render timing (the old `_isReviewComplete` flag was set after the DOM attached, so an earlier-rendered panel read "Incomplete").
+   * A blank character name is not blocking: finalization keeps the actor's current name (same policy as validate()).
+   */
+  getFinalizationReadiness(shell = null) {
+    const validation = this.validate(shell || this._lastShell);
+    const ready = validation.isValid;
+    return {
+      validation,
+      ready,
+      label: ready ? 'Ready to create character'
+        : validation.errors.length > 0 ? `${validation.errors.length} item${validation.errors.length === 1 ? '' : 's'} to resolve` : 'Incomplete',
     };
   }
 
@@ -331,7 +359,8 @@ export class SummaryStep extends ProgressionStepPlugin {
     return {
       selected: hasName ? [name] : [],
       count: hasName ? 1 : 0,
-      isComplete: this._isReviewComplete && hasName && this._startingLevel >= 1 && this._startingLevel <= 20 && !(this._creditsState.needsResolution && !this._creditsState.resolved),
+      // Same contract as the badge and Confirm: validate() (a blank name keeps the actor's current name and is not blocking).
+      isComplete: this.getFinalizationReadiness(this._lastShell).ready,
     };
   }
 
@@ -364,12 +393,14 @@ export class SummaryStep extends ProgressionStepPlugin {
   renderDetailsPanel(focusedItem, shell = null) {
     if (shell) this._lastShell = shell;
     if ((this._activeMode || 'chargen') === 'levelup') return this.renderDetailsPanelEmptyState();
-    const validation = this.validate(shell || this._lastShell);
+    const readiness = this.getFinalizationReadiness(shell || this._lastShell);
+    const validation = readiness.validation;
     const issuesSummary = {
       hasErrors: validation.errors.length > 0,
       errorCount: validation.errors.length,
       errors: validation.errors,
-      isReadyToFinalize: validation.isValid && this._isReviewComplete,
+      isReadyToFinalize: readiness.ready,
+      finalizationStatus: readiness.label,
     };
     return {
       template: 'systems/foundryvtt-swse/templates/apps/progression-framework/details-panel/summary-business-details.hbs',
@@ -423,7 +454,10 @@ export class SummaryStep extends ProgressionStepPlugin {
     this._summary.hpCalculation = this._computeStartingHP(selections.class, this._summary.attributes, shell.actor, selections.droid);
     this._summary.combatStats = this._buildCombatStats(selections.class, this._summary.attributes, this._summary.level, this._summary.hpCalculation.total);
     this._summary.classSkillLedger = this._buildClassSkillLedger(selections, projection);
-    this._summary.portrait = this._resolveSpeciesPortraitFromSummary(shell);
+    const stagedSurvey = shell.progressionSession.getSelection?.('survey') || shell.progressionSession.draftSelections?.survey || {};
+    this._portraitImg = typeof stagedSurvey?.portraitImg === 'string' ? stagedSurvey.portraitImg : (this._portraitImg || '');
+    this._summary.portraitStaged = !!this._portraitImg;
+    this._summary.portrait = this._portraitImg || this._resolveSpeciesPortraitFromSummary(shell);
   }
 
 
@@ -447,10 +481,14 @@ export class SummaryStep extends ProgressionStepPlugin {
     const trainedKeys = this._collectTrainedSkillKeysForLedger(selections, projection);
     const focusedKeys = this._collectFocusedSkillKeysForLedger(selections, projection);
 
+    const seenLabels = new Set();
     return Array.from(classSkillKeys)
       .map((key) => {
         const display = buildSkillDisplay(key);
         if (!display.label) return null;
+        // "Knowledge(all skills, taken individually)" already displays as "Knowledge" (skill-display.getSkillLabel); list it once.
+        if (seenLabels.has(display.label)) return null;
+        seenLabels.add(display.label);
         const isFocused = focusedKeys.has(display.key);
         const isTrained = trainedKeys.has(display.key) || isFocused;
         return {
@@ -1564,6 +1602,36 @@ export class SummaryStep extends ProgressionStepPlugin {
     return !normalized || normalized === 'actor' || normalized === 'new actor' || normalized === 'new character' || normalized === 'unnamed';
   }
 
+  _openPortraitPicker(shell) {
+    const FP = foundry?.applications?.apps?.FilePicker?.implementation ?? foundry?.applications?.apps?.FilePicker ?? globalThis.FilePicker;
+    if (!FP) {
+      ui?.notifications?.warn?.('The file picker is not available.');
+      return null;
+    }
+    try {
+      const picker = new FP({
+        type: 'image',
+        current: this._portraitImg || shell?.actor?.img || '',
+        callback: (path) => this._setStagedPortrait(path, shell),
+      });
+      picker.render?.(true) ?? picker.browse?.();
+      return picker;
+    } catch (err) {
+      swseLogger.warn('[SummaryStep] Portrait picker could not open', { error: err?.message });
+      ui?.notifications?.warn?.('You do not have permission to browse or upload images. Ask the GM to set your portrait.');
+      return null;
+    }
+  }
+
+  /** Stage (or clear) the chosen portrait in the draft; the actor is untouched until finalization. */
+  _setStagedPortrait(path, shell) {
+    this._portraitImg = typeof path === 'string' ? path.trim() : '';
+    this._summary.portraitStaged = !!this._portraitImg;
+    this._summary.portrait = this._portraitImg || this._resolveSpeciesPortraitFromSummary(shell);
+    this._commitBusinessItems(shell);
+    shell?.requestRender?.({ preserveScroll: true, reason: 'summary-portrait' });
+  }
+
   _resolveSpeciesPortraitFromSummary(shell) {
     const actorImg = String(shell?.actor?.img || '').trim();
     const hasCustomActorImg = actorImg && !actorImg.includes('mystery-man') && !actorImg.includes('icons/svg');
@@ -1646,6 +1714,8 @@ export class SummaryStep extends ProgressionStepPlugin {
     const payload = {
       ...(currentSurvey && typeof currentSurvey === 'object' ? currentSurvey : {}),
       characterName: resolvedName || '',
+      // Optional portrait chosen on this step: staged in the draft, applied by the finalizer at Confirm (never written earlier).
+      portraitImg: this._portraitImg || '',
       startingLevel: this._startingLevel || 1,
       startingCredits: this._creditsState?.resolved ? Number(this._creditsState.amount || 0) : 0,
       startingCreditsResolved: !!this._creditsState?.resolved,

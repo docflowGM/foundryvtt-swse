@@ -330,7 +330,9 @@ export function hydrateProfile(profile, record, { provenance = [] } = {}) {
   const abilityMods = Object.fromEntries(ABILITIES.map(k => [k.toLowerCase(), baseMods[k]]));
   const abilityText = ABILITIES.filter(k => baseMods[k]).sort((a, b) => baseMods[b] - baseMods[a])
     .map(k => `${baseMods[k] > 0 ? '+' : ''}${baseMods[k]} ${k[0] + k.slice(1).toLowerCase()}`).join(', ');
-  // "Fly 6 squares (hover)": the hover flight type is recorded with the same speed, as the existing species records do.
+  // "Fly 6 squares (hover)": the hover flight type is recorded with the same speed, as the existing species records do. Contract
+  // (SPD-RD-004): a species hover/glide entry recorded ALONGSIDE fly is that fly speed's flight type, not independent hovering;
+  // the movement resolver blocks it with fly under a heavy load. Independent hovering is recorded without a fly speed.
   const hoverPrinted = /\(hover\)/i.test((profile.sourceNotes ?? []).join(' '));
   const movement = { walk: landUnspecified ? null : m.land, swim: m.swim ?? null, fly: m.fly ?? null, climb: null, hover: hoverPrinted ? (m.fly ?? null) : null, glide: null, burrow: null, bySize: {} };
 

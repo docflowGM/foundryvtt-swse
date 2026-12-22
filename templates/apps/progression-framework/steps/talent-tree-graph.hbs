@@ -1,3 +1,15 @@
+{{#*inline "talentChainNodes"}}
+  <ul class="talent-chain__list">
+    {{#each nodes}}
+    <li class="talent-chain__node" style="--chain-depth: {{depth}};">
+      <button type="button" class="talent-chain__item" data-action="focus-talent" data-talent-id="{{id}}" title="{{lockReason}}" aria-label="Inspect locked talent {{name}}">
+        <i class="fa-solid fa-lock" aria-hidden="true"></i> <span>{{name}}</span>
+      </button>
+      {{#if children.length}}{{> talentChainNodes nodes=children}}{{/if}}
+    </li>
+    {{/each}}
+  </ul>
+{{/inline}}
 {{!-- Talent Planner (Stage 2) --}}
 <div class="talent-work-surface talent-stage-graph talent-planner-stage talent-planner-stage--{{viewMode}} talent-holomap-stage {{visualThemeClass}}">
   {{#if navigationBanner}}
@@ -18,7 +30,7 @@
         <span>{{selectedTreeName}}</span>
       </h3>
       <p class="talent-graph-header__subtitle">
-{{visualSignal}} · {{visualMotion}} · {{localize "SWSE.Progression.Talent.Stage.MapInstructions"}}
+{{localize "SWSE.Progression.Talent.Stage.MapInstructions"}}
       </p>
     </div>
 
@@ -69,7 +81,6 @@
               {{#if ../showTalentListDescriptions}}<p>{{summary}}</p>{{/if}}
               <div class="talent-choice-card__meta">
                 {{#if isSuggestedTalent}}<span class="talent-choice-badge talent-choice-badge--suggested"><i class="fa-solid fa-star"></i> {{recommendationLabel}}</span>{{/if}}
-                <span class="talent-choice-badge talent-choice-badge--available">{{localize "SWSE.Progression.Common.Legal"}}</span>
                 {{#if isSelected}}<span class="talent-choice-badge talent-choice-badge--selected">{{localize "SWSE.Progression.Common.Pending"}}</span>{{/if}}
                 {{#if chosenElsewhere}}<span class="talent-choice-badge talent-choice-badge--locked">{{localize "SWSE.Progression.Talent.Stage.AlreadyPicked"}}</span>{{/if}}
                 {{#if isActorOwned}}<span class="talent-choice-badge talent-choice-badge--locked">{{localize "SWSE.Progression.Common.Known"}}</span>{{/if}}
@@ -78,6 +89,12 @@
                 {{#if recommendationReason}}
                 <p class="talent-choice-card__recommendation">{{recommendationReason}}</p>
                 {{/if}}
+              {{/if}}
+              {{#if chain.length}}
+              <details class="talent-chain">
+                <summary class="talent-chain__summary"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Leads to {{chain.length}}</summary>
+                {{> talentChainNodes nodes=chain}}
+              </details>
               {{/if}}
             </div>
             <button class="talent-choice-card__choose progression-option-card__select" data-action="commit-item" data-item-id="{{id}}" type="button"
@@ -152,7 +169,7 @@
         </div>
         <div class="talent-legend-item">
           <span class="talent-legend-swatch talent-legend-swatch--available"></span>
-          <span class="talent-legend-label">{{localize "SWSE.Progression.Common.Legal"}}</span>
+          <span class="talent-legend-label">Available</span>
         </div>
         <div class="talent-legend-item">
           <span class="talent-legend-swatch talent-legend-swatch--pending"></span>

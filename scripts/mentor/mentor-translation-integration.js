@@ -65,7 +65,8 @@ export class MentorTranslationIntegration {
       topic = 'default',
       onComplete = () => {},
       force = false,
-      signal = null
+      signal = null,
+      durationMs = null
     } = options;
 
     if (signal?.aborted) return container;
@@ -147,6 +148,7 @@ export class MentorTranslationIntegration {
       container,
       preset,
       signal,
+      durationMs,
       onComplete: () => {
         // Add data attributes for tracking
         container.dataset.mentor = mentor;

@@ -41,32 +41,10 @@
                      value="{{ability.base}}">
             </label>
 
-            <label class="swse-concept-ability-field">
-              <span>{{#if @root.isDroidActor}}Chassis{{else}}Species{{/if}}</span>
-              <input type="number"
-                     data-field="racial"
-                     title="{{#if @root.isDroidActor}}Edit the persisted chassis adjustment.{{else}}Edit the persisted species/racial adjustment.{{/if}}"
-                     name="system.attributes.{{ability.key}}.racial"
-                     value="{{ability.racial}}">
-            </label>
-
-            <label class="swse-concept-ability-field">
-              <span>Misc</span>
-              <input type="number"
-                     data-field="enhancement"
-                     title="Edit the persisted misc/enhancement adjustment."
-                     name="system.attributes.{{ability.key}}.enhancement"
-                     value="{{ability.enhancement}}">
-            </label>
-
-            <label class="swse-concept-ability-field">
-              <span>Temp</span>
-              <input type="number"
-                     data-field="temp"
-                     title="Edit the temporary ability adjustment."
-                     name="system.attributes.{{ability.key}}.temp"
-                     value="{{ability.temp}}">
-            </label>
+            {{!-- Unified Misc: Base + Misc = Total. Species, enhancement and temporary adjustments, each with its source. --}}
+            <div class="swse-concept-ability-field swse-concept-ability-field--misc">
+              {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/panels/misc-column-cell.hbs" misc=ability.misc canEdit=@root.editable}}
+            </div>
 
             <div class="swse-concept-ability-result">
               <span>Total</span>
