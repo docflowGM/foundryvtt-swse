@@ -48,8 +48,40 @@ function coerce(type, raw) {
  *   | {ok:true, launcher:string}
  *   | {ok:false, code:string, message:string}}
  */
+const HTML_ENTITIES = Object.freeze({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'", nbsp: ' ' });
+
+/**
+ * The plain text of a chat message as Foundry itself reads it. Since v14 the chat input is a rich editor and
+ * ChatLog.processMessage passes the chatMessage hook the message as HTML (e.g. "<p>/testbot</p>"); Foundry's own
+ * ChatLog.parse turns <br> into newlines and matches on the text content. Without the same normalization every SWSE
+ * command was "not a valid chat message command" on Foundry 14. Plain text (v13) passes through unchanged.
+ */
+export function chatMessageText(message) {
+  const raw = String(message ?? '');
+  if (!/[<&]/.test(raw)) return raw.replace(/\u00a0/g, ' ');
+  const doc = globalThis.document;
+  if (doc?.createElement) {
+    const template = doc.createElement('template');
+    template.innerHTML = raw;
+    template.content.querySelectorAll('br').forEach((br) => br.replaceWith('\n'));
+    return String(template.content.textContent ?? '').replace(/\u00a0/g, ' ');
+  }
+  // DOM-free fallback (offline tests): same result for the shapes the editor produces.
+  return raw
+    .replace(/<br\b[^>]*>/gi, '\n')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, (m, e) => {
+      const k = e.toLowerCase();
+      if (Object.hasOwn(HTML_ENTITIES, k)) return HTML_ENTITIES[k];
+      if (k.startsWith('#x')) return String.fromCodePoint(parseInt(k.slice(2), 16));
+      if (k.startsWith('#')) return String.fromCodePoint(parseInt(k.slice(1), 10));
+      return m;
+    })
+    .replace(/\u00a0/g, ' ');
+}
+
 export function parseCommandLine(text) {
-  const line = String(text ?? '').trim();
+  const line = chatMessageText(text).trim();
   if (!line.startsWith('/')) return { ok: false, code: 'NOT_A_COMMAND', message: 'Not a command.' };
   if (line.length > MAX_COMMAND_LENGTH) return { ok: false, code: 'TOO_LONG', message: `Command exceeds ${MAX_COMMAND_LENGTH} characters.` };
   const tokens = tokenize(line);

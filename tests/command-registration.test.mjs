@@ -19,6 +19,19 @@ globalThis.ChatMessage = { create: async (d) => d, getSpeaker: () => ({ alias: '
 const hook = registered[0].fn;
 for (const text of ['hello table', '/r 1d20', '/roll 2d6+3', '/gmroll 1d20', '/w gm hi', '/me waves', '/macro x', '']) assert.equal(hook({}, text), undefined, `${JSON.stringify(text)} is not claimed`);
 for (const text of ['/swse help', '/swse nonsense', '/levelup', '/skill stealth', '/dice', '/testbot']) assert.equal(hook({}, text), false, `${text} is claimed and suppressed`);
+// Foundry v14: the chat editor hands the hook HTML ("<p>/testbot</p>"; Foundry's own ChatLog.parse reads its text content).
+// Before normalization every SWSE command fell through and Foundry threw "/testbot is not a valid chat message command".
+for (const text of ['<p>hello table</p>', '<p>/r 1d20</p>', '<p>/roll 2d6+3</p>', '<p>/w gm hi</p>', '<p></p>', '<p><br></p>']) assert.equal(hook({}, text), undefined, `${JSON.stringify(text)} is not claimed (v14)`);
+for (const text of ['<p>/swse help</p>', '<p>/levelup</p>', '<p>/skill stealth</p>', '<p>/dice</p>', '<p>/testbot</p>', '<p>/testbot&nbsp;</p>', '<p>/testbot\u00a0</p>']) assert.equal(hook({}, text), false, `${JSON.stringify(text)} is claimed and suppressed (v14)`);
+{
+  const { chatMessageText, parseCommandLine } = await import('/systems/foundryvtt-swse/scripts/commands/command-parser.js');
+  assert.equal(chatMessageText('/testbot'), '/testbot', 'v13 plain text unchanged');
+  assert.equal(chatMessageText('<p>/swse help</p>'), '/swse help');
+  assert.equal(chatMessageText('<p>/swse <strong>help</strong></p>'), '/swse help', 'inline formatting does not split the command');
+  assert.equal(chatMessageText('<p>a &amp; b &lt;c&gt; &#39;d&#39;</p>'), "a & b <c> 'd'", 'entities decoded like the DOM');
+  assert.equal(chatMessageText('<p>line1<br>line2</p>'), 'line1\nline2', '<br> becomes a newline, as in Foundry\'s parse');
+  assert.deepEqual(parseCommandLine('<p>/testbot</p>'), parseCommandLine('/testbot'), 'HTML and plain forms parse identically');
+}
 
 // runner/launcher registration is name-keyed: a second registration replaces rather than stacks
 const a = async () => ({ cancelled: true }); const b = async () => ({ cancelled: false });
