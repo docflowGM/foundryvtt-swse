@@ -5,6 +5,7 @@
  * Tracks which skills have been trained through progression (not miscmod).
  */
 
+import { backgroundClassSkillKeys } from "/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 // F-ACT-001: late-bound ActorEngine. A static import here closes the 13-file derived-calculator/ModifierEngine/ActorEngine import cycle; every use is
 // inside an async method, so the module is resolved on first write instead (ES module cache: one load).
@@ -106,7 +107,8 @@ export const SkillState = {
      * Safe accessor: returns empty array if not present
      */
     getBackgroundClassSkills(actor) {
-        return actor.system?.backgroundClassSkills || [];
+        const flags = actor?.flags?.['foundryvtt-swse'] || {};
+        return backgroundClassSkillKeys({ classSkills: flags.backgroundClassSkills, ledger: flags.backgroundLedger });
     },
 
     /**

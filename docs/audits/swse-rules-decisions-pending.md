@@ -6016,3 +6016,23 @@ Hovering and gliding do not universally count as flying; use the published mecha
 - Not a rules question. A droid's speed comes from its single speed value; the locomotion type (`system.droidSystems.locomotion`: walking, wheeled, tracked, hovering, flying, …) is never consulted by derived speed.
 - Consequence: a hovering droid gets the ordinary three-quarters reduction, which matches SPD-RD-004 rule 2. A flying droid's speed is not recognised as a fly speed, so the heavy-load flight prohibition (rule 1) is **not enforced** for flying-locomotion droids.
 - Follow-up: expose the primary locomotion's mode to the movement resolver (droid-actor / DerivedCalculator) and block it like `fly`. Altitude and terrain limits for hovering remain table-resolved. Status: OPEN (engineering).
+
+## BG-RQ-001: which skills a background's "Knowledge (Any)" grants (opened 2026-12-22, Yarek level 1–4 review)
+
+| Field | Record |
+|---|---|
+| Decision ID | BG-RQ-001 |
+| Rules domain | Backgrounds / class skills |
+| Feature | "Knowledge (Any)" in a background's relevant skills: Academic (occupation), Alderaan Origin (planet) |
+| Source | `data/backgrounds.json` records; the printed page is not recorded there and has not been checked |
+| Evidence | The records list "Knowledge (Any)" as one relevant skill and give a number of skills to choose (Academic 1, Alderaan Origin 2). They do not say whether the player names one Knowledge skill |
+| Confirmed behavior | The player chooses from the background's relevant skills, and the chosen skill becomes a class skill |
+| Unresolved question | When the player chooses "Knowledge (Any)", do all seven Knowledge skills become class skills, or only one that the player names? |
+| Options | (a) all seven, as the Skills step already treated the choice before this change; (b) one named Knowledge skill |
+| Recommended ruling | None |
+| Implementation impact | The saved class skills now match what the Skills step already offered (a). No new choice was added. Option (b) would need a Knowledge picker in the Background step |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
+The class wording `Knowledge(all skills, taken individually)` is not part of this question: it names every Knowledge skill.
