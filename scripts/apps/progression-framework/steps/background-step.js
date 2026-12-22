@@ -10,6 +10,7 @@
  * Integrates with BackgroundRegistry and backgroundSelectionCount house rule.
  */
 
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { BackgroundRegistry } from '/systems/foundryvtt-swse/scripts/registries/background-registry.js';
 import { normalizeBackground } from '/systems/foundryvtt-swse/scripts/engine/progression/helpers/step-normalizers.js';
@@ -141,7 +142,7 @@ export class BackgroundStep extends ProgressionStepPlugin {
 
 
 async onDataReady(shell) {
-  if (!shell.element) return;
+  if (!progressionRoot(shell)) return;
 
   this._renderAbort?.abort();
   this._renderAbort = new AbortController();
@@ -171,9 +172,9 @@ async onDataReady(shell) {
     shell.requestRender({ preserveScroll: true, reason: 'background-step:onSort', regions: ['work-surface', 'utility'] });
   };
 
-  shell.element.addEventListener('prog:utility:search', onSearch, { signal });
-  shell.element.addEventListener('prog:utility:filter', onFilter, { signal });
-  shell.element.addEventListener('prog:utility:sort', onSort, { signal });
+  progressionRoot(shell).addEventListener('prog:utility:search', onSearch, { signal });
+  progressionRoot(shell).addEventListener('prog:utility:filter', onFilter, { signal });
+  progressionRoot(shell).addEventListener('prog:utility:sort', onSort, { signal });
 }
 
 async onStepExit(shell) {

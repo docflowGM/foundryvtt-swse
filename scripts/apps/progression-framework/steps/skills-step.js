@@ -11,6 +11,7 @@
  * - allowedCount: number (max allowed for this character)
  */
 
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { normalizeSkills } from '/systems/foundryvtt-swse/scripts/engine/progression/helpers/step-normalizers.js';
 import { getStepGuidance, handleAskMentor, handleAskMentorWithSuggestions, handleAskMentorWithPicker } from './mentor-step-integration.js';
@@ -288,7 +289,7 @@ try {
   }
 
   async onDataReady(shell) {
-    if (!shell.element) return;
+    if (!progressionRoot(shell)) return;
 
     // Clean up old listeners before attaching new ones
     this._renderAbort?.abort();
@@ -296,7 +297,7 @@ try {
     const { signal } = this._renderAbort;
 
     // Wire skill checkboxes
-    const skillCheckboxes = shell.element.querySelectorAll('.skills-step-skill-checkbox');
+    const skillCheckboxes = progressionRoot(shell).querySelectorAll('.skills-step-skill-checkbox');
     skillCheckboxes.forEach(checkbox => {
       checkbox.addEventListener('change', async (e) => {
         e.preventDefault();
@@ -309,7 +310,7 @@ try {
       }, { signal });
     });
 
-    const trainButtons = shell.element.querySelectorAll('.skills-step-train-btn');
+    const trainButtons = progressionRoot(shell).querySelectorAll('.skills-step-train-btn');
     trainButtons.forEach(btn => {
       btn.addEventListener('click', async (e) => {
         e.preventDefault();
@@ -321,7 +322,7 @@ try {
       }, { signal });
     });
 
-    const untrainButtons = shell.element.querySelectorAll('.skills-step-untrain-btn');
+    const untrainButtons = progressionRoot(shell).querySelectorAll('.skills-step-untrain-btn');
     untrainButtons.forEach(btn => {
       btn.addEventListener('click', async (e) => {
         e.preventDefault();
@@ -333,7 +334,7 @@ try {
       }, { signal });
     });
 
-    const resetBtn = shell.element.querySelector('.skills-step-reset-btn');
+    const resetBtn = progressionRoot(shell).querySelector('.skills-step-reset-btn');
     if (resetBtn) {
       resetBtn.addEventListener('click', async (e) => {
         e.preventDefault();

@@ -5,6 +5,7 @@
  * Level-up: delta review surface showing only what changed.
  */
 
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionEconomyPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js';
 import { getMannequinProjection } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mannequin/mannequin-builder.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
@@ -123,9 +124,13 @@ export class SummaryStep extends ProgressionStepPlugin {
     shell.mentor.askMentorEnabled = true;
   }
 
+  /** These controls are bound to the elements themselves, and every repaint replaces the elements, so bind them after every paint. */
+  async afterRender(shell) { return this.onDataReady(shell); }
+  async afterDetailsRender(shell) { return this.onDataReady(shell); }
+
   async onDataReady(shell) {
     this._lastShell = shell || this._lastShell || null;
-    if (!shell.element) return;
+    if (!progressionRoot(shell)) return;
 
     this._renderAbort?.abort();
     this._renderAbort = new AbortController();
@@ -133,7 +138,7 @@ export class SummaryStep extends ProgressionStepPlugin {
     const mode = shell?.mode || 'chargen';
 
     if (mode !== 'levelup') {
-      const nameInput = shell.element.querySelector('.summary-step-name-input');
+      const nameInput = progressionRoot(shell).querySelector('.summary-step-name-input');
       if (nameInput) {
         nameInput.value = this._characterName || '';
         nameInput.addEventListener('input', (e) => {
@@ -145,7 +150,7 @@ export class SummaryStep extends ProgressionStepPlugin {
         }, { signal });
       }
 
-      const levelInput = shell.element.querySelector('.summary-step-level-input');
+      const levelInput = progressionRoot(shell).querySelector('.summary-step-level-input');
       if (levelInput) {
         levelInput.value = this._startingLevel;
         levelInput.addEventListener('input', (e) => {
@@ -163,20 +168,20 @@ export class SummaryStep extends ProgressionStepPlugin {
       }
 
       // Optional portrait: Foundry's FilePicker (browse or upload). The choice is staged in the draft only.
-      shell.element.querySelectorAll('[data-action="summary-choose-portrait"]').forEach((btn) => {
+      progressionRoot(shell).querySelectorAll('[data-action="summary-choose-portrait"]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           this._openPortraitPicker(shell);
         }, { signal });
       });
-      shell.element.querySelectorAll('[data-action="summary-clear-portrait"]').forEach((btn) => {
+      progressionRoot(shell).querySelectorAll('[data-action="summary-clear-portrait"]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           this._setStagedPortrait('', shell);
         }, { signal });
       });
 
-      const randomNameBtn = shell.element.querySelector('.summary-step-random-name-btn');
+      const randomNameBtn = progressionRoot(shell).querySelector('.summary-step-random-name-btn');
       if (randomNameBtn) {
         randomNameBtn.addEventListener('click', async (e) => {
           e.preventDefault();
@@ -190,7 +195,7 @@ export class SummaryStep extends ProgressionStepPlugin {
         }, { signal });
       }
 
-      const randomDroidNameBtn = shell.element.querySelector('.summary-step-random-droid-name-btn');
+      const randomDroidNameBtn = progressionRoot(shell).querySelector('.summary-step-random-droid-name-btn');
       if (randomDroidNameBtn) {
         randomDroidNameBtn.addEventListener('click', async (e) => {
           e.preventDefault();
@@ -205,7 +210,7 @@ export class SummaryStep extends ProgressionStepPlugin {
       }
     }
 
-    const editButtons = shell.element.querySelectorAll('.summary-step-edit-btn');
+    const editButtons = progressionRoot(shell).querySelectorAll('.summary-step-edit-btn');
     editButtons.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -667,7 +672,7 @@ export class SummaryStep extends ProgressionStepPlugin {
       steps: shell.steps || [],
       stepData: shell.stepData || {},
       mentor: shell.mentor || {},
-      sessionId: shell.element?.dataset?.sessionId || 'levelup-review',
+      sessionId: progressionRoot(shell)?.dataset?.sessionId || 'levelup-review',
     }, actor);
 
     this._levelupSummary = {
@@ -902,7 +907,7 @@ export class SummaryStep extends ProgressionStepPlugin {
         steps: shell.steps || [],
         stepData: shell.stepData || {},
         mentor: shell.mentor || {},
-        sessionId: shell.element?.dataset?.sessionId || 'levelup-review',
+        sessionId: progressionRoot(shell)?.dataset?.sessionId || 'levelup-review',
       }, { previewKey: `levelup-summary:${actor.id}` });
       return projection?.stale ? null : projection;
     } catch (err) {
@@ -1650,7 +1655,7 @@ export class SummaryStep extends ProgressionStepPlugin {
   }
 
   _readCharacterNameFromDom(shell = null) {
-    const root = shell?.element || this._lastShell?.element || null;
+    const root = progressionRoot(shell) || progressionRoot(this._lastShell) || null;
     const input = root?.querySelector?.('.summary-step-name-input');
     return input ? String(input.value || '').trim() : '';
   }
@@ -1669,7 +1674,7 @@ export class SummaryStep extends ProgressionStepPlugin {
     const name = String(value || '').trim();
     this._characterName = name;
     this._summary.name = name;
-    const root = shell?.element || this._lastShell?.element || null;
+    const root = progressionRoot(shell) || progressionRoot(this._lastShell) || null;
     const input = root?.querySelector?.('.summary-step-name-input');
     if (input && input.value !== value) input.value = value || '';
     if (options.commit === true) this._commitBusinessItems(shell || this._lastShell);
@@ -1677,7 +1682,7 @@ export class SummaryStep extends ProgressionStepPlugin {
   }
 
   _syncBusinessItemsFromDom(shell = null, options = {}) {
-    const root = shell?.element || this._lastShell?.element || null;
+    const root = progressionRoot(shell) || progressionRoot(this._lastShell) || null;
     const input = root?.querySelector?.('.summary-step-name-input') || null;
     if (input) {
       this._setCharacterName(input.value, shell, { commit: false });

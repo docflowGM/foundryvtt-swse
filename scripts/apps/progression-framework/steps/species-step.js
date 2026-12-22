@@ -6,6 +6,7 @@
  * Manages utility bar search/filter/sort.
  */
 
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { buildOptionCardAction } from '../shell/option-card-action.js';
 import { SpeciesRegistry } from '/systems/foundryvtt-swse/scripts/engine/registries/species-registry.js';
@@ -181,7 +182,7 @@ export class SpeciesStep extends ProgressionStepPlugin {
   }
 
   async onDataReady(shell) {
-    const root = shell.getRootElement?.() ?? shell.element;
+    const root = progressionRoot(shell);
     if (!root) return;
 
     // Clean up old listeners before attaching new ones

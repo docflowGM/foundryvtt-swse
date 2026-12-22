@@ -12,6 +12,7 @@
  *
  * Level 1 (this class) and Multiclass (MulticlassSurveyStep) are wired. Prestige uses its own controller when cut over.
  */
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { getStepMentorObject } from './mentor-step-integration.js';
 import { resolveMentorPortraitPath } from '/systems/foundryvtt-swse/scripts/engine/mentor/mentor-dialogues.js';
@@ -96,7 +97,7 @@ export class MentorSurveyStep extends ProgressionStepPlugin {
   }
 
   async onDataReady(shell) {
-    if (!shell?.element) return;
+    if (!progressionRoot(shell)) return;
     this._renderAbort?.abort();
     this._renderAbort = new AbortController();
     // MENTOR SIDECAR: deliberately not awaited. The Aurebesh reveal is cosmetic and must never hold the render lock.
@@ -104,14 +105,14 @@ export class MentorSurveyStep extends ProgressionStepPlugin {
   }
 
   async _renderInlineTranslation(shell) {
-    if (!shell?.element) return;
+    if (!progressionRoot(shell)) return;
     const v = this._ctl?.view?.() || {};
     if (v.view?.neutralFrame === true) return; // no Mentor voice treatment (Aurebesh reveal keyed to a Mentor) on an unattributed frame
     const key = `${v.phase}_${v.view?.questionId ?? ''}_${v.view?.page?.index ?? 0}`;
     if (this._lastTranslationKey === key) return;
     this._lastTranslationKey = key;
     const signal = this._renderAbort?.signal ?? null;
-    const elements = [...shell.element.querySelectorAll('[data-l1-survey-dialogue-text]')];
+    const elements = [...progressionRoot(shell).querySelectorAll('[data-l1-survey-dialogue-text]')];
     // Survey pacing: the whole question decodes in about SURVEY_REVEAL_MS, shared across its lines by length.
     const totalChars = elements.reduce((n, el) => n + (el?.textContent?.trim()?.length || 0), 0) || 1;
     for (const element of elements) {
@@ -140,7 +141,7 @@ export class MentorSurveyStep extends ProgressionStepPlugin {
     switch (action) {
       case 'msurvey-choose': changed = ctl.choose(ds.questionId, ds.optionId, seq); break;
       case 'msurvey-submit-many': { // multi-select stage: the toggled options are read from the DOM; the controller re-validates them
-        const picked = [...(shell?.element?.querySelectorAll?.('[data-multi-option].is-selected') ?? [])].map((el) => el.dataset.optionId);
+        const picked = [...(progressionRoot(shell)?.querySelectorAll?.('[data-multi-option].is-selected') ?? [])].map((el) => el.dataset.optionId);
         changed = ctl.chooseMany(ds.questionId, picked, seq); break;
       }
       case 'msurvey-toggle': { // UI-only: no survey state changes until the selection is submitted
