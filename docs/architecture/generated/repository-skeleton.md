@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `d71f2380eecd4cfa33c7987fa9ca65ac59e86c18707e79afd992bcbe3ab5977f`
-- Tracked files: **8790**; directories: **682**; graph nodes: **8561**; graph edges: **30289**
+- Source tree digest: `dc27697f9116e6e44917044576971996fe54a08387c7e26c9451cf0314aed379`
+- Tracked files: **8791**; directories: **682**; graph nodes: **8562**; graph edges: **30307**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,7 +9,7 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2258 |
+| `scripts` | 2259 |
 | `docs` | 1678 |
 | `tests` | 1316 |
 | `data` | 1110 |
@@ -34,7 +34,7 @@
 |---|---:|
 | feats | 785 |
 | vehicles | 776 |
-| progression | 593 |
+| progression | 595 |
 | mentor-suggestion | 558 |
 | combat | 475 |
 | droids | 467 |
@@ -53,7 +53,7 @@
 | customization | 171 |
 | documentation | 157 |
 | skills | 135 |
-| classes | 130 |
+| classes | 129 |
 | abilities-effects | 125 |
 | infrastructure | 115 |
 | assets | 110 |
@@ -202,7 +202,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2258)
+scripts/  (2259)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -215,7 +215,7 @@ scripts/  (2258)
   applications/  (3)
     lightsaber/  (2)
     vehicle/  (1)
-  apps/  (238)
+  apps/  (239)
     allies/  (1)
     base/  (3)
     choices/  (1)
@@ -227,7 +227,7 @@ scripts/  (2258)
     levelup/  (1)
     mentor/  (2)
     mentor-notes/  (1)
-    progression-framework/  (166)
+    progression-framework/  (167)
     store/  (13)
     talent-tree-workbench/  (8)
   assets/  (1)
