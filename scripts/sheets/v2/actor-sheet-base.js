@@ -1,3 +1,4 @@
+import { checkAttackSourceReadiness, refuseUnreadyAttack } from "/systems/foundryvtt-swse/scripts/combat/rolls/attack-readiness-gate.js";
 import { attackStandardCoveredByCharge } from "/systems/foundryvtt-swse/scripts/engine/feats/core-attack-option-action-economy.js";
 import { RenderAssertions } from "/systems/foundryvtt-swse/scripts/core/render-assertions.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
@@ -2051,6 +2052,10 @@ export class SWSEV2ActorSheetBase extends
       weapon
     }, { title: 'Confirm Grappled Attack' });
     if (!grappleActionAllowed) return null;
+
+    // Refuse an unready source before the action is paid for (rollAttack checks again after its own asynchronous boundaries).
+    const readiness = checkAttackSourceReadiness(this.actor, weapon, options);
+    if (!readiness.ok) return refuseUnreadyAttack(weapon, readiness);
 
     // A Charge-gated option selected without a declared Charge makes the roll spend the Charge (a Standard action that includes the attack):
     // the attack's own Standard is then not charged a second time.
