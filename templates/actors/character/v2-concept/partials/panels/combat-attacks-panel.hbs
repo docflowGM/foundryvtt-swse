@@ -53,10 +53,10 @@
     <div class="swse-concept-empty-state swse-concept-empty-state--guided">
       <span class="swse-concept-empty-state__eyebrow">No attacks available</span>
       <strong>No weapon is held or readied. Draw or equip a weapon in Gear; Unarmed Strike appears here when the sheet provides it.</strong>
-      <div class="swse-concept-empty-state__actions swse-edit-only">
+      {{#if @root.editable}}<div class="swse-concept-empty-state__actions">
         <button type="button" class="swse-concept-btn swse-concept-btn--primary" data-action="add-item" data-item-type="weapon">Add Weapon</button>
         <button type="button" class="swse-concept-btn" data-action="sheet-tab" data-sheet-tab="gear" data-tab="gear">Open Gear</button>
-      </div>
+      </div>{{/if}}
     </div>
   {{/if}}
 </section>

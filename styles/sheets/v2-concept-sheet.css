@@ -6421,54 +6421,7 @@ form.swse-character-sheet-form-root .swse-concept-empty-state {
   color: color-mix(in srgb, #ffb3b3 75%, var(--swse-theme-text-primary, #dff7ff));
 }
 
-/* Phase 11 UX pass: Play/Edit mode, guided empty states, breakdown hints, skill filters, combat state */
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-edit-reveal,
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-edit-only {
-  display: none !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--edit .swse-edit-reveal {
-  display: initial;
-}
-
-.swse-character-sheet-form-root.swse-sheet-actor-mode--npc .swse-edit-reveal,
-.swse-character-sheet-form-root.swse-sheet-actor-mode--npc .swse-edit-only {
-  display: initial !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-actor-mode--npc .swse-sheet-mode-toggle {
-  display: none !important;
-}
-
-.swse-sheet-mode-toggle {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 8.5rem;
-  padding: 0.35rem 0.65rem;
-  border: 1px solid color-mix(in srgb, var(--swse-theme-accent, #00d8ff) 60%, transparent);
-  background: color-mix(in srgb, var(--swse-theme-panel-bg, rgba(4, 11, 20, 0.92)) 82%, transparent);
-  color: var(--swse-theme-text-primary, #dff8ff);
-  font: inherit;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  clip-path: polygon(0.6rem 0, 100% 0, 100% calc(100% - 0.6rem), calc(100% - 0.6rem) 100%, 0 100%, 0 0.6rem);
-  cursor: pointer;
-}
-
-.swse-sheet-mode-toggle:hover,
-.swse-sheet-mode-toggle[aria-pressed="true"] {
-  border-color: var(--swse-theme-accent, #00d8ff);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--swse-theme-accent, #00d8ff) 35%, transparent), 0 0 16px color-mix(in srgb, var(--swse-theme-accent, #00d8ff) 20%, transparent);
-}
-
-.swse-sheet-mode--edit .swse-sheet-mode-toggle {
-  background: color-mix(in srgb, var(--swse-theme-accent, #00d8ff) 16%, var(--swse-theme-panel-bg, rgba(4, 11, 20, 0.92)) 84%);
-}
-
+/* Phase 11 UX pass: guided empty states, breakdown hints, skill filters, combat state */
 .swse-concept-empty-state--guided {
   gap: 0.55rem;
   text-align: left;
@@ -6588,18 +6541,12 @@ form.swse-character-sheet-form-root .swse-concept-empty-state {
   opacity: 0.88;
 }
 
-.swse-sheet-mode--play .swse-concept-panel--gear-actions,
-.swse-sheet-mode--play .swse-concept-custom-skill-row__controls,
-.swse-sheet-mode--play .swse-concept-custom-skill-row__notes {
-  display: none !important;
-}
-
-.swse-sheet-mode--play .swse-concept-skill-row__math,
-.swse-sheet-mode--edit .swse-concept-skill-row__math,
-.swse-sheet-mode--edit .swse-concept-custom-skill-row__controls,
-.swse-sheet-mode--edit .swse-concept-custom-skill-row__notes {
-  display: grid;
-}
+/* one sheet, no play/edit modes: custom-skill fields sit in their own expandable editor */
+.swse-concept-skill-row__math,
+.swse-concept-custom-skill-row__controls,
+.swse-concept-custom-skill-row__notes { display: grid; }
+.swse-concept-custom-skill-row__editor { grid-column: 1 / -1; }
+.swse-concept-custom-skill-row__editor > summary { cursor: pointer; width: max-content; }
 
 /* ========================================================================== */
 /* 2026-05-12: Embedded chargen/progression layout override                   */
@@ -7446,32 +7393,6 @@ form.swse-character-sheet-form-root .swse-concept-empty-state {
 .swse-holopad-roll-companion.is-success .hrc-tier { color: oklch(0.82 0.19 145); }
 .swse-holopad-roll-companion.is-failure .hrc-tier { color: oklch(0.70 0.22 25);  }
 
-/* Playtime defense matrix: collapsed during play, expanded as editable rows in edit mode. */
-.swse-character-sheet-form-root.swse-sheet-mode--play .defenses-panel .defense-collapsed {
-  display: flex;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--play .defenses-panel .defense-expanded {
-  display: none !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--edit .defenses-panel .defense-collapsed {
-  display: none !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--edit .defenses-panel .defense-expanded {
-  display: grid !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--edit .defenses-panel [data-action="toggle-defenses"] {
-  display: none !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--edit .defenses-panel .swse-concept-defense-card {
-  border-color: rgba(111, 215, 255, 0.28);
-  box-shadow: inset 0 0 0 1px rgba(111, 215, 255, 0.08), 0 0 18px rgba(111, 215, 255, 0.08);
-}
-
 /* Playtime hardening: preserve system-wide value language on dense skill/ability readouts. */
 form.swse-character-sheet-form-root .mod--positive,
 .swse.sheet.actor.character.v2 .mod--positive,
@@ -7574,7 +7495,8 @@ form.swse-character-sheet-form-root .extra-use-time {
   white-space: nowrap !important;
 }
 
-.swse-character-sheet-form-root.swse-sheet-mode--edit .swse-concept-ability-card__math.swse-edit-reveal {
+/* ability scores show their fields at all times */
+.swse-character-sheet-form-root.swse-character-sheet-form-root .swse-concept-ability-card .ability-expanded {
   display: grid !important;
 }
 
@@ -7596,22 +7518,6 @@ form.swse-character-sheet-form-root .extra-use-time {
 .swse-character-sheet .swse-concept-defense-card {
   padding: 12px !important;
   background: rgba(4, 12, 22, 0.58) !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--play .abilities-panel .swse-edit-reveal,
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-concept-ability-card .ability-expanded {
-  display: grid !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-concept-ability-card input,
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-concept-ability-card select,
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-concept-ability-card textarea {
-  pointer-events: none !important;
-  user-select: none !important;
-  color: var(--swse-concept-text, #f2fbff) !important;
-  background: rgba(6, 12, 20, 0.52) !important;
-  border-color: rgba(111, 215, 255, 0.12) !important;
-  opacity: 0.96 !important;
 }
 
 .swse-concept-action-sequence {
@@ -7937,9 +7843,6 @@ form.swse-character-sheet-form-root .swse-tablet-bottom-engraving {
 }
 
 /* === Character sheet runtime patch: editable attributes, combat action layout, action economy colors === */
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-concept-ability-card input,
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-concept-ability-card select,
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-concept-ability-card textarea,
 form.swse-character-sheet-form-root .swse-concept-ability-field input {
   pointer-events: auto !important;
   user-select: text !important;

@@ -7,7 +7,7 @@ import { isIntegratedWeaponItem } from "/systems/foundryvtt-swse/scripts/domain/
 import { normalizeDroidPartId, getDroidPartDefinition } from "/systems/foundryvtt-swse/scripts/data/droid-part-schema.js";
 import { activateBrowseInspect } from "/systems/foundryvtt-swse/scripts/sheets/v2/shared/browse-inspect-ui.js";
 import { RenderAssertions } from "/systems/foundryvtt-swse/scripts/core/render-assertions.js";
-import { SWSEV2ActorSheetBase, canUseActorSheetEditControls, applySheetInteractionMode, setStoredSheetMode } from "/systems/foundryvtt-swse/scripts/sheets/v2/actor-sheet-base.js";
+import { SWSEV2ActorSheetBase, canUseActorSheetEditControls } from "/systems/foundryvtt-swse/scripts/sheets/v2/actor-sheet-base.js";
 import { ActorPerfDiagnostics } from "/systems/foundryvtt-swse/scripts/utils/actor-perf-diagnostics.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -2717,23 +2717,6 @@ const forcePoints = [];
     }, { signal });
 
 
-    // DELEGATED: Play/Edit Mode - keep the pretty play surface default while exposing maintenance controls on demand.
-    html.addEventListener("click", ev => {
-      const button = ev.target.closest("[data-action='toggle-sheet-mode']");
-      if (!button) return;
-
-      ev.preventDefault();
-      if (html.dataset.actorSheetMode === 'npc' || html.classList.contains('swse-sheet-actor-mode--npc')) {
-        applySheetInteractionMode(html, 'edit');
-        return;
-      }
-      const currentMode = button.dataset.mode === 'edit' ? 'edit' : 'play';
-      const nextMode = currentMode === 'edit' ? 'play' : 'edit';
-      setStoredSheetMode(this.document, nextMode);
-      applySheetInteractionMode(html, nextMode);
-    }, { signal });
-
-
     // DELEGATED: Droid Systems tab → Garage/customization surface handoff.
     // The sheet tab remains read-only/operational; Garage owns paid modifications.
     html.addEventListener("click", async ev => {
@@ -3778,11 +3761,18 @@ const forcePoints = [];
         if (!itemId) return;
         const item = this.actor.items.get(itemId);
         if (!item) return;
+        // Every control here except opening the item changes it: the permission is checked where the change happens, not only by what is shown.
+        if (action !== "edit" && !canUseActorSheetEditControls(this, this.actor)) {
+          ui?.notifications?.warn?.(`You do not have permission to change ${this.actor.name}'s items.`);
+          return;
+        }
 
         switch (action) {
-          case "delete":
-            await InventoryEngine.removeItem(this.actor, itemId);
+          case "delete": {
+            const confirmed = await SWSEDialogV2.confirm({ title: `Delete ${item.name}?`, content: `<p>${foundry.utils.escapeHTML?.(item.name) ?? "This item"} will be permanently deleted from this character.</p>`, defaultYes: false });
+            if (confirmed === true) await InventoryEngine.removeItem(this.actor, itemId);
             break;
+          }
           case "equip":
             await InventoryEngine.toggleEquip(this.actor, itemId);
             break;

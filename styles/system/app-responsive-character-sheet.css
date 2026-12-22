@@ -138,8 +138,7 @@
   scrollbar-width: thin;
 }
 
-.application.swse-shell-responsive.is-shell-compact:has(.swse-concept-body) .swse-concept-tab,
-.application.swse-shell-responsive.is-shell-compact:has(.swse-concept-body) .swse-sheet-mode-toggle {
+.application.swse-shell-responsive.is-shell-compact:has(.swse-concept-body) .swse-concept-tab {
   flex: 0 0 auto !important;
   min-width: max-content !important;
   min-height: 30px !important;

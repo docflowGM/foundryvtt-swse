@@ -166,10 +166,12 @@
           {{#if it.isWeapon}}
             {{#if it.weaponReadiness}}
               {{#if it.weaponReadiness.canDrawAndIgnite}}<button type="button" class="swse-concept-btn" data-action="draw-and-ignite-lightsaber" data-item-id="{{it.id}}"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Draw &amp; Ignite</button>{{/if}}
-              {{#if it.weaponReadiness.canDrawStow}}<button type="button" class="swse-concept-btn" data-action="toggle-weapon-readiness" data-item-id="{{it.id}}"{{#if it.weaponReadiness.stowBlocked}} disabled title="Deactivate the lightsaber before stowing it."{{/if}}><i class="fa-solid fa-hand" aria-hidden="true"></i> {{it.weaponReadiness.drawStowLabel}}</button>{{/if}}
+              {{#if it.quickDraw}}<button type="button" class="swse-concept-btn swse-concept-btn--primary" data-eqw-draw="{{it.id}}" disabled><i class="fa-solid fa-hand" aria-hidden="true"></i> <span data-eqw-draw-label>Draw</span></button>
+              {{else if it.weaponReadiness.canDrawStow}}<button type="button" class="swse-concept-btn" data-action="toggle-weapon-readiness" data-item-id="{{it.id}}"{{#if it.weaponReadiness.stowBlocked}} disabled title="Deactivate the lightsaber before stowing it."{{/if}}><i class="fa-solid fa-hand" aria-hidden="true"></i> {{it.weaponReadiness.drawStowLabel}}</button>{{/if}}
             {{/if}}
             {{#if it.ammoLabel}}<button type="button" class="swse-concept-btn" data-eqw-action="reload" data-item-id="{{it.id}}"><i class="fa-solid fa-battery-full" aria-hidden="true"></i> Reload</button>{{/if}}
             <button type="button" class="swse-concept-btn" data-action="roll-attack" data-weapon-id="{{it.id}}"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> Attack…</button>
+            <button type="button" class="swse-concept-btn damage-btn" data-item-id="{{it.id}}" title="Roll this weapon's damage. Nothing is applied to a target."><i class="fa-solid fa-burst" aria-hidden="true"></i> Damage…</button>
           {{else}}
             {{#if it.canToggleEquip}}
               {{#if it.isImplant}}
@@ -241,12 +243,7 @@
         <div class="swse-eqw__pane" data-eqw-pane="operations" hidden>
           <div class="swse-eqw__ops">
             <div class="swse-eqw__ops-primary">
-              {{#if it.isWeapon}}
-                {{#if it.weaponReadiness}}
-                  {{#if it.weaponReadiness.canDrawAndIgnite}}<button type="button" class="swse-concept-btn swse-concept-btn--primary" data-action="draw-and-ignite-lightsaber" data-item-id="{{it.id}}"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Draw &amp; Ignite</button>{{/if}}
-                  {{#if it.weaponReadiness.canDrawStow}}<button type="button" class="swse-concept-btn swse-concept-btn--primary" data-action="toggle-weapon-readiness" data-item-id="{{it.id}}"{{#if it.weaponReadiness.stowBlocked}} disabled title="Deactivate the lightsaber before stowing it."{{/if}}><i class="fa-solid fa-hand" aria-hidden="true"></i> {{it.weaponReadiness.drawStowLabel}}</button>{{/if}}
-                {{/if}}
-              {{else}}
+              {{#unless it.isWeapon}}
                 {{#if it.canToggleEquip}}
                   {{#if it.isImplant}}
                     <button type="button" class="swse-concept-btn swse-concept-btn--primary" data-action="toggle-implant-installed" data-item-id="{{it.id}}"><i class="fa-solid fa-microchip" aria-hidden="true"></i> {{#if it.equipped}}Remove{{else}}Install{{/if}}</button>
@@ -254,7 +251,7 @@
                     <button type="button" class="swse-concept-btn swse-concept-btn--primary" data-action="equip" data-item-id="{{it.id}}"><i class="fa-solid {{#if it.armorStats}}fa-user-shield{{else}}fa-check{{/if}}" aria-hidden="true"></i> {{#if it.equipped}}{{#if it.armorStats}}Remove{{else}}Unequip{{/if}}{{else}}{{#if it.armorStats}}Wear{{else}}Equip{{/if}}{{/if}}</button>
                   {{/if}}
                 {{/if}}
-              {{/if}}
+              {{/unless}}
             </div>
             <div class="swse-eqw__ops-secondary">
               {{#if it.isWeapon}}
@@ -262,10 +259,8 @@
                   {{#if it.weaponReadiness.canToggleActivated}}<button type="button" class="swse-concept-btn {{#if it.weaponReadiness.activated}}is-active{{/if}}" data-action="toggle-activated" data-item-id="{{it.id}}"><i class="fa-solid fa-power-off" aria-hidden="true"></i> {{it.weaponReadiness.activationLabel}}</button>{{/if}}
                   {{#if it.weaponReadiness.canReconcile}}<button type="button" class="swse-concept-btn" data-action="reconcile-weapon-transaction" data-item-id="{{it.id}}" title="An equipment change on this weapon did not finish (GM only)."><i class="fa-solid fa-rotate" aria-hidden="true"></i> Resolve</button>{{/if}}
                 {{/if}}
-                {{#if it.ammoLabel}}<button type="button" class="swse-concept-btn" data-eqw-action="reload" data-item-id="{{it.id}}"><i class="fa-solid fa-battery-full" aria-hidden="true"></i> Reload</button>{{/if}}
                 {{#if it.weaponConfiguration}}<button type="button" class="swse-concept-btn" data-action="change-weapon-configuration" data-item-id="{{it.id}}"><i class="fa-solid fa-sliders" aria-hidden="true"></i> {{it.weaponConfiguration.currentLabel}}</button>{{/if}}
                 {{#if it.weaponPowerSource}}<button type="button" class="swse-concept-btn" data-action="set-power-source" data-item-id="{{it.id}}" title="{{it.weaponPowerSource.title}}"><i class="fa-solid fa-plug" aria-hidden="true"></i> Power: {{it.weaponPowerSource.stateLabel}}</button>{{/if}}
-                <button type="button" class="swse-concept-btn swse-eqw__attack" data-action="roll-attack" data-weapon-id="{{it.id}}"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> Attack…</button>
               {{else}}
                 {{#if it.canToggleEquip}}{{#if it.isImplant}}<button type="button" class="swse-concept-btn" data-action="toggle-implant-active" data-item-id="{{it.id}}"><i class="fa-solid fa-power-off" aria-hidden="true"></i> {{#if it.isActiveImplant}}Deactivate{{else}}Activate{{/if}}</button>{{/if}}{{/if}}
                 {{#if it.canToggleActivated}}<button type="button" class="swse-concept-btn {{#if it.activated}}is-active{{/if}}" data-action="toggle-activated" data-item-id="{{it.id}}"><i class="fa-solid fa-power-off" aria-hidden="true"></i> {{it.activationLabel}}</button>{{/if}}
@@ -293,10 +288,10 @@
           </div>
         </div>
 
-        <footer class="swse-eqw__detail-foot">
-          {{#if it.canEdit}}<button type="button" class="swse-eqw__admin swse-edit-only" data-action="edit" data-item-id="{{it.id}}"><i class="fa-solid fa-pen" aria-hidden="true"></i> Edit</button>{{else}}<button type="button" class="swse-eqw__admin" data-action="open-item" data-item-id="{{it.id}}"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Item sheet</button>{{/if}}
-          {{#if it.canEdit}}<button type="button" class="swse-eqw__admin swse-edit-only" data-action="sell-item" data-item-id="{{it.id}}"><i class="fa-solid fa-coins" aria-hidden="true"></i> Sell</button>{{/if}}
-          {{#if it.canDelete}}<button type="button" class="swse-eqw__admin is-danger swse-edit-only" data-action="delete" data-item-id="{{it.id}}"><i class="fa-solid fa-trash" aria-hidden="true"></i> Delete</button>{{/if}}
+        <footer class="swse-eqw__detail-foot" aria-label="Item management">
+          {{#if it.canEdit}}<button type="button" class="swse-eqw__admin" data-action="edit" data-item-id="{{it.id}}"><i class="fa-solid fa-pen" aria-hidden="true"></i> Edit</button>{{else}}<button type="button" class="swse-eqw__admin" data-action="open-item" data-item-id="{{it.id}}"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Item sheet</button>{{/if}}
+          {{#if it.canEdit}}<button type="button" class="swse-eqw__admin" data-action="sell-item" data-item-id="{{it.id}}"><i class="fa-solid fa-coins" aria-hidden="true"></i> Sell</button>{{/if}}
+          {{#if it.canDelete}}<button type="button" class="swse-eqw__admin is-danger" data-action="delete" data-item-id="{{it.id}}"><i class="fa-solid fa-trash" aria-hidden="true"></i> Delete</button>{{/if}}
         </footer>
       </article>
       {{/each}}

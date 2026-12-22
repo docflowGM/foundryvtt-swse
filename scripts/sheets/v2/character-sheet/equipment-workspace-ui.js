@@ -265,6 +265,26 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
     return card;
   }
 
+  // ------------------------------------------------------------------ one-click Draw: the first hand the coordinator accepts
+  /** One-handed in the first legal hand (anatomy order); two hands only when no hand can hold it alone. Other grips stay in the placement panel. */
+  async function prepareDraw(itemId) {
+    const b = $(`[data-eqw-draw="${CSS.escape(itemId)}"]`); if (!b) return;
+    const label = $('[data-eqw-draw-label]', b);
+    const set = (text, title, plan = null) => { if (!b.isConnected || st.itemId !== itemId) return; if (label) label.textContent = text; b.title = title; b.disabled = !plan || st.busy; b._eqwPlan = plan; };
+    if (!canAct) { set('Draw', GM_ONLY); return; }
+    const all = [];
+    for (const slotId of usableSlots()) {
+      const results = await assess(itemId, slotId);
+      const one = results.find((r) => r.grip === 'one-handed' && r.verdict === V.AVAILABLE);
+      if (one) { set(`Draw · ${slotLabel(slotId)}`, ACTION_LABEL(one.action), one); return; }
+      all.push(...results);
+    }
+    const two = all.find((r) => r.verdict === V.AVAILABLE);
+    if (two) { set(`Draw · ${two.appendageIds.map(slotLabel).join(' + ')}`, ACTION_LABEL(two.action), two); return; }
+    const best = bestOf(all); const why = all.find((r) => r.verdict === best);
+    set('Draw', !why ? 'No usable hand is established for this character.' : best === V.REQUIRES_CHANGE ? 'No free hand: stow a weapon first.' : PLAIN[best]?.(why) ?? LABEL[best]);
+  }
+
   // ------------------------------------------------------------------ slot-first eligibility (coordinator plan per weapon)
   async function runEligibility() {
     const slotId = st.slotId; const token = ++st.token;
@@ -285,7 +305,7 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
     st.busy = false;
     if (ok) { st.message = null; await sheet.requestSurfaceRender?.({ reason: 'equipment-workspace-placement' }); return; }
     st.message = { itemId, tone: 'warn', text: result?.message || `Nothing was changed (${String(result?.reason ?? result?.status ?? 'refused').replace(/[-_]/g, ' ').toLowerCase()}).` };
-    apply(); if (itemId) renderPlacement(itemId);
+    apply(); if (itemId) { prepareDraw(itemId); renderPlacement(itemId); }
   }
 
   /** Selection is UI state only. `keyboard` moves focus into the inspector heading so keyboard users land on what they opened. */
@@ -294,6 +314,7 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
     const cat = catOf(id);
     st.itab = cat === 'weapons' && (st.slotId || fromSlot) ? 'operations' : st.itab === 'operations' && cat !== 'weapons' ? 'details' : st.itab;
     apply();
+    if (cat === 'weapons') prepareDraw(id);
     if (cat === 'weapons' && check) renderPlacement(id);
     if (keyboard) $(`[data-eqw-detail="${CSS.escape(id)}"] [data-eqw-heading]`)?.focus({ preventScroll: false });
   }
@@ -343,9 +364,10 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
       selectItem(b.dataset.eqwSelect, { keyboard: event.detail === 0 }); return;
     }
     if ((b = t.closest('[data-eqw-place-slot]'))) { st.slotId = b.dataset.eqwPlaceSlot; apply(); if (st.itemId) renderPlacement(st.itemId); runEligibility(); return; }
-    if ((b = t.closest('[data-eqw-place]'))) {
-      if (st.busy) return;
-      const [itemId, slotIds, grip] = b.dataset.eqwPlace.split('|');
+    if ((b = t.closest('[data-eqw-place], [data-eqw-draw]'))) {
+      const plan = b._eqwPlan;
+      if (st.busy || (!plan && !b.dataset.eqwPlace)) return;
+      const [itemId, slotIds, grip] = plan ? [b.dataset.eqwDraw, plan.appendageIds.join(','), plan.grip] : b.dataset.eqwPlace.split('|');
       st.busy = true; apply();
       let result; try { result = await submitPlacement(actor, itemId, slotIds.split(','), grip); } catch (err) { result = { ok: false, message: String(err?.message ?? err) }; }
       await afterAuthoritative(result?.ok === true, itemId, result); return;
@@ -451,7 +473,7 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
   apply();
   if (listEl) listEl.scrollTop = st.listScroll;
   if (searchEl && st.searchFocus) { searchEl.focus({ preventScroll: true }); try { searchEl.setSelectionRange(st.selStart ?? searchEl.value.length, st.selEnd ?? searchEl.value.length); } catch (_e) { /* not selectable */ } }
-  if (st.itemId && catOf(st.itemId) === 'weapons') renderPlacement(st.itemId);
+  if (st.itemId && catOf(st.itemId) === 'weapons') { prepareDraw(st.itemId); renderPlacement(st.itemId); }
   if (st.slotId) runEligibility();
 }
 
