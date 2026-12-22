@@ -60,3 +60,5 @@ owner on 2026-12-22 (SPD-RD-001, Core Rulebook pp. 131–132, 140, 159). It is s
 Limitations recorded in the register: SPD-RD-004 (hover/glide under heavy load) and SPD-LIM-001 (alternate modes of species with no printed land speed).
 
 **Follow-up (2026-12-22):** SPD-LIM-001 closed without touching protected files. `computeCharacterDerived` in `character-actor.js` applies `resolveMovement` to a no-land-speed species' printed modes. It records reduced `modes`, `modesBase`, `blockedModes`, a primary mode that moves off a blocked fly mode, and the running/overloaded contract. Test: `spd-rd-001-movement-encumbrance` #10.
+
+**Follow-up (2026-12-22): SPD-RD-004 resolved by the owner and implemented outside the protected files.** A species hover/glide entry recorded alongside a fly speed is that speed's flight type and is blocked with it under a heavy load. Independent hover/glide is reduced, not blocked. Overloaded and over-capacity block every mode. Tests #11–#12. Open engineering limitation: SPD-LIM-002 (droid locomotion not modelled as movement modes).

@@ -146,3 +146,37 @@ test('SPD-LIM-001: species with no printed land speed get the same reductions on
   assert.equal(over.canRun, false); assert.equal(over.restriction.key, 'overloaded');
   // DerivedCalculator still leaves these species alone (the mirror is the single writer).
 });
+
+test('SPD-RD-004: Fly (hover) is flight; independent hover is not; Jump-based gliding keeps -10; overloaded blocks every mode', async () => {
+  const withModes = (movement, extra) => { const a = mk(extra); a.system.speciesMovement = movement; return a; };
+  // "Fly 6 squares (hover)" (Celegian / Toydarian record shape): hover alongside fly is the fly speed's flight type.
+  const celegian = await speedOf(withModes({ walk: 6, swim: 10, fly: 6, hover: 6 }, { items: [gear(50)] }));
+  assert.equal(celegian.altModes.fly, undefined); assert.equal(celegian.altModes.hover, undefined, 'the duplicate hover entry cannot bypass the prohibition');
+  assert.match(celegian.blockedModes.hover, /flight type/); assert.equal(celegian.altModes.swim, 7); assert.equal(celegian.canFly, false);
+  // Independent hovering locomotion (no fly speed): reduced to three-quarters, still usable while flight is prohibited.
+  const hover = await speedOf(withModes({ walk: 6, hover: 6 }, { items: [gear(50)] }));
+  assert.equal(hover.altModes.hover, 4); assert.equal(hover.blockedModes.hover, undefined); assert.equal(hover.canFly, false);
+  // A glide speed alongside fly uses the fly speed (blocked); a glide speed on its own is reduced, not blocked.
+  assert.equal((await speedOf(withModes({ walk: 6, fly: 8, glide: 8 }, { items: [gear(50)] }))).altModes.glide, undefined);
+  assert.equal((await speedOf(withModes({ walk: 6, glide: 8 }, { items: [gear(50)] }))).altModes.glide, 6);
+  // Unloaded, every mode is available (no false blocking).
+  assert.deepEqual((await speedOf(withModes({ walk: 6, fly: 6, hover: 6 }))).altModes, { fly: 6, hover: 6 });
+  // Jump-based gliding (e.g. the Strill) is a Jump check: the heavy-load -10 Jump penalty reaches it through the skill modifiers.
+  const jumpMods = (await ModifierEngine.getAllModifiers(mk({ items: [gear(50)] }))).filter((m) => m.target === 'skill.jump' && String(m.sourceId).startsWith('encumbrance.'));
+  assert.deepEqual(jumpMods.map((m) => m.value), [-10]);
+  // Overloaded / over capacity: no ordinary move in any mode, independent hover included.
+  const over = await speedOf(withModes({ walk: 6, hover: 6, swim: 8 }, { items: [gear(100)] }));
+  assert.deepEqual(over.altModes, {}); assert.match(over.blockedModes.hover, /overloaded/); assert.match(over.blockedModes.swim, /overloaded/);
+  const beyond = await speedOf(withModes({ walk: 6, hover: 6 }, { items: [gear(200)] }));
+  assert.match(beyond.blockedModes.hover, /exceeds carrying capacity/);
+});
+
+test('SPD-RD-004 data contract: every shipped species hover/glide speed is recorded alongside a fly speed (its flight type)', async () => {
+  const fs = await import('node:fs');
+  const rows = [];
+  for (const [name, rec] of Object.entries(JSON.parse(fs.readFileSync('data/species-canonical-stats.json', 'utf8')))) rows.push([`canonical-stats ${name}`, rec?.movement]);
+  for (const line of fs.readFileSync('packs/species.db', 'utf8').split('\n').filter(Boolean)) { const r = JSON.parse(line); rows.push([`pack ${r.name}`, r.system?.movement]); }
+  const independent = rows.filter(([, mv]) => mv && ['hover', 'glide'].some((k) => typeof mv[k] === 'number') && typeof mv.fly !== 'number');
+  assert.deepEqual(independent.map(([n]) => n), [], 'a species hover/glide without fly would be read as independent locomotion: confirm its published classification first');
+  assert.ok(rows.some(([, mv]) => typeof mv?.hover === 'number'), 'the Fly (hover) records exist and are covered by the rule');
+});

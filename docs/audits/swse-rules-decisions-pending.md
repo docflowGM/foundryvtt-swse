@@ -5994,3 +5994,25 @@ The synchronous actor mirror (`computeCharacterDerived` in `scripts/actors/v2/ch
 - the overloaded contract is recorded.
 
 No walk speed is invented. No protected file changed. Test: `tests/spd-rd-001-movement-encumbrance.test.mjs` #10.
+
+### SPD-RD-004 — Owner ruling 2026-12-22 (appended; entry above preserved): `RESOLVED`
+Hovering and gliding do not universally count as flying; use the published mechanical classification, not the movement's name.
+1. A genuine fly speed is unavailable under a heavy load, including one printed as "Fly 6 (hover)".
+2. Independent hovering locomotion (e.g. a droid's repulsorlift hovering) stays available at three-quarters speed, rounded down, with its normal altitude and terrain limits.
+3. Gliding resolved through Jump (e.g. the Strill, *The Unknown Regions*) is not prohibited by the flying rule. The heavy-load −10 Jump penalty and the ability's own requirements apply.
+4. A gliding ability that uses a fly speed inherits the flight prohibition.
+5. Overloaded and over-capacity restrictions take precedence: no ordinary hover or glide move.
+
+**Implementation** (PR #1254, `resolveMovement` in `scripts/engine/encumbrance/EncumbranceEngine.js`):
+- The species records keep "Fly N (hover)" as `fly` plus `hover` for provenance (Celegian, Toydarian).
+- A `hover`/`glide` entry recorded alongside `fly` is read as that fly speed's flight type and blocked with it under a heavy load, so the duplicate can't bypass the prohibition.
+- A `hover`/`glide` entry without `fly` is independent locomotion: reduced, not blocked.
+- Overloaded and over-capacity block ordinary movement in every mode.
+- Jump-based gliding is a skill check: the −10 Jump penalty reaches it through the skill modifiers.
+- A data-contract test fails if a species ever ships a hover/glide speed without fly, so its classification gets checked first.
+- Tests: `tests/spd-rd-001-movement-encumbrance.test.mjs` #11, #12.
+
+## SPD-LIM-002: droid locomotion is not modelled as movement modes (engineering limitation, 2026-12-22)
+- Not a rules question. A droid's speed comes from its single speed value; the locomotion type (`system.droidSystems.locomotion`: walking, wheeled, tracked, hovering, flying, …) is never consulted by derived speed.
+- Consequence: a hovering droid gets the ordinary three-quarters reduction, which matches SPD-RD-004 rule 2. A flying droid's speed is not recognised as a fly speed, so the heavy-load flight prohibition (rule 1) is **not enforced** for flying-locomotion droids.
+- Follow-up: expose the primary locomotion's mode to the movement resolver (droid-actor / DerivedCalculator) and block it like `fly`. Altitude and terrain limits for hovering remain table-resolved. Status: OPEN (engineering).

@@ -206,7 +206,8 @@ export class EncumbranceEngine {
  *   a more restrictive certified item result wins. Juggernaut never removes a load restriction.
  * - Overloaded: a separate mode (at most 1 square per round as a full-round action, no move action, no Run), not "Speed 1".
  *   Over the strained lift limit: identified as exceeding carrying capacity, not offered as an overloaded carry.
- * - The same reductions apply to the species' other printed movement modes; a heavy load prohibits flying.
+ * - The same reductions apply to the species' other printed movement modes; a heavy load prohibits flying, including a hover/glide
+ *   entry that is a fly speed's flight type (SPD-RD-004); overloaded / over-capacity block ordinary movement in every mode.
  * - Zero floor; no invented minimum.
  */
 
@@ -254,8 +255,20 @@ function armorRestriction(actor) {
   return { armor, apply: (v) => Math.max(0, (Number(v) || 0) - authored), runLimit: false, label: `${armor.name} (printed Speed reduction)`, note: `-${authored} squares (item rule)` };
 }
 
-/** Modes a heavy load prohibits outright (Core p. 140: no flying). Hover/glide are not assumed to be flying (SPD-RD-004). */
-const FLIGHT_MODES = new Set(['fly']);
+/**
+ * Is this printed mode a fly speed for the heavy-load flying prohibition? (owner ruling SPD-RD-004, 2026-12-22)
+ * - `fly` always is.
+ * - A species `hover` / `glide` entry recorded ALONGSIDE a fly speed is that fly speed's flight type ("Fly 6 squares (hover)":
+ *   the species records keep both fields for provenance), so it is blocked with the fly speed and cannot bypass the prohibition.
+ * - A `hover` / `glide` entry with no fly speed is independent locomotion (e.g. repulsorlift hovering): reduced, not blocked.
+ * Jump-based gliding (e.g. the Strill) is a Jump-check ability, not a movement mode, and is not touched here; the heavy-load -10
+ * Jump penalty applies to it through the skill modifiers.
+ */
+function isFlightMode(mode, printedModes) {
+  if (mode === 'fly') return true;
+  const fly = printedModes?.fly;
+  return (mode === 'hover' || mode === 'glide') && typeof fly === 'number' && Number.isFinite(fly);
+}
 
 /**
  * @param {Actor} actor
@@ -299,11 +312,6 @@ export function resolveMovement(actor, { baseSpeed, encumbrance = null, modes = 
   // Other movement modes: the same reductions apply unless an exception says otherwise (Core p. 140 / owner direction).
   const printedModes = modes ?? alternateMovementModes(actor?.system?.speciesMovement);
   const restrictedModes = {}; const blockedModes = {};
-  for (const [mode, value] of Object.entries(printedModes || {})) {
-    if (loadRestricted && FLIGHT_MODES.has(mode)) { blockedModes[mode] = 'heavy load: cannot fly'; continue; }
-    restrictedModes[mode] = restrict(value);
-  }
-
   // Which restriction reduced the modes (same rule for every mode): for displays without a walk speed.
   const modeContributions = [];
   if (armor && !armor.apply) modeContributions.push({ label: armor.info.label, applied: false, note: armor.info.note });
@@ -312,6 +320,16 @@ export function resolveMovement(actor, { baseSpeed, encumbrance = null, modes = 
 
   const overloaded = enc.overloaded === true;
   const exceedsCapacity = enc.exceedsCapacity === true;
+  for (const [mode, value] of Object.entries(printedModes || {})) {
+    // Overloaded / over-capacity take precedence: no ordinary move in any mode (SPD-RD-004 rule 5).
+    if (exceedsCapacity) { blockedModes[mode] = 'exceeds carrying capacity'; continue; }
+    if (overloaded) { blockedModes[mode] = 'overloaded: 1 square per round (full-round action)'; continue; }
+    if (loadRestricted && isFlightMode(mode, printedModes)) {
+      blockedModes[mode] = mode === 'fly' ? 'heavy load: cannot fly' : `heavy load: cannot fly (this ${mode} is the fly speed's flight type)`;
+      continue;
+    }
+    restrictedModes[mode] = restrict(value);
+  }
   let restriction = null;
   if (exceedsCapacity) {
     restriction = { key: 'exceeds-capacity', label: 'Exceeds carrying capacity (more than the strained lift limit): cannot be carried', canMoveAction: false, canRun: false };
