@@ -51,6 +51,7 @@
  */
 
 import { backgroundClassSkillKeys, occupationUntrainedSkills, unnamedKnowledgeIssue } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
+import { staleBackgroundResets } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-reconciliation.js';
 import { expandClassSkillKeys } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 
@@ -108,6 +109,9 @@ export async function applyCanonicalBackgroundsToActor(actor, pendingContext) {
     // PHASE 7: Idempotence check (prevent duplicate bonuses on reapply)
     const idempotenceResults = _ensureIdempotence(actor, pendingContext, mutations);
     Object.assign(mutations, idempotenceResults.mutations);
+
+    // PHASE 8: Withdraw what the previous background left behind
+    if (pendingContext.selectedIds?.length) Object.assign(mutations, staleBackgroundResets(actor, mutations));
 
     SWSELogger.log('[CanonicalBackgrounds] Background materialization complete:', {
       backgroundCount: pendingContext.selectedIds?.length ?? 0,
@@ -193,14 +197,17 @@ function _materializeClassSkills(actor, pendingContext) {
   }
 
   // Changing the background withdraws the class skills only the old one granted.
+  const otherSources = (actor.system?.progression?.classSkillSources || []).filter((entry) => entry?.source !== 'background');
+  // A character saved before sources were recorded has a class but no row for it: nothing proves the class does not grant the skill too.
+  const unproven = !otherSources.length && [...(actor.items ?? [])].some((item) => item?.type === 'class');
   const heldElsewhere = new Set(expandClassSkillKeys([
-    ...(actor.system?.progression?.classSkillSources || []).filter((entry) => entry?.source !== 'background'),
+    ...otherSources,
     ...(flags.speciesBonusClassSkills || []),
     ...(actor.system?.progression?.forceSensitive ? ['useTheForce'] : []),
   ]));
   for (const key of expandClassSkillKeys(flags.backgroundClassSkills || [])) {
     if (classSkills.includes(key)) continue;
-    if (!heldElsewhere.has(key)) mutations[`system.skills.${key}.classSkill`] = false;
+    if (!unproven && !heldElsewhere.has(key)) mutations[`system.skills.${key}.classSkill`] = false;
     mutations['flags.foundryvtt-swse.backgroundClassSkills'] = classSkills;
   }
 
@@ -352,7 +359,7 @@ function _ensureIdempotence(actor, pendingContext, proposedMutations) {
   // If switching between single and multi mode, or changing background selection,
   // clear old background state to prevent confusion
   if (!idsMatch || currentMode !== newMode) {
-    // Old state will be overwritten by new mutations anyway
+    // staleBackgroundResets clears what the new mutations do not overwrite
     SWSELogger.log('[CanonicalBackgrounds] Background selection changed, updating state', {
       oldIds: currentIds,
       newIds: newIds,

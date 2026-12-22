@@ -6128,3 +6128,21 @@ Status: OPEN (engineering, protected contract).
 ## REACT-ABIL-LIM-001: one reaction reads the stale abilities block (engineering limitation, 2026-12-22)
 - Not a rules question. `scripts/engine/combat/reactions/reaction-registry.js` reads `system.abilities` before the real scores in `system.attributes`. Every other rule reader was corrected; this file is protected.
 - Proposal for an owner-approved Phase 5C amendment: read the modifier through `SchemaAdapters.getAbilityMod`, as the other readers do. Status: OPEN (engineering, protected contract).
+
+## BG-RQ-003: training in a skill whose class-skill source was a replaced background (opened 2026-12-22)
+
+| Field | Record |
+|---|---|
+| Decision ID | BG-RQ-003 |
+| Rules domain | Backgrounds / skill training |
+| Feature | Replacing the background of a finished character |
+| Source | No published rule for replacing a background has been located; this is a table correction, not an advancement option |
+| Evidence | None recorded |
+| Confirmed behavior | The old background's class skill is withdrawn unless another source grants it |
+| Unresolved question | If the character trained that skill, does the training stay, or does the player have to choose a different skill? |
+| Options | None recorded from a book |
+| Recommended ruling | None |
+| Implementation impact | Training is kept today. No character is changed until this is ruled |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
