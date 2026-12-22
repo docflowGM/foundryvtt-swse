@@ -2,7 +2,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ActionFooter } from '../scripts/apps/progression-framework/shell/action-footer.js';
+import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
+
+registerFoundryPathLoader();
+globalThis.window ??= globalThis;
+const { ActionFooter } = await import('../scripts/apps/progression-framework/shell/action-footer.js');
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = name => readFileSync(path.join(root, name), 'utf8');
