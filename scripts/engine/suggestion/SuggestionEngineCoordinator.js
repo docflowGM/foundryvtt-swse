@@ -216,7 +216,15 @@ export class SuggestionEngineCoordinator {
       || null;
 
     if (explicitSlot?.slotKind === kind) {
-      return { ...explicitSlot, isExplicit: true };
+      // The step's explicit slot names the class only by id. During chargen the actor owns no class item yet, so tree / class access
+      // (TreeAuthority.getAllowedTalentTrees reads slot.selectedClass) found nothing: "No allowed trees for talent
+      // slot class" and 0 talent suggestions while the step itself showed legal talents (shakedown 2026-12-22). Attach the pending class.
+      const pendingClass = pendingData?.selectedClass || pendingData?.classModel || pendingData?.class || null;
+      return {
+        ...explicitSlot,
+        ...(explicitSlot.selectedClass || !pendingClass ? {} : { selectedClass: pendingClass }),
+        isExplicit: true
+      };
     }
 
     let detected = null;

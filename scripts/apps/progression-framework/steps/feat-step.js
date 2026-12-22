@@ -979,7 +979,9 @@ export class FeatStep extends ProgressionStepPlugin {
         domain: 'feats',
         available: availableFeats,
         pendingData,
-        engineOptions: { includeFutureAvailability: true },
+        // availableFeats is this step's legal list (AbilityEngine.evaluateAcquisition with the pending build): the candidate pool must not
+        // re-filter it against the bare actor (shakedown 2026-12-22).
+        engineOptions: { includeFutureAvailability: true, candidatesPreValidated: true },
         persist: true
       });
 
