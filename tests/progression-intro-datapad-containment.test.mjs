@@ -55,6 +55,13 @@ assert.ok(insetAt >= 0 && topAt > insetAt && leftAt > insetAt,
   'inset: auto must precede top/left in .big-banner so centering is not reset');
 assert.match(bannerBody, /transform:\s*translate\(-50%,\s*-50%\)/);
 assert.match(bannerBody, /white-space:\s*nowrap/, 'Banner text must not wrap when centered');
+assert.match(bannerBody, /font-size:\s*min\(48px,\s*5\.5cqi\)/, 'Banner must scale with the embedded datapad width');
+
+// Shell-embedded actor splash keeps a modest gutter (not zero padding, not a second bezel)
+// and centres the ring/translation group in the hero pane's free height.
+assert.match(css, /\[data-step-id="intro"\] \.prog-intro-surface--actor-v2 \.stage\s*\{[^}]*padding:\s*clamp\(6px,\s*1vh,\s*12px\)/s);
+assert.match(css, /\.prog-intro-surface--actor-v2 \.hero \.intro-ring-row\s*\{\s*margin-top:\s*auto;/);
+assert.match(css, /\.prog-intro-surface--actor-v2 \.hero \.translate\s*\{\s*margin-bottom:\s*auto;/);
 
 // No changes to source data, splash animation, or progression behavior.
 assert.ok(!scoped.includes('display: none'), 'Do not hide splash panels to make the frame fit');
