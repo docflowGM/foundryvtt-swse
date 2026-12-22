@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import { contentKeyOf } from './lib/compendium-document-id.mjs';
 
 const root = process.cwd();
 const abilities = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
@@ -126,7 +127,7 @@ function buildSidecarEntry(record, existing = {}, migrated = false) {
   entry.canonicalTraits = canonicalTraitsFromSystem(system);
   entry.variants = Array.isArray(system.variants) ? structuredClone(system.variants) : [];
   entry.packSource = system.source || null;
-  entry.packId = record._id || record.id || slug(name);
+  entry.packId = contentKeyOf(record) || record.id || slug(name);
   if (migrated) entry.id = slug(name);
   else entry.id ??= slug(name);
   return entry;

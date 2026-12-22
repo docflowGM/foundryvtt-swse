@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { contentKeyOf } from '../tools/lib/compendium-document-id.mjs';
 import fs from 'node:fs';
 import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
 import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
@@ -121,7 +122,7 @@ const GEAR = record('equipment-tools', (d) => d.system?.cost > 0);
   const catalogSrc = fs.readFileSync(new URL('../scripts/engine/store/store-catalog.js', import.meta.url), 'utf8');
   assert.doesNotMatch(catalogSrc, /STORE_PACKS\.EQUIPMENT\b|WEAPONS_CANONICAL|ARMOR_CANONICAL/);
   assert.equal(STORE_ITEM_DOMAINS.find((d) => d.domain === 'equipment').packs.length, 7);
-  const ids = (f) => fs.readFileSync(new URL(`../packs/${f}`, import.meta.url), 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l)._id);
+  const ids = (f) => fs.readFileSync(new URL(`../packs/${f}`, import.meta.url), 'utf8').split('\n').filter((l) => l.trim()).map((l) => contentKeyOf(JSON.parse(l)));
   const sub = fs.readdirSync(new URL('../packs/', import.meta.url)).filter((f) => /^equipment-[a-z]+\.db$/.test(f)).flatMap(ids);
   assert.equal(new Set(sub).size, sub.length, 'no duplicate ids across the equipment subtype packs');
   assert.deepEqual(new Set(ids('equipment.db')), new Set(sub), 'the aggregate is exactly the subtype records (so loading both listed every gear item twice)');

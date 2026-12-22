@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { preMigrationText } from '../tools/lib/pre-migration-view.mjs';
 import { readFileSync } from 'node:fs';
 import { makeActor, selectSpecies, speciesFootprint } from './helpers/species-actor-sim.mjs';
 
@@ -8,7 +9,7 @@ import { makeActor, selectSpecies, speciesFootprint } from './helpers/species-ac
 // token "speak" appear in no audited publication and were sidecar/parse contamination.
 
 const read = p => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
-const rec = readFileSync(new URL('../packs/species.db', import.meta.url), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).find(r => r._id === 'species-neimoidian').system;
+const rec = preMigrationText(readFileSync(new URL('../packs/species.db', import.meta.url), 'utf8')).split('\n').filter(Boolean).map(l => JSON.parse(l)).find(r => r._id === 'species-neimoidian').system;
 
 assert.deepEqual(rec.languages, ['Basic', 'Neimoidian']);
 assert.deepEqual(rec.canonicalStats.languages, ['Basic', 'Neimoidian']);

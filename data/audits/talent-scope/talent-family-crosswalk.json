@@ -2079,30 +2079,6 @@
    }
   },
   {
-   "id": "177198e388ad4e3ca6fe85d3b6b399f5",
-   "name": "Repair Self",
-   "treeId": "9fe73a3703fa45fca628fd43cae6bf7f",
-   "primaryFamily": "F10",
-   "families": [
-    "F10",
-    "F16"
-   ],
-   "familyBasis": "declared carriers/rule types",
-   "carriers": [
-    "combatActions",
-    "rules"
-   ],
-   "ruleTypes": [
-    "RUNTIME_CONTEXT_REFERENCE"
-   ],
-   "evidence": {
-    "structuredRules": true,
-    "actionCard": true,
-    "manualFlag": true,
-    "namedHandler": false
-   }
-  },
-  {
    "id": "17cdb585c58c2f19",
    "name": "Improvised Weapon Master",
    "treeId": "7db97c2c7ebca579",
@@ -3145,54 +3121,6 @@
    }
   },
   {
-   "id": "2739921a657a49a496885c456bcace65",
-   "name": "Soft Reset",
-   "treeId": "9fe73a3703fa45fca628fd43cae6bf7f",
-   "primaryFamily": "F10",
-   "families": [
-    "F10",
-    "F16"
-   ],
-   "familyBasis": "declared carriers/rule types",
-   "carriers": [
-    "combatActions",
-    "rules"
-   ],
-   "ruleTypes": [
-    "RUNTIME_CONTEXT_REFERENCE"
-   ],
-   "evidence": {
-    "structuredRules": true,
-    "actionCard": true,
-    "manualFlag": true,
-    "namedHandler": false
-   }
-  },
-  {
-   "id": "27604b55a6fd41ffbc04f05cec16463d",
-   "name": "Just a Droid",
-   "treeId": "9fe73a3703fa45fca628fd43cae6bf7f",
-   "primaryFamily": "F10",
-   "families": [
-    "F10",
-    "F16"
-   ],
-   "familyBasis": "declared carriers/rule types",
-   "carriers": [
-    "combatActions",
-    "rules"
-   ],
-   "ruleTypes": [
-    "RUNTIME_CONTEXT_REFERENCE"
-   ],
-   "evidence": {
-    "structuredRules": true,
-    "actionCard": true,
-    "manualFlag": true,
-    "namedHandler": false
-   }
-  },
-  {
    "id": "27a67c4c00c1b9ae",
    "name": "Grenade Defense",
    "treeId": "10c843cef8ce2798",
@@ -4019,6 +3947,30 @@
     "structuredRules": false,
     "actionCard": false,
     "manualFlag": false,
+    "namedHandler": false
+   }
+  },
+  {
+   "id": "2IZnTAfMEiu2SZM0",
+   "name": "Repair Self",
+   "treeId": "Z6WVwShCaZMe1XLJ",
+   "primaryFamily": "F10",
+   "families": [
+    "F10",
+    "F16"
+   ],
+   "familyBasis": "declared carriers/rule types",
+   "carriers": [
+    "combatActions",
+    "rules"
+   ],
+   "ruleTypes": [
+    "RUNTIME_CONTEXT_REFERENCE"
+   ],
+   "evidence": {
+    "structuredRules": true,
+    "actionCard": true,
+    "manualFlag": true,
     "namedHandler": false
    }
   },
@@ -7673,30 +7625,6 @@
    }
   },
   {
-   "id": "594eb9e7f9084742a7d1cbc209d2f340",
-   "name": "Swift Droid",
-   "treeId": "9fe73a3703fa45fca628fd43cae6bf7f",
-   "primaryFamily": "F10",
-   "families": [
-    "F10",
-    "F16"
-   ],
-   "familyBasis": "declared carriers/rule types",
-   "carriers": [
-    "combatActions",
-    "rules"
-   ],
-   "ruleTypes": [
-    "RUNTIME_CONTEXT_REFERENCE"
-   ],
-   "evidence": {
-    "structuredRules": true,
-    "actionCard": true,
-    "manualFlag": true,
-    "namedHandler": false
-   }
-  },
-  {
    "id": "5989079457c8a3cf",
    "name": "Safe Zone",
    "treeId": "383ff8d392488cf8",
@@ -8445,6 +8373,30 @@
     "actionCard": true,
     "manualFlag": true,
     "namedHandler": true
+   }
+  },
+  {
+   "id": "61fdSHl54PZzxZfq",
+   "name": "Swift Droid",
+   "treeId": "Z6WVwShCaZMe1XLJ",
+   "primaryFamily": "F10",
+   "families": [
+    "F10",
+    "F16"
+   ],
+   "familyBasis": "declared carriers/rule types",
+   "carriers": [
+    "combatActions",
+    "rules"
+   ],
+   "ruleTypes": [
+    "RUNTIME_CONTEXT_REFERENCE"
+   ],
+   "evidence": {
+    "structuredRules": true,
+    "actionCard": true,
+    "manualFlag": true,
+    "namedHandler": false
    }
   },
   {
@@ -10342,30 +10294,6 @@
    }
   },
   {
-   "id": "7a2cab18b77945538426f19d662f14f9",
-   "name": "Defensive Electronics",
-   "treeId": "9fe73a3703fa45fca628fd43cae6bf7f",
-   "primaryFamily": "F10",
-   "families": [
-    "F10",
-    "F16"
-   ],
-   "familyBasis": "declared carriers/rule types",
-   "carriers": [
-    "combatActions",
-    "rules"
-   ],
-   "ruleTypes": [
-    "RUNTIME_CONTEXT_REFERENCE"
-   ],
-   "evidence": {
-    "structuredRules": true,
-    "actionCard": true,
-    "manualFlag": true,
-    "namedHandler": false
-   }
-  },
-  {
    "id": "7a8b247639d32740",
    "name": "Contingency Plan",
    "treeId": "560cc7994b357a0d",
@@ -10845,6 +10773,30 @@
     "structuredRules": false,
     "actionCard": false,
     "manualFlag": false,
+    "namedHandler": false
+   }
+  },
+  {
+   "id": "7ZLJ6d7HKqJZ7Mkj",
+   "name": "Defensive Electronics",
+   "treeId": "Z6WVwShCaZMe1XLJ",
+   "primaryFamily": "F10",
+   "families": [
+    "F10",
+    "F16"
+   ],
+   "familyBasis": "declared carriers/rule types",
+   "carriers": [
+    "combatActions",
+    "rules"
+   ],
+   "ruleTypes": [
+    "RUNTIME_CONTEXT_REFERENCE"
+   ],
+   "evidence": {
+    "structuredRules": true,
+    "actionCard": true,
+    "manualFlag": true,
     "namedHandler": false
    }
   },
@@ -12096,28 +12048,6 @@
     "structuredRules": false,
     "actionCard": false,
     "manualFlag": false,
-    "namedHandler": false
-   }
-  },
-  {
-   "id": "8e1ee6d1c756450f96d4d5eaa9657e47",
-   "name": "Embrace the Dark Side",
-   "treeId": "96ef43a3054dcb58",
-   "primaryFamily": "F10",
-   "families": [
-    "F10",
-    "F16"
-   ],
-   "familyBasis": "declared carriers/rule types",
-   "carriers": [
-    "combatActions",
-    "sithTalentAction"
-   ],
-   "ruleTypes": [],
-   "evidence": {
-    "structuredRules": false,
-    "actionCard": true,
-    "manualFlag": true,
     "namedHandler": false
    }
   },
@@ -16028,6 +15958,30 @@
    }
   },
   {
+   "id": "B4poeBimfPg2x2pH",
+   "name": "Modification Specialist",
+   "treeId": "Z6WVwShCaZMe1XLJ",
+   "primaryFamily": "F10",
+   "families": [
+    "F10",
+    "F16"
+   ],
+   "familyBasis": "declared carriers/rule types",
+   "carriers": [
+    "combatActions",
+    "rules"
+   ],
+   "ruleTypes": [
+    "RUNTIME_CONTEXT_REFERENCE"
+   ],
+   "evidence": {
+    "structuredRules": true,
+    "actionCard": true,
+    "manualFlag": true,
+    "namedHandler": false
+   }
+  },
+  {
    "id": "b5eba49d8305b689",
    "name": "Only the Finest",
    "treeId": "a0d6323d6c1bf911",
@@ -17223,32 +17177,6 @@
    }
   },
   {
-   "id": "c113b29cde344fafb6aa376a843639d3",
-   "name": "Ion Resistance 10",
-   "treeId": "9fe73a3703fa45fca628fd43cae6bf7f",
-   "primaryFamily": "F16",
-   "families": [
-    "F09",
-    "F10",
-    "F16"
-   ],
-   "familyBasis": "declared carriers/rule types",
-   "carriers": [
-    "combatActions",
-    "rules"
-   ],
-   "ruleTypes": [
-    "DAMAGE_REDUCTION",
-    "RUNTIME_CONTEXT_REFERENCE"
-   ],
-   "evidence": {
-    "structuredRules": true,
-    "actionCard": true,
-    "manualFlag": true,
-    "namedHandler": false
-   }
-  },
-  {
    "id": "c116f6249f4f47c9",
    "name": "Shii-Cho",
    "treeId": "2bc2572e852832e4",
@@ -18408,30 +18336,6 @@
     "actionCard": false,
     "manualFlag": false,
     "namedHandler": true
-   }
-  },
-  {
-   "id": "cc6f40522eca4cdd90dc5a04edad0a07",
-   "name": "Modification Specialist",
-   "treeId": "9fe73a3703fa45fca628fd43cae6bf7f",
-   "primaryFamily": "F10",
-   "families": [
-    "F10",
-    "F16"
-   ],
-   "familyBasis": "declared carriers/rule types",
-   "carriers": [
-    "combatActions",
-    "rules"
-   ],
-   "ruleTypes": [
-    "RUNTIME_CONTEXT_REFERENCE"
-   ],
-   "evidence": {
-    "structuredRules": true,
-    "actionCard": true,
-    "manualFlag": true,
-    "namedHandler": false
    }
   },
   {
@@ -21737,29 +21641,6 @@
    }
   },
   {
-   "id": "eb4f3e8660bc476589d0323d4cc00845",
-   "name": "Sith Alchemy",
-   "treeId": "a67faf2ae089ab5d",
-   "primaryFamily": "F16",
-   "families": [
-    "F10",
-    "F16"
-   ],
-   "familyBasis": "declared carriers/rule types",
-   "carriers": [
-    "combatActions",
-    "contributesGenericBonus",
-    "sithTalentBackcheck"
-   ],
-   "ruleTypes": [],
-   "evidence": {
-    "structuredRules": false,
-    "actionCard": true,
-    "manualFlag": true,
-    "namedHandler": false
-   }
-  },
-  {
    "id": "eb503c1c3fb945a6",
    "name": "Power Boost",
    "treeId": "cec49bc60d1646b1",
@@ -23751,6 +23632,125 @@
    "ruleTypes": [],
    "evidence": {
     "structuredRules": false,
+    "actionCard": true,
+    "manualFlag": true,
+    "namedHandler": false
+   }
+  },
+  {
+   "id": "LlZhXobrpQBkfieI",
+   "name": "Soft Reset",
+   "treeId": "Z6WVwShCaZMe1XLJ",
+   "primaryFamily": "F10",
+   "families": [
+    "F10",
+    "F16"
+   ],
+   "familyBasis": "declared carriers/rule types",
+   "carriers": [
+    "combatActions",
+    "rules"
+   ],
+   "ruleTypes": [
+    "RUNTIME_CONTEXT_REFERENCE"
+   ],
+   "evidence": {
+    "structuredRules": true,
+    "actionCard": true,
+    "manualFlag": true,
+    "namedHandler": false
+   }
+  },
+  {
+   "id": "P5fXviQmnt4BMt9D",
+   "name": "Embrace the Dark Side",
+   "treeId": "96ef43a3054dcb58",
+   "primaryFamily": "F10",
+   "families": [
+    "F10",
+    "F16"
+   ],
+   "familyBasis": "declared carriers/rule types",
+   "carriers": [
+    "combatActions",
+    "sithTalentAction"
+   ],
+   "ruleTypes": [],
+   "evidence": {
+    "structuredRules": false,
+    "actionCard": true,
+    "manualFlag": true,
+    "namedHandler": false
+   }
+  },
+  {
+   "id": "PC5FikY7eU5GIevs",
+   "name": "Just a Droid",
+   "treeId": "Z6WVwShCaZMe1XLJ",
+   "primaryFamily": "F10",
+   "families": [
+    "F10",
+    "F16"
+   ],
+   "familyBasis": "declared carriers/rule types",
+   "carriers": [
+    "combatActions",
+    "rules"
+   ],
+   "ruleTypes": [
+    "RUNTIME_CONTEXT_REFERENCE"
+   ],
+   "evidence": {
+    "structuredRules": true,
+    "actionCard": true,
+    "manualFlag": true,
+    "namedHandler": false
+   }
+  },
+  {
+   "id": "ptLE6u9ltPZ4U2Ym",
+   "name": "Sith Alchemy",
+   "treeId": "a67faf2ae089ab5d",
+   "primaryFamily": "F16",
+   "families": [
+    "F10",
+    "F16"
+   ],
+   "familyBasis": "declared carriers/rule types",
+   "carriers": [
+    "combatActions",
+    "contributesGenericBonus",
+    "sithTalentBackcheck"
+   ],
+   "ruleTypes": [],
+   "evidence": {
+    "structuredRules": false,
+    "actionCard": true,
+    "manualFlag": true,
+    "namedHandler": false
+   }
+  },
+  {
+   "id": "S6e6NgUSZ3eiEk9t",
+   "name": "Ion Resistance 10",
+   "treeId": "Z6WVwShCaZMe1XLJ",
+   "primaryFamily": "F16",
+   "families": [
+    "F09",
+    "F10",
+    "F16"
+   ],
+   "familyBasis": "declared carriers/rule types",
+   "carriers": [
+    "combatActions",
+    "rules"
+   ],
+   "ruleTypes": [
+    "DAMAGE_REDUCTION",
+    "RUNTIME_CONTEXT_REFERENCE"
+   ],
+   "evidence": {
+    "structuredRules": true,
     "actionCard": true,
     "manualFlag": true,
     "namedHandler": false

@@ -125,7 +125,7 @@ AmmoSystem.consumeAmmunition = async (a, w, n) => ({ success: true, newAmmo: 50 
 const idx = registryData.productionIdIndex ?? {};
 const prod = {};
 for (const f of fs.readdirSync('packs').filter((n) => n.endsWith('.db') && /^weapons/.test(n))) {
-  for (const l of fs.readFileSync(`packs/${f}`, 'utf8').split('\n').filter(Boolean)) { const d = JSON.parse(l); prod[d._id] = d; }
+  for (const l of fs.readFileSync(`packs/${f}`, 'utf8').split('\n').filter(Boolean)) { const d = JSON.parse(l); prod[d._id] = d; prod[d.flags?.['foundryvtt-swse']?.legacyId ?? d._id] = d; }
 }
 const prodIdOf = Object.fromEntries(Object.entries(idx).map(([pid, k]) => [k, pid]));
 const owned = (identityKey, system = {}) => {

@@ -110,7 +110,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -191,7 +191,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -403,7 +403,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -484,7 +484,7 @@
       "weapon": {
         "printedName": "Blaster Carbine",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-carbine",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.susJk4fUM9u5ybdn",
         "baseSlug": "weapon-blaster-carbine",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",

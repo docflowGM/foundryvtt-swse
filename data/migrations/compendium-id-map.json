@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "status": "PROPOSED_NOT_APPLIED",
+ "status": "APPLIED_TO_SOURCES",
  "totals": {
   "documents": 6290,
   "invalid": 1229,

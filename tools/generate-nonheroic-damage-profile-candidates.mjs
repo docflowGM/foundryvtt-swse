@@ -24,6 +24,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { contentKeyOf } from './lib/compendium-document-id.mjs';
 
 const ROOT = process.cwd();
 const WRITE_CANDIDATES = process.argv.includes('--write-candidates');
@@ -139,7 +140,7 @@ function loadWeaponPacks() {
       if (doc.type !== 'weapon') continue;
       const sys = doc.system || {};
       items.push({
-        id: doc._id,
+        id: contentKeyOf(doc),
         name: doc.name,
         normalizedName: normalizeWeaponName(doc.name),
         pack: packName,

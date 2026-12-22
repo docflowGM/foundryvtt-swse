@@ -370,7 +370,7 @@ function emitMembershipAudit(tree, audit) {
   }
 }
 
-const PACK_ID_PATTERN = /^[0-9a-f]{16}$/;
+const PACK_ID_PATTERN = /^[0-9a-zA-Z]{16}$/;
 
 /**
  * A talent that explicitly claims a DIFFERENT tree by pack _id is not a member of this tree. Name-based fallbacks

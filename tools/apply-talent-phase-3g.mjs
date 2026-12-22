@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { verifyClassPackProtectedState } from './lib/class-pack-protected-guard.mjs';
+import { preMigrationText } from './lib/pre-migration-view.mjs';
 /**
  * Phase 3G-3/4 — structured talent-prerequisite identity migration: manifest -> dry-run -> apply -> verify.
  *
@@ -36,7 +37,7 @@ const UNTOUCHED = ['packs/talent_trees.db', 'packs/classes.db', 'packs/heroic.db
   'data/generated/talent-trees.registry.json', 'data/fixes/talent-trees.registry.json', 'data/generated/talents.fixed.json', 'data/fixes/talents.fixed.json', 'data/canonical/talents.json', 'data/class-archetypes.json', 'system.json'];
 const ERR = '[talent-phase-3g] ';
 const invariant = (ok, m) => { if (!ok) throw new Error(ERR + m); };
-const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = rel => preMigrationText(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const readJson = rel => JSON.parse(read(rel));
 const parse = t => t.split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l));
 const norm = s => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();

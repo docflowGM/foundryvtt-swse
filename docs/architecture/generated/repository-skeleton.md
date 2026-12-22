@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `f562ef9d944f49898205cb5c096920c136db057b4ae03044cdd0b1049e459ee7`
-- Tracked files: **8789**; directories: **682**; graph nodes: **8560**; graph edges: **30281**
+- Source tree digest: `f955686ea82d344acb0ce30ce82e7973c54c21f3a747824d37d62f862f1f25fa`
+- Tracked files: **8798**; directories: **682**; graph nodes: **8569**; graph edges: **30438**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,12 +9,12 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2258 |
-| `docs` | 1678 |
-| `tests` | 1315 |
-| `data` | 1110 |
+| `scripts` | 2259 |
+| `docs` | 1680 |
+| `tests` | 1316 |
+| `data` | 1112 |
 | `assets` | 929 |
-| `tools` | 604 |
+| `tools` | 607 |
 | `templates` | 515 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -44,7 +44,7 @@
 | force | 352 |
 | npc-followers | 347 |
 | dev-tooling | 307 |
-| species | 266 |
+| species | 267 |
 | not-in-census | 229 |
 | actor-core | 219 |
 | galactic-profiles | 211 |
@@ -55,16 +55,16 @@
 | skills | 135 |
 | classes | 129 |
 | abilities-effects | 125 |
-| infrastructure | 115 |
+| infrastructure | 116 |
 | assets | 110 |
 | governance | 91 |
 | holonet | 89 |
 | compendium-packs | 77 |
 | testing | 70 |
-| data-registries | 66 |
+| data-registries | 69 |
 | houserules | 48 |
 | rolls | 46 |
-| migration | 28 |
+| migration | 32 |
 | localization | 25 |
 | chat | 21 |
 | repo-config | 18 |
@@ -107,7 +107,7 @@ assets/  (929)
 build/  (12)
   vehicle-phase4b/  (12)
     sources/  (12)
-data/  (1110)
+data/  (1112)
   archetypes/  (6)
   armor/  (3)
   assets/  (1)
@@ -145,7 +145,7 @@ data/  (1110)
   implants/  (3)
   mentor-survey/  (9)
   metadata/  (3)
-  migrations/  (2)
+  migrations/  (4)
   modifications/  (3)
   modules/  (1)
   nonheroic/  (20)
@@ -161,10 +161,10 @@ data/  (1110)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1678)
+docs/  (1680)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1405)
+  audits/  (1407)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -202,7 +202,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2258)
+scripts/  (2259)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -384,7 +384,7 @@ scripts/  (2258)
     text/  (2)
     theme/  (2)
     utils/  (3)
-  utils/  (52)
+  utils/  (53)
     flags/  (1)
   validate/  (1)
   validation/  (4)
@@ -466,7 +466,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1315)
+tests/  (1316)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
@@ -474,7 +474,7 @@ tests/  (1315)
   helpers/  (35)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (604)
+tools/  (607)
   architecture-census/  (23)
   architecture-context/  (10)
   assets/  (1)
@@ -485,7 +485,7 @@ tools/  (604)
   data-prep/  (1)
   feat-scope/  (2)
   foundry-runtime-probes/  (1)
-  lib/  (33)
+  lib/  (35)
   mentor-survey/  (18)
   migrations/  (2)
   npc-rebuild/  (1)

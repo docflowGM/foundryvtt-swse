@@ -6753,17 +6753,6 @@
     "production text says None; certified-source verification pending (PRQ.0C)"
    ]
   },
-  "Compendium.foundryvtt-swse.talents.Item.177198e388ad4e3ca6fe85d3b6b399f5": {
-   "domain": "talent",
-   "name": "Repair Self",
-   "recordId": "177198e388ad4e3ca6fe85d3b6b399f5",
-   "text": "",
-   "structure": null,
-   "state": "PREREQUISITE_FREE_UNVERIFIED",
-   "reasons": [
-    "production text says None; certified-source verification pending (PRQ.0C)"
-   ]
-  },
   "Compendium.foundryvtt-swse.talents.Item.17cdb585c58c2f19": {
    "domain": "talent",
    "name": "Improvised Weapon Master",
@@ -7518,28 +7507,6 @@
     "production text says None; certified-source verification pending (PRQ.0C)"
    ]
   },
-  "Compendium.foundryvtt-swse.talents.Item.2739921a657a49a496885c456bcace65": {
-   "domain": "talent",
-   "name": "Soft Reset",
-   "recordId": "2739921a657a49a496885c456bcace65",
-   "text": "",
-   "structure": null,
-   "state": "PREREQUISITE_FREE_UNVERIFIED",
-   "reasons": [
-    "production text says None; certified-source verification pending (PRQ.0C)"
-   ]
-  },
-  "Compendium.foundryvtt-swse.talents.Item.27604b55a6fd41ffbc04f05cec16463d": {
-   "domain": "talent",
-   "name": "Just a Droid",
-   "recordId": "27604b55a6fd41ffbc04f05cec16463d",
-   "text": "",
-   "structure": null,
-   "state": "PREREQUISITE_FREE_UNVERIFIED",
-   "reasons": [
-    "production text says None; certified-source verification pending (PRQ.0C)"
-   ]
-  },
   "Compendium.foundryvtt-swse.talents.Item.27a67c4c00c1b9ae": {
    "domain": "talent",
    "name": "Grenade Defense",
@@ -7760,6 +7727,17 @@
    "domain": "talent",
    "name": "Hyperdriven",
    "recordId": "29f73c36cabdeaf5",
+   "text": "",
+   "structure": null,
+   "state": "PREREQUISITE_FREE_UNVERIFIED",
+   "reasons": [
+    "production text says None; certified-source verification pending (PRQ.0C)"
+   ]
+  },
+  "Compendium.foundryvtt-swse.talents.Item.2IZnTAfMEiu2SZM0": {
+   "domain": "talent",
+   "name": "Repair Self",
+   "recordId": "2IZnTAfMEiu2SZM0",
    "text": "",
    "structure": null,
    "state": "PREREQUISITE_FREE_UNVERIFIED",
@@ -10959,17 +10937,6 @@
     "prerequisite text has no structured form"
    ]
   },
-  "Compendium.foundryvtt-swse.talents.Item.594eb9e7f9084742a7d1cbc209d2f340": {
-   "domain": "talent",
-   "name": "Swift Droid",
-   "recordId": "594eb9e7f9084742a7d1cbc209d2f340",
-   "text": "Any two talents from the Autonomy talent tree",
-   "structure": null,
-   "state": "UNRESOLVED",
-   "reasons": [
-    "prerequisite text has no structured form"
-   ]
-  },
   "Compendium.foundryvtt-swse.talents.Item.5989079457c8a3cf": {
    "domain": "talent",
    "name": "Safe Zone",
@@ -11502,6 +11469,17 @@
    "state": "PREREQUISITE_FREE_UNVERIFIED",
    "reasons": [
     "production text says None; certified-source verification pending (PRQ.0C)"
+   ]
+  },
+  "Compendium.foundryvtt-swse.talents.Item.61fdSHl54PZzxZfq": {
+   "domain": "talent",
+   "name": "Swift Droid",
+   "recordId": "61fdSHl54PZzxZfq",
+   "text": "Any two talents from the Autonomy talent tree",
+   "structure": null,
+   "state": "UNRESOLVED",
+   "reasons": [
+    "prerequisite text has no structured form"
    ]
   },
   "Compendium.foundryvtt-swse.talents.Item.62320a2cbed97211": {
@@ -12832,6 +12810,17 @@
     "production text says None; certified-source verification pending (PRQ.0C)"
    ]
   },
+  "Compendium.foundryvtt-swse.talents.Item.7ZLJ6d7HKqJZ7Mkj": {
+   "domain": "talent",
+   "name": "Defensive Electronics",
+   "recordId": "7ZLJ6d7HKqJZ7Mkj",
+   "text": "",
+   "structure": null,
+   "state": "PREREQUISITE_FREE_UNVERIFIED",
+   "reasons": [
+    "production text says None; certified-source verification pending (PRQ.0C)"
+   ]
+  },
   "Compendium.foundryvtt-swse.talents.Item.7a024dac260bf9ec": {
    "domain": "talent",
    "name": "Dumb Luck",
@@ -12868,17 +12857,6 @@
    "domain": "talent",
    "name": "Attract Privateer",
    "recordId": "7a049ee1ecc3891b",
-   "text": "",
-   "structure": null,
-   "state": "PREREQUISITE_FREE_UNVERIFIED",
-   "reasons": [
-    "production text says None; certified-source verification pending (PRQ.0C)"
-   ]
-  },
-  "Compendium.foundryvtt-swse.talents.Item.7a2cab18b77945538426f19d662f14f9": {
-   "domain": "talent",
-   "name": "Defensive Electronics",
-   "recordId": "7a2cab18b77945538426f19d662f14f9",
    "text": "",
    "structure": null,
    "state": "PREREQUISITE_FREE_UNVERIFIED",
@@ -14115,17 +14093,6 @@
     "production text says None; certified-source verification pending (PRQ.0C)"
    ]
   },
-  "Compendium.foundryvtt-swse.talents.Item.8e1ee6d1c756450f96d4d5eaa9657e47": {
-   "domain": "talent",
-   "name": "Embrace the Dark Side",
-   "recordId": "8e1ee6d1c756450f96d4d5eaa9657e47",
-   "text": "Channel Aggression, Channel Anger.",
-   "structure": null,
-   "state": "UNRESOLVED",
-   "reasons": [
-    "prerequisite text has no structured form"
-   ]
-  },
   "Compendium.foundryvtt-swse.talents.Item.8e4475b0f99633f3": {
    "domain": "talent",
    "name": "Gambler",
@@ -15195,7 +15162,7 @@
     "conditions": [
      {
       "type": "talent",
-      "uuid": "Compendium.foundryvtt-swse.talents.Item.eb4f3e8660bc476589d0323d4cc00845",
+      "uuid": "Compendium.foundryvtt-swse.talents.Item.ptLE6u9ltPZ4U2Ym",
       "name": "Sith Alchemy",
       "provenance": {
        "source": "canonical-csv"
@@ -15538,6 +15505,61 @@
    "domain": "talent",
    "name": "Keep Them Reeling",
    "recordId": "9fe189e1376feec5",
+   "text": "",
+   "structure": null,
+   "state": "PREREQUISITE_FREE_UNVERIFIED",
+   "reasons": [
+    "production text says None; certified-source verification pending (PRQ.0C)"
+   ]
+  },
+  "Compendium.foundryvtt-swse.talents.Item.B4poeBimfPg2x2pH": {
+   "domain": "talent",
+   "name": "Modification Specialist",
+   "recordId": "B4poeBimfPg2x2pH",
+   "text": "",
+   "structure": null,
+   "state": "PREREQUISITE_FREE_UNVERIFIED",
+   "reasons": [
+    "production text says None; certified-source verification pending (PRQ.0C)"
+   ]
+  },
+  "Compendium.foundryvtt-swse.talents.Item.LlZhXobrpQBkfieI": {
+   "domain": "talent",
+   "name": "Soft Reset",
+   "recordId": "LlZhXobrpQBkfieI",
+   "text": "",
+   "structure": null,
+   "state": "PREREQUISITE_FREE_UNVERIFIED",
+   "reasons": [
+    "production text says None; certified-source verification pending (PRQ.0C)"
+   ]
+  },
+  "Compendium.foundryvtt-swse.talents.Item.P5fXviQmnt4BMt9D": {
+   "domain": "talent",
+   "name": "Embrace the Dark Side",
+   "recordId": "P5fXviQmnt4BMt9D",
+   "text": "Channel Aggression, Channel Anger.",
+   "structure": null,
+   "state": "UNRESOLVED",
+   "reasons": [
+    "prerequisite text has no structured form"
+   ]
+  },
+  "Compendium.foundryvtt-swse.talents.Item.PC5FikY7eU5GIevs": {
+   "domain": "talent",
+   "name": "Just a Droid",
+   "recordId": "PC5FikY7eU5GIevs",
+   "text": "",
+   "structure": null,
+   "state": "PREREQUISITE_FREE_UNVERIFIED",
+   "reasons": [
+    "production text says None; certified-source verification pending (PRQ.0C)"
+   ]
+  },
+  "Compendium.foundryvtt-swse.talents.Item.S6e6NgUSZ3eiEk9t": {
+   "domain": "talent",
+   "name": "Ion Resistance 10",
+   "recordId": "S6e6NgUSZ3eiEk9t",
    "text": "",
    "structure": null,
    "state": "PREREQUISITE_FREE_UNVERIFIED",
@@ -17990,17 +18012,6 @@
     "prerequisite text has no structured form"
    ]
   },
-  "Compendium.foundryvtt-swse.talents.Item.c113b29cde344fafb6aa376a843639d3": {
-   "domain": "talent",
-   "name": "Ion Resistance 10",
-   "recordId": "c113b29cde344fafb6aa376a843639d3",
-   "text": "",
-   "structure": null,
-   "state": "PREREQUISITE_FREE_UNVERIFIED",
-   "reasons": [
-    "production text says None; certified-source verification pending (PRQ.0C)"
-   ]
-  },
   "Compendium.foundryvtt-swse.talents.Item.c116f6249f4f47c9": {
    "domain": "talent",
    "name": "Shii-Cho",
@@ -18319,7 +18330,7 @@
     "conditions": [
      {
       "type": "talent",
-      "uuid": "Compendium.foundryvtt-swse.talents.Item.eb4f3e8660bc476589d0323d4cc00845",
+      "uuid": "Compendium.foundryvtt-swse.talents.Item.ptLE6u9ltPZ4U2Ym",
       "name": "Sith Alchemy",
       "provenance": {
        "source": "canonical-csv"
@@ -18869,17 +18880,6 @@
    "domain": "talent",
    "name": "Face the Foe",
    "recordId": "cbdedc32ac362634",
-   "text": "",
-   "structure": null,
-   "state": "PREREQUISITE_FREE_UNVERIFIED",
-   "reasons": [
-    "production text says None; certified-source verification pending (PRQ.0C)"
-   ]
-  },
-  "Compendium.foundryvtt-swse.talents.Item.cc6f40522eca4cdd90dc5a04edad0a07": {
-   "domain": "talent",
-   "name": "Modification Specialist",
-   "recordId": "cc6f40522eca4cdd90dc5a04edad0a07",
    "text": "",
    "structure": null,
    "state": "PREREQUISITE_FREE_UNVERIFIED",
@@ -21369,17 +21369,6 @@
     "production text says None; certified-source verification pending (PRQ.0C)"
    ]
   },
-  "Compendium.foundryvtt-swse.talents.Item.eb4f3e8660bc476589d0323d4cc00845": {
-   "domain": "talent",
-   "name": "Sith Alchemy",
-   "recordId": "eb4f3e8660bc476589d0323d4cc00845",
-   "text": "",
-   "structure": null,
-   "state": "PREREQUISITE_FREE_UNVERIFIED",
-   "reasons": [
-    "production text says None; certified-source verification pending (PRQ.0C)"
-   ]
-  },
   "Compendium.foundryvtt-swse.talents.Item.eb503c1c3fb945a6": {
    "domain": "talent",
    "name": "Power Boost",
@@ -22888,6 +22877,17 @@
    },
    "state": "COMPILED",
    "reasons": []
+  },
+  "Compendium.foundryvtt-swse.talents.Item.ptLE6u9ltPZ4U2Ym": {
+   "domain": "talent",
+   "name": "Sith Alchemy",
+   "recordId": "ptLE6u9ltPZ4U2Ym",
+   "text": "",
+   "structure": null,
+   "state": "PREREQUISITE_FREE_UNVERIFIED",
+   "reasons": [
+    "production text says None; certified-source verification pending (PRQ.0C)"
+   ]
   }
  }
 }

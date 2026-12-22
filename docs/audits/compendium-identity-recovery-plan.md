@@ -1,6 +1,7 @@
 # Compendium identity recovery: manifest and impact (2026-12-22)
 
-Follows `store-compendium-identity-investigation-2026-12-22.md`. **Nothing has been migrated.** Executing it needs owner approval.
+Follows `store-compendium-identity-investigation-2026-12-22.md`. **Update:** the owner authorized the source-only migration on
+2026-12-22; it is implemented and described in `compendium-id-migration-2026-12-22.md`. The text below is the pre-migration plan.
 
 ## Live evidence supplied by the owner (Foundry 14.361)
 `foundryvtt-swse.weapons-pistols`, source `weapon-heavy-blaster-pistol` ("Blaster Pistol, Heavy"): the index keeps the slug as id and in its UUID,

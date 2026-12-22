@@ -12,6 +12,7 @@
  * the registry stays the authority and nothing here edits a pack or a record. Input fingerprints are recorded so a changed input shows up.
  */
 import fs from 'node:fs';
+import { preMigrationText } from './lib/pre-migration-view.mjs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -35,7 +36,7 @@ export async function buildCrosswalk() {
   const byKey = Object.fromEntries(registryData.identities.map((r) => [r.identityKey, r]));
   const packFiles = fs.readdirSync(path.join(ROOT, 'packs')).filter((n) => n.endsWith('.db') && /^weapons/.test(n)).sort();
   const prod = new Map();
-  for (const f of packFiles) for (const l of fs.readFileSync(path.join(ROOT, 'packs', f), 'utf8').split('\n').filter(Boolean)) { const d = JSON.parse(l); if (!prod.has(d._id)) prod.set(d._id, d); }
+  for (const f of packFiles) for (const l of preMigrationText(fs.readFileSync(path.join(ROOT, 'packs', f), 'utf8')).split('\n').filter(Boolean)) { const d = JSON.parse(l); if (!prod.has(d._id)) prod.set(d._id, d); }
 
   const rows = []; const unbound = [];
   for (const [id, d] of [...prod].sort((a, b) => String(a[1].name).localeCompare(String(b[1].name)))) {

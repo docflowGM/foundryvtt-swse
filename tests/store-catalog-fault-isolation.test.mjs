@@ -3,6 +3,7 @@
 // hydration still verifies identity. Live symptom: STORE_CATALOG_INDEX_ENTRY_WITHOUT_ID for "War Sword" (key n/a, `_id` present but
 // unusable) aborted the whole Store. Foundry-shaped Collection indexes built from the shipped packs; real getIndex() stays runtime-unverified.
 import assert from 'node:assert/strict';
+import { nativeId } from '../tools/lib/compendium-document-id.mjs';
 import fs from 'node:fs';
 import test from 'node:test';
 import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
@@ -21,7 +22,7 @@ const rows = (pack) => fs.readFileSync(new URL(`../packs/${pack.replace('foundry
 const entryOf = (r, domain) => ({ _id: r._id, name: r.name, img: r.img, type: r.type,
   system: Object.fromEntries(C.INDEX_SYSTEM_KEYS[domain].filter((k) => k in (r.system ?? {})).map((k) => [k, r.system[k]])) });
 const collection = (pack, domain, mutate = (m) => m) => mutate(new Map(rows(pack).map((r) => [r._id, entryOf(r, domain)])));
-const nullWarSword = (m) => { const k = 'weapon-war-sword'; const e = m.get(k); m.delete(k); m.set(null, { ...e, _id: null }); return m; };
+const nullWarSword = (m) => { const k = nativeId('weapons-simple', 'weapon-war-sword'); const e = m.get(k); m.delete(k); m.set(null, { ...e, _id: null }); return m; };
 
 const domainOf = (pack) => C.STORE_ITEM_DOMAINS.find((d) => d.packs.includes(pack));
 const installPacks = (overrides = {}) => {

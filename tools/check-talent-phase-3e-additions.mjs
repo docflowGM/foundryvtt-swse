@@ -6,12 +6,13 @@
 //      snapshot or the authority text (so a later, manifest-driven repair keeps the gate green)
 //   4. verification evidence is internally consistent (PDF_VERIFIED rows carry exact text and a page)
 import fs from 'node:fs';
+import { preMigrationText } from './lib/pre-migration-view.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadCommittedManifests } from './apply-talent-phase-3c.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = rel => preMigrationText(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const readJson = rel => JSON.parse(read(rel));
 const ndjson = rel => read(rel).split('\n').filter(Boolean).map(JSON.parse);
 const norm = s => String(s ?? '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();

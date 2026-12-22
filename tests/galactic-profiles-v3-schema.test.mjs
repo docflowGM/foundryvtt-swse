@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { contentKeyOf } from '../tools/lib/compendium-document-id.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -121,7 +122,7 @@ test('authoring corrections are verified against the canonical V2 pack identity 
     const docs = [];
     for (const f of fs.readdirSync(path.join(ROOT, 'packs')).filter(x => x.startsWith('equipment') && x.endsWith('.db'))) {
       for (const line of fs.readFileSync(path.join(ROOT, 'packs', f), 'utf8').split('\n').filter(Boolean)) {
-        const d = JSON.parse(line); if (d.name === name) docs.push(d._id);
+        const d = JSON.parse(line); if (d.name === name) docs.push(contentKeyOf(d));
       }
     }
     assert.ok(docs.length >= 1, `${name} exists`);
