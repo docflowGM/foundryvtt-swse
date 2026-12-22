@@ -68,7 +68,7 @@ assert.equal(compiledLeafToRequirement({ type: 'any', conditions: [{ type: 'nope
 assert.equal(compiledLeafToRequirement({ type: 'all', conditions: [] }), null);
 
 // Generator accepts nested groups, still rejects unknown group/leaf types, and keeps an empty nested group out of COMPILED.
-const rec = (id, st) => ({ _id: id, name: `T${id}`, system: { prerequisites: 'x', prerequisitesStructured: st } });
+const rec = (id, st) => ({ _id: id, name: `T${id}`, system: { prerequisites: 'A and B or C', prerequisitesStructured: st } });
 const ok = buildIndex({ feats: [rec('aaaaaaaaaaaaaaaa', { type: 'any', conditions: [{ type: 'all', conditions: [{ type: 'species', species: ['A'] }, { type: 'species', species: ['B'] }] }, { type: 'species', species: ['C'] }] })], talents: [] });
 assert.deepEqual(ok.errors, []);
 const e = Object.values(ok.index.entries)[0];

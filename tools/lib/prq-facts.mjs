@@ -26,21 +26,35 @@ export const structFacts = (st) => {
 
 /** Names of feat/talent leaves and the count of trained-skill leaves in a structure. */
 const structRefs = (st) => {
-  const names = new Set(); const skillRefs = []; let skills = 0;
+  const names = new Set(); const skillRefs = []; const species = new Set(); let skills = 0;
   const walk = (x) => {
     if (Array.isArray(x)) x.forEach(walk);
     else if (x && typeof x === 'object') {
       if ((x.type === 'feat' || x.type === 'talent') && x.name) names.add(String(x.name).toLowerCase());
+      if (x.type === 'species') for (const s of [x.species].flat()) if (s) species.add(String(s).toLowerCase());
       if (x.type === 'skillTrained') { skills += 1; skillRefs.push(String(x.skill ?? '')); }
       Object.values(x).forEach(walk);
     }
   };
   walk(st);
-  return { names, skills, skillRefs };
+  return { names, skills, skillRefs, species };
 };
 
 /** Prerequisite clauses of a text (comma / semicolon / "and" separated), trimmed, trailing period removed. */
 export const textClauses = (txt) => String(txt ?? '').split(/[,;]|\band\b/i).map((c) => c.trim().replace(/\.$/, '').trim()).filter(Boolean);
+
+/**
+ * Text clauses that no structure leaf can represent: everything left after the ability, BAB, trained-skill, feat, talent and species clauses
+ * the structure carries ("Rage Species Trait", "Droid", "Weapon Focus (Chosen Weapon)", a Force power). The grammar has no leaf for these, so
+ * a structure beside such a clause is incomplete. Leaf names are removed first because some contain "and" ("Strike and Run").
+ */
+const unrepresentedClauses = (text, { names, species }) => {
+  let rest = String(text ?? '');
+  for (const name of [...names, ...species].sort((a, b) => b.length - a.length)) rest = rest.replace(new RegExp(`(?<![a-z0-9])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9])`, 'ig'), ' ');
+  return textClauses(rest).flatMap((c) => c.split(/\bor\b/i)).map((c) => c.trim())
+    .filter((c) => c && !/^(none|or)$/i.test(c))
+    .filter((c) => !/^(strength|dexterity|constitution|intelligence|wisdom|charisma)\s+\d+$/i.test(c) && !/^base attack bonus\s*\+?\d+$/i.test(c) && !/^trained in\b/i.test(c));
+};
 
 /**
  * Differences between the checkable facts of the text and of the structure (empty = no mechanically visible disagreement).
@@ -56,11 +70,15 @@ export function textStructureDisagreements(text, structure, refs = null) {
   }
   if (t.bab !== q.bab) out.push(`BAB: text ${t.bab ?? 'absent'} vs structure ${q.bab ?? 'absent'}`);
   if (refs) {
-    const { names, skills, skillRefs } = structRefs(structure);
+    const { names, skills, skillRefs, species } = structRefs(structure);
     const clauses = textClauses(text);
     for (const clause of clauses) {
       const key = clause.toLowerCase();
       if ((refs.feats?.has(key) || refs.talents?.has(key)) && !names.has(key)) out.push(`prerequisite "${clause}": in text, absent from structure`);
+    }
+    const named = new Set(clauses.map((c) => c.toLowerCase()).filter((c) => refs.feats?.has(c) || refs.talents?.has(c)));
+    for (const clause of unrepresentedClauses(text, { names, species })) {
+      if (!named.has(clause.toLowerCase())) out.push(`clause "${clause}": no structure leaf represents it`);
     }
     const trained = clauses.filter((c) => /^trained in\b/i.test(c)).length;
     if (trained > skills) out.push(`trained skills: text ${trained} vs structure ${skills}`);

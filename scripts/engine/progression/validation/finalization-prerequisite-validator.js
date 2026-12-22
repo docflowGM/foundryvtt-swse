@@ -318,8 +318,10 @@ export async function validateFinalProgressionPrerequisites({
         details.push({ domain: domain.key, name, legal: assessment.legal === true, resolved, outcome: itemOutcome, missing, unresolved });
 
         if (assessment.legal === false && missing.length) {
-          if (resolved) {
-            // Proven illegal against resolved content — fail closed.
+          const speciesEntitlement = asArray(assessment.evaluation?.details?.speciesEntitlement);
+          if (resolved || speciesEntitlement.length) {
+            // Proven illegal against resolved content — fail closed. A missing species, species trait or droid chassis is an actor fact
+            // read from the canonical prerequisite text, so it blocks even when the content document could not be loaded.
             errors.push(`Progression finalization blocked: "${name}" is no longer legal. Missing prerequisite: ${missing.join('; ')}.`);
           } else {
             // Could not resolve the document; a hard failure here may be a content gap.
