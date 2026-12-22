@@ -14,6 +14,8 @@
  * - force powers / techniques / secrets: ForceRegistry
  */
 
+import { BackgroundGrantLedgerBuilder } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-grant-ledger-builder.js';
+import { getPendingBackgroundLanguages } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-pending-context-builder.js';
 import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { ClassesRegistry } from "/systems/foundryvtt-swse/scripts/engine/registries/classes-registry.js";
 import { SpeciesRegistry } from "/systems/foundryvtt-swse/scripts/engine/registries/species-registry.js";
@@ -292,16 +294,23 @@ export class ProgressionContentAuthority {
     return uniqueBy([...classSkillEntries, ...backgroundEntries]);
   }
 
+  /**
+   * The languages a background grants, read from its grant ledger as the Languages step does. A selection without a ledger gets one built
+   * from its record. A language the player still has to choose is not included until it is chosen.
+   */
+  static async getBackgroundLanguageNames(backgroundSelection) {
+    if (!backgroundSelection) return [];
+    const context = backgroundSelection.pendingContext || backgroundSelection;
+    if (context.ledger) return getPendingBackgroundLanguages(context);
+    const background = await this.resolveBackground(backgroundSelection);
+    return background ? (await BackgroundGrantLedgerBuilder.build([background], BackgroundRegistry)).languages.fixed : [];
+  }
+
   static async getGrantedLanguageEntries({ speciesSelection = null, backgroundSelection = null } = {}) {
     const species = this.resolveSpecies(speciesSelection);
     const speciesLanguages = Array.isArray(species?.languages) ? species.languages : [];
     const ruleLanguages = await this._getSpeciesLanguageRuleNames(speciesSelection, species);
-    const background = await this.resolveBackground(backgroundSelection);
-    const backgroundLanguages = Array.isArray(background?.languages)
-      ? background.languages
-      : Array.isArray(background?.grants?.languages)
-        ? background.grants.languages
-        : [];
+    const backgroundLanguages = await this.getBackgroundLanguageNames(backgroundSelection);
 
     const resolved = [];
     for (const lang of [...speciesLanguages, ...ruleLanguages, ...backgroundLanguages]) {
