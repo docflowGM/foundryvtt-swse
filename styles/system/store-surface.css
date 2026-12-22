@@ -4149,3 +4149,10 @@ form.swse-character-sheet-form-root .swse-sheet-v2-shell--surface-store .swse-st
   color: rgba(255, 132, 132, 0.9);
   border-color: rgba(255, 132, 132, 0.35);
 }
+
+/* A department whose catalog failed to load: visible, never openable. */
+.swse-shell-surface--store .swse-store-surface__category-chip.is-unavailable,
+.swse-shell-surface--store .swse-store-surface__category-chip.is-unavailable:hover {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
