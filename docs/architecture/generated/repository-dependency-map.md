@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `505bef3038b52414…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `19ca9fef92e6bef7…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -36,7 +36,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
 | combat | 475 | equipment (103), actor-core (62), infrastructure (50), vehicles (36) | `scripts/combat/rolls/attacks.js` (70)<br>`scripts/engine/combat/action/action-economy-consumption.js` (59)<br>`scripts/engine/combat/combat-option-resolver.js` (54) | `docs/architecture/v2-contracts/B-CMB-combat.md` |
-| equipment | 391 | combat (11), infrastructure (9), ui-shell (9), droids (8) | `scripts/items/weapon-runtime/index.js` (85)<br>`scripts/engine/equipment/combat-readiness.js` (35)<br>`scripts/items/weapon-branch-resolver.js` (35) | `docs/architecture/v2-contracts/B-EQP-equipment.md` |
+| equipment | 390 | combat (11), infrastructure (9), ui-shell (9), droids (8) | `scripts/items/weapon-runtime/index.js` (85)<br>`scripts/engine/equipment/combat-readiness.js` (35)<br>`scripts/items/weapon-branch-resolver.js` (35) | `docs/architecture/v2-contracts/B-EQP-equipment.md` |
 | customization | 171 | actor-core (17), infrastructure (14), store-economy (14), droids (13) | `scripts/engine/customization/droid-customization-engine.js` (12)<br>`scripts/apps/customization/item-customization-router.js` (11)<br>`scripts/engine/upgrades/UpgradeService.js` (11) | `docs/architecture/v2-contracts/B-CUS-customization.md` |
 
 ## Droids, NPCs and vehicles

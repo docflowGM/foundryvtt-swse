@@ -54,7 +54,7 @@ const me = fs.readFileSync('scripts/engine/effects/modifiers/ModifierEngine.js',
 for (const n of ['Second Skin', 'Improved Armored Defense', 'Armored Spacer']) assert.ok(dc.includes(`'${n}'`), `${n}: DefenseCalculator consumer`);
 assert.ok(me.includes("hasNamedTalent('Second Skin')"), 'ModifierEngine consumer (Armor Mastery max-Dex / Second Skin)');
 // SPD-RD-001: Juggernaut's movement effect is consumed by the single movement resolver (armor restriction negated while proficient).
-const mr = fs.readFileSync('scripts/engine/encumbrance/movement-resolver.js', 'utf8');
+const mr = fs.readFileSync('scripts/engine/encumbrance/EncumbranceEngine.js', 'utf8');
 assert.ok(/=== 'juggernaut'/.test(mr) && /actorHasArmorProficiencyForArmor\(actor, armor\) && hasJuggernaut\(actor\)/.test(mr), 'movement resolver consumes Juggernaut (proficient only)');
 // No second implementation in the feat/talent layer (single application): the talent module only carries descriptive entries.
 const tal = fs.readFileSync('scripts/engine/talent/talents.js', 'utf8');

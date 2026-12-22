@@ -12,7 +12,7 @@ owner on 2026-12-22 (SPD-RD-001, Core Rulebook pp. 131–132, 140, 159). It is s
 
 ## Unprotected files in the same change
 
-- `scripts/engine/encumbrance/movement-resolver.js` (new): the one movement path.
+- `resolveMovement` in `scripts/engine/encumbrance/EncumbranceEngine.js`, reached from DerivedCalculator through `ModifierEngine.resolveMovement` (no new upward layer edge): the one movement path.
   - Medium/heavy armor → three-quarters, rounded down.
   - Heavy armor or heavy load → running 3×.
   - Juggernaut (proficient) negates the armor restriction only.

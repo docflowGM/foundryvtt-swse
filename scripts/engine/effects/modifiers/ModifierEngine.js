@@ -15,7 +15,7 @@ import { followsDroidRules, resolveDroidRulesProfile, componentMayContributeDroi
 import { legacyInstalledSystemsMayModify } from '/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-legacy-modifier-gate.js';
 import { ModifierType, ModifierSource, createModifier, isValidModifier } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierTypes.js";
 import ModifierUtils from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierUtils.js";
-import { EncumbranceEngine } from "/systems/foundryvtt-swse/scripts/engine/encumbrance/EncumbranceEngine.js";
+import { EncumbranceEngine, resolveMovement } from "/systems/foundryvtt-swse/scripts/engine/encumbrance/EncumbranceEngine.js";
 import { WeaponsEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/weapons-engine.js";
 import { StructuredRuleEvaluator } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/StructuredRuleEvaluator.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -1170,6 +1170,16 @@ export class ModifierEngine {
   }
 
   /**
+   * Movement as restricted by armor and carried load (owner rulings SPD-RD-001..003). The single movement resolver lives in
+   * EncumbranceEngine.js; this delegate is how actor-core (DerivedCalculator) reaches it without a new upward layer edge.
+   * @param {Actor} actor
+   * @param {{ baseSpeed: number, encumbrance?: object, modes?: object }} options
+   */
+  static resolveMovement(actor, options = {}) {
+    return resolveMovement(actor, options);
+  }
+
+  /**
    * Collect modifiers from encumbrance state
    * @private
    * @param {Actor} actor
@@ -1397,7 +1407,7 @@ export class ModifierEngine {
       // Shields, which this equippedArmor lookup deliberately excludes.
 
       // ===== SPEED =====
-      // Armor movement restriction is resolved once, with carried load, by scripts/engine/encumbrance/movement-resolver.js
+      // Armor movement restriction is resolved once, with carried load, by resolveMovement in scripts/engine/encumbrance/EncumbranceEngine.js
       // (owner ruling SPD-RD-001, P5C-RATCHET-AMEND-24). No speed.base modifier is emitted here (it was never applied and used the wrong values).
 
       // ===== LEGACY REFLEX EQUIPMENT BONUS (deprecated ambiguous field) =====

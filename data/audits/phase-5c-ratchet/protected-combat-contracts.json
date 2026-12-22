@@ -58,7 +58,7 @@
   "exceptions": [
     {
       "path": "scripts/actors/derived/derived-calculator.js",
-      "sha256": "5907a73bbf50c04f4cbc2ce572ede0662d9e1dd5de65b1919118b0520ee5fa02",
+      "sha256": "0bfaa51f863541e3076e3a800b611bac554a2e426384cbb7c6862b9c7640b796",
       "approvalRef": "P5C-RATCHET-AMEND-24",
       "approvedBy": "project owner (conditional approval 2026-12-22 of the revised scope; conditions met: published size multipliers, heavy load at >= threshold, -10 kept while overloaded, Juggernaut for any armor, overloaded/over-capacity movement contract, other movement modes)",
       "reason": "P5C-RATCHET-AMEND-24 (owner rulings SPD-RD-001..003, mechanical) on top of AMEND-23: system.derived.speed is seeded from the single movement resolver (armor and heavy-load restrictions applied once, running, flight, overloaded and over-capacity restrictions, restricted alternate modes) before DERIVED_OVERRIDE abilities add to it. AMEND-23 provenance behaviour preserved.",
@@ -137,7 +137,7 @@
     },
     {
       "path": "scripts/engine/effects/modifiers/ModifierEngine.js",
-      "sha256": "a92c673874dad68b2d4784d63a66f1e921e91b14220f16efd0db58ab1fece66a",
+      "sha256": "31c863331c6504e13032dedb3f7fd4cf6774466951c55e23d67b442169c5be94",
       "approvalRef": "P5C-RATCHET-AMEND-24",
       "approvedBy": "project owner (conditional approval 2026-12-22 of the revised scope; conditions met: published size multipliers, heavy load at >= threshold, -10 kept while overloaded, Juggernaut for any armor, overloaded/over-capacity movement contract, other movement modes)",
       "reason": "P5C-RATCHET-AMEND-24 (owner rulings SPD-RD-001..003, mechanical): the wrong, never-applied armor and encumbrance speed.base modifiers are removed (movement has one authority, the movement resolver); encumbrance skill penalties and Dexterity loss follow the corrected load state (heavy or worse: -10 to seven skills; Dexterity loss only when overloaded). AMEND-22 occupation label preserved.",

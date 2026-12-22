@@ -41,7 +41,6 @@ import { DamageTypeRules } from "/systems/foundryvtt-swse/scripts/engine/combat/
 import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js";
 import { ActorPerfDiagnostics } from "/systems/foundryvtt-swse/scripts/utils/actor-perf-diagnostics.js";
 import { isPerformanceDiagnosticsEnabled } from "/systems/foundryvtt-swse/scripts/utils/performance-utils.js";
-import { resolveMovement } from "/systems/foundryvtt-swse/scripts/engine/encumbrance/movement-resolver.js";
 
 export class DerivedCalculator {
   static _computeCache = new Map();
@@ -1044,7 +1043,7 @@ export class DerivedCalculator {
         try {
           const sys = actor.system ?? {};
           const baseSpeed = Number(sys.speed?.base ?? sys.speed?.value ?? (typeof sys.speed === 'number' ? sys.speed : undefined) ?? sys.movement?.walk ?? sys.movement?.speed ?? 6) || 0;
-          const movement = resolveMovement(actor, { baseSpeed });
+          const movement = ModifierEngine.resolveMovement(actor, { baseSpeed });
           updates['system.derived.speed'] = {
             ...(actor.system?.derived?.speed && typeof actor.system.derived.speed === 'object' ? actor.system.derived.speed : {}),
             base: movement.base, total: movement.total, walk: movement.walk, adjustment: movement.total - movement.base, mode: 'walk',

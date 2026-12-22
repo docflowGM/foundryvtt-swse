@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `505bef3038b524147eb266ad3f49f2be4ba8837dbe2969d19087acc50395128b`
-- Tracked files: **8786**; directories: **682**; graph nodes: **8557**; graph edges: **30249**
+- Source tree digest: `19ca9fef92e6bef77e278eaa5dc91f7e19ea07590af9dd044f3bbcd60773dbfd`
+- Tracked files: **8785**; directories: **682**; graph nodes: **8556**; graph edges: **30245**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,7 +9,7 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2259 |
+| `scripts` | 2258 |
 | `docs` | 1676 |
 | `tests` | 1313 |
 | `data` | 1110 |
@@ -40,7 +40,7 @@
 | droids | 467 |
 | talents | 467 |
 | ui-shell | 431 |
-| equipment | 391 |
+| equipment | 390 |
 | force | 352 |
 | npc-followers | 347 |
 | dev-tooling | 307 |
@@ -202,7 +202,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2259)
+scripts/  (2258)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -257,7 +257,7 @@ scripts/  (2259)
     followers/  (6)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (875)
+  engine/  (874)
     HP/  (3)
     abilities/  (36)
     actions/  (6)
@@ -275,7 +275,7 @@ scripts/  (2259)
     darkside/  (3)
     droids/  (1)
     effects/  (24)
-    encumbrance/  (2)
+    encumbrance/  (1)
     equipment/  (21)
     execution/  (3)
     feat/  (1)

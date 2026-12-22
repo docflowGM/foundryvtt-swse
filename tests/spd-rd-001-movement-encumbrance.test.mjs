@@ -12,7 +12,7 @@ globalThis.game = { ...(globalThis.game ?? {}), settings: { get: () => false }, 
 for (const l of ['log', 'info', 'debug', 'warn']) console[l] = () => {};
 const { DerivedCalculator } = await import('/systems/foundryvtt-swse/scripts/actors/derived/derived-calculator.js');
 const { EncumbranceEngine, HEAVY_LOAD_SKILLS } = await import('/systems/foundryvtt-swse/scripts/engine/encumbrance/EncumbranceEngine.js');
-const { resolveMovement } = await import('/systems/foundryvtt-swse/scripts/engine/encumbrance/movement-resolver.js');
+const { resolveMovement } = await import('/systems/foundryvtt-swse/scripts/engine/encumbrance/EncumbranceEngine.js');
 const { calculateCarryingCapacity } = await import('/systems/foundryvtt-swse/scripts/utils/math-utils.js');
 const { ModifierEngine } = await import('/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js');
 const M = await import('/systems/foundryvtt-swse/scripts/sheets/v2/context/misc-column.js');

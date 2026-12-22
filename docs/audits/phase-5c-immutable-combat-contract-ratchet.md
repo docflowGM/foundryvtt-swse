@@ -568,8 +568,8 @@ Existing DerivedCalculator and override-engine suites pass unchanged.
 This amendment **changes gameplay calculations**. Proposal and evidence: `docs/audits/proposed-p5c-ratchet-amendment-24.md`.
 
 **Protected files changed (two).**
-- `scripts/actors/derived/derived-calculator.js` (on top of AMEND-23): `system.derived.speed` is seeded from `scripts/engine/encumbrance/movement-resolver.js` before DERIVED_OVERRIDE abilities add to it. It records `runMultiplier`, `canRun`, `canFly`, `overloaded`, `exceedsCapacity`, `restriction`, `altModes`, `altModesBase` and `blockedModes`, and the resolver's provenance in `speedContributions`.
-- `scripts/engine/effects/modifiers/ModifierEngine.js` (on top of AMEND-22): the wrong, never-applied armor and encumbrance `speed.base` modifiers are removed. Encumbrance skill penalties and Dexterity loss follow the corrected load state.
+- `scripts/actors/derived/derived-calculator.js` (on top of AMEND-23): `system.derived.speed` is seeded from `resolveMovement (scripts/engine/encumbrance/EncumbranceEngine.js, via ModifierEngine.resolveMovement)` before DERIVED_OVERRIDE abilities add to it. It records `runMultiplier`, `canRun`, `canFly`, `overloaded`, `exceedsCapacity`, `restriction`, `altModes`, `altModesBase` and `blockedModes`, and the resolver's provenance in `speedContributions`.
+- `scripts/engine/effects/modifiers/ModifierEngine.js` (on top of AMEND-22): the wrong, never-applied armor and encumbrance `speed.base` modifiers are removed. Encumbrance skill penalties and Dexterity loss follow the corrected load state. A one-line `resolveMovement` delegate lets DerivedCalculator reach the resolver over existing dependency edges, so the architecture ratchet stays within its limits.
 
 **Evidence.** `tests/spd-rd-001-movement-encumbrance.test.mjs` (9 tests, through the real DerivedCalculator). Updated to the rulings: `talent-f14-armor-talents`, `talent-f14-equipment-talents`, `equipment-weight-convergence`, `unified-misc-column`.
 
