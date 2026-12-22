@@ -1173,6 +1173,26 @@
   color: var(--swse-concept-text-dim);
 }
 
+button.swse-concept-chip.skill-roll-btn {
+  width: auto;
+  height: auto;
+  margin: 0;
+  font-family: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+button.swse-concept-chip.skill-roll-btn:hover,
+button.swse-concept-chip.skill-roll-btn:focus-visible {
+  border-color: var(--swse-concept-theme-accent, #6fd7ff);
+  color: var(--swse-concept-text);
+}
+
+button.swse-concept-chip.skill-roll-btn:focus-visible {
+  outline: 2px solid var(--swse-concept-theme-accent, #6fd7ff);
+  outline-offset: 2px;
+}
+
 .swse-concept-textarea {
   width: 100%;
   min-height: 150px;
@@ -4287,7 +4307,7 @@ form.swse-character-sheet-form-root .swse-concept-skills-list {
 }
 
 form.swse-character-sheet-form-root .swse-concept-skill-row {
-  display: grid !important;
+  display: grid;
   grid-template-columns: minmax(210px, 1fr) minmax(520px, 1.8fr) !important;
   gap: 8px !important;
   align-items: center !important;
@@ -5728,7 +5748,7 @@ form.swse-character-sheet-form-root .skill-extra-uses.skill-extra-uses--collapse
 form.swse-character-sheet-form-root .skill-extra-uses.skill-extra-uses--expanded,
 .swse.sheet.actor.character.v2 .skill-extra-uses.skill-extra-uses--expanded,
 .swse-character-sheet .skill-extra-uses.skill-extra-uses--expanded {
-  display: block !important;
+  display: block;
   margin: -4px 0 10px 34px !important;
   padding: 10px 12px !important;
   border-left: 2px solid var(--swse-skill-accent, var(--vapor-cyan)) !important;
@@ -6421,54 +6441,7 @@ form.swse-character-sheet-form-root .swse-concept-empty-state {
   color: color-mix(in srgb, #ffb3b3 75%, var(--swse-theme-text-primary, #dff7ff));
 }
 
-/* Phase 11 UX pass: Play/Edit mode, guided empty states, breakdown hints, skill filters, combat state */
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-edit-reveal,
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-edit-only {
-  display: none !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--edit .swse-edit-reveal {
-  display: initial;
-}
-
-.swse-character-sheet-form-root.swse-sheet-actor-mode--npc .swse-edit-reveal,
-.swse-character-sheet-form-root.swse-sheet-actor-mode--npc .swse-edit-only {
-  display: initial !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-actor-mode--npc .swse-sheet-mode-toggle {
-  display: none !important;
-}
-
-.swse-sheet-mode-toggle {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 8.5rem;
-  padding: 0.35rem 0.65rem;
-  border: 1px solid color-mix(in srgb, var(--swse-theme-accent, #00d8ff) 60%, transparent);
-  background: color-mix(in srgb, var(--swse-theme-panel-bg, rgba(4, 11, 20, 0.92)) 82%, transparent);
-  color: var(--swse-theme-text-primary, #dff8ff);
-  font: inherit;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  clip-path: polygon(0.6rem 0, 100% 0, 100% calc(100% - 0.6rem), calc(100% - 0.6rem) 100%, 0 100%, 0 0.6rem);
-  cursor: pointer;
-}
-
-.swse-sheet-mode-toggle:hover,
-.swse-sheet-mode-toggle[aria-pressed="true"] {
-  border-color: var(--swse-theme-accent, #00d8ff);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--swse-theme-accent, #00d8ff) 35%, transparent), 0 0 16px color-mix(in srgb, var(--swse-theme-accent, #00d8ff) 20%, transparent);
-}
-
-.swse-sheet-mode--edit .swse-sheet-mode-toggle {
-  background: color-mix(in srgb, var(--swse-theme-accent, #00d8ff) 16%, var(--swse-theme-panel-bg, rgba(4, 11, 20, 0.92)) 84%);
-}
-
+/* Phase 11 UX pass: guided empty states, breakdown hints, skill filters, combat state */
 .swse-concept-empty-state--guided {
   gap: 0.55rem;
   text-align: left;
@@ -6588,18 +6561,12 @@ form.swse-character-sheet-form-root .swse-concept-empty-state {
   opacity: 0.88;
 }
 
-.swse-sheet-mode--play .swse-concept-panel--gear-actions,
-.swse-sheet-mode--play .swse-concept-custom-skill-row__controls,
-.swse-sheet-mode--play .swse-concept-custom-skill-row__notes {
-  display: none !important;
-}
-
-.swse-sheet-mode--play .swse-concept-skill-row__math,
-.swse-sheet-mode--edit .swse-concept-skill-row__math,
-.swse-sheet-mode--edit .swse-concept-custom-skill-row__controls,
-.swse-sheet-mode--edit .swse-concept-custom-skill-row__notes {
-  display: grid;
-}
+/* one sheet, no play/edit modes: custom-skill fields sit in their own expandable editor */
+.swse-concept-skill-row__math,
+.swse-concept-custom-skill-row__controls,
+.swse-concept-custom-skill-row__notes { display: grid; }
+.swse-concept-custom-skill-row__editor { grid-column: 1 / -1; }
+.swse-concept-custom-skill-row__editor > summary { cursor: pointer; width: max-content; }
 
 /* ========================================================================== */
 /* 2026-05-12: Embedded chargen/progression layout override                   */
@@ -7446,32 +7413,6 @@ form.swse-character-sheet-form-root .swse-concept-empty-state {
 .swse-holopad-roll-companion.is-success .hrc-tier { color: oklch(0.82 0.19 145); }
 .swse-holopad-roll-companion.is-failure .hrc-tier { color: oklch(0.70 0.22 25);  }
 
-/* Playtime defense matrix: collapsed during play, expanded as editable rows in edit mode. */
-.swse-character-sheet-form-root.swse-sheet-mode--play .defenses-panel .defense-collapsed {
-  display: flex;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--play .defenses-panel .defense-expanded {
-  display: none !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--edit .defenses-panel .defense-collapsed {
-  display: none !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--edit .defenses-panel .defense-expanded {
-  display: grid !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--edit .defenses-panel [data-action="toggle-defenses"] {
-  display: none !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--edit .defenses-panel .swse-concept-defense-card {
-  border-color: rgba(111, 215, 255, 0.28);
-  box-shadow: inset 0 0 0 1px rgba(111, 215, 255, 0.08), 0 0 18px rgba(111, 215, 255, 0.08);
-}
-
 /* Playtime hardening: preserve system-wide value language on dense skill/ability readouts. */
 form.swse-character-sheet-form-root .mod--positive,
 .swse.sheet.actor.character.v2 .mod--positive,
@@ -7552,7 +7493,7 @@ form.swse-character-sheet-form-root .swse-concept-checkpill input[type="checkbox
 }
 
 form.swse-character-sheet-form-root .extra-use-row {
-  display: grid !important;
+  display: grid;
   grid-template-columns: minmax(0, 1fr) 138px 82px !important;
   gap: 12px !important;
   align-items: center !important;
@@ -7574,7 +7515,8 @@ form.swse-character-sheet-form-root .extra-use-time {
   white-space: nowrap !important;
 }
 
-.swse-character-sheet-form-root.swse-sheet-mode--edit .swse-concept-ability-card__math.swse-edit-reveal {
+/* ability scores show their fields at all times */
+.swse-character-sheet-form-root.swse-character-sheet-form-root .swse-concept-ability-card .ability-expanded {
   display: grid !important;
 }
 
@@ -7596,22 +7538,6 @@ form.swse-character-sheet-form-root .extra-use-time {
 .swse-character-sheet .swse-concept-defense-card {
   padding: 12px !important;
   background: rgba(4, 12, 22, 0.58) !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--play .abilities-panel .swse-edit-reveal,
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-concept-ability-card .ability-expanded {
-  display: grid !important;
-}
-
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-concept-ability-card input,
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-concept-ability-card select,
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-concept-ability-card textarea {
-  pointer-events: none !important;
-  user-select: none !important;
-  color: var(--swse-concept-text, #f2fbff) !important;
-  background: rgba(6, 12, 20, 0.52) !important;
-  border-color: rgba(111, 215, 255, 0.12) !important;
-  opacity: 0.96 !important;
 }
 
 .swse-concept-action-sequence {
@@ -7937,9 +7863,6 @@ form.swse-character-sheet-form-root .swse-tablet-bottom-engraving {
 }
 
 /* === Character sheet runtime patch: editable attributes, combat action layout, action economy colors === */
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-concept-ability-card input,
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-concept-ability-card select,
-.swse-character-sheet-form-root.swse-sheet-mode--play .swse-concept-ability-card textarea,
 form.swse-character-sheet-form-root .swse-concept-ability-field input {
   pointer-events: auto !important;
   user-select: text !important;
@@ -10329,9 +10252,9 @@ form.swse-character-sheet-form-root .swse-concept-skill-row__math input,
   gap: 8px;
   padding: 5px 8px 5px 4px;
   border-radius: 999px 12px 12px 999px;
-  border: 1px solid #5d7590;
-  background: linear-gradient(180deg, #3b4d63 0%, #1d2a3a 48%, #111a26 52%, #2b3a4d 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 3px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(130, 210, 240, 0.28);
+  background: linear-gradient(180deg, rgba(70, 110, 140, 0.26) 0%, rgba(14, 28, 44, 0.5) 50%, rgba(40, 70, 95, 0.24) 100%);
+  box-shadow: inset 0 1px 0 rgba(205, 235, 250, 0.16), 0 0 6px rgba(90, 200, 240, 0.08);
 }
 
 .swse-gauge__icon {
@@ -10357,8 +10280,9 @@ form.swse-character-sheet-form-root .swse-concept-skill-row__math input,
   gap: 2px;
   padding: 3px;
   border-radius: 6px;
-  background: #050a12;
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  background: rgba(3, 14, 26, 0.68);
+  border: 1px solid rgba(130, 210, 240, 0.16);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
 }
 
 .swse-gauge__seg {
@@ -10378,11 +10302,15 @@ form.swse-character-sheet-form-root .swse-concept-skill-row__math input,
   position: absolute;
   inset: 0;
   width: calc(var(--seg-lit) * 100%);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--seg-color) 55%, #ffffff) 0%, var(--seg-color) 42%, color-mix(in srgb, var(--seg-color) 62%, #000000) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 3px rgba(0, 0, 0, 0.35);
+  /* projected light behind dark glass: translucent colour, a thin highlight and faint scanlines */
+  background:
+    repeating-linear-gradient(180deg, transparent 0 2px, rgba(4, 12, 24, 0.22) 2px 3px),
+    linear-gradient(180deg, rgba(185, 224, 240, 0.24) 0%, color-mix(in srgb, var(--seg-color) 66%, transparent) 35%, color-mix(in srgb, var(--seg-color) 46%, transparent) 100%);
+  filter: saturate(0.72);
+  box-shadow: inset 0 1px 0 rgba(205, 235, 250, 0.22), inset 0 -2px 3px rgba(4, 12, 24, 0.25);
   transition: width 420ms cubic-bezier(.2, .8, .3, 1);
 }
-.swse-gauge__seg.is-lit { box-shadow: 0 0 6px color-mix(in srgb, var(--seg-color) 70%, transparent); border-color: rgba(0, 0, 0, 0.6); }
+.swse-gauge__seg.is-lit { box-shadow: 0 0 4px color-mix(in srgb, var(--seg-color) 22%, transparent); border-color: rgba(110, 190, 220, 0.3); }
 .swse-gauge__seg.is-depleted { opacity: 0.8; }
 
 /* Temporary HP: a separate cyan shield layer above the HP cells (proportional to max HP, never overflowing). */
@@ -10427,3 +10355,64 @@ form.swse-character-sheet-form-root .swse-concept-skill-row__math input,
   form.swse-character-sheet-form-root .swse-concept-resource-strip { grid-template-columns: minmax(0, 1fr) !important; }
   .swse-concept-resource-card--hp, .swse-concept-resource-card--fp { grid-column: auto; }
 }
+
+/* ═══ Dossier resource band: the resource strip is a full-width row of the header card, not a second panel ═══ */
+form.swse-character-sheet-form-root .swse-concept-header > .swse-concept-resource-strip,
+.swse-concept-header > .swse-concept-resource-strip {
+  grid-column: 1 / -1;
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 8px 16px !important;
+  margin: -8px 0 0 !important;
+  padding-top: 8px;
+  border-top: 1px solid rgba(130, 210, 240, 0.18);
+}
+form.swse-character-sheet-form-root .swse-concept-header > .swse-concept-resource-strip > .swse-concept-resource-card,
+.swse-concept-header > .swse-concept-resource-strip > .swse-concept-resource-card {
+  min-width: 0;
+  padding: 2px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+.swse-concept-header > .swse-concept-resource-strip > .swse-concept-resource-card--hp { grid-column: 1 / span 3; }
+.swse-concept-header > .swse-concept-resource-strip > .swse-concept-resource-card--fp { grid-column: 4 / span 3; }
+.swse-concept-header > .swse-concept-resource-strip > .swse-concept-resource-card--xp { grid-column: 1 / span 4; }
+.swse-concept-header > .swse-concept-resource-strip > .swse-concept-resource-card--compact {
+  grid-column: 5 / span 2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+}
+
+/* Gauge values stay bright and crisp; only the decorative light is translucent. */
+.swse-gauge__value .swse-gauge__input {
+  width: 3.2em !important;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 2px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: #eef6ff;
+  font: inherit;
+  text-align: right;
+}
+.swse-gauge__value small .swse-gauge__input { text-align: left; }
+.swse-gauge__value .swse-gauge__input:enabled:hover,
+.swse-gauge__value .swse-gauge__input:focus { border-color: rgba(130, 210, 240, 0.5); background: rgba(3, 14, 26, 0.75); outline: none; }
+.swse-gauge.is-zero .swse-gauge__value .swse-gauge__input { color: #ff7b7b; }
+.swse-gauge.is-critical .swse-gauge__value .swse-gauge__input { color: #ffb08a; }
+.swse-gauge.is-error .swse-gauge__value .swse-gauge__input { border-color: rgba(255, 92, 92, 0.72); }
+
+@media (max-width: 760px) {
+  .swse-concept-header > .swse-concept-resource-strip > .swse-concept-resource-card { grid-column: 1 / -1 !important; }
+}
+/* read-only viewers: a disabled input must read as a value, not as a greyed-out field */
+.swse-gauge__value .swse-gauge__input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; cursor: default; }
+.swse-concept-header > .swse-concept-resource-strip .swse-concept-compact-resource { display: flex; align-items: baseline; gap: 8px; }

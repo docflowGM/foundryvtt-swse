@@ -40,7 +40,7 @@
           {{/each}}
         </div>
       {{else}}
-        <div class="disc-empty">No maneuvers ready <button type="button" class="swse-concept-btn swse-concept-btn--primary swse-edit-only" data-action="add-starship-maneuver">Add Custom Maneuver</button></div>
+        <div class="disc-empty">No maneuvers ready {{#if @root.editable}}<button type="button" class="swse-concept-btn swse-concept-btn--primary" data-action="add-starship-maneuver">Add Custom Maneuver</button>{{/if}}</div>
       {{/if}}
     </div>
 

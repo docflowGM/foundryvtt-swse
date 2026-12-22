@@ -15,6 +15,7 @@
  *   ordinary level-1 general feat, which keeps its own general-feat step.
  */
 
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { FeatRegistry } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-registry.js';
 import { FeatChoiceResolver } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-choice-resolver.js';
@@ -90,8 +91,11 @@ export class NonheroicStartingFeatsStep extends ProgressionStepPlugin {
     shell.mentor.askMentorEnabled = true;
   }
 
+  /** These controls are bound to the elements themselves, and every repaint replaces the elements, so bind them after every paint. */
+  async afterRender(shell) { return this.onDataReady(shell); }
+
   async onDataReady(shell) {
-    if (!shell.element) return;
+    if (!progressionRoot(shell)) return;
 
     // Clean up old listeners before attaching new ones
     this._renderAbort?.abort();
@@ -99,7 +103,7 @@ export class NonheroicStartingFeatsStep extends ProgressionStepPlugin {
     const { signal } = this._renderAbort;
 
     // Wire search input
-    const searchInput = shell.element.querySelector('.feat-search-input');
+    const searchInput = progressionRoot(shell).querySelector('.feat-search-input');
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         this._searchQuery = e.target.value;
@@ -108,7 +112,7 @@ export class NonheroicStartingFeatsStep extends ProgressionStepPlugin {
     }
 
     // Wire feat focus/click
-    const featRows = shell.element.querySelectorAll('[data-action="focus-item"]');
+    const featRows = progressionRoot(shell).querySelectorAll('[data-action="focus-item"]');
     featRows.forEach(row => {
       row.addEventListener('click', (e) => {
         e.preventDefault();
@@ -118,7 +122,7 @@ export class NonheroicStartingFeatsStep extends ProgressionStepPlugin {
     });
 
     // Wire removal buttons
-    const removeButtons = shell.element.querySelectorAll('[data-action="remove-feat"]');
+    const removeButtons = progressionRoot(shell).querySelectorAll('[data-action="remove-feat"]');
     removeButtons.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -364,6 +368,7 @@ export class NonheroicStartingFeatsStep extends ProgressionStepPlugin {
     const trainedSkills = Array.isArray(draft.skills?.trained) ? draft.skills.trained
       : Array.isArray(draft.skills) ? draft.skills : [];
     const basePending = {
+      attributes: shell?.progressionSession?.draftSelections?.attributes || null,
       selectedClass: draft.class || shell?.committedSelections?.get?.('class') || null,
       // Current starting picks are visible so e.g. Armor Proficiency (Medium)
       // sees an already-selected Armor Proficiency (Light).

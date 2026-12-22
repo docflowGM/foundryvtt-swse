@@ -1,3 +1,4 @@
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 
@@ -9,12 +10,7 @@ const hasFeat = (actor, name) => items(actor).some(item => item?.type === 'feat'
 const active = (context, id) => !!((context?.combatOptions ?? context?.attackOptions ?? {})[id]);
 
 function abilityScore(actor, ability) {
-  const k = String(ability || '').toLowerCase().slice(0, 3);
-  for (const value of [actor?.system?.abilities?.[k]?.value, actor?.system?.attributes?.[k]?.value, actor?.system?.stats?.[k]?.value]) {
-    const n = Number(value);
-    if (Number.isFinite(n)) return n;
-  }
-  return 10;
+  return SchemaAdapters.getAbilityScore(actor, String(ability || '').toLowerCase().slice(0, 3));
 }
 
 function weaponText(weapon) {

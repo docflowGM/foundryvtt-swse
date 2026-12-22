@@ -34,6 +34,7 @@ const CLASS_WEIGHT_MAP = Object.freeze({
   soldier: { str: 2.25, dex: 2.0, con: 1.5, wis: 0.5 }
 });
 const STYLE_IDS = ['amplify', 'balanced', 'mitigate'];
+const MAX_STYLE_INTENSITY = 8;
 
 async function loadJson(url) {
   if (url.protocol === 'file:') {
@@ -291,25 +292,43 @@ export function buildAttributePlanningProfile({ actor = null, pendingData = {}, 
 }
 
 export function rankAbilitiesForPlan(profile, options = {}) {
-  const styleWeights = deriveStyleWeights(profile, options.style || 'balanced');
+  const styleWeights = deriveStyleWeights(profile, options.style || 'balanced', options.intensity);
   return Object.entries(styleWeights)
     .sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0]))
     .map(([ability]) => ability);
 }
 
-function deriveStyleWeights(profile, style = 'balanced') {
+/**
+ * The abilities a style acts on: species bonuses to lean into and species penalties to cover. A species without a bonus (or without a
+ * penalty) still needs a real "Focused Build" and "Safety Net Build", so those fall back to the character's own strongest and weakest lanes.
+ */
+function styleTargets(profile, style) {
+  const allowed = profile.allowedAbilities || ABILITY_KEYS;
+  const positive = topPositiveSpeciesAbilities(profile.speciesMods, allowed, 2);
+  const negative = topNegativeSpeciesAbilities(profile.speciesMods, allowed, 2);
+  const ranked = topAbilitiesFromWeights(profile.abilityWeights, allowed, allowed.length);
+  return {
+    strengths: style === 'amplify' && !positive.length ? ranked.slice(0, 2) : positive,
+    weaknesses: style === 'mitigate' && !negative.length ? ranked.slice(-2).reverse() : negative
+  };
+}
+
+/** `intensity` above 1 presses the style's own idea harder; it is only used to keep two offered builds from being the same spread. */
+function deriveStyleWeights(profile, style = 'balanced', intensity = 1) {
   const allowed = profile.allowedAbilities || ABILITY_KEYS;
   const out = emptyAbilityMap(0, allowed);
   for (const ability of allowed) out[ability] = Number(profile.abilityWeights?.[ability] || 0);
-
-  const positiveSpecies = topPositiveSpeciesAbilities(profile.speciesMods, allowed, 2);
-  const negativeSpecies = topNegativeSpeciesAbilities(profile.speciesMods, allowed, 2);
+  const { strengths, weaknesses } = styleTargets(profile, style);
 
   if (style === 'amplify') {
-    positiveSpecies.forEach((ability, index) => { out[ability] += index === 0 ? 3.0 : 2.0; });
-    negativeSpecies.forEach((ability) => { out[ability] -= 0.4; });
+    strengths.forEach((ability, index) => { out[ability] += (index === 0 ? 3.0 : 2.0) * intensity; });
+    weaknesses.forEach((ability) => { out[ability] -= 0.4 * intensity; });
+    // Pressing harder on a focus means giving up more of the all-round safety scores.
+    for (const ability of ['dex', 'con', 'wis']) {
+      if (out[ability] !== undefined && !strengths.includes(ability)) out[ability] -= 0.8 * (intensity - 1);
+    }
   } else if (style === 'mitigate') {
-    negativeSpecies.forEach((ability, index) => { out[ability] += index === 0 ? 3.0 : 2.0; });
+    weaknesses.forEach((ability, index) => { out[ability] += (index === 0 ? 3.0 : 2.0) * intensity; });
     if (out.con !== undefined) out.con += 1.2;
     if (out.dex !== undefined) out.dex += 1.0;
     if (out.wis !== undefined) out.wis += 0.5;
@@ -317,26 +336,29 @@ function deriveStyleWeights(profile, style = 'balanced') {
     if (out.dex !== undefined) out.dex += 1.1;
     if (out.con !== undefined) out.con += 1.1;
     if (out.wis !== undefined) out.wis += 0.6;
-    positiveSpecies.forEach((ability, index) => { out[ability] += index === 0 ? 1.4 : 0.8; });
-    negativeSpecies.forEach((ability) => { out[ability] += 0.6; });
+    strengths.forEach((ability, index) => { out[ability] += index === 0 ? 1.4 : 0.8; });
+    weaknesses.forEach((ability) => { out[ability] += 0.6; });
+    for (const ability of ['dex', 'con', 'wis']) if (out[ability] !== undefined) out[ability] += 0.8 * (intensity - 1);
+    const mean = allowed.reduce((sum, ability) => sum + out[ability], 0) / Math.max(allowed.length, 1);
+    const evenOut = Math.min(0.9, 0.2 * (intensity - 1));
+    for (const ability of allowed) out[ability] += (mean - out[ability]) * evenOut;
   }
 
   return out;
 }
 
-function buildFloorTargets(profile, style = 'balanced') {
+function buildFloorTargets(profile, style = 'balanced', intensity = 1) {
   const allowed = profile.allowedAbilities || ABILITY_KEYS;
   const floors = emptyAbilityMap(POINT_BUY_BASE, allowed);
-  const positiveSpecies = topPositiveSpeciesAbilities(profile.speciesMods, allowed, 2);
-  const negativeSpecies = topNegativeSpeciesAbilities(profile.speciesMods, allowed, 2);
-  const ordered = rankAbilitiesForPlan(profile, { style });
+  const { strengths, weaknesses } = styleTargets(profile, style);
+  const ordered = rankAbilitiesForPlan(profile, { style, intensity });
   const primary = ordered[0];
   const secondary = ordered[1];
 
   if (style === 'amplify') {
-    if (primary) floors[primary] = Math.max(floors[primary], 14);
+    if (primary) floors[primary] = Math.max(floors[primary], Math.min(18, 13 + intensity));
     if (secondary) floors[secondary] = Math.max(floors[secondary], 12);
-    positiveSpecies.forEach((ability, index) => {
+    strengths.forEach((ability, index) => {
       floors[ability] = Math.max(floors[ability], index === 0 ? 14 : 12);
     });
     if (floors.dex !== undefined) floors.dex = Math.max(floors.dex, 10);
@@ -344,8 +366,8 @@ function buildFloorTargets(profile, style = 'balanced') {
   } else if (style === 'mitigate') {
     if (primary) floors[primary] = Math.max(floors[primary], 13);
     if (secondary) floors[secondary] = Math.max(floors[secondary], 12);
-    negativeSpecies.forEach((ability) => {
-      floors[ability] = Math.max(floors[ability], 10);
+    weaknesses.forEach((ability) => {
+      floors[ability] = Math.max(floors[ability], Math.min(14, 9 + intensity));
     });
     if (floors.dex !== undefined) floors.dex = Math.max(floors.dex, 12);
     if (floors.con !== undefined) floors.con = Math.max(floors.con, 12);
@@ -449,9 +471,9 @@ function bestPartialUpgrade(attrs, weights, speciesMods, pool, allowed) {
 export function planPointBuyAllocation(profile, pool = 25, options = {}) {
   const style = options.style || profile.recommendedStyle || 'balanced';
   const allowed = profile.allowedAbilities || ABILITY_KEYS;
-  const weights = deriveStyleWeights(profile, style);
+  const weights = deriveStyleWeights(profile, style, options.intensity);
   const attrs = emptyAbilityMap(POINT_BUY_BASE, allowed);
-  const floors = buildFloorTargets(profile, style);
+  const floors = buildFloorTargets(profile, style, options.intensity);
 
   applyFloors(attrs, floors, pool, allowed);
 
@@ -480,7 +502,7 @@ function abilityArrayToObject(values = [], allowed = ABILITY_KEYS) {
 
 export function planPooledAssignment(values, profile, mode = 'standard', options = {}) {
   const style = options.style || profile.recommendedStyle || 'balanced';
-  const ordered = rankAbilitiesForPlan(profile, { style });
+  const ordered = rankAbilitiesForPlan(profile, { style, intensity: options.intensity });
   const result = {};
 
   if (mode === 'organic') {
@@ -721,38 +743,26 @@ function createBuildPlan({ style, profile, method, pool, values, baseScores, ass
 
 export function buildSuggestedAttributeBuilds({ actor = null, pendingData = {}, shell = null, method = 'point-buy', pool = 25, values = [], arrayType = 'standard' } = {}) {
   const profile = buildAttributePlanningProfile({ actor, pendingData, shell });
-  const builds = [];
+  const mode = method === 'organic' ? 'organic' : 'standard';
+  const allowed = profile.allowedAbilities || ABILITY_KEYS;
+  const plan = (style, intensity) => {
+    if (method === 'point-buy') return { baseScores: planPointBuyAllocation(profile, pool, { style, intensity }) };
+    const assignment = planPooledAssignment(values, profile, mode, { style, arrayType, intensity });
+    return { assignment, baseScores: assignmentToBaseValues(assignment, mode, allowed) };
+  };
+  const spreadOf = ({ baseScores }) => allowed.map((ability) => baseScores[ability]).join(',');
 
-  for (const style of STYLE_IDS) {
-    if (method === 'point-buy') {
-      const baseScores = planPointBuyAllocation(profile, pool, { style });
-      builds.push(createBuildPlan({ style, profile, method, pool, values, baseScores }));
-      continue;
-    }
-
-    const assignment = planPooledAssignment(values, profile, method === 'organic' ? 'organic' : 'standard', { style, arrayType });
-    const baseScores = assignmentToBaseValues(assignment, method === 'organic' ? 'organic' : 'standard', profile.allowedAbilities || ABILITY_KEYS);
-    builds.push(createBuildPlan({ style, profile, method, pool, values, baseScores, assignment }));
+  // Three cards are only worth offering when they are three spreads. The recommended style is planned first and never adjusted, because
+  // Auto-Assign uses that same plan; a later style that lands on a spread already offered presses its own idea harder until it differs.
+  const planned = new Map();
+  const taken = new Set();
+  for (const style of [profile.recommendedStyle, ...STYLE_IDS.filter((id) => id !== profile.recommendedStyle)]) {
+    let chosen = plan(style, 1);
+    for (let intensity = 2; taken.has(spreadOf(chosen)) && intensity <= MAX_STYLE_INTENSITY; intensity++) chosen = plan(style, intensity);
+    if (taken.has(spreadOf(chosen))) continue; // the styles genuinely agree here: do not offer the same spread under another name
+    taken.add(spreadOf(chosen));
+    planned.set(style, chosen);
   }
 
-  return builds;
-}
-
-export function getAttributePlanningTelemetry(plan, profile) {
-  const allowed = profile.allowedAbilities || ABILITY_KEYS;
-  const strongest = strongestAbilitiesFromScores(plan.finalScores || {}, allowed, 2);
-  return {
-    style: plan.style,
-    recommended: plan.recommended,
-    strongest,
-    weakest: weakestAbilitiesFromScores(plan.finalScores || {}, allowed, 2)
-  };
-}
-
-export function abilityBiasForecast(ability) {
-  const entry = ATTRIBUTE_BIAS_MAP?.[ability] || {};
-  return {
-    mechanicalBias: entry.mechanicalBias || {},
-    roleBias: entry.roleBias || {}
-  };
+  return STYLE_IDS.filter((style) => planned.has(style)).map((style) => createBuildPlan({ style, profile, method, pool, values, ...planned.get(style) }));
 }

@@ -86,14 +86,14 @@ export function buildIndex({ feats = load('packs/feats.db'), talents = load('pac
         const conflicts = textStructureDisagreements(text, st, refNames);
         const auth = (domain === 'feat' ? FEAT_PREREQUISITE_AUTHORITY : TALENT_PREREQUISITE_AUTHORITY)[normalizeAuthorityKey(rec.name)];
         const authDiffers = auth && clauseBag(text) !== clauseBag(auth.prerequisite);
-        // A structure that omits a feat / talent / trained-skill clause its own text names is incomplete, not a source dispute: it is demoted
+        // A structure that omits any clause of its own text (feat, talent, trained skill, species trait, droid chassis, weapon focus, Force power, ...) is incomplete, not a source dispute: it is demoted
         // to STRUCTURE_INCOMPLETE and the runtime evaluates the full prerequisite text (which enforces the omitted clause).
-        const omissions = conflicts.filter((c) => /absent from structure|^trained skills:|names no canonical skill/.test(c));
+        const omissions = conflicts.filter((c) => /absent from structure|^trained skills:|names no canonical skill|no structure leaf represents it/.test(c));
         const disputes = conflicts.filter((c) => !omissions.includes(c));
         if (disputes.length) { entry.state = 'TEXT_STRUCTURE_CONFLICT'; entry.reasons.push(...disputes.map((c) => `text/structure disagreement (${c}); source ruling pending (PRQ-SRC-001..004)`)); }
         else if (omissions.length) entry.state = 'STRUCTURE_INCOMPLETE';
         entry.reasons.push(...omissions.map((c) => `structure incomplete (${c}); the runtime evaluates the full prerequisite text instead`));
-        if (!conflicts.length && authDiffers) { entry.state = 'SOURCE_REVIEW_REQUIRED'; entry.reasons.push('production text differs in substance from the name-keyed authority table; source ruling pending (PRQ-SRC-005)'); }
+        if (conflicts.every((c) => /no structure leaf represents it/.test(c)) && authDiffers) { entry.state = 'SOURCE_REVIEW_REQUIRED'; entry.reasons.push('production text differs in substance from the name-keyed authority table; source ruling pending (PRQ-SRC-005)'); }
       }
     } else if (text === undefined || text === null) {
       entry.state = 'SOURCE_MISSING';

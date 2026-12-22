@@ -39,6 +39,7 @@ export class AurebeshTranslator {
    * @param {AbortSignal} [options.signal] - Retires obsolete dialogue immediately.
    * @param {number} [options.durationMs] - Optional total reveal time (e.g. the faster survey pacing). Overrides the
    *   preset's per-glyph speed for this line only; the preset's colours and personality are unchanged.
+   * @param {boolean} [options.revealed] - The line was already read: show its finished form without animating.
    * @returns {Promise<HTMLElement|undefined>}
    */
   static async render(options = {}) {
@@ -50,6 +51,7 @@ export class AurebeshTranslator {
       enableSkip = true,
       signal = null,
       durationMs = null,
+      revealed = false,
     } = options;
 
     if (!text || !container) {
@@ -140,7 +142,7 @@ export class AurebeshTranslator {
     motion?.addEventListener?.('change', reduceMotion);
 
     try {
-      if (motion?.matches) finish();
+      if (revealed || motion?.matches) finish();
       if (!finished) {
         await this._animateReveal(glyphs, pacing, {
           signal: localAbort.signal,

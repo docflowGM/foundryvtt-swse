@@ -501,7 +501,7 @@ export class SWSEV2NpcSheet extends SWSEV2CharacterLikeSheet {
 
   async _rollNpcSheetFlatFormula(formula, { title = 'NPC Roll', kind = 'npc-roll', sourceElement = null } = {}) {
     const rollData = this.actor?.getRollData?.() ?? {};
-    const roll = await new Roll(formula, rollData).evaluate({ async: true });
+    const roll = await new Roll(formula, rollData).evaluate();
     await SWSEChat.postRoll({
       roll,
       actor: this.actor,

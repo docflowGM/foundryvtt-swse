@@ -61,8 +61,8 @@
   </div>
 
   {{#if prerequisitePath}}
-  <div class="talent-details__section talent-details__section--terminal talent-details__section--path">
-    <h3 class="talent-details__section-title">{{localize "SWSE.Progression.Common.Path"}}</h3>
+  <details class="talent-details__section talent-details__section--terminal talent-details__section--path">
+    <summary class="talent-details__section-title">{{localize "SWSE.Progression.Common.Path"}}</summary>
     <ol class="talent-path-list">
       {{#each prerequisitePath}}
       <li class="{{#if isMissing}}is-missing{{/if}}">
@@ -72,23 +72,23 @@
       </li>
       {{/each}}
     </ol>
-  </div>
+  </details>
   {{/if}}
 
   {{#if downstreamUnlocks}}
-  <div class="talent-details__section talent-details__section--terminal talent-details__section--unlocks">
-    <h3 class="talent-details__section-title">{{localize "SWSE.Progression.Common.Unlocks"}}</h3>
+  <details class="talent-details__section talent-details__section--terminal talent-details__section--unlocks">
+    <summary class="talent-details__section-title">{{localize "SWSE.Progression.Common.Unlocks"}}</summary>
     <div class="talent-unlocks-list">
       {{#each downstreamUnlocks}}
       <div class="talent-unlock-row"><span class="talent-unlock-row__arrow">→</span><span>{{name}}</span></div>
       {{/each}}
     </div>
-  </div>
+  </details>
   {{/if}}
 
   {{#if recommendationText}}
-  <div class="talent-details__section talent-details__section--terminal talent-details__section--recommendation suggestion-evidence-note">
-    <h3 class="talent-details__section-title">Why it fits</h3>
+  <details class="talent-details__section talent-details__section--terminal talent-details__section--recommendation suggestion-evidence-note">
+    <summary class="talent-details__section-title">Why it fits</summary>
 
     {{#if recommendationPrimaryReasons.length}}
     <div class="suggestion-evidence-group suggestion-evidence-group--primary">
@@ -139,7 +139,7 @@
       </ul>
     </div>
     {{/if}}
-  </div>
+  </details>
   {{/if}}
 
   <div class="talent-details__actions">

@@ -33,7 +33,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -88,7 +88,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -143,7 +143,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -198,7 +198,7 @@
       "weapon": {
         "printedName": "ESPO 500 Riot Gun",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-espo-500-riot-gun",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.8RpGFXxbwxucSs9U",
         "baseSlug": "weapon-espo-500-riot-gun",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -253,7 +253,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -308,7 +308,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -363,7 +363,7 @@
       "weapon": {
         "printedName": "ARC-9965 Blaster",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-arc-9965-blaster",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.FBE4RXthSEqEAKRC",
         "baseSlug": "weapon-arc-9965-blaster",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -418,7 +418,7 @@
       "weapon": {
         "printedName": "Pulse-Wave Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-pulse-wave-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.lg6Quej4cRZzqtDz",
         "baseSlug": "weapon-pulse-wave-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "2d6",
@@ -473,7 +473,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -528,7 +528,7 @@
       "weapon": {
         "printedName": "ARC-9965 Blaster",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-arc-9965-blaster",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.FBE4RXthSEqEAKRC",
         "baseSlug": "weapon-arc-9965-blaster",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -583,7 +583,7 @@
       "weapon": {
         "printedName": "ARC-9965 Blaster",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-arc-9965-blaster",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.FBE4RXthSEqEAKRC",
         "baseSlug": "weapon-arc-9965-blaster",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -638,7 +638,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -693,7 +693,7 @@
       "weapon": {
         "printedName": "Sonic Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-sonic-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.znWyPHaiNax6Wdc7",
         "baseSlug": "weapon-sonic-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "2d6",
@@ -750,7 +750,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -805,7 +805,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -860,7 +860,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -915,7 +915,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -972,7 +972,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -1027,7 +1027,7 @@
       "weapon": {
         "printedName": "Vibrodagger",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibrodagger",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.Dq6IYko6akWdMxhm",
         "baseSlug": "weapon-vibrodagger",
         "basePack": "weapons-simple",
         "baseFormula": "2d4",
@@ -1082,7 +1082,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -1137,7 +1137,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -1194,7 +1194,7 @@
       "weapon": {
         "printedName": "Hold-Out Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-hold-out-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ccPNvaO1yXCoJeYR",
         "baseSlug": "weapon-hold-out-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d4",
@@ -1249,7 +1249,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -1304,7 +1304,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -1359,7 +1359,7 @@
       "weapon": {
         "printedName": "Bow",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-bow",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.7Xk67jEUGG1emP7I",
         "baseSlug": "weapon-bow",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -1414,7 +1414,7 @@
       "weapon": {
         "printedName": "Blaster Carbine",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-carbine",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.susJk4fUM9u5ybdn",
         "baseSlug": "weapon-blaster-carbine",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -1469,7 +1469,7 @@
       "weapon": {
         "printedName": "Blaster Carbine",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-carbine",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.susJk4fUM9u5ybdn",
         "baseSlug": "weapon-blaster-carbine",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -1524,7 +1524,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -1579,7 +1579,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -1634,7 +1634,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -1689,7 +1689,7 @@
       "weapon": {
         "printedName": "Lightsaber Pike *",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.lightsaber-chassis-pike",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.bviccdEEvWu1EKIL",
         "baseSlug": "lightsaber-chassis-pike",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -1746,7 +1746,7 @@
       "weapon": {
         "printedName": "Stokhli Spray Stick",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-stokhli-spray-stick",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.o9VPqd1Lyt1OJUWM",
         "baseSlug": "weapon-stokhli-spray-stick",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -1803,7 +1803,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -1858,7 +1858,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -1913,7 +1913,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -1968,7 +1968,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -2023,7 +2023,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -2078,7 +2078,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -2133,7 +2133,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -2188,7 +2188,7 @@
       "weapon": {
         "printedName": "Blaster Carbine",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-carbine",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.susJk4fUM9u5ybdn",
         "baseSlug": "weapon-blaster-carbine",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -2243,7 +2243,7 @@
       "weapon": {
         "printedName": "Sporting Blaster Rifle",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-sporting-blaster-rifle",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.dG5xvnLH8SGx5P9g",
         "baseSlug": "weapon-sporting-blaster-rifle",
         "basePack": "weapons-rifles",
         "baseFormula": "3d6",
@@ -2298,7 +2298,7 @@
       "weapon": {
         "printedName": "Sporting Blaster Rifle",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-sporting-blaster-rifle",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.dG5xvnLH8SGx5P9g",
         "baseSlug": "weapon-sporting-blaster-rifle",
         "basePack": "weapons-rifles",
         "baseFormula": "3d6",
@@ -2353,7 +2353,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -2408,7 +2408,7 @@
       "weapon": {
         "printedName": "Blaster Carbine",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-carbine",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.susJk4fUM9u5ybdn",
         "baseSlug": "weapon-blaster-carbine",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -2463,7 +2463,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -2518,7 +2518,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -2573,7 +2573,7 @@
       "weapon": {
         "printedName": "Blaster Carbine",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-carbine",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.susJk4fUM9u5ybdn",
         "baseSlug": "weapon-blaster-carbine",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -2628,7 +2628,7 @@
       "weapon": {
         "printedName": "Blaster Carbine",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-carbine",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.susJk4fUM9u5ybdn",
         "baseSlug": "weapon-blaster-carbine",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -2683,7 +2683,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -2738,7 +2738,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -2793,7 +2793,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -2848,7 +2848,7 @@
       "weapon": {
         "printedName": "Slugthrower Rifle",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-slugthrower-rifle",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.O7angByMYr9ioKhz",
         "baseSlug": "weapon-slugthrower-rifle",
         "basePack": "weapons-rifles",
         "baseFormula": "2d8",
@@ -2903,7 +2903,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -2958,7 +2958,7 @@
       "weapon": {
         "printedName": "Hold-Out Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-hold-out-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ccPNvaO1yXCoJeYR",
         "baseSlug": "weapon-hold-out-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d4",
@@ -3013,7 +3013,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -3068,7 +3068,7 @@
       "weapon": {
         "printedName": "Lightsaber Pike *",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.lightsaber-chassis-pike",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.bviccdEEvWu1EKIL",
         "baseSlug": "lightsaber-chassis-pike",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -3125,7 +3125,7 @@
       "weapon": {
         "printedName": "Lightsaber Pike *",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.lightsaber-chassis-pike",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.bviccdEEvWu1EKIL",
         "baseSlug": "lightsaber-chassis-pike",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -3182,7 +3182,7 @@
       "weapon": {
         "printedName": "Lightsaber Pike *",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.lightsaber-chassis-pike",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.bviccdEEvWu1EKIL",
         "baseSlug": "lightsaber-chassis-pike",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -3239,7 +3239,7 @@
       "weapon": {
         "printedName": "Lightsaber Pike *",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.lightsaber-chassis-pike",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.bviccdEEvWu1EKIL",
         "baseSlug": "lightsaber-chassis-pike",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -3296,7 +3296,7 @@
       "weapon": {
         "printedName": "Lightsaber Pike *",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.lightsaber-chassis-pike",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.bviccdEEvWu1EKIL",
         "baseSlug": "lightsaber-chassis-pike",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -3353,7 +3353,7 @@
       "weapon": {
         "printedName": "Lightsaber Pike *",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.lightsaber-chassis-pike",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.bviccdEEvWu1EKIL",
         "baseSlug": "lightsaber-chassis-pike",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -3410,7 +3410,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -3467,7 +3467,7 @@
       "weapon": {
         "printedName": "Massassi Lanvarok",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-exotic.Item.weapon-massassi-lanvarok",
+        "uuid": "Compendium.foundryvtt-swse.weapons-exotic.Item.GG3rZb4SvbPPaYFA",
         "baseSlug": "weapon-massassi-lanvarok",
         "basePack": "weapons-exotic",
         "baseFormula": "3d4",
@@ -3522,7 +3522,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -3577,7 +3577,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -3632,7 +3632,7 @@
       "weapon": {
         "printedName": "Blaster Cannon",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.weapon-blaster-cannon",
+        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.9oPq47VJnsvQeMd2",
         "baseSlug": "weapon-blaster-cannon",
         "basePack": "weapons-heavy",
         "baseFormula": "3d12",
@@ -3687,7 +3687,7 @@
       "weapon": {
         "printedName": "Blaster Cannon",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.weapon-blaster-cannon",
+        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.9oPq47VJnsvQeMd2",
         "baseSlug": "weapon-blaster-cannon",
         "basePack": "weapons-heavy",
         "baseFormula": "3d12",
@@ -3742,7 +3742,7 @@
       "weapon": {
         "printedName": "Double-Barreled Blaster Carbine",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-double-barreled-blaster-carbine",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.6tl576YR0YQ2nH91",
         "baseSlug": "weapon-double-barreled-blaster-carbine",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -3797,7 +3797,7 @@
       "weapon": {
         "printedName": "Blaster Carbine",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-carbine",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.susJk4fUM9u5ybdn",
         "baseSlug": "weapon-blaster-carbine",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -3852,7 +3852,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -3907,7 +3907,7 @@
       "weapon": {
         "printedName": "Vibrodagger",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibrodagger",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.Dq6IYko6akWdMxhm",
         "baseSlug": "weapon-vibrodagger",
         "basePack": "weapons-simple",
         "baseFormula": "2d4",
@@ -3962,7 +3962,7 @@
       "weapon": {
         "printedName": "Vibrodagger",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibrodagger",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.Dq6IYko6akWdMxhm",
         "baseSlug": "weapon-vibrodagger",
         "basePack": "weapons-simple",
         "baseFormula": "2d4",
@@ -4017,7 +4017,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -4072,7 +4072,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -4127,7 +4127,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -4182,7 +4182,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -4286,7 +4286,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -4341,7 +4341,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -4396,7 +4396,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -4451,7 +4451,7 @@
       "weapon": {
         "printedName": "Slugthrower Rifle",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-slugthrower-rifle",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.O7angByMYr9ioKhz",
         "baseSlug": "weapon-slugthrower-rifle",
         "basePack": "weapons-rifles",
         "baseFormula": "2d8",
@@ -4506,7 +4506,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -4561,7 +4561,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -4616,7 +4616,7 @@
       "weapon": {
         "printedName": "Short Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.lightsaber-chassis-short",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.4SiNxb8DzirwzoGh",
         "baseSlug": "lightsaber-chassis-short",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d6",
@@ -4671,7 +4671,7 @@
       "weapon": {
         "printedName": "Vibrosword",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibrosword",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.LfEjwUqqXJMkPOd4",
         "baseSlug": "weapon-vibrosword",
         "basePack": "weapons-simple",
         "baseFormula": "2d8",
@@ -4726,7 +4726,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -4783,7 +4783,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -4838,7 +4838,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -4893,7 +4893,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -4948,7 +4948,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -5003,7 +5003,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -5058,7 +5058,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -5113,7 +5113,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -5168,7 +5168,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -5223,7 +5223,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -5278,7 +5278,7 @@
       "weapon": {
         "printedName": "Ion Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-ion-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.QTg148heOZSDwMxB",
         "baseSlug": "weapon-ion-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -5335,7 +5335,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -5390,7 +5390,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -5445,7 +5445,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -5500,7 +5500,7 @@
       "weapon": {
         "printedName": "Sporting Blaster Rifle",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-sporting-blaster-rifle",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.dG5xvnLH8SGx5P9g",
         "baseSlug": "weapon-sporting-blaster-rifle",
         "basePack": "weapons-rifles",
         "baseFormula": "3d6",
@@ -5555,7 +5555,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -5610,7 +5610,7 @@
       "weapon": {
         "printedName": "Electrostaff",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-electrostaff",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.GATYmJAFemW1QaC4",
         "baseSlug": "weapon-electrostaff",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -5665,7 +5665,7 @@
       "weapon": {
         "printedName": "Electrostaff",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-electrostaff",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.GATYmJAFemW1QaC4",
         "baseSlug": "weapon-electrostaff",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -5720,7 +5720,7 @@
       "weapon": {
         "printedName": "Electrostaff",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-electrostaff",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.GATYmJAFemW1QaC4",
         "baseSlug": "weapon-electrostaff",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -5775,7 +5775,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -5830,7 +5830,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -5885,7 +5885,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -5940,7 +5940,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -5995,7 +5995,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -6050,7 +6050,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -6105,7 +6105,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -6160,7 +6160,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -6215,7 +6215,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -6270,7 +6270,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -6325,7 +6325,7 @@
       "weapon": {
         "printedName": "Sporting Blaster Rifle",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-sporting-blaster-rifle",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.dG5xvnLH8SGx5P9g",
         "baseSlug": "weapon-sporting-blaster-rifle",
         "basePack": "weapons-rifles",
         "baseFormula": "3d6",
@@ -6380,7 +6380,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -6435,7 +6435,7 @@
       "weapon": {
         "printedName": "Short Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.lightsaber-chassis-short",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.4SiNxb8DzirwzoGh",
         "baseSlug": "lightsaber-chassis-short",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d6",
@@ -6490,7 +6490,7 @@
       "weapon": {
         "printedName": "Electrostaff",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-electrostaff",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.GATYmJAFemW1QaC4",
         "baseSlug": "weapon-electrostaff",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -6545,7 +6545,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -6602,7 +6602,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -6657,7 +6657,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -6712,7 +6712,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -6767,7 +6767,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -6822,7 +6822,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -6877,7 +6877,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -6932,7 +6932,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -6987,7 +6987,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -7044,7 +7044,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -7101,7 +7101,7 @@
       "weapon": {
         "printedName": "ESPO 500 Riot Gun",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-espo-500-riot-gun",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.8RpGFXxbwxucSs9U",
         "baseSlug": "weapon-espo-500-riot-gun",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -7156,7 +7156,7 @@
       "weapon": {
         "printedName": "Electrostaff",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-electrostaff",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.GATYmJAFemW1QaC4",
         "baseSlug": "weapon-electrostaff",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -7211,7 +7211,7 @@
       "weapon": {
         "printedName": "Sonic Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-sonic-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.znWyPHaiNax6Wdc7",
         "baseSlug": "weapon-sonic-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "2d6",
@@ -7268,7 +7268,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -7323,7 +7323,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -7378,7 +7378,7 @@
       "weapon": {
         "printedName": "Short Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.lightsaber-chassis-short",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.4SiNxb8DzirwzoGh",
         "baseSlug": "lightsaber-chassis-short",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d6",
@@ -7433,7 +7433,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -7488,7 +7488,7 @@
       "weapon": {
         "printedName": "Short Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.lightsaber-chassis-short",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.4SiNxb8DzirwzoGh",
         "baseSlug": "lightsaber-chassis-short",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d6",
@@ -7543,7 +7543,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -7598,7 +7598,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -7653,7 +7653,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -7708,7 +7708,7 @@
       "weapon": {
         "printedName": "Stokhli Spray Stick",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-stokhli-spray-stick",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.o9VPqd1Lyt1OJUWM",
         "baseSlug": "weapon-stokhli-spray-stick",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -7765,7 +7765,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -7822,7 +7822,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -7877,7 +7877,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -7932,7 +7932,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -7987,7 +7987,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -8042,7 +8042,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -8097,7 +8097,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -8152,7 +8152,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -8207,7 +8207,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -8262,7 +8262,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -8317,7 +8317,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -8372,7 +8372,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -8429,7 +8429,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -8484,7 +8484,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -8539,7 +8539,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -8594,7 +8594,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -8649,7 +8649,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -8704,7 +8704,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -8759,7 +8759,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -8814,7 +8814,7 @@
       "weapon": {
         "printedName": "Ion Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-ion-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.QTg148heOZSDwMxB",
         "baseSlug": "weapon-ion-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -8871,7 +8871,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -8928,7 +8928,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -8983,7 +8983,7 @@
       "weapon": {
         "printedName": "Snap Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-snap-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.dYeY0ZlOaSXhHPuH",
         "baseSlug": "weapon-snap-baton",
         "basePack": "weapons-simple",
         "baseFormula": "2d4",
@@ -9038,7 +9038,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -9093,7 +9093,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -9150,7 +9150,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -9205,7 +9205,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -9260,7 +9260,7 @@
       "weapon": {
         "printedName": "Short Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.lightsaber-chassis-short",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.4SiNxb8DzirwzoGh",
         "baseSlug": "lightsaber-chassis-short",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d6",
@@ -9315,7 +9315,7 @@
       "weapon": {
         "printedName": "Hold-Out Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-hold-out-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ccPNvaO1yXCoJeYR",
         "baseSlug": "weapon-hold-out-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d4",
@@ -9370,7 +9370,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -9425,7 +9425,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -9480,7 +9480,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -9535,7 +9535,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -9590,7 +9590,7 @@
       "weapon": {
         "printedName": "Vibrodagger",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibrodagger",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.Dq6IYko6akWdMxhm",
         "baseSlug": "weapon-vibrodagger",
         "basePack": "weapons-simple",
         "baseFormula": "2d4",
@@ -9645,7 +9645,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -9700,7 +9700,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -9755,7 +9755,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -9810,7 +9810,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -9865,7 +9865,7 @@
       "weapon": {
         "printedName": "Hold-Out Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-hold-out-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ccPNvaO1yXCoJeYR",
         "baseSlug": "weapon-hold-out-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d4",
@@ -9920,7 +9920,7 @@
       "weapon": {
         "printedName": "Ion Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-ion-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.QTg148heOZSDwMxB",
         "baseSlug": "weapon-ion-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -9977,7 +9977,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -10032,7 +10032,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -10087,7 +10087,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -10142,7 +10142,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -10197,7 +10197,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -10252,7 +10252,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -10307,7 +10307,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -10362,7 +10362,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -10417,7 +10417,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -10521,7 +10521,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -10576,7 +10576,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -10633,7 +10633,7 @@
       "weapon": {
         "printedName": "Stun Baton",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-stun-baton",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.vGh290ZvSU56TR0W",
         "baseSlug": "weapon-stun-baton",
         "basePack": "weapons-simple",
         "baseFormula": "1d6",
@@ -10690,7 +10690,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -10745,7 +10745,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -10800,7 +10800,7 @@
       "weapon": {
         "printedName": "Lightsaber Pike *",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.lightsaber-chassis-pike",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.bviccdEEvWu1EKIL",
         "baseSlug": "lightsaber-chassis-pike",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -10857,7 +10857,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -10912,7 +10912,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -10967,7 +10967,7 @@
       "weapon": {
         "printedName": "Electrostaff",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-electrostaff",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.GATYmJAFemW1QaC4",
         "baseSlug": "weapon-electrostaff",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -11022,7 +11022,7 @@
       "weapon": {
         "printedName": "Lightsaber",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.weapon-lightsaber",
+        "uuid": "Compendium.foundryvtt-swse.weapons-lightsabers.Item.a5wzS9LJKFJHoRHn",
         "baseSlug": "weapon-lightsaber",
         "basePack": "weapons-lightsabers",
         "baseFormula": "2d8",
@@ -11077,7 +11077,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -11132,7 +11132,7 @@
       "weapon": {
         "printedName": "Electrostaff",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-electrostaff",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.GATYmJAFemW1QaC4",
         "baseSlug": "weapon-electrostaff",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -11187,7 +11187,7 @@
       "weapon": {
         "printedName": "Electrostaff",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-electrostaff",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.GATYmJAFemW1QaC4",
         "baseSlug": "weapon-electrostaff",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -11242,7 +11242,7 @@
       "weapon": {
         "printedName": "Electrostaff",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-electrostaff",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.GATYmJAFemW1QaC4",
         "baseSlug": "weapon-electrostaff",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -11297,7 +11297,7 @@
       "weapon": {
         "printedName": "Electrostaff",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-electrostaff",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.GATYmJAFemW1QaC4",
         "baseSlug": "weapon-electrostaff",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -11352,7 +11352,7 @@
       "weapon": {
         "printedName": "Sonic Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-sonic-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.znWyPHaiNax6Wdc7",
         "baseSlug": "weapon-sonic-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "2d6",
@@ -11409,7 +11409,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -11464,7 +11464,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -11519,7 +11519,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -11574,7 +11574,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -11629,7 +11629,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -11684,7 +11684,7 @@
       "weapon": {
         "printedName": "Vibroblade",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",
@@ -11739,7 +11739,7 @@
       "weapon": {
         "printedName": "Heavy Slugthrower Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-slugthrower-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.j1QMxT9gKviXT0ep",
         "baseSlug": "weapon-heavy-slugthrower-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "2d8",
@@ -11794,7 +11794,7 @@
       "weapon": {
         "printedName": "Electrostaff",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-electrostaff",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.GATYmJAFemW1QaC4",
         "baseSlug": "weapon-electrostaff",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",

@@ -14,6 +14,9 @@
  * UI (Confirm) → ProgressionFinalizer → ActorEngine → Persistence
  */
 
+import { chosenSkillsForFeat } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-shape.js';
+import { findDocumentIdByContentKey } from '/systems/foundryvtt-swse/scripts/utils/compendium-content-key.js';
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { buildSurveyLedgerPatch } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/finalization.js';
 import { projectActorEvidence } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/actor-evidence.js';
 import { swseLogger } from '../../../utils/logger.js';
@@ -24,8 +27,8 @@ import { applyCanonicalSpeciesToActor } from '/systems/foundryvtt-swse/scripts/e
 // PHASE 3: Background materialization
 import { applyCanonicalBackgroundsToActor } from '/systems/foundryvtt-swse/scripts/engine/progression/helpers/apply-canonical-backgrounds-to-actor.js';
 import { ProgressionContentAuthority } from '/systems/foundryvtt-swse/scripts/engine/progression/content/progression-content-authority.js';
-import { buildClassGrantLedger } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-grant-ledger-builder.js';
-import { buildLevelUpEventContext } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/levelup-event-context.js';
+import { buildClassGrantLedger, buildClassGrantPendingState } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-grant-ledger-builder.js';
+import { buildLevelUpEventContext, normalizeClassKey } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/levelup-event-context.js';
 import { MedicalSecretRegistry } from '/systems/foundryvtt-swse/scripts/engine/progression/medical/medical-secret-registry.js';
 import { TalentDB } from '/systems/foundryvtt-swse/scripts/data/talent-db.js';
 import { TalentTreeDB } from '/systems/foundryvtt-swse/scripts/data/talent-tree-db.js';
@@ -46,6 +49,7 @@ import { getLevelSplit } from '/systems/foundryvtt-swse/scripts/actors/derived/l
 import { pendingEnforcerResources, planEnforcerResourceEntitlement } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/enforcer-resources-entitlement.js';
 import { ChargenRules } from '/systems/foundryvtt-swse/scripts/engine/chargen/ChargenRules.js';
 import {
+  auditClassStartingGrants,
   auditLevelUpActorAfterFinalization,
   auditTransactionMaterialization,
   buildLevelUpFinalizationReceipt,
@@ -74,8 +78,11 @@ import { validateFinalProgressionPrerequisites } from '/systems/foundryvtt-swse/
 // equipment). The class domain therefore stays inline — see the TODO at the class
 // block in _compileMutationPlanBase.
 import { AbilityScorePlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/ability-score-plan-builder.js';
+import { stampAcquisitionLevels } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/acquisition-levels.js';
 import { FeatTalentPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/feat-talent-plan-builder.js';
 import { ForcePlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/force-plan-builder.js';
+import { backgroundClassSkillSources } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
+import { skillDisplayLabel } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
 import { SkillsLanguagesPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/skills-languages-plan-builder.js';
 import { SpeciesBackgroundPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/species-background-plan-builder.js';
 import { compileProfileEquipmentItems, hasResolvedProfileWallet, profileKitProvidesLightsaber } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/profile-economy-plan-builder.js';
@@ -182,7 +189,8 @@ function phase4ShouldCompileSkillsLanguages(sessionState = {}) {
 }
 function phase4RemoveInlineSkillLanguageKeys(set = {}) {
   for (const key of Object.keys(set || {})) {
-    if (key.startsWith('system.skills.')) delete set[key];
+    // Use the Force access comes from Force Sensitivity, which the skills builder does not compile.
+    if (key.startsWith('system.skills.') && key !== 'system.skills.useTheForce.classSkill') delete set[key];
   }
   delete set['system.languages'];
   delete set['system.languageIds'];
@@ -941,6 +949,10 @@ export class ProgressionFinalizer {
       for (const [key, value] of Object.entries(materialization.mutations || {})) {
         if (key.startsWith('system.') || key.startsWith('flags.')) set[key] = value;
       }
+      set['system.progression.classSkillSources'] = [
+        ...(_actor?.system?.progression?.classSkillSources || []).filter((entry) => entry?.source !== 'background'),
+        ...backgroundClassSkillSources(pendingBackgroundContext, skillDisplayLabel),
+      ];
       return set;
     }
     if (!background) throw new Error('Choose a background before confirming.');
@@ -1805,29 +1817,19 @@ export class ProgressionFinalizer {
     }
 
 
+    for (const choice of chosenSkillsForFeat(selections.feats, 'skill training')) {
+      const key = this._canonicalSkillKey(choice);
+      if (key) set[`system.skills.${key}.trained`] = true;
+      swseLogger.debug('[SkillTraining] finalizer materialization', { choice, key });
+    }
+
     const skillFocusKeys = this._extractSkillFocusKeysFromSelections(selections);
     for (const key of skillFocusKeys) {
       if (!key) continue;
       set[`system.skills.${key}.focused`] = true;
     }
 
-    if (sessionState.mode === 'levelup' && levelUpManifest?.classSkills?.length) {
-      const classSkillSources = Array.isArray(actor?.system?.progression?.classSkillSources)
-        ? [...actor.system.progression.classSkillSources]
-        : [];
-      const seenClassSkillSources = new Set(classSkillSources.map(entry => `${entry?.id || entry?.key || entry?.name}::${entry?.classId || ''}`));
-      for (const entry of levelUpManifest.classSkills) {
-        const rawKey = entry.key || entry.id || entry.name;
-        const skillKey = this._canonicalSkillKey(rawKey);
-        if (skillKey) set[`system.skills.${skillKey}.classSkill`] = true;
-        const sourceKey = `${entry.id || entry.key || entry.name}::${entry.classId || ''}`;
-        if (!seenClassSkillSources.has(sourceKey)) {
-          classSkillSources.push(entry);
-          seenClassSkillSources.add(sourceKey);
-        }
-      }
-      set['system.progression.classSkillSources'] = classSkillSources;
-    }
+    Object.assign(set, SkillsLanguagesPlanBuilder.buildClassSkillSet({ actor, selections, sessionState, levelUpManifest }));
 
     // PHASE 3: Add natural weapons from species materialization
     for (const nw of (sessionState.mode === 'chargen' ? itemsToCreate : [])) {
@@ -2010,6 +2012,14 @@ export class ProgressionFinalizer {
       }));
     }
 
+    const acquisitionEvent = !clazz ? null : (sessionState.mode === 'levelup' ? buildLevelUpEventContext(actor, sessionState.progressionSession, { selectedClass: clazz }) : null);
+    stampAcquisitionLevels(add.items, {
+      characterLevel: acquisitionEvent?.enteringLevel ?? (sessionState.mode === 'chargen' ? 1 : null),
+      classId: acquisitionEvent?.selectedClassId ?? (clazz ? normalizeClassKey(clazz) : null),
+      className: acquisitionEvent?.selectedClassName ?? clazz?.name ?? null,
+      classLevel: acquisitionEvent?.selectedClassNextLevel ?? (clazz ? 1 : null),
+    });
+
     return {
       create: {},
       set,
@@ -2095,13 +2105,7 @@ export class ProgressionFinalizer {
     const selectedClass = selections.class || null;
     if (!selectedClass || !actor) return false;
     try {
-      const pendingState = {
-        selectedClass,
-        selectedFeats: selections.feats || [],
-        selectedTalents: selections.talents || [],
-        selectedSkills: selections.skills || [],
-        pendingSpeciesContext: selections.pendingSpeciesContext || selections.species?.pendingContext || null,
-      };
+      const pendingState = buildClassGrantPendingState(selections, selectedClass);
       const ledger = buildClassGrantLedger(actor, selectedClass, pendingState);
       if (ledger?.forceSensitive) return true;
       const granted = [
@@ -2322,9 +2326,6 @@ export class ProgressionFinalizer {
         if (key) keys.push(key);
       }
 
-      const selectedChoice = feat?.system?.selectedChoice || feat?.selectedChoice || feat?.choice || feat?.choiceValue || null;
-      const choiceKey = this._canonicalSkillKey(selectedChoice);
-      if (choiceKey) keys.push(choiceKey);
     }
     return Array.from(new Set(keys));
   }
@@ -2547,7 +2548,7 @@ export class ProgressionFinalizer {
     const out = {};
     for (const key of ['str', 'dex', 'con', 'int', 'wis', 'cha']) {
       const value = raw?.[key] ?? raw?.[{ str: 'strength', dex: 'dexterity', con: 'constitution', int: 'intelligence', wis: 'wisdom', cha: 'charisma' }[key]];
-      const fallback = actor?.system?.abilities?.[key]?.base ?? actor?.system?.abilities?.[key]?.value ?? 10;
+      const fallback = actor?.system?.attributes?.[key]?.base ?? actor?.system?.abilities?.[key]?.base ?? actor?.system?.abilities?.[key]?.value ?? 10;
       const score = Number(value?.score ?? value?.base ?? value?.value ?? value?.total ?? value ?? fallback);
       if (Number.isFinite(score)) out[key] = score;
     }
@@ -2569,7 +2570,7 @@ export class ProgressionFinalizer {
         out[key] = Number(explicitValue);
         continue;
       }
-      const base = Number(attrValues?.[key] ?? actor?.system?.abilities?.[key]?.base ?? 10) || 10;
+      const base = Number(attrValues?.[key] ?? actor?.system?.attributes?.[key]?.base ?? actor?.system?.abilities?.[key]?.base ?? 10) || 10;
       const mod = Number(speciesMods?.[key] ?? speciesMods?.[key?.toUpperCase?.()] ?? 0) || 0;
       out[key] = base + mod;
     }
@@ -2618,7 +2619,7 @@ export class ProgressionFinalizer {
     const baseMap = { jedi: 30, soldier: 30, scout: 24, noble: 18, scoundrel: 18, force_adept: 24 };
     const base = Number(classModel?.system?.base_hp ?? classModel?.system?.baseHp ?? classModel?.baseHp ?? baseMap[key] ?? 18) || 18;
     const isDroid = !!droidBuild || actor?.type === 'droid' || actor?.system?.isDroid;
-    const conMod = isDroid ? 0 : this._abilityMod(attrValues?.con ?? actor?.system?.abilities?.con?.base ?? actor?.system?.abilities?.con?.value ?? 10);
+    const conMod = isDroid ? 0 : this._abilityMod(attrValues?.con ?? SchemaAdapters.getAbilityScore(actor, 'con'));
     return { base, modifiers: conMod, total: Math.max(1, base + conMod) };
   }
 
@@ -2855,18 +2856,12 @@ export class ProgressionFinalizer {
       // RAW multiclassing: when taking the first level in a new base class,
       // the player chooses ONE starting feat. Do not auto-grant the whole
       // starting proficiency package unless the explicit house rule is enabled.
-      if (levelContext.isNewBaseClass && ProgressionRules.multiclassExtraStartingFeatsEnabled?.() !== true) {
+      if (levelContext.isNewBaseClass && ProgressionRules.multiclassFullStartingFeatsEnabled?.() !== true) {
         return { items: [], suppressed: [] };
       }
     }
 
-    const pendingState = {
-      selectedClass: clazz,
-      selectedFeats: selections.feats || [],
-      selectedTalents: selections.talents || [],
-      selectedSkills: selections.skills || [],
-      pendingSpeciesContext: selections.pendingSpeciesContext || selections.species?.pendingContext || null,
-    };
+    const pendingState = buildClassGrantPendingState(selections, clazz);
     const ledger = buildClassGrantLedger(actor, clazz, pendingState);
     const grantEntries = [
       ...(Array.isArray(ledger.grantedFeats) ? ledger.grantedFeats.map(grant => ({ ...grant, grantKind: 'feat' })) : []),
@@ -3137,17 +3132,18 @@ export class ProgressionFinalizer {
 
   static async _loadStarterLightsaberItemData() {
     const packCandidates = [
-      { pack: 'foundryvtt-swse.weapons', ids: ['weapon-lightsaber'], names: ['Lightsaber'] },
-      { pack: 'foundryvtt-swse.weapons-simple', ids: ['weapon-lightsaber'], names: ['Lightsaber'] },
-      { pack: 'foundryvtt-swse.weapons-lightsabers', ids: ['weapon-lightsaber'], names: ['Lightsaber'] },
+      { pack: 'foundryvtt-swse.weapons', contentKeys: ['weapon-lightsaber'], names: ['Lightsaber'] },
+      { pack: 'foundryvtt-swse.weapons-simple', contentKeys: ['weapon-lightsaber'], names: ['Lightsaber'] },
+      { pack: 'foundryvtt-swse.weapons-lightsabers', contentKeys: ['weapon-lightsaber'], names: ['Lightsaber'] },
     ];
 
     for (const candidate of packCandidates) {
       const pack = globalThis.game?.packs?.get?.(candidate.pack);
       if (!pack) continue;
 
-      for (const id of candidate.ids) {
-        const doc = typeof pack.getDocument === 'function'
+      for (const contentKey of candidate.contentKeys) {
+        const id = await findDocumentIdByContentKey(pack, contentKey).catch(() => null);
+        const doc = id && typeof pack.getDocument === 'function'
           ? await pack.getDocument(id).catch(() => null)
           : null;
         if (doc) return doc.toObject ? doc.toObject() : foundry.utils.deepClone(doc);
@@ -3819,6 +3815,18 @@ export class ProgressionFinalizer {
       } else {
         verification = materialization;
       }
+      // The free class starting feats must be exactly the ones this transaction awarded, or the transaction is not certified.
+      const startingGrants = auditClassStartingGrants(actor, mutationPlan?.add?.items, sessionId);
+      if (verification && !startingGrants.vacuous) {
+        verification = {
+          ...verification,
+          ok: startingGrants.ok && (verification.vacuous === true || verification.ok !== false),
+          // A level-up without a manifest was never verified; these grants alone do not change that.
+          vacuous: mode === 'levelup' && verification.vacuous === true,
+          checked: (verification.checked || 0) + startingGrants.planned.length,
+          errors: [...new Set([...(verification.errors || []), ...startingGrants.errors])],
+        };
+      }
       const record = buildProgressionCertification({ actor, sessionId, mode, manifest, audit: verification, fallbackClass });
       if (!record) return { certified: false, reason: 'no-session-identity' };
       if (!record.grants.length && record.outcome !== 'audit-failed') return { certified: false, reason: 'nothing-to-certify' };
@@ -3834,7 +3842,9 @@ export class ProgressionFinalizer {
       || sessionState?.progressionSession?.levelUpEntitlementManifest
       || null;
     if (!manifest) return { ok: true, vacuous: true, errors: [], warnings: [] };
-    return auditLevelUpActorAfterFinalization(actor, manifest, sessionState?.progressionSession || null);
+    const audit = auditLevelUpActorAfterFinalization(actor, manifest, sessionState?.progressionSession || null);
+    const errors = [...audit.errors, ...auditClassStartingGrants(actor, mutationPlan?.add?.items, sessionState?.sessionId || 'unknown').errors];
+    return { ...audit, ok: errors.length === 0, errors };
   }
 
   /**

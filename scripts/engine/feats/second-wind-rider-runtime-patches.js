@@ -1,3 +1,4 @@
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js";
 import { SecondWindRules } from "/systems/foundryvtt-swse/scripts/engine/combat/SecondWindRules.js";
@@ -35,14 +36,7 @@ function actorItems(actor) {
 }
 
 function abilityMod(actor, ability = 'con') {
-  const key = String(ability || 'con').toLowerCase().slice(0, 3);
-  const value = actor?.system?.derived?.attributes?.[key]?.mod
-    ?? actor?.system?.abilities?.[key]?.mod
-    ?? actor?.system?.attributes?.[key]?.mod
-    ?? actor?.system?.derived?.abilities?.[key]?.mod
-    ?? 0;
-  const numeric = Number(value);
-  return Number.isFinite(numeric) ? numeric : 0;
+  return SchemaAdapters.getAbilityMod(actor, String(ability || 'con').toLowerCase().slice(0, 3));
 }
 
 function itemSecondWindRules(item) {

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { preMigrationText } from '../tools/lib/pre-migration-view.mjs';
 import { readFileSync } from 'node:fs';
 import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
 import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
@@ -94,7 +95,7 @@ assert.deepEqual(listMissingSnapshotFields(snapshot({ abilityMods: full, speed: 
 }
 
 // Shipped pack: every complete snapshot is well-formed and is not a clone of the base.
-const recs = readFileSync(new URL('../packs/species.db', import.meta.url), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+const recs = preMigrationText(readFileSync(new URL('../packs/species.db', import.meta.url), 'utf8')).split('\n').filter(Boolean).map(l => JSON.parse(l));
 let snapshots = 0;
 for (const r of recs) for (const v of r.system.variants ?? []) {
   if (v.completeSnapshot !== true) continue;

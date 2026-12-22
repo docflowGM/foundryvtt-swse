@@ -1,3 +1,4 @@
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { ForceRules } from "/systems/foundryvtt-swse/scripts/engine/force/ForceRules.js";
 import { getEquipmentLoadoutProfile } from "/systems/foundryvtt-swse/scripts/engine/suggestion/equipment-loadout-profile.js";
 
@@ -127,7 +128,7 @@ function abilityMod(score) {
 }
 
 function getAbilityValue(actor, key) {
-  return actor?.system?.abilities?.[key]?.value || actor?.system?.attributes?.[key]?.value || 10;
+  return SchemaAdapters.getAbilityScore(actor, key);
 }
 
 export function getCandidateTags(candidate) {

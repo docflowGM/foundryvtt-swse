@@ -203,9 +203,15 @@ None of Sentinel's existing observers (Sentry's `document.body` watcher, Enforce
 The module exports `registerCompendiumInteractionDiagnostic()`, which does exactly two things:
 
 ```js
-SentinelEngine.registerLayer('compendiumInteraction', { init: _attachInstrumentation });
+SentinelEngine.registerLayer('compendiumInteraction', { init: _attachInstrumentation, enabledByDefault: false });
 SentinelEngine.bootstrap();
 ```
+
+> **Changed 2026-12-22 (owner decision): off by default.** The client setting `sentinelCompendiumInteraction` ("Compendium Click Tracing") is now
+> registered, defaults to `false` and needs a reload; before this it was never registered, so the layer followed Sentinel and traced every click.
+> With tracing on, only clicks in the directory or an opened pack are traced; `diagnostics.compendium.traceNextClicks(n)` traces the next `n` clicks
+> anywhere. With tracing off, `observeFallback` keeps and reports nothing except `render-failed`, which is now an error. Statements below about
+> the default and the `untraced` bucket describe the earlier behaviour.
 
 `registerLayer` is the real, already-functioning extension point described in §9.1 — reused as-is, not reinvented. `_attachInstrumentation` (the function that installs the 5-stage click listeners, the `MutationObserver`, and the render-identity hook) is passed as that layer's `init`, so **Sentinel's own `bootstrap()` loop decides whether it ever runs**, gated by the exact same `devMode`/`sentinelMode` settings and per-layer `sentinelCompendiumInteraction` setting (default `true`) as every other Sentinel layer. If Sentinel ends up `OFF` (the production default), `_attachInstrumentation` never executes and **no listener, observer, or global state of any kind exists** — verified by test invariant 2 (§4.4): there is no independent top-level `Hooks.once('ready', ...)` anywhere in the file.
 
@@ -260,7 +266,7 @@ SWSE.debug.sentinel.diagnostics.compendium.assessHypotheses()
 
 ### 9.8 Live test procedure
 
-1. Enable Sentinel: set the `sentinelMode` world setting to `DEV` (or `STRICT`) and/or the `devMode` setting to `true`, then reload. Confirm with:
+1. Turn on "Compendium Click Tracing" in the system settings, with `sentinelMode` at `DEV` (or `STRICT`) or `devMode` on, then reload. Confirm with:
    ```js
    SWSE.debug.sentinel.diagnostics.compendium.status()
    // → { installed: true, sentinelActive: true, sentinelMode: 'DEV', ... }

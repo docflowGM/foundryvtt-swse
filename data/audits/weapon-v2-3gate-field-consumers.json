@@ -1213,6 +1213,7 @@
         "tests/helpers/foundry-shim/globals.mjs",
         "tests/mentor-hologram-contract.test.mjs",
         "tests/modification-v2-convergence.test.mjs",
+        "tests/modification-v2-shakedown.test.mjs",
         "tests/modifier-breakdown-builder.test.mjs",
         "tests/phase2c-vehicle-authority-policy.test.mjs",
         "tests/phase2c-vehicle-runtime-integration.test.mjs",

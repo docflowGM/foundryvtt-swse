@@ -11,6 +11,20 @@ import { normalizeEquipmentSystem } from '../engine/equipment/equipment-normaliz
 import { normalizePrereqClauses } from '../dialogs/entity-dialog/prereq-engine.js';
 import { normalizeWeaponForWrite } from './weapon-branch-resolver.js';
 import { attackAbilityOverrideFlagsFor } from './weapon-runtime/attack-ability-override.js';
+import { attackFormSelection, buildAttackForms } from './weapon-runtime/attack-form-options.js';
+import { resolveAttackWeaponRuntime } from './weapon-runtime/attack-consumer.js';
+import { getSharedWeaponAuthorityRegistry } from './weapon-runtime/weapon-authority-registry.js';
+
+/**
+ * The attack forms and range facets of a weapon the registry defines, exactly as its attacks resolve them; null for any other weapon.
+ * Read-only and without a wielder: this is what the weapon is, for the item editor's base range and its save.
+ */
+export function readPublishedAttackForms(item) {
+  if (!item?.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey || !getSharedWeaponAuthorityRegistry()) return null;
+  const built = buildAttackForms(item, {});
+  if (built.source !== 'canonical') return null;
+  return built.forms.map((form) => ({ label: form.label, selected: form === built.selected, range: resolveAttackWeaponRuntime(item, attackFormSelection(form)).range }));
+}
 
 const SYSTEM_ID = 'foundryvtt-swse';
 

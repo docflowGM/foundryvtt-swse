@@ -12,6 +12,7 @@
  *
  * Level 1 (this class) and Multiclass (MulticlassSurveyStep) are wired. Prestige uses its own controller when cut over.
  */
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { getStepMentorObject } from './mentor-step-integration.js';
 import { resolveMentorPortraitPath } from '/systems/foundryvtt-swse/scripts/engine/mentor/mentor-dialogues.js';
@@ -96,7 +97,7 @@ export class MentorSurveyStep extends ProgressionStepPlugin {
   }
 
   async onDataReady(shell) {
-    if (!shell?.element) return;
+    if (!progressionRoot(shell)) return;
     this._renderAbort?.abort();
     this._renderAbort = new AbortController();
     // MENTOR SIDECAR: deliberately not awaited. The Aurebesh reveal is cosmetic and must never hold the render lock.
@@ -104,14 +105,14 @@ export class MentorSurveyStep extends ProgressionStepPlugin {
   }
 
   async _renderInlineTranslation(shell) {
-    if (!shell?.element) return;
+    if (!progressionRoot(shell)) return;
     const v = this._ctl?.view?.() || {};
     if (v.view?.neutralFrame === true) return; // no Mentor voice treatment (Aurebesh reveal keyed to a Mentor) on an unattributed frame
     const key = `${v.phase}_${v.view?.questionId ?? ''}_${v.view?.page?.index ?? 0}`;
     if (this._lastTranslationKey === key) return;
     this._lastTranslationKey = key;
     const signal = this._renderAbort?.signal ?? null;
-    const elements = [...shell.element.querySelectorAll('[data-l1-survey-dialogue-text]')];
+    const elements = [...progressionRoot(shell).querySelectorAll('[data-l1-survey-dialogue-text]')];
     // Survey pacing: the whole question decodes in about SURVEY_REVEAL_MS, shared across its lines by length.
     const totalChars = elements.reduce((n, el) => n + (el?.textContent?.trim()?.length || 0), 0) || 1;
     for (const element of elements) {
@@ -140,7 +141,7 @@ export class MentorSurveyStep extends ProgressionStepPlugin {
     switch (action) {
       case 'msurvey-choose': changed = ctl.choose(ds.questionId, ds.optionId, seq); break;
       case 'msurvey-submit-many': { // multi-select stage: the toggled options are read from the DOM; the controller re-validates them
-        const picked = [...(shell?.element?.querySelectorAll?.('[data-multi-option].is-selected') ?? [])].map((el) => el.dataset.optionId);
+        const picked = [...(progressionRoot(shell)?.querySelectorAll?.('[data-multi-option].is-selected') ?? [])].map((el) => el.dataset.optionId);
         changed = ctl.chooseMany(ds.questionId, picked, seq); break;
       }
       case 'msurvey-toggle': { // UI-only: no survey state changes until the selection is submitted
@@ -219,7 +220,7 @@ export class MentorSurveyStep extends ProgressionStepPlugin {
     if (!ctl) return true;
     const v = ctl.view?.() || {};
     if (v.phase === 'question') {
-      if (!(await this._confirmSkipInterview())) return false;
+      if (!(await this._confirmSkipInterview(shell))) return false;
       if (ctl.skipSurvey(v.seq)) this._persist(shell);
       return true;
     }
@@ -234,16 +235,17 @@ export class MentorSurveyStep extends ProgressionStepPlugin {
     return true;
   }
 
-  /** Foundry V13 confirmation (DialogV2). Without a dialog authority the interview is never skipped silently. */
-  async _confirmSkipInterview() {
-    const Dialog = globalThis.foundry?.applications?.api?.DialogV2;
-    if (typeof Dialog?.confirm !== 'function') return false;
-    const answer = await Dialog.confirm({
-      window: { title: 'Skip the Mentor Interview?' },
-      content: '<p>You haven\'t completed the interview. Do you want to skip the remaining questions and continue character creation?</p><p>Your unfinished survey answers will not be recorded.</p>',
-      yes: { label: 'Yes, Skip Interview', default: false },
-      no: { label: 'No, Stay Here', default: true },
-      rejectClose: false,
+  /** In-datapad confirmation, owned by the shell. Without that authority the interview is never skipped silently. */
+  async _confirmSkipInterview(shell) {
+    if (typeof shell?.modals?.confirm !== 'function') return false;
+    const answer = await shell.modals.confirm({
+      title: 'Skip the Mentor Interview?',
+      message: [
+        "You haven't completed the interview. Skipping it passes over the remaining questions and continues character creation.",
+        'Your unfinished survey answers will not be recorded.',
+      ],
+      cancelLabel: 'Stay in Interview',
+      confirmLabel: 'Skip Interview',
     });
     return answer === true;
   }

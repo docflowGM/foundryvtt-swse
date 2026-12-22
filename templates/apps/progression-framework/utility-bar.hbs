@@ -1,9 +1,32 @@
+{{! A step that supplies a toolbar shows its title and actions here, in place of the step banner and label. }}
+{{#with utilityBarConfig.toolbar}}
+<div class="prog-step-toolbar {{themeClass}}">
+  <div class="prog-step-toolbar__title">
+    <span class="prog-step-toolbar__context">{{context}}</span>
+    <h3 class="prog-step-toolbar__name" title="{{title}}">
+      {{#if sigil}}<span class="prog-step-toolbar__sigil" aria-hidden="true">{{sigil}}</span>{{else if icon}}<i class="{{icon}}" aria-hidden="true"></i>{{/if}}
+      <span>{{title}}</span>
+    </h3>
+  </div>
+  {{#if actions}}
+  <div class="prog-step-toolbar__actions" role="toolbar" aria-label="{{actionsLabel}}">
+    {{#each actions}}
+    <button class="prog-step-toolbar__action{{#if active}} is-active{{/if}}" type="button" data-action="{{action}}"
+            {{#if viewMode}}data-view-mode="{{viewMode}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}"{{/if}}
+            title="{{#if hint}}{{hint}}{{else}}{{label}}{{/if}}"><i class="{{icon}}" aria-hidden="true"></i> <span>{{label}}</span></button>
+    {{/each}}
+  </div>
+  {{/if}}
+</div>
+{{/with}}
 <div class="prog-utility-bar swse-ui-panel swse-prog-utility-shell" data-mode="{{utilityBarConfig.mode}}">
+  {{#unless utilityBarConfig.toolbar}}
   {{! Step icon + label }}
   <span class="prog-utility-bar__icon" aria-hidden="true">
     <i class="{{currentDescriptor.icon}}"></i>
   </span>
   <span class="prog-utility-bar__label">{{currentDescriptor.label}}</span>
+  {{/unless}}
 
   {{! Search input (rich and compact modes) — wrapped in field container }}
   {{#if utilityBarConfig.search.enabled}}
@@ -120,9 +143,11 @@
     <span class="prog-chip prog-chip--warning prog-utility-bar__conditional">{{localize "SWSE.Progression.Utility.Conditional"}}</span>
   {{/if}}
 
-  {{! Collapse button — always visible, even when collapsed }}
+  {{! Collapse button — always visible, even when collapsed. A step toolbar holds navigation, so it does not collapse. }}
+  {{#unless utilityBarConfig.toolbar}}
   <button class="prog-utility-bar__collapse swse-ui-button" data-action="toggle-utility-bar" type="button"
           title="{{#if utilityBarCollapsed}}{{localize "SWSE.Progression.Utility.Expand"}}{{else}}{{localize "SWSE.Progression.Utility.Collapse"}}{{/if}}">
     <i class="fas fa-chevron-{{#if utilityBarCollapsed}}down{{else}}up{{/if}}"></i>
   </button>
+  {{/unless}}
 </div>

@@ -1,3 +1,4 @@
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js";
 import { EncounterUseTracker } from "/systems/foundryvtt-swse/scripts/engine/feats/encounter-use-tracker.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -31,13 +32,7 @@ function actorItems(actor) {
 }
 
 function abilityModifier(actor, ability) {
-  const key = normalizeKey(ability).slice(0, 3);
-  const value = actor?.system?.abilities?.[key]?.mod
-    ?? actor?.system?.attributes?.[key]?.mod
-    ?? actor?.system?.stats?.[key]?.mod
-    ?? 0;
-  const number = Number(value);
-  return Number.isFinite(number) ? number : 0;
+  return SchemaAdapters.getAbilityMod(actor, normalizeKey(ability).slice(0, 3));
 }
 
 function selectedChoiceValues(item) {

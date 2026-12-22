@@ -12,6 +12,8 @@
  * used only as a display readout of the values the step already computed.
  */
 
+import { SchemaAdapters } from '../../../utils/schema-adapters.js';
+
 const NUMBER_CLASS = Object.freeze({
   positive: 'prog-explain-number--positive',
   neutral: 'prog-explain-number--neutral',
@@ -159,9 +161,7 @@ function abilityModFromShell(shell, abilityKey) {
   const value = Number(scores?.[key]);
   if (Number.isFinite(value)) return Math.floor((value - 10) / 2);
 
-  const actorAbility = shell?.actor?.system?.abilities?.[key] || {};
-  const score = Number(actorAbility.base ?? actorAbility.value ?? actorAbility.total ?? 10);
-  return Number.isFinite(score) ? Math.floor((score - 10) / 2) : 0;
+  return SchemaAdapters.getAbilityMod(shell?.actor, key);
 }
 
 function countMapValues(mapLike) {

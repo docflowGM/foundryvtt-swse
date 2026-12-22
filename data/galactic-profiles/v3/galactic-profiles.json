@@ -86,25 +86,25 @@
         "equipment": [
           {
             "name": "Lightsaber",
-            "sourceId": "weapon-lightsaber",
+            "sourceId": "a5wzS9LJKFJHoRHn",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-lightsabers"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Glow Rod",
-            "sourceId": "detect-glow-rod",
+            "sourceId": "cMeZHfP8czBILMuk",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -265,13 +265,13 @@
         "equipment": [
           {
             "name": "Lightsaber",
-            "sourceId": "weapon-lightsaber",
+            "sourceId": "a5wzS9LJKFJHoRHn",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-lightsabers"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -424,19 +424,19 @@
         "equipment": [
           {
             "name": "Lightsaber",
-            "sourceId": "weapon-lightsaber",
+            "sourceId": "a5wzS9LJKFJHoRHn",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-lightsabers"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -597,19 +597,19 @@
         "equipment": [
           {
             "name": "Lightsaber",
-            "sourceId": "weapon-lightsaber",
+            "sourceId": "a5wzS9LJKFJHoRHn",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-lightsabers"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Binder Cuffs",
-            "sourceId": "tool-binder-cuffs",
+            "sourceId": "wTPPa6Wt18r7Kd2W",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -757,13 +757,13 @@
         "equipment": [
           {
             "name": "Sporting Blaster Pistol",
-            "sourceId": "weapon-sporting-blaster-pistol",
+            "sourceId": "5fKbjUMlehyufT4g",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -910,19 +910,19 @@
         "equipment": [
           {
             "name": "Heavy Blaster Pistol",
-            "sourceId": "weapon-heavy-blaster-pistol",
+            "sourceId": "8WyDvewZKxGnAw7u",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -1071,43 +1071,43 @@
         "equipment": [
           {
             "name": "Heavy Blaster Pistol",
-            "sourceId": "weapon-heavy-blaster-pistol",
+            "sourceId": "8WyDvewZKxGnAw7u",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Blaster Pistol, Hold-Out",
-            "sourceId": "weapon-hold-out-blaster-pistol",
+            "sourceId": "ccPNvaO1yXCoJeYR",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Datapad, Standard",
-            "sourceId": "computer-datapad-standard",
+            "sourceId": "ryw6AhJwrBcSekW6",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Code Cylinder",
-            "sourceId": "computer-code-cylinder",
+            "sourceId": "BPpxq3dCqcQcfkuM",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Blank Datacards (10)",
-            "sourceId": "computer-datacards-blank-10",
+            "sourceId": "5k3oJ25DqIuZeGlP",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Bioscanner",
-            "sourceId": "medical-bioscanner",
+            "sourceId": "4eGKLVftFDVtRJry",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -1253,19 +1253,19 @@
         "equipment": [
           {
             "name": "Vibroblade",
-            "sourceId": "weapon-vibroblade",
+            "sourceId": "T2s7m0LtKIbP3zJC",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-simple"
           },
           {
             "name": "Blaster Pistol",
-            "sourceId": "weapon-blaster-pistol",
+            "sourceId": "ECTjm1fNJQXrOqX0",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -2098,19 +2098,19 @@
         "equipment": [
           {
             "name": "Tool Kit",
-            "sourceId": "tool-kit",
+            "sourceId": "MeLmXnLQJL5GZUeG",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -2233,37 +2233,37 @@
         "equipment": [
           {
             "name": "Blaster Rifle",
-            "sourceId": "weapon-blaster-rifle",
+            "sourceId": "xCNUU7L7fiHXLpDJ",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-rifles"
           },
           {
             "name": "Blaster Pistol",
-            "sourceId": "weapon-blaster-pistol",
+            "sourceId": "ECTjm1fNJQXrOqX0",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Blast Helmet and Vest",
-            "sourceId": "armor-blast-helmet-and-vest",
+            "sourceId": "8qYY4Il0uJIq97rZ",
             "qty": 1,
             "pack": "foundryvtt-swse.armor-light"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Power Pack",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -2385,19 +2385,19 @@
         "equipment": [
           {
             "name": "Blaster Pistol",
-            "sourceId": "weapon-blaster-pistol",
+            "sourceId": "ECTjm1fNJQXrOqX0",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Vibrodagger",
-            "sourceId": "weapon-vibrodagger",
+            "sourceId": "Dq6IYko6akWdMxhm",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-simple"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -2521,13 +2521,13 @@
         "equipment": [
           {
             "name": "Blaster Pistol, Hold-Out",
-            "sourceId": "weapon-hold-out-blaster-pistol",
+            "sourceId": "ccPNvaO1yXCoJeYR",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -2650,19 +2650,19 @@
         "equipment": [
           {
             "name": "Stun Baton",
-            "sourceId": "weapon-stun-baton",
+            "sourceId": "vGh290ZvSU56TR0W",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-simple"
           },
           {
             "name": "Blaster Pistol",
-            "sourceId": "weapon-blaster-pistol",
+            "sourceId": "ECTjm1fNJQXrOqX0",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Blast Helmet and Vest",
-            "sourceId": "armor-blast-helmet-and-vest",
+            "sourceId": "8qYY4Il0uJIq97rZ",
             "qty": 1,
             "pack": "foundryvtt-swse.armor-light"
           }
@@ -2801,37 +2801,37 @@
         "equipment": [
           {
             "name": "Heavy Blaster Pistol",
-            "sourceId": "weapon-heavy-blaster-pistol",
+            "sourceId": "8WyDvewZKxGnAw7u",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Blaster Pistol",
-            "sourceId": "weapon-blaster-pistol",
+            "sourceId": "ECTjm1fNJQXrOqX0",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Utility Belt (Standard)",
-            "sourceId": "tool-utility-belt-standard",
+            "sourceId": "wdYVj6STukBsnrc0",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Power Pack",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -2979,31 +2979,31 @@
         "equipment": [
           {
             "name": "Blaster Pistol",
-            "sourceId": "weapon-blaster-pistol",
+            "sourceId": "ECTjm1fNJQXrOqX0",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Security Kit",
-            "sourceId": "tool-security-kit",
+            "sourceId": "v3CfAC5Ee1ljvPNK",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Power Pack",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -3149,37 +3149,37 @@
         "equipment": [
           {
             "name": "Heavy Blaster Pistol",
-            "sourceId": "weapon-heavy-blaster-pistol",
+            "sourceId": "8WyDvewZKxGnAw7u",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Vibrodagger",
-            "sourceId": "weapon-vibrodagger",
+            "sourceId": "Dq6IYko6akWdMxhm",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-simple"
           },
           {
             "name": "Targeting Scope, Standard",
-            "sourceId": "accessory-targeting-scope-standard",
+            "sourceId": "7g7nhaj0OpV4b0ei",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Power Pack",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Binder Cuffs",
-            "sourceId": "tool-binder-cuffs",
+            "sourceId": "wTPPa6Wt18r7Kd2W",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -3324,43 +3324,43 @@
         "equipment": [
           {
             "name": "Blaster Pistol",
-            "sourceId": "weapon-blaster-pistol",
+            "sourceId": "ECTjm1fNJQXrOqX0",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Blaster Pistol, Hold-Out",
-            "sourceId": "weapon-hold-out-blaster-pistol",
+            "sourceId": "ccPNvaO1yXCoJeYR",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Blank Datacards (10)",
-            "sourceId": "computer-datacards-blank-10",
+            "sourceId": "5k3oJ25DqIuZeGlP",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Datapad, Standard",
-            "sourceId": "computer-datapad-standard",
+            "sourceId": "ryw6AhJwrBcSekW6",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Power Pack",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -3516,13 +3516,13 @@
         "equipment": [
           {
             "name": "Pulse-Wave Pistol",
-            "sourceId": "weapon-pulse-wave-pistol",
+            "sourceId": "lg6Quej4cRZzqtDz",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Power Packs x2",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 2,
             "pack": "foundryvtt-swse.equipment"
           },
@@ -3534,7 +3534,7 @@
           },
           {
             "name": "Needler",
-            "sourceId": "weapon-needler",
+            "sourceId": "TLyawAeu0SojckaR",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           }
@@ -3693,31 +3693,31 @@
         "equipment": [
           {
             "name": "Targeting Blaster Rifle",
-            "sourceId": "weapon-targeting-blaster-rifle",
+            "sourceId": "fov2MaYsjcNaZCCf",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-rifles"
           },
           {
             "name": "Pulse-Wave Pistol",
-            "sourceId": "weapon-pulse-wave-pistol",
+            "sourceId": "lg6Quej4cRZzqtDz",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Power Packs x10",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 10,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Hands Free Commlink",
-            "sourceId": "comms-hands-free-comlink",
+            "sourceId": "q1CZBHAxWd8eI6JG",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Electrobinoculars",
-            "sourceId": "detect-electrobinoculars",
+            "sourceId": "rA4Iqpmqkc73A0Jf",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -3883,49 +3883,49 @@
         "equipment": [
           {
             "name": "Sonic Rifle with Targeting Scope",
-            "sourceId": "weapon-sonic-rifle",
+            "sourceId": "qc23O5VohBOyP0hi",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-rifles"
           },
           {
             "name": "Sonic Rifle with Targeting Scope",
-            "sourceId": "accessory-targeting-scope-standard",
+            "sourceId": "7g7nhaj0OpV4b0ei",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Stun Pistol",
-            "sourceId": "weapon-stun-pistol",
+            "sourceId": "51nAQMw5eXLCuP6S",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Power Packs x5",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 5,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Power Recharger",
-            "sourceId": "tool-power-recharger",
+            "sourceId": "qFEbPjzhw21VOqdA",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Tool Kit",
-            "sourceId": "tool-kit",
+            "sourceId": "MeLmXnLQJL5GZUeG",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Hands-Free Commlink",
-            "sourceId": "comms-hands-free-comlink",
+            "sourceId": "q1CZBHAxWd8eI6JG",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Camouflage Poncho",
-            "sourceId": "survival-camouflage-poncho",
+            "sourceId": "orMsskV5fTB3jjfS",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -4093,25 +4093,25 @@
           },
           {
             "name": "Sporting Blaster Rifle",
-            "sourceId": "weapon-sporting-blaster-rifle",
+            "sourceId": "dG5xvnLH8SGx5P9g",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-rifles"
           },
           {
             "name": "Pulse-Wave Rifle",
-            "sourceId": "weapon-pulse-wave-rifle",
+            "sourceId": "pCCpalNk8M5F0aDP",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-rifles"
           },
           {
             "name": "Power Packs x8",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 8,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Tool Kit",
-            "sourceId": "tool-kit",
+            "sourceId": "MeLmXnLQJL5GZUeG",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -4256,49 +4256,49 @@
         "equipment": [
           {
             "name": "Blaster Rifle",
-            "sourceId": "weapon-blaster-rifle",
+            "sourceId": "xCNUU7L7fiHXLpDJ",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-rifles"
           },
           {
             "name": "Field Kit",
-            "sourceId": "survival-field-kit",
+            "sourceId": "lOZskNtDIzAtESOR",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "All-Temperature Cloak",
-            "sourceId": "survival-all-temperature-cloak",
+            "sourceId": "2CyJep5J5Qybz3fh",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Ration Pack",
-            "sourceId": "survival-ration-pack",
+            "sourceId": "j8FZy19AarfHgALu",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Glow Rod",
-            "sourceId": "detect-glow-rod",
+            "sourceId": "cMeZHfP8czBILMuk",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Vibrodagger",
-            "sourceId": "weapon-vibrodagger",
+            "sourceId": "Dq6IYko6akWdMxhm",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-simple"
           }
@@ -4446,37 +4446,37 @@
         "equipment": [
           {
             "name": "Blaster Pistol, Hold-Out",
-            "sourceId": "weapon-hold-out-blaster-pistol",
+            "sourceId": "ccPNvaO1yXCoJeYR",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Heavy Blaster Pistol",
-            "sourceId": "weapon-heavy-blaster-pistol",
+            "sourceId": "8WyDvewZKxGnAw7u",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Thinsuit",
-            "sourceId": "armor-thinsuit",
+            "sourceId": "7UhzNkK7pwfd9LhU",
             "qty": 1,
             "pack": "foundryvtt-swse.armor-light"
           },
           {
             "name": "Security Kit",
-            "sourceId": "tool-security-kit",
+            "sourceId": "v3CfAC5Ee1ljvPNK",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -4649,7 +4649,7 @@
         "equipment": [
           {
             "name": "Slugthrower Rifle",
-            "sourceId": "weapon-slugthrower-rifle",
+            "sourceId": "O7angByMYr9ioKhz",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-rifles"
           },
@@ -4661,31 +4661,31 @@
           },
           {
             "name": "Targeting Scope",
-            "sourceId": "accessory-targeting-scope-standard",
+            "sourceId": "7g7nhaj0OpV4b0ei",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Bandolier",
-            "sourceId": "accessory-bandolier",
+            "sourceId": "Baf41BDCQdJ8kpG1",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Model 434 DeathHammer",
-            "sourceId": "weapon-model-434-deathhammer",
+            "sourceId": "PmajZcf71BUp5030",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Power packs x2",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 2,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Snap Baton",
-            "sourceId": "weapon-snap-baton",
+            "sourceId": "dYeY0ZlOaSXhHPuH",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-simple"
           }
@@ -4834,31 +4834,31 @@
         "equipment": [
           {
             "name": "Heavy Blaster Rifle",
-            "sourceId": "weapon-heavy-blaster-rifle",
+            "sourceId": "YVH5PgN2OMPI59a3",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-rifles"
           },
           {
             "name": "Blast Helmet and Vest",
-            "sourceId": "armor-blast-helmet-and-vest",
+            "sourceId": "8qYY4Il0uJIq97rZ",
             "qty": 1,
             "pack": "foundryvtt-swse.armor-light"
           },
           {
             "name": "Bandolier",
-            "sourceId": "accessory-bandolier",
+            "sourceId": "Baf41BDCQdJ8kpG1",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -5005,25 +5005,25 @@
         "equipment": [
           {
             "name": "Combat Jumpsuit",
-            "sourceId": "armor-combat-jumpsuit",
+            "sourceId": "DeLpCyCcV3x1Ulcv",
             "qty": 1,
             "pack": "foundryvtt-swse.armor-light"
           },
           {
             "name": "Blast Helmet and Vest",
-            "sourceId": "armor-blast-helmet-and-vest",
+            "sourceId": "8qYY4Il0uJIq97rZ",
             "qty": 1,
             "pack": "foundryvtt-swse.armor-light"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -5172,31 +5172,31 @@
         "equipment": [
           {
             "name": "Blaster Rifle",
-            "sourceId": "weapon-blaster-rifle",
+            "sourceId": "xCNUU7L7fiHXLpDJ",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-rifles"
           },
           {
             "name": "Blast Helmet and Vest",
-            "sourceId": "armor-blast-helmet-and-vest",
+            "sourceId": "8qYY4Il0uJIq97rZ",
             "qty": 1,
             "pack": "foundryvtt-swse.armor-light"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Power Pack",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -5365,43 +5365,43 @@
         "equipment": [
           {
             "name": "Tracker Utility Vest",
-            "sourceId": "armor-tracker-utility-vest",
+            "sourceId": "8u1as2AfIejSMm1A",
             "qty": 1,
             "pack": "foundryvtt-swse.armor-light"
           },
           {
             "name": "Bryar Rifle with Targeting Scope",
-            "sourceId": "weapon-bryar-rifle",
+            "sourceId": "v4H5alXt1UHFIheg",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-rifles"
           },
           {
             "name": "Bryar Rifle with Targeting Scope",
-            "sourceId": "accessory-targeting-scope-standard",
+            "sourceId": "7g7nhaj0OpV4b0ei",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Power Packs x5",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 5,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "CryoBan Grenade",
-            "sourceId": "weapon-cryoban-grenade",
+            "sourceId": "jFg5LPr9ZRDIzMhO",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-grenades"
           },
           {
             "name": "Adhesive Grenade x2",
-            "sourceId": "weapon-adhesive-grenade",
+            "sourceId": "FzKpwv3y6XTJrrBs",
             "qty": 2,
             "pack": "foundryvtt-swse.weapons-grenades"
           },
           {
             "name": "Smoke Grenade",
-            "sourceId": "weapon-smoke-grenade",
+            "sourceId": "aQmws8Wxm3AGY5y4",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-grenades"
           }
@@ -5542,19 +5542,19 @@
         "equipment": [
           {
             "name": "Blaster Pistol, Hold-Out",
-            "sourceId": "weapon-hold-out-blaster-pistol",
+            "sourceId": "ccPNvaO1yXCoJeYR",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Energy Cell",
-            "sourceId": "tool-energy-cell",
+            "sourceId": "d53REoJkCVKgW7Ov",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Glow Rod",
-            "sourceId": "detect-glow-rod",
+            "sourceId": "cMeZHfP8czBILMuk",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -5735,19 +5735,19 @@
         "equipment": [
           {
             "name": "Blaster Pistol",
-            "sourceId": "weapon-blaster-pistol",
+            "sourceId": "ECTjm1fNJQXrOqX0",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Power Pack",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Tool Kit",
-            "sourceId": "tool-kit",
+            "sourceId": "MeLmXnLQJL5GZUeG",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -5929,19 +5929,19 @@
         "equipment": [
           {
             "name": "Blaster Rifle",
-            "sourceId": "weapon-blaster-rifle",
+            "sourceId": "xCNUU7L7fiHXLpDJ",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-rifles"
           },
           {
             "name": "Power Pack",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -6117,19 +6117,19 @@
         "equipment": [
           {
             "name": "Vibroblade",
-            "sourceId": "weapon-vibroblade",
+            "sourceId": "T2s7m0LtKIbP3zJC",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-simple"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Binder Cuffs",
-            "sourceId": "tool-binder-cuffs",
+            "sourceId": "wTPPa6Wt18r7Kd2W",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -6310,25 +6310,25 @@
         "equipment": [
           {
             "name": "Blaster Pistol, Hold-Out",
-            "sourceId": "weapon-hold-out-blaster-pistol",
+            "sourceId": "ccPNvaO1yXCoJeYR",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Energy Cell",
-            "sourceId": "tool-energy-cell",
+            "sourceId": "d53REoJkCVKgW7Ov",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Medpac",
-            "sourceId": "medical-medpac",
+            "sourceId": "CjZxv191MTAsNsEx",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Datapad, Basic",
-            "sourceId": "computer-datapad-basic",
+            "sourceId": "1vzvWXyzYcBIul1Z",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -6519,25 +6519,25 @@
         "equipment": [
           {
             "name": "Blaster Pistol, Hold-Out",
-            "sourceId": "weapon-hold-out-blaster-pistol",
+            "sourceId": "ccPNvaO1yXCoJeYR",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Energy Cell",
-            "sourceId": "tool-energy-cell",
+            "sourceId": "d53REoJkCVKgW7Ov",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Datapad, Basic",
-            "sourceId": "computer-datapad-basic",
+            "sourceId": "1vzvWXyzYcBIul1Z",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -6719,25 +6719,25 @@
         "equipment": [
           {
             "name": "Blaster Pistol, Hold-Out",
-            "sourceId": "weapon-hold-out-blaster-pistol",
+            "sourceId": "ccPNvaO1yXCoJeYR",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Energy Cell",
-            "sourceId": "tool-energy-cell",
+            "sourceId": "d53REoJkCVKgW7Ov",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Datapad, Basic",
-            "sourceId": "computer-datapad-basic",
+            "sourceId": "1vzvWXyzYcBIul1Z",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Comlink, Short-Range",
-            "sourceId": "comms-comlink-short-range",
+            "sourceId": "G8BEuxbUsaQZc7qq",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }
@@ -6920,19 +6920,19 @@
         "equipment": [
           {
             "name": "Blaster Pistol",
-            "sourceId": "weapon-blaster-pistol",
+            "sourceId": "ECTjm1fNJQXrOqX0",
             "qty": 1,
             "pack": "foundryvtt-swse.weapons-pistols"
           },
           {
             "name": "Power Pack",
-            "sourceId": "tool-power-pack",
+            "sourceId": "MRSiDzdyLU2r0XH4",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           },
           {
             "name": "Tool Kit",
-            "sourceId": "tool-kit",
+            "sourceId": "MeLmXnLQJL5GZUeG",
             "qty": 1,
             "pack": "foundryvtt-swse.equipment"
           }

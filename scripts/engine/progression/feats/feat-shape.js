@@ -371,3 +371,18 @@ export function getFeatSelectionScopeKey(choice) {
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_+|_+$/g, '');
 }
+
+/** The skills chosen on a given skill-choice feat ("Skill Training", "Skill Focus") among feat selections. A missing choice yields nothing. */
+export function chosenSkillsForFeat(feats, featName) {
+  const wanted = String(featName).toLowerCase();
+  return (Array.isArray(feats) ? feats : []).flatMap((feat) => {
+    if (!String(feat?.name || feat?.label || '').trim().toLowerCase().startsWith(wanted)) return [];
+    const choice = feat?.system?.selectedChoice ?? feat?.selectedChoice ?? null;
+    return (Array.isArray(choice) ? choice : [choice])
+      .map((c) => (typeof c === 'string' ? c : c?.key || c?.skill || c?.value || c?.id || ''))
+      .filter(Boolean);
+  });
+}
+
+/** Spelling-insensitive skill identity: useTheForce, use_the_force and "Use the Force" compare equal. */
+export const skillIdentity = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');

@@ -2,18 +2,21 @@
   Dimensional segmented resource gauge (HP / Force Points). Presentation only: `gauge` is buildResourceGauge() over the sheet's canonical
   values. Lit cells carry their own colour (--seg-color) and lit fraction (--seg-lit); depleted cells stay as recessed frames. Temporary
   HP is a separate cyan shield layer (TEMP +N) above the channel, never part of the HP cells.
-  Params: gauge, kind ("hp" | "fp"), label, icon (Font Awesome class), [fpControls] (the existing Spend / +1 Force Point actions).
+  Params: gauge, kind ("hp" | "fp"), label, icon (Font Awesome class), [fpControls] (the existing Spend / +1 Force Point actions), currentPath, [maxPath] (only where the maximum may be edited).
 --}}
 <div class="swse-gauge swse-gauge--{{kind}} is-{{gauge.state}}"
      data-resource-visual="{{kind}}"
-     data-resource-current="{{gauge.current}}" data-resource-max="{{gauge.max}}"{{#if gauge.hasTemp}} data-resource-temp="{{gauge.temp}}"{{/if}}
-     role="meter" aria-valuemin="0" aria-valuemax="{{gauge.max}}" aria-valuenow="{{gauge.current}}" aria-label="{{gauge.ariaLabel}}">
+     data-resource-current="{{gauge.current}}" data-resource-max="{{gauge.max}}"{{#if gauge.hasTemp}} data-resource-temp="{{gauge.temp}}"{{/if}}>
   <div class="swse-gauge__head">
     <span class="swse-gauge__title">{{label}}</span>
     {{#if gauge.hasTemp}}<span class="swse-gauge__temp-label" data-gauge-temp>TEMP +{{gauge.temp}}</span>{{/if}}
-    <strong class="swse-gauge__value" data-gauge-value>{{gauge.current}} <small>/ {{gauge.max}}</small></strong>
+    {{!-- Inputs carry no name: resource-editor.js commits them through ActorEngine and enables them only for editors. --}}
+    <strong class="swse-gauge__value" data-gauge-value>
+      <input class="swse-gauge__input" type="number" step="1" min="0" value="{{gauge.current}}" data-resource-path="{{currentPath}}" aria-label="Current {{label}}" disabled>
+      <small>/ {{#if maxPath}}<input class="swse-gauge__input swse-gauge__input--max" type="number" step="1" min="0" value="{{gauge.max}}" data-resource-path="{{maxPath}}" aria-label="Maximum {{label}}" disabled>{{else}}{{gauge.max}}{{/if}}</small>
+    </strong>
   </div>
-  <div class="swse-gauge__frame">
+  <div class="swse-gauge__frame" role="meter" aria-valuemin="0" aria-valuemax="{{gauge.max}}" aria-valuenow="{{gauge.current}}" aria-label="{{gauge.ariaLabel}}">
     <span class="swse-gauge__icon" aria-hidden="true"><i class="{{icon}}"></i></span>
     <div class="swse-gauge__body">
       {{#if gauge.hasTemp}}

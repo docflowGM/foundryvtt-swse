@@ -11,6 +11,7 @@
  * PHASE 3.1: Comprehensive diagnostic logging for hydration failures.
  */
 
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { buildOptionCardAction } from '../shell/option-card-action.js';
 import { ManeuverAuthorityEngine } from '../../../engine/progression/engine/maneuver-authority-engine.js';
@@ -284,7 +285,7 @@ export class StarshipManeuverStep extends ProgressionStepPlugin {
   }
 
   async onDataReady(shell) {
-    if (!shell.element) return;
+    if (!progressionRoot(shell)) return;
 
     // Clean up old listeners before attaching new ones
     this._renderAbort?.abort();
@@ -297,10 +298,10 @@ export class StarshipManeuverStep extends ProgressionStepPlugin {
       shell.requestRender({ preserveScroll: true, reason: 'starship-maneuver-step:onSearch', regions: ['work-surface', 'utility'] });
     };
 
-    shell.element.addEventListener('prog:utility:search', onSearch, { signal });
+    progressionRoot(shell).addEventListener('prog:utility:search', onSearch, { signal });
 
     this._utilityUnlisteners = [
-      () => shell.element?.removeEventListener('prog:utility:search', onSearch),
+      () => progressionRoot(shell)?.removeEventListener('prog:utility:search', onSearch),
     ];
   }
 

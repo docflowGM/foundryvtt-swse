@@ -124,12 +124,14 @@ test('B2 two separate readied weapons are two independent cards; no dual-weapon 
   const alone = (await both(hero([saber('one-handed', 's1')]))).loadout.cards[0];
   assert.equal(loadout.cards.find((c) => c.weaponId === 's1').toHitLabel, alone.toHitLabel, 'holding a second weapon changes nothing');
 });
-test('B3 a held-but-not-readied weapon is listed AFTER the readied one, marked not drawn, and is not rollable', async () => {
-  const held = F.equippedWeapon('h1', { key: F.SABER_KEY });   // EQUIPPED (held), not READIED
+test('B3 a held weapon is drawn and rollable; one held in an unusable grip is listed AFTER the readied one and is not', async () => {
+  const usable = (await both(hero([F.equippedWeapon('h0', { key: F.PISTOL_KEY })]))).loadout.cards[0];
+  assert.deepEqual([usable.ready, usable.stateLabel], [true, 'Readied'], 'owner ruling 2026-12-22');
+  const held = F.equippedWeapon('h1', { key: F.SABER_KEY, wielded: 'two-handed' });   // two-handed grip recorded, one hand on it
   const { loadout } = await both(hero([pistol('p1', ONE), held]));
   assert.deepEqual(loadout.cards.map((c) => c.weaponId), ['p1', 'h1']);
   const h = loadout.cards[1];
-  assert.equal(h.ready, false); assert.equal(h.stateLabel, 'Held · not drawn'); assert.equal(h.canRoll, false); assert.match(h.rollDisabledReason, /Draw/);
+  assert.equal(h.ready, false); assert.equal(h.stateLabel, 'Held · grip not usable'); assert.equal(h.canRoll, false); assert.match(h.rollDisabledReason, /stow it and draw it again/);
 });
 test('B4 Unarmed Strike is last; its range appears only when its formula is plain dice; it rolls unless attacks are locked', async () => {
   const unarmed = { name: 'Unarmed Strike', attackTotal: 8, damageFormula: '1d4 + 3', critMult: 'x2', damageType: 'bludgeoning' };

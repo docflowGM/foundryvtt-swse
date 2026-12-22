@@ -166,7 +166,7 @@ export class PoisonEngine {
     if (blocked) return { success: false, blocked: true, reason: blocked, poison: definition };
 
     const attackBonus = this._getPoisonAttackBonus({ sourceActor, targetActor, poison: definition, instance, isInitial });
-    const roll = await new Roll(`1d20 + ${attackBonus}`).evaluate({ async: true });
+    const roll = await new Roll(`1d20 + ${attackBonus}`).evaluate();
     const defenseKey = this._getDefenseKey(definition, instance, isInitial);
     const defense = this._getDefenseIgnoringPoisonExclusions(targetActor, defenseKey, definition);
     const hit = roll.total >= defense;
@@ -549,7 +549,7 @@ export class PoisonEngine {
     const damageData = poison.damage || {};
     if (!hit && !damageData.halfOnMiss) return { applied: false, amount: 0 };
     if (!damageData.formula) return { applied: false, amount: 0 };
-    const roll = await new Roll(this._replaceDamageFormula(damageData.formula, sourceActor)).evaluate({ async: true });
+    const roll = await new Roll(this._replaceDamageFormula(damageData.formula, sourceActor)).evaluate();
     let amount = hit ? roll.total : Math.floor(roll.total / 2);
     // Poison Resistance: when a Poison attack succeeds the holder takes half damage (round down, as the halfOnMiss path does).
     if (hit && this._poisonResistance(targetActor).halfDamage) amount = Math.floor(amount / 2);

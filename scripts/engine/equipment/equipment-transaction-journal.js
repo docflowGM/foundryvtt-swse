@@ -5,7 +5,11 @@
  * `system.weaponPosture` / `system.weaponOccupancy`. The journal records that a coordinator transaction was started, what it intended and how far
  * it is known to have progressed, so that an interrupted transaction can never be mistaken for a finished one.
  *
- * Stored in one actor flag (`flags.foundryvtt-swse.equipmentTxn`, owned solely by the coordinator): { schemaVersion: 1, entries: Entry[] } (bounded).
+ * Stored in one actor flag (`flags.foundryvtt-swse.equipmentTxn`, owned solely by the coordinator): { schemaVersion: 2, entries: Entry[] } (bounded).
+ * An entry's `before` / `target` maps are keyed by document path ("system.weaponPosture"). A document update expands dotted keys at EVERY depth,
+ * arrays included, so schema 1 (maps stored as they are) came back as { system: { weaponPosture } } and failed validation. Schema 2 stores each
+ * map as a list of { path, value }. Schema 1 is still read; one damaged by that expansion is recoverable (proposeJournalRecovery), never
+ * repaired on read.
  *
  * Phases
  *   PREPARED       written BEFORE any Item is modified; the affected Items' readiness is withheld from this point
@@ -22,7 +26,8 @@
  */
 import { canonicalize } from '/systems/foundryvtt-swse/scripts/engine/equipment/intent-fingerprint.js';
 
-export const JOURNAL_SCHEMA_VERSION = 1;
+export const JOURNAL_SCHEMA_VERSION = 2;
+const READABLE_SCHEMA_VERSIONS = Object.freeze([1, 2]);
 export const JOURNAL_MAX_ENTRIES = 20;
 export const TXN_PHASE = Object.freeze({
   PREPARED: 'PREPARED', APPLIED: 'APPLIED', FINALIZED: 'FINALIZED', NOT_APPLIED: 'NOT_APPLIED', PARTIAL: 'PARTIAL', INDETERMINATE: 'INDETERMINATE',
@@ -76,6 +81,8 @@ function checkEntry(e, where) {
     if (!isPlain(it) || !nonEmpty(it.id) || !isPlain(it.before) || !isPlain(it.target) || !Object.keys(it.target).length) throw new JournalError('INVALID_ENTRY', `${where}.items[${i}] must be { id, before, target }`);
     if (seen.has(it.id)) throw new JournalError('INVALID_ENTRY', `${where}.items repeats item "${it.id}"`);
     seen.add(it.id);
+    const expanded = [it.before, it.target].some((m) => ['system', 'flags'].some((k) => isPlain(m[k])));
+    if (expanded) throw new JournalError('ENTRY_PATHS_EXPANDED', `${where}.items[${i}] (request "${e.requestId}", item "${it.id}", phase ${e.phase}) holds nested fields instead of field paths: the document update expanded its dotted keys`);
     for (const p of Object.keys(it.target)) if (!has(it.before, p) && !(it.beforeAbsent ?? []).includes(p)) throw new JournalError('INVALID_ENTRY', `${where}.items[${i}] records no before-value for "${p}"`);
   });
   // 'waived' is written only by an explicit GM reconciliation decision (G36); the coordinator never writes it
@@ -84,15 +91,31 @@ function checkEntry(e, where) {
   return e;
 }
 
+const encodeMap = (map) => Object.entries(map).map(([path, value]) => ({ path, value }));
+function decodeMap(list, where) {
+  if (!Array.isArray(list)) throw new JournalError('INVALID_ENTRY', `${where} must be a list of { path, value }`);
+  const out = {};
+  for (const f of list) {
+    if (!isPlain(f) || !nonEmpty(f.path) || !has(f, 'value') || has(out, f.path)) throw new JournalError('INVALID_ENTRY', `${where} must list each { path, value } once`);
+    out[f.path] = f.value;
+  }
+  return out;
+}
+function decodeEntry(e, where) {
+  if (!isPlain(e) || !Array.isArray(e.items)) return e; // checkEntry reports it
+  return { ...e, items: e.items.map((it, i) => (isPlain(it) ? { ...it, before: decodeMap(it.before, `${where}.items[${i}].before`), target: decodeMap(it.target, `${where}.items[${i}].target`) } : it)) };
+}
+
 /**
  * @returns {{status:'valid'|'absent'|'invalid', entries:object[], issues:object[]}} deep-frozen; a malformed journal is `invalid`, never repaired
  */
 export function readJournal(raw) {
   if (raw === undefined || raw === null) return deepFreeze({ status: JOURNAL_STATUS.ABSENT, entries: [], issues: [] });
   try {
-    if (!isPlain(raw) || raw.schemaVersion !== JOURNAL_SCHEMA_VERSION || !Array.isArray(raw.entries)) throw new JournalError('INVALID_JOURNAL', 'journal must be { schemaVersion: 1, entries: [] }');
+    if (!isPlain(raw) || !READABLE_SCHEMA_VERSIONS.includes(raw.schemaVersion) || !Array.isArray(raw.entries)) throw new JournalError('INVALID_JOURNAL', `journal must be { schemaVersion: ${READABLE_SCHEMA_VERSIONS.join(' or ')}, entries: [] }`);
     const ids = new Set();
-    const entries = raw.entries.map((e, i) => {
+    const entries = raw.entries.map((stored, i) => {
+      const e = raw.schemaVersion === 1 ? stored : decodeEntry(stored, `entries[${i}]`);
       checkEntry(e, `entries[${i}]`);
       if (ids.has(e.requestId)) throw new JournalError('INVALID_JOURNAL', `request "${e.requestId}" appears twice`);
       ids.add(e.requestId);
@@ -105,7 +128,62 @@ export function readJournal(raw) {
   }
 }
 
-export const toStored = (entries) => ({ schemaVersion: JOURNAL_SCHEMA_VERSION, entries: clone(entries) });
+export const toStored = (entries) => ({
+  schemaVersion: JOURNAL_SCHEMA_VERSION,
+  entries: clone(entries).map((e) => ({ ...e, items: e.items.map((it) => ({ ...it, before: encodeMap(it.before), target: encodeMap(it.target) })) })),
+});
+
+/** Whether the persisted flag reads back as exactly the journal that was meant to be written. */
+export function persistedAsWritten(raw, stored) {
+  const read = readJournal(raw);
+  return read.status === JOURNAL_STATUS.VALID && same(read.entries, readJournal(stored).entries);
+}
+
+const getNested = (o, path) => path.split('.').reduce((n, k) => (isPlain(n) && has(n, k) ? n[k] : undefined), o);
+function nest(map) {
+  const out = {};
+  for (const [path, value] of Object.entries(map)) {
+    const keys = path.split('.'); const last = keys.pop();
+    let node = out; for (const k of keys) node = (node[k] ??= {});
+    node[last] = value;
+  }
+  return out;
+}
+/** The path-keyed map whose expansion is exactly `nested`, built only from `paths`; null when anything else is in there. */
+function unexpand(nested, paths) {
+  if (!isPlain(nested)) return null;
+  const map = {};
+  for (const p of paths) { const v = has(nested, p) ? nested[p] : getNested(nested, p); if (v !== undefined) map[p] = v; }
+  return same(nest(map), nested) || same(map, nested) ? map : null;
+}
+
+/**
+ * PURE dry run for an unreadable journal. The only defect it can undo is the dotted-key expansion of schema 1, and only where re-expanding the
+ * rebuilt entry reproduces the stored data exactly, so nothing is guessed: phases, digests, spend evidence and valid entries are kept as recorded.
+ * @param {string[]} paths the document paths the coordinator writes
+ * @returns {{status:'not-needed'|'recoverable'|'unrecoverable', entries:object[]|null, repaired:object[], blockers:object[]}}
+ */
+export function proposeJournalRecovery(raw, paths) {
+  const result = (status, extra = {}) => deepFreeze({ status, entries: null, repaired: [], blockers: [], ...extra });
+  const read = readJournal(raw);
+  if (read.status !== JOURNAL_STATUS.INVALID) return result('not-needed');
+  if (!isPlain(raw) || raw.schemaVersion !== 1 || !Array.isArray(raw.entries)) return result('unrecoverable', { blockers: clone(read.issues) });
+  const repaired = []; const blockers = [];
+  const entries = raw.entries.map((e, i) => {
+    const where = `entries[${i}]`;
+    try { checkEntry(e, where); return clone(e); } catch (err) {
+      if (!(err instanceof JournalError)) throw err;
+      try {
+        const items = e.items.map((it) => ({ ...it, before: unexpand(it.before, paths), target: unexpand(it.target, paths) }));
+        const rebuilt = checkEntry({ ...clone(e), items: clone(items) }, where);
+        repaired.push({ index: i, requestId: e.requestId, phase: e.phase, itemIds: items.map((it) => it.id), defect: err.message });
+        return rebuilt;
+      } catch (_e) { blockers.push({ index: i, code: err.code, message: err.message }); return null; }
+    }
+  });
+  if (!blockers.length) { const again = readJournal({ schemaVersion: 1, entries }); if (again.status !== JOURNAL_STATUS.VALID) blockers.push(...clone(again.issues)); }
+  return blockers.length ? result('unrecoverable', { repaired, blockers }) : result('recoverable', { entries, repaired });
+}
 export const isUnresolved = (entry) => !RESOLVED_PHASES.includes(entry.phase);
 export const findEntry = (entries, requestId) => entries.find((e) => e.requestId === requestId) ?? null;
 
@@ -183,4 +261,4 @@ export function classifyTransaction(entry, observed, { spendMarkerPresent = null
   return deepFreeze({ classification, perItem, spend, reasons });
 }
 
-export default { readJournal, toStored, addPreparedEntry, transitionEntry, annotateEntry, classifyTransaction, unresolvedItemIds, findEntry, isUnresolved, JournalError, TXN_PHASE, RESOLVED_PHASES, JOURNAL_STATUS, JOURNAL_SCHEMA_VERSION, JOURNAL_MAX_ENTRIES };
+export default { readJournal, toStored, persistedAsWritten, proposeJournalRecovery, addPreparedEntry, transitionEntry, annotateEntry, classifyTransaction, unresolvedItemIds, findEntry, isUnresolved, JournalError, TXN_PHASE, RESOLVED_PHASES, JOURNAL_STATUS, JOURNAL_SCHEMA_VERSION, JOURNAL_MAX_ENTRIES };

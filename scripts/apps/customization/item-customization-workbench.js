@@ -27,6 +27,7 @@ import { buildStoreSuggestionContext } from "/systems/foundryvtt-swse/scripts/en
 import { applyWorkbenchModificationSuggestions } from "/systems/foundryvtt-swse/scripts/engine/suggestion/equipment/workbench-modification-suggestions.js";
 import { loadModificationData, listDomainModifications, installProvisionalUpgrade, removeProvisionalUpgrade, productionWeaponLookup, armorAttestation } from "/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-install-service.js";
 import { isDevelopmentModeEnabled } from "/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-development-mode.js";
+import { isShakedownModeEnabled, SHAKEDOWN_BASIS } from "/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-shakedown-mode.js";
 import { inspectInstances } from "/systems/foundryvtt-swse/scripts/engine/customization/modification-v2/modification-planner.js";
 import { promptInstall, promptRemove, describeOutcome } from "/systems/foundryvtt-swse/scripts/apps/customization/modification-v2-prompts.js";
 import {
@@ -408,6 +409,12 @@ function getWorkbenchItemDebugShape(item) {
     equipped: system?.equipped ?? system?.isEquipped ?? item?.flags?.['foundryvtt-swse']?.equipped ?? null
   };
 }
+
+/** Modification V2 shakedown wording (evidence-based status; see implementationStatus()). */
+const STATUS_ORDER = ['working', 'partial', 'not-implemented'];
+const STATUS_LABEL = { working: 'Working', partial: 'Partially working', 'not-implemented': 'Not implemented' };
+const RULING_LABEL = { host: 'Host', price: 'Price', slotCost: 'Upgrade slots', capacity: 'Slot capacity', dc: 'Mechanics DC', time: 'Time', repeat: 'Another copy' };
+const BLOCK_TEXT = { NOT_INSTALLABLE_CANDIDATE: 'This is an action a character takes, not something installed on an item.', ALREADY_INSTALLED: 'Already installed; only one fits.', INSTANCES_UNREADABLE: 'The modifications recorded on this item cannot be read.' };
 
 export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
   constructor(actor, { itemId = null, category = null, initialCategory = null, mode = 'owned', sourceItem = null, applyMode = null, onStage = null, routeIntent = null, entryPoint = null } = {}) {
@@ -961,7 +968,8 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
     const isGM = game?.user?.isGM === true;
     const installed = inspectInstances(item).records.map((r) => ({
       instanceId: r.instanceId, name: r.name ?? r.typedDefinitionId, state: r.state ?? 'installed', provisional: r.provisional === true,
-      basisLabel: r.basis === 'DEVELOPMENT_GM_POLICY'
+      testDetail: r.basis === SHAKEDOWN_BASIS ? Object.entries(r.rulings ?? {}).map(([k, v]) => `${RULING_LABEL[k] ?? k}: ${v.value === true ? 'allowed' : v.value}`) : null,
+      basisLabel: r.basis === SHAKEDOWN_BASIS ? `Shakedown test · ${STATUS_LABEL[r.effects?.status] ?? 'effect status unknown'}` : r.basis === 'DEVELOPMENT_GM_POLICY'
         ? (r.effects?.automation === 'none' ? 'Development (GM policy) · GM host ruling · effects not automated' : 'Development (GM policy) · source-certified effect while the development setting is on')
         : r.provisional === true ? 'Provisional · GM-adjudicated · effects not automated' : 'Canonical',
       dc: r.install?.dc ?? null, canRemove: isGM && r.provisional === true
@@ -971,6 +979,24 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
     // capacity preview only: an installing GM attests the armor classification in the install prompt
     const armor = item.type === 'armor' ? armorAttestation({ stockClass: item.system?.armorType, powered: false, gmId: game?.user?.id ?? 'gm' }) : null;
     const all = listDomainModifications({ data, item, weaponLookup, armor });
+    if (isShakedownModeEnabled()) {
+      const signed = (r) => `${RULING_LABEL[r.key]} — ${r.reason}`;
+      const testCard = (m) => ({
+        typedDefinitionId: m.typedDefinitionId, name: m.name, summary: m.summary || 'No published summary.', status: m.implementation?.status, statusLabel: STATUS_LABEL[m.implementation?.status],
+        statusReason: m.implementation?.reason, priceLabel: m.price === null ? 'GM test price' : `${m.price} cr`, slotLabel: m.slotCost === null ? 'Slots: GM ruling' : `${m.slotCost} slot${m.slotCost === 1 ? '' : 's'}`,
+        procedureLabel: m.dc === null ? 'DC and time: GM ruling' : `DC ${m.dc} · ${m.time}`, sourceLabel: m.sourceBook?.title ? `${m.sourceBook.title}${m.sourceBook.rulesPage ?? m.sourceBook.printedTablePage ? ` p. ${m.sourceBook.rulesPage ?? m.sourceBook.printedTablePage}` : ''}` : 'Source not recorded',
+        prerequisites: (m.hostPrerequisites ?? []).join('; ') || 'None published', canInstall: isGM && m.ok, blockedReason: m.ok ? null : m.hard.map((h) => BLOCK_TEXT[h.code] ?? h.code).join(' '),
+        rulings: (m.rulings ?? []).map(signed), diagnostics: isGM ? [...m.hard, ...m.accepted].map((b) => (b.detail ? `${b.code} (${typeof b.detail === 'string' ? b.detail : JSON.stringify(b.detail)})` : b.code)) : [],
+        searchText: `${m.name} ${m.summary} ${m.sourceBook?.title ?? ''}`.toLowerCase()
+      });
+      const tests = all.map(testCard).sort((x, y) => STATUS_ORDER.indexOf(x.status) - STATUS_ORDER.indexOf(y.status) || x.name.localeCompare(y.name));
+      const slots = all.find((m) => m.slotImpact?.status === 'certified')?.slotImpact ?? null;
+      return {
+        enabled: true, dataOk: true, isGM, installed, shakedown: true, tests, available: tests.filter((t) => !t.blockedReason), blocked: [],
+        counts: STATUS_ORDER.map((k) => ({ key: k, label: STATUS_LABEL[k], count: tests.filter((t) => t.status === k && !t.blockedReason).length })),
+        capacity: slots ? { total: slots.total, used: slots.used, free: slots.free } : null
+      };
+    }
     const card = (m) => ({
       typedDefinitionId: m.typedDefinitionId, name: m.name, summary: m.summary, price: m.price, dc: m.dc ?? null, time: m.time ?? null,
       slotCost: m.slotImpact?.cost ?? m.slotCost ?? null, freeAfter: m.slotImpact?.freeAfter ?? null,
@@ -997,10 +1023,10 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
     const weaponLookup = item.type === 'weapon' ? await productionWeaponLookup() : null;
     const armor = item.type === 'armor' ? armorAttestation({ stockClass: item.system?.armorType, powered: false, gmId: game?.user?.id ?? 'gm' }) : null;
     const review = listDomainModifications({ data, item, weaponLookup, armor }).find((m) => m.typedDefinitionId === typedDefinitionId);
-    if (!review || !['provisional', 'development'].includes(review.availability)) { ui.notifications.warn(`${item.name}: that modification cannot be installed (${(review?.hard ?? []).map((h) => h.code).join(', ') || 'unknown'}).`); return; }
+    if (!review || !['provisional', 'development', 'shakedown'].includes(review.availability)) { ui.notifications.warn(`${item.name}: that modification cannot be installed (${(review?.hard ?? []).map((h) => h.code).join(', ') || 'unknown'}).`); return; }
     const form = await promptInstall(review, item);
     if (!form) return;
-    const result = await installProvisionalUpgrade(this.actor, item, { typedDefinitionId, attemptId: foundry.utils.randomID(16), ...form, hostRuling: form.hostRuling ?? undefined, armor: form.armor ?? undefined }, { data, ...(weaponLookup ? { weaponLookup } : {}) });
+    const result = await installProvisionalUpgrade(this.actor, item, { typedDefinitionId, attemptId: foundry.utils.randomID(16), ...form, hostRuling: form.hostRuling ?? undefined, armor: form.armor ?? undefined, ...(review.shakedown ? { shakedown: true } : {}) }, { data, ...(weaponLookup ? { weaponLookup } : {}) });
     const msg = describeOutcome(item.name, result);
     ui.notifications[msg.level]?.(msg.text);
     await this._renderPreservingUi();
@@ -1586,7 +1612,7 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
       });
 
     // gear keeps its legacy list; the V2 universal-upgrade slice is shown alongside it only under the GM development workflow (D-005 pending)
-    const modificationV2 = (this._usesModificationV2(item) || (item?.type === 'equipment' && isDevelopmentModeEnabled())) ? await this._getModificationV2Context(item) : null;
+    const modificationV2 = (this._usesModificationV2(item) || (item?.type === 'equipment' && (isDevelopmentModeEnabled() || isShakedownModeEnabled()))) ? await this._getModificationV2Context(item) : null;
     let upgrades = energyShieldItem ? [] : this._getUpgradeCatalog(item, draft);
     let templates = this._getTemplateCards(item, draft);
     const workbenchSuggestionContext = await this._getWorkbenchSuggestionContext();
@@ -2145,6 +2171,16 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
       event.preventDefault();
       await this._installModificationV2(target.dataset.typedId);
     });
+
+    // shakedown list search and status filter: DOM only, no render and no state change
+    const filterTests = (root) => {
+      const list = root.querySelector('[data-v2-tests]'); if (!list) return;
+      const text = (root.querySelector('[data-v2-search]')?.value ?? '').trim().toLowerCase(); const status = root.querySelector('[data-v2-status]')?.value ?? '';
+      let shown = 0;
+      for (const c of list.querySelectorAll('[data-v2-test]')) { c.hidden = !((!text || c.dataset.v2Text.includes(text)) && (!status || c.dataset.v2Test === status)); if (!c.hidden) shown += 1; }
+      const count = root.querySelector('[data-v2-count]'); if (count) count.textContent = `${shown} shown`;
+    };
+    for (const type of ['input', 'change']) this.onRoot(type, '[data-v2-search], [data-v2-status]', (event, target) => filterTests(target.closest('[data-modification-v2]')));
 
     this.onRoot('click', '[data-action="remove-v2-modification"]', async (event, target) => {
       event.preventDefault();

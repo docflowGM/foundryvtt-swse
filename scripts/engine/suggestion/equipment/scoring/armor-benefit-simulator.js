@@ -14,6 +14,7 @@
  * - Energy shields as SR/cost items rather than body-armor Reflex replacements
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import {
   actorHasArmorProficiencyForArmor,
   actorHasArmorProficiencyForType,
@@ -101,21 +102,7 @@ function getActorLevel(actor) {
 }
 
 function getDexMod(actor) {
-  const system = actor?.system ?? {};
-  const candidates = [
-    system.attributes?.dex?.mod,
-    system.attributes?.dex?.modifier,
-    system.attributes?.dex?.totalMod,
-    system.abilities?.dex?.mod,
-    system.abilities?.dex?.modifier
-  ];
-  for (const candidate of candidates) {
-    const n = number(candidate, NaN);
-    if (Number.isFinite(n)) return n;
-  }
-  const score = number(system.attributes?.dex?.total ?? system.attributes?.dex?.value ?? system.abilities?.dex?.value, NaN);
-  if (Number.isFinite(score)) return Math.floor((score - 10) / 2);
-  return 0;
+  return SchemaAdapters.getAbilityMod(actor, 'dex');
 }
 
 function getBodyArmorType(item, armorData = null) {

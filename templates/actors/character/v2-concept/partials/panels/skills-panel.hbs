@@ -5,6 +5,12 @@
     </div>
   </header>
 
+  <div class="swse-concept-segmented swse-concept-segmented--skills" role="group" aria-label="Skill quick filters">
+    <button type="button" class="swse-concept-segmented__button is-active" data-action="set-skills-filter" data-filter="all">All</button>
+    <button type="button" class="swse-concept-segmented__button" data-action="set-skills-filter" data-filter="trained">Trained</button>
+    <button type="button" class="swse-concept-segmented__button" data-action="set-skills-filter" data-filter="custom">Custom</button>
+  </div>
+
   <div class="skills-tools-row swse-concept-skills-tools">
     <div class="swse-concept-toolfield">
       <label for="concept-skills-filter-select">Filter</label>
@@ -13,6 +19,7 @@
         <option value="trained">Trained</option>
         <option value="favorited">Favorited</option>
         <option value="focused">Focused</option>
+        <option value="custom">Custom</option>
       </select>
     </div>
     <div class="swse-concept-toolfield">
@@ -29,9 +36,17 @@
 
   <div class="swse-concept-chip-row swse-concept-chip-row--skills">
     {{#each conceptLayout.skills.highlights as |skill|}}
-      <span class="swse-concept-chip swse-concept-chip--neutral">{{skill.label}} {{numberFormat skill.total decimals=0 sign=true}}</span>
+      <button type="button"
+              class="swse-concept-chip swse-concept-chip--neutral skill-roll-btn"
+              data-action="roll-skill"
+              data-skill="{{skill.key}}"
+              data-mod-dialog="true"
+              title="Roll {{skill.label}}"
+              aria-label="Roll {{skill.label}} skill check">{{skill.label}} {{numberFormat skill.total decimals=0 sign=true}}</button>
     {{/each}}
   </div>
+
+  <p class="swse-concept-panel__hint" data-skills-empty role="status" hidden></p>
 
   <div class="skills-list swse-concept-skills-list">
     {{#each conceptLayout.skills.entries as |skill|}}
@@ -190,3 +205,4 @@
     {{/each}}
   </div>
 </section>
+{{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/panels/custom-skills-panel.hbs"}}

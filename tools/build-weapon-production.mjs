@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT, CANONICAL_WEAPONS, readText, sha, cmp, packText, serializeCorpus, sortKeys, slug as slugify } from './lib/canonical-weapons-shared.mjs';
 import { projectDocument, projectSystem, categoryPackFor, PROJECTION_TABLE, LIMITATIONS } from './lib/canonical-weapons-projection.mjs';
+import { toPackDocument } from './lib/compendium-document-id.mjs';
 
 export const MASTER_PACK = 'packs/weapons.db';
 export const CATEGORY_PACKS = ['exotic', 'grenades', 'heavy', 'lightsabers', 'pistols', 'rifles', 'simple'].map((k) => `packs/weapons-${k}.db`);
@@ -24,8 +25,9 @@ export function buildProduction(corpus = JSON.parse(readText(CANONICAL_WEAPONS))
   const master = [...docs, ...corpus.nonWeaponPackRecords].sort((a, b) => cmp(a._id, b._id));
   const cats = Object.fromEntries(['exotic', 'grenades', 'heavy', 'lightsabers', 'pistols', 'rifles', 'simple'].map((k) => [k, []]));
   for (const d of docs) cats[categoryPackFor(byRec.get(d._id), d)].push(d);
-  const files = { [MASTER_PACK]: packText(master) };
-  for (const k of Object.keys(cats)) files[`packs/weapons-${k}.db`] = packText(cats[k]);
+  // production ids are content keys; every pack copy gets its own Foundry document id
+  const files = { [MASTER_PACK]: packText(master.map((d) => toPackDocument('weapons', d))) };
+  for (const k of Object.keys(cats)) files[`packs/weapons-${k}.db`] = packText(cats[k].map((d) => toPackDocument(`weapons-${k}`, d)));
   // migration aliases: relationships only, never definitions
   const aliases = {
     schemaVersion: '5C.1', role: 'MIGRATION_ALIAS_ONLY', note: 'Old production ids/names -> canonical production id. Contains no weapon definitions.',

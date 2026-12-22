@@ -1,3 +1,4 @@
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
 
 function getSetting(key, fallback) {
@@ -27,23 +28,11 @@ export function getForceAbilityConfig() {
 }
 
 export function getAbilityScore(actor, key) {
-  const score = actor?.system?.abilities?.[key]?.value
-    ?? actor?.system?.abilities?.[key]?.total
-    ?? actor?.system?.abilities?.[key]?.base
-    ?? actor?.system?.attributes?.[key]?.value
-    ?? actor?.system?.attributes?.[key]?.total
-    ?? actor?.system?.attributes?.[key]?.base
-    ?? 10;
-  return Number.isFinite(Number(score)) ? Number(score) : 10;
+  return SchemaAdapters.getAbilityScore(actor, key);
 }
 
 export function getAbilityMod(actor, key) {
-  const explicit = actor?.system?.abilities?.[key]?.mod ?? actor?.system?.attributes?.[key]?.mod;
-  if (Number.isFinite(Number(explicit))) {
-    return Number(explicit);
-  }
-  const score = getAbilityScore(actor, key);
-  return Math.floor((score - 10) / 2);
+  return SchemaAdapters.getAbilityMod(actor, key);
 }
 
 export function getForceAxisSnapshot(actor) {

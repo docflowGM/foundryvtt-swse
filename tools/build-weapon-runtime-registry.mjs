@@ -9,6 +9,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { reconcileProfiles } from '../scripts/items/weapon-runtime/profile-reconciliation.js';
 import { ROOT, CANONICAL_WEAPONS, readText, sha, sortKeys, cmp } from './lib/canonical-weapons-shared.mjs';
+import { categoryPackFor, projectDocument } from './lib/canonical-weapons-projection.mjs';
+import { documentIdFor } from './lib/compendium-document-id.mjs';
 
 export const OUT = 'data/weapons/canonical-weapon-registry.json';
 export const EXPECTED_IDENTITIES = 203;
@@ -21,7 +23,7 @@ export function buildRegistry(read = text) {
   const fail = (m) => { throw new Error(`weapon runtime registry: ${m}`); };
   if (corpus.status !== 'CANONICAL_SSOT_WEAPONS') fail('input is not the canonical weapons corpus');
   if (!Array.isArray(corpus.identities) || corpus.identities.length !== EXPECTED_IDENTITIES) fail(`canonical corpus has ${corpus.identities?.length} identities, expected ${EXPECTED_IDENTITIES}`);
-  const keys = new Set(), prodIds = new Set(), productionIdIndex = {};
+  const keys = new Set(), prodIds = new Set(), productionIdIndex = {}, documentIds = [];
   const identities = [...corpus.identities].sort((a, b) => cmp(a.identityKey, b.identityKey)).map((c) => {
     if (keys.has(c.identityKey)) fail(`duplicate canonical identity ${c.identityKey}`);
     keys.add(c.identityKey);
@@ -31,6 +33,8 @@ export function buildRegistry(read = text) {
     prodIds.add(pid); productionIdIndex[pid] = c.identityKey;
     const cs = c.canonicalStats;
     if (!Array.isArray(cs?.attackProfiles) || !cs.attackProfiles.length) fail(`${c.identityKey} has no attackProfiles`);
+    // items copied from a pack name their source by its document id, so the ids of both pack copies resolve too
+    for (const pack of ['weapons', `weapons-${categoryPackFor(c, projectDocument(c, corpus.schemaVersion))}`]) documentIds.push([documentIdFor(pack, pid), c.identityKey]);
     const { production, semantic, ...rest } = c;
     return {
       ...rest,
@@ -39,6 +43,10 @@ export function buildRegistry(read = text) {
       profileReconciliation: reconcileProfiles(cs, c.selectors?.modes ?? [], c.proficiency, c.operation),
     };
   });
+  for (const [id, key] of documentIds) {
+    if (Object.hasOwn(productionIdIndex, id) && productionIdIndex[id] !== key) fail(`document id ${id} assigned to two identities`);
+    productionIdIndex[id] = key;
+  }
   const incomplete = identities.filter((x) => x.profileReconciliation.status !== 'COMPLETE').map((x) => x.identityKey);
   const typed = identities.flatMap((x) => x.profileReconciliation.modes.map((m) => m.classification));
   const typedCounts = Object.fromEntries([...new Set(typed)].sort().map((cl) => [cl, typed.filter((t) => t === cl).length]));
@@ -50,7 +58,7 @@ export function buildRegistry(read = text) {
     inputs: { [CANONICAL_WEAPONS]: sha(raw) },
     counts: {
       identities: identities.length,
-      productionIds: Object.keys(productionIdIndex).length,
+      productionIds: prodIds.size,
       presentBeforeCutover: identities.filter((x) => x.repo.presentBeforeCutover).length,
       createdByCutover: identities.filter((x) => !x.repo.presentBeforeCutover).length,
       unresolvedModeIdentities: incomplete.length,

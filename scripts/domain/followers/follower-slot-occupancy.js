@@ -49,6 +49,15 @@ export function isFollowerSlotOccupied(slot) {
 }
 
 /**
+ * A slot whose recorded occupant Actor no longer exists. It is not open (nothing may silently reuse it) and not occupied by
+ * anyone: it is recoverable through FollowerSlotService.reopenStaleSlot(). Pure; `actorExists` answers for an Actor id.
+ */
+export function isFollowerSlotStale(slot, actorExists) {
+  const id = resolveFollowerSlotActorId(slot);
+  return id !== null && !actorExists(id.replace(/^Actor\./, ''));
+}
+
+/**
  * PHASE 10 ADDENDUM (P2-3) — persistent follower-slot conversion
  * reservations.
  *

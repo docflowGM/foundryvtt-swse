@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { verifyClassPackProtectedState } from './lib/class-pack-protected-guard.mjs';
+import { preMigrationText } from './lib/pre-migration-view.mjs';
 /**
  * Phase 3F-3 — talent-tree identity normalization: manifest -> dry-run -> apply -> verify.
  *
@@ -30,7 +31,7 @@ const P = { talents: 'packs/talents.db', trees: 'packs/talent_trees.db', classes
 const UNTOUCHED = ['packs/classes.db', 'packs/heroic.db', 'packs/nonheroic.db', 'packs/npc.db', 'packs/talents-homebrew.db', 'packs/talent-trees-homebrew.db', 'data/generated/talents.fixed.json', 'data/fixes/talents.fixed.json', 'data/canonical/talents.json', 'data/class-archetypes.json', 'system.json'];
 const ERR = '[talent-phase-3f] ';
 const invariant = (ok, m) => { if (!ok) throw new Error(ERR + m); };
-const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = rel => preMigrationText(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const readJson = rel => JSON.parse(read(rel));
 const parse = t => t.split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l));
 const sortedFp = arr => fingerprint(arr.slice().sort((x, y) => x._id.localeCompare(y._id)));

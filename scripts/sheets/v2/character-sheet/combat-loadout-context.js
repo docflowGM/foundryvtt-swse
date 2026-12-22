@@ -8,7 +8,7 @@
  *   ammunition / power / range label / visual rail       <- the per-weapon attack view the sheet already builds (createAttackViewBuilder)
  *   Unarmed Strike                                       <- the sheet's existing unarmed attack entry (rolled by roll-unarmed-attack)
  * A weapon whose preview is unresolved shows an explicit unavailable state with the preview's reason. It never falls back to an Item damage field.
- * A held weapon that is not readied is listed, marked "not drawn", and cannot be rolled from here. One two-handed weapon is one card.
+ * A held weapon counts as drawn; one whose hands or grip do not work is listed as such and cannot be rolled from here. One two-handed weapon is one card.
  */
 import { boundsOfDiceExpression } from '/systems/foundryvtt-swse/scripts/engine/combat/dice-expression-bounds.js';
 
@@ -27,10 +27,10 @@ function weaponCard({ weaponId, name, preview, view, ready, attackLocked }) {
   const pv = preview ?? null;
   const established = !!pv && pv.calculationStatus !== 'unresolved';
   const hasRange = established && Number.isFinite(pv.minimumDamage) && Number.isFinite(pv.maximumDamage);
-  const lockReason = attackLocked ? 'Attacks are locked by a combat condition' : (!ready ? 'Draw this weapon first: it is held but not readied' : (!established ? (pv?.explanation || 'Attack preview unavailable') : ''));
+  const lockReason = attackLocked ? 'Attacks are locked by a combat condition' : (!ready ? 'Its current hands or grip do not allow it to be used: stow it and draw it again' : (!established ? (pv?.explanation || 'Attack preview unavailable') : ''));
   return {
     key: `weapon:${weaponId}`, kind: 'weapon', weaponId, name: name || pv?.name || view?.weaponName || 'Weapon',
-    ready, stateLabel: ready ? 'Readied' : 'Held · not drawn', stateTone: ready ? 'ready' : 'held',
+    ready, stateLabel: ready ? 'Readied' : 'Held · grip not usable', stateTone: ready ? 'ready' : 'held',
     gripLabel: pv?.gripLabel ?? '',
     toHitLabel: established ? signed(pv.attackBonus) : '—',
     // The preview's own composition components, for the sheet's unified Misc tooltip (formatted by the sheet layer, misc-column.js).

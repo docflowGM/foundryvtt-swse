@@ -175,14 +175,15 @@ const CONTROLLER_FILES = {
   // Imported, invoked-at-render modules that own a real slice of listener
   // wiring but live outside the six controller-class files above.
   vehicleCrew: 'scripts/sheets/v2/vehicle-sheet/vehicle-crew-assignment-controls.js',
-  customSkills: 'scripts/sheets/v2/character-sheet/custom-skills-ui.js'
+  customSkills: 'scripts/sheets/v2/character-sheet/custom-skills-ui.js',
+  skillsTools: 'scripts/sheets/v2/character-sheet/skills-tools-ui.js'
 };
 
 // Which controller files own listener wiring for each render branch.
 const BRANCH_CONTROLLERS = {
   vehicle: ['base', 'vehicle', 'vehicleCrew'],
   npc: ['base', 'characterLike', 'npc'],
-  commonElse: ['base', 'characterLike', 'character', 'droid', 'customSkills'] // Character + Droid + promoted-heroic-NPC
+  commonElse: ['base', 'characterLike', 'character', 'droid', 'customSkills', 'skillsTools'] // Character + Droid + promoted-heroic-NPC
 };
 
 // Rendered only under a template-side {{#if}} this text-only scanner cannot

@@ -54,6 +54,7 @@ export class MentorTranslationIntegration {
    * @param {string} options.mentor - Mentor name/key
    * @param {string} options.topic - Dialogue topic key
    * @param {Function} options.onComplete - Callback when complete
+   * @param {boolean} options.revealed - Show the finished translated line at once (a line already read)
    * @param {boolean} options.force - Force enable translation (ignores settings)
    * @returns {Promise<HTMLElement>} Rendered element
    */
@@ -66,7 +67,8 @@ export class MentorTranslationIntegration {
       onComplete = () => {},
       force = false,
       signal = null,
-      durationMs = null
+      durationMs = null,
+      revealed = false
     } = options;
 
     if (signal?.aborted) return container;
@@ -149,6 +151,7 @@ export class MentorTranslationIntegration {
       preset,
       signal,
       durationMs,
+      revealed,
       onComplete: () => {
         // Add data attributes for tracking
         container.dataset.mentor = mentor;

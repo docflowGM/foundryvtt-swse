@@ -19,9 +19,11 @@ const clone = v => JSON.parse(JSON.stringify(v));
 class ShimDocument {
   constructor(raw, packKey) {
     Object.assign(this, clone(raw));
-    this.id = raw._id;
+    // Foundry's document id field accepts 16 alphanumeric characters only; any other value is dropped when the document is built
+    if (!/^[A-Za-z0-9]{16}$/.test(raw._id)) this._id = null;
+    this.id = this._id;
     this.pack = packKey;
-    this.uuid = `Compendium.${packKey}.${raw._id}`;
+    this.uuid = `Compendium.${packKey}.${this._id}`;
     Object.defineProperty(this, '_raw', { value: raw, enumerable: false });
   }
   toObject() { const o = clone(this._raw); return o; }
@@ -32,6 +34,7 @@ class ShimPack {
     this.collection = `${SYSTEM}.${name}`;
     this.metadata = { id: this.collection, name, packageName: SYSTEM, label: name, type: 'Item', system: SYSTEM };
     this.name = name;
+    this.documentName = /^(droids|npc|nonheroic|heroic|beasts|vehicles)/.test(name) ? 'Actor' : 'Item';
     this._docs = null;
   }
   _load() {
@@ -42,7 +45,7 @@ class ShimPack {
     }
     return this._docs;
   }
-  get index() { return this._load().map(d => ({ _id: d._id, name: d.name, type: d.type, img: d.img, system: d.system })); }
+  get index() { return this._load().map(d => ({ _id: d._id, name: d.name, type: d.type, img: d.img, system: d.system, flags: d.flags })); }
   async getIndex() { return this.index; }
   async getDocuments() { return [...this._load()]; }
   async getDocument(id) { return this._load().find(d => d._id === id) ?? null; }

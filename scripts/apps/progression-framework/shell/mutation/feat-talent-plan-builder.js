@@ -270,7 +270,7 @@ export class FeatTalentPlanBuilder {
 
         const resolvedDoc = await resolveDomainDocument(domain.key, rawEntry);
         const resolvedData = resolvedDoc?.toObject ? resolvedDoc.toObject() : null;
-        const resolvedName = resolvedData?.name || rawEntry?.name || rawEntry?.id || String(rawEntry);
+        const resolvedName = rawEntry?.system?.startingFeatLabel || resolvedData?.name || rawEntry?.name || rawEntry?.id || String(rawEntry);
         const entryScope = featScopeKeyFor(domain.key, rawEntry);
         const baseSelectionIdentity = rawEntry?.selectionId || rawEntry?.id || resolvedName;
         const selectionIdentity = entryScope && !rawEntry?.selectionId ? `${baseSelectionIdentity}::${entryScope}` : baseSelectionIdentity;
@@ -355,6 +355,12 @@ export class FeatTalentPlanBuilder {
             inplace: false,
             recursive: true,
           });
+
+          // The attack-proficiency resolver reads the chosen weapon group from this flag, not from system.selectedChoice.
+          const weaponGroup = domain.key === 'feats' && resolvedData?.name === 'Weapon Proficiency' ? baseItem.system.selectedChoice?.group : null;
+          if (weaponGroup) {
+            baseItem.flags = mergeObject(baseItem.flags || {}, { 'foundryvtt-swse': { choices: { weaponProficiency: { group: weaponGroup } } } }, { inplace: false, recursive: true });
+          }
 
           // Phase 3G: record where the embedded talent came from. The embedded copy keeps a NEW Foundry _id; its origin is the canonical
           // compendium UUID (v13 form) in flags.core.sourceId, written by the central helper so prerequisites can identify it by identity.

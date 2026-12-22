@@ -11,6 +11,7 @@
  * repository consumer of those trees is a classified list: an unclassified file that mentions an affected tree fails --check.
  */
 import fs from 'node:fs';
+import { preMigrationText } from './lib/pre-migration-view.mjs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +20,7 @@ import { loadCommittedManifests, gitBlobSha as gitSha } from './apply-talent-pha
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_JSON = 'data/audits/talent-phase-3f-tree-identity-census.json';
 export const OUT_MD = 'docs/audits/talent-phase-3f-tree-identity-census.md';
-const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = rel => preMigrationText(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const nd = rel => read(rel).split('\n').filter(Boolean).map(JSON.parse);
 
 // EXACT copy of scripts/data/talent-tree-normalizer.js normalizeTalentTreeId (the test asserts it stays identical).

@@ -1,3 +1,4 @@
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { GalacticProfileRegistry } from '/systems/foundryvtt-swse/scripts/engine/progression/profile/galactic-profile-registry.js';
 import { GalacticProfileService } from '/systems/foundryvtt-swse/scripts/engine/progression/profile/galactic-profile-service.js';
@@ -563,8 +564,11 @@ export class ProfileArchetypeStep extends GalacticProfileBaseStep {
     return true;
   }
 
+  /** These controls are bound to the elements themselves, and every repaint replaces the elements, so bind them after every paint. */
+  async afterRender(shell) { return this.onDataReady(shell); }
+
   async onDataReady(shell) {
-    const root = shell?.element?.querySelector?.('.prog-galactic-profile--archetype');
+    const root = progressionRoot(shell)?.querySelector?.('.prog-galactic-profile--archetype');
     const input = root?.querySelector?.('[data-profile-gallery-search]');
     if (!input) return;
 
@@ -725,8 +729,11 @@ export class ProfileReviewStep extends GalacticProfileBaseStep {
 
   // NOTE: no onStepExit. Back / Close / Next never apply a profile; only the explicit Apply action does.
 
+  /** These controls are bound to the elements themselves, and every repaint replaces the elements, so bind them after every paint. */
+  async afterRender(shell) { return this.onDataReady(shell); }
+
   async onDataReady(shell) {
-    const nameInput = shell.element?.querySelector?.('[data-profile-character-name]');
+    const nameInput = progressionRoot(shell)?.querySelector?.('[data-profile-character-name]');
     if (nameInput && nameInput.dataset.profileBound !== 'true') {
       nameInput.dataset.profileBound = 'true';
       const commitName = async persist => {

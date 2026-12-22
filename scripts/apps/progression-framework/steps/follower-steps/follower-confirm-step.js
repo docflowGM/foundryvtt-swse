@@ -344,7 +344,7 @@ export class FollowerConfirmStep extends FollowerStepBase {
     if (!formula) return 0;
     try {
       if (typeof Roll !== 'undefined') {
-        const roll = await new Roll(formula).roll({ async: true });
+        const roll = await new Roll(formula).roll();
         roll.toMessage?.({ flavor: 'Follower Starting Credits' });
         return Number(roll.total || 0);
       }

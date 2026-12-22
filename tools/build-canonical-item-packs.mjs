@@ -5,12 +5,14 @@
  * Edit ONLY data/canonical/{armor,equipment}.json.
  * Generate BOTH aggregate and subtype .db packs from those JSON records.
  * The store loads the subtype packs; chargen and other consumers load aggregates.
+ * A record's `_id` in the JSON is its stable content key; each pack document gets its own Foundry id and keeps the key as flags legacyId.
  * --check fails if any production pack diverges from the canonical JSON.
  * Weapons remain owned by tools/build-weapon-production.mjs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { toPackDocument } from './lib/compendium-document-id.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const FAMILIES = Object.freeze({
@@ -52,9 +54,9 @@ export function buildFamily(family, corpus) {
     aggregate.push(document);
     grouped[pack].push(document);
   }
-  const encode = list => list.map(d => JSON.stringify(d)).join('\n') + '\n';
-  const files = {[`packs/${family}.db`]: encode(aggregate)};
-  for (const pack of packs) files[`packs/${pack}.db`] = encode(grouped[pack]);
+  const encode = (pack, list) => list.map(d => JSON.stringify(toPackDocument(pack, d))).join('\n') + '\n';
+  const files = {[`packs/${family}.db`]: encode(family, aggregate)};
+  for (const pack of packs) files[`packs/${pack}.db`] = encode(pack, grouped[pack]);
   return files;
 }
 

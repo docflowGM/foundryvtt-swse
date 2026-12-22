@@ -1,12 +1,13 @@
+import { getDragEventData } from '/systems/foundryvtt-swse/scripts/utils/drag-data.js';
 import { TransactionEngine } from '/systems/foundryvtt-swse/scripts/engine/store/transaction-engine.js';
 import { activateCombatTab } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-tab-ui.js";
-import { activateEquipmentWorkspace } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/equipment-workspace-ui.js";
+import { activateEquipmentWorkspace, EQW_DRAG_TYPE } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/equipment-workspace-ui.js";
 import { authorizeDroidComponentOperation } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-component-operation-gate.js";
 import { isIntegratedWeaponItem } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-item-classification.js";
 import { normalizeDroidPartId, getDroidPartDefinition } from "/systems/foundryvtt-swse/scripts/data/droid-part-schema.js";
 import { activateBrowseInspect } from "/systems/foundryvtt-swse/scripts/sheets/v2/shared/browse-inspect-ui.js";
 import { RenderAssertions } from "/systems/foundryvtt-swse/scripts/core/render-assertions.js";
-import { SWSEV2ActorSheetBase, canUseActorSheetEditControls, applySheetInteractionMode, setStoredSheetMode } from "/systems/foundryvtt-swse/scripts/sheets/v2/actor-sheet-base.js";
+import { SWSEV2ActorSheetBase, canUseActorSheetEditControls } from "/systems/foundryvtt-swse/scripts/sheets/v2/actor-sheet-base.js";
 import { ActorPerfDiagnostics } from "/systems/foundryvtt-swse/scripts/utils/actor-perf-diagnostics.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -28,7 +29,7 @@ import { resolveFinding } from "/systems/foundryvtt-swse/scripts/apps/progressio
 import { getAcquisitionMode, isGatedAcquisitionType, recordAcquisitionEvidence, resolveGmOverride, validateAcquisition } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/acquisition-authority.js";
 import { requestWithPostureChoices } from "/systems/foundryvtt-swse/scripts/sheets/v2/weapon-posture-choice-dialog.js";
 import { reconcileItemTransactions } from "/systems/foundryvtt-swse/scripts/sheets/v2/equipment-reconcile-dialog.js";
-import { getReadiedWeapons, isWeaponHeld } from "/systems/foundryvtt-swse/scripts/engine/equipment/combat-readiness.js";
+import { describeAttackBlock, getReadiedWeapons, isWeaponHeld } from "/systems/foundryvtt-swse/scripts/engine/equipment/combat-readiness.js";
 import { LightsaberConstructionEngine } from "/systems/foundryvtt-swse/scripts/engine/crafting/lightsaber-construction-engine.js";
 import { openItemCustomization } from "/systems/foundryvtt-swse/scripts/apps/customization/item-customization-router.js";
 import { openForceAlchemyWorkbench } from "/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-workbench-app.js";
@@ -72,7 +73,6 @@ import { SWSERoll } from "/systems/foundryvtt-swse/scripts/combat/rolls/enhanced
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { buildUnarmedAttackContext, buildVirtualUnarmedWeapon } from "/systems/foundryvtt-swse/scripts/engine/combat/unarmed-attack-helper.js";
 import { GrappleStateEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/grapple-state-engine.js";
-import { GrappleLegalityEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/grapple-legality-engine.js";
 import { showRollModifiersDialog } from "/systems/foundryvtt-swse/scripts/rolls/roll-config.js";
 import { SWSEActiveEffectsManager } from "/systems/foundryvtt-swse/scripts/combat/active-effects-manager.js";
 import { CombatStatusResolver } from "/systems/foundryvtt-swse/scripts/combat/combat-status.js";
@@ -126,6 +126,7 @@ import { ShellRouter } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellRout
 import { ShellSurfaceRegistry } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellSurfaceRegistry.js";
 import { ThemeResolutionService } from "/systems/foundryvtt-swse/scripts/ui/theme/theme-resolution-service.js";
 import { activateCustomSkillsUI } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/custom-skills-ui.js";
+import { activateSkillsTools } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/skills-tools-ui.js";
 import { FeatChoiceDialog } from "/systems/foundryvtt-swse/scripts/apps/choices/feat-choice-dialog.js";
 import { FeatChoiceResolver } from "/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-choice-resolver.js";
 import { isForcePowerItem } from "/systems/foundryvtt-swse/scripts/utils/item-classification.js";
@@ -135,7 +136,7 @@ import { createSafeEmbeddedItem, createSafeItemData } from "/systems/foundryvtt-
 import { EntityCreateBrowser } from "/systems/foundryvtt-swse/scripts/dialogs/entity-dialog/entity-create-browser.js";
 import { CombinedFeatActionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combined-feat-action-resolver.js";
 import { FullAttackExecutor } from "/systems/foundryvtt-swse/scripts/engine/combat/full-attack-executor.js";
-import { SWSEGrappling } from "/systems/foundryvtt-swse/scripts/combat/systems/grappling-system.js";
+import { executeGrappleCombatWorkflow } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/grapple-workflow.js";
 import { CombatWorkflowRegistry, markWorkflowRouted } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-registry.js";
 import { FULL_ATTACK_PACKAGES } from "/systems/foundryvtt-swse/scripts/combat/multi-attack.js";
 import { addItemEditorTrace, installItemEditorTrace, summarizeActorItems } from "/systems/foundryvtt-swse/scripts/debug/item-editor-trace.js";
@@ -355,7 +356,6 @@ function hasForceSensitivityAccess(actor) {
       const classTags = [
         ...(Array.isArray(item.system?.tags) ? item.system.tags : []),
         ...(Array.isArray(item.system?.metadata?.tags) ? item.system.metadata.tags : []),
-        ...(Array.isArray(item.system?.startingFeats) ? item.system.startingFeats : []),
         ...(Array.isArray(item.system?.features) ? item.system.features : [])
       ];
       if (item.system?.forceSensitive === true || classTags.some((entry) => isForcePositiveText(entry?.name || entry?.label || entry))) return true;
@@ -2717,23 +2717,6 @@ const forcePoints = [];
     }, { signal });
 
 
-    // DELEGATED: Play/Edit Mode - keep the pretty play surface default while exposing maintenance controls on demand.
-    html.addEventListener("click", ev => {
-      const button = ev.target.closest("[data-action='toggle-sheet-mode']");
-      if (!button) return;
-
-      ev.preventDefault();
-      if (html.dataset.actorSheetMode === 'npc' || html.classList.contains('swse-sheet-actor-mode--npc')) {
-        applySheetInteractionMode(html, 'edit');
-        return;
-      }
-      const currentMode = button.dataset.mode === 'edit' ? 'edit' : 'play';
-      const nextMode = currentMode === 'edit' ? 'play' : 'edit';
-      setStoredSheetMode(this.document, nextMode);
-      applySheetInteractionMode(html, nextMode);
-    }, { signal });
-
-
     // DELEGATED: Droid Systems tab → Garage/customization surface handoff.
     // The sheet tab remains read-only/operational; Garage owns paid modifications.
     html.addEventListener("click", async ev => {
@@ -3101,13 +3084,7 @@ const forcePoints = [];
           } else if (!nextFavorite && favoriteChip) {
             favoriteChip.remove();
           }
-          const filterControl = html.querySelector('[data-action="filter-skills"]');
-          if (filterControl?.value === 'favorited') {
-            row.style.display = nextFavorite ? '' : 'none';
-            const escapedSkill = globalThis.CSS?.escape ? globalThis.CSS.escape(skillKey) : skillKey;
-            const extraUsesSection = html.querySelector(`.skill-extra-uses[data-skill="${escapedSkill}"]`);
-            if (extraUsesSection) extraUsesSection.style.display = nextFavorite ? '' : 'none';
-          }
+          this._applySkillsTools?.();
         }
         button.setAttribute('aria-pressed', nextFavorite ? 'true' : 'false');
 
@@ -3227,7 +3204,7 @@ const forcePoints = [];
 
       try {
         const weapon = this.actor.items.get(itemId);
-        if (!weapon) return;
+        if (!weapon || this._warnAttackBlocked(weapon)) return;
 
         await this._runCanonicalAttackWithPreroll(weapon, {
           customModifier: 0,
@@ -3518,6 +3495,8 @@ const forcePoints = [];
       if (e.target?.closest?.('[data-drop-zone="crew-station"][data-crew-station]')) {
         return;
       }
+      // An owned weapon dragged inside the Gear tab means "put it in this hand": the workspace handles it, and it is never acquired again.
+      if (Array.from(e.dataTransfer?.types ?? []).includes(EQW_DRAG_TYPE)) return;
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation?.();
@@ -3776,11 +3755,18 @@ const forcePoints = [];
         if (!itemId) return;
         const item = this.actor.items.get(itemId);
         if (!item) return;
+        // Every control here except opening the item changes it: the permission is checked where the change happens, not only by what is shown.
+        if (action !== "edit" && !canUseActorSheetEditControls(this, this.actor)) {
+          ui?.notifications?.warn?.(`You do not have permission to change ${this.actor.name}'s items.`);
+          return;
+        }
 
         switch (action) {
-          case "delete":
-            await InventoryEngine.removeItem(this.actor, itemId);
+          case "delete": {
+            const confirmed = await SWSEDialogV2.confirm({ title: `Delete ${item.name}?`, content: `<p>${foundry.utils.escapeHTML?.(item.name) ?? "This item"} will be permanently deleted from this character.</p>`, defaultYes: false });
+            if (confirmed === true) await InventoryEngine.removeItem(this.actor, itemId);
             break;
+          }
           case "equip":
             await InventoryEngine.toggleEquip(this.actor, itemId);
             break;
@@ -4157,7 +4143,7 @@ const forcePoints = [];
           || weapon.system?.damage
           || weapon.system?.damageFormula
           || weapon.system?.weapon?.damage);
-        if (!isRollableWeapon) return;
+        if (!isRollableWeapon || this._warnAttackBlocked(weapon)) return;
 
         await this._runCanonicalAttackWithPreroll(weapon, {
           source: "combat-tab",
@@ -4192,10 +4178,8 @@ const forcePoints = [];
   ============================================================ */
 
   _activateSkillsUI(html, { signal } = {}) {
-    const skillsList = html.querySelector('.skills-list');
-    const getRows = () => Array.from(html.querySelectorAll('.skill-row-container'));
-    const filterControls = Array.from(html.querySelectorAll('[data-action="filter-skills"]'));
-    const sortControls = Array.from(html.querySelectorAll('[data-action="sort-skills"]'));
+    this._skillsToolsState ??= { filter: 'all', sort: 'name' };
+    const applyFiltersAndSort = this._applySkillsTools = activateSkillsTools(html, this._skillsToolsState, { signal });
     const escapeSkillKey = (value) => {
       if (globalThis.CSS?.escape) return globalThis.CSS.escape(String(value));
       return String(value);
@@ -4204,65 +4188,6 @@ const forcePoints = [];
       if (!skillKey) return null;
       return html.querySelector(`.skill-extra-uses[data-skill="${escapeSkillKey(skillKey)}"]`);
     };
-
-    const applyFiltersAndSort = () => {
-      const activeFilter = filterControls[0]?.value || 'all';
-      const activeSort = sortControls[0]?.value || 'name';
-      const rowPairs = getRows().map(row => ({
-        row,
-        extraUsesSection: findExtraUsesSection(row.dataset.skill)
-      }));
-      const visiblePairs = [];
-
-      for (const pair of rowPairs) {
-        const { row, extraUsesSection } = pair;
-        const trained = row.dataset.trained === 'true';
-        const favorite = row.dataset.favorite === 'true';
-        const focused = row.dataset.focused === 'true';
-        let matches = true;
-        if (activeFilter === 'trained') matches = trained;
-        else if (activeFilter === 'favorited') matches = favorite;
-        else if (activeFilter === 'focused') matches = focused;
-
-        row.style.display = matches ? '' : 'none';
-        if (extraUsesSection) {
-          extraUsesSection.style.display = matches ? '' : 'none';
-        }
-        if (matches) visiblePairs.push(pair);
-      }
-
-      if (!skillsList) return;
-      visiblePairs.sort((a, b) => {
-        const rowA = a.row;
-        const rowB = b.row;
-        switch (activeSort) {
-          case 'ability':
-            return (rowA.dataset.ability || '').localeCompare(rowB.dataset.ability || '') || (rowA.dataset.label || '').localeCompare(rowB.dataset.label || '');
-          case 'total-desc':
-            return Number(rowB.dataset.total || 0) - Number(rowA.dataset.total || 0) || (rowA.dataset.label || '').localeCompare(rowB.dataset.label || '');
-          case 'total-asc':
-            return Number(rowA.dataset.total || 0) - Number(rowB.dataset.total || 0) || (rowA.dataset.label || '').localeCompare(rowB.dataset.label || '');
-          case 'name':
-          default:
-            return (rowA.dataset.label || '').localeCompare(rowB.dataset.label || '');
-        }
-      });
-
-      for (const { row, extraUsesSection } of visiblePairs) {
-        skillsList.appendChild(row);
-        if (extraUsesSection) {
-          skillsList.appendChild(extraUsesSection);
-        }
-      }
-    };
-
-    filterControls.forEach(select => {
-      select.addEventListener('change', applyFiltersAndSort, { signal });
-    });
-
-    sortControls.forEach(select => {
-      select.addEventListener('change', applyFiltersAndSort, { signal });
-    });
 
     const syncSkillAbilitySelectorState = (select) => {
       const nextAbility = String(select?.value || '').trim();
@@ -4283,33 +4208,6 @@ const forcePoints = [];
       select.addEventListener('pointerdown', (event) => event.stopPropagation(), { signal });
       select.addEventListener('change', () => syncSkillAbilitySelectorState(select), { signal });
     });
-
-    // Phase 5A fix: the "All / Trained / Custom" segmented quick-filter buttons
-    // render in skills-tab.hbs alongside the Filter <select> but previously had
-    // no listener at all. They control the exact same filter state as the
-    // <select> (values overlap: all/trained/custom) — route them to the
-    // authoritative filter/sort function instead of inventing new behavior.
-    const skillsSegmentedButtons = Array.from(html.querySelectorAll('[data-action="set-skills-filter"]'));
-    skillsSegmentedButtons.forEach(button => {
-      button.addEventListener('click', (event) => {
-        event.preventDefault();
-        const filterValue = button.dataset.filter || 'all';
-        if (filterControls[0]) filterControls[0].value = filterValue;
-        skillsSegmentedButtons.forEach(other => other.classList.toggle('is-active', other === button));
-        applyFiltersAndSort();
-      }, { signal });
-    });
-
-    html.querySelectorAll('[data-action="reset-skills-tools"]').forEach(button => {
-      button.addEventListener('click', (event) => {
-        event.preventDefault();
-        filterControls.forEach(select => { select.value = 'all'; });
-        sortControls.forEach(select => { select.value = 'name'; });
-        skillsSegmentedButtons.forEach(other => other.classList.toggle('is-active', other.dataset.filter === 'all'));
-        applyFiltersAndSort();
-      }, { signal });
-    });
-
 
     html.querySelectorAll('[data-action="toggle-skill-expand"]').forEach(button => {
       button.addEventListener('click', (event) => {
@@ -4381,8 +4279,6 @@ const forcePoints = [];
         });
       }, { signal });
     });
-
-    applyFiltersAndSort();
   }
 
   /* ============================================================
@@ -6704,100 +6600,8 @@ const forcePoints = [];
     };
   }
 
-  _resolveCombatWorkflowTargetActor(context = {}, options = {}) {
-    const direct = options?.target?.actor ?? options?.target ?? context?.target?.actor ?? context?.target ?? null;
-    if (direct?.type) return direct;
-
-    const targetId = context?.targetId
-      ?? context?.target?.id
-      ?? context?.attack?.targetId
-      ?? context?.damage?.targetId
-      ?? context?.ruleData?.targetId
-      ?? null;
-    if (targetId) {
-      const byActor = game?.actors?.get?.(targetId);
-      if (byActor) return byActor;
-      const byToken = canvas?.tokens?.placeables?.find?.(token =>
-        token?.id === targetId || token?.document?.id === targetId || token?.actor?.id === targetId
-      );
-      if (byToken?.actor) return byToken.actor;
-    }
-
-    try {
-      const targets = Array.from(game?.user?.targets ?? []);
-      if (targets.length === 1) return targets[0]?.actor ?? null;
-      if (targets.length > 1) {
-        ui?.notifications?.warn?.('Select only one target for this grapple action.');
-        return null;
-      }
-    } catch (_err) {
-      // Canvas may be unavailable outside a scene; fall through to null.
-    }
-
-    return null;
-  }
-
   async _executeGrappleCombatWorkflow(context = {}, options = {}) {
-    const actionData = context?.action ?? {};
-    const actionId = actionData?.id ?? context?.actionId ?? 'grapple';
-    const target = this._resolveCombatWorkflowTargetActor(context, options);
-
-    if (!target) {
-      ui?.notifications?.warn?.('Target one creature before using a grapple action.');
-      return null;
-    }
-
-    const actorId = this.actor?.id ?? this.actor?._id ?? null;
-    const targetId = target?.id ?? target?._id ?? null;
-    if (actorId && targetId && actorId === targetId) {
-      ui?.notifications?.warn?.('A creature cannot grapple itself.');
-      return null;
-    }
-
-    const mode = String(actionData?.ruleData?.grappleMode ?? '').trim().toLowerCase();
-    const legality = mode === 'release' || mode === 'escape'
-      ? GrappleLegalityEngine.validateTargetPair(this.actor, target)
-      : mode && mode !== 'grab'
-        ? GrappleLegalityEngine.validateExistingGrapple(this.actor, target, { ruleData: actionData?.ruleData ?? {} })
-        : GrappleLegalityEngine.validateInitiate(this.actor, target, { ruleData: actionData?.ruleData ?? {} });
-    if (!await GrappleLegalityEngine.confirm(legality, { actionName: actionData?.name ?? actionId })) return null;
-
-    const actionType = this._deriveCombatActionEconomyType(actionData);
-    if (actionData?.spendAction !== false) {
-      const allowed = await this._applyActionEconomy(actionType, {
-        source: options?.source ?? context?.source?.invocation ?? 'grapple',
-        actionId,
-        actionName: actionData?.name ?? actionId,
-        combatContext: context
-      });
-      if (!allowed) return null;
-    }
-
-    const nameText = String(`${actionId} ${actionData?.name ?? ''} ${actionData?.ruleData?.grappleMode ?? ''}`).toLowerCase();
-    const workflowOptions = {
-      ...options,
-      target,
-      actionId,
-      combatContext: context,
-      workflowContext: context,
-      ruleData: actionData?.ruleData ?? {},
-      grabPenalty: actionData?.ruleData?.grabAttackPenalty,
-      maxTargetSizeDelta: actionData?.ruleData?.maxTargetSizeDelta,
-      requiresReach: actionData?.ruleData?.requiresReach,
-      requiresFreeLimb: actionData?.ruleData?.requiresFreeLimb,
-      escapeMode: actionData?.ruleData?.escapeMode ?? options?.escapeMode ?? null,
-      promptEscapeMode: actionData?.ruleData?.promptEscapeMode ?? true,
-      skipLegalityConfirm: true
-    };
-
-    if (nameText.includes('release')) return await SWSEGrappling.releaseGrapple(this.actor, target, workflowOptions);
-    if (nameText.includes('escape')) return await SWSEGrappling.escapeGrapple(this.actor, target, workflowOptions);
-    if (nameText.includes('crush')) return await SWSEGrappling.crushPinnedOpponent(this.actor, target, workflowOptions);
-    if (nameText.includes('throw')) return await SWSEGrappling.throwGrappledOpponent(this.actor, target, workflowOptions);
-    if (nameText.includes('trip')) return await SWSEGrappling.tripGrappledOpponent(this.actor, target, workflowOptions);
-    if (nameText.includes('pin')) return await SWSEGrappling.attemptPin(this.actor, target, workflowOptions);
-    if (nameText.includes('check') || nameText.includes('opposed')) return await SWSEGrappling.grappleCheck(this.actor, target, workflowOptions);
-    return await SWSEGrappling.attemptGrab(this.actor, target, workflowOptions);
+    return executeGrappleCombatWorkflow(this, context, options, { prompt: (config) => SWSEDialogV2.prompt(config) });
   }
 
   async _executeFullAttackCombatWorkflow(context = {}, options = {}) {
@@ -7856,6 +7660,22 @@ const forcePoints = [];
      DROP HANDLING (TAB-AGNOSTIC)
   ============================================================ */
 
+  /** Say why a weapon cannot attack BEFORE the roll dialog opens. Advice only: the attack gate re-checks at execution. */
+  _warnAttackBlocked(weapon) {
+    const reason = describeAttackBlock(this.actor, weapon);
+    if (reason) ui?.notifications?.warn?.(`${weapon.name} cannot attack: ${reason}.`);
+    return !!reason;
+  }
+
+  /**
+   * An owned weapon that is not ready is refused before the attack's action is spent. The attack gate would refuse it too, but only after the
+   * payment. Virtual sources (unarmed strikes, droid parts) and routed vehicle weapons are left to that gate.
+   */
+  async _runCanonicalAttack(weapon, options = {}) {
+    if (weapon && this.actor?.items?.get?.(weapon.id) === weapon && this._warnAttackBlocked(weapon)) return null;
+    return super._runCanonicalAttack(weapon, options);
+  }
+
   async _onDrop(event) {
     if (event.target?.closest?.('[data-drop-zone="crew-station"][data-crew-station]')) {
       return;
@@ -7867,7 +7687,7 @@ const forcePoints = [];
     if (event.dataTransfer?.files?.length) return;
 
     // Extract drag data
-    const data = TextEditor.getDragEventData(event);
+    const data = getDragEventData(event);
     if (!data) return;
 
     // Check if this is an actor drop. Resolved via DropResolutionEngine's

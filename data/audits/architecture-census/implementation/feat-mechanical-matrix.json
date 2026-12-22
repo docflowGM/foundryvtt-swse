@@ -796,7 +796,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 170,
    "featsWithDualPathRisk": 56,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 304
+   "featsWithATestNamingThem": 306
   },
   "paritySplit": {
    "equivalent": 12,
@@ -2174,7 +2174,8 @@
     "testsNamingFeat": [
      "f10-combat-actions-effects.test.mjs",
      "feat-b2a-attack-options.test.mjs",
-     "feat-f10-action-economy-evidence.test.mjs"
+     "feat-f10-action-economy-evidence.test.mjs",
+     "feat-species-trait-prerequisites.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -3185,7 +3186,7 @@
      "armor-proficiency-feats.test.mjs",
      "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "feat-validator-amendment-a3-contracts.test.mjs"
+     "conditional-starting-feat-grants.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -3366,7 +3367,7 @@
      "armor-proficiency-feats.test.mjs",
      "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "feat-f09-defense-evidence.test.mjs"
+     "class-starting-feat-invariant.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -6309,7 +6310,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2a-attack-options.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "feat-species-trait-prerequisites.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -7255,7 +7257,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "channel-rage-will-defense.test.mjs"
+     "channel-rage-will-defense.test.mjs",
+     "combat-feature-rage-badge.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -8837,7 +8840,9 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "DUPLICATE_DECLARATION",
     "testsNamingFeat": [
-     "feat-mechanical-authority-trace.test.mjs"
+     "combat-feature-rage-badge.test.mjs",
+     "feat-mechanical-authority-trace.test.mjs",
+     "feat-species-trait-prerequisites.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -13764,7 +13769,10 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "DUPLICATE_DECLARATION",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "combat-feature-rage-badge.test.mjs",
+     "feat-species-trait-prerequisites.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -16430,9 +16438,10 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "combat-feature-rage-badge.test.mjs",
      "feat-m1b-extra-rage.test.mjs",
      "feat-mechanical-authority-trace.test.mjs",
-     "phase-5c-ratchet-feat-contracts.test.mjs"
+     "feat-species-trait-prerequisites.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -19334,9 +19343,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "ability-engine-acquisition.test.mjs",
+     "ability-scores-legacy-mirror-readers.test.mjs",
      "attack-dialog-context-authority-correction.test.mjs",
-     "class-phase-6i-force-prestige-convergence.test.mjs",
-     "damage-modifier-ssot.test.mjs"
+     "class-phase-6i-force-prestige-convergence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -19441,9 +19450,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "ability-engine-acquisition.test.mjs",
+     "ability-scores-legacy-mirror-readers.test.mjs",
      "galactic-profile-final-correctness.test.mjs",
-     "galactic-profile-mutation-plan.test.mjs",
-     "galactic-profile-service-integration.test.mjs"
+     "galactic-profile-mutation-plan.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -26402,6 +26411,7 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "feat-f15-vehicle-gunnery-skillchallenge.test.mjs",
+     "feat-species-trait-prerequisites.test.mjs",
      "phase5-full-attack-message-state.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -26564,6 +26574,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-f16-wave4-evidence.test.mjs",
+     "feat-species-trait-prerequisites.test.mjs",
      "instinctive-defense-temporary-effect.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -27000,8 +27011,8 @@
     "testsNamingFeat": [
      "feat-b4b-damage-ct-rules.test.mjs",
      "feat-f08-damage-family.test.mjs",
-     "prerequisite-nested-compiled-records.test.mjs",
-     "talent-feat-phase3-final-adjudication.test.mjs"
+     "feat-species-trait-prerequisites.test.mjs",
+     "prerequisite-nested-compiled-records.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -28858,7 +28869,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "class-starting-feat-invariant.test.mjs",
+     "conditional-starting-feat-grants.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -31534,7 +31548,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-f16-cross-domain-evidence.test.mjs"
+     "feat-f16-cross-domain-evidence.test.mjs",
+     "feat-species-trait-prerequisites.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -36534,8 +36549,8 @@
     "testsNamingFeat": [
      "attack-dialog-context-authority-correction.test.mjs",
      "combat-feat-attack-modifier-regression.test.mjs",
-     "feat-ecg002-attack-modifier-audit.test.mjs",
-     "feat-m1b-point-blank-shot.test.mjs"
+     "conditional-starting-feat-grants.test.mjs",
+     "feat-ecg002-attack-modifier-audit.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -37319,6 +37334,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "combat-feature-rage-badge.test.mjs",
      "feat-m1c-skill-family.test.mjs",
      "feat-w4-f05-unreviewed-classification.test.mjs",
      "powerful-rage-strength-check.test.mjs"
@@ -42588,6 +42604,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "class-starting-feat-invariant.test.mjs",
+     "conditional-starting-feat-grants.test.mjs",
      "feat-tags-skill-completeness.test.mjs",
      "shake-it-off-condition-recovery.test.mjs"
     ],
@@ -42935,6 +42953,7 @@
     "testsNamingFeat": [
      "combat-action-eligibility.test.mjs",
      "feat-f04-prerequisites-eligibility-evidence.test.mjs",
+     "feat-species-trait-prerequisites.test.mjs",
      "prerequisite-nested-compiled-records.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -44181,10 +44200,10 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "background-and-knowledge-class-skills.test.mjs",
      "feat-f03-grants-consumer-evidence.test.mjs",
      "feat-f03-w4-grants-behavior.test.mjs",
-     "follower-house-rules.test.mjs",
-     "modifier-breakdown-builder.test.mjs"
+     "follower-house-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -48226,6 +48245,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-species-trait-prerequisites.test.mjs",
      "rec-species-manual-resolution-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -50261,6 +50281,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-b2c-attack-option-fields.test.mjs",
+     "feat-species-trait-prerequisites.test.mjs",
      "phase-5c-ratchet-feat-contracts.test.mjs",
      "prerequisite-nested-compiled-records.test.mjs"
     ],
@@ -54046,9 +54067,9 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "galactic-profile-service-integration.test.mjs",
+     "multiclass-starting-feat-across-levels.test.mjs",
      "prerequisite-nested-compiled-records.test.mjs",
-     "species-conditional-feat-lifecycle.test.mjs",
-     "weapon-branch-family-schema-authority.test.mjs"
+     "species-conditional-feat-lifecycle.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -54308,7 +54329,7 @@
      "ability-engine-acquisition.test.mjs",
      "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "double-triple-attack-shipped-records.test.mjs"
+     "class-starting-feat-invariant.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

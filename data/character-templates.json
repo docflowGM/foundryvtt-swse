@@ -18,7 +18,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-mirialan",
+        "id": "4XcoHlWxjjiNz2Yu",
         "name": "Mirialan",
         "type": "species"
       },
@@ -104,7 +104,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -112,7 +112,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -120,7 +120,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "detect-glow-rod",
+          "id": "cMeZHfP8czBILMuk",
           "name": "Glow Rod",
           "type": "equipment",
           "quantity": 1,
@@ -154,7 +154,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-miraluka",
+        "id": "S1IGdIAsrlJh0YP5",
         "name": "Miraluka",
         "type": "species"
       },
@@ -259,7 +259,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -292,7 +292,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-zabrak",
+        "id": "8Ilk8YXHlKSOQXvb",
         "name": "Zabrak",
         "type": "species"
       },
@@ -377,7 +377,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -385,7 +385,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -419,7 +419,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-miraluka",
+        "id": "S1IGdIAsrlJh0YP5",
         "name": "Miraluka",
         "type": "species"
       },
@@ -517,7 +517,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -525,7 +525,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-binder-cuffs",
+          "id": "wTPPa6Wt18r7Kd2W",
           "name": "Binder Cuffs",
           "type": "equipment",
           "quantity": 1,
@@ -558,7 +558,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-zeltron",
+        "id": "U4fY8zyqkTTmpUKp",
         "name": "Zeltron",
         "type": "species"
       },
@@ -646,7 +646,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-sporting-blaster-pistol",
+          "id": "5fKbjUMlehyufT4g",
           "name": "Sporting Blaster Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -654,7 +654,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -688,7 +688,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-human",
+        "id": "kimFjli3IrxY4PLo",
         "name": "Human",
         "type": "species"
       },
@@ -765,7 +765,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-heavy-blaster-pistol",
+          "id": "8WyDvewZKxGnAw7u",
           "name": "Heavy Blaster Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -773,7 +773,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -781,7 +781,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -815,7 +815,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-bothan",
+        "id": "SJttKkYEog2Pn7Wz",
         "name": "Bothan",
         "type": "species"
       },
@@ -931,7 +931,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-heavy-blaster-pistol",
+          "id": "8WyDvewZKxGnAw7u",
           "name": "Heavy Blaster Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -939,7 +939,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-hold-out-blaster-pistol",
+          "id": "ccPNvaO1yXCoJeYR",
           "name": "Blaster Pistol, Hold-Out",
           "type": "weapon",
           "quantity": 1,
@@ -947,7 +947,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "computer-datapad-standard",
+          "id": "ryw6AhJwrBcSekW6",
           "name": "Datapad",
           "type": "equipment",
           "quantity": 1,
@@ -955,7 +955,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -963,7 +963,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "computer-code-cylinder",
+          "id": "BPpxq3dCqcQcfkuM",
           "name": "Code Cylinder",
           "type": "equipment",
           "quantity": 1,
@@ -971,7 +971,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "computer-datacards-blank-10",
+          "id": "5k3oJ25DqIuZeGlP",
           "name": "Datacards, Blank (10)",
           "type": "equipment",
           "quantity": 1,
@@ -979,7 +979,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-bioscanner",
+          "id": "4eGKLVftFDVtRJry",
           "name": "Bioscanner",
           "type": "equipment",
           "quantity": 1,
@@ -1012,7 +1012,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-zeltron",
+        "id": "U4fY8zyqkTTmpUKp",
         "name": "Zeltron",
         "type": "species"
       },
@@ -1092,7 +1092,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-simple",
-          "id": "weapon-vibroblade",
+          "id": "T2s7m0LtKIbP3zJC",
           "name": "Vibroblade",
           "type": "weapon",
           "quantity": 1,
@@ -1100,7 +1100,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-blaster-pistol",
+          "id": "ECTjm1fNJQXrOqX0",
           "name": "Blaster Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -1108,7 +1108,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -1141,7 +1141,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-human",
+        "id": "kimFjli3IrxY4PLo",
         "name": "Human",
         "type": "species"
       },
@@ -1218,7 +1218,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-heavy-blaster-pistol",
+          "id": "8WyDvewZKxGnAw7u",
           "name": "Heavy Blaster Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -1226,7 +1226,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-blaster-pistol",
+          "id": "ECTjm1fNJQXrOqX0",
           "name": "Blaster Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -1234,7 +1234,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-utility-belt-standard",
+          "id": "wdYVj6STukBsnrc0",
           "name": "Utility Belt",
           "type": "equipment",
           "quantity": 1,
@@ -1242,7 +1242,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-power-pack",
+          "id": "MRSiDzdyLU2r0XH4",
           "name": "Power Pack",
           "type": "equipment",
           "quantity": 1,
@@ -1250,7 +1250,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -1258,7 +1258,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -1291,7 +1291,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-bothan",
+        "id": "SJttKkYEog2Pn7Wz",
         "name": "Bothan",
         "type": "species"
       },
@@ -1380,7 +1380,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-blaster-pistol",
+          "id": "ECTjm1fNJQXrOqX0",
           "name": "Blaster Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -1388,7 +1388,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-security-kit",
+          "id": "v3CfAC5Ee1ljvPNK",
           "name": "Security Kit",
           "type": "equipment",
           "quantity": 1,
@@ -1396,7 +1396,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -1404,7 +1404,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-power-pack",
+          "id": "MRSiDzdyLU2r0XH4",
           "name": "Power Pack",
           "type": "equipment",
           "quantity": 1,
@@ -1412,7 +1412,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -1445,7 +1445,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-duros",
+        "id": "xX9iAZ9mIzrTz6ke",
         "name": "Duros",
         "type": "species"
       },
@@ -1522,7 +1522,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-heavy-blaster-pistol",
+          "id": "8WyDvewZKxGnAw7u",
           "name": "Heavy Blaster Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -1530,7 +1530,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-simple",
-          "id": "weapon-vibrodagger",
+          "id": "Dq6IYko6akWdMxhm",
           "name": "Vibrodagger",
           "type": "weapon",
           "quantity": 1,
@@ -1538,7 +1538,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "accessory-targeting-scope-standard",
+          "id": "7g7nhaj0OpV4b0ei",
           "name": "Targeting Scope, Standard",
           "type": "equipment",
           "quantity": 1,
@@ -1546,7 +1546,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-power-pack",
+          "id": "MRSiDzdyLU2r0XH4",
           "name": "Power Pack",
           "type": "equipment",
           "quantity": 1,
@@ -1554,7 +1554,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-binder-cuffs",
+          "id": "wTPPa6Wt18r7Kd2W",
           "name": "Binder Cuffs",
           "type": "equipment",
           "quantity": 1,
@@ -1562,7 +1562,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -1595,7 +1595,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-twi-lek",
+        "id": "u6eFgT4MKUhiWtGk",
         "name": "Twi'lek",
         "type": "species"
       },
@@ -1669,7 +1669,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-blaster-pistol",
+          "id": "ECTjm1fNJQXrOqX0",
           "name": "Blaster Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -1677,7 +1677,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-hold-out-blaster-pistol",
+          "id": "ccPNvaO1yXCoJeYR",
           "name": "Blaster Pistol, Hold-Out",
           "type": "weapon",
           "quantity": 1,
@@ -1685,7 +1685,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "computer-datacards-blank-10",
+          "id": "5k3oJ25DqIuZeGlP",
           "name": "Datacards, Blank (10)",
           "type": "equipment",
           "quantity": 1,
@@ -1693,7 +1693,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -1701,7 +1701,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "computer-datapad-standard",
+          "id": "ryw6AhJwrBcSekW6",
           "name": "Datapad",
           "type": "equipment",
           "quantity": 1,
@@ -1709,7 +1709,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-power-pack",
+          "id": "MRSiDzdyLU2r0XH4",
           "name": "Power Pack",
           "type": "equipment",
           "quantity": 1,
@@ -1717,7 +1717,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -1750,7 +1750,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-duros",
+        "id": "xX9iAZ9mIzrTz6ke",
         "name": "Duros",
         "type": "species"
       },
@@ -1835,7 +1835,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-pulse-wave-pistol",
+          "id": "lg6Quej4cRZzqtDz",
           "name": "Pulse-Wave Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -1843,7 +1843,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-power-pack",
+          "id": "MRSiDzdyLU2r0XH4",
           "name": "Power Pack",
           "type": "equipment",
           "quantity": 2,
@@ -1859,7 +1859,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-needler",
+          "id": "TLyawAeu0SojckaR",
           "name": "Needler",
           "type": "weapon",
           "quantity": 1,
@@ -1892,7 +1892,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-duros",
+        "id": "xX9iAZ9mIzrTz6ke",
         "name": "Duros",
         "type": "species"
       },
@@ -1981,7 +1981,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-rifles",
-          "id": "weapon-targeting-blaster-rifle",
+          "id": "fov2MaYsjcNaZCCf",
           "name": "Targeting Blaster Rifle",
           "type": "weapon",
           "quantity": 1,
@@ -1989,7 +1989,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-pulse-wave-pistol",
+          "id": "lg6Quej4cRZzqtDz",
           "name": "Pulse-Wave Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -1997,7 +1997,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-power-pack",
+          "id": "MRSiDzdyLU2r0XH4",
           "name": "Power Pack",
           "type": "equipment",
           "quantity": 10,
@@ -2005,7 +2005,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-hands-free-comlink",
+          "id": "q1CZBHAxWd8eI6JG",
           "name": "Comlink, Hands-Free",
           "type": "equipment",
           "quantity": 1,
@@ -2013,7 +2013,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "detect-electrobinoculars",
+          "id": "rA4Iqpmqkc73A0Jf",
           "name": "Electrobinoculars",
           "type": "equipment",
           "quantity": 1,
@@ -2047,7 +2047,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-mon-calamari",
+        "id": "PiC4rUW4S59SKu2M",
         "name": "Mon Calamari",
         "type": "species"
       },
@@ -2147,7 +2147,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-rifles",
-          "id": "weapon-sonic-rifle",
+          "id": "qc23O5VohBOyP0hi",
           "name": "Sonic Rifle",
           "type": "weapon",
           "quantity": 1,
@@ -2155,7 +2155,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "accessory-targeting-scope-standard",
+          "id": "7g7nhaj0OpV4b0ei",
           "name": "Targeting Scope, Standard",
           "type": "equipment",
           "quantity": 1,
@@ -2163,7 +2163,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-stun-pistol",
+          "id": "51nAQMw5eXLCuP6S",
           "name": "Stun Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -2171,7 +2171,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-power-pack",
+          "id": "MRSiDzdyLU2r0XH4",
           "name": "Power Pack",
           "type": "equipment",
           "quantity": 5,
@@ -2179,7 +2179,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-power-recharger",
+          "id": "qFEbPjzhw21VOqdA",
           "name": "Power Recharger",
           "type": "equipment",
           "quantity": 1,
@@ -2187,7 +2187,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-kit",
+          "id": "MeLmXnLQJL5GZUeG",
           "name": "Tool Kit",
           "type": "equipment",
           "quantity": 1,
@@ -2195,7 +2195,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-hands-free-comlink",
+          "id": "q1CZBHAxWd8eI6JG",
           "name": "Comlink, Hands-Free",
           "type": "equipment",
           "quantity": 1,
@@ -2203,7 +2203,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "survival-camouflage-poncho",
+          "id": "orMsskV5fTB3jjfS",
           "name": "Camouflage Poncho",
           "type": "equipment",
           "quantity": 1,
@@ -2236,7 +2236,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-codru-ji",
+        "id": "vyFStVtWKOq0mgzU",
         "name": "Codru-Ji",
         "type": "species"
       },
@@ -2335,7 +2335,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-rifles",
-          "id": "weapon-sporting-blaster-rifle",
+          "id": "dG5xvnLH8SGx5P9g",
           "name": "Sporting Blaster Rifle",
           "type": "weapon",
           "quantity": 1,
@@ -2343,7 +2343,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-rifles",
-          "id": "weapon-pulse-wave-rifle",
+          "id": "pCCpalNk8M5F0aDP",
           "name": "Pulse-Wave Rifle",
           "type": "weapon",
           "quantity": 1,
@@ -2351,7 +2351,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-power-pack",
+          "id": "MRSiDzdyLU2r0XH4",
           "name": "Power Pack",
           "type": "equipment",
           "quantity": 8,
@@ -2359,7 +2359,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-kit",
+          "id": "MeLmXnLQJL5GZUeG",
           "name": "Tool Kit",
           "type": "equipment",
           "quantity": 1,
@@ -2392,7 +2392,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-ithorian",
+        "id": "owSOg8T7IrYt0Aqb",
         "name": "Ithorian",
         "type": "species"
       },
@@ -2472,7 +2472,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-rifles",
-          "id": "weapon-blaster-rifle",
+          "id": "xCNUU7L7fiHXLpDJ",
           "name": "Blaster Rifle",
           "type": "weapon",
           "quantity": 1,
@@ -2480,7 +2480,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "survival-field-kit",
+          "id": "lOZskNtDIzAtESOR",
           "name": "Field Kit",
           "type": "equipment",
           "quantity": 1,
@@ -2488,7 +2488,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -2496,7 +2496,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "survival-all-temperature-cloak",
+          "id": "2CyJep5J5Qybz3fh",
           "name": "All-Temperature Cloak",
           "type": "equipment",
           "quantity": 1,
@@ -2504,7 +2504,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "survival-ration-pack",
+          "id": "j8FZy19AarfHgALu",
           "name": "Ration Pack",
           "type": "equipment",
           "quantity": 1,
@@ -2512,7 +2512,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "detect-glow-rod",
+          "id": "cMeZHfP8czBILMuk",
           "name": "Glow Rod",
           "type": "equipment",
           "quantity": 1,
@@ -2520,7 +2520,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -2528,7 +2528,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-simple",
-          "id": "weapon-vibrodagger",
+          "id": "Dq6IYko6akWdMxhm",
           "name": "Vibrodagger",
           "type": "weapon",
           "quantity": 1,
@@ -2561,7 +2561,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-bothan",
+        "id": "SJttKkYEog2Pn7Wz",
         "name": "Bothan",
         "type": "species"
       },
@@ -2646,7 +2646,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-hold-out-blaster-pistol",
+          "id": "ccPNvaO1yXCoJeYR",
           "name": "Blaster Pistol, Hold-Out",
           "type": "weapon",
           "quantity": 1,
@@ -2654,7 +2654,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-heavy-blaster-pistol",
+          "id": "8WyDvewZKxGnAw7u",
           "name": "Heavy Blaster Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -2662,7 +2662,7 @@
         },
         {
           "pack": "foundryvtt-swse.armor-light",
-          "id": "armor-thinsuit",
+          "id": "7UhzNkK7pwfd9LhU",
           "name": "Thinsuit",
           "type": "armor",
           "quantity": 1,
@@ -2670,7 +2670,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-security-kit",
+          "id": "v3CfAC5Ee1ljvPNK",
           "name": "Security Kit",
           "type": "equipment",
           "quantity": 1,
@@ -2678,7 +2678,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -2686,7 +2686,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -2719,7 +2719,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-houk",
+        "id": "dnHRllqbEFGOb6js",
         "name": "Houk",
         "type": "species"
       },
@@ -2814,7 +2814,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-rifles",
-          "id": "weapon-slugthrower-rifle",
+          "id": "O7angByMYr9ioKhz",
           "name": "Slugthrower Rifle",
           "type": "weapon",
           "quantity": 1,
@@ -2830,7 +2830,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "accessory-targeting-scope-standard",
+          "id": "7g7nhaj0OpV4b0ei",
           "name": "Targeting Scope, Standard",
           "type": "equipment",
           "quantity": 1,
@@ -2838,7 +2838,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "accessory-bandolier",
+          "id": "Baf41BDCQdJ8kpG1",
           "name": "Bandolier",
           "type": "equipment",
           "quantity": 1,
@@ -2846,7 +2846,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-model-434-deathhammer",
+          "id": "PmajZcf71BUp5030",
           "name": "Model 434 DeathHammer",
           "type": "weapon",
           "quantity": 1,
@@ -2854,7 +2854,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-power-pack",
+          "id": "MRSiDzdyLU2r0XH4",
           "name": "Power Pack",
           "type": "equipment",
           "quantity": 2,
@@ -2862,7 +2862,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-simple",
-          "id": "weapon-snap-baton",
+          "id": "dYeY0ZlOaSXhHPuH",
           "name": "Snap Baton",
           "type": "weapon",
           "quantity": 1,
@@ -2895,7 +2895,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-human",
+        "id": "kimFjli3IrxY4PLo",
         "name": "Human",
         "type": "species"
       },
@@ -2967,7 +2967,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-rifles",
-          "id": "weapon-heavy-blaster-rifle",
+          "id": "YVH5PgN2OMPI59a3",
           "name": "Heavy Blaster Rifle",
           "type": "weapon",
           "quantity": 1,
@@ -2975,7 +2975,7 @@
         },
         {
           "pack": "foundryvtt-swse.armor-light",
-          "id": "armor-blast-helmet-and-vest",
+          "id": "8qYY4Il0uJIq97rZ",
           "name": "Blast Helmet and Vest",
           "type": "armor",
           "quantity": 1,
@@ -2983,7 +2983,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "accessory-bandolier",
+          "id": "Baf41BDCQdJ8kpG1",
           "name": "Bandolier",
           "type": "equipment",
           "quantity": 1,
@@ -2991,7 +2991,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -2999,7 +2999,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -3108,7 +3108,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.armor-light",
-          "id": "armor-combat-jumpsuit",
+          "id": "DeLpCyCcV3x1Ulcv",
           "name": "Combat Jumpsuit",
           "type": "armor",
           "quantity": 1,
@@ -3116,7 +3116,7 @@
         },
         {
           "pack": "foundryvtt-swse.armor-light",
-          "id": "armor-blast-helmet-and-vest",
+          "id": "8qYY4Il0uJIq97rZ",
           "name": "Blast Helmet and Vest",
           "type": "armor",
           "quantity": 1,
@@ -3124,7 +3124,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -3132,7 +3132,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -3239,7 +3239,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-rifles",
-          "id": "weapon-blaster-rifle",
+          "id": "xCNUU7L7fiHXLpDJ",
           "name": "Blaster Rifle",
           "type": "weapon",
           "quantity": 1,
@@ -3247,7 +3247,7 @@
         },
         {
           "pack": "foundryvtt-swse.armor-light",
-          "id": "armor-blast-helmet-and-vest",
+          "id": "8qYY4Il0uJIq97rZ",
           "name": "Blast Helmet and Vest",
           "type": "armor",
           "quantity": 1,
@@ -3255,7 +3255,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -3263,7 +3263,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -3271,7 +3271,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-power-pack",
+          "id": "MRSiDzdyLU2r0XH4",
           "name": "Power Pack",
           "type": "equipment",
           "quantity": 1,
@@ -3305,7 +3305,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-sullustan",
+        "id": "a8zbeHIwxLuCw24R",
         "name": "Sullustan",
         "type": "species"
       },
@@ -3395,7 +3395,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.armor-light",
-          "id": "armor-tracker-utility-vest",
+          "id": "8u1as2AfIejSMm1A",
           "name": "Tracker Utility Vest",
           "type": "armor",
           "quantity": 1,
@@ -3403,7 +3403,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-rifles",
-          "id": "weapon-bryar-rifle",
+          "id": "v4H5alXt1UHFIheg",
           "name": "Bryar Rifle",
           "type": "weapon",
           "quantity": 1,
@@ -3411,7 +3411,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "accessory-targeting-scope-standard",
+          "id": "7g7nhaj0OpV4b0ei",
           "name": "Targeting Scope, Standard",
           "type": "equipment",
           "quantity": 1,
@@ -3419,7 +3419,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-power-pack",
+          "id": "MRSiDzdyLU2r0XH4",
           "name": "Power Pack",
           "type": "equipment",
           "quantity": 5,
@@ -3427,7 +3427,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-grenades",
-          "id": "weapon-cryoban-grenade",
+          "id": "jFg5LPr9ZRDIzMhO",
           "name": "CryoBan Grenade",
           "type": "weapon",
           "quantity": 1,
@@ -3435,7 +3435,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-grenades",
-          "id": "weapon-adhesive-grenade",
+          "id": "FzKpwv3y6XTJrrBs",
           "name": "Adhesive Grenade",
           "type": "weapon",
           "quantity": 2,
@@ -3443,7 +3443,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-grenades",
-          "id": "weapon-smoke-grenade",
+          "id": "aQmws8Wxm3AGY5y4",
           "name": "Smoke Grenade",
           "type": "weapon",
           "quantity": 1,
@@ -3476,7 +3476,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-human",
+        "id": "kimFjli3IrxY4PLo",
         "name": "Human",
         "type": "species"
       },
@@ -3523,7 +3523,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-kit",
+          "id": "MeLmXnLQJL5GZUeG",
           "name": "Tool Kit",
           "type": "equipment",
           "quantity": 1,
@@ -3531,7 +3531,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -3539,7 +3539,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -3570,7 +3570,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-human",
+        "id": "kimFjli3IrxY4PLo",
         "name": "Human",
         "type": "species"
       },
@@ -3610,7 +3610,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-rifles",
-          "id": "weapon-blaster-rifle",
+          "id": "xCNUU7L7fiHXLpDJ",
           "name": "Blaster Rifle",
           "type": "weapon",
           "quantity": 1,
@@ -3618,7 +3618,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-blaster-pistol",
+          "id": "ECTjm1fNJQXrOqX0",
           "name": "Blaster Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -3626,7 +3626,7 @@
         },
         {
           "pack": "foundryvtt-swse.armor-light",
-          "id": "armor-blast-helmet-and-vest",
+          "id": "8qYY4Il0uJIq97rZ",
           "name": "Blast Helmet and Vest",
           "type": "armor",
           "quantity": 1,
@@ -3634,7 +3634,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -3642,7 +3642,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "tool-power-pack",
+          "id": "MRSiDzdyLU2r0XH4",
           "name": "Power Pack",
           "type": "equipment",
           "quantity": 1,
@@ -3650,7 +3650,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "medical-medpac",
+          "id": "CjZxv191MTAsNsEx",
           "name": "Medpac",
           "type": "equipment",
           "quantity": 1,
@@ -3681,7 +3681,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-human",
+        "id": "kimFjli3IrxY4PLo",
         "name": "Human",
         "type": "species"
       },
@@ -3721,7 +3721,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-blaster-pistol",
+          "id": "ECTjm1fNJQXrOqX0",
           "name": "Blaster Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -3729,7 +3729,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-simple",
-          "id": "weapon-vibrodagger",
+          "id": "Dq6IYko6akWdMxhm",
           "name": "Vibrodagger",
           "type": "weapon",
           "quantity": 1,
@@ -3737,7 +3737,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -3768,7 +3768,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-human",
+        "id": "kimFjli3IrxY4PLo",
         "name": "Human",
         "type": "species"
       },
@@ -3819,7 +3819,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-hold-out-blaster-pistol",
+          "id": "ccPNvaO1yXCoJeYR",
           "name": "Blaster Pistol, Hold-Out",
           "type": "weapon",
           "quantity": 1,
@@ -3827,7 +3827,7 @@
         },
         {
           "pack": "foundryvtt-swse.equipment",
-          "id": "comms-comlink-short-range",
+          "id": "G8BEuxbUsaQZc7qq",
           "name": "Comlink, Short-Range",
           "type": "equipment",
           "quantity": 1,
@@ -3858,7 +3858,7 @@
       },
       "speciesId": {
         "pack": "foundryvtt-swse.species",
-        "id": "species-human",
+        "id": "kimFjli3IrxY4PLo",
         "name": "Human",
         "type": "species"
       },
@@ -3898,7 +3898,7 @@
       "equipment": [
         {
           "pack": "foundryvtt-swse.weapons-simple",
-          "id": "weapon-stun-baton",
+          "id": "vGh290ZvSU56TR0W",
           "name": "Stun Baton",
           "type": "weapon",
           "quantity": 1,
@@ -3906,7 +3906,7 @@
         },
         {
           "pack": "foundryvtt-swse.weapons-pistols",
-          "id": "weapon-blaster-pistol",
+          "id": "ECTjm1fNJQXrOqX0",
           "name": "Blaster Pistol",
           "type": "weapon",
           "quantity": 1,
@@ -3914,7 +3914,7 @@
         },
         {
           "pack": "foundryvtt-swse.armor-light",
-          "id": "armor-blast-helmet-and-vest",
+          "id": "8qYY4Il0uJIq97rZ",
           "name": "Blast Helmet and Vest",
           "type": "armor",
           "quantity": 1,

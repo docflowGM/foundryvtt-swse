@@ -1214,28 +1214,7 @@ export class AlliesSurfaceService {
 
 
   static async reopenCompanionSlot(actor, slotId) {
-    if (!actor || !slotId) return false;
-    let changed = false;
-    await FollowerSlotService.mutateFollowerSlots(actor, (slots) => {
-      const updated = asArray(slots).map(slot => {
-        if (slot?.id !== slotId) return slot;
-        const actorId = slotCreatedActorId(slot);
-        if (!actorId || slotLiveActor(slot)) return slot;
-        changed = true;
-        return {
-          ...slot,
-          createdActorId: null,
-          actorId: null,
-          assignedActorId: null,
-          dependentActorId: null,
-          npcActorId: null,
-          staleActorId: actorId,
-          reopenedAt: Date.now()
-        };
-      });
-      return changed ? updated : null;
-    }, { source: 'Allies.reopenCompanionSlot' });
-    return changed;
+    return FollowerSlotService.reopenStaleSlot(actor, slotId);
   }
 
   /**

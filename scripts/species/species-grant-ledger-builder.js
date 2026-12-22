@@ -19,6 +19,7 @@
  * - Phase 4: Sheet rendering and UI
  */
 
+import { findDocumentIdByContentKey } from '/systems/foundryvtt-swse/scripts/utils/compendium-content-key.js';
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { canonicalizeSkillKey, CANONICAL_SKILL_DEFS } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
 
@@ -220,7 +221,7 @@ export class SpeciesGrantLedgerBuilder {
       const pack = game?.packs?.get(`${systemId}.species`);
       if (pack) {
         try {
-          return await pack.getDocument(speciesRef);
+          return await pack.getDocument((await findDocumentIdByContentKey(pack, speciesRef)) ?? speciesRef);
         } catch (err) {
           SWSELogger.warn('[SpeciesGrantLedgerBuilder] Failed to fetch species by ID:', speciesRef, err);
           return null;

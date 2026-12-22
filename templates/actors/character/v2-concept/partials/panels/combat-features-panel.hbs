@@ -19,7 +19,7 @@
     <div class="swse-concept-command-chip"><strong>{{combatFeatures.badges.readyActionCount}}</strong><span>Actions</span></div>
     <div class="swse-concept-command-chip"><strong>{{combatFeatures.triggeredFeatures.length}}</strong><span>Triggers</span></div>
     <div class="swse-concept-command-chip"><strong>{{combatFeatures.badges.passiveAutomatedCount}}/{{combatFeatures.badges.passiveRiderCount}}</strong><span>Auto Riders</span></div>
-    <div class="swse-concept-command-chip"><strong>{{combatFeatures.badges.rageLabel}}</strong><span>Rage</span></div>
+    {{#if combatFeatures.badges.showRage}}<div class="swse-concept-command-chip" data-combat-feature-badge="rage"><strong>{{combatFeatures.badges.rageLabel}}</strong><span>Rage</span></div>{{/if}}
   </div>
 
   {{#if combatFeatures.favoriteFeatures.length}}

@@ -532,25 +532,42 @@ export async function launchFollowerProgression(ownerActor, options = {}) {
     const { getAvailableFollowerSlots } = await import(
       './adapters/follower-session-seeder.js'
     );
-    const { resolveFollowerSlotActorId, isFollowerSlotOccupied } = await import(
+    const { resolveFollowerSlotActorId, isFollowerSlotOccupied, isFollowerSlotReserved, isFollowerSlotStale } = await import(
       '/systems/foundryvtt-swse/scripts/domain/followers/follower-slot-occupancy.js'
     );
 
     const allSlots = (ownerActor.getFlag('foundryvtt-swse', 'followerSlots') || [])
       .filter(slot => !slot.dependentKind || slot.dependentKind === 'follower');
-    const availableSlots = getAvailableFollowerSlots(ownerActor);
+    const availableSlots = getAvailableFollowerSlots(ownerActor).filter(slot => !isFollowerSlotReserved(slot));
     const existingSlot = options.existingFollowerId
       ? allSlots.find(slot => resolveFollowerSlotActorId(slot) === options.existingFollowerId)
       : null;
-    const targetSlot = options.slotId
+    let targetSlot = options.slotId
       ? allSlots.find(slot => slot.id === options.slotId)
       : existingSlot || availableSlots[0];
 
-    if (!targetSlot || (!options.existingFollowerId && isFollowerSlotOccupied(targetSlot))) {
-      ui?.notifications?.warn?.(
-        `${ownerActor.name} has no available follower slots. Gain a follower-granting talent first.`
-      );
-      SWSELogger.warn('[Follower Progression] No available slot for owner');
+    // A slot still pointing at a deleted follower is recoverable, not missing: reopen it through the slot authority.
+    if (!options.existingFollowerId && (!targetSlot || isFollowerSlotOccupied(targetSlot))) {
+      const actorExists = (id) => Boolean(game.actors?.get?.(id));
+      const stale = (targetSlot && options.slotId ? [targetSlot] : allSlots)
+        .find(slot => isFollowerSlotStale(slot, actorExists) && !isFollowerSlotReserved(slot));
+      if (stale) {
+        const { FollowerSlotService } = await import('/systems/foundryvtt-swse/scripts/engine/crew/follower-slot-service.js');
+        if (await FollowerSlotService.reopenStaleSlot(ownerActor, stale.id)) {
+          ui?.notifications?.info?.('A follower slot still pointed at a deleted actor and has been reopened.');
+          targetSlot = { ...stale, createdActorId: null, actorId: null, assignedActorId: null, dependentActorId: null, npcActorId: null };
+        }
+      }
+    }
+
+    if (!targetSlot || (!options.existingFollowerId && (isFollowerSlotOccupied(targetSlot) || isFollowerSlotReserved(targetSlot)))) {
+      const reason = !allSlots.length
+        ? 'has no follower slots. Gain a follower-granting talent first.'
+        : allSlots.some(slot => isFollowerSlotReserved(slot))
+          ? 'has a follower slot reserved by another operation in progress. Try again shortly.'
+          : 'has no open follower slot: every slot is filled.';
+      ui?.notifications?.warn?.(`${ownerActor.name} ${reason}`);
+      SWSELogger.warn('[Follower Progression] No available slot for owner', { slots: allSlots });
       return;
     }
 

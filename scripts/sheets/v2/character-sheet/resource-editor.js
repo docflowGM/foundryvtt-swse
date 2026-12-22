@@ -113,23 +113,69 @@ function createResource(doc, {
   return wrapper;
 }
 
-function resolveMount(root) {
-  return root.querySelector('.sheet-header .header-center')
-    || root.querySelector('.sheet-header')
-    || root.querySelector('[data-shell-region="persistent-header"]')
-    || root.querySelector('header');
+/**
+ * Two entry points, both on the normal sheet surface only:
+ * - the character dossier gauges carry their own inputs ([data-resource-path], resource-gauge.hbs);
+ * - NPC and vehicle headers opt in to the small injected editor. Never fall back to a generic element: progression and
+ *   other hosted surfaces render inside the same sheet root and have their own headers.
+ */
+const MOUNT_SELECTOR = '[data-character-resource-mount]';
+const GAUGE_INPUT_SELECTOR = '.swse-gauge__input';
+
+function bindResourceInputs(sheet, inputs, { signal, canEdit }) {
+  let committing = false;
+  const commit = async (input) => {
+    if (!canEdit || committing || !input?.dataset?.resourcePath) return;
+    const path = input.dataset.resourcePath;
+    const value = Math.max(0, Math.trunc(number(input.value, 0)));
+    input.value = String(value);
+    const card = input.closest('.swse-v2-quick-resource, .swse-gauge');
+    card?.classList.remove('is-error');
+    card?.classList.add('is-saving');
+    committing = true;
+    try {
+      const update = { [path]: value };
+      // A GM edit of a formula-governed maximum is a documented, authorized override (reconciliation owner decision D-2).
+      if (path === OVERRIDE_KEYS.forcePointsMax && globalThis.game?.user?.isGM === true) {
+        Object.assign(update, buildOverrideUpdate('forcePointsMax', value, globalThis.game.user));
+      }
+      await ActorEngine.updateActor(sheet.actor, update);
+    } catch (error) {
+      card?.classList.add('is-error');
+      globalThis.ui?.notifications?.error?.(`Could not update ${path}: ${error?.message || error}`);
+    } finally {
+      committing = false;
+      card?.classList.remove('is-saving');
+    }
+  };
+
+  for (const input of inputs) {
+    input.disabled = !canEdit;
+    input.addEventListener('change', () => void commit(input), { signal });
+    input.addEventListener('keydown', event => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      input.blur?.();
+    }, { signal });
+  }
 }
 
 export function bindCharacterResourceEditor(sheet, root, { signal } = {}) {
   if (!sheet?.actor || !root?.querySelector) return false;
+  root.querySelector('.swse-v2-quick-resources')?.remove();
+
+  // Normal sheet surface only (chargen, level-up and every other hosted surface are excluded).
+  if ((sheet.shellSurface ?? sheet._shellSurface ?? 'sheet') !== 'sheet') return false;
+  const canEdit = sheet.isEditable !== false && sheet.actor?.isOwner !== false;
+  const gaugeInputs = Array.from(root.querySelectorAll?.(GAUGE_INPUT_SELECTOR) ?? []);
+  bindResourceInputs(sheet, gaugeInputs, { signal, canEdit });
+
+  const mount = root.querySelector(MOUNT_SELECTOR);
+  if (!mount) return gaugeInputs.length > 0;
+
   const doc = root.ownerDocument || document;
   ensureStyles(doc);
 
-  root.querySelector('.swse-v2-quick-resources')?.remove();
-  const mount = resolveMount(root);
-  if (!mount) return false;
-
-  const canEdit = sheet.isEditable !== false && sheet.actor?.isOwner !== false;
   const system = sheet.actor.system ?? {};
   const controls = doc.createElement('section');
   controls.className = 'swse-v2-quick-resources';
@@ -153,44 +199,7 @@ export function bindCharacterResourceEditor(sheet, root, { signal } = {}) {
     })
   );
   mount.appendChild(controls);
-
-  let committing = false;
-  const commit = async (input) => {
-    if (!canEdit || committing || !input?.dataset?.resourcePath) return;
-    const path = input.dataset.resourcePath;
-    const value = Math.max(0, Math.trunc(number(input.value, 0)));
-    input.value = String(value);
-    const card = input.closest('.swse-v2-quick-resource');
-    card?.classList.remove('is-error');
-    card?.classList.add('is-saving');
-    committing = true;
-    try {
-      const update = { [path]: value };
-      // A GM edit of a formula-governed maximum is a documented, authorized override (reconciliation owner decision D-2).
-      if (path === OVERRIDE_KEYS.forcePointsMax && globalThis.game?.user?.isGM === true) {
-        Object.assign(update, buildOverrideUpdate('forcePointsMax', value, globalThis.game.user));
-      }
-      await ActorEngine.updateActor(sheet.actor, update);
-    } catch (error) {
-      card?.classList.add('is-error');
-      globalThis.ui?.notifications?.error?.(`Could not update ${path}: ${error?.message || error}`);
-    } finally {
-      committing = false;
-      card?.classList.remove('is-saving');
-    }
-  };
-
-  controls.addEventListener('change', event => {
-    const input = event.target?.closest?.('[data-resource-path]');
-    if (input) void commit(input);
-  }, { signal });
-
-  controls.addEventListener('keydown', event => {
-    const input = event.target?.closest?.('[data-resource-path]');
-    if (!input || event.key !== 'Enter') return;
-    event.preventDefault();
-    input.blur?.();
-  }, { signal });
+  bindResourceInputs(sheet, Array.from(controls.children).flatMap(card => Array.from(card.children).filter(node => String(node.tagName).toLowerCase() === 'input')), { signal, canEdit });
 
   return true;
 }

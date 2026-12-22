@@ -9,6 +9,7 @@ import { loadForceDefinitions } from '/systems/foundryvtt-swse/scripts/engine/fo
 import { loadCanonicalPrerequisiteIndex } from '/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/canonical-prerequisite-index.js';
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
+import { ArchetypeRegistry } from "/systems/foundryvtt-swse/scripts/engine/archetype/archetype-registry.js";
 import { FeatureIndex } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/feature-index.js";
 import { ForceNormalizer } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/force-normalizer.js";
 import { StartingFeatureRegistrar } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/starting-feature-registrar.js";
@@ -70,6 +71,9 @@ export const SystemInitHooks = {
             SWSELogger.log('SWSE Progression Engine: System Initialization');
             SWSELogger.log('='.repeat(50));
 
+            // Archetype data depends on nothing below, so it loads alongside and is awaited before readiness is announced.
+            const archetypesLoading = ArchetypeRegistry.ensureReady();
+
             // Step -1: Run stable key migration (ensures all docs have system.key)
             await StableKeyMigration.runFullMigration();
 
@@ -104,6 +108,10 @@ export const SystemInitHooks = {
             // PHASE 4: Register rollout settings (gating, feature flags, exposure modes)
             await RolloutSettings.registerSettings();
             SWSELogger.log('Rollout settings registered');
+
+            // Suggestions only: a missing archetype file never marks progression as degraded.
+            const archetypes = await archetypesLoading;
+            if (archetypes.status !== 'ready') SWSELogger.warn(`[System Init] Archetype data ${archetypes.status}: ${archetypes.error}`);
 
             const elapsed = (performance.now() - startTime).toFixed(2);
 

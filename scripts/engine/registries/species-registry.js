@@ -31,7 +31,8 @@ import { readOptionalSpeciesAnatomy } from "/systems/foundryvtt-swse/scripts/spe
 /**
  * Internal normalized species entry
  * @typedef {Object} SpeciesRegistryEntry
- * @property {string} id - Stable identifier (usually _id from compendium)
+ * @property {string} id - Stable species key (the compendium document's legacyId, else its _id)
+ * @property {string|null} documentId - Compendium document id, used only to load the document
  * @property {string} uuid - Compendium UUID
  * @property {string} name - Human-readable name
  * @property {string} type - Always "species"
@@ -134,6 +135,7 @@ export class SpeciesRegistry {
         // Index by id - only if we have a valid id
         if (entry.id) {
           this._byId.set(entry.id, entry);
+          if (entry.documentId) this._byId.set(entry.documentId, entry);
         } else {
           SWSELogger.warn('[SpeciesRegistry] Skipping _byId index for species with missing id', {
             name: entry.name,
@@ -507,7 +509,10 @@ export class SpeciesRegistry {
     // Extract stable ID with comprehensive fallback chain.
     // Some Foundry compendium document wrappers expose id on id, some on _id,
     // and some only on the raw source object.
+    // The species key (`species-cathar`) is what rules, archetypes, population tables and saved drafts name; the document id only fetches.
+    const documentId = doc?.id ?? doc?._id ?? doc?._source?._id ?? null;
     let stableId =
+      doc?.flags?.['foundryvtt-swse']?.legacyId ??
       doc?.id ??
       doc?._id ??
       doc?._source?._id ??
@@ -547,6 +552,7 @@ export class SpeciesRegistry {
 
     const baseEntry = {
       id: stableId,
+      documentId,
       uuid: doc.uuid || null,
       name: doc.name,
       type: 'species',
@@ -752,7 +758,7 @@ export class SpeciesRegistry {
     }
 
     try {
-      return await pack.getDocument(entry.id);
+      return await pack.getDocument(entry.documentId ?? entry.id);
     } catch (err) {
       SWSELogger.warn(`[SpeciesRegistry] Failed to fetch document ${entry.id} from ${packKey}:`, err);
       return null;

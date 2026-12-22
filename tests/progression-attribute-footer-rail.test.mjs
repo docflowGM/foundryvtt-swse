@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
+
+registerFoundryPathLoader();
 
 // Offline V2 Attribute Step UI contract: one shell footer, live allocation
 // values, and no separate auto-assign/lock mechanics.

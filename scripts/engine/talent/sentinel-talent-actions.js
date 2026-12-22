@@ -1,3 +1,4 @@
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { beginContractedForcePoint, latestOwnAttackEvent, latestMeleeHitAgainst } from "/systems/foundryvtt-swse/scripts/engine/force/contracted-force-point.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
@@ -53,19 +54,7 @@ function getClassLevel(actor) {
 }
 
 function getAbilityScore(actor, key) {
-  const candidates = [
-    actor?.system?.derived?.attributes?.[key]?.value,
-    actor?.system?.derived?.attributes?.[key]?.score,
-    actor?.system?.abilities?.[key]?.value,
-    actor?.system?.abilities?.[key]?.score,
-    actor?.system?.attributes?.[key]?.value,
-    actor?.system?.attributes?.[key]?.score
-  ];
-  for (const candidate of candidates) {
-    const n = Number(candidate);
-    if (Number.isFinite(n) && n > 0) return Math.floor(n);
-  }
-  return 10;
+  return SchemaAdapters.getAbilityScore(actor, key);
 }
 
 function getBab(actor) {

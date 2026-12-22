@@ -83,3 +83,8 @@ console.log('species sample', si.contents.slice(0, 3).map(e => e._id));
 - Fail-closed purchasing: no unverified identity is ever sold; no invented ids.
 - The catalog health view names the unreliable sources for the GM.
 - Automated tests cover purchases from unaffected sources (`store-v2-*`, `store-catalog-*`).
+
+## 8. Live result supplied by the owner (Foundry 14.361), added after this investigation
+
+`weapons-pistols` / `weapon-heavy-blaster-pistol`: index id and UUID carry the slug; every document retrieval route returns `id: null, uuid: null`.
+This confirms the index-to-document identity failure for that record. The validator mechanism is still inferred. See `compendium-identity-recovery-plan.md`.

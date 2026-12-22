@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { preMigrationText } from '../tools/lib/pre-migration-view.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
@@ -36,7 +37,7 @@ const MANIFEST = {
 };
 const IDS = Object.keys(MANIFEST);
 
-const packText = readFileSync(new URL('../packs/species.db', import.meta.url), 'utf8');
+const packText = preMigrationText(readFileSync(new URL('../packs/species.db', import.meta.url), 'utf8'));
 const recs = packText.split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const find = (vid) => { for (const r of recs) for (const v of r.system.variants ?? []) if (v.id === vid) return { r, v }; return null; };
 const baseOf = (r) => { const s = r.system; return { id: r._id, name: r.name, type: 'species', category: 'species', tags: s.tags, pack: 'species', canonicalName: s.canonicalName, variants: s.variants, speed: s.speed, size: s.size, abilityScores: {}, skillBonuses: [], abilities: [], canonicalTraits: s.canonicalTraits, languages: [], naturalWeapons: [] }; };

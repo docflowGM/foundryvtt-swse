@@ -24,3 +24,17 @@ Nothing is FIXED merely because it is documented.
 | 6 | **Dark Side score above maximum** | **OWNER DECISION REQUIRED** | Not clamped: earned points are never silently removed. The tracker reports the overflow. A rules ruling is needed. |
 | 7 | **Live Foundry acceptance (v13 primary, v14 secondary)** | **LIVE ACCEPTANCE REQUIRED** | `docs/audits/pr-1254-live-acceptance-checklist.md` |
 | 8 | **Repository protection for `main`** | **OWNER DECISION REQUIRED** (settings) | `main` has no branch protection or ruleset. The documented sole-maintainer mode needs `rolling-system-validation` required and up to date, merge restricted to the owner, no bypass, and no force pushes or deletions. Only the owner can change repository settings. |
+
+## Shakedown integration, 2026-12-22 (follow-up to the table above)
+
+- Row 1: approved and done for the sources (1,229 ids, 33 packs). Existing worlds are not migrated; that needs its own plan and approval.
+- An owned weapon that is not ready is now refused before the sheet spends its Standard action. Droid part attacks, routed vehicle weapons and the attack gate itself are unchanged.
+
+| Open item | Status |
+|---|---|
+| `WPN-RNG-001`, `BG-RQ-001` (rules register) | **OWNER DECISION REQUIRED** |
+| `WPN-RNG-LIM-001`, `WPN-MOD-LIM-001`, `ABIL-DECL-LIM-001`, `REACT-ABIL-LIM-001` (rules register) | **OWNER DECISION REQUIRED** (protected-file amendments) |
+| Archetype affinity in suggestions: `system.details.class` is never written, template archetype names match no id, `PrestigeLayerRegistry` is never initialized | **OWNER DECISION REQUIRED** (changes recommendation scoring) |
+| Existing characters: missing Skill Training benefit (GM macro, reports by default), unreadable equipment journals (GM tool) | **OWNER DECISION REQUIRED** per character |
+| Elder's Knowledge, Riflemaster, Sport Hunter, Dreadful Countenance, Unleashed: prerequisite text not fully enforced | **DEFERRED** (engineering) |
+| Removed Foundry 14 roll option in protected files: `SWSEInitiative.js` (approved, #1262, waiting for its label), `enhanced-rolls.js`, `recurring-damage-engine.js`, `rolls/skills.js` (not yet approved) | **OWNER DECISION REQUIRED** |

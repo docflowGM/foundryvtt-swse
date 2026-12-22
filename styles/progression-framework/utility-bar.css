@@ -261,3 +261,99 @@
 .swse-mobile .swse-filter-field--search {
   flex: 1 1 100px;
 }
+
+/* ============================================================================
+   STEP TOOLBAR — title + actions a step supplies through getUtilityBarConfig().toolbar.
+   Sits in the utility region above the scrolling step body, replacing the step banner.
+   ============================================================================ */
+
+.progression-shell .prog-inline-utility-region[data-region="utility-bar"][data-has-toolbar] {
+  flex: 0 0 auto !important;
+  flex-direction: column;
+  align-items: stretch;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.progression-shell [data-has-toolbar] .prog-utility-bar {
+  height: auto;
+}
+
+.progression-shell .prog-step-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(80, 220, 255, 0.14);
+}
+
+.progression-shell .prog-step-toolbar__title {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.progression-shell .prog-step-toolbar__context {
+  display: block;
+  color: var(--prog-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.progression-shell .prog-step-toolbar__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 0;
+  border: 0;
+  color: var(--prog-text-heading);
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.progression-shell .prog-step-toolbar__name > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progression-shell .prog-step-toolbar__sigil {
+  flex: 0 0 auto;
+  color: var(--tree-accent, var(--prog-accent));
+}
+
+.progression-shell .prog-step-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.progression-shell .prog-step-toolbar__action {
+  width: auto;
+  min-height: 28px;
+  margin: 0;
+  padding: 3px 9px;
+  border: 1px solid rgba(80, 220, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(10, 32, 64, 0.62);
+  color: var(--prog-accent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.progression-shell .prog-step-toolbar__action:hover,
+.progression-shell .prog-step-toolbar__action:focus-visible,
+.progression-shell .prog-step-toolbar__action.is-active {
+  border-color: rgba(127, 223, 230, 0.62);
+  background: rgba(127, 223, 230, 0.16);
+}

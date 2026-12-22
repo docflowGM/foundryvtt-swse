@@ -20,7 +20,7 @@ import { ClassesDB } from "/systems/foundryvtt-swse/scripts/data/classes-db.js";
 import { TalentTreeDB } from "/systems/foundryvtt-swse/scripts/data/talent-tree-db.js";
 import { PRESTIGE_PREREQUISITES } from "/systems/foundryvtt-swse/scripts/data/prestige-prerequisites.js";
 import { SkillState } from "/systems/foundryvtt-swse/scripts/engine/progression/skills/skill-state.js";
-import { canonicalizeSkillKey } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
+import { expandClassSkillKeys } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 
 /**
@@ -212,11 +212,7 @@ export function isSkillClassEligibleForLevel(actor, skillKey, classId) {
   if (effectiveClass) {
     const effectiveClassDef = ClassesDB.byName(effectiveClass);
     if (effectiveClassDef && effectiveClassDef.classSkills && Array.isArray(effectiveClassDef.classSkills)) {
-      // Canonicalize class skills for comparison
-      const isInClassSkills = effectiveClassDef.classSkills.some(cs => {
-        const canonicalCs = canonicalizeSkillKey(cs);
-        return canonicalCs === skillKey;
-      });
+      const isInClassSkills = expandClassSkillKeys(effectiveClassDef.classSkills).includes(skillKey);
 
       if (isInClassSkills) {
         return {

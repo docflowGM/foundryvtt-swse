@@ -8,6 +8,8 @@
 // - the live pack must equal the base with exactly those declared changes applied: every other line is byte-identical, and each amended
 //   record differs only in the declared keys;
 // - the live pack's sha256 must equal the last amendment's resultingPackSha256.
+// Document ids are compared as they were before the owner-authorized document-id migration (2026-12-22); that migration is verified on its
+// own by tools/compendium-identity-map.mjs, so it is not a content amendment here.
 // Any undeclared production change fails, and so does a declared change that is not present.
 //
 // The chain only moves forward. A later correction is a new amendment entry; existing entries are never rewritten.
@@ -17,6 +19,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
+import { preMigrationText } from './lib/pre-migration-view.mjs';
 import { toCertifiedLegacyView } from './lib/certified-talent-pack-view-core.mjs';
 import { readCertifiedTalentSnapshot, CERTIFIED_SNAPSHOT_SHA256 } from './lib/talent-certification-evidence.mjs';
 
@@ -36,8 +39,8 @@ export function verifyTalentCertificationAmendments({ livePath = path.join(ROOT,
   assert.equal(gitBlob(toCertifiedLegacyView(base.toString('utf8'))), chain.base.legacyViewGitBlob, 'archived snapshot is the Phase 12 final postState');
 
   const baseLines = base.toString('utf8').split('\n');
-  const liveBytes = readLive(livePath);
-  const liveLines = liveBytes.toString('utf8').split('\n');
+  const liveBytes = preMigrationText(readLive(livePath).toString('utf8'));
+  const liveLines = liveBytes.split('\n');
   assert.equal(liveLines.length, baseLines.length, 'amendments change records in place; no record is added or removed');
 
   const expected = baseLines.map((line) => ({ line, record: null }));
