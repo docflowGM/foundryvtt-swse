@@ -1255,13 +1255,18 @@
 }
 
 .prog-intro-surface--actor-v2 .big-banner {
+  /* `inset` is a shorthand: it must precede top/left or it resets them to auto
+     and the banner collapses into the top-left corner (clipped to "SLATED"). */
+  inset: auto;
   top: 42%;
   left: 50%;
-  inset: auto;
   transform: translate(-50%, -50%);
+  white-space: nowrap;
   padding: 14px 34px;
   font-family: var(--font-display);
   font-size: 48px;
+  /* Scale with the embedded datapad width so the nowrap banner never overflows a narrow viewport. */
+  font-size: min(48px, 5.5cqi);
   letter-spacing: 0.3em;
   z-index: 14;
   opacity: 0;
@@ -3873,7 +3878,8 @@
   width: 100%;
   height: 100%;
   min-height: 0;
-  padding: 0;
+  /* Modest gutter so the splash does not touch the shell frame; not a second bezel. */
+  padding: clamp(6px, 1vh, 12px) clamp(6px, 0.8vw, 14px);
   align-items: stretch;
   justify-content: stretch;
 }
@@ -3925,6 +3931,17 @@
 .progression-shell[data-step-id="intro"] .prog-intro-surface--actor-v2 .hero {
   min-width: 0;
   overflow: hidden;
+}
+
+/* Marquee + progress stay pinned to the top; the ring/status and translation group
+   is centred in the remaining height instead of leaving the lower centre empty.
+   Auto margins are inert in the stacked (height: auto) container layouts. */
+.progression-shell[data-step-id="intro"] .prog-intro-surface--actor-v2 .hero .intro-ring-row {
+  margin-top: auto;
+}
+
+.progression-shell[data-step-id="intro"] .prog-intro-surface--actor-v2 .hero .translate {
+  margin-bottom: auto;
 }
 
 .progression-shell[data-step-id="intro"] .prog-intro-surface--actor-v2 .stage-marquee {
