@@ -14,6 +14,7 @@
  * UI (Confirm) → ProgressionFinalizer → ActorEngine → Persistence
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { buildSurveyLedgerPatch } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/finalization.js';
 import { projectActorEvidence } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/actor-evidence.js';
 import { swseLogger } from '../../../utils/logger.js';
@@ -2547,7 +2548,7 @@ export class ProgressionFinalizer {
     const out = {};
     for (const key of ['str', 'dex', 'con', 'int', 'wis', 'cha']) {
       const value = raw?.[key] ?? raw?.[{ str: 'strength', dex: 'dexterity', con: 'constitution', int: 'intelligence', wis: 'wisdom', cha: 'charisma' }[key]];
-      const fallback = actor?.system?.abilities?.[key]?.base ?? actor?.system?.abilities?.[key]?.value ?? 10;
+      const fallback = actor?.system?.attributes?.[key]?.base ?? actor?.system?.abilities?.[key]?.base ?? actor?.system?.abilities?.[key]?.value ?? 10;
       const score = Number(value?.score ?? value?.base ?? value?.value ?? value?.total ?? value ?? fallback);
       if (Number.isFinite(score)) out[key] = score;
     }
@@ -2569,7 +2570,7 @@ export class ProgressionFinalizer {
         out[key] = Number(explicitValue);
         continue;
       }
-      const base = Number(attrValues?.[key] ?? actor?.system?.abilities?.[key]?.base ?? 10) || 10;
+      const base = Number(attrValues?.[key] ?? actor?.system?.attributes?.[key]?.base ?? actor?.system?.abilities?.[key]?.base ?? 10) || 10;
       const mod = Number(speciesMods?.[key] ?? speciesMods?.[key?.toUpperCase?.()] ?? 0) || 0;
       out[key] = base + mod;
     }
@@ -2618,7 +2619,7 @@ export class ProgressionFinalizer {
     const baseMap = { jedi: 30, soldier: 30, scout: 24, noble: 18, scoundrel: 18, force_adept: 24 };
     const base = Number(classModel?.system?.base_hp ?? classModel?.system?.baseHp ?? classModel?.baseHp ?? baseMap[key] ?? 18) || 18;
     const isDroid = !!droidBuild || actor?.type === 'droid' || actor?.system?.isDroid;
-    const conMod = isDroid ? 0 : this._abilityMod(attrValues?.con ?? actor?.system?.abilities?.con?.base ?? actor?.system?.abilities?.con?.value ?? 10);
+    const conMod = isDroid ? 0 : this._abilityMod(attrValues?.con ?? SchemaAdapters.getAbilityScore(actor, 'con'));
     return { base, modifiers: conMod, total: Math.max(1, base + conMod) };
   }
 

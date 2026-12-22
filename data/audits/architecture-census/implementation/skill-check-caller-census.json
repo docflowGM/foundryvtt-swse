@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "f734b4d33f0e7603856b262f06dd705cc02ab5b8",
+ "reachabilityCommit": "124121c26ee186795c7e2218a9a7e2482349a09f",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -366,7 +366,7 @@
   },
   {
    "file": "scripts/engine/talent/sentinel-talent-actions.js",
-   "line": 350,
+   "line": 339,
    "kind": "canonicalEntry",
    "enclosing": "promptForceHaze",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -376,7 +376,7 @@
   },
   {
    "file": "scripts/engine/talent/sentinel-talent-actions.js",
-   "line": 397,
+   "line": 386,
    "kind": "canonicalEntry",
    "enclosing": "promptDampenPresence",
    "responsibility": "SKILL_CHECK_CANONICAL",

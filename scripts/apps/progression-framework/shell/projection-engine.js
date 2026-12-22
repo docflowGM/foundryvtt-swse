@@ -2,6 +2,7 @@
  * ProjectionEngine
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { swseLogger } from '../../../utils/logger.js';
 import { ProgressionContentAuthority } from '/systems/foundryvtt-swse/scripts/engine/progression/content/progression-content-authority.js';
 import { buildClassGrantLedger } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-grant-ledger-builder.js';
@@ -66,8 +67,8 @@ export class ProjectionEngine {
 
   static _projectAttributes(draftSelections, actor) {
     const attrSelection = draftSelections.attributes || {};
-    const actorAbilities = actor?.system?.abilities || {};
-    const actorAttributes = actor?.system?.attributes || {};
+    // A species in the draft adds its modifiers below, so only then start from the bare base score.
+    const speciesPending = !!ProgressionContentAuthority.resolveSpecies(draftSelections.species);
 
     const readScore = (key) => {
       const selected = attrSelection?.values?.[key] ?? attrSelection?.[key];
@@ -75,12 +76,10 @@ export class ProjectionEngine {
         return Number(selected);
       }
 
-      const actorValue = actorAbilities?.[key]?.base
-        ?? actorAbilities?.[key]?.value
-        ?? actorAbilities?.[key]?.total
-        ?? actorAttributes?.[key]?.value
-        ?? actorAttributes?.[key]?.base
-        ?? 10;
+      const base = actor?.system?.attributes?.[key]?.base;
+      const actorValue = speciesPending && Number.isFinite(Number(base ?? NaN))
+        ? base
+        : SchemaAdapters.getAbilityScore(actor, key);
 
       return Number(actorValue) || 10;
     };

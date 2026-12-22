@@ -971,24 +971,7 @@ export class ForceExecutor {
   }
 
   static _getWisdomModifier(actor) {
-    const candidates = [
-      actor?.system?.derived?.attributes?.wis?.mod,
-      actor?.system?.attributes?.wis?.mod,
-      actor?.system?.abilities?.wis?.mod,
-      actor?.system?.abilities?.wisdom?.modifier,
-      actor?.system?.attributes?.wis?.total,
-      actor?.system?.abilities?.wis?.total,
-      actor?.system?.abilities?.wis?.value,
-      actor?.system?.abilities?.wis?.base,
-      actor?.system?.abilities?.wisdom?.score
-    ];
-    for (const candidate of candidates) {
-      const n = Number(candidate);
-      if (!Number.isFinite(n)) continue;
-      if (n > 5) return Math.floor((n - 10) / 2);
-      return n;
-    }
-    return 0;
+    return SchemaAdapters.getAbilityMod(actor, 'wis');
   }
 
   static _isTelekineticPower(power, descriptors = null) {

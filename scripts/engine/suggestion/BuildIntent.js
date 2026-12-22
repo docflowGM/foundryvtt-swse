@@ -12,6 +12,7 @@
  * - Never hides options or overrides RAW legality
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { CLASS_SYNERGY_DATA } from "/systems/foundryvtt-swse/scripts/engine/suggestion/ClassSuggestionEngine.js";
 import { ArchetypeRegistry } from "/systems/foundryvtt-swse/scripts/engine/archetype/archetype-registry.js";
@@ -286,8 +287,7 @@ export class BuildIntent {
         }
         for (const key of (pendingScores && Object.keys(pendingScores).length ? [] : abilityKeys)) {
             const attr = actor.system?.attributes?.[key];
-            const ab = actor.system?.abilities?.[key];
-            const score = Number(attr?.total ?? attr?.value ?? attr?.score ?? attr ?? ab?.total ?? ab?.value ?? ab?.score ?? ab ?? 10);
+            const score = Number(attr?.total ?? attr?.value ?? attr?.score ?? SchemaAdapters.getAbilityScore(actor, key));
             if (score > highestScore) {
                 highestScore = score;
                 highestAbility = key.toLowerCase();

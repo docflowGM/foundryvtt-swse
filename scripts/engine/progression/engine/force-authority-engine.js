@@ -2,6 +2,7 @@
  * force-authority-engine.js
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { SelectionModifierHookRegistry } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/selection-modifier-hook-registry.js";
 import { ForceProvenanceEngine } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/force-provenance-engine.js";
@@ -29,7 +30,7 @@ export class ForceAuthorityEngine {
       const forceTrainingFeats = (actor.items || []).filter((i) => i.type === 'feat' && String(i.name || '').toLowerCase().includes('force training'));
       if (forceTrainingFeats.length > 0) {
         const abilityKey = this._getForceAbilityKey();
-        const abilityMod = actor.system?.abilities?.[abilityKey]?.mod ?? actor.system?.attributes?.[abilityKey]?.mod ?? 0;
+        const abilityMod = SchemaAdapters.getAbilityMod(actor, abilityKey);
         capacity += forceTrainingFeats.length * (1 + Math.max(0, abilityMod));
       }
 

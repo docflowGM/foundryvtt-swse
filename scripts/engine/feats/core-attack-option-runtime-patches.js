@@ -1,3 +1,4 @@
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { getReadiedWeapons } from "/systems/foundryvtt-swse/scripts/engine/equipment/combat-readiness.js";
 import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js";
 import {
@@ -34,23 +35,7 @@ function actorHasFeat(actor, featName) {
 }
 
 function abilityScore(actor, ability) {
-  const key = normalizeKey(ability).slice(0, 3);
-  const aliases = key === 'str' ? ['str', 'strength'] : [key];
-  for (const alias of aliases) {
-    const candidates = [
-      actor?.system?.abilities?.[alias]?.total,
-      actor?.system?.abilities?.[alias]?.value,
-      actor?.system?.attributes?.[alias]?.total,
-      actor?.system?.attributes?.[alias]?.value,
-      actor?.system?.derived?.abilities?.[alias]?.total,
-      actor?.system?.derived?.attributes?.[alias]?.total
-    ];
-    for (const value of candidates) {
-      const number = Number(value);
-      if (Number.isFinite(number)) return number;
-    }
-  }
-  return 10;
+  return SchemaAdapters.getAbilityScore(actor, normalizeKey(ability).slice(0, 3));
 }
 
 function weaponText(weapon) {

@@ -27,6 +27,7 @@
  * - Tag-driven reasoning
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { AxisAEngine } from "/systems/foundryvtt-swse/scripts/engine/suggestion/equipment/scoring/axis-a-engine.js";
 import { AxisBEngine } from "/systems/foundryvtt-swse/scripts/engine/suggestion/equipment/scoring/axis-b-engine.js";
@@ -206,7 +207,6 @@ export class WeaponScoringEngine {
    */
   static _extractCharacterContext(character) {
     const system = character.system || {};
-    const abilities = system.abilities || {};
 
     return {
       characterId: character.id,
@@ -214,12 +214,12 @@ export class WeaponScoringEngine {
 
       // Attributes (raw ability modifiers)
       attributes: {
-        str: abilities.str?.mod ?? 0,
-        dex: abilities.dex?.mod ?? 0,
-        con: abilities.con?.mod ?? 0,
-        int: abilities.int?.mod ?? 0,
-        wis: abilities.wis?.mod ?? 0,
-        cha: abilities.cha?.mod ?? 0
+        str: SchemaAdapters.getAbilityMod(character, 'str'),
+        dex: SchemaAdapters.getAbilityMod(character, 'dex'),
+        con: SchemaAdapters.getAbilityMod(character, 'con'),
+        int: SchemaAdapters.getAbilityMod(character, 'int'),
+        wis: SchemaAdapters.getAbilityMod(character, 'wis'),
+        cha: SchemaAdapters.getAbilityMod(character, 'cha')
       },
 
       // Proficiencies (soft penalty if missing, not exclusion)
@@ -303,12 +303,12 @@ export class WeaponScoringEngine {
     roles.add(primary);
 
     // High DEX suggests ranged capability
-    if ((character.system?.abilities?.dex?.mod ?? 0) >= 2) {
+    if (SchemaAdapters.getAbilityMod(character, 'dex') >= 2) {
       roles.add('ranged-capable');
     }
 
     // High STR suggests melee capability
-    if ((character.system?.abilities?.str?.mod ?? 0) >= 2) {
+    if (SchemaAdapters.getAbilityMod(character, 'str') >= 2) {
       roles.add('melee-capable');
     }
 
@@ -321,8 +321,8 @@ export class WeaponScoringEngine {
    */
   static _inferPlaystyle(character) {
     const hints = new Set();
-    const dex = character.system?.abilities?.dex?.mod ?? 0;
-    const str = character.system?.abilities?.str?.mod ?? 0;
+    const dex = SchemaAdapters.getAbilityMod(character, 'dex');
+    const str = SchemaAdapters.getAbilityMod(character, 'str');
 
     if (dex > str + 1) {
       hints.add('mobile');

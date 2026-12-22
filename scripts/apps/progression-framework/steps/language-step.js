@@ -15,6 +15,7 @@
  * - Available: valid choices not yet granted or selected
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { LanguageRegistry } from '/systems/foundryvtt-swse/scripts/registries/language-registry.js';
 import { LanguageEngine } from '/systems/foundryvtt-swse/scripts/engine/progression/engine/language-engine.js';
@@ -704,8 +705,8 @@ export class LanguageStep extends ProgressionStepPlugin {
   }
 
   _getActorAbilityRecord(actor, abilityKey = 'int') {
-    return actor?.system?.abilities?.[abilityKey]
-      || actor?.system?.attributes?.[abilityKey]
+    return actor?.system?.attributes?.[abilityKey]
+      || actor?.system?.abilities?.[abilityKey]
       || actor?.system?.stats?.abilities?.[abilityKey]
       || {};
   }
