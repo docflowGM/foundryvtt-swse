@@ -304,6 +304,12 @@ export function resolveMovement(actor, { baseSpeed, encumbrance = null, modes = 
     restrictedModes[mode] = restrict(value);
   }
 
+  // Which restriction reduced the modes (same rule for every mode): for displays without a walk speed.
+  const modeContributions = [];
+  if (armor && !armor.apply) modeContributions.push({ label: armor.info.label, applied: false, note: armor.info.note });
+  if (armor?.apply) modeContributions.push({ label: armor.label, applied: true, note: armor.note });
+  if (loadRestricted) modeContributions.push({ label: enc.label || 'Heavy load', applied: true, note: armor?.apply ? 'three-quarters speed, rounded down; applied once with the armor restriction (does not stack)' : 'three-quarters speed, rounded down' });
+
   const overloaded = enc.overloaded === true;
   const exceedsCapacity = enc.exceedsCapacity === true;
   let restriction = null;
@@ -327,6 +333,7 @@ export function resolveMovement(actor, { baseSpeed, encumbrance = null, modes = 
     exceedsCapacity,
     mode: restriction,
     contributions,
+    modeContributions,
   };
 }
 

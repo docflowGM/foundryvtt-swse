@@ -575,4 +575,4 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Not covered (recorded in the register).**
 - Hover and glide are not treated as flying under a heavy load (SPD-RD-004).
-- Species with no printed land speed: their alternate modes are not yet reduced, because the synchronous actor mirror rebuilds that speed state every prepare (SPD-LIM-001).
+- Species with no printed land speed (SPD-LIM-001): **closed 2026-12-22**, outside the protected files. The synchronous actor mirror (`character-actor.js`), the single writer of that speed state, applies the same resolver to the printed modes.

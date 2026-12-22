@@ -5985,3 +5985,12 @@ Source cited by the owner: Saga Edition Core Rulebook pp. 131–132 (Armor), 140
 - Not a rules question. The movement resolver can reduce any mode. For species with no printed land speed, the synchronous actor mirror (`character-actor.js`, `describeLandSpeed`) rebuilds the speed state on every prepare, so the asynchronous restricted modes would be overwritten.
 - Their armor and load reductions are therefore not yet displayed or enforced on alternate modes. Land-speed species are covered (`altModes`).
 - Follow-up: let the mirror keep the derived restricted modes. Status: OPEN (engineering).
+
+### SPD-LIM-001 — CLOSED 2026-12-22 (appended; entry above preserved)
+The synchronous actor mirror (`computeCharacterDerived` in `scripts/actors/v2/character-actor.js`) is the single writer of a no-land-speed species' speed state. It now runs the same movement resolver over the species' printed modes:
+- armor and heavy load reduce each mode once;
+- a heavy load blocks `fly`, and the primary mode moves to the next printed mode;
+- Juggernaut applies;
+- the overloaded contract is recorded.
+
+No walk speed is invented. No protected file changed. Test: `tests/spd-rd-001-movement-encumbrance.test.mjs` #10.

@@ -16,6 +16,8 @@ const { resolveMovement } = await import('/systems/foundryvtt-swse/scripts/engin
 const { calculateCarryingCapacity } = await import('/systems/foundryvtt-swse/scripts/utils/math-utils.js');
 const { ModifierEngine } = await import('/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js');
 const M = await import('/systems/foundryvtt-swse/scripts/sheets/v2/context/misc-column.js');
+const { computeCharacterDerived } = await import('/systems/foundryvtt-swse/scripts/actors/v2/character-actor.js');
+const { formatSpeedLine } = await import('/systems/foundryvtt-swse/scripts/species/species-movement.js');
 
 let uid = 0;
 const armorItem = (name, armorType, speedPenalty, id) => ({ id: `ar${++uid}`, type: 'armor', name, flags: id ? { core: { sourceId: `Compendium.foundryvtt-swse.armor-${armorType}.Item.${id}` } } : {},
@@ -125,4 +127,22 @@ test('other movement modes: the same restriction applies; heavy load blocks flyi
   assert.deepEqual(resolveMovement(mk(), { baseSpeed: 6, encumbrance: {}, modes: {} }).modes, {});
   const noLand = mk(); noLand.system.speciesLandSpeedUnspecified = true; noLand.system.speciesMovement = { fly: 6 };
   assert.equal((await derive(noLand))['system.derived.speed'], undefined, 'species with no printed land speed: walk speed not invented');
+});
+
+test('SPD-LIM-001: species with no printed land speed get the same reductions on their printed modes (synchronous mirror)', () => {
+  const noLand = (extra) => { const a = mk(extra); a.system.speciesLandSpeedUnspecified = true; a.system.speciesMovement = { fly: 6, swim: 10 }; a.system.derived = {}; return a; };
+  const mirror = (a) => { computeCharacterDerived(a, a.system); return a.system.derived.speed; };
+  const plain = mirror(noLand());
+  assert.deepEqual(plain.modes, { fly: 6, swim: 10 }); assert.equal(plain.walk, null, 'no land speed invented'); assert.equal(plain.mode, 'fly');
+  const armored = mirror(noLand({ items: [armorItem('m', 'medium', 2)] }));
+  assert.deepEqual(armored.modes, { fly: 4, swim: 7 }); assert.deepEqual(armored.modesBase, { fly: 6, swim: 10 });
+  assert.equal(formatSpeedLine(armored), 'Fly 4 sq (from 6), Swim 7 sq (from 10)');
+  const loaded = mirror(noLand({ items: [gear(50)] }));
+  assert.equal(loaded.modes.fly, undefined); assert.equal(loaded.modes.swim, 7); assert.equal(loaded.mode, 'swim', 'primary mode moves off the blocked fly mode');
+  assert.match(formatSpeedLine(loaded), /Fly blocked \(heavy load: cannot fly\)/);
+  assert.equal(mirror(noLand({ items: [armorItem('m', 'medium', 2), gear(50)] })).modes.swim, 7, 'armor + load applied once, not 10 -> 7 -> 5');
+  assert.deepEqual(mirror(noLand({ items: [armorItem('h', 'heavy', 2)], talents: ['Juggernaut'] })).modes, { fly: 6, swim: 10 }, 'Juggernaut (proficient)');
+  const over = mirror(noLand({ items: [gear(100)] }));
+  assert.equal(over.canRun, false); assert.equal(over.restriction.key, 'overloaded');
+  // DerivedCalculator still leaves these species alone (the mirror is the single writer).
 });

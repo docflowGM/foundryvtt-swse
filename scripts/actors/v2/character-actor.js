@@ -4,11 +4,11 @@
 // Droid configuration stays in system.droidSystems (not derived).
 
 import { actorUsesResolvedSnapshot } from '/systems/foundryvtt-swse/scripts/species/species-variant-profile.js';
-import { describeLandSpeed } from '/systems/foundryvtt-swse/scripts/species/species-movement.js';
+import { describeLandSpeed, primaryMode } from '/systems/foundryvtt-swse/scripts/species/species-movement.js';
 import combatActions from "/systems/foundryvtt-swse/data/combat-actions.json" with { type: "json" };
 import speciesTraits from "/systems/foundryvtt-swse/data/species-traits.json" with { type: "json" };
 import { FeatActionsMapper } from "/systems/foundryvtt-swse/scripts/utils/feat-actions-mapper.js";
-import { EncumbranceEngine } from "/systems/foundryvtt-swse/scripts/engine/encumbrance/EncumbranceEngine.js";
+import { EncumbranceEngine, resolveMovement } from "/systems/foundryvtt-swse/scripts/engine/encumbrance/EncumbranceEngine.js";
 import { InventoryEngine } from "/systems/foundryvtt-swse/scripts/engine/inventory/InventoryEngine.js";
 import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
 import { normalizeSkillMap } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
@@ -41,7 +41,17 @@ export function computeCharacterDerived(actor, system) {
   const baseSpeed = safeNumber(system.speed?.base ?? system.speed?.value ?? system.speed ?? system.movement?.walk ?? system.movement?.speed, 6);
   if (system.speciesLandSpeedUnspecified === true) {
     // The species prints no land speed: keep that distinct from 0 and from the default (shared movement authority).
-    system.derived.speed = { ...describeLandSpeed(system, baseSpeed), adjustment: 0 };
+    // Its printed modes get the same armor / heavy-load reductions as anyone's (owner rulings SPD-RD-001..003; SPD-LIM-001).
+    // This synchronous mirror is the only writer of this state (DerivedCalculator skips these species), so the reduction lives here.
+    const printed = describeLandSpeed(system, baseSpeed);
+    let movement = null;
+    try { movement = resolveMovement(actor, { baseSpeed: 0, modes: printed.modes }); } catch (_err) { movement = null; }
+    system.derived.speed = movement
+      ? { ...printed, modes: movement.modes, modesBase: movement.modesBase, blockedModes: movement.blockedModes,
+          mode: primaryMode(movement.modes) ?? printed.mode, adjustment: 0, runMultiplier: movement.runMultiplier, canRun: movement.canRun,
+          canFly: movement.canFly, overloaded: movement.overloaded, exceedsCapacity: movement.exceedsCapacity, restriction: movement.mode,
+          modeContributions: movement.modeContributions }
+      : { ...printed, adjustment: 0 };
   } else if (!system.derived.speed || typeof system.derived.speed !== 'object' || system.derived.speed.landSpeedSpecified === false) {
     system.derived.speed = { base: baseSpeed, total: baseSpeed, walk: baseSpeed, adjustment: 0, mode: 'walk' };
   } else {
