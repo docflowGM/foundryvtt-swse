@@ -135,6 +135,7 @@ function buildPendingFromSession(actor, progressionSession) {
     selectedSkills,
     skillRanks: {},
     grantedFeats: [],
+    attributes: draft.attributes || null,
     pendingSpeciesContext: draft.pendingSpeciesContext || null,
   };
 

@@ -987,6 +987,7 @@ export class FeatStep extends ProgressionStepPlugin {
         domains: null
       };
       pendingData.classFeatLookupKeys = this._getCurrentClassLookupKeys(shell);
+      pendingData.attributes = shell?.progressionSession?.draftSelections?.attributes || null;
       const selectedClass = characterData.classes?.[0] || shell?.committedSelections?.get?.('class') || null;
       if (selectedClass && actor) {
         const ledger = buildClassGrantLedger(actor, selectedClass, pendingData);
@@ -1350,6 +1351,7 @@ export class FeatStep extends ProgressionStepPlugin {
       selectedSkills,
       skillRanks: {},
       grantedFeats: [],
+      attributes: shell?.progressionSession?.draftSelections?.attributes || null,
       pendingSpeciesContext: shell?.progressionSession?.draftSelections?.pendingSpeciesContext || null,
     };
 

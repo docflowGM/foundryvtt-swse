@@ -24,7 +24,7 @@ import { applyCanonicalSpeciesToActor } from '/systems/foundryvtt-swse/scripts/e
 // PHASE 3: Background materialization
 import { applyCanonicalBackgroundsToActor } from '/systems/foundryvtt-swse/scripts/engine/progression/helpers/apply-canonical-backgrounds-to-actor.js';
 import { ProgressionContentAuthority } from '/systems/foundryvtt-swse/scripts/engine/progression/content/progression-content-authority.js';
-import { buildClassGrantLedger } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-grant-ledger-builder.js';
+import { buildClassGrantLedger, buildClassGrantPendingState } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-grant-ledger-builder.js';
 import { buildLevelUpEventContext } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/levelup-event-context.js';
 import { MedicalSecretRegistry } from '/systems/foundryvtt-swse/scripts/engine/progression/medical/medical-secret-registry.js';
 import { TalentDB } from '/systems/foundryvtt-swse/scripts/data/talent-db.js';
@@ -2095,13 +2095,7 @@ export class ProgressionFinalizer {
     const selectedClass = selections.class || null;
     if (!selectedClass || !actor) return false;
     try {
-      const pendingState = {
-        selectedClass,
-        selectedFeats: selections.feats || [],
-        selectedTalents: selections.talents || [],
-        selectedSkills: selections.skills || [],
-        pendingSpeciesContext: selections.pendingSpeciesContext || selections.species?.pendingContext || null,
-      };
+      const pendingState = buildClassGrantPendingState(selections, selectedClass);
       const ledger = buildClassGrantLedger(actor, selectedClass, pendingState);
       if (ledger?.forceSensitive) return true;
       const granted = [
@@ -2860,13 +2854,7 @@ export class ProgressionFinalizer {
       }
     }
 
-    const pendingState = {
-      selectedClass: clazz,
-      selectedFeats: selections.feats || [],
-      selectedTalents: selections.talents || [],
-      selectedSkills: selections.skills || [],
-      pendingSpeciesContext: selections.pendingSpeciesContext || selections.species?.pendingContext || null,
-    };
+    const pendingState = buildClassGrantPendingState(selections, clazz);
     const ledger = buildClassGrantLedger(actor, clazz, pendingState);
     const grantEntries = [
       ...(Array.isArray(ledger.grantedFeats) ? ledger.grantedFeats.map(grant => ({ ...grant, grantKind: 'feat' })) : []),

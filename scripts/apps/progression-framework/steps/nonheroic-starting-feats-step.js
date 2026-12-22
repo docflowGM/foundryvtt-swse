@@ -364,6 +364,7 @@ export class NonheroicStartingFeatsStep extends ProgressionStepPlugin {
     const trainedSkills = Array.isArray(draft.skills?.trained) ? draft.skills.trained
       : Array.isArray(draft.skills) ? draft.skills : [];
     const basePending = {
+      attributes: shell?.progressionSession?.draftSelections?.attributes || null,
       selectedClass: draft.class || shell?.committedSelections?.get?.('class') || null,
       // Current starting picks are visible so e.g. Armor Proficiency (Medium)
       // sees an already-selected Armor Proficiency (Light).
