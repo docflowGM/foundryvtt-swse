@@ -31,6 +31,7 @@ import { getStepGuidance, handleAskMentor, handleAskMentorWithPicker } from './m
 import { canonicallyOrderSelections } from '../utils/selection-ordering.js';
 import { extractDescriptionText, normalizeDetailPanelData } from '../detail-rail-normalizer.js';
 import { resolveClassModel, resolveSelectedClassFromShell, getClassBonusFeatsLookupKeys } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js';
+import { ProgressionContentAuthority } from '/systems/foundryvtt-swse/scripts/engine/progression/content/progression-content-authority.js';
 import { buildClassGrantLedger, mergeLedgerIntoPending } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-grant-ledger-builder.js';
 import { FEAT_TYPE_LABELS, getFeatTypeLabel, loadFeatBucketsMapping, normalizeFeatRuntime, normalizeFeatTypeKey } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-shape.js';
 import { swseLogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
@@ -778,6 +779,10 @@ export class FeatStep extends ProgressionStepPlugin {
       this._stripMulticlassStartingFeatPoolFromPending(pendingAbilityData, multiclassStartingFeatNames);
     }
 
+    // A multiclass starting-feat slot offers the class's options themselves (scoped proficiencies included), not catalog names.
+    const startingPool = isMulticlassStartingFeatSlot ? this._buildStartingFeatCandidates(shell) : null;
+    if (startingPool) this._allFeats = startingPool;
+
     // Build class grant ledger to identify class-granted feats that are pending.
     // Exception: RAW multiclassing lets the player CHOOSE one starting feat from
     // the new class. Those options must not be treated as already granted.
@@ -789,7 +794,7 @@ export class FeatStep extends ProgressionStepPlugin {
         || null
       );
 
-      if (selectedClass) {
+      if (selectedClass && !isMulticlassStartingFeatSlot) {
         const ledger = buildClassGrantLedger(evaluationActor || actor, selectedClass, pendingAbilityData);
         const merged = mergeLedgerIntoPending(pendingAbilityData, ledger);
 
@@ -855,7 +860,7 @@ export class FeatStep extends ProgressionStepPlugin {
           : !!slotValidation?.valid;
 
         status.isGranted = !isMulticlassStartingFeatSlot && hasFeatOwnershipName(classGrantedFeats, feat.name);
-        status.isOwned = actor.items.some(i =>
+        status.isOwned = isMulticlassStartingFeatSlot ? feat.startingFeatOwned === true : actor.items.some(i =>
           i.type === 'feat' && hasFeatOwnershipName(new Set(getFeatOwnershipKeys(i.name)), feat.name)
         );
 
@@ -886,6 +891,21 @@ export class FeatStep extends ProgressionStepPlugin {
     }
 
     return legal;
+  }
+
+  _buildStartingFeatCandidates(shell) {
+    const entitlement = this._getLevelupManifest(shell)?.multiclassStartingFeat;
+    if (!entitlement?.options?.length) return null;
+    const owned = new Set(entitlement.optionAssessments.filter(a => a.reason === 'already-owned').map(a => normalizeManifestName(a.name)));
+    return entitlement.options.map(option => {
+      const base = ProgressionContentAuthority.resolveFeat(option) || ProgressionContentAuthority.resolveFeat(option.name);
+      if (!base) return null;
+      return {
+        ...base,
+        ...(option.weaponGroup ? { id: option.id, _id: option.id, name: option.name, system: { ...(base.system || {}), ...option.system } } : {}),
+        startingFeatOwned: owned.has(normalizeManifestName(option.name)),
+      };
+    }).filter(Boolean);
   }
 
   _stripMulticlassStartingFeatPoolFromPending(pendingAbilityData, multiclassStartingFeatNames = new Set()) {
@@ -2335,7 +2355,7 @@ export class FeatStep extends ProgressionStepPlugin {
     if (nextSelection) {
       const choiceMeta = FeatChoiceResolver.getChoiceMeta(feat);
       const choiceSource = FeatChoiceResolver.inferChoiceSource(feat);
-      if (choiceMeta?.required && choiceSource !== 'grantPool') {
+      if (choiceMeta?.required && choiceSource !== 'grantPool' && !feat.system?.startingFeatLabel) {
         const pendingForChoice = this._buildPendingAbilityData(shell);
         pendingForChoice.selectedFeats = currentSlotSelections;
         const evaluationActor = await this._buildEvaluationActorForPrereqs(shell.actor, shell);

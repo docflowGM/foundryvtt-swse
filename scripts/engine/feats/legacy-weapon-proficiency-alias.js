@@ -22,6 +22,12 @@ export function legacyWeaponProficiencyChoice(name) {
   return LEGACY_WEAPON_PROFICIENCY_LABELS[String(name ?? '').trim().toLowerCase()] ?? null;
 }
 
+/** A class starting-feat label that names one weapon group ("Weapon Proficiency (Lightsabers)") -> that group, else null. */
+export function startingFeatWeaponGroup(name) {
+  const scope = /^weapon proficiency \(([^)]+)\)$/i.exec(String(name ?? '').trim())?.[1]?.toLowerCase();
+  return { 'simple weapons': 'simple', pistols: 'pistols', rifles: 'rifles', lightsabers: 'lightsabers' }[scope] ?? null;
+}
+
 /** Item data for the canonical feat carrying the explicit choice, keeping the label as the item name. */
 export function applyLegacyWeaponProficiencyChoice(itemData, label, group) {
   const data = foundry.utils.deepClone(itemData);
