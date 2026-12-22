@@ -79,6 +79,11 @@ export class ProgressionRules {
     return HouseRuleService.getBoolean('multiclassRetraining', false);
   }
 
+  /** The full starting package on a new base class needs BOTH the Enhanced Multiclass master switch and the feats toggle. */
+  static multiclassFullStartingFeatsEnabled() {
+    return this.isMulticlassEnhancedEnabled() && this.multiclassExtraStartingFeatsEnabled();
+  }
+
   static multiclassExtraStartingFeatsEnabled() {
     return HouseRuleService.getBoolean('multiclassExtraStartingFeats', false);
   }

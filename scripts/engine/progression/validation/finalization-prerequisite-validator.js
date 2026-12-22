@@ -36,6 +36,7 @@
  * ProgressionFinalizer; this validator is additive and complements them.
  */
 
+import { chosenSkillsForFeat, skillIdentity } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-shape.js';
 import { swseLogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 import { AbilityEngine } from '/systems/foundryvtt-swse/scripts/engine/abilities/AbilityEngine.js';
 import { ProgressionContentAuthority } from '/systems/foundryvtt-swse/scripts/engine/progression/content/progression-content-authority.js';
@@ -127,6 +128,7 @@ function buildPendingFromSession(actor, progressionSession) {
   const selectedSkills = trainedSkills
     .map((key) => (typeof key === 'string' ? { key } : (key?.key ? { key: key.key } : null)))
     .filter(Boolean);
+  selectedSkills.push(...chosenSkillsForFeat(characterData.feats || draft.feats, 'skill training').map((key) => ({ key })));
 
   const basePending = {
     selectedClass,
@@ -135,6 +137,7 @@ function buildPendingFromSession(actor, progressionSession) {
     selectedSkills,
     skillRanks: {},
     grantedFeats: [],
+    attributes: draft.attributes || null,
     pendingSpeciesContext: draft.pendingSpeciesContext || null,
   };
 
@@ -318,8 +321,10 @@ export async function validateFinalProgressionPrerequisites({
         details.push({ domain: domain.key, name, legal: assessment.legal === true, resolved, outcome: itemOutcome, missing, unresolved });
 
         if (assessment.legal === false && missing.length) {
-          if (resolved) {
-            // Proven illegal against resolved content — fail closed.
+          const speciesEntitlement = asArray(assessment.evaluation?.details?.speciesEntitlement);
+          if (resolved || speciesEntitlement.length) {
+            // Proven illegal against resolved content — fail closed. A missing species, species trait or droid chassis is an actor fact
+            // read from the canonical prerequisite text, so it blocks even when the content document could not be loaded.
             errors.push(`Progression finalization blocked: "${name}" is no longer legal. Missing prerequisite: ${missing.join('; ')}.`);
           } else {
             // Could not resolve the document; a hard failure here may be a content gap.
@@ -336,6 +341,24 @@ export async function validateFinalProgressionPrerequisites({
         details.push({ domain: domain.key, name, legal: false, resolved, outcome: 'EVALUATION_ERROR', missing: [], unresolved: [], error: err?.message || 'evaluation error' });
         errors.push(`Progression finalization blocked: prerequisites for ${domain.label.toLowerCase()} "${name}" could not be verified (${err?.message || 'evaluation error'}).`);
       }
+    }
+  }
+
+  // Skill Focus needs a skill that is still trained: on the actor, or by a selection in the final draft.
+  const trained = new Set((pending.selectedSkills || []).map((entry) => skillIdentity(entry.key)));
+  // Draft skills arrive as {trained:[...]}, a list, or a keyed record.
+  const drafted = getDomainEntries('skills').flatMap((entry) => (entry?.trained && Array.isArray(entry.trained) ? entry.trained : [entry]));
+  for (const entry of drafted) {
+    if (typeof entry === 'string') trained.add(skillIdentity(entry));
+    else if (entry?.key || entry?.id) trained.add(skillIdentity(entry.key || entry.id));
+    else for (const [key, value] of Object.entries(entry || {})) if (value === true || value?.trained === true) trained.add(skillIdentity(key));
+  }
+  for (const [key, skill] of Object.entries(actor.system?.skills || {})) {
+    if (skill?.trained === true) trained.add(skillIdentity(key));
+  }
+  for (const choice of chosenSkillsForFeat(getDomainEntries('feats'), 'skill focus')) {
+    if (!trained.has(skillIdentity(choice))) {
+      errors.push(`Progression finalization blocked: Skill Focus (${choice}) requires training in that skill.`);
     }
   }
 

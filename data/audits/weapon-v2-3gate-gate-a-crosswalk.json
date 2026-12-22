@@ -10,35 +10,35 @@
     "productionPacks": [
       {
         "file": "packs/weapons-exotic.db",
-        "sha256_16": "d0a127a35335af38"
+        "sha256_16": "3e687d6dd6ca329f"
       },
       {
         "file": "packs/weapons-grenades.db",
-        "sha256_16": "26c86d2f16a60377"
+        "sha256_16": "7d4edd0753c8fab3"
       },
       {
         "file": "packs/weapons-heavy.db",
-        "sha256_16": "ea31295f69073c7b"
+        "sha256_16": "434dfaf956486104"
       },
       {
         "file": "packs/weapons-lightsabers.db",
-        "sha256_16": "79c868fb63ea199d"
+        "sha256_16": "e4893107ba285fbf"
       },
       {
         "file": "packs/weapons-pistols.db",
-        "sha256_16": "e4ffac1b8cba1975"
+        "sha256_16": "3e5c0483f6b25ad1"
       },
       {
         "file": "packs/weapons-rifles.db",
-        "sha256_16": "b34308691cb60453"
+        "sha256_16": "59ccf77fd1278550"
       },
       {
         "file": "packs/weapons-simple.db",
-        "sha256_16": "2bb2a6c13a14c6cd"
+        "sha256_16": "941d9a65091864c5"
       },
       {
         "file": "packs/weapons.db",
-        "sha256_16": "8196e49ab032ab82"
+        "sha256_16": "64e784e99f7b347a"
       }
     ]
   },

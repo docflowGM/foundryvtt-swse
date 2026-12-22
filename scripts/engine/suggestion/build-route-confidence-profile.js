@@ -8,6 +8,7 @@
  * surfacing newly opened Force lanes.
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { getEquipmentLoadoutProfile, getLoadoutTagWeight } from "/systems/foundryvtt-swse/scripts/engine/suggestion/equipment-loadout-profile.js";
 
 const ROUTE_LABELS = {
@@ -398,8 +399,7 @@ function applyAttributes(profile, actor) {
   };
   for (const key of keys) {
     const attr = actor?.system?.attributes?.[key];
-    const ab = actor?.system?.abilities?.[key];
-    const score = Number(attr?.total ?? attr?.value ?? attr?.score ?? attr ?? ab?.total ?? ab?.value ?? ab?.score ?? ab ?? 10);
+    const score = Number(attr?.total ?? attr?.value ?? attr?.score ?? SchemaAdapters.getAbilityScore(actor, key));
     if (!Number.isFinite(score) || score < 14) continue;
     const weight = score >= 18 ? 0.5 : score >= 16 ? 0.38 : 0.25;
     addEvidenceForRoutes(profile, routeByAbility[key], 'support', weight, `${key.toUpperCase()} ${score}`, { attribute: key, score });

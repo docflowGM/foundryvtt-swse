@@ -106,7 +106,7 @@ Observations, not defects: the plan validator warns that several system fields a
 ## 6. Owner decisions pending (new in Phase A)
 
 - **PT-RQ-001** — starting-credit dice for Jedi, Scoundrel and Scout (register entry appended).
-- **PT-RQ-002** — conditional `*` class starting feats (register entry appended).
+- **PT-RQ-002** — conditional `*` class starting feats: ruled 2026-12-22 (conditional); D-7 fixed offline on `fix/conditional-starting-feat-grants`.
 - **Oracle source verification** — check `tools/playtest-bot/oracle/sources/core-heroic-classes.source.json` against the printed Core Rulebook, fill in page numbers, set `sourceVerified: true`. Until then no claim counts as `INDEPENDENT_SOURCE_BACKED`.
 - Whether D-7, D-8 and D-9 should be fixed (separate, reviewed production PRs; not part of this harness).
 - **PT-RQ-003** — do prerequisites apply to the multiclass starting-feat choice (B-011, B-128 took Armor Proficiency (Medium) without Light there)?

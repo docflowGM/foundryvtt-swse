@@ -424,10 +424,35 @@
                 <article class="config-card installed {{#if provisional}}is-provisional{{/if}}">
                   <span class="card-top"><span class="card-name">{{name}}</span><span class="card-cost">{{state}}</span></span>
                   <span class="card-tags"><span class="tag">{{basisLabel}}</span></span>
+                  {{#if testDetail}}<details class="wcb-v2-more"><summary>Shakedown test rulings</summary><ul>{{#each testDetail}}<li>{{this}}</li>{{/each}}</ul></details>{{/if}}
                   {{#if canRemove}}<button type="button" class="config-card__action" data-action="remove-v2-modification" data-instance-id="{{instanceId}}">Remove…</button>{{/if}}
                 </article>
                 {{/each}}
                 {{/if}}
+                {{#if modificationV2.shakedown}}
+                <h4 class="wcb-v2-heading">Shakedown testing: {{modificationV2.available.length}} modifications</h4>
+                <div class="wcb-v2-filter">
+                  <label>Find <input type="search" data-v2-search placeholder="Name, effect or book" autocomplete="off"></label>
+                  <label>Status <select data-v2-status><option value="">All</option>{{#each modificationV2.counts}}<option value="{{key}}">{{label}} ({{count}})</option>{{/each}}</select></label>
+                  <span data-v2-count role="status">{{modificationV2.tests.length}} shown</span>
+                </div>
+                <div data-v2-tests>
+                {{#each modificationV2.tests}}
+                <article class="config-card is-shakedown {{#if blockedReason}}disabled{{/if}}" data-v2-test="{{status}}" data-v2-text="{{searchText}}">
+                  <span class="card-top"><span class="card-name">{{name}}</span><span class="card-cost">{{priceLabel}}</span></span>
+                  <span class="card-desc">{{summary}}</span>
+                  <span class="card-tags"><span class="tag wcb-v2-status is-{{status}}" title="{{statusReason}}">{{statusLabel}}</span><span class="tag">{{slotLabel}}</span><span class="tag">{{procedureLabel}}</span><span class="tag">{{sourceLabel}}</span></span>
+                  {{#if blockedReason}}<span class="card-desc">{{blockedReason}}</span>{{else}}
+                  <details class="wcb-v2-more"><summary>Requirements</summary>
+                    <p>{{statusReason}}</p><p>Host: {{prerequisites}}</p>
+                    <ul>{{#each rulings}}<li>{{this}}</li>{{/each}}</ul>
+                    {{#if diagnostics.length}}<details><summary>GM diagnostics</summary><ul>{{#each diagnostics}}<li><code>{{this}}</code></li>{{/each}}</ul></details>{{/if}}
+                  </details>{{/if}}
+                  {{#if canInstall}}<button type="button" class="config-card__action" data-action="install-v2-modification" data-typed-id="{{typedDefinitionId}}">Test install…</button>{{else}}{{#unless ../modificationV2.isGM}}<span class="tag">GM installs</span>{{/unless}}{{/if}}
+                </article>
+                {{/each}}
+                </div>
+                {{else}}
                 <h4 class="wcb-v2-heading">Available (GM-adjudicated; not canonical)</h4>
                 {{#each modificationV2.available}}
                 <article class="config-card is-provisional {{#if development}}is-development{{/if}}">
@@ -445,6 +470,7 @@
                   <article class="config-card disabled"><span class="card-top"><span class="card-name">{{name}}</span>{{#if price}}<span class="card-cost">{{price}} cr</span>{{/if}}</span><span class="card-tags">{{#each reasons}}<span class="tag state negative">{{this}}</span>{{/each}}</span></article>
                   {{/each}}
                 </details>
+                {{/if}}
                 {{/if}}
               </div>
             {{/if}}

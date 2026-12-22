@@ -7,6 +7,7 @@
 //   node tools/reconcile-talent-publication-corpus.mjs            write the report
 //   node tools/reconcile-talent-publication-corpus.mjs --check    report is current and there are no blocking findings
 import fs from 'node:fs';
+import { preMigrationText } from './lib/pre-migration-view.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadCommittedManifests } from './apply-talent-phase-3c.mjs';
@@ -14,7 +15,7 @@ import { loadCommittedManifests } from './apply-talent-phase-3c.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_JSON = 'data/audits/talent-phase-3e-publication-reconciliation.json';
 const OUT_MD = 'docs/audits/talent-phase-3e-publication-reconciliation.md';
-const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = rel => preMigrationText(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const readJson = rel => JSON.parse(read(rel));
 const ndjson = rel => read(rel).split('\n').filter(Boolean).map(JSON.parse);
 
@@ -28,7 +29,7 @@ const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace
 
 export function loadInput(root = ROOT) {
   const rd = rel => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
-  const nd = rel => fs.readFileSync(path.join(root, rel), 'utf8').split('\n').filter(Boolean).map(JSON.parse);
+  const nd = rel => preMigrationText(fs.readFileSync(path.join(root, rel), 'utf8')).split('\n').filter(Boolean).map(JSON.parse);
   return {
     canonical: rd('data/canonical/talents.json'),
     manifests: loadCommittedManifests(root),

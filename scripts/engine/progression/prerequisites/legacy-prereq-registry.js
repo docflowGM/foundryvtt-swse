@@ -51,6 +51,11 @@ export function isCanonicalFeatRegistryReady() {
   }
 }
 
+/** True once the species registry is loaded and non-empty (a clause that names a species can then be recognized). */
+export function isCanonicalSpeciesRegistryReady() {
+  return SpeciesRegistry.isInitialized?.() === true && getCanonicalSpeciesEntries().length > 0;
+}
+
 export function resolveCanonicalFeatName(rawName) {
   const input = String(rawName ?? '').trim();
   if (!input) return '';
@@ -149,6 +154,57 @@ export function normalizePendingSkillKeys(selectedSkills) {
   return [];
 }
 
+/** The species chosen in the current progression draft (chargen), or null when the actor's own species applies. */
+export function getPendingSpeciesContext(pending = {}) {
+  const context = pending?.pendingSpeciesContext || pending?.speciesContext || null;
+  return context && (context.identity?.name || Array.isArray(context.traits)) ? context : null;
+}
+
+const speciesTraitKey = (value) => String(value ?? '')
+  .toLowerCase()
+  .replace(/\s+species\s+trait$/, '')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
+
+/** A metadata record counts as ownership unless it is empty, revoked or suppressed. An inactive (not activated) trait is still owned. */
+const isLiveTraitRecord = (record) => !!record && record.revoked !== true && record.suppressed !== true;
+
+/**
+ * Does the character possess a species trait ("Rage", "Shapeshift")?
+ *
+ * Evidence is the species entitlement written by apply-canonical-species-to-actor (speciesTraitIds / speciesTraits), or the pending species
+ * context while a species is being chosen. The pending species replaces the actor's previous one. An actor that predates those records is
+ * read from the canonical species record for its species. The mere presence of a metadata key is not ownership.
+ */
+export function actorHasSpeciesTrait(actor, trait, pending = {}) {
+  const wanted = speciesTraitKey(trait);
+  if (!wanted) return false;
+  const flags = actor?.flags?.['foundryvtt-swse'] ?? {};
+  const context = getPendingSpeciesContext(pending);
+  const listHas = (list) => (Array.isArray(list) ? list : []).some((entry) => (typeof entry === 'object'
+    ? isLiveTraitRecord(entry) && [entry?.id, entry?.name].some((value) => speciesTraitKey(value) === wanted)
+    : speciesTraitKey(entry) === wanted));
+
+  if (context) {
+    if (listHas(context.traits)) return true;
+  } else {
+    const records = Object.entries(flags.speciesTraits ?? {})
+      .filter(([name, record]) => speciesTraitKey(name) === wanted || speciesTraitKey(record?.id) === wanted)
+      .map(([, record]) => record);
+    if (records.length) return records.some(isLiveTraitRecord);
+    if (listHas(flags.speciesTraitIds) || listHas(actor?.system?.speciesTraits)) return true;
+    const hasEntitlementRecord = Array.isArray(flags.speciesTraitIds) || !!flags.speciesTraits || !!flags.speciesGrantManifest;
+    if (!hasEntitlementRecord && getActorSpeciesNames(actor).some((name) => listHas(SpeciesRegistry.getByName?.(name)?.canonicalTraits))) return true;
+  }
+
+  // Rage also has an actor-level unlock (RageEngine). Unless the species grant wrote it, it is an independent grant and survives a species change.
+  if (wanted === 'rage') {
+    const written = flags.speciesGrantManifest?.written ?? {};
+    return ['hasRage', 'rageUnlocked'].some((key) => flags[key] === true && !(`flags.foundryvtt-swse.${key}` in written));
+  }
+  return false;
+}
+
 export function getActorSpeciesNames(actor, pending = {}) {
   const names = new Set();
 
@@ -166,10 +222,16 @@ export function getActorSpeciesNames(actor, pending = {}) {
     }
   };
 
-  pushName(actor?.system?.species);
-  pushName(actor?.system?.species?.name);
-  pushName(actor?.system?.race);
-  pushName(actor?.system?.details?.species);
+  // A species being chosen now replaces the one the actor had.
+  const pendingContext = getPendingSpeciesContext(pending);
+  if (pendingContext?.identity?.name) {
+    pushName(pendingContext.identity.name);
+  } else {
+    pushName(actor?.system?.species);
+    pushName(actor?.system?.species?.name);
+    pushName(actor?.system?.race);
+    pushName(actor?.system?.details?.species);
+  }
   pushName(pending?.selectedSpecies);
   pushName(pending?.species);
 
@@ -197,6 +259,7 @@ export function actorMeetsMinimumSize(actor, minimumSize, pending = {}) {
   if (desiredIndex < 0) return true;
 
   const candidates = [
+    getPendingSpeciesContext(pending)?.physical?.size,
     actor?.system?.traits?.size,
     actor?.system?.size,
     actor?.system?.details?.size,

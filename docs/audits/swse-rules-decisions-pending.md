@@ -5862,6 +5862,7 @@ Given by the project owner (Doc) as an invariant of the whole feat and talent im
 - **Implementation impact:** oracle claim `feats.starting-class-feats` for Noble and Scout is reported as an unverified-oracle disagreement until ruled. Separately, playtest defect D-7 (A-002, Int 16, Linguist counted by the language step but absent from the compiled plan) is a production inconsistency under either reading; it is in the Playtest Bot defect queue and is not a rules question.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank)
 - **F05-AMEND-QS update (2026-12-16):** implementation draft prepared as P5C-RATCHET-AMEND-20 (see the ratchet document). Still no rules decision outstanding; status stays awaiting owner review of the protected diff. Resolution: pending merge.
+- **Owner ruling (2026-12-22):** both starting feats are conditional. Noble receives Linguist only with effective Intelligence 13 or higher; Scout receives Shake It Off only with effective Constitution 13 or higher and trained Endurance. No substitute benefit was stated. Implemented on branch `fix/conditional-starting-feat-grants` (status `IMPLEMENTED`, `OFFLINE_TESTED`; not `FOUNDRY_TESTED`). D-7 is addressed by the same change. PT-RQ-004 (Scout list disagreement) is not affected.
 
 ## PT-RQ-003 — Prerequisites for the multiclass starting-feat choice (registered 2026-12-16, Playtest Bot Mode B offline chains)
 - **Decision ID:** PT-RQ-003 · **Rules domain:** level-up / multiclassing · **Feature:** the starting feat a character chooses when taking a level in a new base class · **Source:** Saga Edition Core Rulebook, Chapter 3 multiclassing rules (printed page to be confirmed by the owner) · **Decision authority:** project owner
@@ -6016,3 +6017,90 @@ Hovering and gliding do not universally count as flying; use the published mecha
 - Not a rules question. A droid's speed comes from its single speed value; the locomotion type (`system.droidSystems.locomotion`: walking, wheeled, tracked, hovering, flying, …) is never consulted by derived speed.
 - Consequence: a hovering droid gets the ordinary three-quarters reduction, which matches SPD-RD-004 rule 2. A flying droid's speed is not recognised as a fly speed, so the heavy-load flight prohibition (rule 1) is **not enforced** for flying-locomotion droids.
 - Follow-up: expose the primary locomotion's mode to the movement resolver (droid-actor / DerivedCalculator) and block it like `fly`. Altitude and terrain limits for hovering remain table-resolved. Status: OPEN (engineering).
+
+## RULING-CLASS-START-FREE — Class starting feats are free and never implied by class membership (owner, 2026-12-22)
+
+- Domain: progression / class starting feats. Source cited by the owner: Star Wars Saga Edition Core Rulebook (foundation class descriptions and multiclassing).
+- Ruling: every legitimately awarded class starting feat is free and consumes no other feat entitlement. First class: all eligible starting feats. New base class, RAW: one eligible unowned starting feat. New base class with the full-grants house rule: all eligible unowned ones. Existing class and prestige entry: none. A class's published list is never ownership. Linguist needs Intelligence 13; Shake It Off needs Constitution 13 and trained Endurance; no compensating feat when they fail.
+- Implementation: PR #1265. Enforced by `tests/class-starting-feat-invariant.test.mjs`. "Full-grants house rule" is read as Enhanced Multiclass AND Full Starting Feats (the setting's own hint).
+- Not yet implemented: certification postconditions for free-grant provenance and counts.
+
+## WPN-RNG-001: BlasTech DH-23 Outback — range different from other pistols
+
+| Field | Value |
+|---|---|
+| Rules domain | Equipment / combat range |
+| Feature | BlasTech DH-23 "Outback" Blaster Pistol, range |
+| Source | *Clone Wars Campaign Guide* p. 61 (as noted in the weapon registry) |
+| Evidence | The registry note says the text describes the weapon as giving up range. The pack record also carries an older range text of "15 squares". |
+| Confirmed behavior | It is a pistol. The registry resolves its attacks with the standard Pistols bands (0–20 / 21–40 / 41–60 / 61–80). |
+| Unresolved question | Does the published entry give this pistol shorter range bands than other pistols, and if so, which? |
+| Options | None recorded: no exact number has been verified from the book. |
+| Recommended ruling | None |
+| Implementation impact | The editor, the sheet and attacks all show and use the standard Pistols bands until this is ruled. |
+
+## BG-RQ-001: which skills a background's "Knowledge (Any)" grants (opened 2026-12-22, Yarek level 1–4 review)
+
+| Field | Record |
+|---|---|
+| Decision ID | BG-RQ-001 |
+| Rules domain | Backgrounds / class skills |
+| Feature | "Knowledge (Any)" in a background's relevant skills: Academic (occupation), Alderaan Origin (planet) |
+| Source | `data/backgrounds.json` records; the printed page is not recorded there and has not been checked |
+| Evidence | The records list "Knowledge (Any)" as one relevant skill and give a number of skills to choose (Academic 1, Alderaan Origin 2). They do not say whether the player names one Knowledge skill |
+| Confirmed behavior | The player chooses from the background's relevant skills, and the chosen skill becomes a class skill |
+| Unresolved question | When the player chooses "Knowledge (Any)", do all seven Knowledge skills become class skills, or only one that the player names? |
+| Options | (a) all seven, as the Skills step already treated the choice before this change; (b) one named Knowledge skill |
+| Recommended ruling | None |
+| Implementation impact | The saved class skills now match what the Skills step already offered (a). No new choice was added. Option (b) would need a Knowledge picker in the Background step |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
+## WPN-RNG-LIM-001: range changes from installed modifications do not reach attacks (engineering limitation, 2026-12-22)
+- Not a rules question. Tech Specialist *Superior Range* stores `flags.foundryvtt-swse.rangeMultiplier` and *Superior Capacity* stores `capacityMultiplier`. Nothing reads either flag. The Modification V2 catalog has no certified operation that changes range bands or range penalties.
+- The weapon editor lists both as "Not applied automatically" and shows no modified range.
+- Applying them needs an owner-approved Phase 5C amendment. Proposal: `resolveCanonicalRange` (`scripts/items/weapon-runtime/canonical-range.js`, protected) takes an effect input from the Modification V2 effect authority, scales `bandSquares` for distance effects, and changes penalties only for penalty effects. The editor would then show the same result.
+- Before that, the rounding of scaled band boundaries needs its published rule or a ruling. Status: OPEN (engineering, protected contract).
+
+## WPN-MOD-LIM-001: Tech Specialist attack and damage traits are written into the weapon's base values (engineering limitation, 2026-12-22)
+- Not a rules question. The Tech Specialist service adds these traits to `system.attackBonus` and `system.flatDamageBonus` when installed and subtracts them on removal. The owner's 2026-12-22 direction is that installed modifications never change base statistics.
+- The editor labels these traits "Included in the base values". Converting them to derived effects needs a consumer in protected combat code and a migration of existing weapons, so nothing was changed. Status: OPEN (engineering).
+
+## RULING-EQ-HELD-IS-DRAWN — A weapon in the hand is drawn (owner, 2026-12-22)
+
+- Domain: equipment posture / attack readiness. Related: EQ-001 (its question about moving a weapon between drawn configurations stays open and deferred).
+- Ruling: a weapon legitimately occupying a hand and usable there counts as drawn/readied. Attacking with it needs no further Draw or Ready and spends no second draw action; the draw itself keeps its cost. A stowed weapon is not drawn by attacking. Illegal grips, missing hands, activation, ammunition, unresolved transactions and unreadable journals still block.
+- Implementation: `combat-readiness.js` treats an EQUIPPED weapon as ready when `heldReadyItemIds` (equipment-state-reader.js) establishes READIED for its present hands and grip. When no grip choice was recorded, the number of hands holding the weapon is the grip. No record is written.
+- Consequence recorded for review: readiness is one answer for every consumer, so a held weapon also qualifies for Full Attack, dual wielding and reactions.
+- Tests: `tests/equipment-gear-hand-workflow.test.mjs`, `tests/equipment-e4c1-wp5-combat-readiness.test.mjs`.
+
+The class wording `Knowledge(all skills, taken individually)` is not part of this question: it names every Knowledge skill.
+
+## ABIL-DECL-LIM-001: ability declarations the validators reject at registration (engineering limitation, 2026-12-22)
+- Not a rules question. When an actor owning one of these feats or talents loads, the passive or active ability validator rejects its declaration and logs a warning. 69 records in `packs/feats.db` and `packs/talents.db`.
+- Effect, from code reading: attack options, skill rules and damage riders are read from the item directly by their own consumers and do not depend on this registration. What is lost is the registration itself (rule lookup through the resolution context and active-action registration). No numeric effect was proven missing; each record would need its own check.
+- The validators and the rule-type list are protected Phase 5C files, and the feat records are certified, so neither was changed. Proposal for an owner-approved amendment: accept a declaration with no `rules` as descriptive only, and add the rule types below that already have a consumer. No type may be added for an effect nothing applies.
+
+| Rejected because | Records |
+|---|---|
+| no `rules` array | Biotech Surgery, Cybernetic Surgery, Darkness Dweller, Demoralizing Strike, Disturbing Presence, Droid Focus, Droid Shield Mastery, Duck and Cover, Experienced Medic, Fast Surge, Feat of Strength, Fleet-Footed, Force Readiness, Forceful Recovery, Hideous Visage, Implant Training, Improved Sleight of Hand, Impulsive Flight, Linguist, Mind of Reason, Multi-Grab, Opportunistic Retreat, Recovering Surge, Scavenger, Starship Designer, Stay Up, Suppression Fire, Surgical Expertise, Tactical Advantage, Tech Specialist, Turn and Burn, Unstoppable Combatant, Unswerving Resolve, Vehicle Systems Expertise, Vitality Surge |
+| rule type `ATTACK_OPTION` is not a known type | Artillery Shot, Autofire Assault, Autofire Sweep, Bantha Herder, Critical Strike, Flash and Clear, Grazing Shot, Hobbling Strike, Mechanical Martial Arts, Overwhelming Attack, Pistoleer |
+| action has no `combatActions` | Acrobatic Recovery, Close Maneuvering, Dark Side Manipulation, Exposing Strike, Grenade Defense, Heuristic Mastery, Immovable, Krath Intuition, Mobile Combatant, Resilience, Scripted Routines |
+| subtype `REFERENCE` is not supported | Mystic Mastery, Perfect Telepathy |
+| rule type `BANTHA_RUSH_PUSH_DISTANCE` is not a known type | Improved Bantha Rush |
+| rule type `THREATEN_WITH_CONCEALED_WEAPON` is not a known type | Knife Trick |
+| active subtype `REROLL` is unknown | Instinctive Attack |
+| rule type `ATTACK_OUTCOME_RIDER` is not a known type | Returning Bug |
+| rule type `GRAPPLE_SIZE_CATEGORY_BONUS` is not a known type | Stava Training |
+| active subtype `RESOURCE` is unknown | Instinctive Defense |
+| a rule carries `modifiers` | Long Haft Strike |
+| rule type `SYSTEM_ACCESS` is not a known type | Unleashed |
+| rule type `MOVEMENT_MODE_BONUS` is not a known type | Increased Agility |
+| rule type `SKILL_FORCE_POINT_DIE_UPGRADE` is not a known type | Imperceptible Liar |
+
+Status: OPEN (engineering, protected contract).
+
+## REACT-ABIL-LIM-001: one reaction reads the stale abilities block (engineering limitation, 2026-12-22)
+- Not a rules question. `scripts/engine/combat/reactions/reaction-registry.js` reads `system.abilities` before the real scores in `system.attributes`. Every other rule reader was corrected; this file is protected.
+- Proposal for an owner-approved Phase 5C amendment: read the modifier through `SchemaAdapters.getAbilityMod`, as the other readers do. Status: OPEN (engineering, protected contract).

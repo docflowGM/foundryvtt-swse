@@ -5,12 +5,12 @@
       <p class="swse-concept-panel__hint">Fortitude, Reflex, and Will totals with canonical breakdowns.</p>
     </div>
     <div class="swse-concept-ledger-row__actions">
-      <button type="button"
-              class="swse-concept-btn swse-edit-only"
+      {{#if @root.editable}}<button type="button"
+              class="swse-concept-btn"
               data-action="toggle-defenses"
               aria-expanded="false">
         Edit Defenses
-      </button>
+      </button>{{/if}}
     </div>
   </header>
 

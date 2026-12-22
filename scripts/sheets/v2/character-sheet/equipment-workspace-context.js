@@ -12,7 +12,7 @@
  * Placement eligibility is NOT computed here: it comes from the read-only coordinator plan (equipment-workspace-placement.js) on demand.
  */
 import { EncumbranceEngine } from '/systems/foundryvtt-swse/scripts/engine/encumbrance/EncumbranceEngine.js';
-import { readCombatReadiness, describeWeaponReadiness } from '/systems/foundryvtt-swse/scripts/engine/equipment/combat-readiness.js';
+import { readCombatReadiness, describeWeaponReadiness, GATE_TEXT } from '/systems/foundryvtt-swse/scripts/engine/equipment/combat-readiness.js';
 
 /** Possessions browser tabs, in display order. Droids/Vehicles are linked actors (Asset Bay association), the rest are owned Items. */
 export const WORKSPACE_TABS = Object.freeze([
@@ -80,12 +80,13 @@ function weaponStatus(row, r) {
   if (!r) return { label: wr?.stateLabel ?? 'Unknown', tone: 'neutral', reason: null };
   const tone = weaponTone(r);
   let label;
-  if (r.effectivePosture) label = POSTURE_LABEL[r.effectivePosture] ?? humanize(r.effectivePosture);
+  if (r.ready) label = POSTURE_LABEL.READIED; // held means drawn
+  else if (r.effectivePosture) label = POSTURE_LABEL[r.effectivePosture] ?? humanize(r.effectivePosture);
   else if (r.gates?.length) label = 'Withheld';
   else if (r.status === 'undeclared') label = 'Not set up';
   else label = humanize(r.status);
   // the reason is the engine's own gate / status code list; codes are shown, never reinterpreted
-  const reason = r.ready ? null : (r.gates?.length ? `Withheld: ${r.gates.map(humanize).join(', ')}` : (r.status && !['established', 'undeclared'].includes(r.status) ? `Posture ${humanize(r.status)}` : null));
+  const reason = r.ready ? null : (r.gates?.length ? `Withheld: ${r.gates.map((g) => GATE_TEXT[g] ?? humanize(g)).join('; ')}.` : (r.status && !['established', 'undeclared'].includes(r.status) ? `Posture ${humanize(r.status)}` : null));
   return { label, tone, reason };
 }
 
@@ -126,7 +127,9 @@ export function buildEquipmentWorkspace(actor, { groups = [], attackViews = new 
     if (state.droidRules?.confidence === 'CONTRADICTORY') notices.push({ tone: 'conflict', text: 'This actor carries contradictory Droid classification evidence, so no anatomy is certified and drawing a weapon is withheld.' });
     // a Droid-rules actor (NPC-type Droid Follower included) has no biological species: its anatomy is the installed-component evidence (stated above when unresolved)
     if (rd?.speciesEvidence?.status && rd.speciesEvidence.status !== 'resolved' && state.droidRules?.isDroid !== true) notices.push({ tone: 'warn', text: `Species evidence unavailable (${rd.speciesEvidence.reason ?? rd.speciesEvidence.status}); drawing a weapon is withheld until it resolves.` });
-    if (state.transactions?.journalStatus === 'invalid') notices.push({ tone: 'conflict', text: 'The equipment transaction journal is unreadable; readiness is withheld.' });
+    if (state.transactions?.journalStatus === 'invalid') notices.push(isGM
+      ? { tone: 'conflict', text: 'This character\'s equipment transaction journal is unreadable, so no weapon can be drawn or used until it is resolved.', journalAction: true }
+      : { tone: 'conflict', text: 'This character\'s weapons are unavailable until the GM resolves a problem with the equipment history.' });
     if (state.conflicts?.length) notices.push({ tone: 'conflict', text: 'Two items claim the same hand or appendage. Nothing was moved automatically; stow one of them.' });
   }
   if (!isGM) notices.push({ tone: 'info', text: 'Draw and stow are carried out by the equipment authority on a GM client. From a player client the request is refused and nothing changes.' });
@@ -166,6 +169,8 @@ export function buildEquipmentWorkspace(actor, { groups = [], attackViews = new 
       gripLabel: r?.grip?.requiredHands ? `${r.grip.requiredHands}-handed` : '',
       attackReady: r?.ready === true,
       effectivePosture: r?.effectivePosture ?? null,
+      quickDraw: isWeapon && wr?.canDrawStow === true && wr.drawn !== true && wr.needsSetup !== true,
+      canPlace: isWeapon && row.isNaturalWeapon !== true && wr?.alwaysReadied !== true,
       activated: row.activated === true,
       activationStateLabel: row.activationStateLabel || '',
       ammoLabel: attack?.ammoLabel || '',

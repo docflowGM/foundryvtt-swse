@@ -789,7 +789,14 @@ export class MentorRecommendationController {
     // Prefer the message that was actually on screen; fall back to the advice
     // it was covering. Both go back through the arbiter, so a stale message for
     // a step the player has left is dropped rather than restored.
-    const candidate = this.activeMessage ?? this.persistentRecommendation;
+    //
+    // Background suggestion work advances the revision without replacing the
+    // visible line. That line is still the current one for its step, so it is
+    // restored at the current revision; otherwise the remount would leave the
+    // template's plain text in its place. Covered advice keeps its own revision.
+    const candidate = this.activeMessage
+      ? { ...this.activeMessage, revision: this.currentRevision }
+      : this.persistentRecommendation;
     if (!candidate?.text) {
       this._trace({ result: 'reconnect-nothing-to-restore' });
       return PRESENTATION.UNAVAILABLE;
@@ -801,8 +808,7 @@ export class MentorRecommendationController {
     this.activeSignature = null;
     this.activeMessage = null;
 
-    // Replayed as-is: a candidate from a previous step or an older revision
-    // must still fail the staleness check during a remount.
+    // A line from a previous step still fails the staleness check here.
     const outcome = this.present(candidate);
     if (ACCEPTED.has(outcome)) {
       this._replayedMountId = mountId;

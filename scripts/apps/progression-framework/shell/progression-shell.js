@@ -39,6 +39,7 @@ import { ActiveStepComputer } from './active-step-computer.js';
 import { StepCategory } from '../steps/step-descriptor.js';
 import { ActionFooter } from './action-footer.js';
 import { MentorRail } from './mentor-rail.js';
+import { ShellModalController, findShellModalHost } from './shell-modal-controller.js';
 import { MentorChoiceReactionRouter } from './mentor-choice-reaction-router.js';
 import { registerMentorReactionDebug } from './mentor-reaction-debug.js';
 import { ProgressRail } from './progress-rail.js';
@@ -305,6 +306,7 @@ export class ProgressionShell extends SWSEApplicationV2 {
 
     // Selection/focus state
     this.stepData = new Map();       // stepId → step-specific state blob (DEPRECATED: use progressionSession)
+    this.modals = new ShellModalController(() => findShellModalHost(this)); // in-datapad confirmations
     this.focusedItem = null;         // item currently in details panel (single-click)
     this.committedSelections = new Map(); // DEPRECATED: use progressionSession.draftSelections
     this.buildIntent = new BuildIntent(this); // Observable build state (DEPRECATED: becomes read-only view)
@@ -373,6 +375,7 @@ export class ProgressionShell extends SWSEApplicationV2 {
     // runs once per token, not once per paint.
     this._stepDataRevision = 0;
     this._dataReadyToken = new Map();
+    this._dataReadyRoot = null;
     // Diagnostics: proves onDataReady is activation-scoped, not paint-scoped.
     this._onDataReadyCalls = 0;
     this._stepActivationToken = 0;
@@ -803,13 +806,16 @@ export class ProgressionShell extends SWSEApplicationV2 {
       return false;
     }
 
-    // Swapping innerHTML is safe here: every interactive control in the details
-    // templates is a [data-action] element, and both the plugin-action and
-    // double-click handlers are delegated from the shell root rather than bound
-    // to individual nodes, so they keep working across the swap.
+    // Swapping innerHTML is safe for [data-action] controls: the plugin-action and double-click handlers are delegated from the shell root.
+    // A step with fields that are not (the Summary step's name and level) rebinds them in afterDetailsRender().
     const scrollTop = host.scrollTop;
     host.innerHTML = html;
     host.scrollTop = scrollTop;
+    try {
+      await plugin.afterDetailsRender?.(this, host);
+    } catch (err) {
+      swseLogger.error('ProgressionShell: plugin.afterDetailsRender failed', { err });
+    }
 
     this._markFocusedRow(root);
     return true;
@@ -1142,6 +1148,13 @@ export class ProgressionShell extends SWSEApplicationV2 {
    */
   async _maybeRunOnDataReady(descriptor, plugin) {
     if (!descriptor || typeof plugin?.onDataReady !== 'function') return;
+    // Inside the holopad the hosting sheet can replace the whole surface. Listeners bound to the previous root are gone with it, so a new
+    // root hydrates once even though the step's data has not changed.
+    const root = this.getRootElement?.() ?? null;
+    if (root !== this._dataReadyRoot) {
+      this._dataReadyRoot = root;
+      this._dataReadyToken.clear();
+    }
     if (!this._shouldRunDataReady(descriptor.stepId)) return;
     try {
       this._dataReadyToken.set(descriptor.stepId, this._stepDataRevision);
@@ -2688,6 +2701,8 @@ export class ProgressionShell extends SWSEApplicationV2 {
     // Utility bar config — shared with the scoped utility updater via
     // _renderUtilityBarHtml(), which also computes this same config.
     const utilityBarConfig = currentPlugin?.getUtilityBarConfig() ?? { mode: 'minimal' };
+    // A step toolbar holds the step's title and navigation, so the saved collapse preference does not hide it.
+    const utilityBarCollapsed = this.utilityBarCollapsed && !utilityBarConfig?.toolbar;
 
     // Details panel
     ProgressionDebugCapture.log('Progression Debug', `[Render #${renderNum}] Calling renderDetailsPanel()`, {
@@ -2845,8 +2860,8 @@ export class ProgressionShell extends SWSEApplicationV2 {
         isFirstStep: this.currentStepIndex === 0,
         isLastStep: this.currentStepIndex === this.steps.length - 1,
         displayText: currentDescriptor?.reconciliationContext?.characterLevel
-          ? `Recovery Level  — Step  of `
-          : `Step  of `,
+          ? `Recovery Level ${currentDescriptor.reconciliationContext.characterLevel} — Step ${this.currentStepIndex + 1} of ${this.steps.length}`
+          : `Step ${this.currentStepIndex + 1} of ${this.steps.length}`,
         recovery: currentDescriptor?.reconciliationContext || null,
       },
 
@@ -2854,9 +2869,9 @@ export class ProgressionShell extends SWSEApplicationV2 {
       mentor: this.mentor,
       mentorCollapsed: this.mentorCollapsed,
       progressRailCollapsed: this.progressRailCollapsed,
-      utilityBarCollapsed: this.utilityBarCollapsed,
+      utilityBarCollapsed,
       summaryPanelCollapsed: this.summaryPanelCollapsed,
-      hasCollapsedTopRail: Boolean(this.mentorCollapsed || this.progressRailCollapsed || this.utilityBarCollapsed),
+      hasCollapsedTopRail: Boolean(this.mentorCollapsed || this.progressRailCollapsed || utilityBarCollapsed),
       utilityBarConfig,
 
       // Focus/selection
@@ -5478,6 +5493,9 @@ export class ProgressionShell extends SWSEApplicationV2 {
   // ---------------------------------------------------------------------------
 
   async close(options = {}) {
+    // A pending in-datapad confirmation resolves as cancelled before anything is torn down.
+    this.modals?.dismiss();
+
     // PHASE 4: durable close. Flush any pending write-behind autosave before
     // tearing down, so an unfinished session's latest draft is never lost
     // to a debounce window that never got to fire. A no-op when nothing is

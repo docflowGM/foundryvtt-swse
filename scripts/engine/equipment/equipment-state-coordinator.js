@@ -24,7 +24,7 @@ import { loadActorSpeciesProfile } from '/systems/foundryvtt-swse/scripts/engine
 import { resolveDroidRulesProfile } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-rules-profile.js';
 import { fingerprintIntent, canonicalize } from '/systems/foundryvtt-swse/scripts/engine/equipment/intent-fingerprint.js';
 import {
-  readJournal, toStored, addPreparedEntry, transitionEntry, annotateEntry, classifyTransaction, findEntry, isUnresolved, JournalError, JOURNAL_STATUS, TXN_PHASE,
+  readJournal, toStored, persistedAsWritten, proposeJournalRecovery, addPreparedEntry, transitionEntry, annotateEntry, classifyTransaction, findEntry, isUnresolved, JournalError, JOURNAL_STATUS, TXN_PHASE,
 } from '/systems/foundryvtt-swse/scripts/engine/equipment/equipment-transaction-journal.js';
 import { validateWeaponRecord, validateWeaponRecordTransition, WEAPON_RECORD_STATUS, WEAPON_OCCUPANCY_SCHEMA_VERSION } from '/systems/foundryvtt-swse/scripts/engine/equipment/weapon-record-invariants.js';
 import { EQUIPMENT_POSTURE } from '/systems/foundryvtt-swse/scripts/engine/equipment/equipment-posture.js';
@@ -146,7 +146,13 @@ async function defaultWriteItems(actor, updates) {
 }
 async function defaultWriteJournal(actor, stored) {
   const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
-  return ActorEngine.updateActor(actor, { 'flags.foundryvtt-swse.equipmentTxn': stored }, { meta: { guardKey: 'EquipmentStateCoordinator.journal' } });
+  await ActorEngine.updateActor(actor, { 'flags.foundryvtt-swse.equipmentTxn': stored }, { meta: { guardKey: 'EquipmentStateCoordinator.journal' } });
+  // a journal that does not read back as written is a failed write, not a recorded phase
+  if (!persistedAsWritten(actor.flags?.['foundryvtt-swse']?.equipmentTxn, stored)) throw new JournalError('JOURNAL_NOT_PERSISTED', 'the persisted equipment journal does not read back as written');
+}
+async function defaultWriteRecovery(actor, stored, backup) {
+  const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
+  await ActorEngine.updateActor(actor, { 'flags.foundryvtt-swse.equipmentTxn': stored, 'flags.foundryvtt-swse.equipmentTxnRecovery': backup }, { meta: { guardKey: 'EquipmentStateCoordinator.journalRecovery' } });
 }
 async function defaultResolveActionCost(actor, item, direction) {
   const { resolveActionCost } = await import('/systems/foundryvtt-swse/scripts/engine/feats/action-speed-runtime-patches.js');
@@ -185,7 +191,7 @@ async function defaultIsLightsaber(item) {
 function readDeps(deps) {
   if (deps === undefined || deps === null) return {};
   if (!isPlain(deps)) throw new EquipmentIntentError('INVALID_DEPS', 'deps must be an object');
-  for (const k of ['writeItems', 'writeJournal', 'resolveActionCost', 'spendAction', 'spendMarkerPresent', 'isLightsaber', 'resolveCombinedDrawIgnite', 'resolveBladeColor', 'isGm', 'loadSpecies', 'readOwnedPaths', 'now', 'currentUserId']) {
+  for (const k of ['writeItems', 'writeJournal', 'writeRecovery', 'resolveActionCost', 'spendAction', 'spendMarkerPresent', 'isLightsaber', 'resolveCombinedDrawIgnite', 'resolveBladeColor', 'isGm', 'loadSpecies', 'readOwnedPaths', 'now', 'currentUserId']) {
     if (deps[k] !== undefined && typeof deps[k] !== 'function') throw new EquipmentIntentError('INVALID_DEPS', `deps.${k} must be a function`);
   }
   if (deps.ledger !== undefined && !(deps.ledger instanceof Map)) throw new EquipmentIntentError('INVALID_DEPS', 'deps.ledger must be a Map');
@@ -586,6 +592,58 @@ export async function inspectEquipmentTransaction(actor, requestId, deps) {
   return deepFreeze({ found: true, journalStatus: journal.status, phase: entry.phase, unresolved: isUnresolved(entry), classification: c.classification, spend: c.spend, reasons: [...c.reasons], perItem: c.perItem.map((p) => ({ ...p })) });
 }
 
+// ------------------------------------------------------------------------------------------------------------------ journal diagnosis and recovery
+const COORDINATOR_PATHS = Object.freeze([...OWNED_PATHS, ...IGNITE_PATHS]);
+const rawJournal = (actor) => actor.flags?.['foundryvtt-swse']?.equipmentTxn;
+
+/**
+ * Read-only diagnosis of the actor's equipment journal: status, the exact validation issue, one row per stored entry and, when it is unreadable,
+ * the recovery dry run. `digest` names exactly this stored value; recoverEquipmentJournal() must be given it back. Writes nothing.
+ */
+export async function diagnoseEquipmentJournal(actor, deps) {
+  if (!actor || typeof actor !== 'object') throw new EquipmentIntentError('INVALID_ACTOR', 'actor must be an Actor-like object');
+  const d = readDeps(deps);
+  const raw = rawJournal(actor);
+  const journal = readJournal(raw);
+  const proposal = proposeJournalRecovery(raw, COORDINATOR_PATHS);
+  const readable = proposal.entries ?? journal.entries;
+  const entries = [];
+  for (const [index, e] of (Array.isArray(raw?.entries) ? raw.entries : []).entries()) {
+    const known = readable[index] ?? null;
+    const row = { index, requestId: e?.requestId ?? null, phase: e?.phase ?? null, spend: e?.spend?.state ?? null, itemIds: Array.isArray(e?.items) ? e.items.map((it) => it?.id ?? null) : [], unresolved: known ? isUnresolved(known) : null, items: known ? clone(known.items) : null, observed: null, spendMarker: null };
+    if (known) { row.observed = clone(classifyTransaction(known, await observe(actor, known, d))).classification; row.spendMarker = await markerPresent(actor, known.requestId, d); }
+    entries.push(row);
+  }
+  return deepFreeze(clone({ actorId: actor.id ?? null, status: journal.status, schemaVersion: raw?.schemaVersion ?? null, issues: journal.issues, digest: raw === undefined || raw === null ? null : fingerprintIntent(clone({ journal: canonicalize(raw) })), entries, recovery: { status: proposal.status, repaired: proposal.repaired, blockers: proposal.blockers } }));
+}
+
+/**
+ * GM-only: rewrite an unreadable journal as its proven reconstruction. The original value is kept verbatim (as a string, so no later update can
+ * alter it) with a before/after receipt. Items, action spends and transaction phases are untouched: an entry that was unresolved is still
+ * unresolved afterwards and goes through reconcileEquipmentTransaction. Without a proven reconstruction nothing is written.
+ * @param {{context?:object, digest?:string}} options `digest` from the diagnosis the GM reviewed
+ */
+export async function recoverEquipmentJournal(actor, options = {}, deps) {
+  if (!actor || typeof actor !== 'object') throw new EquipmentIntentError('INVALID_ACTOR', 'actor must be an Actor-like object');
+  const d = readDeps(deps);
+  if (options.context !== GM_LOCAL_CONTEXT) return deepFreeze({ status: 'NO_AUTHORITATIVE_EXECUTOR' });
+  if (!(d.isGm ? d.isGm() : globalThis.game?.user?.isGM === true)) return deepFreeze({ status: 'REJECTED_NOT_GM' });
+  return enqueue(actor.id, async () => {
+    const before = await diagnoseEquipmentJournal(actor, deps);
+    if (!options.digest || before.digest !== options.digest) return deepFreeze({ status: 'STALE_STATE', diagnosis: before });
+    const raw = rawJournal(actor);
+    const proposal = proposeJournalRecovery(raw, COORDINATOR_PATHS);
+    if (proposal.status !== 'recoverable') return deepFreeze({ status: proposal.status === 'not-needed' ? 'NOT_NEEDED' : 'UNRECOVERABLE', diagnosis: before });
+    const stored = toStored(proposal.entries);
+    const previous = actor.flags?.['foundryvtt-swse']?.equipmentTxnRecovery;
+    const receipt = { at: d_now(d) ?? Date.now(), by: (() => { try { return d.currentUserId ? d.currentUserId() : globalThis.game?.user?.id ?? null; } catch { return null; } })(), beforeDigest: before.digest, original: JSON.stringify(raw), recovered: JSON.stringify(stored), repairedRequestIds: proposal.repaired.map((r) => r.requestId) };
+    const backup = { receipts: [...(Array.isArray(previous?.receipts) ? clone(previous.receipts) : []), receipt] };
+    try { await (d.writeRecovery ?? defaultWriteRecovery)(actor, stored, backup); } catch (err) { return deepFreeze({ status: 'RECOVERY_WRITE_FAILED', message: err?.message ?? String(err) }); }
+    if (!persistedAsWritten(rawJournal(actor), stored)) return deepFreeze({ status: 'RECOVERY_WRITE_FAILED', message: 'The recovered journal does not read back as written.' });
+    return deepFreeze({ status: 'RECOVERED', receipt, diagnosis: await diagnoseEquipmentJournal(actor, deps) });
+  });
+}
+
 // ------------------------------------------------------------------------------------------------------------------ G36 reconciliation
 export const RECONCILE_STATUS = Object.freeze({
   REVIEW: 'REVIEW', RECONCILED: 'RECONCILED', RESOLUTION_NOT_ALLOWED: 'RESOLUTION_NOT_ALLOWED', NOT_FOUND: 'NOT_FOUND', ALREADY_RESOLVED: 'ALREADY_RESOLVED',
@@ -693,4 +751,4 @@ async function runReconcile(actor, requestId, options, deps, base) {
   return deepFreeze({ ...base, status: RECONCILE_STATUS.RECONCILED, phaseBefore: entry.phase, phaseAfter, resolved: phaseAfter === TXN_PHASE.FINALIZED || phaseAfter === TXN_PHASE.NOT_APPLIED, evidence, ...(compensation ? { compensation: note.compensation } : {}) });
 }
 
-export default { IGNITE_PATHS, planEquipmentIntent, executeEquipmentIntent, inspectEquipmentTransaction, reconcileEquipmentTransaction, RECONCILE_STATUS, RECONCILE_RESOLUTIONS, validateIntent, GM_LOCAL_CONTEXT, OUTCOME, OWNED_PATHS, INTENT_TYPES, GRIPS, EquipmentIntentError, DEFERRED_DECISION_ID };
+export default { IGNITE_PATHS, planEquipmentIntent, executeEquipmentIntent, inspectEquipmentTransaction, diagnoseEquipmentJournal, recoverEquipmentJournal, reconcileEquipmentTransaction, RECONCILE_STATUS, RECONCILE_RESOLUTIONS, validateIntent, GM_LOCAL_CONTEXT, OUTCOME, OWNED_PATHS, INTENT_TYPES, GRIPS, EquipmentIntentError, DEFERRED_DECISION_ID };

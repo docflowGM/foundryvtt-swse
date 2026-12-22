@@ -75,6 +75,8 @@ export function forceDefinitionCounts() {
 }
 
 function packIdOf(item) {
+  const legacyId = item?.flags?.['foundryvtt-swse']?.legacyId;
+  if (legacyId) return legacyId;
   for (const value of [item?._stats?.compendiumSource, item?.flags?.core?.sourceId, item?.sourceUuid, item?.uuid]) {
     const m = /Item\.([0-9a-zA-Z_]+)$/.exec(String(value ?? ''));
     if (m) return m[1];

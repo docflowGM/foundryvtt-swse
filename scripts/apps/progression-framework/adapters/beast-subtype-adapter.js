@@ -15,6 +15,7 @@
  * Hosted on nonheroic-family path, but with distinct Beast rules.
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { ProgressionSubtypeAdapter, ParticipantKind } from './progression-subtype-adapter.js';
 import { swseLogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 
@@ -66,7 +67,7 @@ export class BeastSubtypeAdapter extends ProgressionSubtypeAdapter {
       session.beastContext = {
         isBeast: true,
         beastData: actor?.flags?.['foundryvtt-swse']?.beastData || {},
-        intelligence: actor?.system?.abilities?.int?.base || 1,
+        intelligence: actor?.system?.attributes?.int?.base || actor?.system?.abilities?.int?.base || 1,
         profile: 'beast',
       };
 

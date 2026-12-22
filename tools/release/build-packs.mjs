@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { planPacks, parseNedb, prepareDocuments, expectedReadBack, EMBEDDED } from './pack-sources.mjs';
 import { buildUniversalVehiclePackSources } from '../build-universal-vehicle-pack-sources.mjs';
+import { isFoundryId } from '../lib/compendium-document-id.mjs';
 import { UNIVERSAL_VEHICLE_PACK_NAMES } from '../../scripts/domain/vehicles/universal-vehicle-pack-registry.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -59,6 +60,9 @@ async function readBack(db, collection, id) {
 
 const canonical = (v) => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([p], [q]) => (p < q ? -1 : p > q ? 1 : 0))) : x));
 
+/** Top-level ids Foundry would drop. */
+export const invalidDocumentIds = (docs) => docs.map((d) => d._id).filter((id) => !isFoundryId(id));
+
 export async function buildPacks({ out, only = null, log = console.log } = {}) {
   if (!out) throw new Error('--out <directory> is required');
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'system.json'), 'utf8'));
@@ -82,6 +86,9 @@ export async function buildPacks({ out, only = null, log = console.log } = {}) {
       const sourcePath=vehicleDocs?null:path.join(root,pack.source);
       const sourceBytes=vehicleDocs?null:fs.readFileSync(sourcePath);
       const replay=vehicleDocs?{docs:vehicleDocs,problems:[]}:parseNedb(sourceBytes.toString('utf8'));
+      // Foundry drops a document id that is not 16 alphanumeric characters, so the indexed document could never be loaded or bought
+      const invalid=invalidDocumentIds(replay.docs);
+      if(invalid.length) throw new Error(`${pack.name}: ${invalid.length} document id(s) Foundry rejects: ${invalid.slice(0,5).join(', ')}`);
       const expected=prepareDocuments(replay.docs,pack.collection);
       if(replay.problems.length||expected.problems.length)
         throw new Error(`${pack.name}: ${[...replay.problems,...expected.problems].slice(0,5).join('; ')}`);

@@ -9,6 +9,7 @@
  * - startingLevel: number (1-20, defaults to 1)
  */
 
+import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { getStepGuidance, handleAskMentor } from './mentor-step-integration.js';
 import { swseLogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
@@ -43,8 +44,11 @@ export class NameStep extends ProgressionStepPlugin {
     shell.mentor.askMentorEnabled = false;
   }
 
+  /** These controls are bound to the elements themselves, and every repaint replaces the elements, so bind them after every paint. */
+  async afterRender(shell) { return this.onDataReady(shell); }
+
   async onDataReady(shell) {
-    if (!shell.element) return;
+    if (!progressionRoot(shell)) return;
 
     // Clean up old listeners before attaching new ones
     this._renderAbort?.abort();
@@ -52,7 +56,7 @@ export class NameStep extends ProgressionStepPlugin {
     const { signal } = this._renderAbort;
 
     // Wire name input
-    const nameInput = shell.element.querySelector('.name-step-input');
+    const nameInput = progressionRoot(shell).querySelector('.name-step-input');
     if (nameInput) {
       nameInput.addEventListener('input', (e) => {
         this._characterName = e.target.value;
@@ -63,7 +67,7 @@ export class NameStep extends ProgressionStepPlugin {
     }
 
     // Wire level input
-    const levelInput = shell.element.querySelector('.name-step-level-input');
+    const levelInput = progressionRoot(shell).querySelector('.name-step-level-input');
     if (levelInput) {
       levelInput.addEventListener('input', (e) => {
         const val = parseInt(e.target.value, 10);
@@ -77,7 +81,7 @@ export class NameStep extends ProgressionStepPlugin {
     }
 
     // Wire random name button (if available)
-    const randomNameBtn = shell.element.querySelector('.name-step-random-name-btn');
+    const randomNameBtn = progressionRoot(shell).querySelector('.name-step-random-name-btn');
     if (randomNameBtn) {
       randomNameBtn.addEventListener('click', async (e) => {
         e.preventDefault();
@@ -90,7 +94,7 @@ export class NameStep extends ProgressionStepPlugin {
     }
 
     // Wire random droid name button (if available)
-    const randomDroidNameBtn = shell.element.querySelector('.name-step-random-droid-name-btn');
+    const randomDroidNameBtn = progressionRoot(shell).querySelector('.name-step-random-droid-name-btn');
     if (randomDroidNameBtn) {
       randomDroidNameBtn.addEventListener('click', async (e) => {
         e.preventDefault();

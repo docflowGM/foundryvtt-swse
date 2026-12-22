@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { preMigrationText } from '../tools/lib/pre-migration-view.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const load = relative => JSON.parse(fs.readFileSync(path.join(root, relative), 'utf8'));
-const classes = fs.readFileSync(path.join(root, 'packs/classes.db'), 'utf8')
+const classes = preMigrationText(fs.readFileSync(path.join(root, 'packs/classes.db'), 'utf8'))
   .trim().split(/\r?\n/).map(JSON.parse);
 const census = load('data/audits/class-phase-6a-structural-census.json');
 const sourceLedger = load('data/audits/class-phase-6b-prestige-source-ledger.json');

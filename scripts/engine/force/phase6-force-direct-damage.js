@@ -70,7 +70,7 @@ export function buildForceDamagePacket({ sourceActor, sourceItem, target, amount
 }
 
 async function rollFormula(formula, actor) {
-  const roll = await new Roll(formula, actor?.getRollData?.() ?? {}).evaluate({ async: true });
+  const roll = await new Roll(formula, actor?.getRollData?.() ?? {}).evaluate();
   return { roll, total: Number(roll.total) || 0 };
 }
 

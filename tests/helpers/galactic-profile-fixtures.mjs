@@ -44,7 +44,7 @@ export async function createOfflineResolvers(overrides = {}) {
     },
     speciesLookup: async ref => {
       const byName = species.filter(s => s.name === ref?.name);
-      const d = species.find(s => s._id === ref?.sourceId) ?? (byName.length === 1 ? byName[0] : null);
+      const d = species.find(s => (s.flags?.['foundryvtt-swse']?.legacyId ?? s._id) === ref?.sourceId) ?? (byName.length === 1 ? byName[0] : null);
       if (!d) return { status: 'missing' };
       return { status: 'resolved', identity: { id: d._id, name: d.name, doc: { abilityMods: d.system?.abilityMods ?? null, languages: [] } }, pendingContext: null };
     },

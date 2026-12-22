@@ -128,6 +128,8 @@ export class AbilityEngine {
       id: actor?.id ?? actor?._id ?? null,
       type: actor?.type ?? null,
       system: actor?.system ?? null,
+      // Species ownership lives in flags, so a species or trait change must produce another key.
+      flags: actor?.flags?.['foundryvtt-swse'] ?? null,
       items: Array.from(actor?.items ?? []).map(item => ({
         id: item?.id ?? item?._id ?? null,
         type: item?.type ?? null,

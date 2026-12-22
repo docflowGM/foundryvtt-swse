@@ -158,7 +158,7 @@ export class LanguageEngine {
         // SWSE language picks: native language(s) and Basic are automatic known
         // languages. Player-selectable picks are +1 per positive INT modifier plus
         // Linguist, where each Linguist instance grants max(1, 1 + INT modifier).
-        const intModLanguages = FeatGrantEntitlementResolver.getIntBonusLanguageCount(actor);
+        const intModLanguages = FeatGrantEntitlementResolver.getIntBonusLanguageCount(actor, options?.shell || null);
         const linguistBonuses = FeatGrantEntitlementResolver.totalForGrantType(actor, 'languageSlots', options);
         const pendingEntitlements = options?.progressionSession?.draftSelections?.pendingEntitlements
             || options?.shell?.progressionSession?.draftSelections?.pendingEntitlements

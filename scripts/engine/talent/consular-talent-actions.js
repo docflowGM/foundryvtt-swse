@@ -273,7 +273,7 @@ export class ConsularTalentActions {
   }
 
   static _targetInt(actor) {
-    return Number(actor?.system?.abilities?.int?.value ?? actor?.system?.attributes?.int?.value ?? actor?.system?.abilities?.int?.total ?? 10) || 10;
+    return SchemaAdapters.getAbilityScore(actor, 'int');
   }
 
   static async promptAdeptNegotiator(actor, { sourceElement = null } = {}) {

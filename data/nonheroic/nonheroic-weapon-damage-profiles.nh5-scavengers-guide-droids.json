@@ -51,7 +51,7 @@
       "weapon": {
         "printedName": "Blaster Rifle Attack",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-rifle",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.xCNUU7L7fiHXLpDJ",
         "baseSlug": "weapon-blaster-rifle",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -323,7 +323,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Rifle Attack",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-heavy-blaster-rifle",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.YVH5PgN2OMPI59a3",
         "baseSlug": "weapon-heavy-blaster-rifle",
         "basePack": "weapons-rifles",
         "baseFormula": "3d10",
@@ -433,7 +433,7 @@
       "weapon": {
         "printedName": "Missile Launcher Attack",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.weapon-missile-launcher",
+        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.5LyBF9XfiUqBaarm",
         "baseSlug": "weapon-missile-launcher",
         "basePack": "weapons-heavy",
         "baseFormula": "6d6",
@@ -1779,7 +1779,7 @@
       "weapon": {
         "printedName": "Blaster Rifle Attack",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-rifle",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.xCNUU7L7fiHXLpDJ",
         "baseSlug": "weapon-blaster-rifle",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -1890,7 +1890,7 @@
       "weapon": {
         "printedName": "Rapid Shot (Heavy Repeating Blaster)",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.weapon-heavy-repeating-blaster",
+        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.ZoBoqAGPJaqBJ6K4",
         "baseSlug": "weapon-heavy-repeating-blaster",
         "basePack": "weapons-heavy",
         "baseFormula": "3d10",
@@ -2053,7 +2053,7 @@
       "weapon": {
         "printedName": "Heavy Repeating Blaster Attack",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.weapon-heavy-repeating-blaster",
+        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.ZoBoqAGPJaqBJ6K4",
         "baseSlug": "weapon-heavy-repeating-blaster",
         "basePack": "weapons-heavy",
         "baseFormula": "3d10",
@@ -2292,7 +2292,7 @@
       "weapon": {
         "printedName": "Blaster Rifle Attack",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-rifle",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.xCNUU7L7fiHXLpDJ",
         "baseSlug": "weapon-blaster-rifle",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -2402,7 +2402,7 @@
       "weapon": {
         "printedName": "Concealed Vibrodaggers",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibrodagger",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.Dq6IYko6akWdMxhm",
         "baseSlug": "weapon-vibrodagger",
         "basePack": "weapons-simple",
         "baseFormula": "2d4",
@@ -3071,7 +3071,7 @@
       "weapon": {
         "printedName": "Blaster Cannon Attack",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.weapon-blaster-cannon",
+        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.9oPq47VJnsvQeMd2",
         "baseSlug": "weapon-blaster-cannon",
         "basePack": "weapons-heavy",
         "baseFormula": "3d12",
@@ -3186,7 +3186,7 @@
       "weapon": {
         "printedName": "Maximum Firepower",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.weapon-blaster-cannon",
+        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.9oPq47VJnsvQeMd2",
         "baseSlug": "weapon-blaster-cannon",
         "basePack": "weapons-heavy",
         "baseFormula": "3d12",
@@ -3302,7 +3302,7 @@
       "weapon": {
         "printedName": "Vibroblade Attack",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibroblade",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.T2s7m0LtKIbP3zJC",
         "baseSlug": "weapon-vibroblade",
         "basePack": "weapons-simple",
         "baseFormula": "2d6",

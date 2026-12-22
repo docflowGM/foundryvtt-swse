@@ -3628,3 +3628,11 @@
 @keyframes swse-ls-blade-energy-run {
   to { stroke-dashoffset: -64; }
 }
+
+/* Modification V2 shakedown list */
+.wcb-v2-filter { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; margin:.35rem 0 .6rem; }
+.wcb-v2-filter input[type="search"] { min-width:14rem; }
+.config-card.is-shakedown[hidden] { display:none; }
+.wcb-v2-status.is-working { border-color:var(--icw-positive); color:var(--icw-positive); }
+.wcb-v2-status.is-not-implemented { opacity:.75; }
+.wcb-v2-more ul { margin:.25rem 0 .25rem 1.1rem; padding:0; }

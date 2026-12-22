@@ -8,6 +8,7 @@
  * - stores only prompt-suppression state, never character data
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
 import { launchProgression } from "/systems/foundryvtt-swse/scripts/apps/progression-framework/progression-entry.js";
 import { ActorAbilityBridge } from "/systems/foundryvtt-swse/scripts/adapters/ActorAbilityBridge.js";
@@ -44,7 +45,7 @@ function isSupportedActor(actor) {
 }
 
 function hasUsableAbilityScores(actor) {
-  const abilities = actor?.system?.abilities ?? {};
+  const abilities = actor?.system?.attributes ?? actor?.system?.abilities ?? {};
   return Object.values(abilities).some((ability) => {
     const base = Number(ability?.base ?? ability?.value ?? ability?.score ?? 0);
     return Number.isFinite(base) && base > 0 && base !== 10;

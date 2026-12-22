@@ -125,6 +125,7 @@ function session(actor, mode, draft) {
 }
 const PRESTIGE_PREREQ_ITEMS = () => [
   item('feat', 'Martial Arts I', {}), item('feat', 'Point-Blank Shot', {}),
+  item('feat', 'Armor Proficiency (Medium)', {}), // a real Soldier holds this as a granted feat item, not through class membership
   item('talent', 'Armored Defense', { talent_tree: 'Armor Specialist' }),
 ];
 const SCENARIOS = {
@@ -141,7 +142,8 @@ const SCENARIOS = {
   },
   'multiclass (Soldier 1 + new Scout level)': () => {
     const a = levelUpActor([['Soldier', 1]]);
-    return { actor: a, state: session(a, 'levelup', { class: classSelection('Scout'), talents: [{ name: 'Acute Senses' }], survey: { hpGain: 5, hpGainResolved: true } }) };
+    // A multiclass level includes one starting feat of the new class.
+    return { actor: a, state: session(a, 'levelup', { class: classSelection('Scout'), feats: [{ name: 'Weapon Proficiency (Rifles)', system: { multiclassStartingFeat: true } }], talents: [{ name: 'Acute Senses' }], survey: { hpGain: 5, hpGainResolved: true } }) };
   },
   'prestige entry (Soldier 7 -> Elite Trooper 1, ability increases)': () => {
     // Elite Trooper's prerequisites are satisfied by owned items; the REAL finalize() rechecks them (validateFinalProgressionPrerequisites).

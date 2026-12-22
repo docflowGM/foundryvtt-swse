@@ -108,7 +108,7 @@ export class SentinelEngine {
   /**
    * Register a diagnostic layer
    * @param {string} name - Layer identifier
-   * @param {Object} layer - Layer with init() method
+   * @param {Object} layer - Layer with init() method; `enabledByDefault: false` keeps it off unless its setting is on
    */
   static registerLayer(name, layer) {
     if (this.#layers.has(name)) {
@@ -118,13 +118,14 @@ export class SentinelEngine {
 
     // Determine if layer is enabled from settings
     const settingKey = `sentinel${name.charAt(0).toUpperCase() + name.slice(1)}`;
-    let enabled = true;
+    const fallback = layer.enabledByDefault !== false;
+    let enabled = fallback;
 
     try {
-      enabled = SettingsHelper.getSafe(settingKey, true);
+      enabled = SettingsHelper.getSafe(settingKey, fallback);
     } catch {
-      // Setting may not exist yet, default to true
-      enabled = true;
+      // Setting may not exist yet
+      enabled = fallback;
     }
 
     this.#layers.set(name, {

@@ -9,6 +9,8 @@
 import { resolveArmorData } from "/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js";
 import { resolveWeaponData } from "/systems/foundryvtt-swse/scripts/items/weapon-data-resolver.js";
 import { resolveWeaponBranchFamily } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
+import { rangeInputRows, rangeSummaryHtml } from "/systems/foundryvtt-swse/scripts/items/weapon-range-profile-resolver.js";
+import { describeInstalledChanges } from "/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-effects.js";
 import { resolveEquipmentData } from "/systems/foundryvtt-swse/scripts/items/equipment-data-resolver.js";
 import { resolveFeatData } from "/systems/foundryvtt-swse/scripts/items/feat-data-resolver.js";
 import { resolveTalentData } from "/systems/foundryvtt-swse/scripts/items/talent-data-resolver.js";
@@ -229,11 +231,15 @@ function buildDcEditor({ itemType = '', forcePower = null, skill = null } = {}) 
   return null;
 }
 
-export function buildEntityDialogContext({ item, system, editable = true, baseEditable = true, actorCredits = null, actor = null, mode = "edit", dirty = false, effects = [] } = {}) {
+export function buildEntityDialogContext({ item, system, editable = true, baseEditable = true, actorCredits = null, actor = null, mode = "edit", dirty = false, effects = [], weaponRange = null } = {}) {
   const itemType = item?.type || 'equipment';
   const baseDefinition = TYPE_DEFINITIONS[itemType] ?? DEFAULT_DEFINITION;
   const armor = itemType === 'armor' ? resolveArmorData({ ...(item ?? {}), system }) : null;
-  const weapon = itemType === 'weapon' ? resolveWeaponData({ ...(item ?? {}), system }) : null;
+  const weapon = itemType === 'weapon' ? {
+    ...resolveWeaponData({ ...(item ?? {}), system }),
+    rangeInfo: weaponRange, rangeInputs: rangeInputRows(weaponRange, system), rangeSummary: rangeSummaryHtml(weaponRange),
+    installed: describeInstalledChanges({ ...(item ?? {}), system })
+  } : null;
   const equipment = itemType === 'equipment' ? resolveEquipmentData({ ...(item ?? {}), system }) : null;
   const feat = itemType === 'feat' ? resolveFeatData({ ...(item ?? {}), system }) : null;
   const talent = itemType === 'talent' ? resolveTalentData({ ...(item ?? {}), system }) : null;

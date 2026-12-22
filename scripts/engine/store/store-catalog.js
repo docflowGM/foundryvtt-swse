@@ -116,8 +116,8 @@ let _catalog = null;
 let _catalogPromise = null;
 let _catalogVersion = 0; // invalidate stale loads on explicit refresh
 
-// The canonical store packs use stable slug ids (e.g. `weapon-axe`), so the Collection key is judged by shape (a real string key, not a positional
-// index or free text), not by Foundry's random-id format. Hydration (hydrateStoreListing) independently verifies doc.id === rawId before any purchase.
+// The Collection key is judged by shape (a real string key, not a positional index or free text); that every pack id is a valid Foundry
+// document id is enforced when the packs are built. Hydration (hydrateStoreListing) independently verifies doc.id === rawId before any purchase.
 const isUsableDocumentKey = key => {
   if (typeof key !== 'string' || key.length === 0 || !Number.isNaN(Number(key))) return false;   // a positional/numeric key is not an identity
   for (const ch of key) { const c = ch.codePointAt(0); if (!((c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 45 || c === 46 || c === 95)) return false; }

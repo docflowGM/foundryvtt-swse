@@ -329,7 +329,7 @@ export class ForceExecutor {
       let roll = rollResult.roll || null;
       const total = Number(rollResult.finalTotal ?? roll?.total ?? 0) || 0;
       if (!roll && rollResult.isTakeX) {
-        roll = await new Roll(String(total), actor.getRollData?.() ?? {}).evaluate({ async: true });
+        roll = await new Roll(String(total), actor.getRollData?.() ?? {}).evaluate();
         roll.options = { ...(roll.options || {}), isTakeX: true, takeXValue: 10, checkMode: 'take10' };
       }
       if (!roll) throw new Error(rollResult.error || 'Force power roll failed');
@@ -971,24 +971,7 @@ export class ForceExecutor {
   }
 
   static _getWisdomModifier(actor) {
-    const candidates = [
-      actor?.system?.derived?.attributes?.wis?.mod,
-      actor?.system?.attributes?.wis?.mod,
-      actor?.system?.abilities?.wis?.mod,
-      actor?.system?.abilities?.wisdom?.modifier,
-      actor?.system?.attributes?.wis?.total,
-      actor?.system?.abilities?.wis?.total,
-      actor?.system?.abilities?.wis?.value,
-      actor?.system?.abilities?.wis?.base,
-      actor?.system?.abilities?.wisdom?.score
-    ];
-    for (const candidate of candidates) {
-      const n = Number(candidate);
-      if (!Number.isFinite(n)) continue;
-      if (n > 5) return Math.floor((n - 10) / 2);
-      return n;
-    }
-    return 0;
+    return SchemaAdapters.getAbilityMod(actor, 'wis');
   }
 
   static _isTelekineticPower(power, descriptors = null) {

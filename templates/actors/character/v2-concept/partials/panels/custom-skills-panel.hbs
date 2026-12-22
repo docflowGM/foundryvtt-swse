@@ -1,5 +1,5 @@
 {{#if conceptLayout.skills.customEntries.length}}
-<section class="swse-concept-panel swse-concept-panel--ledger">
+<section class="swse-concept-panel swse-concept-panel--ledger swse-concept-custom-skills">
   <header class="swse-concept-panel__header">
     <div>
       <h3 class="swse-concept-panel__title">Custom Skills</h3>
@@ -9,7 +9,7 @@
 
   <div class="swse-concept-ledger">
     {{#each conceptLayout.skills.customEntries as |skill|}}
-      <article class="swse-concept-ledger-row">
+      <article class="swse-concept-ledger-row swse-concept-custom-skill-row" data-label="{{skill.label}}" data-total="{{skill.total}}" data-trained="{{#if skill.trained}}true{{else}}false{{/if}}" data-focused="{{#if skill.focused}}true{{else}}false{{/if}}" data-ability="{{skill.ability}}">
         <div class="swse-concept-ledger-row__main">
           <div class="swse-concept-ledger-row__title">{{skill.label}}</div>
           <div class="swse-concept-ledger-row__meta">

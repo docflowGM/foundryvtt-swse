@@ -85,9 +85,7 @@ export class BuildAnalysisEngine {
   static async detectEmergentArchetype(actor, confidenceThreshold = 60) {
     try {
       // Initialize registries if needed
-      if (!ArchetypeRegistry.isInitialized?.()) {
-        await ArchetypeRegistry.initialize();
-      }
+      await ArchetypeRegistry.ensureReady();
 
       if (!ArchetypeTrendRegistry.isInitialized()) {
         await ArchetypeTrendRegistry.initialize();

@@ -17,11 +17,35 @@
  * - All AbilityEngine calls receive the grant ledger in pending object
  */
 
-import { getClassAutoGrants } from '/systems/foundryvtt-swse/scripts/engine/progression/engine/autogrants/class-autogrants.js';
+import { getClassAutoGrants, receivesClassStartingPackage } from '/systems/foundryvtt-swse/scripts/engine/progression/engine/autogrants/class-autogrants.js';
 import { PrerequisiteChecker } from '/systems/foundryvtt-swse/scripts/data/prerequisite-checker.js';
 import { resolveClassModel } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js';
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 import { isDroidProgressionActor, isForceSensitivityName } from '/systems/foundryvtt-swse/scripts/engine/progression/droids/droid-progression-guards.js';
+
+/**
+ * The ONE pending-state contract for class grant evaluation from a progression draft. Preview, entitlement and
+ * finalization must all pass the same character facts, or a conditional (*) grant can be counted by one and dropped by
+ * another. Ability scores come from draft `attributes` (finalValues include species adjustments).
+ *
+ * @param {Object} draft - progressionSession.draftSelections (or the finalizer's selections)
+ * @param {Object|string} [classSelection] - defaults to draft.class
+ */
+export function buildClassGrantPendingState(draft = {}, classSelection = draft?.class || null) {
+  return {
+    selectedClass: classSelection,
+    selectedFeats: draft?.feats || [],
+    selectedTalents: draft?.talents || [],
+    selectedSkills: draftTrainedSkills(draft?.skills),
+    attributes: draft?.attributes || null,
+    pendingSpeciesContext: draft?.pendingSpeciesContext || draft?.species?.pendingContext || null,
+  };
+}
+
+/** The skills step commits `{ trained: [...] }`; prerequisite checks read a list or a key map. */
+function draftTrainedSkills(skills) {
+  return Array.isArray(skills?.trained) ? skills.trained : (skills || []);
+}
 
 /**
  * Build a provisional grant ledger from class selection.
@@ -86,6 +110,11 @@ export function buildClassGrantLedger(actor, classSelection, pendingState = {}) 
 
     ledger.classId = classModel.id || classModel.classId || null;
     ledger.className = classModel.name || null;
+
+    if (!receivesClassStartingPackage(actor, classModel)) {
+      SWSELogger.debug('[ClassGrantLedger] No starting package: not an initial class', { className: classModel.name });
+      return ledger;
+    }
 
     // Get raw grants from ClassAutoGrants (name-based lookup)
     const rawGrants = getClassAutoGrants(classModel.name);

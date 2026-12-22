@@ -8,6 +8,10 @@
  */
 
 import { ProgressionContentAuthority } from '/systems/foundryvtt-swse/scripts/engine/progression/content/progression-content-authority.js';
+import { ChargenRules } from '/systems/foundryvtt-swse/scripts/engine/chargen/ChargenRules.js';
+import { getStartingClassSkillEntries } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/levelup-entitlement-manifest.js';
+import { backgroundClassSkillSources } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
+import { skillDisplayLabel } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
 
 function canonicalSkillKey(value) {
@@ -207,6 +211,37 @@ export class SkillsLanguagesPlanBuilder {
   static extractActorLanguageNames(actor) { return extractActorLanguageNames(actor); }
   static extractActorLanguageIds(actor) { return extractActorLanguageIds(actor); }
 
+  /**
+   * Class-skill access and its provenance, for character creation and level-up alike: the class (or classes) plus the background's
+   * resolved choice. Marks access only; it never trains a skill.
+   */
+  static buildClassSkillSet({ actor, selections = {}, sessionState = {}, levelUpManifest = null } = {}) {
+    const chargen = sessionState.mode === 'chargen';
+    if (!chargen && sessionState.mode !== 'levelup') return {};
+    const background = chargen
+      ? (ChargenRules.backgroundsEnabled() ? (selections.pendingBackgroundContext || selections.background?.pendingContext) : null)
+      : { ledger: actor?.flags?.['foundryvtt-swse']?.backgroundLedger };
+    const entries = [
+      ...(chargen ? getStartingClassSkillEntries(selections.class) : (levelUpManifest?.classSkills || [])),
+      ...backgroundClassSkillSources(background, skillDisplayLabel),
+    ];
+    if (!entries.length) return {};
+
+    const set = {};
+    const sources = chargen ? [] : [...(actor?.system?.progression?.classSkillSources || [])];
+    const sourceKey = entry => `${entry?.id || entry?.key || entry?.name}::${entry?.classId || (entry?.source === 'background' ? 'background' : '')}`;
+    const seen = new Set(sources.map(sourceKey));
+    for (const entry of entries) {
+      const skillKey = canonicalSkillKey(entry.key || entry.id || entry.name);
+      if (skillKey) set[`system.skills.${skillKey}.classSkill`] = true;
+      if (seen.has(sourceKey(entry))) continue;
+      seen.add(sourceKey(entry));
+      sources.push(entry);
+    }
+    set['system.progression.classSkillSources'] = sources;
+    return set;
+  }
+
   static buildSkillsSet({ actor, selections = {}, sessionState = {}, levelUpManifest = null } = {}) {
     const set = {};
     const skillEntries = normalizeSkillSelectionEntries(selections.skills || []);
@@ -223,23 +258,7 @@ export class SkillsLanguagesPlanBuilder {
       if (key) set[`system.skills.${key}.focused`] = true;
     }
 
-    if (sessionState.mode === 'levelup' && Array.isArray(levelUpManifest?.classSkills) && levelUpManifest.classSkills.length) {
-      const classSkillSources = Array.isArray(actor?.system?.progression?.classSkillSources)
-        ? [...actor.system.progression.classSkillSources]
-        : [];
-      const seenClassSkillSources = new Set(classSkillSources.map(entry => `${entry?.id || entry?.key || entry?.name}::${entry?.classId || ''}`));
-      for (const entry of levelUpManifest.classSkills) {
-        const rawKey = entry.key || entry.id || entry.name;
-        const skillKey = canonicalSkillKey(rawKey);
-        if (skillKey) set[`system.skills.${skillKey}.classSkill`] = true;
-        const sourceKey = `${entry.id || entry.key || entry.name}::${entry.classId || ''}`;
-        if (!seenClassSkillSources.has(sourceKey)) {
-          classSkillSources.push(entry);
-          seenClassSkillSources.add(sourceKey);
-        }
-      }
-      set['system.progression.classSkillSources'] = classSkillSources;
-    }
+    Object.assign(set, this.buildClassSkillSet({ actor, selections, sessionState, levelUpManifest }));
 
     return set;
   }

@@ -29,16 +29,14 @@ export class ArchetypeTrendRegistry {
 
     try {
       // Ensure ArchetypeRegistry is ready
-      if (!ArchetypeRegistry.isInitialized()) {
-        await ArchetypeRegistry.initialize();
-      }
+      await ArchetypeRegistry.ensureReady();
 
       this.#trends = [];
       const archetypes = ArchetypeRegistry.getAll();
 
       if (archetypes.length === 0) {
+        // Not marked initialized: the trends are derived once the archetypes have loaded.
         SWSELogger.warn('[ArchetypeTrendRegistry] No archetypes loaded');
-        this.#initialized = true;
         return;
       }
 

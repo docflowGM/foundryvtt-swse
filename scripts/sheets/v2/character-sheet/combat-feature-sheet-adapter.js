@@ -27,6 +27,7 @@ import {
   buildPassiveRiderGroups,
   enrichPassiveCombatRider
 } from '/systems/foundryvtt-swse/scripts/engine/combat/features/combat-feature-passive-rider-service.js';
+import { RageEngine } from '/systems/foundryvtt-swse/scripts/engine/species/rage-engine.js';
 import { applyCombatFeaturePreferences } from '/systems/foundryvtt-swse/scripts/engine/combat/features/combat-feature-preferences-service.js';
 
 /**
@@ -160,6 +161,20 @@ function pushClassifiedFeature(model, actor, entry) {
   pushUnique(model[entry.bucket], entry.feature);
 }
 
+/**
+ * Rage status badge. Ownership (RageEngine.hasRageTrait) and activity are separate facts: an actor who never acquired Rage gets no badge, an owner
+ * always gets one. A Rage or Channel Rage that is still running stays visible even if its source was removed, so it can be seen and ended.
+ */
+export function buildRageBadge(actor, activeStates = []) {
+  const channeling = RageEngine.isChannelingRage(actor);
+  const active = RageEngine.isRaging(actor) || activeStates.some(feature => feature.id === 'rage');
+  return {
+    showRage: RageEngine.hasRageTrait(actor) || active || channeling,
+    hasRageActive: active,
+    rageLabel: active ? 'Rage Active' : channeling ? 'Channeling Rage' : 'Rage Inactive'
+  };
+}
+
 export class CombatFeatureSheetAdapter {
   static build(actor, _options = {}) {
     const model = emptyCombatFeaturesModel();
@@ -180,13 +195,11 @@ export class CombatFeatureSheetAdapter {
     model.triggeredFeatureGroups = buildTriggeredFeatureGroups(actor, model.triggeredFeatures);
     model.passiveRiderGroups = buildPassiveRiderGroups(model.passiveRiders);
 
-    const rageActive = model.activeStates.some(feature => feature.id === 'rage');
     return withCombatFeatureBadges(applyCombatFeaturePreferences({
       ...model,
       badges: {
         ...model.badges,
-        hasRageActive: rageActive,
-        rageLabel: rageActive ? 'Rage Active' : 'Rage Inactive'
+        ...buildRageBadge(actor, model.activeStates)
       }
     }, actor));
   }

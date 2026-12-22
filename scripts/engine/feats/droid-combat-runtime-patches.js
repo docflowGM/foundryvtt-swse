@@ -1,3 +1,4 @@
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js";
 import { EffectiveWeaponQualityResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/effective-weapon-quality-resolver.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -118,16 +119,7 @@ function isOrganicTarget(context = {}) {
 }
 
 function getAbilityModifier(actor, ability) {
-  const key = normalizeKey(ability);
-  const aliases = key === 'intelligence' || key === 'int' ? ['int', 'intelligence'] : [key];
-  for (const alias of aliases) {
-    const data = actor?.system?.abilities?.[alias] ?? actor?.system?.attributes?.[alias] ?? actor?.system?.stats?.[alias];
-    const mod = Number(data?.mod ?? data?.modifier);
-    if (Number.isFinite(mod)) return mod;
-    const score = Number(data?.score ?? data?.total ?? data?.value);
-    if (Number.isFinite(score)) return Math.floor((score - 10) / 2);
-  }
-  return 0;
+  return SchemaAdapters.getAbilityMod(actor, normalizeKey(ability).slice(0, 3));
 }
 
 function degreeText(value) {

@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generatedAt": "2026-10-07T17:39:50.880Z",
+    "generatedAt": "2026-12-22T18:14:55.871Z",
     "mode": "report-only",
     "packItemCount": 406,
     "profileFileCount": 10,
@@ -6556,13 +6556,13 @@
           "name": "Grenade Launcher",
           "normalizedName": "grenade launcher",
           "pack": "weapons-heavy",
-          "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.weapon-grenade-launcher",
+          "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.eMclWCI4TLjvP586",
           "damage": "Special",
           "damageType": "stun"
         }
       ],
       "proposedWeaponPatch": {
-        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.weapon-grenade-launcher",
+        "uuid": "Compendium.foundryvtt-swse.weapons-heavy.Item.eMclWCI4TLjvP586",
         "baseSlug": "weapon-grenade-launcher",
         "basePack": "weapons-heavy",
         "baseFormula": "Special",
@@ -6628,13 +6628,13 @@
           "name": "Blaster Rifle",
           "normalizedName": "blaster rifle",
           "pack": "weapons-rifles",
-          "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-rifle",
+          "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.xCNUU7L7fiHXLpDJ",
           "damage": "3d8",
           "damageType": "energy"
         }
       ],
       "proposedWeaponPatch": {
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-rifle",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.xCNUU7L7fiHXLpDJ",
         "baseSlug": "weapon-blaster-rifle",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",

@@ -10,6 +10,7 @@
  * ============================================================================
  */
 
+import { getDragEventData } from '/systems/foundryvtt-swse/scripts/utils/drag-data.js';
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { cloneDroppedItemData } from "/systems/foundryvtt-swse/scripts/engine/interactions/dropped-item-clone.js";
 
@@ -82,7 +83,7 @@ export class DropService {
   static async onDrop(event, sheet) {
     event.preventDefault();
 
-    const data = TextEditor.getDragEventData(event);
+    const data = getDragEventData(event);
     if (!data?.type) return false;
 
     const actor = sheet.document;

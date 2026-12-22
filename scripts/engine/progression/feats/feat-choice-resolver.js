@@ -10,12 +10,15 @@
  * - avoid UI implementation and avoid writing choices without explicit caller input
  */
 
+import { chosenSkillsForFeat, skillIdentity } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-shape.js';
+import { SkillRules } from '/systems/foundryvtt-swse/scripts/engine/skills/SkillRules.js';
+import { expandClassSkillKeys } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
+import { getClassSkills, resolveClassModel } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-resolution.js';
 import { choiceCandidates, hasValue } from "/systems/foundryvtt-swse/scripts/engine/progression/feats/choice-candidates.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { FeatDiagnostics } from "/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-diagnostics.js";
 import { SkillRegistry } from "/systems/foundryvtt-swse/scripts/engine/progression/skills/skill-registry.js";
 import { PROGRESSION_RULES } from "/systems/foundryvtt-swse/scripts/engine/progression/data/progression-data.js";
-import { getClassAutoGrants } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/autogrants/class-autogrants.js";
 
 const REGISTRY_PATH = 'systems/foundryvtt-swse/data/feat-choice-options.json';
 const DEFAULT_CHOICE_ROOT = 'system.selectedChoice';
@@ -334,41 +337,7 @@ function normalizeClassKey(value) {
     .replace(/^-+|-+$/g, '');
 }
 
-function getActorClassEntries(actor) {
-  const items = asArray(actor?.items).filter(item => item?.type === 'class');
-  const systemClasses = actor?.system?.classes && typeof actor.system.classes === 'object' && !Array.isArray(actor.system.classes)
-    ? Object.entries(actor.system.classes).map(([name, data]) => ({
-        name: data?.name || data?.className || name,
-        classId: data?.classId || data?.id || name,
-        level: Number(data?.level ?? data?.levels ?? 1) || 1,
-        system: data || {}
-      }))
-    : [];
-  return [...items, ...systemClasses];
-}
 
-function getClassStartingFeats(actor) {
-  const names = [];
-  for (const entry of getActorClassEntries(actor)) {
-    const level = Number(entry?.system?.level ?? entry?.level ?? 1) || 1;
-    if (level <= 0) continue;
-    const className = String(entry?.name || entry?.system?.name || entry?.system?.className || entry?.system?.classId || entry?.classId || '').trim();
-    const classId = normalizeClassKey(entry?.system?.classId || entry?.classId || className);
-    const classes = PROGRESSION_RULES?.classes || {};
-    const matchedKey = classes[className] ? className : Object.keys(classes).find(key => normalizeClassKey(key) === classId);
-    const classData = matchedKey ? classes[matchedKey] : null;
-    for (const feat of getClassAutoGrants(className)) names.push(feat);
-    for (const feat of classData?.startingFeats || []) names.push(feat);
-    for (const feat of entry?.system?.startingFeats || []) names.push(feat);
-    for (const feat of entry?.system?.startingFeatures || []) names.push(feat);
-    for (const feat of entry?.system?.grantedFeats || []) names.push(feat);
-    for (const feat of entry?.system?.grantedProficiencies || []) names.push(feat);
-    for (const feat of entry?.system?.grants?.startingFeats || []) names.push(feat);
-    for (const feat of entry?.system?.grants?.grantedFeats || []) names.push(feat);
-    for (const feat of entry?.system?.grants?.grantedProficiencies || []) names.push(feat);
-  }
-  return names;
-}
 
 export class FeatChoiceResolver {
   static _registry = null;
@@ -596,11 +565,28 @@ export class FeatChoiceResolver {
     }
 
     if (kind === 'skill_focus') {
-      return this._resolveSkillChoiceOptions(actor, context, { trainedOnly: true });
+      // Each Skill Focus applies to a different skill: drop the ones another instance (owned or pending) already holds.
+      const pending = context?.pending || context || {};
+      const itemId = itemOrFeat?.id || itemOrFeat?._id;
+      const held = new Set(chosenSkillsForFeat(
+        [...Array.from(actor?.items || []), ...asArray(pending.selectedFeats)].filter(feat => !itemId || (feat?.id || feat?._id) !== itemId),
+        'skill focus'
+      ).map(skillIdentity));
+      const trainedOptions = this._resolveSkillChoiceOptions(actor, context, { trainedOnly: true });
+      SWSELogger.debug('[SkillFocus] options', { trained: trainedOptions.map(o => `${o.id}:${o.source}`), alreadyFocused: [...held] });
+      return trainedOptions
+        .filter(option => !held.has(skillIdentity(option.id)));
     }
 
     if (kind === 'skill_training') {
-      return this._resolveSkillChoiceOptions(actor, context, { excludeTrained: true });
+      const options = this._resolveSkillChoiceOptions(actor, context, { excludeTrained: true });
+      if (SkillRules.crossClassSkillTrainingEnabled()) return options;
+      // RAW: Skill Training picks from the class-skill list (the actor's, plus the class being taken now).
+      const pendingClass = (context?.pending || context)?.selectedClass;
+      const pendingClassSkills = new Set(expandClassSkillKeys(asArray(pendingClass ? getClassSkills(pendingClass.classSkills ? pendingClass : resolveClassModel(pendingClass)) : []))
+        .map(skillIdentity));
+      return options.filter(option => option.classSkill === true
+        || pendingClassSkills.has(skillIdentity(option.id)) || pendingClassSkills.has(skillIdentity(option.label)));
     }
 
     if (kind === 'skill') {
@@ -945,12 +931,6 @@ export class FeatChoiceResolver {
     for (const value of asArray(actor?.system?.weaponProficiencies)) addGroup(value, 'system.weaponProficiencies', true);
     for (const value of asArray(actor?._unlockGrants?.proficiencies?.weapon)) addGroup(value, '_unlockGrants.weapon', true);
     for (const value of asArray(actor?._unlockGrants?.proficiencies?.exotic)) addExotic(value, '_unlockGrants.exotic', true);
-    for (const value of getClassStartingFeats(actor)) {
-      if (/weapon\s+proficiency/i.test(String(value || ''))) {
-        addGroup(coerceWeaponGroupGrant(value), `class-starting-feat:${value}`, true);
-      }
-    }
-
     for (const entry of asArray(pending?.grantedProficiencies)) {
       const type = String(entry?.type || entry?.kind || entry?.proficiencyType || '').toLowerCase();
       const label = entry?.weapon || entry?.group || entry?.name || entry?.label || entry?.value || entry;

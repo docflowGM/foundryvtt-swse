@@ -254,13 +254,16 @@
 
 .progression-shell .prog-l1-survey-stage__dialogue-text {
   font-family: var(--swse-font-body, sans-serif);
-  font-size: clamp(16px, 1.8vw, 20px);
-  line-height: 1.72;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.5;
   color: var(--prog-text-body);
   text-wrap: pretty;
   border-left: 2px solid oklch(var(--sheet-accent-primary) / 0.28);
   padding-left: 16px;
-  max-width: 880px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: min(100%, 1200px);
+  overflow-wrap: break-word;
 }
 
 .progression-shell .prog-l1-survey-stage__dialogue-text.is-intro,
@@ -560,7 +563,7 @@
 
 .progression-shell .prog-l1-survey-stage__dialogue-panel::before { display: none; }
 
-.progression-shell .prog-l1-survey-stage__question-block { gap: 6px; }
+.progression-shell .prog-l1-survey-stage__question-block { gap: 6px; width: 100%; min-width: 0; }
 .progression-shell .prog-l1-survey-stage__dialogue-panel .prog-l1-survey-stage__choices { gap: 6px; }
 
 .progression-shell .prog-l1-survey-stage__skip-link {

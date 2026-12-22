@@ -10,7 +10,12 @@
  * observability stack. It:
  *   - registers itself as a SentinelEngine layer ('compendiumInteraction')
  *     so SentinelEngine.bootstrap() controls whether it installs at all —
- *     Sentinel owns enable/disable, not a bespoke debug flag;
+ *     Sentinel owns enable/disable, not a bespoke debug flag. The layer is
+ *     off unless the client setting `sentinelCompendiumInteraction` is on
+ *     (read at load, so changing it needs a reload); debug and dev mode do
+ *     not turn it on;
+ *   - traces only clicks in the Compendium Directory or an opened pack, or
+ *     the next few clicks anywhere after traceNextClicks(n);
  *   - stores every finding as a SentinelEngine.report(...) call — there is
  *     no parallel ring buffer of finalized records here. `#reportLog`
  *     (bounded by SentinelConfig.MAX_REPORT_LOG) is the only history;
@@ -32,11 +37,15 @@
  */
 
 import { SentinelEngine } from "/systems/foundryvtt-swse/scripts/governance/sentinel/sentinel-core.js";
+import { SettingsHelper } from "/systems/foundryvtt-swse/scripts/utils/settings-helper.js";
 import SWSEApplicationV2 from "/systems/foundryvtt-swse/scripts/apps/base/swse-application-v2.js";
 
 const LAYER = 'compendiumInteraction';
 const CATEGORY = 'COMPENDIUM_INTERACTION';
 const { SEVERITY } = SentinelEngine;
+
+const SETTING_KEY = 'sentinelCompendiumInteraction';
+const NOT_INSTALLED = '[SWSE Sentinel] Compendium click tracing is off. Turn on "Compendium Click Tracing" in the system settings and reload.';
 
 let installed = false;
 
@@ -97,6 +106,21 @@ const PACK_ROW_SELECTOR = [
   '[data-document-id]'
 ].join(',');
 
+/** Opened pack windows, which are not part of the directory itself. */
+const PACK_WINDOW_SELECTOR = '.application.compendium, .window-app.compendium';
+
+/** Clicks still to be traced wherever they land; set only by traceNextClicks(). */
+let fullTraceClicks = 0;
+
+/** A click in the Compendium Directory or in an opened pack window. */
+function _isCompendiumClick(event) {
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target) return false;
+  if (target.closest(ROOT_SELECTOR) || target.closest(PACK_WINDOW_SELECTOR)) return true;
+  const appEl = ui?.compendium?.element;
+  return appEl instanceof HTMLElement && appEl.contains(target);
+}
+
 function _findRoots() {
   const roots = new Set();
   const appEl = ui?.compendium?.element;
@@ -149,12 +173,17 @@ function _summarizeElementsFromPoint(x, y) {
 const EXPECTED_STAGES = ['document-capture', 'sidebar-capture', 'compendium-root-capture', 'compendium-root-bubble', 'document-bubble'];
 
 function _recordStage(stage, event) {
+  if (!getTraceId(event)) {
+    if (fullTraceClicks > 0) fullTraceClicks -= 1;
+    else if (!_isCompendiumClick(event)) return;
+  }
   const traceId = _traceIdFor(event);
   let trace = activeTraces.get(traceId);
   if (!trace) {
     trace = { traceId, startedAt: performance.now(), stages: {} };
     activeTraces.set(traceId, trace);
-    queueMicrotask(() => _finalizeTrace(traceId));
+    // A task, not a microtask: for a real click, microtasks run between listeners, which split one click into one report per stage.
+    setTimeout(() => _finalizeTrace(traceId), 0);
   }
 
   const target = event.target instanceof Element ? event.target : null;
@@ -227,13 +256,22 @@ function _finalizeTrace(traceId) {
 // ---------------------------------------------------------------------------
 const fallbackObservations = new Map();
 
+/**
+ * A pack that fails to open is always reported. Everything else is trace detail and is dropped unless this diagnostic is installed.
+ * Observations are buffered only for a trace still in flight, because finalizing the trace is what clears them.
+ */
 export function observeFallback(event, type, payload = {}) {
-  const traceId = getTraceId(event) ?? 'untraced';
-  const existing = fallbackObservations.get(traceId) ?? { traceId, events: [] };
-  existing.events.push({ type, at: performance.now(), ...payload });
-  fallbackObservations.set(traceId, existing);
+  const failed = type === 'render-failed';
+  if (!installed && !failed) return;
 
-  reportEvidence('FALLBACK', SEVERITY.INFO, `Compendium fallback: ${type} (${traceId})`, { traceId, type, ...payload });
+  const traceId = getTraceId(event) ?? 'untraced';
+  if (activeTraces.has(traceId)) {
+    const existing = fallbackObservations.get(traceId) ?? { traceId, events: [] };
+    existing.events.push({ type, at: performance.now(), ...payload });
+    fallbackObservations.set(traceId, existing);
+  }
+
+  reportEvidence('FALLBACK', failed ? SEVERITY.ERROR : SEVERITY.INFO, `Compendium fallback: ${type} (${traceId})`, { traceId, type, ...payload });
 }
 
 // ---------------------------------------------------------------------------
@@ -421,12 +459,27 @@ function assessHypotheses() {
 function status() {
   return {
     installed,
+    enabledInSettings: SettingsHelper.getBoolean(SETTING_KEY, false),
+    fullTraceClicks,
     sentinelActive: SentinelEngine.isActive(),
     sentinelMode: Object.keys(SentinelEngine.MODES)[SentinelEngine.getMode()],
     reportCount: SentinelEngine.getReports(LAYER).length,
     nativeOnlyArmed: isNativeOnlyArmed(),
     identity: identitySnapshot()
   };
+}
+
+/**
+ * Trace the next `count` clicks wherever they land, e.g. when something covers the directory and takes its clicks. Returns false, and arms
+ * nothing, while the diagnostic is not installed.
+ */
+function traceNextClicks(count = 1) {
+  if (!installed) {
+    console.warn(NOT_INSTALLED);
+    return false;
+  }
+  fullTraceClicks = Math.min(Math.max(Math.trunc(Number(count)) || 1, 1), 50);
+  return true;
 }
 
 function lastInteraction() {
@@ -463,7 +516,7 @@ function report() {
       lines.push(`  Fallback events: ${trace.fallback.events.map(e => e.type).join(' -> ')}`);
     }
   } else {
-    lines.push('No interaction trace recorded yet — click a compendium pack with Sentinel active.');
+    lines.push(installed ? 'No interaction trace recorded yet — click a compendium pack.' : NOT_INSTALLED);
   }
 
   lines.push('');
@@ -542,13 +595,12 @@ function _attachInstrumentation() {
  * being initialized later, so this does not change any other layer's
  * observable behavior.
  *
- * If Sentinel ends up OFF (production default: devMode off, sentinelMode
- * "OFF"), or the per-layer "sentinelCompendiumInteraction" setting is
- * false, _attachInstrumentation() never runs and no listeners/observers of
+ * If Sentinel ends up OFF (devMode off, sentinelMode "OFF"), or the
+ * per-layer "sentinelCompendiumInteraction" setting is false (its default), _attachInstrumentation() never runs and no listeners/observers of
  * any kind are installed — this diagnostic does not exist at runtime.
  */
 export function registerCompendiumInteractionDiagnostic() {
-  SentinelEngine.registerLayer(LAYER, { init: _attachInstrumentation });
+  SentinelEngine.registerLayer(LAYER, { init: _attachInstrumentation, enabledByDefault: false });
   SentinelEngine.bootstrap();
 }
 
@@ -557,6 +609,7 @@ export const CompendiumInteractionDiagnostic = {
   lastInteraction,
   report,
   clear,
+  traceNextClicks,
   armNativeOnlyClick,
   isNativeOnlyArmed,
   identitySnapshot,

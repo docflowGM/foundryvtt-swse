@@ -76,7 +76,8 @@ const entryItems = [{ id: 'w1', before: { 'system.weaponPosture': 'STOWED' }, ta
 {
   assert.equal(J.readJournal(undefined).status, 'absent');
   assert.equal(J.readJournal({ schemaVersion: 1, entries: [] }).status, 'valid');
-  assert.equal(J.readJournal({ schemaVersion: 2, entries: [] }).status, 'invalid');
+  assert.equal(J.readJournal({ schemaVersion: 2, entries: [] }).status, 'valid');
+  assert.equal(J.readJournal({ schemaVersion: 3, entries: [] }).status, 'invalid');
   assert.equal(J.readJournal('x').status, 'invalid');
   let e = J.addPreparedEntry([], { requestId: 'r1', intentDigest: D1, planDigest: D2, items: entryItems, spend: { state: 'pending', actionType: 'move' } });
   assert.equal(e[0].phase, 'PREPARED'); assert.ok(J.isUnresolved(e[0]));

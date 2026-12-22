@@ -22,6 +22,9 @@ import { ActorEngine } from '/systems/foundryvtt-swse/scripts/governance/actor-e
 import { swseLogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 import { withFollowerSlotLock } from '/systems/foundryvtt-swse/scripts/domain/followers/follower-slot-lock.js';
 import {
+  isFollowerSlotStale,
+  resolveFollowerSlotActorId,
+  isFollowerSlotReserved,
   isFollowerSlotOccupied,
   resolveFollowerSlotReservation,
   isFollowerSlotReservationExpired,
@@ -177,6 +180,35 @@ export class FollowerSlotService {
   // while two genuinely separate, sequential GM clicks each still produce
   // their own slot (the guard clears once the first request resolves).
   static _inFlightGrants = new Map();
+
+  /**
+   * Release a slot whose follower Actor no longer exists. Existence and any live conversion reservation are rechecked inside the
+   * owner lock; the slot keeps its id, source and restrictions, and every occupant alias is cleared together.
+   * @returns {Promise<boolean>} true when the slot was reopened
+   */
+  static async reopenStaleSlot(ownerActor, slotId) {
+    if (!ownerActor || !slotId) return false;
+    const actorExists = (id) => Boolean(game.actors?.get?.(id));
+    const { changed } = await this.mutateFollowerSlots(ownerActor, (slots) => {
+      let reopened = false;
+      const next = slots.map(slot => {
+        if (slot?.id !== slotId || !isFollowerSlotStale(slot, actorExists) || isFollowerSlotReserved(slot)) return slot;
+        reopened = true;
+        return {
+          ...slot,
+          createdActorId: null,
+          actorId: null,
+          assignedActorId: null,
+          dependentActorId: null,
+          npcActorId: null,
+          staleActorId: resolveFollowerSlotActorId(slot),
+          reopenedAt: Date.now()
+        };
+      });
+      return reopened ? next : null;
+    }, { source: 'FollowerSlotService.reopenStaleSlot' });
+    return changed;
+  }
 
   /**
    * Locked read-modify-write of the owner's followerSlots (PKG-E3, F-NPC-001). The ONLY sanctioned way for non-hook code to change slots: the current array is

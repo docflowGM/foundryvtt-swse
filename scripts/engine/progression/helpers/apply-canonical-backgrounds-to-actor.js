@@ -50,6 +50,8 @@
  *   └─ _ensureIdempotence()
  */
 
+import { backgroundClassSkillKeys } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
+import { expandClassSkillKeys } from '/systems/foundryvtt-swse/scripts/utils/skill-normalization.js';
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 
 /**
@@ -178,28 +180,25 @@ function _materializeClassSkills(actor, pendingContext) {
   const mutations = {};
 
   const classSkillChoices = pendingContext.classSkillChoices || [];
-  const classSkills = new Set();
+  // The resolved choice (or every listed skill under the house rule); never the unchosen options.
+  const classSkills = backgroundClassSkillKeys(pendingContext);
+  const flags = actor.flags?.['foundryvtt-swse'] || {};
 
-  // Collect all class skills from pending choices
-  // classSkillChoices is array of {allowedSkills: [...], resolved: [...], isAutoResolved: bool}
-  for (const choice of classSkillChoices) {
-    if (!choice) continue;
-
-    // If house rule auto-resolved, add all resolved skills
-    if (choice.isAutoResolved && Array.isArray(choice.resolved)) {
-      for (const skill of choice.resolved) {
-        classSkills.add(skill);
-      }
-    }
-    // If RAW choice (pending resolution), we don't add anything yet
-    // (player hasn't selected which specific skills to add as class skills)
-    // These will be materialized later when choice is resolved in Skills step
+  if (classSkills.length > 0) {
+    mutations['flags.foundryvtt-swse.backgroundClassSkills'] = classSkills;
+    for (const key of classSkills) mutations[`system.skills.${key}.classSkill`] = true;
   }
 
-  // Store class skills for actor sheet to consume
-  // Sheet will merge these with class-granted skills
-  if (classSkills.size > 0) {
-    mutations['flags.foundryvtt-swse.backgroundClassSkills'] = Array.from(classSkills);
+  // Changing the background withdraws the class skills only the old one granted.
+  const heldElsewhere = new Set(expandClassSkillKeys([
+    ...(actor.system?.progression?.classSkillSources || []).filter((entry) => entry?.source !== 'background'),
+    ...(flags.speciesBonusClassSkills || []),
+    ...(actor.system?.progression?.forceSensitive ? ['useTheForce'] : []),
+  ]));
+  for (const key of expandClassSkillKeys(flags.backgroundClassSkills || [])) {
+    if (classSkills.includes(key)) continue;
+    if (!heldElsewhere.has(key)) mutations[`system.skills.${key}.classSkill`] = false;
+    mutations['flags.foundryvtt-swse.backgroundClassSkills'] = classSkills;
   }
 
   // Store pending skill choices for skills step to consume later
@@ -343,10 +342,7 @@ function _ensureIdempotence(actor, pendingContext, proposedMutations) {
       mode: newMode,
     });
     // Still apply identity updates (in case names changed)
-    // but skip class skill/bonus mutations to prevent duplication
-    if (proposedMutations['flags.foundryvtt-swse.backgroundClassSkills']) {
-      delete proposedMutations['flags.foundryvtt-swse.backgroundClassSkills'];
-    }
+    // but skip bonus mutations to prevent duplication (class skills are a set and cannot duplicate)
     if (proposedMutations['flags.foundryvtt-swse.occupationUntrainedBonuses']) {
       delete proposedMutations['flags.foundryvtt-swse.occupationUntrainedBonuses'];
     }

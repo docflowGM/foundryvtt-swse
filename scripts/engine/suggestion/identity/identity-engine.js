@@ -17,6 +17,7 @@
  * All layers are additive. No layer subtracts or overwrites.
  */
 
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { ArchetypeRegistry } from "/systems/foundryvtt-swse/scripts/engine/archetype/archetype-registry.js";
 import { PrestigeLayerRegistry } from "/systems/foundryvtt-swse/scripts/engine/suggestion/identity/prestige-layer-registry.js";
@@ -738,16 +739,12 @@ export class IdentityEngine {
     static #getAbilityScore(actor, ability) {
         const sys = actor?.system || {};
         const attr = sys.attributes?.[ability];
-        const ab = sys.abilities?.[ability];
         const candidates = [
             attr?.total,
             attr?.value,
             attr?.score,
             attr,
-            ab?.total,
-            ab?.value,
-            ab?.score,
-            ab,
+            SchemaAdapters.getAbilityScore(actor, ability),
         ];
         for (const candidate of candidates) {
             const n = Number(candidate);

@@ -1,3 +1,4 @@
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { ConditionEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/ConditionEngine.js";
 import { resolveForceDiscipleIndomitable } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/force-disciple-features.js";
@@ -512,7 +513,7 @@ function buildMetamorphEffect(currentSize, mode, rounds) {
 }
 
 async function rollFormula(formula) {
-  return new Roll(formula).evaluate({ async: true });
+  return new Roll(formula).evaluate();
 }
 
 async function chooseNumber({ title, label, hint, min, max, value }) {
@@ -581,14 +582,11 @@ function getCharacterLevel(actor) {
 }
 
 function getAbilityTotal(actor, key) {
-  if (!ABILITY_KEYS.includes(key)) return 0;
-  return Number(actor.system?.abilities?.[key]?.total ?? actor.system?.abilities?.[key]?.value ?? actor.system?.abilities?.[key]?.base ?? 10) || 10;
+  return ABILITY_KEYS.includes(key) ? SchemaAdapters.getAbilityScore(actor, key) : 0;
 }
 
 function getAbilityMod(actor, key) {
-  const stored = Number(actor.system?.abilities?.[key]?.mod);
-  if (Number.isFinite(stored)) return stored;
-  return Math.floor((getAbilityTotal(actor, key) - 10) / 2);
+  return SchemaAdapters.getAbilityMod(actor, key);
 }
 
 function getSkillTotal(actor, key) {

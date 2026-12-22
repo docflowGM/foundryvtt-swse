@@ -1,3 +1,4 @@
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js";
 import { EncounterUseTracker } from "/systems/foundryvtt-swse/scripts/engine/feats/encounter-use-tracker.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -9,7 +10,7 @@ function normalizeKey(value = '') { return String(value ?? '').trim().replace(/(
 function contextAffirms(value) { return value === true || value === 'true' || value === 1 || value === '1'; }
 function actorItems(actor) { try { return Array.from(actor?.items ?? []); } catch (_err) { return []; } }
 function collectRules(actor, type) { const out = []; for (const item of actorItems(actor)) { if (!['feat', 'talent'].includes(item?.type) || item?.system?.disabled === true) continue; for (const rule of asArray(item?.system?.abilityMeta?.rules)) { if (rule?.type === type) out.push({ ...rule, sourceName: item.name, sourceId: item.id }); } } return out; }
-function abilityModifier(actor, ability) { const key = normalizeKey(ability).slice(0, 3); const n = Number(actor?.system?.abilities?.[key]?.mod ?? actor?.system?.attributes?.[key]?.mod ?? actor?.system?.stats?.[key]?.mod ?? 0); return Number.isFinite(n) ? n : 0; }
+function abilityModifier(actor, ability) { return SchemaAdapters.getAbilityMod(actor, normalizeKey(ability).slice(0, 3)); }
 function actorHasFeat(actor, featName) { const wanted = normalizeKey(featName); return actorItems(actor).some(item => item?.type === 'feat' && item?.system?.disabled !== true && normalizeKey(item.name) === wanted); }
 function optionalRuleEnabled(key, fallback = true) { try { return game?.settings?.get?.('foundryvtt-swse', key) ?? fallback; } catch (_err) { return fallback; } }
 function weaponText(weapon, context = {}) { const s = weapon?.system ?? {}; return [context.weaponCategory, context.weaponType, context.weaponGroup, weapon?.name, s.weaponType, s.weaponGroup, s.weaponCategory, s.group, s.category, s.type, s.subtype, Array.isArray(s.traits) ? s.traits.join(' ') : s.traits, Array.isArray(s.properties) ? s.properties.join(' ') : s.properties].map(normalizeKey).filter(Boolean).join(' '); }

@@ -1,21 +1,150 @@
-<section class="swse-entity-dialog__hero swse-entity-dialog__hero--weapon">
-  <div>
-    <div class="swse-entity-dialog__hero-kicker">Combat Profile</div>
-    <h3>{{item.name}}</h3>
-    <p>Weapon records use the existing weapon fields consumed by attack hydration, range profiles, customization, store, and combat cards. The dialog reads them through the weapon resolver so the body does not guess raw schema paths.</p>
-  </div>
-  <div class="swse-entity-dialog__stat-strip">
-    <div class="swse-entity-dialog__stat"><span>Branch</span><strong>{{entityDialog.weapon.branchLabel}}</strong></div>
-    <div class="swse-entity-dialog__stat"><span>Group</span><strong>{{entityDialog.weapon.categoryLabel}}</strong></div>
-    <div class="swse-entity-dialog__stat"><span>Damage</span><strong>{{entityDialog.weapon.damage}}</strong></div>
-    <div class="swse-entity-dialog__stat"><span>Crit</span><strong>{{entityDialog.weapon.critText}}</strong></div>
+<div class="swse-weapon-editor">
+
+<section class="item-editor__section">
+  <h3 class="item-editor__section-title">Combat</h3>
+
+  <div class="item-editor__grid item-editor__grid--two-col">
+    <div class="form-field">
+      <label>Attack Attribute</label>
+      <select name="system.attackAttribute">
+        <option value="str" {{#if (eq entityDialog.weapon.attackAttribute "str")}}selected{{/if}}>Strength</option>
+        <option value="dex" {{#if (eq entityDialog.weapon.attackAttribute "dex")}}selected{{/if}}>Dexterity</option>
+        <option value="con" {{#if (eq entityDialog.weapon.attackAttribute "con")}}selected{{/if}}>Constitution</option>
+        <option value="int" {{#if (eq entityDialog.weapon.attackAttribute "int")}}selected{{/if}}>Intelligence</option>
+        <option value="wis" {{#if (eq entityDialog.weapon.attackAttribute "wis")}}selected{{/if}}>Wisdom</option>
+        <option value="cha" {{#if (eq entityDialog.weapon.attackAttribute "cha")}}selected{{/if}}>Charisma</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label>Attack Bonus</label>
+      <input type="number" name="system.attackBonus" value="{{entityDialog.weapon.attackBonus}}" data-dtype="Number" />
+    </div>
+
+    <div class="form-field">
+      <label>Damage</label>
+      <input type="text" name="system.damage" value="{{entityDialog.weapon.damage}}" placeholder="e.g., 3d8" />
+    </div>
+
+    <div class="form-field">
+      <label>Damage Type</label>
+      <select name="system.damageType">
+        {{#each entityDialog.weapon.damageTypeOptions}}
+        <option value="{{this.value}}" {{#if (eq ../entityDialog.weapon.damageType this.value)}}selected{{/if}}>{{this.label}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label>Damage Bonus</label>
+      <select name="system.damageBonus">
+        {{#each entityDialog.weapon.damageBonusOptions}}
+        <option value="{{this.value}}" {{#if (eq ../entityDialog.weapon.damageBonus this.value)}}selected{{/if}}>{{this.label}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label>Critical Range</label>
+      <input type="text" name="system.criticalRange" value="{{entityDialog.weapon.criticalRange}}" placeholder="20 or 19-20" />
+    </div>
+
+    <div class="form-field">
+      <label>Critical Multiplier</label>
+      <input type="text" name="system.criticalMultiplier" value="{{entityDialog.weapon.criticalMultiplier}}" placeholder="x2" />
+    </div>
   </div>
 </section>
 
+{{#if entityDialog.weapon.rangeSummary}}
+<section class="item-editor__section item-editor__section--range-bands">
+  <h3 class="item-editor__section-title">Base Range (squares)</h3>
+  <div data-range-summary data-category="{{entityDialog.weapon.category}}">{{{entityDialog.weapon.rangeSummary}}}</div>
+  {{#if entityDialog.weapon.isRanged}}
+  <details class="swse-range-custom" {{#if entityDialog.weapon.rangeInfo.custom}}open{{/if}}>
+    <summary>Customize Ranges</summary>
+    <div class="swse-entity-dialog__toggle-grid">
+      <label class="swse-entity-dialog__toggle"><input type="checkbox" name="rangeCustom" {{#if entityDialog.weapon.rangeInfo.custom}}checked{{/if}} /> Use custom ranges</label>
+      <button type="button" class="swse-btn" data-range-restore>Restore standard ranges</button>
+    </div>
+    <div class="swse-range-band-grid swse-entity-dialog__range-bands">
+    <div class="swse-entity-dialog__range-band-head">Band</div>
+    <div class="swse-entity-dialog__range-band-head">From</div>
+    <div class="swse-entity-dialog__range-band-head">To</div>
+    <div class="swse-entity-dialog__range-band-head">Attack Mod</div>
 
-<div class="item-editor__grid item-editor__grid--two-col swse-entity-dialog__weapon-grid">
-  <section class="item-editor__section">
-    <h3 class="item-editor__section-title">Inventory & Workbench</h3>
+    {{#each entityDialog.weapon.rangeInputs}}
+    <div class="swse-entity-dialog__range-band-name">{{this.label}}</div>
+    {{#each this.fields}}
+    <input type="number" name="{{this.name}}" value="{{this.value}}" aria-label="{{this.aria}}" data-dtype="Number" {{#if this.locked}}disabled{{/if}} />
+    {{/each}}
+    {{/each}}
+    </div>
+  </details>
+  {{/if}}
+</section>
+{{/if}}
+
+{{#if entityDialog.weapon.installed.entries.length}}
+<section class="item-editor__section">
+  <h3 class="item-editor__section-title">Installed Modifications</h3>
+  {{#each entityDialog.weapon.installed.changes}}
+  <div class="swse-range-line"><strong>{{this.label}}</strong><span>{{this.base}} → <b>{{this.modified}}</b>{{#if this.sources.length}} · {{#each this.sources}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}{{/if}}</span></div>
+  {{/each}}
+  <ul class="swse-installed-mods">
+    {{#each entityDialog.weapon.installed.entries}}
+    <li><strong>{{this.name}}</strong> <span class="swse-installed-mods__status{{#if this.applied}} is-applied{{/if}}">{{this.status}}</span>{{#if this.effect}}<br>{{this.effect}}{{/if}}</li>
+    {{/each}}
+  </ul>
+</section>
+{{/if}}
+
+{{#if entityDialog.weapon.isRanged}}
+<section class="item-editor__section">
+  <h3 class="item-editor__section-title">Ammunition</h3>
+  <div class="item-editor__grid item-editor__grid--two-col">
+    <div class="item-editor__col">
+      <div class="form-field">
+        <label>Ammunition Type</label>
+        <input type="text" name="system.ammunition.type" value="{{entityDialog.weapon.ammunition.type}}" placeholder="Power Pack, Slugs, Missile" />
+      </div>
+      <div class="item-editor__grid item-editor__grid--two-col">
+        <div class="form-field">
+          <label>Current</label>
+          <input type="number" name="system.ammunition.current" value="{{entityDialog.weapon.ammunition.current}}" data-dtype="Number" />
+        </div>
+        <div class="form-field">
+          <label>Max</label>
+          <input type="number" name="system.ammunition.max" value="{{entityDialog.weapon.ammunition.max}}" data-dtype="Number" />
+        </div>
+      </div>
+      <label class="swse-entity-dialog__toggle"><input type="checkbox" name="system.autofire" {{#if entityDialog.weapon.autofire}}checked{{/if}} /> Autofire Capable</label>
+    </div>
+
+    <div class="item-editor__col">
+      <div class="form-field">
+        <label>Beam Style</label>
+        <select name="flags.foundryvtt-swse.beamStyle">
+          <option value="laser" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "laser")}}selected{{/if}}>Laser Line</option>
+          <option value="bolt" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "bolt")}}selected{{/if}}>Energy Bolt</option>
+          <option value="heavy" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "heavy")}}selected{{/if}}>Heavy Bolt</option>
+          <option value="pulse" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "pulse")}}selected{{/if}}>Rapid Pulse</option>
+          <option value="ion" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "ion")}}selected{{/if}}>Ion Stream</option>
+          <option value="plasma" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "plasma")}}selected{{/if}}>Plasma Shot</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>Bolt Color</label>
+        <input type="color" name="flags.foundryvtt-swse.boltColor" value="{{entityDialog.weapon.boltColorHex}}" />
+      </div>
+    </div>
+  </div>
+</section>
+{{/if}}
+
+<section class="item-editor__section">
+    <h3 class="item-editor__section-title">Inventory</h3>
 
     <div class="item-editor__grid item-editor__grid--two-col">
       <div class="form-field">
@@ -71,155 +200,6 @@
       <label class="swse-entity-dialog__toggle"><input type="checkbox" name="system.integrated" {{#if entityDialog.weapon.integrated}}checked{{/if}} /> Integrated</label>
     </div>
   </section>
-</div>
-
-<section class="item-editor__section">
-  <h3 class="item-editor__section-title">Attack & Damage</h3>
-
-  <div class="item-editor__grid item-editor__grid--two-col">
-    <div class="form-field">
-      <label>Attack Attribute</label>
-      <select name="system.attackAttribute">
-        <option value="str" {{#if (eq entityDialog.weapon.attackAttribute "str")}}selected{{/if}}>Strength</option>
-        <option value="dex" {{#if (eq entityDialog.weapon.attackAttribute "dex")}}selected{{/if}}>Dexterity</option>
-        <option value="con" {{#if (eq entityDialog.weapon.attackAttribute "con")}}selected{{/if}}>Constitution</option>
-        <option value="int" {{#if (eq entityDialog.weapon.attackAttribute "int")}}selected{{/if}}>Intelligence</option>
-        <option value="wis" {{#if (eq entityDialog.weapon.attackAttribute "wis")}}selected{{/if}}>Wisdom</option>
-        <option value="cha" {{#if (eq entityDialog.weapon.attackAttribute "cha")}}selected{{/if}}>Charisma</option>
-      </select>
-    </div>
-
-    <div class="form-field">
-      <label>Attack Bonus</label>
-      <input type="number" name="system.attackBonus" value="{{entityDialog.weapon.attackBonus}}" data-dtype="Number" />
-    </div>
-
-    <div class="form-field">
-      <label>Damage</label>
-      <input type="text" name="system.damage" value="{{entityDialog.weapon.damage}}" placeholder="e.g., 3d8" />
-    </div>
-
-    <div class="form-field">
-      <label>Damage Type</label>
-      <select name="system.damageType">
-        {{#each entityDialog.weapon.damageTypeOptions}}
-        <option value="{{this.value}}" {{#if (eq ../entityDialog.weapon.damageType this.value)}}selected{{/if}}>{{this.label}}</option>
-        {{/each}}
-      </select>
-    </div>
-
-    <div class="form-field">
-      <label>Damage Bonus</label>
-      <select name="system.damageBonus">
-        {{#each entityDialog.weapon.damageBonusOptions}}
-        <option value="{{this.value}}" {{#if (eq ../entityDialog.weapon.damageBonus this.value)}}selected{{/if}}>{{this.label}}</option>
-        {{/each}}
-      </select>
-    </div>
-
-    <div class="form-field">
-      <label>Critical Range</label>
-      <input type="text" name="system.criticalRange" value="{{entityDialog.weapon.criticalRange}}" placeholder="20 or 19-20" />
-    </div>
-
-    <div class="form-field">
-      <label>Critical Multiplier</label>
-      <input type="text" name="system.criticalMultiplier" value="{{entityDialog.weapon.criticalMultiplier}}" placeholder="x2" />
-    </div>
-
-    <div class="form-field">
-      <label>Range Text</label>
-      <input type="text" name="system.range" value="{{entityDialog.weapon.range}}" placeholder="Auto from range profile or manual override" />
-    </div>
-  </div>
-</section>
-
-{{#if entityDialog.weapon.isRanged}}
-<section class="item-editor__section item-editor__section--range-bands">
-  <h3 class="item-editor__section-title">Range Profile</h3>
-  <p class="item-editor__hint">Range profile data is hydrated from the existing weapon range resolver when Branch/Category changes. Manual band edits are still saved to the current <code>system.ranges</code> paths.</p>
-
-  <div class="item-editor__grid item-editor__grid--two-col swse-entity-dialog__range-profile-head">
-    <div class="form-field">
-      <label>Profile Slug</label>
-      <input type="text" name="system.rangeProfile" value="{{entityDialog.weapon.rangeProfile}}" placeholder="Auto" />
-    </div>
-    <div class="form-field">
-      <label>Profile Name</label>
-      <input type="text" name="system.rangeProfileName" value="{{entityDialog.weapon.rangeProfileName}}" placeholder="Auto" />
-    </div>
-  </div>
-
-  <div class="swse-range-band-grid swse-entity-dialog__range-bands">
-    <div class="swse-entity-dialog__range-band-head">Band</div>
-    <div class="swse-entity-dialog__range-band-head">Min</div>
-    <div class="swse-entity-dialog__range-band-head">Max</div>
-    <div class="swse-entity-dialog__range-band-head">Attack Mod</div>
-
-    <div class="swse-entity-dialog__range-band-name">Point Blank</div>
-    <input type="number" name="system.ranges.pb.min" value="{{entityDialog.weapon.ranges.pb.min}}" data-dtype="Number" />
-    <input type="number" name="system.ranges.pb.max" value="{{entityDialog.weapon.ranges.pb.max}}" data-dtype="Number" />
-    <input type="number" name="system.ranges.pb.attackMod" value="{{entityDialog.weapon.ranges.pb.attackMod}}" data-dtype="Number" />
-
-    <div class="swse-entity-dialog__range-band-name">Short</div>
-    <input type="number" name="system.ranges.short.min" value="{{entityDialog.weapon.ranges.short.min}}" data-dtype="Number" />
-    <input type="number" name="system.ranges.short.max" value="{{entityDialog.weapon.ranges.short.max}}" data-dtype="Number" />
-    <input type="number" name="system.ranges.short.attackMod" value="{{entityDialog.weapon.ranges.short.attackMod}}" data-dtype="Number" />
-
-    <div class="swse-entity-dialog__range-band-name">Medium</div>
-    <input type="number" name="system.ranges.medium.min" value="{{entityDialog.weapon.ranges.medium.min}}" data-dtype="Number" />
-    <input type="number" name="system.ranges.medium.max" value="{{entityDialog.weapon.ranges.medium.max}}" data-dtype="Number" />
-    <input type="number" name="system.ranges.medium.attackMod" value="{{entityDialog.weapon.ranges.medium.attackMod}}" data-dtype="Number" />
-
-    <div class="swse-entity-dialog__range-band-name">Long</div>
-    <input type="number" name="system.ranges.long.min" value="{{entityDialog.weapon.ranges.long.min}}" data-dtype="Number" />
-    <input type="number" name="system.ranges.long.max" value="{{entityDialog.weapon.ranges.long.max}}" data-dtype="Number" />
-    <input type="number" name="system.ranges.long.attackMod" value="{{entityDialog.weapon.ranges.long.attackMod}}" data-dtype="Number" />
-  </div>
-</section>
-
-<section class="item-editor__section">
-  <h3 class="item-editor__section-title">Ammunition & Ranged Visuals</h3>
-  <div class="item-editor__grid item-editor__grid--two-col">
-    <div class="item-editor__col">
-      <div class="form-field">
-        <label>Ammunition Type</label>
-        <input type="text" name="system.ammunition.type" value="{{entityDialog.weapon.ammunition.type}}" placeholder="Power Pack, Slugs, Missile" />
-      </div>
-      <div class="item-editor__grid item-editor__grid--two-col">
-        <div class="form-field">
-          <label>Current</label>
-          <input type="number" name="system.ammunition.current" value="{{entityDialog.weapon.ammunition.current}}" data-dtype="Number" />
-        </div>
-        <div class="form-field">
-          <label>Max</label>
-          <input type="number" name="system.ammunition.max" value="{{entityDialog.weapon.ammunition.max}}" data-dtype="Number" />
-        </div>
-      </div>
-      <label class="swse-entity-dialog__toggle"><input type="checkbox" name="system.autofire" {{#if entityDialog.weapon.autofire}}checked{{/if}} /> Autofire Capable</label>
-    </div>
-
-    <div class="item-editor__col">
-      <div class="form-field">
-        <label>Beam Style</label>
-        <select name="flags.foundryvtt-swse.beamStyle">
-          <option value="laser" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "laser")}}selected{{/if}}>Laser Line</option>
-          <option value="bolt" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "bolt")}}selected{{/if}}>Energy Bolt</option>
-          <option value="heavy" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "heavy")}}selected{{/if}}>Heavy Bolt</option>
-          <option value="pulse" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "pulse")}}selected{{/if}}>Rapid Pulse</option>
-          <option value="ion" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "ion")}}selected{{/if}}>Ion Stream</option>
-          <option value="plasma" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "plasma")}}selected{{/if}}>Plasma Shot</option>
-        </select>
-      </div>
-
-      <div class="form-field">
-        <label>Bolt Color</label>
-        <input type="color" name="flags.foundryvtt-swse.boltColor" value="{{entityDialog.weapon.boltColorHex}}" />
-      </div>
-    </div>
-  </div>
-</section>
-{{/if}}
 
 <section class="item-editor__section">
   <h3 class="item-editor__section-title">Special Rules</h3>
@@ -256,3 +236,5 @@
   </div>
 </section>
 {{/if}}
+
+</div>

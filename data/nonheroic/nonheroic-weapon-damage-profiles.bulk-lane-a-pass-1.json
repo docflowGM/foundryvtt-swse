@@ -46,7 +46,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -160,7 +160,7 @@
       "weapon": {
         "printedName": "Hold-Out Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-hold-out-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ccPNvaO1yXCoJeYR",
         "baseSlug": "weapon-hold-out-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d4",
@@ -276,7 +276,7 @@
       "weapon": {
         "printedName": "Blaster Carbine",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-carbine",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.susJk4fUM9u5ybdn",
         "baseSlug": "weapon-blaster-carbine",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -388,7 +388,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -500,7 +500,7 @@
       "weapon": {
         "printedName": "Vibrodagger",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibrodagger",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.Dq6IYko6akWdMxhm",
         "baseSlug": "weapon-vibrodagger",
         "basePack": "weapons-simple",
         "baseFormula": "2d4",
@@ -610,7 +610,7 @@
       "weapon": {
         "printedName": "Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ECTjm1fNJQXrOqX0",
         "baseSlug": "weapon-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d6",
@@ -722,7 +722,7 @@
       "weapon": {
         "printedName": "Blaster Carbine",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.weapon-blaster-carbine",
+        "uuid": "Compendium.foundryvtt-swse.weapons-rifles.Item.susJk4fUM9u5ybdn",
         "baseSlug": "weapon-blaster-carbine",
         "basePack": "weapons-rifles",
         "baseFormula": "3d8",
@@ -834,7 +834,7 @@
       "weapon": {
         "printedName": "Heavy Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-heavy-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.8WyDvewZKxGnAw7u",
         "baseSlug": "weapon-heavy-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d8",
@@ -948,7 +948,7 @@
       "weapon": {
         "printedName": "Vibrodagger",
         "rowKind": "melee",
-        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.weapon-vibrodagger",
+        "uuid": "Compendium.foundryvtt-swse.weapons-simple.Item.Dq6IYko6akWdMxhm",
         "baseSlug": "weapon-vibrodagger",
         "basePack": "weapons-simple",
         "baseFormula": "2d4",
@@ -1058,7 +1058,7 @@
       "weapon": {
         "printedName": "Hold-Out Blaster Pistol",
         "rowKind": "ranged",
-        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.weapon-hold-out-blaster-pistol",
+        "uuid": "Compendium.foundryvtt-swse.weapons-pistols.Item.ccPNvaO1yXCoJeYR",
         "baseSlug": "weapon-hold-out-blaster-pistol",
         "basePack": "weapons-pistols",
         "baseFormula": "3d4",

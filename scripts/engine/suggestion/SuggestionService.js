@@ -11,6 +11,8 @@
  * - Cache results and invalidate on actor changes
  * - Optionally persist minimal SuggestionState in actor flags
  */
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
+import { ArchetypeRegistry } from "/systems/foundryvtt-swse/scripts/engine/archetype/archetype-registry.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { withShellDocumentMutationPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
@@ -92,8 +94,7 @@ function _pendingDataHash(pendingData) {
 function _actorRevisionKey(actor, pendingData = null) {
   // Cheap + stable: level + abilities + item ids + item system-level-like fields.
   const lvl = actor?.system?.level ?? 0;
-  const abilities = actor?.system?.abilities ?? {};
-  const ab = ['str','dex','con','int','wis','cha'].map(k => `${k}:${abilities?.[k]?.value ?? ''}`).join('|');
+  const ab = ['str','dex','con','int','wis','cha'].map(k => `${k}:${SchemaAdapters.getAbilityScore(actor, k)}`).join('|');
 
   const items = (actor?.items ?? []).map(i => {
     const ty = i.type;
@@ -218,6 +219,7 @@ export class SuggestionService {
       context ?? 'sheet',
       options.domain ?? 'all',
       revision,
+      `archetypes:${ArchetypeRegistry.getReadiness().legacy}`, // an answer given without archetype data is not reused once it loads
       `focus:${options.focus ?? ''}`,
       `class:${options.className ?? ''}`,
       `pool:${this._candidatePoolIdentity(options.available)}`,
@@ -315,6 +317,7 @@ export class SuggestionService {
    */
   static async getSuggestions(actorOrData, context = 'sheet', options = {}) {
     const actor = await _ensureActorDoc(actorOrData);
+    await ArchetypeRegistry.ensureReady();
 
     // Reuse the exact identity the calculation itself uses, so an in-flight
     // request and its cached result can never disagree about what they are.

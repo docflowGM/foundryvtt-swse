@@ -267,8 +267,24 @@ test('SV-32 the shell asks the step before advancing (inside single-flight Next)
   assert.ok(impl.indexOf('beforeAdvance') > 0 && impl.indexOf('beforeAdvance') < impl.indexOf('onStepExit(this'), 'hook runs before the step is left');
   const step = fs.readFileSync(path.join(ROOT, 'scripts/apps/progression-framework/steps/mentor-survey-step.js'), 'utf8');
   assert.match(step, /export const SURVEY_REVEAL_MS = 600;/);
-  assert.match(step, /Dialog\.confirm\(\{\s*window: \{ title: 'Skip the Mentor Interview\?' \}/);
-  assert.match(step, /yes: \{ label: 'Yes, Skip Interview'/); assert.match(step, /no: \{ label: 'No, Stay Here'/);
+  assert.match(step, /shell\.modals\.confirm\(\{\s*title: 'Skip the Mentor Interview\?'/);
+  assert.match(step, /cancelLabel: 'Stay in Interview'/); assert.match(step, /confirmLabel: 'Skip Interview'/);
+  assert.doesNotMatch(step, /DialogV2/, 'no separate Foundry window');
   const tr = fs.readFileSync(path.join(ROOT, 'scripts/ui/dialogue/aurebesh-translator.js'), 'utf8');
   assert.match(tr, /static _pacing\(config, glyphCount, durationMs\)/);
+});
+
+test('SV-33 the dialogue uses a wide responsive column (all survey variants share this template and stylesheet)', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'styles/progression-framework/steps/mentor-survey-step.css'), 'utf8');
+  const rule = css.match(/\.prog-l1-survey-stage__dialogue-text \{([^}]*)\}/)[1];
+  assert.match(rule, /width: 100%;/);
+  assert.match(rule, /max-width: min\(100%, 1200px\);/, 'wide on desktop, never wider than the panel');
+  assert.match(rule, /line-height: 1\.5;/);
+  assert.doesNotMatch(css, /max-width: 880px/);
+  assert.match(css, /\.prog-l1-survey-stage__question-block \{[^}]*width: 100%;[^}]*min-width: 0;/);
+  const choice = css.match(/\.prog-l1-survey-stage__choice \{([^}]*)\}/)[1];
+  assert.match(choice, /width: 100%;/, 'answers stay full width');
+  for (const Step of [MentorSurveyStep, MulticlassSurveyStep, PrestigeSurveyStep]) {
+    assert.match(new Step({ stepId: 'x' }).renderWorkSurface({}).template, /mentor-survey-work-surface\.hbs$/);
+  }
 });

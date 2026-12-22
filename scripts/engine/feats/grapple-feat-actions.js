@@ -1,3 +1,4 @@
+import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { SWSEGrappling } from "/systems/foundryvtt-swse/scripts/combat/systems/grappling-system.js";
 import { GrappleStateEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/grapple-state-engine.js";
@@ -38,13 +39,7 @@ function selectedTargets() {
 }
 
 function strengthModifier(actor) {
-  const value = actor?.system?.abilities?.str?.mod
-    ?? actor?.system?.abilities?.strength?.mod
-    ?? actor?.system?.attributes?.str?.mod
-    ?? actor?.system?.stats?.str?.mod
-    ?? 0;
-  const number = Number(value);
-  return Number.isFinite(number) ? number : 0;
+  return SchemaAdapters.getAbilityMod(actor, 'str');
 }
 
 function resultTotal(roll) {

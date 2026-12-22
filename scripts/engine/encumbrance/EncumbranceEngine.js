@@ -219,6 +219,8 @@ export const SPEED_RESTRICTION_EXEMPT_ARMOR = Object.freeze({
 const threeQuarters = (speed) => Math.max(0, Math.floor((Number(speed) || 0) * 3 / 4));
 
 function canonicalArmorId(item) {
+  const key = String(item?.flags?.['foundryvtt-swse']?.legacyId ?? '');
+  if (/^armor-/.test(key)) return key;
   for (const v of [item?.flags?.core?.sourceId, item?._stats?.compendiumSource, item?.sourceId]) {
     const m = /\.([^.]+)$/.exec(String(v ?? ''));
     if (m && /^armor-/.test(m[1])) return m[1];
