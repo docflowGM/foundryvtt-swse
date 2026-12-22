@@ -267,7 +267,7 @@ export class SWSEV2DroidSheet extends SWSEV2CharacterLikeSheet {
       const damage = getSelfDestructDamage(getDroidActorSize(this.actor), { miniaturized: part.weaponProfile.miniaturized === true });
       const burst = getSelfDestructBurstSquares(getDroidActorSize(this.actor), { miniaturized: part.weaponProfile.miniaturized === true });
       const template = await createDroidSelfDestructTemplate(this.actor, part);
-      const roll = await new Roll(damage).evaluate({ async: true });
+      const roll = await new Roll(damage).evaluate();
       await roll.toMessage({
         speaker: ChatMessage.getSpeaker({ actor: this.actor }),
         flavor: `${this.actor.name} - ${part.name} Damage${burst ? ` (${burst}-square burst)` : ''}`

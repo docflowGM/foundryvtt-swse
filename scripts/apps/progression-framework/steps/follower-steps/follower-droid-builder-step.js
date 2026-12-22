@@ -357,7 +357,7 @@ export class FollowerDroidBuilderStep extends DroidBuilderStep {
     if (!formula) return 0;
     try {
       if (typeof Roll !== 'undefined') {
-        const roll = await new Roll(formula).roll({ async: true });
+        const roll = await new Roll(formula).roll();
         roll.toMessage?.({ flavor: 'Droid Follower Chassis Budget' });
         return Number(roll.total || 0);
       }

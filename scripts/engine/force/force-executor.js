@@ -329,7 +329,7 @@ export class ForceExecutor {
       let roll = rollResult.roll || null;
       const total = Number(rollResult.finalTotal ?? roll?.total ?? 0) || 0;
       if (!roll && rollResult.isTakeX) {
-        roll = await new Roll(String(total), actor.getRollData?.() ?? {}).evaluate({ async: true });
+        roll = await new Roll(String(total), actor.getRollData?.() ?? {}).evaluate();
         roll.options = { ...(roll.options || {}), isTakeX: true, takeXValue: 10, checkMode: 'take10' };
       }
       if (!roll) throw new Error(rollResult.error || 'Force power roll failed');

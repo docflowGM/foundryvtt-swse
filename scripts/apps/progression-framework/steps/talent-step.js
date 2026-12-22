@@ -384,7 +384,7 @@ export class TalentStep extends ProgressionStepPlugin {
   /** Entering or leaving a tree changes the toolbar too, and starts the new view at its own scroll position. */
   _renderStageChange(shell, scrollTop = 0) {
     this._stageScrollTop = scrollTop;
-    const body = shell?.element?.querySelector?.('[data-prog-scroll-key="step-body"]');
+    const body = progressionRoot(shell)?.querySelector?.('[data-prog-scroll-key="step-body"]');
     if (body) body.scrollTop = 0; // otherwise the shell's own snapshot would put the old stage's position back
     shell?.requestRender?.({ preserveScroll: false, reason: 'talent-step:stage-change', regions: ['work-surface', 'utility', 'details'] });
   }
@@ -780,7 +780,7 @@ export class TalentStep extends ProgressionStepPlugin {
   _resetDetailsScrollFor(identity, shell) {
     if (identity === this._detailsIdentity) return;
     this._detailsIdentity = identity;
-    const root = shell?.getRootElement?.() ?? shell?.element ?? shell?._inlineElement;
+    const root = progressionRoot(shell);
     const host = root?.querySelector?.('[data-region="details-panel"]');
     if (!host) return;
     // Reset before scroll positions are captured, so no restore pass can bring the old offset back.
@@ -867,7 +867,7 @@ export class TalentStep extends ProgressionStepPlugin {
       emptyGraph: !this._graphData || (this._graphData?.nodes?.size || 0) === 0,
     });
 
-    this._browserScrollTop = shell?.element?.querySelector?.('[data-prog-scroll-key="step-body"]')?.scrollTop || 0;
+    this._browserScrollTop = progressionRoot(shell)?.querySelector?.('[data-prog-scroll-key="step-body"]')?.scrollTop || 0;
 
     // Enter planner stage. Default to the hybrid list + map view.
     this._stage = 'graph';

@@ -40,7 +40,7 @@ async function rollQuantity(quantity = '1') {
   const formula = text(quantity, '1');
   if (/^\d+$/.test(formula)) return Math.max(1, Number(formula));
   try {
-    const roll = await new Roll(formula).evaluate({ async: true });
+    const roll = await new Roll(formula).evaluate();
     return Math.max(1, Math.floor(Number(roll.total) || 1));
   } catch (_err) {
     return 1;

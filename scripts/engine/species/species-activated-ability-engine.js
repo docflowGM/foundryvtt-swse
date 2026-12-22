@@ -513,7 +513,7 @@ function buildMetamorphEffect(currentSize, mode, rounds) {
 }
 
 async function rollFormula(formula) {
-  return new Roll(formula).evaluate({ async: true });
+  return new Roll(formula).evaluate();
 }
 
 async function chooseNumber({ title, label, hint, min, max, value }) {

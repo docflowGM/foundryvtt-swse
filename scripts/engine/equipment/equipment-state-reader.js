@@ -334,6 +334,11 @@ export function readActorEquipmentState(actor, deps) {
   }));
 }
 
+/** The posture stored on one item, or null when none was ever recorded. Display and cache keys only; it does not prove the weapon is usable. */
+export function recordedPosture(item) {
+  return item?.system?.weaponPosture ?? null;
+}
+
 /** Effective posture entry for one weapon of an actor. Unknown ids yield `null`; nothing is inferred for them. */
 export function readWeaponEffectivePosture(actor, itemId, deps) {
   return readActorEquipmentState(actor, deps).weapons.find((w) => w.itemId === itemId) ?? null;

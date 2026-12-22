@@ -7667,6 +7667,15 @@ const forcePoints = [];
     return !!reason;
   }
 
+  /**
+   * An owned weapon that is not ready is refused before the attack's action is spent. The attack gate would refuse it too, but only after the
+   * payment. Virtual sources (unarmed strikes, droid parts) and routed vehicle weapons are left to that gate.
+   */
+  async _runCanonicalAttack(weapon, options = {}) {
+    if (weapon && this.actor?.items?.get?.(weapon.id) === weapon && this._warnAttackBlocked(weapon)) return null;
+    return super._runCanonicalAttack(weapon, options);
+  }
+
   async _onDrop(event) {
     if (event.target?.closest?.('[data-drop-zone="crew-station"][data-crew-station]')) {
       return;

@@ -6076,3 +6076,31 @@ Hovering and gliding do not universally count as flying; use the published mecha
 - Tests: `tests/equipment-gear-hand-workflow.test.mjs`, `tests/equipment-e4c1-wp5-combat-readiness.test.mjs`.
 
 The class wording `Knowledge(all skills, taken individually)` is not part of this question: it names every Knowledge skill.
+
+## ABIL-DECL-LIM-001: ability declarations the validators reject at registration (engineering limitation, 2026-12-22)
+- Not a rules question. When an actor owning one of these feats or talents loads, the passive or active ability validator rejects its declaration and logs a warning. 69 records in `packs/feats.db` and `packs/talents.db`.
+- Effect, from code reading: attack options, skill rules and damage riders are read from the item directly by their own consumers and do not depend on this registration. What is lost is the registration itself (rule lookup through the resolution context and active-action registration). No numeric effect was proven missing; each record would need its own check.
+- The validators and the rule-type list are protected Phase 5C files, and the feat records are certified, so neither was changed. Proposal for an owner-approved amendment: accept a declaration with no `rules` as descriptive only, and add the rule types below that already have a consumer. No type may be added for an effect nothing applies.
+
+| Rejected because | Records |
+|---|---|
+| no `rules` array | Biotech Surgery, Cybernetic Surgery, Darkness Dweller, Demoralizing Strike, Disturbing Presence, Droid Focus, Droid Shield Mastery, Duck and Cover, Experienced Medic, Fast Surge, Feat of Strength, Fleet-Footed, Force Readiness, Forceful Recovery, Hideous Visage, Implant Training, Improved Sleight of Hand, Impulsive Flight, Linguist, Mind of Reason, Multi-Grab, Opportunistic Retreat, Recovering Surge, Scavenger, Starship Designer, Stay Up, Suppression Fire, Surgical Expertise, Tactical Advantage, Tech Specialist, Turn and Burn, Unstoppable Combatant, Unswerving Resolve, Vehicle Systems Expertise, Vitality Surge |
+| rule type `ATTACK_OPTION` is not a known type | Artillery Shot, Autofire Assault, Autofire Sweep, Bantha Herder, Critical Strike, Flash and Clear, Grazing Shot, Hobbling Strike, Mechanical Martial Arts, Overwhelming Attack, Pistoleer |
+| action has no `combatActions` | Acrobatic Recovery, Close Maneuvering, Dark Side Manipulation, Exposing Strike, Grenade Defense, Heuristic Mastery, Immovable, Krath Intuition, Mobile Combatant, Resilience, Scripted Routines |
+| subtype `REFERENCE` is not supported | Mystic Mastery, Perfect Telepathy |
+| rule type `BANTHA_RUSH_PUSH_DISTANCE` is not a known type | Improved Bantha Rush |
+| rule type `THREATEN_WITH_CONCEALED_WEAPON` is not a known type | Knife Trick |
+| active subtype `REROLL` is unknown | Instinctive Attack |
+| rule type `ATTACK_OUTCOME_RIDER` is not a known type | Returning Bug |
+| rule type `GRAPPLE_SIZE_CATEGORY_BONUS` is not a known type | Stava Training |
+| active subtype `RESOURCE` is unknown | Instinctive Defense |
+| a rule carries `modifiers` | Long Haft Strike |
+| rule type `SYSTEM_ACCESS` is not a known type | Unleashed |
+| rule type `MOVEMENT_MODE_BONUS` is not a known type | Increased Agility |
+| rule type `SKILL_FORCE_POINT_DIE_UPGRADE` is not a known type | Imperceptible Liar |
+
+Status: OPEN (engineering, protected contract).
+
+## REACT-ABIL-LIM-001: one reaction reads the stale abilities block (engineering limitation, 2026-12-22)
+- Not a rules question. `scripts/engine/combat/reactions/reaction-registry.js` reads `system.abilities` before the real scores in `system.attributes`. Every other rule reader was corrected; this file is protected.
+- Proposal for an owner-approved Phase 5C amendment: read the modifier through `SchemaAdapters.getAbilityMod`, as the other readers do. Status: OPEN (engineering, protected contract).

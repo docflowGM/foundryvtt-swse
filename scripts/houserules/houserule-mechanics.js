@@ -243,7 +243,7 @@ export class HouseruleMechanics {
           const explodingFormula = baseRoll.formula.replace(/d(\d+)/g, 'd$1x');
           const newRoll = await rollEngine
             .safeRoll(explodingFormula)
-            .evaluate({ async: true });
+            .evaluate();
           return newRoll.total;
         }
 
