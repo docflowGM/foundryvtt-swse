@@ -387,6 +387,28 @@ export function auditLevelUpActorAfterFinalization(actor, manifest, progressionS
 }
 
 /**
+ * Post-apply check of the free class starting feats: exactly the grants this transaction planned must exist as persisted items carrying its
+ * stamp. A missing one was lost; an extra one was awarded without being earned (owner invariant RULING-CLASS-START-FREE).
+ * `vacuous` when nothing was planned and nothing was found.
+ */
+export function auditClassStartingGrants(actor, plannedItems = [], sessionId = null) {
+  const progressionOf = item => item?.flags?.['foundryvtt-swse']?.progression || {};
+  const isClassGrant = item => progressionOf(item).selectionKey === 'class-auto-grants' && progressionOf(item).sourceSession === sessionId;
+  const names = items => Array.from(items || []).filter(isClassGrant).map(item => String(progressionOf(item).selectionId || item.name)).sort();
+  const planned = names(plannedItems);
+  const found = names(actor?.items);
+  const errors = [];
+  const rest = [...found];
+  for (const name of planned) {
+    const at = rest.indexOf(name);
+    if (at < 0) errors.push(`Class starting feat was not materialized: ${name}`);
+    else rest.splice(at, 1);
+  }
+  for (const name of rest) errors.push(`Class starting feat was granted without being awarded: ${name}`);
+  return { ok: errors.length === 0, vacuous: !planned.length && !found.length, kind: 'class-starting-grants', planned, found, errors, warnings: [] };
+}
+
+/**
  * Transaction-specific materialization audit (the verification behind progression CERTIFICATION).
  *
  * Proves that the feats/talents this transaction selected exist as CURRENT, PERSISTED embedded items
