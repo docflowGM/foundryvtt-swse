@@ -72,7 +72,6 @@ import { SWSERoll } from "/systems/foundryvtt-swse/scripts/combat/rolls/enhanced
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { buildUnarmedAttackContext, buildVirtualUnarmedWeapon } from "/systems/foundryvtt-swse/scripts/engine/combat/unarmed-attack-helper.js";
 import { GrappleStateEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/grapple-state-engine.js";
-import { GrappleLegalityEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/grapple-legality-engine.js";
 import { showRollModifiersDialog } from "/systems/foundryvtt-swse/scripts/rolls/roll-config.js";
 import { SWSEActiveEffectsManager } from "/systems/foundryvtt-swse/scripts/combat/active-effects-manager.js";
 import { CombatStatusResolver } from "/systems/foundryvtt-swse/scripts/combat/combat-status.js";
@@ -135,7 +134,7 @@ import { createSafeEmbeddedItem, createSafeItemData } from "/systems/foundryvtt-
 import { EntityCreateBrowser } from "/systems/foundryvtt-swse/scripts/dialogs/entity-dialog/entity-create-browser.js";
 import { CombinedFeatActionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combined-feat-action-resolver.js";
 import { FullAttackExecutor } from "/systems/foundryvtt-swse/scripts/engine/combat/full-attack-executor.js";
-import { SWSEGrappling } from "/systems/foundryvtt-swse/scripts/combat/systems/grappling-system.js";
+import { executeGrappleCombatWorkflow } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/grapple-workflow.js";
 import { CombatWorkflowRegistry, markWorkflowRouted } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-registry.js";
 import { FULL_ATTACK_PACKAGES } from "/systems/foundryvtt-swse/scripts/combat/multi-attack.js";
 import { addItemEditorTrace, installItemEditorTrace, summarizeActorItems } from "/systems/foundryvtt-swse/scripts/debug/item-editor-trace.js";
@@ -6704,100 +6703,8 @@ const forcePoints = [];
     };
   }
 
-  _resolveCombatWorkflowTargetActor(context = {}, options = {}) {
-    const direct = options?.target?.actor ?? options?.target ?? context?.target?.actor ?? context?.target ?? null;
-    if (direct?.type) return direct;
-
-    const targetId = context?.targetId
-      ?? context?.target?.id
-      ?? context?.attack?.targetId
-      ?? context?.damage?.targetId
-      ?? context?.ruleData?.targetId
-      ?? null;
-    if (targetId) {
-      const byActor = game?.actors?.get?.(targetId);
-      if (byActor) return byActor;
-      const byToken = canvas?.tokens?.placeables?.find?.(token =>
-        token?.id === targetId || token?.document?.id === targetId || token?.actor?.id === targetId
-      );
-      if (byToken?.actor) return byToken.actor;
-    }
-
-    try {
-      const targets = Array.from(game?.user?.targets ?? []);
-      if (targets.length === 1) return targets[0]?.actor ?? null;
-      if (targets.length > 1) {
-        ui?.notifications?.warn?.('Select only one target for this grapple action.');
-        return null;
-      }
-    } catch (_err) {
-      // Canvas may be unavailable outside a scene; fall through to null.
-    }
-
-    return null;
-  }
-
   async _executeGrappleCombatWorkflow(context = {}, options = {}) {
-    const actionData = context?.action ?? {};
-    const actionId = actionData?.id ?? context?.actionId ?? 'grapple';
-    const target = this._resolveCombatWorkflowTargetActor(context, options);
-
-    if (!target) {
-      ui?.notifications?.warn?.('Target one creature before using a grapple action.');
-      return null;
-    }
-
-    const actorId = this.actor?.id ?? this.actor?._id ?? null;
-    const targetId = target?.id ?? target?._id ?? null;
-    if (actorId && targetId && actorId === targetId) {
-      ui?.notifications?.warn?.('A creature cannot grapple itself.');
-      return null;
-    }
-
-    const mode = String(actionData?.ruleData?.grappleMode ?? '').trim().toLowerCase();
-    const legality = mode === 'release' || mode === 'escape'
-      ? GrappleLegalityEngine.validateTargetPair(this.actor, target)
-      : mode && mode !== 'grab'
-        ? GrappleLegalityEngine.validateExistingGrapple(this.actor, target, { ruleData: actionData?.ruleData ?? {} })
-        : GrappleLegalityEngine.validateInitiate(this.actor, target, { ruleData: actionData?.ruleData ?? {} });
-    if (!await GrappleLegalityEngine.confirm(legality, { actionName: actionData?.name ?? actionId })) return null;
-
-    const actionType = this._deriveCombatActionEconomyType(actionData);
-    if (actionData?.spendAction !== false) {
-      const allowed = await this._applyActionEconomy(actionType, {
-        source: options?.source ?? context?.source?.invocation ?? 'grapple',
-        actionId,
-        actionName: actionData?.name ?? actionId,
-        combatContext: context
-      });
-      if (!allowed) return null;
-    }
-
-    const nameText = String(`${actionId} ${actionData?.name ?? ''} ${actionData?.ruleData?.grappleMode ?? ''}`).toLowerCase();
-    const workflowOptions = {
-      ...options,
-      target,
-      actionId,
-      combatContext: context,
-      workflowContext: context,
-      ruleData: actionData?.ruleData ?? {},
-      grabPenalty: actionData?.ruleData?.grabAttackPenalty,
-      maxTargetSizeDelta: actionData?.ruleData?.maxTargetSizeDelta,
-      requiresReach: actionData?.ruleData?.requiresReach,
-      requiresFreeLimb: actionData?.ruleData?.requiresFreeLimb,
-      escapeMode: actionData?.ruleData?.escapeMode ?? options?.escapeMode ?? null,
-      promptEscapeMode: actionData?.ruleData?.promptEscapeMode ?? true,
-      skipLegalityConfirm: true
-    };
-
-    if (nameText.includes('release')) return await SWSEGrappling.releaseGrapple(this.actor, target, workflowOptions);
-    if (nameText.includes('escape')) return await SWSEGrappling.escapeGrapple(this.actor, target, workflowOptions);
-    if (nameText.includes('crush')) return await SWSEGrappling.crushPinnedOpponent(this.actor, target, workflowOptions);
-    if (nameText.includes('throw')) return await SWSEGrappling.throwGrappledOpponent(this.actor, target, workflowOptions);
-    if (nameText.includes('trip')) return await SWSEGrappling.tripGrappledOpponent(this.actor, target, workflowOptions);
-    if (nameText.includes('pin')) return await SWSEGrappling.attemptPin(this.actor, target, workflowOptions);
-    if (nameText.includes('check') || nameText.includes('opposed')) return await SWSEGrappling.grappleCheck(this.actor, target, workflowOptions);
-    return await SWSEGrappling.attemptGrab(this.actor, target, workflowOptions);
+    return executeGrappleCombatWorkflow(this, context, options, { prompt: (config) => SWSEDialogV2.prompt(config) });
   }
 
   async _executeFullAttackCombatWorkflow(context = {}, options = {}) {
