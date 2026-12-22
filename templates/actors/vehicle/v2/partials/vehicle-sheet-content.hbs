@@ -5,7 +5,7 @@
 <div class="swse-vehicle-source-invalid" role="alert">This vehicle claims a published source, but the claim failed verification. Published statistics, installations and attacks are unavailable until a GM restores the record.</div>
 {{> "systems/foundryvtt-swse/templates/actors/vehicle/v2/partials/vehicle-schema-panel.hbs" view=schemaView}}
 {{else}}
-<header class="sheet-header swse-ui-frame swse-vehicle-concept-header">
+<header class="sheet-header swse-ui-frame swse-vehicle-concept-header" data-character-resource-mount>
     <div class="swse-vehicle-concept-portrait">
       <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" alt="{{actor.name}}"/>
     </div>

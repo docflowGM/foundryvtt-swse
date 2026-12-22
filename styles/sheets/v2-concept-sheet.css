@@ -10329,9 +10329,9 @@ form.swse-character-sheet-form-root .swse-concept-skill-row__math input,
   gap: 8px;
   padding: 5px 8px 5px 4px;
   border-radius: 999px 12px 12px 999px;
-  border: 1px solid #5d7590;
-  background: linear-gradient(180deg, #3b4d63 0%, #1d2a3a 48%, #111a26 52%, #2b3a4d 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 3px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(130, 210, 240, 0.28);
+  background: linear-gradient(180deg, rgba(70, 110, 140, 0.26) 0%, rgba(14, 28, 44, 0.5) 50%, rgba(40, 70, 95, 0.24) 100%);
+  box-shadow: inset 0 1px 0 rgba(205, 235, 250, 0.16), 0 0 6px rgba(90, 200, 240, 0.08);
 }
 
 .swse-gauge__icon {
@@ -10357,8 +10357,9 @@ form.swse-character-sheet-form-root .swse-concept-skill-row__math input,
   gap: 2px;
   padding: 3px;
   border-radius: 6px;
-  background: #050a12;
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  background: rgba(3, 14, 26, 0.68);
+  border: 1px solid rgba(130, 210, 240, 0.16);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
 }
 
 .swse-gauge__seg {
@@ -10378,11 +10379,15 @@ form.swse-character-sheet-form-root .swse-concept-skill-row__math input,
   position: absolute;
   inset: 0;
   width: calc(var(--seg-lit) * 100%);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--seg-color) 55%, #ffffff) 0%, var(--seg-color) 42%, color-mix(in srgb, var(--seg-color) 62%, #000000) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 3px rgba(0, 0, 0, 0.35);
+  /* projected light behind dark glass: translucent colour, a thin highlight and faint scanlines */
+  background:
+    repeating-linear-gradient(180deg, transparent 0 2px, rgba(4, 12, 24, 0.22) 2px 3px),
+    linear-gradient(180deg, rgba(185, 224, 240, 0.24) 0%, color-mix(in srgb, var(--seg-color) 66%, transparent) 35%, color-mix(in srgb, var(--seg-color) 46%, transparent) 100%);
+  filter: saturate(0.72);
+  box-shadow: inset 0 1px 0 rgba(205, 235, 250, 0.22), inset 0 -2px 3px rgba(4, 12, 24, 0.25);
   transition: width 420ms cubic-bezier(.2, .8, .3, 1);
 }
-.swse-gauge__seg.is-lit { box-shadow: 0 0 6px color-mix(in srgb, var(--seg-color) 70%, transparent); border-color: rgba(0, 0, 0, 0.6); }
+.swse-gauge__seg.is-lit { box-shadow: 0 0 4px color-mix(in srgb, var(--seg-color) 22%, transparent); border-color: rgba(110, 190, 220, 0.3); }
 .swse-gauge__seg.is-depleted { opacity: 0.8; }
 
 /* Temporary HP: a separate cyan shield layer above the HP cells (proportional to max HP, never overflowing). */
@@ -10427,3 +10432,64 @@ form.swse-character-sheet-form-root .swse-concept-skill-row__math input,
   form.swse-character-sheet-form-root .swse-concept-resource-strip { grid-template-columns: minmax(0, 1fr) !important; }
   .swse-concept-resource-card--hp, .swse-concept-resource-card--fp { grid-column: auto; }
 }
+
+/* ═══ Dossier resource band: the resource strip is a full-width row of the header card, not a second panel ═══ */
+form.swse-character-sheet-form-root .swse-concept-header > .swse-concept-resource-strip,
+.swse-concept-header > .swse-concept-resource-strip {
+  grid-column: 1 / -1;
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 8px 16px !important;
+  margin: -8px 0 0 !important;
+  padding-top: 8px;
+  border-top: 1px solid rgba(130, 210, 240, 0.18);
+}
+form.swse-character-sheet-form-root .swse-concept-header > .swse-concept-resource-strip > .swse-concept-resource-card,
+.swse-concept-header > .swse-concept-resource-strip > .swse-concept-resource-card {
+  min-width: 0;
+  padding: 2px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+.swse-concept-header > .swse-concept-resource-strip > .swse-concept-resource-card--hp { grid-column: 1 / span 3; }
+.swse-concept-header > .swse-concept-resource-strip > .swse-concept-resource-card--fp { grid-column: 4 / span 3; }
+.swse-concept-header > .swse-concept-resource-strip > .swse-concept-resource-card--xp { grid-column: 1 / span 4; }
+.swse-concept-header > .swse-concept-resource-strip > .swse-concept-resource-card--compact {
+  grid-column: 5 / span 2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+}
+
+/* Gauge values stay bright and crisp; only the decorative light is translucent. */
+.swse-gauge__value .swse-gauge__input {
+  width: 3.2em !important;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 2px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: #eef6ff;
+  font: inherit;
+  text-align: right;
+}
+.swse-gauge__value small .swse-gauge__input { text-align: left; }
+.swse-gauge__value .swse-gauge__input:enabled:hover,
+.swse-gauge__value .swse-gauge__input:focus { border-color: rgba(130, 210, 240, 0.5); background: rgba(3, 14, 26, 0.75); outline: none; }
+.swse-gauge.is-zero .swse-gauge__value .swse-gauge__input { color: #ff7b7b; }
+.swse-gauge.is-critical .swse-gauge__value .swse-gauge__input { color: #ffb08a; }
+.swse-gauge.is-error .swse-gauge__value .swse-gauge__input { border-color: rgba(255, 92, 92, 0.72); }
+
+@media (max-width: 760px) {
+  .swse-concept-header > .swse-concept-resource-strip > .swse-concept-resource-card { grid-column: 1 / -1 !important; }
+}
+/* read-only viewers: a disabled input must read as a value, not as a greyed-out field */
+.swse-gauge__value .swse-gauge__input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; cursor: default; }
+.swse-concept-header > .swse-concept-resource-strip .swse-concept-compact-resource { display: flex; align-items: baseline; gap: 8px; }

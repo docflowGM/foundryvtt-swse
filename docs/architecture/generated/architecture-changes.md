@@ -1,26 +1,40 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `dc86375038edf998…` → `11b371cdf087fd01…`
+Previous source tree `4723f2cbe1adf97b…` → `cad1da013eb26da4…`
 
 | Change | Count |
 |---|---:|
 | Files added | 0 |
 | Files removed | 0 |
-| Files modified | 4 |
+| Files modified | 10 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 2 / 0 |
+| Dependency edges added / removed | 3 / 4 |
 | Doctor findings new / resolved | 0 / 0 |
 
 ## Files modified
 
-- `scripts/commands/command-parser.js`
-- `styles/progression-framework/steps/intro.css`
-- `tests/command-registration.test.mjs`
-- `tests/progression-intro-datapad-containment.test.mjs`
+- `scripts/sheets/v2/character-sheet/resource-editor.js`
+- `styles/sheets/v2-concept-sheet.css`
+- `styles/system/app-responsive-character-sheet.css`
+- `templates/actors/character/v2-concept/character-sheet.hbs`
+- `templates/actors/character/v2-concept/partials/frame/header-block.hbs`
+- `templates/actors/character/v2-concept/partials/frame/resource-gauge.hbs`
+- `templates/actors/character/v2-concept/partials/frame/resource-strip.hbs`
+- `templates/actors/character/v2-concept/partials/frame/sheet-surface.hbs`
+- `tests/progression-presentation-fixes.test.mjs`
+- `tests/sheet-header-duplicate-resources.test.mjs`
 
 ## Dependency edges added
 
-- `tests/command-registration.test.mjs -> scripts/commands/command-parser.js [import:dynamic]`
-- `tests/command-registration.test.mjs -> scripts/commands/command-parser.js [test-import]`
+- `templates/actors/character/v2-concept/partials/frame/header-block.hbs -> templates/actors/character/v2-concept/partials/frame/resource-strip.hbs [source-string-reference]`
+- `tests/progression-presentation-fixes.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
+- `tests/progression-presentation-fixes.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
+
+## Dependency edges removed
+
+- `templates/actors/character/v2-concept/character-sheet.hbs -> templates/actors/character/v2-concept/partials/frame/resource-strip.hbs [source-string-reference]`
+- `templates/actors/character/v2-concept/partials/frame/sheet-surface.hbs -> templates/actors/character/v2-concept/partials/frame/resource-strip.hbs [source-string-reference]`
+- `tests/progression-presentation-fixes.test.mjs -> templates/actors/character/v2-concept/partials/frame/header-block.hbs [source-string-reference]`
+- `tests/progression-presentation-fixes.test.mjs -> templates/actors/character/v2-concept/partials/frame/header-block.hbs [template-reference]`
 
