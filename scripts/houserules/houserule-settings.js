@@ -573,6 +573,15 @@ export function registerHouseruleSettings() {
     default: false
   });
 
+  register('modificationV2ShakedownMode', {
+    name: 'Modification V2: Full Shakedown Mode (GM testing)',
+    hint: 'Lets a GM test-install every installable weapon, armor and equipment modification from the Workbench. Values the rules data does not establish must be entered by the GM and are recorded as shakedown test rulings. Use a disposable or backed-up world. Off by default.',
+    scope: 'world',
+    config: true,
+    type: Boolean,
+    default: false
+  });
+
   /* -------------------------------------------------------------------------- */
   /*                                SECOND WIND                                  */
   /* -------------------------------------------------------------------------- */

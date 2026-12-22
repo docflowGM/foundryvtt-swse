@@ -34,6 +34,8 @@ import { sha256Hex, utf8Bytes } from '/systems/foundryvtt-swse/scripts/engine/eq
 import { PROVISIONAL_SET } from '/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-provisional-set.js';
 import { setVerifiedModificationData, getVerifiedModificationData } from '/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-data-store.js';
 import { DEVELOPMENT_SET, DEVELOPMENT_BASIS, DEVELOPMENT_POLICY, DEVELOPMENT_EQUIPMENT_SET, DEVELOPMENT_EQUIPMENT_POLICY, isDevelopmentModeEnabled } from '/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-development-mode.js';
+import { SHAKEDOWN_BASIS, SHAKEDOWN_LABEL, isShakedownModeEnabled } from '/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-shakedown-mode.js';
+import { implementationStatus } from '/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-effects.js';
 import { MODIFICATION_DATA_PINS } from '/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-data-pins.js';
 
 export const RUNTIME_PATH = 'data/modifications/runtime-definitions-v1.5.json';
@@ -213,12 +215,97 @@ export function reviewProvisionalInstall({ data, item, typedDefinitionId, weapon
   });
 }
 
+// ------------------------------------------------------------------------------------------------ Full Modification Shakedown Mode
+/** Facts no GM ruling can replace: what the definition is, what the Item is, and whether the recorded instances can be read. */
+const SHAKEDOWN_HARD = new Set(['OPERATION_INVALID', 'CATALOG_MISSING', 'DEFINITION_UNKNOWN', 'ITEM_INVALID', 'ITEM_DOMAIN_UNKNOWN', 'DOMAIN_MISMATCH', 'EXCLUDED_SCOPE', 'NOT_INSTALLABLE_CANDIDATE', 'HOST_ILLEGAL']);
+const registrySlots = (typed) => (typed?.slotCost?.registry?.type === 'fixed' && Number.isInteger(typed.slotCost.registry.slots) && typed.slotCost.registry.slots >= 0 ? typed.slotCost.registry.slots : null);
+/** Slot costs for a shakedown install: certified, else the registry's published figure, else what the GM ruled for the instances on this Item. */
+function shakedownLookup(catalog, item) {
+  const certified = createCertifiedDefinitionLookup(catalog);
+  const installed = inspectInstances(item).records;
+  return (key) => {
+    const hit = certified(key);
+    if (hit) return hit;
+    const published = registrySlots(catalog.getTyped(key)?.typed);
+    const ruled = [...new Set(installed.filter((r) => r.typedDefinitionId === key).map((r) => r.rulings?.slotCost?.value).filter(Number.isInteger))];
+    const cost = published ?? (ruled.length === 1 ? ruled[0] : null);
+    if (cost === null) return null;
+    return { definitionId: key, upgradeKey: key, certifiedCost: cost, source: published !== null ? { ref: 'modification registry', certification: 'published figure, accounting not certified (shakedown)' } : { ref: 'installed instance', certification: SHAKEDOWN_LABEL } };
+  };
+}
+
+/**
+ * Read-only shakedown review: what is published, and `rulings`: the values the GM must supply for this install because no authority
+ * establishes them. `ok` means the test can start; it never means the modification is certified or legal.
+ */
+export function reviewShakedownInstall({ data, item, typedDefinitionId, weaponLookup = null, armor = null, shakedownMode = false }) {
+  const base = { typedDefinitionId, provisional: true, shakedown: true, basis: SHAKEDOWN_BASIS, accepted: [], rulings: [] };
+  if (shakedownMode !== true) return Object.freeze({ ...base, ok: false, hard: [{ code: 'SHAKEDOWN_MODE_OFF', detail: 'enable Full Modification Shakedown Mode in the system settings (GM)' }] });
+  if (!data?.ok) return Object.freeze({ ...base, ok: false, hard: [{ code: 'DATA_UNAVAILABLE', detail: data?.problems ?? null }] });
+  const plan = planModification({
+    catalog: data.catalog, operation: 'install', typedDefinitionId, item, slotAuthority: { resolveSlotState }, definitionLookup: shakedownLookup(data.catalog, item),
+    slotContext: { ...(weaponLookup ? { canonicalWeaponLookup: weaponLookup } : {}), ...(armor ? { trustedClassification: armor } : {}) },
+  });
+  const found = data.catalog.getTyped(typedDefinitionId);
+  const parent = found?.parent ?? null;
+  const hard = []; const accepted = [];
+  for (const b of plan.blockers) (SHAKEDOWN_HARD.has(b.code) ? hard : accepted).push({ code: b.code, detail: b.detail ?? null });
+  const inst = inspectInstances(item);
+  if (inst.notArray || inst.malformed.length || inst.duplicateIds.length) hard.push({ code: 'INSTANCES_UNREADABLE', detail: 'the modifications recorded on this item cannot be read' });
+  const copies = inst.records.filter((r) => r.typedDefinitionId === typedDefinitionId).length;
+  const max = parent?.eligibility?.maxPerHost ?? null;
+  if (Number.isInteger(max) && copies >= max) hard.push({ code: 'ALREADY_INSTALLED', detail: `at most ${max} per item` });
+
+  const row = data.rows.get(typedDefinitionId) ?? null;
+  const table = row ? TABLE_2_2.commercial[row] : null;
+  const price = plan.price?.computable === true && plan.price.kind === 'credits' ? plan.price.amount : null;
+  const slotCost = plan.slotImpact.cost ?? registrySlots(found?.typed);
+  const { total, free } = plan.slotImpact;
+  const rulings = [{ key: 'host', reason: 'compatibility with this item is not certified' }];
+  if (price === null) rulings.push({ key: 'price', reason: `published price is not a credit amount (${String(plan.price?.kind ?? 'unknown').replace(/_/g, ' ')})` });
+  if (slotCost === null) rulings.push({ key: 'slotCost', reason: 'no published upgrade-slot cost' });
+  if (!Number.isInteger(free)) rulings.push({ key: 'capacity', reason: 'this item\'s upgrade slots could not be established' });
+  else if (slotCost === null || slotCost > free) rulings.push({ key: 'capacity', reason: `${free} of ${total} slots free${slotCost === null ? '' : `, ${slotCost} needed`}`, ...(slotCost === null ? { onlyIfOver: free } : {}) });
+  if (!table) rulings.push({ key: 'dc', reason: 'no certified installation DC' }, { key: 'time', reason: 'no certified installation time' });
+  if (copies > 0) rulings.push({ key: 'repeat', reason: `already installed ${copies} time(s); whether it stacks is not established` });
+  return Object.freeze({
+    ...base, ok: hard.length === 0, hard, accepted, rulings,
+    name: parent?.name ?? typedDefinitionId, summary: parent?.display?.summary ?? '', domain: plan.domain,
+    row, dc: table?.dc ?? null, time: table?.time ?? null, price, slotCost, slotImpact: plan.slotImpact,
+    hostNeedsGmRuling: true, hostPrerequisites: parent?.eligibility?.prerequisites ?? [], sourceBook: parent?.provenance?.source ?? null,
+    implementation: implementationStatus(parent, found?.typed), source: table ? TABLE_2_2.source : SHAKEDOWN_LABEL, trainedRequired: 'Mechanics (trained)',
+  });
+}
+
+/** Check the GM's rulings against exactly what the review asked for. @returns {{problem?:string, values:object, recorded:object}} */
+function readRulings(review, given, by) {
+  const values = {}; const recorded = {};
+  const checks = {
+    host: (v) => v?.compatible === true, price: (v) => typeof v === 'number' && Number.isInteger(v) && v >= 0, slotCost: (v) => Number.isInteger(v) && v >= 0,
+    capacity: (v) => v === true, dc: (v) => Number.isInteger(v) && v > 0, time: nonEmpty, repeat: (v) => v === true,
+  };
+  for (const r of review.rulings) {
+    const v = given?.[r.key];
+    if (r.key === 'capacity' && Number.isInteger(r.onlyIfOver) && Number.isInteger(given?.slotCost) && given.slotCost <= r.onlyIfOver) continue;
+    if (!checks[r.key](v)) return { problem: `ruling-required:${r.key}`, values, recorded };
+    values[r.key] = v;
+    recorded[r.key] = { value: r.key === 'host' ? true : clone(v), reason: r.reason, label: SHAKEDOWN_LABEL, by, ...(r.key === 'host' && nonEmpty(v.note) ? { note: v.note } : {}) };
+  }
+  return { values, recorded };
+}
+
 /**
  * Every typed definition of the Item's domain with its status for the workbench (read-only): installable now (provisional set, no hard
  * blocker) or blocked, with the exact planner blockers -- never hidden.
  */
-export function listDomainModifications({ data, item, weaponLookup = null, armor = null, developmentMode = isDevelopmentModeEnabled() }) {
+export function listDomainModifications({ data, item, weaponLookup = null, armor = null, developmentMode = isDevelopmentModeEnabled(), shakedownMode = isShakedownModeEnabled() }) {
   if (!data?.ok || !['weapon', 'armor', 'equipment'].includes(item?.type)) return [];
+  if (shakedownMode === true) {
+    return data.catalog.listTyped({ domain: item.type }).map((typedDefinitionId) => {
+      const review = reviewShakedownInstall({ data, item, typedDefinitionId, weaponLookup, armor, shakedownMode });
+      return { ...review, availability: review.ok ? 'shakedown' : 'blocked' };
+    });
+  }
   return data.catalog.listTyped({ domain: item.type }).map((typedDefinitionId) => {
     if (PROVISIONAL_SET.includes(typedDefinitionId) || DEVELOPMENT_SET.includes(typedDefinitionId) || DEVELOPMENT_EQUIPMENT_SET.includes(typedDefinitionId)) {
       const review = reviewProvisionalInstall({ data, item, typedDefinitionId, weaponLookup, armor, developmentMode });
@@ -291,6 +378,7 @@ async function resolveCheck(actor, check, dc, label, deps) {
 
 /**
  * Install one provisional upgrade (GM only, per-item serialized, duplicate-safe by attemptId).
+ * With `shakedown: true` the install runs under Full Modification Shakedown Mode and takes `rulings` for every value its review asks for.
  * request = { typedDefinitionId, attemptId, priceConfirmed, hostRuling?:{compatible:true, note}, armor?:{stockClass, powered}, check:{mode:'roll'|'gm-entered', total?}, note? }
  * @returns {Promise<object>} { status: INSTALLED | INSTALL_FAILED_CHECK | DUPLICATE | REFUSED | TRANSACTION_FAILED | WRITE_FAILED, ... }
  */
@@ -312,9 +400,19 @@ async function runInstall(actor, item0, request, deps) {
   if (item.type === 'armor' && !armor) return outcome('REFUSED', { reason: 'armor-classification-attestation-required' });
   const weaponLookup = item.type === 'weapon' ? (deps.weaponLookup ?? await productionWeaponLookup()) : null;
   const developmentMode = deps.developmentMode ?? isDevelopmentModeEnabled();
-  const review = reviewProvisionalInstall({ data, item, typedDefinitionId: request.typedDefinitionId, weaponLookup, armor, developmentMode });
+  const shakedown = request.shakedown === true;
+  let review = shakedown
+    ? reviewShakedownInstall({ data, item, typedDefinitionId: request.typedDefinitionId, weaponLookup, armor, shakedownMode: deps.shakedownMode ?? isShakedownModeEnabled() })
+    : reviewProvisionalInstall({ data, item, typedDefinitionId: request.typedDefinitionId, weaponLookup, armor, developmentMode });
   if (!review.ok) return outcome('REFUSED', { reason: 'hard-blockers', hard: review.hard, review });
   if (review.hostNeedsGmRuling && request.hostRuling?.compatible !== true) return outcome('REFUSED', { reason: 'host-ruling-required', review });
+  let rulings = null;
+  if (shakedown) {
+    const read = readRulings(review, { ...(request.rulings ?? {}), host: request.hostRuling }, gmId);
+    if (read.problem) return outcome('REFUSED', { reason: read.problem, review });
+    rulings = read.recorded;
+    review = Object.freeze({ ...review, price: review.price ?? read.values.price, dc: review.dc ?? read.values.dc, time: review.time ?? read.values.time, slotCost: review.slotCost ?? read.values.slotCost });
+  }
   // H7 boundary: only an explicitly confirmed, established price is charged
   if (typeof request.priceConfirmed !== 'number' || request.priceConfirmed !== review.price) return outcome('REFUSED', { reason: 'price-not-confirmed', price: review.price, review });
 
@@ -335,7 +433,10 @@ async function runInstall(actor, item0, request, deps) {
     acceptedBlockers: clone(review.accepted),
     hostRuling: review.hostNeedsGmRuling ? { compatible: true, by: gmId, note: request.hostRuling?.note ?? null, classification: 'GM_ADJUDICATED_NOT_PUBLISHED_RULE' } : null,
     armorAttestation: armor,
-    effects: review.gear
+    ...(shakedown ? { rulings, testLabel: SHAKEDOWN_LABEL, slotCost: review.slotCost } : {}),
+    effects: shakedown
+      ? { status: review.implementation.status, automation: review.implementation.executed.length ? 'while-shakedown-mode-is-on' : 'none', basis: review.implementation.executed.length ? 'installed for testing; certified effects resolved from the pinned catalog' : 'Installed for testing. Mechanical effect not yet automated.' }
+      : review.gear
       ? { certified: false, automation: 'none', basis: 'effects not certified: a GM-adjudicated record; nothing is applied automatically' }
       : review.development
       ? { source: 'catalog', automation: 'while-development-mode-is-on', basis: 'source-certified effects resolved from the pinned catalog; installation under a GM development policy (D-013 pending)' }
@@ -349,7 +450,7 @@ async function runInstall(actor, item0, request, deps) {
     mutationPlan: { update: { items: [{ _id: item.id, [INSTANCE_FLAG_PATH]: next }] } },
     cost: review.price,
     transactionContext: 'owned-customization',
-    audit: { itemId: item.id, modificationV2: { typedDefinitionId: request.typedDefinitionId, attemptId: request.attemptId, provisional: true, row: review.row, dc: review.dc } },
+    audit: { itemId: item.id, modificationV2: { typedDefinitionId: request.typedDefinitionId, attemptId: request.attemptId, provisional: true, row: review.row, dc: review.dc, ...(shakedown ? { shakedown: true, rulings: Object.keys(rulings) } : {}) } },
     verify: async (a) => {
       const landed = inspectInstances(a.items?.get?.(item.id) ?? item).records.some((r) => r.instanceId === instance.instanceId);
       return landed ? { ok: true } : { ok: false, reason: `${review.name} is not on the item after the update` };
@@ -384,9 +485,12 @@ async function runRemove(actor, item0, request, deps) {
   const plan = planModification({ catalog: data.catalog, operation: 'remove', typedDefinitionId: target.typedDefinitionId, item, instanceId: request.instanceId });
   const developmentInstance = target.basis === DEVELOPMENT_BASIS && DEVELOPMENT_SET.includes(target.typedDefinitionId);
   const gearInstance = target.basis === DEVELOPMENT_BASIS && DEVELOPMENT_EQUIPMENT_SET.includes(target.typedDefinitionId);
-  const { hard } = classify(plan.blockers, gearInstance ? DEVELOPMENT_EQUIPMENT_ACCEPTABLE : developmentInstance ? DEVELOPMENT_ACCEPTABLE : REMOVAL_ACCEPTABLE);
+  const shakedownInstance = target.basis === SHAKEDOWN_BASIS;
+  const hard = shakedownInstance ? plan.blockers.filter((b) => SHAKEDOWN_HARD.has(b.code) || b.code.startsWith('REMOVE_')).map((b) => ({ code: b.code, detail: b.detail ?? null })) : classify(plan.blockers, gearInstance ? DEVELOPMENT_EQUIPMENT_ACCEPTABLE : developmentInstance ? DEVELOPMENT_ACCEPTABLE : REMOVAL_ACCEPTABLE).hard;
   if (hard.length) return outcome('REFUSED', { reason: 'hard-blockers', hard });
-  const table = TABLE_2_2.commercial[target.install.row];
+  // a shakedown install without a published row is removed against the DC and time the GM ruled for it (the same DC - 5 procedure, recorded as a test ruling)
+  const ruledTable = shakedownInstance && Number.isInteger(target.install.dc) && nonEmpty(target.install.time) ? { dc: target.install.dc, time: target.install.time } : null;
+  const table = TABLE_2_2.commercial[target.install.row] ?? ruledTable;
   if (!table) return outcome('REFUSED', { reason: 'table-2-2-row-unknown' });
   const expedited = request.expedited === true;
   const idx = TIME_INCREMENTS.indexOf(table.time);
@@ -399,7 +503,7 @@ async function runRemove(actor, item0, request, deps) {
   const nextInstances = result === 'deactivated'
     ? records.map((r) => (r.instanceId === target.instanceId ? { ...clone(r), state: 'deactivated' } : clone(r)))
     : records.filter((r) => r.instanceId !== target.instanceId).map(clone);
-  const entry = { attemptId: request.attemptId, kind: expedited ? 'remove-expedited' : 'remove', instanceId: target.instanceId, typedDefinitionId: target.typedDefinitionId, result, check, dc, time, at: Date.now(), by: gmId, basis: target.basis ?? PROVISIONAL_BASIS, note: request.note ?? null };
+  const entry = { attemptId: request.attemptId, kind: expedited ? 'remove-expedited' : 'remove', instanceId: target.instanceId, typedDefinitionId: target.typedDefinitionId, result, check, dc, time, at: Date.now(), by: gmId, basis: target.basis ?? PROVISIONAL_BASIS, ...(ruledTable && !TABLE_2_2.commercial[target.install.row] ? { dcBasis: `${SHAKEDOWN_LABEL}: the ruled installation DC - 5` } : {}), note: request.note ?? null };
   try {
     await (deps.writeItem ?? defaultWriteItem)(actor, { _id: item.id, [INSTANCE_FLAG_PATH]: nextInstances, [ATTEMPT_FLAG_PATH]: [...clone(readAttempts(item)), entry] });
   } catch (err) { return outcome('WRITE_FAILED', { reason: 'removal-not-written', error: err?.message ?? String(err), check }); }
@@ -409,4 +513,4 @@ async function runRemove(actor, item0, request, deps) {
   return outcome(result === 'removed' ? 'REMOVED' : result === 'destroyed' ? 'DESTROYED' : 'DEACTIVATED', { check, dc, time, attempt: entry });
 }
 
-export default { loadModificationData, reviewProvisionalInstall, listProvisionalCandidates, installProvisionalUpgrade, removeProvisionalUpgrade, makeCanonicalWeaponLookup, armorAttestation, PROVISIONAL_SET, TABLE_2_2 };
+export default { loadModificationData, reviewProvisionalInstall, reviewShakedownInstall, listProvisionalCandidates, installProvisionalUpgrade, removeProvisionalUpgrade, makeCanonicalWeaponLookup, armorAttestation, PROVISIONAL_SET, TABLE_2_2 };
