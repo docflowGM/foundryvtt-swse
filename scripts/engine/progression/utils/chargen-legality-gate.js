@@ -11,12 +11,14 @@
  */
 
 import { getChargenGeneralFeatCount } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/chargen-feat-entitlement.js';
+import { unnamedKnowledgeIssue } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-class-skills.js';
 import { countClassFeatureChoicesAtLevel } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/levelup-event-context.js';
 
 export const CHARGEN_LEGALITY_CODES = Object.freeze({
   CLASS_MISSING: 'CHARGEN_CLASS_MISSING',
   CLASS_UNRESOLVED: 'CHARGEN_CLASS_UNRESOLVED',
   SPECIES_MISSING: 'CHARGEN_SPECIES_MISSING',
+  BACKGROUND_KNOWLEDGE_UNNAMED: 'CHARGEN_BACKGROUND_KNOWLEDGE_UNNAMED',
   GENERAL_FEAT_MISSING: 'CHARGEN_GENERAL_FEAT_MISSING',
   CLASS_FEAT_MISSING: 'CHARGEN_CLASS_FEAT_MISSING',
   CLASS_TALENT_MISSING: 'CHARGEN_CLASS_TALENT_MISSING',
@@ -59,6 +61,10 @@ export function assessChargenLegality({ draft = {}, actor = null, subtype = null
 
   // Species (droids use the droid builder instead)
   if (!isDroid && !draft.species && !draft.pendingSpeciesContext) add(CHARGEN_LEGALITY_CODES.SPECIES_MISSING, 'species', 'No species has been selected.');
+
+  // A background's "Knowledge (Any)" is one Knowledge skill the player names (BG-RQ-001)
+  const unnamedKnowledge = unnamedKnowledgeIssue(draft.pendingBackgroundContext ?? draft.background?.pendingContext);
+  if (unnamedKnowledge) add(CHARGEN_LEGALITY_CODES.BACKGROUND_KNOWLEDGE_UNNAMED, 'background', unnamedKnowledge);
 
   const feats = asArray(draft.feats);
   const talents = asArray(draft.talents);
