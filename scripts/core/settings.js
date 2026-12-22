@@ -237,6 +237,17 @@ game.settings.register('foundryvtt-swse', 'performanceDiagnostics', {
     default: true
   });
 
+  // Read once at init by registerCompendiumInteractionDiagnostic(), after this registration.
+  game.settings.register('foundryvtt-swse', 'sentinelCompendiumInteraction', {
+    name: 'Compendium Click Tracing',
+    hint: 'Log how clicks travel through the Compendium Directory, to investigate packs that do not open. Leave off for normal play. Needs System Integrity Mode, and a reload to turn on or off.',
+    scope: 'client',
+    config: true,
+    type: Boolean,
+    default: false,
+    requiresReload: true
+  });
+
   game.settings.register('foundryvtt-swse', 'dailyForcePoints', {
     name: 'SWSE.Settings.DailyForcePoints.Name',
     hint: 'SWSE.Settings.DailyForcePoints.Hint',
