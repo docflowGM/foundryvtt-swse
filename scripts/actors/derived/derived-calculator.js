@@ -1032,7 +1032,12 @@ export class DerivedCalculator {
       // Overrides augment calculated values (ADD-only in Phase 3)
       const derivedOverrides = DerivedOverrideEngine.collectOverrides(actor);
       if (derivedOverrides.length > 0) {
-        DerivedOverrideEngine.apply(actor, derivedOverrides, updates);
+        const speedContributions = [];
+        DerivedOverrideEngine.apply(actor, derivedOverrides, updates, {
+          onApplied: ({ target, value, label }) => { if (['speed.base', 'speed', 'speed.total'].includes(target)) speedContributions.push({ label, value }); }
+        });
+        // Display provenance only (unified Misc, P5C-RATCHET-AMEND-23).
+        updates['system.derived.speedContributions'] = speedContributions;
         swseLogger.debug(
           `[DerivedCalculator] Applied ${derivedOverrides.length} derived overrides to ${actor.name}`
         );

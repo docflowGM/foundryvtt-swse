@@ -93,7 +93,7 @@ export class DerivedOverrideEngine {
    * @param {Object} updates - Update object with calculated values (keys like 'system.derived.hp.total')
    * @returns {Object} Same updates object (modified in-place)
    */
-  static apply(actor, overrides = [], updates = {}) {
+  static apply(actor, overrides = [], updates = {}, options = {}) {
     if (!Array.isArray(overrides) || overrides.length === 0) {
       return updates; // No overrides to apply
     }
@@ -123,9 +123,9 @@ export class DerivedOverrideEngine {
 
         // Apply to target
         this._applyToTarget(updates, override.target, computedValue);
-        // Display provenance only (unified Misc, P5C-RATCHET-AMEND-23): which ability changed speed, and by how much.
-        if (['speed.base', 'speed', 'speed.total'].includes(override.target)) {
-          (updates['system.derived.speedContributions'] ??= []).push({ label: override.sourceName || override.label || override.source || 'Ability', value: computedValue });
+        // Provenance for the caller (unified Misc, P5C-RATCHET-AMEND-23): what was applied, by which source. Optional and read-only.
+        if (typeof options?.onApplied === 'function') {
+          try { options.onApplied({ target: override.target, value: computedValue, label: override.sourceName || override.label || override.source || 'Ability' }); } catch (_e) { /* display provenance only */ }
         }
 
         swseLogger.debug(

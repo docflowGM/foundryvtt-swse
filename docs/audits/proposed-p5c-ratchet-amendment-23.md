@@ -8,7 +8,7 @@ These are display-provenance additions only. No total, formula, stacking rule or
 | File | Change |
 |---|---|
 | `scripts/actors/derived/derived-calculator.js` | (1) `defense.damageThreshold` and `speed.base` are added to the target list of the existing per-source modifier breakdown (`system.derived.modifiers.breakdown`). (2) `system.derived.damageThresholdParts` records the terms already summed: basis (Fortitude, or Will when a feat substitutes it), size, typed modifiers, feat flat bonus, house-rule level, total. |
-| `scripts/engine/abilities/passive/derived-override-engine.js` | When a DERIVED_OVERRIDE changes speed, `system.derived.speedContributions` records `{ label, value }` after the unchanged application. |
+| `scripts/engine/abilities/passive/derived-override-engine.js` | `apply()` takes an optional `onApplied` callback reporting `{ target, value, label }` after each unchanged application. DerivedCalculator, the derived-state writer, records the speed contributions as `system.derived.speedContributions`. |
 
 **Evidence.**
 - `tests/unified-misc-column.test.mjs`: Damage Threshold reconciles through the real DerivedCalculator for Yarek (Fortitude 15 → DT 15); speed Misc cases.

@@ -127,3 +127,10 @@ test('speed: base dedicated; ability overrides in Misc; unapplied typed penaltie
   assert.match(armored.summary, /Not applied to speed \(engine gap\): Battle Armor -2/);
   assert.equal(M.buildSpeedMiscColumn({ base: 6, total: 4, contributions: [] }).reconciled, false, 'unexplained difference flagged');
 });
+
+test('speed: a real DERIVED_OVERRIDE speed bonus is recorded with its source by DerivedCalculator', async () => {
+  const a = yarek();
+  a.items.push({ type: 'talent', name: 'Fleet Footed Test', id: 'tff', system: { executionModel: 'PASSIVE', subType: 'DERIVED_OVERRIDE', abilityMeta: { overrides: [{ target: 'speed.base', operation: 'ADD', value: { type: 'STATIC', amount: 2 }, sourceName: 'Fleet Footed Test' }] } } });
+  const u = await derive(a);
+  assert.deepEqual(u['system.derived.speedContributions'], [{ label: 'Fleet Footed Test', value: 2 }]);
+});
