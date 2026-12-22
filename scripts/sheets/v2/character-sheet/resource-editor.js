@@ -113,21 +113,23 @@ function createResource(doc, {
   return wrapper;
 }
 
-function resolveMount(root) {
-  return root.querySelector('.sheet-header .header-center')
-    || root.querySelector('.sheet-header')
-    || root.querySelector('[data-shell-region="persistent-header"]')
-    || root.querySelector('header');
-}
+/**
+ * The editor mounts only where a sheet header explicitly opts in. Never fall back to a generic element: progression and
+ * other hosted surfaces render inside the same sheet root and have their own headers.
+ */
+const MOUNT_SELECTOR = '[data-character-resource-mount]';
 
 export function bindCharacterResourceEditor(sheet, root, { signal } = {}) {
   if (!sheet?.actor || !root?.querySelector) return false;
+  root.querySelector('.swse-v2-quick-resources')?.remove();
+
+  // Normal sheet surface only (chargen, level-up and every other hosted surface are excluded).
+  if ((sheet.shellSurface ?? sheet._shellSurface ?? 'sheet') !== 'sheet') return false;
+  const mount = root.querySelector(MOUNT_SELECTOR);
+  if (!mount) return false;
+
   const doc = root.ownerDocument || document;
   ensureStyles(doc);
-
-  root.querySelector('.swse-v2-quick-resources')?.remove();
-  const mount = resolveMount(root);
-  if (!mount) return false;
 
   const canEdit = sheet.isEditable !== false && sheet.actor?.isOwner !== false;
   const system = sheet.actor.system ?? {};

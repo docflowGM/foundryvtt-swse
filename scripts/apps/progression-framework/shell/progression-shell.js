@@ -39,6 +39,7 @@ import { ActiveStepComputer } from './active-step-computer.js';
 import { StepCategory } from '../steps/step-descriptor.js';
 import { ActionFooter } from './action-footer.js';
 import { MentorRail } from './mentor-rail.js';
+import { ShellModalController, findShellModalHost } from './shell-modal-controller.js';
 import { MentorChoiceReactionRouter } from './mentor-choice-reaction-router.js';
 import { registerMentorReactionDebug } from './mentor-reaction-debug.js';
 import { ProgressRail } from './progress-rail.js';
@@ -305,6 +306,7 @@ export class ProgressionShell extends SWSEApplicationV2 {
 
     // Selection/focus state
     this.stepData = new Map();       // stepId → step-specific state blob (DEPRECATED: use progressionSession)
+    this.modals = new ShellModalController(() => findShellModalHost(this)); // in-datapad confirmations
     this.focusedItem = null;         // item currently in details panel (single-click)
     this.committedSelections = new Map(); // DEPRECATED: use progressionSession.draftSelections
     this.buildIntent = new BuildIntent(this); // Observable build state (DEPRECATED: becomes read-only view)
@@ -5478,6 +5480,9 @@ export class ProgressionShell extends SWSEApplicationV2 {
   // ---------------------------------------------------------------------------
 
   async close(options = {}) {
+    // A pending in-datapad confirmation resolves as cancelled before anything is torn down.
+    this.modals?.dismiss();
+
     // PHASE 4: durable close. Flush any pending write-behind autosave before
     // tearing down, so an unfinished session's latest draft is never lost
     // to a debounce window that never got to fire. A no-op when nothing is

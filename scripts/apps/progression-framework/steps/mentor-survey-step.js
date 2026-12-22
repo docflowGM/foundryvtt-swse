@@ -219,7 +219,7 @@ export class MentorSurveyStep extends ProgressionStepPlugin {
     if (!ctl) return true;
     const v = ctl.view?.() || {};
     if (v.phase === 'question') {
-      if (!(await this._confirmSkipInterview())) return false;
+      if (!(await this._confirmSkipInterview(shell))) return false;
       if (ctl.skipSurvey(v.seq)) this._persist(shell);
       return true;
     }
@@ -234,16 +234,17 @@ export class MentorSurveyStep extends ProgressionStepPlugin {
     return true;
   }
 
-  /** Foundry V13 confirmation (DialogV2). Without a dialog authority the interview is never skipped silently. */
-  async _confirmSkipInterview() {
-    const Dialog = globalThis.foundry?.applications?.api?.DialogV2;
-    if (typeof Dialog?.confirm !== 'function') return false;
-    const answer = await Dialog.confirm({
-      window: { title: 'Skip the Mentor Interview?' },
-      content: '<p>You haven\'t completed the interview. Do you want to skip the remaining questions and continue character creation?</p><p>Your unfinished survey answers will not be recorded.</p>',
-      yes: { label: 'Yes, Skip Interview', default: false },
-      no: { label: 'No, Stay Here', default: true },
-      rejectClose: false,
+  /** In-datapad confirmation, owned by the shell. Without that authority the interview is never skipped silently. */
+  async _confirmSkipInterview(shell) {
+    if (typeof shell?.modals?.confirm !== 'function') return false;
+    const answer = await shell.modals.confirm({
+      title: 'Skip the Mentor Interview?',
+      message: [
+        "You haven't completed the interview. Skipping it passes over the remaining questions and continues character creation.",
+        'Your unfinished survey answers will not be recorded.',
+      ],
+      cancelLabel: 'Stay in Interview',
+      confirmLabel: 'Skip Interview',
     });
     return answer === true;
   }
