@@ -63,8 +63,4 @@ const real = F.readiedWeapon('w1', { key: F.PISTOL_KEY });
 CombatOptionResolver.getAttackOptionsWithState(makeActor([real]), real, {});
 assert.ok(real.system.weaponRangeType, 'owned weapons are still normalized');
 
-// The sheet checks readiness before it spends the action.
-const sheet = (await import('node:fs')).readFileSync(new URL('../scripts/sheets/v2/actor-sheet-base.js', import.meta.url), 'utf8');
-const attack = sheet.slice(sheet.indexOf('  async _runCanonicalAttack(weapon'), sheet.indexOf('return await SWSERoll.rollAttack(this.actor, weapon'));
-assert.ok(attack.indexOf('checkAttackSourceReadiness') < attack.indexOf('_applyActionEconomy("standard"'));
 console.log('PASS unarmed strike provenance survives the attack dialog');

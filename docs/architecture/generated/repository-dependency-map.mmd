@@ -1,11 +1,11 @@
 %% SWSE domain dependency overview: top 45 domain-to-domain static import weights (tests and tools excluded).
-%% sourceTreeDigest 551b9cc29fa5fb8aa10f16b746ab95597d075c1019fd03266b9f6daae71c47bb
+%% sourceTreeDigest 2a5b4cddcb6f8171d724ef57ebc8212a3b79d859ed8d69603669187d114510aa
 flowchart LR
   abilities_effects["abilities-effects (125)"]
   actor_core["actor-core (219)"]
   chat["chat (21)"]
   classes["classes (129)"]
-  combat["combat (475)"]
+  combat["combat (476)"]
   equipment["equipment (389)"]
   feats["feats (785)"]
   force["force (352)"]
@@ -57,9 +57,9 @@ flowchart LR
   force -->|28| actor_core
   store_economy -->|28| infrastructure
   progression -->|27| classes
-  actor_core -->|26| combat
   ui_shell -->|26| actor_core
   ui_shell -->|26| games
+  actor_core -->|25| combat
   actor_core -->|25| ui_shell
   progression -->|25| species
   ui_shell -->|25| npc_followers
