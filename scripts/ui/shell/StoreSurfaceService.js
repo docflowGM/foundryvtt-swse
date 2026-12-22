@@ -877,11 +877,7 @@ export class StoreSurfaceService {
         cartEntries: rawCartEntries
       });
 
-      const categorySummary = (navigationModel.topCategories ?? []).map(category => ({
-        key: category.key,
-        label: category.label,
-        count: category.count
-      }));
+      const categorySummary = buildStoreDepartments(navigationModel.topCategories, storeInstance.storeInventory?.metadata);
 
       const safeContext = {
         allItems: renderedItems,
@@ -972,6 +968,19 @@ export class StoreSurfaceService {
 }
 
 /**
+ * Pure: the Store's department buttons. When the vehicle catalog failed to load there are no vehicle listings, so a Vehicles entry is
+ * still shown, disabled and labelled, rather than the department silently vanishing. It carries no listings and cannot be opened.
+ */
+export function buildStoreDepartments(topCategories, metadata = null) {
+  const departments = (topCategories ?? []).map(({ key, label, count }) => ({ key, label, count }));
+  if (metadata?.vehicleCatalog?.complete === false && metadata.vehicleCatalog.error && !departments.some((d) => d.key === 'vehicles')) {
+    const at = departments.findIndex((d) => d.key === 'droids');
+    departments.splice(at < 0 ? departments.length : at, 0, { key: 'vehicles', label: game?.i18n?.localize?.('SWSE.Store.Navigation.Vehicles') ?? 'Vehicles', count: 0, unavailable: true });
+  }
+  return departments;
+}
+
+/**
  * Pure: the Store surface's catalog-health notice. Null when every source loaded cleanly. Players see counts; the GM also sees the
  * per-source reason and the excluded items (pack, name, cause) -- the same diagnostics the catalog recorded, nothing recomputed.
  */
@@ -979,16 +988,19 @@ export function buildCatalogHealthView(metadata, isGM = false) {
   if (!metadata || !Array.isArray(metadata.sources)) return null;
   const unhealthy = metadata.sources.filter((s) => s.status && s.status !== 'ok');
   const quarantined = Array.isArray(metadata.quarantined) ? metadata.quarantined : [];
-  if (!unhealthy.length && !quarantined.length) return null;
+  const vehicleError = metadata.vehicleCatalog?.complete === false ? (metadata.vehicleCatalog.error || null) : null;
+  if (!unhealthy.length && !quarantined.length && !vehicleError) return null;
   const unavailable = unhealthy.filter((s) => s.status === 'unavailable').length;
   const summary = [
     quarantined.length ? `${quarantined.length} item${quarantined.length === 1 ? '' : 's'} could not be verified and ${quarantined.length === 1 ? 'is' : 'are'} not for sale` : null,
     unavailable ? `${unavailable} stock source${unavailable === 1 ? ' is' : 's are'} unavailable` : null,
+    vehicleError ? 'the vehicle catalog could not be loaded, so no vehicles are for sale' : null,
   ].filter(Boolean).join('; ');
   return {
-    status: metadata.health || (unavailable ? 'degraded' : 'partial'),
+    status: vehicleError || unavailable ? 'degraded' : 'partial',
     summary: `${summary}. All other verified stock is available.`,
     isGM,
+    vehicleError: isGM ? vehicleError : null,
     sources: isGM ? unhealthy.map((s) => ({ pack: s.pack, status: s.status, available: s.available ?? 0, excluded: s.excluded ?? 0, reason: s.reason || null })) : [],
     excluded: isGM ? quarantined.slice(0, 50).map((q) => ({ pack: q.pack, name: q.name, code: q.code, sourceIdentity: q.sourceIdentity || null })) : [],
     excludedOverflow: isGM ? Math.max(0, quarantined.length - 50) : 0,

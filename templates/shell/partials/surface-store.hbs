@@ -26,6 +26,7 @@
     <details class="swse-store-surface__catalog-health-detail">
       <summary>Catalog diagnostic</summary>
       <ul>
+        {{#if vm.catalogHealth.vehicleError}}<li>Vehicles — {{vm.catalogHealth.vehicleError}}</li>{{/if}}
         {{#each vm.catalogHealth.sources}}<li><code>{{pack}}</code> — {{status}} ({{available}} available, {{excluded}} excluded){{#if reason}}: {{reason}}{{/if}}</li>{{/each}}
         {{#each vm.catalogHealth.excluded}}<li>{{name}} <code>{{pack}}</code> {{code}}{{#if sourceIdentity}} ({{sourceIdentity}}){{/if}}</li>{{/each}}
         {{#if vm.catalogHealth.excludedOverflow}}<li>…and {{vm.catalogHealth.excludedOverflow}} more</li>{{/if}}
@@ -223,9 +224,15 @@
 
         <nav class="swse-store-surface__category-tabs" aria-label="{{localize 'SWSE.ShellUI.StoreDepartments'}}">
           {{#each vm.storeContext.categorySummary}}
+          {{#if unavailable}}
+          <button type="button" class="swse-store-surface__category-chip is-unavailable" disabled title="{{localize 'SWSE.Store.Navigation.UnavailableHint'}}">
+            {{label}}<span class="swse-store-surface__chip-count">{{localize 'SWSE.Store.Navigation.Unavailable'}}</span>
+          </button>
+          {{else}}
           <button type="button" class="swse-store-surface__category-chip {{#if (eq ../vm.storeContext.currentCategory key)}}active{{/if}}" data-action="category-nav" data-category="{{key}}">
             {{label}}<span class="swse-store-surface__chip-count">{{count}}</span>
           </button>
+          {{/if}}
           {{/each}}
         </nav>
 

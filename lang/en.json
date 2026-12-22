@@ -3544,6 +3544,8 @@
       },
       "Navigation": {
         "AllCategory": "All {category}",
+        "Unavailable": "Unavailable",
+        "UnavailableHint": "This department's catalog could not be loaded. See the catalog notice above.",
         "AllWeapons": "All Weapons",
         "Ranged": "Ranged",
         "Melee": "Melee",
