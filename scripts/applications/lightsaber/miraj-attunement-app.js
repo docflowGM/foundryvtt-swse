@@ -24,6 +24,18 @@ export class MirajAttunementApp extends BaseSWSEAppV2 {
     this.weapon = weapon;
   }
 
+  static #current = null;
+
+  /** One window at a time: opening it for another lightsaber replaces it. */
+  static open(actor, weapon) {
+    const open = this.#current;
+    if (open?.rendered && open.actor?.id === actor?.id && open.weapon?.id === weapon?.id) { open.bringToFront?.(); return open; }
+    open?.close?.();
+    this.#current = new this(actor, weapon, { id: `miraj-attunement-${weapon.id}` });
+    this.#current.render(true);
+    return this.#current;
+  }
+
   static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(super.DEFAULT_OPTIONS ?? {}), {
     id: "miraj-attunement",
     classes: ["swse", "miraj-attunement", "swse-theme-holo"],
@@ -103,6 +115,6 @@ export class MirajAttunementApp extends BaseSWSEAppV2 {
   #onAttuneNo() {
     // Decline attunement — close dialog
     this.close();
-    ui.notifications.info("The blade awaits your decision.");
+    ui.notifications.info("The blade awaits your decision. You can attune it later from the Gear tab.");
   }
 }

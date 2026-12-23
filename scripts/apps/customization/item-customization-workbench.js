@@ -3058,7 +3058,7 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
       ui.notifications?.warn?.('The forged lightsaber could not be found for attunement. You can attune later from the sheet.');
       return;
     }
-    new MirajAttunementApp(this.actor, weapon).render(true);
+    MirajAttunementApp.open(this.actor, weapon);
     await this.close();
   }
 
