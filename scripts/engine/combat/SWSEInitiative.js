@@ -256,7 +256,7 @@ export class SWSEInitiative {
 
     let chatRoll = rollResult.roll;
     if (!chatRoll && rollResult.isTakeX) {
-      chatRoll = await new Roll(rollResult.formula).evaluate({ async: true });
+      chatRoll = await new Roll(rollResult.formula).evaluate();
     }
 
     let message = null;
