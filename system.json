@@ -3,7 +3,7 @@
   "type": "system",
   "title": "Star Wars Saga Edition",
   "description": "Complete Star Wars Saga Edition implementation for Foundry Virtual Tabletop with automated character sheets, combat mechanics, Force powers, vehicles, and comprehensive game rules.",
-  "version": "4.3.0",
+  "version": "5.0.0",
   "compatibility": {
     "minimum": 13,
     "verified": 14,
@@ -22,7 +22,7 @@
   "changelog": "https://raw.githubusercontent.com/docflowGM/foundryvtt-swse/main/CHANGELOG.md",
   "url": "https://github.com/docflowGM/foundryvtt-swse",
   "manifest": "https://raw.githubusercontent.com/docflowGM/foundryvtt-swse/main/system.json",
-  "download": "https://github.com/docflowGM/foundryvtt-swse/releases/download/v4.3.0/swse.zip",
+  "download": "https://github.com/docflowGM/foundryvtt-swse/releases/download/v5.0.0/swse.zip",
   "esmodules": [
     "index.js"
   ],
@@ -168,12 +168,12 @@
     },
     {
       "lang": "es",
-      "name": "Español",
+      "name": "Espa\u00f1ol",
       "path": "lang/es.json"
     },
     {
       "lang": "fr",
-      "name": "Français",
+      "name": "Fran\u00e7ais",
       "path": "lang/fr.json"
     },
     {
@@ -183,27 +183,27 @@
     },
     {
       "lang": "ja",
-      "name": "日本語",
+      "name": "\u65e5\u672c\u8a9e",
       "path": "lang/ja.json"
     },
     {
       "lang": "ru",
-      "name": "Русский",
+      "name": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
       "path": "lang/ru.json"
     },
     {
       "lang": "pt-BR",
-      "name": "Português (Brasil)",
+      "name": "Portugu\u00eas (Brasil)",
       "path": "lang/pt-BR.json"
     },
     {
       "lang": "zh-CN",
-      "name": "简体中文",
+      "name": "\u7b80\u4f53\u4e2d\u6587",
       "path": "lang/zh-CN.json"
     },
     {
       "lang": "ko",
-      "name": "한국어",
+      "name": "\ud55c\uad6d\uc5b4",
       "path": "lang/ko.json"
     },
     {
@@ -223,12 +223,12 @@
     },
     {
       "lang": "hi",
-      "name": "हिन्दी",
+      "name": "\u0939\u093f\u0928\u094d\u0926\u0940",
       "path": "lang/hi.json"
     },
     {
       "lang": "ar",
-      "name": "العربية",
+      "name": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
       "path": "lang/ar.json"
     },
     {
@@ -238,7 +238,7 @@
     },
     {
       "lang": "tr",
-      "name": "Türkçe",
+      "name": "T\u00fcrk\u00e7e",
       "path": "lang/tr.json"
     },
     {
@@ -253,22 +253,22 @@
     },
     {
       "lang": "vi",
-      "name": "Tiếng Việt",
+      "name": "Ti\u1ebfng Vi\u1ec7t",
       "path": "lang/vi.json"
     },
     {
       "lang": "th",
-      "name": "ไทย",
+      "name": "\u0e44\u0e17\u0e22",
       "path": "lang/th.json"
     },
     {
       "lang": "bn",
-      "name": "বাংলা",
+      "name": "\u09ac\u09be\u0982\u09b2\u09be",
       "path": "lang/bn.json"
     },
     {
       "lang": "ur",
-      "name": "اردو",
+      "name": "\u0627\u0631\u062f\u0648",
       "path": "lang/ur.json"
     },
     {
@@ -278,12 +278,12 @@
     },
     {
       "lang": "uk",
-      "name": "Українська",
+      "name": "\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430",
       "path": "lang/uk.json"
     },
     {
       "lang": "he",
-      "name": "עברית",
+      "name": "\u05e2\u05d1\u05e8\u05d9\u05ea",
       "path": "lang/he.json"
     }
   ],
@@ -543,7 +543,7 @@
     },
     {
       "name": "vehicles-speeders",
-      "label": "Vehicles — Speeders",
+      "label": "Vehicles \u2014 Speeders",
       "type": "Actor",
       "path": "packs/vehicles-speeders",
       "system": "foundryvtt-swse",
@@ -556,7 +556,7 @@
     },
     {
       "name": "vehicles-airspeeders",
-      "label": "Vehicles — Airspeeders & Atmospheric Craft",
+      "label": "Vehicles \u2014 Airspeeders & Atmospheric Craft",
       "type": "Actor",
       "path": "packs/vehicles-airspeeders",
       "system": "foundryvtt-swse",
@@ -569,7 +569,7 @@
     },
     {
       "name": "vehicles-tracked",
-      "label": "Vehicles — Tracked Vehicles",
+      "label": "Vehicles \u2014 Tracked Vehicles",
       "type": "Actor",
       "path": "packs/vehicles-tracked",
       "system": "foundryvtt-swse",
@@ -582,7 +582,7 @@
     },
     {
       "name": "vehicles-walkers",
-      "label": "Vehicles — Walkers",
+      "label": "Vehicles \u2014 Walkers",
       "type": "Actor",
       "path": "packs/vehicles-walkers",
       "system": "foundryvtt-swse",
@@ -595,7 +595,7 @@
     },
     {
       "name": "vehicles-wheeled",
-      "label": "Vehicles — Wheeled Vehicles",
+      "label": "Vehicles \u2014 Wheeled Vehicles",
       "type": "Actor",
       "path": "packs/vehicles-wheeled",
       "system": "foundryvtt-swse",
@@ -608,7 +608,7 @@
     },
     {
       "name": "vehicles-starfighters",
-      "label": "Vehicles — Starfighters",
+      "label": "Vehicles \u2014 Starfighters",
       "type": "Actor",
       "path": "packs/vehicles-starfighters",
       "system": "foundryvtt-swse",
@@ -621,7 +621,7 @@
     },
     {
       "name": "vehicles-space-transports",
-      "label": "Vehicles — Space Transports & Escape Craft",
+      "label": "Vehicles \u2014 Space Transports & Escape Craft",
       "type": "Actor",
       "path": "packs/vehicles-space-transports",
       "system": "foundryvtt-swse",
@@ -634,7 +634,7 @@
     },
     {
       "name": "vehicles-capital-ships",
-      "label": "Vehicles — Capital Ships",
+      "label": "Vehicles \u2014 Capital Ships",
       "type": "Actor",
       "path": "packs/vehicles-capital-ships",
       "system": "foundryvtt-swse",
@@ -647,7 +647,7 @@
     },
     {
       "name": "vehicles-stations",
-      "label": "Vehicles — Space Stations",
+      "label": "Vehicles \u2014 Space Stations",
       "type": "Actor",
       "path": "packs/vehicles-stations",
       "system": "foundryvtt-swse",
@@ -884,7 +884,7 @@
     },
     {
       "name": "vehicles-ground-armor",
-      "label": "Vehicles — Repulsorlift Armor",
+      "label": "Vehicles \u2014 Repulsorlift Armor",
       "type": "Actor",
       "path": "packs/vehicles-ground-armor",
       "system": "foundryvtt-swse",
@@ -897,7 +897,7 @@
     },
     {
       "name": "vehicles-hybrids",
-      "label": "Vehicles — Hybrid & Droid Vehicles",
+      "label": "Vehicles \u2014 Hybrid & Droid Vehicles",
       "type": "Actor",
       "path": "packs/vehicles-hybrids",
       "system": "foundryvtt-swse",
