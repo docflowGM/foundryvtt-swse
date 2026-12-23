@@ -27,7 +27,8 @@ languages from it, as the Languages step already did. `background-reconciliation
 
 1. **Characters saved before this change** have no language record. A homeworld language found on one is never removed, because it cannot be told
    apart from a chosen language. Homeworld languages missing from saved characters are not added either, unless the background is applied again.
-2. **Training** in a skill that was a class skill only through the old background is kept. Whether it should be is a rules question (`BG-RQ-003`).
+2. **Training** in a skill that was a class skill only through the old background is kept, by ruling `BG-RQ-003`. During creation the finalizer
+   refuses an illegal trained pick instead. That re-check does not cover nonheroic or beast creation, or the consolidated Athletics skill.
 3. **Leftovers already saved** by an earlier background change: bonuses and ability records clear on the next change. A label clears only if it names
    the background being replaced, so an older leftover label has to be cleared by hand.
 4. **A language added by hand** that the homeworld had already added has one entry, so it leaves with the homeworld.

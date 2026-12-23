@@ -26,6 +26,7 @@ export const CHARGEN_LEGALITY_CODES = Object.freeze({
   TALENT_DUPLICATE: 'CHARGEN_TALENT_DUPLICATE',
   SKILLS_EXCEED_ALLOWANCE: 'CHARGEN_SKILLS_EXCEED_ALLOWANCE',
   ENTITLEMENT_UNVERIFIABLE: 'CHARGEN_ENTITLEMENT_UNVERIFIABLE',
+  SKILL_NOT_TRAINABLE: 'CHARGEN_SKILL_NOT_TRAINABLE',
 });
 
 const asArray = (v) => (Array.isArray(v) ? v : []);
@@ -48,6 +49,7 @@ function isClassFeat(feat) {
  * @param {boolean|null} [input.facts.classFeatApplicable]  does the class owe a starting-feat pick? (null = could not be established)
  * @param {boolean|null} [input.facts.classTalentApplicable]
  * @param {number|null} [input.facts.skillAllowance]
+ * @param {string[]} [input.facts.untrainableSkills]        names of trained picks no current source makes a class skill
  * @returns {{ ok:boolean, issues:Array<{code:string, stepId:string|null, message:string}>, firstStepId:string|null }}
  */
 export function assessChargenLegality({ draft = {}, actor = null, subtype = null, facts = {} } = {}) {
@@ -99,6 +101,11 @@ export function assessChargenLegality({ draft = {}, actor = null, subtype = null
   const trained = asArray(draft.skills?.selected ?? draft.skills?.trained ?? (Array.isArray(draft.skills) ? draft.skills : []));
   if (Number.isFinite(facts.skillAllowance) && trained.length > facts.skillAllowance) {
     add(CHARGEN_LEGALITY_CODES.SKILLS_EXCEED_ALLOWANCE, 'skills', `${trained.length} skills are trained but only ${facts.skillAllowance} are allowed.`);
+  }
+
+  // Creation is not finished: every trained pick must still be legal after a class, species or background change (BG-RQ-003)
+  if (asArray(facts.untrainableSkills).length) {
+    add(CHARGEN_LEGALITY_CODES.SKILL_NOT_TRAINABLE, 'skills', `No longer a class skill, choose a replacement: ${facts.untrainableSkills.join(', ')}.`);
   }
 
   return { ok: issues.length === 0, issues, firstStepId: issues.find((i) => i.stepId)?.stepId ?? null };

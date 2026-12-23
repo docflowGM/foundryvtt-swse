@@ -1068,7 +1068,16 @@ export class ProgressionFinalizer {
       try { classFeatApplicable = (await computer._hasFeatChoices('class-feat', actor, session, 'chargen')) === true; } catch (_e) { classFeatApplicable = null; }
       try { classTalentApplicable = computer._hasTalentChoices('class-talent', actor, session, 'chargen') === true; } catch (_e) { classTalentApplicable = null; }
     } else { classFeatApplicable = false; classTalentApplicable = false; }
-    return assessChargenLegality({ draft, actor, subtype, facts: { classModel, classFeatApplicable, classTalentApplicable } });
+    let untrainableSkills = [];
+    if (classModel && session?.subtype !== 'beast') {
+      try {
+        const { SkillsStep } = await import('/systems/foundryvtt-swse/scripts/apps/progression-framework/steps/skills-step.js');
+        untrainableSkills = await SkillsStep.findUntrainableDraftSkills({ actor, progressionSession: session });
+      } catch (err) {
+        swseLogger.warn('[ProgressionFinalizer] Could not re-check trained skills against class skills', { error: err?.message || String(err) });
+      }
+    }
+    return assessChargenLegality({ draft, actor, subtype, facts: { classModel, classFeatApplicable, classTalentApplicable, untrainableSkills } });
   }
 
   /** Force Power budget facts come from the canonical Force authority (force-suite-resolution); the finalizer only enforces them. */
