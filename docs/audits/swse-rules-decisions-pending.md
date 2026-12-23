@@ -6147,3 +6147,11 @@ Status: OPEN (engineering, protected contract).
 | Decision authority | Project owner |
 | Resolution | Ruled 2026-12-22 by the project owner. Training already acquired by a finalized character is permanent when a background changes, keeps its +5, and grants no replacement pick; only the class-skill entitlement is withdrawn. Other sources of class-skill eligibility are kept. During unfinished creation, every trained pick is re-checked against the legal class-skill list and an illegal one must be replaced before finalization. Existing characters are not changed. Only an explicitly authorized retraining mechanic changes acquired training. |
 | Implementing commit | Branch `fix/bg-rq-003-chargen-training-revalidation`. The status above is kept as history; the current status is `RESOLVED`. The finalized-character half was already the behaviour since PR #1286; the creation re-check is added. Tests: `tests/chargen-skill-training-revalidation.test.mjs`. |
+
+## FP-RD-ATT — Force Point contract for attuning a self-built lightsaber (registered 2026-12-23)
+
+- Authority: project owner, `TI4-OD-5` (sequence approved 2026-10-20) and the 2026-12-23 directive asking for attunement to be operational.
+- Rule registered: the creator only, one Force Point, a full-round action, once per lightsaber; normal benefit +1 to the creator's attack rolls. Core Rulebook p.40 as supplied by the owner; the implementer has not read the page.
+- Implementation: `weapons:attuneLightsaber` in `ability-option-contracts.js`; the dialog charges the full-round action. Before this, FP-RD-003 refused every player and only a GM adjudication could pay.
+- Not changed: the protected `weapons-engine.js` still charges the point and re-checks the builder. A GM adjudication is no longer asked for or recorded for this ability.
+
