@@ -8,13 +8,14 @@
  *   2. compiles every compendium declared in system.json from its committed legacy source (packs/<name>.db) into the V13 LevelDB
  *      directory the manifest names (tools/release/build-packs.mjs, which verifies every pack by reading it back);
  *   3. checks that the staged package satisfies the manifest (every esmodule, style, language file and pack store is present);
- *   4. zips the staged directory.
+ *   4. zips the staged directory;
+ *   5. unpacks the finished zip and checks every pack in it (tools/release/verify-installed-packs.mjs). A zip that fails is deleted.
  * Requires the pinned release tooling: `npm ci --prefix tools/release`.
  */
 
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execSync, execFileSync } = require('child_process');
 const { pathToFileURL } = require('url');
 
 const root = path.resolve(__dirname, '..', '..');
@@ -60,7 +61,17 @@ const stage = path.join(root, 'build', 'release', systemId);
   }
 
   if (fs.existsSync(outputFileName)) fs.unlinkSync(outputFileName);
-  execSync(`zip -q -r -X "${outputFileName}" .`, { cwd: stage, stdio: 'inherit' });
+  // Windows has no `zip`; its own tar writes a zip when the file name says so
+  if (process.platform === 'win32') execFileSync('tar', ['-a', '-c', '-f', outputFileName, ...fs.readdirSync(stage)], { cwd: stage, stdio: 'inherit' });
+  else execSync(`zip -q -r -X "${outputFileName}" .`, { cwd: stage, stdio: 'inherit' });
+
+  const { verifyRelease } = await import(pathToFileURL(path.join(root, 'tools/release/verify-installed-packs.mjs')).href);
+  const verdict = await verifyRelease(outputFileName);
+  if (!verdict.ok) {
+    fs.unlinkSync(outputFileName);
+    throw new Error(`the finished zip is not installable:\n  ${verdict.lines.join('\n  ')}`);
+  }
+  console.log(`  Zip verified: ${verdict.total} packs`);
   const sizeKB = (fs.statSync(outputFileName).size / 1024).toFixed(2);
   console.log(`\n✅ Package created: ${path.basename(outputFileName)} (${sizeKB} KB)`);
 })().catch((err) => {
