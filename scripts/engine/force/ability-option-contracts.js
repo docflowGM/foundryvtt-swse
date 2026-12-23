@@ -24,6 +24,11 @@ function talentActivation(ref, slug, actionCost, source, limit = null) {
 }
 
 export const ABILITY_OPTION_CONTRACTS = Object.freeze({
+  // Attuning a self-built lightsaber (TI4-OD-5, owner approved): the creator, one Force Point, a full-round action, once per saber.
+  'weapons:attuneLightsaber': Object.freeze({
+    kind: 'lightsaber-attunement', actionCost: 'full-round', priorSpendExempt: false, limit: null,
+    source: 'Core Rulebook p.40 (Building a Lightsaber)'
+  }),
   // HOUSE_RULE contracts (provisional, FP-RD-015 awaiting owner confirmation): optional vehicle house rules, NOT published SWSE abilities. They
   // carry no printed-page citation. Once the GM enables the world setting, the typed contract authorizes ordinary use without a
   // per-activation adjudication; it never waives the V2 round cap, eligible-point or ownership checks, and is re-read live.
@@ -168,6 +173,15 @@ export function evaluateAbilityContract(actor, ref, context = {}) {
     try { on = HouseRuleService.isEnabled(contract.setting) === true; } catch { on = false; }
     if (!on) return fail(`The ${contract.setting} house rule is not enabled`);
     return { valid: true, message: 'Verified (house rule)', actionCost: contract.actionCost, priorSpendExempt: false, eventKey: null, contract: ref };
+  }
+  if (contract.kind === 'lightsaber-attunement') {
+    // WeaponsEngine checks the chosen saber before paying; this re-reads, by the same test, that there is one to attune.
+    const waiting = Array.from(actor.items ?? []).some((item) => {
+      const flags = item.flags?.['foundryvtt-swse'] ?? {};
+      return item.type === 'weapon' && item.system?.subtype === 'lightsaber' && flags.builtBy === actor.id && !flags.attunedBy;
+    });
+    if (!waiting) return fail('You have no lightsaber of your own construction waiting to be attuned');
+    return { valid: true, message: 'Verified', actionCost: contract.actionCost, priorSpendExempt: false, eventKey: null, contract: ref };
   }
   if (!ownedAbilityInstance(actor, { type: contract.itemType, slug: contract.slug })) return fail(`${contract.slug} is not owned by this actor`);
   const out = { valid: true, message: 'Verified', actionCost: contract.actionCost, priorSpendExempt: contract.priorSpendExempt === true, eventKey: null, contract: ref };

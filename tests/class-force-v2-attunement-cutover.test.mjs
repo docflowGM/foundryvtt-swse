@@ -21,6 +21,7 @@ globalThis.ui = globalThis.ui ?? { notifications: { warn() {}, info() {}, error(
 globalThis.foundry.utils.randomID = (() => { let k = 0; return () => `att-${++k}`; })();
 globalThis.game = Object.assign(globalThis.game ?? {}, { user: { id: 'u1', isGM: false }, combat: null, time: { worldTime: 0 } });
 
+const { ForcePointsService } = await import('/systems/foundryvtt-swse/scripts/engine/force/force-points-service.js');
 const { WeaponsEngine } = await import('/systems/foundryvtt-swse/scripts/engine/combat/weapons-engine.js');
 
 const writer = async (actor, update) => { for (const [p, v] of Object.entries(update)) setPath(actor, p, v); return actor; };
@@ -62,24 +63,10 @@ try {
     ok('early exits (not builder / already attuned) charge nothing');
   }
 
-  // 2. A non-GM attunement has no certified Force Point contract (V2 FP-RD-003) => fails closed: no charge, no attunement.
+  // 2. The creator, not a GM, pays one point under the registered contract (full-round action, Core p.40).
   {
-    const { actor, saber } = makeActor();
-    const r = await WeaponsEngine.attuneLightsaber(actor, saber);
-    assert.equal(r.success, false);
-    assert.equal(r.reason, 'force_point_denied');
-    assert.match(r.message, /certified Force Point contract|GM adjudication/);
-    assert.equal(actor.system.forcePoints.value, 3, 'no charge on denial');
-    assert.deepEqual(ledger(actor), [], 'no receipt on denial');
-    assert.equal(saber.flags['foundryvtt-swse'].attunedBy, undefined, 'no free effect on denial');
-    ok('uncontracted ability: V2 denies, nothing is charged and nothing is attuned (fail closed)');
-  }
-
-  // 3. GM adjudication (verified live user + written reason): one receipted point, one canonical resource, effect, then finality.
-  {
-    globalThis.game.user.isGM = true;
     const { actor, saber } = makeActor(3);
-    const r = await WeaponsEngine.attuneLightsaber(actor, saber, { gmAdjudication: { reason: 'Builder completed the attunement meditation' } });
+    const r = await WeaponsEngine.attuneLightsaber(actor, saber);
     assert.deepEqual(r, { success: true });
     assert.equal(actor.system.forcePoints.value, 2, 'exactly one point, from the canonical pool');
     assert.equal(actor.system.resources.forcePoints.value, 3, 'the duplicate legacy resource field is no longer written');
@@ -87,12 +74,23 @@ try {
     assert.equal(ledger(actor).length, 1);
     assert.equal(ledger(actor)[0].state, 'finalized', 'the receipt is settled only after the attunement exists');
     assert.equal(ledger(actor)[0].abilitySourceRef, 'weapons:attuneLightsaber');
-    assert.equal(ledger(actor)[0].adjudicatedBy.reason, 'Builder completed the attunement meditation', 'the adjudication is recorded');
-    // 4. retry after success never double-charges
-    const again = await WeaponsEngine.attuneLightsaber(actor, saber, { gmAdjudication: { reason: 'retry' } });
+    assert.equal(ForcePointsService.authorizeSpend(makeActor().actor, { useKind: 'ability-option', abilitySourceRef: 'weapons:attuneLightsaber' }).actionTiming, 'full-round');
+    ok('the creator attunes: one receipted point, finalized after the effect');
+
+    // 3. retry after success never double-charges
+    const again = await WeaponsEngine.attuneLightsaber(actor, saber);
     assert.equal(again.reason, 'already_attuned');
     assert.equal(actor.system.forcePoints.value, 2); assert.equal(ledger(actor).length, 1);
-    ok('GM-adjudicated attunement: one receipted point from one pool, finalized after the effect; a retry cannot double-charge');
+    ok('a retry cannot double-charge');
+  }
+
+  // 4. No Force Point: refused before anything changes.
+  {
+    const { actor, saber } = makeActor(0);
+    const r = await WeaponsEngine.attuneLightsaber(actor, saber);
+    assert.equal(r.success, false); assert.equal(r.reason, 'force_point_denied');
+    assert.deepEqual(ledger(actor), []); assert.equal(saber.flags['foundryvtt-swse'].attunedBy, undefined);
+    ok('no Force Point: denied, nothing charged and nothing attuned');
   }
 
   // 5. The flag write fails and did NOT apply: only that receipt is compensated, exactly; nothing is attuned.
@@ -100,7 +98,7 @@ try {
     const { actor, saber } = makeActor(3);
     actor.system.forcePoints.value = 3;
     flagMode = 'fail-not-applied';
-    const r = await WeaponsEngine.attuneLightsaber(actor, saber, { gmAdjudication: { reason: 'adjudicated' } });
+    const r = await WeaponsEngine.attuneLightsaber(actor, saber);
     flagMode = 'ok';
     assert.equal(r.success, false); assert.equal(r.reason, 'attunement_error');
     assert.equal(actor.system.forcePoints.value, 4, 'start 3, paid 1 (=2), an unrelated regain +1 landed mid-flight (=3), exact rollback +1 (=4)');
@@ -113,7 +111,7 @@ try {
   {
     const { actor, saber } = makeActor(3);
     flagMode = 'fail-but-applied';
-    const r = await WeaponsEngine.attuneLightsaber(actor, saber, { gmAdjudication: { reason: 'adjudicated' } });
+    const r = await WeaponsEngine.attuneLightsaber(actor, saber);
     flagMode = 'ok';
     assert.equal(r.success, true);
     assert.equal(saber.flags['foundryvtt-swse'].attunedBy, 'builder');
