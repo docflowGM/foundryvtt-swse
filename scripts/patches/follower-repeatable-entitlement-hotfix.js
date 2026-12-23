@@ -161,7 +161,9 @@ async function repairRepeatableFollowerEntitlementsLocked(actor, { reason = 'man
 
       // Persist rank on legacy collapsed items so the sheet and future repairs know
       // that one old document represents several lawful acquisitions.
-      if (group.items.length === 1 && explicitTalentRank(group.items[0]) !== desired) {
+      // Compare what would be written: a stored rank above the maximum must not cause a write on every pass.
+      if (group.items.length === 1 && explicitTalentRank(group.items[0]) !== desired
+        && Number(group.items[0].system?.repeatableRank) !== desired) {
         await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [{
           _id: group.items[0].id,
           'system.repeatable': true,
@@ -269,12 +271,10 @@ export function registerFollowerRepeatableEntitlementHotfix() {
     if (ownerId) queueRepair(game.actors?.get(ownerId), 'follower-progression-completed');
   });
   Hooks.on('renderApplicationV2', application => {
-    const actor = application?.actor || application?.document;
-    if (isOwnerActor(actor)) queueRepair(actor, 'sheet-render');
     queueMicrotask(() => appendTalentRankBadges(application));
   });
   Hooks.once('ready', () => {
-    if (!game.user?.isGM) return;
+    if (!game.user?.isGM || (game.users?.activeGM && game.users.activeGM.id !== game.user.id)) return;
     for (const actor of game.actors || []) if (isOwnerActor(actor)) queueRepair(actor, 'world-ready');
   });
 

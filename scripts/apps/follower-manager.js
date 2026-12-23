@@ -1,4 +1,5 @@
 import { FollowerCreator } from "/systems/foundryvtt-swse/scripts/apps/follower-creator.js";
+import { sameData, copyData, objectFlagUpdate } from '/systems/foundryvtt-swse/scripts/domain/followers/follower-state-compare.js';
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { FeatRegistry } from "/systems/foundryvtt-swse/scripts/registries/feat-registry.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -241,7 +242,9 @@ export class FollowerManager {
                 const key = await resolveSkillKey(skillName);
                 if (key) await ActorEngine.updateActor(follower, { [`system.skills.${key}.trained`]: false }, { source: 'FollowerManager.reconcileSharedBenefits' });
             }
-            await ActorEngine.updateActor(follower, { 'flags.foundryvtt-swse.follower.houseRuleShared': plan.record }, { source: 'FollowerManager.reconcileSharedBenefits' });
+            if (!sameData(plan.record, follower.flags?.['foundryvtt-swse']?.follower?.houseRuleShared)) {
+                await ActorEngine.updateActor(follower, { 'flags.foundryvtt-swse.follower.houseRuleShared': plan.record }, { source: 'FollowerManager.reconcileSharedBenefits' });
+            }
         }
     }
 
@@ -330,9 +333,12 @@ export class FollowerManager {
             case 'akk-dog-actions':
             case 'akk-dog-protective-reaction':
                 // These are tactical abilities that don't directly mutate follower stats.
+                // The record lists every follower the talent reaches, also when only one new follower is being set up.
                 await this.addTacticalAbility(owner, talent, enhancement, {
                     ...options,
-                    targetFollowers: followers
+                    targetFollowers: options.targetFollower
+                        ? [...this._filterFollowersForEnhancement(FollowerCreator.getFollowers(owner), enhancement), ...followers]
+                        : followers
                 });
                 break;
         }
@@ -404,11 +410,11 @@ export class FollowerManager {
      * @private
      */
     static async addSpeedBonusToFollowers(owner, followers, bonus, talent = null, options = {}) {
-        const currentBonuses = owner.getFlag('foundryvtt-swse', 'followerSpeedBonuses') || {};
+        const current = owner.getFlag('foundryvtt-swse', 'followerSpeedBonuses') || {};
         const key = talent?.name || 'Get Into Position';
-        currentBonuses[key] = bonus;
+        if (current[key] === bonus) return;
         await ActorEngine.updateActor(owner, {
-            'flags.foundryvtt-swse.followerSpeedBonuses': currentBonuses
+            'flags.foundryvtt-swse.followerSpeedBonuses': { ...copyData(current), [key]: bonus }
         }, { source: 'FollowerManager.addSpeedBonusToFollowers' });
 
         if (!options.silent) {
@@ -421,12 +427,11 @@ export class FollowerManager {
      * @private
      */
     static async addTacticalAbility(owner, talent, enhancement, options = {}) {
-        const tacticalAbilities = owner.getFlag('foundryvtt-swse', 'followerTacticalAbilities') || [];
-        if (!tacticalAbilities.includes(talent.name)) {
-            tacticalAbilities.push(talent.name);
-        }
+        const currentAbilities = owner.getFlag('foundryvtt-swse', 'followerTacticalAbilities') || [];
+        const tacticalAbilities = currentAbilities.includes(talent.name) ? [...currentAbilities] : [...currentAbilities, talent.name];
 
-        const details = owner.getFlag('foundryvtt-swse', 'followerTacticalAbilityDetails') || {};
+        const currentDetails = owner.getFlag('foundryvtt-swse', 'followerTacticalAbilityDetails') || {};
+        const details = copyData(currentDetails);
         const existing = details[talent.name] || {};
         details[talent.name] = {
             ...existing,
@@ -434,11 +439,14 @@ export class FollowerManager {
             talentItemId: talent.id ?? existing.talentItemId ?? null,
             benefit: enhancement?.benefit || existing.benefit || null,
             targetFilter: enhancement?.targetFilter || existing.targetFilter || 'all',
-            targetFollowerIds: (options.targetFollowers || []).map(follower => follower.id).filter(Boolean),
-            tacticalActions: Array.isArray(enhancement?.tacticalActions) ? Array.from(enhancement.tacticalActions) : [],
+            targetFollowerIds: [...new Set((options.targetFollowers || []).map(follower => follower.id).filter(Boolean))].sort(),
+            tacticalActions: Array.isArray(enhancement?.tacticalActions) ? copyData(enhancement.tacticalActions) : [],
             description: enhancement?.description || existing.description || '',
             grantedAt: existing.grantedAt || Date.now()
         };
+        // Follower order carries no meaning; a record saved in another order is the same record.
+        const stored = existing.targetFollowerIds ? { ...existing, targetFollowerIds: [...existing.targetFollowerIds].sort() } : existing;
+        if (tacticalAbilities.length === currentAbilities.length && sameData(details[talent.name], stored)) return;
 
         // ADDENDUM — both flags are one logical "grant a tactical ability"
         // action; write them in a single governed call rather than two
@@ -479,10 +487,12 @@ export class FollowerManager {
             }
 
             case 'speed-bonus': {
-                const currentBonuses = owner.getFlag('foundryvtt-swse', 'followerSpeedBonuses') || {};
-                delete currentBonuses[talent.name];
+                const current = owner.getFlag('foundryvtt-swse', 'followerSpeedBonuses') || {};
+                if (!(talent.name in current)) break;
+                const next = copyData(current);
+                delete next[talent.name];
                 await ActorEngine.updateActor(owner, {
-                    'flags.foundryvtt-swse.followerSpeedBonuses': currentBonuses
+                    'flags.foundryvtt-swse.followerSpeedBonuses': objectFlagUpdate(current, next)
                 }, { source: 'FollowerManager.removeEnhancement.speedBonus' });
                 break;
             }
@@ -504,15 +514,17 @@ export class FollowerManager {
             case 'akk-dog-protective-reaction': {
                 const tacticalAbilities = owner.getFlag('foundryvtt-swse', 'followerTacticalAbilities') || [];
                 const nextAbilities = tacticalAbilities.filter(name => name !== talent.name);
-                const details = owner.getFlag('foundryvtt-swse', 'followerTacticalAbilityDetails') || {};
-                if (details[talent.name]) delete details[talent.name];
+                const currentDetails = owner.getFlag('foundryvtt-swse', 'followerTacticalAbilityDetails') || {};
+                if (nextAbilities.length === tacticalAbilities.length && !(talent.name in currentDetails)) break;
+                const details = copyData(currentDetails);
+                delete details[talent.name];
 
                 // ADDENDUM — one governed call for both projections of
                 // "remove this tactical ability," same reasoning as
                 // addTacticalAbility above.
                 await ActorEngine.updateActor(owner, {
                     'flags.foundryvtt-swse.followerTacticalAbilities': nextAbilities,
-                    'flags.foundryvtt-swse.followerTacticalAbilityDetails': details
+                    'flags.foundryvtt-swse.followerTacticalAbilityDetails': objectFlagUpdate(currentDetails, details)
                 }, { source: 'FollowerManager.removeEnhancement.tacticalAbility' });
                 break;
             }
@@ -551,7 +563,8 @@ export class FollowerManager {
     }
 
     static async _removeStaleOwnerEnhancementFlags(owner, ownedNames) {
-        const speedBonuses = owner.getFlag('foundryvtt-swse', 'followerSpeedBonuses') || {};
+        const currentSpeed = owner.getFlag('foundryvtt-swse', 'followerSpeedBonuses') || {};
+        const speedBonuses = copyData(currentSpeed);
         let speedChanged = false;
         for (const key of Object.keys(speedBonuses)) {
             if (this.isEnhancementTalent(key) && !ownedNames.has(key)) {
@@ -564,7 +577,8 @@ export class FollowerManager {
         const nextTacticalAbilities = tacticalAbilities.filter(name => !this.isEnhancementTalent(name) || ownedNames.has(name));
         const tacticalAbilitiesChanged = nextTacticalAbilities.length !== tacticalAbilities.length;
 
-        const details = owner.getFlag('foundryvtt-swse', 'followerTacticalAbilityDetails') || {};
+        const currentDetails = owner.getFlag('foundryvtt-swse', 'followerTacticalAbilityDetails') || {};
+        const details = copyData(currentDetails);
         let detailsChanged = false;
         for (const key of Object.keys(details)) {
             if (this.isEnhancementTalent(key) && !ownedNames.has(key)) {
@@ -577,9 +591,9 @@ export class FollowerManager {
         // call instead of up to three independently-persisted setFlag()
         // calls.
         const updates = {};
-        if (speedChanged) updates['flags.foundryvtt-swse.followerSpeedBonuses'] = speedBonuses;
+        if (speedChanged) updates['flags.foundryvtt-swse.followerSpeedBonuses'] = objectFlagUpdate(currentSpeed, speedBonuses);
         if (tacticalAbilitiesChanged) updates['flags.foundryvtt-swse.followerTacticalAbilities'] = nextTacticalAbilities;
-        if (detailsChanged) updates['flags.foundryvtt-swse.followerTacticalAbilityDetails'] = details;
+        if (detailsChanged) updates['flags.foundryvtt-swse.followerTacticalAbilityDetails'] = objectFlagUpdate(currentDetails, details);
 
         if (Object.keys(updates).length > 0) {
             await ActorEngine.updateActor(owner, updates, { source: 'FollowerManager.removeStaleOwnerEnhancementFlags' });

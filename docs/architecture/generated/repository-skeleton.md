@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `1922ce959918d7d707b030f46c27946fd1b08ce0376c817b0a687f39d7121408`
-- Tracked files: **8847**; directories: **683**; graph nodes: **8618**; graph edges: **30847**
+- Source tree digest: `2204cb9a9c5035c708cf8c074149852802bb5f2d66810c4e95d783c93a20440a`
+- Tracked files: **8849**; directories: **683**; graph nodes: **8620**; graph edges: **30852**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2268 |
+| `scripts` | 2269 |
 | `docs` | 1683 |
-| `tests` | 1351 |
+| `tests` | 1352 |
 | `data` | 1113 |
 | `assets` | 929 |
 | `tools` | 608 |
@@ -42,7 +42,7 @@
 | ui-shell | 434 |
 | equipment | 392 |
 | force | 352 |
-| npc-followers | 347 |
+| npc-followers | 349 |
 | dev-tooling | 307 |
 | species | 267 |
 | not-in-census | 229 |
@@ -202,7 +202,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2268)
+scripts/  (2269)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -252,9 +252,9 @@ scripts/  (2268)
     entity-dialog/  (4)
   dialogue/  (3)
     runtime/  (3)
-  domain/  (97)
+  domain/  (98)
     droids/  (27)
-    followers/  (6)
+    followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
   engine/  (877)
@@ -466,7 +466,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1351)
+tests/  (1352)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
