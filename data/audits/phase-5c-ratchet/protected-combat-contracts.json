@@ -57,6 +57,13 @@
   },
   "exceptions": [
     {
+      "path": "scripts/engine/combat/SWSEInitiative.js",
+      "sha256": "78e5b5afb4155d411ed9ca05141e68b1ed63099ccb50c0433d9e52c9094648f0",
+      "approvalRef": "P5C-RATCHET-AMEND-25",
+      "approvedBy": "project owner (approved the PR #1262 change 2026-12-22)",
+      "reason": "Take 10 Initiative: drop the removed {async:true} option from the deterministic chat roll's Roll#evaluate. No bonus, roll or tracker behaviour changes."
+    },
+    {
       "path": "scripts/actors/derived/derived-calculator.js",
       "sha256": "0bfaa51f863541e3076e3a800b611bac554a2e426384cbb7c6862b9c7640b796",
       "approvalRef": "P5C-RATCHET-AMEND-24",
