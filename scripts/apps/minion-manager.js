@@ -5,6 +5,7 @@
  * create tactical permissions or action cards instead of directly mutating stats.
  */
 
+import { sameData, objectFlagUpdate } from '/systems/foundryvtt-swse/scripts/domain/followers/follower-state-compare.js';
 import { MinionCreator } from "/systems/foundryvtt-swse/scripts/apps/minion-creator.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 
@@ -94,23 +95,22 @@ export class MinionManager {
     if (!owner || !config) return;
 
     const flags = [...(owner.getFlag('foundryvtt-swse', 'minionTacticalAbilities') || [])];
-    if (!flags.includes(talent.name)) flags.push(talent.name);
+    const listed = flags.includes(talent.name);
+    if (!listed) flags.push(talent.name);
     const registry = { ...(owner.getFlag('foundryvtt-swse', 'minionTalentRegistry') || {}) };
-    registry[talent.name] = {
-      benefit: config.benefit,
-      description: config.description,
-      talentItemId: talent.id,
-      updatedAt: Date.now()
-    };
-    await this._writeOwnerFlags(owner, { abilities: flags, registry }, 'MinionManager.applyTalent');
+    const previous = registry[talent.name];
+    const record = { benefit: config.benefit, description: config.description, talentItemId: talent.id };
+    // `updatedAt` marks a real change; it is not one by itself.
+    if (!listed || !previous || !sameData({ ...record, updatedAt: previous.updatedAt }, previous)) {
+      registry[talent.name] = { ...record, updatedAt: Date.now() };
+      await this._writeOwnerFlags(owner, { abilities: flags, registry }, 'MinionManager.applyTalent');
+    }
 
     const minions = options.targetMinion ? [options.targetMinion] : MinionCreator.getMinions(owner);
     for (const minion of minions) {
-      await ActorEngine.updateActorFlags(minion, 'foundryvtt-swse', `minionTalentBenefits.${talent.name}`, {
-        ownerId: owner.id,
-        talentItemId: talent.id,
-        benefit: config.benefit
-      }, { recalc: false });
+      const benefit = { ownerId: owner.id, talentItemId: talent.id, benefit: config.benefit };
+      if (sameData(benefit, minion.getFlag?.('foundryvtt-swse', 'minionTalentBenefits')?.[talent.name])) continue;
+      await ActorEngine.updateActorFlags(minion, 'foundryvtt-swse', `minionTalentBenefits.${talent.name}`, benefit, { recalc: false });
     }
 
     if (!options.silent) {
@@ -122,9 +122,10 @@ export class MinionManager {
     if (!owner || !this.isMinionTalent(talent?.name)) return;
 
     const abilities = owner.getFlag('foundryvtt-swse', 'minionTacticalAbilities') || [];
-    const registry = { ...(owner.getFlag('foundryvtt-swse', 'minionTalentRegistry') || {}) };
+    const current = owner.getFlag('foundryvtt-swse', 'minionTalentRegistry') || {};
+    const registry = { ...current };
     delete registry[talent.name];
-    await this._writeOwnerFlags(owner, { abilities: abilities.filter(name => name !== talent.name), registry }, 'MinionManager.removeTalent');
+    await this._writeOwnerFlags(owner, { abilities: abilities.filter(name => name !== talent.name), registry: objectFlagUpdate(current, registry) }, 'MinionManager.removeTalent');
 
     for (const minion of MinionCreator.getMinions(owner)) {
       await ActorEngine.unsetActorFlag(minion, 'foundryvtt-swse', `minionTalentBenefits.${talent.name}`, { recalc: false });
@@ -144,7 +145,7 @@ export class MinionManager {
     }
     await this._writeOwnerFlags(owner, {
       abilities: next.length !== abilities.length ? next : undefined,
-      registry: registryChanged ? registry : undefined
+      registry: registryChanged ? objectFlagUpdate(owner.getFlag('foundryvtt-swse', 'minionTalentRegistry'), registry) : undefined
     }, 'MinionManager.removeStaleFlags');
   }
 }

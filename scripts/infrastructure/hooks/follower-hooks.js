@@ -203,11 +203,26 @@ async function _setPendingDetachment(ownerActor, talentItem, filledFollowerIds) 
  * @param {Actor} actor
  * @returns {Promise<Array>} The reconciled slot array
  */
+const PENDING_ENHANCEMENTS = new Map();
+
+/** Every writer of an owner's follower and minion benefits runs in one queue per owner, so two never interleave. */
+function _withEnhancementLock(actorId, fn) {
+  return withFollowerSlotLock(`enhancements:${actorId}`, fn);
+}
+
 export async function reconcileFollowerEnhancementsForActor(actor) {
   if (!_isFollowerOwnerActor(actor)) return;
-  await FollowerManager.reconcileEnhancementsForOwner(actor);
-  await FollowerManager.reconcileSharedBenefitsForOwner(actor);
-  await MinionManager.reconcileTalentsForOwner(actor);
+  // Requests made while a pass is still waiting share it: it has not read the actor yet, so it sees their changes.
+  const waiting = PENDING_ENHANCEMENTS.get(actor.id);
+  if (waiting) return waiting;
+  const run = _withEnhancementLock(actor.id, async () => {
+    PENDING_ENHANCEMENTS.delete(actor.id);
+    await FollowerManager.reconcileEnhancementsForOwner(actor);
+    await FollowerManager.reconcileSharedBenefitsForOwner(actor);
+    await MinionManager.reconcileTalentsForOwner(actor);
+  });
+  PENDING_ENHANCEMENTS.set(actor.id, run);
+  return run;
 }
 
 export async function reconcileFollowerSlotsForActor(actor) {
@@ -320,16 +335,18 @@ export function initializeFollowerHooks() {
     const actor = _resolveItemOwner(item);
     if (!_isFollowerOwnerActor(actor)) return;
 
-    if (FollowerManager.isEnhancementTalent(item.name)) {
-      await FollowerManager.applyEnhancement(actor, item);
-    }
-    if (MinionManager.isMinionTalent(item.name)) {
-      await MinionManager.applyTalent(actor, item);
-    }
-    // Shared Follower Benefits: a new recruiting talent changes what every follower should have
-    if (RECRUITING_TALENTS.includes(item.name)) {
-      await FollowerManager.reconcileSharedBenefitsForOwner(actor);
-    }
+    await _withEnhancementLock(actor.id, async () => {
+      if (FollowerManager.isEnhancementTalent(item.name)) {
+        await FollowerManager.applyEnhancement(actor, item);
+      }
+      if (MinionManager.isMinionTalent(item.name)) {
+        await MinionManager.applyTalent(actor, item);
+      }
+      // Shared Follower Benefits: a new recruiting talent changes what every follower should have
+      if (RECRUITING_TALENTS.includes(item.name)) {
+        await FollowerManager.reconcileSharedBenefitsForOwner(actor);
+      }
+    });
 
     const cfg = getFollowerTalentConfig(item.name, item);
     if (!cfg) return;
@@ -364,15 +381,17 @@ export function initializeFollowerHooks() {
     const actor = _resolveItemOwner(item);
     if (!_isFollowerOwnerActor(actor)) return;
 
-    if (FollowerManager.isEnhancementTalent(item.name)) {
-      await FollowerManager.removeEnhancement(actor, item);
-    }
-    if (MinionManager.isMinionTalent(item.name)) {
-      await MinionManager.removeTalent(actor, item);
-    }
-    if (RECRUITING_TALENTS.includes(item.name)) {
-      await FollowerManager.reconcileSharedBenefitsForOwner(actor);
-    }
+    await _withEnhancementLock(actor.id, async () => {
+      if (FollowerManager.isEnhancementTalent(item.name)) {
+        await FollowerManager.removeEnhancement(actor, item);
+      }
+      if (MinionManager.isMinionTalent(item.name)) {
+        await MinionManager.removeTalent(actor, item);
+      }
+      if (RECRUITING_TALENTS.includes(item.name)) {
+        await FollowerManager.reconcileSharedBenefitsForOwner(actor);
+      }
+    });
 
     const cfg = getFollowerTalentConfig(item.name, item);
     if (!cfg) return;
@@ -523,13 +542,30 @@ function registerDelayedSlotReconciliation() {
     if (isFollowerOwner(data.actor)) queueFollowerReconciliation(data.actor, 'progression-completed');
   });
 
-  Hooks.on('renderApplicationV2', (application) => {
-    const actor = application?.actor || application?.document || null;
-    if (isFollowerOwner(actor)) queueFollowerReconciliation(actor, 'owner-sheet-render');
+  // No render trigger: reconciliation writes, and a write renders the open sheet again.
+  // A follower added, linked to another owner or removed changes what the owner's talents reach.
+  const followerOwner = (follower) => {
+    const id = follower?.system?.npcProfile?.owner?.actorId || follower?.flags?.['foundryvtt-swse']?.follower?.ownerId;
+    return id ? game.actors?.get(id) : null;
+  };
+  Hooks.on('createActor', (actor, _options, userId) => {
+    if (userId !== undefined && userId !== game.user?.id) return;
+    queueFollowerReconciliation(followerOwner(actor), 'follower-created');
+  });
+  Hooks.on('deleteActor', (actor, _options, userId) => {
+    if (userId !== undefined && userId !== game.user?.id) return;
+    queueFollowerReconciliation(followerOwner(actor), 'follower-removed');
+  });
+  Hooks.on('updateActor', (actor, changes, _options, userId) => {
+    if (userId !== undefined && userId !== game.user?.id) return;
+    const linked = Object.keys(foundry.utils.flattenObject(changes || {}))
+      .some((key) => /^(system\.npcProfile\.owner\.actorId|flags\.foundryvtt-swse\.follower\.ownerId)$/.test(key));
+    if (linked) queueFollowerReconciliation(followerOwner(actor), 'follower-linked');
   });
 
+  // The one repair for actors saved before these hooks existed: once per load, by one GM.
   Hooks.once('ready', () => {
-    if (!game.user?.isGM) return;
+    if (!game.user?.isGM || (game.users?.activeGM && game.users.activeGM.id !== game.user.id)) return;
     for (const actor of game.actors || []) {
       if (isFollowerOwner(actor)) queueFollowerReconciliation(actor, 'world-ready-repair');
     }
