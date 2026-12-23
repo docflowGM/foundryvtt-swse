@@ -120,6 +120,9 @@ jobs:
           NODE_TOOLS="$RUNNER_TEMP/census-deps" node tools/architecture-census/check-architecture.mjs
           node tools/architecture-census/tracker.mjs check
 
+      - name: Guard — render paths that write (a write renders the sheet again)
+        run: NODE_TOOLS="$RUNNER_TEMP/census-deps" node tools/architecture-census/render-write-audit.mjs
+
       - name: Guard — system manifest and declared packs
         run: node tools/check-system-manifest.mjs
 
