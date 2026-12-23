@@ -182,6 +182,7 @@ export function buildEquipmentWorkspace(actor, { groups = [], attackViews = new 
       weaponReadiness: wr,
       weaponConfiguration: row.weaponConfiguration ?? null,
       weaponPowerSource: row.weaponPowerSource ?? null,
+      canAttune: row.canAttune === true && row.canEdit === true,
       modifications: asArray(row.modificationV2?.installed),
       hasModifications: row.modificationV2?.hasInstalled === true,
       // resolveArmorData() output already on the row (armor SSOT): displayed as-is, never recomputed

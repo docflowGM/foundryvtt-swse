@@ -172,6 +172,7 @@
             {{#if it.ammoLabel}}<button type="button" class="swse-concept-btn" data-eqw-action="reload" data-item-id="{{it.id}}"><i class="fa-solid fa-battery-full" aria-hidden="true"></i> Reload</button>{{/if}}
             <button type="button" class="swse-concept-btn" data-action="roll-attack" data-weapon-id="{{it.id}}"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> Attack…</button>
             <button type="button" class="swse-concept-btn damage-btn" data-item-id="{{it.id}}" title="Roll this weapon's damage. Nothing is applied to a target."><i class="fa-solid fa-burst" aria-hidden="true"></i> Damage…</button>
+            {{#if it.canAttune}}<button type="button" class="swse-concept-btn" data-action="attune-lightsaber" data-item-id="{{it.id}}" title="You built this lightsaber. Attuning costs 1 Force Point and a full-round action."><i class="fa-solid fa-jedi" aria-hidden="true"></i> Attune…</button>{{/if}}
           {{else}}
             {{#if it.canToggleEquip}}
               {{#if it.isImplant}}

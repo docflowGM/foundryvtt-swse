@@ -3746,7 +3746,7 @@ const forcePoints = [];
     });
 
     // Delete/Remove item
-    html.querySelectorAll('[data-action="delete"], [data-action="equip"], [data-action="toggle-activated"], [data-action="toggle-weapon-readiness"], [data-action="draw-and-ignite-lightsaber"], [data-action="reconcile-weapon-transaction"], [data-action="change-weapon-configuration"], [data-action="set-power-source"], [data-action="edit"], [data-action="configure"], [data-action="toggle-implant-tag"], [data-action="toggle-implant-installed"], [data-action="toggle-implant-active"], [data-action="sell-item"], [data-action="force-alchemy"]').forEach(button => {
+    html.querySelectorAll('[data-action="delete"], [data-action="equip"], [data-action="toggle-activated"], [data-action="toggle-weapon-readiness"], [data-action="draw-and-ignite-lightsaber"], [data-action="attune-lightsaber"], [data-action="reconcile-weapon-transaction"], [data-action="change-weapon-configuration"], [data-action="set-power-source"], [data-action="edit"], [data-action="configure"], [data-action="toggle-implant-tag"], [data-action="toggle-implant-installed"], [data-action="toggle-implant-active"], [data-action="sell-item"], [data-action="force-alchemy"]').forEach(button => {
       button.addEventListener("click", async (event) => {
         event.preventDefault();
         const action = button.dataset.action;
@@ -3786,6 +3786,11 @@ const forcePoints = [];
               break;
             }
             await this.requestSurfaceRender({ reason: "weapon-readiness-change" });
+            break;
+          }
+          case "attune-lightsaber": {
+            const { MirajAttunementApp } = await import("/systems/foundryvtt-swse/scripts/applications/lightsaber/miraj-attunement-app.js");
+            MirajAttunementApp.open(this.actor, item);
             break;
           }
           case "draw-and-ignite-lightsaber": {
