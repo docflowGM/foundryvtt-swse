@@ -10,6 +10,13 @@ progression / level-up can be non-functional.
 npm ci --prefix tools/release
 node scripts/build/package-system.js        # writes foundryvtt-swse-<version>.zip (system files at the archive root)
 ```
+The packager unpacks the finished zip and checks every pack in it. Check any other zip the same way before publishing it:
+```bash
+node tools/release/verify-installed-packs.mjs <release.zip>
+```
+**Never publish a zip of the repository folder.** It has only the `packs/*.db` sources. Foundry may convert some of them itself, but not
+Feats: two of its records use field names with a dot, which that converter's library refuses.
+
 Unzip it into `<FoundryData>/Data/systems/foundryvtt-swse/` (replace the folder; back it up first).
 
 ## Option B: a git checkout that you compile in place
@@ -26,7 +33,7 @@ The built `packs/<name>/` directories are git-ignored and never committed. The `
 
 ## Verify
 ```bash
-node tools/release/verify-installed-packs.mjs <system folder>   # exit 0 only if every declared pack store exists
+node tools/release/verify-installed-packs.mjs <system folder>   # exit 0 only if every declared pack is present and current
 ```
 In Foundry's console: `game.packs.get('foundryvtt-swse.feats')?.index.size` should be > 0, and the startup log must not
 say `Initialization DEGRADED`.
