@@ -8,7 +8,7 @@
  *              owner      needs an owner decision before any code
  * Line numbers describe the audited commit (see AUDITED_COMMIT). They are evidence, not a gate: fixing a finding must never fail CI.
  */
-export const AUDITED_COMMIT = '266e84f';
+export const AUDITED_COMMIT = 'ffddb35';
 export const AUDITED_ON = '2026-12-23';
 
 export const FINDINGS = [
@@ -77,7 +77,7 @@ export const FINDINGS = [
     fix: 'Hide them. Removing them needs approval.' },
   { id: 'FC-016', severity: 'P2', evidence: 'traced', scope: 'fix', title: 'Character sheet controls lost in the redesign',
     detail: 'Adding and removing languages, reopening a feat\'s unmade choice, entering temporary hit points and entering Destiny Points still have code behind them, but their controls exist only in old panels that are never drawn. Changing a finished character\'s background works only by dropping an item on the sheet.',
-    where: ['templates/actors/character/v2/partials/languages-panel.hbs', 'templates/actors/character/v2/partials/feats-panel.hbs', 'templates/actors/character/v2-concept/partials/panels/hp-condition-panel.hbs', 'scripts/sheets/v2/character-like-sheet.js:5177'],
+    where: ['templates/actors/character/v2/partials/languages-panel.hbs', 'templates/actors/character/v2/partials/feats-panel.hbs', 'templates/actors/character/v2-concept/partials/panels/hp-condition-panel.hbs', 'scripts/sheets/v2/character-like-sheet.js:5182'],
     fix: 'Add these controls to the current tabs. The handlers exist.' },
   { id: 'FC-017', severity: 'P2', evidence: 'traced', scope: 'fix', title: 'Most chat commands are announced but unavailable',
     detail: '135 of 150 commands say they are unavailable. They are honest about it, and most have a working sheet or GM Datapad equivalent. 110 wait only for a handler.',
@@ -102,7 +102,11 @@ export const FINDINGS = [
   { id: 'FC-022', severity: 'P3', evidence: 'traced', scope: 'owner', title: 'Mentor and combat advice wait for events that never come',
     detail: 'MentorSystem listens for four progression events nobody emits, and the combat suggestion hooks are never registered. Players see less advice, but nothing breaks.',
     where: ['scripts/engine/suggestion/MentorSystem.js:131-151', 'scripts/engine/suggestion/equipment/combat-hooks.js'],
-    fix: 'Decide with the suggestion work already awaiting an owner ruling (shakedown backlog 4e).' }
+    fix: 'Decide with the suggestion work already awaiting an owner ruling (shakedown backlog 4e).' },
+  { id: 'FC-023', severity: 'P3', evidence: 'traced', scope: 'owner', title: 'The Customization Bay cannot save a draft, ask for approval or send a quote',
+    detail: 'The three buttons only ever showed a message. #1293 disabled them and labeled them not available yet, so the screen is now honest. Applying a build works.',
+    where: ['templates/apps/customization/partials/customization-bay-content.hbs', 'scripts/apps/customization/customization-bay-app.js:468-476'],
+    fix: 'Decide whether each is wanted, then build it or remove it.' }
 ];
 
 /** Causes behind more than one finding. */

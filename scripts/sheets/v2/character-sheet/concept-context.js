@@ -1,3 +1,4 @@
+import { awaitsAttunement } from "/systems/foundryvtt-swse/scripts/applications/lightsaber/attunement-status.js";
 import { buildCombatActionLibrary, orderEconomySteps } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-action-library-context.js";
 import { buildCombatLoadout } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-loadout-context.js";
 import { dedupeCombatActionRows } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-action-identity.js";
@@ -468,7 +469,7 @@ function weaponStateViews(entry, isWeaponRow, actor) {
   if (!isWeaponRow || !actor || entry?.isVirtual || entry?.virtual) return {};
   const liveItem = actor.items?.get?.(entry?.id) ?? null;
   if (!liveItem) return {};
-  return { weaponReadiness: buildWeaponReadinessView(liveItem, actor), weaponConfiguration: buildWeaponConfigurationView(liveItem), weaponPowerSource: buildWeaponPowerSourceView(liveItem) };
+  return { canAttune: awaitsAttunement(actor, liveItem), weaponReadiness: buildWeaponReadinessView(liveItem, actor), weaponConfiguration: buildWeaponConfigurationView(liveItem), weaponPowerSource: buildWeaponPowerSourceView(liveItem) };
 }
 
 function buildInventoryGroups(inventoryPanel, actor) {

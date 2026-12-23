@@ -1,6 +1,6 @@
 # Functional coverage audit
 
-Audited at `266e84f` on 2026-12-23. No game code was changed.
+Audited at `ffddb35` on 2026-12-23. No game code was changed.
 
 **Question:** of everything SWSE is meant to let a person do, how much can they do from beginning to end?
 
@@ -9,8 +9,8 @@ Audited at `266e84f` on 2026-12-23. No game code was changed.
 | | All 136 functions | The 119 players use |
 |---|---:|---:|
 | No known gap, and tests run the code behind it | 83 (61%) | 75 (63%) |
-| No known gap, but no test runs the code behind it | 28 (21%) | 23 (19%) |
-| Known gap | 25 (18%) | 21 (18%) |
+| No known gap, but no test runs the code behind it | 27 (20%) | 22 (18%) |
+| Known gap | 26 (19%) | 22 (18%) |
 
 "Tests run the code" is not proof that the rules result is correct. It means the module that owns the outcome is executed by at least one test.
 
@@ -32,7 +32,7 @@ damage applied                     -> none
 |---|---|
 | Players can reach it, but it fails | FC-001 apply damage, FC-002 draw and attack, FC-005 Token HUD action browser, FC-006 eight Mentor buttons, FC-008 natural and integrated weapons |
 | It exists, but nobody can open it | FC-007 stock droid conversion, FC-009 Destiny Points, FC-010 Atlas, FC-016 languages and temporary hit points, FC-018 vehicle import |
-| It starts, then a later step is missing | FC-003 effects on other people's actors, FC-012 Sith Poison, FC-020 credit grant receipt |
+| It starts, then a later step is missing | FC-003 effects on other people's actors, FC-012 Sith Poison, FC-020 credit grant receipt, FC-023 Customization Bay drafts and quotes |
 | A setting that breaks something or does nothing | FC-004 rollout mode, FC-013 feint skill, FC-014 other house rules, FC-015 four visible settings |
 | Not automated, and not yet certified as manual | FC-011 Force techniques and secrets |
 
@@ -59,7 +59,7 @@ Each finding, with its evidence and fix, is in `functional-registry.json`. The f
 | 4 | FC-005, FC-010: retire the HUD browser, open the Atlas | Decisions 3 and 4 |
 | 5 | FC-008, FC-009, FC-011: weapons, Destiny, techniques | Decisions 5 and 6 |
 | 6 | FC-012, FC-013, FC-020, FC-021: missing events and filters | Approval to start |
-| 7 | FC-014, FC-015, FC-017, FC-018, FC-019, FC-022: settings, commands and older apps | One review pass |
+| 7 | FC-014, FC-015, FC-017, FC-018, FC-019, FC-022, FC-023: settings, commands and older apps | One review pass |
 
 ## Decisions for the owner
 
@@ -98,8 +98,8 @@ node tools/functional-coverage/build.mjs --check   check only
 
 ## Limits
 
-- The scan reads source text. "Answered" means live code names the control; it does not mean the click works.
+- The scan reads source text. "Answered" means live code names the control; it does not mean the click works. A handler that only shows a "not available" message counts as answered; a separate search for such messages found FC-023.
 - It checks whether a control exists, not whether it is visible, enabled or readable on screen.
 - 13 functions had their whole lifecycle traced. The rest were traced from the control to the module that owns the outcome.
 - FC-003 depends on Foundry's permission check and is suspected until tested live.
-- Some faults will appear only in Foundry. FC-001 was found by running code, not by scanning it, so expect more like it in the 28 functions without such tests.
+- Some faults will appear only in Foundry. FC-001 was found by running code, not by scanning it, so expect more like it in the 27 functions without such tests.

@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `7dbe62c49b94c663…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `b2b4a6dce75ab768…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -35,9 +35,9 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| combat | 478 | equipment (105), actor-core (62), infrastructure (50), vehicles (36) | `scripts/combat/rolls/attacks.js` (71)<br>`scripts/engine/combat/action/action-economy-consumption.js` (61)<br>`scripts/engine/combat/combat-option-resolver.js` (55) | `docs/architecture/v2-contracts/B-CMB-combat.md` |
+| combat | 479 | equipment (105), actor-core (62), infrastructure (50), vehicles (36) | `scripts/combat/rolls/attacks.js` (71)<br>`scripts/engine/combat/action/action-economy-consumption.js` (61)<br>`scripts/engine/combat/combat-option-resolver.js` (55) | `docs/architecture/v2-contracts/B-CMB-combat.md` |
 | equipment | 392 | combat (11), infrastructure (9), ui-shell (9), droids (8) | `scripts/items/weapon-runtime/index.js` (88)<br>`scripts/engine/equipment/combat-readiness.js` (38)<br>`scripts/items/weapon-branch-resolver.js` (35) | `docs/architecture/v2-contracts/B-EQP-equipment.md` |
-| customization | 177 | actor-core (17), infrastructure (14), store-economy (14), droids (13) | `scripts/engine/customization/droid-customization-engine.js` (12)<br>`scripts/apps/customization/item-customization-router.js` (11)<br>`scripts/engine/upgrades/UpgradeService.js` (11) | `docs/architecture/v2-contracts/B-CUS-customization.md` |
+| customization | 179 | actor-core (17), infrastructure (14), store-economy (14), droids (13) | `scripts/engine/customization/droid-customization-engine.js` (12)<br>`scripts/apps/customization/item-customization-router.js` (11)<br>`scripts/engine/upgrades/UpgradeService.js` (11) | `docs/architecture/v2-contracts/B-CUS-customization.md` |
 
 ## Droids, NPCs and vehicles
 
@@ -67,7 +67,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| data-registries | 69 | progression (13), infrastructure (11), talents (4), classes (2) | `scripts/data/prerequisite-checker.js` (23)<br>`scripts/commands/command-registry.js` (11)<br>`scripts/registries/language-registry.js` (8) | `docs/architecture/v2-contracts/B-DAT-data-registries.md` |
+| data-registries | 71 | progression (13), infrastructure (11), talents (4), classes (2) | `scripts/data/prerequisite-checker.js` (23)<br>`scripts/commands/command-registry.js` (11)<br>`scripts/registries/language-registry.js` (8) | `docs/architecture/v2-contracts/B-DAT-data-registries.md` |
 | compendium-packs | 77 | — | — | — |
 | assets | 110 | — | — | — |
 | localization | 25 | — | — | — |
@@ -77,7 +77,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
 | governance | 92 | infrastructure (30), actor-core (7), abilities-effects (4), houserules (2) | `scripts/governance/sentinel/sentinel-core.js` (29)<br>`scripts/governance/integrity/missing-prereqs-tracker.js` (11)<br>`scripts/governance/governance-system.js` (9) | `docs/architecture/v2-contracts/B-GOV-governance.md` |
-| infrastructure | 117 | ui-shell (24), actor-core (16), talents (16), combat (15) | `scripts/utils/logger.js` (624)<br>`scripts/utils/schema-adapters.js` (89)<br>`scripts/core/logger.js` (36) | `docs/architecture/v2-contracts/B-INF-infrastructure.md` |
+| infrastructure | 118 | ui-shell (24), actor-core (16), talents (16), combat (15) | `scripts/utils/logger.js` (624)<br>`scripts/utils/schema-adapters.js` (89)<br>`scripts/core/logger.js` (36) | `docs/architecture/v2-contracts/B-INF-infrastructure.md` |
 | settings-config | 12 | houserules (1) | `scripts/settings/custom-content-approval.js` (5)<br>`scripts/constants/capability-slugs.js` (4)<br>`scripts/settings/epic-override.js` (3) | `docs/architecture/v2-contracts/B-SET-settings-config.md` |
 | compat-patches | 16 | combat (12), npc-followers (7), actor-core (6), infrastructure (6) | `scripts/patches/attack-dialog-combat-corrections-hotfix.js` (3)<br>`scripts/patches/combat-ui-behavior-hotfix.js` (2)<br>`scripts/patches/follower-orphan-transfer-hotfix.js` (2) | `docs/architecture/v2-contracts/B-PAT-compat-patches.md` |
 | migration | 32 | infrastructure (7), actor-core (4), houserules (2), progression (2) | `scripts/migration/dark-side-points-migration.js` (3) | `docs/architecture/v2-contracts/B-MIG-migration.md` |
@@ -87,8 +87,8 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
 | testing | 72 | — | — | — |
-| dev-tooling | 307 | infrastructure (7), droids (3), actor-core (2), progression (2) | `scripts/debug/item-editor-trace.js` (5)<br>`scripts/debug/contract-warning-helper.js` (2)<br>`scripts/tools/force-suggestion-utils.js` (2) | — |
-| documentation | 157 | progression (4), classes (2), testing (2) | — | — |
+| dev-tooling | 310 | infrastructure (7), droids (3), actor-core (2), progression (2) | `scripts/debug/item-editor-trace.js` (5)<br>`scripts/debug/contract-warning-helper.js` (2)<br>`scripts/tools/force-suggestion-utils.js` (2) | — |
+| documentation | 159 | progression (4), classes (2), testing (2) | — | — |
 | repo-config | 18 | — | — | — |
 
 ## Other / unmapped domains

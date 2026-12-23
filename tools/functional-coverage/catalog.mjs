@@ -95,7 +95,7 @@ domain('equipment', 'Equipment', 'EQP', [
   fn('implants', 'Install, activate and tag implants', 'both', 'engine/inventory/InventoryEngine.js', 'toggle-implant-*'),
   fn('items', 'Add, edit and delete items', 'both', 'items/swse-item-sheet.js', ['add-item', 'edit', 'delete', 'adopt', 'add']),
   fn('customize', 'Modify an item in the Workbench', 'both', 'apps/customization/item-customization-workbench.js', ['configure', 'upgrade-action=*', 'finalize-upgrades', 'apply-item', 'reset-item', 'inspect-structural', 'inspect-template', 'inspect-upgrade', 'install-v2-modification', 'remove-v2-modification', 'search-items', 'select-category', 'select-item', 'set-workbench-tab', 'reset-filter', 'close-workbench'], { note: 'The live matrix notes that most modifications only record that they are installed.' }),
-  fn('lightsaber', 'Build, colour and attune a lightsaber', 'player', 'engine/crafting/lightsaber-construction-engine.js', ['construct-*lightsaber', 'lightsaber-step-*', 'lightsaber-action=*', 'attempt-lightsaber-construction', 'begin-lightsaber-attunement', 'start-lightsaber-construction', 'dismiss-lightsaber-success', 'inspect-lightsaber-component', 'open-color-picker', 'open-lightsaber-blade-color-editor', 'set-lightsaber-check-mode', 'set-lightsaber-finish', 'set-lightsaber-tab'])
+  fn('lightsaber', 'Build, colour and attune a lightsaber', 'player', 'engine/crafting/lightsaber-construction-engine.js', ['construct-*lightsaber', 'lightsaber-step-*', 'lightsaber-action=*', 'attempt-lightsaber-construction', 'begin-lightsaber-attunement', 'attune-lightsaber', 'start-lightsaber-construction', 'dismiss-lightsaber-success', 'inspect-lightsaber-component', 'open-color-picker', 'open-lightsaber-blade-color-editor', 'set-lightsaber-check-mode', 'set-lightsaber-finish', 'set-lightsaber-tab'])
 ]);
 
 domain('skills', 'Skills', 'SKL', [
@@ -135,7 +135,7 @@ domain('vehicles', 'Vehicles and starships', 'VEH', [
 
 domain('droids', 'Droids and customization', 'DRD', [
   fn('systems', 'Use droid systems and integrated tools', 'both', 'sheets/v2/droid-actor-sheet.js', ['use-droid-part', 'open-droid-system-item']),
-  fn('customize', 'Customize a droid or ship in the Customization Bay', 'both', 'apps/customization/customization-bay-app.js', ['customize-droid', 'apply-build', 'apply-system-search', 'browse-systems', 'close-bay', 'designate-signature-device', 'inspect-system', 'open-tech-specialist', 'request-gm-approval', 'reset-build', 'reset-system-filters', 'save-draft', 'set-context', 'set-mode', 'set-system-*', 'store-quote', 'toggle-tech-signature-trait', 'validate-build']),
+  fn('customize', 'Customize a droid or ship in the Customization Bay', 'both', 'apps/customization/customization-bay-app.js', ['customize-droid', 'apply-build', 'apply-system-search', 'browse-systems', 'close-bay', 'designate-signature-device', 'inspect-system', 'open-tech-specialist', 'request-gm-approval', 'reset-build', 'reset-system-filters', 'save-draft', 'set-context', 'set-mode', 'set-system-*', 'store-quote', 'toggle-tech-signature-trait', 'validate-build'], { state: 'PARTIAL', findings: ['FC-023'] }),
   fn('convert', 'Convert a stock droid to a playable one and reconcile its systems', 'both', 'domain/droids/droid-statblock-conversion-service.js', [], { state: 'UNREACHABLE', findings: ['FC-007'] }),
   fn('integrated', 'Attack with an integrated weapon item', 'both', 'combat/rolls/attack-readiness-gate.js', '@scripts/engine/equipment/equipment-state-reader.js#integrated-droid-weapon', { state: 'BROKEN', findings: ['FC-008'] })
 ]);

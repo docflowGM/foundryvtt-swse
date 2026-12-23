@@ -19,7 +19,7 @@ stays in the row until a later run passes.
 | Dice Console: docked chat button | Yes | Icon only | No | No | No | No | D1 |
 | Dice Console: `/dice` opens it | Yes | n/a | No | No | No | No | Owner saw it open on 2026-12-23; version and role not recorded |
 | Dice Console: roll, card, visibility | Yes | Window layout | No | No | No | No | D2 to D5 |
-| Lightsaber: build, attune, reopen, attack | Yes | No | No | No | No | No | Attunement failed live (`not_builder`); fixed in #1289, not re-run |
+| Lightsaber: build, attune, reopen, attack | Yes | No | No | No | No | No | Attunement failed live (`not_builder`); fixed in #1289, not re-run. Also close the attunement window and reopen it from Gear → Attune |
 | Compendiums: all 68 present, Feats 353, opened by a player | Release zip | n/a | No | No | No | No | v5.0.0 zip shipped none; `docs/INSTALL_AND_UPDATE.md` |
 | Character creation, each base class, to a finished sheet | Yes | No | No | No | No | No | |
 | Level-up twice in a row, then multiclass | Yes | No | No | No | No | No | |
