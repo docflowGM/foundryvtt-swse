@@ -39,7 +39,10 @@ export class MentorNotesApp extends BaseSWSEAppV2 {
 
   async _prepareContext() {
     const actor = this.actor;
-    const suggestions = await SuggestionService.getSuggestions(actor, 'sheet', { persist: true });
+    // What was shown is saved once per opened window. Saving on every render writes the actor each time, which renders its sheets again.
+    const persist = !this._shownRecorded;
+    this._shownRecorded = true;
+    const suggestions = await SuggestionService.getSuggestions(actor, 'sheet', { persist, recordShown: false });
 
     const top = (suggestions ?? [])
       .slice(0, 10)

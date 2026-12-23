@@ -1,0 +1,20 @@
+/** Mentor Notes saves what it showed once per opened window, not on every render. Offline only. */
+import assert from 'node:assert/strict';
+import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
+import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
+registerFoundryPathLoader(); installFoundryShimGlobals();
+globalThis.window ??= globalThis; globalThis.localStorage ??= { getItem: () => null, setItem() {}, removeItem() {} };
+globalThis.document ??= { addEventListener() {}, createElement: () => ({ style: {}, classList: { add() {} } }) };
+globalThis.foundry.applications = { api: { ApplicationV2: class { static DEFAULT_OPTIONS = {}; }, DialogV2: class {}, DocumentSheetV2: class {}, HandlebarsApplicationMixin: (B) => class extends B {} }, sheets: { ActorSheetV2: class {}, ItemSheetV2: class {} }, ux: {}, handlebars: {} };
+const S = '/systems/foundryvtt-swse/scripts/';
+const { SuggestionService } = await import(`${S}engine/suggestion/SuggestionService.js`);
+const { MentorNotesApp } = await import(`${S}apps/mentor-notes/mentor-notes-app.js`);
+const asked = [];
+SuggestionService.getSuggestions = async (_actor, _context, options) => { asked.push(options); return []; };
+const app = new MentorNotesApp({ id: 'a', name: 'Kira', system: {}, getFlag: () => null });
+for (let i = 0; i < 4; i += 1) await app._prepareContext();
+assert.deepEqual(asked.map((o) => o.persist), [true, false, false, false]);
+assert.ok(asked.every((o) => o.recordShown === false));
+await new MentorNotesApp({ id: 'a', name: 'Kira', system: {}, getFlag: () => null })._prepareContext();
+assert.equal(asked.at(-1).persist, true, 'a newly opened window records again');
+console.log('mentor-notes-render-does-not-write OK');

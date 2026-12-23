@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `df8ccbe31248fba8…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `64182363d4bb6485…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -20,7 +20,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
 | progression | 607 | infrastructure (213), mentor-suggestion (67), actor-core (57), force (33) | `scripts/engine/progression/utils/snapshot-manager.js` (47)<br>`scripts/apps/progression-framework/shell/progression-finalizer.js` (32)<br>`scripts/apps/progression-framework/shell/progression-reconciler.js` (31) | `docs/architecture/v2-contracts/B-PRG-progression.md` |
-| mentor-suggestion | 560 | infrastructure (117), progression (31), actor-core (14), force (8) | `scripts/engine/suggestion/SuggestionService.js` (26)<br>`scripts/engine/mentor/mentor-dialogues.js` (18)<br>`scripts/mentor/mentor-survey-v2/contract.js` (17) | `docs/architecture/v2-contracts/B-MEN-mentor-suggestion.md` |
+| mentor-suggestion | 561 | infrastructure (117), progression (31), actor-core (14), force (8) | `scripts/engine/suggestion/SuggestionService.js` (26)<br>`scripts/engine/mentor/mentor-dialogues.js` (18)<br>`scripts/mentor/mentor-survey-v2/contract.js` (17) | `docs/architecture/v2-contracts/B-MEN-mentor-suggestion.md` |
 
 ## Skills, feats, talents and Force
 
@@ -58,7 +58,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| ui-shell | 434 | holonet (88), infrastructure (79), combat (51), equipment (43) | `scripts/apps/dialogs/swse-dialog-v2.js` (62)<br>`scripts/apps/base/base-swse-appv2.js` (27)<br>`scripts/ui/shell/request-shell-render.js` (23) | `docs/architecture/v2-contracts/B-UIS-ui-shell.md` |
+| ui-shell | 435 | holonet (88), infrastructure (79), combat (51), equipment (43) | `scripts/apps/dialogs/swse-dialog-v2.js` (62)<br>`scripts/apps/base/base-swse-appv2.js` (27)<br>`scripts/ui/shell/request-shell-render.js` (23) | `docs/architecture/v2-contracts/B-UIS-ui-shell.md` |
 | holonet | 90 | games (7), ui-shell (5), actor-core (4), houserules (4) | `scripts/holonet/contracts/enums.js` (52)<br>`scripts/holonet/subsystems/holonet-storage.js` (31)<br>`scripts/holonet/contracts/holonet-audience.js` (28) | `docs/architecture/v2-contracts/B-HOL-holonet.md` |
 | chat | 21 | combat (2), infrastructure (2), rolls (2), holonet (1) | `scripts/chat/swse-chat.js` (156)<br>`scripts/chat/action-chat-engine.js` (2)<br>`scripts/chat/attack-chat-outcome.js` (2) | `docs/architecture/v2-contracts/B-CHT-chat.md` |
 | games | 185 | holonet (8), store-economy (4), progression (1) | `scripts/games/game-session-store.js` (39)<br>`scripts/games/game-notification-service.js` (27)<br>`scripts/games/games/pazaak/pazaak-deck.js` (16) | `docs/architecture/v2-contracts/B-GAM-games.md` |
@@ -95,9 +95,9 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| not-in-census | 229 | — | — | — |
+| not-in-census | 231 | — | — | — |
 
 ## Files outside the census
 
-229 tracked files carry no census domain (non-source assets and generated data). They are in the skeleton but have no domain label.
+231 tracked files carry no census domain (non-source assets and generated data). They are in the skeleton but have no domain label.
 

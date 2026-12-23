@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `df8ccbe31248fba8d03f39938136f002935490ca62373785c7df44b204b2e881`
-- Tracked files: **8852**; directories: **683**; graph nodes: **8623**; graph edges: **30872**
+- Source tree digest: `64182363d4bb64852d4edd6a08fb142530e0530f0b55863dd14c74fa71021a43`
+- Tracked files: **8856**; directories: **683**; graph nodes: **8625**; graph edges: **30878**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,11 +10,11 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2270 |
-| `docs` | 1683 |
-| `tests` | 1354 |
+| `docs` | 1684 |
+| `tests` | 1355 |
 | `data` | 1113 |
 | `assets` | 929 |
-| `tools` | 608 |
+| `tools` | 610 |
 | `templates` | 515 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -35,17 +35,17 @@
 | feats | 789 |
 | vehicles | 777 |
 | progression | 607 |
-| mentor-suggestion | 560 |
+| mentor-suggestion | 561 |
 | combat | 478 |
 | droids | 467 |
 | talents | 467 |
-| ui-shell | 434 |
+| ui-shell | 435 |
 | equipment | 392 |
 | force | 353 |
 | npc-followers | 349 |
 | dev-tooling | 307 |
 | species | 267 |
-| not-in-census | 229 |
+| not-in-census | 231 |
 | actor-core | 220 |
 | galactic-profiles | 211 |
 | games | 185 |
@@ -161,7 +161,7 @@ data/  (1113)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1683)
+docs/  (1684)
   architecture/  (73)
     v2-contracts/  (48)
   audits/  (1409)
@@ -192,7 +192,7 @@ docs/  (1683)
   reports/  (1)
   systems/  (6)
   templates/  (1)
-  testing/  (7)
+  testing/  (8)
     examples/  (3)
 helpers/  (11)
   handlebars/  (11)
@@ -466,7 +466,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1354)
+tests/  (1355)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
@@ -474,8 +474,8 @@ tests/  (1354)
   helpers/  (37)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (608)
-  architecture-census/  (23)
+tools/  (610)
+  architecture-census/  (25)
   architecture-context/  (10)
   assets/  (1)
   audits/  (108)

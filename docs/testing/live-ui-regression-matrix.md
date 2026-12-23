@@ -1,0 +1,41 @@
+# Live UI regression matrix (Foundry v13 and v14)
+
+Owner direction, 2026-12-23: a feature is finished when a player can complete its whole path in Foundry, not when CI is green.
+
+## Levels
+- **L1 Code:** logic and data contracts pass in the automated suite.
+- **L2 Integration:** the real templates and production styles were rendered in a browser and used as a player would.
+- **L3 Live:** a GM **and** an ordinary player completed open → interact → confirm or cancel → persist → reopen in that Foundry version.
+
+Only L3 closes a row. "No" means not tested, never "assumed fine". Record a result as date, system version, role and outcome. A failed run
+stays in the row until a later run passes.
+
+## Matrix
+
+| Workflow | L1 | L2 | v13 GM | v13 player | v14 GM | v14 player | Steps, evidence |
+|---|---|---|---|---|---|---|---|
+| Sheet open with a follower owner stays quiet for 30 s | Yes | No | No | No | No | No | Was a render storm (Kira, 2026-12-22); fixed in #1288, not re-run live |
+| Dice Console: canvas button | Yes | Icon only | No | No | No | No | `docs/audits/command-dice-foundry-acceptance.md` D1 |
+| Dice Console: docked chat button | Yes | Icon only | No | No | No | No | D1 |
+| Dice Console: `/dice` opens it | Yes | n/a | No | No | No | No | Owner saw it open on 2026-12-23; version and role not recorded |
+| Dice Console: roll, card, visibility | Yes | Window layout | No | No | No | No | D2 to D5 |
+| Lightsaber: build, attune, reopen, attack | Yes | No | No | No | No | No | Attunement failed live (`not_builder`); fixed in #1289, not re-run |
+| Compendiums: all 68 present, Feats 353, opened by a player | Release zip | n/a | No | No | No | No | v5.0.0 zip shipped none; `docs/INSTALL_AND_UPDATE.md` |
+| Character creation, each base class, to a finished sheet | Yes | No | No | No | No | No | |
+| Level-up twice in a row, then multiclass | Yes | No | No | No | No | No | |
+| Background change on a finished character | Yes | No | No | No | No | No | |
+| Gear: equip, draw, attack from the hand, stow, reload | Yes | No | No | No | No | No | |
+| Attack, damage, Unarmed Strike, Grapple without a target | Yes | No | No | No | No | No | |
+| Initiative, including Take 10 | Yes | No | No | No | No | No | v14 warning seen live; fixed in #1262, not re-run |
+| Force Point spend and recovery | Yes | No | No | No | No | No | |
+| Store: buy, sell, vehicles listed | Yes | No | No | No | No | No | Vehicles were missing live |
+| Follower: create, link, dismiss, refill the slot | Yes | No | No | No | No | No | Creation failed live; not re-run |
+| Workbench: install and remove a modification | Partly | No | No | No | No | No | Most modifications only record that they are installed |
+| Datapad: Talent step, Mentor Survey, Mentor Notes | Yes | No | No | No | No | No | |
+
+L2 is marked "No" where this session has no recorded browser run; earlier runs can be added with their evidence.
+
+## Rule for renders
+A render never writes to a document or a world setting. Repairs run on a real change or once at load. An exception needs a bound that stops it,
+and an entry with that reason in `tools/architecture-census/render-write-reviewed.mjs`.
+`node tools/architecture-census/render-write-audit.mjs` checks this in CI. It is static, so row 1 is still needed.
