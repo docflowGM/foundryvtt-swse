@@ -6145,4 +6145,5 @@ Status: OPEN (engineering, protected contract).
 | Implementation impact | Training is kept today. No character is changed until this is ruled |
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
-| Resolution | |
+| Resolution | Ruled 2026-12-22 by the project owner. Training already acquired by a finalized character is permanent when a background changes, keeps its +5, and grants no replacement pick; only the class-skill entitlement is withdrawn. Other sources of class-skill eligibility are kept. During unfinished creation, every trained pick is re-checked against the legal class-skill list and an illegal one must be replaced before finalization. Existing characters are not changed. Only an explicitly authorized retraining mechanic changes acquired training. |
+| Implementing commit | Branch `fix/bg-rq-003-chargen-training-revalidation`. The status above is kept as history; the current status is `RESOLVED`. The finalized-character half was already the behaviour since PR #1286; the creation re-check is added. Tests: `tests/chargen-skill-training-revalidation.test.mjs`. |
