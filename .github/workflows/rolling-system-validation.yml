@@ -125,13 +125,13 @@ jobs:
 
       # system.json declares V13 LevelDB pack directories; the repository versions their NeDB sources (packs/<name>.db). Compile every
       # declared pack with the pinned Foundry CLI (tools/release/package-lock.json) and read each one back; fails if any source cannot be
-      # built into exactly its documents. Writes only under build/ (not committed); the release ZIP itself is built by
-      # scripts/build/package-system.js.
+      # built into exactly its documents. Then package the release and check the finished ZIP, which is what players install.
+      # Writes only ignored files; nothing is published.
       - name: Guard — compendium packs compile to LevelDB (release build)
         run: |
           set -e
           npm ci --prefix tools/release --no-audit --no-fund
-          node tools/release/build-packs.mjs --out build/release/ci-check
+          node scripts/build/package-system.js
 
       # Read-only research-data guard (G1): the immutable v1.5 modification
       # registry snapshot, its manifest, exact counts and exact known

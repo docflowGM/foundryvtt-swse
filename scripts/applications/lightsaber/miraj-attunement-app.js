@@ -12,7 +12,7 @@
  */
 
 import { BaseSWSEAppV2 } from "/systems/foundryvtt-swse/scripts/apps/base/base-swse-appv2.js";
-import { WeaponsEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/weapons-engine.js";
+import { attunementBlockedReason, attuneLightsaberFromDialog } from "/systems/foundryvtt-swse/scripts/applications/lightsaber/lightsaber-attunement-flow.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/core/logger.js";
 import { getActorSheetTheme, buildActorSheetThemeStyle } from "/systems/foundryvtt-swse/scripts/theme/actor-sheet-theme-registry.js";
 import { getActorSheetMotionStyle, buildActorSheetMotionStyle } from "/systems/foundryvtt-swse/scripts/theme/actor-sheet-motion-registry.js";
@@ -56,7 +56,7 @@ export class MirajAttunementApp extends BaseSWSEAppV2 {
       actor: this.actor,
       weapon: this.weapon,
       weaponName: this.weapon.name,
-      hasForcePoint: ((this.actor.system?.resources?.forcePoints?.value ?? this.actor.system?.forcePoints?.value ?? 0) >= 1),
+      blockedReason: attunementBlockedReason(this.actor, this.weapon),
       bladeColor: this.weapon.flags?.['foundryvtt-swse']?.bladeColor || "blue",
       themeStyleInline: buildActorSheetThemeStyle(themeKey),
       motionStyleInline: buildActorSheetMotionStyle(motionStyle)
@@ -84,16 +84,15 @@ export class MirajAttunementApp extends BaseSWSEAppV2 {
 
   async #onAttuneYes() {
     try {
-      // Route to WeaponsEngine (pure attunement logic)
-      const result = await WeaponsEngine.attuneLightsaber(this.actor, this.weapon);
+      const result = await attuneLightsaberFromDialog(this.actor, this.weapon);
 
       if (!result.success) {
-        ui.notifications.warn(`Attunement failed: ${result.message ?? result.reason}`);
+        ui.notifications.warn(result.message);
         return;
       }
 
       // Success — close and celebrate
-      ui.notifications.info("✨ The Force binds you to your lightsaber.");
+      ui.notifications.info(`✨ ${result.message}`);
       this.close();
     } catch (err) {
       SWSELogger.error("Attunement failed:", err);
@@ -104,6 +103,6 @@ export class MirajAttunementApp extends BaseSWSEAppV2 {
   #onAttuneNo() {
     // Decline attunement — close dialog
     this.close();
-    ui.notifications.info("The blade awaits your decision. You can attune later from your sheet.");
+    ui.notifications.info("The blade awaits your decision.");
   }
 }

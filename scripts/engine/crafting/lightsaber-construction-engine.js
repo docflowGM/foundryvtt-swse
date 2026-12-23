@@ -182,6 +182,30 @@ export class LightsaberConstructionEngine {
     return this.getOwnedLightsabers(actor).some(item => (item.flags?.["foundryvtt-swse"]?.builtBy ?? item.flags?.['foundryvtt-swse']?.builtBy) === actor?.id);
   }
 
+  /**
+   * Lightsabers that may have lost their builder to the old construction defect. The traces (a stored configuration and no builder) are
+   * also left by editing a found or bought lightsaber, so these are only candidates: nothing is changed until a GM confirms one.
+   */
+  static findProvenanceRepairCandidates(actor) {
+    return this.getOwnedLightsabers(actor).filter(item => {
+      const flags = item.flags?.['foundryvtt-swse'] ?? {};
+      return !flags.builtBy && !flags.attunedBy && !!flags.lightsaberConfig?.crystalId;
+    }).map(item => ({ itemId: item.id, name: item.name, crystalId: item.flags['foundryvtt-swse'].lightsaberConfig.crystalId }));
+  }
+
+  /** GM only, one item at a time: records that this character built it. No roll, no cost, no new item. */
+  static async repairBuilderProvenance(actor, itemId, { confirmedBuilt = false } = {}) {
+    if (game.user?.isGM !== true) return { success: false, reason: 'gm_only' };
+    if (confirmedBuilt !== true) return { success: false, reason: 'confirmation_required' };
+    if (!this.findProvenanceRepairCandidates(actor).some(c => c.itemId === itemId)) return { success: false, reason: 'not_a_candidate' };
+    await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [{
+      _id: itemId,
+      'flags.foundryvtt-swse.builtBy': actor.id,
+      'flags.foundryvtt-swse.builderRepair': { confirmedBy: game.user.id, at: game.time?.worldTime ?? null }
+    }]);
+    return { success: true, itemId };
+  }
+
   static getEligibility(actor) {
     return this.#validateEligibility(actor);
   }
@@ -648,6 +672,9 @@ export class LightsaberConstructionEngine {
         if (!itemId) {
           throw new Error("Failed to create lightsaber item");
         }
+        // Read back what was stored. The lightsaber and the charge stand either way; a mismatch is reported, never retried.
+        const provenanceVerified = created.flags?.['foundryvtt-swse']?.builtBy === actor.id;
+        if (!provenanceVerified) SWSELogger.error('Constructed lightsaber was stored without its builder', { actorId: actor.id, itemId });
 
         try {
           await ActorEngine.unsetActorFlag(actor, 'foundryvtt-swse', 'lightsaberConstructionDeferred', { recalc: false });
@@ -658,6 +685,7 @@ export class LightsaberConstructionEngine {
         return {
           success: true,
           itemId,
+          provenanceVerified,
           finalDc,
           rollTotal,
           modifier,
@@ -862,6 +890,7 @@ export class LightsaberConstructionEngine {
           chassisFinish: chassisFinish || 'steel'
         }
       },
+      // The chassis record carries empty construction fields (`builtBy: null`), so what this construction establishes goes LAST.
       flags: {
         ...baseData.flags,
         "foundryvtt-swse": {
@@ -879,9 +908,8 @@ export class LightsaberConstructionEngine {
             bladeColor: bladeColor || "blue",
             lightsaberStyle: lightsaberStyle || 'auto',
             chassisFinish: chassisFinish || 'steel'
-          },
-...(baseData.flags?.['foundryvtt-swse'] || {})
-}
+          }
+        }
       }
     };
 

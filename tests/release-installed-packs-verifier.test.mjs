@@ -33,5 +33,21 @@ const fighters = path.join(tmp, 'packs/vehicles-starfighters');
 fs.mkdirSync(fighters); fs.writeFileSync(path.join(fighters, 'CURRENT'), 'MANIFEST-000006\n');
 assert.deepEqual(await verifyVehiclePackCounts(tmp, { countActors: async () => 85 }), [{ name: 'vehicles-starfighters', expected: 132, installed: 85 }]);
 assert.deepEqual(await verifyVehiclePackCounts(tmp, { countActors: async () => 132 }), []);
+// a store that exists but does not hold this checkout's documents is not ready: empty, partial, or left over from an older release
+const { verifyPackContents } = await import(path.join(ROOT, 'tools/release/verify-installed-packs.mjs'));
+const feats = fs.readFileSync(path.join(ROOT, 'packs/feats.db'), 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line)._id);
+assert.equal(feats.length, 353); assert.equal(new Set(feats).size, 353);
+const contents = (ids) => verifyPackContents(tmp, { only: ['feats'], readIds: async () => ids });
+assert.deepEqual(await contents(feats), []);
+assert.deepEqual(await contents([]), [{ name: 'feats', expected: 353, installed: 0, missing: 353, unexpected: 0, invalid: 0 }]);
+assert.deepEqual(await contents([...feats.slice(1), 'feat-power-attack']), [{ name: 'feats', expected: 353, installed: 353, missing: 1, unexpected: 1, invalid: 1 }]);
+// the command itself refuses a raw install (it used to compare a file:// string, which never matches on Windows, and exit 0 unchecked)
+const { spawnSync } = await import('node:child_process');
+const run = spawnSync(process.execPath, [path.join(ROOT, 'tools/release/verify-installed-packs.mjs'), path.join(tmp, 'nope')], { encoding: 'utf8' });
+assert.equal(run.status, 1); assert.match(run.stderr, /NOT READY/);
+// the packager checks the finished zip, and CI runs the packager
+const packager = fs.readFileSync(path.join(ROOT, 'scripts/build/package-system.js'), 'utf8');
+assert.match(packager, /await verifyRelease\(outputFileName\)/);
+assert.match(fs.readFileSync(path.join(ROOT, '.github/workflows/rolling-system-validation.yml'), 'utf8'), /node scripts\/build\/package-system\.js/);
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log('PASS: the installed-pack verifier flags a raw git install (feats missing) and accepts LevelDB stores');
