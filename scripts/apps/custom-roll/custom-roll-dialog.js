@@ -50,13 +50,19 @@ export class CustomRollDialog extends BaseSWSEAppV2 {
   };
 
   static open(options = {}) {
-    if (this.#instance?.rendered) {
-      this.#instance.bringToFront?.();
+    // Also while the first render is still running: a second launcher click must not start a second console.
+    if (this.#instance) {
+      if (this.#instance.rendered) this.#instance.bringToFront?.();
       return this.#instance;
     }
-    this.#instance = new this(options);
-    this.#instance.render(true);
-    return this.#instance;
+    const instance = new this(options);
+    this.#instance = instance;
+    Promise.resolve(instance.render(true)).catch((error) => {
+      if (this.#instance === instance) this.#instance = null;
+      console.error('[SWSE] Dice Console failed to open', error);
+      ui.notifications?.error?.('The Dice Console could not be opened.');
+    });
+    return instance;
   }
 
   async close(options = {}) {

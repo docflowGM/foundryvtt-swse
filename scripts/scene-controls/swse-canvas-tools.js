@@ -9,6 +9,10 @@
 
 import { sceneControlRegistry } from "/systems/foundryvtt-swse/scripts/scene-controls/api.js";
 import { GMDatapad } from "/systems/foundryvtt-swse/scripts/apps/gm-datapad.js";
+import { CustomRollDialog } from "/systems/foundryvtt-swse/scripts/apps/custom-roll/custom-roll-dialog.js";
+
+const DICE_TOOL = 'swse-dice-console';
+const openDiceConsole = () => CustomRollDialog.open();
 let gmDatapadApp = null;
 let clickFallbackInstalled = false;
 
@@ -52,6 +56,7 @@ function targetText(el) {
 
 function resolveSceneControlFallback(target) {
   const el = target?.closest?.('button, [role="button"], .control-tool, .scene-control, [data-tool], [data-action], [data-control], li');
+  if (el?.dataset?.tool === DICE_TOOL) return openDiceConsole;
   const haystack = targetText(el);
   if (!haystack) return null;
 
@@ -92,6 +97,15 @@ export function registerSWSECanvasTools() {
     order: -100
   });
 
+  // Every user: a generic roll needs no token and no GM.
+  sceneControlRegistry.registerHostTool('tokens', DICE_TOOL, {
+    title: 'Dice Console',
+    icon: 'swse-scene-control swse-scene-control-dice',
+    button: true,
+    visible: true,
+    onChange: openDiceConsole,
+    order: -99
+  });
 }
 
 export default registerSWSECanvasTools;

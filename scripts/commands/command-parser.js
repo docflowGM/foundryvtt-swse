@@ -2,7 +2,7 @@
  * Command parser: text -> structured invocation. Pure (no Foundry globals). It never executes anything.
  * Grammar: `/swse [gm] <path words> [args...] [@target ...]`; short aliases (`/pay 100 @actor:"Han"`) expand through NAMESPACE_ALIASES.
  */
-import { ALL_COMMANDS, NAMESPACE_ALIASES, LAUNCHER_ALIASES, RESERVED_NATIVE_COMMANDS } from './command-definitions.js';
+import { ALL_COMMANDS, NAMESPACE_ALIASES, LAUNCHER_ALIASES, BARE_ROLL_LAUNCHERS, RESERVED_NATIVE_COMMANDS } from './command-definitions.js';
 
 export const MAX_COMMAND_LENGTH = 500;
 const TARGET_FORMS = new Set(['selected', 'target', 'party', 'scene', 'vehicle', 'player']);
@@ -86,6 +86,7 @@ export function parseCommandLine(text) {
   if (line.length > MAX_COMMAND_LENGTH) return { ok: false, code: 'TOO_LONG', message: `Command exceeds ${MAX_COMMAND_LENGTH} characters.` };
   const tokens = tokenize(line);
   const head = String(tokens.shift() ?? '').slice(1).toLowerCase();
+  if (!tokens.length && Object.hasOwn(BARE_ROLL_LAUNCHERS, head)) return { ok: true, launcher: BARE_ROLL_LAUNCHERS[head] };
   if (RESERVED_NATIVE_COMMANDS.includes(head)) return { ok: false, code: 'NOT_SWSE', message: 'Foundry core command.' };
 
   let words;
