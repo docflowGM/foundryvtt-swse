@@ -10,6 +10,7 @@
  *   3. checks that the staged package satisfies the manifest (every esmodule, style, language file and pack store is present);
  *   4. zips the staged directory;
  *   5. unpacks the finished zip and checks every pack in it (tools/release/verify-installed-packs.mjs). A zip that fails is deleted.
+ *      The staged directory is removed once the zip is verified.
  * Requires the pinned release tooling: `npm ci --prefix tools/release`.
  */
 
@@ -72,6 +73,8 @@ const stage = path.join(root, 'build', 'release', systemId);
     throw new Error(`the finished zip is not installable:\n  ${verdict.lines.join('\n  ')}`);
   }
   console.log(`  Zip verified: ${verdict.total} packs`);
+  // The staged copy repeats source files, and the repository guards would scan it as source
+  fs.rmSync(stage, { recursive: true, force: true });
   const sizeKB = (fs.statSync(outputFileName).size / 1024).toFixed(2);
   console.log(`\n✅ Package created: ${path.basename(outputFileName)} (${sizeKB} KB)`);
 })().catch((err) => {
