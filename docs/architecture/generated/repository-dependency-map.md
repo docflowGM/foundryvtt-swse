@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `2204cb9a9c5035c7…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `e1f3ebd1621f0ae6…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -12,7 +12,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 | abilities-effects | 126 | infrastructure (29), actor-core (11), combat (7), equipment (7) | `scripts/engine/abilities/AbilityEngine.js` (47)<br>`scripts/engine/effects/modifiers/ModifierEngine.js` (40)<br>`scripts/engine/effects/modifiers/ModifierTypes.js` (22) | `docs/architecture/v2-contracts/B-ABL-abilities-effects.md` |
 | classes | 131 | infrastructure (2), force (1), houserules (1), progression (1) | `scripts/data/classes-db.js` (29)<br>`scripts/engine/registries/classes-registry.js` (25)<br>`scripts/data/class-normalizer.js` (14) | `docs/architecture/v2-contracts/B-CLS-classes.md` |
 | species | 267 | infrastructure (8), actor-core (3), combat (3), skills (3) | `scripts/engine/registries/species-registry.js` (39)<br>`scripts/species/species-variant-profile.js` (23)<br>`scripts/engine/species/rage-engine.js` (12) | `docs/architecture/v2-contracts/B-SPC-species.md` |
-| rolls | 47 | combat (18), infrastructure (15), chat (11), equipment (9) | `scripts/engine/roll-engine.js` (78)<br>`scripts/rolls/skills.js` (30)<br>`scripts/rolls/roll-config.js` (29) | `docs/architecture/v2-contracts/B-ROL-rolls.md` |
+| rolls | 48 | combat (18), infrastructure (15), chat (11), equipment (9) | `scripts/engine/roll-engine.js` (78)<br>`scripts/rolls/skills.js` (30)<br>`scripts/rolls/roll-config.js` (29) | `docs/architecture/v2-contracts/B-ROL-rolls.md` |
 | houserules | 48 | infrastructure (23), combat (9), ui-shell (7), actor-core (6) | `scripts/engine/system/HouseRuleService.js` (91)<br>`scripts/houserules/house-rule-grant-table.js` (8)<br>`scripts/houserules/adapters/FeatRulesAdapter.js` (5) | `docs/architecture/v2-contracts/B-HRL-houserules.md` |
 
 ## Progression and character creation

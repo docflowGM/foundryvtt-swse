@@ -258,5 +258,8 @@ export const NAMESPACE_ALIASES = Object.freeze({
  */
 export const LAUNCHER_ALIASES = Object.freeze({ dice: 'dice-console', testbot: 'playtest-console' });
 
-/** Foundry core chat commands that SWSE must never claim. */
+/** Core roll commands that open the Dice Console when typed with nothing after them. With a formula they stay Foundry's. */
+export const BARE_ROLL_LAUNCHERS = Object.freeze({ r: 'dice-console', roll: 'dice-console' });
+
+/** Foundry core chat commands that SWSE must never claim (bare `/r` and `/roll` excepted, see BARE_ROLL_LAUNCHERS). */
 export const RESERVED_NATIVE_COMMANDS = Object.freeze(['r', 'roll', 'gmroll', 'blindroll', 'selfroll', 'publicroll', 'w', 'whisper', 'ic', 'ooc', 'emote', 'em', 'me', 'macro', 'help']);

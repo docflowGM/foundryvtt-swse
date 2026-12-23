@@ -10,7 +10,8 @@ Companion to `command-system-architecture.md`. The Dice Console is the existing 
 | Formula construction, execution, challenge round recording, summary | `scripts/engine/roll/custom-roll-engine.js` | Unchanged public API plus an optional `challenge: { session, requestId }`. |
 | Formula limits, whitelist, `!` alias, guided builder | `scripts/engine/roll/dice-formula.js` | Syntax is decided by native `Roll.validate`; never `eval`, never a result prediction. |
 | Challenge session record | `scripts/engine/roll/dice-challenge-session.js` | Owns rounds, running total and state. Owns no dice math and no actor, credit or XP effect. |
-| Launcher | `scripts/infrastructure/hooks/custom-roll-sidebar-control.js`, `assets/icons/swse-d20.svg`, `.swse-d20-icon` | Holographic hex d20 mask that follows `currentColor`; accessible label "Dice Console"; adds no motion. |
+| Launchers | `scripts/scene-controls/swse-canvas-tools.js` (canvas toolbar, Tokens group, every user), `scripts/infrastructure/hooks/custom-roll-sidebar-control.js` (docked chat, and the header of a popped-out chat), `/dice`, and `/r` or `/roll` typed alone | All open the one `CustomRollDialog`. A roll command with a formula stays Foundry's. |
+| Launcher icon | `assets/icons/swse-d20.svg`, `.swse-d20-icon`, `.swse-scene-control-dice` | Holographic hex d20 mask that follows `currentColor`; accessible label "Dice Console"; adds no motion. |
 
 `CustomRollDialog` is the pre-roll dialogue for custom rolls: nothing is rolled until the user presses Roll or Roll & Add. Cancel/Close rolls nothing and posts nothing.
 
