@@ -62,5 +62,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-90 | J-06 | character | owning player, another token selected | Talents tab: Custom Tree | BROKEN_TRANSACTION | Saved on the wrong character | CONTEXT_ACTOR_MISMATCH | FC-074 |
 | C-91 | J-46 | character | GM on localhost, item creation fails | Home: Store tile | BROKEN_TRANSACTION | Credits taken, no item, retry charges again |  | FC-070 |
 | C-92 | J-46 | character | player at a network address, item creation fails | Home: Store tile | PARTIALLY_COMPLETE | Credits returned, but reported as a failed rollback; the retry works |  | FC-070 |
+| C-94 | J-44 | droid with size and owner recorded | owning player | None: the Garage run as its own window: Install | BROKEN_DOWNSTREAM_EFFECT | Paid once and saved; armor and shields have no effect | CONTEXT_DOWNSTREAM_FAILURE | FC-076, FC-077 |
+| C-96 | J-58 | two characters | player who owns one of them | Games, credit wagers on: Buy in | BLOCKED_BY_PERMISSIONS | Refused: insufficient permissions. Nothing charged. The normal table request to the GM was not run | CONTEXT_PERMISSION_FAILURE |  |
 
 One repair should serve every route that shares a finding. No second Store, relay or stance panel is needed.

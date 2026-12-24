@@ -75,3 +75,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-88 | droid with size and owner recorded | owning player | the player's character | droid | Yes |
 | C-91 | character | GM on localhost, item creation fails | character | character | Yes |
 | C-92 | character | player at a network address, item creation fails | character | character | Yes |
+| C-94 | droid with size and owner recorded | owning player | the player's character | droid | Yes |
+| C-95 | two characters | GM | both characters | winner | Yes |
+| C-96 | two characters | player who owns one of them | both characters | winner | Yes |

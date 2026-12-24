@@ -51,7 +51,7 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-40 Modify a starship | both | P1 | Open | An internal code instead of a list, or an Asset Bay whose buttons are dead (FC-031, FC-032, FC-066) |
 | J-41 Buy a vehicle | player | P1 | New or Used | "Cannot be purchased right now" (FC-041, FC-027) |
 | J-43 Buy a droid | player | P1 | Create actor | Refused by default (FC-027) |
-| J-44 Modify a droid | both | P1 | Install | Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet (FC-028, FC-023, FC-066) |
+| J-44 Modify a droid | both | P1 | Install | Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet (FC-028, FC-023, FC-066, FC-076, FC-077) |
 | J-45 Turn a stock droid into a playable one | both | P1 | Start | Cannot find it (FC-007) |
 | J-53 Send a secret note or decrypt a message | both | P1 | Read the note; full codebreaker | Codebreaking inside Allies works. A secret note cannot be opened (FC-058, FC-066) |
 | J-55 Gain and build a follower | player | P1 | Confirm | All steps done, then it fails (FC-027, FC-043) |

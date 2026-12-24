@@ -49,7 +49,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-41 | Buy a vehicle | player | Store > Vehicles | No | "Cannot be purchased right now" | Seen after reload | BLOCKED_BY_MISSING_ENGINE | FC-041, FC-027 |
 | J-42 | Import a vehicle | gm | No way in | No | Cannot find it | Not proven | BLOCKED_BY_MISSING_UI | FC-018 |
 | J-43 | Buy a droid | player | Store > Droids | No | Refused by default | Seen after reload | BLOCKED_BY_PERMISSIONS | FC-027 |
-| J-44 | Modify a droid | both | Droid > Systems > Open Garage | No | Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet | Seen after reload | BLOCKED_BY_MISSING_ENGINE | FC-028, FC-023, FC-066 |
+| J-44 | Modify a droid | both | Droid > Systems > Open Garage | No | Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet | Seen after reload | BLOCKED_BY_MISSING_ENGINE | FC-028, FC-023, FC-066, FC-076, FC-077 |
 | J-45 | Turn a stock droid into a playable one | both | No way in | No | Cannot find it | Not proven | BLOCKED_BY_MISSING_UI | FC-007 |
 | J-46 | Buy equipment | player | Home > Store | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-47 | Buy something that needs approval | player | Store | No | Expected to be refused by default | Seen after reload | BLOCKED_BY_GM_HANDOFF | FC-025 |

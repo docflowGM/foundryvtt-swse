@@ -41,8 +41,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 0 test files run its authority, 6 only read its source |
-| Still open | Published droids lack size. On the sheet, no Garage button works. Whether a system changes play was not run. |
-| Findings | FC-023, FC-028, FC-046, FC-066, FC-075 |
+| Still open | Published droids lack size. On the sheet, no Garage button works. Armor and shield generators change nothing; some sensor bonuses apply too widely. |
+| Findings | FC-023, FC-028, FC-046, FC-066, FC-075, FC-076, FC-077 |
 
 ## DRD-convert: Convert a stock droid to a playable one and reconcile its systems
 

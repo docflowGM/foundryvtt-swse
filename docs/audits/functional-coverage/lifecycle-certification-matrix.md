@@ -130,7 +130,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
 | VEH-crew | Assign and remove crew | 3 | INTEGRATION_SUPPORTED | Owner assigns a crew member and it is kept. |  |  | J-37 |
-| VEH-crew-action | Act from a crew station | 3 | DEFECT_CONFIRMED | Fire Weapon rolls the attack for player and GM; a hit gives a damage roll with the weapon multiplier. | Applying the damage to a ship not run. | FC-053 | J-37 |
+| VEH-crew-action | Act from a crew station | 3 | DEFECT_CONFIRMED | Fire Weapon rolls the attack for player and GM; a hit gives a damage roll with the weapon multiplier. | A hit rolled at a ship was not applied from its chat card; damage applied directly works. | FC-053 | J-37 |
 | VEH-stations | Define custom stations | 3 | INTEGRATION_SUPPORTED | Station added and edited. | Reload not checked. |  | J-37 |
 | VEH-phase | Run the turn phase, orders and maneuvers | 2 | DEFECT_CONFIRMED | Works for the GM with the house rules on. | Does nothing, silently, with them off. | FC-030 | J-38 |
 | VEH-power | Shields, power and subsystem repair | 2 | DEFECT_CONFIRMED | Works for the GM with the house rules on. | Does nothing, silently, with them off. | FC-030 | J-38 |
@@ -145,7 +145,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
 | DRD-systems | Use droid systems and integrated tools | 2 | BEHAVIORALLY_SUPPORTED | Systems tab and Inspect open. | Using a system not run. |  | J-44 |
-| DRD-customize | Customize a droid or ship in the Customization Bay | 3 | DEFECT_CONFIRMED | In its own window, a droid with size and owner recorded: 45 of 112 systems allowed; Tool installed, 10 credits charged once to the owner, kept after reload. | Published droids lack size. On the sheet, no Garage button works. Whether a system changes play was not run. | FC-023, FC-028, FC-046, FC-066, FC-075 | J-44 |
+| DRD-customize | Customize a droid or ship in the Customization Bay | 3 | DEFECT_CONFIRMED | In its own window, a droid with size and owner recorded: 45 of 112 systems allowed; Tool installed, 10 credits charged once to the owner, kept after reload. | Published droids lack size. On the sheet, no Garage button works. Armor and shield generators change nothing; some sensor bonuses apply too widely. | FC-023, FC-028, FC-046, FC-066, FC-075, FC-076, FC-077 | J-44 |
 | DRD-convert | Convert a stock droid to a playable one and reconcile its systems | 3 | DEFECT_CONFIRMED | The conversion itself works for the owner, and a second conversion is refused. | No button reaches it, and rolling it back fails. | FC-007, FC-070 | J-45 |
 | DRD-integrated | Attack with an integrated weapon item | 2 | DEFECT_CONFIRMED | A published droid with a blaster shows only an unarmed attack. |  | FC-008, FC-028 | J-18 |
 

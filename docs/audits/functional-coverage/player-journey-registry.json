@@ -2120,7 +2120,8 @@
    "applications": [
     "Droid Garage",
     "Asset Bay",
-    "Droid Garage in the sheet"
+    "Droid Garage in the sheet",
+    "Droid Garage window"
    ],
    "functionIds": [
     "DRD-customize",
@@ -2158,12 +2159,16 @@
    "confirmedBroken": [
     "FC-028",
     "FC-023",
-    "FC-066"
+    "FC-066",
+    "FC-076",
+    "FC-077"
    ],
    "unverified": null,
    "reproduction": [
     "GM opens a Viper probe droid: the Combat tab offers only an unarmed attack. In the Garage all 108 Install buttons are disabled with no explanation.",
-    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits."
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits.",
+    "Install Duranium Plating (listed +8, 6,400 credits): Reflex stays 17. Install an SR 10 generator (5,000 credits): shields stay 0. A hit for 12 takes 12 before and after both. The separate Garage window was used, because the one in the sheet is dead (FC-066).",
+    "Perception 4 to 14 after installing the YV Sensor Package, described as only for detecting Yuuzhan Vong. Use Computer 3 to 8 to 13 after the two communication systems, each limited to jamming."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
    "contexts": [
@@ -2171,7 +2176,8 @@
     "C-16",
     "C-17",
     "C-69",
-    "C-88"
+    "C-88",
+    "C-94"
    ]
   },
   {
@@ -2832,7 +2838,8 @@
    "who": "player",
    "initialEntry": "Home > Games",
    "applications": [
-    "Table"
+    "Table",
+    "Escrow service, run directly"
    ],
    "functionIds": [
     "GAM-lobby",
@@ -2849,7 +2856,9 @@
     "scripts/games/games/hintaro/hintaro-engine.js"
    ],
    "requiredPermissions": [
-    "Owner"
+    "Owner",
+    "GM",
+    "Owner of every seat"
    ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Game played to a result, stakes settled once",
@@ -2882,7 +2891,9 @@
    ],
    "classification": "BLOCKED_BY_MISSING_UI",
    "contexts": [
-    "C-48"
+    "C-48",
+    "C-95",
+    "C-96"
    ]
   },
   {

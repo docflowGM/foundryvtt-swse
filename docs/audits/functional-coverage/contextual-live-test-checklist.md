@@ -99,3 +99,6 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-91 | Buy equipment | character | GM on localhost, item creation fails | Home: Store tile | Paid once, item delivered, receipt written |  |  |  |
 | C-92 | Buy equipment | character | player at a network address, item creation fails | Home: Store tile | Paid once, item delivered, receipt written |  |  |  |
 | C-93 | Review, reverse or repair transactions | any | GM | Datapad > Trade Console: Mark Reconciled | Reversal leaves both sides right |  |  |  |
+| C-94 | Modify a droid | droid with size and owner recorded | owning player | None: the Garage run as its own window: Install | System installed, paid for and usable |  |  |  |
+| C-95 | Play a game | two characters | GM | Games, credit wagers on: Buy in, settle, refund | Game played to a result, stakes settled once |  |  |  |
+| C-96 | Play a game | two characters | player who owns one of them | Games, credit wagers on: Buy in | Game played to a result, stakes settled once |  |  |  |

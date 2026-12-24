@@ -39,6 +39,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-066 | P1 | CONFIRMED | The full codebreaker, the Asset Bay, the Droid Garage and the Shipyard are dead when opened on a sheet | 3 | Fix |
 | FC-070 | P1 | CONFIRMED | Undoing a failed transaction does not restore the actor | 1 | Fix |
 | FC-073 | P1 | CONFIRMED | The older Store window can push Proceed to Checkout off the screen | 0 | Fix |
+| FC-076 | P1 | CONFIRMED | Droid armor and shield generators are paid for but protect nothing | 1 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -73,6 +74,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-072 | P2 | CONFIRMED | Level-up cannot start unless the character sheet is open | 0 | Fix |
 | FC-074 | P2 | CONFIRMED | Custom Tree on the Talents tab does nothing, or uses the wrong character | 1 | Fix |
 | FC-075 | P2 | CONFIRMED | Some windows answer one click several times after redrawing | 0 | Fix |
+| FC-077 | P2 | CONFIRMED | Droid sensor and communication bonuses for one situation apply to every check | 1 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -690,6 +692,34 @@ The shared window class connects its buttons again on every redraw without remov
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Force Alchemy and finishing a Dice Challenge. No button was found that opens the Garage or the Workbench in a separate window.
 
+### FC-076 (P1, CONFIRMED): Droid armor and shield generators are paid for but protect nothing
+
+The Garage lists an armor bonus or shield rating, charges for the system and saves it. The droid's defenses, shields and damage taken stay the same. Of the 45 systems it allowed on the test droid, 43 were installed one by one and only 4 changed any number. For many of the others, such as tools, no number is expected.
+
+- **Done and seen:** Install Duranium Plating (listed +8, 6,400 credits): Reflex stays 17. Install an SR 10 generator (5,000 credits): shields stay 0. A hit for 12 takes 12 before and after both. The separate Garage window was used, because the one in the sheet is dead (FC-066).
+- **Where:** `scripts/data/droid-systems.js:847`, `scripts/data/droid-systems.js:1184`, `scripts/engine/customization/droid-customization-engine.js:853`, `scripts/engine/effects/modifiers/ModifierEngine.js:1630`
+- **Affected functions and activities:** DRD-customize, J-44
+- **Kind:** DOWNSTREAM INTEGRATION
+- **Who and where:** Any droid, any user
+- **Failure boundary:** Payment and saving work. Defense and damage calculations do not read the result.
+- **Cause:** PROBABLE ROOT CAUSE: the catalog holds armorBonus and sr, and no defense or damage code that reads them for a droid was found.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Droids built in character creation, and wearing armor as an item.
+
+### FC-077 (P2, CONFIRMED): Droid sensor and communication bonuses for one situation apply to every check
+
+The system's own data limits some bonuses to a situation. The calculation keeps only the skill name, so the bonus is always on. It also drops the "equipment" bonus type, so these bonuses add together as untyped.
+
+- **Done and seen:** Perception 4 to 14 after installing the YV Sensor Package, described as only for detecting Yuuzhan Vong. Use Computer 3 to 8 to 13 after the two communication systems, each limited to jamming.
+- **Where:** `scripts/engine/effects/modifiers/ModifierEngine.js:1645-1664`, `scripts/data/droid-part-schema.js:233`
+- **Affected functions and activities:** DRD-customize, J-44
+- **Kind:** RULES RESOLUTION
+- **Who and where:** Droids with the YV Sensor Package, Communications Countermeasures or Jammer
+- **Failure boundary:** The bonus is stored with its situation. The situation is removed when totals are calculated.
+- **Cause:** CONFIRMED ROOT CAUSE: canonicalTarget shortens skill.perception.yuuzhanVong to skill.perception, and canonicalType does not know "equipment".
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** The other parts with a limited skill bonus, such as Scomp Link and Credit Reader, take the same path and were not run.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -706,7 +736,7 @@ The shared window class connects its buttons again on every redraw without remov
 | RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069 |
 | RC-11 Templates and calls that do not match Foundry v13 | FC-034, FC-036, FC-038, FC-057, FC-061 |
 | RC-12 Code calls a function that does not exist | FC-005, FC-034, FC-062, FC-064 |
-| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060 |
+| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076 |
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-067, FC-068 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065 |
 | RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-072, FC-073, FC-074, FC-075 |

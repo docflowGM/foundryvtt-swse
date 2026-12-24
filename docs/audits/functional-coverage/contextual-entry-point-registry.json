@@ -2744,6 +2744,96 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": []
+  },
+  {
+   "contextId": "C-94",
+   "journeyId": "J-44",
+   "actorType": "droid with size and owner recorded",
+   "actingUserRole": "owning player",
+   "entryApplication": "None: the Garage run as its own window",
+   "entryControl": "Install",
+   "launchedApplication": "Droid Garage window",
+   "payingActor": "the player's character",
+   "receivingActor": "droid",
+   "requiredPermissions": "Asset ownership record",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Paid once and saved; armor and shields have no effect",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-076",
+    "FC-077"
+   ],
+   "canonicalWorkflow": "Modify a droid",
+   "transactionAuthority": [
+    "scripts/apps/customization/customization-bay-app.js",
+    "scripts/sheets/v2/droid-actor-sheet.js"
+   ],
+   "expectedFinalState": "System installed, paid for and usable",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Install Duranium Plating (listed +8, 6,400 credits): Reflex stays 17. Install an SR 10 generator (5,000 credits): shields stay 0. A hit for 12 takes 12 before and after both. The separate Garage window was used, because the one in the sheet is dead (FC-066).",
+    "Perception 4 to 14 after installing the YV Sensor Package, described as only for detecting Yuuzhan Vong. Use Computer 3 to 8 to 13 after the two communication systems, each limited to jamming."
+   ]
+  },
+  {
+   "contextId": "C-95",
+   "journeyId": "J-58",
+   "actorType": "two characters",
+   "actingUserRole": "GM",
+   "entryApplication": "Games, credit wagers on",
+   "entryControl": "Buy in, settle, refund",
+   "launchedApplication": "Escrow service, run directly",
+   "payingActor": "both characters",
+   "receivingActor": "winner",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "100 each taken, 200 paid to the winner once, refund once, also when settled twice at once",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Play a game",
+   "transactionAuthority": [
+    "scripts/ui/shell/GamesSurfaceController.js",
+    "scripts/games/games/pazaak/pazaak-engine.js",
+    "scripts/games/games/sabacc/sabacc-engine.js",
+    "scripts/games/games/dejarik/dejarik-engine.js",
+    "scripts/games/games/hintaro/hintaro-engine.js"
+   ],
+   "expectedFinalState": "Game played to a result, stakes settled once",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-96",
+   "journeyId": "J-58",
+   "actorType": "two characters",
+   "actingUserRole": "player who owns one of them",
+   "entryApplication": "Games, credit wagers on",
+   "entryControl": "Buy in",
+   "launchedApplication": "Escrow service, run directly",
+   "payingActor": "both characters",
+   "receivingActor": "winner",
+   "requiredPermissions": "Owner of every seat",
+   "completionStatus": "BLOCKED_BY_PERMISSIONS",
+   "evidenceLevel": 3,
+   "actualFinalState": "Refused: insufficient permissions. Nothing charged. The normal table request to the GM was not run",
+   "defectKinds": "CONTEXT_PERMISSION_FAILURE",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Play a game",
+   "transactionAuthority": [
+    "scripts/ui/shell/GamesSurfaceController.js",
+    "scripts/games/games/pazaak/pazaak-engine.js",
+    "scripts/games/games/sabacc/sabacc-engine.js",
+    "scripts/games/games/dejarik/dejarik-engine.js",
+    "scripts/games/games/hintaro/hintaro-engine.js"
+   ],
+   "expectedFinalState": "Game played to a result, stakes settled once",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
   }
  ]
 }

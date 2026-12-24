@@ -19,7 +19,7 @@
 | J-41 Buy a vehicle | New or Used | "Cannot be purchased right now" | FC-041, FC-027 |
 | J-42 Import a vehicle | Start | Cannot find it | FC-018 |
 | J-43 Buy a droid | Create actor | Refused by default | FC-027 |
-| J-44 Modify a droid | Install | Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet | FC-028, FC-023, FC-066 |
+| J-44 Modify a droid | Install | Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet | FC-028, FC-023, FC-066, FC-076, FC-077 |
 | J-45 Turn a stock droid into a playable one | Start | Cannot find it | FC-007 |
 | J-47 Buy something that needs approval | Send request | Expected to be refused by default | FC-025 |
 | J-48 Sell equipment | Send request | Nothing happens, no message | FC-025, FC-039 |
@@ -64,7 +64,7 @@
 | RC-15 Success is reported without checking the result | 5 | FC-001, FC-040, FC-063, FC-065 |
 | RC-2 The sheet redesign moved panels but left their controls behind | 4 | FC-007, FC-009, FC-016 |
 | RC-6 Tests read the source text instead of running it | 4 | FC-001, FC-006, FC-021 |
+| RC-13 A value is written and paid for, but nothing reads it | 4 | FC-012, FC-014, FC-015, FC-060, FC-076 |
 | RC-3 Code listens for events nobody sends | 3 | FC-009, FC-012, FC-013, FC-020, FC-022 |
-| RC-13 A value is written and paid for, but nothing reads it | 3 | FC-012, FC-014, FC-015, FC-060 |
 | RC-5 Settings outlived the feature they controlled | 2 | FC-004, FC-014, FC-015 |
 | RC-16 A window or button relies on something Foundry V13 or the page does not give it | 1 | FC-072, FC-073, FC-074, FC-075 |

@@ -41,7 +41,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 2 only read its source |
-| Still open | Applying the damage to a ship not run. |
+| Still open | A hit rolled at a ship was not applied from its chat card; damage applied directly works. |
 | Findings | FC-053 |
 
 ## VEH-stations: Define custom stations
