@@ -55,13 +55,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/macros/item-macro.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Dropping a weapon creates a macro. Pressing it does nothing. |
+| Success | Dropping a weapon creates a macro. Pressing it does nothing, for any kind of item. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 0 only read its source |
-| Still open | A poison item. |
+| Still open | Live check |
 | Findings | FC-088 |
 
 ## WLD-drop: Drag items and actors onto a sheet

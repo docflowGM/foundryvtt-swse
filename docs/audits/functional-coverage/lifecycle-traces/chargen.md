@@ -95,14 +95,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/steps/attribute-step.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Scores assigned and locked, kept after reload. |
+| Success | Scores assigned and locked, kept after reload. A Republic Clone gets its fixed array. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 3 only read its source |
-| Still open | Roll for Attributes never appears on the sheet. Asking the GM for another method is expected to fail for a player (FC-025); not run. |
-| Findings | FC-046, FC-103 |
+| Still open | Roll for Attributes never appears on the sheet. There is no button to ask the GM for another method. |
+| Findings | FC-046, FC-103, FC-109 |
 
 ## CHR-class: Choose a class
 
@@ -275,11 +275,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/shell/progression-finalizer.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Blocked until credits are rolled, then "Character progression complete". Class, feats, talent, 32 hit points and 800 credits survive a reload. |
+| Success | Blocked until credits are rolled, then "Character progression complete". Class, feats, talent, 32 hit points and 800 credits survive a reload. After a lost client the credits arrive at login and the draft can be finished. Renaming is kept. |
 | Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 30 test files run its authority, 22 only read its source |
-| Still open | Portrait and renaming not run. |
+| Still open | Choosing a portrait. |
 | Findings | none |

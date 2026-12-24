@@ -51,6 +51,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-086 | P1 | CONFIRMED | Aim, Reload, Second Wind and at least ten other Combat tab actions cannot be recorded during a fight | 4 | Fix |
 | FC-095 | P1 | CONFIRMED | Two changes to one actor at the same moment: one is lost | 1 | Fix |
 | FC-099 | P1 | CONFIRMED | Opening a picker at a set step freezes the character sheet: Add Feat, Add Talent, a dropped background, Force Training | 1 | Fix |
+| FC-107 | P1 | CONFIRMED | Saved Biography text comes back as an empty box, and typing in the box erases it | 1 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -99,6 +100,8 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-101 | P2 | CONFIRMED | Players cannot buy anything the GM has given a limited stock | 1 | Fix |
 | FC-102 | P2 | CONFIRMED | A client lost in the middle of a purchase leaves the credits gone and no item | 1 | Fix |
 | FC-104 | P2 | CONFIRMED | At a table with two people, the other person's move does not appear | 1 | Fix |
+| FC-106 | P2 | CONFIRMED | A client lost while a sale, Workbench upgrade or level-up is being saved leaves it half done | 3 | Fix |
+| FC-108 | P2 | CONFIRMED | The GM Datapad, Allies and Mentor screens keep old values when someone else changes them | 1 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -113,6 +116,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-094 | P3 | CONFIRMED | On the welcome window, Minimize, dragging the top edge and the resize edges do nothing | 0 | Fix |
 | FC-103 | P3 | CONFIRMED | "Roll for Attributes" never appears on the Abilities tab | 0 | Fix |
 | FC-105 | P3 | CONFIRMED | The dice challenge table shows "NaN" instead of the round number | 1 | Fix |
+| FC-109 | P3 | CONFIRMED | A Republic Clone cannot ask for another way to set ability scores | 0 | Fix |
 
 ## Phase 2 and 3 defects in detail
 
@@ -988,7 +992,7 @@ The window draws the same holopad frame, but only Home, Expand and Close are con
 
 ### FC-095 (P1, CONFIRMED): Two changes to one actor at the same moment: one is lost
 
-Two hits of 10 take 50 hit points to 40, not 30. Two payments of 100 take 5,000 to 4,900, and both report success and are in the ledger. A hit of 10 and a heal of 5 together end at the hit alone. Two heals of 5 give 5. Two condition steps move one. Two Destiny Points spent take one. The Force Point buttons pressed on both screens move one. Two new items at once are both kept.
+Two hits of 10 take 50 hit points to 40, not 30. Two payments of 100 take 5,000 to 4,900, and both report success and are in the ledger. A hit of 10 and a heal of 5 together end at the hit alone. Two heals of 5 give 5. Two condition steps move one. Two Destiny Points spent take one. Two shots with ammunition take one from the pool. The Force Point buttons pressed on both screens move one. Two new items at once are both kept.
 
 - **Done and seen:** Two clients deal 10 damage to one character together: 50 to 40. With saves delayed 60 ms it is lost 40 ms apart but not 100 ms; at 150 ms it is still lost 100 ms apart. The same from one client.
 - **Where:** `scripts/governance/actor-engine/damage-condition-orchestration.js`, `scripts/engine/store/credit-settlements.js:60-95`
@@ -998,7 +1002,7 @@ Two hits of 10 take 50 hit points to 40, not 30. Two payments of 100 take 5,000 
 - **Failure boundary:** Both actions finish and say they worked. The second save overwrites the first.
 - **Cause:** CONFIRMED ROOT CAUSE: each action reads the current number, works out the new total and saves that total. The lock against double payments lives inside one client and refuses only the same kind of payment.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** How often a real table comes this close. Ammunition was not measured.
+- **Still to examine:** How often a real table comes this close.
 
 ### FC-096 (P2, CONFIRMED): Closing or leaving a level-up throws away the choices without a warning
 
@@ -1124,7 +1128,7 @@ After one person moves, the other's screen often keeps the old state: no buttons
 - **Failure boundary:** Both clients hold the new state and are told about it. The screen is not redrawn.
 - **Cause:** CONFIRMED ROOT CAUSE: the listener for these messages redraws the sheet only on the Home and Messages screens, not on Games.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Dejarik with two people.
+- **Still to examine:** Dejarik was played to its end by two people; whether each screen followed was not checked.
 
 ### FC-105 (P3, CONFIRMED): The dice challenge table shows "NaN" instead of the round number
 
@@ -1140,17 +1144,73 @@ The totals are right, and the posted summary numbers its rounds correctly.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Two chat cards, combat-banner.hbs and combat-status-card.hbs, are written the same way and were only read.
 
+### FC-106 (P2, CONFIRMED): A client lost while a sale, Workbench upgrade or level-up is being saved leaves it half done
+
+Sale: the item is gone and nobody is paid. The request is still listed, but approving it again is refused because the item is no longer owned. Workbench: 50 credits are gone and the weapon is unchanged. Level-up: the character is level 9 with the new hit points, but the chosen feat and talent are missing. No message says so. Review Progress does list the missing feat and talent among its other hints. Character creation mostly mends itself: the starting credits arrive at the next login and the draft can be finished.
+
+- **Done and seen:** The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Level-up: level at save 1, feat and talent at save 4.
+- **Where:** `scripts/ui/shell/gm/GMStoreOperationsService.js:135-175`, `scripts/governance/actor-engine/actor-engine.js`
+- **Affected functions and activities:** PRG-levelup, EQP-customize, STO-sell, J-04, J-28, J-48
+- **Kind:** TRANSACTION FINALIZATION
+- **Who and where:** GM approving a sale; owner upgrading a weapon or leveling up
+- **Failure boundary:** The first saves are kept. The rest never happen.
+- **Cause:** CONFIRMED ROOT CAUSE: each of these is several separate saves from one client, and nothing finishes or undoes the rest later. Only the starting credits have such a repair.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** How long these gaps are on a real server; they are short, so this should be rare. Droid and ship systems were not cut off this way.
+
+### FC-107 (P1, CONFIRMED): Saved Biography text comes back as an empty box, and typing in the box erases it
+
+Background, Campaign Log and Character Profile are saved, and stay visible until the page is reloaded. After that the boxes are blank for the owner and the GM, though the text is still stored. Typing in a blank box replaces the old text for good. Clicking into it without typing is harmless. The Notes box on the same tab works.
+
+- **Done and seen:** Write a background, reload the page, open the Biography tab: blank. Type "Chapter four": the old text is gone from the actor. The same with FC-026 lifted.
+- **Where:** `templates/actors/character/v2-concept/partials/tabs/biography-tab.hbs:77, 89, 103`, `scripts/sheets/v2/character-like-sheet.js:2198-2262`
+- **Affected functions and activities:** SHT-biography, J-67
+- **Kind:** UI VISIBILITY
+- **Who and where:** Owner and GM, Biography tab of characters and droids
+- **Failure boundary:** The text is stored. The box is drawn without it.
+- **Cause:** CONFIRMED ROOT CAUSE: the template reads `flags`, which the sheet never passes to it. The text seen before a reload is only what the browser still held.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** A look in Foundry.
+
+### FC-108 (P2, CONFIRMED): The GM Datapad, Allies and Mentor screens keep old values when someone else changes them
+
+A player drops from 50 to 13 hit points. An open GM Datapad still says 50 of 50 on its Home and Healing pages, also when the GM makes the change on the sheet. Opening another page or reopening it shows 13. Allies keeps a follower's old name and Mentor the old credits. The Summary, Gear, Store, Workbench, Home and Settings screens do update.
+
+- **Done and seen:** GM opens the Datapad on Healing. A player loses hit points. Wait: the number stays.
+- **Where:** `scripts/apps/gm-datapad.js`, `scripts/ui/shell/ShellHost.js:348-353`
+- **Affected functions and activities:** SOC-allies, GMT-datapad, J-59
+- **Kind:** DOWNSTREAM INTEGRATION
+- **Who and where:** GM with the Datapad open; players on Allies or Mentor
+- **Failure boundary:** The change arrives. The screen is not redrawn.
+- **Cause:** CONFIRMED ROOT CAUSE for the Datapad: it has no listener for actor changes. PROBABLE for the other two.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Whether a heal given from the old number goes wrong. New jobs and approvals arriving on an open page.
+
+### FC-109 (P3, CONFIRMED): A Republic Clone cannot ask for another way to set ability scores
+
+The code can send the GM a request to drop the fixed clone array, but no screen has a button for it. Ability scores with the fixed array work.
+
+- **Done and seen:** Choose Republic Clone, open Attributes: only Lock is offered.
+- **Where:** `scripts/apps/progression-framework/steps/attribute-step.js:376-435, 1154-1165`
+- **Affected functions and activities:** CHR-attributes
+- **Kind:** UI VISIBILITY
+- **Who and where:** Players creating a Republic Clone
+- **Failure boundary:** The step opens. The control is not there.
+- **Cause:** CONFIRMED ROOT CAUSE: no template uses the action the step answers to.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** If it did appear, a player's request would be refused like the others (FC-025), yet the step would still say it was sent. That part was only read.
+
 ## Shared causes
 
 | Cause | Defects |
 |---|---|
 | RC-1 Player clients have no route for changes that need a GM | FC-002, FC-003, FC-025, FC-027, FC-029, FC-037, FC-048, FC-054, FC-101 |
-| RC-2 The sheet redesign moved panels but left their controls behind | FC-007, FC-009, FC-016 |
+| RC-2 The sheet redesign moved panels but left their controls behind | FC-007, FC-009, FC-016, FC-109 |
 | RC-3 Code listens for events nobody sends | FC-009, FC-012, FC-013, FC-020, FC-022 |
 | RC-4 Finished screens were never given a way in | FC-006, FC-010, FC-018, FC-019, FC-021 |
 | RC-5 Settings outlived the feature they controlled | FC-004, FC-014, FC-015 |
 | RC-6 Tests read the source text instead of running it | FC-001, FC-006, FC-021 |
-| RC-7 The sheet removes data the templates need | FC-026, FC-035, FC-103 |
+| RC-7 The sheet removes data the templates need | FC-026, FC-035, FC-103, FC-107 |
 | RC-8 Published records miss a field the engines require | FC-024, FC-028, FC-032 |
 | RC-9 An older route stays live beside its replacement | FC-005, FC-031, FC-042, FC-043 |
 | RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |
@@ -1160,5 +1220,5 @@ The totals are right, and the posted summary numbers its rounds correctly.
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097 |
 | RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100 |
-| RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104 |
+| RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108 |
 | RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094 |

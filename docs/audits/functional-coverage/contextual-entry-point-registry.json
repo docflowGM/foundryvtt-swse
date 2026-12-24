@@ -3761,6 +3761,64 @@
     "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
     "With FC-026 relaxed: invite a second player to Hintaro, accept, deal, let one person check. The other's data says it is their turn; the screen shows nothing."
    ]
+  },
+  {
+   "contextId": "C-127",
+   "journeyId": "J-67",
+   "actorType": "character",
+   "actingUserRole": "owning player and GM",
+   "entryApplication": "Biography tab",
+   "entryControl": "Background, Campaign Log, Character Profile",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Saved, then blank after a reload; typing erases the old text",
+   "defectKinds": "CONTEXT_PERSISTENCE_FAILURE",
+   "confirmedBlockers": [
+    "FC-107"
+   ],
+   "canonicalWorkflow": "Write the character's story",
+   "transactionAuthority": [
+    "scripts/sheets/v2/character-sheet/form.js"
+   ],
+   "expectedFinalState": "Text saved and shown again later",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Write a background, reload the page, open the Biography tab: blank. Type \"Chapter four\": the old text is gone from the actor. The same with FC-026 lifted."
+   ]
+  },
+  {
+   "contextId": "C-128",
+   "journeyId": "J-67",
+   "actorType": "droid",
+   "actingUserRole": "owning player and GM",
+   "entryApplication": "Biography tab",
+   "entryControl": "Background, Campaign Log, Character Profile",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "droid",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "The same as for a character",
+   "defectKinds": "CONTEXT_PERSISTENCE_FAILURE",
+   "confirmedBlockers": [
+    "FC-107"
+   ],
+   "canonicalWorkflow": "Write the character's story",
+   "transactionAuthority": [
+    "scripts/sheets/v2/character-sheet/form.js"
+   ],
+   "expectedFinalState": "Text saved and shown again later",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Write a background, reload the page, open the Biography tab: blank. Type \"Chapter four\": the old text is gone from the actor. The same with FC-026 lifted."
+   ]
   }
  ]
 }

@@ -21,8 +21,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 5 only read its source |
-| Still open | Minimize redraws instead. Store fails after a transaction. |
-| Findings | FC-038, FC-091 |
+| Still open | Minimize redraws instead. Store fails after a transaction. Open pages keep old hit points. |
+| Findings | FC-038, FC-091, FC-108 |
 
 ## GMT-healing: Heal, damage, rest and treat the party
 

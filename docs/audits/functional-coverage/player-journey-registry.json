@@ -105,13 +105,13 @@
     "CHR-open: Home > Training opens character creation for a player.",
     "CHR-navigate: All 11 steps walked with Next, from opening to summary.",
     "CHR-species: Species chosen and present after reload.",
-    "CHR-attributes: Scores assigned and locked, kept after reload.",
+    "CHR-attributes: Scores assigned and locked, kept after reload. A Republic Clone gets its fixed array.",
     "CHR-class: Class item granted at the end.",
     "CHR-survey: Every question answered and finished; creation moves on to Background. Skip Interview works too.",
     "CHR-background: Background and its choice window complete.",
     "CHR-skills: Training can be selected.",
     "CHR-languages: Languages picked in character creation were saved on the finished character.",
-    "CHR-finish: Blocked until credits are rolled, then \"Character progression complete\". Class, feats, talent, 32 hit points and 800 credits survive a reload."
+    "CHR-finish: Blocked until credits are rolled, then \"Character progression complete\". Class, feats, talent, 32 hit points and 800 credits survive a reload. After a lost client the credits arrive at login and the draft can be finished. Renaming is kept."
    ],
    "failingStage": null,
    "playerExperience": "Completes",
@@ -276,7 +276,7 @@
    ],
    "evidenceLevel": 3,
    "evidence": [
-    "PRG-levelup: Player went from level 5 to 6. Feats granted, maximum hit points 50 to 58, kept after reload.",
+    "PRG-levelup: Player went from level 5 to 6. Feats granted, maximum hit points 50 to 58, kept after reload. A second character went from 8 to 9.",
     "PRG-feats: General and class feat selected and granted.",
     "PRG-feat-choice: Choice window opens and is enforced.",
     "PRG-talents: Class talent activated in creation and granted.",
@@ -284,9 +284,10 @@
     "PRG-review: Progress review opens; Choose Feat jumps to the right step."
    ],
    "failingStage": null,
-   "playerExperience": "Completes for a character when finished in one sitting. Closing halfway loses the choices",
+   "playerExperience": "Completes for a character when finished in one sitting. Closing halfway loses the choices; a client lost while saving keeps the level only",
    "confirmedBroken": [
     "FC-096",
+    "FC-106",
     "FC-004",
     "FC-016",
     "FC-047"
@@ -294,6 +295,7 @@
    "unverified": "Prestige classes, multiclass, every level",
    "reproduction": [
     "Level Up, choose Jedi, Next (step 3 of 5), Close, open the sheet, Level Up: step 1 of 3.",
+    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Level-up: level at save 1, feat and talent at save 4.",
     "Corrected in phase 3: from an open sheet, Level Up still works under both choices, for GM and player. Only the separate route is refused. By reading, the sidebar's new character button meets the same refusal; it was not run.",
     "Player picks Withdrawal Strike while levelling."
    ],
@@ -1431,12 +1433,14 @@
    "playerExperience": "Pays and sees the template on the weapon, but attack, damage and draw cost do not change",
    "confirmedBroken": [
     "FC-040",
-    "FC-060"
+    "FC-060",
+    "FC-106"
    ],
    "unverified": "Other templates",
    "reproduction": [
     "Player opens the Workbench, selects nothing and presses Apply.",
-    "Pistol before: attack 15, damage 3d6+2. Buy Quick Draw for 50 credits. After: the same, and drawing costs the same."
+    "Pistol before: attack 15, damage 3d6+2. Buy Quick Draw for 50 credits. After: the same, and drawing costs the same.",
+    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Level-up: level at save 1, feat and talent at save 4."
    ],
    "classification": "BROKEN_DOWNSTREAM_EFFECT",
    "contexts": [
@@ -1524,7 +1528,7 @@
    "evidence": [
     "EQP-items: Add creates the item. An edit to name, weight and attack bonus is saved and kept after a reload. Delete asks first, then removes it.",
     "WLD-drop: Dropped items and feats are added, with a note when a rule is not met.",
-    "WLD-hotbar: Dropping a weapon creates a macro. Pressing it does nothing."
+    "WLD-hotbar: Dropping a weapon creates a macro. Pressing it does nothing, for any kind of item."
    ],
    "failingStage": "Hotbar",
    "playerExperience": "Adding, editing and deleting work and are kept. A hotbar item does nothing",
@@ -1663,16 +1667,19 @@
    "expectedFinalState": "Check rolled, power spent",
    "stateChanges": [],
    "failureOutcomes": [
-    "Not executed"
+    "Not executed",
+    "Refused and nothing changed"
    ],
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
+   "persistence": [
+    "FRC-maintain"
+   ],
    "evidenceLevel": 3,
    "evidence": [
     "FRC-use: Surge and Move Object roll the right tier and are spent.",
-    "FRC-maintain: Maintain and End buttons appear on the card."
+    "FRC-maintain: Maintain rolls Use the Force and adds a round; End ends it. Run by the player with Move Object."
    ],
    "failingStage": null,
    "playerExperience": "Completes",
@@ -2497,12 +2504,14 @@
    "playerExperience": "Nothing happens, no message",
    "confirmedBroken": [
     "FC-025",
-    "FC-039"
+    "FC-039",
+    "FC-106"
    ],
    "unverified": null,
    "reproduction": [
     "Player sells an item with GM approval on: no request is stored and no message appears. With Modify World Settings granted, the GM can approve or deny it and the receipt is correct.",
-    "With a sale waiting (permission granted), the GM opens Approvals and sees no requests."
+    "With a sale waiting (permission granted), the GM opens Approvals and sees no requests.",
+    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Level-up: level at save 1, feat and talent at save 4."
    ],
    "classification": "BLOCKED_BY_GM_HANDOFF",
    "contexts": [
@@ -3018,7 +3027,7 @@
     "GAM-lobby: The GM client creates the table and the player receives it. An open table and its stake are the same in a fresh client.",
     "GAM-pazaak: With FC-026 relaxed: played to a result by two people.",
     "GAM-sabacc: With FC-026 relaxed: bet, draw and stand work. Stake taken once.",
-    "GAM-dejarik: With FC-026 relaxed: played to a result.",
+    "GAM-dejarik: With FC-026 relaxed: played to a result, also by two people.",
     "GAM-hintaro: With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once. After the GM dropped out and the player reloaded, the game was finished and paid 30, once. Two people finished a round."
    ],
    "failingStage": "Open the table",
@@ -3084,13 +3093,15 @@
     "GMT-datapad: Every datapad screen opened by its button. Expand, drag, resize, Restore and Close work."
    ],
    "failingStage": "Rest",
-   "playerExperience": "Rests report 0 recovered",
+   "playerExperience": "Rests report 0 recovered. An open Datapad keeps old hit points",
    "confirmedBroken": [
-    "FC-045"
+    "FC-045",
+    "FC-108"
    ],
    "unverified": null,
    "reproduction": [
-    "GM presses Extended Rest with a wounded character in the party."
+    "GM presses Extended Rest with a wounded character in the party.",
+    "GM opens the Datapad on Healing. A player loses hit points. Wait: the number stays."
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": [
@@ -3369,15 +3380,17 @@
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
+   "persistence": [
+    "SKL-challenge"
+   ],
    "evidenceLevel": 3,
    "evidence": [
-    "SKL-challenge: New shows a form. Saved, started and counted to success."
+    "SKL-challenge: New shows a form. Started, counted up and down, a failure recovered, failed at the limit, marked by hand, summary posted for the players, and cleared."
    ],
    "failingStage": null,
    "playerExperience": "Completes",
    "confirmedBroken": [],
-   "unverified": "Failure and recovery",
+   "unverified": null,
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
    "contexts": []
@@ -3435,6 +3448,52 @@
    "contexts": [
     "C-78",
     "C-79"
+   ]
+  },
+  {
+   "journeyId": "J-67",
+   "name": "Write the character's story",
+   "who": "both",
+   "initialEntry": "Biography tab",
+   "applications": [],
+   "functionIds": [
+    "SHT-biography"
+   ],
+   "authorities": [
+    "scripts/sheets/v2/character-sheet/form.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Text saved and shown again later",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "SHT-biography"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "SHT-biography: Saved to the character. Notes come back after a reload."
+   ],
+   "failingStage": "Show it after a reload",
+   "playerExperience": "Saved, but the boxes are blank after a reload and typing erases the old text",
+   "confirmedBroken": [
+    "FC-107"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Write a background, reload the page, open the Biography tab: blank. Type \"Chapter four\": the old text is gone from the actor. The same with FC-026 lifted."
+   ],
+   "classification": "BROKEN_DOWNSTREAM_EFFECT",
+   "contexts": [
+    "C-127",
+    "C-128"
    ]
   }
  ]

@@ -115,11 +115,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/gm/GMSkillChallengeSurfaceService.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | New shows a form. Saved, started and counted to success. |
+| Success | New shows a form. Started, counted up and down, a failure recovered, failed at the limit, marked by hand, summary posted for the players, and cleared. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
+| After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 0 test files run its authority, 0 only read its source |
-| Still open | Failure, recovery and the summary post were not run. |
+| Still open | Live check |
 | Findings | none |

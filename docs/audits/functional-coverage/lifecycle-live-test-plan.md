@@ -63,9 +63,13 @@ Each settles a P0 or a question the emulator cannot answer.
 | 51 | FC-103 | Open the Abilities tab of a character | No Roll for Attributes button |  |  |  |  |
 | 52 | FC-104 | Needs FC-026 out of the way. Two players at one table; one moves | The other screen does not change until the table is reopened |  |  |  |  |
 | 53 | FC-105 | Open the roller, tick Dice Challenge, roll twice | NaN in the first column |  |  |  |  |
-| 54 | FC-094 | Run the welcome window (reset it in the console first). Click Minimize, drag the top edge, then look for Close and Begin the Session | Minimize and drag do nothing. Note whether Close and Begin the Session are visible |  |  |  |  |
-| 55 | FC-090 | Target a wounded ally, Skills > Treat Injury > First Aid, succeed | Success on the card, no healing |  |  |  |  |
-| 56 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
+| 54 | FC-106 | Test world only. GM approves a sale and closes the browser tab at once. Try several times | Sometimes the item is gone, nothing is paid and it cannot be approved again |  |  |  |  |
+| 55 | FC-107 | Test character: write a line in Background on the Biography tab, press F5, open the tab again. Do not type in a real character's blank box: that erases the stored text | The box is blank |  |  |  |  |
+| 56 | FC-108 | GM opens the Datapad on Healing. A player lowers their hit points | The Datapad keeps the old number until another page is opened |  |  |  |  |
+| 57 | FC-109 | Create a Republic Clone and open Attributes | No button to ask for another method |  |  |  |  |
+| 58 | FC-094 | Run the welcome window (reset it in the console first). Click Minimize, drag the top edge, then look for Close and Begin the Session | Minimize and drag do nothing. Note whether Close and Begin the Session are visible |  |  |  |  |
+| 59 | FC-090 | Target a wounded ally, Skills > Treat Injury > First Aid, succeed | Success on the card, no healing |  |  |  |  |
+| 60 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
 
 ## Every function
 
@@ -108,6 +112,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | SHT-destiny | Spend a Destiny Point for its published effects | None | 2 | n/a |  |  |
 | SHT-temp-hp | Set temporary hit points | None for the first two | 2 |  |  |  |
 | SHT-dark-side | Track the Dark Side Score | None for the first two | 3 |  |  |  |
+| SHT-biography | Write a background, campaign log and profile | Biography tab | 3 |  |  |  |
 | SHT-languages | Add or remove a language | None for the first two | 2 |  |  |  |
 | SHT-credits | Adjust credits on the sheet | Holonet conversation | 3 |  |  |  |
 | SHT-settings | Open settings and pick a theme | Home > Settings | 2 | n/a |  |  |
@@ -148,7 +153,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | SKL-custom | Add, roll and delete custom skills | Skills tab | 2 |  |  |  |
 | SKL-challenge | Run a skill challenge | Datapad > Skill Challenges | 3 |  | n/a |  |
 | FRC-use | Use a Force power | Force tab | 3 |  |  |  |
-| FRC-maintain | Maintain or end a power | Force tab | 2 |  |  |  |
+| FRC-maintain | Maintain or end a power | Force tab | 3 |  |  |  |
 | FRC-recover | Recover spent powers | Force tab | 3 |  |  |  |
 | FRC-regimen | Practice a Force regimen | Force tab | 3 | n/a |  |  |
 | FRC-talents | Use Force talents from the Force tab | Force tab | 3 | n/a |  |  |

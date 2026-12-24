@@ -15,14 +15,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/levelup-shell.js`, `scripts/apps/progression-framework/shell/progression-finalizer.js` |
 | Needs | Enough experience for the next level |
 | Changes | Actor levels, items and derived values, through ActorEngine |
-| Success | Player went from level 5 to 6. Feats granted, maximum hit points 50 to 58, kept after reload. |
+| Success | Player went from level 5 to 6. Feats granted, maximum hit points 50 to 58, kept after reload. A second character went from 8 to 9. |
 | Refusal | Not eligible: refused with a reason (read, not run) |
 | Cancel | Draft kept (read, not run) |
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 30 test files run its authority, 23 only read its source |
-| Still open | Closing halfway loses the choices. NPC Level-Up cannot start. Only one class and level was run. |
-| Findings | FC-004, FC-072, FC-096 |
+| Still open | Closing halfway loses the choices. A client lost while saving keeps the level but not the feat or talent. NPC Level-Up cannot start. |
+| Findings | FC-004, FC-072, FC-096, FC-106 |
 
 ## PRG-feats: Browse and select feats
 

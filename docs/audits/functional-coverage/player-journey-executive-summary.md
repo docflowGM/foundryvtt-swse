@@ -4,20 +4,20 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-**15 of 66 activities were completed from start to finish.** 27 cannot be completed in the form most people would try, 24 work only for some people or cases, and 0 are not proven either way.
+**15 of 67 activities were completed from start to finish.** 28 cannot be completed in the form most people would try, 24 work only for some people or cases, and 0 are not proven either way.
 
 | Question | Answer |
 |---|---|
-| 1. How many activities exist? | 66 |
-| 2. How many have a path traced from start to finish? | 66 were followed by running at least one step; 0 were only read from button to authority |
-| 3. How many were tested by running them? | 66 in part, 15 completely |
+| 1. How many activities exist? | 67 |
+| 2. How many have a path traced from start to finish? | 67 were followed by running at least one step; 0 were only read from button to authority |
+| 3. How many were tested by running them? | 67 in part, 15 completely |
 | 4. How many are verified live? | 0 |
-| 5. How many have a known blocker? | 27 blocked or broken, 24 partly |
-| 6. How many lack a legitimate way to finish? | 27 |
+| 5. How many have a known blocker? | 28 blocked or broken, 24 partly |
+| 6. How many lack a legitimate way to finish? | 28 |
 | 7. Which look successful but are not? | Damage applied by a player (FC-001), a Force power on an enemy (FC-029), Workbench Apply with nothing chosen (FC-040), a paid weapon template (FC-060), intel released while GM only (FC-065). Combat feature activation does the reverse: it reports failure after the effect was added (FC-034) |
 | 8. Which need the GM in an unsupported way? | Drawing weapons, resting to recover Force powers and healing others: the GM must open the player's sheet, and the player has no request button. Approvals, sales and droid or follower creation need a changed Foundry permission or the GM doing it instead |
 | 9. Which connections are incomplete? | See `player-journey-cross-system-gaps.md` |
-| 10. Which causes matter most? | Player clients have no route for changes that need a GM (16 activities); A refusal or a switched-off rule is not explained (15 activities); Code calls or reads something that does not exist (8 activities); Success is reported without checking the result (8 activities) |
+| 10. Which causes matter most? | Player clients have no route for changes that need a GM (16 activities); A refusal or a switched-off rule is not explained (15 activities); The sheet removes data the templates need (8 activities); Code calls or reads something that does not exist (8 activities) |
 
 ## Completed
 
@@ -36,7 +36,7 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-25 Wear armor and use a shield | player | P0 | Damage | Armor works and is kept. A shield never absorbs anything, and worn items cannot be taken off from the panel (FC-026, FC-083) |
 | J-27 Install an implant | player | P0 | Switch off | Activate installs it and its penalties count, also after a reload. It cannot be switched off again from the panel (FC-026) |
 | J-47 Buy something that needs approval | player | P0 | Send request | Expected to be refused by default (FC-025) |
-| J-48 Sell equipment | player | P0 | Send request | Nothing happens, no message (FC-025, FC-039) |
+| J-48 Sell equipment | player | P0 | Send request | Nothing happens, no message (FC-025, FC-039, FC-106) |
 | J-54 Take a job and get paid | player | P0 | Open the job; payout | The player sees no job card. The GM pays again with every click, and jobs with a faction fail half way (FC-026, FC-062, FC-063) |
 | J-58 Play a game | player | P0 | Open the table | Table starts, but nothing leads to it. Sabacc also locks up. With two people, each must reopen the table to see the other move. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake (FC-026, FC-104, FC-056, FC-082, FC-089) |
 | J-62 Run an NPC in a fight | gm | P0 | Draw | Weapon refused; only unarmed works (FC-024, FC-035) |
@@ -49,7 +49,7 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-20 Use a listed combat action | player | P1 | Execute | Some fail, some roll something else. In a fight at least fourteen cannot be recorded (FC-005, FC-033, FC-086, FC-093) |
 | J-22 Grapple or affect another creature | player | P1 | Write to target | Refused on a creature they do not own. In a fight Grapple stops with an error first (FC-003, FC-086) |
 | J-26 Reload a weapon | player | P1 | Spend the action | Works outside a fight with tracking on. In a fight it fails and the weapon stays as it was (FC-086) |
-| J-28 Upgrade a weapon at the Workbench | player | P1 | Use in combat | Pays and sees the template on the weapon, but attack, damage and draw cost do not change (FC-040, FC-060) |
+| J-28 Upgrade a weapon at the Workbench | player | P1 | Use in combat | Pays and sees the template on the weapon, but attack, damage and draw cost do not change (FC-040, FC-060, FC-106) |
 | J-32 Treat another character's injury | player | P1 | After the roll | The check succeeds and nothing follows: no healing and no Medpac used, for player and GM. Surgery, Revivify and treating disease end the same way (FC-090, FC-003) |
 | J-34 Use a damaging Force power on an enemy | player | P1 | Write to target | Loses the power, enemy unhurt (FC-003, FC-029) |
 | J-37 Crew a ship and act from a station | player | P1 | Attack on a ship | Assigning, firing, damage and torpedoes work through to the target. A shot at a ship is checked against the wrong defense (FC-005, FC-053, FC-078) |
@@ -64,6 +64,7 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-55 Gain and build a follower | player | P1 | Confirm | All steps done, then it fails (FC-027, FC-043) |
 | J-56 Talk to a mentor | player | P1 | Topics, change, survey | Eight buttons do nothing; the chat window is empty (FC-006, FC-057) |
 | J-57 Explore the Atlas | player | P1 | Start | Cannot find it (FC-010) |
+| J-67 Write the character's story | both | P1 | Show it after a reload | Saved, but the boxes are blank after a reload and typing erases the old text (FC-107) |
 | J-51 Review, reverse or repair transactions | gm | P1 | Open | The Store screen fails after the first sale. Failed trades do show in the Trade Console (FC-037, FC-038, FC-021, FC-064, FC-070) |
 | J-61 Prepare factions, intel and locations | gm | P1 | Release | All three save. GM-only intel is announced as released (FC-010, FC-065) |
 | J-12 Set temporary hit points, languages or Dark Side | both | P2 | Start | Cannot find temporary hit points or languages. The GM can set Dark Side (FC-016, FC-068) |
@@ -76,7 +77,7 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-49 Send credits to another person | both | P2 | Choose recipient | GM to player and player to player work; player to GM cannot (FC-044, FC-097) |
 | J-66 Roll dice or type a command | both | P2 | Older commands | Dice Console works; twelve typed commands do not exist (FC-105, FC-017, FC-068) |
 | J-42 Import a vehicle | gm | P2 | Start | Cannot find it (FC-018) |
-| J-59 Heal, harm and rest the party | gm | P2 | Rest | Rests report 0 recovered (FC-045) |
+| J-59 Heal, harm and rest the party | gm | P2 | Rest | Rests report 0 recovered. An open Datapad keeps old hit points (FC-045, FC-108) |
 | J-64 Set house rules and world settings | gm | P2 | Effect | Saved, but some rules are read by nothing (FC-004, FC-013, FC-014, FC-015) |
 
 ## Not proven either way

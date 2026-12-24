@@ -164,6 +164,26 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Still open | Live check |
 | Findings | none |
 
+## SHT-biography: Write a background, campaign log and profile
+
+| Step | Record |
+|---|---|
+| Who | Player and GM |
+| Way in | `templates/actors/character/v2-concept/partials/tabs/biography-tab.hbs` (character.biography) |
+| Drawn in | none |
+| Handled by | none |
+| Carried out by | `scripts/sheets/v2/character-sheet/form.js` |
+| Needs | Not itemised |
+| Changes | Through the listed authority; the changed fields were not itemised |
+| Success | Saved to the character. Notes come back after a reload. |
+| Refusal | Refused and nothing changed |
+| Cancel | Not executed |
+| Second click | Not executed |
+| After reload | Kept after a reload |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 1 only read its source |
+| Still open | The other three boxes come back blank, and typing in them erases what was stored. |
+| Findings | FC-107 |
+
 ## SHT-languages: Add or remove a language
 
 | Step | Record |

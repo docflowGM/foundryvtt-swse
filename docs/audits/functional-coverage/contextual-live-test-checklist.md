@@ -132,3 +132,5 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-124 | Buy equipment | character | owning player | Store: Item with a stock limit | Paid once, item delivered, receipt written |  |  |  |
 | C-125 | Add a feat or talent outside level-up | character | owning player | Character sheet: Drop a background, or gain Force Training | Item owned and its effect counted |  |  |  |
 | C-126 | Play a game | two characters | two players | Home > Games: Send Game Request, then Accept | Game played to a result, stakes settled once |  |  |  |
+| C-127 | Write the character's story | character | owning player and GM | Biography tab: Background, Campaign Log, Character Profile | Text saved and shown again later |  |  |  |
+| C-128 | Write the character's story | droid | owning player and GM | Biography tab: Background, Campaign Log, Character Profile | Text saved and shown again later |  |  |  |

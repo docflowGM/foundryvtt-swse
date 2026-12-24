@@ -57,6 +57,7 @@ domain('sheet', 'Character sheet', 'SHT', [
   fn('destiny', 'Spend a Destiny Point for its published effects', 'player', 'apps/destiny-spending-dialog.js', [], { state: 'UNREACHABLE', findings: ['FC-009'] }),
   fn('temp-hp', 'Set temporary hit points', 'both', 'engine/HP/bonus-hp-pool.js', [], { state: 'UNREACHABLE', findings: ['FC-016'], note: 'Rules that grant temporary hit points write them; a person cannot enter them on the character sheet.' }),
   fn('dark-side', 'Track the Dark Side Score', 'both', 'governance/actor-engine/actor-engine.js', 'set-dark-side-score'),
+  fn('biography', 'Write a background, campaign log and profile', 'both', ['sheets/v2/character-sheet/form.js'], ['@templates/actors/character/v2-concept/partials/tabs/biography-tab.hbs#character.biography'], { findings: ['FC-107'], note: 'Added in phase 3, batch 10. The first count missed it because its boxes are plain fields, not buttons.' }),
   fn('languages', 'Add or remove a language', 'both', 'governance/actor-engine/actor-engine.js', [], { state: 'UNREACHABLE', findings: ['FC-016'] }),
   fn('credits', 'Adjust credits on the sheet', 'both', 'engine/store/transaction-engine.js', 'add-credits-to-actor'),
   fn('settings', 'Open settings and pick a theme', 'player', 'ui/shell/SettingsSurfaceController.js', ['open-settings-app', 'apply-theme', 'skip-theme-picker', 'reset-theme-defaults']),

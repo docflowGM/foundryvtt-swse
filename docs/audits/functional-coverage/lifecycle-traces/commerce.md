@@ -61,8 +61,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
-| Still open | Refused silently by default. |
-| Findings | FC-025 |
+| Still open | Refused silently by default. A GM client lost while approving leaves no item and no payment. |
+| Findings | FC-025, FC-106 |
 
 ## STO-approve: Approve, price or refuse store requests
 

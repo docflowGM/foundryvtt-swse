@@ -75,7 +75,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/games/games/dejarik/dejarik-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | With FC-026 relaxed: played to a result. |
+| Success | With FC-026 relaxed: played to a result, also by two people. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |

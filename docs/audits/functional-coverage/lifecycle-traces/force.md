@@ -35,13 +35,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/force/force-power-maintenance.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Maintain and End buttons appear on the card. |
-| Refusal | Not executed |
+| Success | Maintain rolls Use the Force and adds a round; End ends it. Run by the player with Move Object. |
+| Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 4 test files run its authority, 0 only read its source |
-| Still open | Pressing them was not checked. |
+| After reload | Kept after a reload |
+| Evidence | Level 3, INTEGRATION. 4 test files run its authority, 0 only read its source |
+| Still open | Live check |
 | Findings | none |
 
 ## FRC-recover: Recover spent powers

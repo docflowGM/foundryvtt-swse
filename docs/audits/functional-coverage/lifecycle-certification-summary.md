@@ -6,21 +6,21 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Measure | Count | Of |
 |---|---|---|
-| Functions inventoried | 136 | 136 |
-| Lifecycle records written | 136 | 136 |
-| Read in source only (level 1) | 1 | 136 |
-| Run and outcome checked (level 2) | 42 | 136 |
-| Also checked across systems (level 3) | 93 | 136 |
-| Live in Foundry (level 4) | 0 | 136 |
-| Functions where a defect was demonstrated | 83 | 136 |
-| Run with no defect found | 52 | 136 |
-| New defects, confirmed | 80 | 85 |
-| New defects, not certain until tested live | 5 | 85 |
-| Functions with a step still open | 100 | 136 |
-| Player functions without a proven finish | 87 | 119 |
-| GM functions without a proven finish | 74 | 94 |
-| Called ready in phase 1, defect found now | 68 | 110 |
-| Not yet verified in Foundry | 136 | 136 |
+| Functions inventoried | 137 | 137 |
+| Lifecycle records written | 137 | 137 |
+| Read in source only (level 1) | 1 | 137 |
+| Run and outcome checked (level 2) | 41 | 137 |
+| Also checked across systems (level 3) | 95 | 137 |
+| Live in Foundry (level 4) | 0 | 137 |
+| Functions where a defect was demonstrated | 85 | 137 |
+| Run with no defect found | 51 | 137 |
+| New defects, confirmed | 84 | 89 |
+| New defects, not certain until tested live | 5 | 89 |
+| Functions with a step still open | 98 | 137 |
+| Player functions without a proven finish | 88 | 120 |
+| GM functions without a proven finish | 74 | 95 |
+| Called ready in phase 1, defect found now | 70 | 111 |
+| Not yet verified in Foundry | 137 | 137 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
 
@@ -29,11 +29,11 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **CHR-open** Start character creation: FC-004, FC-043
 - **CHR-navigate** Move between steps and steer the browser panels: FC-046
 - **CHR-species** Choose species, variant and Near-Human traits: FC-080
-- **CHR-attributes** Set ability scores: FC-046, FC-103
+- **CHR-attributes** Set ability scores: FC-046, FC-103, FC-109
 - **CHR-skills** Train skills: FC-046
 - **CHR-droid** Build a droid character: FC-051
 - **CHR-nonheroic** Pick Nonheroic starting feats: FC-052
-- **PRG-levelup** Level up: FC-004, FC-072, FC-096
+- **PRG-levelup** Level up: FC-004, FC-072, FC-096, FC-106
 - **PRG-starship-maneuvers** Select starship maneuvers: FC-055, FC-026
 - **PRG-sheet-advancement** Add or remove feats and talents from the sheet: FC-099
 - **PRG-custom-tree** Create a custom talent tree or Force tradition: FC-074
@@ -42,6 +42,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **SHT-condition** Move the condition track and mark conditions persistent: FC-095
 - **SHT-hp** Edit hit points: FC-095
 - **SHT-force-points** Spend and regain Force Points: FC-095
+- **SHT-biography** Write a background, campaign log and profile: FC-107
 - **SHT-settings** Open settings and pick a theme: FC-036
 - **SHT-holopad** Use the holopad: home, overlays, drawers, move and resize: FC-092
 - **CMB-initiative** Roll initiative or Take 10: FC-093
@@ -55,7 +56,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **EQP-activate** Activate items and shields; set fire mode, configuration and power source: FC-026, FC-083
 - **EQP-reload** Reload a weapon: FC-086
 - **EQP-implants** Install, activate and tag implants: FC-026
-- **EQP-customize** Modify an item in the Workbench: FC-040, FC-060
+- **EQP-customize** Modify an item in the Workbench: FC-040, FC-060, FC-106
 - **SKL-roll** Roll a skill check: FC-046, FC-093
 - **SKL-use** Use a trained or special skill use: FC-026, FC-090, FC-093
 - **SKL-custom** Add, roll and delete custom skills: FC-087
@@ -72,13 +73,14 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **VEH-shipyard** Modify a ship in the shipyard: FC-031, FC-078, FC-079
 - **STO-browse** Browse the store: FC-042
 - **STO-buy** Fill a cart and check out: FC-025, FC-027, FC-041, FC-101, FC-102
-- **STO-sell** Sell an item: FC-025
+- **STO-sell** Sell an item: FC-025, FC-106
 - **STO-approve** Approve, price or refuse store requests: FC-025, FC-039
 - **SOC-messages** Message, manage threads and pin: FC-097, FC-098
 - **SOC-trade** Transfer credits, items and assets: FC-044, FC-097
 - **SOC-secret-notes** Send, decrypt and destroy secret notes: FC-058
 - **SOC-jobs** Track jobs and objectives: FC-026, FC-062, FC-063
 - **SOC-decrypt** Decrypt an intercepted transmission: FC-066
+- **SOC-allies** Manage allies, bases, factions and intel: FC-108
 - **SOC-followers** Create, open, level and reassign followers and other NPC allies: FC-027, FC-043
 - **SOC-asset-bay** Manage owned ships in the Asset Bay: FC-066
 - **GAM-lobby** Start, join and close games: FC-026, FC-089, FC-097
@@ -86,7 +88,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **GAM-sabacc** Play Sabacc: FC-026, FC-056, FC-104
 - **GAM-dejarik** Play Dejarik: FC-026, FC-082
 - **GAM-hintaro** Play Hintaro: FC-026, FC-097, FC-104
-- **GMT-datapad** Open the GM Datapad: FC-038, FC-091
+- **GMT-datapad** Open the GM Datapad: FC-038, FC-091, FC-108
 - **GMT-healing** Heal, damage, rest and treat the party: FC-045
 - **GMT-intel** Create and release intel: FC-065
 - **GMT-npc** Run NPC stat blocks: attack, damage, add weapons: FC-024, FC-035, FC-042

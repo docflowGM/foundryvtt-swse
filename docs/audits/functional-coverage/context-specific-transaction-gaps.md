@@ -93,5 +93,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-124 | J-46 | character | owning player | Store: Item with a stock limit | BLOCKED_BY_PERMISSIONS | Refused at the last step, nothing charged. The GM can buy it | CONTEXT_PERMISSION_FAILURE | FC-101 |
 | C-125 | J-06 | character | owning player | Character sheet: Drop a background, or gain Force Training | BLOCKED_BY_MISSING_ENGINE | No picker. The sheet stops responding until the page is reloaded | CONTEXT_FINALIZATION_MISSING | FC-099 |
 | C-126 | J-58 | two characters | two players | Home > Games: Send Game Request, then Accept | BLOCKED_BY_MISSING_UI | The accept button and table are hidden. With FC-026 relaxed, Pazaak finishes only by reopening the table each turn | CONTEXT_UI_DIVERGENCE | FC-026, FC-104 |
+| C-127 | J-67 | character | owning player and GM | Biography tab: Background, Campaign Log, Character Profile | BROKEN_DOWNSTREAM_EFFECT | Saved, then blank after a reload; typing erases the old text | CONTEXT_PERSISTENCE_FAILURE | FC-107 |
+| C-128 | J-67 | droid | owning player and GM | Biography tab: Background, Campaign Log, Character Profile | BROKEN_DOWNSTREAM_EFFECT | The same as for a character | CONTEXT_PERSISTENCE_FAILURE | FC-107 |
 
 One repair should serve every route that shares a finding. No second Store, relay or stance panel is needed.

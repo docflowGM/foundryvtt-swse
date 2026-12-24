@@ -9,7 +9,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-01 | Create a character | player | Home > Training | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-046, FC-080 |
 | J-02 | Stop creation and come back later | player | Home > Training | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-03 | Create a droid, Nonheroic or profile character | both | Home > Training | Partly | A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end | Not proven | PARTIALLY_COMPLETE | FC-028, FC-051, FC-052 |
-| J-04 | Level up | player | Sheet > Level Up | Yes | Completes for a character when finished in one sitting. Closing halfway loses the choices | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-096, FC-004, FC-016, FC-047 |
+| J-04 | Level up | player | Sheet > Level Up | Yes | Completes for a character when finished in one sitting. Closing halfway loses the choices; a client lost while saving keeps the level only | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-096, FC-106, FC-004, FC-016, FC-047 |
 | J-05 | Gain Force powers, techniques, secrets or maneuvers | player | Level-up steps | Partly | Powers, techniques and secrets complete. Maneuvers can be over-chosen | Not proven | PARTIALLY_COMPLETE | FC-011, FC-055, FC-026 |
 | J-06 | Add a feat or talent outside level-up | both | Talents tab | Partly | A blank custom feat or talent is added. Picking a published one, or gaining Force Training, freezes the sheet. Custom Tree is silent, or saves on the character whose token is selected | Not proven | PARTIALLY_COMPLETE | FC-099, FC-074 |
 | J-07 | Earn experience | both | Overview tab | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
@@ -33,12 +33,12 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-25 | Wear armor and use a shield | player | Gear tab | No | Armor works and is kept. A shield never absorbs anything, and worn items cannot be taken off from the panel | Seen after reload | BROKEN_DOWNSTREAM_EFFECT | FC-026, FC-083 |
 | J-26 | Reload a weapon | player | Combat tab | Partly | Works outside a fight with tracking on. In a fight it fails and the weapon stays as it was | Not proven | PARTIALLY_COMPLETE | FC-086 |
 | J-27 | Install an implant | player | Gear tab | Partly | Activate installs it and its penalties count, also after a reload. It cannot be switched off again from the panel | Seen after reload | PARTIALLY_COMPLETE | FC-026 |
-| J-28 | Upgrade a weapon at the Workbench | player | Home > Workbench | No | Pays and sees the template on the weapon, but attack, damage and draw cost do not change | Seen after reload | BROKEN_DOWNSTREAM_EFFECT | FC-040, FC-060 |
+| J-28 | Upgrade a weapon at the Workbench | player | Home > Workbench | No | Pays and sees the template on the weapon, but attack, damage and draw cost do not change | Seen after reload | BROKEN_DOWNSTREAM_EFFECT | FC-040, FC-060, FC-106 |
 | J-29 | Build and attune a lightsaber | player | Home > Workbench | Yes | Completes from the Workbench | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-30 | Add, edit, drop or delete an item | both | Gear tab, drag | Partly | Adding, editing and deleting work and are kept. A hotbar item does nothing | Seen after reload | PARTIALLY_COMPLETE | FC-088 |
 | J-31 | Roll a skill or ability check | both | Skills tab | Partly | 24 standard skills roll the right total; the 25th, Mechanics, needs training. With no target number the card always says Success. Custom skills cannot be rolled | Not proven | PARTIALLY_COMPLETE | FC-046, FC-087, FC-093 |
 | J-32 | Treat another character's injury | player | Skills tab | No | The check succeeds and nothing follows: no healing and no Medpac used, for player and GM. Surgery, Revivify and treating disease end the same way | Not proven | BROKEN_DOWNSTREAM_EFFECT | FC-090, FC-003 |
-| J-33 | Use a Force power on oneself or a scene | player | Force tab | Yes | Completes | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
+| J-33 | Use a Force power on oneself or a scene | player | Force tab | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-34 | Use a damaging Force power on an enemy | player | Force tab | No | Loses the power, enemy unhurt | Not proven | BROKEN_TRANSACTION | FC-003, FC-029 |
 | J-35 | Recover Force powers | player | Force tab | Partly | Force Point works; rest is refused | Not proven | PARTIALLY_COMPLETE | FC-048 |
 | J-36 | Use other Force features | player | Force tab | Partly | Regimens, talents and Guardian Spirit work; alchemy is refused | Not proven | PARTIALLY_COMPLETE | FC-011, FC-054, FC-059 |
@@ -53,7 +53,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-45 | Turn a stock droid into a playable one | both | No way in | No | Cannot find it | Not proven | BLOCKED_BY_MISSING_UI | FC-007 |
 | J-46 | Buy equipment | player | Home > Store | Yes | Completes for goods without a stock limit | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-101, FC-102 |
 | J-47 | Buy something that needs approval | player | Store | No | Expected to be refused by default | Seen after reload | BLOCKED_BY_GM_HANDOFF | FC-025 |
-| J-48 | Sell equipment | player | Store > Sell | No | Nothing happens, no message | Not proven | BLOCKED_BY_GM_HANDOFF | FC-025, FC-039 |
+| J-48 | Sell equipment | player | Store > Sell | No | Nothing happens, no message | Not proven | BLOCKED_BY_GM_HANDOFF | FC-025, FC-039, FC-106 |
 | J-49 | Send credits to another person | both | Holonet conversation | Partly | GM to player and player to player work; player to GM cannot | Seen after reload | PARTIALLY_COMPLETE | FC-044, FC-097 |
 | J-50 | Give an item or asset to another character | player | Holonet conversation | Yes | Completes between two players; the GM cannot be chosen | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-044, FC-097 |
 | J-51 | Review, reverse or repair transactions | gm | Datapad > Store | No | The Store screen fails after the first sale. Failed trades do show in the Trade Console | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-037, FC-038, FC-021, FC-064, FC-070 |
@@ -64,14 +64,15 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-56 | Talk to a mentor | player | Sheet > Mentor | Partly | Eight buttons do nothing; the chat window is empty | Not proven | PARTIALLY_COMPLETE | FC-006, FC-057 |
 | J-57 | Explore the Atlas | player | No way in | No | Cannot find it | Not proven | BLOCKED_BY_MISSING_UI | FC-010 |
 | J-58 | Play a game | player | Home > Games | No | Table starts, but nothing leads to it. Sabacc also locks up. With two people, each must reopen the table to see the other move. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake | Seen after reload | BLOCKED_BY_MISSING_UI | FC-026, FC-104, FC-056, FC-082, FC-089 |
-| J-59 | Heal, harm and rest the party | gm | Datapad > Healing | Partly | Rests report 0 recovered | Not proven | PARTIALLY_COMPLETE | FC-045 |
+| J-59 | Heal, harm and rest the party | gm | Datapad > Healing | Partly | Rests report 0 recovered. An open Datapad keeps old hit points | Not proven | PARTIALLY_COMPLETE | FC-045, FC-108 |
 | J-60 | Tell the players something | gm | Datapad > Bulletin | Yes | Completes | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-61 | Prepare factions, intel and locations | gm | Datapad | Partly | All three save. GM-only intel is announced as released | Seen after reload | PARTIALLY_COMPLETE | FC-010, FC-065 |
 | J-62 | Run an NPC in a fight | gm | NPC sheet | No | Weapon refused; only unarmed works | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-024, FC-035 |
 | J-63 | Bring in or adjust an NPC | gm | Compendium, NPC sheet | Partly | Normalize and approval work; the importer always fails, and so does NPC Level-Up and its undo | Not proven | PARTIALLY_COMPLETE | FC-072, FC-100, FC-024, FC-050, FC-057, FC-061 |
 | J-64 | Set house rules and world settings | gm | Datapad > House Rules | Partly | Saved, but some rules are read by nothing | Not proven | PARTIALLY_COMPLETE | FC-004, FC-013, FC-014, FC-015 |
-| J-65 | Run a skill challenge | gm | Datapad > Skill Challenges | Yes | Completes | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
+| J-65 | Run a skill challenge | gm | Datapad > Skill Challenges | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-66 | Roll dice or type a command | both | Canvas tool, chat | Partly | Dice Console works; twelve typed commands do not exist | Not proven | PARTIALLY_COMPLETE | FC-105, FC-017, FC-068 |
+| J-67 | Write the character's story | both | Biography tab | No | Saved, but the boxes are blank after a reload and typing erases the old text | Seen after reload | BROKEN_DOWNSTREAM_EFFECT | FC-107 |
 
 ## Classifications
 

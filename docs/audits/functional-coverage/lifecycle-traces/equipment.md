@@ -162,7 +162,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 2 test files run its authority, 7 only read its source |
 | Still open | The template has no effect in combat. Modification effects are openly left to the GM. |
-| Findings | FC-040, FC-060 |
+| Findings | FC-040, FC-060, FC-106 |
 
 ## EQP-lightsaber: Build, colour and attune a lightsaber
 

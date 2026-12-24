@@ -121,8 +121,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 0 test files run its authority, 1 only read its source |
-| Still open | Link accepts an empty name. |
-| Findings | none |
+| Still open | Link accepts an empty name. Changes made elsewhere do not show until it is reopened. |
+| Findings | FC-108 |
 
 ## SOC-followers: Create, open, level and reassign followers and other NPC allies
 
