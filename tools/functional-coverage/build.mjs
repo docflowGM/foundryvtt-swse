@@ -2,6 +2,7 @@
  * Functional coverage registry: build and check.
  *
  *   node tools/functional-coverage/build.mjs           write docs/audits/functional-coverage/{functional-registry.json,functional-matrix.md}
+ *                                                      and the lifecycle, journey and context reports beside them
  *   node tools/functional-coverage/build.mjs --check   fail on a newly broken link; writes nothing
  *
  * The check gates only new breakage: a control no function claims, a control or button no code answers, an entry point or authority that
@@ -12,6 +13,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, scan } from './scan.mjs';
 import { DOMAINS } from './catalog.mjs';
+import { certify, renderReports } from './audit-reports.mjs';
 import { AUDITED_COMMIT, AUDITED_ON, FINDINGS, LIFECYCLES, ROOT_CAUSES } from './findings.mjs';
 
 const OUT = 'docs/audits/functional-coverage';
@@ -129,11 +131,11 @@ export async function buildRegistry() {
     .map(([scope, r]) => ({ id: r.system?.key ?? r._id, name: r.name, scope, actionType: r.system?.actionType ?? null, resolution: r.system?.resolutionMode ?? null, reachedFrom: scope === 'ship' ? 'Combat Action Browser only (FC-005)' : 'Combat tab' }));
 
   const tally = (list, key) => list.reduce((o, x) => { o[x[key]] = (o[x[key]] ?? 0) + 1; return o; }, {});
-  return {
+  const result = {
     problems, staleReviews: { controls: Object.keys(REVIEWED_CONTROLS).filter((k) => !s.controls.some((c) => c.key === k && !c.handlers.length)), unwired: Object.entries(REVIEWED_UNWIRED).filter(([f, r]) => (unwired[f]?.length ?? 0) < r.count).map(([f]) => f) },
     registry: {
       schema: 1, auditedCommit: AUDITED_COMMIT, auditedOn: AUDITED_ON,
-      evidence: 'Static analysis and automated tests only. No function here has been run in Foundry, so none is certified as working.',
+      evidence: 'Static analysis, automated tests and a browser emulator. No function here has been run in Foundry, so none is certified as working.',
       states: STATES,
       totals: { functions: functions.length, byState: tally(functions, 'state'), byRole: tally(functions, 'role'), liveVerified: 0, commands: tally(commands, 'state'), combatActions: tally(combatActions, 'scope'), ...s.counts, unrenderedTemplates: s.unrenderedTemplates.length },
       domains: DOMAINS.map((d) => ({ key: d.key, title: d.title })),
@@ -142,6 +144,8 @@ export async function buildRegistry() {
       handlersWithoutControl: s.undrawn, unrenderedTemplates: s.unrenderedTemplates
     }
   };
+  problems.push(...certify(result.registry));
+  return result;
 }
 
 /** One record per line, so a change to one function is a one-line diff. */
@@ -173,6 +177,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     fs.mkdirSync(path.join(ROOT, OUT), { recursive: true });
     fs.writeFileSync(path.join(ROOT, OUT, 'functional-registry.json'), toJson(registry));
     fs.writeFileSync(path.join(ROOT, OUT, 'functional-matrix.md'), toMatrix(registry));
-    console.log(`Wrote ${OUT}/functional-registry.json and functional-matrix.md`);
+    const reports = problems.length ? {} : renderReports(registry);
+    for (const [file, text] of Object.entries(reports)) { fs.mkdirSync(path.dirname(path.join(ROOT, OUT, file)), { recursive: true }); fs.writeFileSync(path.join(ROOT, OUT, file), text); }
+    console.log(`Wrote functional-registry.json, functional-matrix.md and ${Object.keys(reports).length} audit reports to ${OUT}`);
   }
 }

@@ -38,6 +38,11 @@ stays in the row until a later run passes.
 | A player's Force power, grapple or healing talent changes another person's actor | No | No | No | No | No | No | FC-003: suspected permission failure |
 | Mentor app: change mentor, open topics, answer and retake the survey | No | No | No | No | No | No | FC-006: eight controls have no listener |
 | Token HUD Combat Action Browser: use any action | No | No | No | No | No | No | FC-005: fails in code |
+| Player sees Fight Defensively, Full Defense, active game tables and job cards | No | Emulator | No | No | No | No | FC-026; `docs/audits/functional-coverage/lifecycle-live-test-plan.md` |
+| GM draws and fires a published NPC's own weapon | No | Emulator | No | No | No | No | FC-024; `docs/audits/functional-coverage/lifecycle-live-test-plan.md` |
+| Player's sale request reaches the GM and is paid | No | Emulator | No | No | No | No | FC-025; `docs/audits/functional-coverage/lifecycle-live-test-plan.md` |
+| Player builds a follower to the end | No | Emulator | No | No | No | No | FC-027; `docs/audits/functional-coverage/lifecycle-live-test-plan.md` |
+| Follower Gear > Store checks out at a small window size | No | Emulator | No | No | No | No | FC-042; `docs/audits/functional-coverage/lifecycle-live-test-plan.md` |
 
 FC numbers refer to `docs/audits/functional-coverage/README.md`, which lists every function and its offline evidence.
 
