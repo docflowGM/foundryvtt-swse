@@ -155,13 +155,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/core/settings.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Both risky rollout choices were run: level-up from an open sheet still works. |
+| Success | All 236 on/off, number and choice settings shown to the GM were changed, read back and restored without an error. Both risky rollout choices were run: level-up from an open sheet still works. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 5 only read its source |
-| Still open | Most other settings were not run. |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 5 only read its source |
+| Still open | What each setting changes in play. Text settings and those not shown. |
 | Findings | FC-004, FC-015, FC-072 |
 
 ## GMT-npc: Run NPC stat blocks: attack, damage, add weapons

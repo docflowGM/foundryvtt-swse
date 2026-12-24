@@ -101,8 +101,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 3 only read its source |
-| Still open | Asking the GM for another method is expected to fail for a player (FC-025); not run. |
-| Findings | FC-046 |
+| Still open | Roll for Attributes never appears on the sheet. Asking the GM for another method is expected to fail for a player (FC-025); not run. |
+| Findings | FC-046, FC-103 |
 
 ## CHR-class: Choose a class
 
@@ -135,13 +135,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/steps/mentor-survey-step.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Skip Interview moves on. |
+| Success | Every question answered and finished; creation moves on to Background. Skip Interview works too. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 1 only read its source |
-| Still open | Answering it was not run. |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 1 only read its source |
+| Still open | Live check |
 | Findings | none |
 
 ## CHR-background: Choose background, homeworld or profession

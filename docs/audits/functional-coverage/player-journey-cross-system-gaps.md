@@ -29,11 +29,11 @@
 | J-54 Take a job and get paid | Open the job; payout | The player sees no job card. The GM pays again with every click, and jobs with a faction fail half way | FC-026, FC-062, FC-063 |
 | J-55 Gain and build a follower | Confirm | All steps done, then it fails | FC-027, FC-043 |
 | J-57 Explore the Atlas | Start | Cannot find it | FC-010 |
-| J-58 Play a game | Open the table | Table starts, but nothing leads to it. Sabacc also locks up. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake | FC-026, FC-056, FC-082, FC-089 |
+| J-58 Play a game | Open the table | Table starts, but nothing leads to it. Sabacc also locks up. With two people, each must reopen the table to see the other move. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake | FC-026, FC-104, FC-056, FC-082, FC-089 |
 | J-62 Run an NPC in a fight | Draw | Weapon refused; only unarmed works | FC-024, FC-035 |
 | J-03 Create a droid, Nonheroic or profile character | Droid Systems; NPC finish | A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end | FC-028, FC-051, FC-052 |
 | J-05 Gain Force powers, techniques, secrets or maneuvers | Maneuver picker | Powers, techniques and secrets complete. Maneuvers can be over-chosen | FC-011, FC-055, FC-026 |
-| J-06 Add a feat or talent outside level-up | Pick from Compendium | A blank custom feat or talent is added. Picking a published one freezes the sheet. Custom Tree is silent, or saves on the character whose token is selected | FC-099, FC-074 |
+| J-06 Add a feat or talent outside level-up | Pick from Compendium | A blank custom feat or talent is added. Picking a published one, or gaining Force Training, freezes the sheet. Custom Tree is silent, or saves on the character whose token is selected | FC-099, FC-074 |
 | J-09 Catch a Second Wind | Swift action check | Works outside a fight. In a fight it is always refused | FC-085, FC-086 |
 | J-13 Change theme and settings | Theme picker | Picker does not open; presets work. Minimize does nothing; the other window buttons work | FC-036, FC-092 |
 | J-17 Apply damage to a target | Player click | Works for the GM; a failed click locks the card | FC-001, FC-003 |
@@ -54,27 +54,27 @@
 | J-61 Prepare factions, intel and locations | Release | All three save. GM-only intel is announced as released | FC-010, FC-065 |
 | J-63 Bring in or adjust an NPC | Import | Normalize and approval work; the importer always fails, and so does NPC Level-Up and its undo | FC-072, FC-100, FC-024, FC-050, FC-057, FC-061 |
 | J-64 Set house rules and world settings | Effect | Saved, but some rules are read by nothing | FC-004, FC-013, FC-014, FC-015 |
-| J-66 Roll dice or type a command | Older commands | Dice Console works; twelve typed commands do not exist | FC-017, FC-068 |
+| J-66 Roll dice or type a command | Older commands | Dice Console works; twelve typed commands do not exist | FC-105, FC-017, FC-068 |
 
 ## Causes ranked by journeys affected
 
 | Cause | Journeys | Defects |
 |---|---|---|
-| RC-1 Player clients have no route for changes that need a GM | 15 | FC-002, FC-003, FC-025, FC-027, FC-029, FC-037, FC-048, FC-054 |
+| RC-1 Player clients have no route for changes that need a GM | 16 | FC-002, FC-003, FC-025, FC-027, FC-029, FC-037, FC-048, FC-054, FC-101 |
 | RC-10 A refusal or a switched-off rule is not explained | 15 | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |
 | RC-12 Code calls or reads something that does not exist | 8 | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
 | RC-15 Success is reported without checking the result | 8 | FC-001, FC-040, FC-063, FC-065, FC-097 |
 | RC-17 The system refuses or breaks its own save | 8 | FC-081, FC-084, FC-086, FC-099, FC-100 |
-| RC-7 The sheet removes data the templates need | 7 | FC-026, FC-035 |
+| RC-7 The sheet removes data the templates need | 7 | FC-026, FC-035, FC-103 |
 | RC-8 Published records miss a field the engines require | 6 | FC-024, FC-028, FC-032 |
 | RC-13 A value is written and paid for, but nothing reads it | 6 | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089 |
 | RC-14 Finished code that nothing switches on or connects | 6 | FC-050, FC-066, FC-068 |
 | RC-4 Finished screens were never given a way in | 5 | FC-006, FC-010, FC-018, FC-019, FC-021 |
 | RC-9 An older route stays live beside its replacement | 5 | FC-005, FC-031, FC-042, FC-043 |
 | RC-11 Templates and calls that do not match Foundry v13 | 5 | FC-034, FC-036, FC-038, FC-057, FC-061 |
+| RC-18 What one client knows is not kept in step with the others, or with its own last save | 5 | FC-095, FC-096, FC-098, FC-102, FC-104 |
 | RC-16 A window or button relies on something Foundry V13 or the page does not give it | 5 | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094 |
 | RC-2 The sheet redesign moved panels but left their controls behind | 4 | FC-007, FC-009, FC-016 |
 | RC-6 Tests read the source text instead of running it | 4 | FC-001, FC-006, FC-021 |
 | RC-3 Code listens for events nobody sends | 3 | FC-009, FC-012, FC-013, FC-020, FC-022 |
-| RC-18 What one client knows is not kept in step with the others, or with its own last save | 3 | FC-095, FC-096, FC-098 |
 | RC-5 Settings outlived the feature they controlled | 2 | FC-004, FC-014, FC-015 |

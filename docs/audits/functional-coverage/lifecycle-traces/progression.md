@@ -181,7 +181,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 3 test files run its authority, 0 only read its source |
-| Still open | Pick from Compendium freezes the sheet. |
+| Still open | Pick from Compendium, a dropped background and Force Training freeze the sheet. |
 | Findings | FC-099 |
 
 ## PRG-xp: Award or enter experience

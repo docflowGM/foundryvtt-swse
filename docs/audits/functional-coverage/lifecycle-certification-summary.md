@@ -9,17 +9,17 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Functions inventoried | 136 | 136 |
 | Lifecycle records written | 136 | 136 |
 | Read in source only (level 1) | 1 | 136 |
-| Run and outcome checked (level 2) | 46 | 136 |
-| Also checked across systems (level 3) | 89 | 136 |
+| Run and outcome checked (level 2) | 42 | 136 |
+| Also checked across systems (level 3) | 93 | 136 |
 | Live in Foundry (level 4) | 0 | 136 |
-| Functions where a defect was demonstrated | 80 | 136 |
-| Run with no defect found | 55 | 136 |
-| New defects, confirmed | 75 | 80 |
-| New defects, not certain until tested live | 5 | 80 |
-| Functions with a step still open | 98 | 136 |
-| Player functions without a proven finish | 86 | 119 |
-| GM functions without a proven finish | 71 | 94 |
-| Called ready in phase 1, defect found now | 65 | 110 |
+| Functions where a defect was demonstrated | 83 | 136 |
+| Run with no defect found | 52 | 136 |
+| New defects, confirmed | 80 | 85 |
+| New defects, not certain until tested live | 5 | 85 |
+| Functions with a step still open | 100 | 136 |
+| Player functions without a proven finish | 87 | 119 |
+| GM functions without a proven finish | 74 | 94 |
+| Called ready in phase 1, defect found now | 68 | 110 |
 | Not yet verified in Foundry | 136 | 136 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
@@ -29,7 +29,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **CHR-open** Start character creation: FC-004, FC-043
 - **CHR-navigate** Move between steps and steer the browser panels: FC-046
 - **CHR-species** Choose species, variant and Near-Human traits: FC-080
-- **CHR-attributes** Set ability scores: FC-046
+- **CHR-attributes** Set ability scores: FC-046, FC-103
 - **CHR-skills** Train skills: FC-046
 - **CHR-droid** Build a droid character: FC-051
 - **CHR-nonheroic** Pick Nonheroic starting feats: FC-052
@@ -39,7 +39,9 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **PRG-custom-tree** Create a custom talent tree or Force tradition: FC-074
 - **SHT-tabs** Open the sheet, switch tabs, refresh and use help mode: FC-030, FC-035
 - **SHT-ability-roll** Roll an ability check: FC-026, FC-046
+- **SHT-condition** Move the condition track and mark conditions persistent: FC-095
 - **SHT-hp** Edit hit points: FC-095
+- **SHT-force-points** Spend and regain Force Points: FC-095
 - **SHT-settings** Open settings and pick a theme: FC-036
 - **SHT-holopad** Use the holopad: home, overlays, drawers, move and resize: FC-092
 - **CMB-initiative** Roll initiative or Take 10: FC-093
@@ -69,7 +71,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **VEH-ordnance** Mines, ion bombs and interdiction: FC-069, FC-078, FC-081
 - **VEH-shipyard** Modify a ship in the shipyard: FC-031, FC-078, FC-079
 - **STO-browse** Browse the store: FC-042
-- **STO-buy** Fill a cart and check out: FC-025, FC-027, FC-041
+- **STO-buy** Fill a cart and check out: FC-025, FC-027, FC-041, FC-101, FC-102
 - **STO-sell** Sell an item: FC-025
 - **STO-approve** Approve, price or refuse store requests: FC-025, FC-039
 - **SOC-messages** Message, manage threads and pin: FC-097, FC-098
@@ -80,16 +82,17 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **SOC-followers** Create, open, level and reassign followers and other NPC allies: FC-027, FC-043
 - **SOC-asset-bay** Manage owned ships in the Asset Bay: FC-066
 - **GAM-lobby** Start, join and close games: FC-026, FC-089, FC-097
-- **GAM-pazaak** Play Pazaak: FC-026
-- **GAM-sabacc** Play Sabacc: FC-026, FC-056
+- **GAM-pazaak** Play Pazaak: FC-026, FC-089, FC-104
+- **GAM-sabacc** Play Sabacc: FC-026, FC-056, FC-104
 - **GAM-dejarik** Play Dejarik: FC-026, FC-082
-- **GAM-hintaro** Play Hintaro: FC-026, FC-097
+- **GAM-hintaro** Play Hintaro: FC-026, FC-097, FC-104
 - **GMT-datapad** Open the GM Datapad: FC-038, FC-091
 - **GMT-healing** Heal, damage, rest and treat the party: FC-045
 - **GMT-intel** Create and release intel: FC-065
 - **GMT-npc** Run NPC stat blocks: attack, damage, add weapons: FC-024, FC-035, FC-042
 - **GMT-npc-repair** Advance, normalize or revert an NPC: FC-072, FC-100
 - **GMT-npc-import** Import NPCs and templates: FC-061
+- **WLD-dice** Roll dice in the Dice Console: FC-105
 - **WLD-hotbar** Drag an item to the hotbar: FC-088
 
 ## Not executed yet: where to resume

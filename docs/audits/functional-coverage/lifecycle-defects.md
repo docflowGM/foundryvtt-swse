@@ -50,7 +50,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-085 | P1 | CONFIRMED | Second Wind is refused whenever the character is in a fight | 1 | Fix |
 | FC-086 | P1 | CONFIRMED | Aim, Reload, Second Wind and at least ten other Combat tab actions cannot be recorded during a fight | 4 | Fix |
 | FC-095 | P1 | CONFIRMED | Two changes to one actor at the same moment: one is lost | 1 | Fix |
-| FC-099 | P1 | CONFIRMED | Add Feat and Add Talent, "Pick from Compendium", freeze the character sheet | 1 | Fix |
+| FC-099 | P1 | CONFIRMED | Opening a picker at a set step freezes the character sheet: Add Feat, Add Talent, a dropped background, Force Training | 1 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -96,6 +96,9 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-097 | P2 | CONFIRMED | With no GM connected, requests to the GM vanish without a word | 3 | Fix |
 | FC-098 | P2 | CONFIRMED | A player's alert counter does not change until the page is reloaded | 1 | Fix |
 | FC-100 | P2 | CONFIRMED | Undo Last Level-Up on an NPC reports failure | 1 | Fix |
+| FC-101 | P2 | CONFIRMED | Players cannot buy anything the GM has given a limited stock | 1 | Fix |
+| FC-102 | P2 | CONFIRMED | A client lost in the middle of a purchase leaves the credits gone and no item | 1 | Fix |
+| FC-104 | P2 | CONFIRMED | At a table with two people, the other person's move does not appear | 1 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -108,6 +111,8 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-067 | P3 | CONFIRMED | Seven planned canvas tools are switched off | 0 | Fix |
 | FC-069 | P3 | CONFIRMED | Firing a torpedo at a character shows only an internal code | 1 | Fix |
 | FC-094 | P3 | CONFIRMED | On the welcome window, Minimize, dragging the top edge and the resize edges do nothing | 0 | Fix |
+| FC-103 | P3 | CONFIRMED | "Roll for Attributes" never appears on the Abilities tab | 0 | Fix |
+| FC-105 | P3 | CONFIRMED | The dice challenge table shows "NaN" instead of the round number | 1 | Fix |
 
 ## Phase 2 and 3 defects in detail
 
@@ -447,7 +452,7 @@ After Stand or Pass the engine can give that seat another turn, but the screen s
 - **Failure boundary:** Bet, draw and stand work. The next turn has no controls.
 - **Cause:** CONFIRMED ROOT CAUSE: the screen requires `!called`; the engine does not skip a called seat.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** What happens to a stake left in a locked game.
+- **Still to examine:** What happens to a stake left in a locked game. With two people it stops the same way at the first bet.
 
 ### FC-057 (P2, CONFIRMED): Several windows open empty
 
@@ -671,7 +676,7 @@ Started without an open sheet, level-up builds a base screen that has no steps, 
 - **Failure boundary:** The launcher runs. The step list is empty.
 - **Cause:** CONFIRMED ROOT CAUSE: LevelupShell.open creates the base class instead of itself; character creation avoids this.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Other visible buttons that reach it this way.
+- **Still to examine:** Adding Force Training with the sheet closed, or by a GM whose own copy is closed, also takes this path: three warnings, no power picker.
 
 ### FC-073 (P1, CONFIRMED): The older Store window can push Proceed to Checkout off the screen
 
@@ -903,13 +908,13 @@ The invitation names the credits. The other person accepts, the table starts, an
 
 - **Done and seen:** GM invites the player to Pazaak for 50. Player: Messenger > Accept Invite. Table active, 5,000 credits unchanged. The same table with the type "credits" is recognized as staked.
 - **Where:** `scripts/holonet/subsystems/holonet-messenger-service.js:2562`, `scripts/games/wagers/game-credit-escrow-service.js:75-79`
-- **Affected functions and activities:** GAM-lobby, J-58
+- **Affected functions and activities:** GAM-lobby, GAM-pazaak, J-58
 - **Kind:** TRANSACTION FINALIZATION
 - **Who and where:** Players and GM, Home > Games > Send Game Request with credit wagers on
 - **Failure boundary:** Invitation and acceptance work. The stake is never collected.
 - **Cause:** CONFIRMED ROOT CAUSE: the invitation stores the stake type as "credit-buy-in". The payment code accepts credits, credit, buy-in or pending.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Playing such a table to its end.
+- **Still to examine:** Nothing. A 50-credit Pazaak table was played to its end by two people: both still had 1,000 credits.
 
 ### FC-090 (P2, CONFIRMED): Skill uses on the Skills tab only post a roll: First Aid, surgery and repairs change nothing
 
@@ -983,17 +988,17 @@ The window draws the same holopad frame, but only Home, Expand and Close are con
 
 ### FC-095 (P1, CONFIRMED): Two changes to one actor at the same moment: one is lost
 
-Two hits of 10 take 50 hit points to 40, not 30. Two payments of 100 take 5,000 to 4,900, and both report success and are in the ledger. A hit of 10 and a heal of 5 together end at the hit alone. Two new items at once are both kept.
+Two hits of 10 take 50 hit points to 40, not 30. Two payments of 100 take 5,000 to 4,900, and both report success and are in the ledger. A hit of 10 and a heal of 5 together end at the hit alone. Two heals of 5 give 5. Two condition steps move one. Two Destiny Points spent take one. The Force Point buttons pressed on both screens move one. Two new items at once are both kept.
 
 - **Done and seen:** Two clients deal 10 damage to one character together: 50 to 40. With saves delayed 60 ms it is lost 40 ms apart but not 100 ms; at 150 ms it is still lost 100 ms apart. The same from one client.
 - **Where:** `scripts/governance/actor-engine/damage-condition-orchestration.js`, `scripts/engine/store/credit-settlements.js:60-95`
-- **Affected functions and activities:** SHT-hp, J-08
+- **Affected functions and activities:** SHT-condition, SHT-hp, SHT-force-points, J-08
 - **Kind:** STATE MUTATION
 - **Who and where:** GM and player together, or one client acting twice before the first save returns
 - **Failure boundary:** Both actions finish and say they worked. The second save overwrites the first.
 - **Cause:** CONFIRMED ROOT CAUSE: each action reads the current number, works out the new total and saves that total. The lock against double payments lives inside one client and refuses only the same kind of payment.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** How often a real table comes this close. Force Points and conditions were not measured.
+- **Still to examine:** How often a real table comes this close. Ammunition was not measured.
 
 ### FC-096 (P2, CONFIRMED): Closing or leaving a level-up throws away the choices without a warning
 
@@ -1037,19 +1042,19 @@ New messages, transfers and payouts arrive, but the Alerts badge and list keep t
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Live check.
 
-### FC-099 (P1, CONFIRMED): Add Feat and Add Talent, "Pick from Compendium", freeze the character sheet
+### FC-099 (P1, CONFIRMED): Opening a picker at a set step freezes the character sheet: Add Feat, Add Talent, a dropped background, Force Training
 
-The sheet stops redrawing: tabs, new hit points and Level Up no longer respond. After closing it, it does not open again until the page is reloaded. There is no message. The recovery briefing opened without a specific item, and every other launch that names a step while the sheet is open, freeze the same way. Plain Level Up and Add Custom work.
+The sheet stops redrawing: tabs, new hit points and Level Up no longer respond. After closing it, it does not open again until the page is reloaded. There is no message. The recovery briefing opened without a specific item, and every other launch that names a step while the sheet is open, freeze the same way. Dropping a background does it. So does adding the Force Training feat with the sheet open, because that opens the Force power picker by itself. The maneuver picker freezes too, but adding Starship Tactics does not open it. Plain Level Up, a general feat step and Add Custom work.
 
-- **Done and seen:** Talents tab, Add Talent, Pick from Compendium: nothing appears. Click the Gear tab: nothing. Close, reopen: nothing until a reload. Five launches tried: the four that name a step freeze, the one that does not works.
+- **Done and seen:** Talents tab, Add Talent, Pick from Compendium: nothing appears. Click the Gear tab: nothing. Close, reopen: nothing until a reload. Nine launches tried: seven freeze. Plain Level Up and the general feat step do not.
 - **Where:** `scripts/ui/shell/ProgressionSurfaceAdapter.js:747-769, 478, 903`, `scripts/sheets/v2/character-like-sheet.js:5446-5476, 7927-7942, 5270-5290`
 - **Affected functions and activities:** PRG-sheet-advancement, J-06
 - **Kind:** ENGINE EXECUTION
-- **Who and where:** Owner and GM, Talents tab
+- **Who and where:** Owner and GM: Talents tab, dropping a background, gaining Force Training
 - **Failure boundary:** The picker is built and its step is ready. The jump to that step never returns.
 - **Cause:** CONFIRMED ROOT CAUSE in the emulator: while the sheet is being drawn, the jump asks for another redraw and waits for it, and that one waits for the first. The emulator queues redraws one after another, as Foundry V13 is understood to do. That needs a live look.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Dropping a background on the sheet uses the same launch and was only read. Add Power was not offered to the test character.
+- **Still to examine:** The Class, Species, Homeworld, Profession and Background buttons use the same launch, but no screen shown to the test character has them.
 
 ### FC-100 (P2, CONFIRMED): Undo Last Level-Up on an NPC reports failure
 
@@ -1065,17 +1070,87 @@ On a localhost address the restore is refused outright. At a network address it 
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Undo after a level-up that succeeded; none can from this window. Whether a stored Foundry NPC holds the same calculated values.
 
+### FC-101 (P2, CONFIRMED): Players cannot buy anything the GM has given a limited stock
+
+The purchase stops with "User Pat lacks permission to setting Setting [foundryvtt-swse.storeInventoryPolicies]". Nothing is charged or delivered and the stock stays the same. The GM can buy the same item: 15 credits, one item, stock 1 to 0. Items without a stock limit are fine.
+
+- **Done and seen:** GM sets a stock of 1 on a listing. Player adds it to the cart and confirms.
+- **Where:** `scripts/engine/store/policy-service.js:389-400`, `scripts/engine/store/store-engine.js:346`
+- **Affected functions and activities:** STO-buy, J-46
+- **Kind:** PERMISSION
+- **Who and where:** Players, any Store route, items with a stock count
+- **Failure boundary:** Cart, price and funds pass. Lowering the stock count is refused.
+- **Cause:** CONFIRMED ROOT CAUSE: the stock count is a world setting, and the buyer's own client tries to write it. Default players may not.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Two buyers of the last item: players never get that far, and a second GM was not run.
+
+### FC-102 (P2, CONFIRMED): A client lost in the middle of a purchase leaves the credits gone and no item
+
+The credits are taken and the ledger already says Success before the item is created. If the buyer's client stops between the two, 15 credits are gone and nothing arrives. The item stays in the cart, so buying again charges a second time: 30 paid for one item. If it stops just after the item arrives, the cart is still full. Nothing tells the player or the GM, and no repair entry appears.
+
+- **Done and seen:** The buying client was closed after a set number of saves. After 1 or 2: nothing changed. After 3 or 4: credits gone, no item. After 5 or more: both. Repeated at a network address with the same result.
+- **Where:** `scripts/engine/store/store-engine.js:352-400`
+- **Affected functions and activities:** STO-buy, J-46
+- **Kind:** TRANSACTION FINALIZATION
+- **Who and where:** Any buyer whose browser closes, reloads or loses its connection during checkout
+- **Failure boundary:** Credits saved, receipt written. The item is not.
+- **Cause:** CONFIRMED ROOT CAUSE: one purchase is several separate saves from the buyer's client, and nothing checks for an unfinished one afterwards.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** How long that gap is on a real server. The gap is short, so this should be rare.
+
+### FC-103 (P3, CONFIRMED): "Roll for Attributes" never appears on the Abilities tab
+
+The button is drawn only when the data says the actor is a character. The sheet never passes the actor to the template, so the test is always false, for owner and GM.
+
+- **Done and seen:** Open a character, Abilities tab. The same with FC-026 lifted.
+- **Where:** `templates/actors/character/v2-concept/partials/tabs/abilities-tab.hbs:8`, `scripts/sheets/v2/character-like-sheet.js:2198-2262`
+- **Affected functions and activities:** CHR-attributes
+- **Kind:** UI VISIBILITY
+- **Who and where:** Owner and GM, Abilities tab
+- **Failure boundary:** The tab opens. The button is left out.
+- **Cause:** CONFIRMED ROOT CAUSE: the template reads `actor.type`; the prepared data has no `actor`.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** If it did appear, its launch names a step and so belongs to the FC-099 pattern. Not pressed.
+
+### FC-104 (P2, CONFIRMED): At a table with two people, the other person's move does not appear
+
+After one person moves, the other's screen often keeps the old state: no buttons, or buttons for a turn that has passed. Neither can go on until one of them leaves the table and opens it again. Reopening each turn, Pazaak was played to a result.
+
+- **Done and seen:** With FC-026 relaxed: invite a second player to Hintaro, accept, deal, let one person check. The other's data says it is their turn; the screen shows nothing.
+- **Where:** `scripts/ui/shell/ShellHost.js:348-353`, `scripts/games/game-notification-service.js:47-56`
+- **Affected functions and activities:** GAM-pazaak, GAM-sabacc, GAM-hintaro, J-58
+- **Kind:** DOWNSTREAM INTEGRATION
+- **Who and where:** Two players at Pazaak, Sabacc or Hintaro
+- **Failure boundary:** Both clients hold the new state and are told about it. The screen is not redrawn.
+- **Cause:** CONFIRMED ROOT CAUSE: the listener for these messages redraws the sheet only on the Home and Messages screens, not on Games.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Dejarik with two people.
+
+### FC-105 (P3, CONFIRMED): The dice challenge table shows "NaN" instead of the round number
+
+The totals are right, and the posted summary numbers its rounds correctly.
+
+- **Done and seen:** Open the roller, tick Dice Challenge, roll twice.
+- **Where:** `helpers/handlebars/math-helpers.js:37`, `templates/apps/custom-roll/custom-roll-dialog.hbs:124`
+- **Affected functions and activities:** WLD-dice, J-66
+- **Kind:** UI VISIBILITY
+- **Who and where:** Anyone using Dice Challenge in the roller
+- **Failure boundary:** Rounds are stored. The number column is drawn wrong.
+- **Cause:** CONFIRMED ROOT CAUSE: the system registers a template helper called `round`, and a helper wins over a value of the same name. It is given no number, so it returns NaN.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Two chat cards, combat-banner.hbs and combat-status-card.hbs, are written the same way and were only read.
+
 ## Shared causes
 
 | Cause | Defects |
 |---|---|
-| RC-1 Player clients have no route for changes that need a GM | FC-002, FC-003, FC-025, FC-027, FC-029, FC-037, FC-048, FC-054 |
+| RC-1 Player clients have no route for changes that need a GM | FC-002, FC-003, FC-025, FC-027, FC-029, FC-037, FC-048, FC-054, FC-101 |
 | RC-2 The sheet redesign moved panels but left their controls behind | FC-007, FC-009, FC-016 |
 | RC-3 Code listens for events nobody sends | FC-009, FC-012, FC-013, FC-020, FC-022 |
 | RC-4 Finished screens were never given a way in | FC-006, FC-010, FC-018, FC-019, FC-021 |
 | RC-5 Settings outlived the feature they controlled | FC-004, FC-014, FC-015 |
 | RC-6 Tests read the source text instead of running it | FC-001, FC-006, FC-021 |
-| RC-7 The sheet removes data the templates need | FC-026, FC-035 |
+| RC-7 The sheet removes data the templates need | FC-026, FC-035, FC-103 |
 | RC-8 Published records miss a field the engines require | FC-024, FC-028, FC-032 |
 | RC-9 An older route stays live beside its replacement | FC-005, FC-031, FC-042, FC-043 |
 | RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |
@@ -1085,5 +1160,5 @@ On a localhost address the restore is refused outright. At a network address it 
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097 |
 | RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100 |
-| RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098 |
+| RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104 |
 | RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094 |

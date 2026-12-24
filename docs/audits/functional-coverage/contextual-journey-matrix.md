@@ -4,7 +4,7 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-123 routes were recorded for 42 activities. 37 finish. Routes nobody tried are marked level 1 or are not listed; this is not every possible combination.
+126 routes were recorded for 42 activities. 37 finish. Routes nobody tried are marked level 1 or are not listed; this is not every possible combination.
 
 | Route | Activity | Acting as | User | Way in | Opens | Status | Level | What happened | Findings |
 |---|---|---|---|---|---|---|---|---|---|
@@ -131,6 +131,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-121 | J-06 Add a feat or talent outside level-up | character | owning player | Talents tab: Add Talent or Add Feat > Pick from Compendium | None: the sheet freezes | BLOCKED_BY_MISSING_ENGINE | 3 | No picker, no message. The sheet stops responding until the page is reloaded | FC-099 |
 | C-122 | J-04 Level up | NPC | GM | NPC sheet, GM tab: Open NPC Level-Up > Heroic or Nonheroic | None: an error | BLOCKED_BY_MISSING_ENGINE | 3 | No steps. The NPC is unchanged; undo is then offered and fails | FC-072, FC-100 |
 | C-123 | J-50 Give an item or asset to another character | character | owning player, no GM connected | Messenger: Accept Items or Deposit | Nothing visible | PARTIALLY_COMPLETE | 3 | Silently lost. Works, once, when pressed again after the GM returns | FC-097 |
+| C-124 | J-46 Buy equipment | character | owning player | Store: Item with a stock limit | Store in the sheet | BLOCKED_BY_PERMISSIONS | 3 | Refused at the last step, nothing charged. The GM can buy it | FC-101 |
+| C-125 | J-06 Add a feat or talent outside level-up | character | owning player | Character sheet: Drop a background, or gain Force Training | None: the sheet freezes | BLOCKED_BY_MISSING_ENGINE | 3 | No picker. The sheet stops responding until the page is reloaded | FC-099 |
+| C-126 | J-58 Play a game | two characters | two players | Home > Games: Send Game Request, then Accept | Game table | BLOCKED_BY_MISSING_UI | 3 | The accept button and table are hidden. With FC-026 relaxed, Pazaak finishes only by reopening the table each turn | FC-026, FC-104 |
 
 ## Summary answers
 
@@ -147,7 +150,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Works for the GM, not players | Drawing weapons, applying damage, resting to recover Force powers, building followers, sending credits to the other side |
 | Works for NPCs, not characters | None found |
 | Vehicle and droid gaps | Shipyard, Droid Garage, buying a vehicle, turn controls, ship weapons, droid weapons |
-| Cannot be finished | C-06, C-09, C-10, C-11, C-13, C-14, C-15, C-16, C-17, C-18, C-20, C-21, C-23, C-24, C-25, C-26, C-28, C-30, C-31, C-32, C-34, C-36, C-38, C-44, C-46, C-48, C-49, C-55, C-57, C-61, C-65, C-66, C-67, C-68, C-69, C-71, C-72, C-74, C-75, C-76, C-77, C-78, C-80, C-88, C-89, C-90, C-91, C-94, C-96, C-97, C-98, C-99, C-100, C-101, C-105, C-106, C-107, C-108, C-111, C-112, C-113, C-115, C-117, C-120, C-121, C-122 |
+| Cannot be finished | C-06, C-09, C-10, C-11, C-13, C-14, C-15, C-16, C-17, C-18, C-20, C-21, C-23, C-24, C-25, C-26, C-28, C-30, C-31, C-32, C-34, C-36, C-38, C-44, C-46, C-48, C-49, C-55, C-57, C-61, C-65, C-66, C-67, C-68, C-69, C-71, C-72, C-74, C-75, C-76, C-77, C-78, C-80, C-88, C-89, C-90, C-91, C-94, C-96, C-97, C-98, C-99, C-100, C-101, C-105, C-106, C-107, C-108, C-111, C-112, C-113, C-115, C-117, C-120, C-121, C-122, C-124, C-125, C-126 |
 | No safe route to the GM | Sales, approval purchases, Force rest, drawing a weapon |
 | Causes behind most of it | No player-to-GM route (RC-1), the sheet dropping repeated data (RC-7), published records missing a field (RC-8) |
 
@@ -155,8 +158,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Kind | Routes |
 |---|---|
-| CONTEXT_FINALIZATION_MISSING | 24 |
-| CONTEXT_PERMISSION_FAILURE | 11 |
+| CONTEXT_FINALIZATION_MISSING | 25 |
+| CONTEXT_PERMISSION_FAILURE | 12 |
 | CONTEXT_LEGACY_ROUTE | 9 |
 | CONTEXT_ENTRY_MISSING | 9 |
 | CONTEXT_PAYMENT_MISMATCH | 6 |
@@ -164,6 +167,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | CONTEXT_CHECKOUT_MISSING | 4 |
 | CONTEXT_ACTOR_MISMATCH | 4 |
 | CONTEXT_RECIPIENT_MISMATCH | 3 |
-| CONTEXT_UI_DIVERGENCE | 1 |
+| CONTEXT_UI_DIVERGENCE | 2 |
 | CONTEXT_LOST_ON_LAUNCH | 1 |
 | CONTEXT_PERSISTENCE_FAILURE | 1 |

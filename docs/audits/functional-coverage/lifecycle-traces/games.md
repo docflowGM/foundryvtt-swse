@@ -35,14 +35,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/games/games/pazaak/pazaak-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | With FC-026 relaxed: deck locked, dealt, Stand works. |
+| Success | With FC-026 relaxed: played to a result by two people. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 6 test files run its authority, 0 only read its source |
-| Still open | No finished game after 12 turns of waiting. Stake taken once; Cancel returns it. |
-| Findings | FC-026 |
+| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 0 only read its source |
+| Still open | The other person must reopen the table to see each move. A stake on an invitation is not taken. |
+| Findings | FC-026, FC-089, FC-104 |
 
 ## GAM-sabacc: Play Sabacc
 
@@ -61,8 +61,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 4 test files run its authority, 1 only read its source |
-| Still open | Locks up after Stand or Pass; Cancel returns the stake. |
-| Findings | FC-026, FC-056 |
+| Still open | Locks up after Stand or Pass, also with two people; Cancel returns the stake. |
+| Findings | FC-026, FC-056, FC-104 |
 
 ## GAM-dejarik: Play Dejarik
 
@@ -95,11 +95,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/games/games/hintaro/hintaro-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once. After the GM dropped out and the player reloaded, the game was finished and paid 30, once. |
+| Success | With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once. After the GM dropped out and the player reloaded, the game was finished and paid 30, once. Two people finished a round. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 4 test files run its authority, 1 only read its source |
-| Still open | Two people at one table. |
-| Findings | FC-026, FC-097 |
+| Still open | The other person must reopen the table to see each move. |
+| Findings | FC-026, FC-097, FC-104 |

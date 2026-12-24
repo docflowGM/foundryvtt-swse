@@ -57,9 +57,15 @@ Each settles a P0 or a question the emulator cannot answer.
 | 45 | FC-095 | GM and player apply 10 damage to one character at the same moment, several times | Some hits are missing from the total |  |  |  |  |
 | 46 | FC-097 | GM logs out. Player accepts a waiting transfer | Nothing changes and nothing is said |  |  |  |  |
 | 47 | FC-098 | Player keeps Messenger open while the GM sends messages, then reloads | The Alerts badge changes only after the reload |  |  |  |  |
-| 48 | FC-094 | Run the welcome window (reset it in the console first). Click Minimize, drag the top edge, then look for Close and Begin the Session | Minimize and drag do nothing. Note whether Close and Begin the Session are visible |  |  |  |  |
-| 49 | FC-090 | Target a wounded ally, Skills > Treat Injury > First Aid, succeed | Success on the card, no healing |  |  |  |  |
-| 50 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
+| 48 | FC-099 (second route) | Player: open a character sheet and drop a background on it. Reload. Then drop the Force Training feat on it | The sheet stops responding both times |  |  |  |  |
+| 49 | FC-101 | GM gives a Store item a stock of 1. A player buys it | Refused: no permission to change a setting |  |  |  |  |
+| 50 | FC-102 | Test world only. A player confirms a purchase and closes the browser tab at once. Try several times, compare credits and items | Sometimes the credits are gone and there is no item |  |  |  |  |
+| 51 | FC-103 | Open the Abilities tab of a character | No Roll for Attributes button |  |  |  |  |
+| 52 | FC-104 | Needs FC-026 out of the way. Two players at one table; one moves | The other screen does not change until the table is reopened |  |  |  |  |
+| 53 | FC-105 | Open the roller, tick Dice Challenge, roll twice | NaN in the first column |  |  |  |  |
+| 54 | FC-094 | Run the welcome window (reset it in the console first). Click Minimize, drag the top edge, then look for Close and Begin the Session | Minimize and drag do nothing. Note whether Close and Begin the Session are visible |  |  |  |  |
+| 55 | FC-090 | Target a wounded ally, Skills > Treat Injury > First Aid, succeed | Success on the card, no healing |  |  |  |  |
+| 56 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
 
 ## Every function
 
@@ -73,7 +79,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | CHR-species | Choose species, variant and Near-Human traits | Home > Training | 3 | n/a |  |  |
 | CHR-attributes | Set ability scores | Home > Training | 3 | n/a |  |  |
 | CHR-class | Choose a class | Home > Training | 3 |  |  |  |
-| CHR-survey | Answer the mentor survey | Home > Training | 2 | n/a |  |  |
+| CHR-survey | Answer the mentor survey | Home > Training | 3 | n/a |  |  |
 | CHR-background | Choose background, homeworld or profession | Home > Training | 2 | n/a |  |  |
 | CHR-skills | Train skills | Home > Training | 2 | n/a |  |  |
 | CHR-languages | Choose languages | Home > Training | 3 | n/a |  |  |
@@ -177,13 +183,13 @@ Do the action once, repeat it, then reload Foundry and look again.
 | SOC-secret-notes | Send, decrypt and destroy secret notes | Messenger | 2 |  |  |  |
 | SOC-jobs | Track jobs and objectives | Messenger > Jobs | 3 |  |  |  |
 | SOC-decrypt | Decrypt an intercepted transmission | Messenger | 3 | n/a |  |  |
-| SOC-allies | Manage allies, bases, factions and intel | Home > Allies | 2 | n/a |  |  |
+| SOC-allies | Manage allies, bases, factions and intel | Home > Allies | 3 | n/a |  |  |
 | SOC-followers | Create, open, level and reassign followers and other NPC allies | Home > Allies | 3 |  |  |  |
 | SOC-mentor | Talk to a mentor in the Mentor app | Sheet > Mentor | 2 | n/a |  |  |
 | SOC-atlas | Browse the Atlas and investigate leads | None | 2 | n/a |  |  |
 | SOC-asset-bay | Manage owned ships in the Asset Bay | Vehicle > Shipyard | 2 | n/a |  |  |
 | GAM-lobby | Start, join and close games | Home > Games | 3 | n/a |  |  |
-| GAM-pazaak | Play Pazaak | Home > Games | 2 | n/a |  |  |
+| GAM-pazaak | Play Pazaak | Home > Games | 3 | n/a |  |  |
 | GAM-sabacc | Play Sabacc | Home > Games | 2 | n/a |  |  |
 | GAM-dejarik | Play Dejarik | Home > Games | 3 | n/a |  |  |
 | GAM-hintaro | Play Hintaro | Home > Games | 3 | n/a |  |  |
@@ -194,7 +200,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | GMT-intel | Create and release intel | Datapad | 3 |  | n/a |  |
 | GMT-locations | Manage locations, scenes and leads | Datapad | 2 |  | n/a |  |
 | GMT-house-rules | Change house rules | Datapad > House Rules | 2 |  | n/a |  |
-| GMT-world-settings | Change world settings that take effect | Datapad > House Rules | 2 |  | n/a |  |
+| GMT-world-settings | Change world settings that take effect | Datapad > House Rules | 3 |  | n/a |  |
 | GMT-npc | Run NPC stat blocks: attack, damage, add weapons | NPC sheet | 2 |  | n/a |  |
 | GMT-npc-repair | Advance, normalize or revert an NPC | Compendium, NPC sheet | 3 |  | n/a |  |
 | GMT-npc-import | Import NPCs and templates | Compendium, NPC sheet | 2 |  | n/a |  |

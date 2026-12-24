@@ -11,7 +11,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-03 | Create a droid, Nonheroic or profile character | both | Home > Training | Partly | A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end | Not proven | PARTIALLY_COMPLETE | FC-028, FC-051, FC-052 |
 | J-04 | Level up | player | Sheet > Level Up | Yes | Completes for a character when finished in one sitting. Closing halfway loses the choices | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-096, FC-004, FC-016, FC-047 |
 | J-05 | Gain Force powers, techniques, secrets or maneuvers | player | Level-up steps | Partly | Powers, techniques and secrets complete. Maneuvers can be over-chosen | Not proven | PARTIALLY_COMPLETE | FC-011, FC-055, FC-026 |
-| J-06 | Add a feat or talent outside level-up | both | Talents tab | Partly | A blank custom feat or talent is added. Picking a published one freezes the sheet. Custom Tree is silent, or saves on the character whose token is selected | Not proven | PARTIALLY_COMPLETE | FC-099, FC-074 |
+| J-06 | Add a feat or talent outside level-up | both | Talents tab | Partly | A blank custom feat or talent is added. Picking a published one, or gaining Force Training, freezes the sheet. Custom Tree is silent, or saves on the character whose token is selected | Not proven | PARTIALLY_COMPLETE | FC-099, FC-074 |
 | J-07 | Earn experience | both | Overview tab | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-08 | Track hit points and condition | both | Overview tab | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-095 |
 | J-09 | Catch a Second Wind | player | Overview tab | Partly | Works outside a fight. In a fight it is always refused | Seen after reload | PARTIALLY_COMPLETE | FC-085, FC-086 |
@@ -51,7 +51,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-43 | Buy a droid | player | Store > Droids | No | Refused by default | Seen after reload | BLOCKED_BY_PERMISSIONS | FC-027 |
 | J-44 | Modify a droid | both | Droid > Systems > Open Garage | No | Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet | Seen after reload | BLOCKED_BY_MISSING_ENGINE | FC-028, FC-023, FC-066, FC-076, FC-077 |
 | J-45 | Turn a stock droid into a playable one | both | No way in | No | Cannot find it | Not proven | BLOCKED_BY_MISSING_UI | FC-007 |
-| J-46 | Buy equipment | player | Home > Store | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
+| J-46 | Buy equipment | player | Home > Store | Yes | Completes for goods without a stock limit | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-101, FC-102 |
 | J-47 | Buy something that needs approval | player | Store | No | Expected to be refused by default | Seen after reload | BLOCKED_BY_GM_HANDOFF | FC-025 |
 | J-48 | Sell equipment | player | Store > Sell | No | Nothing happens, no message | Not proven | BLOCKED_BY_GM_HANDOFF | FC-025, FC-039 |
 | J-49 | Send credits to another person | both | Holonet conversation | Partly | GM to player and player to player work; player to GM cannot | Seen after reload | PARTIALLY_COMPLETE | FC-044, FC-097 |
@@ -63,7 +63,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-55 | Gain and build a follower | player | Home > Allies | No | All steps done, then it fails | Not proven | BLOCKED_BY_PERMISSIONS | FC-027, FC-043 |
 | J-56 | Talk to a mentor | player | Sheet > Mentor | Partly | Eight buttons do nothing; the chat window is empty | Not proven | PARTIALLY_COMPLETE | FC-006, FC-057 |
 | J-57 | Explore the Atlas | player | No way in | No | Cannot find it | Not proven | BLOCKED_BY_MISSING_UI | FC-010 |
-| J-58 | Play a game | player | Home > Games | No | Table starts, but nothing leads to it. Sabacc also locks up. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake | Seen after reload | BLOCKED_BY_MISSING_UI | FC-026, FC-056, FC-082, FC-089 |
+| J-58 | Play a game | player | Home > Games | No | Table starts, but nothing leads to it. Sabacc also locks up. With two people, each must reopen the table to see the other move. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake | Seen after reload | BLOCKED_BY_MISSING_UI | FC-026, FC-104, FC-056, FC-082, FC-089 |
 | J-59 | Heal, harm and rest the party | gm | Datapad > Healing | Partly | Rests report 0 recovered | Not proven | PARTIALLY_COMPLETE | FC-045 |
 | J-60 | Tell the players something | gm | Datapad > Bulletin | Yes | Completes | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-61 | Prepare factions, intel and locations | gm | Datapad | Partly | All three save. GM-only intel is announced as released | Seen after reload | PARTIALLY_COMPLETE | FC-010, FC-065 |
@@ -71,7 +71,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-63 | Bring in or adjust an NPC | gm | Compendium, NPC sheet | Partly | Normalize and approval work; the importer always fails, and so does NPC Level-Up and its undo | Not proven | PARTIALLY_COMPLETE | FC-072, FC-100, FC-024, FC-050, FC-057, FC-061 |
 | J-64 | Set house rules and world settings | gm | Datapad > House Rules | Partly | Saved, but some rules are read by nothing | Not proven | PARTIALLY_COMPLETE | FC-004, FC-013, FC-014, FC-015 |
 | J-65 | Run a skill challenge | gm | Datapad > Skill Challenges | Yes | Completes | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
-| J-66 | Roll dice or type a command | both | Canvas tool, chat | Partly | Dice Console works; twelve typed commands do not exist | Not proven | PARTIALLY_COMPLETE | FC-017, FC-068 |
+| J-66 | Roll dice or type a command | both | Canvas tool, chat | Partly | Dice Console works; twelve typed commands do not exist | Not proven | PARTIALLY_COMPLETE | FC-105, FC-017, FC-068 |
 
 ## Classifications
 

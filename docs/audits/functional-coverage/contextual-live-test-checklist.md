@@ -129,3 +129,6 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-121 | Add a feat or talent outside level-up | character | owning player | Talents tab: Add Talent or Add Feat > Pick from Compendium | Item owned and its effect counted |  |  |  |
 | C-122 | Level up | NPC | GM | NPC sheet, GM tab: Open NPC Level-Up > Heroic or Nonheroic | Level, feats, talents and hit points updated and kept |  |  |  |
 | C-123 | Give an item or asset to another character | character | owning player, no GM connected | Messenger: Accept Items or Deposit | Item in one inventory only |  |  |  |
+| C-124 | Buy equipment | character | owning player | Store: Item with a stock limit | Paid once, item delivered, receipt written |  |  |  |
+| C-125 | Add a feat or talent outside level-up | character | owning player | Character sheet: Drop a background, or gain Force Training | Item owned and its effect counted |  |  |  |
+| C-126 | Play a game | two characters | two players | Home > Games: Send Game Request, then Accept | Game played to a result, stakes settled once |  |  |  |

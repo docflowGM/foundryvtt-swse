@@ -107,7 +107,7 @@
     "CHR-species: Species chosen and present after reload.",
     "CHR-attributes: Scores assigned and locked, kept after reload.",
     "CHR-class: Class item granted at the end.",
-    "CHR-survey: Skip Interview moves on.",
+    "CHR-survey: Every question answered and finished; creation moves on to Background. Skip Interview works too.",
     "CHR-background: Background and its choice window complete.",
     "CHR-skills: Training can be selected.",
     "CHR-languages: Languages picked in character creation were saved on the finished character.",
@@ -395,20 +395,21 @@
     "PRG-custom-tree: With the right token selected the tree is saved, pending GM approval."
    ],
    "failingStage": "Pick from Compendium",
-   "playerExperience": "A blank custom feat or talent is added. Picking a published one freezes the sheet. Custom Tree is silent, or saves on the character whose token is selected",
+   "playerExperience": "A blank custom feat or talent is added. Picking a published one, or gaining Force Training, freezes the sheet. Custom Tree is silent, or saves on the character whose token is selected",
    "confirmedBroken": [
     "FC-099",
     "FC-074"
    ],
    "unverified": null,
    "reproduction": [
-    "Talents tab, Add Talent, Pick from Compendium: nothing appears. Click the Gear tab: nothing. Close, reopen: nothing until a reload. Five launches tried: the four that name a step freeze, the one that does not works.",
+    "Talents tab, Add Talent, Pick from Compendium: nothing appears. Click the Gear tab: nothing. Close, reopen: nothing until a reload. Nine launches tried: seven freeze. Plain Level Up and the general feat step do not.",
     "On Kira's sheet: no token, nothing; Bolla's token selected, the tree is saved on Bolla; own token, it opens and saves as \"pending GM approval\", but the Talents tab does not list it."
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": [
     "C-90",
-    "C-121"
+    "C-121",
+    "C-125"
    ]
   },
   {
@@ -2352,7 +2353,8 @@
    "requiredPermissions": [
     "Owner",
     "GM",
-    "None"
+    "None",
+    "Modify World Settings"
    ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Paid once, item delivered, receipt written",
@@ -2375,10 +2377,16 @@
     "STO-receipt: Purchase receipt posted."
    ],
    "failingStage": null,
-   "playerExperience": "Completes",
-   "confirmedBroken": [],
+   "playerExperience": "Completes for goods without a stock limit",
+   "confirmedBroken": [
+    "FC-101",
+    "FC-102"
+   ],
    "unverified": "Using the bought weapon (see J-14)",
-   "reproduction": [],
+   "reproduction": [
+    "GM sets a stock of 1 on a listing. Player adds it to the cart and confirms.",
+    "The buying client was closed after a set number of saves. After 1 or 2: nothing changed. After 3 or 4: credits gone, no item. After 5 or more: both. Repeated at a network address with the same result."
+   ],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
    "contexts": [
     "C-01",
@@ -2395,7 +2403,8 @@
     "C-54",
     "C-55",
     "C-91",
-    "C-92"
+    "C-92",
+    "C-124"
    ]
   },
   {
@@ -2860,7 +2869,7 @@
    "evidenceLevel": 3,
    "evidence": [
     "SOC-followers: GM builds a follower; the player owns it with 15 hit points and 1,200 credits.",
-    "SOC-allies: Allies opens for player and GM."
+    "SOC-allies: Allies opens for player and GM. Fire moves an ally to Previously Hired and Rehire brings it back, for both."
    ],
    "failingStage": "Confirm",
    "playerExperience": "All steps done, then it fails",
@@ -2968,7 +2977,8 @@
    "initialEntry": "Home > Games",
    "applications": [
     "Table",
-    "Escrow service, run directly"
+    "Escrow service, run directly",
+    "Game table"
    ],
    "functionIds": [
     "GAM-lobby",
@@ -3006,15 +3016,16 @@
    "evidenceLevel": 3,
    "evidence": [
     "GAM-lobby: The GM client creates the table and the player receives it. An open table and its stake are the same in a fresh client.",
-    "GAM-pazaak: With FC-026 relaxed: deck locked, dealt, Stand works.",
+    "GAM-pazaak: With FC-026 relaxed: played to a result by two people.",
     "GAM-sabacc: With FC-026 relaxed: bet, draw and stand work. Stake taken once.",
     "GAM-dejarik: With FC-026 relaxed: played to a result.",
-    "GAM-hintaro: With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once. After the GM dropped out and the player reloaded, the game was finished and paid 30, once."
+    "GAM-hintaro: With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once. After the GM dropped out and the player reloaded, the game was finished and paid 30, once. Two people finished a round."
    ],
    "failingStage": "Open the table",
-   "playerExperience": "Table starts, but nothing leads to it. Sabacc also locks up. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake",
+   "playerExperience": "Table starts, but nothing leads to it. Sabacc also locks up. With two people, each must reopen the table to see the other move. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake",
    "confirmedBroken": [
     "FC-026",
+    "FC-104",
     "FC-056",
     "FC-082",
     "FC-089"
@@ -3022,6 +3033,7 @@
    "unverified": "A finished Pazaak game",
    "reproduction": [
     "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
+    "With FC-026 relaxed: invite a second player to Hintaro, accept, deal, let one person check. The other's data says it is their turn; the screen shows nothing.",
     "Seen in 3 of 4 games, with FC-026 relaxed so the table could open.",
     "Turn on credit wagers, set up Dejarik with a buy-in, start: credits unchanged, stake mode none.",
     "GM invites the player to Pazaak for 50. Player: Messenger > Accept Invite. Table active, 5,000 credits unchanged. The same table with the type \"credits\" is recognized as staked."
@@ -3034,7 +3046,8 @@
     "C-103",
     "C-104",
     "C-105",
-    "C-111"
+    "C-111",
+    "C-126"
    ]
   },
   {
@@ -3314,10 +3327,10 @@
     "Not executed"
    ],
    "persistence": [],
-   "evidenceLevel": 2,
+   "evidenceLevel": 3,
    "evidence": [
     "GMT-house-rules: A switch is saved at once.",
-    "GMT-world-settings: Both risky rollout choices were run: level-up from an open sheet still works."
+    "GMT-world-settings: All 236 on/off, number and choice settings shown to the GM were changed, read back and restored without an error. Both risky rollout choices were run: level-up from an open sheet still works."
    ],
    "failingStage": "Effect",
    "playerExperience": "Saved, but some rules are read by nothing",
@@ -3403,17 +3416,19 @@
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "WLD-dice: Console opens and its roll reaches chat.",
+    "WLD-dice: Console opens and its roll reaches chat. A dice challenge adds up, and its summary is posted.",
     "WLD-commands: /skill and /dice are taken; /roll is left to Foundry."
    ],
    "failingStage": "Older commands",
    "playerExperience": "Dice Console works; twelve typed commands do not exist",
    "confirmedBroken": [
+    "FC-105",
     "FC-017",
     "FC-068"
    ],
    "unverified": "Each subcommand",
    "reproduction": [
+    "Open the roller, tick Dice Challenge, roll twice.",
     "Search for callers: only the definition."
    ],
    "classification": "PARTIALLY_COMPLETE",

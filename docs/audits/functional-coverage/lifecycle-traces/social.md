@@ -115,13 +115,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/AlliesSurfaceController.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Allies opens for player and GM. |
+| Success | Allies opens for player and GM. Fire moves an ally to Previously Hired and Rehire brings it back, for both. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 1 only read its source |
-| Still open | Link accepts an empty name. Fire and dismiss not run. |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 1 only read its source |
+| Still open | Link accepts an empty name. |
 | Findings | none |
 
 ## SOC-followers: Create, open, level and reassign followers and other NPC allies

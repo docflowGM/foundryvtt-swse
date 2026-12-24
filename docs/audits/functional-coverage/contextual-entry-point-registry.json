@@ -3596,7 +3596,7 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "Talents tab, Add Talent, Pick from Compendium: nothing appears. Click the Gear tab: nothing. Close, reopen: nothing until a reload. Five launches tried: the four that name a step freeze, the one that does not works."
+    "Talents tab, Add Talent, Pick from Compendium: nothing appears. Click the Gear tab: nothing. Close, reopen: nothing until a reload. Nine launches tried: seven freeze. Plain Level Up and the general feat step do not."
    ]
   },
   {
@@ -3663,6 +3663,103 @@
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
     "Offer 200 credits, disconnect the GM, press Deposit: no change and no message. GM returns: still nothing. Deposit again: paid once."
+   ]
+  },
+  {
+   "contextId": "C-124",
+   "journeyId": "J-46",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Store",
+   "entryControl": "Item with a stock limit",
+   "launchedApplication": "Store in the sheet",
+   "payingActor": "none",
+   "receivingActor": "none",
+   "requiredPermissions": "Modify World Settings",
+   "completionStatus": "BLOCKED_BY_PERMISSIONS",
+   "evidenceLevel": 3,
+   "actualFinalState": "Refused at the last step, nothing charged. The GM can buy it",
+   "defectKinds": "CONTEXT_PERMISSION_FAILURE",
+   "confirmedBlockers": [
+    "FC-101"
+   ],
+   "canonicalWorkflow": "Buy equipment",
+   "transactionAuthority": [
+    "scripts/ui/shell/StoreSurfaceController.js",
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/chat/store-receipt-chat.js"
+   ],
+   "expectedFinalState": "Paid once, item delivered, receipt written",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "GM sets a stock of 1 on a listing. Player adds it to the cart and confirms."
+   ]
+  },
+  {
+   "contextId": "C-125",
+   "journeyId": "J-06",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Character sheet",
+   "entryControl": "Drop a background, or gain Force Training",
+   "launchedApplication": "None: the sheet freezes",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "No picker. The sheet stops responding until the page is reloaded",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-099"
+   ],
+   "canonicalWorkflow": "Add a feat or talent outside level-up",
+   "transactionAuthority": [
+    "scripts/engine/progression/utils/acquisition-authority.js",
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-workbench.js",
+    "scripts/apps/force-tradition/custom-force-tradition-wizard.js"
+   ],
+   "expectedFinalState": "Item owned and its effect counted",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Talents tab, Add Talent, Pick from Compendium: nothing appears. Click the Gear tab: nothing. Close, reopen: nothing until a reload. Nine launches tried: seven freeze. Plain Level Up and the general feat step do not."
+   ]
+  },
+  {
+   "contextId": "C-126",
+   "journeyId": "J-58",
+   "actorType": "two characters",
+   "actingUserRole": "two players",
+   "entryApplication": "Home > Games",
+   "entryControl": "Send Game Request, then Accept",
+   "launchedApplication": "Game table",
+   "payingActor": "",
+   "receivingActor": "",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_UI",
+   "evidenceLevel": 3,
+   "actualFinalState": "The accept button and table are hidden. With FC-026 relaxed, Pazaak finishes only by reopening the table each turn",
+   "defectKinds": "CONTEXT_UI_DIVERGENCE",
+   "confirmedBlockers": [
+    "FC-026",
+    "FC-104"
+   ],
+   "canonicalWorkflow": "Play a game",
+   "transactionAuthority": [
+    "scripts/ui/shell/GamesSurfaceController.js",
+    "scripts/games/games/pazaak/pazaak-engine.js",
+    "scripts/games/games/sabacc/sabacc-engine.js",
+    "scripts/games/games/dejarik/dejarik-engine.js",
+    "scripts/games/games/hintaro/hintaro-engine.js"
+   ],
+   "expectedFinalState": "Game played to a result, stakes settled once",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
+    "With FC-026 relaxed: invite a second player to Hintaro, accept, deal, let one person check. The other's data says it is their turn; the screen shows nothing."
    ]
   }
  ]

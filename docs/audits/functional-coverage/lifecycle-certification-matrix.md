@@ -14,9 +14,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | CHR-resume | Resume or restart an unfinished draft | 3 | INTEGRATION_SUPPORTED | Draft reopened at the same step, also in a fresh client after the first one closed halfway. |  |  | J-02 |
 | CHR-navigate | Move between steps and steer the browser panels | 3 | DEFECT_CONFIRMED | All 11 steps walked with Next, from opening to summary. | Skills allows Next with training left. | FC-046 | J-01 |
 | CHR-species | Choose species, variant and Near-Human traits | 3 | DEFECT_CONFIRMED | Species chosen and present after reload. | Console reports a missing item on each redraw. Near-Human cannot be finished. | FC-080 | J-01 |
-| CHR-attributes | Set ability scores | 3 | DEFECT_CONFIRMED | Scores assigned and locked, kept after reload. | Asking the GM for another method is expected to fail for a player (FC-025); not run. | FC-046 | J-01 |
+| CHR-attributes | Set ability scores | 3 | DEFECT_CONFIRMED | Scores assigned and locked, kept after reload. | Roll for Attributes never appears on the sheet. Asking the GM for another method is expected to fail for a player (FC-025); not run. | FC-046, FC-103 | J-01 |
 | CHR-class | Choose a class | 3 | INTEGRATION_SUPPORTED | Class item granted at the end. |  |  | J-01 |
-| CHR-survey | Answer the mentor survey | 2 | BEHAVIORALLY_SUPPORTED | Skip Interview moves on. | Answering it was not run. |  | J-01 |
+| CHR-survey | Answer the mentor survey | 3 | INTEGRATION_SUPPORTED | Every question answered and finished; creation moves on to Background. Skip Interview works too. |  |  | J-01 |
 | CHR-background | Choose background, homeworld or profession | 2 | BEHAVIORALLY_SUPPORTED | Background and its choice window complete. | The final grant was not checked. |  | J-01 |
 | CHR-skills | Train skills | 2 | DEFECT_CONFIRMED | Training can be selected. | A character can leave the step with training unspent. | FC-046 | J-01 |
 | CHR-languages | Choose languages | 3 | INTEGRATION_SUPPORTED | Languages picked in character creation were saved on the finished character. | A finished character has no language control (FC-016). | FC-016 | J-01 |
@@ -37,7 +37,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | PRG-force-secrets | Select Force secrets | 3 | INTEGRATION_SUPPORTED | Chosen on level-up and owned. | Its effect is text only (FC-011). |  | J-05 |
 | PRG-force-techniques | Select Force techniques | 3 | INTEGRATION_SUPPORTED | Chosen on level-up and owned. | Its effect is text only (FC-011). |  | J-05 |
 | PRG-starship-maneuvers | Select starship maneuvers | 3 | DEFECT_CONFIRMED | Chosen on level-up and owned. | Limit not enforced. | FC-055, FC-026 | J-05 |
-| PRG-sheet-advancement | Add or remove feats and talents from the sheet | 3 | DEFECT_CONFIRMED | Add Custom adds a blank feat or talent. The cross removes a feat at once. | Pick from Compendium freezes the sheet. | FC-099 | J-06 |
+| PRG-sheet-advancement | Add or remove feats and talents from the sheet | 3 | DEFECT_CONFIRMED | Add Custom adds a blank feat or talent. The cross removes a feat at once. | Pick from Compendium, a dropped background and Force Training freeze the sheet. | FC-099 | J-06 |
 | PRG-xp | Award or enter experience | 3 | INTEGRATION_SUPPORTED | Experience added and kept. Zero is refused with a message. |  |  | J-07 |
 | PRG-review | Validation report, progress review and ability-increase receipts | 2 | BEHAVIORALLY_SUPPORTED | Progress review opens; Choose Feat jumps to the right step. | Ability increase receipt not run. |  | J-04 |
 | PRG-suggestions | Ask a mentor what to pick | 2 | BEHAVIORALLY_SUPPORTED | Ask Mentor in level-up shows ranked picks with reasons. | Whether Choose selects the class was not established. |  | J-04 |
@@ -49,9 +49,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 |---|---|---|---|---|---|---|---|
 | SHT-tabs | Open the sheet, switch tabs, refresh and use help mode | 3 | DEFECT_CONFIRMED | All tabs open for character, follower, droid, NPC and vehicle. | Vehicle leaves Operations after a redraw. | FC-030, FC-035 | J-08 |
 | SHT-ability-roll | Roll an ability check | 2 | DEFECT_CONFIRMED | Dialog, roll and chat card. | Card says "DC null". The controls are missing on vehicles. | FC-026, FC-046 | J-31 |
-| SHT-condition | Move the condition track and mark conditions persistent | 3 | INTEGRATION_SUPPORTED | Steps up and down and the persistent mark are kept. |  |  | J-08 |
+| SHT-condition | Move the condition track and mark conditions persistent | 3 | DEFECT_CONFIRMED | Steps up and down and the persistent mark are kept. | Two steps at the same moment move one. | FC-095 | J-08 |
 | SHT-hp | Edit hit points | 3 | DEFECT_CONFIRMED | Typed values kept. | Two changes at the same moment: one is lost. | FC-095 | J-08 |
-| SHT-force-points | Spend and regain Force Points | 3 | INTEGRATION_SUPPORTED | Spent to zero and restored; empty is refused. |  |  | J-10 |
+| SHT-force-points | Spend and regain Force Points | 3 | DEFECT_CONFIRMED | Spent to zero and restored; empty is refused. | Two presses on two screens at once move one point. | FC-095 | J-10 |
 | SHT-destiny | Spend a Destiny Point for its published effects | 2 | BEHAVIORALLY_SUPPORTED | Searched every tab as owner and GM: no control. |  | FC-009 | J-11 |
 | SHT-temp-hp | Set temporary hit points | 2 | BEHAVIORALLY_SUPPORTED | Searched every tab: no control. The /temphp command is never registered. |  | FC-016, FC-068 | J-12 |
 | SHT-dark-side | Track the Dark Side Score | 3 | INTEGRATION_SUPPORTED | GM changes it. Players are refused by policy. |  |  | J-12 |
@@ -154,7 +154,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
 | STO-browse | Browse the store | 3 | DEFECT_CONFIRMED | Opens from Home for character, follower and droid. | Older Store opens from Gear on followers and NPCs. | FC-042 | J-46 |
-| STO-buy | Fill a cart and check out | 3 | DEFECT_CONFIRMED | Charged once even on three quick clicks, delivered once. Return to cart costs nothing. Too expensive is refused. | Vehicles refused, also for the GM. Droids need Create New Actors. | FC-025, FC-027, FC-041 | J-41, J-43, J-46, J-47 |
+| STO-buy | Fill a cart and check out | 3 | DEFECT_CONFIRMED | Charged once even on three quick clicks, delivered once. Return to cart costs nothing. Too expensive is refused. | Vehicles refused, also for the GM. Droids need Create New Actors. Players cannot buy limited stock. A client lost halfway pays and receives nothing. | FC-025, FC-027, FC-041, FC-101, FC-102 | J-41, J-43, J-46, J-47 |
 | STO-sell | Sell an item | 3 | DEFECT_CONFIRMED | With Modify World Settings: request stored, GM appraises 180, paid once, item gone. | Refused silently by default. | FC-025 | J-48 |
 | STO-approve | Approve, price or refuse store requests | 3 | DEFECT_CONFIRMED | GM approves and denies a sale, with receipt. | Approvals screen says the queue is clear. | FC-025, FC-039 | J-47, J-48 |
 | STO-dashboard | Review and reverse transactions | 3 | DEFECT_CONFIRMED | Screen draws while empty. With FC-038 lifted, Rollback returns 40 credits, removes both items and is not offered again. A player is refused. | Fails to draw after the first transaction; category switches do not save. | FC-021, FC-037, FC-038, FC-064 | J-51 |
@@ -170,7 +170,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | SOC-secret-notes | Send, decrypt and destroy secret notes | 2 | DEFECT_CONFIRMED | GM note is delivered. | The player gets no way to read it. | FC-058 | J-53 |
 | SOC-jobs | Track jobs and objectives | 3 | DEFECT_CONFIRMED | Submit, approve, settle: the first payout is right. | Pays again on each click, also after a reload. Fails half way with a faction. Player sees no card. | FC-026, FC-062, FC-063 | J-54 |
 | SOC-decrypt | Decrypt an intercepted transmission | 3 | DEFECT_CONFIRMED | Inline codebreaking works for the player: two of seven parts after two rolls. | The full screen is dead. | FC-066 | J-53 |
-| SOC-allies | Manage allies, bases, factions and intel | 2 | BEHAVIORALLY_SUPPORTED | Allies opens for player and GM. | Link accepts an empty name. Fire and dismiss not run. |  | J-55 |
+| SOC-allies | Manage allies, bases, factions and intel | 3 | INTEGRATION_SUPPORTED | Allies opens for player and GM. Fire moves an ally to Previously Hired and Rehire brings it back, for both. | Link accepts an empty name. |  | J-55 |
 | SOC-followers | Create, open, level and reassign followers and other NPC allies | 3 | DEFECT_CONFIRMED | GM builds a follower; the player owns it with 15 hit points and 1,200 credits. | The player cannot finish the same build. | FC-027, FC-043 | J-55 |
 | SOC-mentor | Talk to a mentor in the Mentor app | 2 | DEFECT_CONFIRMED | Eight buttons pressed or searched for: dead. | Mentor chat window opens empty. | FC-006, FC-057 | J-56 |
 | SOC-atlas | Browse the Atlas and investigate leads | 2 | DEFECT_CONFIRMED | No tile or button for any of six actors. |  | FC-010, FC-066 | J-57 |
@@ -181,10 +181,10 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
 | GAM-lobby | Start, join and close games | 3 | DEFECT_CONFIRMED | The GM client creates the table and the player receives it. An open table and its stake are the same in a fresh client. | The lobby shows no active table and no Resume. An invited table starts, without its stake. With no GM connected, starting one is silently lost. | FC-026, FC-089, FC-097 | J-58 |
-| GAM-pazaak | Play Pazaak | 2 | DEFECT_CONFIRMED | With FC-026 relaxed: deck locked, dealt, Stand works. | No finished game after 12 turns of waiting. Stake taken once; Cancel returns it. | FC-026 | J-58 |
-| GAM-sabacc | Play Sabacc | 2 | DEFECT_CONFIRMED | With FC-026 relaxed: bet, draw and stand work. Stake taken once. | Locks up after Stand or Pass; Cancel returns the stake. | FC-026, FC-056 | J-58 |
+| GAM-pazaak | Play Pazaak | 3 | DEFECT_CONFIRMED | With FC-026 relaxed: played to a result by two people. | The other person must reopen the table to see each move. A stake on an invitation is not taken. | FC-026, FC-089, FC-104 | J-58 |
+| GAM-sabacc | Play Sabacc | 2 | DEFECT_CONFIRMED | With FC-026 relaxed: bet, draw and stand work. Stake taken once. | Locks up after Stand or Pass, also with two people; Cancel returns the stake. | FC-026, FC-056, FC-104 | J-58 |
 | GAM-dejarik | Play Dejarik | 3 | DEFECT_CONFIRMED | With FC-026 relaxed: played to a result. | The stake offered is ignored. | FC-026, FC-082 | J-58 |
-| GAM-hintaro | Play Hintaro | 3 | DEFECT_CONFIRMED | With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once. After the GM dropped out and the player reloaded, the game was finished and paid 30, once. | Two people at one table. | FC-026, FC-097 | J-58 |
+| GAM-hintaro | Play Hintaro | 3 | DEFECT_CONFIRMED | With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once. After the GM dropped out and the player reloaded, the game was finished and paid 30, once. Two people finished a round. | The other person must reopen the table to see each move. | FC-026, FC-097, FC-104 | J-58 |
 
 ## GM tools
 
@@ -197,7 +197,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | GMT-intel | Create and release intel | 3 | DEFECT_CONFIRMED | Released to a chosen player and shown in their locker. | GM-only intel is also announced as released. | FC-065 | J-61 |
 | GMT-locations | Manage locations, scenes and leads | 2 | BEHAVIORALLY_SUPPORTED | Location saved. | Showing it to players depends on FC-010. |  | J-61 |
 | GMT-house-rules | Change house rules | 2 | BEHAVIORALLY_SUPPORTED | A switch is saved at once. |  | FC-013, FC-014 | J-64 |
-| GMT-world-settings | Change world settings that take effect | 2 | DEFECT_CONFIRMED | Both risky rollout choices were run: level-up from an open sheet still works. | Most other settings were not run. | FC-004, FC-015, FC-072 | J-64 |
+| GMT-world-settings | Change world settings that take effect | 3 | DEFECT_CONFIRMED | All 236 on/off, number and choice settings shown to the GM were changed, read back and restored without an error. Both risky rollout choices were run: level-up from an open sheet still works. | What each setting changes in play. Text settings and those not shown. | FC-004, FC-015, FC-072 | J-64 |
 | GMT-npc | Run NPC stat blocks: attack, damage, add weapons | 2 | DEFECT_CONFIRMED | NPC sheet opens and unarmed attack works. | Weapons refused; name is blank. | FC-024, FC-035, FC-042 | J-62 |
 | GMT-npc-repair | Advance, normalize or revert an NPC | 3 | DEFECT_CONFIRMED | Safe normalize and GM approval work. | NPC Level-Up cannot start, and undo fails. | FC-072, FC-100 | J-63 |
 | GMT-npc-import | Import NPCs and templates | 2 | DEFECT_CONFIRMED | The importer throws when it is created. |  | FC-050, FC-061 | J-63 |
@@ -206,7 +206,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
-| WLD-dice | Roll dice in the Dice Console | 3 | INTEGRATION_SUPPORTED | Console opens and its roll reaches chat. |  |  | J-66 |
+| WLD-dice | Roll dice in the Dice Console | 3 | DEFECT_CONFIRMED | Console opens and its roll reaches chat. A dice challenge adds up, and its summary is posted. | The round number reads NaN. | FC-105 | J-66 |
 | WLD-commands | Type a chat command | 2 | BEHAVIORALLY_SUPPORTED | /skill and /dice are taken; /roll is left to Foundry. | Twelve older commands never registered. | FC-017, FC-068 | J-66 |
 | WLD-hotbar | Drag an item to the hotbar | 2 | DEFECT_CONFIRMED | Dropping a weapon creates a macro. Pressing it does nothing. | A poison item. | FC-088 | J-30 |
 | WLD-drop | Drag items and actors onto a sheet | 3 | INTEGRATION_SUPPORTED | Dropped items and feats are added, with a note when a rule is not met. | A player can add any item free this way; the system only advises. |  | J-30 |
