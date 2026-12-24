@@ -9,6 +9,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-03 | J-46 | follower | owning player | Gear tab: Store button | PARTIALLY_COMPLETE | Completes in the emulator: 1,500 paid, item delivered. Reported live: no way to check out | CONTEXT_UI_DIVERGENCE, CONTEXT_LEGACY_ROUTE | FC-042 |
 | C-05 | J-46 | NPC | GM | Gear tab: Store button | PARTIALLY_COMPLETE | A published NPC carries no credits; see the NPC with credits below | CONTEXT_LEGACY_ROUTE | FC-042 |
 | C-06 | J-46 | vehicle | owner or GM | Home: Store tile | BLOCKED_BY_MISSING_ENGINE | Store opens but nothing can be paid for | CONTEXT_PAYMENT_MISMATCH | FC-041 |
+| C-07 | J-39 | vehicle | owner | Vehicle sheet: Ammunition shortcut | PARTIALLY_COMPLETE | Purchase stays off and says why: not recorded as an owner | CONTEXT_LEGACY_ROUTE | FC-042 |
 | C-09 | J-43 | character | owning player | Store: Buy droid | BLOCKED_BY_PERMISSIONS | Refused by default; completes when granted | CONTEXT_PERMISSION_FAILURE | FC-027 |
 | C-10 | J-41 | character | owning player and GM | Store: New or Used | BLOCKED_BY_MISSING_ENGINE | Refused for both | CONTEXT_FINALIZATION_MISSING | FC-041 |
 | C-11 | J-48 | character | owning player | Store: Sell | BLOCKED_BY_GM_HANDOFF | No request stored, no message | CONTEXT_PERMISSION_FAILURE | FC-025 |
@@ -53,5 +54,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-74 | J-61 | player | GM | Datapad > Intel: Release while GM only | BROKEN_TRANSACTION | Announced, not delivered | CONTEXT_RECIPIENT_MISMATCH | FC-065 |
 | C-75 | J-63 | NPC | GM | Actor sidebar: Import NPC | BLOCKED_BY_MISSING_ENGINE | Error when the window is created | CONTEXT_FINALIZATION_MISSING | FC-061 |
 | C-80 | J-36 | character | owning player | Force tab: Alchemy Workbench | BLOCKED_BY_GM_HANDOFF | Force Point refused; the GM has no way to approve | CONTEXT_PERMISSION_FAILURE | FC-059 |
+| C-87 | J-08 | another player's character, limited access | player who does not own it | Sheet: Second Wind | PARTIALLY_COMPLETE | Sheet opens with live-looking buttons; the change is refused with a raw permission message and nothing changes | CONTEXT_PERMISSION_FAILURE |  |
 
 One repair should serve every route that shares a finding. No second Store, relay or stance panel is needed.

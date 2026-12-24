@@ -11,7 +11,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-001 | P0 | CONFIRMED | A failed "Apply Damage" click locks that damage for everyone | 2 | Fix |
 | FC-002 | P0 | HIGH-CONFIDENCE STATIC FINDING | Players cannot draw, stow or ready a weapon, so they cannot attack with it | 2 | Owner decision |
 | FC-024 | P0 | CONFIRMED | No published NPC can draw or fire its weapons, even for the GM | 2 | Fix |
-| FC-025 | P0 | CONFIRMED | Player requests for GM approval never reach the GM | 3 | Owner decision |
+| FC-025 | P0 | CONFIRMED | Player requests for GM approval never reach the GM | 2 | Owner decision |
 | FC-026 | P0 | CONFIRMED | The sheet drops anything its data mentions twice, so buttons and lists vanish | 4 | Fix |
 | FC-063 | P0 | CONFIRMED | Every click on a job payout pays the full amount again | 1 | Fix |
 | FC-003 | P1 | LIVE-TEST REQUIRED | Player actions that change someone else's actor have no GM relay | 5 | Owner decision |
@@ -75,7 +75,8 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-046 | P3 | CONFIRMED | Placeholder text reaches players | 2 | Fix |
 | FC-047 | P3 | CONFIRMED | A feat can be picked that has no legal choice to finish it | 1 | Fix |
 | FC-049 | P3 | LIVE-TEST REQUIRED | The sidebar Store with no actor always says a purchase is in progress | 0 | Fix |
-| FC-053 | P3 | CONFIRMED | Roll cards show "DC null", "DC ?" and raw markup | 1 | Fix |
+| FC-053 | P3 | CONFIRMED | Roll cards show "DC null", "DC ?" and raw markup | 2 | Fix |
+| FC-069 | P3 | CONFIRMED | Firing a torpedo at a character shows only an internal code | 1 | Fix |
 
 ## Phase 2 and 3 defects in detail
 
@@ -342,7 +343,7 @@ Cards print missing difficulty values as words, and "&nbsp;" and "<br/>" as text
 
 - **Done and seen:** Roll a skill: "DC null". Roll a full attack: "&nbsp;" is visible.
 - **Where:** `scripts/ui/chat/chat-interaction-bridge.js`
-- **Affected functions and activities:** CMB-full-attack, CMB-reactions, J-15
+- **Affected functions and activities:** CMB-full-attack, CMB-reactions, VEH-crew-action, J-15, J-37
 - **Kind:** MISLEADING FEEDBACK
 - **Who and where:** Everyone, chat
 - **Failure boundary:** The roll is right. Its text is not.
@@ -560,6 +561,20 @@ Force Push, Force Move, Force Sense, Slice Terminal, Deploy Gadget, Aim and Full
 - **Evidence:** STATIC_TRACED
 - **Still to examine:** Whether they are meant to stay. Some write fields directly and /rollswse is a stub.
 
+### FC-069 (P3, CONFIRMED): Firing a torpedo at a character shows only an internal code
+
+The attack is refused, and nothing is spent, but the message is "STOCK_AREA_CHARACTER_SCALE_AREA_NOT_IMPLEMENTED". The refusal itself is a deliberate limit.
+
+- **Done and seen:** X-wing, GM configures the launcher, target a character, press Fire Weapon.
+- **Where:** `scripts/sheets/v2/vehicle-actor-sheet.js`
+- **Affected functions and activities:** VEH-ordnance, J-38
+- **Kind:** MISLEADING FEEDBACK
+- **Who and where:** Owner and GM, ship with a configured launcher
+- **Failure boundary:** The launcher is set up and loaded. Fire is refused with a code instead of a sentence.
+- **Cause:** CONFIRMED ROOT CAUSE: the reason code is shown as it is.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** A torpedo fired at another ship.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -573,7 +588,7 @@ Force Push, Force Move, Force Sense, Slice Terminal, Deploy Gadget, Aim and Full
 | RC-7 The sheet removes data the templates need | FC-026, FC-035 |
 | RC-8 Published records miss a field the engines require | FC-024, FC-028, FC-032 |
 | RC-9 An older route stays live beside its replacement | FC-005, FC-031, FC-042, FC-043 |
-| RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059 |
+| RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069 |
 | RC-11 Templates and calls that do not match Foundry v13 | FC-034, FC-036, FC-038, FC-057, FC-061 |
 | RC-12 Code calls a function that does not exist | FC-005, FC-034, FC-062, FC-064 |
 | RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060 |

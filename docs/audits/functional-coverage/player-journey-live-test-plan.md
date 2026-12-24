@@ -44,7 +44,7 @@ Start with "Run these first" in `lifecycle-live-test-plan.md`. For each row belo
 | J-36 | Use other Force features | Force tab | Effect applied and cost paid |  |  |  |  |  |
 | J-37 | Crew a ship and act from a station | Vehicle > Crew | Station held and its action affects the fight |  |  |  |  |  |
 | J-38 | Fly a ship through a turn | Vehicle > Operations | Phase, power, shields and orders change |  |  |  |  |  |
-| J-39 | Supply and arm a ship | Vehicle sheet | Stores updated and paid for | Request is not delivered |  |  |  |  |
+| J-39 | Supply and arm a ship | Vehicle sheet | Stores updated and paid for |  |  |  |  |  |
 | J-40 | Modify a starship | Vehicle > Shipyard | System installed, paid for and used |  |  |  |  |  |
 | J-41 | Buy a vehicle | Store > Vehicles | Ship owned, credits paid once |  |  |  |  |  |
 | J-42 | Import a vehicle | None | Actor created | All of it |  |  |  |  |

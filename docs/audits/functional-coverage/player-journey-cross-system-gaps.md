@@ -15,7 +15,6 @@
 | J-28 Upgrade a weapon at the Workbench | Use in combat | Pays and sees the template on the weapon, but attack, damage and draw cost do not change | FC-040, FC-060 |
 | J-32 Treat another character's injury | Write to patient | Roll opens; healing someone else's character is expected to be refused | FC-003 |
 | J-34 Use a damaging Force power on an enemy | Write to target | Loses the power, enemy unhurt | FC-003, FC-029 |
-| J-39 Supply and arm a ship | Approval request | Expected to be refused for players | FC-025, FC-042 |
 | J-40 Modify a starship | Open | An internal code instead of a list, or an Asset Bay whose buttons are dead | FC-031, FC-032, FC-066 |
 | J-41 Buy a vehicle | New or Used | "Cannot be purchased right now" | FC-041, FC-027 |
 | J-42 Import a vehicle | Start | Cannot find it | FC-018 |
@@ -38,8 +37,8 @@
 | J-23 Suffer poison or ongoing damage | Force Point trigger; using a poison | Damage and poison run on the turn. Sith poison never triggers, and a poison item cannot be used | FC-012 |
 | J-35 Recover Force powers | Rest | Force Point works; rest is refused | FC-048 |
 | J-36 Use other Force features | Alchemy; maneuver rest | Regimens, talents and Guardian Spirit work; alchemy is refused | FC-011, FC-054, FC-059 |
-| J-38 Fly a ship through a turn | Every button | Buttons do nothing unless a house rule is on | FC-030 |
-| J-49 Send credits to another person | Choose recipient | GM to player works; player to GM cannot | FC-044 |
+| J-38 Fly a ship through a turn | Every button | Turn buttons do nothing unless a house rule is on | FC-030, FC-069 |
+| J-49 Send credits to another person | Choose recipient | GM to player and player to player work; player to GM cannot | FC-044 |
 | J-53 Send a secret note or decrypt a message | Read the note; full codebreaker | Codebreaking inside Allies works. A secret note cannot be opened | FC-058, FC-066 |
 | J-56 Talk to a mentor | Topics, change, survey | Eight buttons do nothing; the chat window is empty | FC-006, FC-057 |
 | J-59 Heal, harm and rest the party | Rest | Rests report 0 recovered | FC-045 |
@@ -52,8 +51,8 @@
 
 | Cause | Journeys | Defects |
 |---|---|---|
-| RC-1 Player clients have no route for changes that need a GM | 16 | FC-002, FC-003, FC-025, FC-027, FC-029, FC-037, FC-048, FC-054 |
-| RC-10 A refusal or a switched-off rule is not explained | 13 | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059 |
+| RC-1 Player clients have no route for changes that need a GM | 15 | FC-002, FC-003, FC-025, FC-027, FC-029, FC-037, FC-048, FC-054 |
+| RC-10 A refusal or a switched-off rule is not explained | 14 | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069 |
 | RC-14 Finished code that nothing switches on or connects | 7 | FC-050, FC-066, FC-067, FC-068 |
 | RC-8 Published records miss a field the engines require | 6 | FC-024, FC-028, FC-032 |
 | RC-4 Finished screens were never given a way in | 5 | FC-006, FC-010, FC-018, FC-019, FC-021 |

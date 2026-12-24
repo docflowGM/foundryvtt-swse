@@ -130,13 +130,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
 | VEH-crew | Assign and remove crew | 3 | INTEGRATION_SUPPORTED | Owner assigns a crew member and it is kept. |  |  | J-37 |
-| VEH-crew-action | Act from a crew station | 2 | BEHAVIORALLY_SUPPORTED | Crew roll helper posts to chat. | Its effect on the ship was not checked. |  | J-37 |
+| VEH-crew-action | Act from a crew station | 3 | DEFECT_CONFIRMED | Fire Weapon rolls the attack for player and GM; a hit gives a damage roll with the weapon multiplier. | Applying the damage to a ship not run. | FC-053 | J-37 |
 | VEH-stations | Define custom stations | 3 | INTEGRATION_SUPPORTED | Station added and edited. | Reload not checked. |  | J-37 |
 | VEH-phase | Run the turn phase, orders and maneuvers | 2 | DEFECT_CONFIRMED | Works for the GM with the house rules on. | Does nothing, silently, with them off. | FC-030 | J-38 |
 | VEH-power | Shields, power and subsystem repair | 2 | DEFECT_CONFIRMED | Works for the GM with the house rules on. | Does nothing, silently, with them off. | FC-030 | J-38 |
-| VEH-ammo | Buy, grant and configure ammunition and fire mode | 1 | TRACED | Not executed. Purchase service wired and run by tests. | The approval request is a GM-only write. | FC-025, FC-042 | J-39 |
+| VEH-ammo | Buy, grant and configure ammunition and fire mode | 3 | DEFECT_CONFIRMED | GM sets up the launcher; the recorded owner buys a torpedo: 800 credits once, one in reserve. Someone who is not the recorded owner cannot buy. | Loading it was not run. The shortcut opens the older Store. | FC-042 | J-39 |
 | VEH-logistics | Track fuel, supplies and occupants | 2 | BEHAVIORALLY_SUPPORTED | Some stores change. | Purchase with approval not finished. |  | J-39 |
-| VEH-ordnance | Mines, ion bombs and interdiction | 1 | TRACED | Not executed. Wired and run by tests. | Not run. |  | J-38 |
+| VEH-ordnance | Mines, ion bombs and interdiction | 2 | DEFECT_CONFIRMED | Launcher configured and loaded. A torpedo at a character is refused and nothing is spent. | A torpedo at a ship, mines and bombs not run. | FC-069 | J-38 |
 | VEH-shipyard | Modify a ship in the shipyard | 2 | DEFECT_CONFIRMED | Refuses the published ship with an internal code. |  | FC-031, FC-032 | J-40 |
 | VEH-import | Import a vehicle stat block | 2 | BEHAVIORALLY_SUPPORTED | The button is drawn but always disabled. |  | FC-018 | J-42 |
 
@@ -155,7 +155,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 |---|---|---|---|---|---|---|---|
 | STO-browse | Browse the store | 3 | DEFECT_CONFIRMED | Opens from Home for character, follower and droid. | Older Store opens from Gear on followers and NPCs. | FC-042 | J-46 |
 | STO-buy | Fill a cart and check out | 3 | DEFECT_CONFIRMED | Charged once even on three quick clicks, delivered once. Return to cart costs nothing. Too expensive is refused. | Vehicles refused, also for the GM. Droids need Create New Actors. | FC-025, FC-027, FC-041 | J-41, J-43, J-46, J-47 |
-| STO-sell | Sell an item | 3 | DEFECT_CONFIRMED | An item with no known price goes to the GM for appraisal, and nothing changes meanwhile. Known sales complete with Modify World Settings. | GM appraisal answer not run. Refused silently by default. | FC-025 | J-48 |
+| STO-sell | Sell an item | 3 | DEFECT_CONFIRMED | With Modify World Settings: request stored, GM appraises 180, paid once, item gone. | Refused silently by default. | FC-025 | J-48 |
 | STO-approve | Approve, price or refuse store requests | 3 | DEFECT_CONFIRMED | GM approves and denies a sale, with receipt. | Approvals screen says the queue is clear. | FC-025, FC-039 | J-47, J-48 |
 | STO-dashboard | Review and reverse transactions | 2 | DEFECT_CONFIRMED | Screen draws while empty. | Fails to draw after the first transaction; category switches do not save. | FC-021, FC-037, FC-038, FC-064 | J-51 |
 | STO-repair | Repair stuck trades and game escrow | 1 | TRACED | Not executed. Trade console opens and is run by tests. | No stuck trade was made. |  | J-51 |
@@ -166,7 +166,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
 | SOC-messages | Message, manage threads and pin | 3 | INTEGRATION_SUPPORTED | Player calls, GM accepts, both see the messages. |  |  | J-52 |
-| SOC-trade | Transfer credits, items and assets | 3 | DEFECT_CONFIRMED | GM offers 250, player deposits, 5,000 to 5,250 once. | Player to GM impossible. Items between players not run. | FC-044 | J-49, J-50 |
+| SOC-trade | Transfer credits, items and assets | 3 | DEFECT_CONFIRMED | Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels. GM to player works. | Player to GM impossible. Trades for a price and ship or droid transfers not run. | FC-044 | J-49, J-50 |
 | SOC-secret-notes | Send, decrypt and destroy secret notes | 2 | DEFECT_CONFIRMED | GM note is delivered. | The player gets no way to read it. | FC-058 | J-53 |
 | SOC-jobs | Track jobs and objectives | 3 | DEFECT_CONFIRMED | Submit, approve, settle: the first payout is right. | Pays again on each click. Fails half way with a faction. Player sees no card. | FC-026, FC-062, FC-063 | J-54 |
 | SOC-decrypt | Decrypt an intercepted transmission | 3 | DEFECT_CONFIRMED | Inline codebreaking works for the player: two of seven parts after two rolls. | The full screen is dead. | FC-066 | J-53 |

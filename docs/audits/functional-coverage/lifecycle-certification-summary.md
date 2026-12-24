@@ -8,18 +8,18 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 |---|---|---|
 | Functions inventoried | 136 | 136 |
 | Lifecycle records written | 136 | 136 |
-| Read in source only (level 1) | 12 | 136 |
+| Read in source only (level 1) | 10 | 136 |
 | Run and outcome checked (level 2) | 58 | 136 |
-| Also checked across systems (level 3) | 66 | 136 |
+| Also checked across systems (level 3) | 68 | 136 |
 | Live in Foundry (level 4) | 0 | 136 |
-| Functions where a defect was demonstrated | 53 | 136 |
-| Run with no defect found | 71 | 136 |
-| New defects, confirmed | 39 | 45 |
-| New defects, not certain until tested live | 6 | 45 |
+| Functions where a defect was demonstrated | 56 | 136 |
+| Run with no defect found | 70 | 136 |
+| New defects, confirmed | 40 | 46 |
+| New defects, not certain until tested live | 6 | 46 |
 | Functions with a step still open | 98 | 136 |
 | Player functions without a proven finish | 82 | 119 |
 | GM functions without a proven finish | 68 | 94 |
-| Called ready in phase 1, defect found now | 43 | 110 |
+| Called ready in phase 1, defect found now | 46 | 110 |
 | Not yet verified in Foundry | 136 | 136 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
@@ -46,8 +46,11 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **FRC-recover** Recover spent powers: FC-048
 - **FRC-alchemy** Perform Force alchemy: FC-059
 - **FRC-maneuvers** Use and recover starship maneuvers: FC-054, FC-055
+- **VEH-crew-action** Act from a crew station: FC-053
 - **VEH-phase** Run the turn phase, orders and maneuvers: FC-030
 - **VEH-power** Shields, power and subsystem repair: FC-030
+- **VEH-ammo** Buy, grant and configure ammunition and fire mode: FC-042
+- **VEH-ordnance** Mines, ion bombs and interdiction: FC-069
 - **VEH-shipyard** Modify a ship in the shipyard: FC-031
 - **STO-browse** Browse the store: FC-042
 - **STO-buy** Fill a cart and check out: FC-025, FC-027, FC-041
@@ -72,8 +75,8 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 
 ## Not executed yet: where to resume
 
-These 12 functions were traced from button to authority, but nobody has run them to an outcome:
+These 10 functions were traced from button to authority, but nobody has run them to an outcome:
 
-CHR-languages, PRG-suggestions, PRG-custom-tree, CMB-reroll, CMB-hud-browser, CMB-target-effects, FRC-techniques, VEH-ammo, VEH-ordnance, DRD-convert, STO-repair, GMT-world-settings
+CHR-languages, PRG-suggestions, PRG-custom-tree, CMB-reroll, CMB-hud-browser, CMB-target-effects, FRC-techniques, DRD-convert, STO-repair, GMT-world-settings
 
 To resume, run each through the emulator or, better, through the live test plan, then update its line in `tools/functional-coverage/certification.mjs` and rebuild.

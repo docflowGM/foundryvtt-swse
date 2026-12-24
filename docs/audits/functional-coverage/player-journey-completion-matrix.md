@@ -42,9 +42,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-34 | Use a damaging Force power on an enemy | player | Force tab | No | Loses the power, enemy unhurt | Not proven | BROKEN_TRANSACTION | FC-003, FC-029 |
 | J-35 | Recover Force powers | player | Force tab | Partly | Force Point works; rest is refused | Not proven | PARTIALLY_COMPLETE | FC-048 |
 | J-36 | Use other Force features | player | Force tab | Partly | Regimens, talents and Guardian Spirit work; alchemy is refused | Not proven | PARTIALLY_COMPLETE | FC-011, FC-054, FC-059 |
-| J-37 | Crew a ship and act from a station | player | Vehicle > Crew | Not proven | Assignment and roll work | Seen after reload | BEHAVIORALLY_SUPPORTED | FC-005 |
-| J-38 | Fly a ship through a turn | both | Vehicle > Operations | Partly | Buttons do nothing unless a house rule is on | Not proven | PARTIALLY_COMPLETE | FC-030 |
-| J-39 | Supply and arm a ship | both | Vehicle sheet | No | Expected to be refused for players | Not proven | BLOCKED_BY_GM_HANDOFF | FC-025, FC-042 |
+| J-37 | Crew a ship and act from a station | player | Vehicle > Crew | Not proven | Assigning, firing and rolling damage work | Seen after reload | BEHAVIORALLY_SUPPORTED | FC-005, FC-053 |
+| J-38 | Fly a ship through a turn | both | Vehicle > Operations | Partly | Turn buttons do nothing unless a house rule is on | Not proven | PARTIALLY_COMPLETE | FC-030, FC-069 |
+| J-39 | Supply and arm a ship | both | Vehicle sheet | Not proven | The recorded owner can buy torpedoes. Fuel and supplies stay off until the GM sets them up | Not proven | BEHAVIORALLY_SUPPORTED | FC-042 |
 | J-40 | Modify a starship | both | Vehicle > Shipyard | No | An internal code instead of a list, or an Asset Bay whose buttons are dead | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-031, FC-032, FC-066 |
 | J-41 | Buy a vehicle | player | Store > Vehicles | No | "Cannot be purchased right now" | Seen after reload | BLOCKED_BY_MISSING_ENGINE | FC-041, FC-027 |
 | J-42 | Import a vehicle | gm | No way in | No | Cannot find it | Not proven | BLOCKED_BY_MISSING_UI | FC-018 |
@@ -54,8 +54,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-46 | Buy equipment | player | Home > Store | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-47 | Buy something that needs approval | player | Store | No | Expected to be refused by default | Seen after reload | BLOCKED_BY_GM_HANDOFF | FC-025 |
 | J-48 | Sell equipment | player | Store > Sell | No | Nothing happens, no message | Not proven | BLOCKED_BY_GM_HANDOFF | FC-025, FC-039 |
-| J-49 | Send credits to another person | both | Holonet conversation | Partly | GM to player works; player to GM cannot | Seen after reload | PARTIALLY_COMPLETE | FC-044 |
-| J-50 | Give an item or asset to another character | player | Holonet conversation | Not proven | To the GM: nothing happens and no message | Seen after reload | UNKNOWN | FC-044 |
+| J-49 | Send credits to another person | both | Holonet conversation | Partly | GM to player and player to player work; player to GM cannot | Seen after reload | PARTIALLY_COMPLETE | FC-044 |
+| J-50 | Give an item or asset to another character | player | Holonet conversation | Yes | Completes between two players; the GM cannot be chosen | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-044 |
 | J-51 | Review, reverse or repair transactions | gm | Datapad > Store | No | Screen fails after the first sale; category switches do not save | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-037, FC-038, FC-021, FC-064 |
 | J-52 | Send and receive messages | both | Home > Messenger | Yes | Completes | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-53 | Send a secret note or decrypt a message | both | Messenger | Partly | Codebreaking inside Allies works. A secret note cannot be opened | Not proven | PARTIALLY_COMPLETE | FC-058, FC-066 |

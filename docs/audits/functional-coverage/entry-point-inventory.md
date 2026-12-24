@@ -4,15 +4,15 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-54 launchers, grouped where several behave alike. **Run** means pressed or executed in the emulator; **Read** means source only.
+56 launchers, grouped where several behave alike. **Run** means pressed or executed in the emulator; **Read** means source only.
 
 | Disposition | Launchers |
 |---|---|
 | OPENS | 23 |
+| FINISHES | 9 |
 | DEAD | 7 |
-| FINISHES | 6 |
-| NOT RUN | 6 |
 | NEVER SHOWN | 5 |
+| NOT RUN | 5 |
 | ERROR | 3 |
 | EMPTY | 3 |
 | DISABLED | 1 |
@@ -44,8 +44,10 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Sheet tab | Relationships > linked actor | Follower | That sheet | NOT RUN | READ |  |  |
 | Sheet tab | Droid Systems > Open Garage | Droid | Droid Garage | OPENS | RUN | No system can be installed | FC-028 |
 | Sheet tab | Vehicle > Customize | Vehicle | Shipyard | OPENS | RUN |  | FC-031 |
+| Sheet tab | Vehicle > Fire Weapon | Vehicle | Attack card | FINISHES | RUN | Player and GM |  |
+| Messenger | Offer credits or item | Player to player | Trade | FINISHES | RUN |  |  |
 | Sheet tab | Vehicle > Import | Vehicle | Importer | DISABLED | RUN | Also for the GM | FC-018 |
-| Sheet tab | Vehicle > Ammunition shortcut | Vehicle | Older Store window | NOT RUN | READ | Needs a ship with weapon items | FC-025, FC-042 |
+| Sheet tab | Vehicle > Ammunition shortcut | Vehicle | Older Store window | FINISHES | RUN | For the recorded owner | FC-042 |
 | Creation, last step | Visit Store | Character | Older Store window | NOT RUN | READ |  | FC-042 |
 | Allies | Open Full Codebreaker | Player with intel | Codebreaker | DEAD | RUN | The inline version works | FC-066 |
 | Allies | Add Follower | Character | Follower builder | OPENS | RUN | GM finishes; player cannot | FC-027 |
@@ -76,6 +78,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 ## Controls inside the screens
 
-The scan lists all 829 named controls in `functional-registry.json`. 787 belong to a function that was run. That is a count by function, not proof that each control was pressed.
+The scan lists all 829 named controls in `functional-registry.json`. 810 belong to a function that was run. That is a count by function, not proof that each control was pressed.
 
 Home tiles and tab launchers were listed for a character, follower, droid, NPC and ship, as the owning player and as the GM (NPC: GM only). A player who does not own the actor was not tested.

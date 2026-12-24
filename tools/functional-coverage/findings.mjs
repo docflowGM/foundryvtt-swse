@@ -230,7 +230,7 @@ export const ROOT_CAUSES = [
   { id: 'RC-7', title: 'The sheet removes data the templates need', findings: ['FC-026', 'FC-035'] },
   { id: 'RC-8', title: 'Published records miss a field the engines require', findings: ['FC-024', 'FC-028', 'FC-032'] },
   { id: 'RC-9', title: 'An older route stays live beside its replacement', findings: ['FC-005', 'FC-031', 'FC-042', 'FC-043'] },
-  { id: 'RC-10', title: 'A refusal or a switched-off rule is not explained', findings: ['FC-030', 'FC-033', 'FC-039', 'FC-040', 'FC-041', 'FC-044', 'FC-045', 'FC-046', 'FC-047', 'FC-049', 'FC-053', 'FC-059'] },
+  { id: 'RC-10', title: 'A refusal or a switched-off rule is not explained', findings: ['FC-030', 'FC-033', 'FC-039', 'FC-040', 'FC-041', 'FC-044', 'FC-045', 'FC-046', 'FC-047', 'FC-049', 'FC-053', 'FC-059', 'FC-069'] },
   { id: 'RC-11', title: 'Templates and calls that do not match Foundry v13', findings: ['FC-034', 'FC-036', 'FC-038', 'FC-057', 'FC-061'] },
   ...PHASE3_CAUSES
 ];

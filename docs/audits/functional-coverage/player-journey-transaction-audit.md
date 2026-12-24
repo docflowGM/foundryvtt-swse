@@ -25,6 +25,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Build a follower | GM only | n/a | One actor | Not run | Not run | May leave an empty actor (FC-027, FC-037) | Not run |
 | Create a character | Yes | Starting credits rolled | Class, feats, talent | Not run | Nothing written before the end | Blocked until complete | Kept |
 | Level up | Yes | n/a | Level, feats, hit points | Not run | Not run | Not run | Kept |
+| Sell, GM appraises | Yes, with a changed permission (FC-025) | n/a | 180, once; item gone | Not run | Not run | Asks for an amount first | Not run |
+| Credits or item, player to player | Yes | Once | Once | Safe, even with a cancel at the same moment | Clean | Not run | Not run |
+| Ship ammunition | Yes, recorded owner | 800, once | One in reserve | Not run | Not run | Off for anyone else | Not run |
 | Job credits | Yes, the first time | n/a | In full on every click | **Pays again (FC-063)** | Not run | Not run | Not run |
 | Job experience | Yes, the first time | n/a | In full on every click | **Pays again (FC-063)** | Not run | Not run | Not run |
 | Close a faction job | Half (FC-062) | n/a | First faction change only | Not run | Not run | Stops with an error | Not run |
@@ -33,4 +36,4 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 **When a step fails half way,** the undo itself is refused and the engine reports the outcome as indeterminate (FC-037). Every multi-step change shares that weakness.
 
-**Two people acting at once** was not tested.
+**Two people acting at once** was tested for trades only.

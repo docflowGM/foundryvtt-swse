@@ -86,3 +86,10 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-78 | Roll dice or type a command | any | both | Chat box: /damage, /heal, /rest and nine more | Result in chat |  |  |  |
 | C-79 | Roll dice or type a command | any | both | Canvas tool: Dice Console | Result in chat |  |  |  |
 | C-80 | Use other Force features | character | owning player | Force tab: Alchemy Workbench | Effect applied and cost paid |  |  |  |
+| C-81 | Send credits to another person | character | player to player | Messenger: Send Credits | Both wallets right, once |  |  |  |
+| C-82 | Give an item or asset to another character | character | player to player | Messenger: Items | Item in one inventory only |  |  |  |
+| C-83 | Send credits to another person | character | player to player, both acting at once | Messenger: Accept twice while the sender cancels | Both wallets right, once |  |  |  |
+| C-84 | Sell equipment | character | GM | Datapad > Store > Approvals: Approve Custom Amount | Item gone, credits paid once |  |  |  |
+| C-85 | Crew a ship and act from a station | vehicle with weapon items | owner and GM | Vehicle > Operations: Fire Weapon | Station held and its action affects the fight |  |  |  |
+| C-86 | Supply and arm a ship | vehicle | recorded owner, player | Vehicle sheet: Buy ammunition | Stores updated and paid for |  |  |  |
+| C-87 | Track hit points and condition | another player's character, limited access | player who does not own it | Sheet: Second Wind | Values kept, penalties applied |  |  |  |

@@ -55,13 +55,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/store/resale-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | An item with no known price goes to the GM for appraisal, and nothing changes meanwhile. Known sales complete with Modify World Settings. |
+| Success | With Modify World Settings: request stored, GM appraises 180, paid once, item gone. |
 | Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
-| Still open | GM appraisal answer not run. Refused silently by default. |
+| Still open | Refused silently by default. |
 | Findings | FC-025 |
 
 ## STO-approve: Approve, price or refuse store requests

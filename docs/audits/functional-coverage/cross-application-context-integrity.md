@@ -33,7 +33,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-04 | droid | owning player | droid | droid | Yes |
 | C-05 | NPC | GM | NPC | NPC | Yes |
 | C-06 | vehicle | owner or GM | none: a vehicle has no credits | vehicle | No |
-| C-07 | vehicle | owner | the ship's recorded owner | vehicle | Not run |
+| C-07 | vehicle | owner | someone not recorded as owner | vehicle | Yes |
 | C-08 | character | owning player | character | character | Not run |
 | C-09 | character | owning player | character | new droid | Yes |
 | C-10 | character | owning player and GM | character | new vehicle | Not reached |
@@ -67,3 +67,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-68 | character who owns a ship | player and GM | character | ship | Yes |
 | C-69 | character who owns a droid | player and GM | character | droid | Yes |
 | C-80 | character | owning player | character | character | Not reached |
+| C-81 | character | player to player | character | other player's character | Yes |
+| C-82 | character | player to player | character | other player's character | Yes |
+| C-83 | character | player to player, both acting at once | character | other player's character | Yes |
+| C-84 | character | GM | the Store | character | Yes |
+| C-86 | vehicle | recorded owner, player | character | launcher reserve | Yes |

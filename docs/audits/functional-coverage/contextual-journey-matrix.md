@@ -4,7 +4,7 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-80 routes were recorded for 36 activities. 25 finish. Routes nobody tried are marked level 1 or are not listed; this is not every possible combination.
+87 routes were recorded for 37 activities. 31 finish. Routes nobody tried are marked level 1 or are not listed; this is not every possible combination.
 
 | Route | Activity | Acting as | User | Way in | Opens | Status | Level | What happened | Findings |
 |---|---|---|---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-04 | J-46 Buy equipment | droid | owning player | Home: Store tile | Store in the sheet | INTEGRATION_VERIFIED_COMPLETE | 3 | Droid pays and receives |  |
 | C-05 | J-46 Buy equipment | NPC | GM | Gear tab: Store button | Older separate Store window | PARTIALLY_COMPLETE | 3 | A published NPC carries no credits; see the NPC with credits below | FC-042 |
 | C-06 | J-46 Buy equipment | vehicle | owner or GM | Home: Store tile | Store in the sheet | BLOCKED_BY_MISSING_ENGINE | 2 | Store opens but nothing can be paid for | FC-041 |
-| C-07 | J-39 Supply and arm a ship | vehicle | owner | Vehicle sheet: Ammunition shortcut | Older separate Store window | BLOCKED_BY_GM_HANDOFF | 1 | Not run | FC-025, FC-042 |
+| C-07 | J-39 Supply and arm a ship | vehicle | owner | Vehicle sheet: Ammunition shortcut | Older separate Store window | PARTIALLY_COMPLETE | 3 | Purchase stays off and says why: not recorded as an owner | FC-042 |
 | C-08 | J-46 Buy equipment | character | owning player | Character creation, last step: Visit Store | Older separate Store window | STATICALLY_TRACED | 1 | Not run | FC-042 |
 | C-09 | J-43 Buy a droid | character | owning player | Store: Buy droid | Droid checkout | BLOCKED_BY_PERMISSIONS | 3 | Refused by default; completes when granted | FC-027 |
 | C-10 | J-41 Buy a vehicle | character | owning player and GM | Store: New or Used | None | BLOCKED_BY_MISSING_ENGINE | 2 | Refused for both | FC-041 |
@@ -34,7 +34,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-24 | J-62 Run an NPC in a fight | published NPC | GM | Combat tab: Draw, Attack | None | BLOCKED_BY_MISSING_ENGINE | 3 | Refused: species not recorded | FC-024 |
 | C-25 | J-14 Shoot or strike with an owned weapon | droid | player and GM | Combat tab: Draw | None | BLOCKED_BY_MISSING_ENGINE | 3 | Refused: no appendage recorded | FC-028 |
 | C-26 | J-18 Attack with a natural or built-in weapon | published droid | GM | Combat tab: None | None | BLOCKED_BY_MISSING_UI | 2 | Stat block weapon has no button | FC-008, FC-028 |
-| C-27 | J-37 Crew a ship and act from a station | vehicle | station operator | Vehicle > Weapons: Attack | None | UNKNOWN | 1 | The tested YT-1300 showed no weapon to roll | FC-005 |
+| C-27 | J-37 Crew a ship and act from a station | vehicle | station operator | Vehicle > Weapons: Attack | None | UNKNOWN | 1 | Superseded: the test ship lacked the weapon items that Foundry adds on creation. See the later vehicle route |  |
 | C-28 | J-16 Make an unarmed attack | character | owning player | Combat tab: Roll attack | Roll dialog | BROKEN_TRANSACTION | 3 | Rolled, damage refused, card locked | FC-001, FC-003 |
 | C-29 | J-16 Make an unarmed attack | NPC | GM | Combat tab: Roll attack | Roll dialog | INTEGRATION_VERIFIED_COMPLETE | 3 | Rolled and applied |  |
 | C-30 | J-20 Use a listed combat action | any | both | Token HUD: Combat actions | Combat Action Browser | BLOCKED_BY_MISSING_ENGINE | 1 | Fails on every action | FC-005 |
@@ -88,24 +88,31 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-78 | J-66 Roll dice or type a command | any | both | Chat box: /damage, /heal, /rest and nine more | None | BLOCKED_BY_MISSING_UI | 1 | Never registered | FC-068 |
 | C-79 | J-66 Roll dice or type a command | any | both | Canvas tool: Dice Console | Dice Console | INTEGRATION_VERIFIED_COMPLETE | 3 | Roll reaches chat |  |
 | C-80 | J-36 Use other Force features | character | owning player | Force tab: Alchemy Workbench | Alchemy | BLOCKED_BY_GM_HANDOFF | 2 | Force Point refused; the GM has no way to approve | FC-059 |
+| C-81 | J-49 Send credits to another person | character | player to player | Messenger: Send Credits | Deposit card | INTEGRATION_VERIFIED_COMPLETE | 3 | 5,000 to 4,800 and 1,000 to 1,200, once |  |
+| C-82 | J-50 Give an item or asset to another character | character | player to player | Messenger: Items | Transfer card | INTEGRATION_VERIFIED_COMPLETE | 3 | Item leaves one inventory and enters the other, once |  |
+| C-83 | J-49 Send credits to another person | character | player to player, both acting at once | Messenger: Accept twice while the sender cancels | Deposit card | INTEGRATION_VERIFIED_COMPLETE | 3 | Credits: cancelled, nothing moved. Item: moved once |  |
+| C-84 | J-48 Sell equipment | character | GM | Datapad > Store > Approvals: Approve Custom Amount | Sale card | INTEGRATION_VERIFIED_COMPLETE | 3 | 180 paid, item gone. The Store screen then fails to draw | FC-038 |
+| C-85 | J-37 Crew a ship and act from a station | vehicle with weapon items | owner and GM | Vehicle > Operations: Fire Weapon | Attack card | INTEGRATION_VERIFIED_COMPLETE | 3 | Attack and damage rolled |  |
+| C-86 | J-39 Supply and arm a ship | vehicle | recorded owner, player | Vehicle sheet: Buy ammunition | Older separate Store window | INTEGRATION_VERIFIED_COMPLETE | 3 | 5,000 to 4,200, one torpedo in reserve | FC-042 |
+| C-87 | J-08 Track hit points and condition | another player's character, limited access | player who does not own it | Sheet: Second Wind | Sheet opens | PARTIALLY_COMPLETE | 2 | Sheet opens with live-looking buttons; the change is refused with a raw permission message and nothing changes |  |
 
 ## Summary answers
 
 | Question | Answer |
 |---|---|
-| Recorded from more than one place | J-03 Create a droid, Nonheroic or profile character; J-04 Level up; J-14 Shoot or strike with an owned weapon; J-16 Make an unarmed attack; J-20 Use a listed combat action; J-28 Upgrade a weapon at the Workbench; J-29 Build and attune a lightsaber; J-35 Recover Force powers; J-37 Crew a ship and act from a station; J-38 Fly a ship through a turn; J-40 Modify a starship; J-44 Modify a droid; J-46 Buy equipment; J-48 Sell equipment; J-49 Send credits to another person; J-53 Send a secret note or decrypt a message; J-54 Take a job and get paid; J-55 Gain and build a follower; J-61 Prepare factions, intel and locations; J-63 Bring in or adjust an NPC; J-66 Roll dice or type a command |
+| Recorded from more than one place | J-03 Create a droid, Nonheroic or profile character; J-04 Level up; J-14 Shoot or strike with an owned weapon; J-16 Make an unarmed attack; J-20 Use a listed combat action; J-28 Upgrade a weapon at the Workbench; J-29 Build and attune a lightsaber; J-35 Recover Force powers; J-37 Crew a ship and act from a station; J-38 Fly a ship through a turn; J-39 Supply and arm a ship; J-40 Modify a starship; J-44 Modify a droid; J-46 Buy equipment; J-48 Sell equipment; J-49 Send credits to another person; J-50 Give an item or asset to another character; J-53 Send a secret note or decrypt a message; J-54 Take a job and get paid; J-55 Gain and build a follower; J-61 Prepare factions, intel and locations; J-63 Bring in or adjust an NPC; J-66 Roll dice or type a command |
 | Complete in every place recorded | None |
-| Complete in only some | J-04 Level up; J-14 Shoot or strike with an owned weapon; J-16 Make an unarmed attack; J-28 Upgrade a weapon at the Workbench; J-29 Build and attune a lightsaber; J-35 Recover Force powers; J-37 Crew a ship and act from a station; J-46 Buy equipment; J-48 Sell equipment; J-49 Send credits to another person; J-53 Send a secret note or decrypt a message; J-55 Gain and build a follower; J-61 Prepare factions, intel and locations; J-66 Roll dice or type a command |
+| Complete in only some | J-04 Level up; J-14 Shoot or strike with an owned weapon; J-16 Make an unarmed attack; J-28 Upgrade a weapon at the Workbench; J-29 Build and attune a lightsaber; J-35 Recover Force powers; J-37 Crew a ship and act from a station; J-39 Supply and arm a ship; J-46 Buy equipment; J-48 Sell equipment; J-49 Send credits to another person; J-50 Give an item or asset to another character; J-53 Send a secret note or decrypt a message; J-55 Gain and build a follower; J-61 Prepare factions, intel and locations; J-66 Roll dice or type a command |
 | Complete in none | J-03 Create a droid, Nonheroic or profile character; J-20 Use a listed combat action; J-38 Fly a ship through a turn; J-40 Modify a starship; J-44 Modify a droid; J-54 Take a job and get paid; J-63 Bring in or adjust an NPC |
 | Same activity, different app | The Store: the Home tile opens the current one; follower and NPC Gear, the vehicle ammunition shortcut and character creation open the older window. Combat actions: the Combat tab and the Token HUD browser |
-| Quietly uses older code | C-03, C-05, C-07, C-08, C-18, C-30, C-53, C-54 |
+| Quietly uses older code | C-03, C-05, C-07, C-08, C-18, C-30, C-53, C-54, C-86 |
 | Loses the actor or payer | A vehicle opening the Store has no wallet; a player-owned droid is refused because the character is not its recorded owner |
 | Works for characters, not followers | Level-up from Home. Buying works for both |
 | Works for the GM, not players | Drawing weapons, applying damage, resting to recover Force powers, building followers, sending credits to the other side |
 | Works for NPCs, not characters | None found |
 | Vehicle and droid gaps | Shipyard, Droid Garage, buying a vehicle, turn controls, ship weapons, droid weapons |
-| Cannot be finished | C-06, C-07, C-09, C-10, C-11, C-13, C-14, C-15, C-16, C-17, C-18, C-20, C-21, C-23, C-24, C-25, C-26, C-28, C-30, C-31, C-32, C-34, C-36, C-38, C-44, C-46, C-48, C-49, C-55, C-57, C-61, C-65, C-66, C-67, C-68, C-69, C-71, C-72, C-74, C-75, C-76, C-77, C-78, C-80 |
-| No safe route to the GM | Sales, approval purchases, vehicle ammunition, Force rest, drawing a weapon |
+| Cannot be finished | C-06, C-09, C-10, C-11, C-13, C-14, C-15, C-16, C-17, C-18, C-20, C-21, C-23, C-24, C-25, C-26, C-28, C-30, C-31, C-32, C-34, C-36, C-38, C-44, C-46, C-48, C-49, C-55, C-57, C-61, C-65, C-66, C-67, C-68, C-69, C-71, C-72, C-74, C-75, C-76, C-77, C-78, C-80 |
+| No safe route to the GM | Sales, approval purchases, Force rest, drawing a weapon |
 | Causes behind most of it | No player-to-GM route (RC-1), the sheet dropping repeated data (RC-7), published records missing a field (RC-8) |
 
 ## Kinds of context defect
@@ -113,9 +120,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Kind | Routes |
 |---|---|
 | CONTEXT_FINALIZATION_MISSING | 15 |
-| CONTEXT_PERMISSION_FAILURE | 9 |
-| CONTEXT_LEGACY_ROUTE | 8 |
-| CONTEXT_ENTRY_MISSING | 8 |
+| CONTEXT_PERMISSION_FAILURE | 10 |
+| CONTEXT_LEGACY_ROUTE | 9 |
+| CONTEXT_ENTRY_MISSING | 7 |
 | CONTEXT_RECIPIENT_MISMATCH | 3 |
 | CONTEXT_ACTOR_MISMATCH | 3 |
 | CONTEXT_PAYMENT_MISMATCH | 2 |

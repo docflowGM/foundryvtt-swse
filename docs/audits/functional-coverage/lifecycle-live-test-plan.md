@@ -126,13 +126,13 @@ Do the action once, repeat it, then reload Foundry and look again.
 | FRC-guardian | Use Guardian Spirit actions | Force tab | 3 | n/a |  |  |
 | FRC-maneuvers | Use and recover starship maneuvers | Force tab | 3 | n/a |  |  |
 | VEH-crew | Assign and remove crew | Vehicle > Crew | 3 |  |  |  |
-| VEH-crew-action | Act from a crew station | Vehicle > Crew | 2 |  |  |  |
+| VEH-crew-action | Act from a crew station | Vehicle > Crew | 3 |  |  |  |
 | VEH-stations | Define custom stations | Vehicle > Crew | 3 |  |  |  |
 | VEH-phase | Run the turn phase, orders and maneuvers | Vehicle > Operations | 2 |  |  |  |
 | VEH-power | Shields, power and subsystem repair | Vehicle > Operations | 2 |  |  |  |
-| VEH-ammo | Buy, grant and configure ammunition and fire mode | Vehicle sheet | 1 |  |  |  |
+| VEH-ammo | Buy, grant and configure ammunition and fire mode | Vehicle sheet | 3 |  |  |  |
 | VEH-logistics | Track fuel, supplies and occupants | Vehicle sheet | 2 |  |  |  |
-| VEH-ordnance | Mines, ion bombs and interdiction | Vehicle > Operations | 1 |  |  |  |
+| VEH-ordnance | Mines, ion bombs and interdiction | Vehicle > Operations | 2 |  |  |  |
 | VEH-shipyard | Modify a ship in the shipyard | Vehicle > Shipyard | 2 |  |  |  |
 | VEH-import | Import a vehicle stat block | None | 2 |  | n/a |  |
 | DRD-systems | Use droid systems and integrated tools | Droid > Systems > Open Garage | 2 |  |  |  |

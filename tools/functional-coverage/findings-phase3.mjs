@@ -76,7 +76,10 @@ export const PHASE3_FINDINGS = [
     where: ['scripts/scene-controls/init.js:31-108'], repro: 'Each onClick is a single debug log.', left: 'What the live toolbar shows.' }),
   F('FC-068', 'P2', 'traced', 'Twelve typed commands were never switched on', {
     kind: 'ENTRY', detail: '/damage, /heal, /sethp, /temphp, /force, /xp, /levelup, /condition, /recalc, /rollswse, /rest and /stamina are written, but nothing registers them. /temphp would be the only way to set temporary hit points.', who: 'Everyone, chat box', boundary: 'The text is typed. No handler exists.', cause: 'CONFIRMED ROOT CAUSE: registerChatCommands has no caller.',
-    where: ['scripts/chat/chat-commands.js:7'], repro: 'Search for callers: only the definition.', left: 'Whether they are meant to stay. Some write fields directly and /rollswse is a stub.' })
+    where: ['scripts/chat/chat-commands.js:7'], repro: 'Search for callers: only the definition.', left: 'Whether they are meant to stay. Some write fields directly and /rollswse is a stub.' }),
+  F('FC-069', 'P3', 'reproduced', 'Firing a torpedo at a character shows only an internal code', {
+    kind: 'MISLEADING FEEDBACK', detail: 'The attack is refused, and nothing is spent, but the message is "STOCK_AREA_CHARACTER_SCALE_AREA_NOT_IMPLEMENTED". The refusal itself is a deliberate limit.', who: 'Owner and GM, ship with a configured launcher', boundary: 'The launcher is set up and loaded. Fire is refused with a code instead of a sentence.', cause: 'CONFIRMED ROOT CAUSE: the reason code is shown as it is.',
+    where: ['scripts/sheets/v2/vehicle-actor-sheet.js'], repro: 'X-wing, GM configures the launcher, target a character, press Fire Weapon.', left: 'A torpedo fired at another ship.' })
 ];
 
 export const PHASE3_CAUSES = [

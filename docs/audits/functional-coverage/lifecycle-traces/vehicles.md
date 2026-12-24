@@ -35,14 +35,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/crew/vehicle-crew-action-catalog.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Crew roll helper posts to chat. |
+| Success | Fire Weapon rolls the attack for player and GM; a hit gives a damage roll with the weapon multiplier. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 2 only read its source |
-| Still open | Its effect on the ship was not checked. |
-| Findings | none |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 2 only read its source |
+| Still open | Applying the damage to a ship not run. |
+| Findings | FC-053 |
 
 ## VEH-stations: Define custom stations
 
@@ -115,14 +115,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/vehicles/vehicle-ammunition-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Purchase service wired and run by tests. |
-| Refusal | Not executed |
+| Success | GM sets up the launcher; the recorded owner buys a torpedo: 800 credits once, one in reserve. Someone who is not the recorded owner cannot buy. |
+| Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 8 test files run its authority, 0 only read its source |
-| Still open | The approval request is a GM-only write. |
-| Findings | FC-025, FC-042 |
+| Evidence | Level 3, INTEGRATION. 8 test files run its authority, 0 only read its source |
+| Still open | Loading it was not run. The shortcut opens the older Store. |
+| Findings | FC-042 |
 
 ## VEH-logistics: Track fuel, supplies and occupants
 
@@ -155,14 +155,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/vehicles/vehicle-mine-service.js`, `scripts/engine/vehicles/vehicle-ion-bomb-service.js`, `scripts/engine/vehicles/vehicle-interdiction-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Wired and run by tests. |
-| Refusal | Not executed |
+| Success | Launcher configured and loaded. A torpedo at a character is refused and nothing is spent. |
+| Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 5 test files run its authority, 2 only read its source |
-| Still open | Not run. |
-| Findings | none |
+| Evidence | Level 2, BEHAVIORAL. 5 test files run its authority, 2 only read its source |
+| Still open | A torpedo at a ship, mines and bombs not run. |
+| Findings | FC-069 |
 
 ## VEH-shipyard: Modify a ship in the shipyard
 

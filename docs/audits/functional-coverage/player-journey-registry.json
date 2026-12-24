@@ -423,7 +423,9 @@
    "name": "Track hit points and condition",
    "who": "both",
    "initialEntry": "Overview tab",
-   "applications": [],
+   "applications": [
+    "Sheet opens"
+   ],
    "functionIds": [
     "SHT-hp",
     "SHT-condition",
@@ -436,7 +438,9 @@
     "scripts/actors/derived/derived-calculator.js",
     "scripts/sheets/v2/character-like-sheet.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Values kept, penalties applied",
    "stateChanges": [],
@@ -464,7 +468,9 @@
    "unverified": "Condition penalty on a roll",
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
-   "contexts": []
+   "contexts": [
+    "C-87"
+   ]
   },
   {
    "journeyId": "J-09",
@@ -1730,7 +1736,8 @@
    "who": "player",
    "initialEntry": "Vehicle > Crew",
    "applications": [
-    "Picker"
+    "Picker",
+    "Attack card"
    ],
    "functionIds": [
     "VEH-crew",
@@ -1760,20 +1767,24 @@
    "evidenceLevel": 3,
    "evidence": [
     "VEH-crew: Owner assigns a crew member and it is kept.",
-    "VEH-crew-action: Crew roll helper posts to chat.",
+    "VEH-crew-action: Fire Weapon rolls the attack for player and GM; a hit gives a damage roll with the weapon multiplier.",
     "VEH-stations: Station added and edited."
    ],
    "failingStage": null,
-   "playerExperience": "Assignment and roll work",
+   "playerExperience": "Assigning, firing and rolling damage work",
    "confirmedBroken": [
-    "FC-005"
+    "FC-005",
+    "FC-053"
    ],
-   "unverified": "Effect on the ship; ship weapons",
-   "reproduction": [],
+   "unverified": "Damage applied to a ship",
+   "reproduction": [
+    "Roll a skill: \"DC null\". Roll a full attack: \"&nbsp;\" is visible."
+   ],
    "classification": "BEHAVIORALLY_SUPPORTED",
    "contexts": [
     "C-27",
-    "C-45"
+    "C-45",
+    "C-85"
    ]
   },
   {
@@ -1800,7 +1811,8 @@
    "expectedFinalState": "Phase, power, shields and orders change",
    "stateChanges": [],
    "failureOutcomes": [
-    "Not executed"
+    "Not executed",
+    "Refused and nothing changed"
    ],
    "cancelOutcomes": [
     "Not executed"
@@ -1809,16 +1821,19 @@
    "evidenceLevel": 2,
    "evidence": [
     "VEH-phase: Works for the GM with the house rules on.",
-    "VEH-power: Works for the GM with the house rules on."
+    "VEH-power: Works for the GM with the house rules on.",
+    "VEH-ordnance: Launcher configured and loaded. A torpedo at a character is refused and nothing is spent."
    ],
    "failingStage": "Every button",
-   "playerExperience": "Buttons do nothing unless a house rule is on",
+   "playerExperience": "Turn buttons do nothing unless a house rule is on",
    "confirmedBroken": [
-    "FC-030"
+    "FC-030",
+    "FC-069"
    ],
-   "unverified": "Ordnance",
+   "unverified": "Torpedoes at ships, mines, bombs",
    "reproduction": [
-    "GM presses Advance Phase, Start Turn, Coordinate Fire, Evasive Action, power − and Repair: no change and no message for any of them."
+    "GM presses Advance Phase, Start Turn, Coordinate Fire, Evasive Action, power − and Repair: no change and no message for any of them.",
+    "X-wing, GM configures the launcher, target a character, press Fire Weapon."
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": [
@@ -1843,36 +1858,38 @@
     "scripts/engine/vehicles/vehicle-logistics-service.js"
    ],
    "requiredPermissions": [
-    "Owner"
+    "Owner",
+    "Ownership record"
    ],
-   "gmParticipation": "Request is not delivered",
+   "gmParticipation": "None needed",
    "expectedFinalState": "Stores updated and paid for",
    "stateChanges": [],
    "failureOutcomes": [
+    "Refused and nothing changed",
     "Not executed"
    ],
    "cancelOutcomes": [
     "Not executed"
    ],
    "persistence": [],
-   "evidenceLevel": 2,
+   "evidenceLevel": 3,
    "evidence": [
+    "VEH-ammo: GM sets up the launcher; the recorded owner buys a torpedo: 800 credits once, one in reserve. Someone who is not the recorded owner cannot buy.",
     "VEH-logistics: Some stores change."
    ],
-   "failingStage": "Approval request",
-   "playerExperience": "Expected to be refused for players",
+   "failingStage": null,
+   "playerExperience": "The recorded owner can buy torpedoes. Fuel and supplies stay off until the GM sets them up",
    "confirmedBroken": [
-    "FC-025",
     "FC-042"
    ],
-   "unverified": "Whole path",
+   "unverified": "Fuel, supplies, loading",
    "reproduction": [
-    "Player sells an item with GM approval on: no request is stored and no message appears. With Modify World Settings granted, the GM can approve or deny it and the receipt is correct.",
     "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was."
    ],
-   "classification": "BLOCKED_BY_GM_HANDOFF",
+   "classification": "BEHAVIORALLY_SUPPORTED",
    "contexts": [
-    "C-07"
+    "C-07",
+    "C-86"
    ]
   },
   {
@@ -2277,7 +2294,8 @@
    "applications": [
     "Sell request",
     "GM sale queue",
-    "Appraisal request"
+    "Appraisal request",
+    "Sale card"
    ],
    "functionIds": [
     "STO-sell",
@@ -2289,7 +2307,8 @@
    ],
    "requiredPermissions": [
     "Modify World Settings",
-    "Owner"
+    "Owner",
+    "GM"
    ],
    "gmParticipation": "Works once the permission is granted",
    "expectedFinalState": "Item gone, credits paid once",
@@ -2304,7 +2323,7 @@
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "STO-sell: An item with no known price goes to the GM for appraisal, and nothing changes meanwhile. Known sales complete with Modify World Settings.",
+    "STO-sell: With Modify World Settings: request stored, GM appraises 180, paid once, item gone.",
     "STO-approve: GM approves and denies a sale, with receipt."
    ],
    "failingStage": "Send request",
@@ -2322,7 +2341,8 @@
    "contexts": [
     "C-11",
     "C-12",
-    "C-64"
+    "C-64",
+    "C-84"
    ]
   },
   {
@@ -2361,22 +2381,24 @@
    ],
    "evidenceLevel": 3,
    "evidence": [
-    "SOC-trade: GM offers 250, player deposits, 5,000 to 5,250 once.",
+    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels. GM to player works.",
     "SHT-credits: GM entry accepted and kept. Player entry refused with a clear message."
    ],
    "failingStage": "Choose recipient",
-   "playerExperience": "GM to player works; player to GM cannot",
+   "playerExperience": "GM to player and player to player work; player to GM cannot",
    "confirmedBroken": [
     "FC-044"
    ],
-   "unverified": "Player to player",
+   "unverified": null,
    "reproduction": [
     "Player opens the GM thread, enters 100 credits and presses Send Credits."
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": [
     "C-19",
-    "C-20"
+    "C-20",
+    "C-81",
+    "C-83"
    ]
   },
   {
@@ -2384,7 +2406,9 @@
    "name": "Give an item or asset to another character",
    "who": "player",
    "initialEntry": "Holonet conversation",
-   "applications": [],
+   "applications": [
+    "Transfer card"
+   ],
    "functionIds": [
     "SOC-trade"
    ],
@@ -2409,20 +2433,21 @@
    ],
    "evidenceLevel": 3,
    "evidence": [
-    "SOC-trade: GM offers 250, player deposits, 5,000 to 5,250 once."
+    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels. GM to player works."
    ],
-   "failingStage": "Choose recipient",
-   "playerExperience": "To the GM: nothing happens and no message",
+   "failingStage": null,
+   "playerExperience": "Completes between two players; the GM cannot be chosen",
    "confirmedBroken": [
     "FC-044"
    ],
-   "unverified": "Between two players: needs a second player client",
+   "unverified": "Trades for a price; ships and droids",
    "reproduction": [
     "Player opens the GM thread, enters 100 credits and presses Send Credits."
    ],
-   "classification": "UNKNOWN",
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
    "contexts": [
-    "C-65"
+    "C-65",
+    "C-82"
    ]
   },
   {

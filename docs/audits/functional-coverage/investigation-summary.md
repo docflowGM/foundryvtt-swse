@@ -4,23 +4,24 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-**Can a player or GM start an activity from any supported place, finish it and keep a working result?** No. 13 of 66 activities finish, and none is confirmed in Foundry.
+**Can a player or GM start an activity from any supported place, finish it and keep a working result?** No. 14 of 66 activities finish, and none is confirmed in Foundry.
 
 ## Two separate measures
 
 | Level | Investigation coverage: examined by running it | Functional completeness: worked, of those examined |
 |---|---|---|
-| Function | 124 of 136 (91%) | 71 of 124 (57%) with no defect shown |
-| Activity | 56 of 66 (85%) settled as finished, partial or blocked | 13 of 56 (23%) |
-| Route | 72 of 80 (90%) of the routes recorded | 25 of 72 (35%) finish |
-| Launcher | 45 of 54 (83%) | See `entry-point-inventory.md` |
+| Function | 126 of 136 (93%) | 70 of 126 (56%) with no defect shown |
+| Activity | 56 of 66 (85%) settled as finished, partial or blocked | 14 of 56 (25%) |
+| Route | 80 of 87 (92%) of the routes recorded | 31 of 80 (39%) finish |
+| Launcher | 48 of 56 (86%) | See `entry-point-inventory.md` |
 | Live in Foundry | 0 of 136 (0%) | Unknown |
 
 ## A. New coverage
 
-- Functions only read before phase 3: 55. Now: 12.
+- Functions only read before phase 3: 55. Now: 10.
 - Reactions between two clients, full attack, turn changes, poison, damage threshold, lightsaber building, Workbench upgrades checked in combat, job payout, intel, codebreaking, all games.
 - The Store from every Home tile and both older routes. Canvas tools, typed commands, sidebar and directory launchers.
+- Two players trading, also at the same moment; GM sale appraisal; ship weapons, torpedo setup and ammunition; opening an actor someone else owns.
 
 ## B. New findings
 
@@ -46,10 +47,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | FC-068 | P2 | Twelve typed commands were never switched on | ENTRY | The text is typed. No handler exists. | HIGH-CONFIDENCE STATIC FINDING |
 | FC-049 | P3 | The sidebar Store with no actor always says a purchase is in progress | VALIDATION | The window opens and fills a cart. Checkout is the first step that fails. | LIVE-TEST REQUIRED |
 | FC-053 | P3 | Roll cards show "DC null", "DC ?" and raw markup | MISLEADING FEEDBACK | The roll is right. Its text is not. | CONFIRMED |
+| FC-069 | P3 | Firing a torpedo at a character shows only an internal code | MISLEADING FEEDBACK | The launcher is set up and loaded. Fire is refused with a code instead of a sentence. | CONFIRMED |
 
 ## C. Causes
 
-- **CONFIRMED ROOT CAUSE:** FC-050, FC-054, FC-056, FC-057, FC-058, FC-059, FC-060, FC-061, FC-062, FC-063, FC-064, FC-066, FC-067, FC-068
+- **CONFIRMED ROOT CAUSE:** FC-050, FC-054, FC-056, FC-057, FC-058, FC-059, FC-060, FC-061, FC-062, FC-063, FC-064, FC-066, FC-067, FC-068, FC-069
 - **PROBABLE ROOT CAUSE:** FC-049, FC-053, FC-065
 - **HYPOTHESIS:** none
 - **UNKNOWN:** FC-051, FC-052, FC-055
@@ -67,8 +69,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Question | Answer |
 |---|---|
-| What works? | J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; J-07 Earn experience; J-08 Track hit points and condition; J-09 Catch a Second Wind; J-10 Spend and regain Force Points; J-21 React to an attack; J-29 Build and attune a lightsaber; J-33 Use a Force power on oneself or a scene; J-46 Buy equipment; J-52 Send and receive messages; J-60 Tell the players something |
-| What cannot be completed? | J-11 Spend a Destiny Point; J-12 Set temporary hit points, languages or Dark Side; J-14 Shoot or strike with an owned weapon; J-15 Make a full attack; J-16 Make an unarmed attack; J-18 Attack with a natural or built-in weapon; J-19 Defend: cover, prone, fight defensively, full defense; J-22 Grapple or affect another creature; J-28 Upgrade a weapon at the Workbench; J-32 Treat another character's injury; J-34 Use a damaging Force power on an enemy; J-39 Supply and arm a ship; J-40 Modify a starship; J-41 Buy a vehicle; J-42 Import a vehicle; J-43 Buy a droid; J-44 Modify a droid; J-45 Turn a stock droid into a playable one; J-47 Buy something that needs approval; J-48 Sell equipment; J-51 Review, reverse or repair transactions; J-54 Take a job and get paid; J-55 Gain and build a follower; J-57 Explore the Atlas; J-58 Play a game; J-62 Run an NPC in a fight |
+| What works? | J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; J-07 Earn experience; J-08 Track hit points and condition; J-09 Catch a Second Wind; J-10 Spend and regain Force Points; J-21 React to an attack; J-29 Build and attune a lightsaber; J-33 Use a Force power on oneself or a scene; J-46 Buy equipment; J-50 Give an item or asset to another character; J-52 Send and receive messages; J-60 Tell the players something |
+| What cannot be completed? | J-11 Spend a Destiny Point; J-12 Set temporary hit points, languages or Dark Side; J-14 Shoot or strike with an owned weapon; J-15 Make a full attack; J-16 Make an unarmed attack; J-18 Attack with a natural or built-in weapon; J-19 Defend: cover, prone, fight defensively, full defense; J-22 Grapple or affect another creature; J-28 Upgrade a weapon at the Workbench; J-32 Treat another character's injury; J-34 Use a damaging Force power on an enemy; J-40 Modify a starship; J-41 Buy a vehicle; J-42 Import a vehicle; J-43 Buy a droid; J-44 Modify a droid; J-45 Turn a stock droid into a playable one; J-47 Buy something that needs approval; J-48 Sell equipment; J-51 Review, reverse or repair transactions; J-54 Take a job and get paid; J-55 Gain and build a follower; J-57 Explore the Atlas; J-58 Play a game; J-62 Run an NPC in a fight |
 | What works only in part? | J-03 Create a droid, Nonheroic or profile character; J-05 Gain Force powers, techniques, secrets or maneuvers; J-13 Change theme and settings; J-17 Apply damage to a target; J-20 Use a listed combat action; J-23 Suffer poison or ongoing damage; J-35 Recover Force powers; J-36 Use other Force features; J-38 Fly a ship through a turn; J-49 Send credits to another person; J-53 Send a secret note or decrypt a message; J-56 Talk to a mentor; J-59 Heal, harm and rest the party; J-61 Prepare factions, intel and locations; J-63 Bring in or adjust an NPC; J-64 Set house rules and world settings; J-66 Roll dice or type a command |
 | Which transactions cannot be finalized? | Buying vehicles; droids and approvals by default; selling by default; Force alchemy; ship and droid systems; jobs with a faction |
 | What looks successful but does nothing, or the wrong thing? | FC-060 Paid weapon templates change nothing in play; FC-063 Every click on a job payout pays the full amount again; FC-065 Intel is reported as released to players who cannot see it; FC-040 The Workbench reports success when nothing was chosen; FC-064 GM Store category and rarity switches do not save |
@@ -76,32 +78,33 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Which later mechanics fail? | FC-060 Paid weapon templates change nothing in play; FC-011 Most Force techniques and all Force secrets are text only; FC-012 Sith Poison never recurs when a Force Point is spent; FC-024 No published NPC can draw or fire its weapons, even for the GM |
 | Which ways in are broken? | Home tile: Asset Bay, Shipyard, Garage; Home tile: Atlas; Sheet tab: Gear > Construct Lightsaber; Sheet tab: Force > Construct Lightsaber; Sheet tab: Vehicle > Import; Allies: Open Full Codebreaker; Messenger: Secret note; Messenger: Jobs; Messenger: Offer credits or item; Actor sidebar: Import NPC; Actor sidebar: Store with no actor; Actor directory: Heroic NPC, Nonheroic NPC and others; Actor drop: Adopt or Add; Token HUD: Combat actions; Canvas tool: Force Push, Move, Sense, Slice, Gadget, Aim, Full Attack; Chat card: Apply Damage; Chat command: /damage, /heal, /temphp and nine more; GM Datapad: Store; Foundry settings: Class tree access, House rules menus |
 | Which permissions block play? | FC-002 Players cannot draw, stow or ready a weapon, so they cannot attack with it; FC-003 Player actions that change someone else's actor have no GM relay; FC-025 Player requests for GM approval never reach the GM; FC-027 Players cannot finish anything that creates an actor: buying a droid, building a follower; FC-029 A player's damaging Force power is spent but the target takes nothing; FC-048 A player cannot recover Force powers by resting, and cannot ask for it; FC-054 A player cannot recover starship maneuvers by resting; FC-059 Force alchemy is refused, and no screen can approve it |
-| What shares a cause? | Player clients have no route for changes that need a GM (8); The sheet redesign moved panels but left their controls behind (3); Code listens for events nobody sends (5); Finished screens were never given a way in (5); Settings outlived the feature they controlled (3); Tests read the source text instead of running it (3); Published records miss a field the engines require (3); An older route stays live beside its replacement (4); A refusal or a switched-off rule is not explained (12); Templates and calls that do not match Foundry v13 (5); Code calls a function that does not exist (4); A value is written and paid for, but nothing reads it (4); Finished code that nothing switches on or connects (4); Success is reported without checking the result (4) |
+| What shares a cause? | Player clients have no route for changes that need a GM (8); The sheet redesign moved panels but left their controls behind (3); Code listens for events nobody sends (5); Finished screens were never given a way in (5); Settings outlived the feature they controlled (3); Tests read the source text instead of running it (3); Published records miss a field the engines require (3); An older route stays live beside its replacement (4); A refusal or a switched-off rule is not explained (13); Templates and calls that do not match Foundry v13 (5); Code calls a function that does not exist (4); A value is written and paid for, but nothing reads it (4); Finished code that nothing switches on or connects (4); Success is reported without checking the result (4) |
 | What needs live Foundry? | Everything, starting with "Run these first" in `lifecycle-live-test-plan.md` |
 | What is unknown? | Section E |
 
 ## E. Not covered yet
 
-- **Functions only read (12):** CHR-languages, PRG-suggestions, PRG-custom-tree, CMB-reroll, CMB-hud-browser, CMB-target-effects, FRC-techniques, VEH-ammo, VEH-ordnance, DRD-convert, STO-repair, GMT-world-settings
+- **Functions only read (10):** CHR-languages, PRG-suggestions, PRG-custom-tree, CMB-reroll, CMB-hud-browser, CMB-target-effects, FRC-techniques, DRD-convert, STO-repair, GMT-world-settings
 - **Functions with an open step (98):** CHR-open, CHR-resume, CHR-navigate, CHR-species, CHR-attributes, CHR-survey, CHR-background, CHR-skills, CHR-languages, CHR-droid, CHR-nonheroic, CHR-profile, CHR-finish, PRG-levelup, PRG-feat-choice, PRG-force-secrets, PRG-force-techniques, PRG-starship-maneuvers, PRG-sheet-advancement, PRG-review, PRG-suggestions, PRG-custom-tree, SHT-tabs, SHT-ability-roll, SHT-settings, SHT-holopad, CMB-initiative, CMB-attack, CMB-unarmed, CMB-full-attack, CMB-reroll, CMB-economy, CMB-stance, CMB-reactions, CMB-grapple, CMB-target-effects, CMB-poison, EQP-draw, EQP-ignite, EQP-wear, EQP-activate, EQP-reload, EQP-implants, EQP-items, EQP-customize, EQP-lightsaber, SKL-roll, SKL-use, SKL-custom, SKL-challenge, FRC-use, FRC-maintain, FRC-recover, FRC-regimen, FRC-talents, FRC-form, FRC-alchemy, FRC-guardian, FRC-maneuvers, VEH-crew-action, VEH-stations, VEH-phase, VEH-power, VEH-ammo, VEH-logistics, VEH-ordnance, DRD-systems, DRD-customize, STO-browse, STO-buy, STO-sell, STO-approve, STO-dashboard, STO-repair, SOC-trade, SOC-secret-notes, SOC-jobs, SOC-decrypt, SOC-allies, SOC-followers, SOC-mentor, SOC-asset-bay, GAM-lobby, GAM-pazaak, GAM-sabacc, GAM-dejarik, GAM-hintaro, GMT-datapad, GMT-healing, GMT-factions, GMT-intel, GMT-locations, GMT-npc, GMT-npc-repair, WLD-commands, WLD-hotbar, WLD-drop, WLD-receipts
-- **Activities not settled (10):** J-06, J-24, J-25, J-26, J-27, J-30, J-31, J-37, J-50, J-65
-- **Routes only read (8):** C-07, C-08, C-27, C-30, C-36, C-76, C-77, C-78
-- **Launchers not run (9):** Sheet tab: Relationships > linked actor; Sheet tab: Vehicle > Ammunition shortcut; Creation, last step: Visit Store; Actor sidebar: Chargen, Templates, Store Dashboard, GM Datapad; Actor directory: Heroic NPC, Nonheroic NPC and others; Canvas tool: Force Push, Move, Sense, Slice, Gadget, Aim, Full Attack; Chat command: /damage, /heal, /temphp and nine more; Hotbar: Weapon macro; Foundry settings: Store Dashboard menu
+- **Activities not settled (10):** J-06, J-24, J-25, J-26, J-27, J-30, J-31, J-37, J-39, J-65
+- **Routes only read (7):** C-08, C-27, C-30, C-36, C-76, C-77, C-78
+- **Launchers not run (8):** Sheet tab: Relationships > linked actor; Creation, last step: Visit Store; Actor sidebar: Chargen, Templates, Store Dashboard, GM Datapad; Actor directory: Heroic NPC, Nonheroic NPC and others; Canvas tool: Force Push, Move, Sense, Slice, Gadget, Aim, Full Attack; Chat command: /damage, /heal, /temphp and nine more; Hotbar: Weapon macro; Foundry settings: Store Dashboard menu
 - **Not checked after a reload:** nearly everything run in phase 3. The matrix marks which records were.
-- **Never tried:** two players trading, two people acting at once, a lost connection, a player opening an actor they do not own, game stakes, GM appraisal of a sale, reversing a transaction.
+- **Never tried:** two people acting at once outside trades, a lost connection, game stakes, reversing a transaction, mines and bombs, damage applied to a ship.
 
 ## How far to trust the emulator
 
 - Screens hidden by FC-026 were tested with that defect lifted in the test copy only. Those results say what lies behind it, not what a player sees today.
 - Four first results were test mistakes, not defects: Block, the modification form, the intel draft and the job tabs. Each was rerun correctly.
+- An earlier ship test showed no weapons because the test ship skipped a step that Foundry runs on creation. With that step run, its weapons fire.
 - The emulator has no real sidebar, directory or canvas toolbar. Findings about them rest on source or on running the code behind the button.
 - An unexplained "Round NaN" in one chat message was not traced to the system. It is not counted as a defect.
 
 ## F. Next batch
 
-1. Ship weapons, ammunition and ordnance, with a ship that carries weapon items.
-2. Trades between two players, and two people acting at once, with a second player client.
-3. GM sale appraisal, transaction reversal, and the remaining functions only read.
-4. Droid Garage and Shipyard results in play, using an actor whose size is recorded.
+1. Droid Garage and Shipyard results in play, using an actor whose size and owner are recorded.
+2. Transaction reversal and repair, game stakes, and actions by two people at once outside trades.
+3. The remaining functions only read, then the reload check for phase 3 results.
+4. Torpedoes, mines, bombs and damage against ships.
 
 To resume: run each open item, then update `certification.mjs`, `journeys.mjs`, `entry-points.mjs` and `findings-phase3.mjs` in `tools/functional-coverage/`, and run `node tools/functional-coverage/build.mjs`.

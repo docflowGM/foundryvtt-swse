@@ -35,13 +35,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/holonet/subsystems/holonet-messenger-service.js`, `scripts/engine/store/transaction-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | GM offers 250, player deposits, 5,000 to 5,250 once. |
+| Success | Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels. GM to player works. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | A second click did nothing more |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 29 test files run its authority, 5 only read its source |
-| Still open | Player to GM impossible. Items between players not run. |
+| Still open | Player to GM impossible. Trades for a price and ship or droid transfers not run. |
 | Findings | FC-044 |
 
 ## SOC-secret-notes: Send, decrypt and destroy secret notes

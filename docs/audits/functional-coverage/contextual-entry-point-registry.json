@@ -186,15 +186,14 @@
    "entryApplication": "Vehicle sheet",
    "entryControl": "Ammunition shortcut",
    "launchedApplication": "Older separate Store window",
-   "payingActor": "the ship's recorded owner",
+   "payingActor": "someone not recorded as owner",
    "receivingActor": "vehicle",
    "requiredPermissions": "Owner",
-   "completionStatus": "BLOCKED_BY_GM_HANDOFF",
-   "evidenceLevel": 1,
-   "actualFinalState": "Not run",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Purchase stays off and says why: not recorded as an owner",
    "defectKinds": "CONTEXT_LEGACY_ROUTE",
    "confirmedBlockers": [
-    "FC-025",
     "FC-042"
    ],
    "canonicalWorkflow": "Supply and arm a ship",
@@ -203,10 +202,9 @@
     "scripts/engine/vehicles/vehicle-logistics-service.js"
    ],
    "expectedFinalState": "Stores updated and paid for",
-   "requiredApproval": "Request is not delivered",
+   "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "Player sells an item with GM approval on: no request is stored and no message appears. With Modify World Settings granted, the GM can approve or deny it and the receipt is correct.",
     "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was."
    ]
   },
@@ -799,11 +797,9 @@
    "requiredPermissions": "Owner",
    "completionStatus": "UNKNOWN",
    "evidenceLevel": 1,
-   "actualFinalState": "The tested YT-1300 showed no weapon to roll",
-   "defectKinds": "CONTEXT_ENTRY_MISSING",
-   "confirmedBlockers": [
-    "FC-005"
-   ],
+   "actualFinalState": "Superseded: the test ship lacked the weapon items that Foundry adds on creation. See the later vehicle route",
+   "defectKinds": "",
+   "confirmedBlockers": [],
    "canonicalWorkflow": "Crew a ship and act from a station",
    "transactionAuthority": [
     "scripts/engine/crew/vehicle-crew-assignment-service.js",
@@ -2358,6 +2354,199 @@
    "reproductionSteps": [
     "Start an alchemy project: refused, nothing spent."
    ]
+  },
+  {
+   "contextId": "C-81",
+   "journeyId": "J-49",
+   "actorType": "character",
+   "actingUserRole": "player to player",
+   "entryApplication": "Messenger",
+   "entryControl": "Send Credits",
+   "launchedApplication": "Deposit card",
+   "payingActor": "character",
+   "receivingActor": "other player's character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "5,000 to 4,800 and 1,000 to 1,200, once",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Send credits to another person",
+   "transactionAuthority": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "expectedFinalState": "Both wallets right, once",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-82",
+   "journeyId": "J-50",
+   "actorType": "character",
+   "actingUserRole": "player to player",
+   "entryApplication": "Messenger",
+   "entryControl": "Items",
+   "launchedApplication": "Transfer card",
+   "payingActor": "character",
+   "receivingActor": "other player's character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Item leaves one inventory and enters the other, once",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Give an item or asset to another character",
+   "transactionAuthority": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "expectedFinalState": "Item in one inventory only",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-83",
+   "journeyId": "J-49",
+   "actorType": "character",
+   "actingUserRole": "player to player, both acting at once",
+   "entryApplication": "Messenger",
+   "entryControl": "Accept twice while the sender cancels",
+   "launchedApplication": "Deposit card",
+   "payingActor": "character",
+   "receivingActor": "other player's character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Credits: cancelled, nothing moved. Item: moved once",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Send credits to another person",
+   "transactionAuthority": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "expectedFinalState": "Both wallets right, once",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-84",
+   "journeyId": "J-48",
+   "actorType": "character",
+   "actingUserRole": "GM",
+   "entryApplication": "Datapad > Store > Approvals",
+   "entryControl": "Approve Custom Amount",
+   "launchedApplication": "Sale card",
+   "payingActor": "the Store",
+   "receivingActor": "character",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "180 paid, item gone. The Store screen then fails to draw",
+   "defectKinds": "",
+   "confirmedBlockers": [
+    "FC-038"
+   ],
+   "canonicalWorkflow": "Sell equipment",
+   "transactionAuthority": [
+    "scripts/engine/store/resale-service.js",
+    "scripts/ui/shell/gm/GMApprovalOperationsService.js"
+   ],
+   "expectedFinalState": "Item gone, credits paid once",
+   "requiredApproval": "Works once the permission is granted",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Player buys one item, then the GM opens Store on the datapad: the screen fails to draw."
+   ]
+  },
+  {
+   "contextId": "C-85",
+   "journeyId": "J-37",
+   "actorType": "vehicle with weapon items",
+   "actingUserRole": "owner and GM",
+   "entryApplication": "Vehicle > Operations",
+   "entryControl": "Fire Weapon",
+   "launchedApplication": "Attack card",
+   "payingActor": "",
+   "receivingActor": "target",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Attack and damage rolled",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Crew a ship and act from a station",
+   "transactionAuthority": [
+    "scripts/engine/crew/vehicle-crew-assignment-service.js",
+    "scripts/engine/crew/vehicle-crew-action-catalog.js",
+    "scripts/engine/crew/vehicle-custom-station-service.js"
+   ],
+   "expectedFinalState": "Station held and its action affects the fight",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-86",
+   "journeyId": "J-39",
+   "actorType": "vehicle",
+   "actingUserRole": "recorded owner, player",
+   "entryApplication": "Vehicle sheet",
+   "entryControl": "Buy ammunition",
+   "launchedApplication": "Older separate Store window",
+   "payingActor": "character",
+   "receivingActor": "launcher reserve",
+   "requiredPermissions": "Ownership record",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "5,000 to 4,200, one torpedo in reserve",
+   "defectKinds": "CONTEXT_LEGACY_ROUTE",
+   "confirmedBlockers": [
+    "FC-042"
+   ],
+   "canonicalWorkflow": "Supply and arm a ship",
+   "transactionAuthority": [
+    "scripts/engine/vehicles/vehicle-ammunition-service.js",
+    "scripts/engine/vehicles/vehicle-logistics-service.js"
+   ],
+   "expectedFinalState": "Stores updated and paid for",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was."
+   ]
+  },
+  {
+   "contextId": "C-87",
+   "journeyId": "J-08",
+   "actorType": "another player's character, limited access",
+   "actingUserRole": "player who does not own it",
+   "entryApplication": "Sheet",
+   "entryControl": "Second Wind",
+   "launchedApplication": "Sheet opens",
+   "payingActor": "",
+   "receivingActor": "nobody",
+   "requiredPermissions": "Owner",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 2,
+   "actualFinalState": "Sheet opens with live-looking buttons; the change is refused with a raw permission message and nothing changes",
+   "defectKinds": "CONTEXT_PERMISSION_FAILURE",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Track hit points and condition",
+   "transactionAuthority": [
+    "scripts/sheets/v2/character-sheet/resource-editor.js",
+    "scripts/governance/actor-engine/damage-condition-orchestration.js",
+    "scripts/actors/derived/derived-calculator.js",
+    "scripts/sheets/v2/character-like-sheet.js"
+   ],
+   "expectedFinalState": "Values kept, penalties applied",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
   }
  ]
 }
