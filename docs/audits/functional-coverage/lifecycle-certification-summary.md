@@ -8,34 +8,37 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 |---|---|---|
 | Functions inventoried | 136 | 136 |
 | Lifecycle records written | 136 | 136 |
-| Read in source only (level 1) | 10 | 136 |
-| Run and outcome checked (level 2) | 58 | 136 |
-| Also checked across systems (level 3) | 68 | 136 |
+| Read in source only (level 1) | 1 | 136 |
+| Run and outcome checked (level 2) | 57 | 136 |
+| Also checked across systems (level 3) | 78 | 136 |
 | Live in Foundry (level 4) | 0 | 136 |
-| Functions where a defect was demonstrated | 56 | 136 |
-| Run with no defect found | 70 | 136 |
-| New defects, confirmed | 40 | 46 |
-| New defects, not certain until tested live | 6 | 46 |
-| Functions with a step still open | 98 | 136 |
-| Player functions without a proven finish | 82 | 119 |
-| GM functions without a proven finish | 68 | 94 |
-| Called ready in phase 1, defect found now | 46 | 110 |
+| Functions where a defect was demonstrated | 64 | 136 |
+| Run with no defect found | 71 | 136 |
+| New defects, confirmed | 49 | 55 |
+| New defects, not certain until tested live | 6 | 55 |
+| Functions with a step still open | 100 | 136 |
+| Player functions without a proven finish | 80 | 119 |
+| GM functions without a proven finish | 65 | 94 |
+| Called ready in phase 1, defect found now | 49 | 110 |
 | Not yet verified in Foundry | 136 | 136 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
 
 ## Called ready before, defective now
 
-- **CHR-open** Start character creation: FC-043
+- **CHR-open** Start character creation: FC-004, FC-043
 - **CHR-navigate** Move between steps and steer the browser panels: FC-046
 - **CHR-attributes** Set ability scores: FC-046
 - **CHR-skills** Train skills: FC-046
 - **CHR-droid** Build a droid character: FC-051
 - **CHR-nonheroic** Pick Nonheroic starting feats: FC-052
+- **PRG-levelup** Level up: FC-004
 - **PRG-starship-maneuvers** Select starship maneuvers: FC-055, FC-026
+- **PRG-custom-tree** Create a custom talent tree or Force tradition: FC-074
 - **SHT-tabs** Open the sheet, switch tabs, refresh and use help mode: FC-030, FC-035
 - **SHT-ability-roll** Roll an ability check: FC-026, FC-046
 - **SHT-settings** Open settings and pick a theme: FC-036
+- **CMB-reroll** Reroll an attack, skill check or Force power from chat: FC-071
 - **CMB-sheet-action** Use a combat action from the Combat tab: FC-033
 - **CMB-stance** Set cover, defensive mode, prone and Cover Allies: FC-026
 - **CMB-reactions** React to an attack: FC-053
@@ -75,8 +78,8 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 
 ## Not executed yet: where to resume
 
-These 10 functions were traced from button to authority, but nobody has run them to an outcome:
+These 1 functions were traced from button to authority, but nobody has run them to an outcome:
 
-CHR-languages, PRG-suggestions, PRG-custom-tree, CMB-reroll, CMB-hud-browser, CMB-target-effects, FRC-techniques, DRD-convert, STO-repair, GMT-world-settings
+FRC-techniques
 
 To resume, run each through the emulator or, better, through the live test plan, then update its line in `tools/functional-coverage/certification.mjs` and rebuild.

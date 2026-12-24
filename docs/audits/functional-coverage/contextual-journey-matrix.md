@@ -4,13 +4,13 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-87 routes were recorded for 37 activities. 31 finish. Routes nobody tried are marked level 1 or are not listed; this is not every possible combination.
+93 routes were recorded for 39 activities. 30 finish. Routes nobody tried are marked level 1 or are not listed; this is not every possible combination.
 
 | Route | Activity | Acting as | User | Way in | Opens | Status | Level | What happened | Findings |
 |---|---|---|---|---|---|---|---|---|---|
 | C-01 | J-46 Buy equipment | character | owning player | Home: Store tile | Store in the sheet | INTEGRATION_VERIFIED_COMPLETE | 3 | Paid once, item delivered, receipt, kept after reload |  |
 | C-02 | J-46 Buy equipment | follower | owning player | Home: Store tile | Store in the sheet | INTEGRATION_VERIFIED_COMPLETE | 3 | Follower pays from its own credits and receives the item |  |
-| C-03 | J-46 Buy equipment | follower | owning player | Gear tab: Store button | Older separate Store window | PARTIALLY_COMPLETE | 3 | Completes in the emulator: 1,500 paid, item delivered. Reported live: no way to check out | FC-042 |
+| C-03 | J-46 Buy equipment | follower | owning player | Gear tab: Store button | Older separate Store window | PARTIALLY_COMPLETE | 3 | Completes with one or two items. With more, the checkout button leaves the screen, which matches the owner's report | FC-042, FC-073 |
 | C-04 | J-46 Buy equipment | droid | owning player | Home: Store tile | Store in the sheet | INTEGRATION_VERIFIED_COMPLETE | 3 | Droid pays and receives |  |
 | C-05 | J-46 Buy equipment | NPC | GM | Gear tab: Store button | Older separate Store window | PARTIALLY_COMPLETE | 3 | A published NPC carries no credits; see the NPC with credits below | FC-042 |
 | C-06 | J-46 Buy equipment | vehicle | owner or GM | Home: Store tile | Store in the sheet | BLOCKED_BY_MISSING_ENGINE | 2 | Store opens but nothing can be paid for | FC-041 |
@@ -60,8 +60,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-50 | J-46 Buy equipment | character | GM | Home: Store tile | Store in the sheet | INTEGRATION_VERIFIED_COMPLETE | 3 | Paid and delivered; vehicles stay unavailable for the GM too |  |
 | C-51 | J-46 Buy equipment | NPC with credits | GM | Home: Store tile | Store in the sheet | INTEGRATION_VERIFIED_COMPLETE | 3 | 2,000 to 1,985, item delivered |  |
 | C-52 | J-46 Buy equipment | published NPC, no credits | GM | Home: Store tile | Store in the sheet | PARTIALLY_COMPLETE | 3 | Refused: insufficient credits. Correct, but published NPCs carry none |  |
-| C-53 | J-46 Buy equipment | NPC with credits | GM | Gear tab: Store button | Older separate Store window | INTEGRATION_VERIFIED_COMPLETE | 3 | 2,000 to 1,200 for two grenades, receipt posted | FC-042 |
-| C-54 | J-46 Buy equipment | follower | GM | Gear tab: Store button | Older separate Store window | INTEGRATION_VERIFIED_COMPLETE | 3 | The follower pays and receives | FC-042 |
+| C-53 | J-46 Buy equipment | NPC with credits | GM | Gear tab: Store button | Older separate Store window | PARTIALLY_COMPLETE | 3 | 2,000 to 1,200 for two grenades, receipt posted. A longer cart hides checkout | FC-042, FC-073 |
+| C-54 | J-46 Buy equipment | follower | GM | Gear tab: Store button | Older separate Store window | PARTIALLY_COMPLETE | 3 | The follower pays and receives. A longer cart hides checkout | FC-042, FC-073 |
 | C-55 | J-46 Buy equipment | none | GM or player | Actor sidebar: Store | Older separate Store window | BROKEN_TRANSACTION | 2 | Always "A purchase is already in progress" | FC-049 |
 | C-56 | J-04 Level up | NPC and follower | GM | Home: Level tile | Level-up steps | BEHAVIORALLY_SUPPORTED | 2 | Opens; finish not run |  |
 | C-57 | J-03 Create a droid, Nonheroic or profile character | NPC | GM | Home: Creation tile | Heroic creation | BLOCKED_BY_MISSING_ENGINE | 2 | All steps, then refused; choices lost | FC-052 |
@@ -95,6 +95,12 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-85 | J-37 Crew a ship and act from a station | vehicle with weapon items | owner and GM | Vehicle > Operations: Fire Weapon | Attack card | INTEGRATION_VERIFIED_COMPLETE | 3 | Attack and damage rolled |  |
 | C-86 | J-39 Supply and arm a ship | vehicle | recorded owner, player | Vehicle sheet: Buy ammunition | Older separate Store window | INTEGRATION_VERIFIED_COMPLETE | 3 | 5,000 to 4,200, one torpedo in reserve | FC-042 |
 | C-87 | J-08 Track hit points and condition | another player's character, limited access | player who does not own it | Sheet: Second Wind | Sheet opens | PARTIALLY_COMPLETE | 2 | Sheet opens with live-looking buttons; the change is refused with a raw permission message and nothing changes |  |
+| C-88 | J-44 Modify a droid | droid with size and owner recorded | owning player | Droid systems tab: Open Garage | Droid Garage in the sheet | BLOCKED_BY_MISSING_ENGINE | 3 | 45 systems allowed, Install does nothing | FC-066 |
+| C-89 | J-04 Level up | character, sheet closed | owning player and GM | Macro or command: Level up | Level-up | BLOCKED_BY_MISSING_ENGINE | 3 | No progression steps available | FC-072, FC-004 |
+| C-90 | J-06 Add a feat or talent outside level-up | character | owning player, another token selected | Talents tab: Custom Tree | Tree builder | BROKEN_TRANSACTION | 3 | Saved on the wrong character | FC-074 |
+| C-91 | J-46 Buy equipment | character | GM on localhost, item creation fails | Home: Store tile | Store in the sheet | BROKEN_TRANSACTION | 3 | Credits taken, no item, retry charges again | FC-070 |
+| C-92 | J-46 Buy equipment | character | player at a network address, item creation fails | Home: Store tile | Store in the sheet | PARTIALLY_COMPLETE | 3 | Credits returned, but reported as a failed rollback; the retry works | FC-070 |
+| C-93 | J-51 Review, reverse or repair transactions | any | GM | Datapad > Trade Console: Mark Reconciled | Repair Cockpit | INTEGRATION_VERIFIED_COMPLETE | 3 | The failed trade is listed with its reason and cleared |  |
 
 ## Summary answers
 
@@ -111,7 +117,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Works for the GM, not players | Drawing weapons, applying damage, resting to recover Force powers, building followers, sending credits to the other side |
 | Works for NPCs, not characters | None found |
 | Vehicle and droid gaps | Shipyard, Droid Garage, buying a vehicle, turn controls, ship weapons, droid weapons |
-| Cannot be finished | C-06, C-09, C-10, C-11, C-13, C-14, C-15, C-16, C-17, C-18, C-20, C-21, C-23, C-24, C-25, C-26, C-28, C-30, C-31, C-32, C-34, C-36, C-38, C-44, C-46, C-48, C-49, C-55, C-57, C-61, C-65, C-66, C-67, C-68, C-69, C-71, C-72, C-74, C-75, C-76, C-77, C-78, C-80 |
+| Cannot be finished | C-06, C-09, C-10, C-11, C-13, C-14, C-15, C-16, C-17, C-18, C-20, C-21, C-23, C-24, C-25, C-26, C-28, C-30, C-31, C-32, C-34, C-36, C-38, C-44, C-46, C-48, C-49, C-55, C-57, C-61, C-65, C-66, C-67, C-68, C-69, C-71, C-72, C-74, C-75, C-76, C-77, C-78, C-80, C-88, C-89, C-90, C-91 |
 | No safe route to the GM | Sales, approval purchases, Force rest, drawing a weapon |
 | Causes behind most of it | No player-to-GM route (RC-1), the sheet dropping repeated data (RC-7), published records missing a field (RC-8) |
 
@@ -119,13 +125,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Kind | Routes |
 |---|---|
-| CONTEXT_FINALIZATION_MISSING | 15 |
+| CONTEXT_FINALIZATION_MISSING | 16 |
 | CONTEXT_PERMISSION_FAILURE | 10 |
 | CONTEXT_LEGACY_ROUTE | 9 |
 | CONTEXT_ENTRY_MISSING | 7 |
+| CONTEXT_CHECKOUT_MISSING | 4 |
+| CONTEXT_ACTOR_MISMATCH | 4 |
 | CONTEXT_RECIPIENT_MISMATCH | 3 |
-| CONTEXT_ACTOR_MISMATCH | 3 |
 | CONTEXT_PAYMENT_MISMATCH | 2 |
 | CONTEXT_DOWNSTREAM_FAILURE | 2 |
 | CONTEXT_UI_DIVERGENCE | 1 |
-| CONTEXT_CHECKOUT_MISSING | 1 |
+| CONTEXT_LOST_ON_LAUNCH | 1 |

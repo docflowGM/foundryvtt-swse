@@ -155,14 +155,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/core/settings.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: As found in phase 1. |
+| Success | Both risky rollout choices were run: level-up from an open sheet still works. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 1 test files run its authority, 5 only read its source |
-| Still open | Live check |
-| Findings | FC-004, FC-015 |
+| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 5 only read its source |
+| Still open | Most other settings were not run. |
+| Findings | FC-004, FC-015, FC-072 |
 
 ## GMT-npc: Run NPC stat blocks: attack, damage, add weapons
 

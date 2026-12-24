@@ -71,10 +71,11 @@
    "requiredPermissions": "Owner",
    "completionStatus": "PARTIALLY_COMPLETE",
    "evidenceLevel": 3,
-   "actualFinalState": "Completes in the emulator: 1,500 paid, item delivered. Reported live: no way to check out",
-   "defectKinds": "CONTEXT_UI_DIVERGENCE, CONTEXT_LEGACY_ROUTE",
+   "actualFinalState": "Completes with one or two items. With more, the checkout button leaves the screen, which matches the owner's report",
+   "defectKinds": "CONTEXT_UI_DIVERGENCE, CONTEXT_LEGACY_ROUTE, CONTEXT_CHECKOUT_MISSING",
    "confirmedBlockers": [
-    "FC-042"
+    "FC-042",
+    "FC-073"
    ],
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
@@ -86,7 +87,8 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was."
+    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. With more items the checkout button leaves the screen (FC-073).",
+    "Follower > Gear > Store, add different items, open Cart. The button leaves the screen at 3 items on 1366x657, 6 on 1500x950 and 7 on 1920x969. Earlier runs bought one or two items and missed it."
    ]
   },
   {
@@ -144,7 +146,7 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was."
+    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. With more items the checkout button leaves the screen (FC-073)."
    ]
   },
   {
@@ -205,7 +207,7 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was."
+    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. With more items the checkout button leaves the screen (FC-073)."
    ]
   },
   {
@@ -236,7 +238,7 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was."
+    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. With more items the checkout button leaves the screen (FC-073)."
    ]
   },
   {
@@ -837,7 +839,9 @@
    "expectedFinalState": "Attack, damage and hit points lost",
    "requiredApproval": "GM applies first",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
-   "reproductionSteps": []
+   "reproductionSteps": [
+    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
+   ]
   },
   {
    "contextId": "C-29",
@@ -892,7 +896,9 @@
    "expectedFinalState": "The named action happens and costs its action",
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
-   "reproductionSteps": []
+   "reproductionSteps": [
+    "Running an action from the browser on a character and on a ship, as player and as GM: \"SWSECombat.runCombatAction is not a function\". The window itself also opens empty (FC-057)."
+   ]
   },
   {
    "contextId": "C-31",
@@ -1056,7 +1062,9 @@
    "expectedFinalState": "Patient regains hit points, supplies and time spent",
    "requiredApproval": "GM First Aid works",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
-   "reproductionSteps": []
+   "reproductionSteps": [
+    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
+   ]
   },
   {
    "contextId": "C-37",
@@ -1550,12 +1558,13 @@
    "payingActor": "NPC",
    "receivingActor": "NPC",
    "requiredPermissions": "GM",
-   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "completionStatus": "PARTIALLY_COMPLETE",
    "evidenceLevel": 3,
-   "actualFinalState": "2,000 to 1,200 for two grenades, receipt posted",
-   "defectKinds": "CONTEXT_LEGACY_ROUTE",
+   "actualFinalState": "2,000 to 1,200 for two grenades, receipt posted. A longer cart hides checkout",
+   "defectKinds": "CONTEXT_LEGACY_ROUTE, CONTEXT_CHECKOUT_MISSING",
    "confirmedBlockers": [
-    "FC-042"
+    "FC-042",
+    "FC-073"
    ],
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
@@ -1567,7 +1576,8 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was."
+    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. With more items the checkout button leaves the screen (FC-073).",
+    "Follower > Gear > Store, add different items, open Cart. The button leaves the screen at 3 items on 1366x657, 6 on 1500x950 and 7 on 1920x969. Earlier runs bought one or two items and missed it."
    ]
   },
   {
@@ -1581,12 +1591,13 @@
    "payingActor": "follower",
    "receivingActor": "follower",
    "requiredPermissions": "GM",
-   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "completionStatus": "PARTIALLY_COMPLETE",
    "evidenceLevel": 3,
-   "actualFinalState": "The follower pays and receives",
-   "defectKinds": "CONTEXT_LEGACY_ROUTE",
+   "actualFinalState": "The follower pays and receives. A longer cart hides checkout",
+   "defectKinds": "CONTEXT_LEGACY_ROUTE, CONTEXT_CHECKOUT_MISSING",
    "confirmedBlockers": [
-    "FC-042"
+    "FC-042",
+    "FC-073"
    ],
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
@@ -1598,7 +1609,8 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was."
+    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. With more items the checkout button leaves the screen (FC-073).",
+    "Follower > Gear > Store, add different items, open Cart. The button leaves the screen at 3 items on 1366x657, 6 on 1500x950 and 7 on 1920x969. Earlier runs bought one or two items and missed it."
    ]
   },
   {
@@ -1988,7 +2000,7 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM."
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits."
    ]
   },
   {
@@ -2018,7 +2030,7 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM."
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits."
    ]
   },
   {
@@ -2076,7 +2088,7 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM."
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits."
    ]
   },
   {
@@ -2517,7 +2529,7 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was."
+    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. With more items the checkout button leaves the screen (FC-073)."
    ]
   },
   {
@@ -2544,6 +2556,191 @@
     "scripts/sheets/v2/character-like-sheet.js"
    ],
    "expectedFinalState": "Values kept, penalties applied",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-88",
+   "journeyId": "J-44",
+   "actorType": "droid with size and owner recorded",
+   "actingUserRole": "owning player",
+   "entryApplication": "Droid systems tab",
+   "entryControl": "Open Garage",
+   "launchedApplication": "Droid Garage in the sheet",
+   "payingActor": "the player's character",
+   "receivingActor": "droid",
+   "requiredPermissions": "Asset ownership record",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "45 systems allowed, Install does nothing",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-066"
+   ],
+   "canonicalWorkflow": "Modify a droid",
+   "transactionAuthority": [
+    "scripts/apps/customization/customization-bay-app.js",
+    "scripts/sheets/v2/droid-actor-sheet.js"
+   ],
+   "expectedFinalState": "System installed, paid for and usable",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits."
+   ]
+  },
+  {
+   "contextId": "C-89",
+   "journeyId": "J-04",
+   "actorType": "character, sheet closed",
+   "actingUserRole": "owning player and GM",
+   "entryApplication": "Macro or command",
+   "entryControl": "Level up",
+   "launchedApplication": "Level-up",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "No progression steps available",
+   "defectKinds": "CONTEXT_LOST_ON_LAUNCH",
+   "confirmedBlockers": [
+    "FC-072",
+    "FC-004"
+   ],
+   "canonicalWorkflow": "Level up",
+   "transactionAuthority": [
+    "scripts/apps/progression-framework/levelup-shell.js",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js",
+    "scripts/apps/progression-framework/steps/feat-step.js",
+    "scripts/apps/progression-framework/steps/talent-step.js",
+    "scripts/apps/progression-framework/shell/mentor-recommendation-controller.js",
+    "scripts/governance/actor-engine/actor-engine.js"
+   ],
+   "expectedFinalState": "Level, feats, talents and hit points updated and kept",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Close every sheet and call launchProgression on a level 5 character: EMPTY_STEPS_ARRAY.",
+    "Corrected in phase 3: from an open sheet, Level Up still works under both choices, for GM and player. Only the separate route is refused. By reading, the sidebar's new character button meets the same refusal; it was not run."
+   ]
+  },
+  {
+   "contextId": "C-90",
+   "journeyId": "J-06",
+   "actorType": "character",
+   "actingUserRole": "owning player, another token selected",
+   "entryApplication": "Talents tab",
+   "entryControl": "Custom Tree",
+   "launchedApplication": "Tree builder",
+   "payingActor": "",
+   "receivingActor": "the selected token's character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "Saved on the wrong character",
+   "defectKinds": "CONTEXT_ACTOR_MISMATCH",
+   "confirmedBlockers": [
+    "FC-074"
+   ],
+   "canonicalWorkflow": "Add a feat or talent outside level-up",
+   "transactionAuthority": [
+    "scripts/engine/progression/utils/acquisition-authority.js",
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-workbench.js",
+    "scripts/apps/force-tradition/custom-force-tradition-wizard.js"
+   ],
+   "expectedFinalState": "Item owned and its effect counted",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "On Kira's sheet: no token, nothing; Bolla's token selected, the tree is saved on Bolla; own token, it opens and saves as \"pending GM approval\", but the Talents tab does not list it."
+   ]
+  },
+  {
+   "contextId": "C-91",
+   "journeyId": "J-46",
+   "actorType": "character",
+   "actingUserRole": "GM on localhost, item creation fails",
+   "entryApplication": "Home",
+   "entryControl": "Store tile",
+   "launchedApplication": "Store in the sheet",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "GM",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "Credits taken, no item, retry charges again",
+   "defectKinds": "",
+   "confirmedBlockers": [
+    "FC-070"
+   ],
+   "canonicalWorkflow": "Buy equipment",
+   "transactionAuthority": [
+    "scripts/ui/shell/StoreSurfaceController.js",
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/chat/store-receipt-chat.js"
+   ],
+   "expectedFinalState": "Paid once, item delivered, receipt written",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Buy a 15 credit club while the emulated server refuses to create the item. localhost: 5,000 to 4,985, no item; the retry then charges again. Other address: back to 5,000, message \"Transaction failed and rollback failed\". Existing tests use a stand-in for the actor engine, so they cannot see this."
+   ]
+  },
+  {
+   "contextId": "C-92",
+   "journeyId": "J-46",
+   "actorType": "character",
+   "actingUserRole": "player at a network address, item creation fails",
+   "entryApplication": "Home",
+   "entryControl": "Store tile",
+   "launchedApplication": "Store in the sheet",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Credits returned, but reported as a failed rollback; the retry works",
+   "defectKinds": "",
+   "confirmedBlockers": [
+    "FC-070"
+   ],
+   "canonicalWorkflow": "Buy equipment",
+   "transactionAuthority": [
+    "scripts/ui/shell/StoreSurfaceController.js",
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/chat/store-receipt-chat.js"
+   ],
+   "expectedFinalState": "Paid once, item delivered, receipt written",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Buy a 15 credit club while the emulated server refuses to create the item. localhost: 5,000 to 4,985, no item; the retry then charges again. Other address: back to 5,000, message \"Transaction failed and rollback failed\". Existing tests use a stand-in for the actor engine, so they cannot see this."
+   ]
+  },
+  {
+   "contextId": "C-93",
+   "journeyId": "J-51",
+   "actorType": "any",
+   "actingUserRole": "GM",
+   "entryApplication": "Datapad > Trade Console",
+   "entryControl": "Mark Reconciled",
+   "launchedApplication": "Repair Cockpit",
+   "payingActor": "",
+   "receivingActor": "",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "The failed trade is listed with its reason and cleared",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Review, reverse or repair transactions",
+   "transactionAuthority": [
+    "scripts/engine/store/rollback-settlement.js",
+    "scripts/ui/shell/gm/GMTradeConsoleSurfaceService.js"
+   ],
+   "expectedFinalState": "Reversal leaves both sides right",
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": []

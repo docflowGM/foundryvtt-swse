@@ -109,6 +109,7 @@
     "CHR-survey: Skip Interview moves on.",
     "CHR-background: Background and its choice window complete.",
     "CHR-skills: Training can be selected.",
+    "CHR-languages: Languages picked in character creation were saved on the finished character.",
     "CHR-finish: Blocked until credits are rolled, then \"Character progression complete\". Class, feats, talent, 32 hit points and 800 credits survive a reload."
    ],
    "failingStage": null,
@@ -225,7 +226,8 @@
    "initialEntry": "Sheet > Level Up",
    "applications": [
     "Level-up steps",
-    "Player character creation"
+    "Player character creation",
+    "Level-up"
    ],
    "functionIds": [
     "PRG-levelup",
@@ -271,6 +273,7 @@
     "PRG-feats: General and class feat selected and granted.",
     "PRG-feat-choice: Choice window opens and is enforced.",
     "PRG-talents: Class talent activated in creation and granted.",
+    "PRG-suggestions: Ask Mentor in level-up shows ranked picks with reasons.",
     "PRG-review: Progress review opens; Choose Feat jumps to the right step."
    ],
    "failingStage": null,
@@ -282,6 +285,7 @@
    ],
    "unverified": "Prestige classes, multiclass, every level",
    "reproduction": [
+    "Corrected in phase 3: from an open sheet, Level Up still works under both choices, for GM and player. Only the separate route is refused. By reading, the sidebar's new character button meets the same refusal; it was not run.",
     "Player picks Withdrawal Strike while levelling."
    ],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
@@ -289,7 +293,8 @@
     "C-40",
     "C-41",
     "C-42",
-    "C-56"
+    "C-56",
+    "C-89"
    ]
   },
   {
@@ -348,7 +353,9 @@
    "name": "Add a feat or talent outside level-up",
    "who": "both",
    "initialEntry": "Talents tab",
-   "applications": [],
+   "applications": [
+    "Tree builder"
+   ],
    "functionIds": [
     "PRG-sheet-advancement",
     "PRG-custom-tree"
@@ -358,7 +365,9 @@
     "scripts/apps/talent-tree-workbench/custom-talent-tree-workbench.js",
     "scripts/apps/force-tradition/custom-force-tradition-wizard.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Item owned and its effect counted",
    "stateChanges": [],
@@ -369,17 +378,24 @@
     "Not executed"
    ],
    "persistence": [],
-   "evidenceLevel": 2,
+   "evidenceLevel": 3,
    "evidence": [
-    "PRG-sheet-advancement: Add Feat adds a feat to the actor at once."
+    "PRG-sheet-advancement: Add Feat adds a feat to the actor at once.",
+    "PRG-custom-tree: With the right token selected the tree is saved, pending GM approval."
    ],
-   "failingStage": null,
-   "playerExperience": "A feat is added at once; Add Talent showed nothing",
-   "confirmedBroken": [],
-   "unverified": "Talent; building a custom tree",
-   "reproduction": [],
-   "classification": "BEHAVIORALLY_SUPPORTED",
-   "contexts": []
+   "failingStage": "Custom Tree",
+   "playerExperience": "A feat is added at once. Custom Tree is silent, or saves on the character whose token is selected",
+   "confirmedBroken": [
+    "FC-074"
+   ],
+   "unverified": "Add Talent",
+   "reproduction": [
+    "On Kira's sheet: no token, nothing; Bolla's token selected, the tree is saved on Bolla; own token, it opens and saves as \"pending GM approval\", but the Talents tab does not list it."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "contexts": [
+    "C-90"
+   ]
   },
   {
    "journeyId": "J-07",
@@ -823,7 +839,9 @@
     "FC-003"
    ],
    "unverified": null,
-   "reproduction": [],
+   "reproduction": [
+    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
+   ],
    "classification": "BROKEN_TRANSACTION",
    "contexts": [
     "C-28",
@@ -872,7 +890,9 @@
     "FC-003"
    ],
    "unverified": "Threshold",
-   "reproduction": [],
+   "reproduction": [
+    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
+   ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": []
   },
@@ -1001,7 +1021,8 @@
    "failureOutcomes": [
     "Not enough actions (read, not run)",
     "None (read, not run)",
-    "Not executed"
+    "Not executed",
+    "Refused and nothing changed"
    ],
    "cancelOutcomes": [
     "Pre-roll cancel happens before the action is spent (read, not run)",
@@ -1012,7 +1033,9 @@
    "evidenceLevel": 3,
    "evidence": [
     "CMB-sheet-action: All 52 actions pressed; six fail and several open an unrelated roll.",
-    "CMB-economy: Actions are spent, undone and restored on a new turn."
+    "CMB-hud-browser: Opens empty; its action call fails for character and ship, player and GM.",
+    "CMB-economy: Actions are spent, undone and restored on a new turn.",
+    "CMB-reroll: Skill reroll works once and refuses a second use."
    ],
    "failingStage": "Execute",
    "playerExperience": "Some fail, some roll something else; the canvas tools do nothing",
@@ -1023,6 +1046,7 @@
    ],
    "unverified": "Undo leaves a bonus behind; intent not established",
    "reproduction": [
+    "Running an action from the browser on a character and on a ship, as player and as GM: \"SWSECombat.runCombatAction is not a function\". The window itself also opens empty (FC-057).",
     "Player presses Roll / Use on each of the 52 actions in turn.",
     "Each onClick is a single debug log."
    ],
@@ -1093,15 +1117,17 @@
    "expectedFinalState": "Target carries the effect",
    "stateChanges": [],
    "failureOutcomes": [
-    "Not executed"
+    "Not executed",
+    "Refused and nothing changed"
    ],
    "cancelOutcomes": [
     "Not executed"
    ],
    "persistence": [],
-   "evidenceLevel": 2,
+   "evidenceLevel": 3,
    "evidence": [
-    "CMB-grapple: Grapple and Release post to chat."
+    "CMB-grapple: Grapple and Release post to chat.",
+    "CMB-target-effects: From the GM the condition moves one step."
    ],
    "failingStage": "Write to target",
    "playerExperience": "Refused on a creature they do not own",
@@ -1109,7 +1135,9 @@
     "FC-003"
    ],
    "unverified": "Each effect",
-   "reproduction": [],
+   "reproduction": [
+    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
+   ],
    "classification": "BLOCKED_BY_PERMISSIONS",
    "contexts": []
   },
@@ -1180,16 +1208,16 @@
     "Not executed"
    ],
    "persistence": [],
-   "evidenceLevel": 2,
+   "evidenceLevel": 3,
    "evidence": [
-    "CMB-initiative: Roll and chat card."
+    "CMB-initiative: The total is written to the combat tracker. Rolling again replaces it."
    ],
    "failingStage": null,
-   "playerExperience": "Roll works",
+   "playerExperience": "Completes",
    "confirmedBroken": [],
-   "unverified": "Tracker order",
+   "unverified": "Reload",
    "reproduction": [],
-   "classification": "BEHAVIORALLY_SUPPORTED",
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
    "contexts": []
   },
   {
@@ -1421,19 +1449,20 @@
     "Not executed"
    ],
    "cancelOutcomes": [
+    "Cancel changed nothing",
     "Not executed"
    ],
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "EQP-items: Add Weapon creates the item and opens its sheet.",
+    "EQP-items: Add creates the item. Edit opens it. Delete asks first, then removes it.",
     "WLD-drop: Dropped items and feats are added, with a note when a rule is not met.",
     "WLD-hotbar: Dropping a weapon creates a macro."
    ],
    "failingStage": null,
-   "playerExperience": "Adding works",
+   "playerExperience": "Adding and deleting work",
    "confirmedBroken": [],
-   "unverified": "Edit, drag, delete, macro",
+   "unverified": "Saving an edit, macro",
    "reproduction": [],
    "classification": "BEHAVIORALLY_SUPPORTED",
    "contexts": []
@@ -1526,7 +1555,9 @@
     "FC-003"
    ],
    "unverified": "End of the path not run",
-   "reproduction": [],
+   "reproduction": [
+    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
+   ],
    "classification": "BLOCKED_BY_PERMISSIONS",
    "contexts": [
     "C-36"
@@ -1609,6 +1640,7 @@
    ],
    "unverified": null,
    "reproduction": [
+    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029).",
     "Player uses Force Lightning on an NPC: rolled 26, \"Failed to apply damage\", NPC hit points unchanged, power spent."
    ],
    "classification": "BROKEN_TRANSACTION",
@@ -1778,6 +1810,7 @@
    ],
    "unverified": "Damage applied to a ship",
    "reproduction": [
+    "Running an action from the browser on a character and on a ship, as player and as GM: \"SWSECombat.runCombatAction is not a function\". The window itself also opens empty (FC-057).",
     "Roll a skill: \"DC null\". Roll a full attack: \"&nbsp;\" is visible."
    ],
    "classification": "BEHAVIORALLY_SUPPORTED",
@@ -1884,7 +1917,7 @@
    ],
    "unverified": "Fuel, supplies, loading",
    "reproduction": [
-    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was."
+    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. With more items the checkout button leaves the screen (FC-073)."
    ],
    "classification": "BEHAVIORALLY_SUPPORTED",
    "contexts": [
@@ -1940,7 +1973,7 @@
    "reproduction": [
     "GM opens the Shipyard from a published YT-1300: profile unavailable, no systems, Apply disabled.",
     "GM presses Save on the vehicle sheet: refused as UNIVERSAL_VEHICLE_SOURCE_INVALID, no message.",
-    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM."
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
    "contexts": [
@@ -2086,7 +2119,8 @@
    "initialEntry": "Droid > Systems > Open Garage",
    "applications": [
     "Droid Garage",
-    "Asset Bay"
+    "Asset Bay",
+    "Droid Garage in the sheet"
    ],
    "functionIds": [
     "DRD-customize",
@@ -2111,14 +2145,16 @@
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
-   "evidenceLevel": 2,
+   "persistence": [
+    "DRD-customize"
+   ],
+   "evidenceLevel": 3,
    "evidence": [
-    "DRD-customize: Garage opens with the droid's own wallet.",
+    "DRD-customize: In its own window, a droid with size and owner recorded: 45 of 112 systems allowed; Tool installed, 10 credits charged once to the owner, kept after reload.",
     "DRD-systems: Systems tab and Inspect open."
    ],
-   "failingStage": "Choose a system",
-   "playerExperience": "Every Install button is off with no reason; the Garage tile on Home is dead",
+   "failingStage": "Install",
+   "playerExperience": "Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet",
    "confirmedBroken": [
     "FC-028",
     "FC-023",
@@ -2127,14 +2163,15 @@
    "unverified": null,
    "reproduction": [
     "GM opens a Viper probe droid: the Combat tab offers only an unarmed attack. In the Garage all 108 Install buttons are disabled with no explanation.",
-    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM."
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
    "contexts": [
     "C-15",
     "C-16",
     "C-17",
-    "C-69"
+    "C-69",
+    "C-88"
    ]
   },
   {
@@ -2156,14 +2193,16 @@
     "Droid mode, systems and snapshot"
    ],
    "failureOutcomes": [
-    "Unsupported actor (read, not run)"
+    "Refused and nothing changed"
    ],
    "cancelOutcomes": [
     "Inspection changes nothing (read, not run)"
    ],
    "persistence": [],
-   "evidenceLevel": 1,
-   "evidence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "DRD-convert: The conversion itself works for the owner, and a second conversion is refused."
+   ],
    "failingStage": "Start",
    "playerExperience": "Cannot find it",
    "confirmedBroken": [
@@ -2237,7 +2276,9 @@
     "C-52",
     "C-53",
     "C-54",
-    "C-55"
+    "C-55",
+    "C-91",
+    "C-92"
    ]
   },
   {
@@ -2455,7 +2496,9 @@
    "name": "Review, reverse or repair transactions",
    "who": "gm",
    "initialEntry": "Datapad > Store",
-   "applications": [],
+   "applications": [
+    "Repair Cockpit"
+   ],
    "functionIds": [
     "STO-dashboard",
     "STO-repair"
@@ -2464,7 +2507,9 @@
     "scripts/engine/store/rollback-settlement.js",
     "scripts/ui/shell/gm/GMTradeConsoleSurfaceService.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "GM"
+   ],
    "gmParticipation": "GM only",
    "expectedFinalState": "Reversal leaves both sides right",
    "stateChanges": [],
@@ -2475,26 +2520,31 @@
     "Not executed"
    ],
    "persistence": [],
-   "evidenceLevel": 2,
+   "evidenceLevel": 3,
    "evidence": [
-    "STO-dashboard: Screen draws while empty."
+    "STO-dashboard: Screen draws while empty.",
+    "STO-repair: A failed credit transfer and a failed item transfer both appear with the reason. Mark Reconciled clears them."
    ],
    "failingStage": "Open",
-   "playerExperience": "Screen fails after the first sale; category switches do not save",
+   "playerExperience": "The Store screen fails after the first sale. Failed trades do show in the Trade Console",
    "confirmedBroken": [
     "FC-037",
     "FC-038",
     "FC-021",
-    "FC-064"
+    "FC-064",
+    "FC-070"
    ],
    "unverified": "Reversal itself",
    "reproduction": [
     "Seen whenever a multi-step change was refused part way, for example a player building a follower with Create New Actors granted.",
     "Player buys one item, then the GM opens Store on the datapad: the screen fails to draw.",
-    "Turn a category off: the visible types setting is unchanged."
+    "Turn a category off: the visible types setting is unchanged.",
+    "Buy a 15 credit club while the emulated server refuses to create the item. localhost: 5,000 to 4,985, no item; the retry then charges again. Other address: back to 5,000, message \"Transaction failed and rollback failed\". Existing tests use a stand-in for the actor engine, so they cannot see this."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
-   "contexts": []
+   "contexts": [
+    "C-93"
+   ]
   },
   {
    "journeyId": "J-52",
@@ -2580,7 +2630,7 @@
    "unverified": "Notes from a player",
    "reproduction": [
     "GM sends a secret note. The player sees one line and nothing to press.",
-    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM."
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits."
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": [
@@ -3105,7 +3155,8 @@
    "persistence": [],
    "evidenceLevel": 2,
    "evidence": [
-    "GMT-house-rules: A switch is saved at once."
+    "GMT-house-rules: A switch is saved at once.",
+    "GMT-world-settings: Both risky rollout choices were run: level-up from an open sheet still works."
    ],
    "failingStage": "Effect",
    "playerExperience": "Saved, but some rules are read by nothing",
@@ -3116,7 +3167,9 @@
     "FC-015"
    ],
    "unverified": "Each rule",
-   "reproduction": [],
+   "reproduction": [
+    "Corrected in phase 3: from an open sheet, Level Up still works under both choices, for GM and player. Only the separate route is refused. By reading, the sidebar's new character button meets the same refusal; it was not run."
+   ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": []
   },
@@ -3143,16 +3196,16 @@
     "Not executed"
    ],
    "persistence": [],
-   "evidenceLevel": 2,
+   "evidenceLevel": 3,
    "evidence": [
-    "SKL-challenge: Screen opens."
+    "SKL-challenge: New shows a form. Saved, started and counted to success."
    ],
-   "failingStage": "New",
-   "playerExperience": "New shows no visible change",
+   "failingStage": null,
+   "playerExperience": "Completes",
    "confirmedBroken": [],
-   "unverified": "Whole path",
+   "unverified": "Failure and recovery",
    "reproduction": [],
-   "classification": "UNKNOWN",
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
    "contexts": []
   },
   {

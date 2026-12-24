@@ -14,9 +14,8 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-025 | P0 | CONFIRMED | Player requests for GM approval never reach the GM | 2 | Owner decision |
 | FC-026 | P0 | CONFIRMED | The sheet drops anything its data mentions twice, so buttons and lists vanish | 4 | Fix |
 | FC-063 | P0 | CONFIRMED | Every click on a job payout pays the full amount again | 1 | Fix |
-| FC-003 | P1 | LIVE-TEST REQUIRED | Player actions that change someone else's actor have no GM relay | 5 | Owner decision |
-| FC-004 | P1 | HIGH-CONFIDENCE STATIC FINDING | Two choices of a visible world setting switch off character creation and level-up | 2 | Fix |
-| FC-005 | P1 | HIGH-CONFIDENCE STATIC FINDING | The Token HUD Combat Action Browser fails on every action | 2 | Owner decision |
+| FC-003 | P1 | CONFIRMED | Player actions that change someone else's actor have no GM relay | 5 | Owner decision |
+| FC-005 | P1 | CONFIRMED | The Token HUD Combat Action Browser fails on every action | 2 | Owner decision |
 | FC-006 | P1 | HIGH-CONFIDENCE STATIC FINDING | Eight buttons in the Mentor app do nothing | 1 | Fix |
 | FC-007 | P1 | HIGH-CONFIDENCE STATIC FINDING | Converting a stock droid to a playable droid has no button | 1 | Fix |
 | FC-008 | P1 | HIGH-CONFIDENCE STATIC FINDING | Natural weapons and integrated weapon items can never attack | 1 | Owner decision |
@@ -37,7 +36,10 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-060 | P1 | CONFIRMED | Paid weapon templates change nothing in play | 1 | Fix |
 | FC-061 | P1 | CONFIRMED | Import NPC always fails with an error | 1 | Fix |
 | FC-062 | P1 | CONFIRMED | Closing a job tied to a faction fails half way | 1 | Fix |
-| FC-066 | P1 | CONFIRMED | The full codebreaker and the Asset Bay are dead when opened on a sheet | 3 | Fix |
+| FC-066 | P1 | CONFIRMED | The full codebreaker, the Asset Bay, the Droid Garage and the Shipyard are dead when opened on a sheet | 3 | Fix |
+| FC-070 | P1 | CONFIRMED | Undoing a failed transaction does not restore the actor | 1 | Fix |
+| FC-073 | P1 | CONFIRMED | The older Store window can push Proceed to Checkout off the screen | 0 | Fix |
+| FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
 | FC-013 | P2 | HIGH-CONFIDENCE STATIC FINDING | The "Feint Skill" house rule has no effect | 1 | Fix |
@@ -67,6 +69,10 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-065 | P2 | CONFIRMED | Intel is reported as released to players who cannot see it | 1 | Fix |
 | FC-067 | P2 | HIGH-CONFIDENCE STATIC FINDING | Seven canvas tools only write a debug line | 1 | Fix |
 | FC-068 | P2 | HIGH-CONFIDENCE STATIC FINDING | Twelve typed commands were never switched on | 2 | Fix |
+| FC-071 | P2 | CONFIRMED | An attack can be rerolled again and again with one use of a feat | 0 | Fix |
+| FC-072 | P2 | CONFIRMED | Level-up cannot start unless the character sheet is open | 0 | Fix |
+| FC-074 | P2 | CONFIRMED | Custom Tree on the Talents tab does nothing, or uses the wrong character | 1 | Fix |
+| FC-075 | P2 | CONFIRMED | Some windows answer one click several times after redrawing | 0 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -79,6 +85,31 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-069 | P3 | CONFIRMED | Firing a torpedo at a character shows only an internal code | 1 | Fix |
 
 ## Phase 2 and 3 defects in detail
+
+### FC-003 (P1, CONFIRMED): Player actions that change someone else's actor have no GM relay
+
+Damage, conditions, Force effects, grapples, poison and healing talents write to the target from the acting client. Foundry normally refuses that for an actor the player does not own. Only Holonet and the minigames send requests to a GM. The GM can click Apply Damage instead, but most other effects have no such button.
+
+- **Done and seen:** A player's hit with a condition effect on the Trooper: "User lacks permission to update Actor". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029).
+- **Where:** `scripts/engine/combat/canonical-special-effects.js`, `scripts/engine/combat/weapon-control-effects.js`, `scripts/engine/force/force-power-effects-engine.js`, `scripts/engine/talent/sith-talent-actions.js`, `scripts/combat/systems/grappling-system.js`, `scripts/holonet/subsystems/holonet-socket-service.js:66`
+- **Known:** F-TAL-002 (docs/audits/architecture-census/phase-2-finding-register.md); relay deliberately not built in docs/audits/architectural-completion-handoff.md
+- **Repair note:** Confirm live with one player and one GM. Then decide: a shared GM relay, or "the GM applies it" with clear wording and a button for each effect.
+
+### FC-004 (P2, CONFIRMED): Two choices of a visible world setting block level-up when no sheet is open
+
+"Rollout Mode" offers GM Opt-In and Legacy Fallback. Started without an open sheet, level-up is refused under both, and the message tells the user to use the legacy version, which no longer exists.
+
+- **Done and seen:** Corrected in phase 3: from an open sheet, Level Up still works under both choices, for GM and player. Only the separate route is refused. By reading, the sidebar's new character button meets the same refusal; it was not run.
+- **Where:** `scripts/engine/progression/rollout-settings.js:32-47`, `scripts/engine/progression/rollout-settings.js:231`, `scripts/apps/progression-framework/chargen-shell.js:113-124`, `scripts/apps/progression-framework/levelup-shell.js:48-59`
+- **Repair note:** Remove the two dead choices, treat stored values as the default, and hide the setting.
+
+### FC-005 (P1, CONFIRMED): The Token HUD Combat Action Browser fails on every action
+
+Clicking an action calls SWSECombat.runCombatAction, which does not exist in the running system. The only file that defines it, an Aid Another patch, is never loaded. The browser is also the only screen that lists the 30 ship combat action records.
+
+- **Done and seen:** Running an action from the browser on a character and on a ship, as player and as GM: "SWSECombat.runCombatAction is not a function". The window itself also opens empty (FC-057).
+- **Where:** `scripts/apps/combat-action-browser.js:299`, `scripts/engine/combat/aid-another-action-adapter.js:266`, `scripts/infrastructure/hooks/init-hooks.js:116`
+- **Repair note:** Recommended: retire the HUD button and open the sheet's Combat tab, after checking which ship actions the vehicle sheet lacks. Otherwise route the click to the sheet's canonical combat action.
 
 ### FC-024 (P0, CONFIRMED): No published NPC can draw or fire its weapons, even for the GM
 
@@ -227,9 +258,9 @@ New and Used both answer "This vehicle cannot be purchased right now", for the G
 
 ### FC-042 (P2, CONFIRMED): Two different Stores open depending on the button
 
-The Home tile opens the current Store inside the sheet. The Store button on a follower or NPC Gear tab opens an older separate window, with only weapons shown and no Checkout tab. The path there is Cart, Proceed to Checkout, Confirm Trade. Both use the same checkout code. The window uses size options v13 ignores, so its lower buttons may be cut off; that would match the report of no way to check out, and needs a live look.
+The Home tile opens the current Store inside the sheet. The Store button on a follower or NPC Gear tab opens an older separate window, with only weapons shown and no Checkout tab. The path there is Cart, Proceed to Checkout, Confirm Trade. Both use the same checkout code. FC-073 shows how its checkout button leaves the screen.
 
-- **Done and seen:** From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was.
+- **Done and seen:** From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. With more items the checkout button leaves the screen (FC-073).
 - **Where:** `scripts/sheets/v2/npc/follower-sheet-parity.js:328-343`, `scripts/apps/store/store-main.js`, `scripts/sheets/v2/vehicle-sheet/vehicle-ammunition-shortcuts.js:40`, `scripts/apps/progression-framework/steps/confirm-step.js:584`
 - **Repair note:** Send every Store button to the Home tile's Store. Do not build a second checkout.
 
@@ -399,7 +430,7 @@ These windows name a template in a form Foundry v13 ignores, so only an empty fr
 
 - **Done and seen:** Open each window: an empty body.
 - **Where:** `scripts/apps/combat-action-browser.js`, `scripts/settings/house-rules.js:78`
-- **Affected functions and activities:** SOC-mentor, J-56, J-63
+- **Affected functions and activities:** CMB-hud-browser, SOC-mentor, J-56, J-63
 - **Kind:** UI VISIBILITY
 - **Who and where:** GM and player, wherever the window is opened
 - **Failure boundary:** The window opens. Its content is never drawn.
@@ -519,12 +550,12 @@ Intel whose visibility is still GM only is announced as released to the player I
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Which visibility the creation form uses by default.
 
-### FC-066 (P1, CONFIRMED): The full codebreaker and the Asset Bay are dead when opened on a sheet
+### FC-066 (P1, CONFIRMED): The full codebreaker, the Asset Bay, the Droid Garage and the Shipyard are dead when opened on a sheet
 
-The sheet replaces the shared function that connects screen buttons and leaves out some screens. The codebreaker and the Asset Bay (also behind the Home tiles Shipyard and Garage) draw, but their buttons do nothing. By reading, the Atlas, the Holonet alerts drawer and the overlay controls are left out too.
+The sheet replaces the shared function that connects screen buttons and leaves out some screens. The codebreaker and the Asset Bay (also behind the Home tiles Shipyard and Garage) draw, but their buttons do nothing. The Garage opened from a droid's own sheet is dead for the same reason: Install and Apply do nothing even when a system is allowed. By reading, the Shipyard, the Atlas, the Holonet alerts drawer and the overlay controls are left out too.
 
-- **Done and seen:** Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM.
-- **Where:** `scripts/sheets/v2/actor-sheet-base.js:427`, `scripts/ui/shell/ShellHost.js:363`, `scripts/ui/shell/ShellHost.js:445-473`
+- **Done and seen:** Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits.
+- **Where:** `scripts/sheets/v2/actor-sheet-base.js:427`, `scripts/ui/shell/ShellHost.js:363`, `scripts/ui/shell/ShellHost.js:426`, `scripts/sheets/v2/actor-sheet-base.js:1308`
 - **Affected functions and activities:** DRD-customize, SOC-decrypt, SOC-atlas, SOC-asset-bay, J-40, J-44, J-53
 - **Kind:** CONTROL WIRING
 - **Who and where:** Every sheet, player and GM
@@ -575,6 +606,90 @@ The attack is refused, and nothing is spent, but the message is "STOCK_AREA_CHAR
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** A torpedo fired at another ship.
 
+### FC-070 (P1, CONFIRMED): Undoing a failed transaction does not restore the actor
+
+When a purchase fails halfway, the system restores the buyer from a snapshot. The restore never counts as exact. If the page address is localhost, as for a GM playing on the hosting computer, the restore is refused and the credits stay spent with no item. At another address the credits do come back, but the person is still told that the rollback failed. The same restore serves droid conversion and "revert" on NPCs, and fails for every actor type.
+
+- **Done and seen:** Buy a 15 credit club while the emulated server refuses to create the item. localhost: 5,000 to 4,985, no item; the retry then charges again. Other address: back to 5,000, message "Transaction failed and rollback failed". Existing tests use a stand-in for the actor engine, so they cannot see this.
+- **Where:** `scripts/engine/progression/utils/snapshot-manager.js:256`, `scripts/governance/snapshot/snapshot-service.js`, `scripts/governance/actor-engine/derived-recalc.js:185-223`, `scripts/engine/store/transaction-recovery.js:89`, `scripts/engine/store/mutation-settlement.js:224`
+- **Affected functions and activities:** DRD-convert, J-51
+- **Kind:** RECOVERY
+- **Who and where:** Everyone, every actor type, only after something else fails. Credits are lost only on localhost, or with the setting dev-strict-enforcement on
+- **Failure boundary:** The snapshot is taken. Writing it back is refused (localhost) or fails its check (elsewhere).
+- **Cause:** CONFIRMED ROOT CAUSE: the snapshot includes calculated values, which strict mode refuses to write and which are recalculated with new time stamps before the check.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** A live check. Rollback of droid and vehicle purchases, and of credit transfers, uses the same call and was not run.
+
+### FC-071 (P2, CONFIRMED): An attack can be rerolled again and again with one use of a feat
+
+After Desperate Gambit rerolls an attack, the button on the old card works again. Each press rolls anew from the same original. The skill reroll correctly refuses a second use.
+
+- **Done and seen:** Attack 5 (miss). Reroll 6, press again 12 (hit), again 21 (hit). Only one Reflex penalty was added.
+- **Where:** `scripts/engine/feats/meta-resource-feat-resolver.js:574`, `scripts/engine/feats/meta-resource-feat-resolver.js:683`
+- **Affected functions and activities:** CMB-reroll
+- **Kind:** RULES RESOLUTION
+- **Who and where:** Attacker with an attack reroll feat, chat card
+- **Failure boundary:** The first reroll is right. The second should be refused and is not.
+- **Cause:** PROBABLE ROOT CAUSE: the attack path never checks whether the card was already rerolled; it only switches off the button until chat is redrawn.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Other attack reroll feats, full attack and Force rerolls.
+
+### FC-072 (P2, CONFIRMED): Level-up cannot start unless the character sheet is open
+
+Started without an open sheet, level-up builds a base screen that has no steps, and says "No progression steps available". With the sheet open it works.
+
+- **Done and seen:** Close every sheet and call launchProgression on a level 5 character: EMPTY_STEPS_ARRAY.
+- **Where:** `scripts/apps/progression-framework/levelup-shell.js:61`, `scripts/apps/progression-framework/chargen-shell.js:130`
+- **Affected functions and activities:** GMT-world-settings
+- **Kind:** ENTRY
+- **Who and where:** Macros, commands and other callers with no open sheet
+- **Failure boundary:** The launcher runs. The step list is empty.
+- **Cause:** CONFIRMED ROOT CAUSE: LevelupShell.open creates the base class instead of itself; character creation avoids this.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Which visible buttons can reach it this way.
+
+### FC-073 (P1, CONFIRMED): The older Store window can push Proceed to Checkout off the screen
+
+The window asks for 1200 by 800, in a place Foundry V13 does not read. It opens 600 wide with no fixed height and grows with the cart, so the checkout button moves below the screen. Scrolling does not reach it. The add button in this window is also blank, with no label. This matches the owner's report of a follower Store with no usable checkout.
+
+- **Done and seen:** Follower > Gear > Store, add different items, open Cart. The button leaves the screen at 3 items on 1366x657, 6 on 1500x950 and 7 on 1920x969. Earlier runs bought one or two items and missed it.
+- **Where:** `scripts/apps/store/store-main.js:114-124`, `scripts/apps/gm-store-dashboard.js`, `scripts/apps/gm-datapad.js`
+- **Affected functions and activities:** none recorded
+- **Kind:** UI VISIBILITY
+- **Who and where:** Followers and NPCs from the Gear tab; every other launcher of the older window
+- **Failure boundary:** Items reach the cart. The next button is out of view.
+- **Cause:** CONFIRMED ROOT CAUSE for the size: width and height sit under window instead of position. That this is what the owner saw is a PROBABLE match.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Foundry's own styles are not in the emulator and might limit the height. The Store dashboard and the GM Datapad place their size the same way; the effect there was not measured.
+
+### FC-074 (P2, CONFIRMED): Custom Tree on the Talents tab does nothing, or uses the wrong character
+
+The button does not say which character it belongs to. With no token selected it does nothing and gives no message. With another owned token selected, the tree is saved on that character.
+
+- **Done and seen:** On Kira's sheet: no token, nothing; Bolla's token selected, the tree is saved on Bolla; own token, it opens and saves as "pending GM approval", but the Talents tab does not list it.
+- **Where:** `scripts/infrastructure/hooks/custom-talent-tree-workbench-hooks.js:9-25`
+- **Affected functions and activities:** PRG-custom-tree, J-06
+- **Kind:** CONTEXT PROPAGATION
+- **Who and where:** Player or GM, Talents tab
+- **Failure boundary:** The button is pressed. The character is looked up from the selected token.
+- **Cause:** CONFIRMED ROOT CAUSE: the button carries no actor id and the lookup falls back to the selected token.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** GM approval of the tree and whether its talents can then be chosen.
+
+### FC-075 (P2, CONFIRMED): Some windows answer one click several times after redrawing
+
+The shared window class connects its buttons again on every redraw without removing the old connections. In the separate Droid Garage window one click counted 1, 2, 4, then 8 times. The Dice Console, Force Alchemy, the older Store and the Workbench's own window also gain connections.
+
+- **Done and seen:** Garage in its own window: after a few clicks, one Apply ran eight times. It charged once (10 credits) and showed "already in progress" errors. The Dice Console still made one roll per press, thanks to its busy check. In the older Store the extra connection only opens product cards.
+- **Where:** `scripts/apps/base/swse-application-v2.js:109`, `scripts/apps/base/base-swse-appv2.js:120`, `scripts/apps/customization/customization-bay-app.js:407`
+- **Affected functions and activities:** DRD-customize
+- **Kind:** CONTROL WIRING
+- **Who and where:** Everyone, those five windows
+- **Failure boundary:** The first click after opening is right. Clicks after a redraw repeat.
+- **Cause:** CONFIRMED ROOT CAUSE: onRoot adds to the window element, which survives a redraw, and nothing removes it.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Force Alchemy and finishing a Dice Challenge. No button was found that opens the Garage or the Workbench in a separate window.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -594,3 +709,4 @@ The attack is refused, and nothing is spent, but the message is "STOCK_AREA_CHAR
 | RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060 |
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-067, FC-068 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065 |
+| RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-072, FC-073, FC-074, FC-075 |

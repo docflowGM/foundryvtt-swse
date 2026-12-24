@@ -13,7 +13,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Which button? | Store on the follower's Gear tab. The Store tile on the follower's Home opens the normal one |
 | Which app opens? | SWSEStore, a separate window from `scripts/apps/store/store-main.js` with the `store-card-grid.hbs` template |
 | How does it differ? | Older layout, only the Weapons category shown, no Checkout tab. The path is Cart, Proceed to Checkout, Confirm Trade |
-| Is checkout missing? | Not in the emulator: the buttons exist and work |
+| Is checkout missing? | It exists, but leaves the screen as the cart grows: at 3 items on 1366x657, 6 on 1500x950, 7 on 1920x969. Scrolling does not reach it |
 | A different purchase engine? | No. Both use `store-checkout.js` and the TransactionEngine |
 | Who pays and who receives? | The follower, both. Measured: 1,500 credits taken, one item added |
 | Blocked by permission? | No, for an owned follower |
@@ -21,7 +21,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Does the item work? | It is owned, but the player cannot draw a weapon (FC-002) |
 | May followers buy by the rules? | Not judged here; the current Store already allows it |
 
-**Likely cause, not proven:** the window asks for its size in a form v13 ignores, so its lower part may be cut off. Live test 10 settles this. **Recommendation:** send this button to the Home Store (FC-042).
+**Cause (FC-073):** the window asks for its size in a form V13 ignores, so it is 600 wide, has no fixed height and grows past the screen. The emulator lacks Foundry's own styles, so live test 10 must confirm that this is what the owner saw.
 
 ## Who is who on each transaction route
 
@@ -72,3 +72,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-83 | character | player to player, both acting at once | character | other player's character | Yes |
 | C-84 | character | GM | the Store | character | Yes |
 | C-86 | vehicle | recorded owner, player | character | launcher reserve | Yes |
+| C-88 | droid with size and owner recorded | owning player | the player's character | droid | Yes |
+| C-91 | character | GM on localhost, item creation fails | character | character | Yes |
+| C-92 | character | player at a network address, item creation fails | character | character | Yes |

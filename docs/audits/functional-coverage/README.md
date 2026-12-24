@@ -4,11 +4,11 @@ Phase 1 audited `ffddb35` on 2026-12-23. Phases 2 and 3 examined the same game c
 
 **Question:** when a player says "I want to do X", can they start it, finish it and keep the result?
 
-**Answer:** 14 of 66 activities were completed from start to finish. 25 are blocked, 17 work only in part and 10 are unproven. None has been checked in Foundry itself. Start with [the investigation summary](investigation-summary.md): it separates how much was examined from how much works, and lists what is still open.
+**Answer:** 16 of 66 activities were completed from start to finish. 25 are blocked, 18 work only in part and 7 are unproven. None has been checked in Foundry itself. Start with [the investigation summary](investigation-summary.md): it separates how much was examined from how much works, and lists what is still open.
 
 The evidence for phases 2 and 3 comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It can prove that code fails. It cannot prove that Foundry behaves the same way.
 
-## Six problems that matter most
+## Eight problems that matter most
 
 | Problem | Stops |
 |---|---|
@@ -17,7 +17,9 @@ The evidence for phases 2 and 3 comes from a browser emulator that runs the real
 | **FC-001, FC-003, FC-029:** a player's damage does not reach a target they do not own, and the card or power is used up | Unarmed attacks, Force attacks |
 | **FC-025, FC-027:** requests to the GM, and new actors, need Foundry permissions players lack | Selling, approvals, droids, followers |
 | **FC-063:** every click on a job payout pays the full amount again | Campaign money and experience |
-| **FC-060, FC-066:** paid weapon templates have no effect; the Asset Bay, Garage and Shipyard tiles open a dead screen | Upgrades of weapons, ships and droids |
+| **FC-073:** the older Store that followers open can push its checkout button off the screen | Follower and NPC purchases |
+| **FC-070:** when a purchase fails halfway, undoing it fails too | Credits, on a hosting GM's computer |
+| **FC-060, FC-066:** paid weapon templates have no effect; the Asset Bay, Garage and Shipyard are dead screens on a sheet | Upgrades of weapons, ships and droids |
 
 ## Where to look
 
@@ -31,7 +33,7 @@ The evidence for phases 2 and 3 comes from a browser emulator that runs the real
 | Routes that cannot finish | [context-specific-transaction-gaps.md](context-specific-transaction-gaps.md) |
 | Each function's evidence | [lifecycle-certification-matrix.md](lifecycle-certification-matrix.md), with traces in `lifecycle-traces/` |
 | Every way in, and whether it works | [entry-point-inventory.md](entry-point-inventory.md) |
-| All 69 defects | [lifecycle-defects.md](lifecycle-defects.md) |
+| All 75 defects | [lifecycle-defects.md](lifecycle-defects.md) |
 | What to test in Foundry, most important first | [lifecycle-live-test-plan.md](lifecycle-live-test-plan.md); then by [journey](player-journey-live-test-plan.md) and by [route](contextual-live-test-checklist.md) |
 | Totals, and which functions to resume with | [lifecycle-certification-summary.md](lifecycle-certification-summary.md) |
 
@@ -77,7 +79,7 @@ Character creation, level-up, experience, hit points and condition, Second Wind,
 
 ## Limits
 
-- 10 functions were only read. Most phase 3 results were not checked after a reload. [investigation-summary.md](investigation-summary.md), section E, lists every open item.
+- 1 function was only read (Force techniques). Most phase 3 results were not checked after a reload. [investigation-summary.md](investigation-summary.md), section E, lists every open item.
 - Most runs used one level 5 character and one level 7 Jedi. Other builds may differ.
 - Launchers were listed from the source and from six actors. A player opening an actor they do not own was not tested.
 

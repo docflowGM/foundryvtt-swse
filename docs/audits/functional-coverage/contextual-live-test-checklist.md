@@ -93,3 +93,9 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-85 | Crew a ship and act from a station | vehicle with weapon items | owner and GM | Vehicle > Operations: Fire Weapon | Station held and its action affects the fight |  |  |  |
 | C-86 | Supply and arm a ship | vehicle | recorded owner, player | Vehicle sheet: Buy ammunition | Stores updated and paid for |  |  |  |
 | C-87 | Track hit points and condition | another player's character, limited access | player who does not own it | Sheet: Second Wind | Values kept, penalties applied |  |  |  |
+| C-88 | Modify a droid | droid with size and owner recorded | owning player | Droid systems tab: Open Garage | System installed, paid for and usable |  |  |  |
+| C-89 | Level up | character, sheet closed | owning player and GM | Macro or command: Level up | Level, feats, talents and hit points updated and kept |  |  |  |
+| C-90 | Add a feat or talent outside level-up | character | owning player, another token selected | Talents tab: Custom Tree | Item owned and its effect counted |  |  |  |
+| C-91 | Buy equipment | character | GM on localhost, item creation fails | Home: Store tile | Paid once, item delivered, receipt written |  |  |  |
+| C-92 | Buy equipment | character | player at a network address, item creation fails | Home: Store tile | Paid once, item delivered, receipt written |  |  |  |
+| C-93 | Review, reverse or repair transactions | any | GM | Datapad > Trade Console: Mark Reconciled | Reversal leaves both sides right |  |  |  |

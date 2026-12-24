@@ -135,13 +135,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/items/swse-item-sheet.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Add Weapon creates the item and opens its sheet. |
+| Success | Add creates the item. Edit opens it. Delete asks first, then removes it. |
 | Refusal | Not executed |
-| Cancel | Not executed |
+| Cancel | Cancel changed nothing |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 0 only read its source |
-| Still open | Delete was not visible in the tested view. |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
+| Still open | Saving an edit was not run. |
 | Findings | none |
 
 ## EQP-customize: Modify an item in the Workbench

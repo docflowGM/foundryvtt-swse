@@ -4,16 +4,16 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-56 launchers, grouped where several behave alike. **Run** means pressed or executed in the emulator; **Read** means source only.
+58 launchers, grouped where several behave alike. **Run** means pressed or executed in the emulator; **Read** means source only.
 
 | Disposition | Launchers |
 |---|---|
-| OPENS | 23 |
+| OPENS | 22 |
+| DEAD | 9 |
 | FINISHES | 9 |
-| DEAD | 7 |
 | NEVER SHOWN | 5 |
 | NOT RUN | 5 |
-| ERROR | 3 |
+| ERROR | 4 |
 | EMPTY | 3 |
 | DISABLED | 1 |
 
@@ -36,13 +36,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Sheet header | Mentor | Character, droid | Mentor | OPENS | RUN | Eight buttons inside are dead | FC-006 |
 | Sheet header | Store | Character, droid | Store in the sheet | OPENS | RUN |  |  |
 | Sheet header | Settings, Progress Review, Validation Report | Character, droid | Their screens | OPENS | RUN | Seen on every tab; Validation Report was not opened |  |
-| Sheet tab | Gear > Store | Follower, NPC | Older Store window | FINISHES | RUN | Finishes for the follower (player, GM) and the NPC (GM). The owner reports no checkout: unresolved | FC-042 |
+| Sheet tab | Gear > Store | Follower, NPC | Older Store window | FINISHES | RUN | Finishes with a small cart. A longer cart pushes checkout off the screen | FC-042, FC-073 |
 | Sheet tab | Gear > Construct Lightsaber | Jedi able to build one | Lightsaber builder | NEVER SHOWN | RUN | The Workbench route finishes |  |
 | Sheet tab | Force > Construct Lightsaber | Jedi able to build one | Lightsaber builder | NEVER SHOWN | RUN | Cause unknown |  |
 | Sheet tab | Force > Alchemy Workbench | Force user | Alchemy | OPENS | RUN | Cannot finish | FC-059 |
 | Sheet tab | GM > Level Up | Follower, NPC, GM only | Level-up | OPENS | RUN | Finish not run |  |
 | Sheet tab | Relationships > linked actor | Follower | That sheet | NOT RUN | READ |  |  |
-| Sheet tab | Droid Systems > Open Garage | Droid | Droid Garage | OPENS | RUN | No system can be installed | FC-028 |
+| Sheet tab | Droid Systems > Open Garage | Droid | Droid Garage | DEAD | RUN | Draws, but Install and Apply do nothing | FC-028, FC-066 |
 | Sheet tab | Vehicle > Customize | Vehicle | Shipyard | OPENS | RUN |  | FC-031 |
 | Sheet tab | Vehicle > Fire Weapon | Vehicle | Attack card | FINISHES | RUN | Player and GM |  |
 | Messenger | Offer credits or item | Player to player | Trade | FINISHES | RUN |  |  |
@@ -54,6 +54,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Messenger | Secret note | GM to player | Note | DEAD | RUN | The reader has no button | FC-058 |
 | Messenger | Jobs | Player | Job card | NEVER SHOWN | RUN |  | FC-026 |
 | Messenger | Offer credits or item | Player to GM | Trade | DEAD | RUN | No recipient can be chosen and no message appears | FC-044 |
+| Sheet tab | Talents > Custom Tree | Owner | Tree builder | DEAD | RUN | Works only with the character's token selected | FC-074 |
+| Macro or command | Level up with no sheet open | Owner | Level-up | ERROR | RUN |  | FC-072 |
 | Actor sidebar | Import NPC | GM | Importer | ERROR | RUN | The importer was created directly; the button needs a live check | FC-061 |
 | Actor sidebar | Store with no actor | Anyone | Older Store window | DEAD | RUN | Checkout refuses | FC-049 |
 | Actor sidebar | Chargen, Templates, Store Dashboard, GM Datapad | GM; Chargen for all | Their screens | NOT RUN | READ | The emulator has no real sidebar |  |
@@ -70,7 +72,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Chat command | /damage, /heal, /temphp and nine more | Everyone | Nothing | DEAD | READ |  | FC-068 |
 | Drag and drop | Item or feat onto a sheet | Owner | Inventory | FINISHES | RUN |  |  |
 | Hotbar | Weapon macro | Owner | Attack | NOT RUN | READ | The macro is created; running it was not checked |  |
-| GM Datapad | Healing, Bulletin, Intel, Factions, Locations, House Rules, Jobs, Skill Challenges | GM | Their screens | OPENS | RUN | Skill Challenge > New showed no change | FC-045, FC-063, FC-065 |
+| GM Datapad | Healing, Bulletin, Intel, Factions, Locations, House Rules, Jobs, Skill Challenges | GM | Their screens | OPENS | RUN |  | FC-045, FC-063, FC-065 |
 | GM Datapad | Store | GM | Store control | ERROR | RUN | After the first transaction | FC-038, FC-064 |
 | GM Datapad | Approvals | GM | Queue | OPENS | RUN | Sales are missing from it | FC-039 |
 | Foundry settings | Store Dashboard menu | GM | Dashboard | NOT RUN | READ |  | FC-021 |
@@ -78,6 +80,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 ## Controls inside the screens
 
-The scan lists all 829 named controls in `functional-registry.json`. 810 belong to a function that was run. That is a count by function, not proof that each control was pressed.
+The scan lists all 829 named controls in `functional-registry.json`. 829 belong to a function that was run. That is a count by function, not proof that each control was pressed.
 
 Home tiles and tab launchers were listed for a character, follower, droid, NPC and ship, as the owning player and as the GM (NPC: GM only). A player who does not own the actor was not tested.

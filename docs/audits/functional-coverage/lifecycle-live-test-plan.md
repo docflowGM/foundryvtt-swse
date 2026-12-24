@@ -19,7 +19,7 @@ Each settles a P0 or a question the emulator cannot answer.
 | 7 | FC-029 | Player uses Force Lightning on an NPC | Power spent, hit points unchanged |  |  |  |  |
 | 8 | FC-025 | Turn on GM approval for sales. Player sells an item. GM looks for the request | No request, no message to the player |  |  |  |  |
 | 9 | FC-027 | Player: Allies > Add Follower, finish all steps, Confirm | Creation fails at the end |  |  |  |  |
-| 10 | FC-042 | Player opens a follower: Gear > Store. Record window width and height, add an item, look for Cart and Proceed to Checkout. Repeat at a small window size, with a second Store window open, and as GM | Different Store. Note whether the lower buttons are cut off or missing, with a screenshot |  |  |  |  |
+| 10 | FC-042 | Player opens a follower: Gear > Store. Record window width and height, add an item, look for Cart and Proceed to Checkout. Add up to seven different items and look again after each. Repeat on a small screen and as GM | Different Store, 600 wide. Proceed to Checkout moves off the screen after 3 to 7 items. Take a screenshot |  |  |  |  |
 | 11 | FC-034 | Player with a token presses a feature's Activate | Message about toggleEffect |  |  |  |  |
 | 12 | FC-038 | Player buys one item. GM opens Datapad > Store | Screen fails to draw |  |  |  |  |
 | 13 | FC-032 | GM opens an untouched published ship and presses Save | Unknown; note any console error |  |  |  |  |
@@ -33,7 +33,11 @@ Each settles a P0 or a question the emulator cannot answer.
 | 21 | FC-051 | Create a droid from Home > Training | Stuck at Droid Systems |  |  |  |  |
 | 22 | FC-065 | GM releases intel without choosing a player | Success message; the player's locker stays empty |  |  |  |  |
 | 23 | FC-067 | Look at the canvas toolbar with a token selected, press Force Push | Nothing happens |  |  |  |  |
-| 24 | FC-057 | GM drops a character onto another character's sheet | An empty window |  |  |  |  |
+| 24 | FC-066 | Give a droid a size and an owner. Open its Garage from the Systems tab, press Install | Pending Additions stays 0 |  |  |  |  |
+| 25 | FC-071 | Miss with Desperate Gambit, reroll, then press the same button again | A new roll every time |  |  |  |  |
+| 26 | FC-070 | Test world only. On the hosting computer, make a purchase fail (for example with a module that blocks item creation), then compare credits. Repeat from a second computer | Host: credits gone. Second computer: credits back, but an error about the rollback |  |  |  |  |
+| 27 | FC-074 | Player with no token selected presses Custom Tree on the Talents tab | Nothing happens |  |  |  |  |
+| 28 | FC-057 | GM drops a character onto another character's sheet | An empty window |  |  |  |  |
 
 ## Every function
 
@@ -50,7 +54,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | CHR-survey | Answer the mentor survey | Home > Training | 2 | n/a |  |  |
 | CHR-background | Choose background, homeworld or profession | Home > Training | 2 | n/a |  |  |
 | CHR-skills | Train skills | Home > Training | 2 | n/a |  |  |
-| CHR-languages | Choose languages | Home > Training | 1 | n/a |  |  |
+| CHR-languages | Choose languages | Home > Training | 3 | n/a |  |  |
 | CHR-droid | Build a droid character | Home > Training | 2 | n/a |  |  |
 | CHR-nonheroic | Pick Nonheroic starting feats | Home > Training | 2 |  |  |  |
 | CHR-profile | Start from a Galactic Profile | Home > Training | 3 | n/a |  |  |
@@ -66,8 +70,8 @@ Do the action once, repeat it, then reload Foundry and look again.
 | PRG-sheet-advancement | Add or remove feats and talents from the sheet | Talents tab | 2 |  |  |  |
 | PRG-xp | Award or enter experience | Overview tab | 3 |  |  |  |
 | PRG-review | Validation report, progress review and ability-increase receipts | Sheet > Level Up | 2 |  |  |  |
-| PRG-suggestions | Ask a mentor what to pick | Sheet > Level Up | 1 | n/a |  |  |
-| PRG-custom-tree | Create a custom talent tree or Force tradition | Talents tab | 1 |  | n/a |  |
+| PRG-suggestions | Ask a mentor what to pick | Sheet > Level Up | 2 | n/a |  |  |
+| PRG-custom-tree | Create a custom talent tree or Force tradition | Talents tab | 3 |  | n/a |  |
 | SHT-tabs | Open the sheet, switch tabs, refresh and use help mode | Overview tab | 3 |  |  |  |
 | SHT-ability-roll | Roll an ability check | Skills tab | 2 |  |  |  |
 | SHT-condition | Move the condition track and mark conditions persistent | Overview tab | 3 |  |  |  |
@@ -81,22 +85,22 @@ Do the action once, repeat it, then reload Foundry and look again.
 | SHT-settings | Open settings and pick a theme | Home > Settings | 2 | n/a |  |  |
 | SHT-holopad | Use the holopad: home, overlays, drawers, move and resize | Home > Settings | 2 |  |  |  |
 | SHT-derived | Defenses, hit points and bonuses recalculate | Overview tab | 3 |  |  |  |
-| CMB-initiative | Roll initiative or Take 10 | Sheet or tracker | 2 |  |  |  |
+| CMB-initiative | Roll initiative or Take 10 | Sheet or tracker | 3 |  |  |  |
 | CMB-attack | Attack with a weapon | Combat or Gear tab; NPC sheet | 3 |  |  |  |
 | CMB-unarmed | Make an unarmed attack | Combat tab | 3 |  |  |  |
 | CMB-natural | Attack with a natural weapon | Combat tab | 2 |  |  |  |
 | CMB-full-attack | Make a full attack | Combat tab | 3 |  |  |  |
 | CMB-roll-damage | Roll damage from the attack card | Combat or Gear tab | 3 |  |  |  |
 | CMB-apply-damage | Apply damage from the chat card | Damage card | 3 |  |  |  |
-| CMB-reroll | Reroll an attack, skill check or Force power from chat | Combat tab | 1 |  |  |  |
+| CMB-reroll | Reroll an attack, skill check or Force power from chat | Combat tab | 3 |  |  |  |
 | CMB-sheet-action | Use a combat action from the Combat tab | Combat tab | 2 |  |  |  |
-| CMB-hud-browser | Use the Token HUD Combat Action Browser | Combat tab | 1 |  |  |  |
+| CMB-hud-browser | Use the Token HUD Combat Action Browser | Combat tab | 2 |  |  |  |
 | CMB-economy | Track actions, undo and start a new round | Combat tab | 3 |  |  |  |
 | CMB-stance | Set cover, defensive mode, prone and Cover Allies | Combat tab | 2 |  |  |  |
 | CMB-second-wind | Catch a Second Wind and restore it | Overview tab | 3 |  |  |  |
 | CMB-reactions | React to an attack | Prompt or card | 3 |  |  |  |
 | CMB-grapple | Grab, grapple, pin, trip and crush | Combat tab | 2 |  |  |  |
-| CMB-target-effects | Apply an effect or condition to another actor | Combat tab | 1 |  |  |  |
+| CMB-target-effects | Apply an effect or condition to another actor | Combat tab | 3 |  |  |  |
 | CMB-threshold | Damage threshold moves the condition track | Damage card | 3 |  |  |  |
 | CMB-recurring | Recurring damage ticks on the turn | Automatic, on the turn | 3 |  |  |  |
 | CMB-poison | Poison recurs until treated | Automatic, on the turn | 3 |  |  |  |
@@ -106,7 +110,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | EQP-activate | Activate items and shields; set fire mode, configuration and power source | Gear tab | 2 |  |  |  |
 | EQP-reload | Reload a weapon | Combat tab | 2 |  |  |  |
 | EQP-implants | Install, activate and tag implants | Gear tab | 2 |  |  |  |
-| EQP-items | Add, edit and delete items | Gear tab, drag | 2 |  |  |  |
+| EQP-items | Add, edit and delete items | Gear tab, drag | 3 |  |  |  |
 | EQP-customize | Modify an item in the Workbench | Home > Workbench | 3 |  |  |  |
 | EQP-lightsaber | Build, colour and attune a lightsaber | Home > Workbench | 3 | n/a |  |  |
 | SKL-roll | Roll a skill check | Skills tab | 2 |  |  |  |
@@ -114,7 +118,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | SKL-browse | Filter, sort, favorite and expand skills | Skills tab | 2 |  |  |  |
 | SKL-ability | Change the ability a skill uses | Skills tab | 3 |  |  |  |
 | SKL-custom | Add, roll and delete custom skills | Skills tab | 2 |  |  |  |
-| SKL-challenge | Run a skill challenge | Datapad > Skill Challenges | 2 |  | n/a |  |
+| SKL-challenge | Run a skill challenge | Datapad > Skill Challenges | 3 |  | n/a |  |
 | FRC-use | Use a Force power | Force tab | 3 |  |  |  |
 | FRC-maintain | Maintain or end a power | Force tab | 2 |  |  |  |
 | FRC-recover | Recover spent powers | Force tab | 3 |  |  |  |
@@ -136,15 +140,15 @@ Do the action once, repeat it, then reload Foundry and look again.
 | VEH-shipyard | Modify a ship in the shipyard | Vehicle > Shipyard | 2 |  |  |  |
 | VEH-import | Import a vehicle stat block | None | 2 |  | n/a |  |
 | DRD-systems | Use droid systems and integrated tools | Droid > Systems > Open Garage | 2 |  |  |  |
-| DRD-customize | Customize a droid or ship in the Customization Bay | Droid > Systems > Open Garage | 2 |  |  |  |
-| DRD-convert | Convert a stock droid to a playable one and reconcile its systems | None | 1 |  |  |  |
+| DRD-customize | Customize a droid or ship in the Customization Bay | Droid > Systems > Open Garage | 3 |  |  |  |
+| DRD-convert | Convert a stock droid to a playable one and reconcile its systems | None | 3 |  |  |  |
 | DRD-integrated | Attack with an integrated weapon item | Combat tab | 2 |  |  |  |
 | STO-browse | Browse the store | Home > Store | 3 | n/a |  |  |
 | STO-buy | Fill a cart and check out | Store > Vehicles; Store > Droids; Home > Store; Store | 3 | n/a |  |  |
 | STO-sell | Sell an item | Store > Sell | 3 | n/a |  |  |
 | STO-approve | Approve, price or refuse store requests | Store; Store > Sell | 3 |  | n/a |  |
 | STO-dashboard | Review and reverse transactions | Datapad > Store | 2 |  | n/a |  |
-| STO-repair | Repair stuck trades and game escrow | Datapad > Store | 1 |  | n/a |  |
+| STO-repair | Repair stuck trades and game escrow | Datapad > Store | 3 |  | n/a |  |
 | STO-receipt | Receive credit receipts in chat | Home > Store | 2 |  |  |  |
 | SOC-messages | Message, manage threads and pin | Home > Messenger | 3 |  |  |  |
 | SOC-trade | Transfer credits, items and assets | Holonet conversation | 3 |  |  |  |
@@ -168,7 +172,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | GMT-intel | Create and release intel | Datapad | 3 |  | n/a |  |
 | GMT-locations | Manage locations, scenes and leads | Datapad | 2 |  | n/a |  |
 | GMT-house-rules | Change house rules | Datapad > House Rules | 2 |  | n/a |  |
-| GMT-world-settings | Change world settings that take effect | Datapad > House Rules | 1 |  | n/a |  |
+| GMT-world-settings | Change world settings that take effect | Datapad > House Rules | 2 |  | n/a |  |
 | GMT-npc | Run NPC stat blocks: attack, damage, add weapons | NPC sheet | 2 |  | n/a |  |
 | GMT-npc-repair | Advance, normalize or revert an NPC | Compendium, NPC sheet | 2 |  | n/a |  |
 | GMT-npc-import | Import NPCs and templates | Compendium, NPC sheet | 2 |  | n/a |  |

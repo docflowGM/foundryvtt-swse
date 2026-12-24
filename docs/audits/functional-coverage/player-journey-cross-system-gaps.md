@@ -19,11 +19,11 @@
 | J-41 Buy a vehicle | New or Used | "Cannot be purchased right now" | FC-041, FC-027 |
 | J-42 Import a vehicle | Start | Cannot find it | FC-018 |
 | J-43 Buy a droid | Create actor | Refused by default | FC-027 |
-| J-44 Modify a droid | Choose a system | Every Install button is off with no reason; the Garage tile on Home is dead | FC-028, FC-023, FC-066 |
+| J-44 Modify a droid | Install | Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet | FC-028, FC-023, FC-066 |
 | J-45 Turn a stock droid into a playable one | Start | Cannot find it | FC-007 |
 | J-47 Buy something that needs approval | Send request | Expected to be refused by default | FC-025 |
 | J-48 Sell equipment | Send request | Nothing happens, no message | FC-025, FC-039 |
-| J-51 Review, reverse or repair transactions | Open | Screen fails after the first sale; category switches do not save | FC-037, FC-038, FC-021, FC-064 |
+| J-51 Review, reverse or repair transactions | Open | The Store screen fails after the first sale. Failed trades do show in the Trade Console | FC-037, FC-038, FC-021, FC-064, FC-070 |
 | J-54 Take a job and get paid | Open the job; payout | The player sees no job card. The GM pays again with every click, and jobs with a faction fail half way | FC-026, FC-062, FC-063 |
 | J-55 Gain and build a follower | Confirm | All steps done, then it fails | FC-027, FC-043 |
 | J-57 Explore the Atlas | Start | Cannot find it | FC-010 |
@@ -31,6 +31,7 @@
 | J-62 Run an NPC in a fight | Draw | Weapon refused; only unarmed works | FC-024, FC-035 |
 | J-03 Create a droid, Nonheroic or profile character | Droid Systems; NPC finish | A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end | FC-028, FC-051, FC-052 |
 | J-05 Gain Force powers, techniques, secrets or maneuvers | Maneuver picker | Powers, techniques and secrets complete. Maneuvers can be over-chosen | FC-011, FC-055, FC-026 |
+| J-06 Add a feat or talent outside level-up | Custom Tree | A feat is added at once. Custom Tree is silent, or saves on the character whose token is selected | FC-074 |
 | J-13 Change theme and settings | Theme picker | Picker does not open; presets work | FC-036 |
 | J-17 Apply damage to a target | Player click | Works for the GM; a failed click locks the card | FC-001, FC-003 |
 | J-20 Use a listed combat action | Execute | Some fail, some roll something else; the canvas tools do nothing | FC-005, FC-033, FC-067 |
@@ -66,3 +67,4 @@
 | RC-3 Code listens for events nobody sends | 3 | FC-009, FC-012, FC-013, FC-020, FC-022 |
 | RC-13 A value is written and paid for, but nothing reads it | 3 | FC-012, FC-014, FC-015, FC-060 |
 | RC-5 Settings outlived the feature they controlled | 2 | FC-004, FC-014, FC-015 |
+| RC-16 A window or button relies on something Foundry V13 or the page does not give it | 1 | FC-072, FC-073, FC-074, FC-075 |

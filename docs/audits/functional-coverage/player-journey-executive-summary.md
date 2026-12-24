@@ -4,15 +4,15 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-**14 of 66 activities were completed from start to finish.** 25 cannot be completed in the form most people would try, 17 work only for some people or cases, and 10 are not proven either way.
+**16 of 66 activities were completed from start to finish.** 25 cannot be completed in the form most people would try, 18 work only for some people or cases, and 7 are not proven either way.
 
 | Question | Answer |
 |---|---|
 | 1. How many activities exist? | 66 |
-| 2. How many have a path traced from start to finish? | 65 were followed by running at least one step; 1 were only read from button to authority |
-| 3. How many were tested by running them? | 65 in part, 14 completely |
+| 2. How many have a path traced from start to finish? | 66 were followed by running at least one step; 0 were only read from button to authority |
+| 3. How many were tested by running them? | 66 in part, 16 completely |
 | 4. How many are verified live? | 0 |
-| 5. How many have a known blocker? | 25 blocked or broken, 17 partly |
+| 5. How many have a known blocker? | 25 blocked or broken, 18 partly |
 | 6. How many lack a legitimate way to finish? | 25 |
 | 7. Which look successful but are not? | Damage applied by a player (FC-001), a Force power on an enemy (FC-029), Workbench Apply with nothing chosen (FC-040), a paid weapon template (FC-060), intel released while GM only (FC-065). Combat feature activation does the reverse: it reports failure after the effect was added (FC-034) |
 | 8. Which need the GM in an unsupported way? | Drawing weapons, resting to recover Force powers and healing others: the GM must open the player's sheet, and the player has no request button. Approvals, sales and droid or follower creation need a changed Foundry permission or the GM doing it instead |
@@ -21,7 +21,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 ## Completed
 
-J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; J-07 Earn experience; J-08 Track hit points and condition; J-09 Catch a Second Wind; J-10 Spend and regain Force Points; J-21 React to an attack; J-29 Build and attune a lightsaber; J-33 Use a Force power on oneself or a scene; J-46 Buy equipment; J-50 Give an item or asset to another character; J-52 Send and receive messages; J-60 Tell the players something
+J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; J-07 Earn experience; J-08 Track hit points and condition; J-09 Catch a Second Wind; J-10 Spend and regain Force Points; J-21 React to an attack; J-24 Start a fight and roll initiative; J-29 Build and attune a lightsaber; J-33 Use a Force power on oneself or a scene; J-46 Buy equipment; J-50 Give an item or asset to another character; J-52 Send and receive messages; J-60 Tell the players something; J-65 Run a skill challenge
 
 ## Blocked or only partly working, most important first
 
@@ -51,15 +51,15 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-40 Modify a starship | both | P1 | Open | An internal code instead of a list, or an Asset Bay whose buttons are dead (FC-031, FC-032, FC-066) |
 | J-41 Buy a vehicle | player | P1 | New or Used | "Cannot be purchased right now" (FC-041, FC-027) |
 | J-43 Buy a droid | player | P1 | Create actor | Refused by default (FC-027) |
-| J-44 Modify a droid | both | P1 | Choose a system | Every Install button is off with no reason; the Garage tile on Home is dead (FC-028, FC-023, FC-066) |
+| J-44 Modify a droid | both | P1 | Install | Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet (FC-028, FC-023, FC-066) |
 | J-45 Turn a stock droid into a playable one | both | P1 | Start | Cannot find it (FC-007) |
 | J-53 Send a secret note or decrypt a message | both | P1 | Read the note; full codebreaker | Codebreaking inside Allies works. A secret note cannot be opened (FC-058, FC-066) |
 | J-55 Gain and build a follower | player | P1 | Confirm | All steps done, then it fails (FC-027, FC-043) |
 | J-56 Talk to a mentor | player | P1 | Topics, change, survey | Eight buttons do nothing; the chat window is empty (FC-006, FC-057) |
 | J-57 Explore the Atlas | player | P1 | Start | Cannot find it (FC-010) |
-| J-51 Review, reverse or repair transactions | gm | P1 | Open | Screen fails after the first sale; category switches do not save (FC-037, FC-038, FC-021, FC-064) |
+| J-51 Review, reverse or repair transactions | gm | P1 | Open | The Store screen fails after the first sale. Failed trades do show in the Trade Console (FC-037, FC-038, FC-021, FC-064, FC-070) |
 | J-61 Prepare factions, intel and locations | gm | P1 | Release | All three save. GM-only intel is announced as released (FC-010, FC-065) |
-| J-64 Set house rules and world settings | gm | P1 | Effect | Saved, but some rules are read by nothing (FC-004, FC-013, FC-014, FC-015) |
+| J-06 Add a feat or talent outside level-up | both | P2 | Custom Tree | A feat is added at once. Custom Tree is silent, or saves on the character whose token is selected (FC-074) |
 | J-12 Set temporary hit points, languages or Dark Side | both | P2 | Start | Cannot find temporary hit points or languages. The GM can set Dark Side (FC-016, FC-068) |
 | J-13 Change theme and settings | player | P2 | Theme picker | Picker does not open; presets work (FC-036) |
 | J-23 Suffer poison or ongoing damage | both | P2 | Force Point trigger; using a poison | Damage and poison run on the turn. Sith poison never triggers, and a poison item cannot be used (FC-012) |
@@ -69,7 +69,8 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-66 Roll dice or type a command | both | P2 | Older commands | Dice Console works; twelve typed commands do not exist (FC-017, FC-068) |
 | J-42 Import a vehicle | gm | P2 | Start | Cannot find it (FC-018) |
 | J-59 Heal, harm and rest the party | gm | P2 | Rest | Rests report 0 recovered (FC-045) |
+| J-64 Set house rules and world settings | gm | P2 | Effect | Saved, but some rules are read by nothing (FC-004, FC-013, FC-014, FC-015) |
 
 ## Not proven either way
 
-J-06 Add a feat or talent outside level-up; J-24 Start a fight and roll initiative; J-25 Wear armor and use a shield; J-26 Reload a weapon; J-27 Install an implant; J-30 Add, edit, drop or delete an item; J-31 Roll a skill or ability check; J-37 Crew a ship and act from a station; J-39 Supply and arm a ship; J-65 Run a skill challenge
+J-25 Wear armor and use a shield; J-26 Reload a weapon; J-27 Install an implant; J-30 Add, edit, drop or delete an item; J-31 Roll a skill or ability check; J-37 Crew a ship and act from a station; J-39 Supply and arm a ship

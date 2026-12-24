@@ -195,14 +195,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/steps/language-step.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Step wired to its service. |
+| Success | Languages picked in character creation were saved on the finished character. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 2 test files run its authority, 0 only read its source |
-| Still open | Not chosen by hand in the walk. |
-| Findings | none |
+| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 0 only read its source |
+| Still open | A finished character has no language control (FC-016). |
+| Findings | FC-016 |
 
 ## CHR-droid: Build a droid character
 

@@ -115,13 +115,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/gm/GMTradeConsoleSurfaceService.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Trade console opens and is run by tests. |
+| Success | A failed credit transfer and a failed item transfer both appear with the reason. Mark Reconciled clears them. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 1 test files run its authority, 0 only read its source |
-| Still open | No stuck trade was made. |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
+| Still open | It only clears the entry; it moves no credits or items. |
 | Findings | none |
 
 ## STO-receipt: Receive credit receipts in chat

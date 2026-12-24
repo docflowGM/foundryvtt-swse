@@ -15,13 +15,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/combat/SWSEInitiative.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Roll and chat card. |
+| Success | The total is written to the combat tracker. Rolling again replaces it. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 4 only read its source |
-| Still open | Combat tracker entry not checked. |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 4 only read its source |
+| Still open | Take 10 was not run. |
 | Findings | none |
 
 ## CMB-attack: Attack with a weapon
@@ -155,14 +155,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/chat/chat-interaction-bridge.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Button answered by the chat bridge. |
-| Refusal | Not executed |
+| Success | Skill reroll works once and refuses a second use. |
+| Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 9 only read its source |
-| Still open | Not run. |
-| Findings | none |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 9 only read its source |
+| Still open | Attack reroll can be repeated without limit. |
+| Findings | FC-071 |
 
 ## CMB-sheet-action: Use a combat action from the Combat tab
 
@@ -195,14 +195,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/combat-action-browser.js` |
 | Needs | A selected token |
 | Changes | None |
-| Success | Not executed. Read: Calls a function that does not exist, as found in phase 1. |
+| Success | Opens empty; its action call fails for character and ship, player and GM. |
 | Refusal | None (read, not run) |
 | Cancel | Close the window (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 0 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 0 only read its source |
 | Still open | Live check |
-| Findings | FC-005 |
+| Findings | FC-005, FC-057 |
 
 ## CMB-economy: Track actions, undo and start a new round
 
@@ -315,13 +315,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/combat/combat-target-effect-adapter.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Writes from the acting client. |
-| Refusal | Not executed |
+| Success | From the GM the condition moves one step. |
+| Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 1 test files run its authority, 0 only read its source |
-| Still open | Only damage was run across owners. |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
+| Still open | Refused for a player. |
 | Findings | FC-003 |
 
 ## CMB-threshold: Damage threshold moves the condition track

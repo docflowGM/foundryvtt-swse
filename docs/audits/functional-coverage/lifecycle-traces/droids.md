@@ -35,14 +35,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/customization/customization-bay-app.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Garage opens with the droid's own wallet. |
+| Success | In its own window, a droid with size and owner recorded: 45 of 112 systems allowed; Tool installed, 10 credits charged once to the owner, kept after reload. |
 | Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 6 only read its source |
-| Still open | All 112 systems were blocked on the test droid, with no reason shown. The Garage tile is dead. |
-| Findings | FC-023, FC-028, FC-046, FC-066 |
+| After reload | Kept after a reload |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 6 only read its source |
+| Still open | Published droids lack size. On the sheet, no Garage button works. Whether a system changes play was not run. |
+| Findings | FC-023, FC-028, FC-046, FC-066, FC-075 |
 
 ## DRD-convert: Convert a stock droid to a playable one and reconcile its systems
 
@@ -55,14 +55,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/domain/droids/droid-statblock-conversion-service.js` |
 | Needs | An imported stock droid |
 | Changes | Droid mode, systems and snapshot |
-| Success | Not executed. Read: No way in, as found in phase 1. |
-| Refusal | Unsupported actor (read, not run) |
+| Success | The conversion itself works for the owner, and a second conversion is refused. |
+| Refusal | Refused and nothing changed |
 | Cancel | Inspection changes nothing (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 3 only read its source |
-| Still open | Live check |
-| Findings | FC-007 |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 3 only read its source |
+| Still open | No button reaches it, and rolling it back fails. |
+| Findings | FC-007, FC-070 |
 
 ## DRD-integrated: Attack with an integrated weapon item
 

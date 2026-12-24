@@ -235,13 +235,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/shell/mentor-recommendation-controller.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Ask Mentor is wired in the steps. |
+| Success | Ask Mentor in level-up shows ranked picks with reasons. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 1 test files run its authority, 4 only read its source |
-| Still open | Advice text not checked. |
+| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 4 only read its source |
+| Still open | Whether Choose selects the class was not established. |
 | Findings | none |
 
 ## PRG-custom-tree: Create a custom talent tree or Force tradition
@@ -255,11 +255,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/talent-tree-workbench/custom-talent-tree-workbench.js`, `scripts/apps/force-tradition/custom-force-tradition-wizard.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Button answered. |
+| Success | With the right token selected the tree is saved, pending GM approval. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 0 only read its source |
-| Still open | Building a tree was not run. |
-| Findings | none |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 0 only read its source |
+| Still open | Silent without a token; saved on the wrong character with another token. |
+| Findings | FC-074 |

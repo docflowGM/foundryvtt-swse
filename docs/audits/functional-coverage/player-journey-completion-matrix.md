@@ -11,7 +11,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-03 | Create a droid, Nonheroic or profile character | both | Home > Training | Partly | A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end | Not proven | PARTIALLY_COMPLETE | FC-028, FC-051, FC-052 |
 | J-04 | Level up | player | Sheet > Level Up | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-004, FC-016, FC-047 |
 | J-05 | Gain Force powers, techniques, secrets or maneuvers | player | Level-up steps | Partly | Powers, techniques and secrets complete. Maneuvers can be over-chosen | Not proven | PARTIALLY_COMPLETE | FC-011, FC-055, FC-026 |
-| J-06 | Add a feat or talent outside level-up | both | Talents tab | Not proven | A feat is added at once; Add Talent showed nothing | Not proven | BEHAVIORALLY_SUPPORTED |  |
+| J-06 | Add a feat or talent outside level-up | both | Talents tab | Partly | A feat is added at once. Custom Tree is silent, or saves on the character whose token is selected | Not proven | PARTIALLY_COMPLETE | FC-074 |
 | J-07 | Earn experience | both | Overview tab | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-08 | Track hit points and condition | both | Overview tab | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-09 | Catch a Second Wind | player | Overview tab | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
@@ -29,13 +29,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-21 | React to an attack | player | Prompt or card | Yes | Completes: the player answers the GM's attack with Block | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-22 | Grapple or affect another creature | player | Combat tab | No | Refused on a creature they do not own | Not proven | BLOCKED_BY_PERMISSIONS | FC-003 |
 | J-23 | Suffer poison or ongoing damage | both | Automatic, on the turn | Partly | Damage and poison run on the turn. Sith poison never triggers, and a poison item cannot be used | Not proven | PARTIALLY_COMPLETE | FC-012 |
-| J-24 | Start a fight and roll initiative | both | Sheet or tracker | Not proven | Roll works | Not proven | BEHAVIORALLY_SUPPORTED |  |
+| J-24 | Start a fight and roll initiative | both | Sheet or tracker | Yes | Completes | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-25 | Wear armor and use a shield | player | Gear tab | Not proven | Armor works | Not proven | BEHAVIORALLY_SUPPORTED |  |
 | J-26 | Reload a weapon | player | Combat tab | Not proven | Told tracking is off | Not proven | BEHAVIORALLY_SUPPORTED |  |
 | J-27 | Install an implant | player | Gear tab | Not proven | Installs; no way to activate was found | Not proven | BEHAVIORALLY_SUPPORTED |  |
 | J-28 | Upgrade a weapon at the Workbench | player | Home > Workbench | No | Pays and sees the template on the weapon, but attack, damage and draw cost do not change | Seen after reload | BROKEN_DOWNSTREAM_EFFECT | FC-040, FC-060 |
 | J-29 | Build and attune a lightsaber | player | Home > Workbench | Yes | Completes from the Workbench | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
-| J-30 | Add, edit, drop or delete an item | both | Gear tab, drag | Not proven | Adding works | Not proven | BEHAVIORALLY_SUPPORTED |  |
+| J-30 | Add, edit, drop or delete an item | both | Gear tab, drag | Not proven | Adding and deleting work | Not proven | BEHAVIORALLY_SUPPORTED |  |
 | J-31 | Roll a skill or ability check | both | Skills tab | Not proven | Works; wording is rough | Not proven | BEHAVIORALLY_SUPPORTED | FC-046 |
 | J-32 | Treat another character's injury | player | Skills tab | No | Roll opens; healing someone else's character is expected to be refused | Not proven | BLOCKED_BY_PERMISSIONS | FC-003 |
 | J-33 | Use a Force power on oneself or a scene | player | Force tab | Yes | Completes | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
@@ -49,14 +49,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-41 | Buy a vehicle | player | Store > Vehicles | No | "Cannot be purchased right now" | Seen after reload | BLOCKED_BY_MISSING_ENGINE | FC-041, FC-027 |
 | J-42 | Import a vehicle | gm | No way in | No | Cannot find it | Not proven | BLOCKED_BY_MISSING_UI | FC-018 |
 | J-43 | Buy a droid | player | Store > Droids | No | Refused by default | Seen after reload | BLOCKED_BY_PERMISSIONS | FC-027 |
-| J-44 | Modify a droid | both | Droid > Systems > Open Garage | No | Every Install button is off with no reason; the Garage tile on Home is dead | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-028, FC-023, FC-066 |
+| J-44 | Modify a droid | both | Droid > Systems > Open Garage | No | Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet | Seen after reload | BLOCKED_BY_MISSING_ENGINE | FC-028, FC-023, FC-066 |
 | J-45 | Turn a stock droid into a playable one | both | No way in | No | Cannot find it | Not proven | BLOCKED_BY_MISSING_UI | FC-007 |
 | J-46 | Buy equipment | player | Home > Store | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-47 | Buy something that needs approval | player | Store | No | Expected to be refused by default | Seen after reload | BLOCKED_BY_GM_HANDOFF | FC-025 |
 | J-48 | Sell equipment | player | Store > Sell | No | Nothing happens, no message | Not proven | BLOCKED_BY_GM_HANDOFF | FC-025, FC-039 |
 | J-49 | Send credits to another person | both | Holonet conversation | Partly | GM to player and player to player work; player to GM cannot | Seen after reload | PARTIALLY_COMPLETE | FC-044 |
 | J-50 | Give an item or asset to another character | player | Holonet conversation | Yes | Completes between two players; the GM cannot be chosen | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-044 |
-| J-51 | Review, reverse or repair transactions | gm | Datapad > Store | No | Screen fails after the first sale; category switches do not save | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-037, FC-038, FC-021, FC-064 |
+| J-51 | Review, reverse or repair transactions | gm | Datapad > Store | No | The Store screen fails after the first sale. Failed trades do show in the Trade Console | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-037, FC-038, FC-021, FC-064, FC-070 |
 | J-52 | Send and receive messages | both | Home > Messenger | Yes | Completes | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-53 | Send a secret note or decrypt a message | both | Messenger | Partly | Codebreaking inside Allies works. A secret note cannot be opened | Not proven | PARTIALLY_COMPLETE | FC-058, FC-066 |
 | J-54 | Take a job and get paid | player | Messenger > Jobs | No | The player sees no job card. The GM pays again with every click, and jobs with a faction fail half way | Not proven | BROKEN_TRANSACTION | FC-026, FC-062, FC-063 |
@@ -70,7 +70,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-62 | Run an NPC in a fight | gm | NPC sheet | No | Weapon refused; only unarmed works | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-024, FC-035 |
 | J-63 | Bring in or adjust an NPC | gm | Compendium, NPC sheet | Partly | Level-up and normalize work; the importer always fails | Not proven | PARTIALLY_COMPLETE | FC-024, FC-050, FC-057, FC-061 |
 | J-64 | Set house rules and world settings | gm | Datapad > House Rules | Partly | Saved, but some rules are read by nothing | Not proven | PARTIALLY_COMPLETE | FC-004, FC-013, FC-014, FC-015 |
-| J-65 | Run a skill challenge | gm | Datapad > Skill Challenges | Not proven | New shows no visible change | Not proven | UNKNOWN |  |
+| J-65 | Run a skill challenge | gm | Datapad > Skill Challenges | Yes | Completes | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-66 | Roll dice or type a command | both | Canvas tool, chat | Partly | Dice Console works; twelve typed commands do not exist | Not proven | PARTIALLY_COMPLETE | FC-017, FC-068 |
 
 ## Classifications

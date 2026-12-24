@@ -6,7 +6,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Route | Activity | Acting as | User | Way in | Status | What happened | Kind | Findings |
 |---|---|---|---|---|---|---|---|---|
-| C-03 | J-46 | follower | owning player | Gear tab: Store button | PARTIALLY_COMPLETE | Completes in the emulator: 1,500 paid, item delivered. Reported live: no way to check out | CONTEXT_UI_DIVERGENCE, CONTEXT_LEGACY_ROUTE | FC-042 |
+| C-03 | J-46 | follower | owning player | Gear tab: Store button | PARTIALLY_COMPLETE | Completes with one or two items. With more, the checkout button leaves the screen, which matches the owner's report | CONTEXT_UI_DIVERGENCE, CONTEXT_LEGACY_ROUTE, CONTEXT_CHECKOUT_MISSING | FC-042, FC-073 |
 | C-05 | J-46 | NPC | GM | Gear tab: Store button | PARTIALLY_COMPLETE | A published NPC carries no credits; see the NPC with credits below | CONTEXT_LEGACY_ROUTE | FC-042 |
 | C-06 | J-46 | vehicle | owner or GM | Home: Store tile | BLOCKED_BY_MISSING_ENGINE | Store opens but nothing can be paid for | CONTEXT_PAYMENT_MISMATCH | FC-041 |
 | C-07 | J-39 | vehicle | owner | Vehicle sheet: Ammunition shortcut | PARTIALLY_COMPLETE | Purchase stays off and says why: not recorded as an owner | CONTEXT_LEGACY_ROUTE | FC-042 |
@@ -38,6 +38,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-48 | J-58 | character | owning player | Home > Games: Sit at table | BLOCKED_BY_MISSING_UI | Table exists, no Resume | CONTEXT_ENTRY_MISSING | FC-026 |
 | C-49 | J-54 | character | player | Messenger > Jobs: Job card | BLOCKED_BY_MISSING_UI | Counted but not drawn | CONTEXT_ENTRY_MISSING | FC-026 |
 | C-52 | J-46 | published NPC, no credits | GM | Home: Store tile | PARTIALLY_COMPLETE | Refused: insufficient credits. Correct, but published NPCs carry none |  |  |
+| C-53 | J-46 | NPC with credits | GM | Gear tab: Store button | PARTIALLY_COMPLETE | 2,000 to 1,200 for two grenades, receipt posted. A longer cart hides checkout | CONTEXT_LEGACY_ROUTE, CONTEXT_CHECKOUT_MISSING | FC-042, FC-073 |
+| C-54 | J-46 | follower | GM | Gear tab: Store button | PARTIALLY_COMPLETE | The follower pays and receives. A longer cart hides checkout | CONTEXT_LEGACY_ROUTE, CONTEXT_CHECKOUT_MISSING | FC-042, FC-073 |
 | C-55 | J-46 | none | GM or player | Actor sidebar: Store | BROKEN_TRANSACTION | Always "A purchase is already in progress" | CONTEXT_CHECKOUT_MISSING | FC-049 |
 | C-56 | J-04 | NPC and follower | GM | Home: Level tile | BEHAVIORALLY_SUPPORTED | Opens; finish not run |  |  |
 | C-57 | J-03 | NPC | GM | Home: Creation tile | BLOCKED_BY_MISSING_ENGINE | All steps, then refused; choices lost | CONTEXT_FINALIZATION_MISSING | FC-052 |
@@ -55,5 +57,10 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-75 | J-63 | NPC | GM | Actor sidebar: Import NPC | BLOCKED_BY_MISSING_ENGINE | Error when the window is created | CONTEXT_FINALIZATION_MISSING | FC-061 |
 | C-80 | J-36 | character | owning player | Force tab: Alchemy Workbench | BLOCKED_BY_GM_HANDOFF | Force Point refused; the GM has no way to approve | CONTEXT_PERMISSION_FAILURE | FC-059 |
 | C-87 | J-08 | another player's character, limited access | player who does not own it | Sheet: Second Wind | PARTIALLY_COMPLETE | Sheet opens with live-looking buttons; the change is refused with a raw permission message and nothing changes | CONTEXT_PERMISSION_FAILURE |  |
+| C-88 | J-44 | droid with size and owner recorded | owning player | Droid systems tab: Open Garage | BLOCKED_BY_MISSING_ENGINE | 45 systems allowed, Install does nothing | CONTEXT_FINALIZATION_MISSING | FC-066 |
+| C-89 | J-04 | character, sheet closed | owning player and GM | Macro or command: Level up | BLOCKED_BY_MISSING_ENGINE | No progression steps available | CONTEXT_LOST_ON_LAUNCH | FC-072, FC-004 |
+| C-90 | J-06 | character | owning player, another token selected | Talents tab: Custom Tree | BROKEN_TRANSACTION | Saved on the wrong character | CONTEXT_ACTOR_MISMATCH | FC-074 |
+| C-91 | J-46 | character | GM on localhost, item creation fails | Home: Store tile | BROKEN_TRANSACTION | Credits taken, no item, retry charges again |  | FC-070 |
+| C-92 | J-46 | character | player at a network address, item creation fails | Home: Store tile | PARTIALLY_COMPLETE | Credits returned, but reported as a failed rollback; the retry works |  | FC-070 |
 
 One repair should serve every route that shares a finding. No second Store, relay or stance panel is needed.
