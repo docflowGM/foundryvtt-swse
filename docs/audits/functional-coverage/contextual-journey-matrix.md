@@ -4,7 +4,7 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-105 routes were recorded for 39 activities. 33 finish. Routes nobody tried are marked level 1 or are not listed; this is not every possible combination.
+112 routes were recorded for 41 activities. 35 finish. Routes nobody tried are marked level 1 or are not listed; this is not every possible combination.
 
 | Route | Activity | Acting as | User | Way in | Opens | Status | Level | What happened | Findings |
 |---|---|---|---|---|---|---|---|---|---|
@@ -37,13 +37,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-27 | J-37 Crew a ship and act from a station | vehicle | station operator | Vehicle > Weapons: Attack | None | UNKNOWN | 1 | Superseded: the test ship lacked the weapon items that Foundry adds on creation. See the later vehicle route |  |
 | C-28 | J-16 Make an unarmed attack | character | owning player | Combat tab: Roll attack | Roll dialog | BROKEN_TRANSACTION | 3 | Rolled, damage refused, card locked | FC-001, FC-003 |
 | C-29 | J-16 Make an unarmed attack | NPC | GM | Combat tab: Roll attack | Roll dialog | INTEGRATION_VERIFIED_COMPLETE | 3 | Rolled and applied |  |
-| C-30 | J-20 Use a listed combat action | any | both | Token HUD: Combat actions | Combat Action Browser | BLOCKED_BY_MISSING_ENGINE | 1 | Fails on every action | FC-005 |
+| C-30 | J-20 Use a listed combat action | any | both | Token HUD: Combat actions | Combat Action Browser | BLOCKED_BY_MISSING_ENGINE | 2 | Window opens empty; every action fails | FC-005, FC-057 |
 | C-31 | J-19 Defend: cover, prone, fight defensively, full defense | character and droid | both | Combat tab: Stance buttons | None | BLOCKED_BY_MISSING_UI | 3 | Two of three stances not drawn | FC-026 |
 | C-32 | J-34 Use a damaging Force power on an enemy | character | owning player | Force tab: Use Power | Roll dialog | BROKEN_TRANSACTION | 3 | Power spent, target unhurt | FC-029 |
 | C-33 | J-35 Recover Force powers | character | owning player | Force tab: Spend Force Point | Pick mode | INTEGRATION_VERIFIED_COMPLETE | 3 | One point, one power |  |
 | C-34 | J-35 Recover Force powers | character | owning player | Force tab: Rest (1 min) | None | BLOCKED_BY_GM_HANDOFF | 2 | Refused; no request route | FC-048 |
 | C-35 | J-35 Recover Force powers | character | GM | Force tab: Rest (1 min) | None | INTEGRATION_VERIFIED_COMPLETE | 3 | All powers returned |  |
-| C-36 | J-32 Treat another character's injury | character treating another | owning player | Skills tab: Treat Injury use | Roll dialog | BLOCKED_BY_PERMISSIONS | 1 | Roll opens; end not run | FC-003 |
+| C-36 | J-32 Treat another character's injury | character treating another | owning player | Skills tab: Treat Injury use | Roll dialog | BROKEN_DOWNSTREAM_EFFECT | 3 | Roll succeeds, nothing healed; the same for the GM | FC-090 |
 | C-37 | J-59 Heal, harm and rest the party | party | GM | Datapad: First Aid, Heal | None | INTEGRATION_VERIFIED_COMPLETE | 3 | Hit points restored |  |
 | C-38 | J-55 Gain and build a follower | character | owning player | Home > Allies: Add Follower | Follower builder | BLOCKED_BY_PERMISSIONS | 3 | Fails at Confirm, even with the permission | FC-027 |
 | C-39 | J-55 Gain and build a follower | character | GM | Home > Allies: Add Follower Slot | Follower builder | INTEGRATION_VERIFIED_COMPLETE | 3 | Built, and owned by the player |  |
@@ -83,9 +83,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-73 | J-61 Prepare factions, intel and locations | player | GM | Datapad > Intel: Release to a chosen player | None | INTEGRATION_VERIFIED_COMPLETE | 3 | Appears in the player's locker |  |
 | C-74 | J-61 Prepare factions, intel and locations | player | GM | Datapad > Intel: Release while GM only | None | BROKEN_TRANSACTION | 3 | Announced, not delivered | FC-065 |
 | C-75 | J-63 Bring in or adjust an NPC | NPC | GM | Actor sidebar: Import NPC | None | BLOCKED_BY_MISSING_ENGINE | 2 | Error when the window is created | FC-061 |
-| C-76 | J-63 Bring in or adjust an NPC | NPC | GM | Actor directory: New NPC buttons | None | BLOCKED_BY_MISSING_UI | 1 | Never drawn | FC-050 |
-| C-77 | J-20 Use a listed combat action | any | both | Canvas tools: Force, tech and combat tools | None | BLOCKED_BY_MISSING_ENGINE | 1 | Only a debug line | FC-067 |
-| C-78 | J-66 Roll dice or type a command | any | both | Chat box: /damage, /heal, /rest and nine more | None | BLOCKED_BY_MISSING_UI | 1 | Never registered | FC-068 |
+| C-76 | J-63 Bring in or adjust an NPC | NPC | GM | Actor directory: New NPC buttons | None | BLOCKED_BY_MISSING_UI | 2 | Never drawn; only GM Datapad and Store Dashboard are added | FC-050 |
+| C-77 | J-20 Use a listed combat action | any | both | Canvas tools: Force, tech and combat tools | None | BLOCKED_BY_MISSING_UI | 2 | Not offered: switched off on purpose | FC-067 |
+| C-78 | J-66 Roll dice or type a command | any | both | Chat box: /damage, /heal, /rest and nine more | None | BLOCKED_BY_MISSING_UI | 2 | Typed; nothing takes them | FC-068 |
 | C-79 | J-66 Roll dice or type a command | any | both | Canvas tool: Dice Console | Dice Console | INTEGRATION_VERIFIED_COMPLETE | 3 | Roll reaches chat |  |
 | C-80 | J-36 Use other Force features | character | owning player | Force tab: Alchemy Workbench | Alchemy | BLOCKED_BY_GM_HANDOFF | 2 | Force Point refused; the GM has no way to approve | FC-059 |
 | C-81 | J-49 Send credits to another person | character | player to player | Messenger: Send Credits | Deposit card | INTEGRATION_VERIFIED_COMPLETE | 3 | 5,000 to 4,800 and 1,000 to 1,200, once |  |
@@ -113,6 +113,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-103 | J-58 Play a game | character | owning player, FC-026 lifted | Games, credit wagers on: Hintaro with a stake | Table | INTEGRATION_VERIFIED_COMPLETE | 3 | 50 taken, 30 paid out, settled once |  |
 | C-104 | J-58 Play a game | character | owning player, FC-026 lifted | Games, credit wagers on: Sabacc or Pazaak with a stake | Table | BEHAVIORALLY_SUPPORTED | 3 | 50 taken, no finished game, Cancel returns 50 | FC-056 |
 | C-105 | J-58 Play a game | character | owning player, FC-026 lifted | Games, credit wagers on: Dejarik with a stake | Table | BROKEN_DOWNSTREAM_EFFECT | 3 | Buy-in shown, nothing staked | FC-082 |
+| C-106 | J-09 Catch a Second Wind | character in a fight | owning player | Summary tab: Use Second Wind | None | BLOCKED_BY_MISSING_ENGINE | 3 | Refused: no swift action, on a fresh turn | FC-085 |
+| C-107 | J-20 Use a listed combat action | character in a fight | owning player | Combat tab: Aim, Reload, Second Wind, Switch Weapon Mode | None | BLOCKED_BY_MISSING_ENGINE | 3 | The action cannot be recorded | FC-086 |
+| C-108 | J-39 Supply and arm a ship | ship set up by the GM | recorded owner, player | Vehicle > Stats: Buy Fuel, Buy Supplies | Older separate Store window | BROKEN_TRANSACTION | 3 | Always fails; on localhost 50 and 40 credits are lost | FC-084, FC-070 |
+| C-109 | J-39 Supply and arm a ship | vehicle | GM | Vehicle > Stats: Tank, supplies, occupants, fuel use | Dialogs | INTEGRATION_VERIFIED_COMPLETE | 3 | All saved and kept after a reload |  |
+| C-110 | J-37 Crew a ship and act from a station | ship with a configured launcher | GM | Vehicle > Operations: Fire a torpedo at a ship | Attack card | INTEGRATION_VERIFIED_COMPLETE | 3 | Hit, 98 damage less 10 reduction, target from 60 to 0 |  |
+| C-111 | J-58 Play a game | two characters | GM invites, player accepts | Games, then Messenger: Send Game Request, Accept Invite | Table | BROKEN_DOWNSTREAM_EFFECT | 3 | Table starts; the 50 credit stake is never taken | FC-089 |
+| C-112 | J-30 Add, edit, drop or delete an item | character | owning player | Hotbar: Item macro | None | BLOCKED_BY_MISSING_ENGINE | 2 | Nothing happens, nothing said | FC-088 |
 
 ## Summary answers
 
@@ -129,7 +136,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Works for the GM, not players | Drawing weapons, applying damage, resting to recover Force powers, building followers, sending credits to the other side |
 | Works for NPCs, not characters | None found |
 | Vehicle and droid gaps | Shipyard, Droid Garage, buying a vehicle, turn controls, ship weapons, droid weapons |
-| Cannot be finished | C-06, C-09, C-10, C-11, C-13, C-14, C-15, C-16, C-17, C-18, C-20, C-21, C-23, C-24, C-25, C-26, C-28, C-30, C-31, C-32, C-34, C-36, C-38, C-44, C-46, C-48, C-49, C-55, C-57, C-61, C-65, C-66, C-67, C-68, C-69, C-71, C-72, C-74, C-75, C-76, C-77, C-78, C-80, C-88, C-89, C-90, C-91, C-94, C-96, C-97, C-98, C-99, C-100, C-101, C-105 |
+| Cannot be finished | C-06, C-09, C-10, C-11, C-13, C-14, C-15, C-16, C-17, C-18, C-20, C-21, C-23, C-24, C-25, C-26, C-28, C-30, C-31, C-32, C-34, C-36, C-38, C-44, C-46, C-48, C-49, C-55, C-57, C-61, C-65, C-66, C-67, C-68, C-69, C-71, C-72, C-74, C-75, C-76, C-77, C-78, C-80, C-88, C-89, C-90, C-91, C-94, C-96, C-97, C-98, C-99, C-100, C-101, C-105, C-106, C-107, C-108, C-111, C-112 |
 | No safe route to the GM | Sales, approval purchases, Force rest, drawing a weapon |
 | Causes behind most of it | No player-to-GM route (RC-1), the sheet dropping repeated data (RC-7), published records missing a field (RC-8) |
 
@@ -137,14 +144,15 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Kind | Routes |
 |---|---|
-| CONTEXT_FINALIZATION_MISSING | 19 |
-| CONTEXT_PERMISSION_FAILURE | 11 |
+| CONTEXT_FINALIZATION_MISSING | 20 |
+| CONTEXT_PERMISSION_FAILURE | 10 |
 | CONTEXT_LEGACY_ROUTE | 9 |
-| CONTEXT_ENTRY_MISSING | 7 |
+| CONTEXT_ENTRY_MISSING | 8 |
+| CONTEXT_PAYMENT_MISMATCH | 6 |
+| CONTEXT_DOWNSTREAM_FAILURE | 5 |
 | CONTEXT_CHECKOUT_MISSING | 4 |
-| CONTEXT_PAYMENT_MISMATCH | 4 |
-| CONTEXT_DOWNSTREAM_FAILURE | 4 |
 | CONTEXT_ACTOR_MISMATCH | 4 |
 | CONTEXT_RECIPIENT_MISMATCH | 3 |
 | CONTEXT_UI_DIVERGENCE | 1 |
 | CONTEXT_LOST_ON_LAUNCH | 1 |
+| CONTEXT_PERSISTENCE_FAILURE | 1 |

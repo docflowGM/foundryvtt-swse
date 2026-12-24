@@ -73,11 +73,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | CMB-roll-damage | Roll damage from the attack card | 3 | INTEGRATION_SUPPORTED | Damage card posted from the attack card. |  |  | J-14 |
 | CMB-apply-damage | Apply damage from the chat card | 3 | DEFECT_CONFIRMED | GM apply works and a second click is refused. A failed player click locks it, reproduced again. |  | FC-001, FC-003, FC-037 | J-17 |
 | CMB-reroll | Reroll an attack, skill check or Force power from chat | 3 | DEFECT_CONFIRMED | Skill reroll works once and refuses a second use. | Attack reroll can be repeated without limit. | FC-071 | J-20 |
-| CMB-sheet-action | Use a combat action from the Combat tab | 2 | DEFECT_CONFIRMED | All 52 actions pressed; six fail and several open an unrelated roll. |  | FC-033 | J-20 |
+| CMB-sheet-action | Use a combat action from the Combat tab | 3 | DEFECT_CONFIRMED | All 52 actions pressed outside a fight; six fail and several open an unrelated roll. 17 pressed in a fight; four fail to record. | The rest in a fight. | FC-033, FC-086 | J-20 |
 | CMB-hud-browser | Use the Token HUD Combat Action Browser | 2 | DEFECT_CONFIRMED | Opens empty; its action call fails for character and ship, player and GM. |  | FC-005, FC-057 | J-20 |
-| CMB-economy | Track actions, undo and start a new round | 3 | INTEGRATION_SUPPORTED | Actions are spent, undone and restored on a new turn. | Undo leaves the Fight Defensively bonus. End Turn on the sheet does not advance the tracker. Which of these is intended is not established. |  | J-20 |
+| CMB-economy | Track actions, undo and start a new round | 3 | DEFECT_CONFIRMED | Actions are spent, undone and restored on a new turn. | Undo leaves the Fight Defensively bonus. End Turn on the sheet does not advance the tracker. Which of these is intended is not established. | FC-086 | J-20 |
 | CMB-stance | Set cover, defensive mode, prone and Cover Allies | 2 | DEFECT_CONFIRMED | Cover, Prone and Normal write their state. | Fight Defensively and Full Defense are missing. With them restored, clicking left Reflex unchanged, and where the bonus applies was not established. | FC-026, FC-034 | J-19 |
-| CMB-second-wind | Catch a Second Wind and restore it | 3 | INTEGRATION_SUPPORTED | Heals once, refuses above half hit points and when used, resets. |  |  | J-09 |
+| CMB-second-wind | Catch a Second Wind and restore it | 3 | DEFECT_CONFIRMED | Outside a fight: heals once, refuses above half hit points and when used, resets. In a fight it is always refused. |  | FC-085, FC-086 | J-09 |
 | CMB-reactions | React to an attack | 3 | DEFECT_CONFIRMED | GM attacks; Block appears for the player, who answers with Use the Force; the result card is right. | A refused reaction gives no message (read). Only Block was run. | FC-053 | J-21 |
 | CMB-grapple | Grab, grapple, pin, trip and crush | 2 | DEFECT_CONFIRMED | Grapple and Release post to chat. | Effect on an unowned target refused for players. | FC-003 | J-22 |
 | CMB-target-effects | Apply an effect or condition to another actor | 3 | DEFECT_CONFIRMED | From the GM the condition moves one step. | Refused for a player. | FC-003 | J-22 |
@@ -91,11 +91,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 |---|---|---|---|---|---|---|---|
 | EQP-draw | Draw, stow and ready a weapon | 3 | DEFECT_CONFIRMED | GM draws for a character and it is kept. Player refused. | NPC and droid refused for everyone. | FC-002, FC-024, FC-028 | J-14, J-62 |
 | EQP-ignite | Draw and ignite a lightsaber | 3 | INTEGRATION_SUPPORTED | A drawn lightsaber shows Activate, and is then lit. | Draw is refused for players. | FC-002 | J-14 |
-| EQP-wear | Wear armor and equip gear | 3 | INTEGRATION_SUPPORTED | Player equips armor; Reflex drops from 19 to 18. | Reload not checked for armor. |  | J-25 |
-| EQP-activate | Activate items and shields; set fire mode, configuration and power source | 2 | BEHAVIORALLY_SUPPORTED | Personal shield equips. | No Activate control was found for it afterwards, so raising it is unverified. |  | J-25 |
-| EQP-reload | Reload a weapon | 2 | BEHAVIORALLY_SUPPORTED | Answers that ammunition tracking is off. | With tracking on: not run. |  | J-26 |
-| EQP-implants | Install, activate and tag implants | 2 | BEHAVIORALLY_SUPPORTED | Install writes the implant. | No Activate control was found. |  | J-27 |
-| EQP-items | Add, edit and delete items | 3 | INTEGRATION_SUPPORTED | Add creates the item. Edit opens it. Delete asks first, then removes it. | Saving an edit was not run. |  | J-30 |
+| EQP-wear | Wear armor and equip gear | 3 | DEFECT_CONFIRMED | Player equips armor; Reflex drops from 19 to 18 and stays after a reload. | Worn armor cannot be taken off from the Gear panel, which goes blank. | FC-026 | J-25 |
+| EQP-activate | Activate items and shields; set fire mode, configuration and power source | 3 | DEFECT_CONFIRMED | With FC-026 lifted the shield switches on, spends a charge and keeps its state after a reload. It absorbs nothing. | The rest of the shield rules, behind that. | FC-026, FC-083 | J-25 |
+| EQP-reload | Reload a weapon | 3 | DEFECT_CONFIRMED | With tracking on and no fight: 99 to 100. In a fight it fails. | An empty weapon and separate power packs. | FC-086 | J-26 |
+| EQP-implants | Install, activate and tag implants | 3 | DEFECT_CONFIRMED | Activate installs and switches on an implant: Will 19 to 17, one condition step becomes two, kept after a reload. | Once installed it cannot be switched off from the panel. Each implant's own benefit. | FC-026 | J-27 |
+| EQP-items | Add, edit and delete items | 3 | INTEGRATION_SUPPORTED | Add creates the item. An edit to name, weight and attack bonus is saved and kept after a reload. Delete asks first, then removes it. |  |  | J-30 |
 | EQP-customize | Modify an item in the Workbench | 3 | DEFECT_CONFIRMED | Template bought once and kept. GM installs a modification for 3,000 credits. Refusals cost nothing. | The template has no effect in combat. Modification effects are openly left to the GM. | FC-040, FC-060 | J-28 |
 | EQP-lightsaber | Build, colour and attune a lightsaber | 3 | INTEGRATION_SUPPORTED | Built, paid and added, then attuned for one Force Point. | Works from the Workbench. The Gear and Force tab buttons never appear. |  | J-29 |
 
@@ -104,10 +104,10 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
 | SKL-roll | Roll a skill check | 2 | DEFECT_CONFIRMED | Dialog, roll and chat card. | Card says "DC null". | FC-046 | J-31 |
-| SKL-use | Use a trained or special skill use | 2 | DEFECT_CONFIRMED | Treat Injury use opens its roll window. | Buttons have no label. Healing another actor not finished. | FC-026 | J-32 |
+| SKL-use | Use a trained or special skill use | 3 | DEFECT_CONFIRMED | First Aid rolls 24 against DC 15 for player and GM. Nothing is healed or used up. | Buttons have no label. Other skill uses. | FC-026, FC-090 | J-32 |
 | SKL-browse | Filter, sort, favorite and expand skills | 2 | BEHAVIORALLY_SUPPORTED | Filter reset, favorite and expand respond. |  |  | J-31 |
 | SKL-ability | Change the ability a skill uses | 3 | INTEGRATION_SUPPORTED | Changing the ability changes the total. |  |  | J-31 |
-| SKL-custom | Add, roll and delete custom skills | 2 | BEHAVIORALLY_SUPPORTED | Custom skill created. | Roll and delete not run. |  | J-31 |
+| SKL-custom | Add, roll and delete custom skills | 2 | DEFECT_CONFIRMED | Created, listed and deleted. Roll stops with an error. |  | FC-087 | J-31 |
 | SKL-challenge | Run a skill challenge | 3 | INTEGRATION_SUPPORTED | New shows a form. Saved, started and counted to success. | Failure, recovery and the summary post were not run. |  | J-65 |
 
 ## The Force and maneuvers
@@ -130,13 +130,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
 | VEH-crew | Assign and remove crew | 3 | INTEGRATION_SUPPORTED | Owner assigns a crew member and it is kept. |  |  | J-37 |
-| VEH-crew-action | Act from a crew station | 3 | DEFECT_CONFIRMED | Fire Weapon rolls the attack for player and GM; a hit gives a damage roll with the weapon multiplier. | A hit rolled at a ship was not applied from its chat card; damage applied directly works. Attacks on ships use the wrong defense. | FC-053, FC-078 | J-37 |
+| VEH-crew-action | Act from a crew station | 3 | DEFECT_CONFIRMED | Fire Weapon rolls the attack for player and GM; a hit gives a damage roll with the weapon multiplier. | Damage applied from the card reaches a ship: 21 less 10 reduction, 120 to 109, kept after a reload. Attacks on ships use the wrong defense. | FC-053, FC-078 | J-37 |
 | VEH-stations | Define custom stations | 3 | INTEGRATION_SUPPORTED | Station added and edited. | Reload not checked. |  | J-37 |
 | VEH-phase | Run the turn phase, orders and maneuvers | 2 | DEFECT_CONFIRMED | Works for the GM with the house rules on. | Does nothing, silently, with them off. | FC-030 | J-38 |
 | VEH-power | Shields, power and subsystem repair | 2 | DEFECT_CONFIRMED | Works for the GM with the house rules on. | Does nothing, silently, with them off. | FC-030 | J-38 |
 | VEH-ammo | Buy, grant and configure ammunition and fire mode | 3 | DEFECT_CONFIRMED | GM sets up a launcher the ship came with; the recorded owner buys a torpedo: 800 credits once, one in reserve. Someone who is not the recorded owner cannot buy. | Fails for an added launcher. The shortcut opens the older Store. | FC-042, FC-081 | J-39 |
-| VEH-logistics | Track fuel, supplies and occupants | 2 | BEHAVIORALLY_SUPPORTED | Some stores change. | Purchase with approval not finished. |  | J-39 |
-| VEH-ordnance | Mines, ion bombs and interdiction | 2 | DEFECT_CONFIRMED | Launcher configured and loaded. A torpedo at a character is refused and nothing is spent. | With ammunition supplied by the test: a mine hits both ships in range and cannot go off twice; an ion bomb is refused in space and hits in atmosphere. A torpedo attack at a ship not finished. Run in code, not from the sheet. | FC-069, FC-078, FC-081 | J-38 |
+| VEH-logistics | Track fuel, supplies and occupants | 3 | DEFECT_CONFIRMED | GM sets up the tank, supplies and occupants and records use; all kept after a reload. Every purchase fails. | Purchase with approval, behind that. | FC-084, FC-070 | J-39 |
+| VEH-ordnance | Mines, ion bombs and interdiction | 2 | DEFECT_CONFIRMED | Launcher configured and loaded. A torpedo at a character is refused and nothing is spent. | With ammunition supplied by the test: a mine hits both ships in range and cannot go off twice; an ion bomb is refused in space and hits in atmosphere. From the sheet, a torpedo fired at a ship hits and its damage applies. Run in code, not from the sheet. | FC-069, FC-078, FC-081 | J-38 |
 | VEH-shipyard | Modify a ship in the shipyard | 3 | DEFECT_CONFIRMED | The service, run directly, installs, charges and changes the sheet. Both screens refuse every system. | Installed defense does not affect attackers. Weapon mount dialog not finished. | FC-031, FC-032, FC-078, FC-079 | J-40 |
 | VEH-import | Import a vehicle stat block | 2 | BEHAVIORALLY_SUPPORTED | The button is drawn but always disabled. |  | FC-018 | J-42 |
 
@@ -180,7 +180,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
-| GAM-lobby | Start, join and close games | 3 | DEFECT_CONFIRMED | The GM client creates the table and the player receives it. | The lobby shows no active table and no Resume. | FC-026 | J-58 |
+| GAM-lobby | Start, join and close games | 3 | DEFECT_CONFIRMED | The GM client creates the table and the player receives it. | The lobby shows no active table and no Resume. An invited table starts, without its stake. | FC-026, FC-089 | J-58 |
 | GAM-pazaak | Play Pazaak | 2 | DEFECT_CONFIRMED | With FC-026 relaxed: deck locked, dealt, Stand works. | No finished game after 12 turns of waiting. Stake taken once; Cancel returns it. | FC-026 | J-58 |
 | GAM-sabacc | Play Sabacc | 2 | DEFECT_CONFIRMED | With FC-026 relaxed: bet, draw and stand work. Stake taken once. | Locks up after Stand or Pass; Cancel returns the stake. | FC-026, FC-056 | J-58 |
 | GAM-dejarik | Play Dejarik | 3 | DEFECT_CONFIRMED | With FC-026 relaxed: played to a result. | The stake offered is ignored. | FC-026, FC-082 | J-58 |
@@ -208,6 +208,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 |---|---|---|---|---|---|---|---|
 | WLD-dice | Roll dice in the Dice Console | 3 | INTEGRATION_SUPPORTED | Console opens and its roll reaches chat. |  |  | J-66 |
 | WLD-commands | Type a chat command | 2 | BEHAVIORALLY_SUPPORTED | /skill and /dice are taken; /roll is left to Foundry. | Twelve older commands never registered. | FC-017, FC-068 | J-66 |
-| WLD-hotbar | Drag an item to the hotbar | 2 | BEHAVIORALLY_SUPPORTED | Dropping a weapon creates a macro. | Running the macro not run. |  | J-30 |
+| WLD-hotbar | Drag an item to the hotbar | 2 | DEFECT_CONFIRMED | Dropping a weapon creates a macro. Pressing it does nothing. | A poison item. | FC-088 | J-30 |
 | WLD-drop | Drag items and actors onto a sheet | 3 | INTEGRATION_SUPPORTED | Dropped items and feats are added, with a note when a rule is not met. | A player can add any item free this way; the system only advises. |  | J-30 |
 | WLD-receipts | Use store and Holonet buttons in chat | 2 | BEHAVIORALLY_SUPPORTED | Damage and reaction buttons work. | No receipt appears for a credit grant (FC-020). |  | J-52 |

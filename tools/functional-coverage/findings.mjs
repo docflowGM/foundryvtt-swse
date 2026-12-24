@@ -125,7 +125,7 @@ export const FINDINGS = [
     repro: 'Player sells an item with GM approval on: no request is stored and no message appears. With Modify World Settings granted, the GM can approve or deny it and the receipt is correct.',
     fix: 'Send requests through the Holonet socket relay, which already carries game and message requests to the GM. Until then the workaround is the Foundry permission.' },
   { id: 'FC-026', severity: 'P0', evidence: 'reproduced', scope: 'fix', label: 'CONFIRMED', title: 'The sheet drops anything its data mentions twice, so buttons and lists vanish',
-    detail: 'Two copies of the same clean-up filter treat a second mention of an object as an endless loop and delete it. Lost on character and droid sheets: Fight Defensively and Full Defense, and the check/roll labels on skill uses. Lost on holopad screens: every active game table and every job card. Lost on vehicle sheets: the ability rolls and fields, and the "No orders" and "Standard flying" choices. It also hides whether the Normal stance is active.',
+    detail: 'Two copies of the same clean-up filter treat a second mention of an object as an endless loop and delete it. Lost on character and droid sheets: Fight Defensively and Full Defense, and the check/roll labels on skill uses. Lost on holopad screens: every active game table and every job card. Lost on vehicle sheets: the ability rolls and fields, and the "No orders" and "Standard flying" choices. It also hides whether the Normal stance is active. On the Gear tab the panel of anything worn or installed goes blank, so armor cannot be removed and shields or implants cannot be switched on or off.',
     where: ['scripts/sheets/v2/character-like-sheet.js:1978-1979', 'scripts/sheets/v2/shared/sheet-render-context.js:187-188'],
     repro: 'Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.',
     fix: 'Track the current chain of parents instead of everything seen, in one shared function. One change repairs every screen listed.' },
@@ -233,7 +233,7 @@ export const ROOT_CAUSES = [
   { id: 'RC-7', title: 'The sheet removes data the templates need', findings: ['FC-026', 'FC-035'] },
   { id: 'RC-8', title: 'Published records miss a field the engines require', findings: ['FC-024', 'FC-028', 'FC-032'] },
   { id: 'RC-9', title: 'An older route stays live beside its replacement', findings: ['FC-005', 'FC-031', 'FC-042', 'FC-043'] },
-  { id: 'RC-10', title: 'A refusal or a switched-off rule is not explained', findings: ['FC-030', 'FC-033', 'FC-039', 'FC-040', 'FC-041', 'FC-044', 'FC-045', 'FC-046', 'FC-047', 'FC-049', 'FC-053', 'FC-059', 'FC-069'] },
+  { id: 'RC-10', title: 'A refusal or a switched-off rule is not explained', findings: ['FC-030', 'FC-033', 'FC-039', 'FC-040', 'FC-041', 'FC-044', 'FC-045', 'FC-046', 'FC-047', 'FC-049', 'FC-053', 'FC-059', 'FC-069', 'FC-090'] },
   { id: 'RC-11', title: 'Templates and calls that do not match Foundry v13', findings: ['FC-034', 'FC-036', 'FC-038', 'FC-057', 'FC-061'] },
   ...PHASE3_CAUSES
 ];

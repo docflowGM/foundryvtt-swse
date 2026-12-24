@@ -8,13 +8,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Disposition | Launchers |
 |---|---|
-| OPENS | 22 |
+| OPENS | 24 |
 | DEAD | 9 |
 | FINISHES | 9 |
-| NEVER SHOWN | 5 |
-| NOT RUN | 5 |
+| NEVER SHOWN | 7 |
 | ERROR | 4 |
 | EMPTY | 3 |
+| NOT RUN | 1 |
 | DISABLED | 1 |
 
 | Where | Launcher | Who | Opens | Disposition | Evidence | Note | Findings |
@@ -48,7 +48,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Messenger | Offer credits or item | Player to player | Trade | FINISHES | RUN |  |  |
 | Sheet tab | Vehicle > Import | Vehicle | Importer | DISABLED | RUN | Also for the GM | FC-018 |
 | Sheet tab | Vehicle > Ammunition shortcut | Vehicle | Older Store window | FINISHES | RUN | For the recorded owner | FC-042 |
-| Creation, last step | Visit Store | Character | Older Store window | NOT RUN | READ |  | FC-042 |
+| Creation, last step | Visit Store | Character | A note that shopping opens later | NEVER SHOWN | READ | The step that opened the older Store is no longer used by any screen |  |
 | Allies | Open Full Codebreaker | Player with intel | Codebreaker | DEAD | RUN | The inline version works | FC-066 |
 | Allies | Add Follower | Character | Follower builder | OPENS | RUN | GM finishes; player cannot | FC-027 |
 | Messenger | Secret note | GM to player | Note | DEAD | RUN | The reader has no button | FC-058 |
@@ -58,24 +58,24 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Macro or command | Level up with no sheet open | Owner | Level-up | ERROR | RUN |  | FC-072 |
 | Actor sidebar | Import NPC | GM | Importer | ERROR | RUN | The importer was created directly; the button needs a live check | FC-061 |
 | Actor sidebar | Store with no actor | Anyone | Older Store window | DEAD | RUN | Checkout refuses | FC-049 |
-| Actor sidebar | Chargen, Templates, Store Dashboard, GM Datapad | GM; Chargen for all | Their screens | NOT RUN | READ | The emulator has no real sidebar |  |
-| Actor directory | Heroic NPC, Nonheroic NPC and others | GM | NPC creation | NEVER SHOWN | READ |  | FC-050 |
+| Actor sidebar | Chargen, Templates, Store Dashboard, GM Datapad | GM; players see Store only | Their screens | OPENS | RUN | Templates opens character creation. Import NPC fails (FC-061) | FC-061 |
+| Actor directory | Heroic NPC, Nonheroic NPC and others | GM | NPC creation | NEVER SHOWN | RUN | The directory hook adds only GM Datapad and Store Dashboard | FC-050 |
 | Actor drop | Adopt or Add | GM | Choice window | EMPTY | RUN |  | FC-057 |
 | Token HUD | Combat actions | Token owner | Combat Action Browser | EMPTY | RUN |  | FC-005, FC-057 |
 | Canvas tool | Dice Console | Everyone | Dice Console | FINISHES | RUN |  |  |
-| Canvas tool | Force Push, Move, Sense, Slice, Gadget, Aim, Full Attack | Everyone | Nothing | DEAD | READ |  | FC-067 |
+| Canvas tool | Force Push, Move, Sense, Slice, Gadget, Aim, Full Attack | Everyone | Nothing | NEVER SHOWN | RUN | Switched off on purpose | FC-067 |
 | Chat card | Roll Damage | Attacker | Damage card | FINISHES | RUN |  |  |
 | Chat card | Apply Damage | GM | Hit points | FINISHES | RUN |  |  |
 | Chat card | Apply Damage | Player, other's actor | Nothing | ERROR | RUN |  | FC-001, FC-003 |
 | Chat card | Reaction window > Block | Player | Reaction roll | FINISHES | RUN |  |  |
 | Chat command | /skill, /dice, /swse | Everyone | Command dispatcher | OPENS | RUN | Several subcommands are marked unavailable | FC-017 |
-| Chat command | /damage, /heal, /temphp and nine more | Everyone | Nothing | DEAD | READ |  | FC-068 |
+| Chat command | /damage, /heal, /temphp and nine more | Everyone | Nothing | DEAD | RUN | Four typed in the emulator; none is taken | FC-068 |
 | Drag and drop | Item or feat onto a sheet | Owner | Inventory | FINISHES | RUN |  |  |
-| Hotbar | Weapon macro | Owner | Attack | NOT RUN | READ | The macro is created; running it was not checked |  |
+| Hotbar | Weapon or item macro | Owner | Nothing | DEAD | RUN | Runs without an effect or a message | FC-088 |
 | GM Datapad | Healing, Bulletin, Intel, Factions, Locations, House Rules, Jobs, Skill Challenges | GM | Their screens | OPENS | RUN |  | FC-045, FC-063, FC-065 |
 | GM Datapad | Store | GM | Store control | ERROR | RUN | After the first transaction | FC-038, FC-064 |
 | GM Datapad | Approvals | GM | Queue | OPENS | RUN | Sales are missing from it | FC-039 |
-| Foundry settings | Store Dashboard menu | GM | Dashboard | NOT RUN | READ |  | FC-021 |
+| Foundry settings | Store Dashboard menu | GM | Older dashboard window | OPENS | RUN |  | FC-021 |
 | Foundry settings | Class tree access, House rules menus | GM | Form | EMPTY | RUN |  | FC-057 |
 
 ## Controls inside the screens

@@ -175,14 +175,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/combat/workflow/combat-workflow-registry.js` |
 | Needs | A combat action on the actor |
 | Changes | Action economy; whatever the action owns |
-| Success | All 52 actions pressed; six fail and several open an unrelated roll. |
+| Success | All 52 actions pressed outside a fight; six fail and several open an unrelated roll. 17 pressed in a fight; four fail to record. |
 | Refusal | Not enough actions (read, not run) |
 | Cancel | Pre-roll cancel happens before the action is spent (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 3 test files run its authority, 1 only read its source |
-| Still open | Live check |
-| Findings | FC-033 |
+| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 1 only read its source |
+| Still open | The rest in a fight. |
+| Findings | FC-033, FC-086 |
 
 ## CMB-hud-browser: Use the Token HUD Combat Action Browser
 
@@ -222,7 +222,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 36 test files run its authority, 1 only read its source |
 | Still open | Undo leaves the Fight Defensively bonus. End Turn on the sheet does not advance the tracker. Which of these is intended is not established. |
-| Findings | none |
+| Findings | FC-086 |
 
 ## CMB-stance: Set cover, defensive mode, prone and Cover Allies
 
@@ -255,14 +255,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/governance/actor-engine/damage-condition-orchestration.js`, `scripts/engine/combat/SecondWindEngine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Heals once, refuses above half hit points and when used, resets. |
+| Success | Outside a fight: heals once, refuses above half hit points and when used, resets. In a fight it is always refused. |
 | Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | A second click did nothing more |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 2 only read its source |
 | Still open | Live check |
-| Findings | none |
+| Findings | FC-085, FC-086 |
 
 ## CMB-reactions: React to an attack
 

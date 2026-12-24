@@ -12,7 +12,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-002 | P0 | HIGH-CONFIDENCE STATIC FINDING | Players cannot draw, stow or ready a weapon, so they cannot attack with it | 2 | Owner decision |
 | FC-024 | P0 | CONFIRMED | No published NPC can draw or fire its weapons, even for the GM | 2 | Fix |
 | FC-025 | P0 | CONFIRMED | Player requests for GM approval never reach the GM | 2 | Owner decision |
-| FC-026 | P0 | CONFIRMED | The sheet drops anything its data mentions twice, so buttons and lists vanish | 4 | Fix |
+| FC-026 | P0 | CONFIRMED | The sheet drops anything its data mentions twice, so buttons and lists vanish | 6 | Fix |
 | FC-063 | P0 | CONFIRMED | Every click on a job payout pays the full amount again | 1 | Fix |
 | FC-003 | P1 | CONFIRMED | Player actions that change someone else's actor have no GM relay | 5 | Owner decision |
 | FC-005 | P1 | CONFIRMED | The Token HUD Combat Action Browser fails on every action | 2 | Owner decision |
@@ -44,6 +44,10 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-079 | P1 | CONFIRMED | The ship sheet's own systems panel refuses every system | 1 | Fix |
 | FC-080 | P1 | CONFIRMED | A Near-Human character cannot be created | 1 | Fix |
 | FC-081 | P1 | CONFIRMED | Ammunition cannot be bought for a launcher added to a ship | 1 | Fix |
+| FC-083 | P1 | CONFIRMED | A personal energy shield never absorbs damage | 1 | Fix |
+| FC-084 | P1 | CONFIRMED | Fuel and supplies can never be bought for a ship | 1 | Fix |
+| FC-085 | P1 | CONFIRMED | Second Wind is refused whenever the character is in a fight | 1 | Fix |
+| FC-086 | P1 | CONFIRMED | Aim, Reload, Second Wind and Switch Weapon Mode fail from the Combat tab during a fight | 3 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -72,7 +76,6 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-059 | P2 | CONFIRMED | Force alchemy is refused, and no screen can approve it | 1 | Owner decision |
 | FC-064 | P2 | CONFIRMED | GM Store category and rarity switches do not save | 1 | Fix |
 | FC-065 | P2 | CONFIRMED | Intel is reported as released to players who cannot see it | 1 | Fix |
-| FC-067 | P2 | HIGH-CONFIDENCE STATIC FINDING | Seven canvas tools only write a debug line | 1 | Fix |
 | FC-068 | P2 | HIGH-CONFIDENCE STATIC FINDING | Twelve typed commands were never switched on | 2 | Fix |
 | FC-071 | P2 | CONFIRMED | An attack can be rerolled again and again with one use of a feat | 0 | Fix |
 | FC-072 | P2 | CONFIRMED | Level-up cannot start unless the character sheet is open | 0 | Fix |
@@ -80,6 +83,10 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-075 | P2 | CONFIRMED | Some windows answer one click several times after redrawing | 0 | Fix |
 | FC-077 | P2 | CONFIRMED | Droid sensor and communication bonuses for one situation apply to every check | 1 | Fix |
 | FC-082 | P2 | CONFIRMED | Dejarik offers a credit stake but plays for nothing | 1 | Fix |
+| FC-087 | P2 | CONFIRMED | Custom skills cannot be rolled | 1 | Fix |
+| FC-088 | P2 | CONFIRMED | Weapons and items dragged to the hotbar do nothing when pressed | 1 | Fix |
+| FC-089 | P2 | CONFIRMED | A stake on a game invitation is ignored | 1 | Fix |
+| FC-090 | P2 | CONFIRMED | First Aid from the Skills tab heals nobody | 1 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -89,6 +96,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-047 | P3 | CONFIRMED | A feat can be picked that has no legal choice to finish it | 1 | Fix |
 | FC-049 | P3 | LIVE-TEST REQUIRED | The sidebar Store with no actor always says a purchase is in progress | 0 | Fix |
 | FC-053 | P3 | CONFIRMED | Roll cards show "DC null", "DC ?" and raw markup | 2 | Fix |
+| FC-067 | P3 | CONFIRMED | Seven planned canvas tools are switched off | 0 | Fix |
 | FC-069 | P3 | CONFIRMED | Firing a torpedo at a character shows only an internal code | 1 | Fix |
 
 ## Phase 2 and 3 defects in detail
@@ -136,7 +144,7 @@ The request is written to a world setting. Foundry lets only users with Modify W
 
 ### FC-026 (P0, CONFIRMED): The sheet drops anything its data mentions twice, so buttons and lists vanish
 
-Two copies of the same clean-up filter treat a second mention of an object as an endless loop and delete it. Lost on character and droid sheets: Fight Defensively and Full Defense, and the check/roll labels on skill uses. Lost on holopad screens: every active game table and every job card. Lost on vehicle sheets: the ability rolls and fields, and the "No orders" and "Standard flying" choices. It also hides whether the Normal stance is active.
+Two copies of the same clean-up filter treat a second mention of an object as an endless loop and delete it. Lost on character and droid sheets: Fight Defensively and Full Defense, and the check/roll labels on skill uses. Lost on holopad screens: every active game table and every job card. Lost on vehicle sheets: the ability rolls and fields, and the "No orders" and "Standard flying" choices. It also hides whether the Normal stance is active. On the Gear tab the panel of anything worn or installed goes blank, so armor cannot be removed and shields or implants cannot be switched on or off.
 
 - **Done and seen:** Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.
 - **Where:** `scripts/sheets/v2/character-like-sheet.js:1978-1979`, `scripts/sheets/v2/shared/sheet-render-context.js:187-188`
@@ -571,19 +579,19 @@ The sheet replaces the shared function that connects screen buttons and leaves o
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** The Atlas, drawer and overlay were read, not run. Home shows the tiles from links on the character, while the Asset Bay checks the owner recorded on the asset; whether every purchase and grant writes both was not checked.
 
-### FC-067 (P2, HIGH-CONFIDENCE STATIC FINDING): Seven canvas tools only write a debug line
+### FC-067 (P3, CONFIRMED): Seven planned canvas tools are switched off
 
-Force Push, Force Move, Force Sense, Slice Terminal, Deploy Gadget, Aim and Full Attack are offered as canvas tools. Their code calls them placeholders, and each one only logs.
+Corrected in batch 6. An earlier version said these tools appear and do nothing. They never appear: Force Push, Force Move, Force Sense, Slice Terminal, Deploy Gadget, Aim and Full Attack are placeholders, and the line that adds them is switched off on purpose. Only the GM Datapad and Dice Console tools are added.
 
-- **Done and seen:** Each onClick is a single debug log.
-- **Where:** `scripts/scene-controls/init.js:31-108`
-- **Affected functions and activities:** J-20
-- **Kind:** ENGINE EXECUTION
+- **Done and seen:** Run the toolbar hook as GM with a token selected: two SWSE tools.
+- **Where:** `scripts/scene-controls/init.js:22-24`
+- **Affected functions and activities:** none recorded
+- **Kind:** ENTRY
 - **Who and where:** Everyone, scene controls
-- **Failure boundary:** The tool is offered. Pressing it has no result and no message.
-- **Cause:** CONFIRMED ROOT CAUSE: placeholder handlers.
-- **Evidence:** STATIC_TRACED
-- **Still to examine:** What the live toolbar shows.
+- **Failure boundary:** Nothing is offered, so nothing misleads the player.
+- **Cause:** CONFIRMED ROOT CAUSE: deliberately disabled, with a note in the code.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Nothing.
 
 ### FC-068 (P2, HIGH-CONFIDENCE STATIC FINDING): Twelve typed commands were never switched on
 
@@ -619,7 +627,7 @@ When a purchase fails halfway, the system restores the buyer from a snapshot. Th
 
 - **Done and seen:** Buy a 15 credit club while the emulated server refuses to create the item. localhost: 5,000 to 4,985, no item; the retry then charges again. Other address: back to 5,000, message "Transaction failed and rollback failed". Existing tests use a stand-in for the actor engine, so they cannot see this.
 - **Where:** `scripts/engine/progression/utils/snapshot-manager.js:256`, `scripts/governance/snapshot/snapshot-service.js`, `scripts/governance/actor-engine/derived-recalc.js:185-223`, `scripts/engine/store/transaction-recovery.js:89`, `scripts/engine/store/mutation-settlement.js:224`
-- **Affected functions and activities:** DRD-convert, J-51
+- **Affected functions and activities:** VEH-logistics, DRD-convert, J-51
 - **Kind:** RECOVERY
 - **Who and where:** Everyone, every actor type, only after something else fails. Credits are lost only on localhost, or with the setting dev-strict-enforcement on
 - **Failure boundary:** The snapshot is taken. Writing it back is refused (localhost) or fails its check (elsewhere).
@@ -795,6 +803,118 @@ The setup screen shows a 50 credit buy-in. The table starts with no stake, takes
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** A table with two people.
 
+### FC-083 (P1, CONFIRMED): A personal energy shield never absorbs damage
+
+With the shield worn and active, a charge is spent and the item shows SR 5 of 5, but 12 energy damage takes 12 hit points. Before it is worn, Activate does nothing and says nothing. Once it is worn, the Gear panel for it goes blank (FC-026), so a player cannot reach Activate at all.
+
+- **Done and seen:** Energy Shield (SR 5), with FC-026 lifted: Wear, Activate, then 12 energy damage: 50 to 38. The derived shield value is undefined.
+- **Where:** `scripts/actors/derived/derived-calculator.js:949-985`, `scripts/engine/inventory/InventoryEngine.js:212`, `scripts/engine/combat/resolvers/shield-mitigation-resolver.js:41`
+- **Affected functions and activities:** EQP-activate, J-25
+- **Kind:** DOWNSTREAM INTEGRATION
+- **Who and where:** Any character with a personal shield; player and GM
+- **Failure boundary:** The item is worn and active. The hit never sees its rating.
+- **Cause:** CONFIRMED ROOT CAUSE: the shield rating used by damage is taken only from fields on the actor. The rating is stored on the item, and nothing carries it over.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Droid shield generators and shield talents.
+
+### FC-084 (P1, CONFIRMED): Fuel and supplies can never be bought for a ship
+
+After the GM sets up the tank and supplies, every purchase by the owner ends in TRANSACTION_FAILED. On a localhost address the credits are lost anyway (FC-070): 50 for one fuel purchase, 40 for one supplies purchase. At a network address they come back.
+
+- **Done and seen:** GM: Configure tank 60, current 10. Owner: Buy Fuel, Purchase Now. Fuel stays the same.
+- **Where:** `scripts/domain/vehicles/vehicle-installation-ledger.js:301-321`, `scripts/engine/vehicles/vehicle-logistics-service.js:123-138`
+- **Affected functions and activities:** VEH-logistics, J-39
+- **Kind:** STATE MUTATION
+- **Who and where:** Ship owner, Vehicle > Stats
+- **Failure boundary:** Setup, adjusting and recording use all work. The purchase takes payment, then the system refuses its own write.
+- **Cause:** CONFIRMED ROOT CAUSE in the emulator: the guard compares the whole approved record with the update, but an update carries only the fields that changed. Whether Foundry V13 trims the update the same way needs a live look.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Other guarded records changed a second time: installation jobs, ship design projects, a second ammunition purchase.
+
+### FC-085 (P1, CONFIRMED): Second Wind is refused whenever the character is in a fight
+
+The Summary button answers "no swift action available" on a fresh turn with all actions left. The Combat tab entry fails as well, for another reason (FC-086). Outside a fight it heals correctly.
+
+- **Done and seen:** Hit points 20 of 50, start a combat, press Use Second Wind on the Summary tab.
+- **Where:** `scripts/engine/combat/SecondWindRules.js:83-92`
+- **Affected functions and activities:** CMB-second-wind, J-09
+- **Kind:** VALIDATION
+- **Who and where:** Any character in the combat tracker
+- **Failure boundary:** Hit points and uses are checked correctly. The swift action check always fails.
+- **Cause:** CONFIRMED ROOT CAUSE: it reads combatant.resources.swift, a value nothing sets. Actions are tracked elsewhere, on the actor.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Nothing: the cause is in the code itself. Feats that change its action cost were not tried.
+
+### FC-086 (P1, CONFIRMED): Aim, Reload, Second Wind and Switch Weapon Mode fail from the Combat tab during a fight
+
+The action cannot be recorded. Reload, Second Wind and Switch Weapon Mode stop with an error and change nothing. Aim posts its card but spends no action. Outside a fight Reload fills the weapon but its chat card is lost for the same reason. A normal weapon attack in the same fight records its action correctly.
+
+- **Done and seen:** Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: "Combat action failed", still 99 of 100.
+- **Where:** `scripts/sheets/v2/character-like-sheet.js:6722-6727`, `scripts/engine/combat/action/action-economy-persistence.js:213-230`
+- **Affected functions and activities:** CMB-sheet-action, CMB-economy, CMB-second-wind, EQP-reload, J-09, J-20, J-26
+- **Kind:** STATE MUTATION
+- **Who and where:** Owner, Combat tab, character in the tracker
+- **Failure boundary:** The action is chosen and allowed. Saving the spent action fails.
+- **Cause:** PROBABLE ROOT CAUSE: the open sheet itself is part of the data being saved, and it refers back to itself. The error appears when the emulator sends the update; Foundry also sends updates as text, so the same failure is expected.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Live check of the error. The other actions in the list that only record an action.
+
+### FC-087 (P2, CONFIRMED): Custom skills cannot be rolled
+
+A custom skill can be added, kept and deleted. Its Roll button does nothing the player can see.
+
+- **Done and seen:** Skills > Add Custom Skill > Create Skill > Roll: console error, no card.
+- **Where:** `scripts/rolls/custom-skill-roller.js:30-35`, `scripts/sheets/v2/custom-skills-helpers.js:26-42`
+- **Affected functions and activities:** SKL-custom, J-31
+- **Kind:** ENGINE EXECUTION
+- **Who and where:** Anyone with a custom skill, Skills tab
+- **Failure boundary:** The skill exists. The bonus calculation stops with an error.
+- **Cause:** CONFIRMED ROOT CAUSE: it calls game.swse.utils.math, which nothing defines.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Live check
+
+### FC-088 (P2, CONFIRMED): Weapons and items dragged to the hotbar do nothing when pressed
+
+The macro is made and runs, but nothing happens and nothing is said. Tried with a drawn weapon and a target, and with a Medpac.
+
+- **Done and seen:** Drag a weapon to the hotbar, target a creature, press it.
+- **Where:** `scripts/macros/item-macro.js`, `scripts/actors/v2/base-actor.js:289-295`, `scripts/actors/base/swse-actor-base.js:470`
+- **Affected functions and activities:** WLD-hotbar, J-30
+- **Kind:** ENGINE EXECUTION
+- **Who and where:** Every user, hotbar
+- **Failure boundary:** The macro finds the item and calls the actor. The actor returns nothing.
+- **Cause:** CONFIRMED ROOT CAUSE: useItem handles poison only. Everything else goes to a stub that returns null.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** A poison item.
+
+### FC-089 (P2, CONFIRMED): A stake on a game invitation is ignored
+
+The invitation names the credits. The other person accepts, the table starts, and nobody pays: no escrow, no message.
+
+- **Done and seen:** GM invites the player to Pazaak for 50. Player: Messenger > Accept Invite. Table active, 5,000 credits unchanged. The same table with the type "credits" is recognized as staked.
+- **Where:** `scripts/holonet/subsystems/holonet-messenger-service.js:2562`, `scripts/games/wagers/game-credit-escrow-service.js:75-79`
+- **Affected functions and activities:** GAM-lobby, J-58
+- **Kind:** TRANSACTION FINALIZATION
+- **Who and where:** Players and GM, Home > Games > Send Game Request with credit wagers on
+- **Failure boundary:** Invitation and acceptance work. The stake is never collected.
+- **Cause:** CONFIRMED ROOT CAUSE: the invitation stores the stake type as "credit-buy-in". The payment code accepts credits, credit, buy-in or pending.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Playing such a table to its end.
+
+### FC-090 (P2, CONFIRMED): First Aid from the Skills tab heals nobody
+
+The roll succeeds against DC 15 with the patient targeted. The card says Success and stops there: no healing, no amount, no button, no Medpac used, and no note that the GM must apply it. The GM Datapad's First Aid does heal.
+
+- **Done and seen:** Target an ally at 10 of 40 hit points, Skills > Treat Injury > First Aid, roll 24: still 10.
+- **Where:** `scripts/rolls/skills.js`, `packs (extra skill use "First Aid (requires medpac)")`
+- **Affected functions and activities:** SKL-use, J-32
+- **Kind:** MISLEADING SUCCESS / FAILURE FEEDBACK
+- **Who and where:** Player and GM, Skills tab
+- **Failure boundary:** The check is right. Nothing follows it.
+- **Cause:** UNKNOWN whether it was meant to be resolved by hand; no code after the roll acts on the result.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Which other skill uses end the same way.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -808,10 +928,11 @@ The setup screen shows a 50 credit buy-in. The table starts with no stake, takes
 | RC-7 The sheet removes data the templates need | FC-026, FC-035 |
 | RC-8 Published records miss a field the engines require | FC-024, FC-028, FC-032 |
 | RC-9 An older route stays live beside its replacement | FC-005, FC-031, FC-042, FC-043 |
-| RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069 |
+| RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090 |
 | RC-11 Templates and calls that do not match Foundry v13 | FC-034, FC-036, FC-038, FC-057, FC-061 |
-| RC-12 Code calls a function that does not exist | FC-005, FC-034, FC-062, FC-064 |
-| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082 |
-| RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-067, FC-068 |
+| RC-12 Code calls or reads something that does not exist | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
+| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089 |
+| RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065 |
+| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086 |
 | RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080 |

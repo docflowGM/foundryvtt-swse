@@ -32,18 +32,25 @@ Each settles a P0 or a question the emulator cannot answer.
 | 20 | FC-058 | GM sends a secret note to a player | The player sees one line and nothing to press |  |  |  |  |
 | 21 | FC-051 | Create a droid from Home > Training | Stuck at Droid Systems |  |  |  |  |
 | 22 | FC-065 | GM releases intel without choosing a player | Success message; the player's locker stays empty |  |  |  |  |
-| 23 | FC-067 | Look at the canvas toolbar with a token selected, press Force Push | Nothing happens |  |  |  |  |
-| 24 | FC-066 | Give a droid a size and an owner. Open its Garage from the Systems tab, press Install | Pending Additions stays 0 |  |  |  |  |
-| 25 | FC-071 | Miss with Desperate Gambit, reroll, then press the same button again | A new roll every time |  |  |  |  |
-| 26 | FC-070 | Test world only. On the hosting computer, make a purchase fail (for example with a module that blocks item creation), then compare credits. Repeat from a second computer | Host: credits gone. Second computer: credits back, but an error about the rollback |  |  |  |  |
-| 27 | FC-074 | Player with no token selected presses Custom Tree on the Talents tab | Nothing happens |  |  |  |  |
-| 28 | FC-057 | GM drops a character onto another character's sheet | An empty window |  |  |  |  |
-| 29 | FC-078 | Open a published AT-AT and note its Reflex. Target it, attack with any ready weapon, read the target number on the card | A number far below the sheet, near 1 |  |  |  |  |
-| 30 | FC-079 | Ship owner: Vehicle > Stats, choose any listed system, Begin installation. GM: Install instantly | NONSTANDARD_DETERMINATION_REQUIRED, nothing charged |  |  |  |  |
-| 31 | FC-080 | New character > Species > Near-Human > Select, then choose any trait. Start again and choose the sacrifice first | The builder goes blank; in the other order the trait buttons do nothing. Next stays off |  |  |  |  |
-| 32 | FC-081 | Test world only. Put an added torpedo launcher on a ship, note credits, buy torpedoes | The purchase fails; on the hosting computer the credits are gone |  |  |  |  |
-| 33 | FC-082 | Turn on credit wagers, set up Dejarik with a buy-in, start | No credits taken |  |  |  |  |
-| 34 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
+| 23 | FC-066 | Give a droid a size and an owner. Open its Garage from the Systems tab, press Install | Pending Additions stays 0 |  |  |  |  |
+| 24 | FC-071 | Miss with Desperate Gambit, reroll, then press the same button again | A new roll every time |  |  |  |  |
+| 25 | FC-070 | Test world only. On the hosting computer, make a purchase fail (for example with a module that blocks item creation), then compare credits. Repeat from a second computer | Host: credits gone. Second computer: credits back, but an error about the rollback |  |  |  |  |
+| 26 | FC-074 | Player with no token selected presses Custom Tree on the Talents tab | Nothing happens |  |  |  |  |
+| 27 | FC-057 | GM drops a character onto another character's sheet | An empty window |  |  |  |  |
+| 28 | FC-078 | Open a published AT-AT and note its Reflex. Target it, attack with any ready weapon, read the target number on the card | A number far below the sheet, near 1 |  |  |  |  |
+| 29 | FC-079 | Ship owner: Vehicle > Stats, choose any listed system, Begin installation. GM: Install instantly | NONSTANDARD_DETERMINATION_REQUIRED, nothing charged |  |  |  |  |
+| 30 | FC-080 | New character > Species > Near-Human > Select, then choose any trait. Start again and choose the sacrifice first | The builder goes blank; in the other order the trait buttons do nothing. Next stays off |  |  |  |  |
+| 31 | FC-081 | Test world only. Put an added torpedo launcher on a ship, note credits, buy torpedoes | The purchase fails; on the hosting computer the credits are gone |  |  |  |  |
+| 32 | FC-082 | Turn on credit wagers, set up Dejarik with a buy-in, start | No credits taken |  |  |  |  |
+| 33 | FC-085 | Character below half hit points, start a combat, press Use Second Wind on the Summary tab | No swift action available |  |  |  |  |
+| 34 | FC-086 | In that combat press Aim, then Second Wind, on the Combat tab, with the console open | An error about a circular structure or call stack; no action spent |  |  |  |  |
+| 35 | FC-083 | GM: activate an energy shield on a character before wearing it, then after. Deal 12 energy damage | All 12 hit points lost |  |  |  |  |
+| 36 | FC-084 | Test world only. GM sets up a ship's fuel tank. Owner buys fuel. Compare credits and fuel | The purchase fails; on the hosting computer the credits are gone |  |  |  |  |
+| 37 | FC-089 | Turn on credit wagers. Invite someone to Pazaak with a buy-in; they accept | The table starts and nobody pays |  |  |  |  |
+| 38 | FC-088 | Drag a weapon to the hotbar and press it with a target | Nothing happens |  |  |  |  |
+| 39 | FC-087 | Skills > Add Custom Skill, then Roll | Nothing visible; a console error |  |  |  |  |
+| 40 | FC-090 | Target a wounded ally, Skills > Treat Injury > First Aid, succeed | Success on the card, no healing |  |  |  |  |
+| 41 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
 
 ## Every function
 
@@ -99,7 +106,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | CMB-roll-damage | Roll damage from the attack card | Combat or Gear tab | 3 |  |  |  |
 | CMB-apply-damage | Apply damage from the chat card | Damage card | 3 |  |  |  |
 | CMB-reroll | Reroll an attack, skill check or Force power from chat | Combat tab | 3 |  |  |  |
-| CMB-sheet-action | Use a combat action from the Combat tab | Combat tab | 2 |  |  |  |
+| CMB-sheet-action | Use a combat action from the Combat tab | Combat tab | 3 |  |  |  |
 | CMB-hud-browser | Use the Token HUD Combat Action Browser | Combat tab | 2 |  |  |  |
 | CMB-economy | Track actions, undo and start a new round | Combat tab | 3 |  |  |  |
 | CMB-stance | Set cover, defensive mode, prone and Cover Allies | Combat tab | 2 |  |  |  |
@@ -113,14 +120,14 @@ Do the action once, repeat it, then reload Foundry and look again.
 | EQP-draw | Draw, stow and ready a weapon | Combat or Gear tab; NPC sheet | 3 |  |  |  |
 | EQP-ignite | Draw and ignite a lightsaber | Combat or Gear tab | 3 |  |  |  |
 | EQP-wear | Wear armor and equip gear | Gear tab | 3 |  |  |  |
-| EQP-activate | Activate items and shields; set fire mode, configuration and power source | Gear tab | 2 |  |  |  |
-| EQP-reload | Reload a weapon | Combat tab | 2 |  |  |  |
-| EQP-implants | Install, activate and tag implants | Gear tab | 2 |  |  |  |
+| EQP-activate | Activate items and shields; set fire mode, configuration and power source | Gear tab | 3 |  |  |  |
+| EQP-reload | Reload a weapon | Combat tab | 3 |  |  |  |
+| EQP-implants | Install, activate and tag implants | Gear tab | 3 |  |  |  |
 | EQP-items | Add, edit and delete items | Gear tab, drag | 3 |  |  |  |
 | EQP-customize | Modify an item in the Workbench | Home > Workbench | 3 |  |  |  |
 | EQP-lightsaber | Build, colour and attune a lightsaber | Home > Workbench | 3 | n/a |  |  |
 | SKL-roll | Roll a skill check | Skills tab | 2 |  |  |  |
-| SKL-use | Use a trained or special skill use | Skills tab | 2 |  |  |  |
+| SKL-use | Use a trained or special skill use | Skills tab | 3 |  |  |  |
 | SKL-browse | Filter, sort, favorite and expand skills | Skills tab | 2 |  |  |  |
 | SKL-ability | Change the ability a skill uses | Skills tab | 3 |  |  |  |
 | SKL-custom | Add, roll and delete custom skills | Skills tab | 2 |  |  |  |
@@ -141,7 +148,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | VEH-phase | Run the turn phase, orders and maneuvers | Vehicle > Operations | 2 |  |  |  |
 | VEH-power | Shields, power and subsystem repair | Vehicle > Operations | 2 |  |  |  |
 | VEH-ammo | Buy, grant and configure ammunition and fire mode | Vehicle sheet | 3 |  |  |  |
-| VEH-logistics | Track fuel, supplies and occupants | Vehicle sheet | 2 |  |  |  |
+| VEH-logistics | Track fuel, supplies and occupants | Vehicle sheet | 3 |  |  |  |
 | VEH-ordnance | Mines, ion bombs and interdiction | Vehicle > Operations | 2 |  |  |  |
 | VEH-shipyard | Modify a ship in the shipyard | Vehicle > Shipyard | 3 |  |  |  |
 | VEH-import | Import a vehicle stat block | None | 2 |  | n/a |  |

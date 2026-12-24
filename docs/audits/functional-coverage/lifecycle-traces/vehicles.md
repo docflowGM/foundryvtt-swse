@@ -41,7 +41,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 2 only read its source |
-| Still open | A hit rolled at a ship was not applied from its chat card; damage applied directly works. Attacks on ships use the wrong defense. |
+| Still open | Damage applied from the card reaches a ship: 21 less 10 reduction, 120 to 109, kept after a reload. Attacks on ships use the wrong defense. |
 | Findings | FC-053, FC-078 |
 
 ## VEH-stations: Define custom stations
@@ -135,14 +135,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/vehicles/vehicle-logistics-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Some stores change. |
+| Success | GM sets up the tank, supplies and occupants and records use; all kept after a reload. Every purchase fails. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 2 only read its source |
-| Still open | Purchase with approval not finished. |
-| Findings | none |
+| After reload | Kept after a reload |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 2 only read its source |
+| Still open | Purchase with approval, behind that. |
+| Findings | FC-084, FC-070 |
 
 ## VEH-ordnance: Mines, ion bombs and interdiction
 
@@ -161,7 +161,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 5 test files run its authority, 2 only read its source |
-| Still open | With ammunition supplied by the test: a mine hits both ships in range and cannot go off twice; an ion bomb is refused in space and hits in atmosphere. A torpedo attack at a ship not finished. Run in code, not from the sheet. |
+| Still open | With ammunition supplied by the test: a mine hits both ships in range and cannot go off twice; an ion bomb is refused in space and hits in atmosphere. From the sheet, a torpedo fired at a ship hits and its damage applies. Run in code, not from the sheet. |
 | Findings | FC-069, FC-078, FC-081 |
 
 ## VEH-shipyard: Modify a ship in the shipyard

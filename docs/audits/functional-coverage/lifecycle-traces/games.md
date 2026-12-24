@@ -21,8 +21,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 0 test files run its authority, 2 only read its source |
-| Still open | The lobby shows no active table and no Resume. |
-| Findings | FC-026 |
+| Still open | The lobby shows no active table and no Resume. An invited table starts, without its stake. |
+| Findings | FC-026, FC-089 |
 
 ## GAM-pazaak: Play Pazaak
 

@@ -880,11 +880,12 @@
    "receivingActor": "",
    "requiredPermissions": "Owner",
    "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
-   "evidenceLevel": 1,
-   "actualFinalState": "Fails on every action",
+   "evidenceLevel": 2,
+   "actualFinalState": "Window opens empty; every action fails",
    "defectKinds": "CONTEXT_LEGACY_ROUTE",
    "confirmedBlockers": [
-    "FC-005"
+    "FC-005",
+    "FC-057"
    ],
    "canonicalWorkflow": "Use a listed combat action",
    "transactionAuthority": [
@@ -897,7 +898,8 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "Running an action from the browser on a character and on a ship, as player and as GM: \"SWSECombat.runCombatAction is not a function\". The window itself also opens empty (FC-057)."
+    "Running an action from the browser on a character and on a ship, as player and as GM: \"SWSECombat.runCombatAction is not a function\". The window itself also opens empty (FC-057).",
+    "Open each window: an empty body."
    ]
   },
   {
@@ -1048,12 +1050,12 @@
    "payingActor": "",
    "receivingActor": "patient",
    "requiredPermissions": "Owner of the patient",
-   "completionStatus": "BLOCKED_BY_PERMISSIONS",
-   "evidenceLevel": 1,
-   "actualFinalState": "Roll opens; end not run",
-   "defectKinds": "CONTEXT_PERMISSION_FAILURE",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Roll succeeds, nothing healed; the same for the GM",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
    "confirmedBlockers": [
-    "FC-003"
+    "FC-090"
    ],
    "canonicalWorkflow": "Treat another character's injury",
    "transactionAuthority": [
@@ -1063,7 +1065,7 @@
    "requiredApproval": "GM First Aid works",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
+    "Target an ally at 10 of 40 hit points, Skills > Treat Injury > First Aid, roll 24: still 10."
    ]
   },
   {
@@ -2222,8 +2224,8 @@
    "receivingActor": "new NPC",
    "requiredPermissions": "GM",
    "completionStatus": "BLOCKED_BY_MISSING_UI",
-   "evidenceLevel": 1,
-   "actualFinalState": "Never drawn",
+   "evidenceLevel": 2,
+   "actualFinalState": "Never drawn; only GM Datapad and Store Dashboard are added",
    "defectKinds": "CONTEXT_ENTRY_MISSING",
    "confirmedBlockers": [
     "FC-050"
@@ -2251,10 +2253,10 @@
    "payingActor": "",
    "receivingActor": "",
    "requiredPermissions": "Selected token",
-   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
-   "evidenceLevel": 1,
-   "actualFinalState": "Only a debug line",
-   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "completionStatus": "BLOCKED_BY_MISSING_UI",
+   "evidenceLevel": 2,
+   "actualFinalState": "Not offered: switched off on purpose",
+   "defectKinds": "CONTEXT_ENTRY_MISSING",
    "confirmedBlockers": [
     "FC-067"
    ],
@@ -2269,7 +2271,7 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "Each onClick is a single debug log."
+    "Run the toolbar hook as GM with a token selected: two SWSE tools."
    ]
   },
   {
@@ -2284,8 +2286,8 @@
    "receivingActor": "selected tokens",
    "requiredPermissions": "Selected token",
    "completionStatus": "BLOCKED_BY_MISSING_UI",
-   "evidenceLevel": 1,
-   "actualFinalState": "Never registered",
+   "evidenceLevel": 2,
+   "actualFinalState": "Typed; nothing takes them",
    "defectKinds": "CONTEXT_ENTRY_MISSING",
    "confirmedBlockers": [
     "FC-068"
@@ -3114,6 +3116,217 @@
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
     "Turn on credit wagers, set up Dejarik with a buy-in, start: credits unchanged, stake mode none."
+   ]
+  },
+  {
+   "contextId": "C-106",
+   "journeyId": "J-09",
+   "actorType": "character in a fight",
+   "actingUserRole": "owning player",
+   "entryApplication": "Summary tab",
+   "entryControl": "Use Second Wind",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "self",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Refused: no swift action, on a fresh turn",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-085"
+   ],
+   "canonicalWorkflow": "Catch a Second Wind",
+   "transactionAuthority": [
+    "scripts/governance/actor-engine/damage-condition-orchestration.js",
+    "scripts/engine/combat/SecondWindEngine.js"
+   ],
+   "expectedFinalState": "Hit points up once, use spent",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Hit points 20 of 50, start a combat, press Use Second Wind on the Summary tab."
+   ]
+  },
+  {
+   "contextId": "C-107",
+   "journeyId": "J-20",
+   "actorType": "character in a fight",
+   "actingUserRole": "owning player",
+   "entryApplication": "Combat tab",
+   "entryControl": "Aim, Reload, Second Wind, Switch Weapon Mode",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "self",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "The action cannot be recorded",
+   "defectKinds": "CONTEXT_PERSISTENCE_FAILURE",
+   "confirmedBlockers": [
+    "FC-086"
+   ],
+   "canonicalWorkflow": "Use a listed combat action",
+   "transactionAuthority": [
+    "scripts/engine/combat/workflow/combat-workflow-registry.js",
+    "scripts/apps/combat-action-browser.js",
+    "scripts/engine/combat/action/action-economy-consumption.js",
+    "scripts/ui/chat/chat-interaction-bridge.js"
+   ],
+   "expectedFinalState": "The named action happens and costs its action",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
+   ]
+  },
+  {
+   "contextId": "C-108",
+   "journeyId": "J-39",
+   "actorType": "ship set up by the GM",
+   "actingUserRole": "recorded owner, player",
+   "entryApplication": "Vehicle > Stats",
+   "entryControl": "Buy Fuel, Buy Supplies",
+   "launchedApplication": "Older separate Store window",
+   "payingActor": "character",
+   "receivingActor": "vehicle",
+   "requiredPermissions": "Ownership record",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "Always fails; on localhost 50 and 40 credits are lost",
+   "defectKinds": "CONTEXT_PAYMENT_MISMATCH",
+   "confirmedBlockers": [
+    "FC-084",
+    "FC-070"
+   ],
+   "canonicalWorkflow": "Supply and arm a ship",
+   "transactionAuthority": [
+    "scripts/engine/vehicles/vehicle-ammunition-service.js",
+    "scripts/engine/vehicles/vehicle-logistics-service.js"
+   ],
+   "expectedFinalState": "Stores updated and paid for",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "GM: Configure tank 60, current 10. Owner: Buy Fuel, Purchase Now. Fuel stays the same.",
+    "Buy a 15 credit club while the emulated server refuses to create the item. localhost: 5,000 to 4,985, no item; the retry then charges again. Other address: back to 5,000, message \"Transaction failed and rollback failed\". Existing tests use a stand-in for the actor engine, so they cannot see this."
+   ]
+  },
+  {
+   "contextId": "C-109",
+   "journeyId": "J-39",
+   "actorType": "vehicle",
+   "actingUserRole": "GM",
+   "entryApplication": "Vehicle > Stats",
+   "entryControl": "Tank, supplies, occupants, fuel use",
+   "launchedApplication": "Dialogs",
+   "payingActor": "",
+   "receivingActor": "vehicle",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "All saved and kept after a reload",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Supply and arm a ship",
+   "transactionAuthority": [
+    "scripts/engine/vehicles/vehicle-ammunition-service.js",
+    "scripts/engine/vehicles/vehicle-logistics-service.js"
+   ],
+   "expectedFinalState": "Stores updated and paid for",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-110",
+   "journeyId": "J-37",
+   "actorType": "ship with a configured launcher",
+   "actingUserRole": "GM",
+   "entryApplication": "Vehicle > Operations",
+   "entryControl": "Fire a torpedo at a ship",
+   "launchedApplication": "Attack card",
+   "payingActor": "",
+   "receivingActor": "target ship",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Hit, 98 damage less 10 reduction, target from 60 to 0",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Crew a ship and act from a station",
+   "transactionAuthority": [
+    "scripts/engine/crew/vehicle-crew-assignment-service.js",
+    "scripts/engine/crew/vehicle-crew-action-catalog.js",
+    "scripts/engine/crew/vehicle-custom-station-service.js"
+   ],
+   "expectedFinalState": "Station held and its action affects the fight",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-111",
+   "journeyId": "J-58",
+   "actorType": "two characters",
+   "actingUserRole": "GM invites, player accepts",
+   "entryApplication": "Games, then Messenger",
+   "entryControl": "Send Game Request, Accept Invite",
+   "launchedApplication": "Table",
+   "payingActor": "both characters",
+   "receivingActor": "winner",
+   "requiredPermissions": "Player",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Table starts; the 50 credit stake is never taken",
+   "defectKinds": "CONTEXT_PAYMENT_MISMATCH",
+   "confirmedBlockers": [
+    "FC-089"
+   ],
+   "canonicalWorkflow": "Play a game",
+   "transactionAuthority": [
+    "scripts/ui/shell/GamesSurfaceController.js",
+    "scripts/games/games/pazaak/pazaak-engine.js",
+    "scripts/games/games/sabacc/sabacc-engine.js",
+    "scripts/games/games/dejarik/dejarik-engine.js",
+    "scripts/games/games/hintaro/hintaro-engine.js"
+   ],
+   "expectedFinalState": "Game played to a result, stakes settled once",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "GM invites the player to Pazaak for 50. Player: Messenger > Accept Invite. Table active, 5,000 credits unchanged. The same table with the type \"credits\" is recognized as staked."
+   ]
+  },
+  {
+   "contextId": "C-112",
+   "journeyId": "J-30",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Hotbar",
+   "entryControl": "Item macro",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "target",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 2,
+   "actualFinalState": "Nothing happens, nothing said",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-088"
+   ],
+   "canonicalWorkflow": "Add, edit, drop or delete an item",
+   "transactionAuthority": [
+    "scripts/items/swse-item-sheet.js",
+    "scripts/sheets/v2/character-like-sheet.js",
+    "scripts/macros/item-macro.js"
+   ],
+   "expectedFinalState": "Inventory matches",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Drag a weapon to the hotbar, target a creature, press it."
    ]
   }
  ]

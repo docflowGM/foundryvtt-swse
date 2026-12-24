@@ -35,14 +35,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/utils/skill-use-filter.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Treat Injury use opens its roll window. |
+| Success | First Aid rolls 24 against DC 15 for player and GM. Nothing is healed or used up. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 5 test files run its authority, 4 only read its source |
-| Still open | Buttons have no label. Healing another actor not finished. |
-| Findings | FC-026 |
+| Evidence | Level 3, INTEGRATION. 5 test files run its authority, 4 only read its source |
+| Still open | Buttons have no label. Other skill uses. |
+| Findings | FC-026, FC-090 |
 
 ## SKL-browse: Filter, sort, favorite and expand skills
 
@@ -95,14 +95,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/sheets/v2/custom-skills-helpers.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Custom skill created. |
+| Success | Created, listed and deleted. Roll stops with an error. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 0 only read its source |
-| Still open | Roll and delete not run. |
-| Findings | none |
+| Still open | Live check |
+| Findings | FC-087 |
 
 ## SKL-challenge: Run a skill challenge
 

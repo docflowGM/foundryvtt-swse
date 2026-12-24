@@ -9,17 +9,17 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Functions inventoried | 136 | 136 |
 | Lifecycle records written | 136 | 136 |
 | Read in source only (level 1) | 1 | 136 |
-| Run and outcome checked (level 2) | 55 | 136 |
-| Also checked across systems (level 3) | 80 | 136 |
+| Run and outcome checked (level 2) | 49 | 136 |
+| Also checked across systems (level 3) | 86 | 136 |
 | Live in Foundry (level 4) | 0 | 136 |
-| Functions where a defect was demonstrated | 65 | 136 |
-| Run with no defect found | 70 | 136 |
-| New defects, confirmed | 56 | 62 |
-| New defects, not certain until tested live | 6 | 62 |
-| Functions with a step still open | 101 | 136 |
-| Player functions without a proven finish | 81 | 119 |
-| GM functions without a proven finish | 65 | 94 |
-| Called ready in phase 1, defect found now | 50 | 110 |
+| Functions where a defect was demonstrated | 74 | 136 |
+| Run with no defect found | 61 | 136 |
+| New defects, confirmed | 65 | 70 |
+| New defects, not certain until tested live | 5 | 70 |
+| Functions with a step still open | 100 | 136 |
+| Player functions without a proven finish | 84 | 119 |
+| GM functions without a proven finish | 68 | 94 |
+| Called ready in phase 1, defect found now | 59 | 110 |
 | Not yet verified in Foundry | 136 | 136 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
@@ -40,12 +40,19 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **SHT-ability-roll** Roll an ability check: FC-026, FC-046
 - **SHT-settings** Open settings and pick a theme: FC-036
 - **CMB-reroll** Reroll an attack, skill check or Force power from chat: FC-071
-- **CMB-sheet-action** Use a combat action from the Combat tab: FC-033
+- **CMB-sheet-action** Use a combat action from the Combat tab: FC-033, FC-086
+- **CMB-economy** Track actions, undo and start a new round: FC-086
 - **CMB-stance** Set cover, defensive mode, prone and Cover Allies: FC-026
+- **CMB-second-wind** Catch a Second Wind and restore it: FC-085, FC-086
 - **CMB-reactions** React to an attack: FC-053
+- **EQP-wear** Wear armor and equip gear: FC-026
+- **EQP-activate** Activate items and shields; set fire mode, configuration and power source: FC-026, FC-083
+- **EQP-reload** Reload a weapon: FC-086
+- **EQP-implants** Install, activate and tag implants: FC-026
 - **EQP-customize** Modify an item in the Workbench: FC-040, FC-060
 - **SKL-roll** Roll a skill check: FC-046
-- **SKL-use** Use a trained or special skill use: FC-026
+- **SKL-use** Use a trained or special skill use: FC-026, FC-090
+- **SKL-custom** Add, roll and delete custom skills: FC-087
 - **FRC-use** Use a Force power: FC-029
 - **FRC-recover** Recover spent powers: FC-048
 - **FRC-alchemy** Perform Force alchemy: FC-059
@@ -54,6 +61,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **VEH-phase** Run the turn phase, orders and maneuvers: FC-030
 - **VEH-power** Shields, power and subsystem repair: FC-030
 - **VEH-ammo** Buy, grant and configure ammunition and fire mode: FC-042, FC-081
+- **VEH-logistics** Track fuel, supplies and occupants: FC-084, FC-070
 - **VEH-ordnance** Mines, ion bombs and interdiction: FC-069, FC-078, FC-081
 - **VEH-shipyard** Modify a ship in the shipyard: FC-031, FC-078, FC-079
 - **STO-browse** Browse the store: FC-042
@@ -66,7 +74,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **SOC-decrypt** Decrypt an intercepted transmission: FC-066
 - **SOC-followers** Create, open, level and reassign followers and other NPC allies: FC-027, FC-043
 - **SOC-asset-bay** Manage owned ships in the Asset Bay: FC-066
-- **GAM-lobby** Start, join and close games: FC-026
+- **GAM-lobby** Start, join and close games: FC-026, FC-089
 - **GAM-pazaak** Play Pazaak: FC-026
 - **GAM-sabacc** Play Sabacc: FC-026, FC-056
 - **GAM-dejarik** Play Dejarik: FC-026, FC-082
@@ -76,6 +84,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **GMT-intel** Create and release intel: FC-065
 - **GMT-npc** Run NPC stat blocks: attack, damage, add weapons: FC-024, FC-035, FC-042
 - **GMT-npc-import** Import NPCs and templates: FC-061
+- **WLD-hotbar** Drag an item to the hotbar: FC-088
 
 ## Not executed yet: where to resume
 

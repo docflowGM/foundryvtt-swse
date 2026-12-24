@@ -55,14 +55,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/inventory/InventoryEngine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Player equips armor; Reflex drops from 19 to 18. |
+| Success | Player equips armor; Reflex drops from 19 to 18 and stays after a reload. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
+| After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 13 test files run its authority, 3 only read its source |
-| Still open | Reload not checked for armor. |
-| Findings | none |
+| Still open | Worn armor cannot be taken off from the Gear panel, which goes blank. |
+| Findings | FC-026 |
 
 ## EQP-activate: Activate items and shields; set fire mode, configuration and power source
 
@@ -75,14 +75,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/inventory/InventoryEngine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Personal shield equips. |
+| Success | With FC-026 lifted the shield switches on, spends a charge and keeps its state after a reload. It absorbs nothing. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 13 test files run its authority, 3 only read its source |
-| Still open | No Activate control was found for it afterwards, so raising it is unverified. |
-| Findings | none |
+| After reload | Kept after a reload |
+| Evidence | Level 3, INTEGRATION. 13 test files run its authority, 3 only read its source |
+| Still open | The rest of the shield rules, behind that. |
+| Findings | FC-026, FC-083 |
 
 ## EQP-reload: Reload a weapon
 
@@ -95,14 +95,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/combat/fire-state-store.js` |
 | Needs | A weapon with ammunition |
 | Changes | Weapon ammunition; action economy |
-| Success | Answers that ammunition tracking is off. |
-| Refusal | Refused and nothing changed |
+| Success | With tracking on and no fight: 99 to 100. In a fight it fails. |
+| Refusal | Workflow returns skipped (read, not run) |
 | Cancel | Nothing written (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 18 test files run its authority, 4 only read its source |
-| Still open | With tracking on: not run. |
-| Findings | none |
+| Evidence | Level 3, INTEGRATION. 18 test files run its authority, 4 only read its source |
+| Still open | An empty weapon and separate power packs. |
+| Findings | FC-086 |
 
 ## EQP-implants: Install, activate and tag implants
 
@@ -115,14 +115,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/inventory/InventoryEngine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Install writes the implant. |
+| Success | Activate installs and switches on an implant: Will 19 to 17, one condition step becomes two, kept after a reload. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 13 test files run its authority, 3 only read its source |
-| Still open | No Activate control was found. |
-| Findings | none |
+| After reload | Kept after a reload |
+| Evidence | Level 3, INTEGRATION. 13 test files run its authority, 3 only read its source |
+| Still open | Once installed it cannot be switched off from the panel. Each implant's own benefit. |
+| Findings | FC-026 |
 
 ## EQP-items: Add, edit and delete items
 
@@ -135,13 +135,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/items/swse-item-sheet.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Add creates the item. Edit opens it. Delete asks first, then removes it. |
+| Success | Add creates the item. An edit to name, weight and attack bonus is saved and kept after a reload. Delete asks first, then removes it. |
 | Refusal | Not executed |
 | Cancel | Cancel changed nothing |
 | Second click | Not executed |
-| After reload | Not executed |
+| After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
-| Still open | Saving an edit was not run. |
+| Still open | Live check |
 | Findings | none |
 
 ## EQP-customize: Modify an item in the Workbench

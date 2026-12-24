@@ -26,9 +26,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-25 | J-14 | droid | player and GM | Combat tab: Draw | BLOCKED_BY_MISSING_ENGINE | Refused: no appendage recorded | CONTEXT_ACTOR_MISMATCH | FC-028 |
 | C-26 | J-18 | published droid | GM | Combat tab: None | BLOCKED_BY_MISSING_UI | Stat block weapon has no button | CONTEXT_ENTRY_MISSING | FC-008, FC-028 |
 | C-28 | J-16 | character | owning player | Combat tab: Roll attack | BROKEN_TRANSACTION | Rolled, damage refused, card locked | CONTEXT_PERMISSION_FAILURE | FC-001, FC-003 |
+| C-30 | J-20 | any | both | Token HUD: Combat actions | BLOCKED_BY_MISSING_ENGINE | Window opens empty; every action fails | CONTEXT_LEGACY_ROUTE | FC-005, FC-057 |
 | C-31 | J-19 | character and droid | both | Combat tab: Stance buttons | BLOCKED_BY_MISSING_UI | Two of three stances not drawn | CONTEXT_ENTRY_MISSING | FC-026 |
 | C-32 | J-34 | character | owning player | Force tab: Use Power | BROKEN_TRANSACTION | Power spent, target unhurt | CONTEXT_PERMISSION_FAILURE | FC-029 |
 | C-34 | J-35 | character | owning player | Force tab: Rest (1 min) | BLOCKED_BY_GM_HANDOFF | Refused; no request route | CONTEXT_PERMISSION_FAILURE | FC-048 |
+| C-36 | J-32 | character treating another | owning player | Skills tab: Treat Injury use | BROKEN_DOWNSTREAM_EFFECT | Roll succeeds, nothing healed; the same for the GM | CONTEXT_DOWNSTREAM_FAILURE | FC-090 |
 | C-38 | J-55 | character | owning player | Home > Allies: Add Follower | BLOCKED_BY_PERMISSIONS | Fails at Confirm, even with the permission | CONTEXT_FINALIZATION_MISSING | FC-027 |
 | C-41 | J-04 | follower | owning player | Home: Training tile | PARTIALLY_COMPLETE | Wrong screen opens | CONTEXT_ACTOR_MISMATCH | FC-043 |
 | C-42 | J-04 | NPC | GM | NPC sheet: Level Up | BEHAVIORALLY_SUPPORTED | Opens; finish not run |  |  |
@@ -55,6 +57,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-72 | J-53 | character | GM to player | Messenger: Secret note | BLOCKED_BY_MISSING_UI | Delivered, but cannot be opened | CONTEXT_FINALIZATION_MISSING | FC-058 |
 | C-74 | J-61 | player | GM | Datapad > Intel: Release while GM only | BROKEN_TRANSACTION | Announced, not delivered | CONTEXT_RECIPIENT_MISMATCH | FC-065 |
 | C-75 | J-63 | NPC | GM | Actor sidebar: Import NPC | BLOCKED_BY_MISSING_ENGINE | Error when the window is created | CONTEXT_FINALIZATION_MISSING | FC-061 |
+| C-76 | J-63 | NPC | GM | Actor directory: New NPC buttons | BLOCKED_BY_MISSING_UI | Never drawn; only GM Datapad and Store Dashboard are added | CONTEXT_ENTRY_MISSING | FC-050 |
+| C-77 | J-20 | any | both | Canvas tools: Force, tech and combat tools | BLOCKED_BY_MISSING_UI | Not offered: switched off on purpose | CONTEXT_ENTRY_MISSING | FC-067 |
+| C-78 | J-66 | any | both | Chat box: /damage, /heal, /rest and nine more | BLOCKED_BY_MISSING_UI | Typed; nothing takes them | CONTEXT_ENTRY_MISSING | FC-068 |
 | C-80 | J-36 | character | owning player | Force tab: Alchemy Workbench | BLOCKED_BY_GM_HANDOFF | Force Point refused; the GM has no way to approve | CONTEXT_PERMISSION_FAILURE | FC-059 |
 | C-87 | J-08 | another player's character, limited access | player who does not own it | Sheet: Second Wind | PARTIALLY_COMPLETE | Sheet opens with live-looking buttons; the change is refused with a raw permission message and nothing changes | CONTEXT_PERMISSION_FAILURE |  |
 | C-88 | J-44 | droid with size and owner recorded | owning player | Droid systems tab: Open Garage | BLOCKED_BY_MISSING_ENGINE | 45 systems allowed, Install does nothing | CONTEXT_FINALIZATION_MISSING | FC-066 |
@@ -71,5 +76,10 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-101 | J-39 | ship with an added launcher | GM for the recorded owner | None: the ammunition service run directly: Buy ammunition | BROKEN_TRANSACTION | Always fails; on localhost the credits are lost | CONTEXT_PAYMENT_MISMATCH | FC-081, FC-070 |
 | C-104 | J-58 | character | owning player, FC-026 lifted | Games, credit wagers on: Sabacc or Pazaak with a stake | BEHAVIORALLY_SUPPORTED | 50 taken, no finished game, Cancel returns 50 |  | FC-056 |
 | C-105 | J-58 | character | owning player, FC-026 lifted | Games, credit wagers on: Dejarik with a stake | BROKEN_DOWNSTREAM_EFFECT | Buy-in shown, nothing staked | CONTEXT_PAYMENT_MISMATCH | FC-082 |
+| C-106 | J-09 | character in a fight | owning player | Summary tab: Use Second Wind | BLOCKED_BY_MISSING_ENGINE | Refused: no swift action, on a fresh turn | CONTEXT_FINALIZATION_MISSING | FC-085 |
+| C-107 | J-20 | character in a fight | owning player | Combat tab: Aim, Reload, Second Wind, Switch Weapon Mode | BLOCKED_BY_MISSING_ENGINE | The action cannot be recorded | CONTEXT_PERSISTENCE_FAILURE | FC-086 |
+| C-108 | J-39 | ship set up by the GM | recorded owner, player | Vehicle > Stats: Buy Fuel, Buy Supplies | BROKEN_TRANSACTION | Always fails; on localhost 50 and 40 credits are lost | CONTEXT_PAYMENT_MISMATCH | FC-084, FC-070 |
+| C-111 | J-58 | two characters | GM invites, player accepts | Games, then Messenger: Send Game Request, Accept Invite | BROKEN_DOWNSTREAM_EFFECT | Table starts; the 50 credit stake is never taken | CONTEXT_PAYMENT_MISMATCH | FC-089 |
+| C-112 | J-30 | character | owning player | Hotbar: Item macro | BLOCKED_BY_MISSING_ENGINE | Nothing happens, nothing said | CONTEXT_FINALIZATION_MISSING | FC-088 |
 
 One repair should serve every route that shares a finding. No second Store, relay or stance panel is needed.

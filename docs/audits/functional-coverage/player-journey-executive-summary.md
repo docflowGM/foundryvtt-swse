@@ -4,24 +4,24 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-**16 of 66 activities were completed from start to finish.** 25 cannot be completed in the form most people would try, 18 work only for some people or cases, and 7 are not proven either way.
+**15 of 66 activities were completed from start to finish.** 27 cannot be completed in the form most people would try, 24 work only for some people or cases, and 0 are not proven either way.
 
 | Question | Answer |
 |---|---|
 | 1. How many activities exist? | 66 |
 | 2. How many have a path traced from start to finish? | 66 were followed by running at least one step; 0 were only read from button to authority |
-| 3. How many were tested by running them? | 66 in part, 16 completely |
+| 3. How many were tested by running them? | 66 in part, 15 completely |
 | 4. How many are verified live? | 0 |
-| 5. How many have a known blocker? | 25 blocked or broken, 18 partly |
-| 6. How many lack a legitimate way to finish? | 25 |
+| 5. How many have a known blocker? | 27 blocked or broken, 24 partly |
+| 6. How many lack a legitimate way to finish? | 27 |
 | 7. Which look successful but are not? | Damage applied by a player (FC-001), a Force power on an enemy (FC-029), Workbench Apply with nothing chosen (FC-040), a paid weapon template (FC-060), intel released while GM only (FC-065). Combat feature activation does the reverse: it reports failure after the effect was added (FC-034) |
 | 8. Which need the GM in an unsupported way? | Drawing weapons, resting to recover Force powers and healing others: the GM must open the player's sheet, and the player has no request button. Approvals, sales and droid or follower creation need a changed Foundry permission or the GM doing it instead |
 | 9. Which connections are incomplete? | See `player-journey-cross-system-gaps.md` |
-| 10. Which causes matter most? | Player clients have no route for changes that need a GM (15 activities); A refusal or a switched-off rule is not explained (14 activities); Finished code that nothing switches on or connects (7 activities); Published records miss a field the engines require (6 activities) |
+| 10. Which causes matter most? | Player clients have no route for changes that need a GM (15 activities); A refusal or a switched-off rule is not explained (15 activities); Code calls or reads something that does not exist (8 activities); The sheet removes data the templates need (7 activities) |
 
 ## Completed
 
-J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; J-07 Earn experience; J-08 Track hit points and condition; J-09 Catch a Second Wind; J-10 Spend and regain Force Points; J-21 React to an attack; J-24 Start a fight and roll initiative; J-29 Build and attune a lightsaber; J-33 Use a Force power on oneself or a scene; J-46 Buy equipment; J-50 Give an item or asset to another character; J-52 Send and receive messages; J-60 Tell the players something; J-65 Run a skill challenge
+J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; J-07 Earn experience; J-08 Track hit points and condition; J-10 Spend and regain Force Points; J-21 React to an attack; J-24 Start a fight and roll initiative; J-29 Build and attune a lightsaber; J-33 Use a Force power on oneself or a scene; J-46 Buy equipment; J-50 Give an item or asset to another character; J-52 Send and receive messages; J-60 Tell the players something; J-65 Run a skill challenge
 
 ## Blocked or only partly working, most important first
 
@@ -33,21 +33,27 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-16 Make an unarmed attack | player | P0 | Apply damage | Damage is marked applied but was refused, and nobody can apply it again (FC-001, FC-003) |
 | J-17 Apply damage to a target | both | P0 | Player click | Works for the GM; a failed click locks the card (FC-001, FC-003) |
 | J-19 Defend: cover, prone, fight defensively, full defense | player | P0 | Fight Defensively and Full Defense | Cannot find the two stances; cover and prone work (FC-026, FC-034) |
+| J-25 Wear armor and use a shield | player | P0 | Damage | Armor works and is kept. A shield never absorbs anything, and worn items cannot be taken off from the panel (FC-026, FC-083) |
+| J-27 Install an implant | player | P0 | Switch off | Activate installs it and its penalties count, also after a reload. It cannot be switched off again from the panel (FC-026) |
 | J-47 Buy something that needs approval | player | P0 | Send request | Expected to be refused by default (FC-025) |
 | J-48 Sell equipment | player | P0 | Send request | Nothing happens, no message (FC-025, FC-039) |
 | J-54 Take a job and get paid | player | P0 | Open the job; payout | The player sees no job card. The GM pays again with every click, and jobs with a faction fail half way (FC-026, FC-062, FC-063) |
-| J-58 Play a game | player | P0 | Open the table | Table starts, but nothing leads to it. Sabacc also locks up. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored (FC-026, FC-056, FC-082) |
+| J-58 Play a game | player | P0 | Open the table | Table starts, but nothing leads to it. Sabacc also locks up. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake (FC-026, FC-056, FC-082, FC-089) |
 | J-62 Run an NPC in a fight | gm | P0 | Draw | Weapon refused; only unarmed works (FC-024, FC-035) |
 | J-63 Bring in or adjust an NPC | gm | P0 | Import | Level-up and normalize work; the importer always fails (FC-024, FC-050, FC-057, FC-061) |
 | J-03 Create a droid, Nonheroic or profile character | both | P1 | Droid Systems; NPC finish | A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end (FC-028, FC-051, FC-052) |
+| J-09 Catch a Second Wind | player | P1 | Swift action check | Works outside a fight. In a fight it is always refused (FC-085, FC-086) |
 | J-11 Spend a Destiny Point | player | P1 | Start | Cannot find the action (FC-009) |
 | J-18 Attack with a natural or built-in weapon | both | P1 | Attack | Refused, or no button (FC-008, FC-028) |
-| J-20 Use a listed combat action | player | P1 | Execute | Some fail, some roll something else; the canvas tools do nothing (FC-005, FC-033, FC-067) |
+| J-20 Use a listed combat action | player | P1 | Execute | Some fail, some roll something else. In a fight Aim, Reload, Second Wind and Switch Weapon Mode cannot be recorded (FC-005, FC-033, FC-086) |
 | J-22 Grapple or affect another creature | player | P1 | Write to target | Refused on a creature they do not own (FC-003) |
+| J-26 Reload a weapon | player | P1 | Spend the action | Works outside a fight with tracking on. In a fight it fails and the weapon stays as it was (FC-086) |
 | J-28 Upgrade a weapon at the Workbench | player | P1 | Use in combat | Pays and sees the template on the weapon, but attack, damage and draw cost do not change (FC-040, FC-060) |
-| J-32 Treat another character's injury | player | P1 | Write to patient | Roll opens; healing someone else's character is expected to be refused (FC-003) |
+| J-32 Treat another character's injury | player | P1 | After the roll | The check succeeds and nothing follows: no healing and no Medpac used, for player and GM (FC-090, FC-003) |
 | J-34 Use a damaging Force power on an enemy | player | P1 | Write to target | Loses the power, enemy unhurt (FC-003, FC-029) |
+| J-37 Crew a ship and act from a station | player | P1 | Attack on a ship | Assigning, firing, damage and torpedoes work through to the target. A shot at a ship is checked against the wrong defense (FC-005, FC-053, FC-078) |
 | J-38 Fly a ship through a turn | both | P1 | Every button | Turn buttons do nothing unless a house rule is on (FC-030, FC-069, FC-078) |
+| J-39 Supply and arm a ship | both | P1 | Purchase | Fuel and supplies can never be bought. The recorded owner can buy torpedoes, but not for an added launcher (FC-042, FC-081, FC-084) |
 | J-40 Modify a starship | both | P1 | Open | An internal code instead of a list, an Asset Bay whose buttons are dead, or a sheet panel that refuses everything (FC-031, FC-032, FC-066, FC-078, FC-079) |
 | J-41 Buy a vehicle | player | P1 | New or Used | "Cannot be purchased right now" (FC-041, FC-027) |
 | J-43 Buy a droid | player | P1 | Create actor | Refused by default (FC-027) |
@@ -63,6 +69,8 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-12 Set temporary hit points, languages or Dark Side | both | P2 | Start | Cannot find temporary hit points or languages. The GM can set Dark Side (FC-016, FC-068) |
 | J-13 Change theme and settings | player | P2 | Theme picker | Picker does not open; presets work (FC-036) |
 | J-23 Suffer poison or ongoing damage | both | P2 | Force Point trigger; using a poison | Damage and poison run on the turn. Sith poison never triggers, and a poison item cannot be used (FC-012) |
+| J-30 Add, edit, drop or delete an item | both | P2 | Hotbar | Adding, editing and deleting work and are kept. A hotbar item does nothing (FC-088) |
+| J-31 Roll a skill or ability check | both | P2 | Custom skill roll | 24 standard skills roll the total the sheet shows; the 25th, Mechanics, needs training. Custom skills cannot be rolled (FC-046, FC-087) |
 | J-35 Recover Force powers | player | P2 | Rest | Force Point works; rest is refused (FC-048) |
 | J-36 Use other Force features | player | P2 | Alchemy; maneuver rest | Regimens, talents and Guardian Spirit work; alchemy is refused (FC-011, FC-054, FC-059) |
 | J-49 Send credits to another person | both | P2 | Choose recipient | GM to player and player to player work; player to GM cannot (FC-044) |
@@ -73,4 +81,4 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 
 ## Not proven either way
 
-J-25 Wear armor and use a shield; J-26 Reload a weapon; J-27 Install an implant; J-30 Add, edit, drop or delete an item; J-31 Roll a skill or ability check; J-37 Crew a ship and act from a station; J-39 Supply and arm a ship
+None

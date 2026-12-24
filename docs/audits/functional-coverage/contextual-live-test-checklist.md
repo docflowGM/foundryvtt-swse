@@ -111,3 +111,10 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-103 | Play a game | character | owning player, FC-026 lifted | Games, credit wagers on: Hintaro with a stake | Game played to a result, stakes settled once |  |  |  |
 | C-104 | Play a game | character | owning player, FC-026 lifted | Games, credit wagers on: Sabacc or Pazaak with a stake | Game played to a result, stakes settled once |  |  |  |
 | C-105 | Play a game | character | owning player, FC-026 lifted | Games, credit wagers on: Dejarik with a stake | Game played to a result, stakes settled once |  |  |  |
+| C-106 | Catch a Second Wind | character in a fight | owning player | Summary tab: Use Second Wind | Hit points up once, use spent |  |  |  |
+| C-107 | Use a listed combat action | character in a fight | owning player | Combat tab: Aim, Reload, Second Wind, Switch Weapon Mode | The named action happens and costs its action |  |  |  |
+| C-108 | Supply and arm a ship | ship set up by the GM | recorded owner, player | Vehicle > Stats: Buy Fuel, Buy Supplies | Stores updated and paid for |  |  |  |
+| C-109 | Supply and arm a ship | vehicle | GM | Vehicle > Stats: Tank, supplies, occupants, fuel use | Stores updated and paid for |  |  |  |
+| C-110 | Crew a ship and act from a station | ship with a configured launcher | GM | Vehicle > Operations: Fire a torpedo at a ship | Station held and its action affects the fight |  |  |  |
+| C-111 | Play a game | two characters | GM invites, player accepts | Games, then Messenger: Send Game Request, Accept Invite | Game played to a result, stakes settled once |  |  |  |
+| C-112 | Add, edit, drop or delete an item | character | owning player | Hotbar: Item macro | Inventory matches |  |  |  |

@@ -505,7 +505,9 @@
     "scripts/governance/actor-engine/damage-condition-orchestration.js",
     "scripts/engine/combat/SecondWindEngine.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Hit points up once, use spent",
    "stateChanges": [],
@@ -520,15 +522,23 @@
    ],
    "evidenceLevel": 3,
    "evidence": [
-    "CMB-second-wind: Heals once, refuses above half hit points and when used, resets."
+    "CMB-second-wind: Outside a fight: heals once, refuses above half hit points and when used, resets. In a fight it is always refused."
    ],
-   "failingStage": null,
-   "playerExperience": "Completes",
-   "confirmedBroken": [],
+   "failingStage": "Swift action check",
+   "playerExperience": "Works outside a fight. In a fight it is always refused",
+   "confirmedBroken": [
+    "FC-085",
+    "FC-086"
+   ],
    "unverified": null,
-   "reproduction": [],
-   "classification": "INTEGRATION_VERIFIED_COMPLETE",
-   "contexts": []
+   "reproduction": [
+    "Hit points 20 of 50, start a combat, press Use Second Wind on the Summary tab.",
+    "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "contexts": [
+    "C-106"
+   ]
   },
   {
    "journeyId": "J-10",
@@ -1036,28 +1046,29 @@
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "CMB-sheet-action: All 52 actions pressed; six fail and several open an unrelated roll.",
+    "CMB-sheet-action: All 52 actions pressed outside a fight; six fail and several open an unrelated roll. 17 pressed in a fight; four fail to record.",
     "CMB-hud-browser: Opens empty; its action call fails for character and ship, player and GM.",
     "CMB-economy: Actions are spent, undone and restored on a new turn.",
     "CMB-reroll: Skill reroll works once and refuses a second use."
    ],
    "failingStage": "Execute",
-   "playerExperience": "Some fail, some roll something else; the canvas tools do nothing",
+   "playerExperience": "Some fail, some roll something else. In a fight Aim, Reload, Second Wind and Switch Weapon Mode cannot be recorded",
    "confirmedBroken": [
     "FC-005",
     "FC-033",
-    "FC-067"
+    "FC-086"
    ],
    "unverified": "Undo leaves a bonus behind; intent not established",
    "reproduction": [
     "Running an action from the browser on a character and on a ship, as player and as GM: \"SWSECombat.runCombatAction is not a function\". The window itself also opens empty (FC-057).",
     "Player presses Roll / Use on each of the 52 actions in turn.",
-    "Each onClick is a single debug log."
+    "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": [
     "C-30",
-    "C-77"
+    "C-77",
+    "C-107"
    ]
   },
   {
@@ -1247,18 +1258,27 @@
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
+   "persistence": [
+    "EQP-wear",
+    "EQP-activate"
+   ],
    "evidenceLevel": 3,
    "evidence": [
-    "EQP-wear: Player equips armor; Reflex drops from 19 to 18.",
-    "EQP-activate: Personal shield equips."
+    "EQP-wear: Player equips armor; Reflex drops from 19 to 18 and stays after a reload.",
+    "EQP-activate: With FC-026 lifted the shield switches on, spends a charge and keeps its state after a reload. It absorbs nothing."
    ],
-   "failingStage": null,
-   "playerExperience": "Armor works",
-   "confirmedBroken": [],
-   "unverified": "Raising the shield; reload",
-   "reproduction": [],
-   "classification": "BEHAVIORALLY_SUPPORTED",
+   "failingStage": "Damage",
+   "playerExperience": "Armor works and is kept. A shield never absorbs anything, and worn items cannot be taken off from the panel",
+   "confirmedBroken": [
+    "FC-026",
+    "FC-083"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
+    "Energy Shield (SR 5), with FC-026 lifted: Wear, Activate, then 12 energy damage: 50 to 38. The derived shield value is undefined."
+   ],
+   "classification": "BROKEN_DOWNSTREAM_EFFECT",
    "contexts": []
   },
   {
@@ -1280,22 +1300,26 @@
     "Weapon ammunition; action economy"
    ],
    "failureOutcomes": [
-    "Refused and nothing changed"
+    "Workflow returns skipped (read, not run)"
    ],
    "cancelOutcomes": [
     "Nothing written (read, not run)"
    ],
    "persistence": [],
-   "evidenceLevel": 2,
+   "evidenceLevel": 3,
    "evidence": [
-    "EQP-reload: Answers that ammunition tracking is off."
+    "EQP-reload: With tracking on and no fight: 99 to 100. In a fight it fails."
    ],
-   "failingStage": null,
-   "playerExperience": "Told tracking is off",
-   "confirmedBroken": [],
-   "unverified": "With tracking on",
-   "reproduction": [],
-   "classification": "BEHAVIORALLY_SUPPORTED",
+   "failingStage": "Spend the action",
+   "playerExperience": "Works outside a fight with tracking on. In a fight it fails and the weapon stays as it was",
+   "confirmedBroken": [
+    "FC-086"
+   ],
+   "unverified": "An empty weapon",
+   "reproduction": [
+    "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
    "contexts": []
   },
   {
@@ -1320,17 +1344,23 @@
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
-   "evidenceLevel": 2,
-   "evidence": [
-    "EQP-implants: Install writes the implant."
+   "persistence": [
+    "EQP-implants"
    ],
-   "failingStage": null,
-   "playerExperience": "Installs; no way to activate was found",
-   "confirmedBroken": [],
-   "unverified": "Whether its effect counts",
-   "reproduction": [],
-   "classification": "BEHAVIORALLY_SUPPORTED",
+   "evidenceLevel": 3,
+   "evidence": [
+    "EQP-implants: Activate installs and switches on an implant: Will 19 to 17, one condition step becomes two, kept after a reload."
+   ],
+   "failingStage": "Switch off",
+   "playerExperience": "Activate installs it and its penalties count, also after a reload. It cannot be switched off again from the panel",
+   "confirmedBroken": [
+    "FC-026"
+   ],
+   "unverified": "Each implant's own benefit",
+   "reproduction": [
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
    "contexts": []
   },
   {
@@ -1445,7 +1475,9 @@
     "scripts/sheets/v2/character-like-sheet.js",
     "scripts/macros/item-macro.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Inventory matches",
    "stateChanges": [],
@@ -1456,20 +1488,28 @@
     "Cancel changed nothing",
     "Not executed"
    ],
-   "persistence": [],
+   "persistence": [
+    "EQP-items"
+   ],
    "evidenceLevel": 3,
    "evidence": [
-    "EQP-items: Add creates the item. Edit opens it. Delete asks first, then removes it.",
+    "EQP-items: Add creates the item. An edit to name, weight and attack bonus is saved and kept after a reload. Delete asks first, then removes it.",
     "WLD-drop: Dropped items and feats are added, with a note when a rule is not met.",
-    "WLD-hotbar: Dropping a weapon creates a macro."
+    "WLD-hotbar: Dropping a weapon creates a macro. Pressing it does nothing."
    ],
-   "failingStage": null,
-   "playerExperience": "Adding and deleting work",
-   "confirmedBroken": [],
-   "unverified": "Saving an edit, macro",
-   "reproduction": [],
-   "classification": "BEHAVIORALLY_SUPPORTED",
-   "contexts": []
+   "failingStage": "Hotbar",
+   "playerExperience": "Adding, editing and deleting work and are kept. A hotbar item does nothing",
+   "confirmedBroken": [
+    "FC-088"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Drag a weapon to the hotbar, target a creature, press it."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "contexts": [
+    "C-112"
+   ]
   },
   {
    "journeyId": "J-31",
@@ -1507,19 +1547,21 @@
     "SKL-roll: Dialog, roll and chat card.",
     "SKL-browse: Filter reset, favorite and expand respond.",
     "SKL-ability: Changing the ability changes the total.",
-    "SKL-custom: Custom skill created.",
+    "SKL-custom: Created, listed and deleted. Roll stops with an error.",
     "SHT-ability-roll: Dialog, roll and chat card."
    ],
-   "failingStage": null,
-   "playerExperience": "Works; wording is rough",
+   "failingStage": "Custom skill roll",
+   "playerExperience": "24 standard skills roll the total the sheet shows; the 25th, Mechanics, needs training. Custom skills cannot be rolled",
    "confirmedBroken": [
-    "FC-046"
+    "FC-046",
+    "FC-087"
    ],
-   "unverified": "Every modifier",
+   "unverified": "Effects from every feat and talent",
    "reproduction": [
-    "Player walks through character creation, then rolls an ability check."
+    "Player walks through character creation, then rolls an ability check.",
+    "Skills > Add Custom Skill > Create Skill > Roll: console error, no card."
    ],
-   "classification": "BEHAVIORALLY_SUPPORTED",
+   "classification": "PARTIALLY_COMPLETE",
    "contexts": []
   },
   {
@@ -1549,20 +1591,22 @@
     "Not executed"
    ],
    "persistence": [],
-   "evidenceLevel": 2,
+   "evidenceLevel": 3,
    "evidence": [
-    "SKL-use: Treat Injury use opens its roll window."
+    "SKL-use: First Aid rolls 24 against DC 15 for player and GM. Nothing is healed or used up."
    ],
-   "failingStage": "Write to patient",
-   "playerExperience": "Roll opens; healing someone else's character is expected to be refused",
+   "failingStage": "After the roll",
+   "playerExperience": "The check succeeds and nothing follows: no healing and no Medpac used, for player and GM",
    "confirmedBroken": [
+    "FC-090",
     "FC-003"
    ],
-   "unverified": "End of the path not run",
+   "unverified": null,
    "reproduction": [
+    "Target an ally at 10 of 40 hit points, Skills > Treat Injury > First Aid, roll 24: still 10.",
     "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
    ],
-   "classification": "BLOCKED_BY_PERMISSIONS",
+   "classification": "BROKEN_DOWNSTREAM_EFFECT",
    "contexts": [
     "C-36"
    ]
@@ -1786,7 +1830,8 @@
     "scripts/engine/crew/vehicle-custom-station-service.js"
    ],
    "requiredPermissions": [
-    "Owner"
+    "Owner",
+    "GM"
    ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Station held and its action affects the fight",
@@ -1806,24 +1851,25 @@
     "VEH-crew-action: Fire Weapon rolls the attack for player and GM; a hit gives a damage roll with the weapon multiplier.",
     "VEH-stations: Station added and edited."
    ],
-   "failingStage": null,
-   "playerExperience": "Assigning, firing and rolling damage work. A shot at a ship is checked against the wrong defense",
+   "failingStage": "Attack on a ship",
+   "playerExperience": "Assigning, firing, damage and torpedoes work through to the target. A shot at a ship is checked against the wrong defense",
    "confirmedBroken": [
     "FC-005",
     "FC-053",
     "FC-078"
    ],
-   "unverified": "Damage applied to a ship from its card",
+   "unverified": null,
    "reproduction": [
     "Running an action from the browser on a character and on a ship, as player and as GM: \"SWSECombat.runCombatAction is not a function\". The window itself also opens empty (FC-057).",
     "Roll a skill: \"DC null\". Roll a full attack: \"&nbsp;\" is visible.",
     "Pistol at the Wayfarer (sheet Reflex 12): the attack card says Target 1, Margin +22. Attack value against sheet value: X-wing 11 and 18, AT-AT 1 and 16, Star Destroyer 2 and 18, 74-Z speeder bike 16 and 16."
    ],
-   "classification": "BEHAVIORALLY_SUPPORTED",
+   "classification": "PARTIALLY_COMPLETE",
    "contexts": [
     "C-27",
     "C-45",
-    "C-85"
+    "C-85",
+    "C-110"
    ]
   },
   {
@@ -1888,7 +1934,8 @@
    "who": "both",
    "initialEntry": "Vehicle sheet",
    "applications": [
-    "Older separate Store window"
+    "Older separate Store window",
+    "Dialogs"
    ],
    "functionIds": [
     "VEH-ammo",
@@ -1900,7 +1947,8 @@
    ],
    "requiredPermissions": [
     "Owner",
-    "Ownership record"
+    "Ownership record",
+    "GM"
    ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Stores updated and paid for",
@@ -1912,28 +1960,34 @@
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
+   "persistence": [
+    "VEH-logistics"
+   ],
    "evidenceLevel": 3,
    "evidence": [
     "VEH-ammo: GM sets up a launcher the ship came with; the recorded owner buys a torpedo: 800 credits once, one in reserve. Someone who is not the recorded owner cannot buy.",
-    "VEH-logistics: Some stores change."
+    "VEH-logistics: GM sets up the tank, supplies and occupants and records use; all kept after a reload. Every purchase fails."
    ],
-   "failingStage": null,
-   "playerExperience": "The recorded owner can buy torpedoes. None can be bought for an added launcher. Fuel and supplies stay off until the GM sets them up",
+   "failingStage": "Purchase",
+   "playerExperience": "Fuel and supplies can never be bought. The recorded owner can buy torpedoes, but not for an added launcher",
    "confirmedBroken": [
     "FC-042",
-    "FC-081"
+    "FC-081",
+    "FC-084"
    ],
-   "unverified": "Fuel, supplies, loading",
+   "unverified": "Loading",
    "reproduction": [
     "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. With more items the checkout button leaves the screen (FC-073).",
-    "Install a Proton Torpedo Launcher, buy three torpedoes, twice: 897,500 to 895,100 to 892,700 credits, no ammunition."
+    "Install a Proton Torpedo Launcher, buy three torpedoes, twice: 897,500 to 895,100 to 892,700 credits, no ammunition.",
+    "GM: Configure tank 60, current 10. Owner: Buy Fuel, Purchase Now. Fuel stays the same."
    ],
-   "classification": "BEHAVIORALLY_SUPPORTED",
+   "classification": "BROKEN_TRANSACTION",
    "contexts": [
     "C-07",
     "C-86",
-    "C-101"
+    "C-101",
+    "C-108",
+    "C-109"
    ]
   },
   {
@@ -2880,7 +2934,8 @@
    "requiredPermissions": [
     "Owner",
     "GM",
-    "Owner of every seat"
+    "Owner of every seat",
+    "Player"
    ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Game played to a result, stakes settled once",
@@ -2901,17 +2956,19 @@
     "GAM-hintaro: With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once."
    ],
    "failingStage": "Open the table",
-   "playerExperience": "Table starts, but nothing leads to it. Sabacc also locks up. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored",
+   "playerExperience": "Table starts, but nothing leads to it. Sabacc also locks up. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake",
    "confirmedBroken": [
     "FC-026",
     "FC-056",
-    "FC-082"
+    "FC-082",
+    "FC-089"
    ],
-   "unverified": "A finished Pazaak game; two people at one table",
+   "unverified": "A finished Pazaak game",
    "reproduction": [
     "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
     "Seen in 3 of 4 games, with FC-026 relaxed so the table could open.",
-    "Turn on credit wagers, set up Dejarik with a buy-in, start: credits unchanged, stake mode none."
+    "Turn on credit wagers, set up Dejarik with a buy-in, start: credits unchanged, stake mode none.",
+    "GM invites the player to Pazaak for 50. Player: Messenger > Accept Invite. Table active, 5,000 credits unchanged. The same table with the type \"credits\" is recognized as staked."
    ],
    "classification": "BLOCKED_BY_MISSING_UI",
    "contexts": [
@@ -2920,7 +2977,8 @@
     "C-96",
     "C-103",
     "C-104",
-    "C-105"
+    "C-105",
+    "C-111"
    ]
   },
   {
