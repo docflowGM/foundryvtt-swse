@@ -126,3 +126,6 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-118 | Fly a ship through a turn | ship with a loaded launcher | GM | Vehicle > Stats: Deploy a mine, Remove | Phase, power, shields and orders change |  |  |  |
 | C-119 | Fly a ship through a turn | ship with a loaded launcher, in atmosphere | GM | Vehicle > Stats: Drop an ion bomb | Phase, power, shields and orders change |  |  |  |
 | C-120 | Modify a starship | ship with a recorded owner | GM, service run directly | None: Installation job, ship design project | System installed, paid for and used |  |  |  |
+| C-121 | Add a feat or talent outside level-up | character | owning player | Talents tab: Add Talent or Add Feat > Pick from Compendium | Item owned and its effect counted |  |  |  |
+| C-122 | Level up | NPC | GM | NPC sheet, GM tab: Open NPC Level-Up > Heroic or Nonheroic | Level, feats, talents and hit points updated and kept |  |  |  |
+| C-123 | Give an item or asset to another character | character | owning player, no GM connected | Messenger: Accept Items or Deposit | Item in one inventory only |  |  |  |

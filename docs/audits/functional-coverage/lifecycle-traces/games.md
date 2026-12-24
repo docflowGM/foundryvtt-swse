@@ -15,14 +15,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/GamesSurfaceController.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | The GM client creates the table and the player receives it. |
+| Success | The GM client creates the table and the player receives it. An open table and its stake are the same in a fresh client. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
+| After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 0 test files run its authority, 2 only read its source |
-| Still open | The lobby shows no active table and no Resume. An invited table starts, without its stake. |
-| Findings | FC-026, FC-089 |
+| Still open | The lobby shows no active table and no Resume. An invited table starts, without its stake. With no GM connected, starting one is silently lost. |
+| Findings | FC-026, FC-089, FC-097 |
 
 ## GAM-pazaak: Play Pazaak
 
@@ -95,11 +95,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/games/games/hintaro/hintaro-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once. |
+| Success | With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once. After the GM dropped out and the player reloaded, the game was finished and paid 30, once. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
+| After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 4 test files run its authority, 1 only read its source |
 | Still open | Two people at one table. |
-| Findings | FC-026 |
+| Findings | FC-026, FC-097 |

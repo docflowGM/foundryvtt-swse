@@ -35,13 +35,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/shell/chargen-persistence.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Draft reopened at the same step. |
+| Success | Draft reopened at the same step, also in a fresh client after the first one closed halfway. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
+| After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 0 test files run its authority, 0 only read its source |
-| Still open | Closing Foundry itself was not run. |
+| Still open | Live check |
 | Findings | none |
 
 ## CHR-navigate: Move between steps and steer the browser panels

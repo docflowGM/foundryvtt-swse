@@ -87,5 +87,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-116 | J-59 | none | GM | Datapad: Double-click the top edge, Restore, Expand, drag, resize, Close | BEHAVIORALLY_SUPPORTED | All work |  |  |
 | C-117 | J-32 | character treating another | owning player | Skills tab: Surgery, Revivify, Treat Disease, Repair and 154 more | BROKEN_DOWNSTREAM_EFFECT | Only a roll card | CONTEXT_DOWNSTREAM_FAILURE | FC-090, FC-093 |
 | C-120 | J-40 | ship with a recorded owner | GM, service run directly | None: Installation job, ship design project | BLOCKED_BY_MISSING_ENGINE | Both save at every step and charge once. The screens for them are dead | CONTEXT_ENTRY_MISSING | FC-066, FC-031 |
+| C-121 | J-06 | character | owning player | Talents tab: Add Talent or Add Feat > Pick from Compendium | BLOCKED_BY_MISSING_ENGINE | No picker, no message. The sheet stops responding until the page is reloaded | CONTEXT_FINALIZATION_MISSING | FC-099 |
+| C-122 | J-04 | NPC | GM | NPC sheet, GM tab: Open NPC Level-Up > Heroic or Nonheroic | BLOCKED_BY_MISSING_ENGINE | No steps. The NPC is unchanged; undo is then offered and fails | CONTEXT_FINALIZATION_MISSING | FC-072, FC-100 |
+| C-123 | J-50 | character | owning player, no GM connected | Messenger: Accept Items or Deposit | PARTIALLY_COMPLETE | Silently lost. Works, once, when pressed again after the GM returns | CONTEXT_PERMISSION_FAILURE | FC-097 |
 
 One repair should serve every route that shares a finding. No second Store, relay or stance panel is needed.

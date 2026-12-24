@@ -11,7 +11,7 @@ Each journey that crosses systems, and the place the chain breaks.
 | J-30 Add, edit, drop or delete an item | Equipment → World utilities | EQP-items, WLD-drop, WLD-hotbar | Hotbar (FC-088) |
 | J-31 Roll a skill or ability check | Character sheet → Skills | SKL-roll, SKL-browse, SKL-ability, SKL-custom, SHT-ability-roll | Result card (FC-046, FC-087, FC-093) |
 | J-40 Modify a starship | Vehicles and starships → Holonet, allies and mentors | VEH-shipyard, SOC-asset-bay | Open (FC-031, FC-032, FC-066, FC-078, FC-079) |
-| J-49 Send credits to another person | Character sheet → Holonet, allies and mentors | SOC-trade, SHT-credits | Choose recipient (FC-044) |
+| J-49 Send credits to another person | Character sheet → Holonet, allies and mentors | SOC-trade, SHT-credits | Choose recipient (FC-044, FC-097) |
 | J-52 Send and receive messages | Holonet, allies and mentors → World utilities | SOC-messages, WLD-receipts | No break seen |
 | J-62 Run an NPC in a fight | Combat → Equipment → GM tools | GMT-npc, CMB-attack, EQP-draw | Draw (FC-024, FC-035) |
 

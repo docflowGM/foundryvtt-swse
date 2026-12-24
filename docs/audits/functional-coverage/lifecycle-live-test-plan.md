@@ -52,9 +52,14 @@ Each settles a P0 or a question the emulator cannot answer.
 | 40 | FC-091 | GM: open the GM Datapad and click Minimize. Then double-click its top edge, and click Restore | Minimize only redraws it; the double-click works; Restore works |  |  |  |  |
 | 41 | FC-092 | Open a character sheet. Click Minimize twice. Double-click its top edge. Repeat on a ship | Nothing changes. If it does shrink, note whether you can bring it back |  |  |  |  |
 | 42 | FC-093 | Roll Stealth from the Skills tab until the total is very low | The card says DC null and Success |  |  |  |  |
-| 43 | FC-094 | Run the welcome window (reset it in the console first). Click Minimize, drag the top edge, then look for Close and Begin the Session | Minimize and drag do nothing. Note whether Close and Begin the Session are visible |  |  |  |  |
-| 44 | FC-090 | Target a wounded ally, Skills > Treat Injury > First Aid, succeed | Success on the card, no healing |  |  |  |  |
-| 45 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
+| 43 | FC-099 | Player: Talents tab, Add Talent, Pick from Compendium. Then click another tab, close the sheet and open it | No picker. The sheet stops responding and does not reopen until a reload |  |  |  |  |
+| 44 | FC-072, FC-100 | GM: NPC sheet, GM tab, Open NPC Level-Up, Nonheroic, Yes. Open it again, Undo Last Level-Up | "No progression steps available", then "Failed to revert NPC to snapshot" |  |  |  |  |
+| 45 | FC-095 | GM and player apply 10 damage to one character at the same moment, several times | Some hits are missing from the total |  |  |  |  |
+| 46 | FC-097 | GM logs out. Player accepts a waiting transfer | Nothing changes and nothing is said |  |  |  |  |
+| 47 | FC-098 | Player keeps Messenger open while the GM sends messages, then reloads | The Alerts badge changes only after the reload |  |  |  |  |
+| 48 | FC-094 | Run the welcome window (reset it in the console first). Click Minimize, drag the top edge, then look for Close and Begin the Session | Minimize and drag do nothing. Note whether Close and Begin the Session are visible |  |  |  |  |
+| 49 | FC-090 | Target a wounded ally, Skills > Treat Injury > First Aid, succeed | Success on the card, no healing |  |  |  |  |
+| 50 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
 
 ## Every function
 
@@ -84,7 +89,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | PRG-force-secrets | Select Force secrets | Level-up steps | 3 | n/a |  |  |
 | PRG-force-techniques | Select Force techniques | Level-up steps | 3 | n/a |  |  |
 | PRG-starship-maneuvers | Select starship maneuvers | Level-up steps | 3 | n/a |  |  |
-| PRG-sheet-advancement | Add or remove feats and talents from the sheet | Talents tab | 2 |  |  |  |
+| PRG-sheet-advancement | Add or remove feats and talents from the sheet | Talents tab | 3 |  |  |  |
 | PRG-xp | Award or enter experience | Overview tab | 3 |  |  |  |
 | PRG-review | Validation report, progress review and ability-increase receipts | Sheet > Level Up | 2 |  |  |  |
 | PRG-suggestions | Ask a mentor what to pick | Sheet > Level Up | 2 | n/a |  |  |
@@ -141,7 +146,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | FRC-recover | Recover spent powers | Force tab | 3 |  |  |  |
 | FRC-regimen | Practice a Force regimen | Force tab | 3 | n/a |  |  |
 | FRC-talents | Use Force talents from the Force tab | Force tab | 3 | n/a |  |  |
-| FRC-form | Set lightsaber form and Force tradition | Force tab | 2 | n/a |  |  |
+| FRC-form | Set lightsaber form and Force tradition | Force tab | 3 | n/a |  |  |
 | FRC-alchemy | Perform Force alchemy | Force tab | 2 | n/a |  |  |
 | FRC-techniques | Force techniques and secrets change a power | Force tab | 1 | n/a |  |  |
 | FRC-guardian | Use Guardian Spirit actions | Force tab | 3 | n/a |  |  |
@@ -191,7 +196,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | GMT-house-rules | Change house rules | Datapad > House Rules | 2 |  | n/a |  |
 | GMT-world-settings | Change world settings that take effect | Datapad > House Rules | 2 |  | n/a |  |
 | GMT-npc | Run NPC stat blocks: attack, damage, add weapons | NPC sheet | 2 |  | n/a |  |
-| GMT-npc-repair | Advance, normalize or revert an NPC | Compendium, NPC sheet | 2 |  | n/a |  |
+| GMT-npc-repair | Advance, normalize or revert an NPC | Compendium, NPC sheet | 3 |  | n/a |  |
 | GMT-npc-import | Import NPCs and templates | Compendium, NPC sheet | 2 |  | n/a |  |
 | WLD-dice | Roll dice in the Dice Console | Canvas tool, chat | 3 |  |  |  |
 | WLD-commands | Type a chat command | Canvas tool, chat | 2 |  |  |  |

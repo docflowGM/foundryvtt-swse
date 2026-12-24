@@ -4,7 +4,7 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-120 routes were recorded for 42 activities. 37 finish. Routes nobody tried are marked level 1 or are not listed; this is not every possible combination.
+123 routes were recorded for 42 activities. 37 finish. Routes nobody tried are marked level 1 or are not listed; this is not every possible combination.
 
 | Route | Activity | Acting as | User | Way in | Opens | Status | Level | What happened | Findings |
 |---|---|---|---|---|---|---|---|---|---|
@@ -128,15 +128,18 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-118 | J-38 Fly a ship through a turn | ship with a loaded launcher | GM | Vehicle > Stats: Deploy a mine, Remove | None | INTEGRATION_VERIFIED_COMPLETE | 3 | One mine placed, one round spent, removed again. The round was supplied by the test (FC-081) | FC-081 |
 | C-119 | J-38 Fly a ship through a turn | ship with a loaded launcher, in atmosphere | GM | Vehicle > Stats: Drop an ion bomb | None | INTEGRATION_VERIFIED_COMPLETE | 3 | Five targets, hit points changed, one round spent. The round was supplied by the test (FC-081) | FC-081 |
 | C-120 | J-40 Modify a starship | ship with a recorded owner | GM, service run directly | None: Installation job, ship design project | None | BLOCKED_BY_MISSING_ENGINE | 3 | Both save at every step and charge once. The screens for them are dead | FC-066, FC-031 |
+| C-121 | J-06 Add a feat or talent outside level-up | character | owning player | Talents tab: Add Talent or Add Feat > Pick from Compendium | None: the sheet freezes | BLOCKED_BY_MISSING_ENGINE | 3 | No picker, no message. The sheet stops responding until the page is reloaded | FC-099 |
+| C-122 | J-04 Level up | NPC | GM | NPC sheet, GM tab: Open NPC Level-Up > Heroic or Nonheroic | None: an error | BLOCKED_BY_MISSING_ENGINE | 3 | No steps. The NPC is unchanged; undo is then offered and fails | FC-072, FC-100 |
+| C-123 | J-50 Give an item or asset to another character | character | owning player, no GM connected | Messenger: Accept Items or Deposit | Nothing visible | PARTIALLY_COMPLETE | 3 | Silently lost. Works, once, when pressed again after the GM returns | FC-097 |
 
 ## Summary answers
 
 | Question | Answer |
 |---|---|
-| Recorded from more than one place | J-01 Create a character; J-03 Create a droid, Nonheroic or profile character; J-04 Level up; J-13 Change theme and settings; J-14 Shoot or strike with an owned weapon; J-16 Make an unarmed attack; J-20 Use a listed combat action; J-28 Upgrade a weapon at the Workbench; J-29 Build and attune a lightsaber; J-32 Treat another character's injury; J-35 Recover Force powers; J-37 Crew a ship and act from a station; J-38 Fly a ship through a turn; J-39 Supply and arm a ship; J-40 Modify a starship; J-44 Modify a droid; J-46 Buy equipment; J-48 Sell equipment; J-49 Send credits to another person; J-50 Give an item or asset to another character; J-51 Review, reverse or repair transactions; J-53 Send a secret note or decrypt a message; J-54 Take a job and get paid; J-55 Gain and build a follower; J-58 Play a game; J-59 Heal, harm and rest the party; J-61 Prepare factions, intel and locations; J-63 Bring in or adjust an NPC; J-66 Roll dice or type a command |
+| Recorded from more than one place | J-01 Create a character; J-03 Create a droid, Nonheroic or profile character; J-04 Level up; J-06 Add a feat or talent outside level-up; J-13 Change theme and settings; J-14 Shoot or strike with an owned weapon; J-16 Make an unarmed attack; J-20 Use a listed combat action; J-28 Upgrade a weapon at the Workbench; J-29 Build and attune a lightsaber; J-32 Treat another character's injury; J-35 Recover Force powers; J-37 Crew a ship and act from a station; J-38 Fly a ship through a turn; J-39 Supply and arm a ship; J-40 Modify a starship; J-44 Modify a droid; J-46 Buy equipment; J-48 Sell equipment; J-49 Send credits to another person; J-50 Give an item or asset to another character; J-51 Review, reverse or repair transactions; J-53 Send a secret note or decrypt a message; J-54 Take a job and get paid; J-55 Gain and build a follower; J-58 Play a game; J-59 Heal, harm and rest the party; J-61 Prepare factions, intel and locations; J-63 Bring in or adjust an NPC; J-66 Roll dice or type a command |
 | Complete in every place recorded | J-51 Review, reverse or repair transactions |
 | Complete in only some | J-01 Create a character; J-04 Level up; J-14 Shoot or strike with an owned weapon; J-16 Make an unarmed attack; J-28 Upgrade a weapon at the Workbench; J-29 Build and attune a lightsaber; J-35 Recover Force powers; J-37 Crew a ship and act from a station; J-38 Fly a ship through a turn; J-39 Supply and arm a ship; J-46 Buy equipment; J-48 Sell equipment; J-49 Send credits to another person; J-50 Give an item or asset to another character; J-53 Send a secret note or decrypt a message; J-55 Gain and build a follower; J-58 Play a game; J-59 Heal, harm and rest the party; J-61 Prepare factions, intel and locations; J-66 Roll dice or type a command |
-| Complete in none | J-03 Create a droid, Nonheroic or profile character; J-13 Change theme and settings; J-20 Use a listed combat action; J-32 Treat another character's injury; J-40 Modify a starship; J-44 Modify a droid; J-54 Take a job and get paid; J-63 Bring in or adjust an NPC |
+| Complete in none | J-03 Create a droid, Nonheroic or profile character; J-06 Add a feat or talent outside level-up; J-13 Change theme and settings; J-20 Use a listed combat action; J-32 Treat another character's injury; J-40 Modify a starship; J-44 Modify a droid; J-54 Take a job and get paid; J-63 Bring in or adjust an NPC |
 | Same activity, different app | The Store: the Home tile opens the current one; follower and NPC Gear, the vehicle ammunition shortcut and character creation open the older window. Combat actions: the Combat tab and the Token HUD browser |
 | Quietly uses older code | C-03, C-05, C-07, C-08, C-18, C-30, C-53, C-54, C-86 |
 | Loses the actor or payer | A vehicle opening the Store has no wallet; a player-owned droid is refused because the character is not its recorded owner |
@@ -144,7 +147,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Works for the GM, not players | Drawing weapons, applying damage, resting to recover Force powers, building followers, sending credits to the other side |
 | Works for NPCs, not characters | None found |
 | Vehicle and droid gaps | Shipyard, Droid Garage, buying a vehicle, turn controls, ship weapons, droid weapons |
-| Cannot be finished | C-06, C-09, C-10, C-11, C-13, C-14, C-15, C-16, C-17, C-18, C-20, C-21, C-23, C-24, C-25, C-26, C-28, C-30, C-31, C-32, C-34, C-36, C-38, C-44, C-46, C-48, C-49, C-55, C-57, C-61, C-65, C-66, C-67, C-68, C-69, C-71, C-72, C-74, C-75, C-76, C-77, C-78, C-80, C-88, C-89, C-90, C-91, C-94, C-96, C-97, C-98, C-99, C-100, C-101, C-105, C-106, C-107, C-108, C-111, C-112, C-113, C-115, C-117, C-120 |
+| Cannot be finished | C-06, C-09, C-10, C-11, C-13, C-14, C-15, C-16, C-17, C-18, C-20, C-21, C-23, C-24, C-25, C-26, C-28, C-30, C-31, C-32, C-34, C-36, C-38, C-44, C-46, C-48, C-49, C-55, C-57, C-61, C-65, C-66, C-67, C-68, C-69, C-71, C-72, C-74, C-75, C-76, C-77, C-78, C-80, C-88, C-89, C-90, C-91, C-94, C-96, C-97, C-98, C-99, C-100, C-101, C-105, C-106, C-107, C-108, C-111, C-112, C-113, C-115, C-117, C-120, C-121, C-122 |
 | No safe route to the GM | Sales, approval purchases, Force rest, drawing a weapon |
 | Causes behind most of it | No player-to-GM route (RC-1), the sheet dropping repeated data (RC-7), published records missing a field (RC-8) |
 
@@ -152,8 +155,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Kind | Routes |
 |---|---|
-| CONTEXT_FINALIZATION_MISSING | 22 |
-| CONTEXT_PERMISSION_FAILURE | 10 |
+| CONTEXT_FINALIZATION_MISSING | 24 |
+| CONTEXT_PERMISSION_FAILURE | 11 |
 | CONTEXT_LEGACY_ROUTE | 9 |
 | CONTEXT_ENTRY_MISSING | 9 |
 | CONTEXT_PAYMENT_MISMATCH | 6 |

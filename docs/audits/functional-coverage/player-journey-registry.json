@@ -152,10 +152,12 @@
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
+   "persistence": [
+    "CHR-resume"
+   ],
    "evidenceLevel": 3,
    "evidence": [
-    "CHR-resume: Draft reopened at the same step."
+    "CHR-resume: Draft reopened at the same step, also in a fresh client after the first one closed halfway."
    ],
    "failingStage": null,
    "playerExperience": "Completes",
@@ -231,7 +233,8 @@
    "applications": [
     "Level-up steps",
     "Player character creation",
-    "Level-up"
+    "Level-up",
+    "None: an error"
    ],
    "functionIds": [
     "PRG-levelup",
@@ -281,14 +284,16 @@
     "PRG-review: Progress review opens; Choose Feat jumps to the right step."
    ],
    "failingStage": null,
-   "playerExperience": "Completes",
+   "playerExperience": "Completes for a character when finished in one sitting. Closing halfway loses the choices",
    "confirmedBroken": [
+    "FC-096",
     "FC-004",
     "FC-016",
     "FC-047"
    ],
    "unverified": "Prestige classes, multiclass, every level",
    "reproduction": [
+    "Level Up, choose Jedi, Next (step 3 of 5), Close, open the sheet, Level Up: step 1 of 3.",
     "Corrected in phase 3: from an open sheet, Level Up still works under both choices, for GM and player. Only the separate route is refused. By reading, the sidebar's new character button meets the same refusal; it was not run.",
     "Player picks Withdrawal Strike while levelling."
    ],
@@ -298,7 +303,8 @@
     "C-41",
     "C-42",
     "C-56",
-    "C-89"
+    "C-89",
+    "C-122"
    ]
   },
   {
@@ -358,7 +364,8 @@
    "who": "both",
    "initialEntry": "Talents tab",
    "applications": [
-    "Tree builder"
+    "Tree builder",
+    "None: the sheet freezes"
    ],
    "functionIds": [
     "PRG-sheet-advancement",
@@ -384,21 +391,24 @@
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "PRG-sheet-advancement: Add Feat adds a feat to the actor at once.",
+    "PRG-sheet-advancement: Add Custom adds a blank feat or talent. The cross removes a feat at once.",
     "PRG-custom-tree: With the right token selected the tree is saved, pending GM approval."
    ],
-   "failingStage": "Custom Tree",
-   "playerExperience": "A feat is added at once. Custom Tree is silent, or saves on the character whose token is selected",
+   "failingStage": "Pick from Compendium",
+   "playerExperience": "A blank custom feat or talent is added. Picking a published one freezes the sheet. Custom Tree is silent, or saves on the character whose token is selected",
    "confirmedBroken": [
+    "FC-099",
     "FC-074"
    ],
-   "unverified": "Add Talent",
+   "unverified": null,
    "reproduction": [
+    "Talents tab, Add Talent, Pick from Compendium: nothing appears. Click the Gear tab: nothing. Close, reopen: nothing until a reload. Five launches tried: the four that name a step freeze, the one that does not works.",
     "On Kira's sheet: no token, nothing; Bolla's token selected, the tree is saved on Bolla; own token, it opens and saves as \"pending GM approval\", but the Talents tab does not list it."
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": [
-    "C-90"
+    "C-90",
+    "C-121"
    ]
   },
   {
@@ -484,9 +494,13 @@
    ],
    "failingStage": null,
    "playerExperience": "Completes",
-   "confirmedBroken": [],
+   "confirmedBroken": [
+    "FC-095"
+   ],
    "unverified": "Condition penalty on a roll",
-   "reproduction": [],
+   "reproduction": [
+    "Two clients deal 10 damage to one character together: 50 to 40. With saves delayed 60 ms it is lost 40 ms apart but not 100 ms; at 150 ms it is still lost 100 ms apart. The same from one client."
+   ],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
    "contexts": [
     "C-87"
@@ -1239,7 +1253,7 @@
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "CMB-initiative: The total is written to the combat tracker. Rolling again replaces it."
+    "CMB-initiative: The total is written to the combat tracker. Rolling again replaces it. Take 10 gives 10 plus the bonus."
    ],
    "failingStage": null,
    "playerExperience": "Completes",
@@ -1806,7 +1820,7 @@
    "evidence": [
     "FRC-regimen: Regimen used and its effect added.",
     "FRC-talents: Talent action ran and paid its cost.",
-    "FRC-form: Tradition picker opens.",
+    "FRC-form: Tradition picker opens and saves; it was saved with none chosen.",
     "FRC-alchemy: Workbench opens; the Force Point is refused.",
     "FRC-guardian: GM claims the bonus Force Point. The other three uses post a note.",
     "FRC-maneuvers: Maneuver used and spent."
@@ -1861,13 +1875,14 @@
     "Not executed"
    ],
    "persistence": [
-    "VEH-crew"
+    "VEH-crew",
+    "VEH-stations"
    ],
    "evidenceLevel": 3,
    "evidence": [
     "VEH-crew: Owner assigns a crew member and it is kept.",
     "VEH-crew-action: Fire Weapon rolls the attack for player and GM; a hit gives a damage roll with the weapon multiplier.",
-    "VEH-stations: Station added and edited."
+    "VEH-stations: Station added and edited, and shown in a fresh client."
    ],
    "failingStage": "Attack on a ship",
    "playerExperience": "Assigning, firing, damage and torpedoes work through to the target. A shot at a ship is checked against the wrong defense",
@@ -2512,7 +2527,6 @@
    "expectedFinalState": "Both wallets right, once",
    "stateChanges": [],
    "failureOutcomes": [
-    "Not executed",
     "Refused and nothing changed"
    ],
    "cancelOutcomes": [
@@ -2524,17 +2538,19 @@
    ],
    "evidenceLevel": 3,
    "evidence": [
-    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels. GM to player works.",
+    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works.",
     "SHT-credits: GM entry accepted and kept. Player entry refused with a clear message."
    ],
    "failingStage": "Choose recipient",
    "playerExperience": "GM to player and player to player work; player to GM cannot",
    "confirmedBroken": [
-    "FC-044"
+    "FC-044",
+    "FC-097"
    ],
    "unverified": null,
    "reproduction": [
-    "Player opens the GM thread, enters 100 credits and presses Send Credits."
+    "Player opens the GM thread, enters 100 credits and presses Send Credits.",
+    "Offer 200 credits, disconnect the GM, press Deposit: no change and no message. GM returns: still nothing. Deposit again: paid once."
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": [
@@ -2550,7 +2566,8 @@
    "who": "player",
    "initialEntry": "Holonet conversation",
    "applications": [
-    "Transfer card"
+    "Transfer card",
+    "Nothing visible"
    ],
    "functionIds": [
     "SOC-trade"
@@ -2566,7 +2583,7 @@
    "expectedFinalState": "Item in one inventory only",
    "stateChanges": [],
    "failureOutcomes": [
-    "Not executed"
+    "Refused and nothing changed"
    ],
    "cancelOutcomes": [
     "Not executed"
@@ -2576,21 +2593,24 @@
    ],
    "evidenceLevel": 3,
    "evidence": [
-    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels. GM to player works."
+    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works."
    ],
    "failingStage": null,
    "playerExperience": "Completes between two players; the GM cannot be chosen",
    "confirmedBroken": [
-    "FC-044"
+    "FC-044",
+    "FC-097"
    ],
    "unverified": "Trades for a price; ships and droids",
    "reproduction": [
-    "Player opens the GM thread, enters 100 credits and presses Send Credits."
+    "Player opens the GM thread, enters 100 credits and presses Send Credits.",
+    "Offer 200 credits, disconnect the GM, press Deposit: no change and no message. GM returns: still nothing. Deposit again: paid once."
    ],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
    "contexts": [
     "C-65",
-    "C-82"
+    "C-82",
+    "C-123"
    ]
   },
   {
@@ -2675,17 +2695,25 @@
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
+   "persistence": [
+    "SOC-messages"
+   ],
    "evidenceLevel": 3,
    "evidence": [
-    "SOC-messages: Player calls, GM accepts, both see the messages.",
+    "SOC-messages: Player calls, GM accepts, both see the messages, also in a fresh client.",
     "WLD-receipts: Damage and reaction buttons work."
    ],
    "failingStage": null,
-   "playerExperience": "Completes",
-   "confirmedBroken": [],
+   "playerExperience": "Completes while a GM is connected",
+   "confirmedBroken": [
+    "FC-097",
+    "FC-098"
+   ],
    "unverified": "Buttons in chat",
-   "reproduction": [],
+   "reproduction": [
+    "Offer 200 credits, disconnect the GM, press Deposit: no change and no message. GM returns: still nothing. Deposit again: paid once.",
+    "Open Messenger as player, then send a call to the GM: badge empty, a direct count says 5, a fresh client shows 5."
+   ],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
    "contexts": []
   },
@@ -2772,7 +2800,9 @@
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
+   "persistence": [
+    "SOC-jobs"
+   ],
    "evidenceLevel": 3,
    "evidence": [
     "SOC-jobs: Submit, approve, settle: the first payout is right."
@@ -2969,14 +2999,17 @@
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
+   "persistence": [
+    "GAM-lobby",
+    "GAM-hintaro"
+   ],
    "evidenceLevel": 3,
    "evidence": [
-    "GAM-lobby: The GM client creates the table and the player receives it.",
+    "GAM-lobby: The GM client creates the table and the player receives it. An open table and its stake are the same in a fresh client.",
     "GAM-pazaak: With FC-026 relaxed: deck locked, dealt, Stand works.",
     "GAM-sabacc: With FC-026 relaxed: bet, draw and stand work. Stake taken once.",
     "GAM-dejarik: With FC-026 relaxed: played to a result.",
-    "GAM-hintaro: With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once."
+    "GAM-hintaro: With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once. After the GM dropped out and the player reloaded, the game was finished and paid 30, once."
    ],
    "failingStage": "Open the table",
    "playerExperience": "Table starts, but nothing leads to it. Sabacc also locks up. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake",
@@ -3116,10 +3149,12 @@
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
+   "persistence": [
+    "GMT-factions"
+   ],
    "evidenceLevel": 3,
    "evidence": [
-    "GMT-factions: Faction saved.",
+    "GMT-factions: Faction created, kept in a fresh client, and deleted.",
     "GMT-intel: Released to a chosen player and shown in their locker.",
     "GMT-locations: Location saved."
    ],
@@ -3224,21 +3259,25 @@
     "Not executed"
    ],
    "persistence": [],
-   "evidenceLevel": 2,
+   "evidenceLevel": 3,
    "evidence": [
     "GMT-npc-import: The importer throws when it is created.",
-    "GMT-npc-repair: Level-up opens; safe normalize works."
+    "GMT-npc-repair: Safe normalize and GM approval work."
    ],
    "failingStage": "Import",
-   "playerExperience": "Level-up and normalize work; the importer always fails",
+   "playerExperience": "Normalize and approval work; the importer always fails, and so does NPC Level-Up and its undo",
    "confirmedBroken": [
+    "FC-072",
+    "FC-100",
     "FC-024",
     "FC-050",
     "FC-057",
     "FC-061"
    ],
-   "unverified": "Revert",
+   "unverified": null,
    "reproduction": [
+    "Close every sheet and call launchProgression on a level 5 character: EMPTY_STEPS_ARRAY.",
+    "NPC, GM tab, Open NPC Level-Up, Nonheroic, Yes (fails, FC-072), open again, Undo Last Level-Up, Yes.",
     "GM opens a published NPC and presses Attack: \"it is stowed; draw it into a hand first\". Draw is refused as species not recorded. Setting system.species to \"Human\" on the same Elite Stormtrooper makes draw and fire work.",
     "Search for callers of registerDirectoryHooks: only its definition.",
     "Open each window: an empty body.",

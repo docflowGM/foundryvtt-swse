@@ -81,8 +81,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 1 only read its source |
-| Still open | Live check |
-| Findings | none |
+| Still open | Two changes at the same moment: one is lost. |
+| Findings | FC-095 |
 
 ## SHT-force-points: Spend and regain Force Points
 

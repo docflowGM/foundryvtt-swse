@@ -9,17 +9,17 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Functions inventoried | 136 | 136 |
 | Lifecycle records written | 136 | 136 |
 | Read in source only (level 1) | 1 | 136 |
-| Run and outcome checked (level 2) | 49 | 136 |
-| Also checked across systems (level 3) | 86 | 136 |
+| Run and outcome checked (level 2) | 46 | 136 |
+| Also checked across systems (level 3) | 89 | 136 |
 | Live in Foundry (level 4) | 0 | 136 |
-| Functions where a defect was demonstrated | 75 | 136 |
-| Run with no defect found | 60 | 136 |
-| New defects, confirmed | 69 | 74 |
-| New defects, not certain until tested live | 5 | 74 |
-| Functions with a step still open | 99 | 136 |
-| Player functions without a proven finish | 84 | 119 |
-| GM functions without a proven finish | 68 | 94 |
-| Called ready in phase 1, defect found now | 60 | 110 |
+| Functions where a defect was demonstrated | 80 | 136 |
+| Run with no defect found | 55 | 136 |
+| New defects, confirmed | 75 | 80 |
+| New defects, not certain until tested live | 5 | 80 |
+| Functions with a step still open | 98 | 136 |
+| Player functions without a proven finish | 86 | 119 |
+| GM functions without a proven finish | 71 | 94 |
+| Called ready in phase 1, defect found now | 65 | 110 |
 | Not yet verified in Foundry | 136 | 136 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
@@ -33,13 +33,16 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **CHR-skills** Train skills: FC-046
 - **CHR-droid** Build a droid character: FC-051
 - **CHR-nonheroic** Pick Nonheroic starting feats: FC-052
-- **PRG-levelup** Level up: FC-004
+- **PRG-levelup** Level up: FC-004, FC-072, FC-096
 - **PRG-starship-maneuvers** Select starship maneuvers: FC-055, FC-026
+- **PRG-sheet-advancement** Add or remove feats and talents from the sheet: FC-099
 - **PRG-custom-tree** Create a custom talent tree or Force tradition: FC-074
 - **SHT-tabs** Open the sheet, switch tabs, refresh and use help mode: FC-030, FC-035
 - **SHT-ability-roll** Roll an ability check: FC-026, FC-046
+- **SHT-hp** Edit hit points: FC-095
 - **SHT-settings** Open settings and pick a theme: FC-036
 - **SHT-holopad** Use the holopad: home, overlays, drawers, move and resize: FC-092
+- **CMB-initiative** Roll initiative or Take 10: FC-093
 - **CMB-reroll** Reroll an attack, skill check or Force power from chat: FC-071
 - **CMB-sheet-action** Use a combat action from the Combat tab: FC-033, FC-086, FC-093
 - **CMB-economy** Track actions, undo and start a new round: FC-086
@@ -69,21 +72,23 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **STO-buy** Fill a cart and check out: FC-025, FC-027, FC-041
 - **STO-sell** Sell an item: FC-025
 - **STO-approve** Approve, price or refuse store requests: FC-025, FC-039
-- **SOC-trade** Transfer credits, items and assets: FC-044
+- **SOC-messages** Message, manage threads and pin: FC-097, FC-098
+- **SOC-trade** Transfer credits, items and assets: FC-044, FC-097
 - **SOC-secret-notes** Send, decrypt and destroy secret notes: FC-058
 - **SOC-jobs** Track jobs and objectives: FC-026, FC-062, FC-063
 - **SOC-decrypt** Decrypt an intercepted transmission: FC-066
 - **SOC-followers** Create, open, level and reassign followers and other NPC allies: FC-027, FC-043
 - **SOC-asset-bay** Manage owned ships in the Asset Bay: FC-066
-- **GAM-lobby** Start, join and close games: FC-026, FC-089
+- **GAM-lobby** Start, join and close games: FC-026, FC-089, FC-097
 - **GAM-pazaak** Play Pazaak: FC-026
 - **GAM-sabacc** Play Sabacc: FC-026, FC-056
 - **GAM-dejarik** Play Dejarik: FC-026, FC-082
-- **GAM-hintaro** Play Hintaro: FC-026
+- **GAM-hintaro** Play Hintaro: FC-026, FC-097
 - **GMT-datapad** Open the GM Datapad: FC-038, FC-091
 - **GMT-healing** Heal, damage, rest and treat the party: FC-045
 - **GMT-intel** Create and release intel: FC-065
 - **GMT-npc** Run NPC stat blocks: attack, damage, add weapons: FC-024, FC-035, FC-042
+- **GMT-npc-repair** Advance, normalize or revert an NPC: FC-072, FC-100
 - **GMT-npc-import** Import NPCs and templates: FC-061
 - **WLD-hotbar** Drag an item to the hotbar: FC-088
 

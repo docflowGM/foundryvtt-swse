@@ -75,13 +75,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/gm/GMFactionRelationshipSurfaceService.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Faction saved. |
+| Success | Faction created, kept in a fresh client, and deleted. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
+| After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 5 test files run its authority, 1 only read its source |
-| Still open | Reload not checked. |
+| Still open | Live check |
 | Findings | none |
 
 ## GMT-intel: Create and release intel
@@ -195,14 +195,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/sheets/v2/npc-actor-sheet.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Level-up opens; safe normalize works. |
+| Success | Safe normalize and GM approval work. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 7 only read its source |
-| Still open | Revert not run. |
-| Findings | none |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 7 only read its source |
+| Still open | NPC Level-Up cannot start, and undo fails. |
+| Findings | FC-072, FC-100 |
 
 ## GMT-npc-import: Import NPCs and templates
 

@@ -17,7 +17,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | 7. Which look successful but are not? | Damage applied by a player (FC-001), a Force power on an enemy (FC-029), Workbench Apply with nothing chosen (FC-040), a paid weapon template (FC-060), intel released while GM only (FC-065). Combat feature activation does the reverse: it reports failure after the effect was added (FC-034) |
 | 8. Which need the GM in an unsupported way? | Drawing weapons, resting to recover Force powers and healing others: the GM must open the player's sheet, and the player has no request button. Approvals, sales and droid or follower creation need a changed Foundry permission or the GM doing it instead |
 | 9. Which connections are incomplete? | See `player-journey-cross-system-gaps.md` |
-| 10. Which causes matter most? | Player clients have no route for changes that need a GM (15 activities); A refusal or a switched-off rule is not explained (15 activities); Code calls or reads something that does not exist (8 activities); The sheet removes data the templates need (7 activities) |
+| 10. Which causes matter most? | Player clients have no route for changes that need a GM (15 activities); A refusal or a switched-off rule is not explained (15 activities); Code calls or reads something that does not exist (8 activities); Success is reported without checking the result (8 activities) |
 
 ## Completed
 
@@ -40,8 +40,9 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-54 Take a job and get paid | player | P0 | Open the job; payout | The player sees no job card. The GM pays again with every click, and jobs with a faction fail half way (FC-026, FC-062, FC-063) |
 | J-58 Play a game | player | P0 | Open the table | Table starts, but nothing leads to it. Sabacc also locks up. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake (FC-026, FC-056, FC-082, FC-089) |
 | J-62 Run an NPC in a fight | gm | P0 | Draw | Weapon refused; only unarmed works (FC-024, FC-035) |
-| J-63 Bring in or adjust an NPC | gm | P0 | Import | Level-up and normalize work; the importer always fails (FC-024, FC-050, FC-057, FC-061) |
+| J-63 Bring in or adjust an NPC | gm | P0 | Import | Normalize and approval work; the importer always fails, and so does NPC Level-Up and its undo (FC-072, FC-100, FC-024, FC-050, FC-057, FC-061) |
 | J-03 Create a droid, Nonheroic or profile character | both | P1 | Droid Systems; NPC finish | A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end (FC-028, FC-051, FC-052) |
+| J-06 Add a feat or talent outside level-up | both | P1 | Pick from Compendium | A blank custom feat or talent is added. Picking a published one freezes the sheet. Custom Tree is silent, or saves on the character whose token is selected (FC-099, FC-074) |
 | J-09 Catch a Second Wind | player | P1 | Swift action check | Works outside a fight. In a fight it is always refused (FC-085, FC-086) |
 | J-11 Spend a Destiny Point | player | P1 | Start | Cannot find the action (FC-009) |
 | J-18 Attack with a natural or built-in weapon | both | P1 | Attack | Refused, or no button (FC-008, FC-028) |
@@ -65,7 +66,6 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-57 Explore the Atlas | player | P1 | Start | Cannot find it (FC-010) |
 | J-51 Review, reverse or repair transactions | gm | P1 | Open | The Store screen fails after the first sale. Failed trades do show in the Trade Console (FC-037, FC-038, FC-021, FC-064, FC-070) |
 | J-61 Prepare factions, intel and locations | gm | P1 | Release | All three save. GM-only intel is announced as released (FC-010, FC-065) |
-| J-06 Add a feat or talent outside level-up | both | P2 | Custom Tree | A feat is added at once. Custom Tree is silent, or saves on the character whose token is selected (FC-074) |
 | J-12 Set temporary hit points, languages or Dark Side | both | P2 | Start | Cannot find temporary hit points or languages. The GM can set Dark Side (FC-016, FC-068) |
 | J-13 Change theme and settings | player | P2 | Theme picker | Picker does not open; presets work. Minimize does nothing; the other window buttons work (FC-036, FC-092) |
 | J-23 Suffer poison or ongoing damage | both | P2 | Force Point trigger; using a poison | Damage and poison run on the turn. Sith poison never triggers, and a poison item cannot be used (FC-012) |
@@ -73,7 +73,7 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-31 Roll a skill or ability check | both | P2 | Result card | 24 standard skills roll the right total; the 25th, Mechanics, needs training. With no target number the card always says Success. Custom skills cannot be rolled (FC-046, FC-087, FC-093) |
 | J-35 Recover Force powers | player | P2 | Rest | Force Point works; rest is refused (FC-048) |
 | J-36 Use other Force features | player | P2 | Alchemy; maneuver rest | Regimens, talents and Guardian Spirit work; alchemy is refused (FC-011, FC-054, FC-059) |
-| J-49 Send credits to another person | both | P2 | Choose recipient | GM to player and player to player work; player to GM cannot (FC-044) |
+| J-49 Send credits to another person | both | P2 | Choose recipient | GM to player and player to player work; player to GM cannot (FC-044, FC-097) |
 | J-66 Roll dice or type a command | both | P2 | Older commands | Dice Console works; twelve typed commands do not exist (FC-017, FC-068) |
 | J-42 Import a vehicle | gm | P2 | Start | Cannot find it (FC-018) |
 | J-59 Heal, harm and rest the party | gm | P2 | Rest | Rests report 0 recovered (FC-045) |

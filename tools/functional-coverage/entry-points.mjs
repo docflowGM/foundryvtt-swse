@@ -26,7 +26,7 @@ export const ENTRY_POINTS = [
   ['Sheet tab', 'Gear > Construct Lightsaber', 'Jedi able to build one', 'Lightsaber builder', 'NEVER SHOWN', 'RUN', 'The Workbench route finishes', []],
   ['Sheet tab', 'Force > Construct Lightsaber', 'Jedi able to build one', 'Lightsaber builder', 'NEVER SHOWN', 'RUN', 'Cause unknown', []],
   ['Sheet tab', 'Force > Alchemy Workbench', 'Force user', 'Alchemy', 'OPENS', 'RUN', 'Cannot finish', ['FC-059']],
-  ['Sheet tab', 'GM > Level Up', 'Follower, NPC, GM only', 'Level-up', 'OPENS', 'RUN', 'Finish not run', []],
+  ['Sheet tab', 'GM > Level Up', 'Follower, NPC, GM only', 'Level-up', 'ERROR', 'RUN', 'The choice window opens; both choices then fail', ['FC-072']],
   ['Sheet tab', 'Relationships > linked actor', 'Follower', 'That sheet', 'NOT RUN', 'READ', '', []],
   ['Sheet tab', 'Droid Systems > Open Garage', 'Droid', 'Droid Garage', 'DEAD', 'RUN', 'Draws, but Install and Apply do nothing', ['FC-028', 'FC-066']],
   ['Sheet tab', 'Vehicle > Customize', 'Vehicle', 'Shipyard', 'OPENS', 'RUN', '', ['FC-031']],

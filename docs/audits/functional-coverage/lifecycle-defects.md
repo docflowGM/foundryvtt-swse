@@ -38,6 +38,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-062 | P1 | CONFIRMED | Closing a job tied to a faction fails half way | 1 | Fix |
 | FC-066 | P1 | CONFIRMED | The full codebreaker, the Asset Bay, the Droid Garage and the Shipyard are dead when opened on a sheet | 3 | Fix |
 | FC-070 | P1 | CONFIRMED | Undoing a failed transaction does not restore the actor | 1 | Fix |
+| FC-072 | P1 | CONFIRMED | NPC Level-Up, and any level-up started without an open sheet, cannot start | 1 | Fix |
 | FC-073 | P1 | CONFIRMED | The older Store window can push Proceed to Checkout off the screen | 0 | Fix |
 | FC-076 | P1 | CONFIRMED | Droid armor and shield generators are paid for but protect nothing | 1 | Fix |
 | FC-078 | P1 | CONFIRMED | Attacks on ships use a much lower Reflex than the ship's sheet shows | 3 | Fix |
@@ -48,6 +49,8 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-084 | P1 | CONFIRMED | Fuel and supplies can never be bought for a ship | 1 | Fix |
 | FC-085 | P1 | CONFIRMED | Second Wind is refused whenever the character is in a fight | 1 | Fix |
 | FC-086 | P1 | CONFIRMED | Aim, Reload, Second Wind and at least ten other Combat tab actions cannot be recorded during a fight | 4 | Fix |
+| FC-095 | P1 | CONFIRMED | Two changes to one actor at the same moment: one is lost | 1 | Fix |
+| FC-099 | P1 | CONFIRMED | Add Feat and Add Talent, "Pick from Compendium", freeze the character sheet | 1 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -78,7 +81,6 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-065 | P2 | CONFIRMED | Intel is reported as released to players who cannot see it | 1 | Fix |
 | FC-068 | P2 | HIGH-CONFIDENCE STATIC FINDING | Twelve typed commands were never switched on | 2 | Fix |
 | FC-071 | P2 | CONFIRMED | An attack can be rerolled again and again with one use of a feat | 0 | Fix |
-| FC-072 | P2 | CONFIRMED | Level-up cannot start unless the character sheet is open | 0 | Fix |
 | FC-074 | P2 | CONFIRMED | Custom Tree on the Talents tab does nothing, or uses the wrong character | 1 | Fix |
 | FC-075 | P2 | CONFIRMED | Some windows answer one click several times after redrawing | 0 | Fix |
 | FC-077 | P2 | CONFIRMED | Droid sensor and communication bonuses for one situation apply to every check | 1 | Fix |
@@ -90,6 +92,10 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-091 | P2 | CONFIRMED | The GM Datapad's Minimize button does not minimize it | 0 | Fix |
 | FC-092 | P2 | CONFIRMED | Minimize on a character, NPC, droid or ship sheet does nothing | 1 | Fix |
 | FC-093 | P2 | CONFIRMED | A check with no target number is reported as a success | 2 | Fix |
+| FC-096 | P2 | CONFIRMED | Closing or leaving a level-up throws away the choices without a warning | 1 | Fix |
+| FC-097 | P2 | CONFIRMED | With no GM connected, requests to the GM vanish without a word | 3 | Fix |
+| FC-098 | P2 | CONFIRMED | A player's alert counter does not change until the page is reloaded | 1 | Fix |
+| FC-100 | P2 | CONFIRMED | Undo Last Level-Up on an NPC reports failure | 1 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -539,7 +545,7 @@ The payout service has a guard against paying twice, but it works only when the 
 - **Failure boundary:** The first payment is right. The job is not marked paid, so the next click pays again.
 - **Cause:** CONFIRMED ROOT CAUSE: without an ID the guard returns "not settled"; only this service and its test mention the ID. The test passes because it supplies one.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Item and asset awards were not repeated.
+- **Still to examine:** Item and asset awards were not repeated. Reloading does not help: a fresh GM client paid 3,500 a second time.
 
 ### FC-064 (P2, CONFIRMED): GM Store category and rarity switches do not save
 
@@ -653,19 +659,19 @@ After Desperate Gambit rerolls an attack, the button on the old card works again
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Other attack reroll feats, full attack and Force rerolls.
 
-### FC-072 (P2, CONFIRMED): Level-up cannot start unless the character sheet is open
+### FC-072 (P1, CONFIRMED): NPC Level-Up, and any level-up started without an open sheet, cannot start
 
-Started without an open sheet, level-up builds a base screen that has no steps, and says "No progression steps available". With the sheet open it works.
+Started without an open sheet, level-up builds a base screen that has no steps, and says "No progression steps available". With a character sheet open it works. The NPC Level-Up window always takes this path, so Heroic and Nonheroic both fail there.
 
 - **Done and seen:** Close every sheet and call launchProgression on a level 5 character: EMPTY_STEPS_ARRAY.
 - **Where:** `scripts/apps/progression-framework/levelup-shell.js:61`, `scripts/apps/progression-framework/chargen-shell.js:130`
-- **Affected functions and activities:** GMT-world-settings
+- **Affected functions and activities:** PRG-levelup, GMT-world-settings, GMT-npc-repair, J-63
 - **Kind:** ENTRY
-- **Who and where:** Macros, commands and other callers with no open sheet
+- **Who and where:** GM, NPC sheet > GM tab > Open NPC Level-Up; macros, commands and other callers with no open sheet
 - **Failure boundary:** The launcher runs. The step list is empty.
 - **Cause:** CONFIRMED ROOT CAUSE: LevelupShell.open creates the base class instead of itself; character creation avoids this.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Which visible buttons can reach it this way.
+- **Still to examine:** Other visible buttons that reach it this way.
 
 ### FC-073 (P1, CONFIRMED): The older Store window can push Proceed to Checkout off the screen
 
@@ -953,7 +959,7 @@ The card reads "DC null, Margin +6, Success" whatever was rolled, including a na
 
 - **Done and seen:** Skills > Stealth with a natural 1: total 6, "Success".
 - **Where:** `scripts/engine/rolls/swse-roll-engine.js:790-812`
-- **Affected functions and activities:** CMB-sheet-action, SKL-roll, SKL-use, J-20, J-31
+- **Affected functions and activities:** CMB-initiative, CMB-sheet-action, SKL-roll, SKL-use, J-20, J-31
 - **Kind:** MISLEADING SUCCESS / FAILURE FEEDBACK
 - **Who and where:** Player and GM: plain skill rolls, skill uses without a DC, Combat tab actions
 - **Failure boundary:** The total is right. The verdict is made up.
@@ -975,6 +981,90 @@ The window draws the same holopad frame, but only Home, Expand and Close are con
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Live look at the layout: in the emulator Close sat partly past the window's right edge and Begin the Session was below the screen. Foundry's own style sheet is missing there, so that is not evidence.
 
+### FC-095 (P1, CONFIRMED): Two changes to one actor at the same moment: one is lost
+
+Two hits of 10 take 50 hit points to 40, not 30. Two payments of 100 take 5,000 to 4,900, and both report success and are in the ledger. A hit of 10 and a heal of 5 together end at the hit alone. Two new items at once are both kept.
+
+- **Done and seen:** Two clients deal 10 damage to one character together: 50 to 40. With saves delayed 60 ms it is lost 40 ms apart but not 100 ms; at 150 ms it is still lost 100 ms apart. The same from one client.
+- **Where:** `scripts/governance/actor-engine/damage-condition-orchestration.js`, `scripts/engine/store/credit-settlements.js:60-95`
+- **Affected functions and activities:** SHT-hp, J-08
+- **Kind:** STATE MUTATION
+- **Who and where:** GM and player together, or one client acting twice before the first save returns
+- **Failure boundary:** Both actions finish and say they worked. The second save overwrites the first.
+- **Cause:** CONFIRMED ROOT CAUSE: each action reads the current number, works out the new total and saves that total. The lock against double payments lives inside one client and refuses only the same kind of payment.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** How often a real table comes this close. Force Points and conditions were not measured.
+
+### FC-096 (P2, CONFIRMED): Closing or leaving a level-up throws away the choices without a warning
+
+After choosing a class, closing the sheet loses the choice. Level Up then starts again at step 1. Nothing asks first. Character creation does come back at the same step, also after a reload. No level or feat is half applied.
+
+- **Done and seen:** Level Up, choose Jedi, Next (step 3 of 5), Close, open the sheet, Level Up: step 1 of 3.
+- **Where:** `scripts/apps/progression-framework/shell/progression-shell.js:315`
+- **Affected functions and activities:** PRG-levelup, J-04
+- **Kind:** RECOVERY
+- **Who and where:** Player and GM, level-up
+- **Failure boundary:** The choice is made. It is held only in the open window.
+- **Cause:** CONFIRMED ROOT CAUSE: drafts are saved for character creation only.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Whether this is intended.
+
+### FC-097 (P2, CONFIRMED): With no GM connected, requests to the GM vanish without a word
+
+Calling another player and accepting credits or items say nothing. Starting or playing a game still says "Game request sent to the GM relay". Nothing is stored, so nothing happens when the GM returns. Pressing again then works, and nothing is paid twice. Store purchases do not need the GM.
+
+- **Done and seen:** Offer 200 credits, disconnect the GM, press Deposit: no change and no message. GM returns: still nothing. Deposit again: paid once.
+- **Where:** `scripts/holonet/subsystems/holonet-socket-service.js:115-127`, `scripts/ui/shell/GamesSurfaceController.js:703-710`
+- **Affected functions and activities:** SOC-messages, SOC-trade, GAM-lobby, GAM-hintaro, J-49, J-50, J-52
+- **Kind:** MISLEADING SUCCESS / FAILURE FEEDBACK
+- **Who and where:** Players while the GM is offline
+- **Failure boundary:** The request is sent. No client is there to receive it.
+- **Cause:** CONFIRMED ROOT CAUSE: requests are sent as live messages only. The sender does not check for a GM and gets no reply.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Hintaro and Sabacc rounds in that state beyond one move.
+
+### FC-098 (P2, CONFIRMED): A player's alert counter does not change until the page is reloaded
+
+New messages, transfers and payouts arrive, but the Alerts badge and list keep the number they had when first opened. The same user in a fresh client sees 5.
+
+- **Done and seen:** Open Messenger as player, then send a call to the GM: badge empty, a direct count says 5, a fresh client shows 5.
+- **Where:** `scripts/holonet/subsystems/holonet-storage.js:278, 387-395`, `scripts/holonet/subsystems/holonet-notice-center-service.js:60-63`
+- **Affected functions and activities:** SOC-messages, J-52
+- **Kind:** DOWNSTREAM INTEGRATION
+- **Who and where:** Players, Messenger and Home alerts
+- **Failure boundary:** The record reaches the player. The list of unread records is not rebuilt.
+- **Cause:** CONFIRMED ROOT CAUSE: each client keeps its own unread list and clears it only after it writes a record itself. Only the GM client writes records.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Live check.
+
+### FC-099 (P1, CONFIRMED): Add Feat and Add Talent, "Pick from Compendium", freeze the character sheet
+
+The sheet stops redrawing: tabs, new hit points and Level Up no longer respond. After closing it, it does not open again until the page is reloaded. There is no message. The recovery briefing opened without a specific item, and every other launch that names a step while the sheet is open, freeze the same way. Plain Level Up and Add Custom work.
+
+- **Done and seen:** Talents tab, Add Talent, Pick from Compendium: nothing appears. Click the Gear tab: nothing. Close, reopen: nothing until a reload. Five launches tried: the four that name a step freeze, the one that does not works.
+- **Where:** `scripts/ui/shell/ProgressionSurfaceAdapter.js:747-769, 478, 903`, `scripts/sheets/v2/character-like-sheet.js:5446-5476, 7927-7942, 5270-5290`
+- **Affected functions and activities:** PRG-sheet-advancement, J-06
+- **Kind:** ENGINE EXECUTION
+- **Who and where:** Owner and GM, Talents tab
+- **Failure boundary:** The picker is built and its step is ready. The jump to that step never returns.
+- **Cause:** CONFIRMED ROOT CAUSE in the emulator: while the sheet is being drawn, the jump asks for another redraw and waits for it, and that one waits for the first. The emulator queues redraws one after another, as Foundry V13 is understood to do. That needs a live look.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Dropping a background on the sheet uses the same launch and was only read. Add Power was not offered to the test character.
+
+### FC-100 (P2, CONFIRMED): Undo Last Level-Up on an NPC reports failure
+
+On a localhost address the restore is refused outright. At a network address it runs, then says it was not exact and that it failed.
+
+- **Done and seen:** NPC, GM tab, Open NPC Level-Up, Nonheroic, Yes (fails, FC-072), open again, Undo Last Level-Up, Yes.
+- **Where:** `scripts/governance/actor-engine/plan-stages.js:11`, `scripts/governance/actor-engine/actor-engine.js:188`
+- **Affected functions and activities:** GMT-npc-repair, J-63
+- **Kind:** RECOVERY
+- **Who and where:** GM, NPC level-up window
+- **Failure boundary:** The snapshot is found and confirmed. Writing it back fails, or its check does.
+- **Cause:** PROBABLE ROOT CAUSE: the snapshot includes calculated values, which only one part of the system may write.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Undo after a level-up that succeeded; none can from this window. Whether a stored Foundry NPC holds the same calculated values.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -993,6 +1083,7 @@ The window draws the same holopad frame, but only Home, Expand and Close are con
 | RC-12 Code calls or reads something that does not exist | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
 | RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089 |
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068 |
-| RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065 |
-| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086 |
+| RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097 |
+| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100 |
+| RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098 |
 | RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094 |

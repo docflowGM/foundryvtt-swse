@@ -115,13 +115,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/talent/lightsaber-form-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Tradition picker opens. |
+| Success | Tradition picker opens and saves; it was saved with none chosen. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 0 only read its source |
-| Still open | Choosing one, and lightsaber forms, not run. |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
+| Still open | Choosing a tradition. The lightsaber form buttons did not appear for the test character. |
 | Findings | none |
 
 ## FRC-alchemy: Perform Force alchemy

@@ -3567,6 +3567,103 @@
     "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits.",
     "GM opens the Shipyard from a published YT-1300: profile unavailable, no systems, Apply disabled."
    ]
+  },
+  {
+   "contextId": "C-121",
+   "journeyId": "J-06",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Talents tab",
+   "entryControl": "Add Talent or Add Feat > Pick from Compendium",
+   "launchedApplication": "None: the sheet freezes",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "No picker, no message. The sheet stops responding until the page is reloaded",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-099"
+   ],
+   "canonicalWorkflow": "Add a feat or talent outside level-up",
+   "transactionAuthority": [
+    "scripts/engine/progression/utils/acquisition-authority.js",
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-workbench.js",
+    "scripts/apps/force-tradition/custom-force-tradition-wizard.js"
+   ],
+   "expectedFinalState": "Item owned and its effect counted",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Talents tab, Add Talent, Pick from Compendium: nothing appears. Click the Gear tab: nothing. Close, reopen: nothing until a reload. Five launches tried: the four that name a step freeze, the one that does not works."
+   ]
+  },
+  {
+   "contextId": "C-122",
+   "journeyId": "J-04",
+   "actorType": "NPC",
+   "actingUserRole": "GM",
+   "entryApplication": "NPC sheet, GM tab",
+   "entryControl": "Open NPC Level-Up > Heroic or Nonheroic",
+   "launchedApplication": "None: an error",
+   "payingActor": "",
+   "receivingActor": "NPC",
+   "requiredPermissions": "GM",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "No steps. The NPC is unchanged; undo is then offered and fails",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-072",
+    "FC-100"
+   ],
+   "canonicalWorkflow": "Level up",
+   "transactionAuthority": [
+    "scripts/apps/progression-framework/levelup-shell.js",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js",
+    "scripts/apps/progression-framework/steps/feat-step.js",
+    "scripts/apps/progression-framework/steps/talent-step.js",
+    "scripts/apps/progression-framework/shell/mentor-recommendation-controller.js",
+    "scripts/governance/actor-engine/actor-engine.js"
+   ],
+   "expectedFinalState": "Level, feats, talents and hit points updated and kept",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Close every sheet and call launchProgression on a level 5 character: EMPTY_STEPS_ARRAY.",
+    "NPC, GM tab, Open NPC Level-Up, Nonheroic, Yes (fails, FC-072), open again, Undo Last Level-Up, Yes."
+   ]
+  },
+  {
+   "contextId": "C-123",
+   "journeyId": "J-50",
+   "actorType": "character",
+   "actingUserRole": "owning player, no GM connected",
+   "entryApplication": "Messenger",
+   "entryControl": "Accept Items or Deposit",
+   "launchedApplication": "Nothing visible",
+   "payingActor": "sender",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Silently lost. Works, once, when pressed again after the GM returns",
+   "defectKinds": "CONTEXT_PERMISSION_FAILURE",
+   "confirmedBlockers": [
+    "FC-097"
+   ],
+   "canonicalWorkflow": "Give an item or asset to another character",
+   "transactionAuthority": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "expectedFinalState": "Item in one inventory only",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Offer 200 credits, disconnect the GM, press Deposit: no change and no message. GM returns: still nothing. Deposit again: paid once."
+   ]
   }
  ]
 }

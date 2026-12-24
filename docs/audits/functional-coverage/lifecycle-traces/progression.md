@@ -21,8 +21,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 30 test files run its authority, 23 only read its source |
-| Still open | Only one class and level was run. |
-| Findings | FC-004 |
+| Still open | Closing halfway loses the choices. NPC Level-Up cannot start. Only one class and level was run. |
+| Findings | FC-004, FC-072, FC-096 |
 
 ## PRG-feats: Browse and select feats
 
@@ -175,14 +175,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/progression/utils/acquisition-authority.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Add Feat adds a feat to the actor at once. |
+| Success | Add Custom adds a blank feat or talent. The cross removes a feat at once. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 3 test files run its authority, 0 only read its source |
-| Still open | Add Talent showed no result; one recheck did not find the button. Unresolved. |
-| Findings | none |
+| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 0 only read its source |
+| Still open | Pick from Compendium freezes the sheet. |
+| Findings | FC-099 |
 
 ## PRG-xp: Award or enter experience
 

@@ -15,14 +15,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/holonet/subsystems/holonet-messenger-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Player calls, GM accepts, both see the messages. |
+| Success | Player calls, GM accepts, both see the messages, also in a fresh client. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
+| After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 4 test files run its authority, 2 only read its source |
-| Still open | Live check |
-| Findings | none |
+| Still open | With no GM connected a call is lost. The alert counter is stale. |
+| Findings | FC-097, FC-098 |
 
 ## SOC-trade: Transfer credits, items and assets
 
@@ -35,14 +35,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/holonet/subsystems/holonet-messenger-service.js`, `scripts/engine/store/transaction-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels. GM to player works. |
-| Refusal | Not executed |
+| Success | Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works. |
+| Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | A second click did nothing more |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 29 test files run its authority, 5 only read its source |
-| Still open | Player to GM impossible. Trades for a price and ship or droid transfers not run. |
-| Findings | FC-044 |
+| Still open | Player to GM impossible. Accepting with no GM connected is silently lost. Trades for a price and ship or droid transfers not run. |
+| Findings | FC-044, FC-097 |
 
 ## SOC-secret-notes: Send, decrypt and destroy secret notes
 
@@ -79,9 +79,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
+| After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 3 test files run its authority, 1 only read its source |
-| Still open | Pays again on each click. Fails half way with a faction. Player sees no card. |
+| Still open | Pays again on each click, also after a reload. Fails half way with a faction. Player sees no card. |
 | Findings | FC-026, FC-062, FC-063 |
 
 ## SOC-decrypt: Decrypt an intercepted transmission
