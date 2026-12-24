@@ -15,7 +15,7 @@
 | J-28 Upgrade a weapon at the Workbench | Use in combat | Pays and sees the template on the weapon, but attack, damage and draw cost do not change | FC-040, FC-060 |
 | J-32 Treat another character's injury | Write to patient | Roll opens; healing someone else's character is expected to be refused | FC-003 |
 | J-34 Use a damaging Force power on an enemy | Write to target | Loses the power, enemy unhurt | FC-003, FC-029 |
-| J-40 Modify a starship | Open | An internal code instead of a list, or an Asset Bay whose buttons are dead | FC-031, FC-032, FC-066 |
+| J-40 Modify a starship | Open | An internal code instead of a list, an Asset Bay whose buttons are dead, or a sheet panel that refuses everything | FC-031, FC-032, FC-066, FC-078, FC-079 |
 | J-41 Buy a vehicle | New or Used | "Cannot be purchased right now" | FC-041, FC-027 |
 | J-42 Import a vehicle | Start | Cannot find it | FC-018 |
 | J-43 Buy a droid | Create actor | Refused by default | FC-027 |
@@ -27,7 +27,7 @@
 | J-54 Take a job and get paid | Open the job; payout | The player sees no job card. The GM pays again with every click, and jobs with a faction fail half way | FC-026, FC-062, FC-063 |
 | J-55 Gain and build a follower | Confirm | All steps done, then it fails | FC-027, FC-043 |
 | J-57 Explore the Atlas | Start | Cannot find it | FC-010 |
-| J-58 Play a game | Open the table | Table starts, but nothing leads to it. Sabacc also locks up | FC-026, FC-056 |
+| J-58 Play a game | Open the table | Table starts, but nothing leads to it. Sabacc also locks up. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored | FC-026, FC-056, FC-082 |
 | J-62 Run an NPC in a fight | Draw | Weapon refused; only unarmed works | FC-024, FC-035 |
 | J-03 Create a droid, Nonheroic or profile character | Droid Systems; NPC finish | A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end | FC-028, FC-051, FC-052 |
 | J-05 Gain Force powers, techniques, secrets or maneuvers | Maneuver picker | Powers, techniques and secrets complete. Maneuvers can be over-chosen | FC-011, FC-055, FC-026 |
@@ -38,7 +38,7 @@
 | J-23 Suffer poison or ongoing damage | Force Point trigger; using a poison | Damage and poison run on the turn. Sith poison never triggers, and a poison item cannot be used | FC-012 |
 | J-35 Recover Force powers | Rest | Force Point works; rest is refused | FC-048 |
 | J-36 Use other Force features | Alchemy; maneuver rest | Regimens, talents and Guardian Spirit work; alchemy is refused | FC-011, FC-054, FC-059 |
-| J-38 Fly a ship through a turn | Every button | Turn buttons do nothing unless a house rule is on | FC-030, FC-069 |
+| J-38 Fly a ship through a turn | Every button | Turn buttons do nothing unless a house rule is on | FC-030, FC-069, FC-078 |
 | J-49 Send credits to another person | Choose recipient | GM to player and player to player work; player to GM cannot | FC-044 |
 | J-53 Send a secret note or decrypt a message | Read the note; full codebreaker | Codebreaking inside Allies works. A secret note cannot be opened | FC-058, FC-066 |
 | J-56 Talk to a mentor | Topics, change, survey | Eight buttons do nothing; the chat window is empty | FC-006, FC-057 |
@@ -61,10 +61,10 @@
 | RC-9 An older route stays live beside its replacement | 5 | FC-005, FC-031, FC-042, FC-043 |
 | RC-11 Templates and calls that do not match Foundry v13 | 5 | FC-034, FC-036, FC-038, FC-057, FC-061 |
 | RC-12 Code calls a function that does not exist | 5 | FC-005, FC-034, FC-062, FC-064 |
+| RC-13 A value is written and paid for, but nothing reads it | 5 | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082 |
 | RC-15 Success is reported without checking the result | 5 | FC-001, FC-040, FC-063, FC-065 |
 | RC-2 The sheet redesign moved panels but left their controls behind | 4 | FC-007, FC-009, FC-016 |
 | RC-6 Tests read the source text instead of running it | 4 | FC-001, FC-006, FC-021 |
-| RC-13 A value is written and paid for, but nothing reads it | 4 | FC-012, FC-014, FC-015, FC-060, FC-076 |
 | RC-3 Code listens for events nobody sends | 3 | FC-009, FC-012, FC-013, FC-020, FC-022 |
+| RC-16 A window or button relies on something Foundry V13 or the page does not give it | 3 | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080 |
 | RC-5 Settings outlived the feature they controlled | 2 | FC-004, FC-014, FC-015 |
-| RC-16 A window or button relies on something Foundry V13 or the page does not give it | 1 | FC-072, FC-073, FC-074, FC-075 |

@@ -41,8 +41,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 2 only read its source |
-| Still open | A hit rolled at a ship was not applied from its chat card; damage applied directly works. |
-| Findings | FC-053 |
+| Still open | A hit rolled at a ship was not applied from its chat card; damage applied directly works. Attacks on ships use the wrong defense. |
+| Findings | FC-053, FC-078 |
 
 ## VEH-stations: Define custom stations
 
@@ -115,14 +115,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/vehicles/vehicle-ammunition-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | GM sets up the launcher; the recorded owner buys a torpedo: 800 credits once, one in reserve. Someone who is not the recorded owner cannot buy. |
+| Success | GM sets up a launcher the ship came with; the recorded owner buys a torpedo: 800 credits once, one in reserve. Someone who is not the recorded owner cannot buy. |
 | Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 8 test files run its authority, 0 only read its source |
-| Still open | Loading it was not run. The shortcut opens the older Store. |
-| Findings | FC-042 |
+| Still open | Fails for an added launcher. The shortcut opens the older Store. |
+| Findings | FC-042, FC-081 |
 
 ## VEH-logistics: Track fuel, supplies and occupants
 
@@ -161,8 +161,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 5 test files run its authority, 2 only read its source |
-| Still open | A torpedo at a ship, mines and bombs not run. |
-| Findings | FC-069 |
+| Still open | With ammunition supplied by the test: a mine hits both ships in range and cannot go off twice; an ion bomb is refused in space and hits in atmosphere. A torpedo attack at a ship not finished. Run in code, not from the sheet. |
+| Findings | FC-069, FC-078, FC-081 |
 
 ## VEH-shipyard: Modify a ship in the shipyard
 
@@ -175,14 +175,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/customization/vehicle-customization-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Refuses the published ship with an internal code. |
+| Success | The service, run directly, installs, charges and changes the sheet. Both screens refuse every system. |
 | Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 2 test files run its authority, 1 only read its source |
-| Still open | Live check |
-| Findings | FC-031, FC-032 |
+| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 1 only read its source |
+| Still open | Installed defense does not affect attackers. Weapon mount dialog not finished. |
+| Findings | FC-031, FC-032, FC-078, FC-079 |
 
 ## VEH-import: Import a vehicle stat block
 

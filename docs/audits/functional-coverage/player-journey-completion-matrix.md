@@ -6,7 +6,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | ID | Activity | Who | UI access | Can finish? | Result | Persists? | Classification | Findings |
 |---|---|---|---|---|---|---|---|---|
-| J-01 | Create a character | player | Home > Training | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-046 |
+| J-01 | Create a character | player | Home > Training | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-046, FC-080 |
 | J-02 | Stop creation and come back later | player | Home > Training | Yes | Completes | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-03 | Create a droid, Nonheroic or profile character | both | Home > Training | Partly | A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end | Not proven | PARTIALLY_COMPLETE | FC-028, FC-051, FC-052 |
 | J-04 | Level up | player | Sheet > Level Up | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-004, FC-016, FC-047 |
@@ -42,10 +42,10 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-34 | Use a damaging Force power on an enemy | player | Force tab | No | Loses the power, enemy unhurt | Not proven | BROKEN_TRANSACTION | FC-003, FC-029 |
 | J-35 | Recover Force powers | player | Force tab | Partly | Force Point works; rest is refused | Not proven | PARTIALLY_COMPLETE | FC-048 |
 | J-36 | Use other Force features | player | Force tab | Partly | Regimens, talents and Guardian Spirit work; alchemy is refused | Not proven | PARTIALLY_COMPLETE | FC-011, FC-054, FC-059 |
-| J-37 | Crew a ship and act from a station | player | Vehicle > Crew | Not proven | Assigning, firing and rolling damage work | Seen after reload | BEHAVIORALLY_SUPPORTED | FC-005, FC-053 |
-| J-38 | Fly a ship through a turn | both | Vehicle > Operations | Partly | Turn buttons do nothing unless a house rule is on | Not proven | PARTIALLY_COMPLETE | FC-030, FC-069 |
-| J-39 | Supply and arm a ship | both | Vehicle sheet | Not proven | The recorded owner can buy torpedoes. Fuel and supplies stay off until the GM sets them up | Not proven | BEHAVIORALLY_SUPPORTED | FC-042 |
-| J-40 | Modify a starship | both | Vehicle > Shipyard | No | An internal code instead of a list, or an Asset Bay whose buttons are dead | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-031, FC-032, FC-066 |
+| J-37 | Crew a ship and act from a station | player | Vehicle > Crew | Not proven | Assigning, firing and rolling damage work. A shot at a ship is checked against the wrong defense | Seen after reload | BEHAVIORALLY_SUPPORTED | FC-005, FC-053, FC-078 |
+| J-38 | Fly a ship through a turn | both | Vehicle > Operations | Partly | Turn buttons do nothing unless a house rule is on | Not proven | PARTIALLY_COMPLETE | FC-030, FC-069, FC-078 |
+| J-39 | Supply and arm a ship | both | Vehicle sheet | Not proven | The recorded owner can buy torpedoes. None can be bought for an added launcher. Fuel and supplies stay off until the GM sets them up | Not proven | BEHAVIORALLY_SUPPORTED | FC-042, FC-081 |
+| J-40 | Modify a starship | both | Vehicle > Shipyard | No | An internal code instead of a list, an Asset Bay whose buttons are dead, or a sheet panel that refuses everything | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-031, FC-032, FC-066, FC-078, FC-079 |
 | J-41 | Buy a vehicle | player | Store > Vehicles | No | "Cannot be purchased right now" | Seen after reload | BLOCKED_BY_MISSING_ENGINE | FC-041, FC-027 |
 | J-42 | Import a vehicle | gm | No way in | No | Cannot find it | Not proven | BLOCKED_BY_MISSING_UI | FC-018 |
 | J-43 | Buy a droid | player | Store > Droids | No | Refused by default | Seen after reload | BLOCKED_BY_PERMISSIONS | FC-027 |
@@ -63,7 +63,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-55 | Gain and build a follower | player | Home > Allies | No | All steps done, then it fails | Not proven | BLOCKED_BY_PERMISSIONS | FC-027, FC-043 |
 | J-56 | Talk to a mentor | player | Sheet > Mentor | Partly | Eight buttons do nothing; the chat window is empty | Not proven | PARTIALLY_COMPLETE | FC-006, FC-057 |
 | J-57 | Explore the Atlas | player | No way in | No | Cannot find it | Not proven | BLOCKED_BY_MISSING_UI | FC-010 |
-| J-58 | Play a game | player | Home > Games | No | Table starts, but nothing leads to it. Sabacc also locks up | Not proven | BLOCKED_BY_MISSING_UI | FC-026, FC-056 |
+| J-58 | Play a game | player | Home > Games | No | Table starts, but nothing leads to it. Sabacc also locks up. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored | Not proven | BLOCKED_BY_MISSING_UI | FC-026, FC-056, FC-082 |
 | J-59 | Heal, harm and rest the party | gm | Datapad > Healing | Partly | Rests report 0 recovered | Not proven | PARTIALLY_COMPLETE | FC-045 |
 | J-60 | Tell the players something | gm | Datapad > Bulletin | Yes | Completes | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-61 | Prepare factions, intel and locations | gm | Datapad | Partly | All three save. GM-only intel is announced as released | Not proven | PARTIALLY_COMPLETE | FC-010, FC-065 |

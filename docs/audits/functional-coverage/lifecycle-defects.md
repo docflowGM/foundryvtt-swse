@@ -40,6 +40,10 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-070 | P1 | CONFIRMED | Undoing a failed transaction does not restore the actor | 1 | Fix |
 | FC-073 | P1 | CONFIRMED | The older Store window can push Proceed to Checkout off the screen | 0 | Fix |
 | FC-076 | P1 | CONFIRMED | Droid armor and shield generators are paid for but protect nothing | 1 | Fix |
+| FC-078 | P1 | CONFIRMED | Attacks on ships use a much lower Reflex than the ship's sheet shows | 3 | Fix |
+| FC-079 | P1 | CONFIRMED | The ship sheet's own systems panel refuses every system | 1 | Fix |
+| FC-080 | P1 | CONFIRMED | A Near-Human character cannot be created | 1 | Fix |
+| FC-081 | P1 | CONFIRMED | Ammunition cannot be bought for a launcher added to a ship | 1 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -75,6 +79,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-074 | P2 | CONFIRMED | Custom Tree on the Talents tab does nothing, or uses the wrong character | 1 | Fix |
 | FC-075 | P2 | CONFIRMED | Some windows answer one click several times after redrawing | 0 | Fix |
 | FC-077 | P2 | CONFIRMED | Droid sensor and communication bonuses for one situation apply to every check | 1 | Fix |
+| FC-082 | P2 | CONFIRMED | Dejarik offers a credit stake but plays for nothing | 1 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -720,6 +725,76 @@ The system's own data limits some bonuses to a situation. The calculation keeps 
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** The other parts with a limited skill bonus, such as Scomp Link and Credit Reader, take the same path and were not run.
 
+### FC-078 (P1, CONFIRMED): Attacks on ships use a much lower Reflex than the ship's sheet shows
+
+The sheet shows the published Reflex. An attack reads another stored total that is usually lower, so ships are hit far too easily. Fortitude reads 10 for every ship tested, against a printed 14 to 56. Armor and jets raise the sheet value and change nothing for attackers. Mines and ion bombs read the same total.
+
+- **Done and seen:** Pistol at the Wayfarer (sheet Reflex 12): the attack card says Target 1, Margin +22. Attack value against sheet value: X-wing 11 and 18, AT-AT 1 and 16, Star Destroyer 2 and 18, 74-Z speeder bike 16 and 16.
+- **Where:** `scripts/actors/derived/derived-calculator.js:882-898`, `scripts/actors/v2/vehicle-derived-builder.js:150-160`, `scripts/combat/rolls/attacks.js:743-747`, `scripts/engine/vehicles/vehicle-mine-service.js:31`, `scripts/engine/vehicles/vehicle-ion-bomb-service.js:27`
+- **Affected functions and activities:** VEH-crew-action, VEH-ordnance, VEH-shipyard, J-37, J-38, J-40
+- **Kind:** RULES RESOLUTION
+- **Who and where:** Anyone attacking a vehicle; same for GM and player
+- **Failure boundary:** The vehicle calculation is right. The total read by attacks is not.
+- **Cause:** PROBABLE ROOT CAUSE: the general calculation for characters runs after the vehicle one and replaces its defenses. A comment in that file describes the same fault for damage threshold, and skips vehicles only there.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Every published vehicle; 11 were compared. Which of the two passes writes last was read in source, not traced live.
+
+### FC-079 (P1, CONFIRMED): The ship sheet's own systems panel refuses every system
+
+All 43 systems listed for the test ship end in the raw code NONSTANDARD_DETERMINATION_REQUIRED. The service needs the GM to say whether the system is nonstandard, and the panel never asks. With that answer supplied directly, the same service installs and charges correctly.
+
+- **Done and seen:** Vehicle > Stats, choose a system, Begin installation as the player, or install instantly as the GM with a reason. Nothing is charged.
+- **Where:** `scripts/sheets/v2/vehicle-sheet/vehicle-shipyard-actions.js`, `scripts/domain/vehicles/vehicle-modification-rules.js:70-81`, `scripts/domain/vehicles/vehicle-installation-ledger.js:239`
+- **Affected functions and activities:** VEH-shipyard, J-40
+- **Kind:** CONTROL WIRING
+- **Who and where:** Owning player and GM
+- **Failure boundary:** The panel lists the systems. Its Begin and Install buttons leave out a required answer.
+- **Cause:** CONFIRMED ROOT CAUSE: the panel's handlers never pass the nonstandard decision, and 176 of the 187 catalog entries need it for this ship.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Weapon installs through the GM mount dialog. Other published ships.
+
+### FC-080 (P1, CONFIRMED): A Near-Human character cannot be created
+
+Four faults in a row. Customize Near-Human in the detail panel does nothing. The card's Select button opens the builder, but choosing any trait empties it. If the sacrifice is chosen first, the trait buttons no longer respond. No screen has a control to confirm the build, so Next stays off.
+
+- **Done and seen:** New character, Species, Near-Human, Select, Darkvision: the builder goes blank. With the helper supplied in the test copy, the trait shows, then the sacrifice does not register and Next stays off.
+- **Where:** `templates/apps/progression-framework/steps/near-human-work-surface.hbs:167`, `scripts/apps/progression-framework/steps/near-human-builder.js:112-114`, `scripts/ui/shell/ProgressionSurfaceAdapter.js:642`, `scripts/apps/progression-framework/steps/species-step.js:233`
+- **Affected functions and activities:** CHR-species, J-01
+- **Kind:** TRANSACTION FINALIZATION
+- **Who and where:** Anyone creating a character on the sheet
+- **Failure boundary:** The builder opens from the species card. The first or second choice breaks it.
+- **Cause:** CONFIRMED ROOT CAUSE: the template uses a helper named "some" that is never registered; the builder connects its controls once and not after a redraw; the sheet passes the detail button to a step that does not know it.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Whether Back and another species always recovers.
+
+### FC-081 (P1, CONFIRMED): Ammunition cannot be bought for a launcher added to a ship
+
+The purchase always ends in TRANSACTION_FAILED. On a localhost address the credits are taken anyway, 2,400 on each try, because the undo fails too (FC-070). At a network address they are returned.
+
+- **Done and seen:** Install a Proton Torpedo Launcher, buy three torpedoes, twice: 897,500 to 895,100 to 892,700 credits, no ammunition.
+- **Where:** `scripts/utils/actor-utils.js:70-90`, `scripts/domain/vehicles/vehicle-installation-ledger.js:298-321`
+- **Affected functions and activities:** VEH-ammo, VEH-ordnance, J-39
+- **Kind:** STATE MUTATION
+- **Who and where:** Any added launcher with no ammunition record yet; launchers the ship came with work
+- **Failure boundary:** Payment is taken. The first ammunition record is refused by the system's own guard.
+- **Cause:** CONFIRMED ROOT CAUSE: the update helper deletes empty objects, so the saved record lacks the empty receipts list and no longer matches what the service authorized.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Other records that start with an empty list.
+
+### FC-082 (P2, CONFIRMED): Dejarik offers a credit stake but plays for nothing
+
+The setup screen shows a 50 credit buy-in. The table starts with no stake, takes nothing and says nothing.
+
+- **Done and seen:** Turn on credit wagers, set up Dejarik with a buy-in, start: credits unchanged, stake mode none.
+- **Where:** `scripts/games/games/dejarik/dejarik-engine.js`, `scripts/games/game-center-registry.js`
+- **Affected functions and activities:** GAM-dejarik, J-58
+- **Kind:** MISLEADING SUCCESS / FAILURE FEEDBACK
+- **Who and where:** Any player with credit wagers on
+- **Failure boundary:** The stake is shown at setup and lost when the table starts.
+- **Cause:** CONFIRMED ROOT CAUSE: the game list says Dejarik supports credit stakes, and its engine has no code for them.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** A table with two people.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -736,7 +811,7 @@ The system's own data limits some bonuses to a situation. The calculation keeps 
 | RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069 |
 | RC-11 Templates and calls that do not match Foundry v13 | FC-034, FC-036, FC-038, FC-057, FC-061 |
 | RC-12 Code calls a function that does not exist | FC-005, FC-034, FC-062, FC-064 |
-| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076 |
+| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082 |
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-067, FC-068 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065 |
-| RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-072, FC-073, FC-074, FC-075 |
+| RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080 |

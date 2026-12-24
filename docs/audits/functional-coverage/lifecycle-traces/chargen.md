@@ -81,8 +81,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 2 test files run its authority, 3 only read its source |
-| Still open | Console reports a missing item on each redraw. |
-| Findings | none |
+| Still open | Console reports a missing item on each redraw. Near-Human cannot be finished. |
+| Findings | FC-080 |
 
 ## CHR-attributes: Set ability scores
 

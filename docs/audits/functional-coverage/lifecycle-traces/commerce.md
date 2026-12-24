@@ -95,12 +95,12 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/store/rollback-settlement.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Screen draws while empty. |
-| Refusal | Not executed |
+| Success | Screen draws while empty. With FC-038 lifted, Rollback returns 40 credits, removes both items and is not offered again. A player is refused. |
+| Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 0 only read its source |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 0 only read its source |
 | Still open | Fails to draw after the first transaction; category switches do not save. |
 | Findings | FC-021, FC-037, FC-038, FC-064 |
 

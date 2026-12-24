@@ -64,5 +64,12 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-92 | J-46 | character | player at a network address, item creation fails | Home: Store tile | PARTIALLY_COMPLETE | Credits returned, but reported as a failed rollback; the retry works |  | FC-070 |
 | C-94 | J-44 | droid with size and owner recorded | owning player | None: the Garage run as its own window: Install | BROKEN_DOWNSTREAM_EFFECT | Paid once and saved; armor and shields have no effect | CONTEXT_DOWNSTREAM_FAILURE | FC-076, FC-077 |
 | C-96 | J-58 | two characters | player who owns one of them | Games, credit wagers on: Buy in | BLOCKED_BY_PERMISSIONS | Refused: insufficient permissions. Nothing charged. The normal table request to the GM was not run | CONTEXT_PERMISSION_FAILURE |  |
+| C-97 | J-01 | character, Near-Human | owning player | Home > Training: Customize Near-Human, Select | BLOCKED_BY_MISSING_UI | Builder empties or stops responding; Next stays off | CONTEXT_FINALIZATION_MISSING | FC-080 |
+| C-98 | J-40 | published ship | owning player | Vehicle > Stats: Begin installation | BLOCKED_BY_MISSING_ENGINE | All 43 systems refused with a raw code; nothing charged | CONTEXT_FINALIZATION_MISSING | FC-079 |
+| C-99 | J-40 | published ship | GM | Vehicle > Stats: Begin, Install instantly | BLOCKED_BY_MISSING_ENGINE | Refused with the same code after a reason is given | CONTEXT_FINALIZATION_MISSING | FC-079 |
+| C-100 | J-40 | published ship | GM | None: the installation service run directly: Install | BROKEN_DOWNSTREAM_EFFECT | Paid once and saved; sheet Reflex 12 to 16, attackers still use 1 | CONTEXT_DOWNSTREAM_FAILURE | FC-078 |
+| C-101 | J-39 | ship with an added launcher | GM for the recorded owner | None: the ammunition service run directly: Buy ammunition | BROKEN_TRANSACTION | Always fails; on localhost the credits are lost | CONTEXT_PAYMENT_MISMATCH | FC-081, FC-070 |
+| C-104 | J-58 | character | owning player, FC-026 lifted | Games, credit wagers on: Sabacc or Pazaak with a stake | BEHAVIORALLY_SUPPORTED | 50 taken, no finished game, Cancel returns 50 |  | FC-056 |
+| C-105 | J-58 | character | owning player, FC-026 lifted | Games, credit wagers on: Dejarik with a stake | BROKEN_DOWNSTREAM_EFFECT | Buy-in shown, nothing staked | CONTEXT_PAYMENT_MISMATCH | FC-082 |
 
 One repair should serve every route that shares a finding. No second Store, relay or stance panel is needed.

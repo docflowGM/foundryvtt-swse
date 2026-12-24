@@ -1,12 +1,12 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `923fda4ab46ac40f…` → `4f4115512cbbc57c…`
+Previous source tree `b6568716cb2ff709…` → `adc2c05bd2a1a1e9…`
 
 | Change | Count |
 |---|---:|
 | Files added | 0 |
 | Files removed | 0 |
-| Files modified | 21 |
+| Files modified | 2 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
 | Dependency edges added / removed | 0 / 0 |
@@ -14,25 +14,6 @@ Previous source tree `923fda4ab46ac40f…` → `4f4115512cbbc57c…`
 
 ## Files modified
 
-- `docs/audits/functional-coverage/README.md`
-- `docs/audits/functional-coverage/context-specific-transaction-gaps.md`
-- `docs/audits/functional-coverage/contextual-entry-point-registry.json`
-- `docs/audits/functional-coverage/contextual-journey-matrix.md`
-- `docs/audits/functional-coverage/contextual-live-test-checklist.md`
-- `docs/audits/functional-coverage/cross-application-context-integrity.md`
-- `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/investigation-summary.md`
-- `docs/audits/functional-coverage/lifecycle-certification-matrix.md`
-- `docs/audits/functional-coverage/lifecycle-certification-summary.md`
-- `docs/audits/functional-coverage/lifecycle-defects.md`
-- `docs/audits/functional-coverage/lifecycle-traces/droids.md`
-- `docs/audits/functional-coverage/lifecycle-traces/vehicles.md`
-- `docs/audits/functional-coverage/player-journey-completion-matrix.md`
-- `docs/audits/functional-coverage/player-journey-cross-system-gaps.md`
-- `docs/audits/functional-coverage/player-journey-executive-summary.md`
-- `docs/audits/functional-coverage/player-journey-registry.json`
+- `docs/audits/functional-coverage/lifecycle-live-test-plan.md`
 - `tools/functional-coverage/audit-reports.mjs`
-- `tools/functional-coverage/certification.mjs`
-- `tools/functional-coverage/findings-phase3.mjs`
-- `tools/functional-coverage/journeys.mjs`
 

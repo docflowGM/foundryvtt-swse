@@ -78,3 +78,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-94 | droid with size and owner recorded | owning player | the player's character | droid | Yes |
 | C-95 | two characters | GM | both characters | winner | Yes |
 | C-96 | two characters | player who owns one of them | both characters | winner | Yes |
+| C-98 | published ship | owning player | owner | vehicle | Yes |
+| C-99 | published ship | GM | owner | vehicle | Yes |
+| C-100 | published ship | GM | owner | vehicle | Yes |
+| C-101 | ship with an added launcher | GM for the recorded owner | character | launcher reserve | No |
+| C-102 | character | GM, FC-038 lifted | the Store | character | Yes |
+| C-103 | character | owning player, FC-026 lifted | character | character | Yes |
+| C-104 | character | owning player, FC-026 lifted | character | character | Yes |
+| C-105 | character | owning player, FC-026 lifted | character | character | No |

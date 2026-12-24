@@ -9,17 +9,17 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Functions inventoried | 136 | 136 |
 | Lifecycle records written | 136 | 136 |
 | Read in source only (level 1) | 1 | 136 |
-| Run and outcome checked (level 2) | 57 | 136 |
-| Also checked across systems (level 3) | 78 | 136 |
+| Run and outcome checked (level 2) | 55 | 136 |
+| Also checked across systems (level 3) | 80 | 136 |
 | Live in Foundry (level 4) | 0 | 136 |
-| Functions where a defect was demonstrated | 64 | 136 |
-| Run with no defect found | 71 | 136 |
-| New defects, confirmed | 51 | 57 |
-| New defects, not certain until tested live | 6 | 57 |
-| Functions with a step still open | 100 | 136 |
-| Player functions without a proven finish | 80 | 119 |
+| Functions where a defect was demonstrated | 65 | 136 |
+| Run with no defect found | 70 | 136 |
+| New defects, confirmed | 56 | 62 |
+| New defects, not certain until tested live | 6 | 62 |
+| Functions with a step still open | 101 | 136 |
+| Player functions without a proven finish | 81 | 119 |
 | GM functions without a proven finish | 65 | 94 |
-| Called ready in phase 1, defect found now | 49 | 110 |
+| Called ready in phase 1, defect found now | 50 | 110 |
 | Not yet verified in Foundry | 136 | 136 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
@@ -28,6 +28,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 
 - **CHR-open** Start character creation: FC-004, FC-043
 - **CHR-navigate** Move between steps and steer the browser panels: FC-046
+- **CHR-species** Choose species, variant and Near-Human traits: FC-080
 - **CHR-attributes** Set ability scores: FC-046
 - **CHR-skills** Train skills: FC-046
 - **CHR-droid** Build a droid character: FC-051
@@ -49,12 +50,12 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **FRC-recover** Recover spent powers: FC-048
 - **FRC-alchemy** Perform Force alchemy: FC-059
 - **FRC-maneuvers** Use and recover starship maneuvers: FC-054, FC-055
-- **VEH-crew-action** Act from a crew station: FC-053
+- **VEH-crew-action** Act from a crew station: FC-053, FC-078
 - **VEH-phase** Run the turn phase, orders and maneuvers: FC-030
 - **VEH-power** Shields, power and subsystem repair: FC-030
-- **VEH-ammo** Buy, grant and configure ammunition and fire mode: FC-042
-- **VEH-ordnance** Mines, ion bombs and interdiction: FC-069
-- **VEH-shipyard** Modify a ship in the shipyard: FC-031
+- **VEH-ammo** Buy, grant and configure ammunition and fire mode: FC-042, FC-081
+- **VEH-ordnance** Mines, ion bombs and interdiction: FC-069, FC-078, FC-081
+- **VEH-shipyard** Modify a ship in the shipyard: FC-031, FC-078, FC-079
 - **STO-browse** Browse the store: FC-042
 - **STO-buy** Fill a cart and check out: FC-025, FC-027, FC-041
 - **STO-sell** Sell an item: FC-025
@@ -68,7 +69,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **GAM-lobby** Start, join and close games: FC-026
 - **GAM-pazaak** Play Pazaak: FC-026
 - **GAM-sabacc** Play Sabacc: FC-026, FC-056
-- **GAM-dejarik** Play Dejarik: FC-026
+- **GAM-dejarik** Play Dejarik: FC-026, FC-082
 - **GAM-hintaro** Play Hintaro: FC-026
 - **GMT-datapad** Open the GM Datapad: FC-038
 - **GMT-healing** Heal, damage, rest and treat the party: FC-045

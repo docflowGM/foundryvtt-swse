@@ -38,6 +38,12 @@ Each settles a P0 or a question the emulator cannot answer.
 | 26 | FC-070 | Test world only. On the hosting computer, make a purchase fail (for example with a module that blocks item creation), then compare credits. Repeat from a second computer | Host: credits gone. Second computer: credits back, but an error about the rollback |  |  |  |  |
 | 27 | FC-074 | Player with no token selected presses Custom Tree on the Talents tab | Nothing happens |  |  |  |  |
 | 28 | FC-057 | GM drops a character onto another character's sheet | An empty window |  |  |  |  |
+| 29 | FC-078 | Open a published AT-AT and note its Reflex. Target it, attack with any ready weapon, read the target number on the card | A number far below the sheet, near 1 |  |  |  |  |
+| 30 | FC-079 | Ship owner: Vehicle > Stats, choose any listed system, Begin installation. GM: Install instantly | NONSTANDARD_DETERMINATION_REQUIRED, nothing charged |  |  |  |  |
+| 31 | FC-080 | New character > Species > Near-Human > Select, then choose any trait. Start again and choose the sacrifice first | The builder goes blank; in the other order the trait buttons do nothing. Next stays off |  |  |  |  |
+| 32 | FC-081 | Test world only. Put an added torpedo launcher on a ship, note credits, buy torpedoes | The purchase fails; on the hosting computer the credits are gone |  |  |  |  |
+| 33 | FC-082 | Turn on credit wagers, set up Dejarik with a buy-in, start | No credits taken |  |  |  |  |
+| 34 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
 
 ## Every function
 
@@ -137,7 +143,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | VEH-ammo | Buy, grant and configure ammunition and fire mode | Vehicle sheet | 3 |  |  |  |
 | VEH-logistics | Track fuel, supplies and occupants | Vehicle sheet | 2 |  |  |  |
 | VEH-ordnance | Mines, ion bombs and interdiction | Vehicle > Operations | 2 |  |  |  |
-| VEH-shipyard | Modify a ship in the shipyard | Vehicle > Shipyard | 2 |  |  |  |
+| VEH-shipyard | Modify a ship in the shipyard | Vehicle > Shipyard | 3 |  |  |  |
 | VEH-import | Import a vehicle stat block | None | 2 |  | n/a |  |
 | DRD-systems | Use droid systems and integrated tools | Droid > Systems > Open Garage | 2 |  |  |  |
 | DRD-customize | Customize a droid or ship in the Customization Bay | Droid > Systems > Open Garage | 3 |  |  |  |
@@ -147,7 +153,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | STO-buy | Fill a cart and check out | Store > Vehicles; Store > Droids; Home > Store; Store | 3 | n/a |  |  |
 | STO-sell | Sell an item | Store > Sell | 3 | n/a |  |  |
 | STO-approve | Approve, price or refuse store requests | Store; Store > Sell | 3 |  | n/a |  |
-| STO-dashboard | Review and reverse transactions | Datapad > Store | 2 |  | n/a |  |
+| STO-dashboard | Review and reverse transactions | Datapad > Store | 3 |  | n/a |  |
 | STO-repair | Repair stuck trades and game escrow | Datapad > Store | 3 |  | n/a |  |
 | STO-receipt | Receive credit receipts in chat | Home > Store | 2 |  |  |  |
 | SOC-messages | Message, manage threads and pin | Home > Messenger | 3 |  |  |  |

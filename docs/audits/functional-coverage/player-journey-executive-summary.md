@@ -36,7 +36,7 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-47 Buy something that needs approval | player | P0 | Send request | Expected to be refused by default (FC-025) |
 | J-48 Sell equipment | player | P0 | Send request | Nothing happens, no message (FC-025, FC-039) |
 | J-54 Take a job and get paid | player | P0 | Open the job; payout | The player sees no job card. The GM pays again with every click, and jobs with a faction fail half way (FC-026, FC-062, FC-063) |
-| J-58 Play a game | player | P0 | Open the table | Table starts, but nothing leads to it. Sabacc also locks up (FC-026, FC-056) |
+| J-58 Play a game | player | P0 | Open the table | Table starts, but nothing leads to it. Sabacc also locks up. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored (FC-026, FC-056, FC-082) |
 | J-62 Run an NPC in a fight | gm | P0 | Draw | Weapon refused; only unarmed works (FC-024, FC-035) |
 | J-63 Bring in or adjust an NPC | gm | P0 | Import | Level-up and normalize work; the importer always fails (FC-024, FC-050, FC-057, FC-061) |
 | J-03 Create a droid, Nonheroic or profile character | both | P1 | Droid Systems; NPC finish | A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end (FC-028, FC-051, FC-052) |
@@ -47,8 +47,8 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-28 Upgrade a weapon at the Workbench | player | P1 | Use in combat | Pays and sees the template on the weapon, but attack, damage and draw cost do not change (FC-040, FC-060) |
 | J-32 Treat another character's injury | player | P1 | Write to patient | Roll opens; healing someone else's character is expected to be refused (FC-003) |
 | J-34 Use a damaging Force power on an enemy | player | P1 | Write to target | Loses the power, enemy unhurt (FC-003, FC-029) |
-| J-38 Fly a ship through a turn | both | P1 | Every button | Turn buttons do nothing unless a house rule is on (FC-030, FC-069) |
-| J-40 Modify a starship | both | P1 | Open | An internal code instead of a list, or an Asset Bay whose buttons are dead (FC-031, FC-032, FC-066) |
+| J-38 Fly a ship through a turn | both | P1 | Every button | Turn buttons do nothing unless a house rule is on (FC-030, FC-069, FC-078) |
+| J-40 Modify a starship | both | P1 | Open | An internal code instead of a list, an Asset Bay whose buttons are dead, or a sheet panel that refuses everything (FC-031, FC-032, FC-066, FC-078, FC-079) |
 | J-41 Buy a vehicle | player | P1 | New or Used | "Cannot be purchased right now" (FC-041, FC-027) |
 | J-43 Buy a droid | player | P1 | Create actor | Refused by default (FC-027) |
 | J-44 Modify a droid | both | P1 | Install | Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet (FC-028, FC-023, FC-066, FC-076, FC-077) |

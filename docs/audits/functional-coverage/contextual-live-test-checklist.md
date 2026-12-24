@@ -102,3 +102,12 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-94 | Modify a droid | droid with size and owner recorded | owning player | None: the Garage run as its own window: Install | System installed, paid for and usable |  |  |  |
 | C-95 | Play a game | two characters | GM | Games, credit wagers on: Buy in, settle, refund | Game played to a result, stakes settled once |  |  |  |
 | C-96 | Play a game | two characters | player who owns one of them | Games, credit wagers on: Buy in | Game played to a result, stakes settled once |  |  |  |
+| C-97 | Create a character | character, Near-Human | owning player | Home > Training: Customize Near-Human, Select | A level 1 actor with its choices, hit points and credits, still there after a reload |  |  |  |
+| C-98 | Modify a starship | published ship | owning player | Vehicle > Stats: Begin installation | System installed, paid for and used |  |  |  |
+| C-99 | Modify a starship | published ship | GM | Vehicle > Stats: Begin, Install instantly | System installed, paid for and used |  |  |  |
+| C-100 | Modify a starship | published ship | GM | None: the installation service run directly: Install | System installed, paid for and used |  |  |  |
+| C-101 | Supply and arm a ship | ship with an added launcher | GM for the recorded owner | None: the ammunition service run directly: Buy ammunition | Stores updated and paid for |  |  |  |
+| C-102 | Review, reverse or repair transactions | character | GM, FC-038 lifted | Datapad > Store > Transactions: Rollback | Reversal leaves both sides right |  |  |  |
+| C-103 | Play a game | character | owning player, FC-026 lifted | Games, credit wagers on: Hintaro with a stake | Game played to a result, stakes settled once |  |  |  |
+| C-104 | Play a game | character | owning player, FC-026 lifted | Games, credit wagers on: Sabacc or Pazaak with a stake | Game played to a result, stakes settled once |  |  |  |
+| C-105 | Play a game | character | owning player, FC-026 lifted | Games, credit wagers on: Dejarik with a stake | Game played to a result, stakes settled once |  |  |  |

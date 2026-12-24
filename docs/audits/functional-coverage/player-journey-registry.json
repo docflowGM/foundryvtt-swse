@@ -50,7 +50,8 @@
    "who": "player",
    "initialEntry": "Home > Training",
    "applications": [
-    "Character creation"
+    "Character creation",
+    "Builder on the sheet"
    ],
    "functionIds": [
     "CHR-open",
@@ -115,15 +116,18 @@
    "failingStage": null,
    "playerExperience": "Completes",
    "confirmedBroken": [
-    "FC-046"
+    "FC-046",
+    "FC-080"
    ],
-   "unverified": "Unspent skill training; editing after a mistake",
+   "unverified": "Unspent skill training; editing after a mistake. Near-Human is recorded as a separate route",
    "reproduction": [
-    "Player walks through character creation, then rolls an ability check."
+    "Player walks through character creation, then rolls an ability check.",
+    "New character, Species, Near-Human, Select, Darkvision: the builder goes blank. With the helper supplied in the test copy, the trait shows, then the sacrifice does not register and Next stays off."
    ],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
    "contexts": [
-    "C-43"
+    "C-43",
+    "C-97"
    ]
   },
   {
@@ -1803,15 +1807,17 @@
     "VEH-stations: Station added and edited."
    ],
    "failingStage": null,
-   "playerExperience": "Assigning, firing and rolling damage work",
+   "playerExperience": "Assigning, firing and rolling damage work. A shot at a ship is checked against the wrong defense",
    "confirmedBroken": [
     "FC-005",
-    "FC-053"
+    "FC-053",
+    "FC-078"
    ],
-   "unverified": "Damage applied to a ship",
+   "unverified": "Damage applied to a ship from its card",
    "reproduction": [
     "Running an action from the browser on a character and on a ship, as player and as GM: \"SWSECombat.runCombatAction is not a function\". The window itself also opens empty (FC-057).",
-    "Roll a skill: \"DC null\". Roll a full attack: \"&nbsp;\" is visible."
+    "Roll a skill: \"DC null\". Roll a full attack: \"&nbsp;\" is visible.",
+    "Pistol at the Wayfarer (sheet Reflex 12): the attack card says Target 1, Margin +22. Attack value against sheet value: X-wing 11 and 18, AT-AT 1 and 16, Star Destroyer 2 and 18, 74-Z speeder bike 16 and 16."
    ],
    "classification": "BEHAVIORALLY_SUPPORTED",
    "contexts": [
@@ -1861,12 +1867,14 @@
    "playerExperience": "Turn buttons do nothing unless a house rule is on",
    "confirmedBroken": [
     "FC-030",
-    "FC-069"
+    "FC-069",
+    "FC-078"
    ],
-   "unverified": "Torpedoes at ships, mines, bombs",
+   "unverified": "A torpedo at a ship; mines and bombs from the sheet",
    "reproduction": [
     "GM presses Advance Phase, Start Turn, Coordinate Fire, Evasive Action, power − and Repair: no change and no message for any of them.",
-    "X-wing, GM configures the launcher, target a character, press Fire Weapon."
+    "X-wing, GM configures the launcher, target a character, press Fire Weapon.",
+    "Pistol at the Wayfarer (sheet Reflex 12): the attack card says Target 1, Margin +22. Attack value against sheet value: X-wing 11 and 18, AT-AT 1 and 16, Star Destroyer 2 and 18, 74-Z speeder bike 16 and 16."
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": [
@@ -1907,22 +1915,25 @@
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "VEH-ammo: GM sets up the launcher; the recorded owner buys a torpedo: 800 credits once, one in reserve. Someone who is not the recorded owner cannot buy.",
+    "VEH-ammo: GM sets up a launcher the ship came with; the recorded owner buys a torpedo: 800 credits once, one in reserve. Someone who is not the recorded owner cannot buy.",
     "VEH-logistics: Some stores change."
    ],
    "failingStage": null,
-   "playerExperience": "The recorded owner can buy torpedoes. Fuel and supplies stay off until the GM sets them up",
+   "playerExperience": "The recorded owner can buy torpedoes. None can be bought for an added launcher. Fuel and supplies stay off until the GM sets them up",
    "confirmedBroken": [
-    "FC-042"
+    "FC-042",
+    "FC-081"
    ],
    "unverified": "Fuel, supplies, loading",
    "reproduction": [
-    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. With more items the checkout button leaves the screen (FC-073)."
+    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. With more items the checkout button leaves the screen (FC-073).",
+    "Install a Proton Torpedo Launcher, buy three torpedoes, twice: 897,500 to 895,100 to 892,700 credits, no ammunition."
    ],
    "classification": "BEHAVIORALLY_SUPPORTED",
    "contexts": [
     "C-07",
-    "C-86"
+    "C-86",
+    "C-101"
    ]
   },
   {
@@ -1944,7 +1955,8 @@
    ],
    "requiredPermissions": [
     "GM",
-    "Owner"
+    "Owner",
+    "Ownership record"
    ],
    "gmParticipation": "None needed",
    "expectedFinalState": "System installed, paid for and used",
@@ -1957,28 +1969,35 @@
     "Not executed"
    ],
    "persistence": [],
-   "evidenceLevel": 2,
+   "evidenceLevel": 3,
    "evidence": [
-    "VEH-shipyard: Refuses the published ship with an internal code.",
+    "VEH-shipyard: The service, run directly, installs, charges and changes the sheet. Both screens refuse every system.",
     "SOC-asset-bay: Home tiles open it for a character who owns a ship or droid, and it lists them."
    ],
    "failingStage": "Open",
-   "playerExperience": "An internal code instead of a list, or an Asset Bay whose buttons are dead",
+   "playerExperience": "An internal code instead of a list, an Asset Bay whose buttons are dead, or a sheet panel that refuses everything",
    "confirmedBroken": [
     "FC-031",
     "FC-032",
-    "FC-066"
+    "FC-066",
+    "FC-078",
+    "FC-079"
    ],
    "unverified": null,
    "reproduction": [
     "GM opens the Shipyard from a published YT-1300: profile unavailable, no systems, Apply disabled.",
     "GM presses Save on the vehicle sheet: refused as UNIVERSAL_VEHICLE_SOURCE_INVALID, no message.",
-    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits."
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits.",
+    "Pistol at the Wayfarer (sheet Reflex 12): the attack card says Target 1, Margin +22. Attack value against sheet value: X-wing 11 and 18, AT-AT 1 and 16, Star Destroyer 2 and 18, 74-Z speeder bike 16 and 16.",
+    "Vehicle > Stats, choose a system, Begin installation as the player, or install instantly as the GM with a reason. Nothing is charged."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
    "contexts": [
     "C-18",
-    "C-68"
+    "C-68",
+    "C-98",
+    "C-99",
+    "C-100"
    ]
   },
   {
@@ -2503,7 +2522,8 @@
    "who": "gm",
    "initialEntry": "Datapad > Store",
    "applications": [
-    "Repair Cockpit"
+    "Repair Cockpit",
+    "Confirmation"
    ],
    "functionIds": [
     "STO-dashboard",
@@ -2520,6 +2540,7 @@
    "expectedFinalState": "Reversal leaves both sides right",
    "stateChanges": [],
    "failureOutcomes": [
+    "Refused and nothing changed",
     "Not executed"
    ],
    "cancelOutcomes": [
@@ -2528,7 +2549,7 @@
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "STO-dashboard: Screen draws while empty.",
+    "STO-dashboard: Screen draws while empty. With FC-038 lifted, Rollback returns 40 credits, removes both items and is not offered again. A player is refused.",
     "STO-repair: A failed credit transfer and a failed item transfer both appear with the reason. Mark Reconciled clears them."
    ],
    "failingStage": "Open",
@@ -2540,7 +2561,7 @@
     "FC-064",
     "FC-070"
    ],
-   "unverified": "Reversal itself",
+   "unverified": "A reversal after the item was sold or used",
    "reproduction": [
     "Seen whenever a multi-step change was refused part way, for example a player building a follower with Create New Actors granted.",
     "Player buys one item, then the GM opens Store on the datapad: the screen fails to draw.",
@@ -2549,7 +2570,8 @@
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
    "contexts": [
-    "C-93"
+    "C-93",
+    "C-102"
    ]
   },
   {
@@ -2874,26 +2896,31 @@
    "evidence": [
     "GAM-lobby: The GM client creates the table and the player receives it.",
     "GAM-pazaak: With FC-026 relaxed: deck locked, dealt, Stand works.",
-    "GAM-sabacc: With FC-026 relaxed: bet, draw and stand work.",
+    "GAM-sabacc: With FC-026 relaxed: bet, draw and stand work. Stake taken once.",
     "GAM-dejarik: With FC-026 relaxed: played to a result.",
-    "GAM-hintaro: With FC-026 relaxed: played to a result."
+    "GAM-hintaro: With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once."
    ],
    "failingStage": "Open the table",
-   "playerExperience": "Table starts, but nothing leads to it. Sabacc also locks up",
+   "playerExperience": "Table starts, but nothing leads to it. Sabacc also locks up. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored",
    "confirmedBroken": [
     "FC-026",
-    "FC-056"
+    "FC-056",
+    "FC-082"
    ],
-   "unverified": "Stakes; a finished Pazaak game",
+   "unverified": "A finished Pazaak game; two people at one table",
    "reproduction": [
     "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
-    "Seen in 3 of 4 games, with FC-026 relaxed so the table could open."
+    "Seen in 3 of 4 games, with FC-026 relaxed so the table could open.",
+    "Turn on credit wagers, set up Dejarik with a buy-in, start: credits unchanged, stake mode none."
    ],
    "classification": "BLOCKED_BY_MISSING_UI",
    "contexts": [
     "C-48",
     "C-95",
-    "C-96"
+    "C-96",
+    "C-103",
+    "C-104",
+    "C-105"
    ]
   },
   {

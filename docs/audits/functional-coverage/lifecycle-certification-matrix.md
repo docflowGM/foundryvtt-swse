@@ -13,7 +13,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | CHR-open | Start character creation | 3 | DEFECT_CONFIRMED | Home > Training opens character creation for a player. | Opens player creation for followers too. | FC-004, FC-043 | J-01 |
 | CHR-resume | Resume or restart an unfinished draft | 3 | INTEGRATION_SUPPORTED | Draft reopened at the same step. | Closing Foundry itself was not run. |  | J-02 |
 | CHR-navigate | Move between steps and steer the browser panels | 3 | DEFECT_CONFIRMED | All 11 steps walked with Next, from opening to summary. | Skills allows Next with training left. | FC-046 | J-01 |
-| CHR-species | Choose species, variant and Near-Human traits | 3 | INTEGRATION_SUPPORTED | Species chosen and present after reload. | Console reports a missing item on each redraw. |  | J-01 |
+| CHR-species | Choose species, variant and Near-Human traits | 3 | DEFECT_CONFIRMED | Species chosen and present after reload. | Console reports a missing item on each redraw. Near-Human cannot be finished. | FC-080 | J-01 |
 | CHR-attributes | Set ability scores | 3 | DEFECT_CONFIRMED | Scores assigned and locked, kept after reload. | Asking the GM for another method is expected to fail for a player (FC-025); not run. | FC-046 | J-01 |
 | CHR-class | Choose a class | 3 | INTEGRATION_SUPPORTED | Class item granted at the end. |  |  | J-01 |
 | CHR-survey | Answer the mentor survey | 2 | BEHAVIORALLY_SUPPORTED | Skip Interview moves on. | Answering it was not run. |  | J-01 |
@@ -130,14 +130,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
 | VEH-crew | Assign and remove crew | 3 | INTEGRATION_SUPPORTED | Owner assigns a crew member and it is kept. |  |  | J-37 |
-| VEH-crew-action | Act from a crew station | 3 | DEFECT_CONFIRMED | Fire Weapon rolls the attack for player and GM; a hit gives a damage roll with the weapon multiplier. | A hit rolled at a ship was not applied from its chat card; damage applied directly works. | FC-053 | J-37 |
+| VEH-crew-action | Act from a crew station | 3 | DEFECT_CONFIRMED | Fire Weapon rolls the attack for player and GM; a hit gives a damage roll with the weapon multiplier. | A hit rolled at a ship was not applied from its chat card; damage applied directly works. Attacks on ships use the wrong defense. | FC-053, FC-078 | J-37 |
 | VEH-stations | Define custom stations | 3 | INTEGRATION_SUPPORTED | Station added and edited. | Reload not checked. |  | J-37 |
 | VEH-phase | Run the turn phase, orders and maneuvers | 2 | DEFECT_CONFIRMED | Works for the GM with the house rules on. | Does nothing, silently, with them off. | FC-030 | J-38 |
 | VEH-power | Shields, power and subsystem repair | 2 | DEFECT_CONFIRMED | Works for the GM with the house rules on. | Does nothing, silently, with them off. | FC-030 | J-38 |
-| VEH-ammo | Buy, grant and configure ammunition and fire mode | 3 | DEFECT_CONFIRMED | GM sets up the launcher; the recorded owner buys a torpedo: 800 credits once, one in reserve. Someone who is not the recorded owner cannot buy. | Loading it was not run. The shortcut opens the older Store. | FC-042 | J-39 |
+| VEH-ammo | Buy, grant and configure ammunition and fire mode | 3 | DEFECT_CONFIRMED | GM sets up a launcher the ship came with; the recorded owner buys a torpedo: 800 credits once, one in reserve. Someone who is not the recorded owner cannot buy. | Fails for an added launcher. The shortcut opens the older Store. | FC-042, FC-081 | J-39 |
 | VEH-logistics | Track fuel, supplies and occupants | 2 | BEHAVIORALLY_SUPPORTED | Some stores change. | Purchase with approval not finished. |  | J-39 |
-| VEH-ordnance | Mines, ion bombs and interdiction | 2 | DEFECT_CONFIRMED | Launcher configured and loaded. A torpedo at a character is refused and nothing is spent. | A torpedo at a ship, mines and bombs not run. | FC-069 | J-38 |
-| VEH-shipyard | Modify a ship in the shipyard | 2 | DEFECT_CONFIRMED | Refuses the published ship with an internal code. |  | FC-031, FC-032 | J-40 |
+| VEH-ordnance | Mines, ion bombs and interdiction | 2 | DEFECT_CONFIRMED | Launcher configured and loaded. A torpedo at a character is refused and nothing is spent. | With ammunition supplied by the test: a mine hits both ships in range and cannot go off twice; an ion bomb is refused in space and hits in atmosphere. A torpedo attack at a ship not finished. Run in code, not from the sheet. | FC-069, FC-078, FC-081 | J-38 |
+| VEH-shipyard | Modify a ship in the shipyard | 3 | DEFECT_CONFIRMED | The service, run directly, installs, charges and changes the sheet. Both screens refuse every system. | Installed defense does not affect attackers. Weapon mount dialog not finished. | FC-031, FC-032, FC-078, FC-079 | J-40 |
 | VEH-import | Import a vehicle stat block | 2 | BEHAVIORALLY_SUPPORTED | The button is drawn but always disabled. |  | FC-018 | J-42 |
 
 ## Droids and customization
@@ -157,7 +157,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | STO-buy | Fill a cart and check out | 3 | DEFECT_CONFIRMED | Charged once even on three quick clicks, delivered once. Return to cart costs nothing. Too expensive is refused. | Vehicles refused, also for the GM. Droids need Create New Actors. | FC-025, FC-027, FC-041 | J-41, J-43, J-46, J-47 |
 | STO-sell | Sell an item | 3 | DEFECT_CONFIRMED | With Modify World Settings: request stored, GM appraises 180, paid once, item gone. | Refused silently by default. | FC-025 | J-48 |
 | STO-approve | Approve, price or refuse store requests | 3 | DEFECT_CONFIRMED | GM approves and denies a sale, with receipt. | Approvals screen says the queue is clear. | FC-025, FC-039 | J-47, J-48 |
-| STO-dashboard | Review and reverse transactions | 2 | DEFECT_CONFIRMED | Screen draws while empty. | Fails to draw after the first transaction; category switches do not save. | FC-021, FC-037, FC-038, FC-064 | J-51 |
+| STO-dashboard | Review and reverse transactions | 3 | DEFECT_CONFIRMED | Screen draws while empty. With FC-038 lifted, Rollback returns 40 credits, removes both items and is not offered again. A player is refused. | Fails to draw after the first transaction; category switches do not save. | FC-021, FC-037, FC-038, FC-064 | J-51 |
 | STO-repair | Repair stuck trades and game escrow | 3 | INTEGRATION_SUPPORTED | A failed credit transfer and a failed item transfer both appear with the reason. Mark Reconciled clears them. | It only clears the entry; it moves no credits or items. |  | J-51 |
 | STO-receipt | Receive credit receipts in chat | 2 | BEHAVIORALLY_SUPPORTED | Purchase receipt posted. |  | FC-020 | J-46 |
 
@@ -181,10 +181,10 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
 | GAM-lobby | Start, join and close games | 3 | DEFECT_CONFIRMED | The GM client creates the table and the player receives it. | The lobby shows no active table and no Resume. | FC-026 | J-58 |
-| GAM-pazaak | Play Pazaak | 2 | DEFECT_CONFIRMED | With FC-026 relaxed: deck locked, dealt, Stand works. | Seen waiting for the opponent after 2.5 seconds; the opponent may take 5. No finished game. | FC-026 | J-58 |
-| GAM-sabacc | Play Sabacc | 2 | DEFECT_CONFIRMED | With FC-026 relaxed: bet, draw and stand work. | Locks up after Stand or Pass. | FC-026, FC-056 | J-58 |
-| GAM-dejarik | Play Dejarik | 3 | DEFECT_CONFIRMED | With FC-026 relaxed: played to a result. | Stakes not checked. | FC-026 | J-58 |
-| GAM-hintaro | Play Hintaro | 3 | DEFECT_CONFIRMED | With FC-026 relaxed: played to a result. | Stakes not checked. | FC-026 | J-58 |
+| GAM-pazaak | Play Pazaak | 2 | DEFECT_CONFIRMED | With FC-026 relaxed: deck locked, dealt, Stand works. | No finished game after 12 turns of waiting. Stake taken once; Cancel returns it. | FC-026 | J-58 |
+| GAM-sabacc | Play Sabacc | 2 | DEFECT_CONFIRMED | With FC-026 relaxed: bet, draw and stand work. Stake taken once. | Locks up after Stand or Pass; Cancel returns the stake. | FC-026, FC-056 | J-58 |
+| GAM-dejarik | Play Dejarik | 3 | DEFECT_CONFIRMED | With FC-026 relaxed: played to a result. | The stake offered is ignored. | FC-026, FC-082 | J-58 |
+| GAM-hintaro | Play Hintaro | 3 | DEFECT_CONFIRMED | With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once. | Two people at one table. | FC-026 | J-58 |
 
 ## GM tools
 

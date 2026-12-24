@@ -2834,6 +2834,287 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": []
+  },
+  {
+   "contextId": "C-97",
+   "journeyId": "J-01",
+   "actorType": "character, Near-Human",
+   "actingUserRole": "owning player",
+   "entryApplication": "Home > Training",
+   "entryControl": "Customize Near-Human, Select",
+   "launchedApplication": "Builder on the sheet",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_UI",
+   "evidenceLevel": 3,
+   "actualFinalState": "Builder empties or stops responding; Next stays off",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-080"
+   ],
+   "canonicalWorkflow": "Create a character",
+   "transactionAuthority": [
+    "scripts/apps/progression-framework/chargen-shell.js",
+    "scripts/apps/progression-framework/shell/progression-shell.js",
+    "scripts/apps/progression-framework/steps/species-step.js",
+    "scripts/apps/progression-framework/steps/attribute-step.js",
+    "scripts/apps/progression-framework/steps/class-step.js",
+    "scripts/apps/progression-framework/steps/mentor-survey-step.js",
+    "scripts/apps/progression-framework/steps/background-step.js",
+    "scripts/apps/progression-framework/steps/skills-step.js",
+    "scripts/apps/progression-framework/steps/language-step.js",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js"
+   ],
+   "expectedFinalState": "A level 1 actor with its choices, hit points and credits, still there after a reload",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "New character, Species, Near-Human, Select, Darkvision: the builder goes blank. With the helper supplied in the test copy, the trait shows, then the sacrifice does not register and Next stays off."
+   ]
+  },
+  {
+   "contextId": "C-98",
+   "journeyId": "J-40",
+   "actorType": "published ship",
+   "actingUserRole": "owning player",
+   "entryApplication": "Vehicle > Stats",
+   "entryControl": "Begin installation",
+   "launchedApplication": "None",
+   "payingActor": "owner",
+   "receivingActor": "vehicle",
+   "requiredPermissions": "Ownership record",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "All 43 systems refused with a raw code; nothing charged",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-079"
+   ],
+   "canonicalWorkflow": "Modify a starship",
+   "transactionAuthority": [
+    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/ui/shell/AssetBaySurfaceService.js"
+   ],
+   "expectedFinalState": "System installed, paid for and used",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Vehicle > Stats, choose a system, Begin installation as the player, or install instantly as the GM with a reason. Nothing is charged."
+   ]
+  },
+  {
+   "contextId": "C-99",
+   "journeyId": "J-40",
+   "actorType": "published ship",
+   "actingUserRole": "GM",
+   "entryApplication": "Vehicle > Stats",
+   "entryControl": "Begin, Install instantly",
+   "launchedApplication": "None",
+   "payingActor": "owner",
+   "receivingActor": "vehicle",
+   "requiredPermissions": "GM",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Refused with the same code after a reason is given",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-079"
+   ],
+   "canonicalWorkflow": "Modify a starship",
+   "transactionAuthority": [
+    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/ui/shell/AssetBaySurfaceService.js"
+   ],
+   "expectedFinalState": "System installed, paid for and used",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Vehicle > Stats, choose a system, Begin installation as the player, or install instantly as the GM with a reason. Nothing is charged."
+   ]
+  },
+  {
+   "contextId": "C-100",
+   "journeyId": "J-40",
+   "actorType": "published ship",
+   "actingUserRole": "GM",
+   "entryApplication": "None: the installation service run directly",
+   "entryControl": "Install",
+   "launchedApplication": "None",
+   "payingActor": "owner",
+   "receivingActor": "vehicle",
+   "requiredPermissions": "GM",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Paid once and saved; sheet Reflex 12 to 16, attackers still use 1",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-078"
+   ],
+   "canonicalWorkflow": "Modify a starship",
+   "transactionAuthority": [
+    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/ui/shell/AssetBaySurfaceService.js"
+   ],
+   "expectedFinalState": "System installed, paid for and used",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Pistol at the Wayfarer (sheet Reflex 12): the attack card says Target 1, Margin +22. Attack value against sheet value: X-wing 11 and 18, AT-AT 1 and 16, Star Destroyer 2 and 18, 74-Z speeder bike 16 and 16."
+   ]
+  },
+  {
+   "contextId": "C-101",
+   "journeyId": "J-39",
+   "actorType": "ship with an added launcher",
+   "actingUserRole": "GM for the recorded owner",
+   "entryApplication": "None: the ammunition service run directly",
+   "entryControl": "Buy ammunition",
+   "launchedApplication": "None",
+   "payingActor": "character",
+   "receivingActor": "launcher reserve",
+   "requiredPermissions": "Ownership record",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "Always fails; on localhost the credits are lost",
+   "defectKinds": "CONTEXT_PAYMENT_MISMATCH",
+   "confirmedBlockers": [
+    "FC-081",
+    "FC-070"
+   ],
+   "canonicalWorkflow": "Supply and arm a ship",
+   "transactionAuthority": [
+    "scripts/engine/vehicles/vehicle-ammunition-service.js",
+    "scripts/engine/vehicles/vehicle-logistics-service.js"
+   ],
+   "expectedFinalState": "Stores updated and paid for",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Install a Proton Torpedo Launcher, buy three torpedoes, twice: 897,500 to 895,100 to 892,700 credits, no ammunition.",
+    "Buy a 15 credit club while the emulated server refuses to create the item. localhost: 5,000 to 4,985, no item; the retry then charges again. Other address: back to 5,000, message \"Transaction failed and rollback failed\". Existing tests use a stand-in for the actor engine, so they cannot see this."
+   ]
+  },
+  {
+   "contextId": "C-102",
+   "journeyId": "J-51",
+   "actorType": "character",
+   "actingUserRole": "GM, FC-038 lifted",
+   "entryApplication": "Datapad > Store > Transactions",
+   "entryControl": "Rollback",
+   "launchedApplication": "Confirmation",
+   "payingActor": "the Store",
+   "receivingActor": "character",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "4,960 to 5,000, both items removed, not offered again",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Review, reverse or repair transactions",
+   "transactionAuthority": [
+    "scripts/engine/store/rollback-settlement.js",
+    "scripts/ui/shell/gm/GMTradeConsoleSurfaceService.js"
+   ],
+   "expectedFinalState": "Reversal leaves both sides right",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-103",
+   "journeyId": "J-58",
+   "actorType": "character",
+   "actingUserRole": "owning player, FC-026 lifted",
+   "entryApplication": "Games, credit wagers on",
+   "entryControl": "Hintaro with a stake",
+   "launchedApplication": "Table",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "50 taken, 30 paid out, settled once",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Play a game",
+   "transactionAuthority": [
+    "scripts/ui/shell/GamesSurfaceController.js",
+    "scripts/games/games/pazaak/pazaak-engine.js",
+    "scripts/games/games/sabacc/sabacc-engine.js",
+    "scripts/games/games/dejarik/dejarik-engine.js",
+    "scripts/games/games/hintaro/hintaro-engine.js"
+   ],
+   "expectedFinalState": "Game played to a result, stakes settled once",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-104",
+   "journeyId": "J-58",
+   "actorType": "character",
+   "actingUserRole": "owning player, FC-026 lifted",
+   "entryApplication": "Games, credit wagers on",
+   "entryControl": "Sabacc or Pazaak with a stake",
+   "launchedApplication": "Table",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BEHAVIORALLY_SUPPORTED",
+   "evidenceLevel": 3,
+   "actualFinalState": "50 taken, no finished game, Cancel returns 50",
+   "defectKinds": "",
+   "confirmedBlockers": [
+    "FC-056"
+   ],
+   "canonicalWorkflow": "Play a game",
+   "transactionAuthority": [
+    "scripts/ui/shell/GamesSurfaceController.js",
+    "scripts/games/games/pazaak/pazaak-engine.js",
+    "scripts/games/games/sabacc/sabacc-engine.js",
+    "scripts/games/games/dejarik/dejarik-engine.js",
+    "scripts/games/games/hintaro/hintaro-engine.js"
+   ],
+   "expectedFinalState": "Game played to a result, stakes settled once",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Seen in 3 of 4 games, with FC-026 relaxed so the table could open."
+   ]
+  },
+  {
+   "contextId": "C-105",
+   "journeyId": "J-58",
+   "actorType": "character",
+   "actingUserRole": "owning player, FC-026 lifted",
+   "entryApplication": "Games, credit wagers on",
+   "entryControl": "Dejarik with a stake",
+   "launchedApplication": "Table",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Buy-in shown, nothing staked",
+   "defectKinds": "CONTEXT_PAYMENT_MISMATCH",
+   "confirmedBlockers": [
+    "FC-082"
+   ],
+   "canonicalWorkflow": "Play a game",
+   "transactionAuthority": [
+    "scripts/ui/shell/GamesSurfaceController.js",
+    "scripts/games/games/pazaak/pazaak-engine.js",
+    "scripts/games/games/sabacc/sabacc-engine.js",
+    "scripts/games/games/dejarik/dejarik-engine.js",
+    "scripts/games/games/hintaro/hintaro-engine.js"
+   ],
+   "expectedFinalState": "Game played to a result, stakes settled once",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Turn on credit wagers, set up Dejarik with a buy-in, start: credits unchanged, stake mode none."
+   ]
   }
  ]
 }

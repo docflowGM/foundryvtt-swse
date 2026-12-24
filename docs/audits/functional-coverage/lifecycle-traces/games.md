@@ -41,7 +41,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 6 test files run its authority, 0 only read its source |
-| Still open | Seen waiting for the opponent after 2.5 seconds; the opponent may take 5. No finished game. |
+| Still open | No finished game after 12 turns of waiting. Stake taken once; Cancel returns it. |
 | Findings | FC-026 |
 
 ## GAM-sabacc: Play Sabacc
@@ -55,13 +55,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/games/games/sabacc/sabacc-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | With FC-026 relaxed: bet, draw and stand work. |
+| Success | With FC-026 relaxed: bet, draw and stand work. Stake taken once. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 4 test files run its authority, 1 only read its source |
-| Still open | Locks up after Stand or Pass. |
+| Still open | Locks up after Stand or Pass; Cancel returns the stake. |
 | Findings | FC-026, FC-056 |
 
 ## GAM-dejarik: Play Dejarik
@@ -81,8 +81,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 6 test files run its authority, 0 only read its source |
-| Still open | Stakes not checked. |
-| Findings | FC-026 |
+| Still open | The stake offered is ignored. |
+| Findings | FC-026, FC-082 |
 
 ## GAM-hintaro: Play Hintaro
 
@@ -95,11 +95,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/games/games/hintaro/hintaro-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | With FC-026 relaxed: played to a result. |
+| Success | With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 4 test files run its authority, 1 only read its source |
-| Still open | Stakes not checked. |
+| Still open | Two people at one table. |
 | Findings | FC-026 |
