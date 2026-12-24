@@ -15,14 +15,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/rolls/skills.js`, `scripts/engine/skills/skill-resolution-layer.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Dialog, roll and chat card. |
+| Success | Dialog, roll and chat card. The total is right. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 4 test files run its authority, 22 only read its source |
-| Still open | Card says "DC null". |
-| Findings | FC-046 |
+| Still open | With no target number the card always says Success. |
+| Findings | FC-046, FC-093 |
 
 ## SKL-use: Use a trained or special skill use
 
@@ -35,14 +35,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/utils/skill-use-filter.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | First Aid rolls 24 against DC 15 for player and GM. Nothing is healed or used up. |
-| Refusal | Not executed |
+| Success | All 159 skill uses pressed: each posts a roll and changes nothing else. |
+| Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 5 test files run its authority, 4 only read its source |
-| Still open | Buttons have no label. Other skill uses. |
-| Findings | FC-026, FC-090 |
+| Still open | Buttons have no label. |
+| Findings | FC-026, FC-090, FC-093 |
 
 ## SKL-browse: Filter, sort, favorite and expand skills
 

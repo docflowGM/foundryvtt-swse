@@ -676,12 +676,15 @@
     "scripts/ui/shell/SettingsSurfaceController.js",
     "scripts/ui/shell/ShellHost.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Choice kept",
    "stateChanges": [],
    "failureOutcomes": [
-    "Not executed"
+    "Not executed",
+    "Refused and nothing changed"
    ],
    "cancelOutcomes": [
     "Not executed"
@@ -690,19 +693,24 @@
    "evidenceLevel": 2,
    "evidence": [
     "SHT-settings: Settings opens; presets are listed.",
-    "SHT-holopad: Home and every tile open."
+    "SHT-holopad: Home, Expand, Restore, Close, dragging and all eight resize edges work on character, NPC, droid and ship sheets, and the size is kept."
    ],
    "failingStage": "Theme picker",
-   "playerExperience": "Picker does not open; presets work",
+   "playerExperience": "Picker does not open; presets work. Minimize does nothing; the other window buttons work",
    "confirmedBroken": [
-    "FC-036"
+    "FC-036",
+    "FC-092"
    ],
-   "unverified": "Move and resize",
+   "unverified": null,
    "reproduction": [
-    "Player opens the theme picker: the render is refused."
+    "Player opens the theme picker: the render is refused.",
+    "Open any sheet and click the minus button, then double-click the top edge."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "contexts": []
+   "contexts": [
+    "C-113",
+    "C-114"
+   ]
   },
   {
    "journeyId": "J-14",
@@ -1046,23 +1054,25 @@
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "CMB-sheet-action: All 52 actions pressed outside a fight; six fail and several open an unrelated roll. 17 pressed in a fight; four fail to record.",
+    "CMB-sheet-action: All 52 actions pressed outside a fight and again in one. Outside, six fail and several open an unrelated roll; in a fight at least fourteen cannot be recorded.",
     "CMB-hud-browser: Opens empty; its action call fails for character and ship, player and GM.",
     "CMB-economy: Actions are spent, undone and restored on a new turn.",
     "CMB-reroll: Skill reroll works once and refuses a second use."
    ],
    "failingStage": "Execute",
-   "playerExperience": "Some fail, some roll something else. In a fight Aim, Reload, Second Wind and Switch Weapon Mode cannot be recorded",
+   "playerExperience": "Some fail, some roll something else. In a fight at least fourteen cannot be recorded",
    "confirmedBroken": [
     "FC-005",
     "FC-033",
-    "FC-086"
+    "FC-086",
+    "FC-093"
    ],
    "unverified": "Undo leaves a bonus behind; intent not established",
    "reproduction": [
     "Running an action from the browser on a character and on a ship, as player and as GM: \"SWSECombat.runCombatAction is not a function\". The window itself also opens empty (FC-057).",
     "Player presses Roll / Use on each of the 52 actions in turn.",
-    "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
+    "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100.",
+    "Skills > Stealth with a natural 1: total 6, \"Success\"."
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": [
@@ -1138,20 +1148,24 @@
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
+   "persistence": [
+    "CMB-grapple"
+   ],
    "evidenceLevel": 3,
    "evidence": [
-    "CMB-grapple: Grapple and Release post to chat.",
+    "CMB-grapple: Outside a fight Grapple and Release post to chat.",
     "CMB-target-effects: From the GM the condition moves one step."
    ],
    "failingStage": "Write to target",
-   "playerExperience": "Refused on a creature they do not own",
+   "playerExperience": "Refused on a creature they do not own. In a fight Grapple stops with an error first",
    "confirmedBroken": [
-    "FC-003"
+    "FC-003",
+    "FC-086"
    ],
    "unverified": "Each effect",
    "reproduction": [
-    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
+    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029).",
+    "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
    ],
    "classification": "BLOCKED_BY_PERMISSIONS",
    "contexts": []
@@ -1544,22 +1558,24 @@
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "SKL-roll: Dialog, roll and chat card.",
+    "SKL-roll: Dialog, roll and chat card. The total is right.",
     "SKL-browse: Filter reset, favorite and expand respond.",
     "SKL-ability: Changing the ability changes the total.",
     "SKL-custom: Created, listed and deleted. Roll stops with an error.",
     "SHT-ability-roll: Dialog, roll and chat card."
    ],
-   "failingStage": "Custom skill roll",
-   "playerExperience": "24 standard skills roll the total the sheet shows; the 25th, Mechanics, needs training. Custom skills cannot be rolled",
+   "failingStage": "Result card",
+   "playerExperience": "24 standard skills roll the right total; the 25th, Mechanics, needs training. With no target number the card always says Success. Custom skills cannot be rolled",
    "confirmedBroken": [
     "FC-046",
-    "FC-087"
+    "FC-087",
+    "FC-093"
    ],
    "unverified": "Effects from every feat and talent",
    "reproduction": [
     "Player walks through character creation, then rolls an ability check.",
-    "Skills > Add Custom Skill > Create Skill > Roll: console error, no card."
+    "Skills > Add Custom Skill > Create Skill > Roll: console error, no card.",
+    "Skills > Stealth with a natural 1: total 6, \"Success\"."
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": []
@@ -1579,13 +1595,14 @@
     "scripts/utils/skill-use-filter.js"
    ],
    "requiredPermissions": [
-    "Owner of the patient"
+    "Owner of the patient",
+    "Owner"
    ],
    "gmParticipation": "GM First Aid works",
    "expectedFinalState": "Patient regains hit points, supplies and time spent",
    "stateChanges": [],
    "failureOutcomes": [
-    "Not executed"
+    "Refused and nothing changed"
    ],
    "cancelOutcomes": [
     "Not executed"
@@ -1593,10 +1610,10 @@
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "SKL-use: First Aid rolls 24 against DC 15 for player and GM. Nothing is healed or used up."
+    "SKL-use: All 159 skill uses pressed: each posts a roll and changes nothing else."
    ],
    "failingStage": "After the roll",
-   "playerExperience": "The check succeeds and nothing follows: no healing and no Medpac used, for player and GM",
+   "playerExperience": "The check succeeds and nothing follows: no healing and no Medpac used, for player and GM. Surgery, Revivify and treating disease end the same way",
    "confirmedBroken": [
     "FC-090",
     "FC-003"
@@ -1608,7 +1625,8 @@
    ],
    "classification": "BROKEN_DOWNSTREAM_EFFECT",
    "contexts": [
-    "C-36"
+    "C-36",
+    "C-117"
    ]
   },
   {
@@ -1910,22 +1928,26 @@
     "VEH-ordnance: Launcher configured and loaded. A torpedo at a character is refused and nothing is spent."
    ],
    "failingStage": "Every button",
-   "playerExperience": "Turn buttons do nothing unless a house rule is on",
+   "playerExperience": "Turn buttons do nothing unless a house rule is on. Torpedoes, mines and bombs work once loaded",
    "confirmedBroken": [
     "FC-030",
     "FC-069",
-    "FC-078"
+    "FC-078",
+    "FC-081"
    ],
-   "unverified": "A torpedo at a ship; mines and bombs from the sheet",
+   "unverified": null,
    "reproduction": [
     "GM presses Advance Phase, Start Turn, Coordinate Fire, Evasive Action, power − and Repair: no change and no message for any of them.",
     "X-wing, GM configures the launcher, target a character, press Fire Weapon.",
-    "Pistol at the Wayfarer (sheet Reflex 12): the attack card says Target 1, Margin +22. Attack value against sheet value: X-wing 11 and 18, AT-AT 1 and 16, Star Destroyer 2 and 18, 74-Z speeder bike 16 and 16."
+    "Pistol at the Wayfarer (sheet Reflex 12): the attack card says Target 1, Margin +22. Attack value against sheet value: X-wing 11 and 18, AT-AT 1 and 16, Star Destroyer 2 and 18, 74-Z speeder bike 16 and 16.",
+    "Install a Proton Torpedo Launcher, buy three torpedoes, twice: 897,500 to 895,100 to 892,700 credits, no ammunition."
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": [
     "C-46",
-    "C-47"
+    "C-47",
+    "C-118",
+    "C-119"
    ]
   },
   {
@@ -2051,7 +2073,8 @@
     "C-68",
     "C-98",
     "C-99",
-    "C-100"
+    "C-100",
+    "C-120"
    ]
   },
   {
@@ -3002,7 +3025,8 @@
    "expectedFinalState": "Right people changed",
    "stateChanges": [],
    "failureOutcomes": [
-    "Not executed"
+    "Not executed",
+    "Refused and nothing changed"
    ],
    "cancelOutcomes": [
     "Not executed"
@@ -3011,7 +3035,7 @@
    "evidenceLevel": 3,
    "evidence": [
     "GMT-healing: 19 of 36 heal, damage, condition, stabilize, revive, ongoing and repair buttons changed the party; the rest asked for a choice or did nothing by rule.",
-    "GMT-datapad: Every datapad screen opened by its button."
+    "GMT-datapad: Every datapad screen opened by its button. Expand, drag, resize, Restore and Close work."
    ],
    "failingStage": "Rest",
    "playerExperience": "Rests report 0 recovered",
@@ -3024,7 +3048,9 @@
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": [
-    "C-37"
+    "C-37",
+    "C-115",
+    "C-116"
    ]
   },
   {

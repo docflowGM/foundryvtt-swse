@@ -3328,6 +3328,245 @@
    "reproductionSteps": [
     "Drag a weapon to the hotbar, target a creature, press it."
    ]
+  },
+  {
+   "contextId": "C-113",
+   "journeyId": "J-13",
+   "actorType": "character, NPC, droid, ship",
+   "actingUserRole": "GM or owning player",
+   "entryApplication": "Any actor sheet",
+   "entryControl": "Minimize, or double-click the top edge",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 2,
+   "actualFinalState": "Nothing changes",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-092"
+   ],
+   "canonicalWorkflow": "Change theme and settings",
+   "transactionAuthority": [
+    "scripts/ui/shell/SettingsSurfaceController.js",
+    "scripts/ui/shell/ShellHost.js"
+   ],
+   "expectedFinalState": "Choice kept",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Open any sheet and click the minus button, then double-click the top edge."
+   ]
+  },
+  {
+   "contextId": "C-114",
+   "journeyId": "J-13",
+   "actorType": "character, NPC, droid, ship",
+   "actingUserRole": "GM or owning player",
+   "entryApplication": "Any actor sheet",
+   "entryControl": "Home, Expand, Restore, Close, drag, resize",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BEHAVIORALLY_SUPPORTED",
+   "evidenceLevel": 2,
+   "actualFinalState": "All work; size and place kept after a redraw",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Change theme and settings",
+   "transactionAuthority": [
+    "scripts/ui/shell/SettingsSurfaceController.js",
+    "scripts/ui/shell/ShellHost.js"
+   ],
+   "expectedFinalState": "Choice kept",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-115",
+   "journeyId": "J-59",
+   "actorType": "none",
+   "actingUserRole": "GM",
+   "entryApplication": "Datapad",
+   "entryControl": "Minimize button",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "",
+   "requiredPermissions": "GM",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 2,
+   "actualFinalState": "Datapad redraws at full size",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-091"
+   ],
+   "canonicalWorkflow": "Heal, harm and rest the party",
+   "transactionAuthority": [
+    "scripts/holonet/subsystems/gm-combat-recovery-service.js",
+    "scripts/apps/gm-datapad.js"
+   ],
+   "expectedFinalState": "Right people changed",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "GM opens the Datapad and clicks the minus button: still 792 by 900. Double-click the top edge: 460 by 76."
+   ]
+  },
+  {
+   "contextId": "C-116",
+   "journeyId": "J-59",
+   "actorType": "none",
+   "actingUserRole": "GM",
+   "entryApplication": "Datapad",
+   "entryControl": "Double-click the top edge, Restore, Expand, drag, resize, Close",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "",
+   "requiredPermissions": "GM",
+   "completionStatus": "BEHAVIORALLY_SUPPORTED",
+   "evidenceLevel": 2,
+   "actualFinalState": "All work",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Heal, harm and rest the party",
+   "transactionAuthority": [
+    "scripts/holonet/subsystems/gm-combat-recovery-service.js",
+    "scripts/apps/gm-datapad.js"
+   ],
+   "expectedFinalState": "Right people changed",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-117",
+   "journeyId": "J-32",
+   "actorType": "character treating another",
+   "actingUserRole": "owning player",
+   "entryApplication": "Skills tab",
+   "entryControl": "Surgery, Revivify, Treat Disease, Repair and 154 more",
+   "launchedApplication": "Roll dialog",
+   "payingActor": "",
+   "receivingActor": "target",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Only a roll card",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-090",
+    "FC-093"
+   ],
+   "canonicalWorkflow": "Treat another character's injury",
+   "transactionAuthority": [
+    "scripts/utils/skill-use-filter.js"
+   ],
+   "expectedFinalState": "Patient regains hit points, supplies and time spent",
+   "requiredApproval": "GM First Aid works",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Target an ally at 10 of 40 hit points, Skills > Treat Injury > First Aid, roll 24: still 10.",
+    "Skills > Stealth with a natural 1: total 6, \"Success\"."
+   ]
+  },
+  {
+   "contextId": "C-118",
+   "journeyId": "J-38",
+   "actorType": "ship with a loaded launcher",
+   "actingUserRole": "GM",
+   "entryApplication": "Vehicle > Stats",
+   "entryControl": "Deploy a mine, Remove",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "scene",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "One mine placed, one round spent, removed again. The round was supplied by the test (FC-081)",
+   "defectKinds": "",
+   "confirmedBlockers": [
+    "FC-081"
+   ],
+   "canonicalWorkflow": "Fly a ship through a turn",
+   "transactionAuthority": [
+    "scripts/sheets/v2/vehicle-actor-sheet.js",
+    "scripts/engine/vehicles/vehicle-mine-service.js",
+    "scripts/engine/vehicles/vehicle-ion-bomb-service.js",
+    "scripts/engine/vehicles/vehicle-interdiction-service.js"
+   ],
+   "expectedFinalState": "Phase, power, shields and orders change",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Install a Proton Torpedo Launcher, buy three torpedoes, twice: 897,500 to 895,100 to 892,700 credits, no ammunition."
+   ]
+  },
+  {
+   "contextId": "C-119",
+   "journeyId": "J-38",
+   "actorType": "ship with a loaded launcher, in atmosphere",
+   "actingUserRole": "GM",
+   "entryApplication": "Vehicle > Stats",
+   "entryControl": "Drop an ion bomb",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "everyone in range",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Five targets, hit points changed, one round spent. The round was supplied by the test (FC-081)",
+   "defectKinds": "",
+   "confirmedBlockers": [
+    "FC-081"
+   ],
+   "canonicalWorkflow": "Fly a ship through a turn",
+   "transactionAuthority": [
+    "scripts/sheets/v2/vehicle-actor-sheet.js",
+    "scripts/engine/vehicles/vehicle-mine-service.js",
+    "scripts/engine/vehicles/vehicle-ion-bomb-service.js",
+    "scripts/engine/vehicles/vehicle-interdiction-service.js"
+   ],
+   "expectedFinalState": "Phase, power, shields and orders change",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Install a Proton Torpedo Launcher, buy three torpedoes, twice: 897,500 to 895,100 to 892,700 credits, no ammunition."
+   ]
+  },
+  {
+   "contextId": "C-120",
+   "journeyId": "J-40",
+   "actorType": "ship with a recorded owner",
+   "actingUserRole": "GM, service run directly",
+   "entryApplication": "None",
+   "entryControl": "Installation job, ship design project",
+   "launchedApplication": "None",
+   "payingActor": "character",
+   "receivingActor": "ship",
+   "requiredPermissions": "GM",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Both save at every step and charge once. The screens for them are dead",
+   "defectKinds": "CONTEXT_ENTRY_MISSING",
+   "confirmedBlockers": [
+    "FC-066",
+    "FC-031"
+   ],
+   "canonicalWorkflow": "Modify a starship",
+   "transactionAuthority": [
+    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/ui/shell/AssetBaySurfaceService.js"
+   ],
+   "expectedFinalState": "System installed, paid for and used",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits.",
+    "GM opens the Shipyard from a published YT-1300: profile unavailable, no systems, Apply disabled."
+   ]
   }
  ]
 }

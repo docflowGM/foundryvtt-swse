@@ -58,7 +58,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | SHT-languages | Add or remove a language | 2 | BEHAVIORALLY_SUPPORTED | Searched every tab: no control. |  | FC-016 | J-12 |
 | SHT-credits | Adjust credits on the sheet | 3 | INTEGRATION_SUPPORTED | GM entry accepted and kept. Player entry refused with a clear message. |  |  | J-49 |
 | SHT-settings | Open settings and pick a theme | 2 | DEFECT_CONFIRMED | Settings opens; presets are listed. | Theme picker cannot draw. | FC-036 | J-13 |
-| SHT-holopad | Use the holopad: home, overlays, drawers, move and resize | 2 | BEHAVIORALLY_SUPPORTED | Home and every tile open. | Move and resize not run. |  | J-13 |
+| SHT-holopad | Use the holopad: home, overlays, drawers, move and resize | 2 | DEFECT_CONFIRMED | Home, Expand, Restore, Close, dragging and all eight resize edges work on character, NPC, droid and ship sheets, and the size is kept. | Minimize does nothing. Size on opening needs a live look. | FC-092 | J-13 |
 | SHT-derived | Defenses, hit points and bonuses recalculate | 3 | INTEGRATION_SUPPORTED | Reflex changes when armor is worn; hit points change on level up. |  |  | J-08 |
 
 ## Combat
@@ -73,13 +73,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | CMB-roll-damage | Roll damage from the attack card | 3 | INTEGRATION_SUPPORTED | Damage card posted from the attack card. |  |  | J-14 |
 | CMB-apply-damage | Apply damage from the chat card | 3 | DEFECT_CONFIRMED | GM apply works and a second click is refused. A failed player click locks it, reproduced again. |  | FC-001, FC-003, FC-037 | J-17 |
 | CMB-reroll | Reroll an attack, skill check or Force power from chat | 3 | DEFECT_CONFIRMED | Skill reroll works once and refuses a second use. | Attack reroll can be repeated without limit. | FC-071 | J-20 |
-| CMB-sheet-action | Use a combat action from the Combat tab | 3 | DEFECT_CONFIRMED | All 52 actions pressed outside a fight; six fail and several open an unrelated roll. 17 pressed in a fight; four fail to record. | The rest in a fight. | FC-033, FC-086 | J-20 |
+| CMB-sheet-action | Use a combat action from the Combat tab | 3 | DEFECT_CONFIRMED | All 52 actions pressed outside a fight and again in one. Outside, six fail and several open an unrelated roll; in a fight at least fourteen cannot be recorded. |  | FC-033, FC-086, FC-093 | J-20 |
 | CMB-hud-browser | Use the Token HUD Combat Action Browser | 2 | DEFECT_CONFIRMED | Opens empty; its action call fails for character and ship, player and GM. |  | FC-005, FC-057 | J-20 |
 | CMB-economy | Track actions, undo and start a new round | 3 | DEFECT_CONFIRMED | Actions are spent, undone and restored on a new turn. | Undo leaves the Fight Defensively bonus. End Turn on the sheet does not advance the tracker. Which of these is intended is not established. | FC-086 | J-20 |
 | CMB-stance | Set cover, defensive mode, prone and Cover Allies | 2 | DEFECT_CONFIRMED | Cover, Prone and Normal write their state. | Fight Defensively and Full Defense are missing. With them restored, clicking left Reflex unchanged, and where the bonus applies was not established. | FC-026, FC-034 | J-19 |
 | CMB-second-wind | Catch a Second Wind and restore it | 3 | DEFECT_CONFIRMED | Outside a fight: heals once, refuses above half hit points and when used, resets. In a fight it is always refused. |  | FC-085, FC-086 | J-09 |
 | CMB-reactions | React to an attack | 3 | DEFECT_CONFIRMED | GM attacks; Block appears for the player, who answers with Use the Force; the result card is right. | A refused reaction gives no message (read). Only Block was run. | FC-053 | J-21 |
-| CMB-grapple | Grab, grapple, pin, trip and crush | 2 | DEFECT_CONFIRMED | Grapple and Release post to chat. | Effect on an unowned target refused for players. | FC-003 | J-22 |
+| CMB-grapple | Grab, grapple, pin, trip and crush | 2 | DEFECT_CONFIRMED | Outside a fight Grapple and Release post to chat. | In a fight Grapple, Escape and Grapple Check stop with an error. Effect on an unowned target refused for players. | FC-003, FC-086 | J-22 |
 | CMB-target-effects | Apply an effect or condition to another actor | 3 | DEFECT_CONFIRMED | From the GM the condition moves one step. | Refused for a player. | FC-003 | J-22 |
 | CMB-threshold | Damage threshold moves the condition track | 3 | INTEGRATION_SUPPORTED | A hit over the threshold moved the condition track. |  |  | J-17 |
 | CMB-recurring | Recurring damage ticks on the turn | 3 | INTEGRATION_SUPPORTED | Damage applied on the turn change. |  |  | J-23 |
@@ -103,8 +103,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
-| SKL-roll | Roll a skill check | 2 | DEFECT_CONFIRMED | Dialog, roll and chat card. | Card says "DC null". | FC-046 | J-31 |
-| SKL-use | Use a trained or special skill use | 3 | DEFECT_CONFIRMED | First Aid rolls 24 against DC 15 for player and GM. Nothing is healed or used up. | Buttons have no label. Other skill uses. | FC-026, FC-090 | J-32 |
+| SKL-roll | Roll a skill check | 2 | DEFECT_CONFIRMED | Dialog, roll and chat card. The total is right. | With no target number the card always says Success. | FC-046, FC-093 | J-31 |
+| SKL-use | Use a trained or special skill use | 3 | DEFECT_CONFIRMED | All 159 skill uses pressed: each posts a roll and changes nothing else. | Buttons have no label. | FC-026, FC-090, FC-093 | J-32 |
 | SKL-browse | Filter, sort, favorite and expand skills | 2 | BEHAVIORALLY_SUPPORTED | Filter reset, favorite and expand respond. |  |  | J-31 |
 | SKL-ability | Change the ability a skill uses | 3 | INTEGRATION_SUPPORTED | Changing the ability changes the total. |  |  | J-31 |
 | SKL-custom | Add, roll and delete custom skills | 2 | DEFECT_CONFIRMED | Created, listed and deleted. Roll stops with an error. |  | FC-087 | J-31 |
@@ -136,7 +136,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | VEH-power | Shields, power and subsystem repair | 2 | DEFECT_CONFIRMED | Works for the GM with the house rules on. | Does nothing, silently, with them off. | FC-030 | J-38 |
 | VEH-ammo | Buy, grant and configure ammunition and fire mode | 3 | DEFECT_CONFIRMED | GM sets up a launcher the ship came with; the recorded owner buys a torpedo: 800 credits once, one in reserve. Someone who is not the recorded owner cannot buy. | Fails for an added launcher. The shortcut opens the older Store. | FC-042, FC-081 | J-39 |
 | VEH-logistics | Track fuel, supplies and occupants | 3 | DEFECT_CONFIRMED | GM sets up the tank, supplies and occupants and records use; all kept after a reload. Every purchase fails. | Purchase with approval, behind that. | FC-084, FC-070 | J-39 |
-| VEH-ordnance | Mines, ion bombs and interdiction | 2 | DEFECT_CONFIRMED | Launcher configured and loaded. A torpedo at a character is refused and nothing is spent. | With ammunition supplied by the test: a mine hits both ships in range and cannot go off twice; an ion bomb is refused in space and hits in atmosphere. From the sheet, a torpedo fired at a ship hits and its damage applies. Run in code, not from the sheet. | FC-069, FC-078, FC-081 | J-38 |
+| VEH-ordnance | Mines, ion bombs and interdiction | 2 | DEFECT_CONFIRMED | Launcher configured and loaded. A torpedo at a character is refused and nothing is spent. | With ammunition supplied by the test: a mine hits both ships in range and cannot go off twice; an ion bomb is refused in space and hits in atmosphere. From the sheet, a torpedo hits a ship, the GM deploys and removes a mine, and a bomb hits everyone in range; each spends one round. | FC-069, FC-078, FC-081 | J-38 |
 | VEH-shipyard | Modify a ship in the shipyard | 3 | DEFECT_CONFIRMED | The service, run directly, installs, charges and changes the sheet. Both screens refuse every system. | Installed defense does not affect attackers. Weapon mount dialog not finished. | FC-031, FC-032, FC-078, FC-079 | J-40 |
 | VEH-import | Import a vehicle stat block | 2 | BEHAVIORALLY_SUPPORTED | The button is drawn but always disabled. |  | FC-018 | J-42 |
 
@@ -190,7 +190,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
-| GMT-datapad | Open the GM Datapad | 2 | DEFECT_CONFIRMED | Every datapad screen opened by its button. | Store fails after a transaction. | FC-038 | J-59 |
+| GMT-datapad | Open the GM Datapad | 2 | DEFECT_CONFIRMED | Every datapad screen opened by its button. Expand, drag, resize, Restore and Close work. | Minimize redraws instead. Store fails after a transaction. | FC-038, FC-091 | J-59 |
 | GMT-healing | Heal, damage, rest and treat the party | 3 | DEFECT_CONFIRMED | 19 of 36 heal, damage, condition, stabilize, revive, ongoing and repair buttons changed the party; the rest asked for a choice or did nothing by rule. | Rests recover nobody by default. | FC-045 | J-59 |
 | GMT-bulletin | Publish bulletins and HoloNews | 3 | INTEGRATION_SUPPORTED | Bulletin published and shown on the player's Home. |  |  | J-60 |
 | GMT-factions | Run factions and contacts | 3 | INTEGRATION_SUPPORTED | Faction saved. | Reload not checked. |  | J-61 |

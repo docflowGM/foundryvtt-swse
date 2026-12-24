@@ -88,3 +88,4 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-105 | character | owning player, FC-026 lifted | character | character | No |
 | C-108 | ship set up by the GM | recorded owner, player | character | vehicle | No |
 | C-111 | two characters | GM invites, player accepts | both characters | winner | No |
+| C-120 | ship with a recorded owner | GM, service run directly | character | ship | Yes |

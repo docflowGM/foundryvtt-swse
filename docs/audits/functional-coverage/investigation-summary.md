@@ -10,9 +10,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Level | Investigation coverage: examined by running it | Functional completeness: worked, of those examined |
 |---|---|---|
-| Function | 135 of 136 (99%) | 61 of 135 (45%) with no defect shown |
+| Function | 135 of 136 (99%) | 60 of 135 (44%) with no defect shown |
 | Activity | 66 of 66 (100%) settled as finished, partial or blocked | 15 of 66 (23%) |
-| Route | 110 of 112 (98%) of the routes recorded | 35 of 110 (32%) finish |
+| Route | 118 of 120 (98%) of the routes recorded | 37 of 118 (31%) finish |
 | Launcher | 56 of 58 (97%) | See `entry-point-inventory.md` |
 | Live in Foundry | 0 of 136 (0%) | Unknown |
 
@@ -24,6 +24,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 - Damage to a ship: damage reduction applies, a small hit does nothing, and a very large one takes it to 0. Whether each allowed droid system changes a number. Credit stakes on games.
 - Reversing a purchase, stakes played from the table, all 43 systems on the ship sheet, ship systems and their effect on attacks, mines and ion bombs, the Near-Human builder.
 - Shields, implants, reloading, custom skills, item edits, hotbar items, fuel and supplies, torpedoes and damage applied to ships, staked invitations, First Aid, the sidebar and settings launchers. Changes to armor, shields, implants, items, ships and fuel were read again by a fresh client.
+- Every button on the holopad frame, with a real mouse, on character, NPC, droid and ship sheets, the GM Datapad and the welcome window. All 52 Combat tab actions in a fight. All 159 skill uses. Mines and bombs from the ship sheet. Installation jobs and ship design projects.
+- A reload check on the whole character and ship sheet, for GM and player: every tab reads the same in a fresh client after changes to hit points, conditions, abilities, items, armor, a ship system and an installation job.
 - The Store from every Home tile and both older routes. Canvas tools, typed commands, sidebar and directory launchers.
 - Two players trading, also at the same moment; GM sale appraisal; ship weapons, torpedo setup and ammunition; opening an actor someone else owns.
 
@@ -48,7 +50,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | FC-083 | P1 | A personal energy shield never absorbs damage | DOWNSTREAM INTEGRATION | The item is worn and active. The hit never sees its rating. | CONFIRMED |
 | FC-084 | P1 | Fuel and supplies can never be bought for a ship | STATE MUTATION | Setup, adjusting and recording use all work. The purchase takes payment, then the system refuses its own write. | CONFIRMED |
 | FC-085 | P1 | Second Wind is refused whenever the character is in a fight | VALIDATION | Hit points and uses are checked correctly. The swift action check always fails. | CONFIRMED |
-| FC-086 | P1 | Aim, Reload, Second Wind and Switch Weapon Mode fail from the Combat tab during a fight | STATE MUTATION | The action is chosen and allowed. Saving the spent action fails. | CONFIRMED |
+| FC-086 | P1 | Aim, Reload, Second Wind and at least ten other Combat tab actions cannot be recorded during a fight | STATE MUTATION | The action is chosen and allowed. Saving the spent action fails. | CONFIRMED |
 | FC-050 | P2 | The actor directory never gets its NPC creation buttons | ENTRY | The directory opens. The buttons are never added. | HIGH-CONFIDENCE STATIC FINDING |
 | FC-052 | P2 | The NPC character creation tile runs the whole heroic creation and then cannot finish | TRANSACTION FINALIZATION | Every selection step works. Finish fails. | CONFIRMED |
 | FC-054 | P2 | A player cannot recover starship maneuvers by resting | PERMISSION | Using a maneuver works. Rest is refused. | CONFIRMED |
@@ -68,16 +70,20 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | FC-087 | P2 | Custom skills cannot be rolled | ENGINE EXECUTION | The skill exists. The bonus calculation stops with an error. | CONFIRMED |
 | FC-088 | P2 | Weapons and items dragged to the hotbar do nothing when pressed | ENGINE EXECUTION | The macro finds the item and calls the actor. The actor returns nothing. | CONFIRMED |
 | FC-089 | P2 | A stake on a game invitation is ignored | TRANSACTION FINALIZATION | Invitation and acceptance work. The stake is never collected. | CONFIRMED |
-| FC-090 | P2 | First Aid from the Skills tab heals nobody | MISLEADING SUCCESS / FAILURE FEEDBACK | The check is right. Nothing follows it. | CONFIRMED |
+| FC-090 | P2 | Skill uses on the Skills tab only post a roll: First Aid, surgery and repairs change nothing | MISLEADING SUCCESS / FAILURE FEEDBACK | The check is right. Nothing follows it. | CONFIRMED |
+| FC-091 | P2 | The GM Datapad's Minimize button does not minimize it | CONTROL WIRING | The button is hit. Its own handler never runs. | CONFIRMED |
+| FC-092 | P2 | Minimize on a character, NPC, droid or ship sheet does nothing | CONTROL WIRING | Foundry's minimize is called. The window does not change. | CONFIRMED |
+| FC-093 | P2 | A check with no target number is reported as a success | MISLEADING SUCCESS / FAILURE FEEDBACK | The total is right. The verdict is made up. | CONFIRMED |
 | FC-049 | P3 | The sidebar Store with no actor always says a purchase is in progress | VALIDATION | The window opens and fills a cart. Checkout is the first step that fails. | LIVE-TEST REQUIRED |
 | FC-053 | P3 | Roll cards show "DC null", "DC ?" and raw markup | MISLEADING FEEDBACK | The roll is right. Its text is not. | CONFIRMED |
 | FC-067 | P3 | Seven planned canvas tools are switched off | ENTRY | Nothing is offered, so nothing misleads the player. | CONFIRMED |
 | FC-069 | P3 | Firing a torpedo at a character shows only an internal code | MISLEADING FEEDBACK | The launcher is set up and loaded. Fire is refused with a code instead of a sentence. | CONFIRMED |
+| FC-094 | P3 | On the welcome window, Minimize, dragging the top edge and the resize edges do nothing | CONTROL WIRING | The control is hit. No code listens. | CONFIRMED |
 
 ## C. Causes
 
-- **CONFIRMED ROOT CAUSE:** FC-050, FC-054, FC-056, FC-057, FC-058, FC-059, FC-060, FC-061, FC-062, FC-063, FC-064, FC-066, FC-067, FC-068, FC-069, FC-070, FC-072, FC-073, FC-074, FC-075, FC-077, FC-079, FC-080, FC-081, FC-082, FC-083, FC-084, FC-085, FC-087, FC-088, FC-089
-- **PROBABLE ROOT CAUSE:** FC-049, FC-053, FC-065, FC-071, FC-076, FC-078, FC-086
+- **CONFIRMED ROOT CAUSE:** FC-050, FC-054, FC-056, FC-057, FC-058, FC-059, FC-060, FC-061, FC-062, FC-063, FC-064, FC-066, FC-067, FC-068, FC-069, FC-070, FC-072, FC-073, FC-074, FC-075, FC-077, FC-079, FC-080, FC-081, FC-082, FC-083, FC-084, FC-085, FC-087, FC-088, FC-089, FC-091, FC-093, FC-094
+- **PROBABLE ROOT CAUSE:** FC-049, FC-053, FC-065, FC-071, FC-076, FC-078, FC-086, FC-092
 - **HYPOTHESIS:** none
 - **UNKNOWN:** FC-051, FC-052, FC-055, FC-090
 
@@ -89,6 +95,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 - **Intel:** arrives when a player is chosen; otherwise only announced.
 - **Resting, drawing weapons, applying damage to others, building followers, installing modifications:** GM only.
 - **Follower Store (owner report):** the report is now explained. The Home Store always completes. The Gear tab opens an older window whose checkout button leaves the screen after a few items (FC-073). A live look is still needed to confirm that this is what the owner saw.
+- **Minimize:** dead on every sheet; on the GM Datapad only the double-click works.
 - **Second Wind, Reload, Aim, Switch Weapon Mode:** behave differently inside a fight; the first three were seen to work or post outside one.
 - **Level-up:** works from an open sheet, fails with the sheet closed.
 - **Hosting computer or network address:** a failed purchase keeps the credits on localhost and returns them elsewhere (FC-070).
@@ -101,24 +108,24 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | What cannot be completed? | J-11 Spend a Destiny Point; J-12 Set temporary hit points, languages or Dark Side; J-14 Shoot or strike with an owned weapon; J-15 Make a full attack; J-16 Make an unarmed attack; J-18 Attack with a natural or built-in weapon; J-19 Defend: cover, prone, fight defensively, full defense; J-22 Grapple or affect another creature; J-25 Wear armor and use a shield; J-28 Upgrade a weapon at the Workbench; J-32 Treat another character's injury; J-34 Use a damaging Force power on an enemy; J-39 Supply and arm a ship; J-40 Modify a starship; J-41 Buy a vehicle; J-42 Import a vehicle; J-43 Buy a droid; J-44 Modify a droid; J-45 Turn a stock droid into a playable one; J-47 Buy something that needs approval; J-48 Sell equipment; J-51 Review, reverse or repair transactions; J-54 Take a job and get paid; J-55 Gain and build a follower; J-57 Explore the Atlas; J-58 Play a game; J-62 Run an NPC in a fight |
 | What works only in part? | J-03 Create a droid, Nonheroic or profile character; J-05 Gain Force powers, techniques, secrets or maneuvers; J-06 Add a feat or talent outside level-up; J-09 Catch a Second Wind; J-13 Change theme and settings; J-17 Apply damage to a target; J-20 Use a listed combat action; J-23 Suffer poison or ongoing damage; J-26 Reload a weapon; J-27 Install an implant; J-30 Add, edit, drop or delete an item; J-31 Roll a skill or ability check; J-35 Recover Force powers; J-36 Use other Force features; J-37 Crew a ship and act from a station; J-38 Fly a ship through a turn; J-49 Send credits to another person; J-53 Send a secret note or decrypt a message; J-56 Talk to a mentor; J-59 Heal, harm and rest the party; J-61 Prepare factions, intel and locations; J-63 Bring in or adjust an NPC; J-64 Set house rules and world settings; J-66 Roll dice or type a command |
 | Which transactions cannot be finalized? | Buying vehicles; droids and approvals by default; selling by default; Force alchemy; ship and droid systems; fuel and supplies; jobs with a faction |
-| What looks successful but does nothing, or the wrong thing? | FC-060 Paid weapon templates change nothing in play; FC-076 Droid armor and shield generators are paid for but protect nothing; FC-063 Every click on a job payout pays the full amount again; FC-065 Intel is reported as released to players who cannot see it; FC-040 The Workbench reports success when nothing was chosen; FC-064 GM Store category and rarity switches do not save; FC-082 Dejarik offers a credit stake but plays for nothing; FC-083 A personal energy shield never absorbs damage; FC-088 Weapons and items dragged to the hotbar do nothing when pressed; FC-089 A stake on a game invitation is ignored; FC-090 First Aid from the Skills tab heals nobody |
-| Which changes to data are wrong? | FC-063 Every click on a job payout pays the full amount again; FC-062 Closing a job tied to a faction fails half way; FC-055 The maneuver picker accepts more maneuvers than allowed; FC-001 A failed "Apply Damage" click locks that damage for everyone; FC-070 Undoing a failed transaction does not restore the actor; FC-074 Custom Tree on the Talents tab does nothing, or uses the wrong character; FC-081 Ammunition cannot be bought for a launcher added to a ship; FC-084 Fuel and supplies can never be bought for a ship; FC-086 Aim, Reload, Second Wind and Switch Weapon Mode fail from the Combat tab during a fight |
+| What looks successful but does nothing, or the wrong thing? | FC-060 Paid weapon templates change nothing in play; FC-076 Droid armor and shield generators are paid for but protect nothing; FC-063 Every click on a job payout pays the full amount again; FC-065 Intel is reported as released to players who cannot see it; FC-040 The Workbench reports success when nothing was chosen; FC-064 GM Store category and rarity switches do not save; FC-082 Dejarik offers a credit stake but plays for nothing; FC-083 A personal energy shield never absorbs damage; FC-088 Weapons and items dragged to the hotbar do nothing when pressed; FC-089 A stake on a game invitation is ignored; FC-090 Skill uses on the Skills tab only post a roll: First Aid, surgery and repairs change nothing; FC-092 Minimize on a character, NPC, droid or ship sheet does nothing; FC-093 A check with no target number is reported as a success |
+| Which changes to data are wrong? | FC-063 Every click on a job payout pays the full amount again; FC-062 Closing a job tied to a faction fails half way; FC-055 The maneuver picker accepts more maneuvers than allowed; FC-001 A failed "Apply Damage" click locks that damage for everyone; FC-070 Undoing a failed transaction does not restore the actor; FC-074 Custom Tree on the Talents tab does nothing, or uses the wrong character; FC-081 Ammunition cannot be bought for a launcher added to a ship; FC-084 Fuel and supplies can never be bought for a ship; FC-086 Aim, Reload, Second Wind and at least ten other Combat tab actions cannot be recorded during a fight |
 | Which later mechanics fail? | FC-060 Paid weapon templates change nothing in play; FC-076 Droid armor and shield generators are paid for but protect nothing; FC-077 Droid sensor and communication bonuses for one situation apply to every check; FC-078 Attacks on ships use a much lower Reflex than the ship's sheet shows; FC-083 A personal energy shield never absorbs damage; FC-085 Second Wind is refused whenever the character is in a fight; FC-011 Most Force techniques and all Force secrets are text only; FC-012 Sith Poison never recurs when a Force Point is spent; FC-024 No published NPC can draw or fire its weapons, even for the GM |
 | Which ways in are broken? | Home tile: Asset Bay, Shipyard, Garage; Home tile: Atlas; Sheet tab: Gear > Construct Lightsaber; Sheet tab: Force > Construct Lightsaber; Sheet tab: Droid Systems > Open Garage; Sheet tab: Vehicle > Import; Creation, last step: Visit Store; Allies: Open Full Codebreaker; Messenger: Secret note; Messenger: Jobs; Messenger: Offer credits or item; Sheet tab: Talents > Custom Tree; Macro or command: Level up with no sheet open; Actor sidebar: Import NPC; Actor sidebar: Store with no actor; Actor directory: Heroic NPC, Nonheroic NPC and others; Actor drop: Adopt or Add; Token HUD: Combat actions; Canvas tool: Force Push, Move, Sense, Slice, Gadget, Aim, Full Attack; Chat card: Apply Damage; Chat command: /damage, /heal, /temphp and nine more; Hotbar: Weapon or item macro; GM Datapad: Store; Foundry settings: Class tree access, House rules menus |
 | Which permissions block play? | FC-002 Players cannot draw, stow or ready a weapon, so they cannot attack with it; FC-003 Player actions that change someone else's actor have no GM relay; FC-025 Player requests for GM approval never reach the GM; FC-027 Players cannot finish anything that creates an actor: buying a droid, building a follower; FC-029 A player's damaging Force power is spent but the target takes nothing; FC-048 A player cannot recover Force powers by resting, and cannot ask for it; FC-054 A player cannot recover starship maneuvers by resting; FC-059 Force alchemy is refused, and no screen can approve it |
-| What shares a cause? | Player clients have no route for changes that need a GM (8); The sheet redesign moved panels but left their controls behind (3); Code listens for events nobody sends (5); Finished screens were never given a way in (5); Settings outlived the feature they controlled (3); Tests read the source text instead of running it (3); Published records miss a field the engines require (3); An older route stays live beside its replacement (4); A refusal or a switched-off rule is not explained (14); Templates and calls that do not match Foundry v13 (5); Code calls or reads something that does not exist (7); A value is written and paid for, but nothing reads it (8); Finished code that nothing switches on or connects (3); Success is reported without checking the result (4); The system refuses or breaks its own save (3); A window or button relies on something Foundry V13 or the page does not give it (6) |
+| What shares a cause? | Player clients have no route for changes that need a GM (8); The sheet redesign moved panels but left their controls behind (3); Code listens for events nobody sends (5); Finished screens were never given a way in (5); Settings outlived the feature they controlled (3); Tests read the source text instead of running it (3); Published records miss a field the engines require (3); An older route stays live beside its replacement (4); A refusal or a switched-off rule is not explained (15); Templates and calls that do not match Foundry v13 (5); Code calls or reads something that does not exist (7); A value is written and paid for, but nothing reads it (8); Finished code that nothing switches on or connects (3); Success is reported without checking the result (4); The system refuses or breaks its own save (3); A window or button relies on something Foundry V13 or the page does not give it (9) |
 | What needs live Foundry? | Everything, starting with "Run these first" in `lifecycle-live-test-plan.md` |
 | What is unknown? | Section E |
 
 ## E. Not covered yet
 
 - **Functions only read (1):** FRC-techniques
-- **Functions with an open step (100):** CHR-open, CHR-resume, CHR-navigate, CHR-species, CHR-attributes, CHR-survey, CHR-background, CHR-skills, CHR-languages, CHR-droid, CHR-nonheroic, CHR-profile, CHR-finish, PRG-levelup, PRG-feat-choice, PRG-force-secrets, PRG-force-techniques, PRG-starship-maneuvers, PRG-sheet-advancement, PRG-review, PRG-suggestions, PRG-custom-tree, SHT-tabs, SHT-ability-roll, SHT-settings, SHT-holopad, CMB-initiative, CMB-attack, CMB-unarmed, CMB-full-attack, CMB-reroll, CMB-sheet-action, CMB-economy, CMB-stance, CMB-reactions, CMB-grapple, CMB-target-effects, CMB-poison, EQP-draw, EQP-ignite, EQP-wear, EQP-activate, EQP-reload, EQP-implants, EQP-customize, EQP-lightsaber, SKL-roll, SKL-use, SKL-challenge, FRC-use, FRC-maintain, FRC-recover, FRC-regimen, FRC-talents, FRC-form, FRC-alchemy, FRC-guardian, FRC-maneuvers, VEH-crew-action, VEH-stations, VEH-phase, VEH-power, VEH-ammo, VEH-logistics, VEH-ordnance, VEH-shipyard, DRD-systems, DRD-customize, DRD-convert, STO-browse, STO-buy, STO-sell, STO-approve, STO-dashboard, STO-repair, SOC-trade, SOC-secret-notes, SOC-jobs, SOC-decrypt, SOC-allies, SOC-followers, SOC-mentor, SOC-asset-bay, GAM-lobby, GAM-pazaak, GAM-sabacc, GAM-dejarik, GAM-hintaro, GMT-datapad, GMT-healing, GMT-factions, GMT-intel, GMT-locations, GMT-world-settings, GMT-npc, GMT-npc-repair, WLD-commands, WLD-hotbar, WLD-drop, WLD-receipts
+- **Functions with an open step (99):** CHR-open, CHR-resume, CHR-navigate, CHR-species, CHR-attributes, CHR-survey, CHR-background, CHR-skills, CHR-languages, CHR-droid, CHR-nonheroic, CHR-profile, CHR-finish, PRG-levelup, PRG-feat-choice, PRG-force-secrets, PRG-force-techniques, PRG-starship-maneuvers, PRG-sheet-advancement, PRG-review, PRG-suggestions, PRG-custom-tree, SHT-tabs, SHT-ability-roll, SHT-settings, SHT-holopad, CMB-initiative, CMB-attack, CMB-unarmed, CMB-full-attack, CMB-reroll, CMB-economy, CMB-stance, CMB-reactions, CMB-grapple, CMB-target-effects, CMB-poison, EQP-draw, EQP-ignite, EQP-wear, EQP-activate, EQP-reload, EQP-implants, EQP-customize, EQP-lightsaber, SKL-roll, SKL-use, SKL-challenge, FRC-use, FRC-maintain, FRC-recover, FRC-regimen, FRC-talents, FRC-form, FRC-alchemy, FRC-guardian, FRC-maneuvers, VEH-crew-action, VEH-stations, VEH-phase, VEH-power, VEH-ammo, VEH-logistics, VEH-ordnance, VEH-shipyard, DRD-systems, DRD-customize, DRD-convert, STO-browse, STO-buy, STO-sell, STO-approve, STO-dashboard, STO-repair, SOC-trade, SOC-secret-notes, SOC-jobs, SOC-decrypt, SOC-allies, SOC-followers, SOC-mentor, SOC-asset-bay, GAM-lobby, GAM-pazaak, GAM-sabacc, GAM-dejarik, GAM-hintaro, GMT-datapad, GMT-healing, GMT-factions, GMT-intel, GMT-locations, GMT-world-settings, GMT-npc, GMT-npc-repair, WLD-commands, WLD-hotbar, WLD-drop, WLD-receipts
 - **Activities not settled (0):** none
 - **Routes only read (2):** C-08, C-27
 - **Launchers not run (2):** Sheet tab: Relationships > linked actor; Creation, last step: Visit Store
-- **Not checked after a reload:** most of what phase 3 ran before batch 6. The matrix marks which records were.
-- **Never tried:** two people acting at once outside trades and stakes, a lost connection, mines and bombs from the ship sheet, ship design projects.
+- **Not checked after a reload:** job payouts, games, messages and trades from phase 3. Character and ship sheets were.
+- **Never tried:** two people acting at once outside trades and stakes, a lost connection, a ship crossing a mine recorded from the sheet.
 
 ## How far to trust the emulator
 
@@ -127,16 +134,16 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 - An earlier ship test showed no weapons because the test ship skipped a step that Foundry runs on creation. With that step run, its weapons fire.
 - Strict checks on writes depend on the page address. Batches 1 and 2 ran on localhost, like a hosting GM; batch 3 also ran at a network-style address. FC-026 is the same at both.
 - Skill Challenge > New was first recorded as doing nothing. It shows a form; that was a test mistake.
-- Foundry's own style sheet is not included, so window sizes need a live look.
+- Foundry's own style sheet is not included, so window sizes need a live look, and so does what Foundry does when a sheet without a frame is minimized.
 - The emulator has no real sidebar, directory or canvas toolbar. Findings about them rest on source or on running the code behind the button.
 - Batch 5 lifted FC-038 and FC-026 in the test copy to see what lies behind them, and gave ships their ammunition directly because buying it fails (FC-081).
 - An unexplained "Round NaN" in one chat message was not traced to the system. It is not counted as a defect.
 
 ## F. Next batch
 
-1. Every Combat tab action during a fight, and the other places that check actions left.
-2. The other skill uses: which ones do something after the roll.
-3. Records behind the same guard as fuel: installation jobs, ship design projects, a second ammunition purchase.
-4. Reload checks for earlier phase 3 results, and mines and bombs from the ship sheet.
+1. Reload checks for trades, job payouts, games and messages.
+2. Two people acting at once outside trades, and a client that drops out half way.
+3. The buttons, close and reopen behavior of the other windows: Store, Workbench, Droid Garage, Shipyard, Messenger and progression.
+4. The open steps still listed in section E.
 
 To resume: run each open item, then update `certification.mjs`, `journeys.mjs`, `entry-points.mjs` and `findings-phase3.mjs` in `tools/functional-coverage/`, and run `node tools/functional-coverage/build.mjs`.

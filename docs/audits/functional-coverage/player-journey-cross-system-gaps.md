@@ -11,10 +11,10 @@
 | J-16 Make an unarmed attack | Apply damage | Damage is marked applied but was refused, and nobody can apply it again | FC-001, FC-003 |
 | J-18 Attack with a natural or built-in weapon | Attack | Refused, or no button | FC-008, FC-028 |
 | J-19 Defend: cover, prone, fight defensively, full defense | Fight Defensively and Full Defense | Cannot find the two stances; cover and prone work | FC-026, FC-034 |
-| J-22 Grapple or affect another creature | Write to target | Refused on a creature they do not own | FC-003 |
+| J-22 Grapple or affect another creature | Write to target | Refused on a creature they do not own. In a fight Grapple stops with an error first | FC-003, FC-086 |
 | J-25 Wear armor and use a shield | Damage | Armor works and is kept. A shield never absorbs anything, and worn items cannot be taken off from the panel | FC-026, FC-083 |
 | J-28 Upgrade a weapon at the Workbench | Use in combat | Pays and sees the template on the weapon, but attack, damage and draw cost do not change | FC-040, FC-060 |
-| J-32 Treat another character's injury | After the roll | The check succeeds and nothing follows: no healing and no Medpac used, for player and GM | FC-090, FC-003 |
+| J-32 Treat another character's injury | After the roll | The check succeeds and nothing follows: no healing and no Medpac used, for player and GM. Surgery, Revivify and treating disease end the same way | FC-090, FC-003 |
 | J-34 Use a damaging Force power on an enemy | Write to target | Loses the power, enemy unhurt | FC-003, FC-029 |
 | J-39 Supply and arm a ship | Purchase | Fuel and supplies can never be bought. The recorded owner can buy torpedoes, but not for an added launcher | FC-042, FC-081, FC-084 |
 | J-40 Modify a starship | Open | An internal code instead of a list, an Asset Bay whose buttons are dead, or a sheet panel that refuses everything | FC-031, FC-032, FC-066, FC-078, FC-079 |
@@ -35,18 +35,18 @@
 | J-05 Gain Force powers, techniques, secrets or maneuvers | Maneuver picker | Powers, techniques and secrets complete. Maneuvers can be over-chosen | FC-011, FC-055, FC-026 |
 | J-06 Add a feat or talent outside level-up | Custom Tree | A feat is added at once. Custom Tree is silent, or saves on the character whose token is selected | FC-074 |
 | J-09 Catch a Second Wind | Swift action check | Works outside a fight. In a fight it is always refused | FC-085, FC-086 |
-| J-13 Change theme and settings | Theme picker | Picker does not open; presets work | FC-036 |
+| J-13 Change theme and settings | Theme picker | Picker does not open; presets work. Minimize does nothing; the other window buttons work | FC-036, FC-092 |
 | J-17 Apply damage to a target | Player click | Works for the GM; a failed click locks the card | FC-001, FC-003 |
-| J-20 Use a listed combat action | Execute | Some fail, some roll something else. In a fight Aim, Reload, Second Wind and Switch Weapon Mode cannot be recorded | FC-005, FC-033, FC-086 |
+| J-20 Use a listed combat action | Execute | Some fail, some roll something else. In a fight at least fourteen cannot be recorded | FC-005, FC-033, FC-086, FC-093 |
 | J-23 Suffer poison or ongoing damage | Force Point trigger; using a poison | Damage and poison run on the turn. Sith poison never triggers, and a poison item cannot be used | FC-012 |
 | J-26 Reload a weapon | Spend the action | Works outside a fight with tracking on. In a fight it fails and the weapon stays as it was | FC-086 |
 | J-27 Install an implant | Switch off | Activate installs it and its penalties count, also after a reload. It cannot be switched off again from the panel | FC-026 |
 | J-30 Add, edit, drop or delete an item | Hotbar | Adding, editing and deleting work and are kept. A hotbar item does nothing | FC-088 |
-| J-31 Roll a skill or ability check | Custom skill roll | 24 standard skills roll the total the sheet shows; the 25th, Mechanics, needs training. Custom skills cannot be rolled | FC-046, FC-087 |
+| J-31 Roll a skill or ability check | Result card | 24 standard skills roll the right total; the 25th, Mechanics, needs training. With no target number the card always says Success. Custom skills cannot be rolled | FC-046, FC-087, FC-093 |
 | J-35 Recover Force powers | Rest | Force Point works; rest is refused | FC-048 |
 | J-36 Use other Force features | Alchemy; maneuver rest | Regimens, talents and Guardian Spirit work; alchemy is refused | FC-011, FC-054, FC-059 |
 | J-37 Crew a ship and act from a station | Attack on a ship | Assigning, firing, damage and torpedoes work through to the target. A shot at a ship is checked against the wrong defense | FC-005, FC-053, FC-078 |
-| J-38 Fly a ship through a turn | Every button | Turn buttons do nothing unless a house rule is on | FC-030, FC-069, FC-078 |
+| J-38 Fly a ship through a turn | Every button | Turn buttons do nothing unless a house rule is on. Torpedoes, mines and bombs work once loaded | FC-030, FC-069, FC-078, FC-081 |
 | J-49 Send credits to another person | Choose recipient | GM to player and player to player work; player to GM cannot | FC-044 |
 | J-53 Send a secret note or decrypt a message | Read the note; full codebreaker | Codebreaking inside Allies works. A secret note cannot be opened | FC-058, FC-066 |
 | J-56 Talk to a mentor | Topics, change, survey | Eight buttons do nothing; the chat window is empty | FC-006, FC-057 |
@@ -61,19 +61,19 @@
 | Cause | Journeys | Defects |
 |---|---|---|
 | RC-1 Player clients have no route for changes that need a GM | 15 | FC-002, FC-003, FC-025, FC-027, FC-029, FC-037, FC-048, FC-054 |
-| RC-10 A refusal or a switched-off rule is not explained | 15 | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090 |
+| RC-10 A refusal or a switched-off rule is not explained | 15 | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |
 | RC-12 Code calls or reads something that does not exist | 8 | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
 | RC-7 The sheet removes data the templates need | 7 | FC-026, FC-035 |
 | RC-8 Published records miss a field the engines require | 6 | FC-024, FC-028, FC-032 |
 | RC-13 A value is written and paid for, but nothing reads it | 6 | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089 |
 | RC-14 Finished code that nothing switches on or connects | 6 | FC-050, FC-066, FC-068 |
+| RC-17 The system refuses or breaks its own save | 6 | FC-081, FC-084, FC-086 |
 | RC-4 Finished screens were never given a way in | 5 | FC-006, FC-010, FC-018, FC-019, FC-021 |
 | RC-9 An older route stays live beside its replacement | 5 | FC-005, FC-031, FC-042, FC-043 |
 | RC-11 Templates and calls that do not match Foundry v13 | 5 | FC-034, FC-036, FC-038, FC-057, FC-061 |
 | RC-15 Success is reported without checking the result | 5 | FC-001, FC-040, FC-063, FC-065 |
 | RC-2 The sheet redesign moved panels but left their controls behind | 4 | FC-007, FC-009, FC-016 |
 | RC-6 Tests read the source text instead of running it | 4 | FC-001, FC-006, FC-021 |
-| RC-17 The system refuses or breaks its own save | 4 | FC-081, FC-084, FC-086 |
+| RC-16 A window or button relies on something Foundry V13 or the page does not give it | 4 | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094 |
 | RC-3 Code listens for events nobody sends | 3 | FC-009, FC-012, FC-013, FC-020, FC-022 |
-| RC-16 A window or button relies on something Foundry V13 or the page does not give it | 3 | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080 |
 | RC-5 Settings outlived the feature they controlled | 2 | FC-004, FC-014, FC-015 |

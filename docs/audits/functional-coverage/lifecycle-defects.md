@@ -43,11 +43,11 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-078 | P1 | CONFIRMED | Attacks on ships use a much lower Reflex than the ship's sheet shows | 3 | Fix |
 | FC-079 | P1 | CONFIRMED | The ship sheet's own systems panel refuses every system | 1 | Fix |
 | FC-080 | P1 | CONFIRMED | A Near-Human character cannot be created | 1 | Fix |
-| FC-081 | P1 | CONFIRMED | Ammunition cannot be bought for a launcher added to a ship | 1 | Fix |
+| FC-081 | P1 | CONFIRMED | Ammunition cannot be bought for a launcher added to a ship | 2 | Fix |
 | FC-083 | P1 | CONFIRMED | A personal energy shield never absorbs damage | 1 | Fix |
 | FC-084 | P1 | CONFIRMED | Fuel and supplies can never be bought for a ship | 1 | Fix |
 | FC-085 | P1 | CONFIRMED | Second Wind is refused whenever the character is in a fight | 1 | Fix |
-| FC-086 | P1 | CONFIRMED | Aim, Reload, Second Wind and Switch Weapon Mode fail from the Combat tab during a fight | 3 | Fix |
+| FC-086 | P1 | CONFIRMED | Aim, Reload, Second Wind and at least ten other Combat tab actions cannot be recorded during a fight | 4 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -86,7 +86,10 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-087 | P2 | CONFIRMED | Custom skills cannot be rolled | 1 | Fix |
 | FC-088 | P2 | CONFIRMED | Weapons and items dragged to the hotbar do nothing when pressed | 1 | Fix |
 | FC-089 | P2 | CONFIRMED | A stake on a game invitation is ignored | 1 | Fix |
-| FC-090 | P2 | CONFIRMED | First Aid from the Skills tab heals nobody | 1 | Fix |
+| FC-090 | P2 | CONFIRMED | Skill uses on the Skills tab only post a roll: First Aid, surgery and repairs change nothing | 1 | Fix |
+| FC-091 | P2 | CONFIRMED | The GM Datapad's Minimize button does not minimize it | 0 | Fix |
+| FC-092 | P2 | CONFIRMED | Minimize on a character, NPC, droid or ship sheet does nothing | 1 | Fix |
+| FC-093 | P2 | CONFIRMED | A check with no target number is reported as a success | 2 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -98,6 +101,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-053 | P3 | CONFIRMED | Roll cards show "DC null", "DC ?" and raw markup | 2 | Fix |
 | FC-067 | P3 | CONFIRMED | Seven planned canvas tools are switched off | 0 | Fix |
 | FC-069 | P3 | CONFIRMED | Firing a torpedo at a character shows only an internal code | 1 | Fix |
+| FC-094 | P3 | CONFIRMED | On the welcome window, Minimize, dragging the top edge and the resize edges do nothing | 0 | Fix |
 
 ## Phase 2 and 3 defects in detail
 
@@ -201,7 +205,7 @@ The write is refused with PUBLISHED_HP_DRIFT and only the console says so. The t
 
 ### FC-033 (P1, CONFIRMED): Many Combat tab actions fail or roll something unrelated
 
-Of 52 actions, six answer "Combat action could not be executed": damage conversion, erratic target, logic upgrade skill swap, manipulate an item, switch weapon mode and drop an item. Others open the wrong thing: Brace, Coup de Grace and Area Attack open an unarmed attack; Fall Prone opens an Acrobatics roll; Run opens Endurance; Draw or Holster Weapon opens Stealth and never draws.
+Of 52 actions, seven answer "Combat action could not be executed": damage conversion, erratic target, logic upgrade skill swap, manipulate an item, switch weapon mode, drop an item and, in a fight, Ready an Action. Others open the wrong thing: Brace, Coup de Grace and Area Attack open an unarmed attack; Fall Prone opens an Acrobatics roll; Run opens Endurance; Draw or Holster Weapon opens Stealth and never draws.
 
 - **Done and seen:** Player presses Roll / Use on each of the 52 actions in turn.
 - **Where:** `scripts/engine/combat/workflow/combat-workflow-registry.js`, `packs/combat-actions.db`
@@ -781,7 +785,7 @@ The purchase always ends in TRANSACTION_FAILED. On a localhost address the credi
 
 - **Done and seen:** Install a Proton Torpedo Launcher, buy three torpedoes, twice: 897,500 to 895,100 to 892,700 credits, no ammunition.
 - **Where:** `scripts/utils/actor-utils.js:70-90`, `scripts/domain/vehicles/vehicle-installation-ledger.js:298-321`
-- **Affected functions and activities:** VEH-ammo, VEH-ordnance, J-39
+- **Affected functions and activities:** VEH-ammo, VEH-ordnance, J-38, J-39
 - **Kind:** STATE MUTATION
 - **Who and where:** Any added launcher with no ammunition record yet; launchers the ship came with work
 - **Failure boundary:** Payment is taken. The first ammunition record is refused by the system's own guard.
@@ -829,7 +833,7 @@ After the GM sets up the tank and supplies, every purchase by the owner ends in 
 - **Failure boundary:** Setup, adjusting and recording use all work. The purchase takes payment, then the system refuses its own write.
 - **Cause:** CONFIRMED ROOT CAUSE in the emulator: the guard compares the whole approved record with the update, but an update carries only the fields that changed. Whether Foundry V13 trims the update the same way needs a live look.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Other guarded records changed a second time: installation jobs, ship design projects, a second ammunition purchase.
+- **Still to examine:** Live look. Installation jobs, ship design projects and second installs were tried and do save.
 
 ### FC-085 (P1, CONFIRMED): Second Wind is refused whenever the character is in a fight
 
@@ -845,19 +849,19 @@ The Summary button answers "no swift action available" on a fresh turn with all 
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Nothing: the cause is in the code itself. Feats that change its action cost were not tried.
 
-### FC-086 (P1, CONFIRMED): Aim, Reload, Second Wind and Switch Weapon Mode fail from the Combat tab during a fight
+### FC-086 (P1, CONFIRMED): Aim, Reload, Second Wind and at least ten other Combat tab actions cannot be recorded during a fight
 
-The action cannot be recorded. Reload, Second Wind and Switch Weapon Mode stop with an error and change nothing. Aim posts its card but spends no action. Outside a fight Reload fills the weapon but its chat card is lost for the same reason. A normal weapon attack in the same fight records its action correctly.
+The action cannot be recorded. Reload, Second Wind, Switch Weapon Mode, Damage Conversion, Logic Upgrade Skill Swap, Drop an Item, Recover, Shield Surge, Escape Grapple, Grapple or Grab, and Grapple Check stop with an error and change nothing. Aim, Distracting Droid and Sensor Link post a card but spend no action. Outside a fight Reload fills the weapon but its chat card is lost for the same reason. A normal weapon attack in the same fight records its action correctly.
 
 - **Done and seen:** Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: "Combat action failed", still 99 of 100.
 - **Where:** `scripts/sheets/v2/character-like-sheet.js:6722-6727`, `scripts/engine/combat/action/action-economy-persistence.js:213-230`
-- **Affected functions and activities:** CMB-sheet-action, CMB-economy, CMB-second-wind, EQP-reload, J-09, J-20, J-26
+- **Affected functions and activities:** CMB-sheet-action, CMB-economy, CMB-second-wind, CMB-grapple, EQP-reload, J-09, J-20, J-22, J-26
 - **Kind:** STATE MUTATION
 - **Who and where:** Owner, Combat tab, character in the tracker
 - **Failure boundary:** The action is chosen and allowed. Saving the spent action fails.
 - **Cause:** PROBABLE ROOT CAUSE: the open sheet itself is part of the data being saved, and it refers back to itself. The error appears when the emulator sends the update; Foundry also sends updates as text, so the same failure is expected.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Live check of the error. The other actions in the list that only record an action.
+- **Still to examine:** Live check of the error.
 
 ### FC-087 (P2, CONFIRMED): Custom skills cannot be rolled
 
@@ -901,9 +905,9 @@ The invitation names the credits. The other person accepts, the table starts, an
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Playing such a table to its end.
 
-### FC-090 (P2, CONFIRMED): First Aid from the Skills tab heals nobody
+### FC-090 (P2, CONFIRMED): Skill uses on the Skills tab only post a roll: First Aid, surgery and repairs change nothing
 
-The roll succeeds against DC 15 with the patient targeted. The card says Success and stops there: no healing, no amount, no button, no Medpac used, and no note that the GM must apply it. The GM Datapad's First Aid does heal.
+The roll succeeds against DC 15 with the patient targeted. The card says Success and stops there: no healing, no amount, no button, no Medpac used, and no note that the GM must apply it. The GM Datapad's First Aid does heal. All 159 skill uses were then pressed with a high roll: 158 only post the roll, and the card names the skill, not the use. Recharge Shields says no ship was named.
 
 - **Done and seen:** Target an ally at 10 of 40 hit points, Skills > Treat Injury > First Aid, roll 24: still 10.
 - **Where:** `scripts/rolls/skills.js`, `packs (extra skill use "First Aid (requires medpac)")`
@@ -913,7 +917,63 @@ The roll succeeds against DC 15 with the patient targeted. The card says Success
 - **Failure boundary:** The check is right. Nothing follows it.
 - **Cause:** UNKNOWN whether it was meant to be resolved by hand; no code after the roll acts on the result.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Which other skill uses end the same way.
+- **Still to examine:** Which of these are meant to be resolved by hand.
+
+### FC-091 (P2, CONFIRMED): The GM Datapad's Minimize button does not minimize it
+
+The click only redraws the Datapad at full size. Double-clicking the top edge does minimize it, and Restore brings it back.
+
+- **Done and seen:** GM opens the Datapad and clicks the minus button: still 792 by 900. Double-click the top edge: 460 by 76.
+- **Where:** `scripts/scene-controls/swse-canvas-tools.js:43-83`, `scripts/apps/gm-datapad.js:1127, 1253-1265`
+- **Affected functions and activities:** GMT-datapad
+- **Kind:** CONTROL WIRING
+- **Who and where:** GM, every Datapad page
+- **Failure boundary:** The button is hit. Its own handler never runs.
+- **Cause:** CONFIRMED ROOT CAUSE: a page-wide click handler, meant for the toolbar's GM Datapad button, takes any control whose title contains "GM datapad". This button is titled "Minimize GM datapad". It stops the click and opens the Datapad again.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Live check. The same handler also takes clicks on one help line on Datapad Settings, which mentions the GM Datapad.
+
+### FC-092 (P2, CONFIRMED): Minimize on a character, NPC, droid or ship sheet does nothing
+
+The button is hit and calls Foundry's minimize, but the sheet has no Foundry window frame to shrink to. Pressing it again calls minimize again; the sheet has no code to restore itself. The top edge says "Double-click to minimize", and a double-click does nothing either.
+
+- **Done and seen:** Open any sheet and click the minus button, then double-click the top edge.
+- **Where:** `scripts/sheets/v2/actor-sheet-base.js:100, 453, 731-749`, `templates/shell/partials/holopad-frame-close.hbs:8-24`
+- **Affected functions and activities:** SHT-holopad, J-13
+- **Kind:** CONTROL WIRING
+- **Who and where:** Everyone, every actor sheet
+- **Failure boundary:** Foundry's minimize is called. The window does not change.
+- **Cause:** PROBABLE ROOT CAUSE: Foundry V13 is expected to ignore minimize for a window without a frame; its source was not available here. The dead double-click is confirmed in the emulator: the tablet covers the top edge, so the double-click never reaches it.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Live look: if Foundry does shrink the sheet, check whether there is any way to bring it back.
+
+### FC-093 (P2, CONFIRMED): A check with no target number is reported as a success
+
+The card reads "DC null, Margin +6, Success" whatever was rolled, including a natural 1. Attack cards show Hit or Miss, but their target reads "null" and the margin is the whole roll.
+
+- **Done and seen:** Skills > Stealth with a natural 1: total 6, "Success".
+- **Where:** `scripts/engine/rolls/swse-roll-engine.js:790-812`
+- **Affected functions and activities:** CMB-sheet-action, SKL-roll, SKL-use, J-20, J-31
+- **Kind:** MISLEADING SUCCESS / FAILURE FEEDBACK
+- **Who and where:** Player and GM: plain skill rolls, skill uses without a DC, Combat tab actions
+- **Failure boundary:** The total is right. The verdict is made up.
+- **Cause:** CONFIRMED ROOT CAUSE: the missing target number is turned into 0, so every total beats it. The later line that marks a natural 1 is never reached.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Nothing: the cause is in the code itself.
+
+### FC-094 (P3, CONFIRMED): On the welcome window, Minimize, dragging the top edge and the resize edges do nothing
+
+The window draws the same holopad frame, but only Home, Expand and Close are connected.
+
+- **Done and seen:** Show the welcome window and click the minus button, then drag its top edge.
+- **Where:** `scripts/core/first-run-experience.js:135-185`, `templates/dialogs/welcome-dialog.hbs`
+- **Affected functions and activities:** none recorded
+- **Kind:** CONTROL WIRING
+- **Who and where:** GM, first start
+- **Failure boundary:** The control is hit. No code listens.
+- **Cause:** CONFIRMED ROOT CAUSE: the window has no handler for them.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Live look at the layout: in the emulator Close sat partly past the window's right edge and Begin the Session was below the screen. Foundry's own style sheet is missing there, so that is not evidence.
 
 ## Shared causes
 
@@ -928,11 +988,11 @@ The roll succeeds against DC 15 with the patient targeted. The card says Success
 | RC-7 The sheet removes data the templates need | FC-026, FC-035 |
 | RC-8 Published records miss a field the engines require | FC-024, FC-028, FC-032 |
 | RC-9 An older route stays live beside its replacement | FC-005, FC-031, FC-042, FC-043 |
-| RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090 |
+| RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |
 | RC-11 Templates and calls that do not match Foundry v13 | FC-034, FC-036, FC-038, FC-057, FC-061 |
 | RC-12 Code calls or reads something that does not exist | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
 | RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089 |
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065 |
 | RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086 |
-| RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080 |
+| RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094 |

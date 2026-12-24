@@ -18,16 +18,16 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-10 | Spend and regain Force Points | player | Overview tab | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-11 | Spend a Destiny Point | player | No way in | No | Cannot find the action | Not proven | BLOCKED_BY_MISSING_UI | FC-009 |
 | J-12 | Set temporary hit points, languages or Dark Side | both | No way in | No | Cannot find temporary hit points or languages. The GM can set Dark Side | Not proven | BLOCKED_BY_MISSING_UI | FC-016, FC-068 |
-| J-13 | Change theme and settings | player | Home > Settings | Partly | Picker does not open; presets work | Not proven | PARTIALLY_COMPLETE | FC-036 |
+| J-13 | Change theme and settings | player | Home > Settings | Partly | Picker does not open; presets work. Minimize does nothing; the other window buttons work | Not proven | PARTIALLY_COMPLETE | FC-036, FC-092 |
 | J-14 | Shoot or strike with an owned weapon | player | Combat or Gear tab | No | Cannot start: weapon not in hand | Not proven | BLOCKED_BY_PERMISSIONS | FC-002 |
 | J-15 | Make a full attack | player | Combat tab | No | Same block; works once a GM has drawn the weapon | Not proven | BLOCKED_BY_PERMISSIONS | FC-002, FC-053 |
 | J-16 | Make an unarmed attack | player | Combat tab | No | Damage is marked applied but was refused, and nobody can apply it again | Not proven | BROKEN_TRANSACTION | FC-001, FC-003 |
 | J-17 | Apply damage to a target | both | Damage card | Partly | Works for the GM; a failed click locks the card | Not proven | PARTIALLY_COMPLETE | FC-001, FC-003 |
 | J-18 | Attack with a natural or built-in weapon | both | Combat tab | No | Refused, or no button | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-008, FC-028 |
 | J-19 | Defend: cover, prone, fight defensively, full defense | player | Combat tab | No | Cannot find the two stances; cover and prone work | Not proven | BLOCKED_BY_MISSING_UI | FC-026, FC-034 |
-| J-20 | Use a listed combat action | player | Combat tab | Partly | Some fail, some roll something else. In a fight Aim, Reload, Second Wind and Switch Weapon Mode cannot be recorded | Not proven | PARTIALLY_COMPLETE | FC-005, FC-033, FC-086 |
+| J-20 | Use a listed combat action | player | Combat tab | Partly | Some fail, some roll something else. In a fight at least fourteen cannot be recorded | Not proven | PARTIALLY_COMPLETE | FC-005, FC-033, FC-086, FC-093 |
 | J-21 | React to an attack | player | Prompt or card | Yes | Completes: the player answers the GM's attack with Block | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
-| J-22 | Grapple or affect another creature | player | Combat tab | No | Refused on a creature they do not own | Not proven | BLOCKED_BY_PERMISSIONS | FC-003 |
+| J-22 | Grapple or affect another creature | player | Combat tab | No | Refused on a creature they do not own. In a fight Grapple stops with an error first | Seen after reload | BLOCKED_BY_PERMISSIONS | FC-003, FC-086 |
 | J-23 | Suffer poison or ongoing damage | both | Automatic, on the turn | Partly | Damage and poison run on the turn. Sith poison never triggers, and a poison item cannot be used | Not proven | PARTIALLY_COMPLETE | FC-012 |
 | J-24 | Start a fight and roll initiative | both | Sheet or tracker | Yes | Completes | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-25 | Wear armor and use a shield | player | Gear tab | No | Armor works and is kept. A shield never absorbs anything, and worn items cannot be taken off from the panel | Seen after reload | BROKEN_DOWNSTREAM_EFFECT | FC-026, FC-083 |
@@ -36,14 +36,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-28 | Upgrade a weapon at the Workbench | player | Home > Workbench | No | Pays and sees the template on the weapon, but attack, damage and draw cost do not change | Seen after reload | BROKEN_DOWNSTREAM_EFFECT | FC-040, FC-060 |
 | J-29 | Build and attune a lightsaber | player | Home > Workbench | Yes | Completes from the Workbench | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-30 | Add, edit, drop or delete an item | both | Gear tab, drag | Partly | Adding, editing and deleting work and are kept. A hotbar item does nothing | Seen after reload | PARTIALLY_COMPLETE | FC-088 |
-| J-31 | Roll a skill or ability check | both | Skills tab | Partly | 24 standard skills roll the total the sheet shows; the 25th, Mechanics, needs training. Custom skills cannot be rolled | Not proven | PARTIALLY_COMPLETE | FC-046, FC-087 |
-| J-32 | Treat another character's injury | player | Skills tab | No | The check succeeds and nothing follows: no healing and no Medpac used, for player and GM | Not proven | BROKEN_DOWNSTREAM_EFFECT | FC-090, FC-003 |
+| J-31 | Roll a skill or ability check | both | Skills tab | Partly | 24 standard skills roll the right total; the 25th, Mechanics, needs training. With no target number the card always says Success. Custom skills cannot be rolled | Not proven | PARTIALLY_COMPLETE | FC-046, FC-087, FC-093 |
+| J-32 | Treat another character's injury | player | Skills tab | No | The check succeeds and nothing follows: no healing and no Medpac used, for player and GM. Surgery, Revivify and treating disease end the same way | Not proven | BROKEN_DOWNSTREAM_EFFECT | FC-090, FC-003 |
 | J-33 | Use a Force power on oneself or a scene | player | Force tab | Yes | Completes | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-34 | Use a damaging Force power on an enemy | player | Force tab | No | Loses the power, enemy unhurt | Not proven | BROKEN_TRANSACTION | FC-003, FC-029 |
 | J-35 | Recover Force powers | player | Force tab | Partly | Force Point works; rest is refused | Not proven | PARTIALLY_COMPLETE | FC-048 |
 | J-36 | Use other Force features | player | Force tab | Partly | Regimens, talents and Guardian Spirit work; alchemy is refused | Not proven | PARTIALLY_COMPLETE | FC-011, FC-054, FC-059 |
 | J-37 | Crew a ship and act from a station | player | Vehicle > Crew | Partly | Assigning, firing, damage and torpedoes work through to the target. A shot at a ship is checked against the wrong defense | Seen after reload | PARTIALLY_COMPLETE | FC-005, FC-053, FC-078 |
-| J-38 | Fly a ship through a turn | both | Vehicle > Operations | Partly | Turn buttons do nothing unless a house rule is on | Not proven | PARTIALLY_COMPLETE | FC-030, FC-069, FC-078 |
+| J-38 | Fly a ship through a turn | both | Vehicle > Operations | Partly | Turn buttons do nothing unless a house rule is on. Torpedoes, mines and bombs work once loaded | Not proven | PARTIALLY_COMPLETE | FC-030, FC-069, FC-078, FC-081 |
 | J-39 | Supply and arm a ship | both | Vehicle sheet | No | Fuel and supplies can never be bought. The recorded owner can buy torpedoes, but not for an added launcher | Seen after reload | BROKEN_TRANSACTION | FC-042, FC-081, FC-084 |
 | J-40 | Modify a starship | both | Vehicle > Shipyard | No | An internal code instead of a list, an Asset Bay whose buttons are dead, or a sheet panel that refuses everything | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-031, FC-032, FC-066, FC-078, FC-079 |
 | J-41 | Buy a vehicle | player | Store > Vehicles | No | "Cannot be purchased right now" | Seen after reload | BLOCKED_BY_MISSING_ENGINE | FC-041, FC-027 |

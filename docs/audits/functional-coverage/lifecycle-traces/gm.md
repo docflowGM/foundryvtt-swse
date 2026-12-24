@@ -15,14 +15,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/gm-datapad.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Every datapad screen opened by its button. |
-| Refusal | Not executed |
+| Success | Every datapad screen opened by its button. Expand, drag, resize, Restore and Close work. |
+| Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 5 only read its source |
-| Still open | Store fails after a transaction. |
-| Findings | FC-038 |
+| Still open | Minimize redraws instead. Store fails after a transaction. |
+| Findings | FC-038, FC-091 |
 
 ## GMT-healing: Heal, damage, rest and treat the party
 

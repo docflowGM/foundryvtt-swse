@@ -12,14 +12,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Run and outcome checked (level 2) | 49 | 136 |
 | Also checked across systems (level 3) | 86 | 136 |
 | Live in Foundry (level 4) | 0 | 136 |
-| Functions where a defect was demonstrated | 74 | 136 |
-| Run with no defect found | 61 | 136 |
-| New defects, confirmed | 65 | 70 |
-| New defects, not certain until tested live | 5 | 70 |
-| Functions with a step still open | 100 | 136 |
+| Functions where a defect was demonstrated | 75 | 136 |
+| Run with no defect found | 60 | 136 |
+| New defects, confirmed | 69 | 74 |
+| New defects, not certain until tested live | 5 | 74 |
+| Functions with a step still open | 99 | 136 |
 | Player functions without a proven finish | 84 | 119 |
 | GM functions without a proven finish | 68 | 94 |
-| Called ready in phase 1, defect found now | 59 | 110 |
+| Called ready in phase 1, defect found now | 60 | 110 |
 | Not yet verified in Foundry | 136 | 136 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
@@ -39,8 +39,9 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **SHT-tabs** Open the sheet, switch tabs, refresh and use help mode: FC-030, FC-035
 - **SHT-ability-roll** Roll an ability check: FC-026, FC-046
 - **SHT-settings** Open settings and pick a theme: FC-036
+- **SHT-holopad** Use the holopad: home, overlays, drawers, move and resize: FC-092
 - **CMB-reroll** Reroll an attack, skill check or Force power from chat: FC-071
-- **CMB-sheet-action** Use a combat action from the Combat tab: FC-033, FC-086
+- **CMB-sheet-action** Use a combat action from the Combat tab: FC-033, FC-086, FC-093
 - **CMB-economy** Track actions, undo and start a new round: FC-086
 - **CMB-stance** Set cover, defensive mode, prone and Cover Allies: FC-026
 - **CMB-second-wind** Catch a Second Wind and restore it: FC-085, FC-086
@@ -50,8 +51,8 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **EQP-reload** Reload a weapon: FC-086
 - **EQP-implants** Install, activate and tag implants: FC-026
 - **EQP-customize** Modify an item in the Workbench: FC-040, FC-060
-- **SKL-roll** Roll a skill check: FC-046
-- **SKL-use** Use a trained or special skill use: FC-026, FC-090
+- **SKL-roll** Roll a skill check: FC-046, FC-093
+- **SKL-use** Use a trained or special skill use: FC-026, FC-090, FC-093
 - **SKL-custom** Add, roll and delete custom skills: FC-087
 - **FRC-use** Use a Force power: FC-029
 - **FRC-recover** Recover spent powers: FC-048
@@ -79,7 +80,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **GAM-sabacc** Play Sabacc: FC-026, FC-056
 - **GAM-dejarik** Play Dejarik: FC-026, FC-082
 - **GAM-hintaro** Play Hintaro: FC-026
-- **GMT-datapad** Open the GM Datapad: FC-038
+- **GMT-datapad** Open the GM Datapad: FC-038, FC-091
 - **GMT-healing** Heal, damage, rest and treat the party: FC-045
 - **GMT-intel** Create and release intel: FC-065
 - **GMT-npc** Run NPC stat blocks: attack, damage, add weapons: FC-024, FC-035, FC-042

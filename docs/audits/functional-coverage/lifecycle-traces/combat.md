@@ -175,14 +175,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/combat/workflow/combat-workflow-registry.js` |
 | Needs | A combat action on the actor |
 | Changes | Action economy; whatever the action owns |
-| Success | All 52 actions pressed outside a fight; six fail and several open an unrelated roll. 17 pressed in a fight; four fail to record. |
+| Success | All 52 actions pressed outside a fight and again in one. Outside, six fail and several open an unrelated roll; in a fight at least fourteen cannot be recorded. |
 | Refusal | Not enough actions (read, not run) |
 | Cancel | Pre-roll cancel happens before the action is spent (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 3 test files run its authority, 1 only read its source |
-| Still open | The rest in a fight. |
-| Findings | FC-033, FC-086 |
+| Still open | Live check |
+| Findings | FC-033, FC-086, FC-093 |
 
 ## CMB-hud-browser: Use the Token HUD Combat Action Browser
 
@@ -295,14 +295,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/combat/systems/grappling-system.js`, `scripts/engine/combat/grapple-state-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Grapple and Release post to chat. |
+| Success | Outside a fight Grapple and Release post to chat. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
+| After reload | Kept after a reload |
 | Evidence | Level 2, BEHAVIORAL. 6 test files run its authority, 17 only read its source |
-| Still open | Effect on an unowned target refused for players. |
-| Findings | FC-003 |
+| Still open | In a fight Grapple, Escape and Grapple Check stop with an error. Effect on an unowned target refused for players. |
+| Findings | FC-003, FC-086 |
 
 ## CMB-target-effects: Apply an effect or condition to another actor
 

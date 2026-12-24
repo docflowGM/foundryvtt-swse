@@ -49,8 +49,12 @@ Each settles a P0 or a question the emulator cannot answer.
 | 37 | FC-089 | Turn on credit wagers. Invite someone to Pazaak with a buy-in; they accept | The table starts and nobody pays |  |  |  |  |
 | 38 | FC-088 | Drag a weapon to the hotbar and press it with a target | Nothing happens |  |  |  |  |
 | 39 | FC-087 | Skills > Add Custom Skill, then Roll | Nothing visible; a console error |  |  |  |  |
-| 40 | FC-090 | Target a wounded ally, Skills > Treat Injury > First Aid, succeed | Success on the card, no healing |  |  |  |  |
-| 41 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
+| 40 | FC-091 | GM: open the GM Datapad and click Minimize. Then double-click its top edge, and click Restore | Minimize only redraws it; the double-click works; Restore works |  |  |  |  |
+| 41 | FC-092 | Open a character sheet. Click Minimize twice. Double-click its top edge. Repeat on a ship | Nothing changes. If it does shrink, note whether you can bring it back |  |  |  |  |
+| 42 | FC-093 | Roll Stealth from the Skills tab until the total is very low | The card says DC null and Success |  |  |  |  |
+| 43 | FC-094 | Run the welcome window (reset it in the console first). Click Minimize, drag the top edge, then look for Close and Begin the Session | Minimize and drag do nothing. Note whether Close and Begin the Session are visible |  |  |  |  |
+| 44 | FC-090 | Target a wounded ally, Skills > Treat Injury > First Aid, succeed | Success on the card, no healing |  |  |  |  |
+| 45 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
 
 ## Every function
 

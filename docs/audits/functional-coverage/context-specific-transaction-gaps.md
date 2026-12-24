@@ -81,5 +81,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-108 | J-39 | ship set up by the GM | recorded owner, player | Vehicle > Stats: Buy Fuel, Buy Supplies | BROKEN_TRANSACTION | Always fails; on localhost 50 and 40 credits are lost | CONTEXT_PAYMENT_MISMATCH | FC-084, FC-070 |
 | C-111 | J-58 | two characters | GM invites, player accepts | Games, then Messenger: Send Game Request, Accept Invite | BROKEN_DOWNSTREAM_EFFECT | Table starts; the 50 credit stake is never taken | CONTEXT_PAYMENT_MISMATCH | FC-089 |
 | C-112 | J-30 | character | owning player | Hotbar: Item macro | BLOCKED_BY_MISSING_ENGINE | Nothing happens, nothing said | CONTEXT_FINALIZATION_MISSING | FC-088 |
+| C-113 | J-13 | character, NPC, droid, ship | GM or owning player | Any actor sheet: Minimize, or double-click the top edge | BLOCKED_BY_MISSING_ENGINE | Nothing changes | CONTEXT_FINALIZATION_MISSING | FC-092 |
+| C-114 | J-13 | character, NPC, droid, ship | GM or owning player | Any actor sheet: Home, Expand, Restore, Close, drag, resize | BEHAVIORALLY_SUPPORTED | All work; size and place kept after a redraw |  |  |
+| C-115 | J-59 | none | GM | Datapad: Minimize button | BLOCKED_BY_MISSING_ENGINE | Datapad redraws at full size | CONTEXT_FINALIZATION_MISSING | FC-091 |
+| C-116 | J-59 | none | GM | Datapad: Double-click the top edge, Restore, Expand, drag, resize, Close | BEHAVIORALLY_SUPPORTED | All work |  |  |
+| C-117 | J-32 | character treating another | owning player | Skills tab: Surgery, Revivify, Treat Disease, Repair and 154 more | BROKEN_DOWNSTREAM_EFFECT | Only a roll card | CONTEXT_DOWNSTREAM_FAILURE | FC-090, FC-093 |
+| C-120 | J-40 | ship with a recorded owner | GM, service run directly | None: Installation job, ship design project | BLOCKED_BY_MISSING_ENGINE | Both save at every step and charge once. The screens for them are dead | CONTEXT_ENTRY_MISSING | FC-066, FC-031 |
 
 One repair should serve every route that shares a finding. No second Store, relay or stance panel is needed.

@@ -118,3 +118,11 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-110 | Crew a ship and act from a station | ship with a configured launcher | GM | Vehicle > Operations: Fire a torpedo at a ship | Station held and its action affects the fight |  |  |  |
 | C-111 | Play a game | two characters | GM invites, player accepts | Games, then Messenger: Send Game Request, Accept Invite | Game played to a result, stakes settled once |  |  |  |
 | C-112 | Add, edit, drop or delete an item | character | owning player | Hotbar: Item macro | Inventory matches |  |  |  |
+| C-113 | Change theme and settings | character, NPC, droid, ship | GM or owning player | Any actor sheet: Minimize, or double-click the top edge | Choice kept |  |  |  |
+| C-114 | Change theme and settings | character, NPC, droid, ship | GM or owning player | Any actor sheet: Home, Expand, Restore, Close, drag, resize | Choice kept |  |  |  |
+| C-115 | Heal, harm and rest the party | none | GM | Datapad: Minimize button | Right people changed |  |  |  |
+| C-116 | Heal, harm and rest the party | none | GM | Datapad: Double-click the top edge, Restore, Expand, drag, resize, Close | Right people changed |  |  |  |
+| C-117 | Treat another character's injury | character treating another | owning player | Skills tab: Surgery, Revivify, Treat Disease, Repair and 154 more | Patient regains hit points, supplies and time spent |  |  |  |
+| C-118 | Fly a ship through a turn | ship with a loaded launcher | GM | Vehicle > Stats: Deploy a mine, Remove | Phase, power, shields and orders change |  |  |  |
+| C-119 | Fly a ship through a turn | ship with a loaded launcher, in atmosphere | GM | Vehicle > Stats: Drop an ion bomb | Phase, power, shields and orders change |  |  |  |
+| C-120 | Modify a starship | ship with a recorded owner | GM, service run directly | None: Installation job, ship design project | System installed, paid for and used |  |  |  |

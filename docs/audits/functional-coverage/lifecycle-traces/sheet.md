@@ -235,14 +235,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/ShellHost.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Home and every tile open. |
-| Refusal | Not executed |
+| Success | Home, Expand, Restore, Close, dragging and all eight resize edges work on character, NPC, droid and ship sheets, and the size is kept. |
+| Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 4 only read its source |
-| Still open | Move and resize not run. |
-| Findings | none |
+| Still open | Minimize does nothing. Size on opening needs a live look. |
+| Findings | FC-092 |
 
 ## SHT-derived: Defenses, hit points and bonuses recalculate
 

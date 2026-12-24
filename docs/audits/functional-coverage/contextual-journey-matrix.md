@@ -4,7 +4,7 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-112 routes were recorded for 41 activities. 35 finish. Routes nobody tried are marked level 1 or are not listed; this is not every possible combination.
+120 routes were recorded for 42 activities. 37 finish. Routes nobody tried are marked level 1 or are not listed; this is not every possible combination.
 
 | Route | Activity | Acting as | User | Way in | Opens | Status | Level | What happened | Findings |
 |---|---|---|---|---|---|---|---|---|---|
@@ -120,15 +120,23 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-110 | J-37 Crew a ship and act from a station | ship with a configured launcher | GM | Vehicle > Operations: Fire a torpedo at a ship | Attack card | INTEGRATION_VERIFIED_COMPLETE | 3 | Hit, 98 damage less 10 reduction, target from 60 to 0 |  |
 | C-111 | J-58 Play a game | two characters | GM invites, player accepts | Games, then Messenger: Send Game Request, Accept Invite | Table | BROKEN_DOWNSTREAM_EFFECT | 3 | Table starts; the 50 credit stake is never taken | FC-089 |
 | C-112 | J-30 Add, edit, drop or delete an item | character | owning player | Hotbar: Item macro | None | BLOCKED_BY_MISSING_ENGINE | 2 | Nothing happens, nothing said | FC-088 |
+| C-113 | J-13 Change theme and settings | character, NPC, droid, ship | GM or owning player | Any actor sheet: Minimize, or double-click the top edge | None | BLOCKED_BY_MISSING_ENGINE | 2 | Nothing changes | FC-092 |
+| C-114 | J-13 Change theme and settings | character, NPC, droid, ship | GM or owning player | Any actor sheet: Home, Expand, Restore, Close, drag, resize | None | BEHAVIORALLY_SUPPORTED | 2 | All work; size and place kept after a redraw |  |
+| C-115 | J-59 Heal, harm and rest the party | none | GM | Datapad: Minimize button | None | BLOCKED_BY_MISSING_ENGINE | 2 | Datapad redraws at full size | FC-091 |
+| C-116 | J-59 Heal, harm and rest the party | none | GM | Datapad: Double-click the top edge, Restore, Expand, drag, resize, Close | None | BEHAVIORALLY_SUPPORTED | 2 | All work |  |
+| C-117 | J-32 Treat another character's injury | character treating another | owning player | Skills tab: Surgery, Revivify, Treat Disease, Repair and 154 more | Roll dialog | BROKEN_DOWNSTREAM_EFFECT | 3 | Only a roll card | FC-090, FC-093 |
+| C-118 | J-38 Fly a ship through a turn | ship with a loaded launcher | GM | Vehicle > Stats: Deploy a mine, Remove | None | INTEGRATION_VERIFIED_COMPLETE | 3 | One mine placed, one round spent, removed again. The round was supplied by the test (FC-081) | FC-081 |
+| C-119 | J-38 Fly a ship through a turn | ship with a loaded launcher, in atmosphere | GM | Vehicle > Stats: Drop an ion bomb | None | INTEGRATION_VERIFIED_COMPLETE | 3 | Five targets, hit points changed, one round spent. The round was supplied by the test (FC-081) | FC-081 |
+| C-120 | J-40 Modify a starship | ship with a recorded owner | GM, service run directly | None: Installation job, ship design project | None | BLOCKED_BY_MISSING_ENGINE | 3 | Both save at every step and charge once. The screens for them are dead | FC-066, FC-031 |
 
 ## Summary answers
 
 | Question | Answer |
 |---|---|
-| Recorded from more than one place | J-01 Create a character; J-03 Create a droid, Nonheroic or profile character; J-04 Level up; J-14 Shoot or strike with an owned weapon; J-16 Make an unarmed attack; J-20 Use a listed combat action; J-28 Upgrade a weapon at the Workbench; J-29 Build and attune a lightsaber; J-35 Recover Force powers; J-37 Crew a ship and act from a station; J-38 Fly a ship through a turn; J-39 Supply and arm a ship; J-40 Modify a starship; J-44 Modify a droid; J-46 Buy equipment; J-48 Sell equipment; J-49 Send credits to another person; J-50 Give an item or asset to another character; J-51 Review, reverse or repair transactions; J-53 Send a secret note or decrypt a message; J-54 Take a job and get paid; J-55 Gain and build a follower; J-58 Play a game; J-61 Prepare factions, intel and locations; J-63 Bring in or adjust an NPC; J-66 Roll dice or type a command |
+| Recorded from more than one place | J-01 Create a character; J-03 Create a droid, Nonheroic or profile character; J-04 Level up; J-13 Change theme and settings; J-14 Shoot or strike with an owned weapon; J-16 Make an unarmed attack; J-20 Use a listed combat action; J-28 Upgrade a weapon at the Workbench; J-29 Build and attune a lightsaber; J-32 Treat another character's injury; J-35 Recover Force powers; J-37 Crew a ship and act from a station; J-38 Fly a ship through a turn; J-39 Supply and arm a ship; J-40 Modify a starship; J-44 Modify a droid; J-46 Buy equipment; J-48 Sell equipment; J-49 Send credits to another person; J-50 Give an item or asset to another character; J-51 Review, reverse or repair transactions; J-53 Send a secret note or decrypt a message; J-54 Take a job and get paid; J-55 Gain and build a follower; J-58 Play a game; J-59 Heal, harm and rest the party; J-61 Prepare factions, intel and locations; J-63 Bring in or adjust an NPC; J-66 Roll dice or type a command |
 | Complete in every place recorded | J-51 Review, reverse or repair transactions |
-| Complete in only some | J-01 Create a character; J-04 Level up; J-14 Shoot or strike with an owned weapon; J-16 Make an unarmed attack; J-28 Upgrade a weapon at the Workbench; J-29 Build and attune a lightsaber; J-35 Recover Force powers; J-37 Crew a ship and act from a station; J-39 Supply and arm a ship; J-46 Buy equipment; J-48 Sell equipment; J-49 Send credits to another person; J-50 Give an item or asset to another character; J-53 Send a secret note or decrypt a message; J-55 Gain and build a follower; J-58 Play a game; J-61 Prepare factions, intel and locations; J-66 Roll dice or type a command |
-| Complete in none | J-03 Create a droid, Nonheroic or profile character; J-20 Use a listed combat action; J-38 Fly a ship through a turn; J-40 Modify a starship; J-44 Modify a droid; J-54 Take a job and get paid; J-63 Bring in or adjust an NPC |
+| Complete in only some | J-01 Create a character; J-04 Level up; J-14 Shoot or strike with an owned weapon; J-16 Make an unarmed attack; J-28 Upgrade a weapon at the Workbench; J-29 Build and attune a lightsaber; J-35 Recover Force powers; J-37 Crew a ship and act from a station; J-38 Fly a ship through a turn; J-39 Supply and arm a ship; J-46 Buy equipment; J-48 Sell equipment; J-49 Send credits to another person; J-50 Give an item or asset to another character; J-53 Send a secret note or decrypt a message; J-55 Gain and build a follower; J-58 Play a game; J-59 Heal, harm and rest the party; J-61 Prepare factions, intel and locations; J-66 Roll dice or type a command |
+| Complete in none | J-03 Create a droid, Nonheroic or profile character; J-13 Change theme and settings; J-20 Use a listed combat action; J-32 Treat another character's injury; J-40 Modify a starship; J-44 Modify a droid; J-54 Take a job and get paid; J-63 Bring in or adjust an NPC |
 | Same activity, different app | The Store: the Home tile opens the current one; follower and NPC Gear, the vehicle ammunition shortcut and character creation open the older window. Combat actions: the Combat tab and the Token HUD browser |
 | Quietly uses older code | C-03, C-05, C-07, C-08, C-18, C-30, C-53, C-54, C-86 |
 | Loses the actor or payer | A vehicle opening the Store has no wallet; a player-owned droid is refused because the character is not its recorded owner |
@@ -136,7 +144,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Works for the GM, not players | Drawing weapons, applying damage, resting to recover Force powers, building followers, sending credits to the other side |
 | Works for NPCs, not characters | None found |
 | Vehicle and droid gaps | Shipyard, Droid Garage, buying a vehicle, turn controls, ship weapons, droid weapons |
-| Cannot be finished | C-06, C-09, C-10, C-11, C-13, C-14, C-15, C-16, C-17, C-18, C-20, C-21, C-23, C-24, C-25, C-26, C-28, C-30, C-31, C-32, C-34, C-36, C-38, C-44, C-46, C-48, C-49, C-55, C-57, C-61, C-65, C-66, C-67, C-68, C-69, C-71, C-72, C-74, C-75, C-76, C-77, C-78, C-80, C-88, C-89, C-90, C-91, C-94, C-96, C-97, C-98, C-99, C-100, C-101, C-105, C-106, C-107, C-108, C-111, C-112 |
+| Cannot be finished | C-06, C-09, C-10, C-11, C-13, C-14, C-15, C-16, C-17, C-18, C-20, C-21, C-23, C-24, C-25, C-26, C-28, C-30, C-31, C-32, C-34, C-36, C-38, C-44, C-46, C-48, C-49, C-55, C-57, C-61, C-65, C-66, C-67, C-68, C-69, C-71, C-72, C-74, C-75, C-76, C-77, C-78, C-80, C-88, C-89, C-90, C-91, C-94, C-96, C-97, C-98, C-99, C-100, C-101, C-105, C-106, C-107, C-108, C-111, C-112, C-113, C-115, C-117, C-120 |
 | No safe route to the GM | Sales, approval purchases, Force rest, drawing a weapon |
 | Causes behind most of it | No player-to-GM route (RC-1), the sheet dropping repeated data (RC-7), published records missing a field (RC-8) |
 
@@ -144,12 +152,12 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Kind | Routes |
 |---|---|
-| CONTEXT_FINALIZATION_MISSING | 20 |
+| CONTEXT_FINALIZATION_MISSING | 22 |
 | CONTEXT_PERMISSION_FAILURE | 10 |
 | CONTEXT_LEGACY_ROUTE | 9 |
-| CONTEXT_ENTRY_MISSING | 8 |
+| CONTEXT_ENTRY_MISSING | 9 |
 | CONTEXT_PAYMENT_MISMATCH | 6 |
-| CONTEXT_DOWNSTREAM_FAILURE | 5 |
+| CONTEXT_DOWNSTREAM_FAILURE | 6 |
 | CONTEXT_CHECKOUT_MISSING | 4 |
 | CONTEXT_ACTOR_MISMATCH | 4 |
 | CONTEXT_RECIPIENT_MISMATCH | 3 |

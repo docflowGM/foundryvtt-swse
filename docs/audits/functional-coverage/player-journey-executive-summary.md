@@ -45,14 +45,14 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-09 Catch a Second Wind | player | P1 | Swift action check | Works outside a fight. In a fight it is always refused (FC-085, FC-086) |
 | J-11 Spend a Destiny Point | player | P1 | Start | Cannot find the action (FC-009) |
 | J-18 Attack with a natural or built-in weapon | both | P1 | Attack | Refused, or no button (FC-008, FC-028) |
-| J-20 Use a listed combat action | player | P1 | Execute | Some fail, some roll something else. In a fight Aim, Reload, Second Wind and Switch Weapon Mode cannot be recorded (FC-005, FC-033, FC-086) |
-| J-22 Grapple or affect another creature | player | P1 | Write to target | Refused on a creature they do not own (FC-003) |
+| J-20 Use a listed combat action | player | P1 | Execute | Some fail, some roll something else. In a fight at least fourteen cannot be recorded (FC-005, FC-033, FC-086, FC-093) |
+| J-22 Grapple or affect another creature | player | P1 | Write to target | Refused on a creature they do not own. In a fight Grapple stops with an error first (FC-003, FC-086) |
 | J-26 Reload a weapon | player | P1 | Spend the action | Works outside a fight with tracking on. In a fight it fails and the weapon stays as it was (FC-086) |
 | J-28 Upgrade a weapon at the Workbench | player | P1 | Use in combat | Pays and sees the template on the weapon, but attack, damage and draw cost do not change (FC-040, FC-060) |
-| J-32 Treat another character's injury | player | P1 | After the roll | The check succeeds and nothing follows: no healing and no Medpac used, for player and GM (FC-090, FC-003) |
+| J-32 Treat another character's injury | player | P1 | After the roll | The check succeeds and nothing follows: no healing and no Medpac used, for player and GM. Surgery, Revivify and treating disease end the same way (FC-090, FC-003) |
 | J-34 Use a damaging Force power on an enemy | player | P1 | Write to target | Loses the power, enemy unhurt (FC-003, FC-029) |
 | J-37 Crew a ship and act from a station | player | P1 | Attack on a ship | Assigning, firing, damage and torpedoes work through to the target. A shot at a ship is checked against the wrong defense (FC-005, FC-053, FC-078) |
-| J-38 Fly a ship through a turn | both | P1 | Every button | Turn buttons do nothing unless a house rule is on (FC-030, FC-069, FC-078) |
+| J-38 Fly a ship through a turn | both | P1 | Every button | Turn buttons do nothing unless a house rule is on. Torpedoes, mines and bombs work once loaded (FC-030, FC-069, FC-078, FC-081) |
 | J-39 Supply and arm a ship | both | P1 | Purchase | Fuel and supplies can never be bought. The recorded owner can buy torpedoes, but not for an added launcher (FC-042, FC-081, FC-084) |
 | J-40 Modify a starship | both | P1 | Open | An internal code instead of a list, an Asset Bay whose buttons are dead, or a sheet panel that refuses everything (FC-031, FC-032, FC-066, FC-078, FC-079) |
 | J-41 Buy a vehicle | player | P1 | New or Used | "Cannot be purchased right now" (FC-041, FC-027) |
@@ -67,10 +67,10 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-61 Prepare factions, intel and locations | gm | P1 | Release | All three save. GM-only intel is announced as released (FC-010, FC-065) |
 | J-06 Add a feat or talent outside level-up | both | P2 | Custom Tree | A feat is added at once. Custom Tree is silent, or saves on the character whose token is selected (FC-074) |
 | J-12 Set temporary hit points, languages or Dark Side | both | P2 | Start | Cannot find temporary hit points or languages. The GM can set Dark Side (FC-016, FC-068) |
-| J-13 Change theme and settings | player | P2 | Theme picker | Picker does not open; presets work (FC-036) |
+| J-13 Change theme and settings | player | P2 | Theme picker | Picker does not open; presets work. Minimize does nothing; the other window buttons work (FC-036, FC-092) |
 | J-23 Suffer poison or ongoing damage | both | P2 | Force Point trigger; using a poison | Damage and poison run on the turn. Sith poison never triggers, and a poison item cannot be used (FC-012) |
 | J-30 Add, edit, drop or delete an item | both | P2 | Hotbar | Adding, editing and deleting work and are kept. A hotbar item does nothing (FC-088) |
-| J-31 Roll a skill or ability check | both | P2 | Custom skill roll | 24 standard skills roll the total the sheet shows; the 25th, Mechanics, needs training. Custom skills cannot be rolled (FC-046, FC-087) |
+| J-31 Roll a skill or ability check | both | P2 | Result card | 24 standard skills roll the right total; the 25th, Mechanics, needs training. With no target number the card always says Success. Custom skills cannot be rolled (FC-046, FC-087, FC-093) |
 | J-35 Recover Force powers | player | P2 | Rest | Force Point works; rest is refused (FC-048) |
 | J-36 Use other Force features | player | P2 | Alchemy; maneuver rest | Regimens, talents and Guardian Spirit work; alchemy is refused (FC-011, FC-054, FC-059) |
 | J-49 Send credits to another person | both | P2 | Choose recipient | GM to player and player to player work; player to GM cannot (FC-044) |
