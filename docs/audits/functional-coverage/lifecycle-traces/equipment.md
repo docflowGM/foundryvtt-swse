@@ -35,13 +35,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/inventory/InventoryEngine.js`, `scripts/engine/equipment/equipment-state-coordinator.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Same draw route, refused for players. |
-| Refusal | Refused and nothing changed |
+| Success | A drawn lightsaber shows Activate, and is then lit. |
+| Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 15 test files run its authority, 3 only read its source |
-| Still open | Ignite by the GM not run. |
+| Evidence | Level 3, INTEGRATION. 15 test files run its authority, 3 only read its source |
+| Still open | Draw is refused for players. |
 | Findings | FC-002 |
 
 ## EQP-wear: Wear armor and equip gear
@@ -115,13 +115,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/inventory/InventoryEngine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Handlers and engine wired. |
+| Success | Install writes the implant. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 13 test files run its authority, 3 only read its source |
-| Still open | Not run. |
+| Evidence | Level 2, BEHAVIORAL. 13 test files run its authority, 3 only read its source |
+| Still open | No Activate control was found. |
 | Findings | none |
 
 ## EQP-items: Add, edit and delete items
@@ -155,14 +155,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/customization/item-customization-workbench.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Template bought once for 50 credits and kept after reload. |
-| Refusal | Not executed |
+| Success | Template bought once and kept. GM installs a modification for 3,000 credits. Refusals cost nothing. |
+| Refusal | Refused and nothing changed |
 | Cancel | Cancel changed nothing |
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 2 test files run its authority, 7 only read its source |
-| Still open | Not proven: that combat uses the change. GM modification install not finished. |
-| Findings | FC-040 |
+| Still open | The template has no effect in combat. Modification effects are openly left to the GM. |
+| Findings | FC-040, FC-060 |
 
 ## EQP-lightsaber: Build, colour and attune a lightsaber
 
@@ -175,11 +175,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/crafting/lightsaber-construction-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Lightsaber category opens in the Workbench. |
+| Success | Built, paid and added, then attuned for one Force Point. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 3 test files run its authority, 0 only read its source |
-| Still open | Construction not run. |
+| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 0 only read its source |
+| Still open | Works from the Workbench. The Gear and Force tab buttons never appear. |
 | Findings | none |

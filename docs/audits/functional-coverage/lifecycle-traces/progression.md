@@ -95,13 +95,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/steps/force-power-step.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Step wired to its service. |
+| Success | Chosen on level-up and owned. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 1 only read its source |
-| Still open | Not run. |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 1 only read its source |
+| Still open | Live check |
 | Findings | none |
 
 ## PRG-force-secrets: Select Force secrets
@@ -115,13 +115,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/steps/force-secret-step.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Step wired to its service. |
+| Success | Chosen on level-up and owned. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 1 only read its source |
-| Still open | Not run. |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 1 only read its source |
+| Still open | Its effect is text only (FC-011). |
 | Findings | none |
 
 ## PRG-force-techniques: Select Force techniques
@@ -135,13 +135,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/steps/force-technique-step.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Step wired to its service. |
+| Success | Chosen on level-up and owned. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 2 only read its source |
-| Still open | Not run. |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 2 only read its source |
+| Still open | Its effect is text only (FC-011). |
 | Findings | none |
 
 ## PRG-starship-maneuvers: Select starship maneuvers
@@ -155,14 +155,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/steps/starship-maneuver-step.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Step wired to its service. |
+| Success | Chosen on level-up and owned. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 0 only read its source |
-| Still open | Not run. |
-| Findings | none |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 0 only read its source |
+| Still open | Limit not enforced. |
+| Findings | FC-055, FC-026 |
 
 ## PRG-sheet-advancement: Add or remove feats and talents from the sheet
 
@@ -175,13 +175,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/progression/utils/acquisition-authority.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Add Feat and Add Talent open their pickers. |
+| Success | Add Feat adds a feat to the actor at once. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 3 test files run its authority, 0 only read its source |
-| Still open | Finishing the pick was not run. |
+| Evidence | Level 2, BEHAVIORAL. 3 test files run its authority, 0 only read its source |
+| Still open | Add Talent showed no result; one recheck did not find the button. Unresolved. |
 | Findings | none |
 
 ## PRG-xp: Award or enter experience

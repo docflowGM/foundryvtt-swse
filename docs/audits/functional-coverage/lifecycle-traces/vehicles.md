@@ -55,13 +55,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/crew/vehicle-custom-station-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Add form answered. |
+| Success | Station added and edited. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 1 only read its source |
-| Still open | No visible form appeared; saving not run. |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 1 only read its source |
+| Still open | Reload not checked. |
 | Findings | none |
 
 ## VEH-phase: Run the turn phase, orders and maneuvers
@@ -135,13 +135,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/vehicles/vehicle-logistics-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Wired and run by tests. |
+| Success | Some stores change. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 1 test files run its authority, 2 only read its source |
-| Still open | Not run. |
+| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 2 only read its source |
+| Still open | Purchase with approval not finished. |
 | Findings | none |
 
 ## VEH-ordnance: Mines, ion bombs and interdiction
@@ -195,11 +195,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/import/vehicle-import-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: No way in, as found in phase 1. |
+| Success | The button is drawn but always disabled. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 8 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 8 only read its source |
 | Still open | Live check |
 | Findings | FC-018 |

@@ -19,11 +19,21 @@ Each settles a P0 or a question the emulator cannot answer.
 | 7 | FC-029 | Player uses Force Lightning on an NPC | Power spent, hit points unchanged |  |  |  |  |
 | 8 | FC-025 | Turn on GM approval for sales. Player sells an item. GM looks for the request | No request, no message to the player |  |  |  |  |
 | 9 | FC-027 | Player: Allies > Add Follower, finish all steps, Confirm | Creation fails at the end |  |  |  |  |
-| 10 | FC-042 | Player opens a follower: Gear > Store, add an item, look for Cart and Proceed to Checkout. Repeat at a small window size | Different Store. Note whether the lower buttons are cut off |  |  |  |  |
+| 10 | FC-042 | Player opens a follower: Gear > Store. Record window width and height, add an item, look for Cart and Proceed to Checkout. Repeat at a small window size, with a second Store window open, and as GM | Different Store. Note whether the lower buttons are cut off or missing, with a screenshot |  |  |  |  |
 | 11 | FC-034 | Player with a token presses a feature's Activate | Message about toggleEffect |  |  |  |  |
 | 12 | FC-038 | Player buys one item. GM opens Datapad > Store | Screen fails to draw |  |  |  |  |
 | 13 | FC-032 | GM opens an untouched published ship and presses Save | Unknown; note any console error |  |  |  |  |
 | 14 | FC-035 | GM opens an NPC, changes hit points, closes and reopens | Name box is blank; check the actor kept its name |  |  |  |  |
+| 15 | FC-063 | Test world only. GM settles a finished job, then presses Distribute Credits a second time | The character is paid twice |  |  |  |  |
+| 16 | FC-062 | GM approves an objective on a job with a client faction | Error in the console; only the first faction change is saved |  |  |  |  |
+| 17 | FC-066 | Player who owns a ship: Home > Shipyard > Modify. Then Allies > Open Full Codebreaker > any button | Nothing happens |  |  |  |  |
+| 18 | FC-060 | Note a pistol's attack and damage, buy Quick Draw at the Workbench, compare | No change |  |  |  |  |
+| 19 | FC-061 | GM: actor sidebar > Import NPC | Error about options.buttons, no window |  |  |  |  |
+| 20 | FC-058 | GM sends a secret note to a player | The player sees one line and nothing to press |  |  |  |  |
+| 21 | FC-051 | Create a droid from Home > Training | Stuck at Droid Systems |  |  |  |  |
+| 22 | FC-065 | GM releases intel without choosing a player | Success message; the player's locker stays empty |  |  |  |  |
+| 23 | FC-067 | Look at the canvas toolbar with a token selected, press Force Push | Nothing happens |  |  |  |  |
+| 24 | FC-057 | GM drops a character onto another character's sheet | An empty window |  |  |  |  |
 
 ## Every function
 
@@ -32,7 +42,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | ID | Function | Where | Emulator level | GM result | Player result | After reload |
 |---|---|---|---|---|---|---|
 | CHR-open | Start character creation | Home > Training | 3 |  |  |  |
-| CHR-resume | Resume or restart an unfinished draft | Home > Training | 1 | n/a |  |  |
+| CHR-resume | Resume or restart an unfinished draft | Home > Training | 3 | n/a |  |  |
 | CHR-navigate | Move between steps and steer the browser panels | Home > Training | 3 | n/a |  |  |
 | CHR-species | Choose species, variant and Near-Human traits | Home > Training | 3 | n/a |  |  |
 | CHR-attributes | Set ability scores | Home > Training | 3 | n/a |  |  |
@@ -41,19 +51,19 @@ Do the action once, repeat it, then reload Foundry and look again.
 | CHR-background | Choose background, homeworld or profession | Home > Training | 2 | n/a |  |  |
 | CHR-skills | Train skills | Home > Training | 2 | n/a |  |  |
 | CHR-languages | Choose languages | Home > Training | 1 | n/a |  |  |
-| CHR-droid | Build a droid character | Home > Training | 1 | n/a |  |  |
-| CHR-nonheroic | Pick Nonheroic starting feats | Home > Training | 1 |  |  |  |
-| CHR-profile | Start from a Galactic Profile | Home > Training | 1 | n/a |  |  |
+| CHR-droid | Build a droid character | Home > Training | 2 | n/a |  |  |
+| CHR-nonheroic | Pick Nonheroic starting feats | Home > Training | 2 |  |  |  |
+| CHR-profile | Start from a Galactic Profile | Home > Training | 3 | n/a |  |  |
 | CHR-finish | Name, portrait, credits, hit points and finalize | Home > Training | 3 | n/a |  |  |
 | PRG-levelup | Level up | Sheet > Level Up | 3 |  |  |  |
 | PRG-feats | Browse and select feats | Sheet > Level Up | 3 | n/a |  |  |
 | PRG-feat-choice | Make the choice a feat asks for | Sheet > Level Up | 2 | n/a |  |  |
 | PRG-talents | Browse talent trees and select talents | Sheet > Level Up | 3 | n/a |  |  |
-| PRG-force-powers | Select Force powers | Level-up steps | 1 | n/a |  |  |
-| PRG-force-secrets | Select Force secrets | Level-up steps | 1 | n/a |  |  |
-| PRG-force-techniques | Select Force techniques | Level-up steps | 1 | n/a |  |  |
-| PRG-starship-maneuvers | Select starship maneuvers | Level-up steps | 1 | n/a |  |  |
-| PRG-sheet-advancement | Add or remove feats and talents from the sheet | Talents tab | 1 |  |  |  |
+| PRG-force-powers | Select Force powers | Level-up steps | 3 | n/a |  |  |
+| PRG-force-secrets | Select Force secrets | Level-up steps | 3 | n/a |  |  |
+| PRG-force-techniques | Select Force techniques | Level-up steps | 3 | n/a |  |  |
+| PRG-starship-maneuvers | Select starship maneuvers | Level-up steps | 3 | n/a |  |  |
+| PRG-sheet-advancement | Add or remove feats and talents from the sheet | Talents tab | 2 |  |  |  |
 | PRG-xp | Award or enter experience | Overview tab | 3 |  |  |  |
 | PRG-review | Validation report, progress review and ability-increase receipts | Sheet > Level Up | 2 |  |  |  |
 | PRG-suggestions | Ask a mentor what to pick | Sheet > Level Up | 1 | n/a |  |  |
@@ -63,10 +73,10 @@ Do the action once, repeat it, then reload Foundry and look again.
 | SHT-condition | Move the condition track and mark conditions persistent | Overview tab | 3 |  |  |  |
 | SHT-hp | Edit hit points | Overview tab | 3 |  |  |  |
 | SHT-force-points | Spend and regain Force Points | Overview tab | 3 |  |  |  |
-| SHT-destiny | Spend a Destiny Point for its published effects | None | 1 | n/a |  |  |
-| SHT-temp-hp | Set temporary hit points | None for the first two | 1 |  |  |  |
-| SHT-dark-side | Track the Dark Side Score | None for the first two | 1 |  |  |  |
-| SHT-languages | Add or remove a language | None for the first two | 1 |  |  |  |
+| SHT-destiny | Spend a Destiny Point for its published effects | None | 2 | n/a |  |  |
+| SHT-temp-hp | Set temporary hit points | None for the first two | 2 |  |  |  |
+| SHT-dark-side | Track the Dark Side Score | None for the first two | 3 |  |  |  |
+| SHT-languages | Add or remove a language | None for the first two | 2 |  |  |  |
 | SHT-credits | Adjust credits on the sheet | Holonet conversation | 3 |  |  |  |
 | SHT-settings | Open settings and pick a theme | Home > Settings | 2 | n/a |  |  |
 | SHT-holopad | Use the holopad: home, overlays, drawers, move and resize | Home > Settings | 2 |  |  |  |
@@ -74,57 +84,57 @@ Do the action once, repeat it, then reload Foundry and look again.
 | CMB-initiative | Roll initiative or Take 10 | Sheet or tracker | 2 |  |  |  |
 | CMB-attack | Attack with a weapon | Combat or Gear tab; NPC sheet | 3 |  |  |  |
 | CMB-unarmed | Make an unarmed attack | Combat tab | 3 |  |  |  |
-| CMB-natural | Attack with a natural weapon | Combat tab | 1 |  |  |  |
-| CMB-full-attack | Make a full attack | Combat tab | 1 |  |  |  |
+| CMB-natural | Attack with a natural weapon | Combat tab | 2 |  |  |  |
+| CMB-full-attack | Make a full attack | Combat tab | 3 |  |  |  |
 | CMB-roll-damage | Roll damage from the attack card | Combat or Gear tab | 3 |  |  |  |
 | CMB-apply-damage | Apply damage from the chat card | Damage card | 3 |  |  |  |
 | CMB-reroll | Reroll an attack, skill check or Force power from chat | Combat tab | 1 |  |  |  |
 | CMB-sheet-action | Use a combat action from the Combat tab | Combat tab | 2 |  |  |  |
 | CMB-hud-browser | Use the Token HUD Combat Action Browser | Combat tab | 1 |  |  |  |
-| CMB-economy | Track actions, undo and start a new round | Combat tab | 1 |  |  |  |
+| CMB-economy | Track actions, undo and start a new round | Combat tab | 3 |  |  |  |
 | CMB-stance | Set cover, defensive mode, prone and Cover Allies | Combat tab | 2 |  |  |  |
 | CMB-second-wind | Catch a Second Wind and restore it | Overview tab | 3 |  |  |  |
-| CMB-reactions | React to an attack | Prompt or card | 1 |  |  |  |
+| CMB-reactions | React to an attack | Prompt or card | 3 |  |  |  |
 | CMB-grapple | Grab, grapple, pin, trip and crush | Combat tab | 2 |  |  |  |
 | CMB-target-effects | Apply an effect or condition to another actor | Combat tab | 1 |  |  |  |
-| CMB-threshold | Damage threshold moves the condition track | Damage card | 1 |  |  |  |
-| CMB-recurring | Recurring damage ticks on the turn | Automatic, on the turn | 1 |  |  |  |
-| CMB-poison | Poison recurs until treated | Automatic, on the turn | 1 |  |  |  |
+| CMB-threshold | Damage threshold moves the condition track | Damage card | 3 |  |  |  |
+| CMB-recurring | Recurring damage ticks on the turn | Automatic, on the turn | 3 |  |  |  |
+| CMB-poison | Poison recurs until treated | Automatic, on the turn | 3 |  |  |  |
 | EQP-draw | Draw, stow and ready a weapon | Combat or Gear tab; NPC sheet | 3 |  |  |  |
-| EQP-ignite | Draw and ignite a lightsaber | Combat or Gear tab | 1 |  |  |  |
+| EQP-ignite | Draw and ignite a lightsaber | Combat or Gear tab | 3 |  |  |  |
 | EQP-wear | Wear armor and equip gear | Gear tab | 3 |  |  |  |
 | EQP-activate | Activate items and shields; set fire mode, configuration and power source | Gear tab | 2 |  |  |  |
 | EQP-reload | Reload a weapon | Combat tab | 2 |  |  |  |
-| EQP-implants | Install, activate and tag implants | Gear tab | 1 |  |  |  |
+| EQP-implants | Install, activate and tag implants | Gear tab | 2 |  |  |  |
 | EQP-items | Add, edit and delete items | Gear tab, drag | 2 |  |  |  |
 | EQP-customize | Modify an item in the Workbench | Home > Workbench | 3 |  |  |  |
-| EQP-lightsaber | Build, colour and attune a lightsaber | Home > Workbench | 1 | n/a |  |  |
+| EQP-lightsaber | Build, colour and attune a lightsaber | Home > Workbench | 3 | n/a |  |  |
 | SKL-roll | Roll a skill check | Skills tab | 2 |  |  |  |
 | SKL-use | Use a trained or special skill use | Skills tab | 2 |  |  |  |
 | SKL-browse | Filter, sort, favorite and expand skills | Skills tab | 2 |  |  |  |
-| SKL-ability | Change the ability a skill uses | Skills tab | 1 |  |  |  |
+| SKL-ability | Change the ability a skill uses | Skills tab | 3 |  |  |  |
 | SKL-custom | Add, roll and delete custom skills | Skills tab | 2 |  |  |  |
 | SKL-challenge | Run a skill challenge | Datapad > Skill Challenges | 2 |  | n/a |  |
 | FRC-use | Use a Force power | Force tab | 3 |  |  |  |
 | FRC-maintain | Maintain or end a power | Force tab | 2 |  |  |  |
 | FRC-recover | Recover spent powers | Force tab | 3 |  |  |  |
-| FRC-regimen | Practice a Force regimen | Force tab | 1 | n/a |  |  |
-| FRC-talents | Use Force talents from the Force tab | Force tab | 1 | n/a |  |  |
+| FRC-regimen | Practice a Force regimen | Force tab | 3 | n/a |  |  |
+| FRC-talents | Use Force talents from the Force tab | Force tab | 3 | n/a |  |  |
 | FRC-form | Set lightsaber form and Force tradition | Force tab | 2 | n/a |  |  |
-| FRC-alchemy | Perform Force alchemy | Force tab | 1 | n/a |  |  |
+| FRC-alchemy | Perform Force alchemy | Force tab | 2 | n/a |  |  |
 | FRC-techniques | Force techniques and secrets change a power | Force tab | 1 | n/a |  |  |
-| FRC-guardian | Use Guardian Spirit actions | Force tab | 1 | n/a |  |  |
-| FRC-maneuvers | Use and recover starship maneuvers | Force tab | 1 | n/a |  |  |
+| FRC-guardian | Use Guardian Spirit actions | Force tab | 3 | n/a |  |  |
+| FRC-maneuvers | Use and recover starship maneuvers | Force tab | 3 | n/a |  |  |
 | VEH-crew | Assign and remove crew | Vehicle > Crew | 3 |  |  |  |
 | VEH-crew-action | Act from a crew station | Vehicle > Crew | 2 |  |  |  |
-| VEH-stations | Define custom stations | Vehicle > Crew | 1 |  |  |  |
+| VEH-stations | Define custom stations | Vehicle > Crew | 3 |  |  |  |
 | VEH-phase | Run the turn phase, orders and maneuvers | Vehicle > Operations | 2 |  |  |  |
 | VEH-power | Shields, power and subsystem repair | Vehicle > Operations | 2 |  |  |  |
 | VEH-ammo | Buy, grant and configure ammunition and fire mode | Vehicle sheet | 1 |  |  |  |
-| VEH-logistics | Track fuel, supplies and occupants | Vehicle sheet | 1 |  |  |  |
+| VEH-logistics | Track fuel, supplies and occupants | Vehicle sheet | 2 |  |  |  |
 | VEH-ordnance | Mines, ion bombs and interdiction | Vehicle > Operations | 1 |  |  |  |
 | VEH-shipyard | Modify a ship in the shipyard | Vehicle > Shipyard | 2 |  |  |  |
-| VEH-import | Import a vehicle stat block | None | 1 |  | n/a |  |
+| VEH-import | Import a vehicle stat block | None | 2 |  | n/a |  |
 | DRD-systems | Use droid systems and integrated tools | Droid > Systems > Open Garage | 2 |  |  |  |
 | DRD-customize | Customize a droid or ship in the Customization Bay | Droid > Systems > Open Garage | 2 |  |  |  |
 | DRD-convert | Convert a stock droid to a playable one and reconcile its systems | None | 1 |  |  |  |
@@ -138,32 +148,32 @@ Do the action once, repeat it, then reload Foundry and look again.
 | STO-receipt | Receive credit receipts in chat | Home > Store | 2 |  |  |  |
 | SOC-messages | Message, manage threads and pin | Home > Messenger | 3 |  |  |  |
 | SOC-trade | Transfer credits, items and assets | Holonet conversation | 3 |  |  |  |
-| SOC-secret-notes | Send, decrypt and destroy secret notes | Messenger | 1 |  |  |  |
+| SOC-secret-notes | Send, decrypt and destroy secret notes | Messenger | 2 |  |  |  |
 | SOC-jobs | Track jobs and objectives | Messenger > Jobs | 3 |  |  |  |
-| SOC-decrypt | Decrypt an intercepted transmission | Messenger | 1 | n/a |  |  |
+| SOC-decrypt | Decrypt an intercepted transmission | Messenger | 3 | n/a |  |  |
 | SOC-allies | Manage allies, bases, factions and intel | Home > Allies | 2 | n/a |  |  |
 | SOC-followers | Create, open, level and reassign followers and other NPC allies | Home > Allies | 3 |  |  |  |
-| SOC-mentor | Talk to a mentor in the Mentor app | Sheet > Mentor | 1 | n/a |  |  |
-| SOC-atlas | Browse the Atlas and investigate leads | None | 1 | n/a |  |  |
-| SOC-asset-bay | Manage owned ships in the Asset Bay | Vehicle > Shipyard | 1 | n/a |  |  |
+| SOC-mentor | Talk to a mentor in the Mentor app | Sheet > Mentor | 2 | n/a |  |  |
+| SOC-atlas | Browse the Atlas and investigate leads | None | 2 | n/a |  |  |
+| SOC-asset-bay | Manage owned ships in the Asset Bay | Vehicle > Shipyard | 2 | n/a |  |  |
 | GAM-lobby | Start, join and close games | Home > Games | 3 | n/a |  |  |
 | GAM-pazaak | Play Pazaak | Home > Games | 2 | n/a |  |  |
 | GAM-sabacc | Play Sabacc | Home > Games | 2 | n/a |  |  |
-| GAM-dejarik | Play Dejarik | Home > Games | 2 | n/a |  |  |
-| GAM-hintaro | Play Hintaro | Home > Games | 1 | n/a |  |  |
+| GAM-dejarik | Play Dejarik | Home > Games | 3 | n/a |  |  |
+| GAM-hintaro | Play Hintaro | Home > Games | 3 | n/a |  |  |
 | GMT-datapad | Open the GM Datapad | Datapad > Healing | 2 |  | n/a |  |
 | GMT-healing | Heal, damage, rest and treat the party | Datapad > Healing | 3 |  | n/a |  |
 | GMT-bulletin | Publish bulletins and HoloNews | Datapad > Bulletin | 3 |  | n/a |  |
-| GMT-factions | Run factions and contacts | Datapad | 1 |  | n/a |  |
-| GMT-intel | Create and release intel | Datapad | 2 |  | n/a |  |
+| GMT-factions | Run factions and contacts | Datapad | 3 |  | n/a |  |
+| GMT-intel | Create and release intel | Datapad | 3 |  | n/a |  |
 | GMT-locations | Manage locations, scenes and leads | Datapad | 2 |  | n/a |  |
 | GMT-house-rules | Change house rules | Datapad > House Rules | 2 |  | n/a |  |
 | GMT-world-settings | Change world settings that take effect | Datapad > House Rules | 1 |  | n/a |  |
 | GMT-npc | Run NPC stat blocks: attack, damage, add weapons | NPC sheet | 2 |  | n/a |  |
 | GMT-npc-repair | Advance, normalize or revert an NPC | Compendium, NPC sheet | 2 |  | n/a |  |
-| GMT-npc-import | Import NPCs and templates | Compendium, NPC sheet | 1 |  | n/a |  |
-| WLD-dice | Roll dice in the Dice Console | Canvas tool, chat | 1 |  |  |  |
+| GMT-npc-import | Import NPCs and templates | Compendium, NPC sheet | 2 |  | n/a |  |
+| WLD-dice | Roll dice in the Dice Console | Canvas tool, chat | 3 |  |  |  |
 | WLD-commands | Type a chat command | Canvas tool, chat | 2 |  |  |  |
 | WLD-hotbar | Drag an item to the hotbar | Gear tab, drag | 2 |  |  |  |
-| WLD-drop | Drag items and actors onto a sheet | Gear tab, drag | 1 |  |  |  |
-| WLD-receipts | Use store and Holonet buttons in chat | Home > Messenger | 1 |  |  |  |
+| WLD-drop | Drag items and actors onto a sheet | Gear tab, drag | 3 |  |  |  |
+| WLD-receipts | Use store and Holonet buttons in chat | Home > Messenger | 2 |  |  |  |

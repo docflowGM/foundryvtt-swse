@@ -31,7 +31,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-02 | follower | owning player | follower | follower | Yes |
 | C-03 | follower | owning player | follower | follower | Yes |
 | C-04 | droid | owning player | droid | droid | Yes |
-| C-05 | NPC | GM | NPC | NPC | Not run |
+| C-05 | NPC | GM | NPC | NPC | Yes |
 | C-06 | vehicle | owner or GM | none: a vehicle has no credits | vehicle | No |
 | C-07 | vehicle | owner | the ship's recorded owner | vehicle | Not run |
 | C-08 | character | owning player | character | character | Not run |
@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-11 | character | owning player | buyer: the Store | character | Yes |
 | C-12 | character | player with the permission | the Store | character | Yes |
 | C-13 | character | owning player | character | owned weapon | Yes |
-| C-14 | character | GM | character | owned weapon | Not reached |
+| C-14 | character | GM | character | owned weapon | Yes |
 | C-15 | droid, NPC-owned by a player | owning player | the player's character | droid | No |
 | C-16 | droid as the player's character | owning player | droid | droid | Not reached |
 | C-17 | published droid | GM | droid | droid | Not reached |
@@ -51,3 +51,19 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-33 | character | owning player | character | character | Yes |
 | C-48 | character | owning player | stake from character | winner | Yes |
 | C-49 | character | player | GM | character | Yes |
+| C-50 | character | GM | character | character | Yes |
+| C-51 | NPC with credits | GM | NPC | NPC | Yes |
+| C-52 | published NPC, no credits | GM | NPC | NPC | Yes |
+| C-53 | NPC with credits | GM | NPC | NPC | Yes |
+| C-54 | follower | GM | follower | follower | Yes |
+| C-55 | none | GM or player | nobody | nobody | Not reached |
+| C-58 | character | GM | character | owned weapon | Yes |
+| C-59 | character | owning player | character | owned weapon | Not reached |
+| C-60 | character | owning player | character | character | Yes |
+| C-61 | character | owning player | character | character | Not reached |
+| C-64 | character | owning player | the Store | character | Yes |
+| C-65 | character | player to GM | character | nobody listed | No |
+| C-66 | party | GM | the job | character | Yes |
+| C-68 | character who owns a ship | player and GM | character | ship | Yes |
+| C-69 | character who owns a droid | player and GM | character | droid | Yes |
+| C-80 | character | owning player | character | character | Not reached |

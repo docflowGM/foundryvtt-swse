@@ -75,12 +75,12 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/combat/rolls/attack-readiness-gate.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Refused at the readiness gate, as found in phase 1. |
-| Refusal | Not executed |
+| Success | Refused: told the weapon is stowed, with no Draw button. |
+| Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 2 test files run its authority, 0 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 2 test files run its authority, 0 only read its source |
 | Still open | Live check |
 | Findings | FC-008 |
 
@@ -95,14 +95,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/combat/full-attack-executor.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Uses the same readiness gate as a single attack. |
+| Success | GM with a drawn weapon: attack rolled, card with damage button. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 1 test files run its authority, 7 only read its source |
-| Still open | Not run. |
-| Findings | FC-002, FC-024 |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 7 only read its source |
+| Still open | Players still cannot draw (FC-002). Markup shows in the card. |
+| Findings | FC-002, FC-024, FC-053 |
 
 ## CMB-roll-damage: Roll damage from the attack card
 
@@ -215,13 +215,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/combat/action/action-economy-consumption.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Buttons answered. |
+| Success | Actions are spent, undone and restored on a new turn. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 36 test files run its authority, 1 only read its source |
-| Still open | Turn by turn use in a real encounter not run. |
+| Evidence | Level 3, INTEGRATION. 36 test files run its authority, 1 only read its source |
+| Still open | Undo leaves the Fight Defensively bonus. End Turn on the sheet does not advance the tracker. Which of these is intended is not established. |
 | Findings | none |
 
 ## CMB-stance: Set cover, defensive mode, prone and Cover Allies
@@ -275,14 +275,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/combat/reactions/reaction-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Reaction engine wired and run by tests. |
+| Success | GM attacks; Block appears for the player, who answers with Use the Force; the result card is right. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 4 test files run its authority, 1 only read its source |
-| Still open | No reaction was triggered between two clients. |
-| Findings | none |
+| Evidence | Level 3, INTEGRATION. 4 test files run its authority, 1 only read its source |
+| Still open | A refused reaction gives no message (read). Only Block was run. |
+| Findings | FC-053 |
 
 ## CMB-grapple: Grab, grapple, pin, trip and crush
 
@@ -321,7 +321,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 1, STATIC TRACE. 1 test files run its authority, 0 only read its source |
-| Still open | Not run across owners apart from damage. |
+| Still open | Only damage was run across owners. |
 | Findings | FC-003 |
 
 ## CMB-threshold: Damage threshold moves the condition track
@@ -335,13 +335,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/combat/threshold-engine.js` |
 | Needs | Not itemised |
 | Changes | Condition track |
-| Success | Not executed. Read: Damage engine calls it. |
+| Success | A hit over the threshold moved the condition track. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 6 test files run its authority, 2 only read its source |
-| Still open | No hit in the runs passed the threshold. |
+| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 2 only read its source |
+| Still open | Live check |
 | Findings | none |
 
 ## CMB-recurring: Recurring damage ticks on the turn
@@ -355,13 +355,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/combat/recurring-damage-engine.js` |
 | Needs | Not itemised |
 | Changes | Hit points |
-| Success | Not executed. Read: Turn hook wired. The GM console can apply an ongoing effect. |
+| Success | Damage applied on the turn change. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 1 test files run its authority, 1 only read its source |
-| Still open | A turn change was not run. |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 1 only read its source |
+| Still open | Live check |
 | Findings | none |
 
 ## CMB-poison: Poison recurs until treated
@@ -375,11 +375,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/poison/poison-engine.js` |
 | Needs | A poisoned actor |
 | Changes | Hit points and condition |
-| Success | Not executed. Read: As found in phase 1. |
+| Success | Poison attacks again on its turn and changes the actor. |
 | Refusal | Neutralized or treated (read, not run) |
 | Cancel | Not applicable (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 3 test files run its authority, 4 only read its source |
-| Still open | GM poison list needs a valid entry; not run. |
+| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 4 only read its source |
+| Still open | A poison item has no Use button, so only the GM can apply one. |
 | Findings | FC-012 |

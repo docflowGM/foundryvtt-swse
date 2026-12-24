@@ -41,8 +41,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 6 only read its source |
-| Still open | All 112 systems were blocked on the test droid, with no reason shown. |
-| Findings | FC-023, FC-028, FC-046 |
+| Still open | All 112 systems were blocked on the test droid, with no reason shown. The Garage tile is dead. |
+| Findings | FC-023, FC-028, FC-046, FC-066 |
 
 ## DRD-convert: Convert a stock droid to a playable one and reconcile its systems
 

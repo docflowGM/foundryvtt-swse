@@ -75,13 +75,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/force/force-regimen-executor.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Wired and run by tests. |
+| Success | Regimen used and its effect added. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 1 test files run its authority, 1 only read its source |
-| Still open | Needs a character who has one; not run. |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 1 only read its source |
+| Still open | No visible End Effect afterwards. |
 | Findings | none |
 
 ## FRC-talents: Use Force talents from the Force tab
@@ -95,13 +95,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/force/force-talent-actions.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Wired and run by tests. |
+| Success | Talent action ran and paid its cost. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 1 test files run its authority, 0 only read its source |
-| Still open | Not run. |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
+| Still open | Not every talent. |
 | Findings | none |
 
 ## FRC-form: Set lightsaber form and Force tradition
@@ -135,14 +135,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/force/alchemy/force-alchemy-mechanics-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Wired and run by tests. |
-| Refusal | Not executed |
+| Success | Workbench opens; the Force Point is refused. |
+| Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 2 test files run its authority, 5 only read its source |
-| Still open | Needs a character who has it; not run. |
-| Findings | none |
+| Evidence | Level 2, BEHAVIORAL. 2 test files run its authority, 5 only read its source |
+| Still open | Cannot finish. |
+| Findings | FC-059 |
 
 ## FRC-techniques: Force techniques and secrets change a power
 
@@ -175,13 +175,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/talent/guardian-spirit-actions.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Wired and run by tests. |
+| Success | GM claims the bonus Force Point. The other three uses post a note. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 1 test files run its authority, 0 only read its source |
-| Still open | Not run. |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
+| Still open | Player route not run. |
 | Findings | none |
 
 ## FRC-maneuvers: Use and recover starship maneuvers
@@ -195,11 +195,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/force/starship-maneuver-suite.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Wired and run by tests. |
+| Success | Maneuver used and spent. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 2 test files run its authority, 0 only read its source |
-| Still open | Not run. |
-| Findings | none |
+| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 0 only read its source |
+| Still open | Player rest refused; suite picker ignores its limit. |
+| Findings | FC-054, FC-055 |

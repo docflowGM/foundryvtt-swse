@@ -8,18 +8,18 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 |---|---|---|
 | Functions inventoried | 136 | 136 |
 | Lifecycle records written | 136 | 136 |
-| Read in source only (level 1) | 55 | 136 |
-| Run and outcome checked (level 2) | 43 | 136 |
-| Also checked across systems (level 3) | 38 | 136 |
+| Read in source only (level 1) | 12 | 136 |
+| Run and outcome checked (level 2) | 58 | 136 |
+| Also checked across systems (level 3) | 66 | 136 |
 | Live in Foundry (level 4) | 0 | 136 |
-| Functions where a defect was demonstrated | 38 | 136 |
-| Run with no defect found | 43 | 136 |
-| New defects, confirmed | 23 | 25 |
-| New defects, not certain until tested live | 2 | 25 |
-| Functions with a step still open | 104 | 136 |
-| Player functions without a proven finish | 101 | 119 |
-| GM functions without a proven finish | 79 | 94 |
-| Called ready in phase 1, defect found now | 31 | 110 |
+| Functions where a defect was demonstrated | 53 | 136 |
+| Run with no defect found | 71 | 136 |
+| New defects, confirmed | 39 | 45 |
+| New defects, not certain until tested live | 6 | 45 |
+| Functions with a step still open | 98 | 136 |
+| Player functions without a proven finish | 82 | 119 |
+| GM functions without a proven finish | 68 | 94 |
+| Called ready in phase 1, defect found now | 43 | 110 |
 | Not yet verified in Foundry | 136 | 136 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
@@ -30,16 +30,22 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **CHR-navigate** Move between steps and steer the browser panels: FC-046
 - **CHR-attributes** Set ability scores: FC-046
 - **CHR-skills** Train skills: FC-046
+- **CHR-droid** Build a droid character: FC-051
+- **CHR-nonheroic** Pick Nonheroic starting feats: FC-052
+- **PRG-starship-maneuvers** Select starship maneuvers: FC-055, FC-026
 - **SHT-tabs** Open the sheet, switch tabs, refresh and use help mode: FC-030, FC-035
 - **SHT-ability-roll** Roll an ability check: FC-026, FC-046
 - **SHT-settings** Open settings and pick a theme: FC-036
 - **CMB-sheet-action** Use a combat action from the Combat tab: FC-033
 - **CMB-stance** Set cover, defensive mode, prone and Cover Allies: FC-026
-- **EQP-customize** Modify an item in the Workbench: FC-040
+- **CMB-reactions** React to an attack: FC-053
+- **EQP-customize** Modify an item in the Workbench: FC-040, FC-060
 - **SKL-roll** Roll a skill check: FC-046
 - **SKL-use** Use a trained or special skill use: FC-026
 - **FRC-use** Use a Force power: FC-029
 - **FRC-recover** Recover spent powers: FC-048
+- **FRC-alchemy** Perform Force alchemy: FC-059
+- **FRC-maneuvers** Use and recover starship maneuvers: FC-054, FC-055
 - **VEH-phase** Run the turn phase, orders and maneuvers: FC-030
 - **VEH-power** Shields, power and subsystem repair: FC-030
 - **VEH-shipyard** Modify a ship in the shipyard: FC-031
@@ -48,20 +54,26 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **STO-sell** Sell an item: FC-025
 - **STO-approve** Approve, price or refuse store requests: FC-025, FC-039
 - **SOC-trade** Transfer credits, items and assets: FC-044
-- **SOC-jobs** Track jobs and objectives: FC-026
+- **SOC-secret-notes** Send, decrypt and destroy secret notes: FC-058
+- **SOC-jobs** Track jobs and objectives: FC-026, FC-062, FC-063
+- **SOC-decrypt** Decrypt an intercepted transmission: FC-066
 - **SOC-followers** Create, open, level and reassign followers and other NPC allies: FC-027, FC-043
+- **SOC-asset-bay** Manage owned ships in the Asset Bay: FC-066
 - **GAM-lobby** Start, join and close games: FC-026
 - **GAM-pazaak** Play Pazaak: FC-026
-- **GAM-sabacc** Play Sabacc: FC-026
+- **GAM-sabacc** Play Sabacc: FC-026, FC-056
 - **GAM-dejarik** Play Dejarik: FC-026
+- **GAM-hintaro** Play Hintaro: FC-026
 - **GMT-datapad** Open the GM Datapad: FC-038
 - **GMT-healing** Heal, damage, rest and treat the party: FC-045
+- **GMT-intel** Create and release intel: FC-065
 - **GMT-npc** Run NPC stat blocks: attack, damage, add weapons: FC-024, FC-035, FC-042
+- **GMT-npc-import** Import NPCs and templates: FC-061
 
 ## Not executed yet: where to resume
 
-These 55 functions were traced from button to authority, but nobody has run them to an outcome:
+These 12 functions were traced from button to authority, but nobody has run them to an outcome:
 
-CHR-resume, CHR-languages, CHR-droid, CHR-nonheroic, CHR-profile, PRG-force-powers, PRG-force-secrets, PRG-force-techniques, PRG-starship-maneuvers, PRG-sheet-advancement, PRG-suggestions, PRG-custom-tree, SHT-destiny, SHT-temp-hp, SHT-dark-side, SHT-languages, CMB-natural, CMB-full-attack, CMB-reroll, CMB-hud-browser, CMB-economy, CMB-reactions, CMB-target-effects, CMB-threshold, CMB-recurring, CMB-poison, EQP-ignite, EQP-implants, EQP-lightsaber, SKL-ability, FRC-regimen, FRC-talents, FRC-alchemy, FRC-techniques, FRC-guardian, FRC-maneuvers, VEH-stations, VEH-ammo, VEH-logistics, VEH-ordnance, VEH-import, DRD-convert, STO-repair, SOC-secret-notes, SOC-decrypt, SOC-mentor, SOC-atlas, SOC-asset-bay, GAM-hintaro, GMT-factions, GMT-world-settings, GMT-npc-import, WLD-dice, WLD-drop, WLD-receipts
+CHR-languages, PRG-suggestions, PRG-custom-tree, CMB-reroll, CMB-hud-browser, CMB-target-effects, FRC-techniques, VEH-ammo, VEH-ordnance, DRD-convert, STO-repair, GMT-world-settings
 
 To resume, run each through the emulator or, better, through the live test plan, then update its line in `tools/functional-coverage/certification.mjs` and rebuild.

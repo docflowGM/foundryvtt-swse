@@ -35,13 +35,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/games/games/pazaak/pazaak-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | With FC-026 relaxed the table opens at side deck setup. |
+| Success | With FC-026 relaxed: deck locked, dealt, Stand works. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 6 test files run its authority, 0 only read its source |
-| Still open | Dealing and winning not run. |
+| Still open | Seen waiting for the opponent after 2.5 seconds; the opponent may take 5. No finished game. |
 | Findings | FC-026 |
 
 ## GAM-sabacc: Play Sabacc
@@ -55,14 +55,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/games/games/sabacc/sabacc-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | With FC-026 relaxed: a card is drawn and betting opens. |
+| Success | With FC-026 relaxed: bet, draw and stand work. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 4 test files run its authority, 1 only read its source |
-| Still open | Finishing a round not run. |
-| Findings | FC-026 |
+| Still open | Locks up after Stand or Pass. |
+| Findings | FC-026, FC-056 |
 
 ## GAM-dejarik: Play Dejarik
 
@@ -75,13 +75,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/games/games/dejarik/dejarik-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Board created and listed with FC-026 relaxed. |
+| Success | With FC-026 relaxed: played to a result. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 6 test files run its authority, 0 only read its source |
-| Still open | No move made. |
+| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 0 only read its source |
+| Still open | Stakes not checked. |
 | Findings | FC-026 |
 
 ## GAM-hintaro: Play Hintaro
@@ -95,11 +95,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/games/games/hintaro/hintaro-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Setup window opens with a mode choice. |
+| Success | With FC-026 relaxed: played to a result. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 4 test files run its authority, 1 only read its source |
-| Still open | Start was not found by the walk; not run. |
+| Evidence | Level 3, INTEGRATION. 4 test files run its authority, 1 only read its source |
+| Still open | Stakes not checked. |
 | Findings | FC-026 |

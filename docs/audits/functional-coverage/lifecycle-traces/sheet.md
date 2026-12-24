@@ -115,12 +115,12 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/destiny-spending-dialog.js` |
 | Needs | Destiny Points |
 | Changes | Destiny Points |
-| Success | Not executed. Read: No way in, as found in phase 1. |
+| Success | Searched every tab as owner and GM: no control. |
 | Refusal | No points or no Destiny (read, not run) |
 | Cancel | Dialog cancel (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 0 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 0 only read its source |
 | Still open | Live check |
 | Findings | FC-009 |
 
@@ -135,14 +135,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/HP/bonus-hp-pool.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: No control, as found in phase 1. |
+| Success | Searched every tab: no control. The /temphp command is never registered. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 2 test files run its authority, 0 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 2 test files run its authority, 0 only read its source |
 | Still open | Live check |
-| Findings | FC-016 |
+| Findings | FC-016, FC-068 |
 
 ## SHT-dark-side: Track the Dark Side Score
 
@@ -155,13 +155,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/governance/actor-engine/actor-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Track answered by ActorEngine. |
-| Refusal | Not executed |
+| Success | GM changes it. Players are refused by policy. |
+| Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 165 test files run its authority, 16 only read its source |
-| Still open | Not run. |
+| Evidence | Level 3, INTEGRATION. 165 test files run its authority, 16 only read its source |
+| Still open | Live check |
 | Findings | none |
 
 ## SHT-languages: Add or remove a language
@@ -175,12 +175,12 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/governance/actor-engine/actor-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: No control, as found in phase 1. |
+| Success | Searched every tab: no control. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 165 test files run its authority, 16 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 165 test files run its authority, 16 only read its source |
 | Still open | Live check |
 | Findings | FC-016 |
 

@@ -4,7 +4,7 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 onward. Nothing has been fixed.
+Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest. Nothing has been fixed.
 
 | ID | Severity | Certainty | Defect | Journeys hit | Needs |
 |---|---|---|---|---|---|
@@ -12,7 +12,8 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 onward. Nothing has been fi
 | FC-002 | P0 | HIGH-CONFIDENCE STATIC FINDING | Players cannot draw, stow or ready a weapon, so they cannot attack with it | 2 | Owner decision |
 | FC-024 | P0 | CONFIRMED | No published NPC can draw or fire its weapons, even for the GM | 2 | Fix |
 | FC-025 | P0 | CONFIRMED | Player requests for GM approval never reach the GM | 3 | Owner decision |
-| FC-026 | P0 | CONFIRMED | The sheet drops anything its data mentions twice, so buttons and lists vanish | 3 | Fix |
+| FC-026 | P0 | CONFIRMED | The sheet drops anything its data mentions twice, so buttons and lists vanish | 4 | Fix |
+| FC-063 | P0 | CONFIRMED | Every click on a job payout pays the full amount again | 1 | Fix |
 | FC-003 | P1 | LIVE-TEST REQUIRED | Player actions that change someone else's actor have no GM relay | 5 | Owner decision |
 | FC-004 | P1 | HIGH-CONFIDENCE STATIC FINDING | Two choices of a visible world setting switch off character creation and level-up | 2 | Fix |
 | FC-005 | P1 | HIGH-CONFIDENCE STATIC FINDING | The Token HUD Combat Action Browser fails on every action | 2 | Owner decision |
@@ -31,6 +32,12 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 onward. Nothing has been fi
 | FC-037 | P1 | CONFIRMED | When a multi-step change fails, the undo fails too | 1 | Fix |
 | FC-038 | P1 | CONFIRMED | The GM Store screen crashes after the first sale | 1 | Fix |
 | FC-041 | P1 | CONFIRMED | Vehicles are listed in the Store but cannot be bought | 1 | Owner decision |
+| FC-051 | P1 | CONFIRMED | Droid character creation stops at Droid Systems | 1 | Fix |
+| FC-058 | P1 | CONFIRMED | A player cannot read a secret note | 1 | Fix |
+| FC-060 | P1 | CONFIRMED | Paid weapon templates change nothing in play | 1 | Fix |
+| FC-061 | P1 | CONFIRMED | Import NPC always fails with an error | 1 | Fix |
+| FC-062 | P1 | CONFIRMED | Closing a job tied to a faction fails half way | 1 | Fix |
+| FC-066 | P1 | CONFIRMED | The full codebreaker and the Asset Bay are dead when opened on a sheet | 3 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
 | FC-013 | P2 | HIGH-CONFIDENCE STATIC FINDING | The "Feint Skill" house rule has no effect | 1 | Fix |
@@ -49,6 +56,17 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 onward. Nothing has been fi
 | FC-044 | P2 | CONFIRMED | Players cannot send credits to the GM or an NPC | 2 | Fix |
 | FC-045 | P2 | CONFIRMED | GM rest buttons heal nobody by default | 1 | Owner decision |
 | FC-048 | P2 | CONFIRMED | A player cannot recover Force powers by resting, and cannot ask for it | 1 | Owner decision |
+| FC-050 | P2 | HIGH-CONFIDENCE STATIC FINDING | The actor directory never gets its NPC creation buttons | 1 | Fix |
+| FC-052 | P2 | CONFIRMED | The NPC character creation tile runs the whole heroic creation and then cannot finish | 1 | Fix |
+| FC-054 | P2 | CONFIRMED | A player cannot recover starship maneuvers by resting | 1 | Fix |
+| FC-055 | P2 | CONFIRMED | The maneuver picker accepts more maneuvers than allowed | 1 | Fix |
+| FC-056 | P2 | CONFIRMED | Sabacc locks up after a player stands or passes | 1 | Fix |
+| FC-057 | P2 | CONFIRMED | Several windows open empty | 2 | Fix |
+| FC-059 | P2 | CONFIRMED | Force alchemy is refused, and no screen can approve it | 1 | Owner decision |
+| FC-064 | P2 | CONFIRMED | GM Store category and rarity switches do not save | 1 | Fix |
+| FC-065 | P2 | CONFIRMED | Intel is reported as released to players who cannot see it | 1 | Fix |
+| FC-067 | P2 | HIGH-CONFIDENCE STATIC FINDING | Seven canvas tools only write a debug line | 1 | Fix |
+| FC-068 | P2 | HIGH-CONFIDENCE STATIC FINDING | Twelve typed commands were never switched on | 2 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -56,8 +74,10 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 onward. Nothing has been fi
 | FC-023 | P3 | HIGH-CONFIDENCE STATIC FINDING | The Customization Bay cannot save a draft, ask for approval or send a quote | 1 | Owner decision |
 | FC-046 | P3 | CONFIRMED | Placeholder text reaches players | 2 | Fix |
 | FC-047 | P3 | CONFIRMED | A feat can be picked that has no legal choice to finish it | 1 | Fix |
+| FC-049 | P3 | LIVE-TEST REQUIRED | The sidebar Store with no actor always says a purchase is in progress | 0 | Fix |
+| FC-053 | P3 | CONFIRMED | Roll cards show "DC null", "DC ?" and raw markup | 1 | Fix |
 
-## Phase 2 defects in detail
+## Phase 2 and 3 defects in detail
 
 ### FC-024 (P0, CONFIRMED): No published NPC can draw or fire its weapons, even for the GM
 
@@ -65,7 +85,7 @@ Published NPCs store their species in system.race and leave system.species as an
 
 - **Done and seen:** GM opens a published NPC and presses Attack: "it is stowed; draw it into a hand first". Draw is refused as species not recorded. Setting system.species to "Human" on the same Elite Stormtrooper makes draw and fire work.
 - **Where:** `scripts/engine/equipment/species-evidence-adapter.js:18-21`
-- **Proposed fix:** Read system.race when species is blank, as character-actor.js already does. Test with real compendium records.
+- **Repair note:** Read system.race when species is blank, as character-actor.js already does. Test with real compendium records.
 
 ### FC-025 (P0, CONFIRMED): Player requests for GM approval never reach the GM
 
@@ -73,7 +93,7 @@ The request is written to a world setting. Foundry lets only users with Modify W
 
 - **Done and seen:** Player sells an item with GM approval on: no request is stored and no message appears. With Modify World Settings granted, the GM can approve or deny it and the receipt is correct.
 - **Where:** `scripts/engine/store/resale-service.js:234`, `scripts/engine/store/store-droid-construction.js:156`, `scripts/engine/vehicles/vehicle-ammunition-purchase-service.js:41`, `scripts/apps/progression-framework/steps/attribute-step.js:407`, `scripts/apps/store/store-checkout.js:830`
-- **Proposed fix:** Send requests through the Holonet socket relay, which already carries game and message requests to the GM. Until then the workaround is the Foundry permission.
+- **Repair note:** Send requests through the Holonet socket relay, which already carries game and message requests to the GM. Until then the workaround is the Foundry permission.
 
 ### FC-026 (P0, CONFIRMED): The sheet drops anything its data mentions twice, so buttons and lists vanish
 
@@ -81,7 +101,7 @@ Two copies of the same clean-up filter treat a second mention of an object as an
 
 - **Done and seen:** Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.
 - **Where:** `scripts/sheets/v2/character-like-sheet.js:1978-1979`, `scripts/sheets/v2/shared/sheet-render-context.js:187-188`
-- **Proposed fix:** Track the current chain of parents instead of everything seen, in one shared function. One change repairs every screen listed.
+- **Repair note:** Track the current chain of parents instead of everything seen, in one shared function. One change repairs every screen listed.
 
 ### FC-027 (P1, CONFIRMED): Players cannot finish anything that creates an actor: buying a droid, building a follower
 
@@ -89,7 +109,7 @@ Players lack Create New Actors by default, so the last step fails. Granting it f
 
 - **Done and seen:** Player completes all six follower steps and confirms: "Follower creation failed: Failed to create follower actor". The GM completes the same steps and the player owns the result.
 - **Where:** `scripts/governance/actor-engine/plan-stages.js:162`, `scripts/apps/follower-creator.js:1411`, `scripts/apps/minion-creator.js:325`, `scripts/ui/shell/AlliesSurfaceService.js:2030`
-- **Proposed fix:** Decide who creates the actor: a GM relay, or a clear "ask your GM" before the player spends time on the steps. Set ownership in the first write.
+- **Repair note:** Decide who creates the actor: a GM relay, or a clear "ask your GM" before the player spends time on the steps. Set ownership in the first write.
 
 ### FC-028 (P1, CONFIRMED): Published droids have no size, no usable weapons and no installable systems
 
@@ -98,7 +118,7 @@ None of the 194 published droids records a chassis size, so the Droid Garage ref
 - **Done and seen:** GM opens a Viper probe droid: the Combat tab offers only an unarmed attack. In the Garage all 108 Install buttons are disabled with no explanation.
 - **Where:** `scripts/domain/droids/droid-component-prerequisites.js:84`, `scripts/domain/droids/droid-installation-eligibility.js:64`, `scripts/apps/customization/customization-bay-app.js:712`, `packs/droids.db`
 - **Known:** Related to FC-007 and FC-008. DROID-RD-002 is an open rules question.
-- **Proposed fix:** Source the sizes, then finish FC-007 and FC-008. Show the blocking reason on the disabled button now.
+- **Repair note:** Source the sizes, then finish FC-007 and FC-008. Show the blocking reason on the disabled button now.
 
 ### FC-029 (P1, CONFIRMED): A player's damaging Force power is spent but the target takes nothing
 
@@ -106,7 +126,7 @@ The power is rolled and marked spent before damage is written to the target. The
 
 - **Done and seen:** Player uses Force Lightning on an NPC: rolled 26, "Failed to apply damage", NPC hit points unchanged, power spent.
 - **Where:** `scripts/engine/force/force-power-effects-engine.js`, `scripts/engine/force/force-executor.js:378`
-- **Proposed fix:** Same relay decision as FC-003. Whatever is chosen, do not report or spend as if the effect landed.
+- **Repair note:** Same relay decision as FC-003. Whatever is chosen, do not report or spend as if the effect landed.
 
 ### FC-030 (P1, CONFIRMED): Vehicle turn, order, maneuver, power and repair buttons do nothing when their house rule is off
 
@@ -114,7 +134,7 @@ The buttons are drawn and enabled, but the rule behind them is off by default. C
 
 - **Done and seen:** GM presses Advance Phase, Start Turn, Coordinate Fire, Evasive Action, power − and Repair: no change and no message for any of them.
 - **Where:** `scripts/sheets/v2/vehicle-actor-sheet.js`
-- **Proposed fix:** Hide or disable them with the reason while the rule is off. Keep the open tab after a redraw.
+- **Repair note:** Hide or disable them with the reason while the rule is off. Keep the open tab after a redraw.
 
 ### FC-031 (P1, CONFIRMED): The Shipyard refuses published ships with a raw error code
 
@@ -122,7 +142,7 @@ Published ships must use the vehicle installation service, but the Shipyard scre
 
 - **Done and seen:** GM opens the Shipyard from a published YT-1300: profile unavailable, no systems, Apply disabled.
 - **Where:** `scripts/engine/customization/vehicle-customization-engine.js:35`, `scripts/engine/vehicles/vehicle-installation-service.js`
-- **Proposed fix:** Route the screen to the installation service that already exists.
+- **Repair note:** Route the screen to the installation service that already exists.
 
 ### FC-032 (P2, LIVE-TEST REQUIRED): Save on a published vehicle may be refused as hit point drift
 
@@ -130,7 +150,7 @@ The write is refused with PUBLISHED_HP_DRIFT and only the console says so. The t
 
 - **Done and seen:** GM presses Save on the vehicle sheet: refused as UNIVERSAL_VEHICLE_SOURCE_INVALID, no message.
 - **Where:** `scripts/sheets/v2/vehicle-actor-sheet.js`
-- **Proposed fix:** Repeat live with an untouched compendium ship. In either case show the refusal.
+- **Repair note:** Repeat live with an untouched compendium ship. In either case show the refusal.
 
 ### FC-033 (P1, CONFIRMED): Many Combat tab actions fail or roll something unrelated
 
@@ -138,7 +158,7 @@ Of 52 actions, six answer "Combat action could not be executed": damage conversi
 
 - **Done and seen:** Player presses Roll / Use on each of the 52 actions in turn.
 - **Where:** `scripts/engine/combat/workflow/combat-workflow-registry.js`, `packs/combat-actions.db`
-- **Proposed fix:** Give each action its own outcome: route it, or show its rules text as table-resolved. Do not fall back to a related skill.
+- **Repair note:** Give each action its own outcome: route it, or show its rules text as table-resolved. Do not fall back to a related skill.
 
 ### FC-034 (P1, HIGH-CONFIDENCE STATIC FINDING): Activating a combat feature uses a Foundry call that no longer exists
 
@@ -146,7 +166,7 @@ The effect is created, then token.toggleEffect is called and fails, so the user 
 
 - **Done and seen:** Player presses Fight Defensively in the feature list: "Combat feature failed: token.toggleEffect is not a function", with the effect already on the actor.
 - **Where:** `scripts/combat/active-effects-manager.js:52-55`
-- **Proposed fix:** Use the actor status API.
+- **Repair note:** Use the actor status API.
 
 ### FC-035 (P2, CONFIRMED): The NPC sheet header shows an empty name field
 
@@ -154,7 +174,7 @@ The template reads actor.name, but the sheet removes "actor" from the template d
 
 - **Done and seen:** GM opens any NPC: the name input is blank. Whether saving then blanks the name was not tested.
 - **Where:** `scripts/sheets/v2/actor-sheet-base.js:1818`, `templates/actors/npc/v2/partials/npc-header-dossier.hbs`
-- **Proposed fix:** Pass the name explicitly.
+- **Repair note:** Pass the name explicitly.
 
 ### FC-036 (P2, CONFIRMED): The theme picker cannot open
 
@@ -162,7 +182,7 @@ Its template has two top-level elements and Foundry v13 requires exactly one. Th
 
 - **Done and seen:** Player opens the theme picker: the render is refused.
 - **Where:** `templates/apps/theme-picker-dialog.hbs`
-- **Proposed fix:** Wrap the template in one element. Check the adopt-or-add dialog and Combat Action Browser for the same fault.
+- **Repair note:** Wrap the template in one element. Check the adopt-or-add dialog and Combat Action Browser for the same fault.
 
 ### FC-037 (P1, CONFIRMED): When a multi-step change fails, the undo fails too
 
@@ -170,7 +190,7 @@ Restoring the saved copy of an actor breaks the single-writer rule, so the engin
 
 - **Done and seen:** Seen whenever a multi-step change was refused part way, for example a player building a follower with Create New Actors granted.
 - **Where:** `scripts/governance/actor-engine/actor-engine.js`
-- **Proposed fix:** Let the restore run as the authorized writer, and test it by failing each stage.
+- **Repair note:** Let the restore run as the authorized writer, and test it by failing each stage.
 
 ### FC-038 (P1, CONFIRMED): The GM Store screen crashes after the first sale
 
@@ -178,7 +198,7 @@ The transaction list uses a template helper, formatDate, that is never registere
 
 - **Done and seen:** Player buys one item, then the GM opens Store on the datapad: the screen fails to draw.
 - **Where:** `templates/apps/gm-datapad/surfaces/store/transactions-tab.hbs:54`, `templates/apps/gm-store-dashboard.hbs:60,109`
-- **Proposed fix:** Register the helper, or format the date before drawing.
+- **Repair note:** Register the helper, or format the date before drawing.
 
 ### FC-039 (P2, CONFIRMED): GM Approvals says the queue is clear while a sale waits
 
@@ -186,7 +206,7 @@ Pending sales are listed on a different screen. The reason box is marked Optiona
 
 - **Done and seen:** With a sale waiting (permission granted), the GM opens Approvals and sees no requests.
 - **Where:** `scripts/ui/shell/gm/GMApprovalOperationsService.js`
-- **Proposed fix:** Count every queue there, or link to the right one.
+- **Repair note:** Count every queue there, or link to the right one.
 
 ### FC-040 (P2, CONFIRMED): The Workbench reports success when nothing was chosen
 
@@ -194,7 +214,7 @@ Apply with no upgrade selected says the customization was applied. Nothing chang
 
 - **Done and seen:** Player opens the Workbench, selects nothing and presses Apply.
 - **Where:** `scripts/apps/customization/item-customization-workbench.js`
-- **Proposed fix:** Disable Apply until something is chosen.
+- **Repair note:** Disable Apply until something is chosen.
 
 ### FC-041 (P1, CONFIRMED): Vehicles are listed in the Store but cannot be bought
 
@@ -202,7 +222,7 @@ New and Used both answer "This vehicle cannot be purchased right now", for the G
 
 - **Done and seen:** GM or player opens a ship in the Store and presses New or Used.
 - **Where:** `scripts/apps/store/store-checkout.js:185-189`
-- **Proposed fix:** Find the refusal and show it. Decide whether a vehicle should shop at all, and from whose credits.
+- **Repair note:** Find the refusal and show it. Decide whether a vehicle should shop at all, and from whose credits.
 
 ### FC-042 (P2, CONFIRMED): Two different Stores open depending on the button
 
@@ -210,7 +230,7 @@ The Home tile opens the current Store inside the sheet. The Store button on a fo
 
 - **Done and seen:** From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was.
 - **Where:** `scripts/sheets/v2/npc/follower-sheet-parity.js:328-343`, `scripts/apps/store/store-main.js`, `scripts/sheets/v2/vehicle-sheet/vehicle-ammunition-shortcuts.js:40`, `scripts/apps/progression-framework/steps/confirm-step.js:584`
-- **Proposed fix:** Send every Store button to the Home tile's Store. Do not build a second checkout.
+- **Repair note:** Send every Store button to the Home tile's Store. Do not build a second checkout.
 
 ### FC-043 (P2, CONFIRMED): Followers are treated as unfinished characters on Home
 
@@ -218,7 +238,7 @@ A follower's Home says Character Creation Incomplete, and its Training tile open
 
 - **Done and seen:** Player opens a follower and presses Home, then Training.
 - **Where:** `scripts/ui/shell/ShellSurfaceRegistry.js`
-- **Proposed fix:** Use the follower advancement route for followers.
+- **Repair note:** Use the follower advancement route for followers.
 
 ### FC-044 (P2, CONFIRMED): Players cannot send credits to the GM or an NPC
 
@@ -226,7 +246,7 @@ In a conversation with only the GM the recipient list is empty, and Send Credits
 
 - **Done and seen:** Player opens the GM thread, enters 100 credits and presses Send Credits.
 - **Where:** `scripts/holonet/subsystems/holonet-messenger-service.js`
-- **Proposed fix:** Offer the thread's people as recipients, or hide the control and say why.
+- **Repair note:** Offer the thread's people as recipients, or hide the control and say why.
 
 ### FC-045 (P2, CONFIRMED): GM rest buttons heal nobody by default
 
@@ -234,7 +254,7 @@ Extended Rest reports "0 recovered" because the recovery house rule is off by de
 
 - **Done and seen:** GM presses Extended Rest with a wounded character in the party.
 - **Where:** `scripts/holonet/subsystems/gm-combat-recovery-service.js`
-- **Proposed fix:** Decide the default. At least say that the rule is off.
+- **Repair note:** Decide the default. At least say that the rule is off.
 
 ### FC-046 (P3, CONFIRMED): Placeholder text reaches players
 
@@ -242,7 +262,7 @@ Ability score tabs read "Point Buy NaN". Rolls with no target number read "DC nu
 
 - **Done and seen:** Player walks through character creation, then rolls an ability check.
 - **Where:** `scripts/apps/progression-framework/steps/attribute-step.js`, `scripts/apps/customization/customization-bay-app.js`
-- **Proposed fix:** Leave empty values out. Confirm the last step stops unspent training.
+- **Repair note:** Leave empty values out. Confirm the last step stops unspent training.
 
 ### FC-047 (P3, CONFIRMED): A feat can be picked that has no legal choice to finish it
 
@@ -250,7 +270,7 @@ Withdrawal Strike can be selected, but its choice window says no legal choices a
 
 - **Done and seen:** Player picks Withdrawal Strike while levelling.
 - **Where:** `scripts/apps/progression-framework/steps/feat-step.js`
-- **Proposed fix:** Check the choice list before offering the feat.
+- **Repair note:** Check the choice list before offering the feat.
 
 ### FC-048 (P2, CONFIRMED): A player cannot recover Force powers by resting, and cannot ask for it
 
@@ -258,13 +278,293 @@ Rest needs a GM, which is deliberate, but the player gets only a refusal. The GM
 
 - **Done and seen:** Player presses Rest (1 min) with three spent powers: "GM adjudication with a recorded reason is required". GM presses it: all three return.
 - **Where:** `scripts/engine/force/suite-instance-recovery.js:68`
-- **Proposed fix:** Decide: let the player declare the rest, or send the GM a request.
+- **Repair note:** Decide: let the player declare the rest, or send the GM a request.
+
+### FC-049 (P3, LIVE-TEST REQUIRED): The sidebar Store with no actor always says a purchase is in progress
+
+Opened without an actor, the older Store window refuses checkout with "A purchase is already in progress." and never names the missing actor.
+
+- **Done and seen:** Open the Store without an actor, add an item, check out: the busy message, every time.
+- **Where:** `scripts/apps/store/store-main.js`, `scripts/infrastructure/hooks/actor-sidebar-controls.js:400`
+- **Affected functions and activities:** none recorded
+- **Kind:** VALIDATION
+- **Who and where:** GM or player, sidebar Store, no character selected
+- **Failure boundary:** The window opens and fills a cart. Checkout is the first step that fails.
+- **Cause:** PROBABLE ROOT CAUSE: the missing actor is reported with the busy message.
+- **Evidence:** UNVERIFIED in Foundry
+- **Still to examine:** Whether the live sidebar button can open it without an actor.
+
+### FC-050 (P2, HIGH-CONFIDENCE STATIC FINDING): The actor directory never gets its NPC creation buttons
+
+registerDirectoryHooks is exported but nothing calls it, so its Heroic NPC, Nonheroic NPC and related buttons are never drawn.
+
+- **Done and seen:** Search for callers of registerDirectoryHooks: only its definition.
+- **Where:** `scripts/infrastructure/hooks/directory-hooks.js:102`
+- **Affected functions and activities:** GMT-npc-import, J-63
+- **Kind:** ENTRY
+- **Who and where:** GM, actor directory
+- **Failure boundary:** The directory opens. The buttons are never added.
+- **Cause:** CONFIRMED ROOT CAUSE: no caller.
+- **Evidence:** STATIC_TRACED
+- **Still to examine:** Live look at the directory.
+
+### FC-051 (P1, CONFIRMED): Droid character creation stops at Droid Systems
+
+The droid path cannot satisfy the Droid Systems step, so the droid is never finished.
+
+- **Done and seen:** Create a droid and walk to Droid Systems: the step never completes.
+- **Where:** `scripts/apps/progression-framework/steps/droid-builder-step.js`
+- **Affected functions and activities:** CHR-droid, J-03
+- **Kind:** VALIDATION
+- **Who and where:** Player or GM, droid, Home > Training
+- **Failure boundary:** Steps up to Droid Systems work. Next stays blocked there.
+- **Cause:** UNKNOWN: the missing size data of FC-028 is a candidate, not shown.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Which requirement stays unmet.
+
+### FC-052 (P2, CONFIRMED): The NPC character creation tile runs the whole heroic creation and then cannot finish
+
+The tile leads an NPC through every step. The last one is refused, and the choices are lost.
+
+- **Done and seen:** Open the tile on an NPC and complete the steps: Finish does not produce a character.
+- **Where:** `scripts/ui/shell/HomeSurfaceService.js`, `scripts/apps/progression-framework/chargen-shell.js`
+- **Affected functions and activities:** CHR-nonheroic, J-03
+- **Kind:** TRANSACTION FINALIZATION
+- **Who and where:** GM, NPC, Home > character creation tile
+- **Failure boundary:** Every selection step works. Finish fails.
+- **Cause:** UNKNOWN
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Which check refuses it, and whether an NPC should have this tile.
+
+### FC-053 (P3, CONFIRMED): Roll cards show "DC null", "DC ?" and raw markup
+
+Cards print missing difficulty values as words, and "&nbsp;" and "<br/>" as text.
+
+- **Done and seen:** Roll a skill: "DC null". Roll a full attack: "&nbsp;" is visible.
+- **Where:** `scripts/ui/chat/chat-interaction-bridge.js`
+- **Affected functions and activities:** CMB-full-attack, CMB-reactions, J-15
+- **Kind:** MISLEADING FEEDBACK
+- **Who and where:** Everyone, chat
+- **Failure boundary:** The roll is right. Its text is not.
+- **Cause:** PROBABLE ROOT CAUSE: missing values and markup are put into the card as they are.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Which card builders do this.
+
+### FC-054 (P2, CONFIRMED): A player cannot recover starship maneuvers by resting
+
+Same refusal as Force powers (FC-048): rest needs the GM and offers no request.
+
+- **Done and seen:** Player spends a maneuver and presses Rest: refused.
+- **Where:** `scripts/engine/force/suite-instance-recovery.js:68`
+- **Affected functions and activities:** FRC-maneuvers, J-36
+- **Kind:** PERMISSION
+- **Who and where:** Owning player, character, maneuvers
+- **Failure boundary:** Using a maneuver works. Rest is refused.
+- **Cause:** CONFIRMED ROOT CAUSE: the recovery service is GM-only.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** GM route live.
+
+### FC-055 (P2, CONFIRMED): The maneuver picker accepts more maneuvers than allowed
+
+Nine maneuvers could be chosen where the limit was four, and the suite list stays empty after the choice.
+
+- **Done and seen:** Choose nine of four allowed: all are accepted.
+- **Where:** `scripts/apps/progression-framework/steps/starship-maneuver-step.js`
+- **Affected functions and activities:** PRG-starship-maneuvers, FRC-maneuvers, J-05
+- **Kind:** VALIDATION
+- **Who and where:** Owning player, level-up and maneuver suite
+- **Failure boundary:** The picker opens and counts. It does not stop at the limit.
+- **Cause:** UNKNOWN
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Whether finishing the level removes the extra ones.
+
+### FC-056 (P2, CONFIRMED): Sabacc locks up after a player stands or passes
+
+After Stand or Pass the engine can give that seat another turn, but the screen shows no buttons for a seat that has called. The table waits forever.
+
+- **Done and seen:** Seen in 3 of 4 games, with FC-026 relaxed so the table could open.
+- **Where:** `scripts/games/games/sabacc/sabacc-view-model.js:178`, `scripts/games/games/sabacc/sabacc-engine.js:422-497`
+- **Affected functions and activities:** GAM-sabacc, J-58
+- **Kind:** CONTROL WIRING
+- **Who and where:** Player, Sabacc table
+- **Failure boundary:** Bet, draw and stand work. The next turn has no controls.
+- **Cause:** CONFIRMED ROOT CAUSE: the screen requires `!called`; the engine does not skip a called seat.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** What happens to a stake left in a locked game.
+
+### FC-057 (P2, CONFIRMED): Several windows open empty
+
+These windows name a template in a form Foundry v13 ignores, so only an empty frame opens: MentorChatDialog, the Combat Action Browser, AdoptOrAddDialog, ClassTreeAccessForm, GMGrantDialog, RecoverySessionDialog, MentorNotesApp, MentorReflectiveDialog. HouserulesConfig and its eight sub-menus match the pattern but nothing opens them.
+
+- **Done and seen:** Open each window: an empty body.
+- **Where:** `scripts/apps/combat-action-browser.js`, `scripts/settings/house-rules.js:78`
+- **Affected functions and activities:** SOC-mentor, J-56, J-63
+- **Kind:** UI VISIBILITY
+- **Who and where:** GM and player, wherever the window is opened
+- **Failure boundary:** The window opens. Its content is never drawn.
+- **Cause:** CONFIRMED ROOT CAUSE: DEFAULT_OPTIONS.template without PARTS.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** GMGrantDialog appears only in strict mode; not triggered.
+
+### FC-058 (P1, CONFIRMED): A player cannot read a secret note
+
+The GM's secret note reaches the player as a plain divider line with no Reveal or Decrypt button.
+
+- **Done and seen:** GM sends a secret note. The player sees one line and nothing to press.
+- **Where:** `scripts/holonet/subsystems/holonet-messenger-service.js:1932`, `templates/shell/partials/surface-messenger.hbs:880`
+- **Affected functions and activities:** SOC-secret-notes, J-53
+- **Kind:** UI VISIBILITY
+- **Who and where:** GM to player, Messenger
+- **Failure boundary:** The note is created and delivered. The reader gets no control.
+- **Cause:** CONFIRMED ROOT CAUSE: the note is sent as the system, and system messages are drawn as dividers.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Notes sent by a player.
+
+### FC-059 (P2, CONFIRMED): Force alchemy is refused, and no screen can approve it
+
+The Force Point service refuses spending whose rule is not certified. That lock is a deliberate owner ruling. It asks for a GM decision, but no screen lets the GM give one. Other uncertified spending meets the same lock.
+
+- **Done and seen:** Start an alchemy project: refused, nothing spent.
+- **Where:** `scripts/engine/force/force-points-service.js:320-352`
+- **Affected functions and activities:** FRC-alchemy, J-36
+- **Kind:** PERMISSION
+- **Who and where:** Player and GM, Force alchemy
+- **Failure boundary:** The workbench opens and a project is chosen. Spending the Force Point is refused.
+- **Cause:** CONFIRMED ROOT CAUSE: no caller supplies the GM adjudication.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** List every uncertified spender.
+
+### FC-060 (P1, CONFIRMED): Paid weapon templates change nothing in play
+
+The Workbench charges for the template and keeps it on the weapon, but the attack bonus, damage and draw cost stay the same. The two fields written for Quick Draw and Eriadun Coating are read nowhere, and no combat code reads the list of applied templates.
+
+- **Done and seen:** Pistol before: attack 15, damage 3d6+2. Buy Quick Draw for 50 credits. After: the same, and drawing costs the same.
+- **Where:** `scripts/engine/customization/effect-resolver.js:475`, `scripts/engine/customization/effect-resolver.js:481`
+- **Affected functions and activities:** EQP-customize, J-28
+- **Kind:** DOWNSTREAM INTEGRATION
+- **Who and where:** Owner or GM, any weapon or armor template
+- **Failure boundary:** Payment and saving work. No later system uses the result.
+- **Cause:** CONFIRMED ROOT CAUSE: values written with no reader. A comment calls them a placeholder.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Templates other than Quick Draw were read, not bought. Modifications are different: they say openly that their effects are not automated.
+
+### FC-061 (P1, CONFIRMED): Import NPC always fails with an error
+
+The template importer is a Foundry dialog built with no buttons, which Foundry refuses to create. The import customization wizard is built the same way.
+
+- **Done and seen:** Create the importer: "You must define at least one entry in options.buttons".
+- **Where:** `scripts/infrastructure/hooks/actor-sidebar-controls.js:125`, `scripts/apps/npc-import-customization-wizard.js:11`
+- **Affected functions and activities:** GMT-npc-import, J-63
+- **Kind:** ENGINE EXECUTION
+- **Who and where:** GM, actor sidebar > Import NPC
+- **Failure boundary:** The button is pressed. The window cannot be created.
+- **Cause:** CONFIRMED ROOT CAUSE: DialogV2 needs at least one button.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** The sidebar button itself, live.
+
+### FC-062 (P1, CONFIRMED): Closing a job tied to a faction fails half way
+
+When a contract changes a faction's standing, the service calls a function that does not exist. The objective and the first faction change are saved; the remaining changes and later steps never run.
+
+- **Done and seen:** Approve an objective on a contract with a client faction: "is not a function". Contracts without factions work.
+- **Where:** `scripts/holonet/subsystems/holonet-messenger-service.js:4995`, `scripts/holonet/subsystems/holonet-messenger-service.js:5071`
+- **Affected functions and activities:** SOC-jobs, J-54
+- **Kind:** STATE MUTATION
+- **Who and where:** GM, Datapad > Job Board, contracts with a client or rival faction
+- **Failure boundary:** The objective is approved and the first standing changes. The next line throws.
+- **Cause:** CONFIRMED ROOT CAUSE: `_emitJobFactionSync` is defined nowhere.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Whether pressing again applies the first change twice.
+
+### FC-063 (P0, CONFIRMED): Every click on a job payout pays the full amount again
+
+The payout service has a guard against paying twice, but it works only when the caller sends an occurrence ID. No screen sends one. Credits, experience and the older direct payment all repeat. The contract also stays payable until someone sets its status to Paid.
+
+- **Done and seen:** Distribute 2,500 twice: 5,000, 7,500, 10,000. Legacy Direct Pay: 12,500. Award 500 experience twice: 1,000.
+- **Where:** `scripts/holonet/subsystems/holonet-messenger-service.js:5084-5092`, `scripts/holonet/subsystems/holonet-messenger-service.js:5208`, `scripts/holonet/subsystems/holonet-messenger-service.js:3320`, `tests/holonet-job-payout-occurrence.test.mjs`
+- **Affected functions and activities:** SOC-jobs, J-54
+- **Kind:** TRANSACTION FINALIZATION
+- **Who and where:** GM, Datapad > Job Board > Payout Queue
+- **Failure boundary:** The first payment is right. The job is not marked paid, so the next click pays again.
+- **Cause:** CONFIRMED ROOT CAUSE: without an ID the guard returns "not settled"; only this service and its test mention the ID. The test passes because it supplies one.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Item and asset awards were not repeated.
+
+### FC-064 (P2, CONFIRMED): GM Store category and rarity switches do not save
+
+The switch looks changed, but a call to a missing function stops the handler before it saves.
+
+- **Done and seen:** Turn a category off: the visible types setting is unchanged.
+- **Where:** `scripts/ui/shell/gm/controllers/GMStoreControlSurfaceController.js:135`, `scripts/ui/shell/gm/controllers/GMStoreControlSurfaceController.js:151`
+- **Affected functions and activities:** STO-dashboard, J-51
+- **Kind:** CONTROL WIRING
+- **Who and where:** GM, Datapad > Store
+- **Failure boundary:** The box changes. The setting is not written.
+- **Cause:** CONFIRMED ROOT CAUSE: `_syncCategoryCardState` is defined nowhere.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Live check
+
+### FC-065 (P2, CONFIRMED): Intel is reported as released to players who cannot see it
+
+Intel whose visibility is still GM only is announced as released to the player Intel Locker, and the locker stays empty.
+
+- **Done and seen:** Release a GM-only draft: success message, locker 0. With a player selected it arrives.
+- **Where:** `scripts/ui/shell/gm/controllers/GMIntelSurfaceController.js`
+- **Affected functions and activities:** GMT-intel, J-61
+- **Kind:** MISLEADING FEEDBACK
+- **Who and where:** GM, Datapad > Intel
+- **Failure boundary:** Release is recorded and announced. No player receives it.
+- **Cause:** PROBABLE ROOT CAUSE: release does not check visibility.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Which visibility the creation form uses by default.
+
+### FC-066 (P1, CONFIRMED): The full codebreaker and the Asset Bay are dead when opened on a sheet
+
+The sheet replaces the shared function that connects screen buttons and leaves out some screens. The codebreaker and the Asset Bay (also behind the Home tiles Shipyard and Garage) draw, but their buttons do nothing. By reading, the Atlas, the Holonet alerts drawer and the overlay controls are left out too.
+
+- **Done and seen:** Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM.
+- **Where:** `scripts/sheets/v2/actor-sheet-base.js:427`, `scripts/ui/shell/ShellHost.js:363`, `scripts/ui/shell/ShellHost.js:445-473`
+- **Affected functions and activities:** DRD-customize, SOC-decrypt, SOC-atlas, SOC-asset-bay, J-40, J-44, J-53
+- **Kind:** CONTROL WIRING
+- **Who and where:** Every sheet, player and GM
+- **Failure boundary:** The screen opens and draws. No button is connected.
+- **Cause:** CONFIRMED ROOT CAUSE: actor-sheet-base._wireShellEvents hides ShellHost._wireShellEvents.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** The Atlas, drawer and overlay were read, not run. Home shows the tiles from links on the character, while the Asset Bay checks the owner recorded on the asset; whether every purchase and grant writes both was not checked.
+
+### FC-067 (P2, HIGH-CONFIDENCE STATIC FINDING): Seven canvas tools only write a debug line
+
+Force Push, Force Move, Force Sense, Slice Terminal, Deploy Gadget, Aim and Full Attack are offered as canvas tools. Their code calls them placeholders, and each one only logs.
+
+- **Done and seen:** Each onClick is a single debug log.
+- **Where:** `scripts/scene-controls/init.js:31-108`
+- **Affected functions and activities:** J-20
+- **Kind:** ENGINE EXECUTION
+- **Who and where:** Everyone, scene controls
+- **Failure boundary:** The tool is offered. Pressing it has no result and no message.
+- **Cause:** CONFIRMED ROOT CAUSE: placeholder handlers.
+- **Evidence:** STATIC_TRACED
+- **Still to examine:** What the live toolbar shows.
+
+### FC-068 (P2, HIGH-CONFIDENCE STATIC FINDING): Twelve typed commands were never switched on
+
+/damage, /heal, /sethp, /temphp, /force, /xp, /levelup, /condition, /recalc, /rollswse, /rest and /stamina are written, but nothing registers them. /temphp would be the only way to set temporary hit points.
+
+- **Done and seen:** Search for callers: only the definition.
+- **Where:** `scripts/chat/chat-commands.js:7`
+- **Affected functions and activities:** SHT-temp-hp, WLD-commands, J-12, J-66
+- **Kind:** ENTRY
+- **Who and where:** Everyone, chat box
+- **Failure boundary:** The text is typed. No handler exists.
+- **Cause:** CONFIRMED ROOT CAUSE: registerChatCommands has no caller.
+- **Evidence:** STATIC_TRACED
+- **Still to examine:** Whether they are meant to stay. Some write fields directly and /rollswse is a stub.
 
 ## Shared causes
 
 | Cause | Defects |
 |---|---|
-| RC-1 Player clients have no route for changes that need a GM | FC-002, FC-003, FC-025, FC-027, FC-029, FC-037, FC-048 |
+| RC-1 Player clients have no route for changes that need a GM | FC-002, FC-003, FC-025, FC-027, FC-029, FC-037, FC-048, FC-054 |
 | RC-2 The sheet redesign moved panels but left their controls behind | FC-007, FC-009, FC-016 |
 | RC-3 Code listens for events nobody sends | FC-009, FC-012, FC-013, FC-020, FC-022 |
 | RC-4 Finished screens were never given a way in | FC-006, FC-010, FC-018, FC-019, FC-021 |
@@ -273,5 +573,9 @@ Rest needs a GM, which is deliberate, but the player gets only a refusal. The GM
 | RC-7 The sheet removes data the templates need | FC-026, FC-035 |
 | RC-8 Published records miss a field the engines require | FC-024, FC-028, FC-032 |
 | RC-9 An older route stays live beside its replacement | FC-005, FC-031, FC-042, FC-043 |
-| RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047 |
-| RC-11 Templates and calls that do not match Foundry v13 | FC-034, FC-036, FC-038 |
+| RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059 |
+| RC-11 Templates and calls that do not match Foundry v13 | FC-034, FC-036, FC-038, FC-057, FC-061 |
+| RC-12 Code calls a function that does not exist | FC-005, FC-034, FC-062, FC-064 |
+| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060 |
+| RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-067, FC-068 |
+| RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065 |

@@ -75,13 +75,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/gm/GMFactionRelationshipSurfaceService.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Dossier form opens. |
+| Success | Faction saved. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 5 test files run its authority, 1 only read its source |
-| Still open | Saving not confirmed. |
+| Evidence | Level 3, INTEGRATION. 5 test files run its authority, 1 only read its source |
+| Still open | Reload not checked. |
 | Findings | none |
 
 ## GMT-intel: Create and release intel
@@ -95,14 +95,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/gm/GMIntelSurfaceService.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Draft created. |
+| Success | Released to a chosen player and shown in their locker. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 3 test files run its authority, 0 only read its source |
-| Still open | Release to a player not run. |
-| Findings | none |
+| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 0 only read its source |
+| Still open | GM-only intel is also announced as released. |
+| Findings | FC-065 |
 
 ## GMT-locations: Manage locations, scenes and leads
 
@@ -215,11 +215,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/npc-template-importer.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Importer wired. Compendium records load as actors. |
+| Success | The importer throws when it is created. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 0 only read its source |
-| Still open | Importer window not run. |
-| Findings | none |
+| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 0 only read its source |
+| Still open | Live check |
+| Findings | FC-050, FC-061 |

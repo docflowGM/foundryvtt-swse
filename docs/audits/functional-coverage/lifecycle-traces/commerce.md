@@ -35,13 +35,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/store/transaction-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Charged once, delivered once, receipt written. Too expensive is refused. |
+| Success | Charged once even on three quick clicks, delivered once. Return to cart costs nothing. Too expensive is refused. |
 | Refusal | Refused and nothing changed |
-| Cancel | Not executed |
+| Cancel | Cancel changed nothing |
 | Second click | A second click did nothing more |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 28 test files run its authority, 3 only read its source |
-| Still open | Vehicles refused. Droids need Create New Actors. |
+| Still open | Vehicles refused, also for the GM. Droids need Create New Actors. |
 | Findings | FC-025, FC-027, FC-041 |
 
 ## STO-sell: Sell an item
@@ -55,13 +55,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/store/resale-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Completes once the player has Modify World Settings. |
+| Success | An item with no known price goes to the GM for appraisal, and nothing changes meanwhile. Known sales complete with Modify World Settings. |
 | Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
-| Still open | Refused silently by default. |
+| Still open | GM appraisal answer not run. Refused silently by default. |
 | Findings | FC-025 |
 
 ## STO-approve: Approve, price or refuse store requests
@@ -101,8 +101,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 0 only read its source |
-| Still open | Fails to draw after the first transaction. |
-| Findings | FC-021, FC-037, FC-038 |
+| Still open | Fails to draw after the first transaction; category switches do not save. |
+| Findings | FC-021, FC-037, FC-038, FC-064 |
 
 ## STO-repair: Repair stuck trades and game escrow
 

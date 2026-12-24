@@ -5,53 +5,65 @@
 | Activity | Breaks at | What the person sees | Findings |
 |---|---|---|---|
 | J-11 Spend a Destiny Point | Start | Cannot find the action | FC-009 |
-| J-12 Set temporary hit points, languages or Dark Side | Start | Cannot find the first two | FC-016 |
+| J-12 Set temporary hit points, languages or Dark Side | Start | Cannot find temporary hit points or languages. The GM can set Dark Side | FC-016, FC-068 |
 | J-14 Shoot or strike with an owned weapon | Draw | Cannot start: weapon not in hand | FC-002 |
-| J-15 Make a full attack | Draw | Same block | FC-002 |
+| J-15 Make a full attack | Draw | Same block; works once a GM has drawn the weapon | FC-002, FC-053 |
 | J-16 Make an unarmed attack | Apply damage | Damage is marked applied but was refused, and nobody can apply it again | FC-001, FC-003 |
 | J-18 Attack with a natural or built-in weapon | Attack | Refused, or no button | FC-008, FC-028 |
 | J-19 Defend: cover, prone, fight defensively, full defense | Fight Defensively and Full Defense | Cannot find the two stances; cover and prone work | FC-026, FC-034 |
 | J-22 Grapple or affect another creature | Write to target | Refused on a creature they do not own | FC-003 |
+| J-28 Upgrade a weapon at the Workbench | Use in combat | Pays and sees the template on the weapon, but attack, damage and draw cost do not change | FC-040, FC-060 |
 | J-32 Treat another character's injury | Write to patient | Roll opens; healing someone else's character is expected to be refused | FC-003 |
 | J-34 Use a damaging Force power on an enemy | Write to target | Loses the power, enemy unhurt | FC-003, FC-029 |
 | J-39 Supply and arm a ship | Approval request | Expected to be refused for players | FC-025, FC-042 |
-| J-40 Modify a starship | Open | An internal code instead of a list | FC-031, FC-032 |
+| J-40 Modify a starship | Open | An internal code instead of a list, or an Asset Bay whose buttons are dead | FC-031, FC-032, FC-066 |
 | J-41 Buy a vehicle | New or Used | "Cannot be purchased right now" | FC-041, FC-027 |
 | J-42 Import a vehicle | Start | Cannot find it | FC-018 |
 | J-43 Buy a droid | Create actor | Refused by default | FC-027 |
-| J-44 Modify a droid | Choose a system | Every Install button is off, no reason | FC-028, FC-023 |
+| J-44 Modify a droid | Choose a system | Every Install button is off with no reason; the Garage tile on Home is dead | FC-028, FC-023, FC-066 |
 | J-45 Turn a stock droid into a playable one | Start | Cannot find it | FC-007 |
 | J-47 Buy something that needs approval | Send request | Expected to be refused by default | FC-025 |
 | J-48 Sell equipment | Send request | Nothing happens, no message | FC-025, FC-039 |
-| J-51 Review, reverse or repair transactions | Open | Screen fails after the first sale | FC-037, FC-038, FC-021 |
-| J-54 Take a job and get paid | Open the job | Told there is one job, but no card is shown | FC-026 |
+| J-51 Review, reverse or repair transactions | Open | Screen fails after the first sale; category switches do not save | FC-037, FC-038, FC-021, FC-064 |
+| J-54 Take a job and get paid | Open the job; payout | The player sees no job card. The GM pays again with every click, and jobs with a faction fail half way | FC-026, FC-062, FC-063 |
 | J-55 Gain and build a follower | Confirm | All steps done, then it fails | FC-027, FC-043 |
 | J-57 Explore the Atlas | Start | Cannot find it | FC-010 |
-| J-58 Play a game | Open the table | Table starts, but nothing leads to it | FC-026 |
+| J-58 Play a game | Open the table | Table starts, but nothing leads to it. Sabacc also locks up | FC-026, FC-056 |
 | J-62 Run an NPC in a fight | Draw | Weapon refused; only unarmed works | FC-024, FC-035 |
+| J-03 Create a droid, Nonheroic or profile character | Droid Systems; NPC finish | A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end | FC-028, FC-051, FC-052 |
+| J-05 Gain Force powers, techniques, secrets or maneuvers | Maneuver picker | Powers, techniques and secrets complete. Maneuvers can be over-chosen | FC-011, FC-055, FC-026 |
 | J-13 Change theme and settings | Theme picker | Picker does not open; presets work | FC-036 |
 | J-17 Apply damage to a target | Player click | Works for the GM; a failed click locks the card | FC-001, FC-003 |
-| J-20 Use a listed combat action | Execute | Some fail, some roll something else | FC-005, FC-033 |
-| J-23 Suffer poison or ongoing damage | Force Point trigger | Sith poison trigger never fires | FC-012 |
+| J-20 Use a listed combat action | Execute | Some fail, some roll something else; the canvas tools do nothing | FC-005, FC-033, FC-067 |
+| J-23 Suffer poison or ongoing damage | Force Point trigger; using a poison | Damage and poison run on the turn. Sith poison never triggers, and a poison item cannot be used | FC-012 |
 | J-35 Recover Force powers | Rest | Force Point works; rest is refused | FC-048 |
+| J-36 Use other Force features | Alchemy; maneuver rest | Regimens, talents and Guardian Spirit work; alchemy is refused | FC-011, FC-054, FC-059 |
 | J-38 Fly a ship through a turn | Every button | Buttons do nothing unless a house rule is on | FC-030 |
 | J-49 Send credits to another person | Choose recipient | GM to player works; player to GM cannot | FC-044 |
-| J-56 Talk to a mentor | Topics, change, survey | Eight buttons do nothing | FC-006 |
+| J-53 Send a secret note or decrypt a message | Read the note; full codebreaker | Codebreaking inside Allies works. A secret note cannot be opened | FC-058, FC-066 |
+| J-56 Talk to a mentor | Topics, change, survey | Eight buttons do nothing; the chat window is empty | FC-006, FC-057 |
 | J-59 Heal, harm and rest the party | Rest | Rests report 0 recovered | FC-045 |
+| J-61 Prepare factions, intel and locations | Release | All three save. GM-only intel is announced as released | FC-010, FC-065 |
+| J-63 Bring in or adjust an NPC | Import | Level-up and normalize work; the importer always fails | FC-024, FC-050, FC-057, FC-061 |
 | J-64 Set house rules and world settings | Effect | Saved, but some rules are read by nothing | FC-004, FC-013, FC-014, FC-015 |
+| J-66 Roll dice or type a command | Older commands | Dice Console works; twelve typed commands do not exist | FC-017, FC-068 |
 
 ## Causes ranked by journeys affected
 
 | Cause | Journeys | Defects |
 |---|---|---|
-| RC-1 Player clients have no route for changes that need a GM | 15 | FC-002, FC-003, FC-025, FC-027, FC-029, FC-037, FC-048 |
-| RC-10 A refusal or a switched-off rule is not explained | 11 | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047 |
+| RC-1 Player clients have no route for changes that need a GM | 16 | FC-002, FC-003, FC-025, FC-027, FC-029, FC-037, FC-048, FC-054 |
+| RC-10 A refusal or a switched-off rule is not explained | 13 | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059 |
+| RC-14 Finished code that nothing switches on or connects | 7 | FC-050, FC-066, FC-067, FC-068 |
 | RC-8 Published records miss a field the engines require | 6 | FC-024, FC-028, FC-032 |
 | RC-4 Finished screens were never given a way in | 5 | FC-006, FC-010, FC-018, FC-019, FC-021 |
+| RC-7 The sheet removes data the templates need | 5 | FC-026, FC-035 |
 | RC-9 An older route stays live beside its replacement | 5 | FC-005, FC-031, FC-042, FC-043 |
+| RC-11 Templates and calls that do not match Foundry v13 | 5 | FC-034, FC-036, FC-038, FC-057, FC-061 |
+| RC-12 Code calls a function that does not exist | 5 | FC-005, FC-034, FC-062, FC-064 |
+| RC-15 Success is reported without checking the result | 5 | FC-001, FC-040, FC-063, FC-065 |
 | RC-2 The sheet redesign moved panels but left their controls behind | 4 | FC-007, FC-009, FC-016 |
 | RC-6 Tests read the source text instead of running it | 4 | FC-001, FC-006, FC-021 |
-| RC-7 The sheet removes data the templates need | 4 | FC-026, FC-035 |
 | RC-3 Code listens for events nobody sends | 3 | FC-009, FC-012, FC-013, FC-020, FC-022 |
-| RC-11 Templates and calls that do not match Foundry v13 | 3 | FC-034, FC-036, FC-038 |
+| RC-13 A value is written and paid for, but nothing reads it | 3 | FC-012, FC-014, FC-015, FC-060 |
 | RC-5 Settings outlived the feature they controlled | 2 | FC-004, FC-014, FC-015 |

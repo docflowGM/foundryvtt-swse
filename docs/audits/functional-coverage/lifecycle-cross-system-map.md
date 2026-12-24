@@ -10,7 +10,7 @@ Each journey that crosses systems, and the place the chain breaks.
 | J-18 Attack with a natural or built-in weapon | Combat → Droids and customization | CMB-natural, DRD-integrated | Attack (FC-008, FC-028) |
 | J-30 Add, edit, drop or delete an item | Equipment → World utilities | EQP-items, WLD-drop, WLD-hotbar | No break seen |
 | J-31 Roll a skill or ability check | Character sheet → Skills | SKL-roll, SKL-browse, SKL-ability, SKL-custom, SHT-ability-roll | No break seen |
-| J-40 Modify a starship | Vehicles and starships → Holonet, allies and mentors | VEH-shipyard, SOC-asset-bay | Open (FC-031, FC-032) |
+| J-40 Modify a starship | Vehicles and starships → Holonet, allies and mentors | VEH-shipyard, SOC-asset-bay | Open (FC-031, FC-032, FC-066) |
 | J-49 Send credits to another person | Character sheet → Holonet, allies and mentors | SOC-trade, SHT-credits | Choose recipient (FC-044) |
 | J-52 Send and receive messages | Holonet, allies and mentors → World utilities | SOC-messages, WLD-receipts | No break seen |
 | J-62 Run an NPC in a fight | Combat → Equipment → GM tools | GMT-npc, CMB-attack, EQP-draw | Draw (FC-024, FC-035) |
@@ -18,9 +18,9 @@ Each journey that crosses systems, and the place the chain breaks.
 ## Chains that carry most of the game
 
 - **Store → inventory → equipment → combat:** buying works, then a player cannot draw what they bought (FC-002).
-- **Workbench → item → attack:** the change is saved. Whether an attack uses it is not proven.
+- **Workbench → item → attack:** the template is paid for and saved, and the attack ignores it (FC-060).
 - **Creation or level-up → sheet:** class, feats, talents and hit points all arrive and survive a reload.
 - **Force power → target:** the power is spent before the target is changed (FC-029).
 - **Attack → damage → target:** stops at the target for players, and the card then locks (FC-001, FC-003).
-- **Contract → player → payout:** the GM half works; the player cannot see the job card (FC-026).
+- **Contract → player → payout:** the player cannot see the job card (FC-026), and the GM can pay it again and again (FC-063).
 - **Published record → sheet → rules:** NPCs lose their species and droids their size on the way (FC-024, FC-028).

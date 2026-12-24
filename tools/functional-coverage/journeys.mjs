@@ -1,5 +1,5 @@
 /**
- * Player and GM journeys, and the contexts each can start from (Phase 2). Data only; audit-reports.mjs renders it.
+ * Player and GM journeys, and the contexts each can start from (Phases 2 and 3). Data only; audit-reports.mjs renders it.
  * A journey succeeds only when `final` is true in the game state. `cls` is the overall classification; a context has its own.
  *
  * Journey: [id, name, who, functions, entry, final, cls, stage, player experience, unverified, findings, gm step]
@@ -19,41 +19,41 @@ export const CLASSES = {
   INTENTIONALLY_MANUAL: 'Resolved at the table by design.',
   UNKNOWN: 'Not enough evidence.'
 };
-const IV = 'INTEGRATION_VERIFIED_COMPLETE', BS = 'BEHAVIORALLY_SUPPORTED', ST = 'STATICALLY_TRACED', PC = 'PARTIALLY_COMPLETE', UI = 'BLOCKED_BY_MISSING_UI', EN = 'BLOCKED_BY_MISSING_ENGINE', PM = 'BLOCKED_BY_PERMISSIONS', GH = 'BLOCKED_BY_GM_HANDOFF', BT = 'BROKEN_TRANSACTION';
+const IV = 'INTEGRATION_VERIFIED_COMPLETE', BS = 'BEHAVIORALLY_SUPPORTED', ST = 'STATICALLY_TRACED', PC = 'PARTIALLY_COMPLETE', UI = 'BLOCKED_BY_MISSING_UI', EN = 'BLOCKED_BY_MISSING_ENGINE', PM = 'BLOCKED_BY_PERMISSIONS', GH = 'BLOCKED_BY_GM_HANDOFF', BT = 'BROKEN_TRANSACTION', BD = 'BROKEN_DOWNSTREAM_EFFECT';
 
 export const JOURNEYS = [
   // Character
   ['J-01', 'Create a character', 'player', ['CHR-open', 'CHR-navigate', 'CHR-species', 'CHR-attributes', 'CHR-class', 'CHR-survey', 'CHR-background', 'CHR-skills', 'CHR-languages', 'CHR-finish'], 'Home > Training', 'A level 1 actor with its choices, hit points and credits, still there after a reload', IV, '', 'Completes', 'Unspent skill training; editing after a mistake', ['FC-046'], ''],
-  ['J-02', 'Stop creation and come back later', 'player', ['CHR-resume'], 'Home > Training', 'The same draft reopens at the same step', ST, '', '', 'Whole path', [], ''],
-  ['J-03', 'Create a droid, Nonheroic or profile character', 'both', ['CHR-droid', 'CHR-nonheroic', 'CHR-profile'], 'Home > Training', 'A finished actor of that kind', ST, '', '', 'Whole path', ['FC-028'], ''],
+  ['J-02', 'Stop creation and come back later', 'player', ['CHR-resume'], 'Home > Training', 'The same draft reopens at the same step', IV, '', 'Completes', 'Closing Foundry itself', [], ''],
+  ['J-03', 'Create a droid, Nonheroic or profile character', 'both', ['CHR-droid', 'CHR-nonheroic', 'CHR-profile'], 'Home > Training', 'A finished actor of that kind', PC, 'Droid Systems; NPC finish', 'A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end', 'Follower species variants', ['FC-028', 'FC-051', 'FC-052'], ''],
   ['J-04', 'Level up', 'player', ['PRG-levelup', 'PRG-feats', 'PRG-feat-choice', 'PRG-talents', 'PRG-suggestions', 'PRG-review'], 'Sheet > Level Up', 'Level, feats, talents and hit points updated and kept', IV, '', 'Completes', 'Prestige classes, multiclass, every level', ['FC-004', 'FC-016', 'FC-047'], ''],
-  ['J-05', 'Gain Force powers, techniques, secrets or maneuvers', 'player', ['PRG-force-powers', 'PRG-force-secrets', 'PRG-force-techniques', 'PRG-starship-maneuvers'], 'Level-up steps', 'The new item is owned and usable', ST, '', '', 'Whole path', ['FC-011'], ''],
-  ['J-06', 'Add a feat or talent outside level-up', 'both', ['PRG-sheet-advancement', 'PRG-custom-tree'], 'Talents tab', 'Item owned and its effect counted', ST, '', '', 'Finishing the pick', [], ''],
+  ['J-05', 'Gain Force powers, techniques, secrets or maneuvers', 'player', ['PRG-force-powers', 'PRG-force-secrets', 'PRG-force-techniques', 'PRG-starship-maneuvers'], 'Level-up steps', 'The new item is owned and usable', PC, 'Maneuver picker', 'Powers, techniques and secrets complete. Maneuvers can be over-chosen', 'Effects of techniques and secrets', ['FC-011', 'FC-055', 'FC-026'], ''],
+  ['J-06', 'Add a feat or talent outside level-up', 'both', ['PRG-sheet-advancement', 'PRG-custom-tree'], 'Talents tab', 'Item owned and its effect counted', BS, '', 'A feat is added at once; Add Talent showed nothing', 'Talent; building a custom tree', [], ''],
   ['J-07', 'Earn experience', 'both', ['PRG-xp'], 'Overview tab', 'New total kept, level-up offered', IV, '', 'Completes', 'The level-up offer', [], ''],
   ['J-08', 'Track hit points and condition', 'both', ['SHT-hp', 'SHT-condition', 'SHT-derived', 'SHT-tabs'], 'Overview tab', 'Values kept, penalties applied', IV, '', 'Completes', 'Condition penalty on a roll', [], ''],
   ['J-09', 'Catch a Second Wind', 'player', ['CMB-second-wind'], 'Overview tab', 'Hit points up once, use spent', IV, '', 'Completes', '', [], ''],
   ['J-10', 'Spend and regain Force Points', 'player', ['SHT-force-points'], 'Overview tab', 'Count correct and kept', IV, '', 'Completes', '', [], ''],
   ['J-11', 'Spend a Destiny Point', 'player', ['SHT-destiny'], 'None', 'Point spent and its effect applied', UI, 'Start', 'Cannot find the action', '', ['FC-009'], ''],
-  ['J-12', 'Set temporary hit points, languages or Dark Side', 'both', ['SHT-temp-hp', 'SHT-languages', 'SHT-dark-side'], 'None for the first two', 'Values kept', UI, 'Start', 'Cannot find the first two', 'Dark Side', ['FC-016'], ''],
+  ['J-12', 'Set temporary hit points, languages or Dark Side', 'both', ['SHT-temp-hp', 'SHT-languages', 'SHT-dark-side'], 'None for the first two', 'Values kept', UI, 'Start', 'Cannot find temporary hit points or languages. The GM can set Dark Side', '', ['FC-016', 'FC-068'], ''],
   ['J-13', 'Change theme and settings', 'player', ['SHT-settings', 'SHT-holopad'], 'Home > Settings', 'Choice kept', PC, 'Theme picker', 'Picker does not open; presets work', 'Move and resize', ['FC-036'], ''],
   // Combat
   ['J-14', 'Shoot or strike with an owned weapon', 'player', ['EQP-draw', 'EQP-ignite', 'CMB-attack', 'CMB-roll-damage'], 'Combat or Gear tab', 'Attack rolled, target loses hit points, ammunition and action spent', PM, 'Draw', 'Cannot start: weapon not in hand', 'Ignite', ['FC-002'], 'A GM draws the weapon on the player\'s sheet'],
-  ['J-15', 'Make a full attack', 'player', ['CMB-full-attack'], 'Combat tab', 'Each attack rolled at its penalty', PM, 'Draw', 'Same block', 'Whole path for the GM', ['FC-002'], ''],
+  ['J-15', 'Make a full attack', 'player', ['CMB-full-attack'], 'Combat tab', 'Each attack rolled at its penalty', PM, 'Draw', 'Same block; works once a GM has drawn the weapon', 'Several attacks in one go', ['FC-002', 'FC-053'], ''],
   ['J-16', 'Make an unarmed attack', 'player', ['CMB-unarmed'], 'Combat tab', 'Attack, damage and hit points lost', BT, 'Apply damage', 'Damage is marked applied but was refused, and nobody can apply it again', '', ['FC-001', 'FC-003'], 'GM applies first'],
   ['J-17', 'Apply damage to a target', 'both', ['CMB-apply-damage', 'CMB-threshold'], 'Damage card', 'Target loses hit points once', PC, 'Player click', 'Works for the GM; a failed click locks the card', 'Threshold', ['FC-001', 'FC-003'], ''],
   ['J-18', 'Attack with a natural or built-in weapon', 'both', ['CMB-natural', 'DRD-integrated'], 'Combat tab', 'Attack and damage rolled', EN, 'Attack', 'Refused, or no button', '', ['FC-008', 'FC-028'], ''],
   ['J-19', 'Defend: cover, prone, fight defensively, full defense', 'player', ['CMB-stance'], 'Combat tab', 'Defenses change until the stance ends', UI, 'Fight Defensively and Full Defense', 'Cannot find the two stances; cover and prone work', 'Where the bonus is applied', ['FC-026', 'FC-034'], ''],
-  ['J-20', 'Use a listed combat action', 'player', ['CMB-sheet-action', 'CMB-hud-browser', 'CMB-economy', 'CMB-reroll'], 'Combat tab', 'The named action happens and costs its action', PC, 'Execute', 'Some fail, some roll something else', 'Costs in an encounter', ['FC-005', 'FC-033'], ''],
-  ['J-21', 'React to an attack', 'player', ['CMB-reactions'], 'Prompt or card', 'The reaction changes the result', ST, '', '', 'Two clients', [], ''],
+  ['J-20', 'Use a listed combat action', 'player', ['CMB-sheet-action', 'CMB-hud-browser', 'CMB-economy', 'CMB-reroll'], 'Combat tab', 'The named action happens and costs its action', PC, 'Execute', 'Some fail, some roll something else; the canvas tools do nothing', 'Undo leaves a bonus behind; intent not established', ['FC-005', 'FC-033', 'FC-067'], ''],
+  ['J-21', 'React to an attack', 'player', ['CMB-reactions'], 'Prompt or card', 'The reaction changes the result', IV, '', 'Completes: the player answers the GM\'s attack with Block', 'Other reactions; a refused reaction', [], ''],
   ['J-22', 'Grapple or affect another creature', 'player', ['CMB-grapple', 'CMB-target-effects'], 'Combat tab', 'Target carries the effect', PM, 'Write to target', 'Refused on a creature they do not own', 'Each effect', ['FC-003'], ''],
-  ['J-23', 'Suffer poison or ongoing damage', 'both', ['CMB-recurring', 'CMB-poison'], 'Automatic, on the turn', 'Damage each turn until treated', PC, 'Force Point trigger', 'Sith poison trigger never fires', 'Turn change', ['FC-012'], ''],
+  ['J-23', 'Suffer poison or ongoing damage', 'both', ['CMB-recurring', 'CMB-poison'], 'Automatic, on the turn', 'Damage each turn until treated', PC, 'Force Point trigger; using a poison', 'Damage and poison run on the turn. Sith poison never triggers, and a poison item cannot be used', '', ['FC-012'], ''],
   ['J-24', 'Start a fight and roll initiative', 'both', ['CMB-initiative'], 'Sheet or tracker', 'Order set in the tracker', BS, '', 'Roll works', 'Tracker order', [], ''],
   // Gear
   ['J-25', 'Wear armor and use a shield', 'player', ['EQP-wear', 'EQP-activate'], 'Gear tab', 'Defense and shield rating used when hit', BS, '', 'Armor works', 'Raising the shield; reload', [], ''],
   ['J-26', 'Reload a weapon', 'player', ['EQP-reload'], 'Combat tab', 'Ammunition full, action spent', BS, '', 'Told tracking is off', 'With tracking on', [], ''],
-  ['J-27', 'Install an implant', 'player', ['EQP-implants'], 'Gear tab', 'Installed and its effect counted', ST, '', '', 'Whole path', [], ''],
-  ['J-28', 'Upgrade a weapon at the Workbench', 'player', ['EQP-customize'], 'Home > Workbench', 'Paid once, kept, and used in combat', BS, '', 'Template bought and kept', 'That attacks use it; modifications by the GM', ['FC-040'], 'GM installs modifications'],
-  ['J-29', 'Build and attune a lightsaber', 'player', ['EQP-lightsaber'], 'Home > Workbench', 'New lightsaber owned and usable', ST, '', '', 'Whole path', [], ''],
+  ['J-27', 'Install an implant', 'player', ['EQP-implants'], 'Gear tab', 'Installed and its effect counted', BS, '', 'Installs; no way to activate was found', 'Whether its effect counts', [], ''],
+  ['J-28', 'Upgrade a weapon at the Workbench', 'player', ['EQP-customize'], 'Home > Workbench', 'Paid once, kept, and used in combat', BD, 'Use in combat', 'Pays and sees the template on the weapon, but attack, damage and draw cost do not change', 'Other templates', ['FC-040', 'FC-060'], 'GM installs modifications'],
+  ['J-29', 'Build and attune a lightsaber', 'player', ['EQP-lightsaber'], 'Home > Workbench', 'New lightsaber owned and usable', IV, '', 'Completes from the Workbench', 'Why the Gear and Force tab buttons never appear', [], ''],
   ['J-30', 'Add, edit, drop or delete an item', 'both', ['EQP-items', 'WLD-drop', 'WLD-hotbar'], 'Gear tab, drag', 'Inventory matches', BS, '', 'Adding works', 'Edit, drag, delete, macro', [], ''],
   // Skills and healing
   ['J-31', 'Roll a skill or ability check', 'both', ['SKL-roll', 'SKL-browse', 'SKL-ability', 'SKL-custom', 'SHT-ability-roll'], 'Skills tab', 'Correct total in chat', BS, '', 'Works; wording is rough', 'Every modifier', ['FC-046'], ''],
@@ -62,41 +62,41 @@ export const JOURNEYS = [
   ['J-33', 'Use a Force power on oneself or a scene', 'player', ['FRC-use', 'FRC-maintain'], 'Force tab', 'Check rolled, power spent', IV, '', 'Completes', 'Maintain and End', [], ''],
   ['J-34', 'Use a damaging Force power on an enemy', 'player', ['FRC-use'], 'Force tab', 'Enemy hurt, power spent', BT, 'Write to target', 'Loses the power, enemy unhurt', '', ['FC-003', 'FC-029'], 'GM must apply it by hand'],
   ['J-35', 'Recover Force powers', 'player', ['FRC-recover'], 'Force tab', 'Powers ready again', PC, 'Rest', 'Force Point works; rest is refused', 'Natural 20 and Savant talents', ['FC-048'], 'GM presses Rest on the sheet; no request button'],
-  ['J-36', 'Use other Force features', 'player', ['FRC-regimen', 'FRC-talents', 'FRC-form', 'FRC-alchemy', 'FRC-techniques', 'FRC-guardian', 'FRC-maneuvers'], 'Force tab', 'Effect applied and cost paid', ST, '', '', 'Whole path', ['FC-011'], ''],
+  ['J-36', 'Use other Force features', 'player', ['FRC-regimen', 'FRC-talents', 'FRC-form', 'FRC-alchemy', 'FRC-techniques', 'FRC-guardian', 'FRC-maneuvers'], 'Force tab', 'Effect applied and cost paid', PC, 'Alchemy; maneuver rest', 'Regimens, talents and Guardian Spirit work; alchemy is refused', 'Lightsaber forms', ['FC-011', 'FC-054', 'FC-059'], ''],
   // Vehicles and droids
   ['J-37', 'Crew a ship and act from a station', 'player', ['VEH-crew', 'VEH-crew-action', 'VEH-stations'], 'Vehicle > Crew', 'Station held and its action affects the fight', BS, '', 'Assignment and roll work', 'Effect on the ship; ship weapons', ['FC-005'], ''],
   ['J-38', 'Fly a ship through a turn', 'both', ['VEH-phase', 'VEH-power', 'VEH-ordnance'], 'Vehicle > Operations', 'Phase, power, shields and orders change', PC, 'Every button', 'Buttons do nothing unless a house rule is on', 'Ordnance', ['FC-030'], ''],
   ['J-39', 'Supply and arm a ship', 'both', ['VEH-ammo', 'VEH-logistics'], 'Vehicle sheet', 'Stores updated and paid for', GH, 'Approval request', 'Expected to be refused for players', 'Whole path', ['FC-025', 'FC-042'], 'Request is not delivered'],
-  ['J-40', 'Modify a starship', 'both', ['VEH-shipyard', 'SOC-asset-bay'], 'Vehicle > Shipyard', 'System installed, paid for and used', EN, 'Open', 'An internal code instead of a list', 'Asset Bay', ['FC-031', 'FC-032'], ''],
+  ['J-40', 'Modify a starship', 'both', ['VEH-shipyard', 'SOC-asset-bay'], 'Vehicle > Shipyard', 'System installed, paid for and used', EN, 'Open', 'An internal code instead of a list, or an Asset Bay whose buttons are dead', '', ['FC-031', 'FC-032', 'FC-066'], ''],
   ['J-41', 'Buy a vehicle', 'player', ['STO-buy'], 'Store > Vehicles', 'Ship owned, credits paid once', EN, 'New or Used', '"Cannot be purchased right now"', 'Cause', ['FC-041', 'FC-027'], ''],
   ['J-42', 'Import a vehicle', 'gm', ['VEH-import'], 'None', 'Actor created', UI, 'Start', 'Cannot find it', '', ['FC-018'], ''],
   ['J-43', 'Buy a droid', 'player', ['STO-buy'], 'Store > Droids', 'Droid owned, credits paid once', PM, 'Create actor', 'Refused by default', '', ['FC-027'], ''],
-  ['J-44', 'Modify a droid', 'both', ['DRD-customize', 'DRD-systems'], 'Droid > Systems > Open Garage', 'System installed, paid for and usable', EN, 'Choose a system', 'Every Install button is off, no reason', '', ['FC-028', 'FC-023'], ''],
+  ['J-44', 'Modify a droid', 'both', ['DRD-customize', 'DRD-systems'], 'Droid > Systems > Open Garage', 'System installed, paid for and usable', EN, 'Choose a system', 'Every Install button is off with no reason; the Garage tile on Home is dead', '', ['FC-028', 'FC-023', 'FC-066'], ''],
   ['J-45', 'Turn a stock droid into a playable one', 'both', ['DRD-convert'], 'None', 'Playable droid with its systems', UI, 'Start', 'Cannot find it', '', ['FC-007'], ''],
   // Commerce
   ['J-46', 'Buy equipment', 'player', ['STO-browse', 'STO-buy', 'STO-receipt'], 'Home > Store', 'Paid once, item delivered, receipt written', IV, '', 'Completes', 'Using the bought weapon (see J-14)', [], ''],
   ['J-47', 'Buy something that needs approval', 'player', ['STO-buy', 'STO-approve'], 'Store', 'GM approves, item delivered', GH, 'Send request', 'Expected to be refused by default', 'Run for sales only', ['FC-025'], 'Request is not delivered'],
   ['J-48', 'Sell equipment', 'player', ['STO-sell', 'STO-approve'], 'Store > Sell', 'Item gone, credits paid once', GH, 'Send request', 'Nothing happens, no message', '', ['FC-025', 'FC-039'], 'Works once the permission is granted'],
   ['J-49', 'Send credits to another person', 'both', ['SOC-trade', 'SHT-credits'], 'Holonet conversation', 'Both wallets right, once', PC, 'Choose recipient', 'GM to player works; player to GM cannot', 'Player to player', ['FC-044'], ''],
-  ['J-50', 'Give an item or asset to another character', 'player', ['SOC-trade'], 'Holonet conversation', 'Item in one inventory only', ST, '', '', 'Whole path', ['FC-044'], ''],
-  ['J-51', 'Review, reverse or repair transactions', 'gm', ['STO-dashboard', 'STO-repair'], 'Datapad > Store', 'Reversal leaves both sides right', EN, 'Open', 'Screen fails after the first sale', 'Reversal itself', ['FC-037', 'FC-038', 'FC-021'], ''],
+  ['J-50', 'Give an item or asset to another character', 'player', ['SOC-trade'], 'Holonet conversation', 'Item in one inventory only', 'UNKNOWN', 'Choose recipient', 'To the GM: nothing happens and no message', 'Between two players: needs a second player client', ['FC-044'], ''],
+  ['J-51', 'Review, reverse or repair transactions', 'gm', ['STO-dashboard', 'STO-repair'], 'Datapad > Store', 'Reversal leaves both sides right', EN, 'Open', 'Screen fails after the first sale; category switches do not save', 'Reversal itself', ['FC-037', 'FC-038', 'FC-021', 'FC-064'], ''],
   // Social
   ['J-52', 'Send and receive messages', 'both', ['SOC-messages', 'WLD-receipts'], 'Home > Messenger', 'Both sides see it', IV, '', 'Completes', 'Buttons in chat', [], ''],
-  ['J-53', 'Send a secret note or decrypt a message', 'both', ['SOC-secret-notes', 'SOC-decrypt'], 'Messenger', 'Only the reader sees it', ST, '', '', 'Whole path', [], ''],
-  ['J-54', 'Take a job and get paid', 'player', ['SOC-jobs'], 'Messenger > Jobs', 'Objectives approved, credits paid once', UI, 'Open the job', 'Told there is one job, but no card is shown', 'Final payout', ['FC-026'], 'GM approval works'],
+  ['J-53', 'Send a secret note or decrypt a message', 'both', ['SOC-secret-notes', 'SOC-decrypt'], 'Messenger', 'Only the reader sees it', PC, 'Read the note; full codebreaker', 'Codebreaking inside Allies works. A secret note cannot be opened', 'Notes from a player', ['FC-058', 'FC-066'], ''],
+  ['J-54', 'Take a job and get paid', 'player', ['SOC-jobs'], 'Messenger > Jobs', 'Objectives approved, credits paid once', BT, 'Open the job; payout', 'The player sees no job card. The GM pays again with every click, and jobs with a faction fail half way', 'Item and asset rewards', ['FC-026', 'FC-062', 'FC-063'], 'GM approval works'],
   ['J-55', 'Gain and build a follower', 'player', ['SOC-followers', 'SOC-allies'], 'Home > Allies', 'Follower owned by the player, linked and usable', PM, 'Confirm', 'All steps done, then it fails', 'Reassign, dismiss', ['FC-027', 'FC-043'], 'GM can do it instead'],
-  ['J-56', 'Talk to a mentor', 'player', ['SOC-mentor'], 'Sheet > Mentor', 'Advice shown, mentor changed', PC, 'Topics, change, survey', 'Eight buttons do nothing', '', ['FC-006'], ''],
+  ['J-56', 'Talk to a mentor', 'player', ['SOC-mentor'], 'Sheet > Mentor', 'Advice shown, mentor changed', PC, 'Topics, change, survey', 'Eight buttons do nothing; the chat window is empty', '', ['FC-006', 'FC-057'], ''],
   ['J-57', 'Explore the Atlas', 'player', ['SOC-atlas'], 'None', 'Lead recorded', UI, 'Start', 'Cannot find it', '', ['FC-010'], ''],
-  ['J-58', 'Play a game', 'player', ['GAM-lobby', 'GAM-pazaak', 'GAM-sabacc', 'GAM-dejarik', 'GAM-hintaro'], 'Home > Games', 'Game played to a result, stakes settled once', UI, 'Open the table', 'Table starts, but nothing leads to it', 'Finishing any game', ['FC-026'], ''],
+  ['J-58', 'Play a game', 'player', ['GAM-lobby', 'GAM-pazaak', 'GAM-sabacc', 'GAM-dejarik', 'GAM-hintaro'], 'Home > Games', 'Game played to a result, stakes settled once', UI, 'Open the table', 'Table starts, but nothing leads to it. Sabacc also locks up', 'Stakes; a finished Pazaak game', ['FC-026', 'FC-056'], ''],
   // GM
   ['J-59', 'Heal, harm and rest the party', 'gm', ['GMT-healing', 'GMT-datapad'], 'Datapad > Healing', 'Right people changed', PC, 'Rest', 'Rests report 0 recovered', '', ['FC-045'], ''],
   ['J-60', 'Tell the players something', 'gm', ['GMT-bulletin'], 'Datapad > Bulletin', 'Players see it on Home', IV, '', 'Completes', '', [], ''],
-  ['J-61', 'Prepare factions, intel and locations', 'gm', ['GMT-factions', 'GMT-intel', 'GMT-locations'], 'Datapad', 'Saved, and released to players', BS, '', 'Intel and locations save', 'Release; faction save', ['FC-010'], ''],
+  ['J-61', 'Prepare factions, intel and locations', 'gm', ['GMT-factions', 'GMT-intel', 'GMT-locations'], 'Datapad', 'Saved, and released to players', PC, 'Release', 'All three save. GM-only intel is announced as released', 'Showing locations', ['FC-010', 'FC-065'], ''],
   ['J-62', 'Run an NPC in a fight', 'gm', ['GMT-npc', 'CMB-attack', 'EQP-draw'], 'NPC sheet', 'NPC attacks with its own weapon', EN, 'Draw', 'Weapon refused; only unarmed works', '', ['FC-024', 'FC-035'], ''],
-  ['J-63', 'Bring in or adjust an NPC', 'gm', ['GMT-npc-import', 'GMT-npc-repair'], 'Compendium, NPC sheet', 'Correct, playable NPC', BS, '', 'Level-up and normalize work', 'Importer, revert', ['FC-024'], ''],
+  ['J-63', 'Bring in or adjust an NPC', 'gm', ['GMT-npc-import', 'GMT-npc-repair'], 'Compendium, NPC sheet', 'Correct, playable NPC', PC, 'Import', 'Level-up and normalize work; the importer always fails', 'Revert', ['FC-024', 'FC-050', 'FC-057', 'FC-061'], ''],
   ['J-64', 'Set house rules and world settings', 'gm', ['GMT-house-rules', 'GMT-world-settings'], 'Datapad > House Rules', 'Rule changes play', PC, 'Effect', 'Saved, but some rules are read by nothing', 'Each rule', ['FC-004', 'FC-013', 'FC-014', 'FC-015'], ''],
   ['J-65', 'Run a skill challenge', 'gm', ['SKL-challenge'], 'Datapad > Skill Challenges', 'Tracked to success or failure', 'UNKNOWN', 'New', 'New shows no visible change', 'Whole path', [], ''],
-  ['J-66', 'Roll dice or type a command', 'both', ['WLD-dice', 'WLD-commands'], 'Canvas tool, chat', 'Result in chat', ST, '', '', 'Whole path', ['FC-017'], '']
+  ['J-66', 'Roll dice or type a command', 'both', ['WLD-dice', 'WLD-commands'], 'Canvas tool, chat', 'Result in chat', PC, 'Older commands', 'Dice Console works; twelve typed commands do not exist', 'Each subcommand', ['FC-017', 'FC-068'], '']
 ].map(([id, name, who, functions, entry, final, cls, stage, experience, unverified, findings, gm]) => ({ id, name, who, functions, entry, final, cls, stage, experience, unverified, findings, gm }));
 
 /**
@@ -108,7 +108,7 @@ export const CONTEXTS = [
   ['J-46', 'follower', 'owning player', 'Home', 'Store tile', 'Store in the sheet', 'follower', 'follower', 'Owner', IV, 3, 'Follower pays from its own credits and receives the item', '', []],
   ['J-46', 'follower', 'owning player', 'Gear tab', 'Store button', 'Older separate Store window', 'follower', 'follower', 'Owner', PC, 3, 'Completes in the emulator: 1,500 paid, item delivered. Reported live: no way to check out', 'CONTEXT_UI_DIVERGENCE, CONTEXT_LEGACY_ROUTE', ['FC-042']],
   ['J-46', 'droid', 'owning player', 'Home', 'Store tile', 'Store in the sheet', 'droid', 'droid', 'Owner', IV, 3, 'Droid pays and receives', '', []],
-  ['J-46', 'NPC', 'GM', 'Gear tab', 'Store button', 'Older separate Store window', 'NPC', 'NPC', 'GM', ST, 1, 'Same older window; checkout not run', 'CONTEXT_LEGACY_ROUTE', ['FC-042']],
+  ['J-46', 'NPC', 'GM', 'Gear tab', 'Store button', 'Older separate Store window', 'NPC', 'NPC', 'GM', PC, 3, 'A published NPC carries no credits; see the NPC with credits below', 'CONTEXT_LEGACY_ROUTE', ['FC-042']],
   ['J-46', 'vehicle', 'owner or GM', 'Home', 'Store tile', 'Store in the sheet', 'none: a vehicle has no credits', 'vehicle', 'Owner', EN, 2, 'Store opens but nothing can be paid for', 'CONTEXT_PAYMENT_MISMATCH', ['FC-041']],
   ['J-39', 'vehicle', 'owner', 'Vehicle sheet', 'Ammunition shortcut', 'Older separate Store window', 'the ship\'s recorded owner', 'vehicle', 'Owner', GH, 1, 'Not run', 'CONTEXT_LEGACY_ROUTE', ['FC-025', 'FC-042']],
   ['J-46', 'character', 'owning player', 'Character creation, last step', 'Visit Store', 'Older separate Store window', 'character', 'character', 'Owner', ST, 1, 'Not run', 'CONTEXT_LEGACY_ROUTE', ['FC-042']],
@@ -116,8 +116,8 @@ export const CONTEXTS = [
   ['J-41', 'character', 'owning player and GM', 'Store', 'New or Used', 'None', 'character', 'new vehicle', 'Create New Actors', EN, 2, 'Refused for both', 'CONTEXT_FINALIZATION_MISSING', ['FC-041']],
   ['J-48', 'character', 'owning player', 'Store', 'Sell', 'Sell request', 'buyer: the Store', 'character', 'Modify World Settings', GH, 3, 'No request stored, no message', 'CONTEXT_PERMISSION_FAILURE', ['FC-025']],
   ['J-48', 'character', 'player with the permission', 'Store', 'Sell', 'GM sale queue', 'the Store', 'character', 'Modify World Settings', IV, 3, 'GM approves or denies; receipt correct', '', ['FC-039']],
-  ['J-28', 'character', 'owning player', 'Home', 'Workbench tile', 'Workbench', 'character', 'owned weapon', 'Owner', BS, 3, 'Template bought once and kept', '', ['FC-040']],
-  ['J-28', 'character', 'GM', 'Home', 'Workbench tile', 'Workbench', 'character', 'owned weapon', 'GM', PC, 2, 'Template works; modification window asks for a ruling and was not finished', '', []],
+  ['J-28', 'character', 'owning player', 'Home', 'Workbench tile', 'Workbench', 'character', 'owned weapon', 'Owner', BD, 3, 'Template bought once and kept; combat ignores it', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-040', 'FC-060']],
+  ['J-28', 'character', 'GM', 'Home', 'Workbench tile', 'Workbench', 'character', 'owned weapon', 'GM', BD, 3, 'Same template result as the player', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-060']],
   ['J-44', 'droid, NPC-owned by a player', 'owning player', 'Droid systems tab', 'Open Garage', 'Droid Garage', 'the player\'s character', 'droid', 'Asset ownership record', EN, 2, 'Blocked: the character is not a recorded owner', 'CONTEXT_PAYMENT_MISMATCH', ['FC-028']],
   ['J-44', 'droid as the player\'s character', 'owning player', 'Droid systems tab', 'Open Garage', 'Droid Garage', 'droid', 'droid', 'Owner', EN, 2, 'Ready to apply, but every system is unavailable', 'CONTEXT_FINALIZATION_MISSING', ['FC-028']],
   ['J-44', 'published droid', 'GM', 'Droid systems tab', 'Open Garage', 'Droid Garage', 'droid', 'droid', 'GM', EN, 2, 'All 108 Install buttons off, no reason', 'CONTEXT_FINALIZATION_MISSING', ['FC-028']],
@@ -147,12 +147,44 @@ export const CONTEXTS = [
   ['J-04', 'follower', 'owning player', 'Home', 'Training tile', 'Player character creation', '', 'follower', 'Owner', PC, 2, 'Wrong screen opens', 'CONTEXT_ACTOR_MISMATCH', ['FC-043']],
   ['J-04', 'NPC', 'GM', 'NPC sheet', 'Level Up', 'Level-up steps', '', 'NPC', 'GM', BS, 2, 'Opens; finish not run', '', []],
   ['J-01', 'character', 'owning player', 'Home', 'Training tile', 'Character creation', '', 'character', 'Owner', IV, 3, 'Finished and kept', '', ['FC-046']],
-  ['J-03', 'droid', 'owning player', 'Home', 'Training tile', 'Droid builder', '', 'droid', 'Owner', ST, 1, 'Not run', '', ['FC-028']],
+  ['J-03', 'droid', 'owning player', 'Home', 'Training tile', 'Droid builder', '', 'droid', 'Owner', EN, 2, 'Stops at Droid Systems', 'CONTEXT_FINALIZATION_MISSING', ['FC-028', 'FC-051']],
   ['J-37', 'vehicle', 'owner', 'Vehicle > Crew', 'Assign Crew', 'Picker', '', 'vehicle', 'Owner', IV, 3, 'Crew kept', '', []],
   ['J-38', 'vehicle', 'GM, default rules', 'Vehicle > Operations', 'Turn, order, power, repair', 'None', '', 'vehicle', 'GM', EN, 2, 'No change, no message', 'CONTEXT_FINALIZATION_MISSING', ['FC-030']],
   ['J-38', 'vehicle', 'GM, rules on', 'Vehicle > Operations', 'Turn, order, power', 'None', '', 'vehicle', 'GM', BS, 2, 'Works; tab jumps away', '', ['FC-030']],
   ['J-58', 'character', 'owning player', 'Home > Games', 'Sit at table', 'Table', 'stake from character', 'winner', 'Owner', UI, 3, 'Table exists, no Resume', 'CONTEXT_ENTRY_MISSING', ['FC-026']],
-  ['J-54', 'character', 'player', 'Messenger > Jobs', 'Job card', 'Job detail', 'GM', 'character', 'Player', UI, 3, 'Counted but not drawn', 'CONTEXT_ENTRY_MISSING', ['FC-026']]
+  ['J-54', 'character', 'player', 'Messenger > Jobs', 'Job card', 'Job detail', 'GM', 'character', 'Player', UI, 3, 'Counted but not drawn', 'CONTEXT_ENTRY_MISSING', ['FC-026']],
+  // Phase 3, appended so earlier ids do not move
+  ['J-46', 'character', 'GM', 'Home', 'Store tile', 'Store in the sheet', 'character', 'character', 'GM', IV, 3, 'Paid and delivered; vehicles stay unavailable for the GM too', '', []],
+  ['J-46', 'NPC with credits', 'GM', 'Home', 'Store tile', 'Store in the sheet', 'NPC', 'NPC', 'GM', IV, 3, '2,000 to 1,985, item delivered', '', []],
+  ['J-46', 'published NPC, no credits', 'GM', 'Home', 'Store tile', 'Store in the sheet', 'NPC', 'NPC', 'GM', PC, 3, 'Refused: insufficient credits. Correct, but published NPCs carry none', '', []],
+  ['J-46', 'NPC with credits', 'GM', 'Gear tab', 'Store button', 'Older separate Store window', 'NPC', 'NPC', 'GM', IV, 3, '2,000 to 1,200 for two grenades, receipt posted', 'CONTEXT_LEGACY_ROUTE', ['FC-042']],
+  ['J-46', 'follower', 'GM', 'Gear tab', 'Store button', 'Older separate Store window', 'follower', 'follower', 'GM', IV, 3, 'The follower pays and receives', 'CONTEXT_LEGACY_ROUTE', ['FC-042']],
+  ['J-46', 'none', 'GM or player', 'Actor sidebar', 'Store', 'Older separate Store window', 'nobody', 'nobody', 'None', BT, 2, 'Always "A purchase is already in progress"', 'CONTEXT_CHECKOUT_MISSING', ['FC-049']],
+  ['J-04', 'NPC and follower', 'GM', 'Home', 'Level tile', 'Level-up steps', '', 'actor', 'GM', BS, 2, 'Opens; finish not run', '', []],
+  ['J-03', 'NPC', 'GM', 'Home', 'Creation tile', 'Heroic creation', '', 'NPC', 'GM', EN, 2, 'All steps, then refused; choices lost', 'CONTEXT_FINALIZATION_MISSING', ['FC-052']],
+  ['J-28', 'character', 'GM', 'Workbench', 'Install modification', 'GM ruling form', 'character', 'owned weapon', 'GM', IV, 3, 'Installed, 3,000 charged. The screen says effects are not automated', '', []],
+  ['J-28', 'character', 'owning player', 'Workbench', 'Install modification', 'None', 'character', 'owned weapon', 'GM', 'INTENTIONALLY_MANUAL', 2, 'Told that the GM installs it', '', []],
+  ['J-29', 'character', 'owning player', 'Workbench', 'Construct', 'Lightsaber steps', 'character', 'character', 'Owner', IV, 3, '1,500 paid, lightsaber added, attuned for one Force Point', '', []],
+  ['J-29', 'character', 'owning player', 'Gear and Force tabs', 'Construct', 'None', 'character', 'character', 'Owner', UI, 2, 'The buttons never appear', 'CONTEXT_ENTRY_MISSING', []],
+  ['J-21', 'character', 'owning player', 'Chat card', 'Block', 'Reaction roll', '', 'self', 'Owner', IV, 3, 'Reaction rolled and its card posted', '', []],
+  ['J-15', 'character', 'GM, weapon drawn', 'Combat tab', 'Full attack', 'Roll dialog', '', 'target', 'GM', IV, 3, 'Rolled, damage offered', '', ['FC-053']],
+  ['J-48', 'character', 'owning player', 'Store', 'Sell an item with no known price', 'Appraisal request', 'the Store', 'character', 'Owner', BS, 3, 'Sent to the GM; nothing changes meanwhile. The GM\'s answer was not run', '', []],
+  ['J-50', 'character', 'player to GM', 'Messenger', 'Offer item', 'None', 'character', 'nobody listed', 'Owner', UI, 2, 'Nothing happens, no message', 'CONTEXT_RECIPIENT_MISMATCH', ['FC-044']],
+  ['J-54', 'party', 'GM', 'Datapad > Job Board', 'Distribute Credits, Award XP, Direct Pay', 'Payout Queue', 'the job', 'character', 'GM', BT, 3, 'First payment right; each more click pays in full again', 'CONTEXT_FINALIZATION_MISSING', ['FC-063']],
+  ['J-54', 'faction contract', 'GM', 'Datapad > Job Board', 'Approve objective', 'None', '', 'faction', 'GM', BT, 3, 'Saved in part, then an error', 'CONTEXT_FINALIZATION_MISSING', ['FC-062']],
+  ['J-40', 'character who owns a ship', 'player and GM', 'Home', 'Shipyard and Asset Bay tiles', 'Asset Bay', 'character', 'ship', 'Owner', UI, 3, 'Ship is listed; Open Sheet and Modify do nothing', 'CONTEXT_FINALIZATION_MISSING', ['FC-066']],
+  ['J-44', 'character who owns a droid', 'player and GM', 'Home', 'Garage tile', 'Asset Bay', 'character', 'droid', 'Owner', UI, 3, 'Droid is listed; Open Sheet and Modify do nothing', 'CONTEXT_FINALIZATION_MISSING', ['FC-066']],
+  ['J-53', 'character', 'owning player', 'Allies > Intel Locker', 'Decrypt', 'Inline codebreaker', '', 'character', 'Owner', IV, 3, 'Rolls count and progress is kept', '', []],
+  ['J-53', 'character', 'owning player', 'Allies', 'Open Full Codebreaker', 'Codebreaker', '', 'character', 'Owner', UI, 3, 'No button works, not even Back', 'CONTEXT_FINALIZATION_MISSING', ['FC-066']],
+  ['J-53', 'character', 'GM to player', 'Messenger', 'Secret note', 'None', '', 'player', 'GM', UI, 3, 'Delivered, but cannot be opened', 'CONTEXT_FINALIZATION_MISSING', ['FC-058']],
+  ['J-61', 'player', 'GM', 'Datapad > Intel', 'Release to a chosen player', 'None', '', 'player', 'GM', IV, 3, 'Appears in the player\'s locker', '', []],
+  ['J-61', 'player', 'GM', 'Datapad > Intel', 'Release while GM only', 'None', '', 'nobody', 'GM', BT, 3, 'Announced, not delivered', 'CONTEXT_RECIPIENT_MISMATCH', ['FC-065']],
+  ['J-63', 'NPC', 'GM', 'Actor sidebar', 'Import NPC', 'None', '', 'new NPC', 'GM', EN, 2, 'Error when the window is created', 'CONTEXT_FINALIZATION_MISSING', ['FC-061']],
+  ['J-63', 'NPC', 'GM', 'Actor directory', 'New NPC buttons', 'None', '', 'new NPC', 'GM', UI, 1, 'Never drawn', 'CONTEXT_ENTRY_MISSING', ['FC-050']],
+  ['J-20', 'any', 'both', 'Canvas tools', 'Force, tech and combat tools', 'None', '', '', 'Selected token', EN, 1, 'Only a debug line', 'CONTEXT_FINALIZATION_MISSING', ['FC-067']],
+  ['J-66', 'any', 'both', 'Chat box', '/damage, /heal, /rest and nine more', 'None', '', 'selected tokens', 'Selected token', UI, 1, 'Never registered', 'CONTEXT_ENTRY_MISSING', ['FC-068']],
+  ['J-66', 'any', 'both', 'Canvas tool', 'Dice Console', 'Dice Console', '', '', 'None', IV, 3, 'Roll reaches chat', '', []],
+  ['J-36', 'character', 'owning player', 'Force tab', 'Alchemy Workbench', 'Alchemy', 'character', 'character', 'Owner', GH, 2, 'Force Point refused; the GM has no way to approve', 'CONTEXT_PERMISSION_FAILURE', ['FC-059']]
 ].map(([journeyId, actorType, actingUserRole, entryApplication, entryControl, launchedApplication, payingActor, receivingActor, requiredPermissions, completionStatus, evidenceLevel, actualFinalState, defectKinds, confirmedBlockers], i) => ({ contextId: `C-${String(i + 1).padStart(2, '0')}`, journeyId, actorType, actingUserRole, entryApplication, entryControl, launchedApplication, payingActor, receivingActor, requiredPermissions, completionStatus, evidenceLevel, actualFinalState, defectKinds, confirmedBlockers }));
 
 /** Functions that need no button: what starts them, and what they change. */

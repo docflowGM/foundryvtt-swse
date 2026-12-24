@@ -8,11 +8,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Activity | Finishes | Cost taken | Delivered | Second click | Cancel | Partial failure | After reload |
 |---|---|---|---|---|---|---|---|
-| Buy equipment | Yes | Once | Once | Guarded | Not run | Too expensive: nothing changes | Kept |
+| Buy equipment | Yes | Once | Once | Guarded | Clean | Too expensive: nothing changes | Kept |
 | Buy a droid | No, by default | Not taken | No | Not run | Not run | Refused before payment is final | Not run |
-| Buy a vehicle | No | Not taken | No | Not run | Not run | Refused at the start | n/a |
+| Buy a vehicle | No, not even the GM | Not taken | No | Not run | Not run | Refused at the start | n/a |
 | Sell equipment | No, by default | n/a | Item stays | Duplicate check exists in code | Not run | Refused silently | Not run |
-| Workbench template | Yes | 50 credits, once | Saved on the item | Not run | Clean | Nothing chosen: false success (FC-040) | Kept |
+| Workbench template | Paid, no effect (FC-060) | 50 credits, once | Saved on the item | Not run | Clean | Nothing chosen: false success (FC-040) | Kept |
+| Workbench modification | GM only | 3,000 credits, once | Saved; effect left to the GM, and said so | Not run | Not run | Refused: nothing charged | Kept |
+| Build a lightsaber | Yes | 1,500 credits, once | Item added | Not run | Not run | Not run | Not run |
+| Force alchemy | No (FC-059) | Nothing | No | Not run | Not run | Refused, nothing spent | n/a |
 | Credits, GM to player | Yes | Offered by the GM | 250, once | Guarded | Not run | Not run | Kept |
 | Force power on an enemy | No | Power spent | No damage | Not run | Not run | Power is lost (FC-029) | Not run |
 | Recover a Force power | Yes | 1 Force Point | One power | Not run | Not run | Not run | Not run |
@@ -22,7 +25,10 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Build a follower | GM only | n/a | One actor | Not run | Not run | May leave an empty actor (FC-027, FC-037) | Not run |
 | Create a character | Yes | Starting credits rolled | Class, feats, talent | Not run | Nothing written before the end | Blocked until complete | Kept |
 | Level up | Yes | n/a | Level, feats, hit points | Not run | Not run | Not run | Kept |
-| Job payout | Not proven | Not run | Not run | Not run | Not run | Not run | Not run |
+| Job credits | Yes, the first time | n/a | In full on every click | **Pays again (FC-063)** | Not run | Not run | Not run |
+| Job experience | Yes, the first time | n/a | In full on every click | **Pays again (FC-063)** | Not run | Not run | Not run |
+| Close a faction job | Half (FC-062) | n/a | First faction change only | Not run | Not run | Stops with an error | Not run |
+| Give an item to the GM | No (FC-044) | Nothing | No | Not run | Not run | Silent | n/a |
 | Game stakes | Not proven | Not run | Not run | Not run | Not run | Not run | Not run |
 
 **When a step fails half way,** the undo itself is refused and the engine reports the outcome as indeterminate (FC-037). Every multi-step change shares that weakness.

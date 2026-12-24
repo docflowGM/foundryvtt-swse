@@ -35,13 +35,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/shell/chargen-persistence.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: The draft is stored in the session and offered again. |
+| Success | Draft reopened at the same step. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 0 only read its source |
-| Still open | Resume after closing Foundry not run. |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 0 only read its source |
+| Still open | Closing Foundry itself was not run. |
 | Findings | none |
 
 ## CHR-navigate: Move between steps and steer the browser panels
@@ -215,14 +215,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/steps/droid-builder-step.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Builder step wired. |
+| Success | Steps before Droid Systems work. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 2 only read its source |
-| Still open | Not run. Shares the size and system data in FC-028. |
-| Findings | none |
+| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 2 only read its source |
+| Still open | The path cannot pass Droid Systems. |
+| Findings | FC-051 |
 
 ## CHR-nonheroic: Pick Nonheroic starting feats
 
@@ -235,14 +235,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/steps/nonheroic-starting-feats-step.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Step wired. |
+| Success | An NPC walks every step. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 2 only read its source |
-| Still open | Not run. |
-| Findings | none |
+| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 2 only read its source |
+| Still open | Finish is refused and the choices are lost. |
+| Findings | FC-052 |
 
 ## CHR-profile: Start from a Galactic Profile
 
@@ -255,13 +255,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/steps/galactic-profile-step.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Step wired. |
+| Success | Profile chosen and character finished. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 3 test files run its authority, 3 only read its source |
-| Still open | Not run. |
+| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 3 only read its source |
+| Still open | A warning to choose one shows before anyone could. |
 | Findings | none |
 
 ## CHR-finish: Name, portrait, credits, hit points and finalize

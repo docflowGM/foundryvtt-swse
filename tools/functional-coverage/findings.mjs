@@ -8,6 +8,8 @@
  *              owner      needs an owner decision before any code
  * Line numbers describe the audited commit (see AUDITED_COMMIT). They are evidence, not a gate: fixing a finding must never fail CI.
  */
+import { PHASE3_CAUSES, PHASE3_FINDINGS } from './findings-phase3.mjs';
+
 export const AUDITED_COMMIT = 'ffddb35';
 export const AUDITED_ON = '2026-12-23';
 
@@ -214,11 +216,12 @@ export const FINDINGS = [
   { id: 'FC-048', severity: 'P2', evidence: 'reproduced', scope: 'owner', label: 'CONFIRMED', title: 'A player cannot recover Force powers by resting, and cannot ask for it',
     detail: 'Rest needs a GM, which is deliberate, but the player gets only a refusal. The GM can press the same button on the character\'s sheet and it works. Spending a Force Point works for the player.',
     where: ['scripts/engine/force/suite-instance-recovery.js:68'], repro: 'Player presses Rest (1 min) with three spent powers: "GM adjudication with a recorded reason is required". GM presses it: all three return.',
-    fix: 'Decide: let the player declare the rest, or send the GM a request.' }
+    fix: 'Decide: let the player declare the rest, or send the GM a request.' },
+  ...PHASE3_FINDINGS
 ];
 
 export const ROOT_CAUSES = [
-  { id: 'RC-1', title: 'Player clients have no route for changes that need a GM', findings: ['FC-002', 'FC-003', 'FC-025', 'FC-027', 'FC-029', 'FC-037', 'FC-048'] },
+  { id: 'RC-1', title: 'Player clients have no route for changes that need a GM', findings: ['FC-002', 'FC-003', 'FC-025', 'FC-027', 'FC-029', 'FC-037', 'FC-048', 'FC-054'] },
   { id: 'RC-2', title: 'The sheet redesign moved panels but left their controls behind', findings: ['FC-007', 'FC-009', 'FC-016'] },
   { id: 'RC-3', title: 'Code listens for events nobody sends', findings: ['FC-009', 'FC-012', 'FC-013', 'FC-020', 'FC-022'] },
   { id: 'RC-4', title: 'Finished screens were never given a way in', findings: ['FC-006', 'FC-010', 'FC-018', 'FC-019', 'FC-021'] },
@@ -227,8 +230,9 @@ export const ROOT_CAUSES = [
   { id: 'RC-7', title: 'The sheet removes data the templates need', findings: ['FC-026', 'FC-035'] },
   { id: 'RC-8', title: 'Published records miss a field the engines require', findings: ['FC-024', 'FC-028', 'FC-032'] },
   { id: 'RC-9', title: 'An older route stays live beside its replacement', findings: ['FC-005', 'FC-031', 'FC-042', 'FC-043'] },
-  { id: 'RC-10', title: 'A refusal or a switched-off rule is not explained', findings: ['FC-030', 'FC-033', 'FC-039', 'FC-040', 'FC-041', 'FC-044', 'FC-045', 'FC-046', 'FC-047'] },
-  { id: 'RC-11', title: 'Templates and calls that do not match Foundry v13', findings: ['FC-034', 'FC-036', 'FC-038'] }
+  { id: 'RC-10', title: 'A refusal or a switched-off rule is not explained', findings: ['FC-030', 'FC-033', 'FC-039', 'FC-040', 'FC-041', 'FC-044', 'FC-045', 'FC-046', 'FC-047', 'FC-049', 'FC-053', 'FC-059'] },
+  { id: 'RC-11', title: 'Templates and calls that do not match Foundry v13', findings: ['FC-034', 'FC-036', 'FC-038', 'FC-057', 'FC-061'] },
+  ...PHASE3_CAUSES
 ];
 
 /** Lifecycles followed link by link. Everything else was traced only from its control to its handler and authority. */

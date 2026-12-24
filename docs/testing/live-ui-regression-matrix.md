@@ -43,6 +43,11 @@ stays in the row until a later run passes.
 | Player's sale request reaches the GM and is paid | No | Emulator | No | No | No | No | FC-025; `docs/audits/functional-coverage/lifecycle-live-test-plan.md` |
 | Player builds a follower to the end | No | Emulator | No | No | No | No | FC-027; `docs/audits/functional-coverage/lifecycle-live-test-plan.md` |
 | Follower Gear > Store checks out at a small window size | No | Emulator | No | No | No | No | FC-042; `docs/audits/functional-coverage/lifecycle-live-test-plan.md` |
+| A second click on a job payout pays nothing more | No | Emulator | No | No | No | No | FC-063; `docs/audits/functional-coverage/lifecycle-live-test-plan.md` |
+| Home > Asset Bay, Shipyard and Garage: Open Sheet and Modify work | No | Emulator | No | No | No | No | FC-066; `docs/audits/functional-coverage/lifecycle-live-test-plan.md` |
+| A Workbench weapon template changes the attack, damage or draw | No | Emulator | No | No | No | No | FC-060; `docs/audits/functional-coverage/lifecycle-live-test-plan.md` |
+| GM imports an NPC from the actor sidebar | No | Emulator | No | No | No | No | FC-061; `docs/audits/functional-coverage/lifecycle-live-test-plan.md` |
+| Player opens a secret note from the GM | No | Emulator | No | No | No | No | FC-058; `docs/audits/functional-coverage/lifecycle-live-test-plan.md` |
 
 FC numbers refer to `docs/audits/functional-coverage/README.md`, which lists every function and its offline evidence.
 

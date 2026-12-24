@@ -75,13 +75,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/skills/SkillRules.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Change listener wired. |
+| Success | Changing the ability changes the total. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 1 test files run its authority, 0 only read its source |
-| Still open | Not run. |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
+| Still open | Live check |
 | Findings | none |
 
 ## SKL-custom: Add, roll and delete custom skills
@@ -121,5 +121,5 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 0 only read its source |
-| Still open | New changed nothing visible; unverified. |
+| Still open | New changed nothing visible. Cause unknown. |
 | Findings | none |

@@ -7,12 +7,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Route | Activity | Acting as | User | Way in | Status | What happened | Kind | Findings |
 |---|---|---|---|---|---|---|---|---|
 | C-03 | J-46 | follower | owning player | Gear tab: Store button | PARTIALLY_COMPLETE | Completes in the emulator: 1,500 paid, item delivered. Reported live: no way to check out | CONTEXT_UI_DIVERGENCE, CONTEXT_LEGACY_ROUTE | FC-042 |
+| C-05 | J-46 | NPC | GM | Gear tab: Store button | PARTIALLY_COMPLETE | A published NPC carries no credits; see the NPC with credits below | CONTEXT_LEGACY_ROUTE | FC-042 |
 | C-06 | J-46 | vehicle | owner or GM | Home: Store tile | BLOCKED_BY_MISSING_ENGINE | Store opens but nothing can be paid for | CONTEXT_PAYMENT_MISMATCH | FC-041 |
 | C-09 | J-43 | character | owning player | Store: Buy droid | BLOCKED_BY_PERMISSIONS | Refused by default; completes when granted | CONTEXT_PERMISSION_FAILURE | FC-027 |
 | C-10 | J-41 | character | owning player and GM | Store: New or Used | BLOCKED_BY_MISSING_ENGINE | Refused for both | CONTEXT_FINALIZATION_MISSING | FC-041 |
 | C-11 | J-48 | character | owning player | Store: Sell | BLOCKED_BY_GM_HANDOFF | No request stored, no message | CONTEXT_PERMISSION_FAILURE | FC-025 |
-| C-13 | J-28 | character | owning player | Home: Workbench tile | BEHAVIORALLY_SUPPORTED | Template bought once and kept |  | FC-040 |
-| C-14 | J-28 | character | GM | Home: Workbench tile | PARTIALLY_COMPLETE | Template works; modification window asks for a ruling and was not finished |  |  |
+| C-13 | J-28 | character | owning player | Home: Workbench tile | BROKEN_DOWNSTREAM_EFFECT | Template bought once and kept; combat ignores it | CONTEXT_DOWNSTREAM_FAILURE | FC-040, FC-060 |
+| C-14 | J-28 | character | GM | Home: Workbench tile | BROKEN_DOWNSTREAM_EFFECT | Same template result as the player | CONTEXT_DOWNSTREAM_FAILURE | FC-060 |
 | C-15 | J-44 | droid, NPC-owned by a player | owning player | Droid systems tab: Open Garage | BLOCKED_BY_MISSING_ENGINE | Blocked: the character is not a recorded owner | CONTEXT_PAYMENT_MISMATCH | FC-028 |
 | C-16 | J-44 | droid as the player's character | owning player | Droid systems tab: Open Garage | BLOCKED_BY_MISSING_ENGINE | Ready to apply, but every system is unavailable | CONTEXT_FINALIZATION_MISSING | FC-028 |
 | C-17 | J-44 | published droid | GM | Droid systems tab: Open Garage | BLOCKED_BY_MISSING_ENGINE | All 108 Install buttons off, no reason | CONTEXT_FINALIZATION_MISSING | FC-028 |
@@ -30,9 +31,27 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-38 | J-55 | character | owning player | Home > Allies: Add Follower | BLOCKED_BY_PERMISSIONS | Fails at Confirm, even with the permission | CONTEXT_FINALIZATION_MISSING | FC-027 |
 | C-41 | J-04 | follower | owning player | Home: Training tile | PARTIALLY_COMPLETE | Wrong screen opens | CONTEXT_ACTOR_MISMATCH | FC-043 |
 | C-42 | J-04 | NPC | GM | NPC sheet: Level Up | BEHAVIORALLY_SUPPORTED | Opens; finish not run |  |  |
+| C-44 | J-03 | droid | owning player | Home: Training tile | BLOCKED_BY_MISSING_ENGINE | Stops at Droid Systems | CONTEXT_FINALIZATION_MISSING | FC-028, FC-051 |
 | C-46 | J-38 | vehicle | GM, default rules | Vehicle > Operations: Turn, order, power, repair | BLOCKED_BY_MISSING_ENGINE | No change, no message | CONTEXT_FINALIZATION_MISSING | FC-030 |
 | C-47 | J-38 | vehicle | GM, rules on | Vehicle > Operations: Turn, order, power | BEHAVIORALLY_SUPPORTED | Works; tab jumps away |  | FC-030 |
 | C-48 | J-58 | character | owning player | Home > Games: Sit at table | BLOCKED_BY_MISSING_UI | Table exists, no Resume | CONTEXT_ENTRY_MISSING | FC-026 |
 | C-49 | J-54 | character | player | Messenger > Jobs: Job card | BLOCKED_BY_MISSING_UI | Counted but not drawn | CONTEXT_ENTRY_MISSING | FC-026 |
+| C-52 | J-46 | published NPC, no credits | GM | Home: Store tile | PARTIALLY_COMPLETE | Refused: insufficient credits. Correct, but published NPCs carry none |  |  |
+| C-55 | J-46 | none | GM or player | Actor sidebar: Store | BROKEN_TRANSACTION | Always "A purchase is already in progress" | CONTEXT_CHECKOUT_MISSING | FC-049 |
+| C-56 | J-04 | NPC and follower | GM | Home: Level tile | BEHAVIORALLY_SUPPORTED | Opens; finish not run |  |  |
+| C-57 | J-03 | NPC | GM | Home: Creation tile | BLOCKED_BY_MISSING_ENGINE | All steps, then refused; choices lost | CONTEXT_FINALIZATION_MISSING | FC-052 |
+| C-59 | J-28 | character | owning player | Workbench: Install modification | INTENTIONALLY_MANUAL | Told that the GM installs it |  |  |
+| C-61 | J-29 | character | owning player | Gear and Force tabs: Construct | BLOCKED_BY_MISSING_UI | The buttons never appear | CONTEXT_ENTRY_MISSING |  |
+| C-64 | J-48 | character | owning player | Store: Sell an item with no known price | BEHAVIORALLY_SUPPORTED | Sent to the GM; nothing changes meanwhile. The GM's answer was not run |  |  |
+| C-65 | J-50 | character | player to GM | Messenger: Offer item | BLOCKED_BY_MISSING_UI | Nothing happens, no message | CONTEXT_RECIPIENT_MISMATCH | FC-044 |
+| C-66 | J-54 | party | GM | Datapad > Job Board: Distribute Credits, Award XP, Direct Pay | BROKEN_TRANSACTION | First payment right; each more click pays in full again | CONTEXT_FINALIZATION_MISSING | FC-063 |
+| C-67 | J-54 | faction contract | GM | Datapad > Job Board: Approve objective | BROKEN_TRANSACTION | Saved in part, then an error | CONTEXT_FINALIZATION_MISSING | FC-062 |
+| C-68 | J-40 | character who owns a ship | player and GM | Home: Shipyard and Asset Bay tiles | BLOCKED_BY_MISSING_UI | Ship is listed; Open Sheet and Modify do nothing | CONTEXT_FINALIZATION_MISSING | FC-066 |
+| C-69 | J-44 | character who owns a droid | player and GM | Home: Garage tile | BLOCKED_BY_MISSING_UI | Droid is listed; Open Sheet and Modify do nothing | CONTEXT_FINALIZATION_MISSING | FC-066 |
+| C-71 | J-53 | character | owning player | Allies: Open Full Codebreaker | BLOCKED_BY_MISSING_UI | No button works, not even Back | CONTEXT_FINALIZATION_MISSING | FC-066 |
+| C-72 | J-53 | character | GM to player | Messenger: Secret note | BLOCKED_BY_MISSING_UI | Delivered, but cannot be opened | CONTEXT_FINALIZATION_MISSING | FC-058 |
+| C-74 | J-61 | player | GM | Datapad > Intel: Release while GM only | BROKEN_TRANSACTION | Announced, not delivered | CONTEXT_RECIPIENT_MISMATCH | FC-065 |
+| C-75 | J-63 | NPC | GM | Actor sidebar: Import NPC | BLOCKED_BY_MISSING_ENGINE | Error when the window is created | CONTEXT_FINALIZATION_MISSING | FC-061 |
+| C-80 | J-36 | character | owning player | Force tab: Alchemy Workbench | BLOCKED_BY_GM_HANDOFF | Force Point refused; the GM has no way to approve | CONTEXT_PERMISSION_FAILURE | FC-059 |
 
 One repair should serve every route that shares a finding. No second Store, relay or stance panel is needed.

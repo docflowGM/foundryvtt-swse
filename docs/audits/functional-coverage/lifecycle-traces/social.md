@@ -55,14 +55,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/holonet/subsystems/holonet-messenger-service.js`, `scripts/holonet/subsystems/holonet-decryption-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Wired and run by tests. |
+| Success | GM note is delivered. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 4 test files run its authority, 2 only read its source |
-| Still open | No control was visible in the empty inbox; not run. |
-| Findings | none |
+| Evidence | Level 2, BEHAVIORAL. 4 test files run its authority, 2 only read its source |
+| Still open | The player gets no way to read it. |
+| Findings | FC-058 |
 
 ## SOC-jobs: Track jobs and objectives
 
@@ -75,14 +75,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/gm/GMJobBoardSurfaceService.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | With FC-026 relaxed: player submits, GM approves, job reaches the payout queue. |
+| Success | Submit, approve, settle: the first payout is right. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 3 test files run its authority, 1 only read its source |
-| Still open | As shipped the player sees no job card. Final payout not run. |
-| Findings | FC-026 |
+| Still open | Pays again on each click. Fails half way with a faction. Player sees no card. |
+| Findings | FC-026, FC-062, FC-063 |
 
 ## SOC-decrypt: Decrypt an intercepted transmission
 
@@ -95,14 +95,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/TransmissionDecryptionSurfaceController.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Surface and controller wired. |
+| Success | Inline codebreaking works for the player: two of seven parts after two rolls. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 1 only read its source |
-| Still open | Needs an intercepted message; not run. |
-| Findings | none |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 1 only read its source |
+| Still open | The full screen is dead. |
+| Findings | FC-066 |
 
 ## SOC-allies: Manage allies, bases, factions and intel
 
@@ -121,7 +121,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 1 only read its source |
-| Still open | Fire, dismiss and faction suggestion not run. |
+| Still open | Link accepts an empty name. Fire and dismiss not run. |
 | Findings | none |
 
 ## SOC-followers: Create, open, level and reassign followers and other NPC allies
@@ -155,14 +155,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/MentorSurfaceService.js` |
 | Needs | A mentor |
 | Changes | None |
-| Success | Not executed. Read: Eight dead buttons, as found in phase 1. |
+| Success | Eight buttons pressed or searched for: dead. |
 | Refusal | None (read, not run) |
 | Cancel | Close the drawer (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 0 only read its source |
-| Still open | Live check |
-| Findings | FC-006 |
+| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 0 only read its source |
+| Still open | Mentor chat window opens empty. |
+| Findings | FC-006, FC-057 |
 
 ## SOC-atlas: Browse the Atlas and investigate leads
 
@@ -175,14 +175,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/AtlasSurfaceService.js`, `scripts/ui/shell/AtlasSurfaceController.js` |
 | Needs | Published locations |
 | Changes | Atlas state on the actor |
-| Success | Not executed. Read: No way in, as found in phase 1. |
+| Success | No tile or button for any of six actors. |
 | Refusal | Not reached (read, not run) |
 | Cancel | Not reached (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 2 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 2 only read its source |
 | Still open | Live check |
-| Findings | FC-010 |
+| Findings | FC-010, FC-066 |
 
 ## SOC-asset-bay: Manage owned ships in the Asset Bay
 
@@ -195,11 +195,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/AssetBaySurfaceService.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Wired and run by tests. |
+| Success | Home tiles open it for a character who owns a ship or droid, and it lists them. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 5 test files run its authority, 0 only read its source |
-| Still open | Not run. |
-| Findings | none |
+| Evidence | Level 2, BEHAVIORAL. 5 test files run its authority, 0 only read its source |
+| Still open | No button on it is connected. |
+| Findings | FC-066 |

@@ -127,9 +127,9 @@
    "payingActor": "NPC",
    "receivingActor": "NPC",
    "requiredPermissions": "GM",
-   "completionStatus": "STATICALLY_TRACED",
-   "evidenceLevel": 1,
-   "actualFinalState": "Same older window; checkout not run",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "A published NPC carries no credits; see the NPC with credits below",
    "defectKinds": "CONTEXT_LEGACY_ROUTE",
    "confirmedBlockers": [
     "FC-042"
@@ -370,12 +370,13 @@
    "payingActor": "character",
    "receivingActor": "owned weapon",
    "requiredPermissions": "Owner",
-   "completionStatus": "BEHAVIORALLY_SUPPORTED",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
    "evidenceLevel": 3,
-   "actualFinalState": "Template bought once and kept",
-   "defectKinds": "",
+   "actualFinalState": "Template bought once and kept; combat ignores it",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
    "confirmedBlockers": [
-    "FC-040"
+    "FC-040",
+    "FC-060"
    ],
    "canonicalWorkflow": "Upgrade a weapon at the Workbench",
    "transactionAuthority": [
@@ -385,7 +386,8 @@
    "requiredApproval": "GM installs modifications",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "Player opens the Workbench, selects nothing and presses Apply."
+    "Player opens the Workbench, selects nothing and presses Apply.",
+    "Pistol before: attack 15, damage 3d6+2. Buy Quick Draw for 50 credits. After: the same, and drawing costs the same."
    ]
   },
   {
@@ -399,11 +401,13 @@
    "payingActor": "character",
    "receivingActor": "owned weapon",
    "requiredPermissions": "GM",
-   "completionStatus": "PARTIALLY_COMPLETE",
-   "evidenceLevel": 2,
-   "actualFinalState": "Template works; modification window asks for a ruling and was not finished",
-   "defectKinds": "",
-   "confirmedBlockers": [],
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Same template result as the player",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-060"
+   ],
    "canonicalWorkflow": "Upgrade a weapon at the Workbench",
    "transactionAuthority": [
     "scripts/apps/customization/item-customization-workbench.js"
@@ -411,7 +415,9 @@
    "expectedFinalState": "Paid once, kept, and used in combat",
    "requiredApproval": "GM installs modifications",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
-   "reproductionSteps": []
+   "reproductionSteps": [
+    "Pistol before: attack 15, damage 3d6+2. Buy Quick Draw for 50 credits. After: the same, and drawing costs the same."
+   ]
   },
   {
    "contextId": "C-15",
@@ -1281,12 +1287,13 @@
    "payingActor": "",
    "receivingActor": "droid",
    "requiredPermissions": "Owner",
-   "completionStatus": "STATICALLY_TRACED",
-   "evidenceLevel": 1,
-   "actualFinalState": "Not run",
-   "defectKinds": "",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 2,
+   "actualFinalState": "Stops at Droid Systems",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
    "confirmedBlockers": [
-    "FC-028"
+    "FC-028",
+    "FC-051"
    ],
    "canonicalWorkflow": "Create a droid, Nonheroic or profile character",
    "transactionAuthority": [
@@ -1298,7 +1305,8 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
-    "GM opens a Viper probe droid: the Combat tab offers only an unarmed attack. In the Garage all 108 Install buttons are disabled with no explanation."
+    "GM opens a Viper probe droid: the Combat tab offers only an unarmed attack. In the Garage all 108 Install buttons are disabled with no explanation.",
+    "Create a droid and walk to Droid Systems: the step never completes."
    ]
   },
   {
@@ -1452,6 +1460,903 @@
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": [
     "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear."
+   ]
+  },
+  {
+   "contextId": "C-50",
+   "journeyId": "J-46",
+   "actorType": "character",
+   "actingUserRole": "GM",
+   "entryApplication": "Home",
+   "entryControl": "Store tile",
+   "launchedApplication": "Store in the sheet",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Paid and delivered; vehicles stay unavailable for the GM too",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Buy equipment",
+   "transactionAuthority": [
+    "scripts/ui/shell/StoreSurfaceController.js",
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/chat/store-receipt-chat.js"
+   ],
+   "expectedFinalState": "Paid once, item delivered, receipt written",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-51",
+   "journeyId": "J-46",
+   "actorType": "NPC with credits",
+   "actingUserRole": "GM",
+   "entryApplication": "Home",
+   "entryControl": "Store tile",
+   "launchedApplication": "Store in the sheet",
+   "payingActor": "NPC",
+   "receivingActor": "NPC",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "2,000 to 1,985, item delivered",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Buy equipment",
+   "transactionAuthority": [
+    "scripts/ui/shell/StoreSurfaceController.js",
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/chat/store-receipt-chat.js"
+   ],
+   "expectedFinalState": "Paid once, item delivered, receipt written",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-52",
+   "journeyId": "J-46",
+   "actorType": "published NPC, no credits",
+   "actingUserRole": "GM",
+   "entryApplication": "Home",
+   "entryControl": "Store tile",
+   "launchedApplication": "Store in the sheet",
+   "payingActor": "NPC",
+   "receivingActor": "NPC",
+   "requiredPermissions": "GM",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Refused: insufficient credits. Correct, but published NPCs carry none",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Buy equipment",
+   "transactionAuthority": [
+    "scripts/ui/shell/StoreSurfaceController.js",
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/chat/store-receipt-chat.js"
+   ],
+   "expectedFinalState": "Paid once, item delivered, receipt written",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-53",
+   "journeyId": "J-46",
+   "actorType": "NPC with credits",
+   "actingUserRole": "GM",
+   "entryApplication": "Gear tab",
+   "entryControl": "Store button",
+   "launchedApplication": "Older separate Store window",
+   "payingActor": "NPC",
+   "receivingActor": "NPC",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "2,000 to 1,200 for two grenades, receipt posted",
+   "defectKinds": "CONTEXT_LEGACY_ROUTE",
+   "confirmedBlockers": [
+    "FC-042"
+   ],
+   "canonicalWorkflow": "Buy equipment",
+   "transactionAuthority": [
+    "scripts/ui/shell/StoreSurfaceController.js",
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/chat/store-receipt-chat.js"
+   ],
+   "expectedFinalState": "Paid once, item delivered, receipt written",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was."
+   ]
+  },
+  {
+   "contextId": "C-54",
+   "journeyId": "J-46",
+   "actorType": "follower",
+   "actingUserRole": "GM",
+   "entryApplication": "Gear tab",
+   "entryControl": "Store button",
+   "launchedApplication": "Older separate Store window",
+   "payingActor": "follower",
+   "receivingActor": "follower",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "The follower pays and receives",
+   "defectKinds": "CONTEXT_LEGACY_ROUTE",
+   "confirmedBlockers": [
+    "FC-042"
+   ],
+   "canonicalWorkflow": "Buy equipment",
+   "transactionAuthority": [
+    "scripts/ui/shell/StoreSurfaceController.js",
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/chat/store-receipt-chat.js"
+   ],
+   "expectedFinalState": "Paid once, item delivered, receipt written",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. The missing checkout was not reproduced; the different Store was."
+   ]
+  },
+  {
+   "contextId": "C-55",
+   "journeyId": "J-46",
+   "actorType": "none",
+   "actingUserRole": "GM or player",
+   "entryApplication": "Actor sidebar",
+   "entryControl": "Store",
+   "launchedApplication": "Older separate Store window",
+   "payingActor": "nobody",
+   "receivingActor": "nobody",
+   "requiredPermissions": "None",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 2,
+   "actualFinalState": "Always \"A purchase is already in progress\"",
+   "defectKinds": "CONTEXT_CHECKOUT_MISSING",
+   "confirmedBlockers": [
+    "FC-049"
+   ],
+   "canonicalWorkflow": "Buy equipment",
+   "transactionAuthority": [
+    "scripts/ui/shell/StoreSurfaceController.js",
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/chat/store-receipt-chat.js"
+   ],
+   "expectedFinalState": "Paid once, item delivered, receipt written",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Open the Store without an actor, add an item, check out: the busy message, every time."
+   ]
+  },
+  {
+   "contextId": "C-56",
+   "journeyId": "J-04",
+   "actorType": "NPC and follower",
+   "actingUserRole": "GM",
+   "entryApplication": "Home",
+   "entryControl": "Level tile",
+   "launchedApplication": "Level-up steps",
+   "payingActor": "",
+   "receivingActor": "actor",
+   "requiredPermissions": "GM",
+   "completionStatus": "BEHAVIORALLY_SUPPORTED",
+   "evidenceLevel": 2,
+   "actualFinalState": "Opens; finish not run",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Level up",
+   "transactionAuthority": [
+    "scripts/apps/progression-framework/levelup-shell.js",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js",
+    "scripts/apps/progression-framework/steps/feat-step.js",
+    "scripts/apps/progression-framework/steps/talent-step.js",
+    "scripts/apps/progression-framework/shell/mentor-recommendation-controller.js",
+    "scripts/governance/actor-engine/actor-engine.js"
+   ],
+   "expectedFinalState": "Level, feats, talents and hit points updated and kept",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-57",
+   "journeyId": "J-03",
+   "actorType": "NPC",
+   "actingUserRole": "GM",
+   "entryApplication": "Home",
+   "entryControl": "Creation tile",
+   "launchedApplication": "Heroic creation",
+   "payingActor": "",
+   "receivingActor": "NPC",
+   "requiredPermissions": "GM",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 2,
+   "actualFinalState": "All steps, then refused; choices lost",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-052"
+   ],
+   "canonicalWorkflow": "Create a droid, Nonheroic or profile character",
+   "transactionAuthority": [
+    "scripts/apps/progression-framework/steps/droid-builder-step.js",
+    "scripts/apps/progression-framework/steps/nonheroic-starting-feats-step.js",
+    "scripts/apps/progression-framework/steps/galactic-profile-step.js"
+   ],
+   "expectedFinalState": "A finished actor of that kind",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Open the tile on an NPC and complete the steps: Finish does not produce a character."
+   ]
+  },
+  {
+   "contextId": "C-58",
+   "journeyId": "J-28",
+   "actorType": "character",
+   "actingUserRole": "GM",
+   "entryApplication": "Workbench",
+   "entryControl": "Install modification",
+   "launchedApplication": "GM ruling form",
+   "payingActor": "character",
+   "receivingActor": "owned weapon",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Installed, 3,000 charged. The screen says effects are not automated",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Upgrade a weapon at the Workbench",
+   "transactionAuthority": [
+    "scripts/apps/customization/item-customization-workbench.js"
+   ],
+   "expectedFinalState": "Paid once, kept, and used in combat",
+   "requiredApproval": "GM installs modifications",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-59",
+   "journeyId": "J-28",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Workbench",
+   "entryControl": "Install modification",
+   "launchedApplication": "None",
+   "payingActor": "character",
+   "receivingActor": "owned weapon",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTENTIONALLY_MANUAL",
+   "evidenceLevel": 2,
+   "actualFinalState": "Told that the GM installs it",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Upgrade a weapon at the Workbench",
+   "transactionAuthority": [
+    "scripts/apps/customization/item-customization-workbench.js"
+   ],
+   "expectedFinalState": "Paid once, kept, and used in combat",
+   "requiredApproval": "GM installs modifications",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-60",
+   "journeyId": "J-29",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Workbench",
+   "entryControl": "Construct",
+   "launchedApplication": "Lightsaber steps",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "1,500 paid, lightsaber added, attuned for one Force Point",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Build and attune a lightsaber",
+   "transactionAuthority": [
+    "scripts/engine/crafting/lightsaber-construction-engine.js"
+   ],
+   "expectedFinalState": "New lightsaber owned and usable",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-61",
+   "journeyId": "J-29",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Gear and Force tabs",
+   "entryControl": "Construct",
+   "launchedApplication": "None",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_UI",
+   "evidenceLevel": 2,
+   "actualFinalState": "The buttons never appear",
+   "defectKinds": "CONTEXT_ENTRY_MISSING",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Build and attune a lightsaber",
+   "transactionAuthority": [
+    "scripts/engine/crafting/lightsaber-construction-engine.js"
+   ],
+   "expectedFinalState": "New lightsaber owned and usable",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-62",
+   "journeyId": "J-21",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Chat card",
+   "entryControl": "Block",
+   "launchedApplication": "Reaction roll",
+   "payingActor": "",
+   "receivingActor": "self",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Reaction rolled and its card posted",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "React to an attack",
+   "transactionAuthority": [
+    "scripts/engine/combat/reactions/reaction-engine.js"
+   ],
+   "expectedFinalState": "The reaction changes the result",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-63",
+   "journeyId": "J-15",
+   "actorType": "character",
+   "actingUserRole": "GM, weapon drawn",
+   "entryApplication": "Combat tab",
+   "entryControl": "Full attack",
+   "launchedApplication": "Roll dialog",
+   "payingActor": "",
+   "receivingActor": "target",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Rolled, damage offered",
+   "defectKinds": "",
+   "confirmedBlockers": [
+    "FC-053"
+   ],
+   "canonicalWorkflow": "Make a full attack",
+   "transactionAuthority": [
+    "scripts/engine/combat/full-attack-executor.js"
+   ],
+   "expectedFinalState": "Each attack rolled at its penalty",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Roll a skill: \"DC null\". Roll a full attack: \"&nbsp;\" is visible."
+   ]
+  },
+  {
+   "contextId": "C-64",
+   "journeyId": "J-48",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Store",
+   "entryControl": "Sell an item with no known price",
+   "launchedApplication": "Appraisal request",
+   "payingActor": "the Store",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BEHAVIORALLY_SUPPORTED",
+   "evidenceLevel": 3,
+   "actualFinalState": "Sent to the GM; nothing changes meanwhile. The GM's answer was not run",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Sell equipment",
+   "transactionAuthority": [
+    "scripts/engine/store/resale-service.js",
+    "scripts/ui/shell/gm/GMApprovalOperationsService.js"
+   ],
+   "expectedFinalState": "Item gone, credits paid once",
+   "requiredApproval": "Works once the permission is granted",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-65",
+   "journeyId": "J-50",
+   "actorType": "character",
+   "actingUserRole": "player to GM",
+   "entryApplication": "Messenger",
+   "entryControl": "Offer item",
+   "launchedApplication": "None",
+   "payingActor": "character",
+   "receivingActor": "nobody listed",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_UI",
+   "evidenceLevel": 2,
+   "actualFinalState": "Nothing happens, no message",
+   "defectKinds": "CONTEXT_RECIPIENT_MISMATCH",
+   "confirmedBlockers": [
+    "FC-044"
+   ],
+   "canonicalWorkflow": "Give an item or asset to another character",
+   "transactionAuthority": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "expectedFinalState": "Item in one inventory only",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Player opens the GM thread, enters 100 credits and presses Send Credits."
+   ]
+  },
+  {
+   "contextId": "C-66",
+   "journeyId": "J-54",
+   "actorType": "party",
+   "actingUserRole": "GM",
+   "entryApplication": "Datapad > Job Board",
+   "entryControl": "Distribute Credits, Award XP, Direct Pay",
+   "launchedApplication": "Payout Queue",
+   "payingActor": "the job",
+   "receivingActor": "character",
+   "requiredPermissions": "GM",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "First payment right; each more click pays in full again",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-063"
+   ],
+   "canonicalWorkflow": "Take a job and get paid",
+   "transactionAuthority": [
+    "scripts/ui/shell/gm/GMJobBoardSurfaceService.js"
+   ],
+   "expectedFinalState": "Objectives approved, credits paid once",
+   "requiredApproval": "GM approval works",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Distribute 2,500 twice: 5,000, 7,500, 10,000. Legacy Direct Pay: 12,500. Award 500 experience twice: 1,000."
+   ]
+  },
+  {
+   "contextId": "C-67",
+   "journeyId": "J-54",
+   "actorType": "faction contract",
+   "actingUserRole": "GM",
+   "entryApplication": "Datapad > Job Board",
+   "entryControl": "Approve objective",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "faction",
+   "requiredPermissions": "GM",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "Saved in part, then an error",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-062"
+   ],
+   "canonicalWorkflow": "Take a job and get paid",
+   "transactionAuthority": [
+    "scripts/ui/shell/gm/GMJobBoardSurfaceService.js"
+   ],
+   "expectedFinalState": "Objectives approved, credits paid once",
+   "requiredApproval": "GM approval works",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Approve an objective on a contract with a client faction: \"is not a function\". Contracts without factions work."
+   ]
+  },
+  {
+   "contextId": "C-68",
+   "journeyId": "J-40",
+   "actorType": "character who owns a ship",
+   "actingUserRole": "player and GM",
+   "entryApplication": "Home",
+   "entryControl": "Shipyard and Asset Bay tiles",
+   "launchedApplication": "Asset Bay",
+   "payingActor": "character",
+   "receivingActor": "ship",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_UI",
+   "evidenceLevel": 3,
+   "actualFinalState": "Ship is listed; Open Sheet and Modify do nothing",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-066"
+   ],
+   "canonicalWorkflow": "Modify a starship",
+   "transactionAuthority": [
+    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/ui/shell/AssetBaySurfaceService.js"
+   ],
+   "expectedFinalState": "System installed, paid for and used",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM."
+   ]
+  },
+  {
+   "contextId": "C-69",
+   "journeyId": "J-44",
+   "actorType": "character who owns a droid",
+   "actingUserRole": "player and GM",
+   "entryApplication": "Home",
+   "entryControl": "Garage tile",
+   "launchedApplication": "Asset Bay",
+   "payingActor": "character",
+   "receivingActor": "droid",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_UI",
+   "evidenceLevel": 3,
+   "actualFinalState": "Droid is listed; Open Sheet and Modify do nothing",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-066"
+   ],
+   "canonicalWorkflow": "Modify a droid",
+   "transactionAuthority": [
+    "scripts/apps/customization/customization-bay-app.js",
+    "scripts/sheets/v2/droid-actor-sheet.js"
+   ],
+   "expectedFinalState": "System installed, paid for and usable",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM."
+   ]
+  },
+  {
+   "contextId": "C-70",
+   "journeyId": "J-53",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Allies > Intel Locker",
+   "entryControl": "Decrypt",
+   "launchedApplication": "Inline codebreaker",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Rolls count and progress is kept",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Send a secret note or decrypt a message",
+   "transactionAuthority": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/holonet/subsystems/holonet-decryption-service.js",
+    "scripts/ui/shell/TransmissionDecryptionSurfaceController.js"
+   ],
+   "expectedFinalState": "Only the reader sees it",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-71",
+   "journeyId": "J-53",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Allies",
+   "entryControl": "Open Full Codebreaker",
+   "launchedApplication": "Codebreaker",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_UI",
+   "evidenceLevel": 3,
+   "actualFinalState": "No button works, not even Back",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-066"
+   ],
+   "canonicalWorkflow": "Send a secret note or decrypt a message",
+   "transactionAuthority": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/holonet/subsystems/holonet-decryption-service.js",
+    "scripts/ui/shell/TransmissionDecryptionSurfaceController.js"
+   ],
+   "expectedFinalState": "Only the reader sees it",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM."
+   ]
+  },
+  {
+   "contextId": "C-72",
+   "journeyId": "J-53",
+   "actorType": "character",
+   "actingUserRole": "GM to player",
+   "entryApplication": "Messenger",
+   "entryControl": "Secret note",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "player",
+   "requiredPermissions": "GM",
+   "completionStatus": "BLOCKED_BY_MISSING_UI",
+   "evidenceLevel": 3,
+   "actualFinalState": "Delivered, but cannot be opened",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-058"
+   ],
+   "canonicalWorkflow": "Send a secret note or decrypt a message",
+   "transactionAuthority": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/holonet/subsystems/holonet-decryption-service.js",
+    "scripts/ui/shell/TransmissionDecryptionSurfaceController.js"
+   ],
+   "expectedFinalState": "Only the reader sees it",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "GM sends a secret note. The player sees one line and nothing to press."
+   ]
+  },
+  {
+   "contextId": "C-73",
+   "journeyId": "J-61",
+   "actorType": "player",
+   "actingUserRole": "GM",
+   "entryApplication": "Datapad > Intel",
+   "entryControl": "Release to a chosen player",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "player",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Appears in the player's locker",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Prepare factions, intel and locations",
+   "transactionAuthority": [
+    "scripts/ui/shell/gm/GMFactionRelationshipSurfaceService.js",
+    "scripts/ui/shell/gm/GMIntelSurfaceService.js",
+    "scripts/ui/shell/gm/GMLocationsSurfaceService.js"
+   ],
+   "expectedFinalState": "Saved, and released to players",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-74",
+   "journeyId": "J-61",
+   "actorType": "player",
+   "actingUserRole": "GM",
+   "entryApplication": "Datapad > Intel",
+   "entryControl": "Release while GM only",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "nobody",
+   "requiredPermissions": "GM",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "Announced, not delivered",
+   "defectKinds": "CONTEXT_RECIPIENT_MISMATCH",
+   "confirmedBlockers": [
+    "FC-065"
+   ],
+   "canonicalWorkflow": "Prepare factions, intel and locations",
+   "transactionAuthority": [
+    "scripts/ui/shell/gm/GMFactionRelationshipSurfaceService.js",
+    "scripts/ui/shell/gm/GMIntelSurfaceService.js",
+    "scripts/ui/shell/gm/GMLocationsSurfaceService.js"
+   ],
+   "expectedFinalState": "Saved, and released to players",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Release a GM-only draft: success message, locker 0. With a player selected it arrives."
+   ]
+  },
+  {
+   "contextId": "C-75",
+   "journeyId": "J-63",
+   "actorType": "NPC",
+   "actingUserRole": "GM",
+   "entryApplication": "Actor sidebar",
+   "entryControl": "Import NPC",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "new NPC",
+   "requiredPermissions": "GM",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 2,
+   "actualFinalState": "Error when the window is created",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-061"
+   ],
+   "canonicalWorkflow": "Bring in or adjust an NPC",
+   "transactionAuthority": [
+    "scripts/apps/npc-template-importer.js",
+    "scripts/sheets/v2/npc-actor-sheet.js"
+   ],
+   "expectedFinalState": "Correct, playable NPC",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Create the importer: \"You must define at least one entry in options.buttons\"."
+   ]
+  },
+  {
+   "contextId": "C-76",
+   "journeyId": "J-63",
+   "actorType": "NPC",
+   "actingUserRole": "GM",
+   "entryApplication": "Actor directory",
+   "entryControl": "New NPC buttons",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "new NPC",
+   "requiredPermissions": "GM",
+   "completionStatus": "BLOCKED_BY_MISSING_UI",
+   "evidenceLevel": 1,
+   "actualFinalState": "Never drawn",
+   "defectKinds": "CONTEXT_ENTRY_MISSING",
+   "confirmedBlockers": [
+    "FC-050"
+   ],
+   "canonicalWorkflow": "Bring in or adjust an NPC",
+   "transactionAuthority": [
+    "scripts/apps/npc-template-importer.js",
+    "scripts/sheets/v2/npc-actor-sheet.js"
+   ],
+   "expectedFinalState": "Correct, playable NPC",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Search for callers of registerDirectoryHooks: only its definition."
+   ]
+  },
+  {
+   "contextId": "C-77",
+   "journeyId": "J-20",
+   "actorType": "any",
+   "actingUserRole": "both",
+   "entryApplication": "Canvas tools",
+   "entryControl": "Force, tech and combat tools",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "",
+   "requiredPermissions": "Selected token",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 1,
+   "actualFinalState": "Only a debug line",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-067"
+   ],
+   "canonicalWorkflow": "Use a listed combat action",
+   "transactionAuthority": [
+    "scripts/engine/combat/workflow/combat-workflow-registry.js",
+    "scripts/apps/combat-action-browser.js",
+    "scripts/engine/combat/action/action-economy-consumption.js",
+    "scripts/ui/chat/chat-interaction-bridge.js"
+   ],
+   "expectedFinalState": "The named action happens and costs its action",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Each onClick is a single debug log."
+   ]
+  },
+  {
+   "contextId": "C-78",
+   "journeyId": "J-66",
+   "actorType": "any",
+   "actingUserRole": "both",
+   "entryApplication": "Chat box",
+   "entryControl": "/damage, /heal, /rest and nine more",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "selected tokens",
+   "requiredPermissions": "Selected token",
+   "completionStatus": "BLOCKED_BY_MISSING_UI",
+   "evidenceLevel": 1,
+   "actualFinalState": "Never registered",
+   "defectKinds": "CONTEXT_ENTRY_MISSING",
+   "confirmedBlockers": [
+    "FC-068"
+   ],
+   "canonicalWorkflow": "Roll dice or type a command",
+   "transactionAuthority": [
+    "scripts/apps/custom-roll/custom-roll-dialog.js",
+    "scripts/engine/roll/custom-roll-engine.js",
+    "scripts/commands/command-registry.js",
+    "scripts/commands/command-dispatcher.js"
+   ],
+   "expectedFinalState": "Result in chat",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Search for callers: only the definition."
+   ]
+  },
+  {
+   "contextId": "C-79",
+   "journeyId": "J-66",
+   "actorType": "any",
+   "actingUserRole": "both",
+   "entryApplication": "Canvas tool",
+   "entryControl": "Dice Console",
+   "launchedApplication": "Dice Console",
+   "payingActor": "",
+   "receivingActor": "",
+   "requiredPermissions": "None",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Roll reaches chat",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Roll dice or type a command",
+   "transactionAuthority": [
+    "scripts/apps/custom-roll/custom-roll-dialog.js",
+    "scripts/engine/roll/custom-roll-engine.js",
+    "scripts/commands/command-registry.js",
+    "scripts/commands/command-dispatcher.js"
+   ],
+   "expectedFinalState": "Result in chat",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-80",
+   "journeyId": "J-36",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Force tab",
+   "entryControl": "Alchemy Workbench",
+   "launchedApplication": "Alchemy",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_GM_HANDOFF",
+   "evidenceLevel": 2,
+   "actualFinalState": "Force Point refused; the GM has no way to approve",
+   "defectKinds": "CONTEXT_PERMISSION_FAILURE",
+   "confirmedBlockers": [
+    "FC-059"
+   ],
+   "canonicalWorkflow": "Use other Force features",
+   "transactionAuthority": [
+    "scripts/engine/force/force-regimen-executor.js",
+    "scripts/engine/force/force-talent-actions.js",
+    "scripts/engine/talent/lightsaber-form-engine.js",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js",
+    "scripts/engine/force/force-definition-registry.js",
+    "scripts/engine/talent/guardian-spirit-actions.js",
+    "scripts/engine/force/starship-maneuver-suite.js"
+   ],
+   "expectedFinalState": "Effect applied and cost paid",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Start an alchemy project: refused, nothing spent."
    ]
   }
  ]

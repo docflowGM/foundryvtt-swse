@@ -15,13 +15,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/custom-roll/custom-roll-dialog.js`, `scripts/engine/roll/custom-roll-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Canvas tool registered; /dice is taken by the system. |
+| Success | Console opens and its roll reaches chat. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 2 test files run its authority, 3 only read its source |
-| Still open | No roll made in the console. |
+| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 3 only read its source |
+| Still open | Live check |
 | Findings | none |
 
 ## WLD-commands: Type a chat command
@@ -41,8 +41,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 8 test files run its authority, 0 only read its source |
-| Still open | Results not checked. |
-| Findings | FC-017 |
+| Still open | Twelve older commands never registered. |
+| Findings | FC-017, FC-068 |
 
 ## WLD-hotbar: Drag an item to the hotbar
 
@@ -75,13 +75,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/sheets/v2/character-like-sheet.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Drop engine wired and run by tests. |
+| Success | Dropped items and feats are added, with a note when a rule is not met. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 6 test files run its authority, 43 only read its source |
-| Still open | Not run with a real drag. |
+| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 43 only read its source |
+| Still open | A player can add any item free this way; the system only advises. |
 | Findings | none |
 
 ## WLD-receipts: Use store and Holonet buttons in chat
@@ -95,11 +95,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/chat/chat-interaction-bridge.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Not executed. Read: Buttons answered by the chat bridge. |
+| Success | Damage and reaction buttons work. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 0 test files run its authority, 9 only read its source |
-| Still open | Not run. |
+| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 9 only read its source |
+| Still open | No receipt appears for a credit grant (FC-020). |
 | Findings | none |

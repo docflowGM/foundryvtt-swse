@@ -55,3 +55,34 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-47 | Fly a ship through a turn | vehicle | GM, rules on | Vehicle > Operations: Turn, order, power | Phase, power, shields and orders change |  |  |  |
 | C-48 | Play a game | character | owning player | Home > Games: Sit at table | Game played to a result, stakes settled once |  |  |  |
 | C-49 | Take a job and get paid | character | player | Messenger > Jobs: Job card | Objectives approved, credits paid once |  |  |  |
+| C-50 | Buy equipment | character | GM | Home: Store tile | Paid once, item delivered, receipt written |  |  |  |
+| C-51 | Buy equipment | NPC with credits | GM | Home: Store tile | Paid once, item delivered, receipt written |  |  |  |
+| C-52 | Buy equipment | published NPC, no credits | GM | Home: Store tile | Paid once, item delivered, receipt written |  |  |  |
+| C-53 | Buy equipment | NPC with credits | GM | Gear tab: Store button | Paid once, item delivered, receipt written |  |  |  |
+| C-54 | Buy equipment | follower | GM | Gear tab: Store button | Paid once, item delivered, receipt written |  |  |  |
+| C-55 | Buy equipment | none | GM or player | Actor sidebar: Store | Paid once, item delivered, receipt written |  |  |  |
+| C-56 | Level up | NPC and follower | GM | Home: Level tile | Level, feats, talents and hit points updated and kept |  |  |  |
+| C-57 | Create a droid, Nonheroic or profile character | NPC | GM | Home: Creation tile | A finished actor of that kind |  |  |  |
+| C-58 | Upgrade a weapon at the Workbench | character | GM | Workbench: Install modification | Paid once, kept, and used in combat |  |  |  |
+| C-59 | Upgrade a weapon at the Workbench | character | owning player | Workbench: Install modification | Paid once, kept, and used in combat |  |  |  |
+| C-60 | Build and attune a lightsaber | character | owning player | Workbench: Construct | New lightsaber owned and usable |  |  |  |
+| C-61 | Build and attune a lightsaber | character | owning player | Gear and Force tabs: Construct | New lightsaber owned and usable |  |  |  |
+| C-62 | React to an attack | character | owning player | Chat card: Block | The reaction changes the result |  |  |  |
+| C-63 | Make a full attack | character | GM, weapon drawn | Combat tab: Full attack | Each attack rolled at its penalty |  |  |  |
+| C-64 | Sell equipment | character | owning player | Store: Sell an item with no known price | Item gone, credits paid once |  |  |  |
+| C-65 | Give an item or asset to another character | character | player to GM | Messenger: Offer item | Item in one inventory only |  |  |  |
+| C-66 | Take a job and get paid | party | GM | Datapad > Job Board: Distribute Credits, Award XP, Direct Pay | Objectives approved, credits paid once |  |  |  |
+| C-67 | Take a job and get paid | faction contract | GM | Datapad > Job Board: Approve objective | Objectives approved, credits paid once |  |  |  |
+| C-68 | Modify a starship | character who owns a ship | player and GM | Home: Shipyard and Asset Bay tiles | System installed, paid for and used |  |  |  |
+| C-69 | Modify a droid | character who owns a droid | player and GM | Home: Garage tile | System installed, paid for and usable |  |  |  |
+| C-70 | Send a secret note or decrypt a message | character | owning player | Allies > Intel Locker: Decrypt | Only the reader sees it |  |  |  |
+| C-71 | Send a secret note or decrypt a message | character | owning player | Allies: Open Full Codebreaker | Only the reader sees it |  |  |  |
+| C-72 | Send a secret note or decrypt a message | character | GM to player | Messenger: Secret note | Only the reader sees it |  |  |  |
+| C-73 | Prepare factions, intel and locations | player | GM | Datapad > Intel: Release to a chosen player | Saved, and released to players |  |  |  |
+| C-74 | Prepare factions, intel and locations | player | GM | Datapad > Intel: Release while GM only | Saved, and released to players |  |  |  |
+| C-75 | Bring in or adjust an NPC | NPC | GM | Actor sidebar: Import NPC | Correct, playable NPC |  |  |  |
+| C-76 | Bring in or adjust an NPC | NPC | GM | Actor directory: New NPC buttons | Correct, playable NPC |  |  |  |
+| C-77 | Use a listed combat action | any | both | Canvas tools: Force, tech and combat tools | The named action happens and costs its action |  |  |  |
+| C-78 | Roll dice or type a command | any | both | Chat box: /damage, /heal, /rest and nine more | Result in chat |  |  |  |
+| C-79 | Roll dice or type a command | any | both | Canvas tool: Dice Console | Result in chat |  |  |  |
+| C-80 | Use other Force features | character | owning player | Force tab: Alchemy Workbench | Effect applied and cost paid |  |  |  |
