@@ -4,12 +4,12 @@
  * Lightweight post-import customization for name, portrait, and notes
  */
 
-import SWSEApplicationV2 from "/systems/foundryvtt-swse/scripts/apps/base/swse-application-v2.js";
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 
 const TEMPLATE_PATH = 'systems/foundryvtt-swse/templates/apps/npc-import-customization-wizard.hbs';
 
-export class NPCImportCustomizationWizard extends SWSEApplicationV2 {
+export class NPCImportCustomizationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(template, options = {}) {
     super(options);
     this.template = template;
@@ -21,7 +21,7 @@ export class NPCImportCustomizationWizard extends SWSEApplicationV2 {
     };
   }
 
-  static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(SWSEApplicationV2.DEFAULT_OPTIONS ?? {}),
+  static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(ApplicationV2.DEFAULT_OPTIONS ?? {}),
     {
       classes: ['swse', 'npc-import-wizard', 'swse-app'],
       position: { width: 600, height: 700 },

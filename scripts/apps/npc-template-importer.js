@@ -5,7 +5,7 @@
  * With optional post-import customization wizard
  */
 
-import SWSEApplicationV2 from "/systems/foundryvtt-swse/scripts/apps/base/swse-application-v2.js";
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { NPCTemplateDataLoader } from "/systems/foundryvtt-swse/scripts/core/npc-template-data-loader.js";
 import { NPCTemplateImporterEngine } from "/systems/foundryvtt-swse/scripts/engine/import/npc-template-importer-engine.js";
@@ -13,7 +13,7 @@ import { NPCImportCustomizationWizard } from "/systems/foundryvtt-swse/scripts/a
 
 const TEMPLATE_PATH = 'systems/foundryvtt-swse/templates/apps/npc-template-importer.hbs';
 
-export class NPCTemplateImporter extends SWSEApplicationV2 {
+export class NPCTemplateImporter extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(options = {}) {
     super(options);
     this.selectedCategory = null;
@@ -22,7 +22,7 @@ export class NPCTemplateImporter extends SWSEApplicationV2 {
     this.isLoading = false;
   }
 
-  static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(SWSEApplicationV2.DEFAULT_OPTIONS ?? {}),
+  static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(ApplicationV2.DEFAULT_OPTIONS ?? {}),
     {
       classes: ['swse', 'npc-template-importer', 'swse-app'],
       position: { width: 900, height: 700 },

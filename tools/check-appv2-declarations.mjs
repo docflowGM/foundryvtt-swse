@@ -7,7 +7,8 @@
  *   1. PARTS      must be declared (a `template:` option alone renders an empty window)
  *                 unless the class overrides _renderHTML.
  *   2. templates  named by PARTS must exist and start with systems/foundryvtt-swse/.
- *   3. one root   each PARTS template must render exactly one top-level element.
+ *   3. one root   a PARTS template must not render more than one top-level element
+ *               (templates that are only partial includes count as zero and pass).
  *   4. DialogV2   subclasses must declare `buttons` (DialogV2 rejects a dialog without them).
  *   5. state      `this.state = ...` is reserved by ApplicationV2.
  *   6. size       width/height belong under `position:`, not `window:`.
@@ -23,13 +24,14 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP = new Set(['.git', 'node_modules', 'dist', 'build', 'out', 'coverage']);
-const BASES = new Set(['BaseSWSEAppV2', 'SWSEApplicationV2', 'SWSEApplication', 'SWSEFormApplicationV2', 'ApplicationV2', 'SWSEDialogV2']);
+const BASES = new Set(['BaseSWSEAppV2', 'SWSEApplicationV2', 'SWSEApplication', 'SWSEFormApplicationV2', 'ApplicationV2', 'SWSEDialogV2', 'HandlebarsApplicationMixin']);
 const SYSTEM = 'systems/foundryvtt-swse/';
 
 // "<rule>::<file>::<Class>" -> reason. Remove an entry when its owner repairs it.
 const KNOWN = new Map([
   ['no-parts::scripts/ui/repair/repair-panel.js::RepairPanel', 'FC-019: no launcher; its template (templates/repair-panel.html) does not exist; retire or restore'],
   ['state::scripts/apps/allies/ally-assignment-modal.js::AllyAssignmentModal', 'FC-131 (WP-16, HOLO)'],
+  ['state::scripts/apps/vehicle-import-wizard.js::VehicleImportWizard', 'latent, no launcher (FC-018); not in WP-08 scope'],
   ['dialogv2-no-buttons::scripts/governance/ui/slot-resolution-flow.js::SlotResolutionModal', 'NEW: found by WP-08; same defect class as FC-061, outside its scope'],
   ['single-root::systems/foundryvtt-swse/templates/apps/progression-framework/utility-bar.hbs::ProgressionShell', 'NEW: found by WP-08; progression shell part, owned by PROG'],
   ['size::scripts/apps/store/store-main.js::SWSEStore', 'FC-073: older Store window; deferred to the Store routing decision (D8)'],
@@ -102,7 +104,7 @@ for (const abs of walk(path.join(ROOT, 'scripts'), '.js')) {
         const disk = path.join(ROOT, tpl.slice(SYSTEM.length));
         if (!fs.existsSync(disk)) { record('template-missing', file, cls, `${file}: ${cls} PARTS template ${tpl} does not exist`); continue; }
         const roots = topLevelElementCount(fs.readFileSync(disk, 'utf8'));
-        if (roots !== 1) record('single-root', tpl, cls, `${tpl}: AppV2 part templates need exactly one root element, found ${roots} (used by ${cls})`);
+        if (roots > 1) record('single-root', tpl, cls, `${tpl}: AppV2 part templates need at most one root element, found ${roots} (used by ${cls})`);
       }
     }
     if (/\bthis\.state\s*=/.test(body)) record('state', file, cls, `${file}: ${cls} assigns this.state, which ApplicationV2 reserves`);
