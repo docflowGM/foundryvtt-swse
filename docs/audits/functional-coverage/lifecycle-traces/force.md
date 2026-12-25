@@ -75,14 +75,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/force/force-regimen-executor.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Regimen used and its effect added. |
+| Success | Regimen used and its effect added. End Effect on the Summary tab removes it. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
+| After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 1 only read its source |
-| Still open | No visible End Effect afterwards. |
-| Findings | none |
+| Still open | The Force tab does not show a regimen in use. |
+| Findings | FC-112 |
 
 ## FRC-talents: Use Force talents from the Force tab
 
@@ -115,13 +115,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/talent/lightsaber-form-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Tradition picker opens and saves; it was saved with none chosen. |
+| Success | A tradition is saved. A lightsaber form is made active, kept after a reload and cleared. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
+| After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
-| Still open | Choosing a tradition. The lightsaber form buttons did not appear for the test character. |
+| Still open | Live check |
 | Findings | none |
 
 ## FRC-alchemy: Perform Force alchemy
@@ -181,7 +181,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
-| Still open | Player route not run. |
+| Still open | The buttons exist only in an unused panel, so no player can reach them. |
 | Findings | none |
 
 ## FRC-maneuvers: Use and recover starship maneuvers

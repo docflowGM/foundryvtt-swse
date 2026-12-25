@@ -63,13 +63,17 @@ Each settles a P0 or a question the emulator cannot answer.
 | 51 | FC-103 | Open the Abilities tab of a character | No Roll for Attributes button |  |  |  |  |
 | 52 | FC-104 | Needs FC-026 out of the way. Two players at one table; one moves | The other screen does not change until the table is reopened |  |  |  |  |
 | 53 | FC-105 | Open the roller, tick Dice Challenge, roll twice | NaN in the first column |  |  |  |  |
-| 54 | FC-106 | Test world only. GM approves a sale and closes the browser tab at once. Try several times | Sometimes the item is gone, nothing is paid and it cannot be approved again |  |  |  |  |
-| 55 | FC-107 | Test character: write a line in Background on the Biography tab, press F5, open the tab again. Do not type in a real character's blank box: that erases the stored text | The box is blank |  |  |  |  |
-| 56 | FC-108 | GM opens the Datapad on Healing. A player lowers their hit points | The Datapad keeps the old number until another page is opened |  |  |  |  |
-| 57 | FC-109 | Create a Republic Clone and open Attributes | No button to ask for another method |  |  |  |  |
-| 58 | FC-094 | Run the welcome window (reset it in the console first). Click Minimize, drag the top edge, then look for Close and Begin the Session | Minimize and drag do nothing. Note whether Close and Begin the Session are visible |  |  |  |  |
-| 59 | FC-090 | Target a wounded ally, Skills > Treat Injury > First Aid, succeed | Success on the card, no healing |  |  |  |  |
-| 60 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
+| 54 | FC-110 | Copy of a published ship: change the name, press Save, close and reopen the sheet | The old name is back, with no message |  |  |  |  |
+| 55 | FC-111 | Custom ship: Edit, set Current Hull lower, Save, reopen | The old number is back |  |  |  |  |
+| 56 | FC-112 | Use a Force regimen successfully, then open the Force tab | It is not shown there; End Effect is on Summary |  |  |  |  |
+| 57 | FC-113 | Change a class bonus on a defense | The defense does not change |  |  |  |  |
+| 58 | FC-106 | Test world only. GM approves a sale and closes the browser tab at once. Try several times | Sometimes the item is gone, nothing is paid and it cannot be approved again |  |  |  |  |
+| 59 | FC-107 | Test character: write a line in Background on the Biography tab, press F5, open the tab again. Do not type in a real character's blank box: that erases the stored text | The box is blank |  |  |  |  |
+| 60 | FC-108 | GM opens the Datapad on Healing. A player lowers their hit points | The Datapad keeps the old number until another page is opened |  |  |  |  |
+| 61 | FC-109 | Create a Republic Clone and open Attributes | No button to ask for another method |  |  |  |  |
+| 62 | FC-094 | Run the welcome window (reset it in the console first). Click Minimize, drag the top edge, then look for Close and Begin the Session | Minimize and drag do nothing. Note whether Close and Begin the Session are visible |  |  |  |  |
+| 63 | FC-090 | Target a wounded ally, Skills > Treat Injury > First Aid, succeed | Success on the card, no healing |  |  |  |  |
+| 64 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
 
 ## Every function
 
@@ -84,7 +88,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | CHR-attributes | Set ability scores | Home > Training | 3 | n/a |  |  |
 | CHR-class | Choose a class | Home > Training | 3 |  |  |  |
 | CHR-survey | Answer the mentor survey | Home > Training | 3 | n/a |  |  |
-| CHR-background | Choose background, homeworld or profession | Home > Training | 2 | n/a |  |  |
+| CHR-background | Choose background, homeworld or profession | Home > Training | 3 | n/a |  |  |
 | CHR-skills | Train skills | Home > Training | 2 | n/a |  |  |
 | CHR-languages | Choose languages | Home > Training | 3 | n/a |  |  |
 | CHR-droid | Build a droid character | Home > Training | 2 | n/a |  |  |
@@ -171,6 +175,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | VEH-logistics | Track fuel, supplies and occupants | Vehicle sheet | 3 |  |  |  |
 | VEH-ordnance | Mines, ion bombs and interdiction | Vehicle > Operations | 2 |  |  |  |
 | VEH-shipyard | Modify a ship in the shipyard | Vehicle > Shipyard | 3 |  |  |  |
+| VEH-edit | Edit a ship's name, hit points and notes | Vehicle sheet > Save | 3 |  |  |  |
 | VEH-import | Import a vehicle stat block | None | 2 |  | n/a |  |
 | DRD-systems | Use droid systems and integrated tools | Droid > Systems > Open Garage | 2 |  |  |  |
 | DRD-customize | Customize a droid or ship in the Customization Bay | Droid > Systems > Open Garage | 3 |  |  |  |

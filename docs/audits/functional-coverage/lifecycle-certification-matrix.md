@@ -17,7 +17,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | CHR-attributes | Set ability scores | 3 | DEFECT_CONFIRMED | Scores assigned and locked, kept after reload. A Republic Clone gets its fixed array. | Roll for Attributes never appears on the sheet. There is no button to ask the GM for another method. | FC-046, FC-103, FC-109 | J-01 |
 | CHR-class | Choose a class | 3 | INTEGRATION_SUPPORTED | Class item granted at the end. |  |  | J-01 |
 | CHR-survey | Answer the mentor survey | 3 | INTEGRATION_SUPPORTED | Every question answered and finished; creation moves on to Background. Skip Interview works too. |  |  | J-01 |
-| CHR-background | Choose background, homeworld or profession | 2 | BEHAVIORALLY_SUPPORTED | Background and its choice window complete. | The final grant was not checked. |  | J-01 |
+| CHR-background | Choose background, homeworld or profession | 3 | INTEGRATION_SUPPORTED | Background and its choice window complete. The finished character keeps the background, and its skill is added as a class skill. |  |  | J-01 |
 | CHR-skills | Train skills | 2 | DEFECT_CONFIRMED | Training can be selected. | A character can leave the step with training unspent. | FC-046 | J-01 |
 | CHR-languages | Choose languages | 3 | INTEGRATION_SUPPORTED | Languages picked in character creation were saved on the finished character. | A finished character has no language control (FC-016). | FC-016 | J-01 |
 | CHR-droid | Build a droid character | 2 | DEFECT_CONFIRMED | Steps before Droid Systems work. | The path cannot pass Droid Systems. | FC-051 | J-03 |
@@ -66,7 +66,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
-| CMB-initiative | Roll initiative or Take 10 | 3 | DEFECT_CONFIRMED | The total is written to the combat tracker. Rolling again replaces it. Take 10 gives 10 plus the bonus. | Take 10 was not checked in the tracker. | FC-093 | J-24 |
+| CMB-initiative | Roll initiative or Take 10 | 3 | DEFECT_CONFIRMED | The total is written to the combat tracker. Rolling again replaces it. Take 10 wrote 15 for a bonus of 5. |  | FC-093 | J-24 |
 | CMB-attack | Attack with a weapon | 3 | DEFECT_CONFIRMED | GM: draw, attack, damage and apply all complete. Player refused: weapon not in hand. | NPC weapons refused for everyone. | FC-002, FC-024 | J-14, J-62 |
 | CMB-unarmed | Make an unarmed attack | 3 | INTEGRATION_SUPPORTED | Player attack and damage roll complete; GM applies it. | The player cannot apply it. |  | J-16 |
 | CMB-natural | Attack with a natural weapon | 2 | BEHAVIORALLY_SUPPORTED | Refused: told the weapon is stowed, with no Draw button. |  | FC-008 | J-18 |
@@ -118,12 +118,12 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | FRC-use | Use a Force power | 3 | DEFECT_CONFIRMED | Surge and Move Object roll the right tier and are spent. | Damage to another player's or the GM's actor is lost. | FC-029 | J-33, J-34 |
 | FRC-maintain | Maintain or end a power | 3 | INTEGRATION_SUPPORTED | Maintain rolls Use the Force and adds a round; End ends it. Run by the player with Move Object. |  |  | J-33 |
 | FRC-recover | Recover spent powers | 3 | DEFECT_CONFIRMED | One Force Point returns exactly one power (7 to 6). GM Rest returns all. Player Rest refused. | A player has no way to ask for the rest. | FC-048 | J-35 |
-| FRC-regimen | Practice a Force regimen | 3 | INTEGRATION_SUPPORTED | Regimen used and its effect added. | No visible End Effect afterwards. |  | J-36 |
+| FRC-regimen | Practice a Force regimen | 3 | DEFECT_CONFIRMED | Regimen used and its effect added. End Effect on the Summary tab removes it. | The Force tab does not show a regimen in use. | FC-112 | J-36 |
 | FRC-talents | Use Force talents from the Force tab | 3 | INTEGRATION_SUPPORTED | Talent action ran and paid its cost. | Not every talent. |  | J-36 |
-| FRC-form | Set lightsaber form and Force tradition | 3 | INTEGRATION_SUPPORTED | Tradition picker opens and saves; it was saved with none chosen. | Choosing a tradition. The lightsaber form buttons did not appear for the test character. |  | J-36 |
+| FRC-form | Set lightsaber form and Force tradition | 3 | INTEGRATION_SUPPORTED | A tradition is saved. A lightsaber form is made active, kept after a reload and cleared. |  |  | J-36 |
 | FRC-alchemy | Perform Force alchemy | 2 | DEFECT_CONFIRMED | Workbench opens; the Force Point is refused. | Cannot finish. | FC-059 | J-36 |
 | FRC-techniques | Force techniques and secrets change a power | 1 | TRACED | Not executed. Text only, as found in phase 1. |  | FC-011 | J-36 |
-| FRC-guardian | Use Guardian Spirit actions | 3 | INTEGRATION_SUPPORTED | GM claims the bonus Force Point. The other three uses post a note. | Player route not run. |  | J-36 |
+| FRC-guardian | Use Guardian Spirit actions | 3 | INTEGRATION_SUPPORTED | GM claims the bonus Force Point. The other three uses post a note. | The buttons exist only in an unused panel, so no player can reach them. |  | J-36 |
 | FRC-maneuvers | Use and recover starship maneuvers | 3 | DEFECT_CONFIRMED | Maneuver used and spent. | Player rest refused; suite picker ignores its limit. | FC-054, FC-055 | J-36 |
 
 ## Vehicles and starships
@@ -139,13 +139,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | VEH-logistics | Track fuel, supplies and occupants | 3 | DEFECT_CONFIRMED | GM sets up the tank, supplies and occupants and records use; all kept after a reload. Every purchase fails. | Purchase with approval, behind that. | FC-084, FC-070 | J-39 |
 | VEH-ordnance | Mines, ion bombs and interdiction | 2 | DEFECT_CONFIRMED | Launcher configured and loaded. A torpedo at a character is refused and nothing is spent. | With ammunition supplied by the test: a mine hits both ships in range and cannot go off twice; an ion bomb is refused in space and hits in atmosphere. From the sheet, a torpedo hits a ship, the GM deploys and removes a mine, and a bomb hits everyone in range; each spends one round. | FC-069, FC-078, FC-081 | J-38 |
 | VEH-shipyard | Modify a ship in the shipyard | 3 | DEFECT_CONFIRMED | The service, run directly, installs, charges and changes the sheet. Both screens refuse every system. | Installed defense does not affect attackers. Weapon mount dialog not finished. | FC-031, FC-032, FC-078, FC-079 | J-40 |
+| VEH-edit | Edit a ship's name, hit points and notes | 3 | DEFECT_CONFIRMED | On a ship with no published source, the name is saved. | Published ships refuse every Save. Hit points on other ships go to a field nothing reads. | FC-110, FC-111 | J-68 |
 | VEH-import | Import a vehicle stat block | 2 | BEHAVIORALLY_SUPPORTED | The button is drawn but always disabled. |  | FC-018 | J-42 |
 
 ## Droids and customization
 
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
-| DRD-systems | Use droid systems and integrated tools | 2 | BEHAVIORALLY_SUPPORTED | Systems tab and Inspect open. | Using a system not run. |  | J-44 |
+| DRD-systems | Use droid systems and integrated tools | 2 | BEHAVIORALLY_SUPPORTED | Systems tab and Inspect open. | No control to use a system appeared for the test droid. |  | J-44 |
 | DRD-customize | Customize a droid or ship in the Customization Bay | 3 | DEFECT_CONFIRMED | In its own window, a droid with size and owner recorded: 45 of 112 systems allowed; Tool installed, 10 credits charged once to the owner, kept after reload. | Published droids lack size. On the sheet, no Garage button works. Armor and shield generators change nothing; some sensor bonuses apply too widely. | FC-023, FC-028, FC-046, FC-066, FC-075, FC-076, FC-077 | J-44 |
 | DRD-convert | Convert a stock droid to a playable one and reconcile its systems | 3 | DEFECT_CONFIRMED | The conversion itself works for the owner, and a second conversion is refused. | No button reaches it, and rolling it back fails. | FC-007, FC-070 | J-45 |
 | DRD-integrated | Attack with an integrated weapon item | 2 | DEFECT_CONFIRMED | A published droid with a blaster shows only an unarmed attack. |  | FC-008, FC-028 | J-18 |
@@ -157,7 +158,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | STO-browse | Browse the store | 3 | DEFECT_CONFIRMED | Opens from Home for character, follower and droid. | Older Store opens from Gear on followers and NPCs. | FC-042 | J-46 |
 | STO-buy | Fill a cart and check out | 3 | DEFECT_CONFIRMED | Charged once even on three quick clicks, delivered once. Return to cart costs nothing. Too expensive is refused. | Vehicles refused, also for the GM. Droids need Create New Actors. Players cannot buy limited stock. A client lost halfway pays and receives nothing. | FC-025, FC-027, FC-041, FC-101, FC-102 | J-41, J-43, J-46, J-47 |
 | STO-sell | Sell an item | 3 | DEFECT_CONFIRMED | With Modify World Settings: request stored, GM appraises 180, paid once, item gone. | Refused silently by default. A GM client lost while approving leaves no item and no payment. | FC-025, FC-106 | J-48 |
-| STO-approve | Approve, price or refuse store requests | 3 | DEFECT_CONFIRMED | GM approves and denies a sale, with receipt. | Approvals screen says the queue is clear. | FC-025, FC-039 | J-47, J-48 |
+| STO-approve | Approve, price or refuse store requests | 3 | DEFECT_CONFIRMED | GM approves and denies a sale, with receipt. Two GMs approving at once: paid once; the second sees an error. | Approvals screen says the queue is clear. | FC-025, FC-039 | J-47, J-48 |
 | STO-dashboard | Review and reverse transactions | 3 | DEFECT_CONFIRMED | Screen draws while empty. With FC-038 lifted, Rollback returns 40 credits, removes both items and is not offered again. A player is refused. | Fails to draw after the first transaction; category switches do not save. | FC-021, FC-037, FC-038, FC-064 | J-51 |
 | STO-repair | Repair stuck trades and game escrow | 3 | INTEGRATION_SUPPORTED | A failed credit transfer and a failed item transfer both appear with the reason. Mark Reconciled clears them. | It only clears the entry; it moves no credits or items. |  | J-51 |
 | STO-receipt | Receive credit receipts in chat | 2 | BEHAVIORALLY_SUPPORTED | Purchase receipt posted. |  | FC-020 | J-46 |
@@ -167,7 +168,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
 | SOC-messages | Message, manage threads and pin | 3 | DEFECT_CONFIRMED | Player calls, GM accepts, both see the messages, also in a fresh client. | With no GM connected a call is lost. The alert counter is stale. | FC-097, FC-098 | J-52 |
-| SOC-trade | Transfer credits, items and assets | 3 | DEFECT_CONFIRMED | Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works. | Player to GM impossible. Accepting with no GM connected is silently lost. Trades for a price and ship or droid transfers not run. | FC-044, FC-097 | J-49, J-50 |
+| SOC-trade | Transfer credits, items and assets | 3 | DEFECT_CONFIRMED | Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works. An item offered for 200 credits: paid and delivered once. | Player to GM impossible. Accepting with no GM connected is silently lost. Ship and droid transfers not run. | FC-044, FC-097 | J-49, J-50 |
 | SOC-secret-notes | Send, decrypt and destroy secret notes | 2 | DEFECT_CONFIRMED | GM note is delivered. | The player gets no way to read it. | FC-058 | J-53 |
 | SOC-jobs | Track jobs and objectives | 3 | DEFECT_CONFIRMED | Submit, approve, settle: the first payout is right. | Pays again on each click, also after a reload. Fails half way with a faction. Player sees no card. | FC-026, FC-062, FC-063 | J-54 |
 | SOC-decrypt | Decrypt an intercepted transmission | 3 | DEFECT_CONFIRMED | Inline codebreaking works for the player: two of seven parts after two rolls. | The full screen is dead. | FC-066 | J-53 |

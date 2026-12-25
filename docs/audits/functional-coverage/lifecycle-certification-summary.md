@@ -6,21 +6,21 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Measure | Count | Of |
 |---|---|---|
-| Functions inventoried | 137 | 137 |
-| Lifecycle records written | 137 | 137 |
-| Read in source only (level 1) | 1 | 137 |
-| Run and outcome checked (level 2) | 41 | 137 |
-| Also checked across systems (level 3) | 95 | 137 |
-| Live in Foundry (level 4) | 0 | 137 |
-| Functions where a defect was demonstrated | 85 | 137 |
-| Run with no defect found | 51 | 137 |
-| New defects, confirmed | 84 | 89 |
-| New defects, not certain until tested live | 5 | 89 |
-| Functions with a step still open | 98 | 137 |
-| Player functions without a proven finish | 88 | 120 |
-| GM functions without a proven finish | 74 | 95 |
-| Called ready in phase 1, defect found now | 70 | 111 |
-| Not yet verified in Foundry | 137 | 137 |
+| Functions inventoried | 138 | 138 |
+| Lifecycle records written | 138 | 138 |
+| Read in source only (level 1) | 1 | 138 |
+| Run and outcome checked (level 2) | 40 | 138 |
+| Also checked across systems (level 3) | 97 | 138 |
+| Live in Foundry (level 4) | 0 | 138 |
+| Functions where a defect was demonstrated | 87 | 138 |
+| Run with no defect found | 50 | 138 |
+| New defects, confirmed | 88 | 93 |
+| New defects, not certain until tested live | 5 | 93 |
+| Functions with a step still open | 96 | 138 |
+| Player functions without a proven finish | 89 | 121 |
+| GM functions without a proven finish | 75 | 96 |
+| Called ready in phase 1, defect found now | 72 | 112 |
+| Not yet verified in Foundry | 138 | 138 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
 
@@ -62,6 +62,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **SKL-custom** Add, roll and delete custom skills: FC-087
 - **FRC-use** Use a Force power: FC-029
 - **FRC-recover** Recover spent powers: FC-048
+- **FRC-regimen** Practice a Force regimen: FC-112
 - **FRC-alchemy** Perform Force alchemy: FC-059
 - **FRC-maneuvers** Use and recover starship maneuvers: FC-054, FC-055
 - **VEH-crew-action** Act from a crew station: FC-053, FC-078
@@ -71,6 +72,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **VEH-logistics** Track fuel, supplies and occupants: FC-084, FC-070
 - **VEH-ordnance** Mines, ion bombs and interdiction: FC-069, FC-078, FC-081
 - **VEH-shipyard** Modify a ship in the shipyard: FC-031, FC-078, FC-079
+- **VEH-edit** Edit a ship's name, hit points and notes: FC-110, FC-111
 - **STO-browse** Browse the store: FC-042
 - **STO-buy** Fill a cart and check out: FC-025, FC-027, FC-041, FC-101, FC-102
 - **STO-sell** Sell an item: FC-025, FC-106

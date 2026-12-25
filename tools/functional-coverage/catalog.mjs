@@ -130,7 +130,8 @@ domain('vehicles', 'Vehicles and starships', 'VEH', [
   fn('ammo', 'Buy, grant and configure ammunition and fire mode', 'both', 'engine/vehicles/vehicle-ammunition-service.js', ['weapon-action=*ammo*', 'weapon-action=battery-*', 'weapon-action=fire-mode-*', 'show-vehicle-ammunition', 'vehicle-ammo-*']),
   fn('logistics', 'Track fuel, supplies and occupants', 'both', 'engine/vehicles/vehicle-logistics-service.js', ['weapon-action=buy-fuel', 'weapon-action=buy-supplies', 'weapon-action=logistics-*']),
   fn('ordnance', 'Mines, ion bombs and interdiction', 'both', ['engine/vehicles/vehicle-mine-service.js', 'engine/vehicles/vehicle-ion-bomb-service.js', 'engine/vehicles/vehicle-interdiction-service.js'], ['weapon-action=mine-*', 'weapon-action=ion-bomb-drop', 'weapon-action=gravity-project', 'weapon-action=interdiction-*']),
-  fn('shipyard', 'Modify a ship in the shipyard', 'both', 'engine/customization/vehicle-customization-engine.js', ['customize-vehicle', 'shipyard-action=*', 'save-vehicle']),
+  fn('shipyard', 'Modify a ship in the shipyard', 'both', 'engine/customization/vehicle-customization-engine.js', ['customize-vehicle', 'shipyard-action=*']),
+  fn('edit', 'Edit a ship\'s name, hit points and notes', 'both', 'sheets/v2/vehicle-actor-sheet.js', ['save-vehicle'], { findings: ['FC-110', 'FC-111'], note: 'Split from the shipyard in phase 3, batch 11.' }),
   fn('import', 'Import a vehicle stat block', 'gm', 'engine/import/vehicle-import-engine.js', 'import-vehicle', { state: 'UNREACHABLE', findings: ['FC-018'], note: 'The sheet button is deliberately disabled.' })
 ]);
 

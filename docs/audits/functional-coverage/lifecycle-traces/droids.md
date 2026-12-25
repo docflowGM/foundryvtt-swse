@@ -21,7 +21,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 7 only read its source |
-| Still open | Using a system not run. |
+| Still open | No control to use a system appeared for the test droid. |
 | Findings | none |
 
 ## DRD-customize: Customize a droid or ship in the Customization Bay

@@ -230,7 +230,7 @@ export const ROOT_CAUSES = [
   { id: 'RC-4', title: 'Finished screens were never given a way in', findings: ['FC-006', 'FC-010', 'FC-018', 'FC-019', 'FC-021'] },
   { id: 'RC-5', title: 'Settings outlived the feature they controlled', findings: ['FC-004', 'FC-014', 'FC-015'] },
   { id: 'RC-6', title: 'Tests read the source text instead of running it', findings: ['FC-001', 'FC-006', 'FC-021'] },
-  { id: 'RC-7', title: 'The sheet removes data the templates need', findings: ['FC-026', 'FC-035', 'FC-103', 'FC-107'] },
+  { id: 'RC-7', title: 'The sheet removes data the templates need', findings: ['FC-026', 'FC-035', 'FC-103', 'FC-107', 'FC-112'] },
   { id: 'RC-8', title: 'Published records miss a field the engines require', findings: ['FC-024', 'FC-028', 'FC-032'] },
   { id: 'RC-9', title: 'An older route stays live beside its replacement', findings: ['FC-005', 'FC-031', 'FC-042', 'FC-043'] },
   { id: 'RC-10', title: 'A refusal or a switched-off rule is not explained', findings: ['FC-030', 'FC-033', 'FC-039', 'FC-040', 'FC-041', 'FC-044', 'FC-045', 'FC-046', 'FC-047', 'FC-049', 'FC-053', 'FC-059', 'FC-069', 'FC-090', 'FC-093'] },

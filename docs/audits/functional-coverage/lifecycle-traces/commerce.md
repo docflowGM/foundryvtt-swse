@@ -75,7 +75,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/gm/GMApprovalOperationsService.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | GM approves and denies a sale, with receipt. |
+| Success | GM approves and denies a sale, with receipt. Two GMs approving at once: paid once; the second sees an error. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |

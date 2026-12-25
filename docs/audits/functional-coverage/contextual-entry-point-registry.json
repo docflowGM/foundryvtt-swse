@@ -3819,6 +3819,64 @@
    "reproductionSteps": [
     "Write a background, reload the page, open the Biography tab: blank. Type \"Chapter four\": the old text is gone from the actor. The same with FC-026 lifted."
    ]
+  },
+  {
+   "contextId": "C-129",
+   "journeyId": "J-68",
+   "actorType": "published ship",
+   "actingUserRole": "owning player and GM",
+   "entryApplication": "Vehicle sheet",
+   "entryControl": "Save",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "vehicle",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Every Save refused without a message",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-110"
+   ],
+   "canonicalWorkflow": "Edit a ship's name, hit points and notes",
+   "transactionAuthority": [
+    "scripts/sheets/v2/vehicle-actor-sheet.js"
+   ],
+   "expectedFinalState": "Changes stored and shown again later",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Published YT-1300: change the name to Falcon, press Save. Name unchanged. Console: Vehicle update denied, PUBLISHED_HP_DRIFT."
+   ]
+  },
+  {
+   "contextId": "C-130",
+   "journeyId": "J-68",
+   "actorType": "custom ship",
+   "actingUserRole": "owning player",
+   "entryApplication": "Vehicle sheet",
+   "entryControl": "Save",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "vehicle",
+   "requiredPermissions": "Owner",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Name saved; hit points go back to the old number",
+   "defectKinds": "CONTEXT_PERSISTENCE_FAILURE",
+   "confirmedBlockers": [
+    "FC-111"
+   ],
+   "canonicalWorkflow": "Edit a ship's name, hit points and notes",
+   "transactionAuthority": [
+    "scripts/sheets/v2/vehicle-actor-sheet.js"
+   ],
+   "expectedFinalState": "Changes stored and shown again later",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Custom ship at 80 of 80. Edit: Current Hull 60, Save, reload: 80."
+   ]
   }
  ]
 }

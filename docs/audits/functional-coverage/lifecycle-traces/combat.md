@@ -15,13 +15,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/combat/SWSEInitiative.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | The total is written to the combat tracker. Rolling again replaces it. Take 10 gives 10 plus the bonus. |
+| Success | The total is written to the combat tracker. Rolling again replaces it. Take 10 wrote 15 for a bonus of 5. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 0 test files run its authority, 4 only read its source |
-| Still open | Take 10 was not checked in the tracker. |
+| Still open | Live check |
 | Findings | FC-093 |
 
 ## CMB-attack: Attack with a weapon

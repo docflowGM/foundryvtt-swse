@@ -155,13 +155,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/steps/background-step.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Background and its choice window complete. |
+| Success | Background and its choice window complete. The finished character keeps the background, and its skill is added as a class skill. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 1 only read its source |
-| Still open | The final grant was not checked. |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 1 only read its source |
+| Still open | Live check |
 | Findings | none |
 
 ## CHR-skills: Train skills

@@ -97,7 +97,8 @@ export const JOURNEYS = [
   ['J-64', 'Set house rules and world settings', 'gm', ['GMT-house-rules', 'GMT-world-settings'], 'Datapad > House Rules', 'Rule changes play', PC, 'Effect', 'Saved, but some rules are read by nothing', 'Each rule', ['FC-004', 'FC-013', 'FC-014', 'FC-015'], ''],
   ['J-65', 'Run a skill challenge', 'gm', ['SKL-challenge'], 'Datapad > Skill Challenges', 'Tracked to success or failure', IV, '', 'Completes', '', [], ''],
   ['J-66', 'Roll dice or type a command', 'both', ['WLD-dice', 'WLD-commands'], 'Canvas tool, chat', 'Result in chat', PC, 'Older commands', 'Dice Console works; twelve typed commands do not exist', 'Each subcommand', ['FC-105', 'FC-017', 'FC-068'], ''],
-  ['J-67', 'Write the character\'s story', 'both', ['SHT-biography'], 'Biography tab', 'Text saved and shown again later', BD, 'Show it after a reload', 'Saved, but the boxes are blank after a reload and typing erases the old text', '', ['FC-107'], '']
+  ['J-67', 'Write the character\'s story', 'both', ['SHT-biography'], 'Biography tab', 'Text saved and shown again later', BD, 'Show it after a reload', 'Saved, but the boxes are blank after a reload and typing erases the old text', '', ['FC-107'], ''],
+  ['J-68', 'Edit a ship\'s name, hit points and notes', 'both', ['VEH-edit'], 'Vehicle sheet > Save', 'Changes stored and shown again later', BD, 'Save', 'Published ships store nothing and say nothing. Custom ships keep the name but not the hit points', '', ['FC-110', 'FC-111'], '']
 ].map(([id, name, who, functions, entry, final, cls, stage, experience, unverified, findings, gm]) => ({ id, name, who, functions, entry, final, cls, stage, experience, unverified, findings, gm }));
 
 /**
@@ -233,7 +234,9 @@ export const CONTEXTS = [
   ['J-06', 'character', 'owning player', 'Character sheet', 'Drop a background, or gain Force Training', 'None: the sheet freezes', '', 'character', 'Owner', EN, 3, 'No picker. The sheet stops responding until the page is reloaded', 'CONTEXT_FINALIZATION_MISSING', ['FC-099']],
   ['J-58', 'two characters', 'two players', 'Home > Games', 'Send Game Request, then Accept', 'Game table', '', '', 'Owner', UI, 3, 'The accept button and table are hidden. With FC-026 relaxed, Pazaak finishes only by reopening the table each turn', 'CONTEXT_UI_DIVERGENCE', ['FC-026', 'FC-104']],
   ['J-67', 'character', 'owning player and GM', 'Biography tab', 'Background, Campaign Log, Character Profile', 'None', '', 'character', 'Owner', BD, 3, 'Saved, then blank after a reload; typing erases the old text', 'CONTEXT_PERSISTENCE_FAILURE', ['FC-107']],
-  ['J-67', 'droid', 'owning player and GM', 'Biography tab', 'Background, Campaign Log, Character Profile', 'None', '', 'droid', 'Owner', BD, 3, 'The same as for a character', 'CONTEXT_PERSISTENCE_FAILURE', ['FC-107']]
+  ['J-67', 'droid', 'owning player and GM', 'Biography tab', 'Background, Campaign Log, Character Profile', 'None', '', 'droid', 'Owner', BD, 3, 'The same as for a character', 'CONTEXT_PERSISTENCE_FAILURE', ['FC-107']],
+  ['J-68', 'published ship', 'owning player and GM', 'Vehicle sheet', 'Save', 'None', '', 'vehicle', 'Owner', EN, 3, 'Every Save refused without a message', 'CONTEXT_FINALIZATION_MISSING', ['FC-110']],
+  ['J-68', 'custom ship', 'owning player', 'Vehicle sheet', 'Save', 'None', '', 'vehicle', 'Owner', PC, 3, 'Name saved; hit points go back to the old number', 'CONTEXT_PERSISTENCE_FAILURE', ['FC-111']]
 ].map(([journeyId, actorType, actingUserRole, entryApplication, entryControl, launchedApplication, payingActor, receivingActor, requiredPermissions, completionStatus, evidenceLevel, actualFinalState, defectKinds, confirmedBlockers], i) => ({ contextId: `C-${String(i + 1).padStart(2, '0')}`, journeyId, actorType, actingUserRole, entryApplication, entryControl, launchedApplication, payingActor, receivingActor, requiredPermissions, completionStatus, evidenceLevel, actualFinalState, defectKinds, confirmedBlockers }));
 
 /** Functions that need no button: what starts them, and what they change. */

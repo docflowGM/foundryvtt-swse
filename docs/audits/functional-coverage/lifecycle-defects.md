@@ -52,6 +52,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-095 | P1 | CONFIRMED | Two changes to one actor at the same moment: one is lost | 1 | Fix |
 | FC-099 | P1 | CONFIRMED | Opening a picker at a set step freezes the character sheet: Add Feat, Add Talent, a dropped background, Force Training | 1 | Fix |
 | FC-107 | P1 | CONFIRMED | Saved Biography text comes back as an empty box, and typing in the box erases it | 1 | Fix |
+| FC-110 | P1 | CONFIRMED | Save on a published ship's sheet is always refused, and says nothing | 1 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -100,8 +101,9 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-101 | P2 | CONFIRMED | Players cannot buy anything the GM has given a limited stock | 1 | Fix |
 | FC-102 | P2 | CONFIRMED | A client lost in the middle of a purchase leaves the credits gone and no item | 1 | Fix |
 | FC-104 | P2 | CONFIRMED | At a table with two people, the other person's move does not appear | 1 | Fix |
-| FC-106 | P2 | CONFIRMED | A client lost while a sale, Workbench upgrade or level-up is being saved leaves it half done | 3 | Fix |
+| FC-106 | P2 | CONFIRMED | A client lost while a sale, Workbench upgrade, ship installation or level-up is being saved leaves it half done | 3 | Fix |
 | FC-108 | P2 | CONFIRMED | The GM Datapad, Allies and Mentor screens keep old values when someone else changes them | 1 | Fix |
+| FC-111 | P2 | CONFIRMED | Hit points typed on a custom ship's sheet are stored where nothing reads them | 1 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -117,6 +119,8 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-103 | P3 | CONFIRMED | "Roll for Attributes" never appears on the Abilities tab | 0 | Fix |
 | FC-105 | P3 | CONFIRMED | The dice challenge table shows "NaN" instead of the round number | 1 | Fix |
 | FC-109 | P3 | CONFIRMED | A Republic Clone cannot ask for another way to set ability scores | 0 | Fix |
+| FC-112 | P3 | CONFIRMED | A Force regimen in use disappears from the Force tab | 0 | Fix |
+| FC-113 | P3 | CONFIRMED | The class bonus boxes on defenses take a number that is never used | 0 | Fix |
 
 ## Phase 2 and 3 defects in detail
 
@@ -1144,11 +1148,11 @@ The totals are right, and the posted summary numbers its rounds correctly.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Two chat cards, combat-banner.hbs and combat-status-card.hbs, are written the same way and were only read.
 
-### FC-106 (P2, CONFIRMED): A client lost while a sale, Workbench upgrade or level-up is being saved leaves it half done
+### FC-106 (P2, CONFIRMED): A client lost while a sale, Workbench upgrade, ship installation or level-up is being saved leaves it half done
 
-Sale: the item is gone and nobody is paid. The request is still listed, but approving it again is refused because the item is no longer owned. Workbench: 50 credits are gone and the weapon is unchanged. Level-up: the character is level 9 with the new hit points, but the chosen feat and talent are missing. No message says so. Review Progress does list the missing feat and talent among its other hints. Character creation mostly mends itself: the starting credits arrive at the next login and the draft can be finished.
+Sale: the item is gone and nobody is paid. The request is still listed, but approving it again is refused because the item is no longer owned. Workbench: 50 credits are gone and the weapon is unchanged. Ship system installed by the GM: 6,000 credits are gone and nothing is installed. Level-up: the character is level 9 with the new hit points, but the chosen feat and talent are missing. No message says so. Review Progress does list the missing feat and talent among its other hints. Character creation mostly mends itself: the starting credits arrive at the next login and the draft can be finished.
 
-- **Done and seen:** The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Level-up: level at save 1, feat and talent at save 4.
+- **Done and seen:** The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4.
 - **Where:** `scripts/ui/shell/gm/GMStoreOperationsService.js:135-175`, `scripts/governance/actor-engine/actor-engine.js`
 - **Affected functions and activities:** PRG-levelup, EQP-customize, STO-sell, J-04, J-28, J-48
 - **Kind:** TRANSACTION FINALIZATION
@@ -1156,7 +1160,7 @@ Sale: the item is gone and nobody is paid. The request is still listed, but appr
 - **Failure boundary:** The first saves are kept. The rest never happen.
 - **Cause:** CONFIRMED ROOT CAUSE: each of these is several separate saves from one client, and nothing finishes or undoes the rest later. Only the starting credits have such a repair.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** How long these gaps are on a real server; they are short, so this should be rare. Droid and ship systems were not cut off this way.
+- **Still to examine:** How long these gaps are on a real server; they are short, so this should be rare. Droid systems were not cut off this way.
 
 ### FC-107 (P1, CONFIRMED): Saved Biography text comes back as an empty box, and typing in the box erases it
 
@@ -1174,7 +1178,7 @@ Background, Campaign Log and Character Profile are saved, and stay visible until
 
 ### FC-108 (P2, CONFIRMED): The GM Datapad, Allies and Mentor screens keep old values when someone else changes them
 
-A player drops from 50 to 13 hit points. An open GM Datapad still says 50 of 50 on its Home and Healing pages, also when the GM makes the change on the sheet. Opening another page or reopening it shows 13. Allies keeps a follower's old name and Mentor the old credits. The Summary, Gear, Store, Workbench, Home and Settings screens do update.
+A player drops from 50 to 13 hit points. An open GM Datapad still says 50 of 50 on its Home and Healing pages, also when the GM makes the change on the sheet. Opening another page or reopening it shows 13. A new sale request does not appear on its open Home or Approvals page either, and the GM gets no message. Allies keeps a follower's old name and Mentor the old credits. The Summary, Gear, Store, Workbench, Home and Settings screens do update.
 
 - **Done and seen:** GM opens the Datapad on Healing. A player loses hit points. Wait: the number stays.
 - **Where:** `scripts/apps/gm-datapad.js`, `scripts/ui/shell/ShellHost.js:348-353`
@@ -1184,7 +1188,7 @@ A player drops from 50 to 13 hit points. An open GM Datapad still says 50 of 50 
 - **Failure boundary:** The change arrives. The screen is not redrawn.
 - **Cause:** CONFIRMED ROOT CAUSE for the Datapad: it has no listener for actor changes. PROBABLE for the other two.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Whether a heal given from the old number goes wrong. New jobs and approvals arriving on an open page.
+- **Still to examine:** New jobs and messages arriving on an open page. Healing given from the old number is safe: it adds to the real one.
 
 ### FC-109 (P3, CONFIRMED): A Republic Clone cannot ask for another way to set ability scores
 
@@ -1200,6 +1204,62 @@ The code can send the GM a request to drop the fixed clone array, but no screen 
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** If it did appear, a player's request would be refused like the others (FC-025), yet the step would still say it was sent. That part was only read.
 
+### FC-110 (P1, CONFIRMED): Save on a published ship's sheet is always refused, and says nothing
+
+Changing the call sign, current hit points or notes and pressing Save stores none of them, whichever one was changed. No message appears and the typed text stays in the box until the sheet is redrawn, so it looks saved. The Edit tab says these three can be edited. Saving on a ship with no published source works for its name.
+
+- **Done and seen:** Published YT-1300: change the name to Falcon, press Save. Name unchanged. Console: Vehicle update denied, PUBLISHED_HP_DRIFT.
+- **Where:** `scripts/sheets/v2/vehicle-actor-sheet.js:672-703`, `scripts/sheets/v2/vehicle-sheet/vehicle-edit-form-contract.js:42`, `scripts/domain/vehicles/vehicle-runtime-contract.js:199-203`, `scripts/actors/vehicle/vehicle-precreate-hooks.js:127`
+- **Affected functions and activities:** VEH-edit, J-68
+- **Kind:** STATE MUTATION
+- **Who and where:** Owner and GM, ships from the published vehicle packs
+- **Failure boundary:** Save runs. The system refuses its own update.
+- **Cause:** CONFIRMED ROOT CAUSE in the emulator: Save sends current hit points as text, and the guard for published ships accepts only a number, so the whole update is dropped. The refusal goes only to the browser console. The same change sent as a number is accepted. Vehicles have no data model that would convert the text, so Foundry is expected to do the same.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** A look in Foundry.
+
+### FC-111 (P2, CONFIRMED): Hit points typed on a custom ship's sheet are stored where nothing reads them
+
+Current Hull goes from 80 to 60 and Save stores it, but as a second, older value. The sheet reads the first one, so the box returns to 80. The code calls this split a known open decision.
+
+- **Done and seen:** Custom ship at 80 of 80. Edit: Current Hull 60, Save, reload: 80.
+- **Where:** `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs:309-310`, `scripts/sheets/v2/vehicle-sheet/vehicle-context-builder.js:392-407`, `scripts/sheets/v2/vehicle-sheet/vehicle-edit-form-contract.js:8-9`
+- **Affected functions and activities:** VEH-edit, J-68
+- **Kind:** STATE MUTATION
+- **Who and where:** Owner and GM, ships with no published source
+- **Failure boundary:** The number is stored. The sheet and its totals read another field.
+- **Cause:** CONFIRMED ROOT CAUSE: the form writes system.hull, while the sheet reads system.hp first.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** The other fields on the custom ship Edit form.
+
+### FC-112 (P3, CONFIRMED): A Force regimen in use disappears from the Force tab
+
+After it is used, the regimen is gone from the Force tab with no End Effect button there. It can still be ended from the Summary tab, which works. Without FC-026 it is the same.
+
+- **Done and seen:** Use Telekinetic Practice and succeed. Look for it on the Force tab.
+- **Where:** `templates/actors/character/v2-concept/partials/tabs/force-suite-tab.hbs:314`, `scripts/sheets/v2/character-sheet/concept-context.js:1576-1615`
+- **Affected functions and activities:** FRC-regimen
+- **Kind:** UI VISIBILITY
+- **Who and where:** Players with a Force regimen
+- **Failure boundary:** The regimen is active. The Force tab does not draw it.
+- **Cause:** CONFIRMED ROOT CAUSE: the template waits for a value, hasRegimenDiscard, that the sheet never passes to that tab.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Nothing further offline.
+
+### FC-113 (P3, CONFIRMED): The class bonus boxes on defenses take a number that is never used
+
+A typed class bonus is stored but changes no defense, and the box shows the class's own bonus again after a reload. The miscellaneous and ability boxes beside it work.
+
+- **Done and seen:** Will class bonus 1 to 6: Will stays 19. After a reload the box says 1.
+- **Where:** `scripts/actors/derived/defense-calculator.js:864, 964, 979`, `templates/actors/character/v2-concept/partials/panels/defenses-panel.hbs:54`
+- **Affected functions and activities:** none recorded
+- **Kind:** DOWNSTREAM INTEGRATION
+- **Who and where:** Owner and GM, characters and droids
+- **Failure boundary:** The number is stored. The calculation uses the class instead.
+- **Cause:** CONFIRMED ROOT CAUSE: the stored number is used only when no class gives one.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Whether the box is meant to be editable.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -1210,15 +1270,15 @@ The code can send the GM a request to drop the fixed clone array, but no screen 
 | RC-4 Finished screens were never given a way in | FC-006, FC-010, FC-018, FC-019, FC-021 |
 | RC-5 Settings outlived the feature they controlled | FC-004, FC-014, FC-015 |
 | RC-6 Tests read the source text instead of running it | FC-001, FC-006, FC-021 |
-| RC-7 The sheet removes data the templates need | FC-026, FC-035, FC-103, FC-107 |
+| RC-7 The sheet removes data the templates need | FC-026, FC-035, FC-103, FC-107, FC-112 |
 | RC-8 Published records miss a field the engines require | FC-024, FC-028, FC-032 |
 | RC-9 An older route stays live beside its replacement | FC-005, FC-031, FC-042, FC-043 |
 | RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |
 | RC-11 Templates and calls that do not match Foundry v13 | FC-034, FC-036, FC-038, FC-057, FC-061 |
 | RC-12 Code calls or reads something that does not exist | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
-| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089 |
+| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113 |
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097 |
-| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100 |
+| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110 |
 | RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108 |
 | RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094 |

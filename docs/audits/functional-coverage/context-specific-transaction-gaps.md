@@ -95,5 +95,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-126 | J-58 | two characters | two players | Home > Games: Send Game Request, then Accept | BLOCKED_BY_MISSING_UI | The accept button and table are hidden. With FC-026 relaxed, Pazaak finishes only by reopening the table each turn | CONTEXT_UI_DIVERGENCE | FC-026, FC-104 |
 | C-127 | J-67 | character | owning player and GM | Biography tab: Background, Campaign Log, Character Profile | BROKEN_DOWNSTREAM_EFFECT | Saved, then blank after a reload; typing erases the old text | CONTEXT_PERSISTENCE_FAILURE | FC-107 |
 | C-128 | J-67 | droid | owning player and GM | Biography tab: Background, Campaign Log, Character Profile | BROKEN_DOWNSTREAM_EFFECT | The same as for a character | CONTEXT_PERSISTENCE_FAILURE | FC-107 |
+| C-129 | J-68 | published ship | owning player and GM | Vehicle sheet: Save | BLOCKED_BY_MISSING_ENGINE | Every Save refused without a message | CONTEXT_FINALIZATION_MISSING | FC-110 |
+| C-130 | J-68 | custom ship | owning player | Vehicle sheet: Save | PARTIALLY_COMPLETE | Name saved; hit points go back to the old number | CONTEXT_PERSISTENCE_FAILURE | FC-111 |
 
 One repair should serve every route that shares a finding. No second Store, relay or stance panel is needed.

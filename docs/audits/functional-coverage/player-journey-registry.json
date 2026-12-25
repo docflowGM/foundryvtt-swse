@@ -108,7 +108,7 @@
     "CHR-attributes: Scores assigned and locked, kept after reload. A Republic Clone gets its fixed array.",
     "CHR-class: Class item granted at the end.",
     "CHR-survey: Every question answered and finished; creation moves on to Background. Skip Interview works too.",
-    "CHR-background: Background and its choice window complete.",
+    "CHR-background: Background and its choice window complete. The finished character keeps the background, and its skill is added as a class skill.",
     "CHR-skills: Training can be selected.",
     "CHR-languages: Languages picked in character creation were saved on the finished character.",
     "CHR-finish: Blocked until credits are rolled, then \"Character progression complete\". Class, feats, talent, 32 hit points and 800 credits survive a reload. After a lost client the credits arrive at login and the draft can be finished. Renaming is kept."
@@ -295,7 +295,7 @@
    "unverified": "Prestige classes, multiclass, every level",
    "reproduction": [
     "Level Up, choose Jedi, Next (step 3 of 5), Close, open the sheet, Level Up: step 1 of 3.",
-    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Level-up: level at save 1, feat and talent at save 4.",
+    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4.",
     "Corrected in phase 3: from an open sheet, Level Up still works under both choices, for GM and player. Only the separate route is refused. By reading, the sidebar's new character button meets the same refusal; it was not run.",
     "Player picks Withdrawal Strike while levelling."
    ],
@@ -1256,7 +1256,7 @@
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "CMB-initiative: The total is written to the combat tracker. Rolling again replaces it. Take 10 gives 10 plus the bonus."
+    "CMB-initiative: The total is written to the combat tracker. Rolling again replaces it. Take 10 wrote 15 for a bonus of 5."
    ],
    "failingStage": null,
    "playerExperience": "Completes",
@@ -1440,7 +1440,7 @@
    "reproduction": [
     "Player opens the Workbench, selects nothing and presses Apply.",
     "Pistol before: attack 15, damage 3d6+2. Buy Quick Draw for 50 credits. After: the same, and drawing costs the same.",
-    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Level-up: level at save 1, feat and talent at save 4."
+    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4."
    ],
    "classification": "BROKEN_DOWNSTREAM_EFFECT",
    "contexts": [
@@ -1823,12 +1823,15 @@
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
+   "persistence": [
+    "FRC-regimen",
+    "FRC-form"
+   ],
    "evidenceLevel": 3,
    "evidence": [
-    "FRC-regimen: Regimen used and its effect added.",
+    "FRC-regimen: Regimen used and its effect added. End Effect on the Summary tab removes it.",
     "FRC-talents: Talent action ran and paid its cost.",
-    "FRC-form: Tradition picker opens and saves; it was saved with none chosen.",
+    "FRC-form: A tradition is saved. A lightsaber form is made active, kept after a reload and cleared.",
     "FRC-alchemy: Workbench opens; the Force Point is refused.",
     "FRC-guardian: GM claims the bonus Force Point. The other three uses post a note.",
     "FRC-maneuvers: Maneuver used and spent."
@@ -2446,7 +2449,7 @@
    "evidenceLevel": 3,
    "evidence": [
     "STO-buy: Charged once even on three quick clicks, delivered once. Return to cart costs nothing. Too expensive is refused.",
-    "STO-approve: GM approves and denies a sale, with receipt."
+    "STO-approve: GM approves and denies a sale, with receipt. Two GMs approving at once: paid once; the second sees an error."
    ],
    "failingStage": "Send request",
    "playerExperience": "Expected to be refused by default",
@@ -2498,7 +2501,7 @@
    "evidenceLevel": 3,
    "evidence": [
     "STO-sell: With Modify World Settings: request stored, GM appraises 180, paid once, item gone.",
-    "STO-approve: GM approves and denies a sale, with receipt."
+    "STO-approve: GM approves and denies a sale, with receipt. Two GMs approving at once: paid once; the second sees an error."
    ],
    "failingStage": "Send request",
    "playerExperience": "Nothing happens, no message",
@@ -2511,7 +2514,7 @@
    "reproduction": [
     "Player sells an item with GM approval on: no request is stored and no message appears. With Modify World Settings granted, the GM can approve or deny it and the receipt is correct.",
     "With a sale waiting (permission granted), the GM opens Approvals and sees no requests.",
-    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Level-up: level at save 1, feat and talent at save 4."
+    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4."
    ],
    "classification": "BLOCKED_BY_GM_HANDOFF",
    "contexts": [
@@ -2556,7 +2559,7 @@
    ],
    "evidenceLevel": 3,
    "evidence": [
-    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works.",
+    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works. An item offered for 200 credits: paid and delivered once.",
     "SHT-credits: GM entry accepted and kept. Player entry refused with a clear message."
    ],
    "failingStage": "Choose recipient",
@@ -2611,7 +2614,7 @@
    ],
    "evidenceLevel": 3,
    "evidence": [
-    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works."
+    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works. An item offered for 200 credits: paid and delivered once."
    ],
    "failingStage": null,
    "playerExperience": "Completes between two players; the GM cannot be chosen",
@@ -3494,6 +3497,54 @@
    "contexts": [
     "C-127",
     "C-128"
+   ]
+  },
+  {
+   "journeyId": "J-68",
+   "name": "Edit a ship's name, hit points and notes",
+   "who": "both",
+   "initialEntry": "Vehicle sheet > Save",
+   "applications": [],
+   "functionIds": [
+    "VEH-edit"
+   ],
+   "authorities": [
+    "scripts/sheets/v2/vehicle-actor-sheet.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Changes stored and shown again later",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "VEH-edit"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "VEH-edit: On a ship with no published source, the name is saved."
+   ],
+   "failingStage": "Save",
+   "playerExperience": "Published ships store nothing and say nothing. Custom ships keep the name but not the hit points",
+   "confirmedBroken": [
+    "FC-110",
+    "FC-111"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Published YT-1300: change the name to Falcon, press Save. Name unchanged. Console: Vehicle update denied, PUBLISHED_HP_DRIFT.",
+    "Custom ship at 80 of 80. Edit: Current Hull 60, Save, reload: 80."
+   ],
+   "classification": "BROKEN_DOWNSTREAM_EFFECT",
+   "contexts": [
+    "C-129",
+    "C-130"
    ]
   }
  ]

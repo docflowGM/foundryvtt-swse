@@ -169,7 +169,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Step | Record |
 |---|---|
 | Who | Player and GM |
-| Way in | `data-action=customize-vehicle`, `data-shipyard-action=buy-ammunition`, `data-shipyard-action=gm-complete`, `data-shipyard-action=gm-instant`, `data-shipyard-action=gm-reload` and 6 more |
+| Way in | `data-action=customize-vehicle`, `data-shipyard-action=buy-ammunition`, `data-shipyard-action=gm-complete`, `data-shipyard-action=gm-instant`, `data-shipyard-action=gm-reload` and 5 more |
 | Drawn in | `templates/actors/vehicle/v2/partials/vehicle-schema-panel.hbs`, `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs`, `templates/actors/vehicle/v2/partials/vehicle-subsystem-detail-panel.hbs` |
 | Handled by | `scripts/sheets/v2/vehicle-actor-sheet.js`, `scripts/sheets/v2/vehicle-sheet/vehicle-shipyard-actions.js`, `scripts/sheets/v2/vehicle-sheet/vehicle-systems-browser.js` |
 | Carried out by | `scripts/engine/customization/vehicle-customization-engine.js` |
@@ -183,6 +183,26 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Evidence | Level 3, INTEGRATION. 2 test files run its authority, 1 only read its source |
 | Still open | Installed defense does not affect attackers. Weapon mount dialog not finished. |
 | Findings | FC-031, FC-032, FC-078, FC-079 |
+
+## VEH-edit: Edit a ship's name, hit points and notes
+
+| Step | Record |
+|---|---|
+| Who | Player and GM |
+| Way in | `data-action=save-vehicle` |
+| Drawn in | `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs` |
+| Handled by | `scripts/sheets/v2/vehicle-actor-sheet.js` |
+| Carried out by | `scripts/sheets/v2/vehicle-actor-sheet.js` |
+| Needs | Not itemised |
+| Changes | Through the listed authority; the changed fields were not itemised |
+| Success | On a ship with no published source, the name is saved. |
+| Refusal | Refused and nothing changed |
+| Cancel | Not executed |
+| Second click | Not executed |
+| After reload | Kept after a reload |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 12 only read its source |
+| Still open | Published ships refuse every Save. Hit points on other ships go to a field nothing reads. |
+| Findings | FC-110, FC-111 |
 
 ## VEH-import: Import a vehicle stat block
 

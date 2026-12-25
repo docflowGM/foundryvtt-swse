@@ -32,6 +32,7 @@
 | J-58 Play a game | Open the table | Table starts, but nothing leads to it. Sabacc also locks up. With two people, each must reopen the table to see the other move. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake | FC-026, FC-104, FC-056, FC-082, FC-089 |
 | J-62 Run an NPC in a fight | Draw | Weapon refused; only unarmed works | FC-024, FC-035 |
 | J-67 Write the character's story | Show it after a reload | Saved, but the boxes are blank after a reload and typing erases the old text | FC-107 |
+| J-68 Edit a ship's name, hit points and notes | Save | Published ships store nothing and say nothing. Custom ships keep the name but not the hit points | FC-110, FC-111 |
 | J-03 Create a droid, Nonheroic or profile character | Droid Systems; NPC finish | A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end | FC-028, FC-051, FC-052 |
 | J-05 Gain Force powers, techniques, secrets or maneuvers | Maneuver picker | Powers, techniques and secrets complete. Maneuvers can be over-chosen | FC-011, FC-055, FC-026 |
 | J-06 Add a feat or talent outside level-up | Pick from Compendium | A blank custom feat or talent is added. Picking a published one, or gaining Force Training, freezes the sheet. Custom Tree is silent, or saves on the character whose token is selected | FC-099, FC-074 |
@@ -63,13 +64,13 @@
 |---|---|---|
 | RC-1 Player clients have no route for changes that need a GM | 16 | FC-002, FC-003, FC-025, FC-027, FC-029, FC-037, FC-048, FC-054, FC-101 |
 | RC-10 A refusal or a switched-off rule is not explained | 15 | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |
-| RC-7 The sheet removes data the templates need | 8 | FC-026, FC-035, FC-103, FC-107 |
+| RC-17 The system refuses or breaks its own save | 9 | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110 |
+| RC-7 The sheet removes data the templates need | 8 | FC-026, FC-035, FC-103, FC-107, FC-112 |
 | RC-12 Code calls or reads something that does not exist | 8 | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
 | RC-15 Success is reported without checking the result | 8 | FC-001, FC-040, FC-063, FC-065, FC-097 |
-| RC-17 The system refuses or breaks its own save | 8 | FC-081, FC-084, FC-086, FC-099, FC-100 |
 | RC-18 What one client knows is not kept in step with the others, or with its own last save | 8 | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108 |
+| RC-13 A value is written and paid for, but nothing reads it | 7 | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113 |
 | RC-8 Published records miss a field the engines require | 6 | FC-024, FC-028, FC-032 |
-| RC-13 A value is written and paid for, but nothing reads it | 6 | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089 |
 | RC-14 Finished code that nothing switches on or connects | 6 | FC-050, FC-066, FC-068 |
 | RC-4 Finished screens were never given a way in | 5 | FC-006, FC-010, FC-018, FC-019, FC-021 |
 | RC-9 An older route stays live beside its replacement | 5 | FC-005, FC-031, FC-042, FC-043 |

@@ -4,20 +4,20 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-**15 of 67 activities were completed from start to finish.** 28 cannot be completed in the form most people would try, 24 work only for some people or cases, and 0 are not proven either way.
+**15 of 68 activities were completed from start to finish.** 29 cannot be completed in the form most people would try, 24 work only for some people or cases, and 0 are not proven either way.
 
 | Question | Answer |
 |---|---|
-| 1. How many activities exist? | 67 |
-| 2. How many have a path traced from start to finish? | 67 were followed by running at least one step; 0 were only read from button to authority |
-| 3. How many were tested by running them? | 67 in part, 15 completely |
+| 1. How many activities exist? | 68 |
+| 2. How many have a path traced from start to finish? | 68 were followed by running at least one step; 0 were only read from button to authority |
+| 3. How many were tested by running them? | 68 in part, 15 completely |
 | 4. How many are verified live? | 0 |
-| 5. How many have a known blocker? | 28 blocked or broken, 24 partly |
-| 6. How many lack a legitimate way to finish? | 28 |
+| 5. How many have a known blocker? | 29 blocked or broken, 24 partly |
+| 6. How many lack a legitimate way to finish? | 29 |
 | 7. Which look successful but are not? | Damage applied by a player (FC-001), a Force power on an enemy (FC-029), Workbench Apply with nothing chosen (FC-040), a paid weapon template (FC-060), intel released while GM only (FC-065). Combat feature activation does the reverse: it reports failure after the effect was added (FC-034) |
 | 8. Which need the GM in an unsupported way? | Drawing weapons, resting to recover Force powers and healing others: the GM must open the player's sheet, and the player has no request button. Approvals, sales and droid or follower creation need a changed Foundry permission or the GM doing it instead |
 | 9. Which connections are incomplete? | See `player-journey-cross-system-gaps.md` |
-| 10. Which causes matter most? | Player clients have no route for changes that need a GM (16 activities); A refusal or a switched-off rule is not explained (15 activities); The sheet removes data the templates need (8 activities); Code calls or reads something that does not exist (8 activities) |
+| 10. Which causes matter most? | Player clients have no route for changes that need a GM (16 activities); A refusal or a switched-off rule is not explained (15 activities); The system refuses or breaks its own save (9 activities); The sheet removes data the templates need (8 activities) |
 
 ## Completed
 
@@ -65,6 +65,7 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-56 Talk to a mentor | player | P1 | Topics, change, survey | Eight buttons do nothing; the chat window is empty (FC-006, FC-057) |
 | J-57 Explore the Atlas | player | P1 | Start | Cannot find it (FC-010) |
 | J-67 Write the character's story | both | P1 | Show it after a reload | Saved, but the boxes are blank after a reload and typing erases the old text (FC-107) |
+| J-68 Edit a ship's name, hit points and notes | both | P1 | Save | Published ships store nothing and say nothing. Custom ships keep the name but not the hit points (FC-110, FC-111) |
 | J-51 Review, reverse or repair transactions | gm | P1 | Open | The Store screen fails after the first sale. Failed trades do show in the Trade Console (FC-037, FC-038, FC-021, FC-064, FC-070) |
 | J-61 Prepare factions, intel and locations | gm | P1 | Release | All three save. GM-only intel is announced as released (FC-010, FC-065) |
 | J-12 Set temporary hit points, languages or Dark Side | both | P2 | Start | Cannot find temporary hit points or languages. The GM can set Dark Side (FC-016, FC-068) |

@@ -41,7 +41,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-33 | Use a Force power on oneself or a scene | player | Force tab | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-34 | Use a damaging Force power on an enemy | player | Force tab | No | Loses the power, enemy unhurt | Not proven | BROKEN_TRANSACTION | FC-003, FC-029 |
 | J-35 | Recover Force powers | player | Force tab | Partly | Force Point works; rest is refused | Not proven | PARTIALLY_COMPLETE | FC-048 |
-| J-36 | Use other Force features | player | Force tab | Partly | Regimens, talents and Guardian Spirit work; alchemy is refused | Not proven | PARTIALLY_COMPLETE | FC-011, FC-054, FC-059 |
+| J-36 | Use other Force features | player | Force tab | Partly | Regimens, talents and Guardian Spirit work; alchemy is refused | Seen after reload | PARTIALLY_COMPLETE | FC-011, FC-054, FC-059 |
 | J-37 | Crew a ship and act from a station | player | Vehicle > Crew | Partly | Assigning, firing, damage and torpedoes work through to the target. A shot at a ship is checked against the wrong defense | Seen after reload | PARTIALLY_COMPLETE | FC-005, FC-053, FC-078 |
 | J-38 | Fly a ship through a turn | both | Vehicle > Operations | Partly | Turn buttons do nothing unless a house rule is on. Torpedoes, mines and bombs work once loaded | Not proven | PARTIALLY_COMPLETE | FC-030, FC-069, FC-078, FC-081 |
 | J-39 | Supply and arm a ship | both | Vehicle sheet | No | Fuel and supplies can never be bought. The recorded owner can buy torpedoes, but not for an added launcher | Seen after reload | BROKEN_TRANSACTION | FC-042, FC-081, FC-084 |
@@ -73,6 +73,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-65 | Run a skill challenge | gm | Datapad > Skill Challenges | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-66 | Roll dice or type a command | both | Canvas tool, chat | Partly | Dice Console works; twelve typed commands do not exist | Not proven | PARTIALLY_COMPLETE | FC-105, FC-017, FC-068 |
 | J-67 | Write the character's story | both | Biography tab | No | Saved, but the boxes are blank after a reload and typing erases the old text | Seen after reload | BROKEN_DOWNSTREAM_EFFECT | FC-107 |
+| J-68 | Edit a ship's name, hit points and notes | both | Vehicle sheet > Save | No | Published ships store nothing and say nothing. Custom ships keep the name but not the hit points | Seen after reload | BROKEN_DOWNSTREAM_EFFECT | FC-110, FC-111 |
 
 ## Classifications
 

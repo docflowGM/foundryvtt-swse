@@ -73,3 +73,4 @@ Start with "Run these first" in `lifecycle-live-test-plan.md`. For each row belo
 | J-65 | Run a skill challenge | Datapad > Skill Challenges | Tracked to success or failure | All of it |  |  |  |  |
 | J-66 | Roll dice or type a command | Canvas tool, chat | Result in chat |  |  |  |  |  |
 | J-67 | Write the character's story | Biography tab | Text saved and shown again later |  |  |  |  |  |
+| J-68 | Edit a ship's name, hit points and notes | Vehicle sheet > Save | Changes stored and shown again later |  |  |  |  |  |
