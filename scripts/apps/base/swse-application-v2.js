@@ -56,11 +56,39 @@ export default class SWSEApplicationV2 extends HandlebarsApplicationMixin(Applic
       guardOnRender(context, options, this);
       validateTemplate(this);
 
+      // FC-075/FC-138: the root element survives re-renders, so listeners added
+      // through onRoot/onContent must not accumulate. Abort the previous render's
+      // listeners before subclasses wire the new ones.
+      this._resetRenderListeners();
+
       await super._onRender(context, options);
     } catch (error) {
       this._handleError('_onRender', error);
       throw error; // Critical: prevent partial render state
     }
+  }
+
+  /**
+   * Abort every listener registered via onRoot/onContent during the previous
+   * render and open a fresh AbortController for the current one.
+   */
+  _resetRenderListeners() {
+    this._renderListenerController?.abort();
+    this._renderListenerController = new AbortController();
+    return this._renderListenerController;
+  }
+
+  /** Merge the per-render abort signal into addEventListener options. */
+  _withRenderSignal(options) {
+    const controller = this._renderListenerController ?? this._resetRenderListeners();
+    const base = (options && typeof options === 'object') ? options : { capture: !!options };
+    return { ...base, signal: controller.signal };
+  }
+
+  async close(options) {
+    this._renderListenerController?.abort();
+    this._renderListenerController = null;
+    return super.close(options);
   }
 
   _log(message, data = null) {
@@ -109,10 +137,10 @@ export default class SWSEApplicationV2 extends HandlebarsApplicationMixin(Applic
         if (target && this.element.contains(target)) {
           handler(ev, target);
         }
-      }, options);
+      }, this._withRenderSignal(options));
     } else {
       // Root listener
-      this.element.addEventListener(type, handler, options);
+      this.element.addEventListener(type, handler, this._withRenderSignal(options));
     }
   }
 
@@ -136,9 +164,9 @@ export default class SWSEApplicationV2 extends HandlebarsApplicationMixin(Applic
         if (target && content.contains(target)) {
           handler(ev, target);
         }
-      }, options);
+      }, this._withRenderSignal(options));
     } else {
-      content.addEventListener(type, handler, options);
+      content.addEventListener(type, handler, this._withRenderSignal(options));
     }
   }
 
