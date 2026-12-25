@@ -33,7 +33,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-041 | P1 | CONFIRMED | Vehicles are listed in the Store but cannot be bought | 1 | Owner decision |
 | FC-051 | P1 | CONFIRMED | Droid character creation stops at Droid Systems | 1 | Fix |
 | FC-058 | P1 | CONFIRMED | A player cannot read a secret note | 1 | Fix |
-| FC-060 | P1 | CONFIRMED | Paid weapon templates change nothing in play | 1 | Fix |
+| FC-060 | P1 | CONFIRMED | Paid Workbench templates and gear modifications change nothing in play | 1 | Fix |
 | FC-061 | P1 | CONFIRMED | Import NPC always fails with an error | 1 | Fix |
 | FC-062 | P1 | CONFIRMED | Closing a job tied to a faction fails half way | 1 | Fix |
 | FC-066 | P1 | CONFIRMED | The full codebreaker, the Asset Bay, the Droid Garage and the Shipyard are dead when opened on a sheet | 3 | Fix |
@@ -54,6 +54,9 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-107 | P1 | CONFIRMED | Saved Biography text comes back as an empty box, and typing in the box erases it | 1 | Fix |
 | FC-110 | P1 | CONFIRMED | Save on a published ship's sheet is always refused, and says nothing | 1 | Fix |
 | FC-114 | P1 | CONFIRMED | Active effects count twice after a reload or a Refresh, until the character next changes | 1 | Fix |
+| FC-122 | P1 | CONFIRMED | Stripping a weapon or armor gives the extra upgrade slot and never applies the penalty | 0 | Fix |
+| FC-123 | P1 | CONFIRMED | Damage crystals add no damage to a lightsaber | 1 | Fix |
+| FC-124 | P1 | CONFIRMED | An existing lightsaber cannot be selected for changes in the Workbench | 0 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -512,7 +515,7 @@ The Force Point service refuses spending whose rule is not certified. That lock 
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** List every uncertified spender.
 
-### FC-060 (P1, CONFIRMED): Paid weapon templates change nothing in play
+### FC-060 (P1, CONFIRMED): Paid Workbench templates and gear modifications change nothing in play
 
 The Workbench charges for the template and keeps it on the weapon, but the attack bonus, damage and draw cost stay the same. The two fields written for Quick Draw and Eriadun Coating are read nowhere, and no combat code reads the list of applied templates.
 
@@ -524,7 +527,7 @@ The Workbench charges for the template and keeps it on the weapon, but the attac
 - **Failure boundary:** Payment and saving work. No later system uses the result.
 - **Cause:** CONFIRMED ROOT CAUSE: values written with no reader. A comment calls them a placeholder.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Templates other than Quick Draw were read, not bought. Modifications are different: they say openly that their effects are not automated.
+- **Still to examine:** Every template on a blaster, armor and an energy shield, every structural change on a blaster, vibroblade and armor, and the gear modifications tried were paid for with no change in play. Modifications the GM installs are different: they say their effects are not automated.
 
 ### FC-061 (P1, CONFIRMED): Import NPC always fails with an error
 
@@ -1380,6 +1383,48 @@ The implant should work only while installed and active. With it in the inventor
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Which other items have those words.
 
+### FC-122 (P1, CONFIRMED): Stripping a weapon or armor gives the extra upgrade slot and never applies the penalty
+
+Strip Damage, Strip Design, Strip Defensive Material and Strip Joint Protection charge credits and add an upgrade slot. The weapon keeps its full damage die and nothing else on the item changes.
+
+- **Done and seen:** Strip Damage on a Blaster Pistol: 250 credits, upgrade slots 0/1 becomes 0/2, damage unchanged.
+- **Where:** `scripts/apps/customization/item-customization-workbench.js:3710-3720`, `scripts/engine/customization/structural-change-engine.js:150-197`
+- **Affected functions and activities:** EQP-customize
+- **Kind:** RULES RESOLUTION
+- **Who and where:** Owner or GM, Workbench Structural tab, weapons and armor
+- **Failure boundary:** The choice and the slot are saved. The item is never changed.
+- **Cause:** CONFIRMED ROOT CAUSE: the Workbench saves only a note on the item. The engine that lowers the damage die and applies the other penalties is used by a different path.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Increase Size was also charged with no change to weight or size. Which printed penalties each strip carries was not re-checked here.
+
+### FC-123 (P1, CONFIRMED): Damage crystals add no damage to a lightsaber
+
+A lightsaber built with a Sigil Crystal (+2 damage) deals the same 2d8+4 as one with the standard crystal, also after attuning. A Kathracite Crystal adds its +1 attack after attuning but not its damage reduction.
+
+- **Done and seen:** Build with a Sigil Crystal, attune, compare damage.
+- **Where:** `scripts/engine/combat/combat-stat-rules.js:643-690`
+- **Affected functions and activities:** EQP-lightsaber, J-29
+- **Kind:** DOWNSTREAM INTEGRATION
+- **Who and where:** Owner of a self-built lightsaber
+- **Failure boundary:** The modifiers are copied onto the lightsaber. Only the attack side reads them.
+- **Cause:** CONFIRMED ROOT CAUSE: the single reader of a weapon's modifiers in combat takes attack bonuses and skips every other kind.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Krayt Dragon Pearl (+3) has the same kind of record; its build roll failed, so it was not rolled. Reroll and damage type crystals were not tried.
+
+### FC-124 (P1, CONFIRMED): An existing lightsaber cannot be selected for changes in the Workbench
+
+Clicking an owned lightsaber in the list leaves the screen on Construct New Blade, with Forge Lightsaber as the only button, for the player and the GM. Its crystal and hilt cannot be changed.
+
+- **Done and seen:** Own a self-built lightsaber, open Workbench > Lightsaber, click it.
+- **Where:** `scripts/ui/shell/WorkbenchSurfaceAdapter.js:246-258`, `scripts/apps/customization/item-customization-workbench.js:458`
+- **Affected functions and activities:** EQP-lightsaber
+- **Kind:** CONTEXT PROPAGATION
+- **Who and where:** Owner and GM, Workbench opened inside the sheet
+- **Failure boundary:** The click is made. The redraw drops the selection.
+- **Cause:** CONFIRMED ROOT CAUSE: the sheet keeps the selected item number but not the selected lightsaber, and each redraw sets the lightsaber selection from that other field.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Other ways of opening the Workbench on one lightsaber, such as from its item window, were not tried.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -1396,9 +1441,9 @@ The implant should work only while installed and active. With it in the inventor
 | RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |
 | RC-11 Templates and calls that do not match Foundry v13 | FC-034, FC-036, FC-038, FC-057, FC-061 |
 | RC-12 Code calls or reads something that does not exist | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
-| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118, FC-120 |
-| RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068, FC-119 |
+| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118, FC-120, FC-123 |
+| RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068, FC-119, FC-122 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097 |
 | RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115 |
-| RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108 |
+| RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108, FC-124 |
 | RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094 |

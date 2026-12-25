@@ -99,5 +99,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-130 | J-68 | custom ship | owning player | Vehicle sheet: Save | PARTIALLY_COMPLETE | Name saved; hit points go back to the old number | CONTEXT_PERSISTENCE_FAILURE | FC-111 |
 | C-131 | J-50 | character | player to player | Messenger: Ship / Droid | BLOCKED_BY_MISSING_UI | No ship is listed. Behind that, the ship moves, but the seller keeps control of it | CONTEXT_CHECKOUT_MISSING | FC-026, FC-117 |
 | C-132 | J-21 | character with a miss, damage or parry talent | owning player | Chat card: None | BLOCKED_BY_MISSING_UI | The reaction is never offered | CONTEXT_ENTRY_MISSING | FC-119 |
+| C-134 | J-28 | character | owning player and GM | Workbench: Lightsaber list | BLOCKED_BY_MISSING_ENGINE | The selection is dropped; only Forge is offered | CONTEXT_FINALIZATION_MISSING | FC-124 |
 
 One repair should serve every route that shares a finding. No second Store, relay or stance panel is needed.

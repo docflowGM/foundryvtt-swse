@@ -3966,6 +3966,35 @@
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": []
+  },
+  {
+   "contextId": "C-134",
+   "journeyId": "J-28",
+   "actorType": "character",
+   "actingUserRole": "owning player and GM",
+   "entryApplication": "Workbench",
+   "entryControl": "Lightsaber list",
+   "launchedApplication": "Workbench",
+   "payingActor": "character",
+   "receivingActor": "owned lightsaber",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "The selection is dropped; only Forge is offered",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-124"
+   ],
+   "canonicalWorkflow": "Upgrade a weapon at the Workbench",
+   "transactionAuthority": [
+    "scripts/apps/customization/item-customization-workbench.js"
+   ],
+   "expectedFinalState": "Paid once, kept, and used in combat",
+   "requiredApproval": "GM installs modifications",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Own a self-built lightsaber, open Workbench > Lightsaber, click it."
+   ]
   }
  ]
 }

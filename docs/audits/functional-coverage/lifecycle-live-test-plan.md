@@ -141,6 +141,9 @@ What to do, and what you will see if the finding is right. Where no steps were w
 | FC-119 | P2 | Give a character Retaliation Jab. An enemy misses with an unarmed attack. The card has no Retaliation Jab button. | Five reaction talents are never offered |  |  |  |  |
 | FC-120 | P2 | Install and activate a Cardio Implant, compare maximum hit points: 50 and 50. | The Cardio Implant does not add its 5 hit points |  |  |  |  |
 | FC-121 | P3 | Put the implant in the inventory, leave it uninstalled, poison the character: immune. | Carrying a Bio-Stabilizer Implant gives poison immunity without installing it |  |  |  |  |
+| FC-122 | P1 | Strip Damage on a Blaster Pistol: 250 credits, upgrade slots 0/1 becomes 0/2, damage unchanged. | Stripping a weapon or armor gives the extra upgrade slot and never applies the penalty |  |  |  |  |
+| FC-123 | P1 | Build with a Sigil Crystal, attune, compare damage. | Damage crystals add no damage to a lightsaber |  |  |  |  |
+| FC-124 | P1 | Own a self-built lightsaber, open Workbench > Lightsaber, click it. | An existing lightsaber cannot be selected for changes in the Workbench |  |  |  |  |
 
 ## Every function
 

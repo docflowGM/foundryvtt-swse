@@ -155,14 +155,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/customization/item-customization-workbench.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Template bought once and kept. GM installs a modification for 3,000 credits. Refusals cost nothing. |
+| Success | Every template, structural change and gear modification offered for the sample items was bought and compared. GM installs a modification for 3,000 credits. Refusals cost nothing. |
 | Refusal | Refused and nothing changed |
 | Cancel | Cancel changed nothing |
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 2 test files run its authority, 7 only read its source |
-| Still open | The template has no effect in combat. Modification effects are openly left to the GM. |
-| Findings | FC-040, FC-060, FC-106 |
+| Still open | No bought template or modification changes play. Stripping grants a slot without its penalty. |
+| Findings | FC-040, FC-060, FC-106, FC-122 |
 
 ## EQP-lightsaber: Build, colour and attune a lightsaber
 
@@ -175,11 +175,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/crafting/lightsaber-construction-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Built, paid and added, then attuned for one Force Point. |
+| Success | Built with a chosen crystal, paid, attuned for one Force Point; an attack crystal then counts. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 3 test files run its authority, 0 only read its source |
-| Still open | Works from the Workbench. The Gear and Force tab buttons never appear. |
-| Findings | none |
+| Still open | Damage crystals add nothing, and an owned lightsaber cannot be selected for changes. The Gear and Force tab buttons never appear. |
+| Findings | FC-123, FC-124 |

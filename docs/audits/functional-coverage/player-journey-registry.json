@@ -1440,7 +1440,7 @@
    ],
    "evidenceLevel": 3,
    "evidence": [
-    "EQP-customize: Template bought once and kept. GM installs a modification for 3,000 credits. Refusals cost nothing."
+    "EQP-customize: Every template, structural change and gear modification offered for the sample items was bought and compared. GM installs a modification for 3,000 credits. Refusals cost nothing."
    ],
    "failingStage": "Use in combat",
    "playerExperience": "Pays and sees the template on the weapon, but attack, damage and draw cost do not change",
@@ -1460,7 +1460,8 @@
     "C-13",
     "C-14",
     "C-58",
-    "C-59"
+    "C-59",
+    "C-134"
    ]
   },
   {
@@ -1492,14 +1493,18 @@
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "EQP-lightsaber: Built, paid and added, then attuned for one Force Point."
+    "EQP-lightsaber: Built with a chosen crystal, paid, attuned for one Force Point; an attack crystal then counts."
    ],
-   "failingStage": null,
-   "playerExperience": "Completes from the Workbench",
-   "confirmedBroken": [],
+   "failingStage": "Use in combat",
+   "playerExperience": "Builds and attunes. Damage crystals add nothing",
+   "confirmedBroken": [
+    "FC-123"
+   ],
    "unverified": "Why the Gear and Force tab buttons never appear",
-   "reproduction": [],
-   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "reproduction": [
+    "Build with a Sigil Crystal, attune, compare damage."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
    "contexts": [
     "C-60",
     "C-61"

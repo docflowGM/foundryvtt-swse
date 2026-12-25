@@ -40,7 +40,7 @@ The evidence for phases 2 and 3 comes from a browser emulator that runs the real
 | Routes that cannot finish | [context-specific-transaction-gaps.md](context-specific-transaction-gaps.md) |
 | Each function's evidence | [lifecycle-certification-matrix.md](lifecycle-certification-matrix.md), with traces in `lifecycle-traces/` |
 | Every way in, and whether it works | [entry-point-inventory.md](entry-point-inventory.md) |
-| All 121 defects | [lifecycle-defects.md](lifecycle-defects.md) |
+| All 124 defects | [lifecycle-defects.md](lifecycle-defects.md) |
 | What to test in Foundry, most important first | [lifecycle-live-test-plan.md](lifecycle-live-test-plan.md); then by [journey](player-journey-live-test-plan.md) and by [route](contextual-live-test-checklist.md) |
 | Totals, and which functions to resume with | [lifecycle-certification-summary.md](lifecycle-certification-summary.md) |
 

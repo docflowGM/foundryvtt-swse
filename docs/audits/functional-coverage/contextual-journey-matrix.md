@@ -4,7 +4,7 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-133 routes were recorded for 44 activities. 38 finish. Routes nobody tried are marked level 1 or are not listed; this is not every possible combination.
+134 routes were recorded for 44 activities. 38 finish. Routes nobody tried are marked level 1 or are not listed; this is not every possible combination.
 
 | Route | Activity | Acting as | User | Way in | Opens | Status | Level | What happened | Findings |
 |---|---|---|---|---|---|---|---|---|---|
@@ -141,6 +141,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-131 | J-50 Give an item or asset to another character | character | player to player | Messenger: Ship / Droid | Trade Console for the GM | BLOCKED_BY_MISSING_UI | 3 | No ship is listed. Behind that, the ship moves, but the seller keeps control of it | FC-026, FC-117 |
 | C-132 | J-21 React to an attack | character with a miss, damage or parry talent | owning player | Chat card: None | None | BLOCKED_BY_MISSING_UI | 3 | The reaction is never offered | FC-119 |
 | C-133 | J-38 Fly a ship through a turn | ship entering a mined square | GM | Vehicle > Stats: Resolve entry | None | INTEGRATION_VERIFIED_COMPLETE | 3 | The mine goes off once and both ships lose hit points. The round was supplied by the test, because of FC-081 |  |
+| C-134 | J-28 Upgrade a weapon at the Workbench | character | owning player and GM | Workbench: Lightsaber list | Workbench | BLOCKED_BY_MISSING_ENGINE | 3 | The selection is dropped; only Forge is offered | FC-124 |
 
 ## Summary answers
 
@@ -157,7 +158,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Works for the GM, not players | Drawing weapons, applying damage, resting to recover Force powers, building followers, sending credits to the other side |
 | Works for NPCs, not characters | None found |
 | Vehicle and droid gaps | Shipyard, Droid Garage, buying a vehicle, turn controls, ship weapons, droid weapons |
-| Cannot be finished | C-06, C-09, C-10, C-11, C-13, C-14, C-15, C-16, C-17, C-18, C-20, C-21, C-23, C-24, C-25, C-26, C-28, C-30, C-31, C-32, C-34, C-36, C-38, C-44, C-46, C-48, C-49, C-55, C-57, C-61, C-65, C-66, C-67, C-68, C-69, C-71, C-72, C-74, C-75, C-76, C-77, C-78, C-80, C-88, C-89, C-90, C-91, C-94, C-96, C-97, C-98, C-99, C-100, C-101, C-105, C-106, C-107, C-108, C-111, C-112, C-113, C-115, C-117, C-120, C-121, C-122, C-124, C-125, C-126, C-127, C-128, C-129, C-131, C-132 |
+| Cannot be finished | C-06, C-09, C-10, C-11, C-13, C-14, C-15, C-16, C-17, C-18, C-20, C-21, C-23, C-24, C-25, C-26, C-28, C-30, C-31, C-32, C-34, C-36, C-38, C-44, C-46, C-48, C-49, C-55, C-57, C-61, C-65, C-66, C-67, C-68, C-69, C-71, C-72, C-74, C-75, C-76, C-77, C-78, C-80, C-88, C-89, C-90, C-91, C-94, C-96, C-97, C-98, C-99, C-100, C-101, C-105, C-106, C-107, C-108, C-111, C-112, C-113, C-115, C-117, C-120, C-121, C-122, C-124, C-125, C-126, C-127, C-128, C-129, C-131, C-132, C-134 |
 | No safe route to the GM | Sales, approval purchases, Force rest, drawing a weapon |
 | Causes behind most of it | No player-to-GM route (RC-1), the sheet dropping repeated data (RC-7), published records missing a field (RC-8) |
 
@@ -165,7 +166,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Kind | Routes |
 |---|---|
-| CONTEXT_FINALIZATION_MISSING | 26 |
+| CONTEXT_FINALIZATION_MISSING | 27 |
 | CONTEXT_PERMISSION_FAILURE | 12 |
 | CONTEXT_ENTRY_MISSING | 10 |
 | CONTEXT_LEGACY_ROUTE | 9 |

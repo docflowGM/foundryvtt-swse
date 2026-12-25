@@ -12,14 +12,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Run and outcome checked (level 2) | 40 | 138 |
 | Also checked across systems (level 3) | 98 | 138 |
 | Live in Foundry (level 4) | 0 | 138 |
-| Functions where a defect was demonstrated | 89 | 138 |
-| Run with no defect found | 49 | 138 |
-| New defects, confirmed | 96 | 101 |
-| New defects, not certain until tested live | 5 | 101 |
+| Functions where a defect was demonstrated | 90 | 138 |
+| Run with no defect found | 48 | 138 |
+| New defects, confirmed | 99 | 104 |
+| New defects, not certain until tested live | 5 | 104 |
 | Functions with a step still open | 95 | 138 |
-| Player functions without a proven finish | 90 | 121 |
+| Player functions without a proven finish | 91 | 121 |
 | GM functions without a proven finish | 75 | 96 |
-| Called ready in phase 1, defect found now | 73 | 112 |
+| Called ready in phase 1, defect found now | 74 | 112 |
 | Not yet verified in Foundry | 138 | 138 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
@@ -57,7 +57,8 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **EQP-activate** Activate items and shields; set fire mode, configuration and power source: FC-026, FC-083
 - **EQP-reload** Reload a weapon: FC-086
 - **EQP-implants** Install, activate and tag implants: FC-026, FC-120, FC-121
-- **EQP-customize** Modify an item in the Workbench: FC-040, FC-060, FC-106
+- **EQP-customize** Modify an item in the Workbench: FC-040, FC-060, FC-106, FC-122
+- **EQP-lightsaber** Build, colour and attune a lightsaber: FC-123, FC-124
 - **SKL-roll** Roll a skill check: FC-046, FC-093
 - **SKL-use** Use a trained or special skill use: FC-026, FC-090, FC-093
 - **SKL-custom** Add, roll and delete custom skills: FC-087

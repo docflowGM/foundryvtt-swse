@@ -4,24 +4,24 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-**13 of 68 activities were completed from start to finish.** 29 cannot be completed in the form most people would try, 26 work only for some people or cases, and 0 are not proven either way.
+**12 of 68 activities were completed from start to finish.** 29 cannot be completed in the form most people would try, 27 work only for some people or cases, and 0 are not proven either way.
 
 | Question | Answer |
 |---|---|
 | 1. How many activities exist? | 68 |
 | 2. How many have a path traced from start to finish? | 68 were followed by running at least one step; 0 were only read from button to authority |
-| 3. How many were tested by running them? | 68 in part, 13 completely |
+| 3. How many were tested by running them? | 68 in part, 12 completely |
 | 4. How many are verified live? | 0 |
-| 5. How many have a known blocker? | 29 blocked or broken, 26 partly |
+| 5. How many have a known blocker? | 29 blocked or broken, 27 partly |
 | 6. How many lack a legitimate way to finish? | 29 |
 | 7. Which look successful but are not? | Damage applied by a player (FC-001), a Force power on an enemy (FC-029), Workbench Apply with nothing chosen (FC-040), a paid weapon template (FC-060), intel released while GM only (FC-065). Combat feature activation does the reverse: it reports failure after the effect was added (FC-034) |
 | 8. Which need the GM in an unsupported way? | Drawing weapons, resting to recover Force powers and healing others: the GM must open the player's sheet, and the player has no request button. Approvals, sales and droid or follower creation need a changed Foundry permission or the GM doing it instead |
 | 9. Which connections are incomplete? | See `player-journey-cross-system-gaps.md` |
-| 10. Which causes matter most? | Player clients have no route for changes that need a GM (16 activities); A refusal or a switched-off rule is not explained (15 activities); The system refuses or breaks its own save (10 activities); The sheet removes data the templates need (9 activities) |
+| 10. Which causes matter most? | Player clients have no route for changes that need a GM (16 activities); A refusal or a switched-off rule is not explained (15 activities); A value is written and paid for, but nothing reads it (10 activities); The system refuses or breaks its own save (10 activities) |
 
 ## Completed
 
-J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; J-07 Earn experience; J-08 Track hit points and condition; J-10 Spend and regain Force Points; J-24 Start a fight and roll initiative; J-29 Build and attune a lightsaber; J-33 Use a Force power on oneself or a scene; J-46 Buy equipment; J-52 Send and receive messages; J-60 Tell the players something; J-65 Run a skill challenge
+J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; J-07 Earn experience; J-08 Track hit points and condition; J-10 Spend and regain Force Points; J-24 Start a fight and roll initiative; J-33 Use a Force power on oneself or a scene; J-46 Buy equipment; J-52 Send and receive messages; J-60 Tell the players something; J-65 Run a skill challenge
 
 ## Blocked or only partly working, most important first
 
@@ -51,6 +51,7 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-22 Grapple or affect another creature | player | P1 | Write to target | Refused on a creature they do not own. In a fight Grapple stops with an error first (FC-003, FC-086) |
 | J-26 Reload a weapon | player | P1 | Spend the action | Works outside a fight with tracking on. In a fight it fails and the weapon stays as it was (FC-086) |
 | J-28 Upgrade a weapon at the Workbench | player | P1 | Use in combat | Pays and sees the template on the weapon, but attack, damage and draw cost do not change (FC-040, FC-060, FC-106) |
+| J-29 Build and attune a lightsaber | player | P1 | Use in combat | Builds and attunes. Damage crystals add nothing (FC-123) |
 | J-32 Treat another character's injury | player | P1 | After the roll | The check succeeds and nothing follows: no healing and no Medpac used, for player and GM. Surgery, Revivify and treating disease end the same way (FC-090, FC-003) |
 | J-34 Use a damaging Force power on an enemy | player | P1 | Write to target | Loses the power, enemy unhurt (FC-003, FC-029) |
 | J-37 Crew a ship and act from a station | player | P1 | Attack on a ship | Assigning, firing, damage and torpedoes work through to the target. A shot at a ship is checked against the wrong defense (FC-005, FC-053, FC-078) |
