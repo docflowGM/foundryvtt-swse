@@ -180,3 +180,47 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-172 | Start a fight and roll initiative | droid | owning player | Sheet: Roll Initiative | Order set in the tracker |  |  |  |
 | C-173 | Earn experience | droid | owning player | Overview tab: Add XP | New total kept, level-up offered |  |  |  |
 | C-174 | Start a fight and roll initiative | follower, NPC, ship | player or GM | Their sheets: None | Order set in the tracker |  |  |  |
+| C-175 | Stop creation and come back later | character | owning player | Home: Training tile | The same draft reopens at the same step |  |  |  |
+| C-176 | Stop creation and come back later | droid | owning player | Sheet: Reset | The same draft reopens at the same step |  |  |  |
+| C-177 | Gain Force powers, techniques, secrets or maneuvers | character | owning player | Level-up: Force and maneuver steps | The new item is owned and usable |  |  |  |
+| C-178 | Spend and regain Force Points | character | owning player | Overview tab: Spend, Gain | Count correct and kept |  |  |  |
+| C-179 | Spend a Destiny Point | any | player and GM | None: None | Point spent and its effect applied |  |  |  |
+| C-180 | Set temporary hit points, languages or Dark Side | character | owning player | None: Temporary hit points, languages | Values kept |  |  |  |
+| C-181 | Set temporary hit points, languages or Dark Side | character | GM | Overview tab: Dark Side Score | Values kept |  |  |  |
+| C-182 | Apply damage to a target | any | GM | Damage card: Apply | Target loses hit points once |  |  |  |
+| C-183 | Apply damage to a target | any | player | Damage card: Apply | Target loses hit points once |  |  |  |
+| C-184 | Grapple or affect another creature | character | owning player | Combat tab: Grapple and target effects | Target carries the effect |  |  |  |
+| C-185 | Suffer poison or ongoing damage | any | GM client, automatic | Combat tracker: Next turn | Damage each turn until treated |  |  |  |
+| C-186 | Wear armor and use a shield | character | owning player | Gear tab: Wear armor | Defense and shield rating used when hit |  |  |  |
+| C-187 | Wear armor and use a shield | droid | owning player | Gear tab: Wear armor | Defense and shield rating used when hit |  |  |  |
+| C-188 | Wear armor and use a shield | NPC | GM | Gear tab: Wear armor | Defense and shield rating used when hit |  |  |  |
+| C-189 | Wear armor and use a shield | follower | owning player | Gear tab: Wear armor | Defense and shield rating used when hit |  |  |  |
+| C-190 | Wear armor and use a shield | character | owning player | Gear tab: Activate a shield | Defense and shield rating used when hit |  |  |  |
+| C-191 | Reload a weapon | character | owning player | Combat tab: Reload outside a fight | Ammunition full, action spent |  |  |  |
+| C-192 | Reload a weapon | character | owning player | Combat tab: Reload in a fight | Ammunition full, action spent |  |  |  |
+| C-193 | Install an implant | character | owning player | Gear tab: Install an implant | Installed and its effect counted |  |  |  |
+| C-194 | Install an implant | droid | owning player | Gear tab: Install an implant | Installed and its effect counted |  |  |  |
+| C-195 | Install an implant | follower | owning player | Gear tab: Install an implant | Installed and its effect counted |  |  |  |
+| C-196 | Install an implant | NPC | GM | Gear tab: Install an implant | Installed and its effect counted |  |  |  |
+| C-197 | Roll a skill or ability check | character | owning player | Skills tab: Roll a skill | Correct total in chat |  |  |  |
+| C-198 | Roll a skill or ability check | droid | owning player | Skills tab: Roll a skill | Correct total in chat |  |  |  |
+| C-199 | Roll a skill or ability check | follower | owning player | Stats tab: Roll a skill | Correct total in chat |  |  |  |
+| C-200 | Roll a skill or ability check | NPC | GM | Stats tab: Roll a skill | Correct total in chat |  |  |  |
+| C-201 | Use a Force power on oneself or a scene | character | owning player | Force tab: Use | Check rolled, power spent |  |  |  |
+| C-202 | Import a vehicle | vehicle | GM | Vehicle sheet: Import Vehicle | Actor created |  |  |  |
+| C-203 | Turn a stock droid into a playable one | published droid | GM | None: None | Playable droid with its systems |  |  |  |
+| C-204 | Buy something that needs approval | character | owning player | Store: Goods that need approval | GM approves, item delivered |  |  |  |
+| C-205 | Send and receive messages | character | owning player | Home: Messenger tile | Both sides see it |  |  |  |
+| C-206 | Send and receive messages | droid | owning player | Home: Messenger tile | Both sides see it |  |  |  |
+| C-207 | Send and receive messages | follower | owning player | Home: Messenger tile | Both sides see it |  |  |  |
+| C-208 | Send and receive messages | NPC | GM | Home: Messenger tile | Both sides see it |  |  |  |
+| C-209 | Talk to a mentor | character | owning player | Sheet: Mentor | Advice shown, mentor changed |  |  |  |
+| C-210 | Tell the players something | any | GM | Datapad: Bulletin | Players see it on Home |  |  |  |
+| C-211 | Set house rules and world settings | world | GM | Datapad: House Rules, Settings | Rule changes play |  |  |  |
+| C-212 | Run a skill challenge | party | GM | Datapad: Skill Challenges | Tracked to success or failure |  |  |  |
+| C-213 | Take a job and get paid | party | GM | Datapad > Job Board: Mark Claimed, Active, Ready to Pay, Paid | Objectives approved, credits paid once |  |  |  |
+| C-214 | Take a job and get paid | party | GM | None: the status change run directly: Claimed to Paid with a faction | Objectives approved, credits paid once |  |  |  |
+| C-215 | Gain and build a follower | minion | owning player | Allies: Sync, Dismiss | Follower owned by the player, linked and usable |  |  |  |
+| C-216 | Crew a ship and act from a station | ship with an added weapon | player and GM | Vehicle > Operations: Fire Weapon | Station held and its action affects the fight |  |  |  |
+| C-217 | Modify a starship | published ship | GM | None: the installation service run directly: Uninstall | System installed, paid for and used |  |  |  |
+| C-218 | Buy equipment | character | owning player | Store: Buy with the GM markup at 50% | Paid once, item delivered, receipt written |  |  |  |

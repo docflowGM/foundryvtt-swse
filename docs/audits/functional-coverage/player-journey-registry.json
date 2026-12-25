@@ -136,14 +136,18 @@
    "name": "Stop creation and come back later",
    "who": "player",
    "initialEntry": "Home > Training",
-   "applications": [],
+   "applications": [
+    "Creation steps"
+   ],
    "functionIds": [
     "CHR-resume"
    ],
    "authorities": [
     "scripts/apps/progression-framework/shell/chargen-persistence.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "The same draft reopens at the same step",
    "stateChanges": [],
@@ -166,8 +170,11 @@
    "unverified": "Closing Foundry itself",
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
-   "routeCompletion": "ONE_WAY_TESTED",
-   "contexts": []
+   "routeCompletion": "ALL_TESTED_ROUTES",
+   "contexts": [
+    "C-175",
+    "C-176"
+   ]
   },
   {
    "journeyId": "J-03",
@@ -222,7 +229,7 @@
     "Open the tile on an NPC and complete the steps: Finish does not produce a character."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-44",
     "C-57"
@@ -323,7 +330,9 @@
    "name": "Gain Force powers, techniques, secrets or maneuvers",
    "who": "player",
    "initialEntry": "Level-up steps",
-   "applications": [],
+   "applications": [
+    "Level-up steps"
+   ],
    "functionIds": [
     "PRG-force-powers",
     "PRG-force-secrets",
@@ -336,7 +345,9 @@
     "scripts/apps/progression-framework/steps/force-technique-step.js",
     "scripts/apps/progression-framework/steps/starship-maneuver-step.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "The new item is owned and usable",
    "stateChanges": [],
@@ -367,8 +378,10 @@
     "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-177"
+   ]
   },
   {
    "journeyId": "J-06",
@@ -418,7 +431,7 @@
     "On Kira's sheet: no token, nothing; Bolla's token selected, the tree is saved on Bolla; own token, it opens and saves as \"pending GM approval\", but the Talents tab does not list it."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-90",
     "C-121",
@@ -572,7 +585,7 @@
     "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-106"
    ]
@@ -589,7 +602,9 @@
    "authorities": [
     "scripts/governance/actor-engine/actor-engine.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Count correct and kept",
    "stateChanges": [],
@@ -612,8 +627,10 @@
    "unverified": null,
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
-   "routeCompletion": "ONE_WAY_TESTED",
-   "contexts": []
+   "routeCompletion": "ALL_RECORDED_ROUTES",
+   "contexts": [
+    "C-178"
+   ]
   },
   {
    "journeyId": "J-11",
@@ -627,7 +644,9 @@
    "authorities": [
     "scripts/apps/destiny-spending-dialog.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Point spent and its effect applied",
    "stateChanges": [
@@ -652,8 +671,10 @@
    "unverified": null,
    "reproduction": [],
    "classification": "BLOCKED_BY_MISSING_UI",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "NO_ROUTE_EXISTS",
+   "contexts": [
+    "C-179"
+   ]
   },
   {
    "journeyId": "J-12",
@@ -670,7 +691,10 @@
     "scripts/engine/HP/bonus-hp-pool.js",
     "scripts/governance/actor-engine/actor-engine.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner",
+    "GM"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Values kept",
    "stateChanges": [],
@@ -699,8 +723,11 @@
     "Search for callers: only the definition."
    ],
    "classification": "BLOCKED_BY_MISSING_UI",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-180",
+    "C-181"
+   ]
   },
   {
    "journeyId": "J-13",
@@ -747,7 +774,7 @@
     "Open any sheet and click the minus button, then double-click the top edge."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-113",
     "C-114"
@@ -929,7 +956,10 @@
     "scripts/combat/damage-system.js",
     "scripts/engine/combat/threshold-engine.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "GM",
+    "Owner of the target"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Target loses hit points once",
    "stateChanges": [
@@ -960,8 +990,11 @@
     "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-182",
+    "C-183"
+   ]
   },
   {
    "journeyId": "J-18",
@@ -1006,7 +1039,7 @@
     "GM opens a Viper probe droid: the Combat tab offers only an unarmed attack. In the Garage all 108 Install buttons are disabled with no explanation."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_EXISTS",
    "contexts": [
     "C-26"
    ]
@@ -1056,7 +1089,7 @@
     "Set the stance as the button does, then read the Reflex an attacker must beat: 19 before and after."
    ],
    "classification": "BLOCKED_BY_MISSING_UI",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_EXISTS",
    "contexts": [
     "C-31"
    ]
@@ -1127,7 +1160,7 @@
     "Skills > Stealth with a natural 1: total 6, \"Success\"."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-30",
     "C-77",
@@ -1187,7 +1220,9 @@
    "name": "Grapple or affect another creature",
    "who": "player",
    "initialEntry": "Combat tab",
-   "applications": [],
+   "applications": [
+    "Roll window"
+   ],
    "functionIds": [
     "CMB-grapple",
     "CMB-target-effects"
@@ -1197,7 +1232,9 @@
     "scripts/engine/combat/grapple-state-engine.js",
     "scripts/engine/combat/combat-target-effect-adapter.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner of the target"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Target carries the effect",
    "stateChanges": [],
@@ -1228,8 +1265,10 @@
     "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
    ],
    "classification": "BLOCKED_BY_PERMISSIONS",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-184"
+   ]
   },
   {
    "journeyId": "J-23",
@@ -1245,7 +1284,9 @@
     "scripts/engine/combat/recurring-damage-engine.js",
     "scripts/engine/poison/poison-engine.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "GM"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Damage each turn until treated",
    "stateChanges": [
@@ -1273,8 +1314,10 @@
    "unverified": null,
    "reproduction": [],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-185"
+   ]
   },
   {
    "journeyId": "J-24",
@@ -1313,7 +1356,7 @@
    "unverified": "Reload",
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
-   "routeCompletion": "SOME_ROUTES",
+   "routeCompletion": "ALL_TESTED_ROUTES",
    "contexts": [
     "C-168",
     "C-170",
@@ -1334,7 +1377,9 @@
    "authorities": [
     "scripts/engine/inventory/InventoryEngine.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Defense and shield rating used when hit",
    "stateChanges": [],
@@ -1365,8 +1410,14 @@
     "Energy Shield (SR 5), with FC-026 lifted: Wear, Activate, then 12 energy damage: 50 to 38. The derived shield value is undefined."
    ],
    "classification": "BROKEN_DOWNSTREAM_EFFECT",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-186",
+    "C-187",
+    "C-188",
+    "C-189",
+    "C-190"
+   ]
   },
   {
    "journeyId": "J-26",
@@ -1380,7 +1431,9 @@
    "authorities": [
     "scripts/engine/combat/fire-state-store.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Ammunition full, action spent",
    "stateChanges": [
@@ -1407,8 +1460,11 @@
     "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-191",
+    "C-192"
+   ]
   },
   {
    "journeyId": "J-27",
@@ -1422,7 +1478,9 @@
    "authorities": [
     "scripts/engine/inventory/InventoryEngine.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Installed and its effect counted",
    "stateChanges": [],
@@ -1453,8 +1511,13 @@
     "Put the implant in the inventory, leave it uninstalled, poison the character: immune."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-193",
+    "C-194",
+    "C-195",
+    "C-196"
+   ]
   },
   {
    "journeyId": "J-28",
@@ -1616,7 +1679,7 @@
     "Drag a weapon to the hotbar, target a creature, press it."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-112"
    ]
@@ -1626,7 +1689,9 @@
    "name": "Roll a skill or ability check",
    "who": "both",
    "initialEntry": "Skills tab",
-   "applications": [],
+   "applications": [
+    "Roll window"
+   ],
    "functionIds": [
     "SKL-roll",
     "SKL-browse",
@@ -1641,7 +1706,9 @@
     "scripts/engine/skills/SkillRules.js",
     "scripts/sheets/v2/custom-skills-helpers.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Correct total in chat",
    "stateChanges": [],
@@ -1674,8 +1741,13 @@
     "Skills > Stealth with a natural 1: total 6, \"Success\"."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-197",
+    "C-198",
+    "C-199",
+    "C-200"
+   ]
   },
   {
    "journeyId": "J-32",
@@ -1721,7 +1793,7 @@
     "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
    ],
    "classification": "BROKEN_DOWNSTREAM_EFFECT",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-36",
     "C-117"
@@ -1732,7 +1804,9 @@
    "name": "Use a Force power on oneself or a scene",
    "who": "player",
    "initialEntry": "Force tab",
-   "applications": [],
+   "applications": [
+    "Roll window"
+   ],
    "functionIds": [
     "FRC-use",
     "FRC-maintain"
@@ -1741,7 +1815,9 @@
     "scripts/engine/force/force-executor.js",
     "scripts/engine/force/force-power-maintenance.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Check rolled, power spent",
    "stateChanges": [],
@@ -1766,8 +1842,10 @@
    "unverified": "Maintain and End",
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
-   "routeCompletion": "ONE_WAY_TESTED",
-   "contexts": []
+   "routeCompletion": "ALL_RECORDED_ROUTES",
+   "contexts": [
+    "C-201"
+   ]
   },
   {
    "journeyId": "J-34",
@@ -1812,7 +1890,7 @@
     "Player uses Force Lightning on an NPC: rolled 26, \"Failed to apply damage\", NPC hit points unchanged, power spent."
    ],
    "classification": "BROKEN_TRANSACTION",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-32"
    ]
@@ -1933,7 +2011,7 @@
     "Start an alchemy project: refused, nothing spent."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-80",
     "C-164",
@@ -2002,7 +2080,8 @@
     "C-27",
     "C-45",
     "C-85",
-    "C-110"
+    "C-110",
+    "C-216"
    ]
   },
   {
@@ -2187,7 +2266,7 @@
     "Vehicle > Stats, choose a system, Begin installation as the player, or install instantly as the GM with a reason. Nothing is charged."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-18",
     "C-68",
@@ -2196,7 +2275,8 @@
     "C-100",
     "C-120",
     "C-152",
-    "C-153"
+    "C-153",
+    "C-217"
    ]
   },
   {
@@ -2245,7 +2325,7 @@
     "Player completes all six follower steps and confirms: \"Follower creation failed: Failed to create follower actor\". The GM completes the same steps and the player owns the result."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-10",
     "C-148"
@@ -2263,7 +2343,9 @@
    "authorities": [
     "scripts/engine/import/vehicle-import-engine.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "GM"
+   ],
    "gmParticipation": "GM only",
    "expectedFinalState": "Actor created",
    "stateChanges": [],
@@ -2286,8 +2368,10 @@
    "unverified": null,
    "reproduction": [],
    "classification": "BLOCKED_BY_MISSING_UI",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "NO_ROUTE_EXISTS",
+   "contexts": [
+    "C-202"
+   ]
   },
   {
    "journeyId": "J-43",
@@ -2405,7 +2489,7 @@
     "Perception 4 to 14 after installing the YV Sensor Package, described as only for detecting Yuuzhan Vong. Use Computer 3 to 8 to 13 after the two communication systems, each limited to jamming."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-15",
     "C-16",
@@ -2430,7 +2514,9 @@
    "authorities": [
     "scripts/domain/droids/droid-statblock-conversion-service.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "GM"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Playable droid with its systems",
    "stateChanges": [
@@ -2455,8 +2541,10 @@
    "unverified": null,
    "reproduction": [],
    "classification": "BLOCKED_BY_MISSING_UI",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "NO_ROUTE_EXISTS",
+   "contexts": [
+    "C-203"
+   ]
   },
   {
    "journeyId": "J-46",
@@ -2534,7 +2622,8 @@
     "C-92",
     "C-124",
     "C-142",
-    "C-143"
+    "C-143",
+    "C-218"
    ]
   },
   {
@@ -2542,7 +2631,9 @@
    "name": "Buy something that needs approval",
    "who": "player",
    "initialEntry": "Store",
-   "applications": [],
+   "applications": [
+    "Store in the sheet"
+   ],
    "functionIds": [
     "STO-buy",
     "STO-approve"
@@ -2551,7 +2642,9 @@
     "scripts/engine/store/transaction-engine.js",
     "scripts/ui/shell/gm/GMApprovalOperationsService.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "GM approval"
+   ],
    "gmParticipation": "Request is not delivered",
    "expectedFinalState": "GM approves, item delivered",
    "stateChanges": [],
@@ -2581,8 +2674,10 @@
     "Player sells an item with GM approval on: no request is stored and no message appears. With Modify World Settings granted, the GM can approve or deny it and the receipt is correct."
    ],
    "classification": "BLOCKED_BY_GM_HANDOFF",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-204"
+   ]
   },
   {
    "journeyId": "J-48",
@@ -2829,7 +2924,9 @@
    "name": "Send and receive messages",
    "who": "both",
    "initialEntry": "Home > Messenger",
-   "applications": [],
+   "applications": [
+    "Messenger"
+   ],
    "functionIds": [
     "SOC-messages",
     "WLD-receipts"
@@ -2838,7 +2935,9 @@
     "scripts/holonet/subsystems/holonet-messenger-service.js",
     "scripts/ui/chat/chat-interaction-bridge.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Both sides see it",
    "stateChanges": [],
@@ -2868,8 +2967,13 @@
     "Open Messenger as player, then send a call to the GM: badge empty, a direct count says 5, a fresh client shows 5."
    ],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
-   "routeCompletion": "ONE_WAY_TESTED",
-   "contexts": []
+   "routeCompletion": "ALL_TESTED_ROUTES",
+   "contexts": [
+    "C-205",
+    "C-206",
+    "C-207",
+    "C-208"
+   ]
   },
   {
    "journeyId": "J-53",
@@ -2976,11 +3080,13 @@
     "Distribute 2,500 twice: 5,000, 7,500, 10,000. Legacy Direct Pay: 12,500. Award 500 experience twice: 1,000."
    ],
    "classification": "BROKEN_TRANSACTION",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-49",
     "C-66",
-    "C-67"
+    "C-67",
+    "C-213",
+    "C-214"
    ]
   },
   {
@@ -3042,7 +3148,8 @@
     "C-155",
     "C-156",
     "C-157",
-    "C-158"
+    "C-158",
+    "C-215"
    ]
   },
   {
@@ -3050,14 +3157,18 @@
    "name": "Talk to a mentor",
    "who": "player",
    "initialEntry": "Sheet > Mentor",
-   "applications": [],
+   "applications": [
+    "Mentor window"
+   ],
    "functionIds": [
     "SOC-mentor"
    ],
    "authorities": [
     "scripts/ui/shell/MentorSurfaceService.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Advice shown, mentor changed",
    "stateChanges": [
@@ -3085,8 +3196,10 @@
     "Open each window: an empty body."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-209"
+   ]
   },
   {
    "journeyId": "J-57",
@@ -3130,7 +3243,7 @@
    "unverified": null,
    "reproduction": [],
    "classification": "BLOCKED_BY_MISSING_UI",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_EXISTS",
    "contexts": [
     "C-159"
    ]
@@ -3273,14 +3386,18 @@
    "name": "Tell the players something",
    "who": "gm",
    "initialEntry": "Datapad > Bulletin",
-   "applications": [],
+   "applications": [
+    "Bulletin"
+   ],
    "functionIds": [
     "GMT-bulletin"
    ],
    "authorities": [
     "scripts/ui/shell/gm/GMBulletinSurfaceService.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "GM"
+   ],
    "gmParticipation": "GM only",
    "expectedFinalState": "Players see it on Home",
    "stateChanges": [],
@@ -3301,8 +3418,10 @@
    "unverified": null,
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
-   "routeCompletion": "ONE_WAY_TESTED",
-   "contexts": []
+   "routeCompletion": "ALL_RECORDED_ROUTES",
+   "contexts": [
+    "C-210"
+   ]
   },
   {
    "journeyId": "J-61",
@@ -3412,7 +3531,7 @@
     "GM opens any NPC: the name input is blank. Whether saving then blanks the name was not tested."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-24"
    ]
@@ -3469,7 +3588,7 @@
     "Create the importer: \"You must define at least one entry in options.buttons\"."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-75",
     "C-76"
@@ -3489,7 +3608,9 @@
     "scripts/ui/shell/gm/GMHouseRulesSurfaceService.js",
     "scripts/core/settings.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "GM"
+   ],
    "gmParticipation": "GM only",
    "expectedFinalState": "Rule changes play",
    "stateChanges": [],
@@ -3520,22 +3641,28 @@
     "GM: Banned Species = Wookiee. Player: create a character, Species, select Wookiee. It is accepted."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE",
-   "contexts": []
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-211"
+   ]
   },
   {
    "journeyId": "J-65",
    "name": "Run a skill challenge",
    "who": "gm",
    "initialEntry": "Datapad > Skill Challenges",
-   "applications": [],
+   "applications": [
+    "Challenge"
+   ],
    "functionIds": [
     "SKL-challenge"
    ],
    "authorities": [
     "scripts/ui/shell/gm/GMSkillChallengeSurfaceService.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "GM"
+   ],
    "gmParticipation": "GM only",
    "expectedFinalState": "Tracked to success or failure",
    "stateChanges": [],
@@ -3558,8 +3685,10 @@
    "unverified": null,
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
-   "routeCompletion": "ONE_WAY_TESTED",
-   "contexts": []
+   "routeCompletion": "ALL_RECORDED_ROUTES",
+   "contexts": [
+    "C-212"
+   ]
   },
   {
    "journeyId": "J-66",
@@ -3658,7 +3787,7 @@
     "Write a background, reload the page, open the Biography tab: blank. Type \"Chapter four\": the old text is gone from the actor. The same with FC-026 lifted."
    ],
    "classification": "BROKEN_DOWNSTREAM_EFFECT",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-127",
     "C-128"
@@ -3707,7 +3836,7 @@
     "Custom ship at 80 of 80. Edit: Current Hull 60, Save, reload: 80."
    ],
    "classification": "BROKEN_DOWNSTREAM_EFFECT",
-   "routeCompletion": "NO_ROUTE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
     "C-129",
     "C-130"

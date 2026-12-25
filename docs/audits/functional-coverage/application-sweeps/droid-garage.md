@@ -44,3 +44,7 @@ Two origins are now real droids instead of look-alikes:
 - These ran on the engine directly. On the droid sheet the Garage still does not respond (FC-066). Phase 3 found that the Garage works as a separate window, which no button opens.
 
 Still open: a droid finished in character creation, which is not possible today (FC-051); appendage and weapon installs.
+
+## Third pass
+
+- **As its own window**, Install cancels itself after one redraw (FC-138). Nothing opens it that way today.

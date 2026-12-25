@@ -122,5 +122,30 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-166 | J-36 | character | owning player | Alchemy: Cause Mutation | BROKEN_TRANSACTION | The player ticks the GM approval; the project cannot be completed | CONTEXT_PERMISSION_FAILURE | FC-130, FC-129 |
 | C-167 | J-20 | character with a species ability | owning player | Combat tab: Use | BLOCKED_BY_MISSING_ENGINE | An attack roll opens instead of the ability | CONTEXT_DOWNSTREAM_FAILURE | FC-136 |
 | C-174 | J-24 | follower, NPC, ship | player or GM | Their sheets: None | UNKNOWN | No initiative control on these sheets. Foundry's own tracker was not tried |  |  |
+| C-176 | J-02 | droid | owning player | Sheet: Reset | UNKNOWN | Offered on the sheet; not run |  |  |
+| C-177 | J-05 | character | owning player | Level-up: Force and maneuver steps | PARTIALLY_COMPLETE | Powers, techniques and secrets complete; maneuvers can be over-chosen |  | FC-055 |
+| C-179 | J-11 | any | player and GM | None: None | BLOCKED_BY_MISSING_UI | No control exists | CONTEXT_ENTRY_MISSING | FC-009 |
+| C-180 | J-12 | character | owning player | None: Temporary hit points, languages | BLOCKED_BY_MISSING_UI | No control is shown | CONTEXT_ENTRY_MISSING | FC-016, FC-068 |
+| C-183 | J-17 | any | player | Damage card: Apply | BLOCKED_BY_PERMISSIONS | Refused; the card then stays locked for everyone | CONTEXT_PERMISSION_FAILURE | FC-001, FC-003 |
+| C-184 | J-22 | character | owning player | Combat tab: Grapple and target effects | BLOCKED_BY_PERMISSIONS | Refused; in a fight Grapple stops with an error first | CONTEXT_PERMISSION_FAILURE | FC-003, FC-086 |
+| C-185 | J-23 | any | GM client, automatic | Combat tracker: Next turn | PARTIALLY_COMPLETE | Damage and poison run; Sith poison never triggers |  | FC-012 |
+| C-189 | J-25 | follower | owning player | Gear tab: Wear armor | UNKNOWN | Worn and saved; Reflex stayed 17. Whether it should rise for a follower was not established |  |  |
+| C-190 | J-25 | character | owning player | Gear tab: Activate a shield | BROKEN_DOWNSTREAM_EFFECT | Charge spent, damage not absorbed | CONTEXT_DOWNSTREAM_FAILURE | FC-083 |
+| C-192 | J-26 | character | owning player | Combat tab: Reload in a fight | BLOCKED_BY_MISSING_ENGINE | Fails; the weapon stays as it was | CONTEXT_FINALIZATION_MISSING | FC-086 |
+| C-193 | J-27 | character | owning player | Gear tab: Install an implant | PARTIALLY_COMPLETE | Installed; most implants change nothing |  | FC-120 |
+| C-194 | J-27 | droid | owning player | Gear tab: Install an implant | BEHAVIORALLY_SUPPORTED | Installed; its effect was not checked |  |  |
+| C-195 | J-27 | follower | owning player | Gear tab: Install an implant | BEHAVIORALLY_SUPPORTED | Installed; its effect was not checked |  |  |
+| C-196 | J-27 | NPC | GM | Gear tab: Install an implant | BEHAVIORALLY_SUPPORTED | Installed; its effect was not checked |  |  |
+| C-202 | J-42 | vehicle | GM | Vehicle sheet: Import Vehicle | BLOCKED_BY_MISSING_UI | The button is switched off; no other way in | CONTEXT_ENTRY_MISSING | FC-018 |
+| C-203 | J-45 | published droid | GM | None: None | BLOCKED_BY_MISSING_UI | The conversion exists; nothing opens it | CONTEXT_ENTRY_MISSING |  |
+| C-204 | J-47 | character | owning player | Store: Goods that need approval | BLOCKED_BY_GM_HANDOFF | The request never reaches the GM | CONTEXT_PERMISSION_FAILURE | FC-025 |
+| C-206 | J-52 | droid | owning player | Home: Messenger tile | UNKNOWN | Opens as that actor; sending not run |  |  |
+| C-207 | J-52 | follower | owning player | Home: Messenger tile | UNKNOWN | Opens as that actor; sending not run |  |  |
+| C-208 | J-52 | NPC | GM | Home: Messenger tile | UNKNOWN | Opens as that actor; sending not run |  |  |
+| C-209 | J-56 | character | owning player | Sheet: Mentor | PARTIALLY_COMPLETE | Advice shows; eight buttons do nothing |  | FC-006, FC-057 |
+| C-211 | J-64 | world | GM | Datapad: House Rules, Settings | PARTIALLY_COMPLETE | Saved; some rules are read by nothing |  | FC-014, FC-015, FC-116 |
+| C-213 | J-54 | party | GM | Datapad > Job Board: Mark Claimed, Active, Ready to Pay, Paid | BLOCKED_BY_MISSING_ENGINE | Nothing changes and nothing is said | CONTEXT_FINALIZATION_MISSING | FC-140 |
+| C-214 | J-54 | party | GM | None: the status change run directly: Claimed to Paid with a faction | BROKEN_TRANSACTION | Character standing +5; the faction itself stays at 0; a second completion adds nothing | CONTEXT_FINALIZATION_MISSING | FC-062 |
+| C-216 | J-37 | ship with an added weapon | player and GM | Vehicle > Operations: Fire Weapon | BLOCKED_BY_MISSING_ENGINE | Refused without a map, though the screen says it fired | CONTEXT_FINALIZATION_MISSING | FC-142 |
 
 One repair should serve every route that shares a finding. No second Store, relay or stance panel is needed.

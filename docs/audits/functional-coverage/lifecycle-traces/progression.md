@@ -41,8 +41,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 4 test files run its authority, 5 only read its source |
-| Still open | Live check |
-| Findings | none |
+| Still open | Two feats write their bonus twice. |
+| Findings | FC-141 |
 
 ## PRG-feat-choice: Make the choice a feat asks for
 

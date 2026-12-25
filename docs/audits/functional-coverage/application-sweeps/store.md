@@ -42,3 +42,10 @@ The older window opens 600 wide and 9,342 tall with no scrollbar. Its Proceed to
 - **Custom droid, by the GM:** quoted at 200, approved, charged once, created and owned by the player. The builder screen itself was not completed; the request was sent directly.
 
 Still open: used and restricted goods, discounts, one actor paying for another. No restricted goods were found on the first screen.
+
+## Third pass
+
+- **GM markup works:** at 50% a 15 credit club is shown and charged at 23.
+- **A grenade launcher** was bought by a player without any approval step. Whether it should need one depends on the store policy, which was not examined.
+
+Still open: used goods, the approval policy by legality, discounts, one actor paying for another.

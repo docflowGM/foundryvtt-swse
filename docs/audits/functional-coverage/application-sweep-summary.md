@@ -17,18 +17,19 @@ Browser emulator running the real modules. **Nothing here is verified in Foundry
 | [Progression](application-sweeps/progression.md) | Heroic creation; heroic, droid and follower level-up; multiclass; prestige entry | Droid and NPC creation; NPC level-up |
 
 ## Activities by route
-Recounted from the full route list, now including the routes the sweeps tested: 161 a person can press and 13 run directly on the engine. A route run directly never counts as finished.
+All 68 activities now have a recorded disposition: 203 routes a person can press and 15 run directly on the engine. A route run directly never counts as finished. 7 routes are listed but not run or not settled.
 
-| Of 68 activities | Count |
-|---|---|
-| Finish by every route recorded | 1 (J-07) |
-| Finish by the one way tested, other ways not recorded | 6 (J-02, J-10, J-33, J-52, J-60, J-65) |
-| Finish by some routes only | 26 |
-| Finish by no route | 35 |
+| Of 68 activities | Count | Which |
+|---|---|---|
+| Finish by every route recorded | 5 | J-07 J-10 J-33 J-60 J-65 |
+| Finish by every route tested, others still to run | 3 | J-02 J-24 J-52 |
+| Finish by some routes only | 30 | J-01 J-04 J-08 J-12 J-14 J-15 J-16 J-17 J-21 J-25 J-26 J-28 J-29 J-31 J-35 J-37 J-38 J-39 J-43 J-46 J-48 J-49 J-50 J-51 J-53 J-55 J-58 J-59 J-61 J-66 |
+| A route exists but none finishes | 24 | J-03 J-05 J-06 J-09 J-13 J-20 J-22 J-23 J-27 J-30 J-32 J-34 J-36 J-40 J-41 J-44 J-47 J-54 J-56 J-62 J-63 J-64 J-67 J-68 |
+| No control is shown for it | 6 | J-11 J-18 J-19 J-42 J-45 J-57 |
 
-Two limits:
-- **An earlier count of 8 finishing "by every route" was too generous.** None of those 8 had more than one way recorded.
-- **"No route" is strict.** It means the whole activity does not finish correctly. Parts often work: items can be added, for example, and skills roll.
+- **"None finishes" is strict.** It means the whole activity does not finish correctly. Parts often work: items can be added, for example.
+- **Intentionally unsupported:** none is marked so. Where a control is missing, nothing in the project says it was left out on purpose.
+- Several rows use results from earlier phases. "Every route recorded" means every one found so far.
 
 ## Causes that span applications
 1. **A screen drawn inside a sheet loses clicks or selections:** Shipyard, Droid Garage (FC-066), Workbench lightsaber (FC-124), Atlas (FC-133).
@@ -36,11 +37,32 @@ Two limits:
 3. **Paid for, then read by nothing:** templates, droid armor, stripping, crystals, ship systems (FC-060, FC-076, FC-122, FC-123, FC-126, FC-139).
 4. **No path for a player to reach the GM:** drawing, damage, approvals, creating actors (FC-002, FC-003, FC-025, FC-027).
 
+## How far the two shared faults reach
+
+| Place | FC-135: removal and refund | 
+|---|---|
+| Droid Garage engine | Never removes. Refund repeats on localhost only |
+| Older Shipyard engine | Never removes. Refund repeats on localhost only |
+| Newer ship installation service | Not affected |
+| Two other places that save the same way | Never called |
+
+The false refund itself comes from FC-070, which leaves credits changed after any failed transaction on a localhost address.
+
+| Window with the FC-138 listeners | One press after redraws |
+|---|---|
+| Alchemy | Many effects, projects and messages |
+| Garage as its own window | Install cancels itself; nothing paid |
+| Workbench as its own window | Selection cancels itself; nothing paid |
+| Dice Console | One card, one window |
+| Mentor picker | Listeners pile up; choosing not run |
+
+No button opens the Garage or Workbench as separate windows today; inside a sheet they do not use these listeners.
+
 ## What kind of problem each one is
 
 | Kind | Findings from the sweeps |
 |---|---|
-| Rules or engine | FC-122, 123, 125, 126, 127, 130, 134, 135, 137, 139 |
+| Rules or engine | FC-122, 123, 125, 126, 127, 130, 134, 135, 137, 139, 140, 141, 142 |
 | Screen | FC-124, 128, 129, 131, 132, 133, 136, 138 |
 | Rules restriction on purpose | Force Point spending on talismans (FP-RD-003); locked alchemy workings; the Starship Designer feat; prestige requirements |
 | Needs Foundry to settle | FC-066, FC-073 and every finding's live check |

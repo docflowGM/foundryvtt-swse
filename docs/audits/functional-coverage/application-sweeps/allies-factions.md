@@ -39,3 +39,10 @@ Records only: name, type, location, notes and accommodation tick boxes. No cost,
 No new runs. The GM's Intel screen opens with its wizard and filters.
 
 Still open: minion advancement and combat, reputation, ownership changes, Intel and Contacts from the player's side.
+
+## Third pass
+
+- **Minions:** the player who owns one can open it. After the owner went from level 5 to 9, Sync took the minion from 3 to 7 and raised its hit points. Dismiss moves it to Previously Hired. A new minion has no weapon, only an unarmed attack.
+- **Faction jobs:** the status buttons do nothing (FC-140). Run directly from Claimed to Paid, the character's standing rises by 5, the faction's own score stays at 0, and an error stops the rest (FC-062). Completing twice does not add twice.
+
+Still open: Intel and Contacts from the player's side; changing who owns a follower; minion combat in a fight.

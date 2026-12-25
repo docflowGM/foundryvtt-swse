@@ -48,3 +48,9 @@ No working tried ends with an item or bonus that changes play. The refusals are 
 | Sith Weapon Surge | A finished Sith weapon, impossible today (FC-129) |
 
 Still open: Sith Amulet and Sith Armor with their requirements met; cancelling after a reload.
+
+## Third pass
+
+- **Sith Amulet and Sith Armor** can be started once their requirements are met. Both record a project saved as not completable (FC-129). No credits are taken at that point.
+
+Still open: cancelling after a reload.

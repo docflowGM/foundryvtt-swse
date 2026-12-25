@@ -115,3 +115,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-164 | character | player and GM | character | melee weapon | Yes |
 | C-165 | character | player and GM | character | owned item | Yes |
 | C-166 | character | owning player | character | creature | Yes |
+| C-204 | character | owning player | character | character | Yes |
+| C-217 | published ship | GM | owner | ship | Yes |
+| C-218 | character | owning player | character | character | Yes |

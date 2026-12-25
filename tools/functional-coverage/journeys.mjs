@@ -280,7 +280,51 @@ export const CONTEXTS = [
   ['J-07', 'character', 'GM', 'Overview tab', 'Add XP', 'None', '', 'character', 'Owner', IV, 3, '500 experience added', '', []],
   ['J-24', 'droid', 'owning player', 'Sheet', 'Roll Initiative', 'Roll dialog', '', 'droid', 'Owner', IV, 3, 'Result written to the combat tracker', '', []],
   ['J-07', 'droid', 'owning player', 'Overview tab', 'Add XP', 'None', '', 'droid', 'Owner', IV, 3, '500 experience added', '', []],
-  ['J-24', 'follower, NPC, ship', 'player or GM', 'Their sheets', 'None', 'None', '', 'actor', 'Owner', 'UNKNOWN', 2, 'No initiative control on these sheets. Foundry\'s own tracker was not tried', '', []]
+  ['J-24', 'follower, NPC, ship', 'player or GM', 'Their sheets', 'None', 'None', '', 'actor', 'Owner', 'UNKNOWN', 2, 'No initiative control on these sheets. Foundry\'s own tracker was not tried', '', []],
+  ['J-02', 'character', 'owning player', 'Home', 'Training tile', 'Creation steps', '', 'character', 'Owner', IV, 3, 'Closed half way and picked up again', '', []],
+  ['J-02', 'droid', 'owning player', 'Sheet', 'Reset', 'Creation steps', '', 'droid', 'Owner', 'UNKNOWN', 2, 'Offered on the sheet; not run', '', []],
+  ['J-05', 'character', 'owning player', 'Level-up', 'Force and maneuver steps', 'Level-up steps', '', 'character', 'Owner', PC, 3, 'Powers, techniques and secrets complete; maneuvers can be over-chosen', '', ['FC-055']],
+  ['J-10', 'character', 'owning player', 'Overview tab', 'Spend, Gain', 'None', '', 'character', 'Owner', IV, 3, 'Points go down and up and are kept', '', []],
+  ['J-11', 'any', 'player and GM', 'None', 'None', 'None', '', 'character', 'Owner', UI, 3, 'No control exists', 'CONTEXT_ENTRY_MISSING', ['FC-009']],
+  ['J-12', 'character', 'owning player', 'None', 'Temporary hit points, languages', 'None', '', 'character', 'Owner', UI, 3, 'No control is shown', 'CONTEXT_ENTRY_MISSING', ['FC-016', 'FC-068']],
+  ['J-12', 'character', 'GM', 'Overview tab', 'Dark Side Score', 'None', '', 'character', 'GM', IV, 3, 'Saved', '', []],
+  ['J-17', 'any', 'GM', 'Damage card', 'Apply', 'None', '', 'target', 'GM', IV, 3, 'Hit points and condition change once', '', []],
+  ['J-17', 'any', 'player', 'Damage card', 'Apply', 'None', '', 'target they do not own', 'Owner of the target', PM, 3, 'Refused; the card then stays locked for everyone', 'CONTEXT_PERMISSION_FAILURE', ['FC-001', 'FC-003']],
+  ['J-22', 'character', 'owning player', 'Combat tab', 'Grapple and target effects', 'Roll window', '', 'target they do not own', 'Owner of the target', PM, 3, 'Refused; in a fight Grapple stops with an error first', 'CONTEXT_PERMISSION_FAILURE', ['FC-003', 'FC-086']],
+  ['J-23', 'any', 'GM client, automatic', 'Combat tracker', 'Next turn', 'None', '', 'suffering actor', 'GM', PC, 3, 'Damage and poison run; Sith poison never triggers', '', ['FC-012']],
+  ['J-25', 'character', 'owning player', 'Gear tab', 'Wear armor', 'None', '', 'character', 'Owner', IV, 3, 'Reflex changes', '', []],
+  ['J-25', 'droid', 'owning player', 'Gear tab', 'Wear armor', 'None', '', 'droid', 'Owner', IV, 3, 'Reflex 17 to 18', '', []],
+  ['J-25', 'NPC', 'GM', 'Gear tab', 'Wear armor', 'None', '', 'NPC', 'Owner', IV, 3, 'Reflex 10 to 15', '', []],
+  ['J-25', 'follower', 'owning player', 'Gear tab', 'Wear armor', 'None', '', 'follower', 'Owner', 'UNKNOWN', 3, 'Worn and saved; Reflex stayed 17. Whether it should rise for a follower was not established', '', []],
+  ['J-25', 'character', 'owning player', 'Gear tab', 'Activate a shield', 'None', '', 'character', 'Owner', BD, 3, 'Charge spent, damage not absorbed', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-083']],
+  ['J-26', 'character', 'owning player', 'Combat tab', 'Reload outside a fight', 'None', '', 'character', 'Owner', IV, 3, 'Works with ammunition tracking on', '', []],
+  ['J-26', 'character', 'owning player', 'Combat tab', 'Reload in a fight', 'None', '', 'character', 'Owner', EN, 3, 'Fails; the weapon stays as it was', 'CONTEXT_FINALIZATION_MISSING', ['FC-086']],
+  ['J-27', 'character', 'owning player', 'Gear tab', 'Install an implant', 'None', '', 'character', 'Owner', PC, 3, 'Installed; most implants change nothing', '', ['FC-120']],
+  ['J-27', 'droid', 'owning player', 'Gear tab', 'Install an implant', 'None', '', 'droid', 'Owner', BS, 3, 'Installed; its effect was not checked', '', []],
+  ['J-27', 'follower', 'owning player', 'Gear tab', 'Install an implant', 'None', '', 'follower', 'Owner', BS, 3, 'Installed; its effect was not checked', '', []],
+  ['J-27', 'NPC', 'GM', 'Gear tab', 'Install an implant', 'None', '', 'NPC', 'Owner', BS, 3, 'Installed; its effect was not checked', '', []],
+  ['J-31', 'character', 'owning player', 'Skills tab', 'Roll a skill', 'Roll window', '', 'character', 'Owner', IV, 3, 'One card posted', '', []],
+  ['J-31', 'droid', 'owning player', 'Skills tab', 'Roll a skill', 'Roll window', '', 'droid', 'Owner', IV, 3, 'One card posted', '', []],
+  ['J-31', 'follower', 'owning player', 'Stats tab', 'Roll a skill', 'Roll window', '', 'follower', 'Owner', IV, 3, 'One card posted', '', []],
+  ['J-31', 'NPC', 'GM', 'Stats tab', 'Roll a skill', 'Roll window', '', 'NPC', 'Owner', IV, 3, 'One card posted', '', []],
+  ['J-33', 'character', 'owning player', 'Force tab', 'Use', 'Roll window', '', 'character', 'Owner', IV, 3, 'Rolled, used up, recovered', '', []],
+  ['J-42', 'vehicle', 'GM', 'Vehicle sheet', 'Import Vehicle', 'None', '', 'vehicle', 'GM', UI, 3, 'The button is switched off; no other way in', 'CONTEXT_ENTRY_MISSING', ['FC-018']],
+  ['J-45', 'published droid', 'GM', 'None', 'None', 'None', '', 'droid', 'GM', UI, 3, 'The conversion exists; nothing opens it', 'CONTEXT_ENTRY_MISSING', []],
+  ['J-47', 'character', 'owning player', 'Store', 'Goods that need approval', 'Store in the sheet', 'character', 'character', 'GM approval', GH, 3, 'The request never reaches the GM', 'CONTEXT_PERMISSION_FAILURE', ['FC-025']],
+  ['J-52', 'character', 'owning player', 'Home', 'Messenger tile', 'Messenger', '', 'recipient', 'Owner', IV, 3, 'Both sides see the message while a GM is connected', '', []],
+  ['J-52', 'droid', 'owning player', 'Home', 'Messenger tile', 'Messenger', '', 'recipient', 'Owner', 'UNKNOWN', 2, 'Opens as that actor; sending not run', '', []],
+  ['J-52', 'follower', 'owning player', 'Home', 'Messenger tile', 'Messenger', '', 'recipient', 'Owner', 'UNKNOWN', 2, 'Opens as that actor; sending not run', '', []],
+  ['J-52', 'NPC', 'GM', 'Home', 'Messenger tile', 'Messenger', '', 'recipient', 'Owner', 'UNKNOWN', 2, 'Opens as that actor; sending not run', '', []],
+  ['J-56', 'character', 'owning player', 'Sheet', 'Mentor', 'Mentor window', '', 'character', 'Owner', PC, 3, 'Advice shows; eight buttons do nothing', '', ['FC-006', 'FC-057']],
+  ['J-60', 'any', 'GM', 'Datapad', 'Bulletin', 'Bulletin', '', 'players', 'GM', IV, 3, 'Shown on player Home. No other way in was found', '', []],
+  ['J-64', 'world', 'GM', 'Datapad', 'House Rules, Settings', 'None', '', 'world', 'GM', PC, 3, 'Saved; some rules are read by nothing', '', ['FC-014', 'FC-015', 'FC-116']],
+  ['J-65', 'party', 'GM', 'Datapad', 'Skill Challenges', 'Challenge', '', 'party', 'GM', IV, 3, 'Tracked to a result. No other way in was found', '', []],
+  ['J-54', 'party', 'GM', 'Datapad > Job Board', 'Mark Claimed, Active, Ready to Pay, Paid', 'None', '', 'job', 'GM', EN, 3, 'Nothing changes and nothing is said', 'CONTEXT_FINALIZATION_MISSING', ['FC-140']],
+  ['J-54', 'party', 'GM', 'None: the status change run directly', 'Claimed to Paid with a faction', 'None', '', 'faction and character', 'GM', BT, 3, 'Character standing +5; the faction itself stays at 0; a second completion adds nothing', 'CONTEXT_FINALIZATION_MISSING', ['FC-062']],
+  ['J-55', 'minion', 'owning player', 'Allies', 'Sync, Dismiss', 'None', '', 'minion', 'Owner', IV, 3, 'Level 3 to 7 with hit points raised after the owner advances; dismissed without deleting it', '', []],
+  ['J-37', 'ship with an added weapon', 'player and GM', 'Vehicle > Operations', 'Fire Weapon', 'None', '', 'target', 'Owner', EN, 3, 'Refused without a map, though the screen says it fired', 'CONTEXT_FINALIZATION_MISSING', ['FC-142']],
+  ['J-40', 'published ship', 'GM', 'None: the installation service run directly', 'Uninstall', 'None', 'owner', 'ship', 'GM', IV, 3, 'Removed once, no refund paid, fitted weapon gone', '', []],
+  ['J-46', 'character', 'owning player', 'Store', 'Buy with the GM markup at 50%', 'Store in the sheet', 'character', 'character', 'Owner', IV, 3, '15 credit club shown and charged at 23', '', []]
 ].map(([journeyId, actorType, actingUserRole, entryApplication, entryControl, launchedApplication, payingActor, receivingActor, requiredPermissions, completionStatus, evidenceLevel, actualFinalState, defectKinds, confirmedBlockers], i) => ({ contextId: `C-${String(i + 1).padStart(2, '0')}`, journeyId, actorType, actingUserRole, entryApplication, entryControl, launchedApplication, payingActor, receivingActor, requiredPermissions, completionStatus, evidenceLevel, actualFinalState, defectKinds, confirmedBlockers,
   executedThrough: /^None:/.test(entryApplication) || /run directly/.test(actingUserRole + entryControl) ? 'ENGINE_DIRECT' : 'UI' }));
 
@@ -288,9 +332,11 @@ export const CONTEXTS = [
 export const routeCompletion = (journey) => {
   const ok = (s) => [IV, 'LIVE_VERIFIED_COMPLETE', 'INTENTIONALLY_MANUAL'].includes(s);
   const ui = CONTEXTS.filter((c) => c.journeyId === journey.id && c.executedThrough === 'UI').map((c) => c.completionStatus);
-  if (ok(journey.cls) && !ui.length) return 'ONE_WAY_TESTED';
-  if (ok(journey.cls) && ui.every(ok)) return 'ALL_RECORDED_ROUTES';
-  return ok(journey.cls) || ui.some(ok) ? 'SOME_ROUTES' : 'NO_ROUTE';
+  const run = ui.filter((s) => s !== 'UNKNOWN' && s !== BS);
+  if (!ui.length) return journey.cls === UI ? 'NO_ROUTE_EXISTS' : 'NOT_RECORDED';
+  if (ok(journey.cls) && run.every(ok)) return run.length === ui.length ? 'ALL_RECORDED_ROUTES' : 'ALL_TESTED_ROUTES';
+  if (ok(journey.cls) || run.some(ok)) return 'SOME_ROUTES';
+  return run.length && run.every((s) => s === UI) ? 'NO_ROUTE_EXISTS' : 'NO_ROUTE_FINISHES';
 };
 
 /** Functions that need no button: what starts them, and what they change. */

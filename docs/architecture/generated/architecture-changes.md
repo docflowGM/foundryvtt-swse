@@ -1,12 +1,12 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `8c62df3dc7b3b1de…` → `fca321e439983629…`
+Previous source tree `fca321e439983629…` → `8ef38646595235a3…`
 
 | Change | Count |
 |---|---:|
 | Files added | 0 |
 | Files removed | 0 |
-| Files modified | 1 |
+| Files modified | 27 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
 | Dependency edges added / removed | 0 / 0 |
@@ -14,5 +14,31 @@ Previous source tree `8c62df3dc7b3b1de…` → `fca321e439983629…`
 
 ## Files modified
 
+- `docs/audits/functional-coverage/README.md`
 - `docs/audits/functional-coverage/application-sweep-summary.md`
+- `docs/audits/functional-coverage/application-sweeps/alchemy.md`
+- `docs/audits/functional-coverage/application-sweeps/allies-factions.md`
+- `docs/audits/functional-coverage/application-sweeps/droid-garage.md`
+- `docs/audits/functional-coverage/application-sweeps/progression.md`
+- `docs/audits/functional-coverage/application-sweeps/shipyard.md`
+- `docs/audits/functional-coverage/application-sweeps/store.md`
+- `docs/audits/functional-coverage/context-specific-transaction-gaps.md`
+- `docs/audits/functional-coverage/contextual-entry-point-registry.json`
+- `docs/audits/functional-coverage/contextual-journey-matrix.md`
+- `docs/audits/functional-coverage/contextual-live-test-checklist.md`
+- `docs/audits/functional-coverage/cross-application-context-integrity.md`
+- `docs/audits/functional-coverage/functional-registry.json`
+- `docs/audits/functional-coverage/investigation-summary.md`
+- `docs/audits/functional-coverage/lifecycle-certification-matrix.md`
+- `docs/audits/functional-coverage/lifecycle-certification-summary.md`
+- `docs/audits/functional-coverage/lifecycle-defects.md`
+- `docs/audits/functional-coverage/lifecycle-live-test-plan.md`
+- `docs/audits/functional-coverage/lifecycle-traces/progression.md`
+- `docs/audits/functional-coverage/lifecycle-traces/social.md`
+- `docs/audits/functional-coverage/player-journey-cross-system-gaps.md`
+- `docs/audits/functional-coverage/player-journey-registry.json`
+- `tools/functional-coverage/audit-reports.mjs`
+- `tools/functional-coverage/certification.mjs`
+- `tools/functional-coverage/findings-phase3.mjs`
+- `tools/functional-coverage/journeys.mjs`
 

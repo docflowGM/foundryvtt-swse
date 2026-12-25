@@ -49,3 +49,11 @@ FC-072, FC-080 (Near-Human), FC-096 (level-up draft lost), FC-099 (targeted step
 - **A new character in use:** a fresh Jedi rolls a skill. Its lightsaber cannot attack yet (FC-002).
 
 Still open: illegal feat and talent picks; using each new grant.
+
+## Third pass
+
+- **Class levels count in play:** adding Soldier, Jedi Knight or Noble changes defenses, attack and all skills as expected from level and the better class bonus.
+- **Feats:** all 353 were added and compared for doubled rules. Two give double (FC-141).
+- **Improved Defenses and Martial Arts I** change defenses. Toughness changed no hit points when added on its own; level-up was not used for that check.
+
+Still open: illegal feat and talent picks; talents compared the same way.

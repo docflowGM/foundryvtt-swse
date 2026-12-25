@@ -82,7 +82,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 3 test files run its authority, 1 only read its source |
 | Still open | Pays again on each click, also after a reload. Fails half way with a faction. Player sees no card. |
-| Findings | FC-026, FC-062, FC-063 |
+| Findings | FC-026, FC-062, FC-063, FC-140 |
 
 ## SOC-decrypt: Decrypt an intercepted transmission
 

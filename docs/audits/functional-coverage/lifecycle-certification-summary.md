@@ -12,14 +12,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Run and outcome checked (level 2) | 39 | 138 |
 | Also checked across systems (level 3) | 99 | 138 |
 | Live in Foundry (level 4) | 0 | 138 |
-| Functions where a defect was demonstrated | 90 | 138 |
-| Run with no defect found | 48 | 138 |
-| New defects, confirmed | 114 | 119 |
-| New defects, not certain until tested live | 5 | 119 |
-| Functions with a step still open | 95 | 138 |
-| Player functions without a proven finish | 91 | 121 |
+| Functions where a defect was demonstrated | 91 | 138 |
+| Run with no defect found | 47 | 138 |
+| New defects, confirmed | 117 | 122 |
+| New defects, not certain until tested live | 5 | 122 |
+| Functions with a step still open | 96 | 138 |
+| Player functions without a proven finish | 92 | 121 |
 | GM functions without a proven finish | 75 | 96 |
-| Called ready in phase 1, defect found now | 74 | 112 |
+| Called ready in phase 1, defect found now | 75 | 112 |
 | Not yet verified in Foundry | 138 | 138 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
@@ -35,6 +35,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **CHR-nonheroic** Pick Nonheroic starting feats: FC-052
 - **CHR-finish** Name, portrait, credits, hit points and finalize: FC-115
 - **PRG-levelup** Level up: FC-004, FC-072, FC-096, FC-106
+- **PRG-feats** Browse and select feats: FC-141
 - **PRG-starship-maneuvers** Select starship maneuvers: FC-055, FC-026
 - **PRG-sheet-advancement** Add or remove feats and talents from the sheet: FC-099
 - **PRG-custom-tree** Create a custom talent tree or Force tradition: FC-074
@@ -82,7 +83,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **SOC-messages** Message, manage threads and pin: FC-097, FC-098
 - **SOC-trade** Transfer credits, items and assets: FC-026, FC-044, FC-097, FC-117
 - **SOC-secret-notes** Send, decrypt and destroy secret notes: FC-058
-- **SOC-jobs** Track jobs and objectives: FC-026, FC-062, FC-063
+- **SOC-jobs** Track jobs and objectives: FC-026, FC-062, FC-063, FC-140
 - **SOC-decrypt** Decrypt an intercepted transmission: FC-066
 - **SOC-allies** Manage allies, bases, factions and intel: FC-027, FC-131, FC-132
 - **SOC-followers** Create, open, level and reassign followers and other NPC allies: FC-027, FC-043

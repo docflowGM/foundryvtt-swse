@@ -53,3 +53,20 @@ No route tried ends with a player clicking through an installation and seeing a 
 - **The newer service** has an uninstall. The test did not find the right record, so it is not settled.
 
 Still open: that uninstall; crew and weapons after an installation; the five compendiums not sampled. No screen can complete an installation, so a full on-screen run is not possible today.
+
+## Third pass
+
+- **The newer service's uninstall works:** each system comes off once, a second try is refused, the fitted cannon leaves the ship. It pays no refund. Same result at a localhost and a network address.
+- **The remaining vehicle compendiums**, one vehicle each. The first four were stopped by a time limit, so their totals can only be higher:
+
+| Vehicle | Installable | Entries tried of 187 |
+|---|---|---|
+| LAAT/i (airspeeder) | 20 | 143 |
+| Basilisk War Droid (hybrid) | 20 | 145 |
+| AAT-1 (ground armor) | 20 | 150 |
+| Persuader-class (tracked) | 20 | 154 |
+| Wheel Bike (wheeled) | 0, no published cost for its size | 187 |
+
+- **Firing an added weapon** needs both ships on a map (FC-142).
+
+Still open: firing with both ships on a map; other crew stations after an installation.
