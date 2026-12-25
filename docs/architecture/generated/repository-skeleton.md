@@ -1,12 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-<<<<<<< Updated upstream
-- Source tree digest: `1d0ded8aa94368838744a824a1f2cb54b1088aae37a2b1164025bb17ace5a355`
-- Tracked files: **8915**; directories: **687**; graph nodes: **8684**; graph edges: **31533**
-=======
-- Source tree digest: `535754984a92af4c75685ff996534deaed4cce4f0deab5edb0bafdb7c9a7e192`
-- Tracked files: **8920**; directories: **687**; graph nodes: **8689**; graph edges: **31550**
->>>>>>> Stashed changes
+- Source tree digest: `875cee67ad92cca2e7343c0cd1b84c1299a96a057d28cc3ac51ed6ce665421f4`
+- Tracked files: **8920**; directories: **687**; graph nodes: **8689**; graph edges: **31554**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -19,7 +14,7 @@
 | `tests` | 1359 |
 | `data` | 1113 |
 | `assets` | 929 |
-| `tools` | 619 |
+| `tools` | 623 |
 | `templates` | 515 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -47,13 +42,8 @@
 | ui-shell | 437 |
 | equipment | 394 |
 | force | 354 |
-<<<<<<< Updated upstream
 | npc-followers | 350 |
-| dev-tooling | 315 |
-=======
-| npc-followers | 351 |
 | dev-tooling | 319 |
->>>>>>> Stashed changes
 | species | 267 |
 | not-in-census | 231 |
 | actor-core | 220 |
@@ -68,7 +58,7 @@
 | infrastructure | 118 |
 | assets | 110 |
 | governance | 93 |
-| holonet | 90 |
+| holonet | 91 |
 | compendium-packs | 77 |
 | data-registries | 73 |
 | testing | 72 |
@@ -485,7 +475,7 @@ tests/  (1359)
   helpers/  (37)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (619)
+tools/  (623)
   architecture-census/  (25)
   architecture-context/  (10)
   assets/  (1)
@@ -496,7 +486,7 @@ tools/  (619)
   data-prep/  (1)
   feat-scope/  (2)
   foundry-runtime-probes/  (1)
-  functional-coverage/  (9)
+  functional-coverage/  (13)
   lib/  (35)
   macros/  (1)
   mentor-survey/  (18)

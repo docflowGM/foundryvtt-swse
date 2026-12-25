@@ -1,8 +1,4 @@
-<<<<<<< Updated upstream
-{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"1d0ded8aa94368838744a824a1f2cb54b1088aae37a2b1164025bb17ace5a355","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8915,"directories":687,"bytes":413110249},
-=======
-{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"535754984a92af4c75685ff996534deaed4cce4f0deab5edb0bafdb7c9a7e192","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8920,"directories":687,"bytes":413228798},
->>>>>>> Stashed changes
+{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"875cee67ad92cca2e7343c0cd1b84c1299a96a057d28cc3ac51ed6ce665421f4","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8920,"directories":687,"bytes":413233367},
 "files": [
 [".eslintrc.json",7823,"file","100644","231f59842bf0f86f61e3011c25d581fba9e3b376","repo-config","data","unreferenced"],
 [".gitattributes",1744,"file","100644","926d27fcd6d099e80dc94335a5e9c931543dfcc6","repo-config","configuration","unreferenced"],
@@ -3803,7 +3799,7 @@
 ["docs/testing/examples/offline-A-048-fail-eligibility.trace.json",17493,"file","100644","a95fcfd627db6de850a38dce76eb122bcba5908f","documentation","evidence-or-doc","unreferenced"],
 ["docs/testing/examples/offline-chargen-50-seed-20261216.report.md",16732,"file","100644","f5d7e9e02ac02712a2cd14246e90331f51ff4a11","progression","evidence-or-doc","unreferenced"],
 ["docs/testing/examples/offline-chargen-levelup-50-seed-20261216.report.md",41495,"file","100644","11de70ea722626e9ce3a65c43b0b087ff26543aa","progression","evidence-or-doc","unreferenced"],
-["docs/testing/live-ui-regression-matrix.md",5957,"file","100644","bd95a023e05896c81432f658e58e73f266ad2360","ui-shell","evidence-or-doc","doc-or-data-referenced-only"],
+["docs/testing/live-ui-regression-matrix.md",5957,"file","100644","bd95a023e05896c81432f658e58e73f266ad2360","ui-shell","evidence-or-doc","tool-referenced"],
 ["docs/testing/modification-v2-shakedown.md",1478,"file","100644","d7079435cd8900dda7d701e1f15e4f0858ac10dc","customization","evidence-or-doc","unreferenced"],
 ["docs/testing/swse-playtest-bot-d10-session-id-investigation.md",17297,"file","100644","75c419e2b26fa347626402799ba654710174daa1","documentation","evidence-or-doc","unreferenced"],
 ["docs/testing/swse-playtest-bot-phase-0-audit.md",37523,"file","100644","1573772e3a9ff92b42def724dd7768fc64c81735","documentation","evidence-or-doc","unreferenced"],
@@ -8299,7 +8295,7 @@
 ["tests/workbench-inline-structural-flattening.test.mjs",17019,"file","100644","0e66076b3f57095b26858c409a289208766e28a5","customization","test","test-file"],
 ["tests/workbench-scroll-responsive-contract.test.mjs",23296,"file","100644","5812329751d78642ca58340562287250218732a1","customization","test","test-file"],
 ["tests/workbench-visual-polish-contract.test.mjs",17702,"file","100644","713e75d5c4b6ccf87d51f71b8a5cd31c3ae6228f","customization","test","test-file"],
-["tests/wp16-allies-forms-and-assignment-modal.test.mjs",3709,"file","100644","3b59cb3dfad1dfaa4a1748f0883fbec63e72cb85","npc-followers","test","test-file"],
+["tests/wp02-job-reward-settlement.test.mjs",8886,"file","100644","c875ab03da933405b139163821a14c2109960943","holonet","test","test-file"],
 ["tests/wp3b-gate1-identity-probe-logic.test.mjs",17434,"file","100644","6e2aebdb8497ac252ca47d5abae79b0d11b34c42","testing","test","test-file"],
 ["tools/VALIDATION_COMMANDS.sh",4692,"file","100644","60ae44697e2088f25e393b8eaf7bb068846b49a3","dev-tooling","tool","unreferenced"],
 ["tools/VEHICLE_AUDIT_MAPPING.json",15623,"file","100644","d05d31cbb533430493f2aef3379a346d4d8c524f","dev-tooling","tool","unreferenced"],
@@ -8660,9 +8656,13 @@
 ["tools/functional-coverage/catalog.mjs",29681,"file","100644","3012da9f8f5491ab25d8920989a6e4c8dfd8dec4","dev-tooling","tool","node-tool"],
 ["tools/functional-coverage/certification.mjs",25531,"file","100644","637e8200579ceeeb905d68f62e476e9a10d4c49e","dev-tooling","tool","node-tool"],
 ["tools/functional-coverage/entry-points.mjs",7826,"file","100644","40cdd94ccd3c31aed019d473fb736efa02f1f0dd","dev-tooling","tool","node-tool"],
+["tools/functional-coverage/finding-notes.mjs",29127,"file","100644","5c72905fd9d027060a351ec69c182dae82ac3d36","dev-tooling","tool","node-tool"],
 ["tools/functional-coverage/findings-phase3.mjs",100788,"file","100644","444c65bf6876ef045752c99a3f22155f0b86a7bd","dev-tooling","tool","node-tool"],
 ["tools/functional-coverage/findings.mjs",40794,"file","100644","6453c6de1db814fb18fa7de6e47d0d8f162e05a0","dev-tooling","tool","node-tool"],
 ["tools/functional-coverage/journeys.mjs",71024,"file","100644","9390f9e28898b9038b7d97b8a69a28316c47a9f9","dev-tooling","tool","node-tool"],
+["tools/functional-coverage/live-tests.mjs",15155,"file","100644","6a30052d4a140181f102e27adc5cd48045ab5a26","dev-tooling","tool","node-tool"],
+["tools/functional-coverage/master-report.mjs",27743,"file","100644","49473f1e743bdce472a02b3a3d83dbc0b4667857","dev-tooling","tool","node-tool"],
+["tools/functional-coverage/master-report.template.md",37159,"file","100644","bcd53e0950ac20534f9fec0703e9e7cc2f7ce20f","dev-tooling","tool","unreferenced"],
 ["tools/functional-coverage/scan.mjs",10682,"file","100644","62b45ce11b079cb8b82ecbac601953b4d2c627f9","dev-tooling","tool","node-tool"],
 ["tools/generate-combat-feat-runtime-status.mjs",39282,"file","100644","87136687b817468d79a3b974c7cb9bfc50753b39","feats","tool","node-tool"],
 ["tools/generate-nonheroic-damage-profile-candidates.mjs",31122,"file","100644","74312f76fc04cc54e6b4c716a7f4bcf12da48e67","npc-followers","tool","node-tool"],
@@ -8922,11 +8922,7 @@
 ["tools/weapon-damage-packet-smoke-test.mjs",10240,"file","100644","af2cfab098bd4c1758968cc952211c687a261306","combat","tool","node-tool"]
 ],
 "directories": [
-<<<<<<< Updated upstream
-["",8915,413110249],
-=======
-["",8920,413228798],
->>>>>>> Stashed changes
+["",8920,413233367],
 [".github",8,45343],
 [".github/workflows",7,42274],
 ["Config",2,1436],
@@ -9154,11 +9150,7 @@
 ["reference",15,10331763],
 ["reference/sourcebooks",15,10331763],
 ["schemas",4,49189],
-<<<<<<< Updated upstream
-["scripts",2271,30541065],
-=======
-["scripts",2271,30546721],
->>>>>>> Stashed changes
+["scripts",2271,30546113],
 ["scripts/actors",23,367911],
 ["scripts/actors/base",1,18397],
 ["scripts/actors/derived",6,144789],
@@ -9562,7 +9554,7 @@
 ["templates/v2",16,15043],
 ["templates/v2/npc",16,15043],
 ["templates/v2/npc/panels",12,11056],
-["tests",1359,13233711],
+["tests",1359,13238888],
 ["tests/contract-gap-specs",11,45468],
 ["tests/fixtures",16,260155],
 ["tests/fixtures/skill-engine",1,2433],
@@ -9579,7 +9571,7 @@
 ["tests/helpers/foundry-shim",8,39423],
 ["tests/helpers/foundry-shim/fakes",4,30037],
 ["tests/skill-engine-specs",1,2130],
-["tools",619,7734756],
+["tools",623,7843940],
 ["tools/architecture-census",25,399205],
 ["tools/architecture-context",10,142183],
 ["tools/assets",1,9866],
@@ -9591,7 +9583,7 @@
 ["tools/data-prep",1,4923],
 ["tools/feat-scope",2,42190],
 ["tools/foundry-runtime-probes",1,15294],
-["tools/functional-coverage",9,353969],
+["tools/functional-coverage",13,463153],
 ["tools/lib",35,537621],
 ["tools/macros",1,2148],
 ["tools/mentor-survey",18,165604],
