@@ -1,0 +1,3866 @@
+{
+ "schema": 1,
+ "auditedCommit": "ffddb35",
+ "evidence": "Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.",
+ "classes": {
+  "LIVE_VERIFIED_COMPLETE": "Completed in Foundry V13. None yet.",
+  "INTEGRATION_VERIFIED_COMPLETE": "Completed in the emulator, and the result checked across the systems involved.",
+  "BEHAVIORALLY_SUPPORTED": "The main step ran correctly; a later step was not checked.",
+  "STATICALLY_TRACED": "Read in source only.",
+  "PARTIALLY_COMPLETE": "Works for some cases or people, not all.",
+  "BLOCKED_BY_MISSING_UI": "No button or list leads to the next step.",
+  "BLOCKED_BY_MISSING_ENGINE": "The step has no working code behind it.",
+  "BLOCKED_BY_PERMISSIONS": "Foundry or the system refuses the player.",
+  "BLOCKED_BY_GM_HANDOFF": "It needs the GM, but the request does not reach them.",
+  "BROKEN_TRANSACTION": "Something is spent or reported without the result.",
+  "BROKEN_DOWNSTREAM_EFFECT": "The step succeeds but later systems do not use it.",
+  "INTENTIONALLY_MANUAL": "Resolved at the table by design.",
+  "UNKNOWN": "Not enough evidence."
+ },
+ "passive": {
+  "SHT-derived": [
+   "Any change to the actor or its items",
+   "Defenses, hit points and bonuses"
+  ],
+  "CMB-threshold": [
+   "Damage above the damage threshold",
+   "Condition track"
+  ],
+  "CMB-recurring": [
+   "Start of the actor's turn in combat",
+   "Hit points"
+  ],
+  "CMB-poison": [
+   "Its recurrence interval; for Sith poison, spending a Force Point",
+   "Hit points and condition"
+  ],
+  "FRC-techniques": [
+   "Using the named Force power",
+   "Text only today (FC-011)"
+  ],
+  "STO-receipt": [
+   "A finished transaction",
+   "A chat message"
+  ]
+ },
+ "journeys": [
+  {
+   "journeyId": "J-01",
+   "name": "Create a character",
+   "who": "player",
+   "initialEntry": "Home > Training",
+   "applications": [
+    "Character creation",
+    "Builder on the sheet"
+   ],
+   "functionIds": [
+    "CHR-open",
+    "CHR-navigate",
+    "CHR-species",
+    "CHR-attributes",
+    "CHR-class",
+    "CHR-survey",
+    "CHR-background",
+    "CHR-skills",
+    "CHR-languages",
+    "CHR-finish"
+   ],
+   "authorities": [
+    "scripts/apps/progression-framework/chargen-shell.js",
+    "scripts/apps/progression-framework/shell/progression-shell.js",
+    "scripts/apps/progression-framework/steps/species-step.js",
+    "scripts/apps/progression-framework/steps/attribute-step.js",
+    "scripts/apps/progression-framework/steps/class-step.js",
+    "scripts/apps/progression-framework/steps/mentor-survey-step.js",
+    "scripts/apps/progression-framework/steps/background-step.js",
+    "scripts/apps/progression-framework/steps/skills-step.js",
+    "scripts/apps/progression-framework/steps/language-step.js",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "A level 1 actor with its choices, hit points and credits, still there after a reload",
+   "stateChanges": [
+    "None until finalize; choices stay in the session"
+   ],
+   "failureOutcomes": [
+    "Blocked by two setting values (read, not run)",
+    "Not executed",
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Draft can be resumed (read, not run)",
+    "Not executed"
+   ],
+   "persistence": [
+    "CHR-species",
+    "CHR-attributes",
+    "CHR-class",
+    "CHR-finish"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "CHR-open: Home > Training opens character creation for a player.",
+    "CHR-navigate: All 11 steps walked with Next, from opening to summary.",
+    "CHR-species: Species chosen and present after reload.",
+    "CHR-attributes: Scores assigned and locked, kept after reload. A Republic Clone gets its fixed array.",
+    "CHR-class: Class item granted at the end.",
+    "CHR-survey: Every question answered and finished; creation moves on to Background. Skip Interview works too.",
+    "CHR-background: Background and its choice window complete. The finished character keeps the background, and its skill is added as a class skill.",
+    "CHR-skills: Training can be selected.",
+    "CHR-languages: Languages picked in character creation were saved on the finished character.",
+    "CHR-finish: Blocked until credits are rolled, then \"Character progression complete\". Class, feats, talent, 32 hit points and 800 credits survive a reload. After a lost client the credits arrive at login and the draft can be finished. Renaming is kept."
+   ],
+   "failingStage": null,
+   "playerExperience": "Completes, without the chosen portrait",
+   "confirmedBroken": [
+    "FC-046",
+    "FC-080"
+   ],
+   "unverified": "Unspent skill training; editing after a mistake. Near-Human is recorded as a separate route",
+   "reproduction": [
+    "Player walks through character creation, then rolls an ability check.",
+    "New character, Species, Near-Human, Select, Darkvision: the builder goes blank. With the helper supplied in the test copy, the trait shows, then the sacrifice does not register and Next stays off."
+   ],
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-43",
+    "C-97"
+   ]
+  },
+  {
+   "journeyId": "J-02",
+   "name": "Stop creation and come back later",
+   "who": "player",
+   "initialEntry": "Home > Training",
+   "applications": [
+    "Creation steps"
+   ],
+   "functionIds": [
+    "CHR-resume"
+   ],
+   "authorities": [
+    "scripts/apps/progression-framework/shell/chargen-persistence.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "The same draft reopens at the same step",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "CHR-resume"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "CHR-resume: Draft reopened at the same step, also in a fresh client after the first one closed halfway."
+   ],
+   "failingStage": null,
+   "playerExperience": "Completes",
+   "confirmedBroken": [],
+   "unverified": "Closing Foundry itself",
+   "reproduction": [],
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-175",
+    "C-176",
+    "C-219"
+   ]
+  },
+  {
+   "journeyId": "J-03",
+   "name": "Create a droid, Nonheroic or profile character",
+   "who": "both",
+   "initialEntry": "Home > Training",
+   "applications": [
+    "Droid builder",
+    "Heroic creation"
+   ],
+   "functionIds": [
+    "CHR-droid",
+    "CHR-nonheroic",
+    "CHR-profile"
+   ],
+   "authorities": [
+    "scripts/apps/progression-framework/steps/droid-builder-step.js",
+    "scripts/apps/progression-framework/steps/nonheroic-starting-feats-step.js",
+    "scripts/apps/progression-framework/steps/galactic-profile-step.js"
+   ],
+   "requiredPermissions": [
+    "Owner",
+    "GM"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "A finished actor of that kind",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "CHR-droid: Steps before Droid Systems work.",
+    "CHR-nonheroic: An NPC walks every step.",
+    "CHR-profile: Profile chosen and character finished."
+   ],
+   "failingStage": "Droid Systems; NPC finish",
+   "playerExperience": "A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end",
+   "confirmedBroken": [
+    "FC-028",
+    "FC-051",
+    "FC-052"
+   ],
+   "unverified": "Follower species variants",
+   "reproduction": [
+    "GM opens a Viper probe droid: the Combat tab offers only an unarmed attack. In the Garage all 108 Install buttons are disabled with no explanation.",
+    "Create a droid and walk to Droid Systems: the step never completes.",
+    "Open the tile on an NPC and complete the steps: Finish does not produce a character."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-44",
+    "C-57"
+   ]
+  },
+  {
+   "journeyId": "J-04",
+   "name": "Level up",
+   "who": "player",
+   "initialEntry": "Sheet > Level Up",
+   "applications": [
+    "Level-up steps",
+    "Player character creation",
+    "Level-up",
+    "None: an error",
+    "None: recalculated at once"
+   ],
+   "functionIds": [
+    "PRG-levelup",
+    "PRG-feats",
+    "PRG-feat-choice",
+    "PRG-talents",
+    "PRG-suggestions",
+    "PRG-review"
+   ],
+   "authorities": [
+    "scripts/apps/progression-framework/levelup-shell.js",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js",
+    "scripts/apps/progression-framework/steps/feat-step.js",
+    "scripts/apps/progression-framework/steps/talent-step.js",
+    "scripts/apps/progression-framework/shell/mentor-recommendation-controller.js",
+    "scripts/governance/actor-engine/actor-engine.js"
+   ],
+   "requiredPermissions": [
+    "Owner",
+    "GM"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Level, feats, talents and hit points updated and kept",
+   "stateChanges": [
+    "Actor levels, items and derived values, through ActorEngine"
+   ],
+   "failureOutcomes": [
+    "Not eligible: refused with a reason (read, not run)",
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Draft kept (read, not run)",
+    "Not executed"
+   ],
+   "persistence": [
+    "PRG-levelup",
+    "PRG-feats",
+    "PRG-talents"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "PRG-levelup: Player went from level 5 to 6. Feats granted, maximum hit points 50 to 58, kept after reload. A second character went from 8 to 9.",
+    "PRG-feats: General and class feat selected and granted.",
+    "PRG-feat-choice: Choice window opens and is enforced.",
+    "PRG-talents: Class talent activated in creation and granted.",
+    "PRG-suggestions: Ask Mentor in level-up shows ranked picks with reasons. Choose selects that class.",
+    "PRG-review: Progress review opens; Choose Feat jumps to the right step. A level 4 ability increase was recorded as already applied, listed with the player's name, and changed no score."
+   ],
+   "failingStage": null,
+   "playerExperience": "Completes for a character when finished in one sitting. Closing halfway loses the choices; a client lost while saving keeps the level only",
+   "confirmedBroken": [
+    "FC-096",
+    "FC-106",
+    "FC-004",
+    "FC-016",
+    "FC-047"
+   ],
+   "unverified": "Prestige classes, multiclass, every level",
+   "reproduction": [
+    "Level Up, choose Jedi, Next (step 3 of 5), Close, open the sheet, Level Up: step 1 of 3.",
+    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Droid: paid by save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4.",
+    "Corrected in phase 3: from an open sheet, Level Up still works under both choices, for GM and player. Only the separate route is refused. By reading, the sidebar's new character button meets the same refusal; it was not run.",
+    "Player picks Withdrawal Strike while levelling."
+   ],
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-40",
+    "C-41",
+    "C-42",
+    "C-56",
+    "C-89",
+    "C-122",
+    "C-160",
+    "C-161",
+    "C-162",
+    "C-163",
+    "C-226"
+   ]
+  },
+  {
+   "journeyId": "J-05",
+   "name": "Gain Force powers, techniques, secrets or maneuvers",
+   "who": "player",
+   "initialEntry": "Level-up steps",
+   "applications": [
+    "Level-up steps"
+   ],
+   "functionIds": [
+    "PRG-force-powers",
+    "PRG-force-secrets",
+    "PRG-force-techniques",
+    "PRG-starship-maneuvers"
+   ],
+   "authorities": [
+    "scripts/apps/progression-framework/steps/force-power-step.js",
+    "scripts/apps/progression-framework/steps/force-secret-step.js",
+    "scripts/apps/progression-framework/steps/force-technique-step.js",
+    "scripts/apps/progression-framework/steps/starship-maneuver-step.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "The new item is owned and usable",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "PRG-force-powers: Chosen on level-up and owned.",
+    "PRG-force-secrets: Chosen on level-up and owned.",
+    "PRG-force-techniques: Chosen on level-up and owned.",
+    "PRG-starship-maneuvers: Chosen on level-up and owned."
+   ],
+   "failingStage": "Maneuver picker",
+   "playerExperience": "Powers, techniques and secrets complete. Maneuvers can be over-chosen",
+   "confirmedBroken": [
+    "FC-011",
+    "FC-055",
+    "FC-026"
+   ],
+   "unverified": "Effects of techniques and secrets",
+   "reproduction": [
+    "Choose nine of four allowed: all are accepted.",
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-177"
+   ]
+  },
+  {
+   "journeyId": "J-06",
+   "name": "Add a feat or talent outside level-up",
+   "who": "both",
+   "initialEntry": "Talents tab",
+   "applications": [
+    "Tree builder",
+    "None: the sheet freezes"
+   ],
+   "functionIds": [
+    "PRG-sheet-advancement",
+    "PRG-custom-tree"
+   ],
+   "authorities": [
+    "scripts/engine/progression/utils/acquisition-authority.js",
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-workbench.js",
+    "scripts/apps/force-tradition/custom-force-tradition-wizard.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Item owned and its effect counted",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "PRG-sheet-advancement: Add Custom adds a blank feat or talent. The cross removes a feat at once.",
+    "PRG-custom-tree: With the right token selected the tree is saved, pending GM approval."
+   ],
+   "failingStage": "Pick from Compendium",
+   "playerExperience": "A blank custom feat or talent is added. Picking a published one, or gaining Force Training, freezes the sheet. Custom Tree is silent, or saves on the character whose token is selected",
+   "confirmedBroken": [
+    "FC-099",
+    "FC-074"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Talents tab, Add Talent, Pick from Compendium: nothing appears. Click the Gear tab: nothing. Close, reopen: nothing until a reload. Nine launches tried: seven freeze. Plain Level Up and the general feat step do not.",
+    "On Kira's sheet: no token, nothing; Bolla's token selected, the tree is saved on Bolla; own token, it opens and saves as \"pending GM approval\", but the Talents tab does not list it."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-90",
+    "C-121",
+    "C-125",
+    "C-227"
+   ]
+  },
+  {
+   "journeyId": "J-07",
+   "name": "Earn experience",
+   "who": "both",
+   "initialEntry": "Overview tab",
+   "applications": [],
+   "functionIds": [
+    "PRG-xp"
+   ],
+   "authorities": [
+    "scripts/engine/progression/xp-engine.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "New total kept, level-up offered",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "PRG-xp"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "PRG-xp: Experience added and kept. Zero is refused with a message."
+   ],
+   "failingStage": null,
+   "playerExperience": "Completes",
+   "confirmedBroken": [],
+   "unverified": "The level-up offer",
+   "reproduction": [],
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "ALL_RECORDED_ROUTES",
+   "contexts": [
+    "C-169",
+    "C-171",
+    "C-173"
+   ]
+  },
+  {
+   "journeyId": "J-08",
+   "name": "Track hit points and condition",
+   "who": "both",
+   "initialEntry": "Overview tab",
+   "applications": [
+    "Sheet opens"
+   ],
+   "functionIds": [
+    "SHT-hp",
+    "SHT-condition",
+    "SHT-derived",
+    "SHT-tabs"
+   ],
+   "authorities": [
+    "scripts/sheets/v2/character-sheet/resource-editor.js",
+    "scripts/governance/actor-engine/damage-condition-orchestration.js",
+    "scripts/actors/derived/derived-calculator.js",
+    "scripts/sheets/v2/character-like-sheet.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Values kept, penalties applied",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "SHT-hp",
+    "SHT-condition",
+    "SHT-derived"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "SHT-hp: Typed values kept.",
+    "SHT-condition: Steps up and down and the persistent mark are kept.",
+    "SHT-derived: Reflex changes when armor is worn; hit points change on level up.",
+    "SHT-tabs: All tabs open for character, follower, droid, NPC and vehicle."
+   ],
+   "failingStage": null,
+   "playerExperience": "Completes",
+   "confirmedBroken": [
+    "FC-095"
+   ],
+   "unverified": "Condition penalty on a roll",
+   "reproduction": [
+    "Two clients deal 10 damage to one character together: 50 to 40. With saves delayed 60 ms it is lost 40 ms apart but not 100 ms; at 150 ms it is still lost 100 ms apart. The same from one client."
+   ],
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-87"
+   ]
+  },
+  {
+   "journeyId": "J-09",
+   "name": "Catch a Second Wind",
+   "who": "player",
+   "initialEntry": "Overview tab",
+   "applications": [],
+   "functionIds": [
+    "CMB-second-wind"
+   ],
+   "authorities": [
+    "scripts/governance/actor-engine/damage-condition-orchestration.js",
+    "scripts/engine/combat/SecondWindEngine.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Hit points up once, use spent",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "CMB-second-wind"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "CMB-second-wind: Outside a fight: heals once, refuses above half hit points and when used, resets. In a fight it is always refused."
+   ],
+   "failingStage": "Swift action check",
+   "playerExperience": "Works outside a fight. In a fight it is always refused",
+   "confirmedBroken": [
+    "FC-085",
+    "FC-086"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Hit points 20 of 50, start a combat, press Use Second Wind on the Summary tab.",
+    "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-106"
+   ]
+  },
+  {
+   "journeyId": "J-10",
+   "name": "Spend and regain Force Points",
+   "who": "player",
+   "initialEntry": "Overview tab",
+   "applications": [],
+   "functionIds": [
+    "SHT-force-points"
+   ],
+   "authorities": [
+    "scripts/governance/actor-engine/actor-engine.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Count correct and kept",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "SHT-force-points"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "SHT-force-points: Spent to zero and restored; empty is refused."
+   ],
+   "failingStage": null,
+   "playerExperience": "Completes",
+   "confirmedBroken": [],
+   "unverified": null,
+   "reproduction": [],
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "ALL_RECORDED_ROUTES",
+   "contexts": [
+    "C-178"
+   ]
+  },
+  {
+   "journeyId": "J-11",
+   "name": "Spend a Destiny Point",
+   "who": "player",
+   "initialEntry": "None",
+   "applications": [],
+   "functionIds": [
+    "SHT-destiny"
+   ],
+   "authorities": [
+    "scripts/apps/destiny-spending-dialog.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Point spent and its effect applied",
+   "stateChanges": [
+    "Destiny Points"
+   ],
+   "failureOutcomes": [
+    "No points or no Destiny (read, not run)"
+   ],
+   "cancelOutcomes": [
+    "Dialog cancel (read, not run)"
+   ],
+   "persistence": [],
+   "evidenceLevel": 2,
+   "evidence": [
+    "SHT-destiny: Searched every tab as owner and GM: no control."
+   ],
+   "failingStage": "Start",
+   "playerExperience": "Cannot find the action",
+   "confirmedBroken": [
+    "FC-009"
+   ],
+   "unverified": null,
+   "reproduction": [],
+   "classification": "BLOCKED_BY_MISSING_UI",
+   "routeCompletion": "NO_ROUTE_EXISTS",
+   "contexts": [
+    "C-179"
+   ]
+  },
+  {
+   "journeyId": "J-12",
+   "name": "Set temporary hit points, languages or Dark Side",
+   "who": "both",
+   "initialEntry": "None for the first two",
+   "applications": [],
+   "functionIds": [
+    "SHT-temp-hp",
+    "SHT-languages",
+    "SHT-dark-side"
+   ],
+   "authorities": [
+    "scripts/engine/HP/bonus-hp-pool.js",
+    "scripts/governance/actor-engine/actor-engine.js"
+   ],
+   "requiredPermissions": [
+    "Owner",
+    "GM"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Values kept",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed",
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "SHT-temp-hp: Searched every tab: no control. The /temphp command is never registered.",
+    "SHT-languages: Searched every tab: no control.",
+    "SHT-dark-side: GM changes it. Players are refused by policy."
+   ],
+   "failingStage": "Start",
+   "playerExperience": "Cannot find temporary hit points or languages. The GM can set Dark Side",
+   "confirmedBroken": [
+    "FC-016",
+    "FC-068"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Search for callers: only the definition."
+   ],
+   "classification": "BLOCKED_BY_MISSING_UI",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-180",
+    "C-181"
+   ]
+  },
+  {
+   "journeyId": "J-13",
+   "name": "Change theme and settings",
+   "who": "player",
+   "initialEntry": "Home > Settings",
+   "applications": [],
+   "functionIds": [
+    "SHT-settings",
+    "SHT-holopad"
+   ],
+   "authorities": [
+    "scripts/ui/shell/SettingsSurfaceController.js",
+    "scripts/ui/shell/ShellHost.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Choice kept",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed",
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 2,
+   "evidence": [
+    "SHT-settings: Settings opens; presets are listed.",
+    "SHT-holopad: Home, Expand, Restore, Close, dragging and all eight resize edges work on character, NPC, droid and ship sheets, and the size is kept."
+   ],
+   "failingStage": "Theme picker",
+   "playerExperience": "Picker does not open; presets work. Minimize does nothing; the other window buttons work",
+   "confirmedBroken": [
+    "FC-036",
+    "FC-092"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Player opens the theme picker: the render is refused.",
+    "Open any sheet and click the minus button, then double-click the top edge."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-113",
+    "C-114"
+   ]
+  },
+  {
+   "journeyId": "J-14",
+   "name": "Shoot or strike with an owned weapon",
+   "who": "player",
+   "initialEntry": "Combat or Gear tab",
+   "applications": [
+    "Roll dialog"
+   ],
+   "functionIds": [
+    "EQP-draw",
+    "EQP-ignite",
+    "CMB-attack",
+    "CMB-roll-damage"
+   ],
+   "authorities": [
+    "scripts/engine/inventory/InventoryEngine.js",
+    "scripts/engine/equipment/equipment-state-coordinator.js",
+    "scripts/combat/rolls/attacks.js",
+    "scripts/combat/rolls/attack-readiness-gate.js",
+    "scripts/combat/rolls/damage.js",
+    "scripts/patches/runtime-bugfix-hotfixes.js"
+   ],
+   "requiredPermissions": [
+    "GM client",
+    "GM"
+   ],
+   "gmParticipation": "A GM draws the weapon on the player's sheet",
+   "expectedFinalState": "Attack rolled, target loses hit points, ammunition and action spent",
+   "stateChanges": [
+    "Weapon posture and hands; action economy",
+    "Actor action economy; weapon ammunition"
+   ],
+   "failureOutcomes": [
+    "Refused and nothing changed",
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Hand choice cancel writes nothing (read, not run)",
+    "Not executed",
+    "Dialog cancel spends nothing (read, not run)"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "EQP-draw: GM draws for a character and it is kept. Player refused.",
+    "EQP-ignite: A drawn lightsaber shows Activate, and is then lit.",
+    "CMB-attack: GM: draw, attack, damage and apply all complete. Player refused: weapon not in hand.",
+    "CMB-roll-damage: Damage card posted from the attack card."
+   ],
+   "failingStage": "Draw",
+   "playerExperience": "Cannot start: weapon not in hand",
+   "confirmedBroken": [
+    "FC-002"
+   ],
+   "unverified": "Ignite",
+   "reproduction": [],
+   "classification": "BLOCKED_BY_PERMISSIONS",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-21",
+    "C-22",
+    "C-23",
+    "C-25"
+   ]
+  },
+  {
+   "journeyId": "J-15",
+   "name": "Make a full attack",
+   "who": "player",
+   "initialEntry": "Combat tab",
+   "applications": [
+    "Roll dialog"
+   ],
+   "functionIds": [
+    "CMB-full-attack"
+   ],
+   "authorities": [
+    "scripts/engine/combat/full-attack-executor.js"
+   ],
+   "requiredPermissions": [
+    "GM"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Each attack rolled at its penalty",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "CMB-full-attack: GM with a drawn weapon: attack rolled, card with damage button."
+   ],
+   "failingStage": "Draw",
+   "playerExperience": "Same block; works once a GM has drawn the weapon",
+   "confirmedBroken": [
+    "FC-002",
+    "FC-053"
+   ],
+   "unverified": "Several attacks in one go",
+   "reproduction": [
+    "Roll a skill: \"DC null\". Roll a full attack: \"&nbsp;\" is visible."
+   ],
+   "classification": "BLOCKED_BY_PERMISSIONS",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-63"
+   ]
+  },
+  {
+   "journeyId": "J-16",
+   "name": "Make an unarmed attack",
+   "who": "player",
+   "initialEntry": "Combat tab",
+   "applications": [
+    "Roll dialog",
+    "Attack card"
+   ],
+   "functionIds": [
+    "CMB-unarmed"
+   ],
+   "authorities": [
+    "scripts/engine/combat/unarmed-attack-helper.js"
+   ],
+   "requiredPermissions": [
+    "Owner of the target",
+    "GM",
+    "Owner"
+   ],
+   "gmParticipation": "GM applies first",
+   "expectedFinalState": "Attack, damage and hit points lost",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "CMB-unarmed: Player attack and damage roll complete; GM applies it."
+   ],
+   "failingStage": "Apply damage",
+   "playerExperience": "Damage is marked applied but was refused, and nobody can apply it again",
+   "confirmedBroken": [
+    "FC-001",
+    "FC-003"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
+   ],
+   "classification": "BROKEN_TRANSACTION",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-28",
+    "C-29",
+    "C-225"
+   ]
+  },
+  {
+   "journeyId": "J-17",
+   "name": "Apply damage to a target",
+   "who": "both",
+   "initialEntry": "Damage card",
+   "applications": [],
+   "functionIds": [
+    "CMB-apply-damage",
+    "CMB-threshold"
+   ],
+   "authorities": [
+    "scripts/ui/chat/chat-interaction-bridge.js",
+    "scripts/combat/damage-system.js",
+    "scripts/engine/combat/threshold-engine.js"
+   ],
+   "requiredPermissions": [
+    "GM",
+    "Owner of the target"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Target loses hit points once",
+   "stateChanges": [
+    "Target hit points, temporary hit points, condition track"
+   ],
+   "failureOutcomes": [
+    "Superseded or stale card: refused with a reason (read, not run)",
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not applicable (read, not run)",
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "CMB-apply-damage: GM apply works and a second click is refused. A failed player click locks it, reproduced again.",
+    "CMB-threshold: A hit over the threshold moved the condition track."
+   ],
+   "failingStage": "Player click",
+   "playerExperience": "Works for the GM; a failed click locks the card",
+   "confirmedBroken": [
+    "FC-001",
+    "FC-003"
+   ],
+   "unverified": "Threshold",
+   "reproduction": [
+    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-182",
+    "C-183"
+   ]
+  },
+  {
+   "journeyId": "J-18",
+   "name": "Attack with a natural or built-in weapon",
+   "who": "both",
+   "initialEntry": "Combat tab",
+   "applications": [],
+   "functionIds": [
+    "CMB-natural",
+    "DRD-integrated"
+   ],
+   "authorities": [
+    "scripts/combat/rolls/attack-readiness-gate.js"
+   ],
+   "requiredPermissions": [
+    "GM"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Attack and damage rolled",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed",
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 2,
+   "evidence": [
+    "CMB-natural: Refused: told the weapon is stowed, with no Draw button.",
+    "DRD-integrated: A published droid with a blaster shows only an unarmed attack."
+   ],
+   "failingStage": "Attack",
+   "playerExperience": "Refused, or no button",
+   "confirmedBroken": [
+    "FC-008",
+    "FC-028"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "GM opens a Viper probe droid: the Combat tab offers only an unarmed attack. In the Garage all 108 Install buttons are disabled with no explanation."
+   ],
+   "classification": "BLOCKED_BY_MISSING_ENGINE",
+   "routeCompletion": "NO_ROUTE_EXISTS",
+   "contexts": [
+    "C-26"
+   ]
+  },
+  {
+   "journeyId": "J-19",
+   "name": "Defend: cover, prone, fight defensively, full defense",
+   "who": "player",
+   "initialEntry": "Combat tab",
+   "applications": [],
+   "functionIds": [
+    "CMB-stance"
+   ],
+   "authorities": [
+    "scripts/sheets/v2/character-like-sheet.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Defenses change until the stance ends",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "CMB-stance: Cover, Prone and Normal write their state."
+   ],
+   "failingStage": "Fight Defensively and Full Defense",
+   "playerExperience": "Cannot find the two stances, and behind that they change nothing; cover, prone and the Fight Defensively action work",
+   "confirmedBroken": [
+    "FC-026",
+    "FC-034",
+    "FC-114",
+    "FC-118"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
+    "Player presses Fight Defensively in the feature list: \"Combat feature failed: token.toggleEffect is not a function\", with the effect already on the actor.",
+    "Use Fight Defensively, note Reflex, reload Foundry, look again before changing anything: 21, then 23.",
+    "Set the stance as the button does, then read the Reflex an attacker must beat: 19 before and after."
+   ],
+   "classification": "BLOCKED_BY_MISSING_UI",
+   "routeCompletion": "NO_ROUTE_EXISTS",
+   "contexts": [
+    "C-31"
+   ]
+  },
+  {
+   "journeyId": "J-20",
+   "name": "Use a listed combat action",
+   "who": "player",
+   "initialEntry": "Combat tab",
+   "applications": [
+    "Combat Action Browser",
+    "Attack window"
+   ],
+   "functionIds": [
+    "CMB-sheet-action",
+    "CMB-hud-browser",
+    "CMB-economy",
+    "CMB-reroll"
+   ],
+   "authorities": [
+    "scripts/engine/combat/workflow/combat-workflow-registry.js",
+    "scripts/apps/combat-action-browser.js",
+    "scripts/engine/combat/action/action-economy-consumption.js",
+    "scripts/ui/chat/chat-interaction-bridge.js"
+   ],
+   "requiredPermissions": [
+    "Owner",
+    "Selected token"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "The named action happens and costs its action",
+   "stateChanges": [
+    "Action economy; whatever the action owns",
+    "None"
+   ],
+   "failureOutcomes": [
+    "Not enough actions (read, not run)",
+    "None (read, not run)",
+    "Not executed",
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Pre-roll cancel happens before the action is spent (read, not run)",
+    "Close the window (read, not run)",
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "CMB-sheet-action: All 52 actions pressed outside a fight and again in one. Outside, six fail and several open an unrelated roll; in a fight at least fourteen cannot be recorded.",
+    "CMB-hud-browser: Opens empty; its action call fails for character and ship, player and GM.",
+    "CMB-economy: Actions are spent, undone and restored on a new turn.",
+    "CMB-reroll: Skill reroll works once and refuses a second use."
+   ],
+   "failingStage": "Execute",
+   "playerExperience": "Some fail, some roll something else. In a fight at least fourteen cannot be recorded",
+   "confirmedBroken": [
+    "FC-005",
+    "FC-033",
+    "FC-086",
+    "FC-093"
+   ],
+   "unverified": "Undo leaves a bonus behind; intent not established",
+   "reproduction": [
+    "Running an action from the browser on a character and on a ship, as player and as GM: \"SWSECombat.runCombatAction is not a function\". The window itself also opens empty (FC-057).",
+    "Player presses Roll / Use on each of the 52 actions in turn.",
+    "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100.",
+    "Skills > Stealth with a natural 1: total 6, \"Success\"."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-30",
+    "C-77",
+    "C-107",
+    "C-167"
+   ]
+  },
+  {
+   "journeyId": "J-21",
+   "name": "React to an attack",
+   "who": "player",
+   "initialEntry": "Prompt or card",
+   "applications": [
+    "Reaction roll"
+   ],
+   "functionIds": [
+    "CMB-reactions"
+   ],
+   "authorities": [
+    "scripts/engine/combat/reactions/reaction-engine.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "The reaction changes the result",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "CMB-reactions: GM attacks; Block appears for the player, who answers with Use the Force; the result card is right. Primitive Block and Intimidating Defense roll; Preternatural Senses states its bonus for the table to apply; Force Fortification is refused, with the reason, unless the hit was critical."
+   ],
+   "failingStage": "Prompt",
+   "playerExperience": "Block and five others are offered and answer. Five talents are never offered",
+   "confirmedBroken": [
+    "FC-119"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Give a character Retaliation Jab. An enemy misses with an unarmed attack. The card has no Retaliation Jab button."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-62",
+    "C-132"
+   ]
+  },
+  {
+   "journeyId": "J-22",
+   "name": "Grapple or affect another creature",
+   "who": "player",
+   "initialEntry": "Combat tab",
+   "applications": [
+    "Roll window"
+   ],
+   "functionIds": [
+    "CMB-grapple",
+    "CMB-target-effects"
+   ],
+   "authorities": [
+    "scripts/combat/systems/grappling-system.js",
+    "scripts/engine/combat/grapple-state-engine.js",
+    "scripts/engine/combat/combat-target-effect-adapter.js"
+   ],
+   "requiredPermissions": [
+    "Owner of the target"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Target carries the effect",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed",
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "CMB-grapple"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "CMB-grapple: Outside a fight Grapple and Release post to chat.",
+    "CMB-target-effects: From the GM the condition moves one step."
+   ],
+   "failingStage": "Write to target",
+   "playerExperience": "Refused on a creature they do not own. In a fight Grapple stops with an error first",
+   "confirmedBroken": [
+    "FC-003",
+    "FC-086"
+   ],
+   "unverified": "Each effect",
+   "reproduction": [
+    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029).",
+    "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
+   ],
+   "classification": "BLOCKED_BY_PERMISSIONS",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-184"
+   ]
+  },
+  {
+   "journeyId": "J-23",
+   "name": "Suffer poison or ongoing damage",
+   "who": "both",
+   "initialEntry": "Automatic, on the turn",
+   "applications": [],
+   "functionIds": [
+    "CMB-recurring",
+    "CMB-poison"
+   ],
+   "authorities": [
+    "scripts/engine/combat/recurring-damage-engine.js",
+    "scripts/engine/poison/poison-engine.js"
+   ],
+   "requiredPermissions": [
+    "GM"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Damage each turn until treated",
+   "stateChanges": [
+    "Hit points, condition track, poison state"
+   ],
+   "failureOutcomes": [
+    "Not executed",
+    "Neutralized or treated (read, not run)"
+   ],
+   "cancelOutcomes": [
+    "Not executed",
+    "Not applicable (read, not run)"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "CMB-recurring: Damage applied on the turn change.",
+    "CMB-poison: Poison attacks again on its turn and changes the actor."
+   ],
+   "failingStage": "Force Point trigger; using a poison",
+   "playerExperience": "Damage and poison run on the turn. Sith poison never triggers, and a poison item cannot be used",
+   "confirmedBroken": [
+    "FC-012"
+   ],
+   "unverified": null,
+   "reproduction": [],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-185"
+   ]
+  },
+  {
+   "journeyId": "J-24",
+   "name": "Start a fight and roll initiative",
+   "who": "both",
+   "initialEntry": "Sheet or tracker",
+   "applications": [
+    "Roll dialog"
+   ],
+   "functionIds": [
+    "CMB-initiative"
+   ],
+   "authorities": [
+    "scripts/engine/combat/SWSEInitiative.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Order set in the tracker",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "CMB-initiative: The total is written to the combat tracker. Rolling again replaces it. Take 10 wrote 15 for a bonus of 5."
+   ],
+   "failingStage": null,
+   "playerExperience": "Completes",
+   "confirmedBroken": [],
+   "unverified": "Reload",
+   "reproduction": [],
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "ALL_TESTED_ROUTES",
+   "contexts": [
+    "C-168",
+    "C-170",
+    "C-172",
+    "C-174"
+   ]
+  },
+  {
+   "journeyId": "J-25",
+   "name": "Wear armor and use a shield",
+   "who": "player",
+   "initialEntry": "Gear tab",
+   "applications": [],
+   "functionIds": [
+    "EQP-wear",
+    "EQP-activate"
+   ],
+   "authorities": [
+    "scripts/engine/inventory/InventoryEngine.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Defense and shield rating used when hit",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "EQP-wear",
+    "EQP-activate"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "EQP-wear: Player equips armor; Reflex drops from 19 to 18 and stays after a reload.",
+    "EQP-activate: With FC-026 lifted the shield switches on, spends a charge and keeps its state after a reload. It absorbs nothing."
+   ],
+   "failingStage": "Damage",
+   "playerExperience": "Armor works and is kept. A shield never absorbs anything, and worn items cannot be taken off from the panel",
+   "confirmedBroken": [
+    "FC-026",
+    "FC-083"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
+    "Energy Shield (SR 5), with FC-026 lifted: Wear, Activate, then 12 energy damage: 50 to 38. The derived shield value is undefined."
+   ],
+   "classification": "BROKEN_DOWNSTREAM_EFFECT",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-186",
+    "C-187",
+    "C-188",
+    "C-189",
+    "C-190"
+   ]
+  },
+  {
+   "journeyId": "J-26",
+   "name": "Reload a weapon",
+   "who": "player",
+   "initialEntry": "Combat tab",
+   "applications": [],
+   "functionIds": [
+    "EQP-reload"
+   ],
+   "authorities": [
+    "scripts/engine/combat/fire-state-store.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Ammunition full, action spent",
+   "stateChanges": [
+    "Weapon ammunition; action economy"
+   ],
+   "failureOutcomes": [
+    "Workflow returns skipped (read, not run)"
+   ],
+   "cancelOutcomes": [
+    "Nothing written (read, not run)"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "EQP-reload: With tracking on and no fight: 99 to 100. In a fight it fails. An empty weapon refuses to fire, says how many rounds it needs, and reloads from 0 to 100."
+   ],
+   "failingStage": "Spend the action",
+   "playerExperience": "Works outside a fight with tracking on. In a fight it fails and the weapon stays as it was",
+   "confirmedBroken": [
+    "FC-086"
+   ],
+   "unverified": "An empty weapon",
+   "reproduction": [
+    "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-191",
+    "C-192"
+   ]
+  },
+  {
+   "journeyId": "J-27",
+   "name": "Install an implant",
+   "who": "player",
+   "initialEntry": "Gear tab",
+   "applications": [],
+   "functionIds": [
+    "EQP-implants"
+   ],
+   "authorities": [
+    "scripts/engine/inventory/InventoryEngine.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Installed and its effect counted",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "EQP-implants"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "EQP-implants: Activate installs and switches on an implant: Will 19 to 17, one condition step becomes two, kept after a reload. Deactivate and Remove work and return Will to 19."
+   ],
+   "failingStage": "Switch off",
+   "playerExperience": "Activate installs it and its penalties count, also after a reload. It cannot be switched off again from the panel. The Cardio Implant adds nothing",
+   "confirmedBroken": [
+    "FC-026",
+    "FC-120",
+    "FC-121"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
+    "Install and activate a Cardio Implant, compare maximum hit points: 50 and 50.",
+    "Put the implant in the inventory, leave it uninstalled, poison the character: immune."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-193",
+    "C-194",
+    "C-195",
+    "C-196"
+   ]
+  },
+  {
+   "journeyId": "J-28",
+   "name": "Upgrade a weapon at the Workbench",
+   "who": "player",
+   "initialEntry": "Home > Workbench",
+   "applications": [
+    "Workbench",
+    "GM ruling form",
+    "Workbench in the sheet"
+   ],
+   "functionIds": [
+    "EQP-customize"
+   ],
+   "authorities": [
+    "scripts/apps/customization/item-customization-workbench.js"
+   ],
+   "requiredPermissions": [
+    "Owner",
+    "GM"
+   ],
+   "gmParticipation": "GM installs modifications",
+   "expectedFinalState": "Paid once, kept, and used in combat",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Cancel changed nothing"
+   ],
+   "persistence": [
+    "EQP-customize"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "EQP-customize: Every template, structural change and gear modification offered for the sample items was bought and compared. GM installs a modification for 3,000 credits. Refusals cost nothing."
+   ],
+   "failingStage": "Use in combat",
+   "playerExperience": "Pays and sees the template on the weapon, but attack, damage and draw cost do not change",
+   "confirmedBroken": [
+    "FC-040",
+    "FC-060",
+    "FC-106"
+   ],
+   "unverified": "Other templates",
+   "reproduction": [
+    "Player opens the Workbench, selects nothing and presses Apply.",
+    "Pistol before: attack 15, damage 3d6+2. Buy Quick Draw for 50 credits. After: the same, and drawing costs the same.",
+    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Droid: paid by save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4."
+   ],
+   "classification": "BROKEN_DOWNSTREAM_EFFECT",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-13",
+    "C-14",
+    "C-58",
+    "C-59",
+    "C-134",
+    "C-135",
+    "C-136",
+    "C-137",
+    "C-138",
+    "C-139",
+    "C-231"
+   ]
+  },
+  {
+   "journeyId": "J-29",
+   "name": "Build and attune a lightsaber",
+   "who": "player",
+   "initialEntry": "Home > Workbench",
+   "applications": [
+    "Lightsaber steps"
+   ],
+   "functionIds": [
+    "EQP-lightsaber"
+   ],
+   "authorities": [
+    "scripts/engine/crafting/lightsaber-construction-engine.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "New lightsaber owned and usable",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "EQP-lightsaber: Built with a chosen crystal, paid, attuned for one Force Point; an attack crystal then counts."
+   ],
+   "failingStage": "Use in combat",
+   "playerExperience": "Builds and attunes. Damage crystals add nothing",
+   "confirmedBroken": [
+    "FC-123"
+   ],
+   "unverified": "Why the Gear and Force tab buttons never appear",
+   "reproduction": [
+    "Build with a Sigil Crystal, attune, compare damage."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-60",
+    "C-61",
+    "C-140",
+    "C-141"
+   ]
+  },
+  {
+   "journeyId": "J-30",
+   "name": "Add, edit, drop or delete an item",
+   "who": "both",
+   "initialEntry": "Gear tab, drag",
+   "applications": [],
+   "functionIds": [
+    "EQP-items",
+    "WLD-drop",
+    "WLD-hotbar"
+   ],
+   "authorities": [
+    "scripts/items/swse-item-sheet.js",
+    "scripts/sheets/v2/character-like-sheet.js",
+    "scripts/macros/item-macro.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Inventory matches",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Cancel changed nothing",
+    "Not executed"
+   ],
+   "persistence": [
+    "EQP-items"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "EQP-items: Add creates the item. An edit to name, weight and attack bonus is saved and kept after a reload. Delete asks first, then removes it.",
+    "WLD-drop: Dropped items and feats are added, with a note when a rule is not met.",
+    "WLD-hotbar: Dropping a weapon creates a macro. Pressing it does nothing, for any kind of item."
+   ],
+   "failingStage": "Hotbar",
+   "playerExperience": "Adding, editing and deleting work and are kept. A hotbar item does nothing",
+   "confirmedBroken": [
+    "FC-088"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Drag a weapon to the hotbar, target a creature, press it."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-112"
+   ]
+  },
+  {
+   "journeyId": "J-31",
+   "name": "Roll a skill or ability check",
+   "who": "both",
+   "initialEntry": "Skills tab",
+   "applications": [
+    "Roll window"
+   ],
+   "functionIds": [
+    "SKL-roll",
+    "SKL-browse",
+    "SKL-ability",
+    "SKL-custom",
+    "SHT-ability-roll"
+   ],
+   "authorities": [
+    "scripts/rolls/skills.js",
+    "scripts/engine/skills/skill-resolution-layer.js",
+    "scripts/sheets/v2/character-like-sheet.js",
+    "scripts/engine/skills/SkillRules.js",
+    "scripts/sheets/v2/custom-skills-helpers.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Correct total in chat",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "SKL-roll: Dialog, roll and chat card. The total is right.",
+    "SKL-browse: Filter reset, favorite and expand respond.",
+    "SKL-ability: Changing the ability changes the total.",
+    "SKL-custom: Created, listed and deleted. Roll stops with an error.",
+    "SHT-ability-roll: Dialog, roll and chat card."
+   ],
+   "failingStage": "Result card",
+   "playerExperience": "24 standard skills roll the right total; the 25th, Mechanics, needs training. With no target number the card always says Success. Custom skills cannot be rolled",
+   "confirmedBroken": [
+    "FC-046",
+    "FC-087",
+    "FC-093"
+   ],
+   "unverified": "Effects from every feat and talent",
+   "reproduction": [
+    "Player walks through character creation, then rolls an ability check.",
+    "Skills > Add Custom Skill > Create Skill > Roll: console error, no card.",
+    "Skills > Stealth with a natural 1: total 6, \"Success\"."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-197",
+    "C-198",
+    "C-199",
+    "C-200"
+   ]
+  },
+  {
+   "journeyId": "J-32",
+   "name": "Treat another character's injury",
+   "who": "player",
+   "initialEntry": "Skills tab",
+   "applications": [
+    "Roll dialog"
+   ],
+   "functionIds": [
+    "SKL-use"
+   ],
+   "authorities": [
+    "scripts/utils/skill-use-filter.js"
+   ],
+   "requiredPermissions": [
+    "Owner of the patient",
+    "Owner"
+   ],
+   "gmParticipation": "GM First Aid works",
+   "expectedFinalState": "Patient regains hit points, supplies and time spent",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "SKL-use: All 159 skill uses pressed: each posts a roll and changes nothing else."
+   ],
+   "failingStage": "After the roll",
+   "playerExperience": "The check succeeds and nothing follows: no healing and no Medpac used, for player and GM. Surgery, Revivify and treating disease end the same way",
+   "confirmedBroken": [
+    "FC-090",
+    "FC-003"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Target an ally at 10 of 40 hit points, Skills > Treat Injury > First Aid, roll 24: still 10.",
+    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
+   ],
+   "classification": "BROKEN_DOWNSTREAM_EFFECT",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-36",
+    "C-117"
+   ]
+  },
+  {
+   "journeyId": "J-33",
+   "name": "Use a Force power on oneself or a scene",
+   "who": "player",
+   "initialEntry": "Force tab",
+   "applications": [
+    "Roll window"
+   ],
+   "functionIds": [
+    "FRC-use",
+    "FRC-maintain"
+   ],
+   "authorities": [
+    "scripts/engine/force/force-executor.js",
+    "scripts/engine/force/force-power-maintenance.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Check rolled, power spent",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed",
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "FRC-maintain"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "FRC-use: Surge and Move Object roll the right tier and are spent.",
+    "FRC-maintain: Maintain rolls Use the Force and adds a round; End ends it. Run by the player with Move Object."
+   ],
+   "failingStage": null,
+   "playerExperience": "Completes",
+   "confirmedBroken": [],
+   "unverified": "Maintain and End",
+   "reproduction": [],
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "ALL_RECORDED_ROUTES",
+   "contexts": [
+    "C-201"
+   ]
+  },
+  {
+   "journeyId": "J-34",
+   "name": "Use a damaging Force power on an enemy",
+   "who": "player",
+   "initialEntry": "Force tab",
+   "applications": [
+    "Roll dialog"
+   ],
+   "functionIds": [
+    "FRC-use"
+   ],
+   "authorities": [
+    "scripts/engine/force/force-executor.js"
+   ],
+   "requiredPermissions": [
+    "Owner of the target"
+   ],
+   "gmParticipation": "GM must apply it by hand",
+   "expectedFinalState": "Enemy hurt, power spent",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "FRC-use: Surge and Move Object roll the right tier and are spent."
+   ],
+   "failingStage": "Write to target",
+   "playerExperience": "Loses the power, enemy unhurt",
+   "confirmedBroken": [
+    "FC-003",
+    "FC-029"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029).",
+    "Player uses Force Lightning on an NPC: rolled 26, \"Failed to apply damage\", NPC hit points unchanged, power spent."
+   ],
+   "classification": "BROKEN_TRANSACTION",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-32"
+   ]
+  },
+  {
+   "journeyId": "J-35",
+   "name": "Recover Force powers",
+   "who": "player",
+   "initialEntry": "Force tab",
+   "applications": [
+    "Pick mode"
+   ],
+   "functionIds": [
+    "FRC-recover"
+   ],
+   "authorities": [
+    "scripts/engine/force/force-executor.js"
+   ],
+   "requiredPermissions": [
+    "Owner",
+    "GM"
+   ],
+   "gmParticipation": "GM presses Rest on the sheet; no request button",
+   "expectedFinalState": "Powers ready again",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "FRC-recover: One Force Point returns exactly one power (7 to 6). GM Rest returns all. Player Rest refused."
+   ],
+   "failingStage": "Rest",
+   "playerExperience": "Force Point works; rest is refused",
+   "confirmedBroken": [
+    "FC-048"
+   ],
+   "unverified": "Natural 20 and Savant talents",
+   "reproduction": [
+    "Player presses Rest (1 min) with three spent powers: \"GM adjudication with a recorded reason is required\". GM presses it: all three return."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-33",
+    "C-34",
+    "C-35"
+   ]
+  },
+  {
+   "journeyId": "J-36",
+   "name": "Use other Force features",
+   "who": "player",
+   "initialEntry": "Force tab",
+   "applications": [
+    "Alchemy"
+   ],
+   "functionIds": [
+    "FRC-regimen",
+    "FRC-talents",
+    "FRC-form",
+    "FRC-alchemy",
+    "FRC-techniques",
+    "FRC-guardian",
+    "FRC-maneuvers"
+   ],
+   "authorities": [
+    "scripts/engine/force/force-regimen-executor.js",
+    "scripts/engine/force/force-talent-actions.js",
+    "scripts/engine/talent/lightsaber-form-engine.js",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js",
+    "scripts/engine/force/force-definition-registry.js",
+    "scripts/engine/talent/guardian-spirit-actions.js",
+    "scripts/engine/force/starship-maneuver-suite.js"
+   ],
+   "requiredPermissions": [
+    "Owner",
+    "GM approval"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Effect applied and cost paid",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "FRC-regimen",
+    "FRC-form",
+    "FRC-alchemy"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "FRC-regimen: Regimen used and its effect added. End Effect on the Summary tab removes it.",
+    "FRC-talents: All five talent buttons were pressed. Aversion and Illusion cost a Force Point; Link and Telepathic Link are saved and announced; Suppress Force is refused, with the reason, without a ready Mind Trick.",
+    "FRC-form: A tradition is saved. A lightsaber form is made active, kept after a reload and cleared.",
+    "FRC-alchemy: Screen opens from the Force tab; Rapid Alchemy records; Sith Weapon and Cause Mutation record projects.",
+    "FRC-techniques: Battle Strike gives the same result and card with and without Improved Battle Strike.",
+    "FRC-guardian: GM claims the bonus Force Point. The other three uses post a note.",
+    "FRC-maneuvers: Maneuver used and spent."
+   ],
+   "failingStage": "Alchemy; maneuver rest",
+   "playerExperience": "Regimens, talents and Guardian Spirit work; alchemy is refused",
+   "confirmedBroken": [
+    "FC-011",
+    "FC-054",
+    "FC-059"
+   ],
+   "unverified": "Lightsaber forms",
+   "reproduction": [
+    "Player spends a maneuver and presses Rest: refused.",
+    "Start an alchemy project: refused, nothing spent."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-80",
+    "C-164",
+    "C-165",
+    "C-166"
+   ]
+  },
+  {
+   "journeyId": "J-37",
+   "name": "Crew a ship and act from a station",
+   "who": "player",
+   "initialEntry": "Vehicle > Crew",
+   "applications": [
+    "Picker",
+    "Attack card"
+   ],
+   "functionIds": [
+    "VEH-crew",
+    "VEH-crew-action",
+    "VEH-stations"
+   ],
+   "authorities": [
+    "scripts/engine/crew/vehicle-crew-assignment-service.js",
+    "scripts/engine/crew/vehicle-crew-action-catalog.js",
+    "scripts/engine/crew/vehicle-custom-station-service.js"
+   ],
+   "requiredPermissions": [
+    "Owner",
+    "GM"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Station held and its action affects the fight",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "VEH-crew",
+    "VEH-stations"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "VEH-crew: Owner assigns a crew member and it is kept.",
+    "VEH-crew-action: Fire Weapon rolls the attack for player and GM; a hit gives a damage roll with the weapon multiplier.",
+    "VEH-stations: Station added and edited, and shown in a fresh client."
+   ],
+   "failingStage": "Attack on a ship",
+   "playerExperience": "Assigning, firing, damage and torpedoes work through to the target. A shot at a ship is checked against the wrong defense",
+   "confirmedBroken": [
+    "FC-005",
+    "FC-053",
+    "FC-078"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Running an action from the browser on a character and on a ship, as player and as GM: \"SWSECombat.runCombatAction is not a function\". The window itself also opens empty (FC-057).",
+    "Roll a skill: \"DC null\". Roll a full attack: \"&nbsp;\" is visible.",
+    "Pistol at the Wayfarer (sheet Reflex 12): the attack card says Target 1, Margin +22. Attack value against sheet value: X-wing 11 and 18, AT-AT 1 and 16, Star Destroyer 2 and 18, 74-Z speeder bike 16 and 16."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-27",
+    "C-45",
+    "C-85",
+    "C-110",
+    "C-216",
+    "C-224"
+   ]
+  },
+  {
+   "journeyId": "J-38",
+   "name": "Fly a ship through a turn",
+   "who": "both",
+   "initialEntry": "Vehicle > Operations",
+   "applications": [],
+   "functionIds": [
+    "VEH-phase",
+    "VEH-power",
+    "VEH-ordnance"
+   ],
+   "authorities": [
+    "scripts/sheets/v2/vehicle-actor-sheet.js",
+    "scripts/engine/vehicles/vehicle-mine-service.js",
+    "scripts/engine/vehicles/vehicle-ion-bomb-service.js",
+    "scripts/engine/vehicles/vehicle-interdiction-service.js"
+   ],
+   "requiredPermissions": [
+    "GM"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Phase, power, shields and orders change",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed",
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 2,
+   "evidence": [
+    "VEH-phase: Works for the GM with the house rules on.",
+    "VEH-power: Works for the GM with the house rules on.",
+    "VEH-ordnance: Launcher configured and loaded. A torpedo at a character is refused and nothing is spent."
+   ],
+   "failingStage": "Every button",
+   "playerExperience": "Turn buttons do nothing unless a house rule is on. Torpedoes, mines and bombs work once loaded",
+   "confirmedBroken": [
+    "FC-030",
+    "FC-069",
+    "FC-078",
+    "FC-081"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "GM presses Advance Phase, Start Turn, Coordinate Fire, Evasive Action, power − and Repair: no change and no message for any of them.",
+    "X-wing, GM configures the launcher, target a character, press Fire Weapon.",
+    "Pistol at the Wayfarer (sheet Reflex 12): the attack card says Target 1, Margin +22. Attack value against sheet value: X-wing 11 and 18, AT-AT 1 and 16, Star Destroyer 2 and 18, 74-Z speeder bike 16 and 16.",
+    "Install a Proton Torpedo Launcher, buy three torpedoes, twice: 897,500 to 895,100 to 892,700 credits, no ammunition."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-46",
+    "C-47",
+    "C-118",
+    "C-119",
+    "C-133"
+   ]
+  },
+  {
+   "journeyId": "J-39",
+   "name": "Supply and arm a ship",
+   "who": "both",
+   "initialEntry": "Vehicle sheet",
+   "applications": [
+    "Older separate Store window",
+    "Dialogs"
+   ],
+   "functionIds": [
+    "VEH-ammo",
+    "VEH-logistics"
+   ],
+   "authorities": [
+    "scripts/engine/vehicles/vehicle-ammunition-service.js",
+    "scripts/engine/vehicles/vehicle-logistics-service.js"
+   ],
+   "requiredPermissions": [
+    "Owner",
+    "Ownership record",
+    "GM"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Stores updated and paid for",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed",
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "VEH-logistics"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "VEH-ammo: GM sets up a launcher the ship came with; the recorded owner buys a torpedo: 800 credits once, one in reserve. Someone who is not the recorded owner cannot buy.",
+    "VEH-logistics: GM sets up the tank, supplies and occupants and records use; all kept after a reload. Every purchase fails."
+   ],
+   "failingStage": "Purchase",
+   "playerExperience": "Fuel and supplies can never be bought. The recorded owner can buy torpedoes, but not for an added launcher",
+   "confirmedBroken": [
+    "FC-042",
+    "FC-081",
+    "FC-084"
+   ],
+   "unverified": "Loading",
+   "reproduction": [
+    "From the follower Gear tab the purchase does complete in the emulator: the follower paid 1,500 and received the item. With more items the checkout button leaves the screen (FC-073).",
+    "Install a Proton Torpedo Launcher, buy three torpedoes, twice: 897,500 to 895,100 to 892,700 credits, no ammunition.",
+    "GM: Configure tank 60, current 10. Owner: Buy Fuel, Purchase Now. Fuel stays the same."
+   ],
+   "classification": "BROKEN_TRANSACTION",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-07",
+    "C-86",
+    "C-101",
+    "C-108",
+    "C-109"
+   ]
+  },
+  {
+   "journeyId": "J-40",
+   "name": "Modify a starship",
+   "who": "both",
+   "initialEntry": "Vehicle > Shipyard",
+   "applications": [
+    "Starship Shipyard",
+    "Asset Bay"
+   ],
+   "functionIds": [
+    "VEH-shipyard",
+    "SOC-asset-bay"
+   ],
+   "authorities": [
+    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/ui/shell/AssetBaySurfaceService.js"
+   ],
+   "requiredPermissions": [
+    "GM",
+    "Owner",
+    "Ownership record"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "System installed, paid for and used",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "VEH-shipyard"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "VEH-shipyard: One published vehicle from six compendiums accepts about 25 of 187 modifications through the installation service; a speeder accepts none. The Store design route produced a ship end to end.",
+    "SOC-asset-bay: Home tiles open it for a character who owns a ship or droid, and it lists them."
+   ],
+   "failingStage": "Open",
+   "playerExperience": "An internal code instead of a list, an Asset Bay whose buttons are dead, or a sheet panel that refuses everything",
+   "confirmedBroken": [
+    "FC-031",
+    "FC-032",
+    "FC-066",
+    "FC-078",
+    "FC-079"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "GM opens the Shipyard from a published YT-1300: profile unavailable, no systems, Apply disabled.",
+    "GM presses Save on the vehicle sheet: refused as UNIVERSAL_VEHICLE_SOURCE_INVALID, no message.",
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits.",
+    "Pistol at the Wayfarer (sheet Reflex 12): the attack card says Target 1, Margin +22. Attack value against sheet value: X-wing 11 and 18, AT-AT 1 and 16, Star Destroyer 2 and 18, 74-Z speeder bike 16 and 16.",
+    "Vehicle > Stats, choose a system, Begin installation as the player, or install instantly as the GM with a reason. Nothing is charged."
+   ],
+   "classification": "BLOCKED_BY_MISSING_ENGINE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-18",
+    "C-68",
+    "C-98",
+    "C-99",
+    "C-100",
+    "C-120",
+    "C-152",
+    "C-153",
+    "C-217"
+   ]
+  },
+  {
+   "journeyId": "J-41",
+   "name": "Buy a vehicle",
+   "who": "player",
+   "initialEntry": "Store > Vehicles",
+   "applications": [
+    "Ship designer"
+   ],
+   "functionIds": [
+    "STO-buy"
+   ],
+   "authorities": [
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "requiredPermissions": [
+    "Create New Actors",
+    "GM"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Ship owned, credits paid once",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Cancel changed nothing"
+   ],
+   "persistence": [
+    "STO-buy"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "STO-buy: Charged once even on three quick clicks, delivered once. Return to cart costs nothing. Too expensive is refused."
+   ],
+   "failingStage": "New or Used",
+   "playerExperience": "\"Cannot be purchased right now\"",
+   "confirmedBroken": [
+    "FC-041",
+    "FC-027"
+   ],
+   "unverified": "Cause",
+   "reproduction": [
+    "GM or player opens a ship in the Store and presses New or Used.",
+    "Player completes all six follower steps and confirms: \"Follower creation failed: Failed to create follower actor\". The GM completes the same steps and the player owns the result."
+   ],
+   "classification": "BLOCKED_BY_MISSING_ENGINE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-10",
+    "C-148"
+   ]
+  },
+  {
+   "journeyId": "J-42",
+   "name": "Import a vehicle",
+   "who": "gm",
+   "initialEntry": "None",
+   "applications": [],
+   "functionIds": [
+    "VEH-import"
+   ],
+   "authorities": [
+    "scripts/engine/import/vehicle-import-engine.js"
+   ],
+   "requiredPermissions": [
+    "GM"
+   ],
+   "gmParticipation": "GM only",
+   "expectedFinalState": "Actor created",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 2,
+   "evidence": [
+    "VEH-import: The button is drawn but always disabled."
+   ],
+   "failingStage": "Start",
+   "playerExperience": "Cannot find it",
+   "confirmedBroken": [
+    "FC-018"
+   ],
+   "unverified": null,
+   "reproduction": [],
+   "classification": "BLOCKED_BY_MISSING_UI",
+   "routeCompletion": "NO_ROUTE_EXISTS",
+   "contexts": [
+    "C-202"
+   ]
+  },
+  {
+   "journeyId": "J-43",
+   "name": "Buy a droid",
+   "who": "player",
+   "initialEntry": "Store > Droids",
+   "applications": [
+    "Droid checkout",
+    "Store in the sheet",
+    "Droid builder",
+    "GM confirmation"
+   ],
+   "functionIds": [
+    "STO-buy"
+   ],
+   "authorities": [
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "requiredPermissions": [
+    "Create New Actors",
+    "GM",
+    "Modify World Settings"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Droid owned, credits paid once",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Cancel changed nothing"
+   ],
+   "persistence": [
+    "STO-buy"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "STO-buy: Charged once even on three quick clicks, delivered once. Return to cart costs nothing. Too expensive is refused."
+   ],
+   "failingStage": "Create actor",
+   "playerExperience": "Refused by default",
+   "confirmedBroken": [
+    "FC-027"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Player completes all six follower steps and confirms: \"Follower creation failed: Failed to create follower actor\". The GM completes the same steps and the player owns the result."
+   ],
+   "classification": "BLOCKED_BY_PERMISSIONS",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-09",
+    "C-144",
+    "C-145",
+    "C-146",
+    "C-147"
+   ]
+  },
+  {
+   "journeyId": "J-44",
+   "name": "Modify a droid",
+   "who": "both",
+   "initialEntry": "Droid > Systems > Open Garage",
+   "applications": [
+    "Droid Garage",
+    "Asset Bay",
+    "Droid Garage in the sheet",
+    "Droid Garage window"
+   ],
+   "functionIds": [
+    "DRD-customize",
+    "DRD-systems"
+   ],
+   "authorities": [
+    "scripts/apps/customization/customization-bay-app.js",
+    "scripts/sheets/v2/droid-actor-sheet.js"
+   ],
+   "requiredPermissions": [
+    "Asset ownership record",
+    "Owner",
+    "GM"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "System installed, paid for and usable",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed",
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "DRD-customize"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "DRD-customize: In its own window, a droid with size and owner recorded: 45 of 112 systems allowed; Tool installed, 10 credits charged once to the owner, kept after reload.",
+    "DRD-systems: Systems tab and Inspect open."
+   ],
+   "failingStage": "Install",
+   "playerExperience": "Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet",
+   "confirmedBroken": [
+    "FC-028",
+    "FC-023",
+    "FC-066",
+    "FC-076",
+    "FC-077"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "GM opens a Viper probe droid: the Combat tab offers only an unarmed attack. In the Garage all 108 Install buttons are disabled with no explanation.",
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits.",
+    "Install Duranium Plating (listed +8, 6,400 credits): Reflex stays 17. Install an SR 10 generator (5,000 credits): shields stay 0. A hit for 12 takes 12 before and after both. The separate Garage window was used, because the one in the sheet is dead (FC-066).",
+    "Perception 4 to 14 after installing the YV Sensor Package, described as only for detecting Yuuzhan Vong. Use Computer 3 to 8 to 13 after the two communication systems, each limited to jamming."
+   ],
+   "classification": "BLOCKED_BY_MISSING_ENGINE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-15",
+    "C-16",
+    "C-17",
+    "C-69",
+    "C-88",
+    "C-94",
+    "C-149",
+    "C-150",
+    "C-151"
+   ]
+  },
+  {
+   "journeyId": "J-45",
+   "name": "Turn a stock droid into a playable one",
+   "who": "both",
+   "initialEntry": "None",
+   "applications": [],
+   "functionIds": [
+    "DRD-convert"
+   ],
+   "authorities": [
+    "scripts/domain/droids/droid-statblock-conversion-service.js"
+   ],
+   "requiredPermissions": [
+    "GM"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Playable droid with its systems",
+   "stateChanges": [
+    "Droid mode, systems and snapshot"
+   ],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Inspection changes nothing (read, not run)"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "DRD-convert: The conversion itself works for the owner, and a second conversion is refused."
+   ],
+   "failingStage": "Start",
+   "playerExperience": "Cannot find it",
+   "confirmedBroken": [
+    "FC-007"
+   ],
+   "unverified": null,
+   "reproduction": [],
+   "classification": "BLOCKED_BY_MISSING_UI",
+   "routeCompletion": "NO_ROUTE_EXISTS",
+   "contexts": [
+    "C-203"
+   ]
+  },
+  {
+   "journeyId": "J-46",
+   "name": "Buy equipment",
+   "who": "player",
+   "initialEntry": "Home > Store",
+   "applications": [
+    "Store in the sheet",
+    "Older separate Store window"
+   ],
+   "functionIds": [
+    "STO-browse",
+    "STO-buy",
+    "STO-receipt"
+   ],
+   "authorities": [
+    "scripts/ui/shell/StoreSurfaceController.js",
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/chat/store-receipt-chat.js"
+   ],
+   "requiredPermissions": [
+    "Owner",
+    "GM",
+    "None",
+    "Modify World Settings"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Paid once, item delivered, receipt written",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed",
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed",
+    "Cancel changed nothing"
+   ],
+   "persistence": [
+    "STO-buy"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "STO-browse: Opens from Home for character, follower and droid.",
+    "STO-buy: Charged once even on three quick clicks, delivered once. Return to cart costs nothing. Too expensive is refused.",
+    "STO-receipt: Purchase receipt posted."
+   ],
+   "failingStage": null,
+   "playerExperience": "Completes for goods without a stock limit",
+   "confirmedBroken": [
+    "FC-101",
+    "FC-102"
+   ],
+   "unverified": "Using the bought weapon (see J-14)",
+   "reproduction": [
+    "GM sets a stock of 1 on a listing. Player adds it to the cart and confirms.",
+    "The buying client was closed after a set number of saves. After 1 or 2: nothing changed. After 3 or 4: credits gone, no item. After 5 or more: both. Repeated at a network address with the same result."
+   ],
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-01",
+    "C-02",
+    "C-03",
+    "C-04",
+    "C-05",
+    "C-06",
+    "C-08",
+    "C-50",
+    "C-51",
+    "C-52",
+    "C-53",
+    "C-54",
+    "C-55",
+    "C-91",
+    "C-92",
+    "C-124",
+    "C-142",
+    "C-143",
+    "C-218",
+    "C-223"
+   ]
+  },
+  {
+   "journeyId": "J-47",
+   "name": "Buy something that needs approval",
+   "who": "player",
+   "initialEntry": "Store",
+   "applications": [
+    "Store in the sheet"
+   ],
+   "functionIds": [
+    "STO-buy",
+    "STO-approve"
+   ],
+   "authorities": [
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/ui/shell/gm/GMApprovalOperationsService.js"
+   ],
+   "requiredPermissions": [
+    "GM approval"
+   ],
+   "gmParticipation": "Request is not delivered",
+   "expectedFinalState": "GM approves, item delivered",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed",
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Cancel changed nothing",
+    "Not executed"
+   ],
+   "persistence": [
+    "STO-buy"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "STO-buy: Charged once even on three quick clicks, delivered once. Return to cart costs nothing. Too expensive is refused.",
+    "STO-approve: GM approves and denies a sale, with receipt. Two GMs approving at once: paid once; the second sees an error."
+   ],
+   "failingStage": "Send request",
+   "playerExperience": "Expected to be refused by default",
+   "confirmedBroken": [
+    "FC-025"
+   ],
+   "unverified": "Run for sales only",
+   "reproduction": [
+    "Player sells an item with GM approval on: no request is stored and no message appears. With Modify World Settings granted, the GM can approve or deny it and the receipt is correct."
+   ],
+   "classification": "BLOCKED_BY_GM_HANDOFF",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-204",
+    "C-222"
+   ]
+  },
+  {
+   "journeyId": "J-48",
+   "name": "Sell equipment",
+   "who": "player",
+   "initialEntry": "Store > Sell",
+   "applications": [
+    "Sell request",
+    "GM sale queue",
+    "Appraisal request",
+    "Sale card"
+   ],
+   "functionIds": [
+    "STO-sell",
+    "STO-approve"
+   ],
+   "authorities": [
+    "scripts/engine/store/resale-service.js",
+    "scripts/ui/shell/gm/GMApprovalOperationsService.js"
+   ],
+   "requiredPermissions": [
+    "Modify World Settings",
+    "Owner",
+    "GM"
+   ],
+   "gmParticipation": "Works once the permission is granted",
+   "expectedFinalState": "Item gone, credits paid once",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed",
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "STO-sell: With Modify World Settings: request stored, GM appraises 180, paid once, item gone.",
+    "STO-approve: GM approves and denies a sale, with receipt. Two GMs approving at once: paid once; the second sees an error."
+   ],
+   "failingStage": "Send request",
+   "playerExperience": "Nothing happens, no message",
+   "confirmedBroken": [
+    "FC-025",
+    "FC-039",
+    "FC-106"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Player sells an item with GM approval on: no request is stored and no message appears. With Modify World Settings granted, the GM can approve or deny it and the receipt is correct.",
+    "With a sale waiting (permission granted), the GM opens Approvals and sees no requests.",
+    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Droid: paid by save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4."
+   ],
+   "classification": "BLOCKED_BY_GM_HANDOFF",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-11",
+    "C-12",
+    "C-64",
+    "C-84"
+   ]
+  },
+  {
+   "journeyId": "J-49",
+   "name": "Send credits to another person",
+   "who": "both",
+   "initialEntry": "Holonet conversation",
+   "applications": [
+    "Deposit card"
+   ],
+   "functionIds": [
+    "SOC-trade",
+    "SHT-credits"
+   ],
+   "authorities": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "requiredPermissions": [
+    "GM",
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Both wallets right, once",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "SOC-trade",
+    "SHT-credits"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works. An item offered for 200 credits: paid and delivered once. A ship moves after GM approval in the Trade Console.",
+    "SHT-credits: GM entry accepted and kept. Player entry refused with a clear message."
+   ],
+   "failingStage": "Choose recipient",
+   "playerExperience": "GM to player and player to player work; player to GM cannot",
+   "confirmedBroken": [
+    "FC-044",
+    "FC-097"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Player opens the GM thread, enters 100 credits and presses Send Credits.",
+    "Offer 200 credits, disconnect the GM, press Deposit: no change and no message. GM returns: still nothing. Deposit again: paid once."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-19",
+    "C-20",
+    "C-81",
+    "C-83"
+   ]
+  },
+  {
+   "journeyId": "J-50",
+   "name": "Give an item or asset to another character",
+   "who": "player",
+   "initialEntry": "Holonet conversation",
+   "applications": [
+    "Transfer card",
+    "Nothing visible",
+    "Trade Console for the GM"
+   ],
+   "functionIds": [
+    "SOC-trade"
+   ],
+   "authorities": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "requiredPermissions": [
+    "Owner",
+    "Owner; GM approves"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Item in one inventory only",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "SOC-trade"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works. An item offered for 200 credits: paid and delivered once. A ship moves after GM approval in the Trade Console."
+   ],
+   "failingStage": "Choose a ship",
+   "playerExperience": "Items complete between two players, also for a price. Ships cannot be chosen, and the GM cannot be chosen",
+   "confirmedBroken": [
+    "FC-026",
+    "FC-044",
+    "FC-097",
+    "FC-117"
+   ],
+   "unverified": "Droids",
+   "reproduction": [
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
+    "Player opens the GM thread, enters 100 credits and presses Send Credits.",
+    "Offer 200 credits, disconnect the GM, press Deposit: no change and no message. GM returns: still nothing. Deposit again: paid once.",
+    "Trade a ship between two players with GM approval. Read its permissions: both players are owners."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-65",
+    "C-82",
+    "C-123",
+    "C-131",
+    "C-228"
+   ]
+  },
+  {
+   "journeyId": "J-51",
+   "name": "Review, reverse or repair transactions",
+   "who": "gm",
+   "initialEntry": "Datapad > Store",
+   "applications": [
+    "Repair Cockpit",
+    "Confirmation"
+   ],
+   "functionIds": [
+    "STO-dashboard",
+    "STO-repair"
+   ],
+   "authorities": [
+    "scripts/engine/store/rollback-settlement.js",
+    "scripts/ui/shell/gm/GMTradeConsoleSurfaceService.js"
+   ],
+   "requiredPermissions": [
+    "GM"
+   ],
+   "gmParticipation": "GM only",
+   "expectedFinalState": "Reversal leaves both sides right",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed",
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "STO-dashboard: Screen draws while empty. With FC-038 lifted, Rollback returns 40 credits, removes both items and is not offered again. A player is refused.",
+    "STO-repair: A failed credit transfer and a failed item transfer both appear with the reason. Mark Reconciled clears them."
+   ],
+   "failingStage": "Open",
+   "playerExperience": "The Store screen fails after the first sale. Failed trades do show in the Trade Console",
+   "confirmedBroken": [
+    "FC-037",
+    "FC-038",
+    "FC-021",
+    "FC-064",
+    "FC-070"
+   ],
+   "unverified": "A reversal after the item was sold or used",
+   "reproduction": [
+    "Seen whenever a multi-step change was refused part way, for example a player building a follower with Create New Actors granted.",
+    "Player buys one item, then the GM opens Store on the datapad: the screen fails to draw.",
+    "Turn a category off: the visible types setting is unchanged.",
+    "Buy a 15 credit club while the emulated server refuses to create the item. localhost: 5,000 to 4,985, no item; the retry then charges again. Other address: back to 5,000, message \"Transaction failed and rollback failed\". Existing tests use a stand-in for the actor engine, so they cannot see this."
+   ],
+   "classification": "BLOCKED_BY_MISSING_ENGINE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-93",
+    "C-102"
+   ]
+  },
+  {
+   "journeyId": "J-52",
+   "name": "Send and receive messages",
+   "who": "both",
+   "initialEntry": "Home > Messenger",
+   "applications": [
+    "Messenger"
+   ],
+   "functionIds": [
+    "SOC-messages",
+    "WLD-receipts"
+   ],
+   "authorities": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/ui/chat/chat-interaction-bridge.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Both sides see it",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "SOC-messages"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "SOC-messages: Player calls, GM accepts, both see the messages, also in a fresh client.",
+    "WLD-receipts: Damage and reaction buttons work."
+   ],
+   "failingStage": null,
+   "playerExperience": "Completes while a GM is connected",
+   "confirmedBroken": [
+    "FC-097",
+    "FC-098"
+   ],
+   "unverified": "Buttons in chat",
+   "reproduction": [
+    "Offer 200 credits, disconnect the GM, press Deposit: no change and no message. GM returns: still nothing. Deposit again: paid once.",
+    "Open Messenger as player, then send a call to the GM: badge empty, a direct count says 5, a fresh client shows 5."
+   ],
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "ALL_RECORDED_ROUTES",
+   "contexts": [
+    "C-205",
+    "C-206",
+    "C-207",
+    "C-208"
+   ]
+  },
+  {
+   "journeyId": "J-53",
+   "name": "Send a secret note or decrypt a message",
+   "who": "both",
+   "initialEntry": "Messenger",
+   "applications": [
+    "Inline codebreaker",
+    "Codebreaker"
+   ],
+   "functionIds": [
+    "SOC-secret-notes",
+    "SOC-decrypt"
+   ],
+   "authorities": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/holonet/subsystems/holonet-decryption-service.js",
+    "scripts/ui/shell/TransmissionDecryptionSurfaceController.js"
+   ],
+   "requiredPermissions": [
+    "Owner",
+    "GM"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Only the reader sees it",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "SOC-secret-notes: GM note is delivered.",
+    "SOC-decrypt: Inline codebreaking works for the player: two of seven parts after two rolls."
+   ],
+   "failingStage": "Read the note; full codebreaker",
+   "playerExperience": "Codebreaking inside Allies works. A secret note cannot be opened",
+   "confirmedBroken": [
+    "FC-058",
+    "FC-066"
+   ],
+   "unverified": "Notes from a player",
+   "reproduction": [
+    "GM sends a secret note. The player sees one line and nothing to press.",
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-70",
+    "C-71",
+    "C-72"
+   ]
+  },
+  {
+   "journeyId": "J-54",
+   "name": "Take a job and get paid",
+   "who": "player",
+   "initialEntry": "Messenger > Jobs",
+   "applications": [
+    "Job detail",
+    "Payout Queue",
+    "Dossier, Settlement"
+   ],
+   "functionIds": [
+    "SOC-jobs"
+   ],
+   "authorities": [
+    "scripts/ui/shell/gm/GMJobBoardSurfaceService.js"
+   ],
+   "requiredPermissions": [
+    "Player",
+    "GM"
+   ],
+   "gmParticipation": "GM approval works",
+   "expectedFinalState": "Objectives approved, credits paid once",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "SOC-jobs"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "SOC-jobs: Submit, approve, settle: the first payout is right."
+   ],
+   "failingStage": "Open the job; payout",
+   "playerExperience": "The player sees no job card. The GM pays again with every click, and jobs with a faction fail half way",
+   "confirmedBroken": [
+    "FC-026",
+    "FC-062",
+    "FC-063"
+   ],
+   "unverified": "Item and asset rewards",
+   "reproduction": [
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
+    "Approve an objective on a contract with a client faction: \"is not a function\". Contracts without factions work.",
+    "Distribute 2,500 twice: 5,000, 7,500, 10,000. Legacy Direct Pay: 12,500. Award 500 experience twice: 1,000."
+   ],
+   "classification": "BROKEN_TRANSACTION",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-49",
+    "C-66",
+    "C-67",
+    "C-213",
+    "C-214",
+    "C-220",
+    "C-221"
+   ]
+  },
+  {
+   "journeyId": "J-55",
+   "name": "Gain and build a follower",
+   "who": "player",
+   "initialEntry": "Home > Allies",
+   "applications": [
+    "Follower builder",
+    "Minion form"
+   ],
+   "functionIds": [
+    "SOC-followers",
+    "SOC-allies"
+   ],
+   "authorities": [
+    "scripts/engine/crew/follower-slot-service.js",
+    "scripts/ui/shell/AlliesSurfaceController.js"
+   ],
+   "requiredPermissions": [
+    "Create New Actors",
+    "GM",
+    "Owner"
+   ],
+   "gmParticipation": "GM can do it instead",
+   "expectedFinalState": "Follower owned by the player, linked and usable",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "SOC-allies"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "SOC-followers: GM builds a follower; the player owns it with 15 hit points and 1,200 credits.",
+    "SOC-allies: Faction, base and organization records add, keep notes and remove. A follower is dismissed and rehired."
+   ],
+   "failingStage": "Confirm",
+   "playerExperience": "All steps done, then it fails",
+   "confirmedBroken": [
+    "FC-027",
+    "FC-043"
+   ],
+   "unverified": "Reassign, dismiss",
+   "reproduction": [
+    "Player completes all six follower steps and confirms: \"Follower creation failed: Failed to create follower actor\". The GM completes the same steps and the player owns the result.",
+    "Player opens a follower and presses Home, then Training."
+   ],
+   "classification": "BLOCKED_BY_PERMISSIONS",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-38",
+    "C-39",
+    "C-154",
+    "C-155",
+    "C-156",
+    "C-157",
+    "C-158",
+    "C-215"
+   ]
+  },
+  {
+   "journeyId": "J-56",
+   "name": "Talk to a mentor",
+   "who": "player",
+   "initialEntry": "Sheet > Mentor",
+   "applications": [
+    "Mentor window"
+   ],
+   "functionIds": [
+    "SOC-mentor"
+   ],
+   "authorities": [
+    "scripts/ui/shell/MentorSurfaceService.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Advice shown, mentor changed",
+   "stateChanges": [
+    "None"
+   ],
+   "failureOutcomes": [
+    "None (read, not run)"
+   ],
+   "cancelOutcomes": [
+    "Close the drawer (read, not run)"
+   ],
+   "persistence": [],
+   "evidenceLevel": 2,
+   "evidence": [
+    "SOC-mentor: Eight buttons pressed or searched for: dead."
+   ],
+   "failingStage": "Topics, change, survey",
+   "playerExperience": "Eight buttons do nothing; the chat window is empty",
+   "confirmedBroken": [
+    "FC-006",
+    "FC-057"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Open each window: an empty body."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-209"
+   ]
+  },
+  {
+   "journeyId": "J-57",
+   "name": "Explore the Atlas",
+   "who": "player",
+   "initialEntry": "None",
+   "applications": [
+    "Atlas"
+   ],
+   "functionIds": [
+    "SOC-atlas"
+   ],
+   "authorities": [
+    "scripts/ui/shell/AtlasSurfaceService.js",
+    "scripts/ui/shell/AtlasSurfaceController.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Lead recorded",
+   "stateChanges": [
+    "Atlas state on the actor"
+   ],
+   "failureOutcomes": [
+    "Not reached (read, not run)"
+   ],
+   "cancelOutcomes": [
+    "Not reached (read, not run)"
+   ],
+   "persistence": [],
+   "evidenceLevel": 2,
+   "evidence": [
+    "SOC-atlas: No tile or button for any of six actors."
+   ],
+   "failingStage": "Start",
+   "playerExperience": "Cannot find it",
+   "confirmedBroken": [
+    "FC-010"
+   ],
+   "unverified": null,
+   "reproduction": [],
+   "classification": "BLOCKED_BY_MISSING_UI",
+   "routeCompletion": "NO_ROUTE_EXISTS",
+   "contexts": [
+    "C-159"
+   ]
+  },
+  {
+   "journeyId": "J-58",
+   "name": "Play a game",
+   "who": "player",
+   "initialEntry": "Home > Games",
+   "applications": [
+    "Table",
+    "Escrow service, run directly",
+    "Game table"
+   ],
+   "functionIds": [
+    "GAM-lobby",
+    "GAM-pazaak",
+    "GAM-sabacc",
+    "GAM-dejarik",
+    "GAM-hintaro"
+   ],
+   "authorities": [
+    "scripts/ui/shell/GamesSurfaceController.js",
+    "scripts/games/games/pazaak/pazaak-engine.js",
+    "scripts/games/games/sabacc/sabacc-engine.js",
+    "scripts/games/games/dejarik/dejarik-engine.js",
+    "scripts/games/games/hintaro/hintaro-engine.js"
+   ],
+   "requiredPermissions": [
+    "Owner",
+    "GM",
+    "Owner of every seat",
+    "Player"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Game played to a result, stakes settled once",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "GAM-lobby",
+    "GAM-hintaro"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "GAM-lobby: The GM client creates the table and the player receives it. An open table and its stake are the same in a fresh client.",
+    "GAM-pazaak: With FC-026 relaxed: played to a result by two people.",
+    "GAM-sabacc: With FC-026 relaxed: bet, draw and stand work. Stake taken once.",
+    "GAM-dejarik: With FC-026 relaxed: played to a result, also by two people.",
+    "GAM-hintaro: With FC-026 relaxed: played to a result with a stake: 50 taken, 30 paid out, once. After the GM dropped out and the player reloaded, the game was finished and paid 30, once. Two people finished a round."
+   ],
+   "failingStage": "Open the table",
+   "playerExperience": "Table starts, but nothing leads to it. Sabacc also locks up. With two people, each must reopen the table to see the other move. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake",
+   "confirmedBroken": [
+    "FC-026",
+    "FC-104",
+    "FC-056",
+    "FC-082",
+    "FC-089"
+   ],
+   "unverified": "A finished Pazaak game",
+   "reproduction": [
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
+    "With FC-026 relaxed: invite a second player to Hintaro, accept, deal, let one person check. The other's data says it is their turn; the screen shows nothing.",
+    "Seen in 3 of 4 games, with FC-026 relaxed so the table could open.",
+    "Turn on credit wagers, set up Dejarik with a buy-in, start: credits unchanged, stake mode none.",
+    "GM invites the player to Pazaak for 50. Player: Messenger > Accept Invite. Table active, 5,000 credits unchanged. The same table with the type \"credits\" is recognized as staked."
+   ],
+   "classification": "BLOCKED_BY_MISSING_UI",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-48",
+    "C-95",
+    "C-96",
+    "C-103",
+    "C-104",
+    "C-105",
+    "C-111",
+    "C-126"
+   ]
+  },
+  {
+   "journeyId": "J-59",
+   "name": "Heal, harm and rest the party",
+   "who": "gm",
+   "initialEntry": "Datapad > Healing",
+   "applications": [],
+   "functionIds": [
+    "GMT-healing",
+    "GMT-datapad"
+   ],
+   "authorities": [
+    "scripts/holonet/subsystems/gm-combat-recovery-service.js",
+    "scripts/apps/gm-datapad.js"
+   ],
+   "requiredPermissions": [
+    "GM"
+   ],
+   "gmParticipation": "GM only",
+   "expectedFinalState": "Right people changed",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed",
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "GMT-healing: 19 of 36 heal, damage, condition, stabilize, revive, ongoing and repair buttons changed the party; the rest asked for a choice or did nothing by rule.",
+    "GMT-datapad: Every datapad screen opened by its button. Expand, drag, resize, Restore and Close work."
+   ],
+   "failingStage": "Rest",
+   "playerExperience": "Rests report 0 recovered. An open Datapad keeps old hit points",
+   "confirmedBroken": [
+    "FC-045",
+    "FC-108"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "GM presses Extended Rest with a wounded character in the party.",
+    "GM opens the Datapad on Healing. A player loses hit points. Wait: the number stays."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-37",
+    "C-115",
+    "C-116"
+   ]
+  },
+  {
+   "journeyId": "J-60",
+   "name": "Tell the players something",
+   "who": "gm",
+   "initialEntry": "Datapad > Bulletin",
+   "applications": [
+    "Bulletin"
+   ],
+   "functionIds": [
+    "GMT-bulletin"
+   ],
+   "authorities": [
+    "scripts/ui/shell/gm/GMBulletinSurfaceService.js"
+   ],
+   "requiredPermissions": [
+    "GM"
+   ],
+   "gmParticipation": "GM only",
+   "expectedFinalState": "Players see it on Home",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "GMT-bulletin: Bulletin published and shown on the player's Home."
+   ],
+   "failingStage": null,
+   "playerExperience": "Completes",
+   "confirmedBroken": [],
+   "unverified": null,
+   "reproduction": [],
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "ALL_RECORDED_ROUTES",
+   "contexts": [
+    "C-210"
+   ]
+  },
+  {
+   "journeyId": "J-61",
+   "name": "Prepare factions, intel and locations",
+   "who": "gm",
+   "initialEntry": "Datapad",
+   "applications": [
+    "Intel wizard",
+    "Location wizard"
+   ],
+   "functionIds": [
+    "GMT-factions",
+    "GMT-intel",
+    "GMT-locations"
+   ],
+   "authorities": [
+    "scripts/ui/shell/gm/GMFactionRelationshipSurfaceService.js",
+    "scripts/ui/shell/gm/GMIntelSurfaceService.js",
+    "scripts/ui/shell/gm/GMLocationsSurfaceService.js"
+   ],
+   "requiredPermissions": [
+    "GM"
+   ],
+   "gmParticipation": "GM only",
+   "expectedFinalState": "Saved, and released to players",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "GMT-factions"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "GMT-factions: Faction created, kept in a fresh client, and deleted.",
+    "GMT-intel: Written, readied and released on the GM's screen.",
+    "GMT-locations: Written in the wizard, revealed, set active and hidden again."
+   ],
+   "failingStage": "Release",
+   "playerExperience": "All three save. GM-only intel is announced as released",
+   "confirmedBroken": [
+    "FC-010",
+    "FC-065"
+   ],
+   "unverified": "Showing locations",
+   "reproduction": [
+    "Release a GM-only draft: success message, locker 0. With a player selected it arrives."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-73",
+    "C-74",
+    "C-229",
+    "C-230"
+   ]
+  },
+  {
+   "journeyId": "J-62",
+   "name": "Run an NPC in a fight",
+   "who": "gm",
+   "initialEntry": "NPC sheet",
+   "applications": [],
+   "functionIds": [
+    "GMT-npc",
+    "CMB-attack",
+    "EQP-draw"
+   ],
+   "authorities": [
+    "scripts/sheets/v2/npc-actor-sheet.js",
+    "scripts/combat/rolls/attacks.js",
+    "scripts/combat/rolls/attack-readiness-gate.js",
+    "scripts/engine/inventory/InventoryEngine.js",
+    "scripts/engine/equipment/equipment-state-coordinator.js"
+   ],
+   "requiredPermissions": [
+    "GM"
+   ],
+   "gmParticipation": "GM only",
+   "expectedFinalState": "NPC attacks with its own weapon",
+   "stateChanges": [
+    "Actor action economy; weapon ammunition",
+    "Weapon posture and hands; action economy"
+   ],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed",
+    "Dialog cancel spends nothing (read, not run)",
+    "Hand choice cancel writes nothing (read, not run)"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "GMT-npc: NPC sheet opens and unarmed attack works.",
+    "CMB-attack: GM: draw, attack, damage and apply all complete. Player refused: weapon not in hand.",
+    "EQP-draw: GM draws for a character and it is kept. Player refused."
+   ],
+   "failingStage": "Draw",
+   "playerExperience": "Weapon refused; only unarmed works",
+   "confirmedBroken": [
+    "FC-024",
+    "FC-035"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "GM opens a published NPC and presses Attack: \"it is stowed; draw it into a hand first\". Draw is refused as species not recorded. Setting system.species to \"Human\" on the same Elite Stormtrooper makes draw and fire work.",
+    "GM opens any NPC: the name input is blank. Whether saving then blanks the name was not tested."
+   ],
+   "classification": "BLOCKED_BY_MISSING_ENGINE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-24"
+   ]
+  },
+  {
+   "journeyId": "J-63",
+   "name": "Bring in or adjust an NPC",
+   "who": "gm",
+   "initialEntry": "Compendium, NPC sheet",
+   "applications": [],
+   "functionIds": [
+    "GMT-npc-import",
+    "GMT-npc-repair"
+   ],
+   "authorities": [
+    "scripts/apps/npc-template-importer.js",
+    "scripts/sheets/v2/npc-actor-sheet.js"
+   ],
+   "requiredPermissions": [
+    "GM"
+   ],
+   "gmParticipation": "GM only",
+   "expectedFinalState": "Correct, playable NPC",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "GMT-npc-import: The importer throws when it is created.",
+    "GMT-npc-repair: Safe normalize and GM approval work."
+   ],
+   "failingStage": "Import",
+   "playerExperience": "Normalize and approval work; the importer always fails, and so does NPC Level-Up and its undo",
+   "confirmedBroken": [
+    "FC-072",
+    "FC-100",
+    "FC-024",
+    "FC-050",
+    "FC-057",
+    "FC-061"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Close every sheet and call launchProgression on a level 5 character: EMPTY_STEPS_ARRAY.",
+    "NPC, GM tab, Open NPC Level-Up, Nonheroic, Yes (fails, FC-072), open again, Undo Last Level-Up, Yes.",
+    "GM opens a published NPC and presses Attack: \"it is stowed; draw it into a hand first\". Draw is refused as species not recorded. Setting system.species to \"Human\" on the same Elite Stormtrooper makes draw and fire work.",
+    "Search for callers of registerDirectoryHooks: only its definition.",
+    "Open each window: an empty body.",
+    "Create the importer: \"You must define at least one entry in options.buttons\"."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-75",
+    "C-76"
+   ]
+  },
+  {
+   "journeyId": "J-64",
+   "name": "Set house rules and world settings",
+   "who": "gm",
+   "initialEntry": "Datapad > House Rules",
+   "applications": [],
+   "functionIds": [
+    "GMT-house-rules",
+    "GMT-world-settings"
+   ],
+   "authorities": [
+    "scripts/ui/shell/gm/GMHouseRulesSurfaceService.js",
+    "scripts/core/settings.js"
+   ],
+   "requiredPermissions": [
+    "GM"
+   ],
+   "gmParticipation": "GM only",
+   "expectedFinalState": "Rule changes play",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "GMT-house-rules: A switch is saved at once.",
+    "GMT-world-settings: All 236 on/off, number and choice settings shown to the GM were changed, read back and restored without an error. Both risky rollout choices were run: level-up from an open sheet still works."
+   ],
+   "failingStage": "Effect",
+   "playerExperience": "Saved, but some rules are read by nothing. Banned Species does not ban",
+   "confirmedBroken": [
+    "FC-004",
+    "FC-013",
+    "FC-014",
+    "FC-015",
+    "FC-116"
+   ],
+   "unverified": "Each rule",
+   "reproduction": [
+    "Corrected in phase 3: from an open sheet, Level Up still works under both choices, for GM and player. Only the separate route is refused. By reading, the sidebar's new character button meets the same refusal; it was not run.",
+    "GM: Banned Species = Wookiee. Player: create a character, Species, select Wookiee. It is accepted."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-211"
+   ]
+  },
+  {
+   "journeyId": "J-65",
+   "name": "Run a skill challenge",
+   "who": "gm",
+   "initialEntry": "Datapad > Skill Challenges",
+   "applications": [
+    "Challenge"
+   ],
+   "functionIds": [
+    "SKL-challenge"
+   ],
+   "authorities": [
+    "scripts/ui/shell/gm/GMSkillChallengeSurfaceService.js"
+   ],
+   "requiredPermissions": [
+    "GM"
+   ],
+   "gmParticipation": "GM only",
+   "expectedFinalState": "Tracked to success or failure",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "SKL-challenge"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "SKL-challenge: New shows a form. Started, counted up and down, a failure recovered, failed at the limit, marked by hand, summary posted for the players, and cleared."
+   ],
+   "failingStage": null,
+   "playerExperience": "Completes",
+   "confirmedBroken": [],
+   "unverified": null,
+   "reproduction": [],
+   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "ALL_RECORDED_ROUTES",
+   "contexts": [
+    "C-212"
+   ]
+  },
+  {
+   "journeyId": "J-66",
+   "name": "Roll dice or type a command",
+   "who": "both",
+   "initialEntry": "Canvas tool, chat",
+   "applications": [
+    "Dice Console"
+   ],
+   "functionIds": [
+    "WLD-dice",
+    "WLD-commands"
+   ],
+   "authorities": [
+    "scripts/apps/custom-roll/custom-roll-dialog.js",
+    "scripts/engine/roll/custom-roll-engine.js",
+    "scripts/commands/command-registry.js",
+    "scripts/commands/command-dispatcher.js"
+   ],
+   "requiredPermissions": [
+    "Selected token",
+    "None"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Result in chat",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Not executed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [],
+   "evidenceLevel": 3,
+   "evidence": [
+    "WLD-dice: Console opens and its roll reaches chat. A dice challenge adds up, and its summary is posted.",
+    "WLD-commands: /skill and /dice are taken; /roll is left to Foundry."
+   ],
+   "failingStage": "Older commands",
+   "playerExperience": "Dice Console works; twelve typed commands do not exist",
+   "confirmedBroken": [
+    "FC-105",
+    "FC-017",
+    "FC-068"
+   ],
+   "unverified": "Each subcommand",
+   "reproduction": [
+    "Open the roller, tick Dice Challenge, roll twice.",
+    "Search for callers: only the definition."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-78",
+    "C-79"
+   ]
+  },
+  {
+   "journeyId": "J-67",
+   "name": "Write the character's story",
+   "who": "both",
+   "initialEntry": "Biography tab",
+   "applications": [],
+   "functionIds": [
+    "SHT-biography"
+   ],
+   "authorities": [
+    "scripts/sheets/v2/character-sheet/form.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Text saved and shown again later",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "SHT-biography"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "SHT-biography: Saved to the character. Notes come back after a reload."
+   ],
+   "failingStage": "Show it after a reload",
+   "playerExperience": "Saved, but the boxes are blank after a reload and typing erases the old text",
+   "confirmedBroken": [
+    "FC-107"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Write a background, reload the page, open the Biography tab: blank. Type \"Chapter four\": the old text is gone from the actor. The same with FC-026 lifted."
+   ],
+   "classification": "BROKEN_DOWNSTREAM_EFFECT",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-127",
+    "C-128"
+   ]
+  },
+  {
+   "journeyId": "J-68",
+   "name": "Edit a ship's name, hit points and notes",
+   "who": "both",
+   "initialEntry": "Vehicle sheet > Save",
+   "applications": [],
+   "functionIds": [
+    "VEH-edit"
+   ],
+   "authorities": [
+    "scripts/sheets/v2/vehicle-actor-sheet.js"
+   ],
+   "requiredPermissions": [
+    "Owner"
+   ],
+   "gmParticipation": "None needed",
+   "expectedFinalState": "Changes stored and shown again later",
+   "stateChanges": [],
+   "failureOutcomes": [
+    "Refused and nothing changed"
+   ],
+   "cancelOutcomes": [
+    "Not executed"
+   ],
+   "persistence": [
+    "VEH-edit"
+   ],
+   "evidenceLevel": 3,
+   "evidence": [
+    "VEH-edit: On a ship with no published source, the name is saved."
+   ],
+   "failingStage": "Save",
+   "playerExperience": "Published ships store nothing and say nothing. Custom ships keep the name but not the hit points",
+   "confirmedBroken": [
+    "FC-110",
+    "FC-111"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Published YT-1300: change the name to Falcon, press Save. Name unchanged. Console: Vehicle update denied, PUBLISHED_HP_DRIFT.",
+    "Custom ship at 80 of 80. Edit: Current Hull 60, Save, reload: 80."
+   ],
+   "classification": "BROKEN_DOWNSTREAM_EFFECT",
+   "routeCompletion": "NO_ROUTE_FINISHES",
+   "contexts": [
+    "C-129",
+    "C-130"
+   ]
+  }
+ ]
+}

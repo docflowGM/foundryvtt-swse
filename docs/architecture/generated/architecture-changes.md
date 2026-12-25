@@ -1,49 +1,55 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `64182363d4bb6485…` → `07e4dc3a8b68beb8…`
+Previous source tree `73f84842af09a6c1…` → `1d0ded8aa9436883…`
 
 | Change | Count |
 |---|---:|
-| Files added | 3 |
+| Files added | 1 |
 | Files removed | 0 |
-| Files modified | 12 |
+| Files modified | 11 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 11 / 0 |
-| Doctor findings new / resolved | 0 / 0 |
+| Dependency edges added / removed | 11 / 1 |
+| Doctor findings new / resolved | 2 / 0 |
 
 ## Files added
 
-- `scripts/applications/lightsaber/attunement-status.js`
-- `tests/gear-attune-lightsaber.test.mjs`
-- `tests/template-actions-have-handlers.test.mjs`
+- `docs/audits/functional-coverage/consolidated-report.md`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
-- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `docs/audits/h1-module-disposition-review.md`
-- `docs/audits/skill-check-caller-census.md`
-- `docs/testing/live-ui-regression-matrix.md`
-- `scripts/applications/lightsaber/miraj-attunement-app.js`
-- `scripts/apps/customization/item-customization-workbench.js`
-- `scripts/sheets/v2/character-like-sheet.js`
-- `scripts/sheets/v2/character-sheet/concept-context.js`
-- `scripts/sheets/v2/character-sheet/equipment-workspace-context.js`
-- `templates/actors/character/v2-concept/partials/panels/equipment-workspace.hbs`
-- `templates/apps/customization/partials/customization-bay-content.hbs`
+- `docs/audits/functional-coverage/README.md`
+- `docs/audits/functional-coverage/contextual-live-test-checklist.md`
+- `docs/audits/functional-coverage/cross-application-context-integrity.md`
+- `docs/audits/functional-coverage/functional-registry.json`
+- `docs/audits/functional-coverage/investigation-summary.md`
+- `docs/audits/functional-coverage/lifecycle-defects.md`
+- `docs/audits/functional-coverage/lifecycle-live-test-plan.md`
+- `docs/audits/functional-coverage/player-journey-executive-summary.md`
+- `docs/audits/functional-coverage/player-journey-live-test-plan.md`
+- `tools/functional-coverage/audit-reports.mjs`
+- `tools/functional-coverage/findings-phase3.mjs`
 
 ## Dependency edges added
 
-- `scripts/sheets/v2/character-like-sheet.js -> scripts/applications/lightsaber/miraj-attunement-app.js [import:dynamic]`
-- `scripts/sheets/v2/character-sheet/concept-context.js -> scripts/applications/lightsaber/attunement-status.js [import:static]`
-- `templates/actors/character/v2-concept/partials/panels/equipment-workspace.hbs -> scripts/sheets/v2/character-like-sheet.js [ui-action-candidate:action:attune-lightsaber]`
-- `tests/gear-attune-lightsaber.test.mjs -> scripts/applications/lightsaber/attunement-status.js [import:dynamic]`
-- `tests/gear-attune-lightsaber.test.mjs -> scripts/applications/lightsaber/attunement-status.js [test-import]`
-- `tests/gear-attune-lightsaber.test.mjs -> templates/actors/character/v2-concept/partials/panels/equipment-workspace.hbs [source-string-reference]`
-- `tests/gear-attune-lightsaber.test.mjs -> templates/actors/character/v2-concept/partials/panels/equipment-workspace.hbs [template-reference]`
-- `tests/gear-attune-lightsaber.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/gear-attune-lightsaber.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/gear-attune-lightsaber.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/gear-attune-lightsaber.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `docs/audits/functional-coverage/lifecycle-defects.md -> data/force-v2/coverage-matrix.json [source-string-reference]`
+- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/command-system-architecture.md [source-string-reference]`
+- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/equipment-ecosystem-e4c1-wp5-checkpoint.md [source-string-reference]`
+- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/equipment-workspace-post-redesign-review.md [source-string-reference]`
+- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/h1-module-disposition-review.md [source-string-reference]`
+- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/character/v2-concept/partials/panels/hp-condition-panel.hbs [source-string-reference]`
+- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/character/v2/partials/feats-panel.hbs [source-string-reference]`
+- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/character/v2/partials/languages-panel.hbs [source-string-reference]`
+- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/droid/v2/partials/droid-build-status-card.hbs [source-string-reference]`
+- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/apps/customization/partials/customization-bay-content.hbs [source-string-reference]`
+- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/shell/partials/surface-mentor.hbs [source-string-reference]`
+
+## Dependency edges removed
+
+- `tools/functional-coverage/audit-reports.mjs -> docs/testing/live-ui-regression-matrix.md [source-string-reference]`
+
+## New Doctor findings
+
+- `IMPORT_OUTSIDE_GRAPH tools/functional-coverage/audit-reports.mjs ./live-tests.mjs`
+- `IMPORT_OUTSIDE_GRAPH tools/functional-coverage/audit-reports.mjs ./master-report.mjs`
 
