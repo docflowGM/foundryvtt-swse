@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 {"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"1d0ded8aa94368838744a824a1f2cb54b1088aae37a2b1164025bb17ace5a355","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8915,"directories":687,"bytes":413110249},
+=======
+{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"535754984a92af4c75685ff996534deaed4cce4f0deab5edb0bafdb7c9a7e192","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8920,"directories":687,"bytes":413228798},
+>>>>>>> Stashed changes
 "files": [
 [".eslintrc.json",7823,"file","100644","231f59842bf0f86f61e3011c25d581fba9e3b376","repo-config","data","unreferenced"],
 [".gitattributes",1744,"file","100644","926d27fcd6d099e80dc94335a5e9c931543dfcc6","repo-config","configuration","unreferenced"],
@@ -5714,7 +5718,7 @@
 ["scripts/holonet/subsystems/holonet-gm-authority.js",1959,"file","100644","c7c07b2583f745d282649fa27e94251a06e916e8","holonet","engine-or-service","reachable-static"],
 ["scripts/holonet/subsystems/holonet-intel-service.js",61999,"file","100644","93584be09a2b5c5ac0d1394de0a0a21b99501879","holonet","authority-or-orchestrator","reachable-static"],
 ["scripts/holonet/subsystems/holonet-markup-service.js",2101,"file","100644","87515a6e85c76cdf09989783ab7a18431b97cf80","holonet","engine-or-service","reachable-static"],
-["scripts/holonet/subsystems/holonet-messenger-service.js",386597,"file","100644","ef54d48eadca7a228b596fb93c960f2d77cb4e63","holonet","authority-or-orchestrator","reachable-static"],
+["scripts/holonet/subsystems/holonet-messenger-service.js",391645,"file","100644","2b4acb5a5f9efc6cc7cba123492180e96e2aa7df","holonet","authority-or-orchestrator","reachable-static"],
 ["scripts/holonet/subsystems/holonet-notice-center-service.js",6249,"file","100644","4be73ff415c160a2227eeb489d86148a195ffc03","holonet","engine-or-service","reachable-static"],
 ["scripts/holonet/subsystems/holonet-notification-service.js",1243,"file","100644","a93b69314b5feb3fb0d0e8a15336ee17ef7a66b1","holonet","engine-or-service","reachable-static"],
 ["scripts/holonet/subsystems/holonet-projection-router.js",6213,"file","100644","763826eca2641513e1e84fd6f946147c4006c0ae","holonet","module","reachable-static"],
@@ -8295,6 +8299,7 @@
 ["tests/workbench-inline-structural-flattening.test.mjs",17019,"file","100644","0e66076b3f57095b26858c409a289208766e28a5","customization","test","test-file"],
 ["tests/workbench-scroll-responsive-contract.test.mjs",23296,"file","100644","5812329751d78642ca58340562287250218732a1","customization","test","test-file"],
 ["tests/workbench-visual-polish-contract.test.mjs",17702,"file","100644","713e75d5c4b6ccf87d51f71b8a5cd31c3ae6228f","customization","test","test-file"],
+["tests/wp16-allies-forms-and-assignment-modal.test.mjs",3709,"file","100644","3b59cb3dfad1dfaa4a1748f0883fbec63e72cb85","npc-followers","test","test-file"],
 ["tests/wp3b-gate1-identity-probe-logic.test.mjs",17434,"file","100644","6e2aebdb8497ac252ca47d5abae79b0d11b34c42","testing","test","test-file"],
 ["tools/VALIDATION_COMMANDS.sh",4692,"file","100644","60ae44697e2088f25e393b8eaf7bb068846b49a3","dev-tooling","tool","unreferenced"],
 ["tools/VEHICLE_AUDIT_MAPPING.json",15623,"file","100644","d05d31cbb533430493f2aef3379a346d4d8c524f","dev-tooling","tool","unreferenced"],
@@ -8917,7 +8922,11 @@
 ["tools/weapon-damage-packet-smoke-test.mjs",10240,"file","100644","af2cfab098bd4c1758968cc952211c687a261306","combat","tool","node-tool"]
 ],
 "directories": [
+<<<<<<< Updated upstream
 ["",8915,413110249],
+=======
+["",8920,413228798],
+>>>>>>> Stashed changes
 [".github",8,45343],
 [".github/workflows",7,42274],
 ["Config",2,1436],
@@ -9145,7 +9154,11 @@
 ["reference",15,10331763],
 ["reference/sourcebooks",15,10331763],
 ["schemas",4,49189],
+<<<<<<< Updated upstream
 ["scripts",2271,30541065],
+=======
+["scripts",2271,30546721],
+>>>>>>> Stashed changes
 ["scripts/actors",23,367911],
 ["scripts/actors/base",1,18397],
 ["scripts/actors/derived",6,144789],
@@ -9361,13 +9374,13 @@
 ["scripts/governance/sentinel/layers",7,33677],
 ["scripts/governance/snapshot",3,45663],
 ["scripts/governance/ui",4,34136],
-["scripts/holonet",67,935714],
+["scripts/holonet",67,940762],
 ["scripts/holonet/contracts",14,47186],
 ["scripts/holonet/data",1,22566],
 ["scripts/holonet/emitters",10,73121],
 ["scripts/holonet/integration",1,10684],
 ["scripts/holonet/sources",11,39941],
-["scripts/holonet/subsystems",25,696575],
+["scripts/holonet/subsystems",25,701623],
 ["scripts/houserules",22,315995],
 ["scripts/houserules/adapters",2,5841],
 ["scripts/infrastructure",23,181578],
@@ -9549,7 +9562,7 @@
 ["templates/v2",16,15043],
 ["templates/v2/npc",16,15043],
 ["templates/v2/npc/panels",12,11056],
-["tests",1358,13230002],
+["tests",1359,13233711],
 ["tests/contract-gap-specs",11,45468],
 ["tests/fixtures",16,260155],
 ["tests/fixtures/skill-engine",1,2433],

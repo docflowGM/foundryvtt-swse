@@ -1,11 +1,16 @@
 # Architecture changes since the previous published snapshot
 
+<<<<<<< Updated upstream
 Previous source tree `73f84842af09a6c1…` → `1d0ded8aa9436883…`
+=======
+Previous source tree `fc7ba1ee1f4a8ed3…` → `535754984a92af4c…`
+>>>>>>> Stashed changes
 
 | Change | Count |
 |---|---:|
 | Files added | 1 |
 | Files removed | 0 |
+<<<<<<< Updated upstream
 | Files modified | 11 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
@@ -52,4 +57,34 @@ Previous source tree `73f84842af09a6c1…` → `1d0ded8aa9436883…`
 
 - `IMPORT_OUTSIDE_GRAPH tools/functional-coverage/audit-reports.mjs ./live-tests.mjs`
 - `IMPORT_OUTSIDE_GRAPH tools/functional-coverage/audit-reports.mjs ./master-report.mjs`
+=======
+| Files modified | 1 |
+| Possible moves (identical content) | 0 |
+| Directories added / removed | 0 / 0 |
+| Dependency edges added / removed | 12 / 0 |
+| Doctor findings new / resolved | 0 / 0 |
+
+## Files added
+
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs`
+
+## Files modified
+
+- `scripts/holonet/subsystems/holonet-messenger-service.js`
+
+## Dependency edges added
+
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> scripts/apps/allies/ally-assignment-modal.js [import:dynamic]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> scripts/apps/allies/ally-assignment-modal.js [test-import]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> templates/shell/partials/surface-allies-base-card.hbs [source-string-reference]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> templates/shell/partials/surface-allies-base-card.hbs [template-reference]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> templates/shell/partials/surface-allies-faction-card.hbs [source-string-reference]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> templates/shell/partials/surface-allies-faction-card.hbs [template-reference]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> templates/shell/partials/surface-allies-organization-card.hbs [source-string-reference]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> templates/shell/partials/surface-allies-organization-card.hbs [template-reference]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+>>>>>>> Stashed changes
 

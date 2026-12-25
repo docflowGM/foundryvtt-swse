@@ -2,8 +2,13 @@
   "schema": "swse.architecture-context.publish/1",
   "note": "sourceTreeDigest identifies the tracked source tree this snapshot describes; sourceCommit is informational (commit at generation time) and a later publication commit having a different SHA does not make the snapshot stale.",
   "source": {
+<<<<<<< Updated upstream
     "commit": "a7dc071b8e3b168793c0645bbc1aec4d9caa9d44",
     "treeDigest": "1d0ded8aa94368838744a824a1f2cb54b1088aae37a2b1164025bb17ace5a355",
+=======
+    "commit": "ce3888de0332ab5a5e47365fdcf2fdf34f399938",
+    "treeDigest": "535754984a92af4c75685ff996534deaed4cce4f0deab5edb0bafdb7c9a7e192",
+>>>>>>> Stashed changes
     "areaDigests": {
       "(root)": "abdc22fad1448274889a5090f88bde90ff2c64a1853d566aa1f3e4a2b20c6c25",
       ".github": "ef95cd41a0a9bc1d186f1ad821d54bf372b4c07be1fe4056da493f89ca40fb6d",
@@ -19,11 +24,19 @@
       "packs": "350b351996ea5f71a03961f731702e50fe07562d533ca25616f5a3de077ad347",
       "reference": "1988e243846d01a9a7a2743145f72b107f5c153af821cc8d82e05226e77ef8cc",
       "schemas": "8cbe6cb3511452847610a8ea15981268183b077845172c0d7775a1f973300ad9",
+<<<<<<< Updated upstream
       "scripts": "0781052cc752f904e6a4df1160beb4e3b34a34611459856be67a365d89b953ac",
       "styles": "37e1f5f1ccaee83af16a29a539305fe500b7c345c7ca3fa75e42ed41c4e62961",
       "templates": "2769c8696536973f2e57177cb94c6cf1a7b526e662b1c7f49cbaf5ef1be5d5d4",
       "tests": "5e128eff8ab594e27d4ca3bbbf1d96b79410ab7123726f8e627d79816743387e",
       "tools": "52525adb0ce7ff1609f69092b72d556991828d6084478532b2702c1910281f4d"
+=======
+      "scripts": "364d4c7a85dc3bf6eeef7e5a5b9256e152bf421070a3a8781506a838136b9d13",
+      "styles": "37e1f5f1ccaee83af16a29a539305fe500b7c345c7ca3fa75e42ed41c4e62961",
+      "templates": "2769c8696536973f2e57177cb94c6cf1a7b526e662b1c7f49cbaf5ef1be5d5d4",
+      "tests": "92fd30e5e7bfd094c9ff72cb8b879dc777a9dcff125cd41e0f36b09f4db082d4",
+      "tools": "9b99f697602b54f5f06037ed734480ce1911943e16f010786c73b52e493b4b91"
+>>>>>>> Stashed changes
     },
     "state": "dirty-working-tree",
     "untrackedFilesExcluded": 4
@@ -31,6 +44,7 @@
   "generatorDigest": "dc314d5c22ba7e1cf02b8f2e0f3efe0527d74073010bc7961030bdd3ea8ea854",
   "censusSchema": "swse.architecture-census.import-graph/1",
   "skeletonSchema": "swse.architecture-context.published-skeleton/1",
+<<<<<<< Updated upstream
   "generatedAt": "2026-12-25T22:00:04.339Z",
   "totals": {
     "files": 8915,
@@ -38,6 +52,15 @@
     "bytes": 413110249,
     "graphNodes": 8684,
     "graphEdges": 31533
+=======
+  "generatedAt": "2026-12-25T23:05:07.726Z",
+  "totals": {
+    "files": 8920,
+    "directories": 687,
+    "bytes": 413228798,
+    "graphNodes": 8689,
+    "graphEdges": 31550
+>>>>>>> Stashed changes
   },
   "doctor": {
     "parser": "acorn",
@@ -65,6 +88,7 @@
       "sha256": "eaadacbaf34ce58f085b13646be4fe027762bc300bedac10f60eb6c832c4ece3"
     },
     "repository-skeleton.md": {
+<<<<<<< Updated upstream
       "bytes": 9888,
       "sha256": "1f3fdcd56149abdd0ea4bdcd591f0f189455d6f90549694926a8726e52a6dcf3"
     },
@@ -91,6 +115,34 @@
     "architecture-changes.md": {
       "bytes": 3092,
       "sha256": "df939a6725ad993cfcf9e6e32f753607a012e4b720717919f788cdc24d46f3ba"
+=======
+      "bytes": 9889,
+      "sha256": "4a9f7c9661a181b5b3c3f5e3daaa004e3989c3c15c18d894155ba98019c38feb"
+    },
+    "repository-skeleton.json": {
+      "bytes": 1496409,
+      "sha256": "12339d27fd08d542d8daa304f910fbb9976e4d3a0bb3a83f2eca5f8e0d6d853d"
+    },
+    "repository-dependency-graph.json": {
+      "bytes": 988640,
+      "sha256": "ae93c19d15b0eaad7158755b3c6d0785a087bb41e583a2f894a2ce3857464ed7"
+    },
+    "repository-dependency-map.md": {
+      "bytes": 11824,
+      "sha256": "fca821c9d2f23ce2dfa670b01b8b44d80b3ccfc4d71665986f0aacc1741aea7f"
+    },
+    "repository-dependency-map.mmd": {
+      "bytes": 2362,
+      "sha256": "e94cd76413902c1bc89bfc1528d37c2755ef5596ae9c4e80fc92154eb388c4f7"
+    },
+    "architecture-doctor.json": {
+      "bytes": 671657,
+      "sha256": "38d898c874fd71ff0c3fa51bc1d66b8c97d28da6f166b0dc92eb85bbb8c4a82d"
+    },
+    "architecture-changes.md": {
+      "bytes": 2141,
+      "sha256": "50bcc3976afd0c9c2bfbe8014bf8eb201d37dd9ae3bdcd3f02e0e362e95d2748"
+>>>>>>> Stashed changes
     }
   }
 }

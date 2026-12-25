@@ -1,7 +1,12 @@
 # SWSE Repository Skeleton (published)
 
+<<<<<<< Updated upstream
 - Source tree digest: `1d0ded8aa94368838744a824a1f2cb54b1088aae37a2b1164025bb17ace5a355`
 - Tracked files: **8915**; directories: **687**; graph nodes: **8684**; graph edges: **31533**
+=======
+- Source tree digest: `535754984a92af4c75685ff996534deaed4cce4f0deab5edb0bafdb7c9a7e192`
+- Tracked files: **8920**; directories: **687**; graph nodes: **8689**; graph edges: **31550**
+>>>>>>> Stashed changes
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -11,7 +16,7 @@
 |---|---:|
 | `scripts` | 2271 |
 | `docs` | 1730 |
-| `tests` | 1358 |
+| `tests` | 1359 |
 | `data` | 1113 |
 | `assets` | 929 |
 | `tools` | 619 |
@@ -42,8 +47,13 @@
 | ui-shell | 437 |
 | equipment | 394 |
 | force | 354 |
+<<<<<<< Updated upstream
 | npc-followers | 350 |
 | dev-tooling | 315 |
+=======
+| npc-followers | 351 |
+| dev-tooling | 319 |
+>>>>>>> Stashed changes
 | species | 267 |
 | not-in-census | 231 |
 | actor-core | 220 |
@@ -467,7 +477,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1358)
+tests/  (1359)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

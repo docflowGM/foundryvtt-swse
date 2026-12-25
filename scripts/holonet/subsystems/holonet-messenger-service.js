@@ -755,6 +755,9 @@ function uniqueStringArray(value) {
     .filter(Boolean)));
 }
 
+const JOB_CREDIT_ENTITLEMENT_ID = 'entitlement:credits';
+const JOB_XP_ENTITLEMENT_ID = 'entitlement:xp';
+const JOB_REWARD_CLAIMS_IN_FLIGHT = new Set();
 const JOB_LIFECYCLE_STATUSES = Object.freeze(['draft', 'posted', 'accepted', 'inProgress', 'review', 'complete', 'paid', 'archived', 'failed']);
 const JOB_OBJECTIVE_STATUSES = Object.freeze(['open', 'claimed', 'submitted', 'pendingReview', 'approved', 'rejected', 'failed']);
 const JOB_ALLOWED_TRANSITIONS = Object.freeze({
@@ -3280,6 +3283,17 @@ export class HolonetMessengerService {
     const previousStatus = normalizeJobStatus(meta.job.status || 'posted');
     const cleanStatusNote = String(statusNote || '').trim();
 
+    // FC-063: Paid means the authorized rewards were settled and recorded; a job is never marked Paid on a promise (override included).
+    if (toStatus === 'paid' && previousStatus !== 'paid') {
+      const unsettled = this._unsettledJobRewards(thread);
+      if (unsettled.length) {
+        const message = `Job cannot be marked Paid: no recorded settlement for ${unsettled.join(' and ')}.`;
+        SWSELogger.warn?.(`[HolonetMessengerService] ${message}`, { threadId: thread.id, unsettled });
+        ui.notifications?.warn?.(message);
+        return false;
+      }
+    }
+
     if (!allowOverride && !isAllowedJobTransition(previousStatus, toStatus)) {
       const message = `Illegal job transition blocked: ${previousStatus} -> ${toStatus}.`;
       SWSELogger.warn?.(`[HolonetMessengerService] ${message}`, { threadId: thread.id, previousStatus, toStatus });
@@ -4410,17 +4424,16 @@ export class HolonetMessengerService {
 
 
   static async threadAction({ actor, threadId, action, recipientIds = [], amount = null, recipientId = null, recordId = null, partyFundCutPercent = null, status = null, statusNote = '', allowStatusOverride = false, objectiveId = null, objectiveStatus = null, objectiveNote = '', bulkObjectiveStatus = '', intelTitle = '', intelBody = '', intelTags = '', jobPatch = null, objectivePatch = null, itemUuids = [], items = [], memo = '', splitMode = '', distributionMode = '', payoutMode = '', tradeIntent = '', requestedCredits = 0, requestedItemsNote = '', assetIds = [], counterCredits = 0, counterItemIds = [], counterAssetIds = [], counterMemo = '', assetActorId = '', primaryActorId = '' }) {
-    const payload = { actorId: actor?.id ?? null, threadId, action, recipientIds, amount, recipientId, recordId, partyFundCutPercent, status, statusNote: String(statusNote || '').trim(), objectiveId: objectiveId ? String(objectiveId) : null, objectiveStatus: objectiveStatus ? String(objectiveStatus) : null, bulkObjectiveStatus: String(bulkObjectiveStatus || '').trim(), objectiveNote: String(objectiveNote || '').trim(), intelTitle: String(intelTitle || '').trim(), intelBody: String(intelBody || '').trim(), intelTags: String(intelTags || '').trim(), itemUuids: safeArray(itemUuids).map(String).filter(Boolean), items: safeArray(items), memo: String(memo || '').trim(), splitMode, distributionMode, payoutMode: String(payoutMode || distributionMode || '').trim(), tradeIntent: String(tradeIntent || '').trim(), requestedCredits: Number(requestedCredits || 0) || 0, requestedItemsNote: String(requestedItemsNote || '').trim(), assetIds: safeArray(assetIds).map(String).filter(Boolean), counterCredits: Number(counterCredits || 0) || 0, counterItemIds: safeArray(counterItemIds).map(String).filter(Boolean), counterAssetIds: safeArray(counterAssetIds).map(String).filter(Boolean), counterMemo: String(counterMemo || '').trim(), assetActorId: String(assetActorId || '').trim(), primaryActorId: String(primaryActorId || '').trim(), jobPatch: jobPatch && typeof jobPatch === 'object' ? jobPatch : null, objectivePatch: objectivePatch && typeof objectivePatch === 'object' ? objectivePatch : null, requesterId: game.user?.id ?? null, senderRecipientId: currentRecipientId() };
+    const payload = { actorId: actor?.id ?? null, threadId, action, recipientIds, amount, recipientId, recordId, partyFundCutPercent, status, statusNote: String(statusNote || '').trim(), objectiveId: objectiveId ? String(objectiveId) : null, objectiveStatus: objectiveStatus ? String(objectiveStatus) : null, bulkObjectiveStatus: String(bulkObjectiveStatus || '').trim(), objectiveNote: String(objectiveNote || '').trim(), intelTitle: String(intelTitle || '').trim(), intelBody: String(intelBody || '').trim(), intelTags: String(intelTags || '').trim(), itemUuids: safeArray(itemUuids).map(String).filter(Boolean), items: safeArray(items), memo: String(memo || '').trim(), splitMode, distributionMode, payoutMode: String(payoutMode || distributionMode || '').trim(), tradeIntent: String(tradeIntent || '').trim(), requestedCredits: Number(requestedCredits || 0) || 0, requestedItemsNote: String(requestedItemsNote || '').trim(), assetIds: safeArray(assetIds).map(String).filter(Boolean), counterCredits: Number(counterCredits || 0) || 0, counterItemIds: safeArray(counterItemIds).map(String).filter(Boolean), counterAssetIds: safeArray(counterAssetIds).map(String).filter(Boolean), counterMemo: String(counterMemo || '').trim(), assetActorId: String(assetActorId || '').trim(), primaryActorId: String(primaryActorId || '').trim(), jobPatch: jobPatch && typeof jobPatch === 'object' ? jobPatch : null, objectivePatch: objectivePatch && typeof objectivePatch === 'object' ? objectivePatch : null, allowStatusOverride: allowStatusOverride === true, requesterId: game.user?.id ?? null, senderRecipientId: currentRecipientId() };
     if (!game.user?.isGM) {
       const requestId = HolonetSocketService.emitRequest('thread-action', payload);
       return { pending: true, requestId, threadId };
     }
-    // PKG-B2: a locally issued payout is one authorized occurrence; mint the identity a remote request already carries (the socket requestId).
-    if (action === 'job-payout' || action === 'job-payout-distribution') payload.requestId = payload.requestId || foundry.utils.randomID(16);
+    // FC-063: a job payout is settled once per reward entitlement (see _claimJobRewardEntitlement), not once per click, so no per-click identity is minted here.
     return this._gmThreadAction(payload);
   }
 
-  static async _gmThreadAction({ actorId, threadId, action, recipientIds = [], amount = null, recipientId = null, recordId = null, partyFundCutPercent = null, status = null, statusNote = '', objectiveId = null, objectiveStatus = null, objectiveNote = '', bulkObjectiveStatus = '', intelTitle = '', intelBody = '', intelTags = '', jobPatch = null, objectivePatch = null, itemUuids = [], items = [], memo = '', splitMode = '', distributionMode = '', payoutMode = '', tradeIntent = '', requestedCredits = 0, requestedItemsNote = '', assetIds = [], counterCredits = 0, counterItemIds = [], counterAssetIds = [], counterMemo = '', assetActorId = '', primaryActorId = '', requesterId = null, senderRecipientId = null, requestId = null } = {}) {
+  static async _gmThreadAction({ actorId, threadId, action, recipientIds = [], amount = null, recipientId = null, recordId = null, partyFundCutPercent = null, status = null, statusNote = '', objectiveId = null, objectiveStatus = null, objectiveNote = '', bulkObjectiveStatus = '', intelTitle = '', intelBody = '', intelTags = '', jobPatch = null, objectivePatch = null, itemUuids = [], items = [], memo = '', splitMode = '', distributionMode = '', payoutMode = '', tradeIntent = '', requestedCredits = 0, requestedItemsNote = '', assetIds = [], counterCredits = 0, counterItemIds = [], counterAssetIds = [], counterMemo = '', assetActorId = '', primaryActorId = '', requesterId = null, senderRecipientId = null, requestId = null, allowStatusOverride = false } = {}) {
     const thread = await HolonetStorage.getThread(threadId);
     if (!thread) return false;
     this._ensureGmObservers(thread);
@@ -4818,14 +4831,22 @@ export class HolonetMessengerService {
         if (!isGm) return false;
         const rewardPackage = approvedJobRewardPackage(meta.job || {});
         const payoutAmount = amount == null || Number(amount || 0) <= 0 ? rewardPackage.totalCredits : amount;
-        await this._gmDistributeJobCredits({ thread, amount: payoutAmount, payoutMode, recipientId, recipientIds, partyFundCutPercent, requesterId, senderRecipientId, payoutOccurrenceId: requestId });
+        const release = this._claimJobRewardEntitlement(thread, 'credits');
+        if (!release) break;
+        try {
+          await this._gmDistributeJobCredits({ thread, amount: payoutAmount, payoutMode, recipientId, recipientIds, partyFundCutPercent, requesterId, senderRecipientId, payoutOccurrenceId: JOB_CREDIT_ENTITLEMENT_ID });
+        } finally { release(); }
         break;
       }
       case 'job-xp-payout': {
         if (!isGm) return false;
         const rewardPackage = approvedJobRewardPackage(meta.job || {});
         const payoutAmount = amount == null || Number(amount || 0) <= 0 ? rewardPackage.totalXp : amount;
-        await this._gmDistributeJobXp({ thread, amount: payoutAmount, payoutMode, recipientId, recipientIds, requesterId, senderRecipientId });
+        const release = this._claimJobRewardEntitlement(thread, 'xp');
+        if (!release) break;
+        try {
+          await this._gmDistributeJobXp({ thread, amount: payoutAmount, payoutMode, recipientId, recipientIds, requesterId, senderRecipientId, payoutOccurrenceId: JOB_XP_ENTITLEMENT_ID });
+        } finally { release(); }
         break;
       }
       case 'award-job-items': {
@@ -4921,7 +4942,15 @@ export class HolonetMessengerService {
       case 'transfer-credits':
       case 'job-payout': {
         if (!isGm && !hasRecipient(thread.participants, currentId)) return false;
-        await this._gmTransferCredits({ actorId, thread, amount, recipientId, requesterId, senderRecipientId, asJobPayout: action === 'job-payout', partyFundCutPercent, payoutOccurrenceId: action === 'job-payout' ? requestId : null });
+        if (action !== 'job-payout') {
+          await this._gmTransferCredits({ actorId, thread, amount, recipientId, requesterId, senderRecipientId, asJobPayout: false, partyFundCutPercent, payoutOccurrenceId: null });
+          break;
+        }
+        const release = isGm ? this._claimJobRewardEntitlement(thread, 'credits') : () => {};
+        if (!release) break;
+        try {
+          await this._gmTransferCredits({ actorId, thread, amount, recipientId, requesterId, senderRecipientId, asJobPayout: true, partyFundCutPercent, payoutOccurrenceId: JOB_CREDIT_ENTITLEMENT_ID });
+        } finally { release(); }
         break;
       }
     }
@@ -5024,6 +5053,26 @@ export class HolonetMessengerService {
     return combinedResults;
   }
 
+  /**
+   * FC-062: notify clients that a job changed faction standing. The standing itself is already saved by FactionRegistryService.applyJobFactionDelta; this is
+   * the notification-only sync (swseHolonet:state-updated), like the other state-updated emitters in this service. It carries no mechanics.
+   */
+  static async _emitJobFactionSync({ thread, factionName = '', status = '', delta = 0, results = [], requesterId = null, autoCreated = false, correction = false } = {}) {
+    HolonetSocketService.emitSync({
+      type: 'state-updated',
+      source: 'job-faction',
+      threadId: thread?.id ?? null,
+      factionName,
+      status,
+      delta,
+      factionIds: Array.from(new Set(safeArray(results).map(result => result?.factionId).filter(Boolean))),
+      affectedActorIds: Array.from(new Set(safeArray(results).map(result => result?.actorId).filter(Boolean))),
+      autoCreated: Boolean(autoCreated),
+      correction: Boolean(correction),
+      requesterId
+    });
+  }
+
   static _jobFactionDeltaForStatus(consequences = {}, status = '') {
     const normalizedStatus = String(status || '').trim();
     if (normalizedStatus === 'complete') return Number(consequences?.successDelta || 0) || 0;
@@ -5084,6 +5133,53 @@ export class HolonetMessengerService {
   static _payoutIdempotencyKey(thread, occurrenceId, lane) {
     if (!occurrenceId || !thread?.id) return undefined;
     return `holonet-job-payout:${thread.id}:${occurrenceId}:${lane}`;
+  }
+
+  /**
+   * FC-063: the reward ENTITLEMENT is the settlement identity. A job's credit reward and its XP reward are each paid at most once; the identity is the job
+   * thread plus the reward type, never the click or the request. It is recorded through the same rewardSettlement.payoutOccurrences list (and the credit
+   * ledger's idempotencyKey) that already exist, only after the payment succeeded.
+   */
+  static _jobRewardEntitlementId(type) {
+    return type === 'xp' ? JOB_XP_ENTITLEMENT_ID : JOB_CREDIT_ENTITLEMENT_ID;
+  }
+
+  static _jobRewardEntitlementSettled(thread, type) {
+    const job = thread?.metadata?.job;
+    if (!job) return false;
+    if (this._payoutOccurrenceSettled(thread, this._jobRewardEntitlementId(type))) return true;
+    if (job.rewardSettlement?.types?.[type]) return true; // settled by the distribution path before entitlements were recorded
+    return normalizeJobStatus(job.status) === 'paid';
+  }
+
+  /** Rewards the approved package promises that have no recorded settlement yet. */
+  static _unsettledJobRewards(thread) {
+    const job = thread?.metadata?.job;
+    if (!job) return [];
+    const rewardPackage = approvedJobRewardPackage(job);
+    const missing = [];
+    if (rewardPackage.totalCredits > 0 && !this._jobRewardEntitlementSettled(thread, 'credits')) missing.push('credits');
+    if (rewardPackage.totalXp > 0 && !this._jobRewardEntitlementSettled(thread, 'xp')) missing.push('xp');
+    return missing;
+  }
+
+  /**
+   * Take the one settlement claim for a job reward. Returns a release function, or null when the entitlement is already settled or another payout of it is
+   * running in this client (a double click). Cross-client races are not serialised here: the credit ledger's idempotencyKey covers credits; see the PR notes.
+   */
+  static _claimJobRewardEntitlement(thread, type) {
+    const label = type === 'xp' ? 'experience' : 'credits';
+    if (this._jobRewardEntitlementSettled(thread, type)) {
+      ui.notifications?.warn?.(`This job's ${label} reward is already settled and cannot be paid again.`);
+      return null;
+    }
+    const key = `${thread?.id}:${type}`;
+    if (JOB_REWARD_CLAIMS_IN_FLIGHT.has(key)) {
+      ui.notifications?.warn?.(`This job's ${label} payout is already in progress.`);
+      return null;
+    }
+    JOB_REWARD_CLAIMS_IN_FLIGHT.add(key);
+    return () => JOB_REWARD_CLAIMS_IN_FLIGHT.delete(key);
   }
 
   static _payoutOccurrenceSettled(thread, occurrenceId) {
@@ -5307,9 +5403,10 @@ export class HolonetMessengerService {
     return Array.from(new Map(rows.map(row => [row.actor.id, row])).values());
   }
 
-  static async _gmDistributeJobXp({ thread, amount = 0, payoutMode = 'single', recipientId = '', recipientIds = [], requesterId = null, senderRecipientId = null } = {}) {
+  static async _gmDistributeJobXp({ thread, amount = 0, payoutMode = 'single', recipientId = '', recipientIds = [], requesterId = null, senderRecipientId = null, payoutOccurrenceId = null } = {}) {
     const value = Math.max(0, Math.floor(Number(amount) || 0));
     if (!value) return false;
+    if (this._payoutOccurrenceSettled(thread, payoutOccurrenceId)) return true; // this entitlement already paid: a repeat is a no-op
     const requester = requesterId ? game.users?.get(requesterId) : game.user;
     const requesterIsGm = HolonetMessengerService._isRequesterGm(requesterId);
     if (!requesterIsGm) return false;
@@ -5346,6 +5443,7 @@ export class HolonetMessengerService {
     });
     if (!atomic?.success) return false;
 
+    await this._markPayoutOccurrenceSettled(thread, payoutOccurrenceId);
     await this._recordJobRewardSettlement(thread, { type: 'xp', amount: value, payoutMode: mode, perActorAmount, recipientActorIds: actors.map(actor => actor.id), requesterId });
 
     const targetNames = actors.map(actor => actor.name).join(', ');
