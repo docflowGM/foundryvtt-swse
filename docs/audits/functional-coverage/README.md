@@ -4,9 +4,9 @@ Phase 1 audited `ffddb35` on 2026-12-23. Phases 2 and 3 examined the same game c
 
 **Question:** when a player says "I want to do X", can they start it, finish it and keep the result?
 
-**Answer:** of 68 activities, 6 finish by every route recorded, 1 by every route tested, 32 by some routes only, 23 by none, and 6 have no control on screen. None has been checked in Foundry itself. Start with [the consolidated report](consolidated-report.md).
+**Answer:** of 68 activities, 6 finish by every route recorded, 1 by every route tested, 32 by some routes only, 23 by none, and 6 have no control on screen. None has been checked in Foundry itself. **The definitive report is [consolidated-report.md](consolidated-report.md), the Comprehensive Functional Audit.** Read it first.
 
-The evidence for phases 2 and 3 comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It can prove that code fails. It cannot prove that Foundry behaves the same way.
+The evidence for phases 2 and 3 comes from a browser emulator that runs the real modules, templates and styles with one GM client and one or two player clients. It can prove that code fails. It cannot prove that Foundry behaves the same way.
 
 ## Fifteen problems that matter most
 
@@ -40,7 +40,8 @@ The evidence for phases 2 and 3 comes from a browser emulator that runs the real
 | Routes that cannot finish | [context-specific-transaction-gaps.md](context-specific-transaction-gaps.md) |
 | Each function's evidence | [lifecycle-certification-matrix.md](lifecycle-certification-matrix.md), with traces in `lifecycle-traces/` |
 | Every way in, and whether it works | [entry-point-inventory.md](entry-point-inventory.md) |
-| All 146 defects | [lifecycle-defects.md](lifecycle-defects.md) |
+| The full report, in fifteen parts | [consolidated-report.md](consolidated-report.md) |
+| All 146 findings, one record each | [lifecycle-defects.md](lifecycle-defects.md) |
 | What to test in Foundry, most important first | [lifecycle-live-test-plan.md](lifecycle-live-test-plan.md); then by [journey](player-journey-live-test-plan.md) and by [route](contextual-live-test-checklist.md) |
 | Totals, and which functions to resume with | [lifecycle-certification-summary.md](lifecycle-certification-summary.md) |
 
@@ -48,7 +49,7 @@ Machine-readable: `functional-registry.json`, `player-journey-registry.json`, `c
 
 ## Repairs
 
-None are planned here. The owner asked for facts first. Shared causes are listed in [lifecycle-defects.md](lifecycle-defects.md).
+None are planned here. The owner asked for facts first. The full report describes a proposed order (Part XIII); nothing in it is approved.
 
 ## Owner decisions pending
 
@@ -86,12 +87,12 @@ Character creation, level-up, experience, hit points and condition, Second Wind,
 
 ## Limits
 
-- 1 function was only read (Force techniques). Most phase 3 results were not checked after a reload. [investigation-summary.md](investigation-summary.md), section E, lists every open item.
-- Most runs used one level 5 character and one level 7 Jedi. Other builds may differ.
-- Launchers were listed from the source and from six actors. A player opening an actor they do not own was not tested.
+Part XII of the [full report](consolidated-report.md) lists them. In short: nothing was seen in Foundry, and most runs used a sample of characters and published items.
 
 ## Keeping it current
 
-`node tools/functional-coverage/build.mjs` rebuilds everything here except this file; add `--check` to verify only. The data is in `tools/functional-coverage/`: `catalog.mjs` (functions), `findings.mjs` and `findings-phase3.mjs`, `certification.mjs` (evidence per function), `journeys.mjs` (activities and routes) and `entry-points.mjs` (launchers). The existing `tests/functional-coverage-registry.test.mjs` also fails when a function has no evidence record or belongs to no activity.
+`node tools/functional-coverage/build.mjs` rebuilds everything here except this file; add `--check` to verify only. The data is in `tools/functional-coverage/`: `catalog.mjs` (functions), `findings.mjs` and `findings-phase3.mjs`, `certification.mjs` (evidence per function), `journeys.mjs` (activities and routes) `entry-points.mjs` (launchers), `finding-notes.mjs` (application, expected behavior and work group per finding), `live-tests.mjs` (the Foundry campaign) and `master-report.template.md` (the text of the full report). The existing `tests/functional-coverage-registry.test.mjs` also fails when a function has no evidence record or belongs to no activity.
+
+When a finding is repaired, add `resolved` to its record with the pull request and the live result. The catalog then shows it, and the original evidence stays.
 
 The nine application sweeps and their summary are in `application-sweep-summary.md` and `application-sweeps/`.

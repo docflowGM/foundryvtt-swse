@@ -4,7 +4,7 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-**12 of 68 activities were completed from start to finish.** 29 cannot be completed in the form most people would try, 27 work only for some people or cases, and 0 are not proven either way.
+**12 of 68 activities were completed from start to finish by the route most people would take.** Counted by every recorded route, 6 are. 29 cannot be completed in the form most people would try, 27 work only for some people or cases, and 0 are not proven either way.
 
 | Question | Answer |
 |---|---|

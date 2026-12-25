@@ -21,7 +21,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Does the item work? | It is owned, but the player cannot draw a weapon (FC-002) |
 | May followers buy by the rules? | Not judged here; the current Store already allows it |
 
-**Cause (FC-073):** the window asks for its size in a form V13 ignores, so it is 600 wide, has no fixed height and grows past the screen. The emulator lacks Foundry's own styles, so live test 10 must confirm that this is what the owner saw.
+**Cause (FC-073):** the window asks for its size in a form V13 ignores, so it is 600 wide, has no fixed height and grows past the screen. The emulator lacks Foundry's own styles, so live test 14 must confirm that this is what the owner saw.
 
 ## Who is who on each transaction route
 

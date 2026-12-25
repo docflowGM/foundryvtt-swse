@@ -4,7 +4,7 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-**Can a player or GM start an activity from any supported place, finish it and keep a working result?** No. 12 of 68 activities finish, and none is confirmed in Foundry.
+**Can a player or GM start an activity from any supported place, finish it and keep a working result?** No. 12 of 68 activities finish by the route most people would take, 6 by every recorded route, and none is confirmed in Foundry.
 
 ## Two separate measures
 
@@ -214,6 +214,4 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 ## F. Next
 
-Continue with the "Still open" lists in `application-sweeps/`, then record the other ways into the activities marked "one way tested". The rest needs Foundry V13 with one GM client and one player client: start with "Run these first" in `lifecycle-live-test-plan.md`.
-
-To resume: run each open item, then update `certification.mjs`, `journeys.mjs`, `entry-points.mjs` and `findings-phase3.mjs` in `tools/functional-coverage/`, and run `node tools/functional-coverage/build.mjs`.
+The offline work is closed. `consolidated-report.md` is the final report; the next step is `lifecycle-live-test-plan.md`.
