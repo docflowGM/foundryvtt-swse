@@ -1,54 +1,47 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `73f84842af09a6c1…` → `1d0ded8aa9436883…`
+Previous source tree `1d0ded8aa9436883…` → `11ba4521b477b5a1…`
 
 | Change | Count |
 |---|---:|
-| Files added | 1 |
+| Files added | 5 |
 | Files removed | 0 |
-| Files modified | 11 |
+| Files modified | 2 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 11 / 1 |
-| Doctor findings new / resolved | 2 / 0 |
+| Dependency edges added / removed | 13 / 0 |
+| Doctor findings new / resolved | 0 / 2 |
 
 ## Files added
 
-- `docs/audits/functional-coverage/consolidated-report.md`
+- `tests/fc129-fc137-force-alchemy-state-and-targets.test.mjs`
+- `tools/functional-coverage/finding-notes.mjs`
+- `tools/functional-coverage/live-tests.mjs`
+- `tools/functional-coverage/master-report.mjs`
+- `tools/functional-coverage/master-report.template.md`
 
 ## Files modified
 
-- `docs/audits/functional-coverage/README.md`
-- `docs/audits/functional-coverage/contextual-live-test-checklist.md`
-- `docs/audits/functional-coverage/cross-application-context-integrity.md`
-- `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/investigation-summary.md`
-- `docs/audits/functional-coverage/lifecycle-defects.md`
-- `docs/audits/functional-coverage/lifecycle-live-test-plan.md`
-- `docs/audits/functional-coverage/player-journey-executive-summary.md`
-- `docs/audits/functional-coverage/player-journey-live-test-plan.md`
-- `tools/functional-coverage/audit-reports.mjs`
-- `tools/functional-coverage/findings-phase3.mjs`
+- `scripts/apps/force-alchemy/force-alchemy-context-resolver.js`
+- `scripts/engine/force/alchemy/force-alchemy-state-service.js`
 
 ## Dependency edges added
 
-- `docs/audits/functional-coverage/lifecycle-defects.md -> data/force-v2/coverage-matrix.json [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/command-system-architecture.md [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/equipment-ecosystem-e4c1-wp5-checkpoint.md [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/equipment-workspace-post-redesign-review.md [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/h1-module-disposition-review.md [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/character/v2-concept/partials/panels/hp-condition-panel.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/character/v2/partials/feats-panel.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/character/v2/partials/languages-panel.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/droid/v2/partials/droid-build-status-card.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/apps/customization/partials/customization-bay-content.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/shell/partials/surface-mentor.hbs [source-string-reference]`
+- `tests/fc129-fc137-force-alchemy-state-and-targets.test.mjs -> scripts/apps/force-alchemy/force-alchemy-context-resolver.js [import:dynamic]`
+- `tests/fc129-fc137-force-alchemy-state-and-targets.test.mjs -> scripts/apps/force-alchemy/force-alchemy-context-resolver.js [test-import]`
+- `tests/fc129-fc137-force-alchemy-state-and-targets.test.mjs -> scripts/engine/force/alchemy/force-alchemy-state-service.js [import:dynamic]`
+- `tests/fc129-fc137-force-alchemy-state-and-targets.test.mjs -> scripts/engine/force/alchemy/force-alchemy-state-service.js [test-import]`
+- `tests/fc129-fc137-force-alchemy-state-and-targets.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/fc129-fc137-force-alchemy-state-and-targets.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/fc129-fc137-force-alchemy-state-and-targets.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/fc129-fc137-force-alchemy-state-and-targets.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tools/functional-coverage/audit-reports.mjs -> tools/functional-coverage/live-tests.mjs [import:static]`
+- `tools/functional-coverage/audit-reports.mjs -> tools/functional-coverage/master-report.mjs [import:static]`
+- `tools/functional-coverage/master-report.mjs -> docs/testing/live-ui-regression-matrix.md [source-string-reference]`
+- `tools/functional-coverage/master-report.mjs -> tools/functional-coverage/finding-notes.mjs [import:static]`
+- `tools/functional-coverage/master-report.mjs -> tools/functional-coverage/live-tests.mjs [import:static]`
 
-## Dependency edges removed
-
-- `tools/functional-coverage/audit-reports.mjs -> docs/testing/live-ui-regression-matrix.md [source-string-reference]`
-
-## New Doctor findings
+## Resolved Doctor findings
 
 - `IMPORT_OUTSIDE_GRAPH tools/functional-coverage/audit-reports.mjs ./live-tests.mjs`
 - `IMPORT_OUTSIDE_GRAPH tools/functional-coverage/audit-reports.mjs ./master-report.mjs`
