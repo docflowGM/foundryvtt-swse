@@ -54,3 +54,15 @@ test('FC-146: world items and other actors\' items keep their existing drop sema
   assert.ok(DropResolutionEngine._handleItemDrop(a, world)?.mutationPlan, 'world drop still yields a plan');
   assert.ok(DropResolutionEngine._handleItemDrop(a, fromOther)?.mutationPlan, 'cross-actor drop unchanged');
 });
+
+test('same-actor drops: the only in-sheet drag interaction (equipment workspace weapon-to-hand) is separate and unaffected', async () => {
+  const fs = await import('node:fs');
+  const ws = fs.readFileSync(new URL('../scripts/sheets/v2/character-sheet/equipment-workspace-ui.js', import.meta.url), 'utf8');
+  // its own drag type, its own drop handler, and it stops propagation so it never reaches the sheet-level _onDrop
+  assert.match(ws, /setData\(EQW_DRAG_TYPE/);
+  assert.match(ws, /if \(!isWeaponDrag\(event\)\) return;\s*event\.preventDefault\(\); event\.stopPropagation\(\);/);
+  assert.ok(!/DropResolutionEngine/.test(ws));
+  // there is no inventory sort-by-drag path on the sheet (none existed on main), so the same-actor no-op removes no behavior
+  const sheet = fs.readFileSync(new URL('../scripts/sheets/v2/character-like-sheet.js', import.meta.url), 'utf8');
+  assert.ok(!/sortRelative|_onSortItem/.test(sheet));
+});
