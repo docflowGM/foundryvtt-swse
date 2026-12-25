@@ -715,7 +715,7 @@ The window asks for 1200 by 800, in a place Foundry V13 does not read. It opens 
 - **Failure boundary:** Items reach the cart. The next button is out of view.
 - **Cause:** CONFIRMED ROOT CAUSE for the size: width and height sit under window instead of position. That this is what the owner saw is a PROBABLE match.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Foundry's own styles are not in the emulator and might limit the height. The Store dashboard and the GM Datapad place their size the same way; the effect there was not measured.
+- **Still to examine:** Application sweep: unreachable at 1366x768 with six items, still reachable at 1920x1080 with six. Foundry's own styles are not in the emulator and might limit the height. The Store dashboard and the GM Datapad place their size the same way; the effect there was not measured.
 
 ### FC-074 (P2, CONFIRMED): Custom Tree on the Talents tab does nothing, or uses the wrong character
 
