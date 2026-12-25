@@ -297,7 +297,10 @@ export const PHASE3_FINDINGS = [
     cause: 'CONFIRMED ROOT CAUSE: the boxes are named factionName, baseName and organizationName; the save code reads a field called name.', where: ['templates/shell/partials/surface-allies-faction-card.hbs:7', 'scripts/ui/shell/AlliesSurfaceController.js:470-490', 'scripts/ui/shell/AlliesSurfaceController.js:584'], repro: 'Add a base, type a name and notes, Save: the stored name is "Unnamed Base".', left: 'The other fields were not each compared.' }),
   F('FC-133', 'P2', 'reproduced', 'The Atlas buttons are not connected on an actor sheet', {
     kind: 'CONTROL WIRING', detail: 'With the Atlas opened inside a sheet, Pin, Reviewed and Attempt do nothing: nothing is saved and the screen does not change. Players have no way to open it today (FC-010).', who: 'Player and GM', boundary: 'The screen is drawn with its buttons. No code listens to them.',
-    cause: 'CONFIRMED ROOT CAUSE: the Atlas is connected by the shared shell code, which actor sheets replace with their own wiring that leaves the Atlas out.', where: ['scripts/ui/shell/ShellHost.js:439-444', 'scripts/sheets/v2/actor-sheet-base.js:427'], repro: 'Open the Atlas surface on a sheet with one known location and press Pin.', left: 'The filters and notes are wired by the same missing connection and were not tried separately.' })
+    cause: 'CONFIRMED ROOT CAUSE: the Atlas is connected by the shared shell code, which actor sheets replace with their own wiring that leaves the Atlas out.', where: ['scripts/ui/shell/ShellHost.js:439-444', 'scripts/sheets/v2/actor-sheet-base.js:427'], repro: 'Open the Atlas surface on a sheet with one known location and press Pin.', left: 'The filters and notes are wired by the same missing connection and were not tried separately.' }),
+  F('FC-134', 'P3', 'reproduced', 'Ship damage notices: the first change is not reported, later ones arrive twice', {
+    kind: 'MISLEADING FEEDBACK', detail: 'The GM damages a ship: the owner gets no notice. A later repair by the owner produces two identical notices.', who: 'Ship owner', boundary: 'The change is saved. The notice is built from each client\'s own memory of the ship.',
+    cause: 'CONFIRMED ROOT CAUSE: with nothing remembered, the old state is read from the already changed ship, so there is no difference; and every connected client sends its own notice.', where: ['scripts/holonet/emitters/ship-emitter.js:34-62'], repro: 'Load the world, change a player ship\'s hit points, then change them again.', left: 'Other automatic notices were checked only for level-up and news, which arrived once.' })
 ];
 
 export const PHASE3_CAUSES = [
@@ -306,6 +309,6 @@ export const PHASE3_CAUSES = [
   { id: 'RC-14', title: 'Finished code that nothing switches on or connects', findings: ['FC-050', 'FC-066', 'FC-068', 'FC-119', 'FC-122', 'FC-133'] },
   { id: 'RC-15', title: 'Success is reported without checking the result', findings: ['FC-001', 'FC-040', 'FC-063', 'FC-065', 'FC-097', 'FC-130'] },
   { id: 'RC-17', title: 'The system refuses or breaks its own save', findings: ['FC-081', 'FC-084', 'FC-086', 'FC-099', 'FC-100', 'FC-110', 'FC-114', 'FC-115', 'FC-127', 'FC-129'] },
-  { id: 'RC-18', title: 'What one client knows is not kept in step with the others, or with its own last save', findings: ['FC-095', 'FC-096', 'FC-098', 'FC-102', 'FC-104', 'FC-106', 'FC-108', 'FC-124'] },
+  { id: 'RC-18', title: 'What one client knows is not kept in step with the others, or with its own last save', findings: ['FC-095', 'FC-096', 'FC-098', 'FC-102', 'FC-104', 'FC-106', 'FC-108', 'FC-124', 'FC-134'] },
   { id: 'RC-16', title: 'A window or button relies on something Foundry V13 or the page does not give it', findings: ['FC-038', 'FC-072', 'FC-073', 'FC-074', 'FC-075', 'FC-080', 'FC-091', 'FC-092', 'FC-094', 'FC-125', 'FC-131', 'FC-132'] }
 ];

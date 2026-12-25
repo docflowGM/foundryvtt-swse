@@ -14,8 +14,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Live in Foundry (level 4) | 0 | 138 |
 | Functions where a defect was demonstrated | 90 | 138 |
 | Run with no defect found | 48 | 138 |
-| New defects, confirmed | 108 | 113 |
-| New defects, not certain until tested live | 5 | 113 |
+| New defects, confirmed | 109 | 114 |
+| New defects, not certain until tested live | 5 | 114 |
 | Functions with a step still open | 95 | 138 |
 | Player functions without a proven finish | 91 | 121 |
 | GM functions without a proven finish | 75 | 96 |

@@ -72,7 +72,7 @@
 | RC-7 The sheet removes data the templates need | 9 | FC-026, FC-035, FC-103, FC-107, FC-112, FC-128 |
 | RC-12 Code calls or reads something that does not exist | 8 | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
 | RC-15 Success is reported without checking the result | 8 | FC-001, FC-040, FC-063, FC-065, FC-097, FC-130 |
-| RC-18 What one client knows is not kept in step with the others, or with its own last save | 8 | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108, FC-124 |
+| RC-18 What one client knows is not kept in step with the others, or with its own last save | 8 | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108, FC-124, FC-134 |
 | RC-14 Finished code that nothing switches on or connects | 7 | FC-050, FC-066, FC-068, FC-119, FC-122, FC-133 |
 | RC-8 Published records miss a field the engines require | 6 | FC-024, FC-028, FC-032 |
 | RC-4 Finished screens were never given a way in | 5 | FC-006, FC-010, FC-018, FC-019, FC-021 |

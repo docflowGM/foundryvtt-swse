@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `d6ad4ff1768d08ba1c3d06b3ddc3ec0b74f6e79d5acca83263821cf7d4852b48`
-- Tracked files: **8904**; directories: **686**; graph nodes: **8673**; graph edges: **31517**
+- Source tree digest: `b2631c8830cd4d1642159763987925250aac7cc3c1d6172829e8e8407c350556`
+- Tracked files: **8913**; directories: **687**; graph nodes: **8682**; graph edges: **31523**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,7 +10,7 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2271 |
-| `docs` | 1719 |
+| `docs` | 1728 |
 | `tests` | 1358 |
 | `data` | 1113 |
 | `assets` | 929 |
@@ -33,25 +33,25 @@
 | Domain | Files |
 |---|---:|
 | feats | 789 |
-| vehicles | 778 |
-| progression | 609 |
+| vehicles | 779 |
+| progression | 610 |
 | mentor-suggestion | 561 |
 | combat | 480 |
-| droids | 468 |
+| droids | 469 |
 | talents | 467 |
-| ui-shell | 436 |
+| ui-shell | 437 |
 | equipment | 394 |
 | force | 354 |
-| npc-followers | 349 |
+| npc-followers | 350 |
 | dev-tooling | 315 |
 | species | 267 |
 | not-in-census | 231 |
 | actor-core | 220 |
 | galactic-profiles | 211 |
 | games | 186 |
-| store-economy | 185 |
-| customization | 179 |
-| documentation | 175 |
+| store-economy | 186 |
+| customization | 180 |
+| documentation | 177 |
 | skills | 140 |
 | classes | 131 |
 | abilities-effects | 126 |
@@ -161,17 +161,17 @@ data/  (1113)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1719)
+docs/  (1728)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1444)
+  audits/  (1453)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
     droids/  (119)
     evidence/  (2)
     force-v2/  (36)
-    functional-coverage/  (35)
+    functional-coverage/  (44)
     galactic-profiles-v3-audit-scripts/  (12)
     generated/  (116)
     integration/  (3)

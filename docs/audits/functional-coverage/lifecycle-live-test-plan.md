@@ -153,6 +153,7 @@ What to do, and what you will see if the finding is right. Where no steps were w
 | FC-131 | P1 | As GM open a character's Allies screen and press Assign Existing NPC: "Cannot set property state". | Assign Existing NPC does nothing |  |  |  |  |
 | FC-132 | P1 | Add a base, type a name and notes, Save: the stored name is "Unnamed Base". | Faction, base and organization names cannot be saved |  |  |  |  |
 | FC-133 | P2 | Open the Atlas surface on a sheet with one known location and press Pin. | The Atlas buttons are not connected on an actor sheet |  |  |  |  |
+| FC-134 | P3 | Load the world, change a player ship's hit points, then change them again. | Ship damage notices: the first change is not reported, later ones arrive twice |  |  |  |  |
 
 ## Every function
 

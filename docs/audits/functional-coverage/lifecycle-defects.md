@@ -141,6 +141,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-112 | P3 | CONFIRMED | A Force regimen in use disappears from the Force tab | 0 | Fix |
 | FC-113 | P3 | CONFIRMED | The class bonus boxes on defenses take a number that is never used | 0 | Fix |
 | FC-121 | P3 | CONFIRMED | Carrying a Bio-Stabilizer Implant gives poison immunity without installing it | 1 | Fix |
+| FC-134 | P3 | CONFIRMED | Ship damage notices: the first change is not reported, later ones arrive twice | 0 | Fix |
 
 ## Phase 2 and 3 defects in detail
 
@@ -1560,6 +1561,20 @@ With the Atlas opened inside a sheet, Pin, Reviewed and Attempt do nothing: noth
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** The filters and notes are wired by the same missing connection and were not tried separately.
 
+### FC-134 (P3, CONFIRMED): Ship damage notices: the first change is not reported, later ones arrive twice
+
+The GM damages a ship: the owner gets no notice. A later repair by the owner produces two identical notices.
+
+- **Done and seen:** Load the world, change a player ship's hit points, then change them again.
+- **Where:** `scripts/holonet/emitters/ship-emitter.js:34-62`
+- **Affected functions and activities:** none recorded
+- **Kind:** MISLEADING FEEDBACK
+- **Who and where:** Ship owner
+- **Failure boundary:** The change is saved. The notice is built from each client's own memory of the ship.
+- **Cause:** CONFIRMED ROOT CAUSE: with nothing remembered, the old state is read from the already changed ship, so there is no difference; and every connected client sends its own notice.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Other automatic notices were checked only for level-up and news, which arrived once.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -1580,5 +1595,5 @@ With the Atlas opened inside a sheet, Pin, Reviewed and Attempt do nothing: noth
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068, FC-119, FC-122, FC-133 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097, FC-130 |
 | RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115, FC-127, FC-129 |
-| RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108, FC-124 |
+| RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108, FC-124, FC-134 |
 | RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094, FC-125, FC-131, FC-132 |
