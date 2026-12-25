@@ -281,7 +281,7 @@
     "PRG-feat-choice: Choice window opens and is enforced.",
     "PRG-talents: Class talent activated in creation and granted.",
     "PRG-suggestions: Ask Mentor in level-up shows ranked picks with reasons. Choose selects that class.",
-    "PRG-review: Progress review opens; Choose Feat jumps to the right step."
+    "PRG-review: Progress review opens; Choose Feat jumps to the right step. A level 4 ability increase was recorded as already applied, listed with the player's name, and changed no score."
    ],
    "failingStage": null,
    "playerExperience": "Completes for a character when finished in one sitting. Closing halfway loses the choices; a client lost while saving keeps the level only",
@@ -295,7 +295,7 @@
    "unverified": "Prestige classes, multiclass, every level",
    "reproduction": [
     "Level Up, choose Jedi, Next (step 3 of 5), Close, open the sheet, Level Up: step 1 of 3.",
-    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4.",
+    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Droid: paid by save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4.",
     "Corrected in phase 3: from an open sheet, Level Up still works under both choices, for GM and player. Only the separate route is refused. By reading, the sidebar's new character button meets the same refusal; it was not run.",
     "Player picks Withdrawal Strike while levelling."
    ],
@@ -1131,16 +1131,21 @@
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "CMB-reactions: GM attacks; Block appears for the player, who answers with Use the Force; the result card is right."
+    "CMB-reactions: GM attacks; Block appears for the player, who answers with Use the Force; the result card is right. Primitive Block and Intimidating Defense roll; Preternatural Senses states its bonus for the table to apply; Force Fortification is refused, with the reason, unless the hit was critical."
    ],
-   "failingStage": null,
-   "playerExperience": "Completes: the player answers the GM's attack with Block",
-   "confirmedBroken": [],
-   "unverified": "Other reactions; a refused reaction",
-   "reproduction": [],
-   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "failingStage": "Prompt",
+   "playerExperience": "Block and five others are offered and answer. Five talents are never offered",
+   "confirmedBroken": [
+    "FC-119"
+   ],
+   "unverified": null,
+   "reproduction": [
+    "Give a character Retaliation Jab. An enemy misses with an unarmed attack. The card has no Retaliation Jab button."
+   ],
+   "classification": "PARTIALLY_COMPLETE",
    "contexts": [
-    "C-62"
+    "C-62",
+    "C-132"
    ]
   },
   {
@@ -1343,7 +1348,7 @@
    "persistence": [],
    "evidenceLevel": 3,
    "evidence": [
-    "EQP-reload: With tracking on and no fight: 99 to 100. In a fight it fails."
+    "EQP-reload: With tracking on and no fight: 99 to 100. In a fight it fails. An empty weapon refuses to fire, says how many rounds it needs, and reloads from 0 to 100."
    ],
    "failingStage": "Spend the action",
    "playerExperience": "Works outside a fight with tracking on. In a fight it fails and the weapon stays as it was",
@@ -1387,13 +1392,17 @@
     "EQP-implants: Activate installs and switches on an implant: Will 19 to 17, one condition step becomes two, kept after a reload. Deactivate and Remove work and return Will to 19."
    ],
    "failingStage": "Switch off",
-   "playerExperience": "Activate installs it and its penalties count, also after a reload. It cannot be switched off again from the panel",
+   "playerExperience": "Activate installs it and its penalties count, also after a reload. It cannot be switched off again from the panel. The Cardio Implant adds nothing",
    "confirmedBroken": [
-    "FC-026"
+    "FC-026",
+    "FC-120",
+    "FC-121"
    ],
-   "unverified": "Each implant's own benefit",
+   "unverified": null,
    "reproduction": [
-    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear."
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
+    "Install and activate a Cardio Implant, compare maximum hit points: 50 and 50.",
+    "Put the implant in the inventory, leave it uninstalled, poison the character: immune."
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": []
@@ -1444,7 +1453,7 @@
    "reproduction": [
     "Player opens the Workbench, selects nothing and presses Apply.",
     "Pistol before: attack 15, damage 3d6+2. Buy Quick Draw for 50 credits. After: the same, and drawing costs the same.",
-    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4."
+    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Droid: paid by save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4."
    ],
    "classification": "BROKEN_DOWNSTREAM_EFFECT",
    "contexts": [
@@ -1834,9 +1843,10 @@
    "evidenceLevel": 3,
    "evidence": [
     "FRC-regimen: Regimen used and its effect added. End Effect on the Summary tab removes it.",
-    "FRC-talents: Talent action ran and paid its cost.",
+    "FRC-talents: All five talent buttons were pressed. Aversion and Illusion cost a Force Point; Link and Telepathic Link are saved and announced; Suppress Force is refused, with the reason, without a ready Mind Trick.",
     "FRC-form: A tradition is saved. A lightsaber form is made active, kept after a reload and cleared.",
     "FRC-alchemy: Workbench opens; the Force Point is refused.",
+    "FRC-techniques: Battle Strike gives the same result and card with and without Improved Battle Strike.",
     "FRC-guardian: GM claims the bonus Force Point. The other three uses post a note.",
     "FRC-maneuvers: Maneuver used and spent."
    ],
@@ -1977,7 +1987,8 @@
     "C-46",
     "C-47",
     "C-118",
-    "C-119"
+    "C-119",
+    "C-133"
    ]
   },
   {
@@ -2518,7 +2529,7 @@
    "reproduction": [
     "Player sells an item with GM approval on: no request is stored and no message appears. With Modify World Settings granted, the GM can approve or deny it and the receipt is correct.",
     "With a sale waiting (permission granted), the GM opens Approvals and sees no requests.",
-    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4."
+    "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Droid: paid by save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4."
    ],
    "classification": "BLOCKED_BY_GM_HANDOFF",
    "contexts": [

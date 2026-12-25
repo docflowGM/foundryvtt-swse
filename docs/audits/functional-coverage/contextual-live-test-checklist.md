@@ -137,3 +137,5 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-129 | Edit a ship's name, hit points and notes | published ship | owning player and GM | Vehicle sheet: Save | Changes stored and shown again later |  |  |  |
 | C-130 | Edit a ship's name, hit points and notes | custom ship | owning player | Vehicle sheet: Save | Changes stored and shown again later |  |  |  |
 | C-131 | Give an item or asset to another character | character | player to player | Messenger: Ship / Droid | Item in one inventory only |  |  |  |
+| C-132 | React to an attack | character with a miss, damage or parry talent | owning player | Chat card: None | The reaction changes the result |  |  |  |
+| C-133 | Fly a ship through a turn | ship entering a mined square | GM | Vehicle > Stats: Resolve entry | Phase, power, shields and orders change |  |  |  |

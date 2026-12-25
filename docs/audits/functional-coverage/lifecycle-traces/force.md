@@ -95,13 +95,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/force/force-talent-actions.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Talent action ran and paid its cost. |
+| Success | All five talent buttons were pressed. Aversion and Illusion cost a Force Point; Link and Telepathic Link are saved and announced; Suppress Force is refused, with the reason, without a ready Mind Trick. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
-| Still open | Not every talent. |
+| Still open | Live check |
 | Findings | none |
 
 ## FRC-form: Set lightsaber form and Force tradition
@@ -155,13 +155,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/force/force-definition-registry.js` |
 | Needs | Not itemised |
 | Changes | Text only today (FC-011) |
-| Success | Not executed. Read: Text only, as found in phase 1. |
+| Success | Battle Strike gives the same result and card with and without Improved Battle Strike. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 1, STATIC TRACE. 3 test files run its authority, 0 only read its source |
-| Still open | Live check |
+| Evidence | Level 2, BEHAVIORAL. 3 test files run its authority, 0 only read its source |
+| Still open | None of the 57 techniques carries anything the engine can read, so each is applied at the table. |
 | Findings | FC-011 |
 
 ## FRC-guardian: Use Guardian Spirit actions

@@ -215,13 +215,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/governance/actor-engine/actor-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Progress review opens; Choose Feat jumps to the right step. |
+| Success | Progress review opens; Choose Feat jumps to the right step. A level 4 ability increase was recorded as already applied, listed with the player's name, and changed no score. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 165 test files run its authority, 16 only read its source |
-| Still open | Ability increase receipt not run. |
+| Still open | Live check |
 | Findings | none |
 
 ## PRG-suggestions: Ask a mentor what to pick

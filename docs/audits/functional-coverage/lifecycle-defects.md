@@ -102,13 +102,15 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-101 | P2 | CONFIRMED | Players cannot buy anything the GM has given a limited stock | 1 | Fix |
 | FC-102 | P2 | CONFIRMED | A client lost in the middle of a purchase leaves the credits gone and no item | 1 | Fix |
 | FC-104 | P2 | CONFIRMED | At a table with two people, the other person's move does not appear | 1 | Fix |
-| FC-106 | P2 | CONFIRMED | A client lost while a sale, Workbench upgrade, ship installation or level-up is being saved leaves it half done | 3 | Fix |
+| FC-106 | P2 | CONFIRMED | A client lost while a sale, Workbench upgrade, droid or ship installation or level-up is being saved leaves it half done | 3 | Fix |
 | FC-108 | P2 | CONFIRMED | The GM Datapad, Allies and Mentor screens keep old values when someone else changes them | 1 | Fix |
 | FC-111 | P2 | CONFIRMED | Hit points typed on a custom ship's sheet are stored where nothing reads them | 1 | Fix |
 | FC-115 | P2 | CONFIRMED | The portrait chosen in character creation is dropped at the end | 0 | Fix |
 | FC-116 | P2 | CONFIRMED | Sixteen more house rules change nothing, including Banned Species | 1 | Fix |
 | FC-117 | P2 | CONFIRMED | After trading a ship away, the seller still has full control of it | 1 | Fix |
 | FC-118 | P2 | CONFIRMED | The Fight Defensively and Full Defense stance buttons change no number | 1 | Fix |
+| FC-119 | P2 | CONFIRMED | Five reaction talents are never offered | 1 | Fix |
+| FC-120 | P2 | CONFIRMED | The Cardio Implant does not add its 5 hit points | 1 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -126,6 +128,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-109 | P3 | CONFIRMED | A Republic Clone cannot ask for another way to set ability scores | 0 | Fix |
 | FC-112 | P3 | CONFIRMED | A Force regimen in use disappears from the Force tab | 0 | Fix |
 | FC-113 | P3 | CONFIRMED | The class bonus boxes on defenses take a number that is never used | 0 | Fix |
+| FC-121 | P3 | CONFIRMED | Carrying a Bio-Stabilizer Implant gives poison immunity without installing it | 1 | Fix |
 
 ## Phase 2 and 3 defects in detail
 
@@ -1153,11 +1156,11 @@ The totals are right, and the posted summary numbers its rounds correctly.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Two chat cards, combat-banner.hbs and combat-status-card.hbs, are written the same way and were only read.
 
-### FC-106 (P2, CONFIRMED): A client lost while a sale, Workbench upgrade, ship installation or level-up is being saved leaves it half done
+### FC-106 (P2, CONFIRMED): A client lost while a sale, Workbench upgrade, droid or ship installation or level-up is being saved leaves it half done
 
-Sale: the item is gone and nobody is paid. The request is still listed, but approving it again is refused because the item is no longer owned. Workbench: 50 credits are gone and the weapon is unchanged. Ship system installed by the GM: 6,000 credits are gone and nothing is installed. Level-up: the character is level 9 with the new hit points, but the chosen feat and talent are missing. No message says so. Review Progress does list the missing feat and talent among its other hints. Character creation mostly mends itself: the starting credits arrive at the next login and the draft can be finished.
+Sale: the item is gone and nobody is paid. The request is still listed, but approving it again is refused because the item is no longer owned. Workbench: 50 credits are gone and the weapon is unchanged. Ship system installed by the GM: 6,000 credits are gone and nothing is installed. Droid system: 6,400 credits are gone and nothing is installed when somebody else pays; when the droid pays for itself, both happen in one save and nothing is lost. Level-up: the character is level 9 with the new hit points, but the chosen feat and talent are missing. No message says so. Review Progress does list the missing feat and talent among its other hints. Character creation mostly mends itself: the starting credits arrive at the next login and the draft can be finished.
 
-- **Done and seen:** The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4.
+- **Done and seen:** The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Droid: paid by save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4.
 - **Where:** `scripts/ui/shell/gm/GMStoreOperationsService.js:135-175`, `scripts/governance/actor-engine/actor-engine.js`
 - **Affected functions and activities:** PRG-levelup, EQP-customize, STO-sell, J-04, J-28, J-48
 - **Kind:** TRANSACTION FINALIZATION
@@ -1165,7 +1168,7 @@ Sale: the item is gone and nobody is paid. The request is still listed, but appr
 - **Failure boundary:** The first saves are kept. The rest never happen.
 - **Cause:** CONFIRMED ROOT CAUSE: each of these is several separate saves from one client, and nothing finishes or undoes the rest later. Only the starting credits have such a repair.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** How long these gaps are on a real server; they are short, so this should be rare. Droid systems were not cut off this way.
+- **Still to examine:** How long these gaps are on a real server; they are short, so this should be rare.
 
 ### FC-107 (P1, CONFIRMED): Saved Biography text comes back as an empty box, and typing in the box erases it
 
@@ -1335,6 +1338,48 @@ The buttons are hidden today by FC-026. Behind it, each stores its stance, but R
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Nothing further offline.
 
+### FC-119 (P2, CONFIRMED): Five reaction talents are never offered
+
+With fourteen reaction talents on one character, a hit and a miss offered the same six reactions. Never offered: Unarmed Parry, even while fighting defensively; Lightsaber Evasion and Retaliation Jab, which answer a miss; Uncanny Instincts, which answers damage; and Unarmed Counterstrike, which follows Unarmed Parry. Asked directly with the right event, the engine does list all five.
+
+- **Done and seen:** Give a character Retaliation Jab. An enemy misses with an unarmed attack. The card has no Retaliation Jab button.
+- **Where:** `scripts/combat/rolls/attacks.js:808-824`, `scripts/engine/combat/reactions/reaction-registry.js:170-262, 350-372`, `scripts/engine/combat/reactions/reaction-engine.js:172-206, 230-240`
+- **Affected functions and activities:** CMB-reactions, J-21
+- **Kind:** CONTROL WIRING
+- **Who and where:** Characters with those talents
+- **Failure boundary:** The talent is owned and registered. No attack ever announces the event it waits for.
+- **Cause:** CONFIRMED ROOT CAUSE: attacks announce only "attack declared". Nothing announces a miss, damage or a successful reaction, and the attack does not say that the defender is fighting defensively.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Deflect and Visionary Defense, Visionary Attack and Djem So were not offered against an unarmed attack; whether they should be was not judged.
+
+### FC-120 (P2, CONFIRMED): The Cardio Implant does not add its 5 hit points
+
+Its description says +5 maximum hit points while installed and active. Installed and active, the maximum stays 50, also after the system recalculates hit points.
+
+- **Done and seen:** Install and activate a Cardio Implant, compare maximum hit points: 50 and 50.
+- **Where:** `scripts/engine/implants/ImplantEffectRules.js:17-21`, `scripts/sheets/v2/context/PanelContextBuilder.js:588`
+- **Affected functions and activities:** EQP-implants, J-27
+- **Kind:** DOWNSTREAM INTEGRATION
+- **Who and where:** Characters with the implant
+- **Failure boundary:** The implant is active and its bonus is worked out. The hit point total never asks for it.
+- **Cause:** CONFIRMED ROOT CAUSE: only a label on the Gear tab reads the bonus.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Nothing further offline.
+
+### FC-121 (P3, CONFIRMED): Carrying a Bio-Stabilizer Implant gives poison immunity without installing it
+
+The implant should work only while installed and active. With it in the inventory, not installed, the poison engine already treats the character as immune. Without it, not.
+
+- **Done and seen:** Put the implant in the inventory, leave it uninstalled, poison the character: immune.
+- **Where:** `scripts/engine/poison/poison-engine.js:722-729`
+- **Affected functions and activities:** EQP-implants, J-27
+- **Kind:** RULES RESOLUTION
+- **Who and where:** Anyone who owns the implant
+- **Failure boundary:** The implant check says no. A second check then reads the text of every owned item.
+- **Cause:** CONFIRMED ROOT CAUSE: any owned item whose description contains "immune to poison" or "poison immunity" counts, whatever its state.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Which other items have those words.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -1351,8 +1396,8 @@ The buttons are hidden today by FC-026. Behind it, each stores its stance, but R
 | RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |
 | RC-11 Templates and calls that do not match Foundry v13 | FC-034, FC-036, FC-038, FC-057, FC-061 |
 | RC-12 Code calls or reads something that does not exist | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
-| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118 |
-| RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068 |
+| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118, FC-120 |
+| RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068, FC-119 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097 |
 | RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115 |
 | RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108 |

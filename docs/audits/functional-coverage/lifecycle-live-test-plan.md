@@ -138,6 +138,9 @@ What to do, and what you will see if the finding is right. Where no steps were w
 | FC-115 | P2 | Summary step: Choose Portrait, pick a file, Confirm. The sheet shows the default picture. | The portrait chosen in character creation is dropped at the end |  |  |  |  |
 | FC-116 | P2 | GM: Banned Species = Wookiee. Player: create a character, Species, select Wookiee. It is accepted. | Sixteen more house rules change nothing, including Banned Species |  |  |  |  |
 | FC-118 | P2 | Set the stance as the button does, then read the Reflex an attacker must beat: 19 before and after. | The Fight Defensively and Full Defense stance buttons change no number |  |  |  |  |
+| FC-119 | P2 | Give a character Retaliation Jab. An enemy misses with an unarmed attack. The card has no Retaliation Jab button. | Five reaction talents are never offered |  |  |  |  |
+| FC-120 | P2 | Install and activate a Cardio Implant, compare maximum hit points: 50 and 50. | The Cardio Implant does not add its 5 hit points |  |  |  |  |
+| FC-121 | P3 | Put the implant in the inventory, leave it uninstalled, poison the character: immune. | Carrying a Bio-Stabilizer Implant gives poison immunity without installing it |  |  |  |  |
 
 ## Every function
 
@@ -227,7 +230,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | FRC-talents | Use Force talents from the Force tab | Force tab | 3 | n/a |  |  |
 | FRC-form | Set lightsaber form and Force tradition | Force tab | 3 | n/a |  |  |
 | FRC-alchemy | Perform Force alchemy | Force tab | 2 | n/a |  |  |
-| FRC-techniques | Force techniques and secrets change a power | Force tab | 1 | n/a |  |  |
+| FRC-techniques | Force techniques and secrets change a power | Force tab | 2 | n/a |  |  |
 | FRC-guardian | Use Guardian Spirit actions | Force tab | 3 | n/a |  |  |
 | FRC-maneuvers | Use and recover starship maneuvers | Force tab | 3 | n/a |  |  |
 | VEH-crew | Assign and remove crew | Vehicle > Crew | 3 |  |  |  |

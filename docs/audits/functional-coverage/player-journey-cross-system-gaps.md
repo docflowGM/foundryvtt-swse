@@ -40,9 +40,10 @@
 | J-13 Change theme and settings | Theme picker | Picker does not open; presets work. Minimize does nothing; the other window buttons work | FC-036, FC-092 |
 | J-17 Apply damage to a target | Player click | Works for the GM; a failed click locks the card | FC-001, FC-003 |
 | J-20 Use a listed combat action | Execute | Some fail, some roll something else. In a fight at least fourteen cannot be recorded | FC-005, FC-033, FC-086, FC-093 |
+| J-21 React to an attack | Prompt | Block and five others are offered and answer. Five talents are never offered | FC-119 |
 | J-23 Suffer poison or ongoing damage | Force Point trigger; using a poison | Damage and poison run on the turn. Sith poison never triggers, and a poison item cannot be used | FC-012 |
 | J-26 Reload a weapon | Spend the action | Works outside a fight with tracking on. In a fight it fails and the weapon stays as it was | FC-086 |
-| J-27 Install an implant | Switch off | Activate installs it and its penalties count, also after a reload. It cannot be switched off again from the panel | FC-026 |
+| J-27 Install an implant | Switch off | Activate installs it and its penalties count, also after a reload. It cannot be switched off again from the panel. The Cardio Implant adds nothing | FC-026, FC-120, FC-121 |
 | J-30 Add, edit, drop or delete an item | Hotbar | Adding, editing and deleting work and are kept. A hotbar item does nothing | FC-088 |
 | J-31 Roll a skill or ability check | Result card | 24 standard skills roll the right total; the 25th, Mechanics, needs training. With no target number the card always says Success. Custom skills cannot be rolled | FC-046, FC-087, FC-093 |
 | J-35 Recover Force powers | Rest | Force Point works; rest is refused | FC-048 |
@@ -67,12 +68,12 @@
 | RC-10 A refusal or a switched-off rule is not explained | 15 | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |
 | RC-17 The system refuses or breaks its own save | 10 | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115 |
 | RC-7 The sheet removes data the templates need | 9 | FC-026, FC-035, FC-103, FC-107, FC-112 |
+| RC-13 A value is written and paid for, but nothing reads it | 9 | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118, FC-120 |
 | RC-12 Code calls or reads something that does not exist | 8 | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
-| RC-13 A value is written and paid for, but nothing reads it | 8 | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118 |
 | RC-15 Success is reported without checking the result | 8 | FC-001, FC-040, FC-063, FC-065, FC-097 |
 | RC-18 What one client knows is not kept in step with the others, or with its own last save | 8 | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108 |
+| RC-14 Finished code that nothing switches on or connects | 7 | FC-050, FC-066, FC-068, FC-119 |
 | RC-8 Published records miss a field the engines require | 6 | FC-024, FC-028, FC-032 |
-| RC-14 Finished code that nothing switches on or connects | 6 | FC-050, FC-066, FC-068 |
 | RC-4 Finished screens were never given a way in | 5 | FC-006, FC-010, FC-018, FC-019, FC-021 |
 | RC-9 An older route stays live beside its replacement | 5 | FC-005, FC-031, FC-042, FC-043 |
 | RC-11 Templates and calls that do not match Foundry v13 | 5 | FC-034, FC-036, FC-038, FC-057, FC-061 |

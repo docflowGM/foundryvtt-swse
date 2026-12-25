@@ -4,15 +4,15 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-**14 of 68 activities were completed from start to finish.** 29 cannot be completed in the form most people would try, 25 work only for some people or cases, and 0 are not proven either way.
+**13 of 68 activities were completed from start to finish.** 29 cannot be completed in the form most people would try, 26 work only for some people or cases, and 0 are not proven either way.
 
 | Question | Answer |
 |---|---|
 | 1. How many activities exist? | 68 |
 | 2. How many have a path traced from start to finish? | 68 were followed by running at least one step; 0 were only read from button to authority |
-| 3. How many were tested by running them? | 68 in part, 14 completely |
+| 3. How many were tested by running them? | 68 in part, 13 completely |
 | 4. How many are verified live? | 0 |
-| 5. How many have a known blocker? | 29 blocked or broken, 25 partly |
+| 5. How many have a known blocker? | 29 blocked or broken, 26 partly |
 | 6. How many lack a legitimate way to finish? | 29 |
 | 7. Which look successful but are not? | Damage applied by a player (FC-001), a Force power on an enemy (FC-029), Workbench Apply with nothing chosen (FC-040), a paid weapon template (FC-060), intel released while GM only (FC-065). Combat feature activation does the reverse: it reports failure after the effect was added (FC-034) |
 | 8. Which need the GM in an unsupported way? | Drawing weapons, resting to recover Force powers and healing others: the GM must open the player's sheet, and the player has no request button. Approvals, sales and droid or follower creation need a changed Foundry permission or the GM doing it instead |
@@ -21,7 +21,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 ## Completed
 
-J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; J-07 Earn experience; J-08 Track hit points and condition; J-10 Spend and regain Force Points; J-21 React to an attack; J-24 Start a fight and roll initiative; J-29 Build and attune a lightsaber; J-33 Use a Force power on oneself or a scene; J-46 Buy equipment; J-52 Send and receive messages; J-60 Tell the players something; J-65 Run a skill challenge
+J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; J-07 Earn experience; J-08 Track hit points and condition; J-10 Spend and regain Force Points; J-24 Start a fight and roll initiative; J-29 Build and attune a lightsaber; J-33 Use a Force power on oneself or a scene; J-46 Buy equipment; J-52 Send and receive messages; J-60 Tell the players something; J-65 Run a skill challenge
 
 ## Blocked or only partly working, most important first
 
@@ -34,7 +34,7 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-17 Apply damage to a target | both | P0 | Player click | Works for the GM; a failed click locks the card (FC-001, FC-003) |
 | J-19 Defend: cover, prone, fight defensively, full defense | player | P0 | Fight Defensively and Full Defense | Cannot find the two stances, and behind that they change nothing; cover, prone and the Fight Defensively action work (FC-026, FC-034, FC-114, FC-118) |
 | J-25 Wear armor and use a shield | player | P0 | Damage | Armor works and is kept. A shield never absorbs anything, and worn items cannot be taken off from the panel (FC-026, FC-083) |
-| J-27 Install an implant | player | P0 | Switch off | Activate installs it and its penalties count, also after a reload. It cannot be switched off again from the panel (FC-026) |
+| J-27 Install an implant | player | P0 | Switch off | Activate installs it and its penalties count, also after a reload. It cannot be switched off again from the panel. The Cardio Implant adds nothing (FC-026, FC-120, FC-121) |
 | J-47 Buy something that needs approval | player | P0 | Send request | Expected to be refused by default (FC-025) |
 | J-48 Sell equipment | player | P0 | Send request | Nothing happens, no message (FC-025, FC-039, FC-106) |
 | J-50 Give an item or asset to another character | player | P0 | Choose a ship | Items complete between two players, also for a price. Ships cannot be chosen, and the GM cannot be chosen (FC-026, FC-044, FC-097, FC-117) |
@@ -71,6 +71,7 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-61 Prepare factions, intel and locations | gm | P1 | Release | All three save. GM-only intel is announced as released (FC-010, FC-065) |
 | J-12 Set temporary hit points, languages or Dark Side | both | P2 | Start | Cannot find temporary hit points or languages. The GM can set Dark Side (FC-016, FC-068) |
 | J-13 Change theme and settings | player | P2 | Theme picker | Picker does not open; presets work. Minimize does nothing; the other window buttons work (FC-036, FC-092) |
+| J-21 React to an attack | player | P2 | Prompt | Block and five others are offered and answer. Five talents are never offered (FC-119) |
 | J-23 Suffer poison or ongoing damage | both | P2 | Force Point trigger; using a poison | Damage and poison run on the turn. Sith poison never triggers, and a poison item cannot be used (FC-012) |
 | J-30 Add, edit, drop or delete an item | both | P2 | Hotbar | Adding, editing and deleting work and are kept. A hotbar item does nothing (FC-088) |
 | J-31 Roll a skill or ability check | both | P2 | Result card | 24 standard skills roll the right total; the 25th, Mechanics, needs training. With no target number the card always says Success. Custom skills cannot be rolled (FC-046, FC-087, FC-093) |

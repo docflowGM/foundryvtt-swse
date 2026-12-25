@@ -3909,6 +3909,63 @@
     "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
     "Trade a ship between two players with GM approval. Read its permissions: both players are owners."
    ]
+  },
+  {
+   "contextId": "C-132",
+   "journeyId": "J-21",
+   "actorType": "character with a miss, damage or parry talent",
+   "actingUserRole": "owning player",
+   "entryApplication": "Chat card",
+   "entryControl": "None",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "self",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_UI",
+   "evidenceLevel": 3,
+   "actualFinalState": "The reaction is never offered",
+   "defectKinds": "CONTEXT_ENTRY_MISSING",
+   "confirmedBlockers": [
+    "FC-119"
+   ],
+   "canonicalWorkflow": "React to an attack",
+   "transactionAuthority": [
+    "scripts/engine/combat/reactions/reaction-engine.js"
+   ],
+   "expectedFinalState": "The reaction changes the result",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Give a character Retaliation Jab. An enemy misses with an unarmed attack. The card has no Retaliation Jab button."
+   ]
+  },
+  {
+   "contextId": "C-133",
+   "journeyId": "J-38",
+   "actorType": "ship entering a mined square",
+   "actingUserRole": "GM",
+   "entryApplication": "Vehicle > Stats",
+   "entryControl": "Resolve entry",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "every ship in the square",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "The mine goes off once and both ships lose hit points. The round was supplied by the test, because of FC-081",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "canonicalWorkflow": "Fly a ship through a turn",
+   "transactionAuthority": [
+    "scripts/sheets/v2/vehicle-actor-sheet.js",
+    "scripts/engine/vehicles/vehicle-mine-service.js",
+    "scripts/engine/vehicles/vehicle-ion-bomb-service.js",
+    "scripts/engine/vehicles/vehicle-interdiction-service.js"
+   ],
+   "expectedFinalState": "Phase, power, shields and orders change",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
   }
  ]
 }

@@ -8,13 +8,12 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Disposition | Launchers |
 |---|---|
-| OPENS | 23 |
+| OPENS | 24 |
 | DEAD | 9 |
 | FINISHES | 9 |
 | NEVER SHOWN | 7 |
 | ERROR | 5 |
 | EMPTY | 3 |
-| NOT RUN | 1 |
 | DISABLED | 1 |
 
 | Where | Launcher | Who | Opens | Disposition | Evidence | Note | Findings |
@@ -41,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Sheet tab | Force > Construct Lightsaber | Jedi able to build one | Lightsaber builder | NEVER SHOWN | RUN | Cause unknown |  |
 | Sheet tab | Force > Alchemy Workbench | Force user | Alchemy | OPENS | RUN | Cannot finish | FC-059 |
 | Sheet tab | GM > Level Up | Follower, NPC, GM only | Level-up | ERROR | RUN | The choice window opens; both choices then fail | FC-072 |
-| Sheet tab | Relationships > linked actor | Follower | That sheet | NOT RUN | READ |  |  |
+| Sheet tab | Relationships > linked actor | Follower | That sheet | OPENS | RUN |  |  |
 | Sheet tab | Droid Systems > Open Garage | Droid | Droid Garage | DEAD | RUN | Draws, but Install and Apply do nothing | FC-028, FC-066 |
 | Sheet tab | Vehicle > Customize | Vehicle | Shipyard | OPENS | RUN |  | FC-031 |
 | Sheet tab | Vehicle > Fire Weapon | Vehicle | Attack card | FINISHES | RUN | Player and GM |  |

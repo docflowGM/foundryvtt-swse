@@ -8,15 +8,15 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 |---|---|---|
 | Functions inventoried | 138 | 138 |
 | Lifecycle records written | 138 | 138 |
-| Read in source only (level 1) | 1 | 138 |
-| Run and outcome checked (level 2) | 39 | 138 |
+| Read in source only (level 1) | 0 | 138 |
+| Run and outcome checked (level 2) | 40 | 138 |
 | Also checked across systems (level 3) | 98 | 138 |
 | Live in Foundry (level 4) | 0 | 138 |
 | Functions where a defect was demonstrated | 89 | 138 |
-| Run with no defect found | 48 | 138 |
-| New defects, confirmed | 93 | 98 |
-| New defects, not certain until tested live | 5 | 98 |
-| Functions with a step still open | 96 | 138 |
+| Run with no defect found | 49 | 138 |
+| New defects, confirmed | 96 | 101 |
+| New defects, not certain until tested live | 5 | 101 |
+| Functions with a step still open | 95 | 138 |
 | Player functions without a proven finish | 90 | 121 |
 | GM functions without a proven finish | 75 | 96 |
 | Called ready in phase 1, defect found now | 73 | 112 |
@@ -52,11 +52,11 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **CMB-economy** Track actions, undo and start a new round: FC-086, FC-114
 - **CMB-stance** Set cover, defensive mode, prone and Cover Allies: FC-026, FC-118
 - **CMB-second-wind** Catch a Second Wind and restore it: FC-085, FC-086
-- **CMB-reactions** React to an attack: FC-053
+- **CMB-reactions** React to an attack: FC-053, FC-119
 - **EQP-wear** Wear armor and equip gear: FC-026
 - **EQP-activate** Activate items and shields; set fire mode, configuration and power source: FC-026, FC-083
 - **EQP-reload** Reload a weapon: FC-086
-- **EQP-implants** Install, activate and tag implants: FC-026
+- **EQP-implants** Install, activate and tag implants: FC-026, FC-120, FC-121
 - **EQP-customize** Modify an item in the Workbench: FC-040, FC-060, FC-106
 - **SKL-roll** Roll a skill check: FC-046, FC-093
 - **SKL-use** Use a trained or special skill use: FC-026, FC-090, FC-093
@@ -102,8 +102,8 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 
 ## Not executed yet: where to resume
 
-These 1 functions were traced from button to authority, but nobody has run them to an outcome:
+These 0 functions were traced from button to authority, but nobody has run them to an outcome:
 
-FRC-techniques
+
 
 To resume, run each through the emulator or, better, through the live test plan, then update its line in `tools/functional-coverage/certification.mjs` and rebuild.

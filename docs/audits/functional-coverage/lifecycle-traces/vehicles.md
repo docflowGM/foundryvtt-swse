@@ -161,7 +161,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 5 test files run its authority, 2 only read its source |
-| Still open | With ammunition supplied by the test: a mine hits both ships in range and cannot go off twice; an ion bomb is refused in space and hits in atmosphere. From the sheet, a torpedo hits a ship, the GM deploys and removes a mine, and a bomb hits everyone in range; each spends one round. |
+| Still open | With ammunition supplied by the test: a mine hits both ships in range and cannot go off twice; an ion bomb is refused in space and hits in atmosphere. From the sheet, a torpedo hits a ship, the GM deploys and removes a mine, and a bomb hits everyone in range; each spends one round. A second ship entering a mined square is announced to the GM, and Resolve Entry sets the mine off once against both ships. |
 | Findings | FC-069, FC-078, FC-081 |
 
 ## VEH-shipyard: Modify a ship in the shipyard

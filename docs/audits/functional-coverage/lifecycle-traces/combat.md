@@ -275,14 +275,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/combat/reactions/reaction-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | GM attacks; Block appears for the player, who answers with Use the Force; the result card is right. |
+| Success | GM attacks; Block appears for the player, who answers with Use the Force; the result card is right. Primitive Block and Intimidating Defense roll; Preternatural Senses states its bonus for the table to apply; Force Fortification is refused, with the reason, unless the hit was critical. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 4 test files run its authority, 1 only read its source |
-| Still open | A refused reaction gives no message (read). Only Block was run. |
-| Findings | FC-053 |
+| Still open | Five talents are never offered. The card also lists reactions after a miss. |
+| Findings | FC-053, FC-119 |
 
 ## CMB-grapple: Grab, grapple, pin, trip and crush
 

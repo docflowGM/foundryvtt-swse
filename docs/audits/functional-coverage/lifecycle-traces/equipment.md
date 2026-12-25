@@ -95,13 +95,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/combat/fire-state-store.js` |
 | Needs | A weapon with ammunition |
 | Changes | Weapon ammunition; action economy |
-| Success | With tracking on and no fight: 99 to 100. In a fight it fails. |
+| Success | With tracking on and no fight: 99 to 100. In a fight it fails. An empty weapon refuses to fire, says how many rounds it needs, and reloads from 0 to 100. |
 | Refusal | Workflow returns skipped (read, not run) |
 | Cancel | Nothing written (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 18 test files run its authority, 4 only read its source |
-| Still open | An empty weapon and separate power packs. |
+| Still open | Its chat card is lost. |
 | Findings | FC-086 |
 
 ## EQP-implants: Install, activate and tag implants
@@ -121,8 +121,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 13 test files run its authority, 3 only read its source |
-| Still open | Those controls are hidden today. Each implant's own benefit. |
-| Findings | FC-026 |
+| Still open | Those controls are hidden today. Run one by one: Nerve Reinforcement (threshold 18 to 23 against stun), Memory (reroll button), Regenerative (8 becomes 16, with the recovery rule on), Bio-Stabilizer and the Converter's Will penalty count; Cardio does not; the Sensory Implant's vision is only a label. Combat was read. |
+| Findings | FC-026, FC-120, FC-121 |
 
 ## EQP-items: Add, edit and delete items
 
