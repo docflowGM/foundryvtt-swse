@@ -45,7 +45,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-37 | Crew a ship and act from a station | player | Vehicle > Crew | Partly | Assigning, firing, damage and torpedoes work through to the target. A shot at a ship is checked against the wrong defense | Seen after reload | PARTIALLY_COMPLETE | FC-005, FC-053, FC-078 |
 | J-38 | Fly a ship through a turn | both | Vehicle > Operations | Partly | Turn buttons do nothing unless a house rule is on. Torpedoes, mines and bombs work once loaded | Not proven | PARTIALLY_COMPLETE | FC-030, FC-069, FC-078, FC-081 |
 | J-39 | Supply and arm a ship | both | Vehicle sheet | No | Fuel and supplies can never be bought. The recorded owner can buy torpedoes, but not for an added launcher | Seen after reload | BROKEN_TRANSACTION | FC-042, FC-081, FC-084 |
-| J-40 | Modify a starship | both | Vehicle > Shipyard | No | An internal code instead of a list, an Asset Bay whose buttons are dead, or a sheet panel that refuses everything | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-031, FC-032, FC-066, FC-078, FC-079 |
+| J-40 | Modify a starship | both | Vehicle > Shipyard | No | An internal code instead of a list, an Asset Bay whose buttons are dead, or a sheet panel that refuses everything | Seen after reload | BLOCKED_BY_MISSING_ENGINE | FC-031, FC-032, FC-066, FC-078, FC-079 |
 | J-41 | Buy a vehicle | player | Store > Vehicles | No | "Cannot be purchased right now" | Seen after reload | BLOCKED_BY_MISSING_ENGINE | FC-041, FC-027 |
 | J-42 | Import a vehicle | gm | No way in | No | Cannot find it | Not proven | BLOCKED_BY_MISSING_UI | FC-018 |
 | J-43 | Buy a droid | player | Store > Droids | No | Refused by default | Seen after reload | BLOCKED_BY_PERMISSIONS | FC-027 |

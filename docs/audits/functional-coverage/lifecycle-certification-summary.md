@@ -14,8 +14,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Live in Foundry (level 4) | 0 | 138 |
 | Functions where a defect was demonstrated | 90 | 138 |
 | Run with no defect found | 48 | 138 |
-| New defects, confirmed | 99 | 104 |
-| New defects, not certain until tested live | 5 | 104 |
+| New defects, confirmed | 102 | 107 |
+| New defects, not certain until tested live | 5 | 107 |
 | Functions with a step still open | 95 | 138 |
 | Player functions without a proven finish | 91 | 121 |
 | GM functions without a proven finish | 75 | 96 |
@@ -73,7 +73,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **VEH-ammo** Buy, grant and configure ammunition and fire mode: FC-042, FC-081
 - **VEH-logistics** Track fuel, supplies and occupants: FC-084, FC-070
 - **VEH-ordnance** Mines, ion bombs and interdiction: FC-069, FC-078, FC-081
-- **VEH-shipyard** Modify a ship in the shipyard: FC-031, FC-078, FC-079
+- **VEH-shipyard** Modify a ship in the shipyard: FC-031, FC-066, FC-125, FC-126, FC-127
 - **VEH-edit** Edit a ship's name, hit points and notes: FC-110, FC-111
 - **STO-browse** Browse the store: FC-042
 - **STO-buy** Fill a cart and check out: FC-025, FC-027, FC-041, FC-101, FC-102

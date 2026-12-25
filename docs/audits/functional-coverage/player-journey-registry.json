@@ -2084,16 +2084,17 @@
    "expectedFinalState": "System installed, paid for and used",
    "stateChanges": [],
    "failureOutcomes": [
-    "Refused and nothing changed",
     "Not executed"
    ],
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
+   "persistence": [
+    "VEH-shipyard"
+   ],
    "evidenceLevel": 3,
    "evidence": [
-    "VEH-shipyard: The service, run directly, installs, charges and changes the sheet. Both screens refuse every system.",
+    "VEH-shipyard: One published vehicle from six compendiums accepts about 25 of 187 modifications through the installation service; a speeder accepts none. The Store design route produced a ship end to end.",
     "SOC-asset-bay: Home tiles open it for a character who owns a ship or droid, and it lists them."
    ],
    "failingStage": "Open",

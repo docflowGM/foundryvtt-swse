@@ -175,14 +175,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/customization/vehicle-customization-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | The service, run directly, installs, charges and changes the sheet. Both screens refuse every system. |
-| Refusal | Refused and nothing changed |
+| Success | One published vehicle from six compendiums accepts about 25 of 187 modifications through the installation service; a speeder accepts none. The Store design route produced a ship end to end. |
+| Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
+| After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 2 test files run its authority, 1 only read its source |
-| Still open | Installed defense does not affect attackers. Weapon mount dialog not finished. |
-| Findings | FC-031, FC-032, FC-078, FC-079 |
+| Still open | The Shipyard screen refuses published ships and does not respond on a ship sheet. A designed ship cannot use the installation service. |
+| Findings | FC-031, FC-066, FC-125, FC-126, FC-127 |
 
 ## VEH-edit: Edit a ship's name, hit points and notes
 

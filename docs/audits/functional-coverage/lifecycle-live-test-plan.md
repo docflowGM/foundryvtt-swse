@@ -144,6 +144,9 @@ What to do, and what you will see if the finding is right. Where no steps were w
 | FC-122 | P1 | Strip Damage on a Blaster Pistol: 250 credits, upgrade slots 0/1 becomes 0/2, damage unchanged. | Stripping a weapon or armor gives the extra upgrade slot and never applies the penalty |  |  |  |  |
 | FC-123 | P1 | Build with a Sigil Crystal, attune, compare damage. | Damage crystals add no damage to a lightsaber |  |  |  |  |
 | FC-124 | P1 | Own a self-built lightsaber, open Workbench > Lightsaber, click it. | An existing lightsaber cannot be selected for changes in the Workbench |  |  |  |  |
+| FC-125 | P2 | Run the older ship engine on a YT-1300 copy with type Transport, then with type transport. | The older Shipyard path finds no compatible system for a ship whose type is capitalised |  |  |  |  |
+| FC-126 | P2 | Install the four systems directly and compare the ship before and after. | Systems installed through the older Shipyard path change no ship statistic |  |  |  |  |
+| FC-127 | P2 | Design a light freighter, approve, complete, open the new ship. | A starship built through the Store design route has no speed |  |  |  |  |
 
 ## Every function
 

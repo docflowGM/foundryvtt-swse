@@ -114,6 +114,9 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-118 | P2 | CONFIRMED | The Fight Defensively and Full Defense stance buttons change no number | 1 | Fix |
 | FC-119 | P2 | CONFIRMED | Five reaction talents are never offered | 1 | Fix |
 | FC-120 | P2 | CONFIRMED | The Cardio Implant does not add its 5 hit points | 1 | Fix |
+| FC-125 | P2 | CONFIRMED | The older Shipyard path finds no compatible system for a ship whose type is capitalised | 0 | Fix |
+| FC-126 | P2 | CONFIRMED | Systems installed through the older Shipyard path change no ship statistic | 0 | Fix |
+| FC-127 | P2 | CONFIRMED | A starship built through the Store design route has no speed | 0 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -605,7 +608,7 @@ The sheet replaces the shared function that connects screen buttons and leaves o
 
 - **Done and seen:** Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits.
 - **Where:** `scripts/sheets/v2/actor-sheet-base.js:427`, `scripts/ui/shell/ShellHost.js:363`, `scripts/ui/shell/ShellHost.js:426`, `scripts/sheets/v2/actor-sheet-base.js:1308`
-- **Affected functions and activities:** DRD-customize, SOC-decrypt, SOC-atlas, SOC-asset-bay, J-40, J-44, J-53
+- **Affected functions and activities:** VEH-shipyard, DRD-customize, SOC-decrypt, SOC-atlas, SOC-asset-bay, J-40, J-44, J-53
 - **Kind:** CONTROL WIRING
 - **Who and where:** Every sheet, player and GM
 - **Failure boundary:** The screen opens and draws. No button is connected.
@@ -773,7 +776,7 @@ The sheet shows the published Reflex. An attack reads another stored total that 
 
 - **Done and seen:** Pistol at the Wayfarer (sheet Reflex 12): the attack card says Target 1, Margin +22. Attack value against sheet value: X-wing 11 and 18, AT-AT 1 and 16, Star Destroyer 2 and 18, 74-Z speeder bike 16 and 16.
 - **Where:** `scripts/actors/derived/derived-calculator.js:882-898`, `scripts/actors/v2/vehicle-derived-builder.js:150-160`, `scripts/combat/rolls/attacks.js:743-747`, `scripts/engine/vehicles/vehicle-mine-service.js:31`, `scripts/engine/vehicles/vehicle-ion-bomb-service.js:27`
-- **Affected functions and activities:** VEH-crew-action, VEH-ordnance, VEH-shipyard, J-37, J-38, J-40
+- **Affected functions and activities:** VEH-crew-action, VEH-ordnance, J-37, J-38, J-40
 - **Kind:** RULES RESOLUTION
 - **Who and where:** Anyone attacking a vehicle; same for GM and player
 - **Failure boundary:** The vehicle calculation is right. The total read by attacks is not.
@@ -787,7 +790,7 @@ All 43 systems listed for the test ship end in the raw code NONSTANDARD_DETERMIN
 
 - **Done and seen:** Vehicle > Stats, choose a system, Begin installation as the player, or install instantly as the GM with a reason. Nothing is charged.
 - **Where:** `scripts/sheets/v2/vehicle-sheet/vehicle-shipyard-actions.js`, `scripts/domain/vehicles/vehicle-modification-rules.js:70-81`, `scripts/domain/vehicles/vehicle-installation-ledger.js:239`
-- **Affected functions and activities:** VEH-shipyard, J-40
+- **Affected functions and activities:** J-40
 - **Kind:** CONTROL WIRING
 - **Who and where:** Owning player and GM
 - **Failure boundary:** The panel lists the systems. Its Begin and Install buttons leave out a required answer.
@@ -1425,6 +1428,48 @@ Clicking an owned lightsaber in the list leaves the screen on Construct New Blad
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Other ways of opening the Workbench on one lightsaber, such as from its item window, were not tried.
 
+### FC-125 (P2, CONFIRMED): The older Shipyard path finds no compatible system for a ship whose type is capitalised
+
+For a ship without the publication stamp, all ten systems read Incompatible when its type is "Transport". With the same ship changed only to "transport", six can be installed. Published records use capitalised types, and many read just "Vehicle".
+
+- **Done and seen:** Run the older ship engine on a YT-1300 copy with type Transport, then with type transport.
+- **Where:** `scripts/engine/customization/vehicle-customization-engine.js:62`, `scripts/engine/customization/vehicle-customization-engine.js:355-362`
+- **Affected functions and activities:** VEH-shipyard
+- **Kind:** VALIDATION
+- **Who and where:** Ships that are not stamped as published, such as hand-made or imported ones
+- **Failure boundary:** The list is drawn. The type test never matches.
+- **Cause:** CONFIRMED ROOT CAUSE: the ship's type is compared as written with a list of lowercase words.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** This path cannot be clicked from a ship sheet (FC-066), so it was run directly. A ship from the Store design route has no type and is treated as a transport.
+
+### FC-126 (P2, CONFIRMED): Systems installed through the older Shipyard path change no ship statistic
+
+Basic engine, light armor, light weapon mount and basic sensors are charged (5,000, 3,000, 2,000 and 1,500 credits). Reflex, speed, shields, hit points and damage reduction stay the same.
+
+- **Done and seen:** Install the four systems directly and compare the ship before and after.
+- **Where:** `scripts/engine/customization/vehicle-customization-engine.js`
+- **Affected functions and activities:** VEH-shipyard
+- **Kind:** DOWNSTREAM INTEGRATION
+- **Who and where:** Owner of a ship modified through this path
+- **Failure boundary:** Payment reports success. No statistic reads the result.
+- **Cause:** PROBABLE ROOT CAUSE: the systems are stored without a reader in the ship's calculations.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Run directly, because the screen does not respond on a ship sheet (FC-066). Whether a weapon mount enables a new attack was not tried.
+
+### FC-127 (P2, CONFIRMED): A starship built through the Store design route has no speed
+
+A light freighter designed, approved, funded and completed appears with speed 0 and no starship scale on its sheet. Its published frame lists speed 12/2.
+
+- **Done and seen:** Design a light freighter, approve, complete, open the new ship.
+- **Where:** `scripts/domain/vehicles/custom-vehicle-construction.js:257-280`
+- **Affected functions and activities:** VEH-shipyard
+- **Kind:** STATE MUTATION
+- **Who and where:** Owner of a custom-designed ship
+- **Failure boundary:** Design, payment and creation work. The new record is written without any speed.
+- **Cause:** CONFIRMED ROOT CAUSE: the code that builds the ship record copies the frame's strength, crew, cargo and more, and no speed or movement.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** The other eleven frames use the same builder and were not each built.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -1441,9 +1486,9 @@ Clicking an owned lightsaber in the list leaves the screen on Construct New Blad
 | RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |
 | RC-11 Templates and calls that do not match Foundry v13 | FC-034, FC-036, FC-038, FC-057, FC-061 |
 | RC-12 Code calls or reads something that does not exist | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
-| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118, FC-120, FC-123 |
+| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118, FC-120, FC-123, FC-126 |
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068, FC-119, FC-122 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097 |
-| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115 |
+| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115, FC-127 |
 | RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108, FC-124 |
-| RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094 |
+| RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094, FC-125 |
