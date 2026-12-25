@@ -46,11 +46,14 @@ function _num(v) {
 /* ========================================================================== */
 
 export class CharacterCreationMenu extends SWSEFormApplicationV2 {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/houserules/character-creation.hbs' }
+  };
+
   static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(SWSEFormApplicationV2.DEFAULT_OPTIONS ?? {}),
     {
       id: 'swse-character-creation-menu',
-      title: 'Character Creation Rules',
-      template: 'systems/foundryvtt-swse/templates/apps/houserules/character-creation.hbs',
+      window: { title: 'Character Creation Rules' },
       position: { width: 600, height: 'auto' },
       tabs: [{ navSelector: '.tabs', contentSelector: '.content', initial: 'abilities' }]
     }
@@ -88,11 +91,14 @@ async _prepareContext(options) {
 /* ========================================================================== */
 
 export class AdvancementMenu extends SWSEFormApplicationV2 {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/houserules/advancement.hbs' }
+  };
+
   static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(SWSEFormApplicationV2.DEFAULT_OPTIONS ?? {}),
     {
       id: 'swse-advancement-menu',
-      title: 'Advancement Rules',
-      template: 'systems/foundryvtt-swse/templates/apps/houserules/advancement.hbs',
+      window: { title: 'Advancement Rules' },
       position: { width: 600, height: 'auto' },
       tabs: [{ navSelector: '.tabs', contentSelector: '.content', initial: 'levelup' }]
     }
@@ -147,11 +153,14 @@ export class AdvancementMenu extends SWSEFormApplicationV2 {
 /* ========================================================================== */
 
 export class CombatMenu extends SWSEFormApplicationV2 {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/houserules/combat.hbs' }
+  };
+
   static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(SWSEFormApplicationV2.DEFAULT_OPTIONS ?? {}),
     {
       id: 'swse-combat-menu',
-      title: 'Combat Rules',
-      template: 'systems/foundryvtt-swse/templates/apps/houserules/combat.hbs',
+      window: { title: 'Combat Rules' },
       position: { width: 600, height: 'auto' },
       tabs: [{ navSelector: '.tabs', contentSelector: '.content', initial: 'damage' }]
     }
@@ -270,11 +279,14 @@ export class CombatMenu extends SWSEFormApplicationV2 {
 /* ========================================================================== */
 
 export class ForceMenu extends SWSEFormApplicationV2 {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/houserules/force.hbs' }
+  };
+
   static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(SWSEFormApplicationV2.DEFAULT_OPTIONS ?? {}),
     {
       id: 'swse-force-menu',
-      title: 'Force & Destiny Rules',
-      template: 'systems/foundryvtt-swse/templates/apps/houserules/force.hbs',
+      window: { title: 'Force & Destiny Rules' },
       position: { width: 600, height: 'auto' }
     }
   );
@@ -313,11 +325,14 @@ export class ForceMenu extends SWSEFormApplicationV2 {
 /* ========================================================================== */
 
 export class PresetsMenu extends SWSEFormApplicationV2 {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/houserules/presets.hbs' }
+  };
+
   static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(SWSEFormApplicationV2.DEFAULT_OPTIONS ?? {}),
     {
       id: 'swse-presets-menu',
-      title: 'Houserule Presets',
-      template: 'systems/foundryvtt-swse/templates/apps/houserules/presets.hbs',
+      window: { title: 'Houserule Presets' },
       position: { width: 500, height: 'auto' }
     }
   );
@@ -424,11 +439,14 @@ export class PresetsMenu extends SWSEFormApplicationV2 {
 /* ========================================================================== */
 
 export class SkillsFeatsMenu extends SWSEFormApplicationV2 {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/houserules/skills-feats.hbs' }
+  };
+
   static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(SWSEFormApplicationV2.DEFAULT_OPTIONS ?? {}),
     {
       id: 'swse-skills-feats-menu',
-      title: 'Skills & Feats Rules',
-      template: 'systems/foundryvtt-swse/templates/apps/houserules/skills-feats.hbs',
+      window: { title: 'Skills & Feats Rules' },
       position: { width: 600, height: 'auto' },
       tabs: [{ navSelector: '.tabs', contentSelector: '.content', initial: 'skills' }]
     }
@@ -457,11 +475,14 @@ export class SkillsFeatsMenu extends SWSEFormApplicationV2 {
 /* ========================================================================== */
 
 export class SpaceCombatMenu extends SWSEFormApplicationV2 {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/houserules/space-combat.hbs' }
+  };
+
   static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(SWSEFormApplicationV2.DEFAULT_OPTIONS ?? {}),
     {
       id: 'swse-space-combat-menu',
-      title: 'Space Combat Rules',
-      template: 'systems/foundryvtt-swse/templates/apps/houserules/space-combat.hbs',
+      window: { title: 'Space Combat Rules' },
       position: { width: 600, height: 'auto' },
       tabs: [{ navSelector: '.tabs', contentSelector: '.content', initial: 'initiative' }]
     }
@@ -547,11 +568,14 @@ export class SpaceCombatMenu extends SWSEFormApplicationV2 {
 /* ========================================================================== */
 
 export class CharacterRestrictionsMenu extends SWSEFormApplicationV2 {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/houserules/character-restrictions.hbs' }
+  };
+
   static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(SWSEFormApplicationV2.DEFAULT_OPTIONS ?? {}),
     {
       id: 'swse-character-restrictions-menu',
-      title: 'Character Creation - Restrictions & Backgrounds',
-      template: 'systems/foundryvtt-swse/templates/apps/houserules/character-restrictions.hbs',
+      window: { title: 'Character Creation - Restrictions & Backgrounds' },
       position: { width: 600, height: 'auto' },
       tabs: [{ navSelector: '.tabs', contentSelector: '.content', initial: 'backgrounds' }]
     }

@@ -123,6 +123,10 @@ jobs:
       - name: Guard — render paths that write (a write renders the sheet again)
         run: NODE_TOOLS="$RUNNER_TEMP/census-deps" node tools/architecture-census/render-write-audit.mjs
 
+      # WP-08: AppV2 declarations Foundry v13 ignores or rejects (no PARTS, missing or multi-root template, DialogV2 without buttons).
+      - name: Guard — AppV2 window declarations
+        run: node tools/check-appv2-declarations.mjs
+
       - name: Guard — system manifest and declared packs
         run: node tools/check-system-manifest.mjs
 

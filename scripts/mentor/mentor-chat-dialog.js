@@ -138,14 +138,15 @@ const CHAT_TOPICS = [
 ];
 
 export class MentorChatDialog extends SWSEFormApplicationV2 {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/mentor-chat-dialog.hbs' }
+  };
+
   static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(super.DEFAULT_OPTIONS ?? {}), {
       id: 'mentor-chat-dialog',
       classes: ['swse', 'mentor-chat-dialog'],
-      template: 'systems/foundryvtt-swse/templates/apps/mentor-chat-dialog.hbs',
-      width: 750,
-      height: 650,
-      resizable: true,
-      draggable: true,
+      position: { width: 750, height: 650 },
+      window: { resizable: true },
       scrollY: ['.mentor-list', '.chat-content']
     });
 

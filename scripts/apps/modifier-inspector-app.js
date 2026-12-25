@@ -14,21 +14,22 @@ export class ModifierInspectorApp extends BaseSWSEAppV2 {
     this.sortBy = 'target';
   }
 
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/modifier-inspector.hbs' }
+  };
+
+  static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(super.DEFAULT_OPTIONS ?? {}), {
       id: 'modifier-inspector',
-      title: 'Modifier Inspector',
-      template: 'modules/foundryvtt-swse/templates/apps/modifier-inspector.hbs',
       position: {
         width: 600,
         height: 500
       },
       window: {
+        title: 'Modifier Inspector',
         resizable: true
       },
       classes: ['modifier-inspector']
     });
-  }
 
   async _prepareContext(options) {
     const context = await super._prepareContext(options);

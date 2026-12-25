@@ -6,10 +6,13 @@ import { qs } from "/systems/foundryvtt-swse/scripts/utils/dom-utils.js";
 export class MentorNotesApp extends BaseSWSEAppV2 {
   static _instances = new Map();
 
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/mentor-notes.hbs' }
+  };
+
   static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(super.DEFAULT_OPTIONS ?? {}), {
     id: 'swse-mentor-notes',
     classes: ['swse', 'mentor-notes-app'],
-    template: 'systems/foundryvtt-swse/templates/apps/mentor-notes.hbs',
     position: { width: 420, height: 'auto' },
     window: { title: 'Mentor Notes', resizable: true, draggable: true, frame: true }
   });
