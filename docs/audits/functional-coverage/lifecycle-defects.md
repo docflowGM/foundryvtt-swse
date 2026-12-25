@@ -117,6 +117,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-125 | P2 | CONFIRMED | The older Shipyard path finds no compatible system for a ship whose type is capitalised | 0 | Fix |
 | FC-126 | P2 | CONFIRMED | Systems installed through the older Shipyard path change no ship statistic | 0 | Fix |
 | FC-127 | P2 | CONFIRMED | A starship built through the Store design route has no speed | 0 | Fix |
+| FC-128 | P2 | CONFIRMED | The Name box on NPC and follower sheets is blank | 0 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -1470,6 +1471,20 @@ A light freighter designed, approved, funded and completed appears with speed 0 
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** The other eleven frames use the same builder and were not each built.
 
+### FC-128 (P2, CONFIRMED): The Name box on NPC and follower sheets is blank
+
+At the top of a follower, minion or NPC sheet the Name box is empty for a player and the GM, though the actor has a name. Typing in it renames the actor.
+
+- **Done and seen:** Open a follower sheet: the Name box shows only its placeholder.
+- **Where:** `templates/actors/character/v2-concept/partials/frame/header-block.hbs:20`
+- **Affected functions and activities:** none recorded
+- **Kind:** UI VISIBILITY
+- **Who and where:** Owner and GM, every tab of those sheets
+- **Failure boundary:** The name is stored. The box is drawn without it.
+- **Cause:** PROBABLE ROOT CAUSE: the header reads identity data that these sheets are not given, the same gap as FC-107.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Whether a title elsewhere on the window still shows the name in Foundry.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -1480,7 +1495,7 @@ A light freighter designed, approved, funded and completed appears with speed 0 
 | RC-4 Finished screens were never given a way in | FC-006, FC-010, FC-018, FC-019, FC-021 |
 | RC-5 Settings outlived the feature they controlled | FC-004, FC-014, FC-015, FC-116 |
 | RC-6 Tests read the source text instead of running it | FC-001, FC-006, FC-021 |
-| RC-7 The sheet removes data the templates need | FC-026, FC-035, FC-103, FC-107, FC-112 |
+| RC-7 The sheet removes data the templates need | FC-026, FC-035, FC-103, FC-107, FC-112, FC-128 |
 | RC-8 Published records miss a field the engines require | FC-024, FC-028, FC-032 |
 | RC-9 An older route stays live beside its replacement | FC-005, FC-031, FC-042, FC-043 |
 | RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |

@@ -147,6 +147,7 @@ What to do, and what you will see if the finding is right. Where no steps were w
 | FC-125 | P2 | Run the older ship engine on a YT-1300 copy with type Transport, then with type transport. | The older Shipyard path finds no compatible system for a ship whose type is capitalised |  |  |  |  |
 | FC-126 | P2 | Install the four systems directly and compare the ship before and after. | Systems installed through the older Shipyard path change no ship statistic |  |  |  |  |
 | FC-127 | P2 | Design a light freighter, approve, complete, open the new ship. | A starship built through the Store design route has no speed |  |  |  |  |
+| FC-128 | P2 | Open a follower sheet: the Name box shows only its placeholder. | The Name box on NPC and follower sheets is blank |  |  |  |  |
 
 ## Every function
 
