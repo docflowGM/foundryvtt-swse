@@ -148,6 +148,8 @@ What to do, and what you will see if the finding is right. Where no steps were w
 | FC-126 | P2 | Install the four systems directly and compare the ship before and after. | Systems installed through the older Shipyard path change no ship statistic |  |  |  |  |
 | FC-127 | P2 | Design a light freighter, approve, complete, open the new ship. | A starship built through the Store design route has no speed |  |  |  |  |
 | FC-128 | P2 | Open a follower sheet: the Name box shows only its placeholder. | The Name box on NPC and follower sheets is blank |  |  |  |  |
+| FC-129 | P1 | Record Create Sith Weapon, press + Work until it reads Ready (stored: progress 4 of 1, completable false). | An Alchemy project can never be completed |  |  |  |  |
+| FC-130 | P2 | As a player with Cause Mutation and Sith Alchemy, pick a target and template, tick the box, apply. | A player can give the GM approval for Cause Mutation themselves |  |  |  |  |
 
 ## Every function
 
@@ -236,7 +238,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | FRC-regimen | Practice a Force regimen | Force tab | 3 | n/a |  |  |
 | FRC-talents | Use Force talents from the Force tab | Force tab | 3 | n/a |  |  |
 | FRC-form | Set lightsaber form and Force tradition | Force tab | 3 | n/a |  |  |
-| FRC-alchemy | Perform Force alchemy | Force tab | 2 | n/a |  |  |
+| FRC-alchemy | Perform Force alchemy | Force tab | 3 | n/a |  |  |
 | FRC-techniques | Force techniques and secrets change a power | Force tab | 2 | n/a |  |  |
 | FRC-guardian | Use Guardian Spirit actions | Force tab | 3 | n/a |  |  |
 | FRC-maneuvers | Use and recover starship maneuvers | Force tab | 3 | n/a |  |  |

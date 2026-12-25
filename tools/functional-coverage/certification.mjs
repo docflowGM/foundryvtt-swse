@@ -92,7 +92,7 @@ export const CERTIFICATION = {
   'FRC-regimen': [3, 'P', 'Regimen used and its effect added. End Effect on the Summary tab removes it.', 'The Force tab does not show a regimen in use.', ['FC-112']],
   'FRC-talents': [3, '', 'All five talent buttons were pressed. Aversion and Illusion cost a Force Point; Link and Telepathic Link are saved and announced; Suppress Force is refused, with the reason, without a ready Mind Trick.', '', []],
   'FRC-form': [3, 'P', 'A tradition is saved. A lightsaber form is made active, kept after a reload and cleared.', '', []],
-  'FRC-alchemy': [2, 'R', 'Workbench opens; the Force Point is refused.', 'Cannot finish.', ['FC-059']],
+  'FRC-alchemy': [3, 'P', 'Screen opens from the Force tab; Rapid Alchemy records; Sith Weapon and Cause Mutation record projects.', 'Talismans are refused (no certified Force Point rule). No project can be completed. The player can tick the GM approval.', ['FC-059', 'FC-129', 'FC-130']],
   'FRC-techniques': [2, '', 'Battle Strike gives the same result and card with and without Improved Battle Strike.', 'None of the 57 techniques carries anything the engine can read, so each is applied at the table.', ['FC-011']],
   'FRC-guardian': [3, '', 'GM claims the bonus Force Point. The other three uses post a note.', 'The buttons exist only in an unused panel, so no player can reach them.', []],
   'FRC-maneuvers': [3, '', 'Maneuver used and spent.', 'Player rest refused; suite picker ignores its limit.', ['FC-054', 'FC-055']],

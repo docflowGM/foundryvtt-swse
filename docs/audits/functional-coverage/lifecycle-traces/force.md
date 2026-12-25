@@ -135,14 +135,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/force/alchemy/force-alchemy-mechanics-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Workbench opens; the Force Point is refused. |
-| Refusal | Refused and nothing changed |
+| Success | Screen opens from the Force tab; Rapid Alchemy records; Sith Weapon and Cause Mutation record projects. |
+| Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 2 test files run its authority, 5 only read its source |
-| Still open | Cannot finish. |
-| Findings | FC-059 |
+| After reload | Kept after a reload |
+| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 5 only read its source |
+| Still open | Talismans are refused (no certified Force Point rule). No project can be completed. The player can tick the GM approval. |
+| Findings | FC-059, FC-129, FC-130 |
 
 ## FRC-techniques: Force techniques and secrets change a power
 

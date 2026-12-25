@@ -1835,22 +1835,22 @@
    "expectedFinalState": "Effect applied and cost paid",
    "stateChanges": [],
    "failureOutcomes": [
-    "Not executed",
-    "Refused and nothing changed"
+    "Not executed"
    ],
    "cancelOutcomes": [
     "Not executed"
    ],
    "persistence": [
     "FRC-regimen",
-    "FRC-form"
+    "FRC-form",
+    "FRC-alchemy"
    ],
    "evidenceLevel": 3,
    "evidence": [
     "FRC-regimen: Regimen used and its effect added. End Effect on the Summary tab removes it.",
     "FRC-talents: All five talent buttons were pressed. Aversion and Illusion cost a Force Point; Link and Telepathic Link are saved and announced; Suppress Force is refused, with the reason, without a ready Mind Trick.",
     "FRC-form: A tradition is saved. A lightsaber form is made active, kept after a reload and cleared.",
-    "FRC-alchemy: Workbench opens; the Force Point is refused.",
+    "FRC-alchemy: Screen opens from the Force tab; Rapid Alchemy records; Sith Weapon and Cause Mutation record projects.",
     "FRC-techniques: Battle Strike gives the same result and card with and without Improved Battle Strike.",
     "FRC-guardian: GM claims the bonus Force Point. The other three uses post a note.",
     "FRC-maneuvers: Maneuver used and spent."

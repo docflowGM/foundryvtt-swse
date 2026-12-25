@@ -57,6 +57,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-122 | P1 | CONFIRMED | Stripping a weapon or armor gives the extra upgrade slot and never applies the penalty | 0 | Fix |
 | FC-123 | P1 | CONFIRMED | Damage crystals add no damage to a lightsaber | 1 | Fix |
 | FC-124 | P1 | CONFIRMED | An existing lightsaber cannot be selected for changes in the Workbench | 0 | Fix |
+| FC-129 | P1 | CONFIRMED | An Alchemy project can never be completed | 0 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -118,6 +119,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-126 | P2 | CONFIRMED | Systems installed through the older Shipyard path change no ship statistic | 0 | Fix |
 | FC-127 | P2 | CONFIRMED | A starship built through the Store design route has no speed | 0 | Fix |
 | FC-128 | P2 | CONFIRMED | The Name box on NPC and follower sheets is blank | 0 | Fix |
+| FC-130 | P2 | CONFIRMED | A player can give the GM approval for Cause Mutation themselves | 0 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -1485,6 +1487,34 @@ At the top of a follower, minion or NPC sheet the Name box is empty for a player
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Whether a title elsewhere on the window still shows the name in Foundry.
 
+### FC-129 (P1, CONFIRMED): An Alchemy project can never be completed
+
+Create Sith Weapon records a project. After enough work it reads Ready, but no Complete button appears and + Work keeps being accepted.
+
+- **Done and seen:** Record Create Sith Weapon, press + Work until it reads Ready (stored: progress 4 of 1, completable false).
+- **Where:** `scripts/engine/force/alchemy/force-alchemy-state-service.js:119-150`, `templates/apps/force-alchemy/force-alchemy-workbench.hbs:73`
+- **Affected functions and activities:** FRC-alchemy
+- **Kind:** TRANSACTION FINALIZATION
+- **Who and where:** Player and GM; the same code serves Sith amulet, Sith armor, the specialist trait and Cause Mutation
+- **Failure boundary:** The project is saved as not completable when it is new, and that saved answer is used forever.
+- **Cause:** CONFIRMED ROOT CAUSE: completability is worked out only when no value is stored, and a new project stores false.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** The other rites were not each worked to Ready. Running completion directly is also refused for lack of a Force Point rule (FP-RD-003), so a Complete button alone would not finish it.
+
+### FC-130 (P2, CONFIRMED): A player can give the GM approval for Cause Mutation themselves
+
+The form shows the checkbox "GM approves this mutation project" to the player. Ticking it enables Apply, and the project is recorded.
+
+- **Done and seen:** As a player with Cause Mutation and Sith Alchemy, pick a target and template, tick the box, apply.
+- **Where:** `templates/apps/force-alchemy/force-alchemy-workbench.hbs:204-205`, `scripts/apps/force-alchemy/force-alchemy-context-resolver.js:530-532`
+- **Affected functions and activities:** FRC-alchemy
+- **Kind:** PERMISSION
+- **Who and where:** Any player with the talents
+- **Failure boundary:** The approval is a form field. Nothing checks who ticked it.
+- **Cause:** CONFIRMED ROOT CAUSE: the field is not limited to the GM.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** The project cannot then be completed (FC-129).
+
 ## Shared causes
 
 | Cause | Defects |
@@ -1503,7 +1533,7 @@ At the top of a follower, minion or NPC sheet the Name box is empty for a player
 | RC-12 Code calls or reads something that does not exist | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
 | RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118, FC-120, FC-123, FC-126 |
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068, FC-119, FC-122 |
-| RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097 |
-| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115, FC-127 |
+| RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097, FC-130 |
+| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115, FC-127, FC-129 |
 | RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108, FC-124 |
 | RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094, FC-125 |

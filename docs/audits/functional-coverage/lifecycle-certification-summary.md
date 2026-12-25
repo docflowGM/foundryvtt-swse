@@ -9,13 +9,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Functions inventoried | 138 | 138 |
 | Lifecycle records written | 138 | 138 |
 | Read in source only (level 1) | 0 | 138 |
-| Run and outcome checked (level 2) | 40 | 138 |
-| Also checked across systems (level 3) | 98 | 138 |
+| Run and outcome checked (level 2) | 39 | 138 |
+| Also checked across systems (level 3) | 99 | 138 |
 | Live in Foundry (level 4) | 0 | 138 |
 | Functions where a defect was demonstrated | 90 | 138 |
 | Run with no defect found | 48 | 138 |
-| New defects, confirmed | 103 | 108 |
-| New defects, not certain until tested live | 5 | 108 |
+| New defects, confirmed | 105 | 110 |
+| New defects, not certain until tested live | 5 | 110 |
 | Functions with a step still open | 95 | 138 |
 | Player functions without a proven finish | 91 | 121 |
 | GM functions without a proven finish | 75 | 96 |
@@ -65,7 +65,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **FRC-use** Use a Force power: FC-029
 - **FRC-recover** Recover spent powers: FC-048
 - **FRC-regimen** Practice a Force regimen: FC-112
-- **FRC-alchemy** Perform Force alchemy: FC-059
+- **FRC-alchemy** Perform Force alchemy: FC-059, FC-129, FC-130
 - **FRC-maneuvers** Use and recover starship maneuvers: FC-054, FC-055
 - **VEH-crew-action** Act from a crew station: FC-053, FC-078
 - **VEH-phase** Run the turn phase, orders and maneuvers: FC-030
