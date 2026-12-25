@@ -33,3 +33,9 @@ Records only: name, type, location, notes and accommodation tick boxes. No cost,
 - Beasts, the Intel and Contacts tabs' actions (no controls appeared for this fixture).
 - Reputation changes, organization standing.
 - Minion and follower level-up.
+
+## Second pass
+
+No new runs. The GM's Intel screen opens with its wizard and filters.
+
+Still open: minion advancement and combat, reputation, ownership changes, Intel and Contacts from the player's side.

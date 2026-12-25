@@ -12,7 +12,12 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 |---|---|---|
 | Function | 138 of 138 (100%) | 48 of 138 (35%) with no defect shown |
 | Activity | 68 of 68 (100%) settled as finished, partial or blocked | 12 of 68 (18%) |
-| Route | 132 of 134 (99%) of the routes recorded | 38 of 132 (29%) finish |
+| Route a person can press | 159 of 161 (99%) of those recorded | 55 of 159 (35%) finish |
+| Route run directly on the engine | 13 recorded | 1 finish; none counts as a finished activity |
+| Activities finishing by every recorded route | On screen only | 1 |
+| Activities finishing by the one way tested; other ways not recorded | On screen only | 6 |
+| Activities finishing by some routes only | On screen only | 26 |
+| Activities finishing by no route | On screen only | 35 |
 | Launcher | 57 of 58 (98%) | See `entry-point-inventory.md` |
 | Live in Foundry | 0 of 138 (0%) | Unknown |
 
@@ -69,6 +74,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | FC-129 | P1 | An Alchemy project can never be completed | TRANSACTION FINALIZATION | The project is saved as not completable when it is new, and that saved answer is used forever. | CONFIRMED |
 | FC-131 | P1 | Assign Existing NPC does nothing | CONTROL WIRING | The button reaches the code. The window fails while being built. | CONFIRMED |
 | FC-132 | P1 | Faction, base and organization names cannot be saved | STATE MUTATION | The form is read. The name box is read under a different field name. | CONFIRMED |
+| FC-135 | P1 | A system can never be removed from a droid, or from a ship on the older path, and the refund can still be paid | STATE MUTATION | The refund is saved first. The record of the installed system is not deleted. | CONFIRMED |
+| FC-136 | P1 | Species abilities on the Combat tab open a weapon attack instead of the ability | CONTROL WIRING | The right action is found. It is then sent to the weapon attack. | CONFIRMED |
+| FC-138 | P1 | One click in the Alchemy window runs many times, doubling with every redraw | STATE MUTATION | The first press works. Every redraw after that adds one more listener. | CONFIRMED |
 | FC-050 | P2 | The actor directory never gets its NPC creation buttons | ENTRY | The directory opens. The buttons are never added. | HIGH-CONFIDENCE STATIC FINDING |
 | FC-052 | P2 | The NPC character creation tile runs the whole heroic creation and then cannot finish | TRANSACTION FINALIZATION | Every selection step works. Finish fails. | CONFIRMED |
 | FC-054 | P2 | A player cannot recover starship maneuvers by resting | PERMISSION | Using a maneuver works. Rest is refused. | CONFIRMED |
@@ -111,8 +119,10 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | FC-126 | P2 | Systems installed through the older Shipyard path change no ship statistic | DOWNSTREAM INTEGRATION | Payment reports success. No statistic reads the result. | CONFIRMED |
 | FC-127 | P2 | A starship built through the Store design route has no speed | STATE MUTATION | Design, payment and creation work. The new record is written without any speed. | CONFIRMED |
 | FC-128 | P2 | The Name box on NPC and follower sheets is blank | UI VISIBILITY | The name is stored. The box is drawn without it. | CONFIRMED |
-| FC-130 | P2 | A player can give the GM approval for Cause Mutation themselves | PERMISSION | The approval is a form field. Nothing checks who ticked it. | CONFIRMED |
+| FC-130 | P2 | A player can give the GM approval for Cause Mutation themselves | PERMISSION | The approval is a form field. The screen does not check who ticked it, and the service that records the project accepts the same field without checking the user. | CONFIRMED |
 | FC-133 | P2 | The Atlas buttons are not connected on an actor sheet | CONTROL WIRING | The screen is drawn with its buttons. No code listens to them. | CONFIRMED |
+| FC-137 | P2 | Alchemy offers armor, shields and medpacs as melee weapons | VALIDATION | The item list is built with the wrong test. | CONFIRMED |
+| FC-139 | P2 | Rapid Alchemy from the Alchemy screen gives no attack bonus | DOWNSTREAM INTEGRATION | The working is saved in the Alchemy record. Combat looks elsewhere. | CONFIRMED |
 | FC-049 | P3 | The sidebar Store with no actor always says a purchase is in progress | VALIDATION | The window opens and fills a cart. Checkout is the first step that fails. | LIVE-TEST REQUIRED |
 | FC-053 | P3 | Roll cards show "DC null", "DC ?" and raw markup | MISLEADING FEEDBACK | The roll is right. Its text is not. | CONFIRMED |
 | FC-067 | P3 | Seven planned canvas tools are switched off | ENTRY | Nothing is offered, so nothing misleads the player. | CONFIRMED |
@@ -128,7 +138,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 ## C. Causes
 
-- **CONFIRMED ROOT CAUSE:** FC-050, FC-054, FC-056, FC-057, FC-058, FC-059, FC-060, FC-061, FC-062, FC-063, FC-064, FC-066, FC-067, FC-068, FC-069, FC-070, FC-072, FC-073, FC-074, FC-075, FC-077, FC-079, FC-080, FC-081, FC-082, FC-083, FC-084, FC-085, FC-087, FC-088, FC-089, FC-091, FC-093, FC-094, FC-095, FC-096, FC-097, FC-098, FC-099, FC-101, FC-102, FC-103, FC-104, FC-105, FC-106, FC-107, FC-108, FC-109, FC-110, FC-111, FC-112, FC-113, FC-114, FC-115, FC-116, FC-117, FC-118, FC-119, FC-120, FC-121, FC-122, FC-123, FC-124, FC-125, FC-127, FC-129, FC-130, FC-131, FC-132, FC-133, FC-134
+- **CONFIRMED ROOT CAUSE:** FC-050, FC-054, FC-056, FC-057, FC-058, FC-059, FC-060, FC-061, FC-062, FC-063, FC-064, FC-066, FC-067, FC-068, FC-069, FC-070, FC-072, FC-073, FC-074, FC-075, FC-077, FC-079, FC-080, FC-081, FC-082, FC-083, FC-084, FC-085, FC-087, FC-088, FC-089, FC-091, FC-093, FC-094, FC-095, FC-096, FC-097, FC-098, FC-099, FC-101, FC-102, FC-103, FC-104, FC-105, FC-106, FC-107, FC-108, FC-109, FC-110, FC-111, FC-112, FC-113, FC-114, FC-115, FC-116, FC-117, FC-118, FC-119, FC-120, FC-121, FC-122, FC-123, FC-124, FC-125, FC-127, FC-129, FC-130, FC-131, FC-132, FC-133, FC-134, FC-135, FC-136, FC-137, FC-138, FC-139
 - **PROBABLE ROOT CAUSE:** FC-049, FC-053, FC-065, FC-071, FC-076, FC-078, FC-086, FC-092, FC-100, FC-126, FC-128
 - **HYPOTHESIS:** none
 - **UNKNOWN:** FC-051, FC-052, FC-055, FC-090
@@ -166,7 +176,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Which later mechanics fail? | FC-060 Paid Workbench templates and gear modifications change nothing in play; FC-076 Droid armor and shield generators are paid for but protect nothing; FC-077 Droid sensor and communication bonuses for one situation apply to every check; FC-078 Attacks on ships use a much lower Reflex than the ship's sheet shows; FC-083 A personal energy shield never absorbs damage; FC-085 Second Wind is refused whenever the character is in a fight; FC-011 Most Force techniques and all Force secrets are text only; FC-012 Sith Poison never recurs when a Force Point is spent; FC-024 No published NPC can draw or fire its weapons, even for the GM |
 | Which ways in are broken? | Home tile: Asset Bay, Shipyard, Garage; Home tile: Atlas; Sheet tab: Gear > Construct Lightsaber; Sheet tab: Force > Construct Lightsaber; Sheet tab: GM > Level Up; Sheet tab: Droid Systems > Open Garage; Sheet tab: Vehicle > Import; Creation, last step: Visit Store; Allies: Open Full Codebreaker; Messenger: Secret note; Messenger: Jobs; Messenger: Offer credits or item; Sheet tab: Talents > Custom Tree; Macro or command: Level up with no sheet open; Actor sidebar: Import NPC; Actor sidebar: Store with no actor; Actor directory: Heroic NPC, Nonheroic NPC and others; Actor drop: Adopt or Add; Token HUD: Combat actions; Canvas tool: Force Push, Move, Sense, Slice, Gadget, Aim, Full Attack; Chat card: Apply Damage; Chat command: /damage, /heal, /temphp and nine more; Hotbar: Weapon or item macro; GM Datapad: Store; Foundry settings: Class tree access, House rules menus |
 | Which permissions block play? | FC-002 Players cannot draw, stow or ready a weapon, so they cannot attack with it; FC-003 Player actions that change someone else's actor have no GM relay; FC-025 Player requests for GM approval never reach the GM; FC-027 Players cannot finish anything that creates an actor: buying a droid, building a follower; FC-029 A player's damaging Force power is spent but the target takes nothing; FC-048 A player cannot recover Force powers by resting, and cannot ask for it; FC-054 A player cannot recover starship maneuvers by resting; FC-059 Force alchemy is refused, and no screen can approve it; FC-101 Players cannot buy anything the GM has given a limited stock |
-| What shares a cause? | Player clients have no route for changes that need a GM (9); The sheet redesign moved panels but left their controls behind (4); Code listens for events nobody sends (5); Finished screens were never given a way in (5); Settings outlived the feature they controlled (4); Tests read the source text instead of running it (3); The sheet removes data the templates need (6); Published records miss a field the engines require (3); An older route stays live beside its replacement (4); A refusal or a switched-off rule is not explained (15); Templates and calls that do not match Foundry v13 (5); Code calls or reads something that does not exist (7); A value is written and paid for, but nothing reads it (15); Finished code that nothing switches on or connects (6); Success is reported without checking the result (6); The system refuses or breaks its own save (10); What one client knows is not kept in step with the others, or with its own last save (9); A window or button relies on something Foundry V13 or the page does not give it (12) |
+| What shares a cause? | Player clients have no route for changes that need a GM (9); The sheet redesign moved panels but left their controls behind (4); Code listens for events nobody sends (5); Finished screens were never given a way in (5); Settings outlived the feature they controlled (4); Tests read the source text instead of running it (3); The sheet removes data the templates need (6); Published records miss a field the engines require (3); An older route stays live beside its replacement (4); A refusal or a switched-off rule is not explained (15); Templates and calls that do not match Foundry v13 (5); Code calls or reads something that does not exist (7); A value is written and paid for, but nothing reads it (16); Finished code that nothing switches on or connects (6); Success is reported without checking the result (6); The system refuses or breaks its own save (11); What one client knows is not kept in step with the others, or with its own last save (9); A window or button relies on something Foundry V13 or the page does not give it (15) |
 | What needs live Foundry? | Everything, starting with "Run these first" in `lifecycle-live-test-plan.md` |
 | What is unknown? | Section E |
 
@@ -196,6 +206,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 ## F. Next
 
-The offline work is finished. What is left needs Foundry V13 with one GM client and one player client: start with "Run these first" in `lifecycle-live-test-plan.md`.
+Continue with the "Still open" lists in `application-sweeps/`, then record the other ways into the activities marked "one way tested". The rest needs Foundry V13 with one GM client and one player client: start with "Run these first" in `lifecycle-live-test-plan.md`.
 
 To resume: run each open item, then update `certification.mjs`, `journeys.mjs`, `entry-points.mjs` and `findings-phase3.mjs` in `tools/functional-coverage/`, and run `node tools/functional-coverage/build.mjs`.

@@ -34,3 +34,11 @@ The older window opens 600 wide and 9,342 tall with no scrollbar. Its Proceed to
 - Every item in each category, used or restricted goods, discounts and stock limits (FC-101 covers limited stock).
 - Buying vehicles from an actor other than a character.
 - Buying from a second client at the same moment beyond phase 3.
+
+## Second pass
+
+- **Two clients, one cart, at the same moment:** charged and delivered once; the second is refused.
+- **Custom droid, by the player:** the request is refused on the player's client, so the GM never sees it (FC-025).
+- **Custom droid, by the GM:** quoted at 200, approved, charged once, created and owned by the player. The builder screen itself was not completed; the request was sent directly.
+
+Still open: used and restricted goods, discounts, one actor paying for another. No restricted goods were found on the first screen.

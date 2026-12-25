@@ -46,3 +46,10 @@ No route tried ends with a player clicking through an installation and seeing a 
 - Crew stations and weapons after a modification.
 - Cancel, retry and reload for the design route.
 - A ship the GM creates from the Actor directory.
+
+## Second pass
+
+- **Removing a system on the older path** never works. On a localhost address two tries refunded the full price while the armor stayed (FC-135).
+- **The newer service** has an uninstall. The test did not find the right record, so it is not settled.
+
+Still open: that uninstall; crew and weapons after an installation; the five compendiums not sampled. No screen can complete an installation, so a full on-screen run is not possible today.

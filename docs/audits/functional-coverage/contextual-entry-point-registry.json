@@ -20,6 +20,7 @@
    "actualFinalState": "Paid once, item delivered, receipt, kept after reload",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -47,6 +48,7 @@
    "actualFinalState": "Follower pays from its own credits and receives the item",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -77,6 +79,7 @@
     "FC-042",
     "FC-073"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -107,6 +110,7 @@
    "actualFinalState": "Droid pays and receives",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -136,6 +140,7 @@
    "confirmedBlockers": [
     "FC-042"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -167,6 +172,7 @@
    "confirmedBlockers": [
     "FC-041"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -198,6 +204,7 @@
    "confirmedBlockers": [
     "FC-042"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Supply and arm a ship",
    "transactionAuthority": [
     "scripts/engine/vehicles/vehicle-ammunition-service.js",
@@ -228,6 +235,7 @@
    "confirmedBlockers": [
     "FC-042"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -259,6 +267,7 @@
    "confirmedBlockers": [
     "FC-027"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy a droid",
    "transactionAuthority": [
     "scripts/engine/store/transaction-engine.js"
@@ -288,6 +297,7 @@
    "confirmedBlockers": [
     "FC-041"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy a vehicle",
    "transactionAuthority": [
     "scripts/engine/store/transaction-engine.js"
@@ -317,6 +327,7 @@
    "confirmedBlockers": [
     "FC-025"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Sell equipment",
    "transactionAuthority": [
     "scripts/engine/store/resale-service.js",
@@ -347,6 +358,7 @@
    "confirmedBlockers": [
     "FC-039"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Sell equipment",
    "transactionAuthority": [
     "scripts/engine/store/resale-service.js",
@@ -378,6 +390,7 @@
     "FC-040",
     "FC-060"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Upgrade a weapon at the Workbench",
    "transactionAuthority": [
     "scripts/apps/customization/item-customization-workbench.js"
@@ -408,6 +421,7 @@
    "confirmedBlockers": [
     "FC-060"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Upgrade a weapon at the Workbench",
    "transactionAuthority": [
     "scripts/apps/customization/item-customization-workbench.js"
@@ -437,6 +451,7 @@
    "confirmedBlockers": [
     "FC-028"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
@@ -467,6 +482,7 @@
    "confirmedBlockers": [
     "FC-028"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
@@ -497,6 +513,7 @@
    "confirmedBlockers": [
     "FC-028"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
@@ -527,6 +544,7 @@
    "confirmedBlockers": [
     "FC-031"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
     "scripts/engine/customization/vehicle-customization-engine.js",
@@ -555,6 +573,7 @@
    "actualFinalState": "5,000 to 5,250, once",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Send credits to another person",
    "transactionAuthority": [
     "scripts/holonet/subsystems/holonet-messenger-service.js",
@@ -583,6 +602,7 @@
    "confirmedBlockers": [
     "FC-044"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Send credits to another person",
    "transactionAuthority": [
     "scripts/holonet/subsystems/holonet-messenger-service.js",
@@ -613,6 +633,7 @@
    "confirmedBlockers": [
     "FC-002"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Shoot or strike with an owned weapon",
    "transactionAuthority": [
     "scripts/engine/inventory/InventoryEngine.js",
@@ -643,6 +664,7 @@
    "actualFinalState": "Draw, attack, damage, apply",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Shoot or strike with an owned weapon",
    "transactionAuthority": [
     "scripts/engine/inventory/InventoryEngine.js",
@@ -675,6 +697,7 @@
    "confirmedBlockers": [
     "FC-002"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Shoot or strike with an owned weapon",
    "transactionAuthority": [
     "scripts/engine/inventory/InventoryEngine.js",
@@ -707,6 +730,7 @@
    "confirmedBlockers": [
     "FC-024"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Run an NPC in a fight",
    "transactionAuthority": [
     "scripts/sheets/v2/npc-actor-sheet.js",
@@ -740,6 +764,7 @@
    "confirmedBlockers": [
     "FC-028"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Shoot or strike with an owned weapon",
    "transactionAuthority": [
     "scripts/engine/inventory/InventoryEngine.js",
@@ -775,6 +800,7 @@
     "FC-008",
     "FC-028"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Attack with a natural or built-in weapon",
    "transactionAuthority": [
     "scripts/combat/rolls/attack-readiness-gate.js"
@@ -802,6 +828,7 @@
    "actualFinalState": "Superseded: the test ship lacked the weapon items that Foundry adds on creation. See the later vehicle route",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Crew a ship and act from a station",
    "transactionAuthority": [
     "scripts/engine/crew/vehicle-crew-assignment-service.js",
@@ -832,6 +859,7 @@
     "FC-001",
     "FC-003"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Make an unarmed attack",
    "transactionAuthority": [
     "scripts/engine/combat/unarmed-attack-helper.js"
@@ -859,6 +887,7 @@
    "actualFinalState": "Rolled and applied",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Make an unarmed attack",
    "transactionAuthority": [
     "scripts/engine/combat/unarmed-attack-helper.js"
@@ -887,6 +916,7 @@
     "FC-005",
     "FC-057"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Use a listed combat action",
    "transactionAuthority": [
     "scripts/engine/combat/workflow/combat-workflow-registry.js",
@@ -920,6 +950,7 @@
    "confirmedBlockers": [
     "FC-026"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Defend: cover, prone, fight defensively, full defense",
    "transactionAuthority": [
     "scripts/sheets/v2/character-like-sheet.js"
@@ -949,6 +980,7 @@
    "confirmedBlockers": [
     "FC-029"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Use a damaging Force power on an enemy",
    "transactionAuthority": [
     "scripts/engine/force/force-executor.js"
@@ -976,6 +1008,7 @@
    "actualFinalState": "One point, one power",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Recover Force powers",
    "transactionAuthority": [
     "scripts/engine/force/force-executor.js"
@@ -1003,6 +1036,7 @@
    "confirmedBlockers": [
     "FC-048"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Recover Force powers",
    "transactionAuthority": [
     "scripts/engine/force/force-executor.js"
@@ -1030,6 +1064,7 @@
    "actualFinalState": "All powers returned",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Recover Force powers",
    "transactionAuthority": [
     "scripts/engine/force/force-executor.js"
@@ -1057,6 +1092,7 @@
    "confirmedBlockers": [
     "FC-090"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Treat another character's injury",
    "transactionAuthority": [
     "scripts/utils/skill-use-filter.js"
@@ -1084,6 +1120,7 @@
    "actualFinalState": "Hit points restored",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Heal, harm and rest the party",
    "transactionAuthority": [
     "scripts/holonet/subsystems/gm-combat-recovery-service.js",
@@ -1112,6 +1149,7 @@
    "confirmedBlockers": [
     "FC-027"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Gain and build a follower",
    "transactionAuthority": [
     "scripts/engine/crew/follower-slot-service.js",
@@ -1140,6 +1178,7 @@
    "actualFinalState": "Built, and owned by the player",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Gain and build a follower",
    "transactionAuthority": [
     "scripts/engine/crew/follower-slot-service.js",
@@ -1166,6 +1205,7 @@
    "actualFinalState": "Level 6 kept",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Level up",
    "transactionAuthority": [
     "scripts/apps/progression-framework/levelup-shell.js",
@@ -1198,6 +1238,7 @@
    "confirmedBlockers": [
     "FC-043"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Level up",
    "transactionAuthority": [
     "scripts/apps/progression-framework/levelup-shell.js",
@@ -1230,6 +1271,7 @@
    "actualFinalState": "Opens; finish not run",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Level up",
    "transactionAuthority": [
     "scripts/apps/progression-framework/levelup-shell.js",
@@ -1262,6 +1304,7 @@
    "confirmedBlockers": [
     "FC-046"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Create a character",
    "transactionAuthority": [
     "scripts/apps/progression-framework/chargen-shell.js",
@@ -1301,6 +1344,7 @@
     "FC-028",
     "FC-051"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Create a droid, Nonheroic or profile character",
    "transactionAuthority": [
     "scripts/apps/progression-framework/steps/droid-builder-step.js",
@@ -1331,6 +1375,7 @@
    "actualFinalState": "Crew kept",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Crew a ship and act from a station",
    "transactionAuthority": [
     "scripts/engine/crew/vehicle-crew-assignment-service.js",
@@ -1360,6 +1405,7 @@
    "confirmedBlockers": [
     "FC-030"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Fly a ship through a turn",
    "transactionAuthority": [
     "scripts/sheets/v2/vehicle-actor-sheet.js",
@@ -1392,6 +1438,7 @@
    "confirmedBlockers": [
     "FC-030"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Fly a ship through a turn",
    "transactionAuthority": [
     "scripts/sheets/v2/vehicle-actor-sheet.js",
@@ -1424,6 +1471,7 @@
    "confirmedBlockers": [
     "FC-026"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Play a game",
    "transactionAuthority": [
     "scripts/ui/shell/GamesSurfaceController.js",
@@ -1457,6 +1505,7 @@
    "confirmedBlockers": [
     "FC-026"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Take a job and get paid",
    "transactionAuthority": [
     "scripts/ui/shell/gm/GMJobBoardSurfaceService.js"
@@ -1484,6 +1533,7 @@
    "actualFinalState": "Paid and delivered; vehicles stay unavailable for the GM too",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -1511,6 +1561,7 @@
    "actualFinalState": "2,000 to 1,985, item delivered",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -1538,6 +1589,7 @@
    "actualFinalState": "Refused: insufficient credits. Correct, but published NPCs carry none",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -1568,6 +1620,7 @@
     "FC-042",
     "FC-073"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -1601,6 +1654,7 @@
     "FC-042",
     "FC-073"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -1633,6 +1687,7 @@
    "confirmedBlockers": [
     "FC-049"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -1662,6 +1717,7 @@
    "actualFinalState": "Opens; finish not run",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Level up",
    "transactionAuthority": [
     "scripts/apps/progression-framework/levelup-shell.js",
@@ -1694,6 +1750,7 @@
    "confirmedBlockers": [
     "FC-052"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Create a droid, Nonheroic or profile character",
    "transactionAuthority": [
     "scripts/apps/progression-framework/steps/droid-builder-step.js",
@@ -1723,6 +1780,7 @@
    "actualFinalState": "Installed, 3,000 charged. The screen says effects are not automated",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Upgrade a weapon at the Workbench",
    "transactionAuthority": [
     "scripts/apps/customization/item-customization-workbench.js"
@@ -1748,6 +1806,7 @@
    "actualFinalState": "Told that the GM installs it",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Upgrade a weapon at the Workbench",
    "transactionAuthority": [
     "scripts/apps/customization/item-customization-workbench.js"
@@ -1773,6 +1832,7 @@
    "actualFinalState": "1,500 paid, lightsaber added, attuned for one Force Point",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Build and attune a lightsaber",
    "transactionAuthority": [
     "scripts/engine/crafting/lightsaber-construction-engine.js"
@@ -1798,6 +1858,7 @@
    "actualFinalState": "The buttons never appear",
    "defectKinds": "CONTEXT_ENTRY_MISSING",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Build and attune a lightsaber",
    "transactionAuthority": [
     "scripts/engine/crafting/lightsaber-construction-engine.js"
@@ -1823,6 +1884,7 @@
    "actualFinalState": "Reaction rolled and its card posted",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "React to an attack",
    "transactionAuthority": [
     "scripts/engine/combat/reactions/reaction-engine.js"
@@ -1850,6 +1912,7 @@
    "confirmedBlockers": [
     "FC-053"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Make a full attack",
    "transactionAuthority": [
     "scripts/engine/combat/full-attack-executor.js"
@@ -1877,6 +1940,7 @@
    "actualFinalState": "Sent to the GM; nothing changes meanwhile. The GM's answer was not run",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Sell equipment",
    "transactionAuthority": [
     "scripts/engine/store/resale-service.js",
@@ -1905,6 +1969,7 @@
    "confirmedBlockers": [
     "FC-044"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Give an item or asset to another character",
    "transactionAuthority": [
     "scripts/holonet/subsystems/holonet-messenger-service.js",
@@ -1935,6 +2000,7 @@
    "confirmedBlockers": [
     "FC-063"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Take a job and get paid",
    "transactionAuthority": [
     "scripts/ui/shell/gm/GMJobBoardSurfaceService.js"
@@ -1964,6 +2030,7 @@
    "confirmedBlockers": [
     "FC-062"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Take a job and get paid",
    "transactionAuthority": [
     "scripts/ui/shell/gm/GMJobBoardSurfaceService.js"
@@ -1993,6 +2060,7 @@
    "confirmedBlockers": [
     "FC-066"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
     "scripts/engine/customization/vehicle-customization-engine.js",
@@ -2023,6 +2091,7 @@
    "confirmedBlockers": [
     "FC-066"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
@@ -2051,6 +2120,7 @@
    "actualFinalState": "Rolls count and progress is kept",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Send a secret note or decrypt a message",
    "transactionAuthority": [
     "scripts/holonet/subsystems/holonet-messenger-service.js",
@@ -2080,6 +2150,7 @@
    "confirmedBlockers": [
     "FC-066"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Send a secret note or decrypt a message",
    "transactionAuthority": [
     "scripts/holonet/subsystems/holonet-messenger-service.js",
@@ -2111,6 +2182,7 @@
    "confirmedBlockers": [
     "FC-058"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Send a secret note or decrypt a message",
    "transactionAuthority": [
     "scripts/holonet/subsystems/holonet-messenger-service.js",
@@ -2140,6 +2212,7 @@
    "actualFinalState": "Appears in the player's locker",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Prepare factions, intel and locations",
    "transactionAuthority": [
     "scripts/ui/shell/gm/GMFactionRelationshipSurfaceService.js",
@@ -2169,6 +2242,7 @@
    "confirmedBlockers": [
     "FC-065"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Prepare factions, intel and locations",
    "transactionAuthority": [
     "scripts/ui/shell/gm/GMFactionRelationshipSurfaceService.js",
@@ -2200,6 +2274,7 @@
    "confirmedBlockers": [
     "FC-061"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Bring in or adjust an NPC",
    "transactionAuthority": [
     "scripts/apps/npc-template-importer.js",
@@ -2230,6 +2305,7 @@
    "confirmedBlockers": [
     "FC-050"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Bring in or adjust an NPC",
    "transactionAuthority": [
     "scripts/apps/npc-template-importer.js",
@@ -2260,6 +2336,7 @@
    "confirmedBlockers": [
     "FC-067"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Use a listed combat action",
    "transactionAuthority": [
     "scripts/engine/combat/workflow/combat-workflow-registry.js",
@@ -2292,6 +2369,7 @@
    "confirmedBlockers": [
     "FC-068"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Roll dice or type a command",
    "transactionAuthority": [
     "scripts/apps/custom-roll/custom-roll-dialog.js",
@@ -2322,6 +2400,7 @@
    "actualFinalState": "Roll reaches chat",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Roll dice or type a command",
    "transactionAuthority": [
     "scripts/apps/custom-roll/custom-roll-dialog.js",
@@ -2352,6 +2431,7 @@
    "confirmedBlockers": [
     "FC-059"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Use other Force features",
    "transactionAuthority": [
     "scripts/engine/force/force-regimen-executor.js",
@@ -2385,6 +2465,7 @@
    "actualFinalState": "5,000 to 4,800 and 1,000 to 1,200, once",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Send credits to another person",
    "transactionAuthority": [
     "scripts/holonet/subsystems/holonet-messenger-service.js",
@@ -2411,6 +2492,7 @@
    "actualFinalState": "Item leaves one inventory and enters the other, once",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Give an item or asset to another character",
    "transactionAuthority": [
     "scripts/holonet/subsystems/holonet-messenger-service.js",
@@ -2437,6 +2519,7 @@
    "actualFinalState": "Credits: cancelled, nothing moved. Item: moved once",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Send credits to another person",
    "transactionAuthority": [
     "scripts/holonet/subsystems/holonet-messenger-service.js",
@@ -2465,6 +2548,7 @@
    "confirmedBlockers": [
     "FC-038"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Sell equipment",
    "transactionAuthority": [
     "scripts/engine/store/resale-service.js",
@@ -2493,6 +2577,7 @@
    "actualFinalState": "Attack and damage rolled",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Crew a ship and act from a station",
    "transactionAuthority": [
     "scripts/engine/crew/vehicle-crew-assignment-service.js",
@@ -2522,6 +2607,7 @@
    "confirmedBlockers": [
     "FC-042"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Supply and arm a ship",
    "transactionAuthority": [
     "scripts/engine/vehicles/vehicle-ammunition-service.js",
@@ -2550,6 +2636,7 @@
    "actualFinalState": "Sheet opens with live-looking buttons; the change is refused with a raw permission message and nothing changes",
    "defectKinds": "CONTEXT_PERMISSION_FAILURE",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Track hit points and condition",
    "transactionAuthority": [
     "scripts/sheets/v2/character-sheet/resource-editor.js",
@@ -2580,6 +2667,7 @@
    "confirmedBlockers": [
     "FC-066"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
@@ -2611,6 +2699,7 @@
     "FC-072",
     "FC-004"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Level up",
    "transactionAuthority": [
     "scripts/apps/progression-framework/levelup-shell.js",
@@ -2646,6 +2735,7 @@
    "confirmedBlockers": [
     "FC-074"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Add a feat or talent outside level-up",
    "transactionAuthority": [
     "scripts/engine/progression/utils/acquisition-authority.js",
@@ -2677,6 +2767,7 @@
    "confirmedBlockers": [
     "FC-070"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -2708,6 +2799,7 @@
    "confirmedBlockers": [
     "FC-070"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -2737,6 +2829,7 @@
    "actualFinalState": "The failed trade is listed with its reason and cleared",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Review, reverse or repair transactions",
    "transactionAuthority": [
     "scripts/engine/store/rollback-settlement.js",
@@ -2766,6 +2859,7 @@
     "FC-076",
     "FC-077"
    ],
+   "executedThrough": "ENGINE_DIRECT",
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
@@ -2795,6 +2889,7 @@
    "actualFinalState": "100 each taken, 200 paid to the winner once, refund once, also when settled twice at once",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Play a game",
    "transactionAuthority": [
     "scripts/ui/shell/GamesSurfaceController.js",
@@ -2824,6 +2919,7 @@
    "actualFinalState": "Refused: insufficient permissions. Nothing charged. The normal table request to the GM was not run",
    "defectKinds": "CONTEXT_PERMISSION_FAILURE",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Play a game",
    "transactionAuthority": [
     "scripts/ui/shell/GamesSurfaceController.js",
@@ -2855,6 +2951,7 @@
    "confirmedBlockers": [
     "FC-080"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Create a character",
    "transactionAuthority": [
     "scripts/apps/progression-framework/chargen-shell.js",
@@ -2893,6 +2990,7 @@
    "confirmedBlockers": [
     "FC-079"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
     "scripts/engine/customization/vehicle-customization-engine.js",
@@ -2923,6 +3021,7 @@
    "confirmedBlockers": [
     "FC-079"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
     "scripts/engine/customization/vehicle-customization-engine.js",
@@ -2953,6 +3052,7 @@
    "confirmedBlockers": [
     "FC-078"
    ],
+   "executedThrough": "ENGINE_DIRECT",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
     "scripts/engine/customization/vehicle-customization-engine.js",
@@ -2984,6 +3084,7 @@
     "FC-081",
     "FC-070"
    ],
+   "executedThrough": "ENGINE_DIRECT",
    "canonicalWorkflow": "Supply and arm a ship",
    "transactionAuthority": [
     "scripts/engine/vehicles/vehicle-ammunition-service.js",
@@ -3013,6 +3114,7 @@
    "actualFinalState": "4,960 to 5,000, both items removed, not offered again",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Review, reverse or repair transactions",
    "transactionAuthority": [
     "scripts/engine/store/rollback-settlement.js",
@@ -3039,6 +3141,7 @@
    "actualFinalState": "50 taken, 30 paid out, settled once",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Play a game",
    "transactionAuthority": [
     "scripts/ui/shell/GamesSurfaceController.js",
@@ -3070,6 +3173,7 @@
    "confirmedBlockers": [
     "FC-056"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Play a game",
    "transactionAuthority": [
     "scripts/ui/shell/GamesSurfaceController.js",
@@ -3103,6 +3207,7 @@
    "confirmedBlockers": [
     "FC-082"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Play a game",
    "transactionAuthority": [
     "scripts/ui/shell/GamesSurfaceController.js",
@@ -3136,6 +3241,7 @@
    "confirmedBlockers": [
     "FC-085"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Catch a Second Wind",
    "transactionAuthority": [
     "scripts/governance/actor-engine/damage-condition-orchestration.js",
@@ -3166,6 +3272,7 @@
    "confirmedBlockers": [
     "FC-086"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Use a listed combat action",
    "transactionAuthority": [
     "scripts/engine/combat/workflow/combat-workflow-registry.js",
@@ -3199,6 +3306,7 @@
     "FC-084",
     "FC-070"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Supply and arm a ship",
    "transactionAuthority": [
     "scripts/engine/vehicles/vehicle-ammunition-service.js",
@@ -3228,6 +3336,7 @@
    "actualFinalState": "All saved and kept after a reload",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Supply and arm a ship",
    "transactionAuthority": [
     "scripts/engine/vehicles/vehicle-ammunition-service.js",
@@ -3254,6 +3363,7 @@
    "actualFinalState": "Hit, 98 damage less 10 reduction, target from 60 to 0",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Crew a ship and act from a station",
    "transactionAuthority": [
     "scripts/engine/crew/vehicle-crew-assignment-service.js",
@@ -3283,6 +3393,7 @@
    "confirmedBlockers": [
     "FC-089"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Play a game",
    "transactionAuthority": [
     "scripts/ui/shell/GamesSurfaceController.js",
@@ -3316,6 +3427,7 @@
    "confirmedBlockers": [
     "FC-088"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Add, edit, drop or delete an item",
    "transactionAuthority": [
     "scripts/items/swse-item-sheet.js",
@@ -3347,6 +3459,7 @@
    "confirmedBlockers": [
     "FC-092"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Change theme and settings",
    "transactionAuthority": [
     "scripts/ui/shell/SettingsSurfaceController.js",
@@ -3375,6 +3488,7 @@
    "actualFinalState": "All work; size and place kept after a redraw",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Change theme and settings",
    "transactionAuthority": [
     "scripts/ui/shell/SettingsSurfaceController.js",
@@ -3403,6 +3517,7 @@
    "confirmedBlockers": [
     "FC-091"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Heal, harm and rest the party",
    "transactionAuthority": [
     "scripts/holonet/subsystems/gm-combat-recovery-service.js",
@@ -3431,6 +3546,7 @@
    "actualFinalState": "All work",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Heal, harm and rest the party",
    "transactionAuthority": [
     "scripts/holonet/subsystems/gm-combat-recovery-service.js",
@@ -3460,6 +3576,7 @@
     "FC-090",
     "FC-093"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Treat another character's injury",
    "transactionAuthority": [
     "scripts/utils/skill-use-filter.js"
@@ -3490,6 +3607,7 @@
    "confirmedBlockers": [
     "FC-081"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Fly a ship through a turn",
    "transactionAuthority": [
     "scripts/sheets/v2/vehicle-actor-sheet.js",
@@ -3522,6 +3640,7 @@
    "confirmedBlockers": [
     "FC-081"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Fly a ship through a turn",
    "transactionAuthority": [
     "scripts/sheets/v2/vehicle-actor-sheet.js",
@@ -3555,6 +3674,7 @@
     "FC-066",
     "FC-031"
    ],
+   "executedThrough": "ENGINE_DIRECT",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
     "scripts/engine/customization/vehicle-customization-engine.js",
@@ -3586,6 +3706,7 @@
    "confirmedBlockers": [
     "FC-099"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Add a feat or talent outside level-up",
    "transactionAuthority": [
     "scripts/engine/progression/utils/acquisition-authority.js",
@@ -3618,6 +3739,7 @@
     "FC-072",
     "FC-100"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Level up",
    "transactionAuthority": [
     "scripts/apps/progression-framework/levelup-shell.js",
@@ -3653,6 +3775,7 @@
    "confirmedBlockers": [
     "FC-097"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Give an item or asset to another character",
    "transactionAuthority": [
     "scripts/holonet/subsystems/holonet-messenger-service.js",
@@ -3683,6 +3806,7 @@
    "confirmedBlockers": [
     "FC-101"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Buy equipment",
    "transactionAuthority": [
     "scripts/ui/shell/StoreSurfaceController.js",
@@ -3714,6 +3838,7 @@
    "confirmedBlockers": [
     "FC-099"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Add a feat or talent outside level-up",
    "transactionAuthority": [
     "scripts/engine/progression/utils/acquisition-authority.js",
@@ -3746,6 +3871,7 @@
     "FC-026",
     "FC-104"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Play a game",
    "transactionAuthority": [
     "scripts/ui/shell/GamesSurfaceController.js",
@@ -3780,6 +3906,7 @@
    "confirmedBlockers": [
     "FC-107"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Write the character's story",
    "transactionAuthority": [
     "scripts/sheets/v2/character-sheet/form.js"
@@ -3809,6 +3936,7 @@
    "confirmedBlockers": [
     "FC-107"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Write the character's story",
    "transactionAuthority": [
     "scripts/sheets/v2/character-sheet/form.js"
@@ -3838,6 +3966,7 @@
    "confirmedBlockers": [
     "FC-110"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Edit a ship's name, hit points and notes",
    "transactionAuthority": [
     "scripts/sheets/v2/vehicle-actor-sheet.js"
@@ -3867,6 +3996,7 @@
    "confirmedBlockers": [
     "FC-111"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Edit a ship's name, hit points and notes",
    "transactionAuthority": [
     "scripts/sheets/v2/vehicle-actor-sheet.js"
@@ -3897,6 +4027,7 @@
     "FC-026",
     "FC-117"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Give an item or asset to another character",
    "transactionAuthority": [
     "scripts/holonet/subsystems/holonet-messenger-service.js",
@@ -3928,6 +4059,7 @@
    "confirmedBlockers": [
     "FC-119"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "React to an attack",
    "transactionAuthority": [
     "scripts/engine/combat/reactions/reaction-engine.js"
@@ -3955,6 +4087,7 @@
    "actualFinalState": "The mine goes off once and both ships lose hit points. The round was supplied by the test, because of FC-081",
    "defectKinds": "",
    "confirmedBlockers": [],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Fly a ship through a turn",
    "transactionAuthority": [
     "scripts/sheets/v2/vehicle-actor-sheet.js",
@@ -3985,6 +4118,7 @@
    "confirmedBlockers": [
     "FC-124"
    ],
+   "executedThrough": "UI",
    "canonicalWorkflow": "Upgrade a weapon at the Workbench",
    "transactionAuthority": [
     "scripts/apps/customization/item-customization-workbench.js"
@@ -3995,6 +4129,1200 @@
    "reproductionSteps": [
     "Own a self-built lightsaber, open Workbench > Lightsaber, click it."
    ]
+  },
+  {
+   "contextId": "C-135",
+   "journeyId": "J-28",
+   "actorType": "follower",
+   "actingUserRole": "owning player",
+   "entryApplication": "Home",
+   "entryControl": "Workbench tile",
+   "launchedApplication": "Workbench",
+   "payingActor": "follower",
+   "receivingActor": "owned melee weapon",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Cancel is free, a double click charges once, the template is kept after a reload and can be taken off without a refund; play does not change",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-060"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Upgrade a weapon at the Workbench",
+   "transactionAuthority": [
+    "scripts/apps/customization/item-customization-workbench.js"
+   ],
+   "expectedFinalState": "Paid once, kept, and used in combat",
+   "requiredApproval": "GM installs modifications",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Pistol before: attack 15, damage 3d6+2. Buy Quick Draw for 50 credits. After: the same, and drawing costs the same."
+   ]
+  },
+  {
+   "contextId": "C-136",
+   "journeyId": "J-28",
+   "actorType": "droid",
+   "actingUserRole": "owning player",
+   "entryApplication": "Home",
+   "entryControl": "Workbench tile",
+   "launchedApplication": "Workbench",
+   "payingActor": "droid",
+   "receivingActor": "owned melee weapon",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Cancel is free, a double click charges once, the template is kept after a reload and can be taken off without a refund; play does not change",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-060"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Upgrade a weapon at the Workbench",
+   "transactionAuthority": [
+    "scripts/apps/customization/item-customization-workbench.js"
+   ],
+   "expectedFinalState": "Paid once, kept, and used in combat",
+   "requiredApproval": "GM installs modifications",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Pistol before: attack 15, damage 3d6+2. Buy Quick Draw for 50 credits. After: the same, and drawing costs the same."
+   ]
+  },
+  {
+   "contextId": "C-137",
+   "journeyId": "J-28",
+   "actorType": "NPC",
+   "actingUserRole": "GM",
+   "entryApplication": "Home",
+   "entryControl": "Workbench tile",
+   "launchedApplication": "Workbench",
+   "payingActor": "NPC",
+   "receivingActor": "owned melee weapon",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Cancel is free, a double click charges once, the template is kept after a reload and can be taken off without a refund; play does not change",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-060"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Upgrade a weapon at the Workbench",
+   "transactionAuthority": [
+    "scripts/apps/customization/item-customization-workbench.js"
+   ],
+   "expectedFinalState": "Paid once, kept, and used in combat",
+   "requiredApproval": "GM installs modifications",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Pistol before: attack 15, damage 3d6+2. Buy Quick Draw for 50 credits. After: the same, and drawing costs the same."
+   ]
+  },
+  {
+   "contextId": "C-138",
+   "journeyId": "J-28",
+   "actorType": "character",
+   "actingUserRole": "GM",
+   "entryApplication": "Workbench",
+   "entryControl": "Structural tab",
+   "launchedApplication": "Workbench",
+   "payingActor": "character",
+   "receivingActor": "weapon or armor",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Paid, extra slot gained, no penalty applied",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-122"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Upgrade a weapon at the Workbench",
+   "transactionAuthority": [
+    "scripts/apps/customization/item-customization-workbench.js"
+   ],
+   "expectedFinalState": "Paid once, kept, and used in combat",
+   "requiredApproval": "GM installs modifications",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Strip Damage on a Blaster Pistol: 250 credits, upgrade slots 0/1 becomes 0/2, damage unchanged."
+   ]
+  },
+  {
+   "contextId": "C-139",
+   "journeyId": "J-28",
+   "actorType": "character",
+   "actingUserRole": "GM",
+   "entryApplication": "Workbench",
+   "entryControl": "Armor, shield and gear",
+   "launchedApplication": "Workbench",
+   "payingActor": "character",
+   "receivingActor": "armor, shield, equipment",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Paid and kept; defenses, skills and speed do not change",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-060"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Upgrade a weapon at the Workbench",
+   "transactionAuthority": [
+    "scripts/apps/customization/item-customization-workbench.js"
+   ],
+   "expectedFinalState": "Paid once, kept, and used in combat",
+   "requiredApproval": "GM installs modifications",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Pistol before: attack 15, damage 3d6+2. Buy Quick Draw for 50 credits. After: the same, and drawing costs the same."
+   ]
+  },
+  {
+   "contextId": "C-140",
+   "journeyId": "J-29",
+   "actorType": "character",
+   "actingUserRole": "GM",
+   "entryApplication": "Workbench",
+   "entryControl": "Construct with an attack crystal, attune",
+   "launchedApplication": "Lightsaber steps",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Attack 10 to 11 after attuning",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Build and attune a lightsaber",
+   "transactionAuthority": [
+    "scripts/engine/crafting/lightsaber-construction-engine.js"
+   ],
+   "expectedFinalState": "New lightsaber owned and usable",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-141",
+   "journeyId": "J-29",
+   "actorType": "character",
+   "actingUserRole": "GM",
+   "entryApplication": "Workbench",
+   "entryControl": "Construct with any other crystal, attune",
+   "launchedApplication": "Lightsaber steps",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Built and attuned; the crystal changes no number",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-123"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Build and attune a lightsaber",
+   "transactionAuthority": [
+    "scripts/engine/crafting/lightsaber-construction-engine.js"
+   ],
+   "expectedFinalState": "New lightsaber owned and usable",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Build with a Sigil Crystal, attune, compare damage."
+   ]
+  },
+  {
+   "contextId": "C-142",
+   "journeyId": "J-46",
+   "actorType": "second character",
+   "actingUserRole": "GM",
+   "entryApplication": "Sheet",
+   "entryControl": "Store button",
+   "launchedApplication": "Store in the sheet",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Paid once, item delivered",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Buy equipment",
+   "transactionAuthority": [
+    "scripts/ui/shell/StoreSurfaceController.js",
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/chat/store-receipt-chat.js"
+   ],
+   "expectedFinalState": "Paid once, item delivered, receipt written",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-143",
+   "journeyId": "J-46",
+   "actorType": "character",
+   "actingUserRole": "player and GM at the same moment",
+   "entryApplication": "Store",
+   "entryControl": "Confirm checkout",
+   "launchedApplication": "Store in the sheet",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "One shared cart is charged and delivered once; the second client is refused",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Buy equipment",
+   "transactionAuthority": [
+    "scripts/ui/shell/StoreSurfaceController.js",
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/chat/store-receipt-chat.js"
+   ],
+   "expectedFinalState": "Paid once, item delivered, receipt written",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-144",
+   "journeyId": "J-43",
+   "actorType": "character",
+   "actingUserRole": "GM",
+   "entryApplication": "Store",
+   "entryControl": "Buy a published droid",
+   "launchedApplication": "Store in the sheet",
+   "payingActor": "character",
+   "receivingActor": "new droid",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Paid 550; droid owned by the player",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Buy a droid",
+   "transactionAuthority": [
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "expectedFinalState": "Droid owned, credits paid once",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-145",
+   "journeyId": "J-43",
+   "actorType": "NPC with credits",
+   "actingUserRole": "GM",
+   "entryApplication": "Home",
+   "entryControl": "Store tile > Droids",
+   "launchedApplication": "Store in the sheet",
+   "payingActor": "NPC",
+   "receivingActor": "new droid",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Paid 550; droid created",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Buy a droid",
+   "transactionAuthority": [
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "expectedFinalState": "Droid owned, credits paid once",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-146",
+   "journeyId": "J-43",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "None: the submission run directly",
+   "entryControl": "Create Custom Droid > confirm",
+   "launchedApplication": "Droid builder",
+   "payingActor": "character",
+   "receivingActor": "new droid",
+   "requiredPermissions": "Modify World Settings",
+   "completionStatus": "BLOCKED_BY_PERMISSIONS",
+   "evidenceLevel": 3,
+   "actualFinalState": "The request is refused on the player client, so the GM never sees it",
+   "defectKinds": "CONTEXT_PERMISSION_FAILURE",
+   "confirmedBlockers": [
+    "FC-025"
+   ],
+   "executedThrough": "ENGINE_DIRECT",
+   "canonicalWorkflow": "Buy a droid",
+   "transactionAuthority": [
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "expectedFinalState": "Droid owned, credits paid once",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Player sells an item with GM approval on: no request is stored and no message appears. With Modify World Settings granted, the GM can approve or deny it and the receipt is correct."
+   ]
+  },
+  {
+   "contextId": "C-147",
+   "journeyId": "J-43",
+   "actorType": "character",
+   "actingUserRole": "GM",
+   "entryApplication": "None: the submission run directly",
+   "entryControl": "Submit, then GM approval",
+   "launchedApplication": "GM confirmation",
+   "payingActor": "character",
+   "receivingActor": "new droid",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Quoted 200, approved, charged once, droid created and owned by the player",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "ENGINE_DIRECT",
+   "canonicalWorkflow": "Buy a droid",
+   "transactionAuthority": [
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "expectedFinalState": "Droid owned, credits paid once",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-148",
+   "journeyId": "J-41",
+   "actorType": "character with Starship Designer",
+   "actingUserRole": "player, then GM",
+   "entryApplication": "None: submission and approval run directly",
+   "entryControl": "Create Custom Ship > approve > complete",
+   "launchedApplication": "Ship designer",
+   "payingActor": "character",
+   "receivingActor": "new ship",
+   "requiredPermissions": "GM",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Paid 20,000 and created, without any speed",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-127"
+   ],
+   "executedThrough": "ENGINE_DIRECT",
+   "canonicalWorkflow": "Buy a vehicle",
+   "transactionAuthority": [
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "expectedFinalState": "Ship owned, credits paid once",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Design a light freighter, approve, complete, open the new ship."
+   ]
+  },
+  {
+   "contextId": "C-149",
+   "journeyId": "J-44",
+   "actorType": "published droid bought through the Store",
+   "actingUserRole": "GM",
+   "entryApplication": "None: the engine run directly",
+   "entryControl": "Install",
+   "launchedApplication": "None",
+   "payingActor": "the player's character",
+   "receivingActor": "droid",
+   "requiredPermissions": "GM",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "The Store gives it a size, so 42 of 112 systems fit. Sensors count; armor and shields protect nothing",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-076"
+   ],
+   "executedThrough": "ENGINE_DIRECT",
+   "canonicalWorkflow": "Modify a droid",
+   "transactionAuthority": [
+    "scripts/apps/customization/customization-bay-app.js",
+    "scripts/sheets/v2/droid-actor-sheet.js"
+   ],
+   "expectedFinalState": "System installed, paid for and usable",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Install Duranium Plating (listed +8, 6,400 credits): Reflex stays 17. Install an SR 10 generator (5,000 credits): shields stay 0. A hit for 12 takes 12 before and after both. The separate Garage window was used, because the one in the sheet is dead (FC-066)."
+   ]
+  },
+  {
+   "contextId": "C-150",
+   "journeyId": "J-44",
+   "actorType": "custom droid made through the Store",
+   "actingUserRole": "GM",
+   "entryApplication": "None: the engine run directly",
+   "entryControl": "Install",
+   "launchedApplication": "None",
+   "payingActor": "the player's character",
+   "receivingActor": "droid",
+   "requiredPermissions": "GM",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "42 of 112 systems fit and are charged; armor and shields protect nothing",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-076"
+   ],
+   "executedThrough": "ENGINE_DIRECT",
+   "canonicalWorkflow": "Modify a droid",
+   "transactionAuthority": [
+    "scripts/apps/customization/customization-bay-app.js",
+    "scripts/sheets/v2/droid-actor-sheet.js"
+   ],
+   "expectedFinalState": "System installed, paid for and usable",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Install Duranium Plating (listed +8, 6,400 credits): Reflex stays 17. Install an SR 10 generator (5,000 credits): shields stay 0. A hit for 12 takes 12 before and after both. The separate Garage window was used, because the one in the sheet is dead (FC-066)."
+   ]
+  },
+  {
+   "contextId": "C-151",
+   "journeyId": "J-44",
+   "actorType": "any droid",
+   "actingUserRole": "GM",
+   "entryApplication": "None: the engine run directly",
+   "entryControl": "Remove",
+   "launchedApplication": "None",
+   "payingActor": "the player's character",
+   "receivingActor": "droid",
+   "requiredPermissions": "GM",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "Never removed; on a localhost address the refund is paid each time",
+   "defectKinds": "CONTEXT_PERSISTENCE_FAILURE",
+   "confirmedBlockers": [
+    "FC-135"
+   ],
+   "executedThrough": "ENGINE_DIRECT",
+   "canonicalWorkflow": "Modify a droid",
+   "transactionAuthority": [
+    "scripts/apps/customization/customization-bay-app.js",
+    "scripts/sheets/v2/droid-actor-sheet.js"
+   ],
+   "expectedFinalState": "System installed, paid for and usable",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Install the improved sensor package, then remove it three times."
+   ]
+  },
+  {
+   "contextId": "C-152",
+   "journeyId": "J-40",
+   "actorType": "ship without the publication stamp",
+   "actingUserRole": "GM",
+   "entryApplication": "None: the older engine run directly",
+   "entryControl": "Install, Remove",
+   "launchedApplication": "None",
+   "payingActor": "owner",
+   "receivingActor": "ship",
+   "requiredPermissions": "GM",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "Capitalised types fit nothing; otherwise charged with no effect, and never removable",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-125",
+    "FC-126",
+    "FC-135"
+   ],
+   "executedThrough": "ENGINE_DIRECT",
+   "canonicalWorkflow": "Modify a starship",
+   "transactionAuthority": [
+    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/ui/shell/AssetBaySurfaceService.js"
+   ],
+   "expectedFinalState": "System installed, paid for and used",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Run the older ship engine on a YT-1300 copy with type Transport, then with type transport.",
+    "Install the four systems directly and compare the ship before and after.",
+    "Install the improved sensor package, then remove it three times."
+   ]
+  },
+  {
+   "contextId": "C-153",
+   "journeyId": "J-40",
+   "actorType": "ship designed through the Store",
+   "actingUserRole": "GM",
+   "entryApplication": "None: the installation service run directly",
+   "entryControl": "Install",
+   "launchedApplication": "None",
+   "payingActor": "owner",
+   "receivingActor": "ship",
+   "requiredPermissions": "GM",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "All 70 entries tried are refused: not a published ship",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-066"
+   ],
+   "executedThrough": "ENGINE_DIRECT",
+   "canonicalWorkflow": "Modify a starship",
+   "transactionAuthority": [
+    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/ui/shell/AssetBaySurfaceService.js"
+   ],
+   "expectedFinalState": "System installed, paid for and used",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits."
+   ]
+  },
+  {
+   "contextId": "C-154",
+   "journeyId": "J-55",
+   "actorType": "character",
+   "actingUserRole": "owning player and GM",
+   "entryApplication": "Allies",
+   "entryControl": "Dismiss, then Rehire",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "follower",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Moved to Previously Hired and back; ownership kept",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Gain and build a follower",
+   "transactionAuthority": [
+    "scripts/engine/crew/follower-slot-service.js",
+    "scripts/ui/shell/AlliesSurfaceController.js"
+   ],
+   "expectedFinalState": "Follower owned by the player, linked and usable",
+   "requiredApproval": "GM can do it instead",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-155",
+   "journeyId": "J-55",
+   "actorType": "character with Attract Minion",
+   "actingUserRole": "owning player",
+   "entryApplication": "Allies",
+   "entryControl": "Build Minion > Create",
+   "launchedApplication": "Minion form",
+   "payingActor": "",
+   "receivingActor": "new minion",
+   "requiredPermissions": "Create New Actors",
+   "completionStatus": "BLOCKED_BY_PERMISSIONS",
+   "evidenceLevel": 3,
+   "actualFinalState": "Nothing is made and nothing is said",
+   "defectKinds": "CONTEXT_PERMISSION_FAILURE",
+   "confirmedBlockers": [
+    "FC-027"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Gain and build a follower",
+   "transactionAuthority": [
+    "scripts/engine/crew/follower-slot-service.js",
+    "scripts/ui/shell/AlliesSurfaceController.js"
+   ],
+   "expectedFinalState": "Follower owned by the player, linked and usable",
+   "requiredApproval": "GM can do it instead",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Player completes all six follower steps and confirms: \"Follower creation failed: Failed to create follower actor\". The GM completes the same steps and the player owns the result."
+   ]
+  },
+  {
+   "contextId": "C-156",
+   "journeyId": "J-55",
+   "actorType": "character with Attract Minion",
+   "actingUserRole": "GM",
+   "entryApplication": "Allies",
+   "entryControl": "Build Minion > Create",
+   "launchedApplication": "Minion form",
+   "payingActor": "",
+   "receivingActor": "new minion",
+   "requiredPermissions": "GM",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Minion created",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Gain and build a follower",
+   "transactionAuthority": [
+    "scripts/engine/crew/follower-slot-service.js",
+    "scripts/ui/shell/AlliesSurfaceController.js"
+   ],
+   "expectedFinalState": "Follower owned by the player, linked and usable",
+   "requiredApproval": "GM can do it instead",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-157",
+   "journeyId": "J-55",
+   "actorType": "character",
+   "actingUserRole": "GM",
+   "entryApplication": "Allies",
+   "entryControl": "Assign Existing NPC",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "NPC",
+   "requiredPermissions": "GM",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "The window fails while opening",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-131"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Gain and build a follower",
+   "transactionAuthority": [
+    "scripts/engine/crew/follower-slot-service.js",
+    "scripts/ui/shell/AlliesSurfaceController.js"
+   ],
+   "expectedFinalState": "Follower owned by the player, linked and usable",
+   "requiredApproval": "GM can do it instead",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "As GM open a character's Allies screen and press Assign Existing NPC: \"Cannot set property state\"."
+   ]
+  },
+  {
+   "contextId": "C-158",
+   "journeyId": "J-55",
+   "actorType": "character",
+   "actingUserRole": "owning player and GM",
+   "entryApplication": "Allies",
+   "entryControl": "Save a faction, base or organization",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "record",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "Reported as saved; the name is replaced by Unnamed",
+   "defectKinds": "CONTEXT_PERSISTENCE_FAILURE",
+   "confirmedBlockers": [
+    "FC-132"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Gain and build a follower",
+   "transactionAuthority": [
+    "scripts/engine/crew/follower-slot-service.js",
+    "scripts/ui/shell/AlliesSurfaceController.js"
+   ],
+   "expectedFinalState": "Follower owned by the player, linked and usable",
+   "requiredApproval": "GM can do it instead",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Add a base, type a name and notes, Save: the stored name is \"Unnamed Base\"."
+   ]
+  },
+  {
+   "contextId": "C-159",
+   "journeyId": "J-57",
+   "actorType": "character",
+   "actingUserRole": "player and GM",
+   "entryApplication": "None: opened by the test",
+   "entryControl": "Pin, Reviewed, Attempt, filters",
+   "launchedApplication": "Atlas",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Hidden places stay hidden. Only one known place is listed and no control responds",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-133",
+    "FC-026"
+   ],
+   "executedThrough": "ENGINE_DIRECT",
+   "canonicalWorkflow": "Explore the Atlas",
+   "transactionAuthority": [
+    "scripts/ui/shell/AtlasSurfaceService.js",
+    "scripts/ui/shell/AtlasSurfaceController.js"
+   ],
+   "expectedFinalState": "Lead recorded",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Open the Atlas surface on a sheet with one known location and press Pin.",
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear."
+   ]
+  },
+  {
+   "contextId": "C-160",
+   "journeyId": "J-04",
+   "actorType": "droid",
+   "actingUserRole": "owning player",
+   "entryApplication": "Sheet",
+   "entryControl": "Level Up",
+   "launchedApplication": "Level-up steps",
+   "payingActor": "",
+   "receivingActor": "droid",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Level 3 to 4 with ability increases",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Level up",
+   "transactionAuthority": [
+    "scripts/apps/progression-framework/levelup-shell.js",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js",
+    "scripts/apps/progression-framework/steps/feat-step.js",
+    "scripts/apps/progression-framework/steps/talent-step.js",
+    "scripts/apps/progression-framework/shell/mentor-recommendation-controller.js",
+    "scripts/governance/actor-engine/actor-engine.js"
+   ],
+   "expectedFinalState": "Level, feats, talents and hit points updated and kept",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-161",
+   "journeyId": "J-04",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Sheet",
+   "entryControl": "Level Up into a new base class",
+   "launchedApplication": "Level-up steps",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Jedi 5 to Jedi 5 / Soldier 1",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Level up",
+   "transactionAuthority": [
+    "scripts/apps/progression-framework/levelup-shell.js",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js",
+    "scripts/apps/progression-framework/steps/feat-step.js",
+    "scripts/apps/progression-framework/steps/talent-step.js",
+    "scripts/apps/progression-framework/shell/mentor-recommendation-controller.js",
+    "scripts/governance/actor-engine/actor-engine.js"
+   ],
+   "expectedFinalState": "Level, feats, talents and hit points updated and kept",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-162",
+   "journeyId": "J-04",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Sheet",
+   "entryControl": "Level Up into a prestige class",
+   "launchedApplication": "Level-up steps",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Jedi Knight 1, then Jedi Knight 2. Classes with unmet requirements are locked and say why",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Level up",
+   "transactionAuthority": [
+    "scripts/apps/progression-framework/levelup-shell.js",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js",
+    "scripts/apps/progression-framework/steps/feat-step.js",
+    "scripts/apps/progression-framework/steps/talent-step.js",
+    "scripts/apps/progression-framework/shell/mentor-recommendation-controller.js",
+    "scripts/governance/actor-engine/actor-engine.js"
+   ],
+   "expectedFinalState": "Level, feats, talents and hit points updated and kept",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-163",
+   "journeyId": "J-04",
+   "actorType": "follower",
+   "actingUserRole": "owning player and GM",
+   "entryApplication": "Allies",
+   "entryControl": "Level Up",
+   "launchedApplication": "None: recalculated at once",
+   "payingActor": "",
+   "receivingActor": "follower",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Level 5 to 8 from the owner's level",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Level up",
+   "transactionAuthority": [
+    "scripts/apps/progression-framework/levelup-shell.js",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js",
+    "scripts/apps/progression-framework/steps/feat-step.js",
+    "scripts/apps/progression-framework/steps/talent-step.js",
+    "scripts/apps/progression-framework/shell/mentor-recommendation-controller.js",
+    "scripts/governance/actor-engine/actor-engine.js"
+   ],
+   "expectedFinalState": "Level, feats, talents and hit points updated and kept",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-164",
+   "journeyId": "J-36",
+   "actorType": "character",
+   "actingUserRole": "player and GM",
+   "entryApplication": "Alchemy",
+   "entryControl": "Rapid Alchemy",
+   "launchedApplication": "Alchemy",
+   "payingActor": "character",
+   "receivingActor": "melee weapon",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_DOWNSTREAM_EFFECT",
+   "evidenceLevel": 3,
+   "actualFinalState": "Reported active; attack does not change; one click can apply it many times",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-138",
+    "FC-139",
+    "FC-137"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Use other Force features",
+   "transactionAuthority": [
+    "scripts/engine/force/force-regimen-executor.js",
+    "scripts/engine/force/force-talent-actions.js",
+    "scripts/engine/talent/lightsaber-form-engine.js",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js",
+    "scripts/engine/force/force-definition-registry.js",
+    "scripts/engine/talent/guardian-spirit-actions.js",
+    "scripts/engine/force/starship-maneuver-suite.js"
+   ],
+   "expectedFinalState": "Effect applied and cost paid",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Open Alchemy, click a category and a few targets, then Apply Rapid Alchemy once.",
+    "Apply Rapid Alchemy to an owned vibroblade and compare the attack bonus.",
+    "Own a jumpsuit and a medpac, open Alchemy > Combat Rites > Rapid Alchemy."
+   ]
+  },
+  {
+   "contextId": "C-165",
+   "journeyId": "J-36",
+   "actorType": "character",
+   "actingUserRole": "player and GM",
+   "entryApplication": "Alchemy",
+   "entryControl": "Create Sith Weapon, + Work",
+   "launchedApplication": "Alchemy",
+   "payingActor": "character",
+   "receivingActor": "owned item",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "Reaches Ready, never completes",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-129",
+    "FC-138"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Use other Force features",
+   "transactionAuthority": [
+    "scripts/engine/force/force-regimen-executor.js",
+    "scripts/engine/force/force-talent-actions.js",
+    "scripts/engine/talent/lightsaber-form-engine.js",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js",
+    "scripts/engine/force/force-definition-registry.js",
+    "scripts/engine/talent/guardian-spirit-actions.js",
+    "scripts/engine/force/starship-maneuver-suite.js"
+   ],
+   "expectedFinalState": "Effect applied and cost paid",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Record Create Sith Weapon, press + Work until it reads Ready (stored: progress 4 of 1, completable false).",
+    "Open Alchemy, click a category and a few targets, then Apply Rapid Alchemy once."
+   ]
+  },
+  {
+   "contextId": "C-166",
+   "journeyId": "J-36",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Alchemy",
+   "entryControl": "Cause Mutation",
+   "launchedApplication": "Alchemy",
+   "payingActor": "character",
+   "receivingActor": "creature",
+   "requiredPermissions": "GM approval",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "The player ticks the GM approval; the project cannot be completed",
+   "defectKinds": "CONTEXT_PERMISSION_FAILURE",
+   "confirmedBlockers": [
+    "FC-130",
+    "FC-129"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Use other Force features",
+   "transactionAuthority": [
+    "scripts/engine/force/force-regimen-executor.js",
+    "scripts/engine/force/force-talent-actions.js",
+    "scripts/engine/talent/lightsaber-form-engine.js",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js",
+    "scripts/engine/force/force-definition-registry.js",
+    "scripts/engine/talent/guardian-spirit-actions.js",
+    "scripts/engine/force/starship-maneuver-suite.js"
+   ],
+   "expectedFinalState": "Effect applied and cost paid",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "As a player with Cause Mutation and Sith Alchemy, pick a target and template, tick the box, apply.",
+    "Record Create Sith Weapon, press + Work until it reads Ready (stored: progress 4 of 1, completable false)."
+   ]
+  },
+  {
+   "contextId": "C-167",
+   "journeyId": "J-20",
+   "actorType": "character with a species ability",
+   "actingUserRole": "owning player",
+   "entryApplication": "Combat tab",
+   "entryControl": "Use",
+   "launchedApplication": "Attack window",
+   "payingActor": "",
+   "receivingActor": "self or targets",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BLOCKED_BY_MISSING_ENGINE",
+   "evidenceLevel": 3,
+   "actualFinalState": "An attack roll opens instead of the ability",
+   "defectKinds": "CONTEXT_DOWNSTREAM_FAILURE",
+   "confirmedBlockers": [
+    "FC-136"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Use a listed combat action",
+   "transactionAuthority": [
+    "scripts/engine/combat/workflow/combat-workflow-registry.js",
+    "scripts/apps/combat-action-browser.js",
+    "scripts/engine/combat/action/action-economy-consumption.js",
+    "scripts/ui/chat/chat-interaction-bridge.js"
+   ],
+   "expectedFinalState": "The named action happens and costs its action",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Give a character the Rage species ability and press it on the Combat tab."
+   ]
+  },
+  {
+   "contextId": "C-168",
+   "journeyId": "J-24",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Sheet",
+   "entryControl": "Roll Initiative",
+   "launchedApplication": "Roll dialog",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Result written to the combat tracker",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Start a fight and roll initiative",
+   "transactionAuthority": [
+    "scripts/engine/combat/SWSEInitiative.js"
+   ],
+   "expectedFinalState": "Order set in the tracker",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-169",
+   "journeyId": "J-07",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Overview tab",
+   "entryControl": "Add XP",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "500 experience added",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Earn experience",
+   "transactionAuthority": [
+    "scripts/engine/progression/xp-engine.js"
+   ],
+   "expectedFinalState": "New total kept, level-up offered",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-170",
+   "journeyId": "J-24",
+   "actorType": "character",
+   "actingUserRole": "GM",
+   "entryApplication": "Sheet",
+   "entryControl": "Roll Initiative",
+   "launchedApplication": "Roll dialog",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Result written to the combat tracker",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Start a fight and roll initiative",
+   "transactionAuthority": [
+    "scripts/engine/combat/SWSEInitiative.js"
+   ],
+   "expectedFinalState": "Order set in the tracker",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-171",
+   "journeyId": "J-07",
+   "actorType": "character",
+   "actingUserRole": "GM",
+   "entryApplication": "Overview tab",
+   "entryControl": "Add XP",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "500 experience added",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Earn experience",
+   "transactionAuthority": [
+    "scripts/engine/progression/xp-engine.js"
+   ],
+   "expectedFinalState": "New total kept, level-up offered",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-172",
+   "journeyId": "J-24",
+   "actorType": "droid",
+   "actingUserRole": "owning player",
+   "entryApplication": "Sheet",
+   "entryControl": "Roll Initiative",
+   "launchedApplication": "Roll dialog",
+   "payingActor": "",
+   "receivingActor": "droid",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Result written to the combat tracker",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Start a fight and roll initiative",
+   "transactionAuthority": [
+    "scripts/engine/combat/SWSEInitiative.js"
+   ],
+   "expectedFinalState": "Order set in the tracker",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-173",
+   "journeyId": "J-07",
+   "actorType": "droid",
+   "actingUserRole": "owning player",
+   "entryApplication": "Overview tab",
+   "entryControl": "Add XP",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "droid",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "500 experience added",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Earn experience",
+   "transactionAuthority": [
+    "scripts/engine/progression/xp-engine.js"
+   ],
+   "expectedFinalState": "New total kept, level-up offered",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-174",
+   "journeyId": "J-24",
+   "actorType": "follower, NPC, ship",
+   "actingUserRole": "player or GM",
+   "entryApplication": "Their sheets",
+   "entryControl": "None",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "actor",
+   "requiredPermissions": "Owner",
+   "completionStatus": "UNKNOWN",
+   "evidenceLevel": 2,
+   "actualFinalState": "No initiative control on these sheets. Foundry's own tracker was not tried",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Start a fight and roll initiative",
+   "transactionAuthority": [
+    "scripts/engine/combat/SWSEInitiative.js"
+   ],
+   "expectedFinalState": "Order set in the tracker",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
   }
  ]
 }

@@ -93,3 +93,25 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-124 | character | owning player | none | none | Yes |
 | C-131 | character | player to player | character | other player's character | Yes |
 | C-134 | character | owning player and GM | character | owned lightsaber | Yes |
+| C-135 | follower | owning player | follower | owned melee weapon | Yes |
+| C-136 | droid | owning player | droid | owned melee weapon | Yes |
+| C-137 | NPC | GM | NPC | owned melee weapon | Yes |
+| C-138 | character | GM | character | weapon or armor | Yes |
+| C-139 | character | GM | character | armor, shield, equipment | Yes |
+| C-140 | character | GM | character | character | Yes |
+| C-141 | character | GM | character | character | Yes |
+| C-142 | second character | GM | character | character | Yes |
+| C-143 | character | player and GM at the same moment | character | character | Yes |
+| C-144 | character | GM | character | new droid | Yes |
+| C-145 | NPC with credits | GM | NPC | new droid | Yes |
+| C-146 | character | owning player | character | new droid | Yes |
+| C-147 | character | GM | character | new droid | Yes |
+| C-148 | character with Starship Designer | player, then GM | character | new ship | Yes |
+| C-149 | published droid bought through the Store | GM | the player's character | droid | Yes |
+| C-150 | custom droid made through the Store | GM | the player's character | droid | Yes |
+| C-151 | any droid | GM | the player's character | droid | Yes |
+| C-152 | ship without the publication stamp | GM | owner | ship | Yes |
+| C-153 | ship designed through the Store | GM | owner | ship | Yes |
+| C-164 | character | player and GM | character | melee weapon | Yes |
+| C-165 | character | player and GM | character | owned item | Yes |
+| C-166 | character | owning player | character | creature | Yes |

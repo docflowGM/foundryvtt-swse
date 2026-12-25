@@ -154,6 +154,11 @@ What to do, and what you will see if the finding is right. Where no steps were w
 | FC-132 | P1 | Add a base, type a name and notes, Save: the stored name is "Unnamed Base". | Faction, base and organization names cannot be saved |  |  |  |  |
 | FC-133 | P2 | Open the Atlas surface on a sheet with one known location and press Pin. | The Atlas buttons are not connected on an actor sheet |  |  |  |  |
 | FC-134 | P3 | Load the world, change a player ship's hit points, then change them again. | Ship damage notices: the first change is not reported, later ones arrive twice |  |  |  |  |
+| FC-135 | P1 | Install the improved sensor package, then remove it three times. | A system can never be removed from a droid, or from a ship on the older path, and the refund can still be paid |  |  |  |  |
+| FC-136 | P1 | Give a character the Rage species ability and press it on the Combat tab. | Species abilities on the Combat tab open a weapon attack instead of the ability |  |  |  |  |
+| FC-137 | P2 | Own a jumpsuit and a medpac, open Alchemy > Combat Rites > Rapid Alchemy. | Alchemy offers armor, shields and medpacs as melee weapons |  |  |  |  |
+| FC-138 | P1 | Open Alchemy, click a category and a few targets, then Apply Rapid Alchemy once. | One click in the Alchemy window runs many times, doubling with every redraw |  |  |  |  |
+| FC-139 | P2 | Apply Rapid Alchemy to an owned vibroblade and compare the attack bonus. | Rapid Alchemy from the Alchemy screen gives no attack bonus |  |  |  |  |
 
 ## Every function
 

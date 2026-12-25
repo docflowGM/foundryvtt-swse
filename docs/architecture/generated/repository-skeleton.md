@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `b2631c8830cd4d1642159763987925250aac7cc3c1d6172829e8e8407c350556`
-- Tracked files: **8913**; directories: **687**; graph nodes: **8682**; graph edges: **31523**
+- Source tree digest: `fca321e439983629cd0dec4bd8dc9679095ce9daab465cfbefe337016ec9573a`
+- Tracked files: **8914**; directories: **687**; graph nodes: **8683**; graph edges: **31523**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,7 +10,7 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2271 |
-| `docs` | 1728 |
+| `docs` | 1729 |
 | `tests` | 1358 |
 | `data` | 1113 |
 | `assets` | 929 |
@@ -51,7 +51,7 @@
 | games | 186 |
 | store-economy | 186 |
 | customization | 180 |
-| documentation | 177 |
+| documentation | 178 |
 | skills | 140 |
 | classes | 131 |
 | abilities-effects | 126 |
@@ -161,17 +161,17 @@ data/  (1113)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1728)
+docs/  (1729)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1453)
+  audits/  (1454)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
     droids/  (119)
     evidence/  (2)
     force-v2/  (36)
-    functional-coverage/  (44)
+    functional-coverage/  (45)
     galactic-profiles-v3-audit-scripts/  (12)
     generated/  (116)
     integration/  (3)

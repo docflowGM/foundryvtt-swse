@@ -142,7 +142,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 2 test files run its authority, 5 only read its source |
 | Still open | Talismans are refused (no certified Force Point rule). No project can be completed. The player can tick the GM approval. |
-| Findings | FC-059, FC-129, FC-130 |
+| Findings | FC-059, FC-129, FC-130, FC-137, FC-138, FC-139 |
 
 ## FRC-techniques: Force techniques and secrets change a power
 

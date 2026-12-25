@@ -37,3 +37,10 @@ Browser emulator running the real modules. **Nothing here is verified in Foundry
 - The GM's modification form refused my script for two confirmations it had not ticked; phase 1 completed that route.
 - Rubat (reroll) crystals and lightsaber accessories.
 - The mentor's lines appeared with every letter doubled in the emulator. Cause not examined; needs a look in Foundry.
+
+## Second pass
+
+- **Other owners:** a vibroblade on a follower and a droid (player) and an NPC (GM) all behave alike. Cancel is free, a double click charges once, the template is kept after a reload and can be taken off without a refund.
+- **Every crystal and accessory** (28 and 10) was compared for attack, damage, critical, defenses and skills. Only the four with a plain attack bonus change anything (FC-123).
+
+Still open: templates other than the first on a melee weapon; crystals that need a certain target; removing a GM modification.

@@ -14,8 +14,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Live in Foundry (level 4) | 0 | 138 |
 | Functions where a defect was demonstrated | 90 | 138 |
 | Run with no defect found | 48 | 138 |
-| New defects, confirmed | 109 | 114 |
-| New defects, not certain until tested live | 5 | 114 |
+| New defects, confirmed | 114 | 119 |
+| New defects, not certain until tested live | 5 | 119 |
 | Functions with a step still open | 95 | 138 |
 | Player functions without a proven finish | 91 | 121 |
 | GM functions without a proven finish | 75 | 96 |
@@ -48,7 +48,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **SHT-holopad** Use the holopad: home, overlays, drawers, move and resize: FC-092
 - **CMB-initiative** Roll initiative or Take 10: FC-093
 - **CMB-reroll** Reroll an attack, skill check or Force power from chat: FC-071
-- **CMB-sheet-action** Use a combat action from the Combat tab: FC-033, FC-086, FC-093
+- **CMB-sheet-action** Use a combat action from the Combat tab: FC-033, FC-086, FC-093, FC-136
 - **CMB-economy** Track actions, undo and start a new round: FC-086, FC-114
 - **CMB-stance** Set cover, defensive mode, prone and Cover Allies: FC-026, FC-118
 - **CMB-second-wind** Catch a Second Wind and restore it: FC-085, FC-086
@@ -65,7 +65,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **FRC-use** Use a Force power: FC-029
 - **FRC-recover** Recover spent powers: FC-048
 - **FRC-regimen** Practice a Force regimen: FC-112
-- **FRC-alchemy** Perform Force alchemy: FC-059, FC-129, FC-130
+- **FRC-alchemy** Perform Force alchemy: FC-059, FC-129, FC-130, FC-137, FC-138, FC-139
 - **FRC-maneuvers** Use and recover starship maneuvers: FC-054, FC-055
 - **VEH-crew-action** Act from a crew station: FC-053, FC-078
 - **VEH-phase** Run the turn phase, orders and maneuvers: FC-030

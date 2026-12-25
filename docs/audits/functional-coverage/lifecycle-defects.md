@@ -60,6 +60,9 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-129 | P1 | CONFIRMED | An Alchemy project can never be completed | 0 | Fix |
 | FC-131 | P1 | CONFIRMED | Assign Existing NPC does nothing | 0 | Fix |
 | FC-132 | P1 | CONFIRMED | Faction, base and organization names cannot be saved | 0 | Fix |
+| FC-135 | P1 | CONFIRMED | A system can never be removed from a droid, or from a ship on the older path, and the refund can still be paid | 0 | Fix |
+| FC-136 | P1 | CONFIRMED | Species abilities on the Combat tab open a weapon attack instead of the ability | 0 | Fix |
+| FC-138 | P1 | CONFIRMED | One click in the Alchemy window runs many times, doubling with every redraw | 0 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -123,6 +126,8 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-128 | P2 | CONFIRMED | The Name box on NPC and follower sheets is blank | 0 | Fix |
 | FC-130 | P2 | CONFIRMED | A player can give the GM approval for Cause Mutation themselves | 0 | Fix |
 | FC-133 | P2 | CONFIRMED | The Atlas buttons are not connected on an actor sheet | 0 | Fix |
+| FC-137 | P2 | CONFIRMED | Alchemy offers armor, shields and medpacs as melee weapons | 0 | Fix |
+| FC-139 | P2 | CONFIRMED | Rapid Alchemy from the Alchemy screen gives no attack bonus | 0 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -188,7 +193,7 @@ The request is written to a world setting. Foundry lets only users with Modify W
 
 ### FC-026 (P0, CONFIRMED): The sheet drops anything its data mentions twice, so buttons and lists vanish
 
-Two copies of the same clean-up filter treat a second mention of an object as an endless loop and delete it. Lost on character and droid sheets: Fight Defensively and Full Defense, and the check/roll labels on skill uses. Lost on holopad screens: every active game table and every job card. Lost on vehicle sheets: the ability rolls and fields, and the "No orders" and "Standard flying" choices. It also hides whether the Normal stance is active. On the Gear tab the panel of anything worn or installed goes blank, so armor cannot be removed and shields or implants cannot be switched on or off.
+Two copies of the same clean-up filter treat a second mention of an object as an endless loop and delete it. Lost on character and droid sheets: Fight Defensively and Full Defense, and the check/roll labels on skill uses. Lost on holopad screens: every active game table and every job card, and all but one known place in the Atlas. Lost on vehicle sheets: the ability rolls and fields, and the "No orders" and "Standard flying" choices. It also hides whether the Normal stance is active. On the Gear tab the panel of anything worn or installed goes blank, so armor cannot be removed and shields or implants cannot be switched on or off.
 
 - **Done and seen:** Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.
 - **Where:** `scripts/sheets/v2/character-like-sheet.js:1978-1979`, `scripts/sheets/v2/shared/sheet-render-context.js:187-188`
@@ -1419,7 +1424,7 @@ A lightsaber built with a Sigil Crystal (+2 damage) deals the same 2d8+4 as one 
 - **Failure boundary:** The modifiers are copied onto the lightsaber. Only the attack side reads them.
 - **Cause:** CONFIRMED ROOT CAUSE: the single reader of a weapon's modifiers in combat takes attack bonuses and skips every other kind.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Krayt Dragon Pearl (+3) has the same kind of record; its build roll failed, so it was not rolled. Reroll and damage type crystals were not tried.
+- **Still to examine:** All 28 crystals and 10 accessories were then compared: only the four with a plain attack bonus change the attack, damage, defenses or skills. That leaves out Krayt (+3 damage), Kasha (+2 Will), Mantle of the Force (+2 skill) and the critical and damage type crystals. Two crystals that need a certain target were not given one, and some accessories may be meant for the table.
 
 ### FC-124 (P1, CONFIRMED): An existing lightsaber cannot be selected for changes in the Workbench
 
@@ -1514,7 +1519,7 @@ The form shows the checkbox "GM approves this mutation project" to the player. T
 - **Affected functions and activities:** FRC-alchemy
 - **Kind:** PERMISSION
 - **Who and where:** Any player with the talents
-- **Failure boundary:** The approval is a form field. Nothing checks who ticked it.
+- **Failure boundary:** The approval is a form field. The screen does not check who ticked it, and the service that records the project accepts the same field without checking the user.
 - **Cause:** CONFIRMED ROOT CAUSE: the field is not limited to the GM.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** The project cannot then be completed (FC-129).
@@ -1575,6 +1580,76 @@ The GM damages a ship: the owner gets no notice. A later repair by the owner pro
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Other automatic notices were checked only for level-up and news, which arrived once.
 
+### FC-135 (P1, CONFIRMED): A system can never be removed from a droid, or from a ship on the older path, and the refund can still be paid
+
+Removing an installed system ends in "rollback failed" and the system stays. On a localhost address the refund is paid anyway, every time: a droid sensor package bought for 200 paid back 100 on each of three tries; ship armor bought for 3,000 paid back 1,500 twice. At a network address the refund is taken back.
+
+- **Done and seen:** Install the improved sensor package, then remove it three times.
+- **Where:** `scripts/engine/customization/droid-customization-engine.js:657-718`, `scripts/domain/droids/droid-installation-postcondition.js:21`, `scripts/engine/customization/vehicle-customization-engine.js`
+- **Affected functions and activities:** DRD-customize
+- **Kind:** STATE MUTATION
+- **Who and where:** Owner or GM removing a system
+- **Failure boundary:** The refund is saved first. The record of the installed system is not deleted.
+- **Cause:** CONFIRMED ROOT CAUSE: the list of installed systems is saved as a whole without the removed entry, but an update merges, so a missing entry is kept. The false refund is the localhost fault of FC-070.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Run on the engines directly, because the screens do not respond (FC-066). The newer ship service has its own uninstall, which was not completed.
+
+### FC-136 (P1, CONFIRMED): Species abilities on the Combat tab open a weapon attack instead of the ability
+
+Bellow, Confusion, Energy Surge, Pheromones, Rage and Shapeshift are listed and each opens a window named after it with an ordinary attack roll. The ability's own code works when run directly: Rage announces its bonus, duration and uses.
+
+- **Done and seen:** Give a character the Rage species ability and press it on the Combat tab.
+- **Where:** `scripts/sheets/v2/character-like-sheet.js:1553`, `scripts/engine/combat/CombatEngine.js:599-612`
+- **Affected functions and activities:** CMB-sheet-action
+- **Kind:** CONTROL WIRING
+- **Who and where:** Characters with an activated species ability
+- **Failure boundary:** The right action is found. It is then sent to the weapon attack.
+- **Cause:** CONFIRMED ROOT CAUSE: any action that carries an item number is treated as an attack with that item, and a species ability carries its own.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** The ability items were built in the shape character creation writes. A character created with such a species was not used.
+
+### FC-137 (P2, CONFIRMED): Alchemy offers armor, shields and medpacs as melee weapons
+
+Create Sith Weapon and Rapid Alchemy ask for a melee weapon and list Combat Jumpsuit, Energy Shield and Medpac beside a vibroblade. A Sith Weapon project was recorded on the jumpsuit.
+
+- **Done and seen:** Own a jumpsuit and a medpac, open Alchemy > Combat Rites > Rapid Alchemy.
+- **Where:** `scripts/apps/force-alchemy/force-alchemy-context-resolver.js:214-221`, `scripts/apps/force-alchemy/force-alchemy-context-resolver.js:381`
+- **Affected functions and activities:** FRC-alchemy
+- **Kind:** VALIDATION
+- **Who and where:** Player and GM, Alchemy screen
+- **Failure boundary:** The item list is built with the wrong test.
+- **Cause:** CONFIRMED ROOT CAUSE: the test asks only whether an item counts as melee, never whether it is a weapon, and items without a range pass.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Lightsabers are left out on purpose in the code; whether that is the intended rule was not judged.
+
+### FC-138 (P1, CONFIRMED): One click in the Alchemy window runs many times, doubling with every redraw
+
+After two clicks in the window, one press of Apply created 4 effects; after four clicks, 16; after seven it had not finished within the test. The same press can record several projects.
+
+- **Done and seen:** Open Alchemy, click a category and a few targets, then Apply Rapid Alchemy once.
+- **Where:** `scripts/apps/base/swse-application-v2.js:100-120`, `scripts/apps/base/base-swse-appv2.js:101-120`, `scripts/apps/force-alchemy/force-alchemy-workbench-app.js:149-154`
+- **Affected functions and activities:** FRC-alchemy
+- **Kind:** STATE MUTATION
+- **Who and where:** Player and GM, Alchemy window
+- **Failure boundary:** The first press works. Every redraw after that adds one more listener.
+- **Cause:** CONFIRMED ROOT CAUSE: the shared window code adds its click listeners again after every redraw, to an element that stays the same, and never removes the old ones.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Four other windows use the same listeners: the mentor picker, the Dice Console, and the Workbench and Garage as separate windows. The Dice Console posted one card per roll after three redraws. The others were not tried.
+
+### FC-139 (P2, CONFIRMED): Rapid Alchemy from the Alchemy screen gives no attack bonus
+
+The screen reports an active mechanical working. With a vibroblade the attack stays +1 where the text promises +2 more, and the effect it creates contains no change.
+
+- **Done and seen:** Apply Rapid Alchemy to an owned vibroblade and compare the attack bonus.
+- **Where:** `scripts/engine/combat/combat-roll-math.js:314-330`, `scripts/engine/combat/combat-roll-math.js:387-395`, `scripts/engine/force/alchemy/force-alchemy-mechanics-service.js:1400-1420`
+- **Affected functions and activities:** FRC-alchemy
+- **Kind:** DOWNSTREAM INTEGRATION
+- **Who and where:** Player and GM
+- **Failure boundary:** The working is saved in the Alchemy record. Combat looks elsewhere.
+- **Cause:** CONFIRMED ROOT CAUSE: combat reads a separate field that only the talent's own action writes.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** The talent's own Combat tab action was not run.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -1591,9 +1666,9 @@ The GM damages a ship: the owner gets no notice. A later repair by the owner pro
 | RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |
 | RC-11 Templates and calls that do not match Foundry v13 | FC-034, FC-036, FC-038, FC-057, FC-061 |
 | RC-12 Code calls or reads something that does not exist | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
-| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118, FC-120, FC-123, FC-126 |
+| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118, FC-120, FC-123, FC-126, FC-139 |
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068, FC-119, FC-122, FC-133 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097, FC-130 |
-| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115, FC-127, FC-129 |
+| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115, FC-127, FC-129, FC-135 |
 | RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108, FC-124, FC-134 |
-| RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094, FC-125, FC-131, FC-132 |
+| RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094, FC-125, FC-131, FC-132, FC-136, FC-137, FC-138 |

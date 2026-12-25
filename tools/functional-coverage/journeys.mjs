@@ -240,8 +240,58 @@ export const CONTEXTS = [
   ['J-50', 'character', 'player to player', 'Messenger', 'Ship / Droid', 'Trade Console for the GM', 'character', 'other player\'s character', 'Owner; GM approves', UI, 3, 'No ship is listed. Behind that, the ship moves, but the seller keeps control of it', 'CONTEXT_CHECKOUT_MISSING', ['FC-026', 'FC-117']],
   ['J-21', 'character with a miss, damage or parry talent', 'owning player', 'Chat card', 'None', 'None', '', 'self', 'Owner', UI, 3, 'The reaction is never offered', 'CONTEXT_ENTRY_MISSING', ['FC-119']],
   ['J-38', 'ship entering a mined square', 'GM', 'Vehicle > Stats', 'Resolve entry', 'None', '', 'every ship in the square', 'GM', IV, 3, 'The mine goes off once and both ships lose hit points. The round was supplied by the test, because of FC-081', '', []],
-  ['J-28', 'character', 'owning player and GM', 'Workbench', 'Lightsaber list', 'Workbench', 'character', 'owned lightsaber', 'Owner', EN, 3, 'The selection is dropped; only Forge is offered', 'CONTEXT_FINALIZATION_MISSING', ['FC-124']]
-].map(([journeyId, actorType, actingUserRole, entryApplication, entryControl, launchedApplication, payingActor, receivingActor, requiredPermissions, completionStatus, evidenceLevel, actualFinalState, defectKinds, confirmedBlockers], i) => ({ contextId: `C-${String(i + 1).padStart(2, '0')}`, journeyId, actorType, actingUserRole, entryApplication, entryControl, launchedApplication, payingActor, receivingActor, requiredPermissions, completionStatus, evidenceLevel, actualFinalState, defectKinds, confirmedBlockers }));
+  ['J-28', 'character', 'owning player and GM', 'Workbench', 'Lightsaber list', 'Workbench', 'character', 'owned lightsaber', 'Owner', EN, 3, 'The selection is dropped; only Forge is offered', 'CONTEXT_FINALIZATION_MISSING', ['FC-124']],
+  ['J-28', 'follower', 'owning player', 'Home', 'Workbench tile', 'Workbench', 'follower', 'owned melee weapon', 'Owner', BD, 3, 'Cancel is free, a double click charges once, the template is kept after a reload and can be taken off without a refund; play does not change', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-060']],
+  ['J-28', 'droid', 'owning player', 'Home', 'Workbench tile', 'Workbench', 'droid', 'owned melee weapon', 'Owner', BD, 3, 'Cancel is free, a double click charges once, the template is kept after a reload and can be taken off without a refund; play does not change', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-060']],
+  ['J-28', 'NPC', 'GM', 'Home', 'Workbench tile', 'Workbench', 'NPC', 'owned melee weapon', 'Owner', BD, 3, 'Cancel is free, a double click charges once, the template is kept after a reload and can be taken off without a refund; play does not change', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-060']],
+  ['J-28', 'character', 'GM', 'Workbench', 'Structural tab', 'Workbench', 'character', 'weapon or armor', 'Owner', BD, 3, 'Paid, extra slot gained, no penalty applied', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-122']],
+  ['J-28', 'character', 'GM', 'Workbench', 'Armor, shield and gear', 'Workbench', 'character', 'armor, shield, equipment', 'Owner', BD, 3, 'Paid and kept; defenses, skills and speed do not change', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-060']],
+  ['J-29', 'character', 'GM', 'Workbench', 'Construct with an attack crystal, attune', 'Lightsaber steps', 'character', 'character', 'Owner', IV, 3, 'Attack 10 to 11 after attuning', '', []],
+  ['J-29', 'character', 'GM', 'Workbench', 'Construct with any other crystal, attune', 'Lightsaber steps', 'character', 'character', 'Owner', BD, 3, 'Built and attuned; the crystal changes no number', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-123']],
+  ['J-46', 'second character', 'GM', 'Sheet', 'Store button', 'Store in the sheet', 'character', 'character', 'GM', IV, 3, 'Paid once, item delivered', '', []],
+  ['J-46', 'character', 'player and GM at the same moment', 'Store', 'Confirm checkout', 'Store in the sheet', 'character', 'character', 'Owner', IV, 3, 'One shared cart is charged and delivered once; the second client is refused', '', []],
+  ['J-43', 'character', 'GM', 'Store', 'Buy a published droid', 'Store in the sheet', 'character', 'new droid', 'GM', IV, 3, 'Paid 550; droid owned by the player', '', []],
+  ['J-43', 'NPC with credits', 'GM', 'Home', 'Store tile > Droids', 'Store in the sheet', 'NPC', 'new droid', 'GM', IV, 3, 'Paid 550; droid created', '', []],
+  ['J-43', 'character', 'owning player', 'None: the submission run directly', 'Create Custom Droid > confirm', 'Droid builder', 'character', 'new droid', 'Modify World Settings', PM, 3, 'The request is refused on the player client, so the GM never sees it', 'CONTEXT_PERMISSION_FAILURE', ['FC-025']],
+  ['J-43', 'character', 'GM', 'None: the submission run directly', 'Submit, then GM approval', 'GM confirmation', 'character', 'new droid', 'GM', IV, 3, 'Quoted 200, approved, charged once, droid created and owned by the player', '', []],
+  ['J-41', 'character with Starship Designer', 'player, then GM', 'None: submission and approval run directly', 'Create Custom Ship > approve > complete', 'Ship designer', 'character', 'new ship', 'GM', PC, 3, 'Paid 20,000 and created, without any speed', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-127']],
+  ['J-44', 'published droid bought through the Store', 'GM', 'None: the engine run directly', 'Install', 'None', 'the player\'s character', 'droid', 'GM', PC, 3, 'The Store gives it a size, so 42 of 112 systems fit. Sensors count; armor and shields protect nothing', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-076']],
+  ['J-44', 'custom droid made through the Store', 'GM', 'None: the engine run directly', 'Install', 'None', 'the player\'s character', 'droid', 'GM', PC, 3, '42 of 112 systems fit and are charged; armor and shields protect nothing', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-076']],
+  ['J-44', 'any droid', 'GM', 'None: the engine run directly', 'Remove', 'None', 'the player\'s character', 'droid', 'GM', BT, 3, 'Never removed; on a localhost address the refund is paid each time', 'CONTEXT_PERSISTENCE_FAILURE', ['FC-135']],
+  ['J-40', 'ship without the publication stamp', 'GM', 'None: the older engine run directly', 'Install, Remove', 'None', 'owner', 'ship', 'GM', BT, 3, 'Capitalised types fit nothing; otherwise charged with no effect, and never removable', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-125', 'FC-126', 'FC-135']],
+  ['J-40', 'ship designed through the Store', 'GM', 'None: the installation service run directly', 'Install', 'None', 'owner', 'ship', 'GM', EN, 3, 'All 70 entries tried are refused: not a published ship', 'CONTEXT_FINALIZATION_MISSING', ['FC-066']],
+  ['J-55', 'character', 'owning player and GM', 'Allies', 'Dismiss, then Rehire', 'None', '', 'follower', 'Owner', IV, 3, 'Moved to Previously Hired and back; ownership kept', '', []],
+  ['J-55', 'character with Attract Minion', 'owning player', 'Allies', 'Build Minion > Create', 'Minion form', '', 'new minion', 'Create New Actors', PM, 3, 'Nothing is made and nothing is said', 'CONTEXT_PERMISSION_FAILURE', ['FC-027']],
+  ['J-55', 'character with Attract Minion', 'GM', 'Allies', 'Build Minion > Create', 'Minion form', '', 'new minion', 'GM', IV, 3, 'Minion created', '', []],
+  ['J-55', 'character', 'GM', 'Allies', 'Assign Existing NPC', 'None', '', 'NPC', 'GM', EN, 3, 'The window fails while opening', 'CONTEXT_FINALIZATION_MISSING', ['FC-131']],
+  ['J-55', 'character', 'owning player and GM', 'Allies', 'Save a faction, base or organization', 'None', '', 'record', 'Owner', BT, 3, 'Reported as saved; the name is replaced by Unnamed', 'CONTEXT_PERSISTENCE_FAILURE', ['FC-132']],
+  ['J-57', 'character', 'player and GM', 'None: opened by the test', 'Pin, Reviewed, Attempt, filters', 'Atlas', '', 'character', 'Owner', EN, 3, 'Hidden places stay hidden. Only one known place is listed and no control responds', 'CONTEXT_FINALIZATION_MISSING', ['FC-133', 'FC-026']],
+  ['J-04', 'droid', 'owning player', 'Sheet', 'Level Up', 'Level-up steps', '', 'droid', 'Owner', IV, 3, 'Level 3 to 4 with ability increases', '', []],
+  ['J-04', 'character', 'owning player', 'Sheet', 'Level Up into a new base class', 'Level-up steps', '', 'character', 'Owner', IV, 3, 'Jedi 5 to Jedi 5 / Soldier 1', '', []],
+  ['J-04', 'character', 'owning player', 'Sheet', 'Level Up into a prestige class', 'Level-up steps', '', 'character', 'Owner', IV, 3, 'Jedi Knight 1, then Jedi Knight 2. Classes with unmet requirements are locked and say why', '', []],
+  ['J-04', 'follower', 'owning player and GM', 'Allies', 'Level Up', 'None: recalculated at once', '', 'follower', 'Owner', IV, 3, 'Level 5 to 8 from the owner\'s level', '', []],
+  ['J-36', 'character', 'player and GM', 'Alchemy', 'Rapid Alchemy', 'Alchemy', 'character', 'melee weapon', 'Owner', BD, 3, 'Reported active; attack does not change; one click can apply it many times', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-138', 'FC-139', 'FC-137']],
+  ['J-36', 'character', 'player and GM', 'Alchemy', 'Create Sith Weapon, + Work', 'Alchemy', 'character', 'owned item', 'Owner', BT, 3, 'Reaches Ready, never completes', 'CONTEXT_FINALIZATION_MISSING', ['FC-129', 'FC-138']],
+  ['J-36', 'character', 'owning player', 'Alchemy', 'Cause Mutation', 'Alchemy', 'character', 'creature', 'GM approval', BT, 3, 'The player ticks the GM approval; the project cannot be completed', 'CONTEXT_PERMISSION_FAILURE', ['FC-130', 'FC-129']],
+  ['J-20', 'character with a species ability', 'owning player', 'Combat tab', 'Use', 'Attack window', '', 'self or targets', 'Owner', EN, 3, 'An attack roll opens instead of the ability', 'CONTEXT_DOWNSTREAM_FAILURE', ['FC-136']],
+  ['J-24', 'character', 'owning player', 'Sheet', 'Roll Initiative', 'Roll dialog', '', 'character', 'Owner', IV, 3, 'Result written to the combat tracker', '', []],
+  ['J-07', 'character', 'owning player', 'Overview tab', 'Add XP', 'None', '', 'character', 'Owner', IV, 3, '500 experience added', '', []],
+  ['J-24', 'character', 'GM', 'Sheet', 'Roll Initiative', 'Roll dialog', '', 'character', 'Owner', IV, 3, 'Result written to the combat tracker', '', []],
+  ['J-07', 'character', 'GM', 'Overview tab', 'Add XP', 'None', '', 'character', 'Owner', IV, 3, '500 experience added', '', []],
+  ['J-24', 'droid', 'owning player', 'Sheet', 'Roll Initiative', 'Roll dialog', '', 'droid', 'Owner', IV, 3, 'Result written to the combat tracker', '', []],
+  ['J-07', 'droid', 'owning player', 'Overview tab', 'Add XP', 'None', '', 'droid', 'Owner', IV, 3, '500 experience added', '', []],
+  ['J-24', 'follower, NPC, ship', 'player or GM', 'Their sheets', 'None', 'None', '', 'actor', 'Owner', 'UNKNOWN', 2, 'No initiative control on these sheets. Foundry\'s own tracker was not tried', '', []]
+].map(([journeyId, actorType, actingUserRole, entryApplication, entryControl, launchedApplication, payingActor, receivingActor, requiredPermissions, completionStatus, evidenceLevel, actualFinalState, defectKinds, confirmedBlockers], i) => ({ contextId: `C-${String(i + 1).padStart(2, '0')}`, journeyId, actorType, actingUserRole, entryApplication, entryControl, launchedApplication, payingActor, receivingActor, requiredPermissions, completionStatus, evidenceLevel, actualFinalState, defectKinds, confirmedBlockers,
+  executedThrough: /^None:/.test(entryApplication) || /run directly/.test(actingUserRole + entryControl) ? 'ENGINE_DIRECT' : 'UI' }));
+
+/** Can the activity be finished on screen? Counts only routes a person can press; routes run directly on the engine never count as finished. */
+export const routeCompletion = (journey) => {
+  const ok = (s) => [IV, 'LIVE_VERIFIED_COMPLETE', 'INTENTIONALLY_MANUAL'].includes(s);
+  const ui = CONTEXTS.filter((c) => c.journeyId === journey.id && c.executedThrough === 'UI').map((c) => c.completionStatus);
+  if (ok(journey.cls) && !ui.length) return 'ONE_WAY_TESTED';
+  if (ok(journey.cls) && ui.every(ok)) return 'ALL_RECORDED_ROUTES';
+  return ok(journey.cls) || ui.some(ok) ? 'SOME_ROUTES' : 'NO_ROUTE';
+};
 
 /** Functions that need no button: what starts them, and what they change. */
 export const PASSIVE = {

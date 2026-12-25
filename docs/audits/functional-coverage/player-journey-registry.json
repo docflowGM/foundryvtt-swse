@@ -125,6 +125,7 @@
     "New character, Species, Near-Human, Select, Darkvision: the builder goes blank. With the helper supplied in the test copy, the trait shows, then the sacrifice does not register and Next stays off."
    ],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-43",
     "C-97"
@@ -165,6 +166,7 @@
    "unverified": "Closing Foundry itself",
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "ONE_WAY_TESTED",
    "contexts": []
   },
   {
@@ -220,6 +222,7 @@
     "Open the tile on an NPC and complete the steps: Finish does not produce a character."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-44",
     "C-57"
@@ -234,7 +237,8 @@
     "Level-up steps",
     "Player character creation",
     "Level-up",
-    "None: an error"
+    "None: an error",
+    "None: recalculated at once"
    ],
    "functionIds": [
     "PRG-levelup",
@@ -300,13 +304,18 @@
     "Player picks Withdrawal Strike while levelling."
    ],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-40",
     "C-41",
     "C-42",
     "C-56",
     "C-89",
-    "C-122"
+    "C-122",
+    "C-160",
+    "C-161",
+    "C-162",
+    "C-163"
    ]
   },
   {
@@ -358,6 +367,7 @@
     "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -408,6 +418,7 @@
     "On Kira's sheet: no token, nothing; Bolla's token selected, the tree is saved on Bolla; own token, it opens and saves as \"pending GM approval\", but the Talents tab does not list it."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-90",
     "C-121",
@@ -426,7 +437,9 @@
    "authorities": [
     "scripts/engine/progression/xp-engine.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "New total kept, level-up offered",
    "stateChanges": [],
@@ -449,7 +462,12 @@
    "unverified": "The level-up offer",
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
-   "contexts": []
+   "routeCompletion": "ALL_RECORDED_ROUTES",
+   "contexts": [
+    "C-169",
+    "C-171",
+    "C-173"
+   ]
   },
   {
    "journeyId": "J-08",
@@ -505,6 +523,7 @@
     "Two clients deal 10 damage to one character together: 50 to 40. With saves delayed 60 ms it is lost 40 ms apart but not 100 ms; at 150 ms it is still lost 100 ms apart. The same from one client."
    ],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-87"
    ]
@@ -553,6 +572,7 @@
     "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-106"
    ]
@@ -592,6 +612,7 @@
    "unverified": null,
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "ONE_WAY_TESTED",
    "contexts": []
   },
   {
@@ -631,6 +652,7 @@
    "unverified": null,
    "reproduction": [],
    "classification": "BLOCKED_BY_MISSING_UI",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -677,6 +699,7 @@
     "Search for callers: only the definition."
    ],
    "classification": "BLOCKED_BY_MISSING_UI",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -724,6 +747,7 @@
     "Open any sheet and click the minus button, then double-click the top edge."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-113",
     "C-114"
@@ -786,6 +810,7 @@
    "unverified": "Ignite",
    "reproduction": [],
    "classification": "BLOCKED_BY_PERMISSIONS",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-21",
     "C-22",
@@ -835,6 +860,7 @@
     "Roll a skill: \"DC null\". Roll a full attack: \"&nbsp;\" is visible."
    ],
    "classification": "BLOCKED_BY_PERMISSIONS",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-63"
    ]
@@ -882,6 +908,7 @@
     "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
    ],
    "classification": "BROKEN_TRANSACTION",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-28",
     "C-29"
@@ -933,6 +960,7 @@
     "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -978,6 +1006,7 @@
     "GM opens a Viper probe droid: the Combat tab offers only an unarmed attack. In the Garage all 108 Install buttons are disabled with no explanation."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-26"
    ]
@@ -1027,6 +1056,7 @@
     "Set the stance as the button does, then read the Reflex an attacker must beat: 19 before and after."
    ],
    "classification": "BLOCKED_BY_MISSING_UI",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-31"
    ]
@@ -1037,7 +1067,8 @@
    "who": "player",
    "initialEntry": "Combat tab",
    "applications": [
-    "Combat Action Browser"
+    "Combat Action Browser",
+    "Attack window"
    ],
    "functionIds": [
     "CMB-sheet-action",
@@ -1096,10 +1127,12 @@
     "Skills > Stealth with a natural 1: total 6, \"Success\"."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-30",
     "C-77",
-    "C-107"
+    "C-107",
+    "C-167"
    ]
   },
   {
@@ -1143,6 +1176,7 @@
     "Give a character Retaliation Jab. An enemy misses with an unarmed attack. The card has no Retaliation Jab button."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-62",
     "C-132"
@@ -1194,6 +1228,7 @@
     "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
    ],
    "classification": "BLOCKED_BY_PERMISSIONS",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -1238,6 +1273,7 @@
    "unverified": null,
    "reproduction": [],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -1245,14 +1281,18 @@
    "name": "Start a fight and roll initiative",
    "who": "both",
    "initialEntry": "Sheet or tracker",
-   "applications": [],
+   "applications": [
+    "Roll dialog"
+   ],
    "functionIds": [
     "CMB-initiative"
    ],
    "authorities": [
     "scripts/engine/combat/SWSEInitiative.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Order set in the tracker",
    "stateChanges": [],
@@ -1273,7 +1313,13 @@
    "unverified": "Reload",
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
-   "contexts": []
+   "routeCompletion": "SOME_ROUTES",
+   "contexts": [
+    "C-168",
+    "C-170",
+    "C-172",
+    "C-174"
+   ]
   },
   {
    "journeyId": "J-25",
@@ -1319,6 +1365,7 @@
     "Energy Shield (SR 5), with FC-026 lifted: Wear, Activate, then 12 energy damage: 50 to 38. The derived shield value is undefined."
    ],
    "classification": "BROKEN_DOWNSTREAM_EFFECT",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -1360,6 +1407,7 @@
     "Fire once with ammunition tracking on, start a combat, Combat tab, Reload, Use: \"Combat action failed\", still 99 of 100."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -1405,6 +1453,7 @@
     "Put the implant in the inventory, leave it uninstalled, poison the character: immune."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -1456,12 +1505,18 @@
     "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Droid: paid by save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4."
    ],
    "classification": "BROKEN_DOWNSTREAM_EFFECT",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-13",
     "C-14",
     "C-58",
     "C-59",
-    "C-134"
+    "C-134",
+    "C-135",
+    "C-136",
+    "C-137",
+    "C-138",
+    "C-139"
    ]
   },
   {
@@ -1505,9 +1560,12 @@
     "Build with a Sigil Crystal, attune, compare damage."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-60",
-    "C-61"
+    "C-61",
+    "C-140",
+    "C-141"
    ]
   },
   {
@@ -1558,6 +1616,7 @@
     "Drag a weapon to the hotbar, target a creature, press it."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-112"
    ]
@@ -1615,6 +1674,7 @@
     "Skills > Stealth with a natural 1: total 6, \"Success\"."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -1661,6 +1721,7 @@
     "A player's hit with a condition effect on the Trooper: \"User lacks permission to update Actor\". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029)."
    ],
    "classification": "BROKEN_DOWNSTREAM_EFFECT",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-36",
     "C-117"
@@ -1705,6 +1766,7 @@
    "unverified": "Maintain and End",
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "ONE_WAY_TESTED",
    "contexts": []
   },
   {
@@ -1750,6 +1812,7 @@
     "Player uses Force Lightning on an NPC: rolled 26, \"Failed to apply damage\", NPC hit points unchanged, power spent."
    ],
    "classification": "BROKEN_TRANSACTION",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-32"
    ]
@@ -1796,6 +1859,7 @@
     "Player presses Rest (1 min) with three spent powers: \"GM adjudication with a recorded reason is required\". GM presses it: all three return."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-33",
     "C-34",
@@ -1829,7 +1893,8 @@
     "scripts/engine/force/starship-maneuver-suite.js"
    ],
    "requiredPermissions": [
-    "Owner"
+    "Owner",
+    "GM approval"
    ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Effect applied and cost paid",
@@ -1868,8 +1933,12 @@
     "Start an alchemy project: refused, nothing spent."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
-    "C-80"
+    "C-80",
+    "C-164",
+    "C-165",
+    "C-166"
    ]
   },
   {
@@ -1928,6 +1997,7 @@
     "Pistol at the Wayfarer (sheet Reflex 12): the attack card says Target 1, Margin +22. Attack value against sheet value: X-wing 11 and 18, AT-AT 1 and 16, Star Destroyer 2 and 18, 74-Z speeder bike 16 and 16."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-27",
     "C-45",
@@ -1988,6 +2058,7 @@
     "Install a Proton Torpedo Launcher, buy three torpedoes, twice: 897,500 to 895,100 to 892,700 credits, no ammunition."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-46",
     "C-47",
@@ -2050,6 +2121,7 @@
     "GM: Configure tank 60, current 10. Owner: Buy Fuel, Purchase Now. Fuel stays the same."
    ],
    "classification": "BROKEN_TRANSACTION",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-07",
     "C-86",
@@ -2115,13 +2187,16 @@
     "Vehicle > Stats, choose a system, Begin installation as the player, or install instantly as the GM with a reason. Nothing is charged."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-18",
     "C-68",
     "C-98",
     "C-99",
     "C-100",
-    "C-120"
+    "C-120",
+    "C-152",
+    "C-153"
    ]
   },
   {
@@ -2129,7 +2204,9 @@
    "name": "Buy a vehicle",
    "who": "player",
    "initialEntry": "Store > Vehicles",
-   "applications": [],
+   "applications": [
+    "Ship designer"
+   ],
    "functionIds": [
     "STO-buy"
    ],
@@ -2137,7 +2214,8 @@
     "scripts/engine/store/transaction-engine.js"
    ],
    "requiredPermissions": [
-    "Create New Actors"
+    "Create New Actors",
+    "GM"
    ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Ship owned, credits paid once",
@@ -2167,8 +2245,10 @@
     "Player completes all six follower steps and confirms: \"Follower creation failed: Failed to create follower actor\". The GM completes the same steps and the player owns the result."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
-    "C-10"
+    "C-10",
+    "C-148"
    ]
   },
   {
@@ -2206,6 +2286,7 @@
    "unverified": null,
    "reproduction": [],
    "classification": "BLOCKED_BY_MISSING_UI",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -2214,7 +2295,10 @@
    "who": "player",
    "initialEntry": "Store > Droids",
    "applications": [
-    "Droid checkout"
+    "Droid checkout",
+    "Store in the sheet",
+    "Droid builder",
+    "GM confirmation"
    ],
    "functionIds": [
     "STO-buy"
@@ -2223,7 +2307,9 @@
     "scripts/engine/store/transaction-engine.js"
    ],
    "requiredPermissions": [
-    "Create New Actors"
+    "Create New Actors",
+    "GM",
+    "Modify World Settings"
    ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Droid owned, credits paid once",
@@ -2251,8 +2337,13 @@
     "Player completes all six follower steps and confirms: \"Follower creation failed: Failed to create follower actor\". The GM completes the same steps and the player owns the result."
    ],
    "classification": "BLOCKED_BY_PERMISSIONS",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
-    "C-09"
+    "C-09",
+    "C-144",
+    "C-145",
+    "C-146",
+    "C-147"
    ]
   },
   {
@@ -2314,13 +2405,17 @@
     "Perception 4 to 14 after installing the YV Sensor Package, described as only for detecting Yuuzhan Vong. Use Computer 3 to 8 to 13 after the two communication systems, each limited to jamming."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-15",
     "C-16",
     "C-17",
     "C-69",
     "C-88",
-    "C-94"
+    "C-94",
+    "C-149",
+    "C-150",
+    "C-151"
    ]
   },
   {
@@ -2360,6 +2455,7 @@
    "unverified": null,
    "reproduction": [],
    "classification": "BLOCKED_BY_MISSING_UI",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -2419,6 +2515,7 @@
     "The buying client was closed after a set number of saves. After 1 or 2: nothing changed. After 3 or 4: credits gone, no item. After 5 or more: both. Repeated at a network address with the same result."
    ],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-01",
     "C-02",
@@ -2435,7 +2532,9 @@
     "C-55",
     "C-91",
     "C-92",
-    "C-124"
+    "C-124",
+    "C-142",
+    "C-143"
    ]
   },
   {
@@ -2482,6 +2581,7 @@
     "Player sells an item with GM approval on: no request is stored and no message appears. With Modify World Settings granted, the GM can approve or deny it and the receipt is correct."
    ],
    "classification": "BLOCKED_BY_GM_HANDOFF",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -2538,6 +2638,7 @@
     "The working client was closed after a set number of saves. Sale: item removed at save 3, paid at save 5. Workbench: paid at save 3, weapon changed at save 5. Ship: paid at save 4, installed at save 7. Droid: paid by save 4, installed at save 7. Level-up: level at save 1, feat and talent at save 4."
    ],
    "classification": "BLOCKED_BY_GM_HANDOFF",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-11",
     "C-12",
@@ -2595,6 +2696,7 @@
     "Offer 200 credits, disconnect the GM, press Deposit: no change and no message. GM returns: still nothing. Deposit again: paid once."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-19",
     "C-20",
@@ -2655,6 +2757,7 @@
     "Trade a ship between two players with GM approval. Read its permissions: both players are owners."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-65",
     "C-82",
@@ -2715,6 +2818,7 @@
     "Buy a 15 credit club while the emulated server refuses to create the item. localhost: 5,000 to 4,985, no item; the retry then charges again. Other address: back to 5,000, message \"Transaction failed and rollback failed\". Existing tests use a stand-in for the actor engine, so they cannot see this."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-93",
     "C-102"
@@ -2764,6 +2868,7 @@
     "Open Messenger as player, then send a call to the GM: badge empty, a direct count says 5, a fresh client shows 5."
    ],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "ONE_WAY_TESTED",
    "contexts": []
   },
   {
@@ -2815,6 +2920,7 @@
     "Allies > Open Full Codebreaker, press any button: nothing. Give a character a ship and a droid, press the Asset Bay, Shipyard or Garage tile, then Open Sheet or Modify: nothing, as player and as GM. On a droid with size and owner recorded, press Install in its Garage: Pending Additions stays 0; the same screen in its own window installs it and charges 10 credits."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-70",
     "C-71",
@@ -2870,6 +2976,7 @@
     "Distribute 2,500 twice: 5,000, 7,500, 10,000. Legacy Direct Pay: 12,500. Award 500 experience twice: 1,000."
    ],
    "classification": "BROKEN_TRANSACTION",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-49",
     "C-66",
@@ -2882,7 +2989,8 @@
    "who": "player",
    "initialEntry": "Home > Allies",
    "applications": [
-    "Follower builder"
+    "Follower builder",
+    "Minion form"
    ],
    "functionIds": [
     "SOC-followers",
@@ -2894,7 +3002,8 @@
    ],
    "requiredPermissions": [
     "Create New Actors",
-    "GM"
+    "GM",
+    "Owner"
    ],
    "gmParticipation": "GM can do it instead",
    "expectedFinalState": "Follower owned by the player, linked and usable",
@@ -2925,9 +3034,15 @@
     "Player opens a follower and presses Home, then Training."
    ],
    "classification": "BLOCKED_BY_PERMISSIONS",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-38",
-    "C-39"
+    "C-39",
+    "C-154",
+    "C-155",
+    "C-156",
+    "C-157",
+    "C-158"
    ]
   },
   {
@@ -2970,6 +3085,7 @@
     "Open each window: an empty body."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -2977,7 +3093,9 @@
    "name": "Explore the Atlas",
    "who": "player",
    "initialEntry": "None",
-   "applications": [],
+   "applications": [
+    "Atlas"
+   ],
    "functionIds": [
     "SOC-atlas"
    ],
@@ -2985,7 +3103,9 @@
     "scripts/ui/shell/AtlasSurfaceService.js",
     "scripts/ui/shell/AtlasSurfaceController.js"
    ],
-   "requiredPermissions": [],
+   "requiredPermissions": [
+    "Owner"
+   ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Lead recorded",
    "stateChanges": [
@@ -3010,7 +3130,10 @@
    "unverified": null,
    "reproduction": [],
    "classification": "BLOCKED_BY_MISSING_UI",
-   "contexts": []
+   "routeCompletion": "NO_ROUTE",
+   "contexts": [
+    "C-159"
+   ]
   },
   {
    "journeyId": "J-58",
@@ -3081,6 +3204,7 @@
     "GM invites the player to Pazaak for 50. Player: Messenger > Accept Invite. Table active, 5,000 credits unchanged. The same table with the type \"credits\" is recognized as staked."
    ],
    "classification": "BLOCKED_BY_MISSING_UI",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-48",
     "C-95",
@@ -3137,6 +3261,7 @@
     "GM opens the Datapad on Healing. A player loses hit points. Wait: the number stays."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-37",
     "C-115",
@@ -3176,6 +3301,7 @@
    "unverified": null,
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "ONE_WAY_TESTED",
    "contexts": []
   },
   {
@@ -3226,6 +3352,7 @@
     "Release a GM-only draft: success message, locker 0. With a player selected it arrives."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-73",
     "C-74"
@@ -3285,6 +3412,7 @@
     "GM opens any NPC: the name input is blank. Whether saving then blanks the name was not tested."
    ],
    "classification": "BLOCKED_BY_MISSING_ENGINE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-24"
    ]
@@ -3341,6 +3469,7 @@
     "Create the importer: \"You must define at least one entry in options.buttons\"."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-75",
     "C-76"
@@ -3391,6 +3520,7 @@
     "GM: Banned Species = Wookiee. Player: create a character, Species, select Wookiee. It is accepted."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "NO_ROUTE",
    "contexts": []
   },
   {
@@ -3428,6 +3558,7 @@
    "unverified": null,
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "routeCompletion": "ONE_WAY_TESTED",
    "contexts": []
   },
   {
@@ -3480,6 +3611,7 @@
     "Search for callers: only the definition."
    ],
    "classification": "PARTIALLY_COMPLETE",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-78",
     "C-79"
@@ -3526,6 +3658,7 @@
     "Write a background, reload the page, open the Biography tab: blank. Type \"Chapter four\": the old text is gone from the actor. The same with FC-026 lifted."
    ],
    "classification": "BROKEN_DOWNSTREAM_EFFECT",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-127",
     "C-128"
@@ -3574,6 +3707,7 @@
     "Custom ship at 80 of 80. Edit: Current Hull 60, Save, reload: 80."
    ],
    "classification": "BROKEN_DOWNSTREAM_EFFECT",
+   "routeCompletion": "NO_ROUTE",
    "contexts": [
     "C-129",
     "C-130"

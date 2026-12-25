@@ -29,3 +29,18 @@ Statistics compared: Reflex, Fortitude, hit points, speed, Perception, shield ra
 - Removal, replacement, cancel and retry in this sweep.
 - A droid actually built in character creation or bought through the Store's custom builder; both were approximated by record shape.
 - Appendage and weapon installs and whether they give attacks (natural and built-in weapons cannot attack, FC-008).
+
+## Second pass
+
+Two origins are now real droids instead of look-alikes:
+
+| Origin | Installable of 112 | Sensor | Armor, shield |
+|---|---|---|---|
+| Published droid **bought through the Store** | 42 | Perception now shown as 2 | No effect (FC-076) |
+| **Custom droid made through the Store** | 42 | Sensor booster: no change seen | No effect (FC-076) |
+
+- **Correction:** a published droid accepts nothing only when it is brought in straight from the compendium (FC-028). The Store gives it a size.
+- **Removing a system** never works, and on a localhost address the refund is paid every time (FC-135).
+- These ran on the engine directly. On the droid sheet the Garage still does not respond (FC-066). Phase 3 found that the Garage works as a separate window, which no button opens.
+
+Still open: a droid finished in character creation, which is not possible today (FC-051); appendage and weapon installs.

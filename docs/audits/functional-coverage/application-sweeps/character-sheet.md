@@ -36,3 +36,10 @@ FC-002 and FC-024 (weapons cannot be drawn), FC-026 (content dropped from the sh
 - A player who does not own the actor.
 - Companion or delegated control beyond normal ownership.
 - Several requests for a missing file (404) appeared when opening some panels; which file was not identified.
+
+## Second pass
+
+- **A user who may look but not edit:** on Overview, Gear and Combat every attempted change was refused and the actor stayed the same. They still see Add XP and Add Credits boxes, can open Level Up, and can post skill rolls to chat as that character.
+- **Species abilities** open a weapon attack instead (FC-136).
+
+Still open: drag and drop between sheets, delegated control, every row instead of one per kind. The code adds no right click menus to the sheet.

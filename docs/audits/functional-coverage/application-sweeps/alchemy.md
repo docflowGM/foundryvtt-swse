@@ -29,4 +29,22 @@ No working tried ends with an item or bonus that changes play. The refusals are 
 ## Not checked
 - Why the locked workings are locked, beyond the on-screen state.
 - Rapid Alchemy's effect on the next working, and cancelling a project after reload.
-- Three problems first seen here were my emulator's (its confirmation windows stay open) and are not reported.
+- Correction: duplicate projects first seen here were put down to the emulator, whose confirmation windows stay open. That was only part of it. The window also runs one click many times (FC-138).
+
+## Second pass
+
+- **Melee weapon targets** include armor, shields and medpacs (FC-137).
+- **One click runs many times**, doubling with every redraw (FC-138).
+- **Rapid Alchemy** on a vibroblade leaves the attack unchanged (FC-139).
+- **GM approval for Cause Mutation** is not checked by the service either (FC-130).
+- **Why workings are locked** (at level 12 with every talent). These are rules restrictions, and the screen names each one:
+
+| Working | Needs |
+|---|---|
+| Focused, Greater Focused Talisman | An active Force Talisman, which nobody can create today (FP-RD-003) |
+| Sith Amulet | 25,000 credits |
+| Sith Armor | Battle armor |
+| Specialist | A finished Sith object, impossible today (FC-129) |
+| Sith Weapon Surge | A finished Sith weapon, impossible today (FC-129) |
+
+Still open: Sith Amulet and Sith Armor with their requirements met; cancelling after a reload.

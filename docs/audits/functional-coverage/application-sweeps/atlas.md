@@ -25,3 +25,11 @@ So the data reaches the screen correctly and hidden material stays off it, but n
 - The GM's side of locations (GM Datapad) beyond the service calls used here.
 - Filters, search, links to jobs, intel and factions.
 - Whether a player could read hidden records outside the screen; Foundry world settings are readable by clients in general.
+
+## Second pass
+
+- **Only one known place is listed** when there are two. With FC-026 lifted in the test copy both appear, so that defect is the cause.
+- **Search** does not narrow the list (FC-133).
+- **GM side:** the Locations screen opens with its wizard, library import and filters.
+
+Still open: authoring through the wizard, links to jobs, intel and factions.

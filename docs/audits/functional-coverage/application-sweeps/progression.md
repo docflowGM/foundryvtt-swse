@@ -41,3 +41,11 @@ FC-072, FC-080 (Near-Human), FC-096 (level-up draft lost), FC-099 (targeted step
 - Cancel, resume and duplicate grants in this sweep (phase 3 results stand).
 - Prerequisite refusals: illegal choices were not attempted.
 - Followers with choices at level-up, NPC statblock advancement, droid multiclass into prestige.
+
+## Second pass
+
+- **Second prestige level:** Jedi 7 / Jedi Knight 1 to Jedi Knight 2 completes.
+- **Unmet requirements:** prestige classes the character does not qualify for are hidden, or shown locked with the reason, and cannot be chosen.
+- **A new character in use:** a fresh Jedi rolls a skill. Its lightsaber cannot attack yet (FC-002).
+
+Still open: illegal feat and talent picks; using each new grant.

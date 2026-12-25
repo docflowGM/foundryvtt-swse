@@ -140,3 +140,43 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-132 | React to an attack | character with a miss, damage or parry talent | owning player | Chat card: None | The reaction changes the result |  |  |  |
 | C-133 | Fly a ship through a turn | ship entering a mined square | GM | Vehicle > Stats: Resolve entry | Phase, power, shields and orders change |  |  |  |
 | C-134 | Upgrade a weapon at the Workbench | character | owning player and GM | Workbench: Lightsaber list | Paid once, kept, and used in combat |  |  |  |
+| C-135 | Upgrade a weapon at the Workbench | follower | owning player | Home: Workbench tile | Paid once, kept, and used in combat |  |  |  |
+| C-136 | Upgrade a weapon at the Workbench | droid | owning player | Home: Workbench tile | Paid once, kept, and used in combat |  |  |  |
+| C-137 | Upgrade a weapon at the Workbench | NPC | GM | Home: Workbench tile | Paid once, kept, and used in combat |  |  |  |
+| C-138 | Upgrade a weapon at the Workbench | character | GM | Workbench: Structural tab | Paid once, kept, and used in combat |  |  |  |
+| C-139 | Upgrade a weapon at the Workbench | character | GM | Workbench: Armor, shield and gear | Paid once, kept, and used in combat |  |  |  |
+| C-140 | Build and attune a lightsaber | character | GM | Workbench: Construct with an attack crystal, attune | New lightsaber owned and usable |  |  |  |
+| C-141 | Build and attune a lightsaber | character | GM | Workbench: Construct with any other crystal, attune | New lightsaber owned and usable |  |  |  |
+| C-142 | Buy equipment | second character | GM | Sheet: Store button | Paid once, item delivered, receipt written |  |  |  |
+| C-143 | Buy equipment | character | player and GM at the same moment | Store: Confirm checkout | Paid once, item delivered, receipt written |  |  |  |
+| C-144 | Buy a droid | character | GM | Store: Buy a published droid | Droid owned, credits paid once |  |  |  |
+| C-145 | Buy a droid | NPC with credits | GM | Home: Store tile > Droids | Droid owned, credits paid once |  |  |  |
+| C-146 | Buy a droid | character | owning player | None: the submission run directly: Create Custom Droid > confirm | Droid owned, credits paid once |  |  |  |
+| C-147 | Buy a droid | character | GM | None: the submission run directly: Submit, then GM approval | Droid owned, credits paid once |  |  |  |
+| C-148 | Buy a vehicle | character with Starship Designer | player, then GM | None: submission and approval run directly: Create Custom Ship > approve > complete | Ship owned, credits paid once |  |  |  |
+| C-149 | Modify a droid | published droid bought through the Store | GM | None: the engine run directly: Install | System installed, paid for and usable |  |  |  |
+| C-150 | Modify a droid | custom droid made through the Store | GM | None: the engine run directly: Install | System installed, paid for and usable |  |  |  |
+| C-151 | Modify a droid | any droid | GM | None: the engine run directly: Remove | System installed, paid for and usable |  |  |  |
+| C-152 | Modify a starship | ship without the publication stamp | GM | None: the older engine run directly: Install, Remove | System installed, paid for and used |  |  |  |
+| C-153 | Modify a starship | ship designed through the Store | GM | None: the installation service run directly: Install | System installed, paid for and used |  |  |  |
+| C-154 | Gain and build a follower | character | owning player and GM | Allies: Dismiss, then Rehire | Follower owned by the player, linked and usable |  |  |  |
+| C-155 | Gain and build a follower | character with Attract Minion | owning player | Allies: Build Minion > Create | Follower owned by the player, linked and usable |  |  |  |
+| C-156 | Gain and build a follower | character with Attract Minion | GM | Allies: Build Minion > Create | Follower owned by the player, linked and usable |  |  |  |
+| C-157 | Gain and build a follower | character | GM | Allies: Assign Existing NPC | Follower owned by the player, linked and usable |  |  |  |
+| C-158 | Gain and build a follower | character | owning player and GM | Allies: Save a faction, base or organization | Follower owned by the player, linked and usable |  |  |  |
+| C-159 | Explore the Atlas | character | player and GM | None: opened by the test: Pin, Reviewed, Attempt, filters | Lead recorded |  |  |  |
+| C-160 | Level up | droid | owning player | Sheet: Level Up | Level, feats, talents and hit points updated and kept |  |  |  |
+| C-161 | Level up | character | owning player | Sheet: Level Up into a new base class | Level, feats, talents and hit points updated and kept |  |  |  |
+| C-162 | Level up | character | owning player | Sheet: Level Up into a prestige class | Level, feats, talents and hit points updated and kept |  |  |  |
+| C-163 | Level up | follower | owning player and GM | Allies: Level Up | Level, feats, talents and hit points updated and kept |  |  |  |
+| C-164 | Use other Force features | character | player and GM | Alchemy: Rapid Alchemy | Effect applied and cost paid |  |  |  |
+| C-165 | Use other Force features | character | player and GM | Alchemy: Create Sith Weapon, + Work | Effect applied and cost paid |  |  |  |
+| C-166 | Use other Force features | character | owning player | Alchemy: Cause Mutation | Effect applied and cost paid |  |  |  |
+| C-167 | Use a listed combat action | character with a species ability | owning player | Combat tab: Use | The named action happens and costs its action |  |  |  |
+| C-168 | Start a fight and roll initiative | character | owning player | Sheet: Roll Initiative | Order set in the tracker |  |  |  |
+| C-169 | Earn experience | character | owning player | Overview tab: Add XP | New total kept, level-up offered |  |  |  |
+| C-170 | Start a fight and roll initiative | character | GM | Sheet: Roll Initiative | Order set in the tracker |  |  |  |
+| C-171 | Earn experience | character | GM | Overview tab: Add XP | New total kept, level-up offered |  |  |  |
+| C-172 | Start a fight and roll initiative | droid | owning player | Sheet: Roll Initiative | Order set in the tracker |  |  |  |
+| C-173 | Earn experience | droid | owning player | Overview tab: Add XP | New total kept, level-up offered |  |  |  |
+| C-174 | Start a fight and roll initiative | follower, NPC, ship | player or GM | Their sheets: None | Order set in the tracker |  |  |  |

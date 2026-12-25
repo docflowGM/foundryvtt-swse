@@ -182,7 +182,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 3 test files run its authority, 1 only read its source |
 | Still open | Live check |
-| Findings | FC-033, FC-086, FC-093 |
+| Findings | FC-033, FC-086, FC-093, FC-136 |
 
 ## CMB-hud-browser: Use the Token HUD Combat Action Browser
 
