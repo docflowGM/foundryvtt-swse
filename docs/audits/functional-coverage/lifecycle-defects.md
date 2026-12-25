@@ -14,6 +14,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-025 | P0 | CONFIRMED | Player requests for GM approval never reach the GM | 2 | Owner decision |
 | FC-026 | P0 | CONFIRMED | The sheet drops anything its data mentions twice, so buttons and lists vanish | 7 | Fix |
 | FC-063 | P0 | CONFIRMED | Every click on a job payout pays the full amount again | 1 | Fix |
+| FC-143 | P0 | CONFIRMED | Reset deletes every item, then fails and leaves the rest of the character | 0 | Fix |
 | FC-003 | P1 | CONFIRMED | Player actions that change someone else's actor have no GM relay | 5 | Owner decision |
 | FC-005 | P1 | CONFIRMED | The Token HUD Combat Action Browser fails on every action | 2 | Owner decision |
 | FC-006 | P1 | HIGH-CONFIDENCE STATIC FINDING | Eight buttons in the Mentor app do nothing | 1 | Fix |
@@ -64,7 +65,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-136 | P1 | CONFIRMED | Species abilities on the Combat tab open a weapon attack instead of the ability | 0 | Fix |
 | FC-138 | P1 | CONFIRMED | One click in the Alchemy window runs many times, doubling with every redraw | 0 | Fix |
 | FC-140 | P1 | CONFIRMED | The GM cannot change a job's status by hand | 0 | Fix |
-| FC-143 | P1 | CONFIRMED | Reset deletes every item, then fails and leaves the rest of the character | 0 | Fix |
+| FC-145 | P1 | CONFIRMED | Dragging a class onto a character sheet gives a level at once | 0 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -133,6 +134,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-141 | P2 | CONFIRMED | Improved Damage Threshold and Force Boon count twice when added to a character | 0 | Fix |
 | FC-142 | P2 | CONFIRMED | Ship weapons can be fired only at a target on a map, and a refusal is announced as a shot | 0 | Fix |
 | FC-144 | P2 | CONFIRMED | The Store makes every published droid Medium | 0 | Fix |
+| FC-146 | P2 | CONFIRMED | Dragging an owned item onto a sheet makes a second copy | 0 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -1681,7 +1683,7 @@ Adding Improved Damage Threshold raises the threshold by 10 where its text says 
 - **Failure boundary:** The feat is added correctly. A second copy of its rule is then written into it.
 - **Cause:** CONFIRMED ROOT CAUSE: a clean-up step for older feats adds the rule without noticing that the published feat already has it.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** All 353 feats were added and compared. Strong in the Force and Fight Through Pain also get a second copy, but theirs sets a value and does no harm. All 1,187 talents were compared too, and none gets a second copy. Picking one of these feats inside a level-up or in character creation was not reached; those paths add the feat the same way, so the same result is likely.
+- **Still to examine:** All 353 feats were added and compared. Strong in the Force and Fight Through Pain also get a second copy, but theirs sets a value and does no harm. All 1,187 talents were compared too, and none gets a second copy. Both feats picked in a level-up are also stored with the rule twice. Picking one during character creation was not run.
 
 ### FC-142 (P2, CONFIRMED): Ship weapons can be fired only at a target on a map, and a refusal is announced as a shot
 
@@ -1697,7 +1699,7 @@ With a valid target but no tokens on a map, an added weapon is refused for its f
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** This conflicts with the project policy of 2026-12-05, which the owner confirms applies here. Being refused with no target at all is a separate matter and is not counted as a defect. The map was simulated.
 
-### FC-143 (P1, CONFIRMED): Reset deletes every item, then fails and leaves the rest of the character
+### FC-143 (P0, CONFIRMED): Reset deletes every item, then fails and leaves the rest of the character
 
 Pressing Reset and confirming deletes all items: a character went from 14 to 0. The rest of the reset is then refused, so level, credits, hit points and abilities stay. The items are still gone after a reload, and character creation does not open.
 
@@ -1709,11 +1711,11 @@ Pressing Reset and confirming deletes all items: a character went from 14 to 0. 
 - **Failure boundary:** The items are deleted first and saved. The system then refuses its own next save.
 - **Cause:** CONFIRMED ROOT CAUSE: the reset replaces whole blocks of character data, which the save guard forbids for this caller, and nothing puts the items back.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** The window does warn that everything will be deleted. Followers and NPCs do not show the button.
+- **Still to examine:** Raised from P1 to P0: a visible button causes permanent loss for any player. The window does warn that everything will be deleted, but the reset it promises never happens. Followers and NPCs do not show the button.
 
 ### FC-144 (P2, CONFIRMED): The Store makes every published droid Medium
 
-Published droids carry no size field, and the Store fills in Medium without asking. An R5 astromech bought there is Medium. Of 194 published droids, 47 name a size in their own text, and 20 of those are Small, Large or Huge. Size sets which systems fit and what they cost.
+Published droids carry no size field, and the Store fills in Medium without asking. An R5 astromech bought there is Medium. The repository's own printed-book census matches 99 of the 194 published droids: 54 of them are not Medium. Another 14 name a different size in their own text. So at least 68 of 194 are wrong. Size sets which systems fit and what they cost.
 
 - **Done and seen:** Buy an astromech and look at its size.
 - **Where:** `scripts/domain/droids/stock-droid-normalizer.js:113`, `scripts/domain/droids/stock-droid-normalizer.js:289`, `scripts/engine/import/stock-droid-importer-engine.js:202`
@@ -1723,7 +1725,35 @@ Published droids carry no size field, and the Store fills in Medium without aski
 - **Failure boundary:** The missing size is noticed. A guess is then saved as if it were published.
 - **Cause:** CONFIRMED ROOT CAUSE: the step that prepares stock droids falls back to Medium.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Dragging a droid from the compendium does the opposite: the Garage sees no size and offers nothing (FC-028). The printed sizes were not checked against the books.
+- **Still to examine:** Dragging a droid from the compendium does the opposite: the Garage sees no size and offers nothing (FC-028). The other 81 have no size evidence matched here. One conflict: the Viper probe droid is Large in the census (Core p. 202) and Medium in its own text.
+
+### FC-145 (P1, CONFIRMED): Dragging a class onto a character sheet gives a level at once
+
+A player drags a class from the compendium onto their own sheet. The level goes up by one, with no experience check, no question and no message. Hit points stay the same and no feat, talent, skill or ability choice is offered. If it is a new class, base attack is then counted from that class alone: a Soldier 1 who gains Scout 1 drops from +1 to 0. Jedi Knight was accepted the same way.
+
+- **Done and seen:** Open a level 1 character and drag Scout onto the sheet, twice. It becomes level 3 with the same hit points, also after a reload.
+- **Where:** `scripts/engine/progression/utils/acquisition-authority.js:25`, `scripts/engine/interactions/drop-resolution-engine.js:415-520`, `scripts/sheets/v2/character-like-sheet.js:7870`
+- **Affected functions and activities:** PRG-levelup
+- **Kind:** VALIDATION
+- **Who and where:** Players and GMs, on characters made by the system's own creation
+- **Failure boundary:** Feats and talents are checked when dropped. Classes skip that check.
+- **Cause:** CONFIRMED ROOT CAUSE: the check covers feats and talents only, and the drop code writes the new level directly. The class history it writes holds only the dropped class.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Whether players can open the compendium depends on the world. The code says adding a level is the intent of this drop; the missing checks and choices are the finding.
+
+### FC-146 (P2, CONFIRMED): Dragging an owned item onto a sheet makes a second copy
+
+Dragging a Medpac from the Gear tab back onto the same sheet leaves two. Dragging it to a follower gives the follower one and the character keeps theirs. Nothing says a copy was made.
+
+- **Done and seen:** Drag any owned item onto its own sheet and count.
+- **Where:** `scripts/engine/interactions/drop-resolution-engine.js:60-95`
+- **Affected functions and activities:** EQP-items
+- **Kind:** STATE MUTATION
+- **Who and where:** Players, on any actors they own
+- **Failure boundary:** The drop is saved as a new item. The original is not moved, and the same owner is not noticed.
+- **Cause:** CONFIRMED ROOT CAUSE: the drop code treats an item from an actor like one from the compendium.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Foundry itself also copies between two actors, but normally only re-sorts on the same one. The drop was simulated from the item's identifier; a real mouse drag needs a live look.
 
 ## Shared causes
 
@@ -1744,6 +1774,6 @@ Published droids carry no size field, and the Store fills in Medium without aski
 | RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118, FC-120, FC-123, FC-126, FC-139 |
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068, FC-119, FC-122, FC-133 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097, FC-130, FC-142, FC-144 |
-| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115, FC-127, FC-129, FC-135, FC-141, FC-143 |
+| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115, FC-127, FC-129, FC-135, FC-141, FC-143, FC-145, FC-146 |
 | RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108, FC-124, FC-134 |
 | RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094, FC-125, FC-131, FC-132, FC-136, FC-137, FC-138 |

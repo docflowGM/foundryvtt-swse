@@ -44,3 +44,10 @@ Browser emulator running the real modules. **Nothing here is verified in Foundry
 - **Every crystal and accessory** (28 and 10) was compared for attack, damage, critical, defenses and skills. Only the four with a plain attack bonus change anything (FC-123).
 
 Still open: templates other than the first on a melee weapon; crystals that need a certain target; removing a GM modification.
+
+## Fifth pass
+
+- **Crystals that need a certain target work:** Hurikane adds 2 to attack against an armored target. Heart of the Guardian adds 2 against a drawn, lit lightsaber and nothing against a stowed one.
+- **GM modifications:** installing a Rangefinder charged 200 credits and saved it; Remove freed the slot without a refund. The form says its effect is not automated.
+
+Still open: melee templates other than the first, used in combat.

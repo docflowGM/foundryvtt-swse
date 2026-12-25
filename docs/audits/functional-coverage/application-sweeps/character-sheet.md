@@ -47,3 +47,8 @@ Still open: drag and drop between sheets, delegated control, every row instead o
 ## Fourth pass
 
 - **Reset** deletes every item and then fails, for characters and droids (FC-143).
+
+## Fifth pass
+
+- **Dragging things onto the sheet:** compendium weapons and feats are added; a feat with unmet requirements is added with a note. A class gives a level at once (FC-145). An owned item is copied, not moved (FC-146).
+- **Right-click menus:** the code adds none to the sheet.

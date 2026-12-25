@@ -162,8 +162,10 @@ What to do, and what you will see if the finding is right. Where no steps were w
 | FC-140 | P1 | Post a contract, open it on the Job Board, press Mark Claimed. Console: allowStatusOverride is not defined. | The GM cannot change a job's status by hand |  |  |  |  |
 | FC-141 | P2 | Note the damage threshold, add Improved Damage Threshold: 18 becomes 28. | Improved Damage Threshold and Force Boon count twice when added to a character |  |  |  |  |
 | FC-142 | P2 | Install a light laser cannon, assign a gunner, target an NPC, press Fire Weapon. | Ship weapons can be fired only at a target on a map, and a refusal is announced as a shot |  |  |  |  |
-| FC-143 | P1 | On a spare character press Reset, then Yes. The error begins "Reset failed: [MUTATION BOUNDARY VIOLATION]". | Reset deletes every item, then fails and leaves the rest of the character |  |  |  |  |
+| FC-143 | P0 | On a spare character press Reset, then Yes. The error begins "Reset failed: [MUTATION BOUNDARY VIOLATION]". | Reset deletes every item, then fails and leaves the rest of the character |  |  |  |  |
 | FC-144 | P2 | Buy an astromech and look at its size. | The Store makes every published droid Medium |  |  |  |  |
+| FC-145 | P1 | Open a level 1 character and drag Scout onto the sheet, twice. It becomes level 3 with the same hit points, also after a reload. | Dragging a class onto a character sheet gives a level at once |  |  |  |  |
+| FC-146 | P2 | Drag any owned item onto its own sheet and count. | Dragging an owned item onto a sheet makes a second copy |  |  |  |  |
 
 ## Every function
 
@@ -298,7 +300,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | GMT-bulletin | Publish bulletins and HoloNews | Datapad > Bulletin | 3 |  | n/a |  |
 | GMT-factions | Run factions and contacts | Datapad | 3 |  | n/a |  |
 | GMT-intel | Create and release intel | Datapad | 3 |  | n/a |  |
-| GMT-locations | Manage locations, scenes and leads | Datapad | 2 |  | n/a |  |
+| GMT-locations | Manage locations, scenes and leads | Datapad | 3 |  | n/a |  |
 | GMT-house-rules | Change house rules | Datapad > House Rules | 2 |  | n/a |  |
 | GMT-world-settings | Change world settings that take effect | Datapad > House Rules | 3 |  | n/a |  |
 | GMT-npc | Run NPC stat blocks: attack, damage, add weapons | NPC sheet | 2 |  | n/a |  |

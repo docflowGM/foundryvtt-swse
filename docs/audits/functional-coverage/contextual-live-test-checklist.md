@@ -231,3 +231,9 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-223 | Buy equipment | character | owning player | Store: Buy with a discount or category markup | Paid once, item delivered, receipt written |  |  |  |
 | C-224 | Crew a ship and act from a station | ship with a published weapon | GM | Vehicle > Operations: Fire Weapon | Station held and its action affects the fight |  |  |  |
 | C-225 | Make an unarmed attack | follower | owning player | Combat tab, in a fight: Unarmed | Attack, damage and hit points lost |  |  |  |
+| C-226 | Level up | character | owning player and GM | Sheet: Drag a class onto it | Level, feats, talents and hit points updated and kept |  |  |  |
+| C-227 | Add a feat or talent outside level-up | character | owning player | Sheet: Drag a feat onto it | Item owned and its effect counted |  |  |  |
+| C-228 | Give an item or asset to another character | character and follower | owning player | Sheet: Drag an owned item onto a sheet | Item in one inventory only |  |  |  |
+| C-229 | Prepare factions, intel and locations | party | GM | Datapad > Intel: New, Save & Ready, Intel Locker | Saved, and released to players |  |  |  |
+| C-230 | Prepare factions, intel and locations | party | GM | Datapad > Locations: New, Save, Reveal, Set Active, GM Only | Saved, and released to players |  |  |  |
+| C-231 | Upgrade a weapon at the Workbench | character | GM | Workbench: Install, then Remove, a Rangefinder | Paid once, kept, and used in combat |  |  |  |

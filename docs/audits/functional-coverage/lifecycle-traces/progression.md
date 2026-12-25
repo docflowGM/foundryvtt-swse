@@ -22,7 +22,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 30 test files run its authority, 23 only read its source |
 | Still open | Closing halfway loses the choices. A client lost while saving keeps the level but not the feat or talent. NPC Level-Up cannot start. |
-| Findings | FC-004, FC-072, FC-096, FC-106 |
+| Findings | FC-004, FC-072, FC-096, FC-106, FC-145 |
 
 ## PRG-feats: Browse and select feats
 

@@ -61,3 +61,11 @@ Still open: illegal feat and talent picks; talents compared the same way.
 ## Fourth pass
 
 - **Talents:** all 1,187 were added and compared; none doubles. Force Boon's doubling reaches real play: 14 Force Points instead of 11 after the next level (FC-141).
+
+## Fifth pass
+
+- **Illegal feats:** level-up does not list a feat the character cannot take; Triple Attack could not be found by searching.
+- **Illegal talents:** they are listed with the missing requirement and a disabled button.
+- **Doubled feats:** Improved Damage Threshold and Force Boon chosen in level-up are stored with their rule twice (FC-141).
+
+Still open: those two feats chosen in character creation.

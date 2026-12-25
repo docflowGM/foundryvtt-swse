@@ -33,3 +33,8 @@ So the data reaches the screen correctly and hidden material stays off it, but n
 - **GM side:** the Locations screen opens with its wizard, library import and filters.
 
 Still open: authoring through the wizard, links to jobs, intel and factions.
+
+## Fifth pass
+
+- **Location wizard:** the GM can create a location, reveal it, make it the party's active place and hide it again. All of it is saved. A parent that does not exist is refused. Create Job and Create Intel prepare a draft.
+- **Players** still have no way to open the Atlas (FC-010).

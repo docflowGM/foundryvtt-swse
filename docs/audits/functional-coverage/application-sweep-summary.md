@@ -17,14 +17,14 @@ Browser emulator running the real modules. **Nothing here is verified in Foundry
 | [Progression](application-sweeps/progression.md) | Heroic creation; heroic, droid and follower level-up; multiclass; prestige entry | Droid and NPC creation; NPC level-up |
 
 ## Activities by route
-All 68 activities have a recorded disposition: 210 routes a person can press and 15 run directly on the engine. A route run directly never counts as finished. 2 routes are listed but not run or replaced by a later one.
+All 68 activities have a recorded disposition: 216 routes a person can press and 15 run directly on the engine. A route run directly never counts as finished. 2 routes are listed but not run or replaced by a later one.
 
 | Of 68 activities | Count | Which |
 |---|---|---|
 | Finish by every route recorded | 6 | J-07 J-10 J-33 J-52 J-60 J-65 |
 | Finish by every route tested, others still to run | 1 | J-24 |
-| Finish by some routes only | 31 | J-01 J-02 J-04 J-08 J-12 J-14 J-15 J-16 J-17 J-21 J-25 J-26 J-28 J-29 J-31 J-35 J-37 J-38 J-39 J-43 J-46 J-48 J-49 J-50 J-51 J-53 J-55 J-58 J-59 J-61 J-66 |
-| A route exists but none finishes | 24 | J-03 J-05 J-06 J-09 J-13 J-20 J-22 J-23 J-27 J-30 J-32 J-34 J-36 J-40 J-41 J-44 J-47 J-54 J-56 J-62 J-63 J-64 J-67 J-68 |
+| Finish by some routes only | 32 | J-01 J-02 J-04 J-06 J-08 J-12 J-14 J-15 J-16 J-17 J-21 J-25 J-26 J-28 J-29 J-31 J-35 J-37 J-38 J-39 J-43 J-46 J-48 J-49 J-50 J-51 J-53 J-55 J-58 J-59 J-61 J-66 |
+| A route exists but none finishes | 23 | J-03 J-05 J-09 J-13 J-20 J-22 J-23 J-27 J-30 J-32 J-34 J-36 J-40 J-41 J-44 J-47 J-54 J-56 J-62 J-63 J-64 J-67 J-68 |
 | No control is shown for it | 6 | J-11 J-18 J-19 J-42 J-45 J-57 |
 
 - **"None finishes" is strict.** It means the whole activity does not finish correctly. Parts often work: items can be added, for example.
@@ -62,7 +62,7 @@ No button opens the Garage or Workbench as separate windows today; inside a shee
 
 | Kind | Findings from the sweeps |
 |---|---|
-| Rules or engine | FC-122, 123, 125, 126, 127, 130, 134, 135, 137, 139, 140, 141, 142, 143, 144 |
+| Rules or engine | FC-122, 123, 125, 126, 127, 130, 134, 135, 137, 139, 140, 141, 142, 143, 144, 145, 146 |
 | Screen | FC-124, 128, 129, 131, 132, 133, 136, 138 |
 | Rules restriction on purpose | Force Point spending on talismans (FP-RD-003); locked alchemy workings; the Starship Designer feat; prestige requirements |
 | Needs Foundry to settle | FC-066, FC-073 and every finding's live check |
@@ -84,7 +84,7 @@ A search of the source found these, which have no function record. Only the last
 - Renaming an actor did not rename its token in the emulator.
 
 ## Still insufficiently examined
-Live Foundry behaviour of everything; illegal feat and talent picks; drag and drop between sheets; talents and feats in depth.
+Live Foundry behaviour of everything; talents and feats in depth. The full list is in `consolidated-report.md`.
 
 ## Suspected and cleared
 | Suspicion | Result |

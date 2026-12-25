@@ -148,5 +148,10 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-221 | J-54 | character | owning player | Messenger > Jobs: Submit objective | PARTIALLY_COMPLETE | Works once the hidden job card is made visible |  | FC-026 |
 | C-222 | J-47 | character | owning player | Store: Item the GM marked as needing approval | BLOCKED_BY_GM_HANDOFF | Added with a note, then checkout fails: the player may not save the request | CONTEXT_PERMISSION_FAILURE | FC-025 |
 | C-224 | J-37 | ship with a published weapon | GM | Vehicle > Operations: Fire Weapon | PARTIALLY_COMPLETE | Fires with both on a map; refused without one though the screen says it fired | CONTEXT_FINALIZATION_MISSING | FC-142 |
+| C-226 | J-04 | character | owning player and GM | Sheet: Drag a class onto it | BROKEN_TRANSACTION | Level up at once, with no hit points or choices; base attack may fall | CONTEXT_FINALIZATION_MISSING | FC-145 |
+| C-228 | J-50 | character and follower | owning player | Sheet: Drag an owned item onto a sheet | BROKEN_TRANSACTION | Recipient gets a copy; the giver keeps the original | CONTEXT_FINALIZATION_MISSING | FC-146 |
+| C-229 | J-61 | party | GM | Datapad > Intel: New, Save & Ready, Intel Locker | PARTIALLY_COMPLETE | Released to the party; the locker counts 1 but draws no card |  | FC-026 |
+| C-230 | J-61 | party | GM | Datapad > Locations: New, Save, Reveal, Set Active, GM Only | PARTIALLY_COMPLETE | All saved; players have no way to open the Atlas | CONTEXT_ENTRY_MISSING | FC-010 |
+| C-231 | J-28 | character | GM | Workbench: Install, then Remove, a Rangefinder | PARTIALLY_COMPLETE | 200 credits charged and saved; removed with no refund. Its effect is not automated, as the form says |  |  |
 
 One repair should serve every route that shares a finding. No second Store, relay or stance panel is needed.

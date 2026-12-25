@@ -55,3 +55,7 @@ Still open: Intel and Contacts from the player's side; changing who owns a follo
 - **Changing a follower's owner:** no Unassign or transfer button is shown for a normal follower.
 
 Not settled: Intel released by the test did not appear in the player's locker. The test called the service directly, so this may be its own mistake; phase 3 did open Intel released through the screen.
+
+## Fifth pass
+
+- **Intel:** settled. Written in the GM's wizard and released to the party, it reaches the player: the locker counts 1. The card is not drawn because of FC-026; with that lifted it shows, with Pin, Reviewed, Notes and Archive. The earlier test was mistaken.

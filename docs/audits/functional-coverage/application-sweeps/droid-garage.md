@@ -62,3 +62,7 @@ How a droid gets its size:
 | Importer code | Medium by default; not run | none |
 
 The Store's Medium is a guess, not a published fact. That is why a Store droid "works" where the same droid from the compendium does not.
+
+## Fifth pass
+
+Printed sizes, from the repository's own book census: 99 of 194 published droids match a printed row, and 54 of those are not Medium. Another 14 name a different size in their own text. The compendium records themselves lack a size; the Store then guesses Medium (FC-144). Both faults are real: missing data, and a wrong default.

@@ -142,7 +142,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
 | Still open | Live check |
-| Findings | none |
+| Findings | FC-146 |
 
 ## EQP-customize: Modify an item in the Workbench
 

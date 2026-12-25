@@ -323,7 +323,8 @@
     "C-160",
     "C-161",
     "C-162",
-    "C-163"
+    "C-163",
+    "C-226"
    ]
   },
   {
@@ -432,11 +433,12 @@
     "On Kira's sheet: no token, nothing; Bolla's token selected, the tree is saved on Bolla; own token, it opens and saves as \"pending GM approval\", but the Talents tab does not list it."
    ],
    "classification": "PARTIALLY_COMPLETE",
-   "routeCompletion": "NO_ROUTE_FINISHES",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-90",
     "C-121",
-    "C-125"
+    "C-125",
+    "C-227"
    ]
   },
   {
@@ -1530,7 +1532,8 @@
    "initialEntry": "Home > Workbench",
    "applications": [
     "Workbench",
-    "GM ruling form"
+    "GM ruling form",
+    "Workbench in the sheet"
    ],
    "functionIds": [
     "EQP-customize"
@@ -1583,7 +1586,8 @@
     "C-136",
     "C-137",
     "C-138",
-    "C-139"
+    "C-139",
+    "C-231"
    ]
   },
   {
@@ -2864,7 +2868,8 @@
     "C-65",
     "C-82",
     "C-123",
-    "C-131"
+    "C-131",
+    "C-228"
    ]
   },
   {
@@ -3438,7 +3443,10 @@
    "name": "Prepare factions, intel and locations",
    "who": "gm",
    "initialEntry": "Datapad",
-   "applications": [],
+   "applications": [
+    "Intel wizard",
+    "Location wizard"
+   ],
    "functionIds": [
     "GMT-factions",
     "GMT-intel",
@@ -3467,8 +3475,8 @@
    "evidenceLevel": 3,
    "evidence": [
     "GMT-factions: Faction created, kept in a fresh client, and deleted.",
-    "GMT-intel: Released to a chosen player and shown in their locker.",
-    "GMT-locations: Location saved."
+    "GMT-intel: Written, readied and released on the GM's screen.",
+    "GMT-locations: Written in the wizard, revealed, set active and hidden again."
    ],
    "failingStage": "Release",
    "playerExperience": "All three save. GM-only intel is announced as released",
@@ -3484,7 +3492,9 @@
    "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-73",
-    "C-74"
+    "C-74",
+    "C-229",
+    "C-230"
    ]
   },
   {

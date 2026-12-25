@@ -9,17 +9,17 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Functions inventoried | 138 | 138 |
 | Lifecycle records written | 138 | 138 |
 | Read in source only (level 1) | 0 | 138 |
-| Run and outcome checked (level 2) | 39 | 138 |
-| Also checked across systems (level 3) | 99 | 138 |
+| Run and outcome checked (level 2) | 38 | 138 |
+| Also checked across systems (level 3) | 100 | 138 |
 | Live in Foundry (level 4) | 0 | 138 |
-| Functions where a defect was demonstrated | 92 | 138 |
-| Run with no defect found | 46 | 138 |
-| New defects, confirmed | 119 | 124 |
-| New defects, not certain until tested live | 5 | 124 |
+| Functions where a defect was demonstrated | 93 | 138 |
+| Run with no defect found | 45 | 138 |
+| New defects, confirmed | 121 | 126 |
+| New defects, not certain until tested live | 5 | 126 |
 | Functions with a step still open | 97 | 138 |
-| Player functions without a proven finish | 93 | 121 |
+| Player functions without a proven finish | 94 | 121 |
 | GM functions without a proven finish | 75 | 96 |
-| Called ready in phase 1, defect found now | 76 | 112 |
+| Called ready in phase 1, defect found now | 77 | 112 |
 | Not yet verified in Foundry | 138 | 138 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
@@ -35,7 +35,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **CHR-droid** Build a droid character: FC-051
 - **CHR-nonheroic** Pick Nonheroic starting feats: FC-052
 - **CHR-finish** Name, portrait, credits, hit points and finalize: FC-115
-- **PRG-levelup** Level up: FC-004, FC-072, FC-096, FC-106
+- **PRG-levelup** Level up: FC-004, FC-072, FC-096, FC-106, FC-145
 - **PRG-feats** Browse and select feats: FC-141
 - **PRG-starship-maneuvers** Select starship maneuvers: FC-055, FC-026
 - **PRG-sheet-advancement** Add or remove feats and talents from the sheet: FC-099
@@ -59,6 +59,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **EQP-activate** Activate items and shields; set fire mode, configuration and power source: FC-026, FC-083
 - **EQP-reload** Reload a weapon: FC-086
 - **EQP-implants** Install, activate and tag implants: FC-026, FC-120, FC-121
+- **EQP-items** Add, edit and delete items: FC-146
 - **EQP-customize** Modify an item in the Workbench: FC-040, FC-060, FC-106, FC-122
 - **EQP-lightsaber** Build, colour and attune a lightsaber: FC-123, FC-124
 - **SKL-roll** Roll a skill check: FC-046, FC-093
@@ -96,7 +97,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **GAM-hintaro** Play Hintaro: FC-026, FC-097, FC-104
 - **GMT-datapad** Open the GM Datapad: FC-038, FC-091, FC-108
 - **GMT-healing** Heal, damage, rest and treat the party: FC-045
-- **GMT-intel** Create and release intel: FC-065
+- **GMT-intel** Create and release intel: FC-026, FC-065
 - **GMT-npc** Run NPC stat blocks: attack, damage, add weapons: FC-024, FC-035, FC-042
 - **GMT-npc-repair** Advance, normalize or revert an NPC: FC-072, FC-100
 - **GMT-npc-import** Import NPCs and templates: FC-061

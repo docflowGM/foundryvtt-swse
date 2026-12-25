@@ -6784,6 +6784,188 @@
    "requiredApproval": "GM applies first",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": []
+  },
+  {
+   "contextId": "C-226",
+   "journeyId": "J-04",
+   "actorType": "character",
+   "actingUserRole": "owning player and GM",
+   "entryApplication": "Sheet",
+   "entryControl": "Drag a class onto it",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "Level up at once, with no hit points or choices; base attack may fall",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-145"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Level up",
+   "transactionAuthority": [
+    "scripts/apps/progression-framework/levelup-shell.js",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js",
+    "scripts/apps/progression-framework/steps/feat-step.js",
+    "scripts/apps/progression-framework/steps/talent-step.js",
+    "scripts/apps/progression-framework/shell/mentor-recommendation-controller.js",
+    "scripts/governance/actor-engine/actor-engine.js"
+   ],
+   "expectedFinalState": "Level, feats, talents and hit points updated and kept",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Open a level 1 character and drag Scout onto the sheet, twice. It becomes level 3 with the same hit points, also after a reload."
+   ]
+  },
+  {
+   "contextId": "C-227",
+   "journeyId": "J-06",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Sheet",
+   "entryControl": "Drag a feat onto it",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Added; one with unmet needs is added with a note",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Add a feat or talent outside level-up",
+   "transactionAuthority": [
+    "scripts/engine/progression/utils/acquisition-authority.js",
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-workbench.js",
+    "scripts/apps/force-tradition/custom-force-tradition-wizard.js"
+   ],
+   "expectedFinalState": "Item owned and its effect counted",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-228",
+   "journeyId": "J-50",
+   "actorType": "character and follower",
+   "actingUserRole": "owning player",
+   "entryApplication": "Sheet",
+   "entryControl": "Drag an owned item onto a sheet",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "recipient",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "Recipient gets a copy; the giver keeps the original",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-146"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Give an item or asset to another character",
+   "transactionAuthority": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "expectedFinalState": "Item in one inventory only",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Drag any owned item onto its own sheet and count."
+   ]
+  },
+  {
+   "contextId": "C-229",
+   "journeyId": "J-61",
+   "actorType": "party",
+   "actingUserRole": "GM",
+   "entryApplication": "Datapad > Intel",
+   "entryControl": "New, Save & Ready, Intel Locker",
+   "launchedApplication": "Intel wizard",
+   "payingActor": "",
+   "receivingActor": "players",
+   "requiredPermissions": "GM",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Released to the party; the locker counts 1 but draws no card",
+   "defectKinds": "",
+   "confirmedBlockers": [
+    "FC-026"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Prepare factions, intel and locations",
+   "transactionAuthority": [
+    "scripts/ui/shell/gm/GMFactionRelationshipSurfaceService.js",
+    "scripts/ui/shell/gm/GMIntelSurfaceService.js",
+    "scripts/ui/shell/gm/GMLocationsSurfaceService.js"
+   ],
+   "expectedFinalState": "Saved, and released to players",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear."
+   ]
+  },
+  {
+   "contextId": "C-230",
+   "journeyId": "J-61",
+   "actorType": "party",
+   "actingUserRole": "GM",
+   "entryApplication": "Datapad > Locations",
+   "entryControl": "New, Save, Reveal, Set Active, GM Only",
+   "launchedApplication": "Location wizard",
+   "payingActor": "",
+   "receivingActor": "players",
+   "requiredPermissions": "GM",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "All saved; players have no way to open the Atlas",
+   "defectKinds": "CONTEXT_ENTRY_MISSING",
+   "confirmedBlockers": [
+    "FC-010"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Prepare factions, intel and locations",
+   "transactionAuthority": [
+    "scripts/ui/shell/gm/GMFactionRelationshipSurfaceService.js",
+    "scripts/ui/shell/gm/GMIntelSurfaceService.js",
+    "scripts/ui/shell/gm/GMLocationsSurfaceService.js"
+   ],
+   "expectedFinalState": "Saved, and released to players",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-231",
+   "journeyId": "J-28",
+   "actorType": "character",
+   "actingUserRole": "GM",
+   "entryApplication": "Workbench",
+   "entryControl": "Install, then Remove, a Rangefinder",
+   "launchedApplication": "Workbench in the sheet",
+   "payingActor": "character",
+   "receivingActor": "weapon",
+   "requiredPermissions": "GM",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "200 credits charged and saved; removed with no refund. Its effect is not automated, as the form says",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Upgrade a weapon at the Workbench",
+   "transactionAuthority": [
+    "scripts/apps/customization/item-customization-workbench.js"
+   ],
+   "expectedFinalState": "Paid once, kept, and used in combat",
+   "requiredApproval": "GM installs modifications",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
   }
  ]
 }

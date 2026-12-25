@@ -95,14 +95,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/gm/GMIntelSurfaceService.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Released to a chosen player and shown in their locker. |
+| Success | Written, readied and released on the GM's screen. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 3 test files run its authority, 0 only read its source |
-| Still open | GM-only intel is also announced as released. |
-| Findings | FC-065 |
+| Still open | The player's locker counts it but may draw no card. GM-only intel is also announced as released. |
+| Findings | FC-026, FC-065 |
 
 ## GMT-locations: Manage locations, scenes and leads
 
@@ -115,14 +115,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/gm/GMLocationsSurfaceService.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Location saved. |
+| Success | Written in the wizard, revealed, set active and hidden again. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 8 test files run its authority, 1 only read its source |
-| Still open | Showing it to players depends on FC-010. |
-| Findings | none |
+| Evidence | Level 3, INTEGRATION. 8 test files run its authority, 1 only read its source |
+| Still open | Players have no way to open the Atlas. |
+| Findings | FC-010 |
 
 ## GMT-house-rules: Change house rules
 
