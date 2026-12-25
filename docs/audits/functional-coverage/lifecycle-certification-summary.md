@@ -14,8 +14,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Live in Foundry (level 4) | 0 | 138 |
 | Functions where a defect was demonstrated | 90 | 138 |
 | Run with no defect found | 48 | 138 |
-| New defects, confirmed | 105 | 110 |
-| New defects, not certain until tested live | 5 | 110 |
+| New defects, confirmed | 107 | 112 |
+| New defects, not certain until tested live | 5 | 112 |
 | Functions with a step still open | 95 | 138 |
 | Player functions without a proven finish | 91 | 121 |
 | GM functions without a proven finish | 75 | 96 |
@@ -84,7 +84,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **SOC-secret-notes** Send, decrypt and destroy secret notes: FC-058
 - **SOC-jobs** Track jobs and objectives: FC-026, FC-062, FC-063
 - **SOC-decrypt** Decrypt an intercepted transmission: FC-066
-- **SOC-allies** Manage allies, bases, factions and intel: FC-108
+- **SOC-allies** Manage allies, bases, factions and intel: FC-027, FC-131, FC-132
 - **SOC-followers** Create, open, level and reassign followers and other NPC allies: FC-027, FC-043
 - **SOC-asset-bay** Manage owned ships in the Asset Bay: FC-066
 - **GAM-lobby** Start, join and close games: FC-026, FC-089, FC-097

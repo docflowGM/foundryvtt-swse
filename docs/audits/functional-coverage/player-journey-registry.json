@@ -2905,11 +2905,13 @@
    "cancelOutcomes": [
     "Not executed"
    ],
-   "persistence": [],
+   "persistence": [
+    "SOC-allies"
+   ],
    "evidenceLevel": 3,
    "evidence": [
     "SOC-followers: GM builds a follower; the player owns it with 15 hit points and 1,200 credits.",
-    "SOC-allies: Allies opens for player and GM. Fire moves an ally to Previously Hired and Rehire brings it back, for both."
+    "SOC-allies: Faction, base and organization records add, keep notes and remove. A follower is dismissed and rehired."
    ],
    "failingStage": "Confirm",
    "playerExperience": "All steps done, then it fails",

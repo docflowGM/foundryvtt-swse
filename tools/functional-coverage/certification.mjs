@@ -123,7 +123,7 @@ export const CERTIFICATION = {
   'SOC-secret-notes': [2, '', 'GM note is delivered.', 'The player gets no way to read it.', ['FC-058']],
   'SOC-jobs': [3, 'P', 'Submit, approve, settle: the first payout is right.', 'Pays again on each click, also after a reload. Fails half way with a faction. Player sees no card.', ['FC-026', 'FC-062', 'FC-063']],
   'SOC-decrypt': [3, '', 'Inline codebreaking works for the player: two of seven parts after two rolls.', 'The full screen is dead.', ['FC-066']],
-  'SOC-allies': [3, '', 'Allies opens for player and GM. Fire moves an ally to Previously Hired and Rehire brings it back, for both.', 'Link accepts an empty name. Changes made elsewhere do not show until it is reopened.', ['FC-108']],
+  'SOC-allies': [3, 'P', 'Faction, base and organization records add, keep notes and remove. A follower is dismissed and rehired.', 'Record names cannot be saved; Assign Existing NPC is dead; a player cannot create a minion.', ['FC-027', 'FC-131', 'FC-132']],
   'SOC-followers': [3, '', 'GM builds a follower; the player owns it with 15 hit points and 1,200 credits.', 'The player cannot finish the same build.', ['FC-027', 'FC-043']],
   'SOC-mentor': [2, '', 'Eight buttons pressed or searched for: dead.', 'Mentor chat window opens empty.', ['FC-057']],
   'SOC-atlas': [2, '', 'No tile or button for any of six actors.', '', ['FC-066']],

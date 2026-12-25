@@ -60,7 +60,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-52 | Send and receive messages | both | Home > Messenger | Yes | Completes while a GM is connected | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-097, FC-098 |
 | J-53 | Send a secret note or decrypt a message | both | Messenger | Partly | Codebreaking inside Allies works. A secret note cannot be opened | Not proven | PARTIALLY_COMPLETE | FC-058, FC-066 |
 | J-54 | Take a job and get paid | player | Messenger > Jobs | No | The player sees no job card. The GM pays again with every click, and jobs with a faction fail half way | Seen after reload | BROKEN_TRANSACTION | FC-026, FC-062, FC-063 |
-| J-55 | Gain and build a follower | player | Home > Allies | No | All steps done, then it fails | Not proven | BLOCKED_BY_PERMISSIONS | FC-027, FC-043 |
+| J-55 | Gain and build a follower | player | Home > Allies | No | All steps done, then it fails | Seen after reload | BLOCKED_BY_PERMISSIONS | FC-027, FC-043 |
 | J-56 | Talk to a mentor | player | Sheet > Mentor | Partly | Eight buttons do nothing; the chat window is empty | Not proven | PARTIALLY_COMPLETE | FC-006, FC-057 |
 | J-57 | Explore the Atlas | player | No way in | No | Cannot find it | Not proven | BLOCKED_BY_MISSING_UI | FC-010 |
 | J-58 | Play a game | player | Home > Games | No | Table starts, but nothing leads to it. Sabacc also locks up. With two people, each must reopen the table to see the other move. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake | Seen after reload | BLOCKED_BY_MISSING_UI | FC-026, FC-104, FC-056, FC-082, FC-089 |

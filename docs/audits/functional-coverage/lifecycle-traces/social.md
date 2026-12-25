@@ -115,14 +115,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/ui/shell/AlliesSurfaceController.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Allies opens for player and GM. Fire moves an ally to Previously Hired and Rehire brings it back, for both. |
+| Success | Faction, base and organization records add, keep notes and remove. A follower is dismissed and rehired. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
-| After reload | Not executed |
+| After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 0 test files run its authority, 1 only read its source |
-| Still open | Link accepts an empty name. Changes made elsewhere do not show until it is reopened. |
-| Findings | FC-108 |
+| Still open | Record names cannot be saved; Assign Existing NPC is dead; a player cannot create a minion. |
+| Findings | FC-027, FC-131, FC-132 |
 
 ## SOC-followers: Create, open, level and reassign followers and other NPC allies
 

@@ -150,6 +150,8 @@ What to do, and what you will see if the finding is right. Where no steps were w
 | FC-128 | P2 | Open a follower sheet: the Name box shows only its placeholder. | The Name box on NPC and follower sheets is blank |  |  |  |  |
 | FC-129 | P1 | Record Create Sith Weapon, press + Work until it reads Ready (stored: progress 4 of 1, completable false). | An Alchemy project can never be completed |  |  |  |  |
 | FC-130 | P2 | As a player with Cause Mutation and Sith Alchemy, pick a target and template, tick the box, apply. | A player can give the GM approval for Cause Mutation themselves |  |  |  |  |
+| FC-131 | P1 | As GM open a character's Allies screen and press Assign Existing NPC: "Cannot set property state". | Assign Existing NPC does nothing |  |  |  |  |
+| FC-132 | P1 | Add a base, type a name and notes, Save: the stored name is "Unnamed Base". | Faction, base and organization names cannot be saved |  |  |  |  |
 
 ## Every function
 

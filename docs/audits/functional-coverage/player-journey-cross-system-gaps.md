@@ -78,7 +78,7 @@
 | RC-4 Finished screens were never given a way in | 5 | FC-006, FC-010, FC-018, FC-019, FC-021 |
 | RC-9 An older route stays live beside its replacement | 5 | FC-005, FC-031, FC-042, FC-043 |
 | RC-11 Templates and calls that do not match Foundry v13 | 5 | FC-034, FC-036, FC-038, FC-057, FC-061 |
-| RC-16 A window or button relies on something Foundry V13 or the page does not give it | 5 | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094, FC-125 |
+| RC-16 A window or button relies on something Foundry V13 or the page does not give it | 5 | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094, FC-125, FC-131, FC-132 |
 | RC-2 The sheet redesign moved panels but left their controls behind | 4 | FC-007, FC-009, FC-016, FC-109 |
 | RC-6 Tests read the source text instead of running it | 4 | FC-001, FC-006, FC-021 |
 | RC-3 Code listens for events nobody sends | 3 | FC-009, FC-012, FC-013, FC-020, FC-022 |

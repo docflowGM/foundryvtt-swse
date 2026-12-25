@@ -58,6 +58,8 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-123 | P1 | CONFIRMED | Damage crystals add no damage to a lightsaber | 1 | Fix |
 | FC-124 | P1 | CONFIRMED | An existing lightsaber cannot be selected for changes in the Workbench | 0 | Fix |
 | FC-129 | P1 | CONFIRMED | An Alchemy project can never be completed | 0 | Fix |
+| FC-131 | P1 | CONFIRMED | Assign Existing NPC does nothing | 0 | Fix |
+| FC-132 | P1 | CONFIRMED | Faction, base and organization names cannot be saved | 0 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -1199,7 +1201,7 @@ A player drops from 50 to 13 hit points. An open GM Datapad still says 50 of 50 
 
 - **Done and seen:** GM opens the Datapad on Healing. A player loses hit points. Wait: the number stays.
 - **Where:** `scripts/apps/gm-datapad.js`, `scripts/ui/shell/ShellHost.js:348-353`
-- **Affected functions and activities:** SOC-allies, GMT-datapad, J-59
+- **Affected functions and activities:** GMT-datapad, J-59
 - **Kind:** DOWNSTREAM INTEGRATION
 - **Who and where:** GM with the Datapad open; players on Allies or Mentor
 - **Failure boundary:** The change arrives. The screen is not redrawn.
@@ -1515,6 +1517,34 @@ The form shows the checkbox "GM approves this mutation project" to the player. T
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** The project cannot then be completed (FC-129).
 
+### FC-131 (P1, CONFIRMED): Assign Existing NPC does nothing
+
+The GM presses the button on the Allies screen. No window opens and no message appears; the console shows an error.
+
+- **Done and seen:** As GM open a character's Allies screen and press Assign Existing NPC: "Cannot set property state".
+- **Where:** `scripts/apps/allies/ally-assignment-modal.js:89`
+- **Affected functions and activities:** SOC-allies
+- **Kind:** CONTROL WIRING
+- **Who and where:** GM, Allies > Companions
+- **Failure boundary:** The button reaches the code. The window fails while being built.
+- **Cause:** CONFIRMED ROOT CAUSE: the window stores its data in a property that Foundry V13 windows expose as read-only.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** This is the only window class found that assigns that property.
+
+### FC-132 (P1, CONFIRMED): Faction, base and organization names cannot be saved
+
+Type a name and press Save. The record is renamed "Unnamed Faction", "Unnamed Base" or "Unnamed Organization" and the screen says it was saved. Notes are kept.
+
+- **Done and seen:** Add a base, type a name and notes, Save: the stored name is "Unnamed Base".
+- **Where:** `templates/shell/partials/surface-allies-faction-card.hbs:7`, `scripts/ui/shell/AlliesSurfaceController.js:470-490`, `scripts/ui/shell/AlliesSurfaceController.js:584`
+- **Affected functions and activities:** SOC-allies
+- **Kind:** STATE MUTATION
+- **Who and where:** Player and GM, Allies screen
+- **Failure boundary:** The form is read. The name box is read under a different field name.
+- **Cause:** CONFIRMED ROOT CAUSE: the boxes are named factionName, baseName and organizationName; the save code reads a field called name.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** The other fields were not each compared.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -1536,4 +1566,4 @@ The form shows the checkbox "GM approves this mutation project" to the player. T
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097, FC-130 |
 | RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115, FC-127, FC-129 |
 | RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108, FC-124 |
-| RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094, FC-125 |
+| RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094, FC-125, FC-131, FC-132 |
