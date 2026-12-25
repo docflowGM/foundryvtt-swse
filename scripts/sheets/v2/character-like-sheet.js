@@ -2197,6 +2197,12 @@ const forcePoints = [];
 
     const finalContext = {
       ...context,
+      // FC-107/035/103/128: the shared sheet context strips `actor` and `flags`; templates
+      // read these specific plain values instead of the live Document.
+      flags: { 'foundryvtt-swse': foundry.utils.deepClone(actor?.flags?.['foundryvtt-swse'] ?? {}) },
+      actorName: actor?.name ?? '',
+      actorImg: actor?.img ?? '',
+      actorType: actor?.type ?? '',
       _sheetContractVersion,
       _panels: {
         health: true,
