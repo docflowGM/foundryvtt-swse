@@ -101,6 +101,14 @@ await act('J5', 'job-xp-payout', { requestId: 'x1' });
 await act('J5', 'job-xp-payout', { requestId: 'x2' });
 if (xpWrites.length === 0) console.log('  (XP engine not enabled under shim; XP write assertion skipped)');
 else assert.equal(xpWrites.length, 1, 'XP pays once per entitlement');
+// Cross-client: a second GM client whose stored thread is stale (entitlement not yet recorded) still cannot double-pay, because the actor carries the marker.
+const markerActor = { id: 'M1', name: 'M', system: { xp: { total: 0 } }, flags: {} };
+ActorEngine.updateActor = async (a, patch) => { xpWrites.push(patch); a.system.xp.total = patch['system.xp.total']; a.flags['foundryvtt-swse'] = { xpSettlements: { ...(a.flags['foundryvtt-swse']?.xpSettlements ?? {}), k: 1 } }; return true; };
+const { applyXP } = await import('/systems/foundryvtt-swse/scripts/engine/progression/xp-engine.js');
+const w0 = xpWrites.length;
+await applyXP(markerActor, 100, { idempotencyKey: 'k' });
+const dup = await applyXP(markerActor, 100, { idempotencyKey: 'k' });
+if (xpWrites.length > w0) { assert.equal(xpWrites.length, w0 + 1, 'same key writes once'); assert.equal(dup.duplicate, true); assert.ok(Object.keys(xpWrites[w0]).some((k) => k.startsWith('flags.foundryvtt-swse.xpSettlements.')), 'marker rides the same update'); }
 console.log('  [5] FC-063 XP OK');
 
 // ---- Paid only after recorded settlement.

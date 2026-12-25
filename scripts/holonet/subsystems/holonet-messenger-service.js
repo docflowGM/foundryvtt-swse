@@ -5435,7 +5435,7 @@ export class HolonetMessengerService {
       context: { rewardType: 'xp', payoutMode: mode, amount: value, perActorAmount, recipientCount: actors.length, requesterId },
       operation: async () => {
         for (const actor of actors) {
-          const result = await applyXP(actor, perActorAmount);
+          const result = await applyXP(actor, perActorAmount, { idempotencyKey: payoutOccurrenceId ? this._payoutIdempotencyKey(thread, payoutOccurrenceId, `actor:${actor.id}`) : null });
           if (!result) throw new Error(`XP payout failed for ${actor.name}`);
         }
         return { success: true, actors: actors.length, perActorAmount };
