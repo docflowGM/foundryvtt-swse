@@ -174,3 +174,18 @@ export function resolveProgressionAction(actor) {
   if (r.route === 'review') return { surfaceId: 'review', label: 'Review Character Record', resolution: r };
   return { surfaceId: 'chargen', label: r.ledger?.level > 0 || r.problems.includes('OPEN_CHARGEN_SESSION') ? 'Continue Character Creation' : 'Chargen', resolution: r };
 }
+
+/**
+ * FC-145: decide what dropping a class item on an actor sheet does. A class drop never grants a level; it enters the
+ * normal Level Up workflow, which owns XP, eligibility, permissions and finalization. If Level Up is unavailable the
+ * drop is refused and the actor is left unchanged.
+ *   -> { action: 'open-levelup', surfaceId: 'progression' }
+ *   -> { action: 'refuse', message }
+ */
+export function resolveClassDropAction(actor, { user = globalThis.game?.user } = {}) {
+  const canEdit = actor?.isOwner === true || user?.isGM === true;
+  if (!canEdit) return { action: 'refuse', message: 'You do not have permission to level up this character.' };
+  const eligibility = assertLevelUpEligible(actor);
+  if (!eligibility.ok) return { action: 'refuse', message: eligibility.message };
+  return { action: 'open-levelup', surfaceId: 'progression' };
+}

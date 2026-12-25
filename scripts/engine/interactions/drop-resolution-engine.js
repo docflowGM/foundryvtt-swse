@@ -110,6 +110,22 @@ export class DropResolutionEngine {
   }
 
   /**
+   * True when `item` is an embedded Item whose parent is `actor` (a same-sheet drop).
+   * World items and compendium documents have no Actor parent and are never "owned".
+   *
+   * @param {Actor} actor
+   * @param {Item} item
+   * @returns {boolean}
+   */
+  static isOwnedByActor(actor, item) {
+    const parent = item?.parent;
+    if (!actor || !parent || parent.documentName !== 'Actor') return false;
+    if (parent === actor) return true;
+    if (parent.uuid && actor.uuid) return parent.uuid === actor.uuid;
+    return !!parent.id && parent.id === actor.id;
+  }
+
+  /**
    * Normalize drop from compendium pack or UUID
    *
    * @private
@@ -169,6 +185,13 @@ export class DropResolutionEngine {
    */
   static _handleItemDrop(actor, item, context = {}) {
     const itemType = item.type;
+
+    // FC-146: an item already owned by this actor dropped back onto its own sheet is a no-op, never a copy.
+    // Cross-actor drops (a different parent) keep their existing semantics.
+    if (this.isOwnedByActor(actor, item)) {
+      console.debug(`Drop skipped: "${item.name}" is already owned by this actor`);
+      return null;
+    }
 
     // Route to handler by type
     const handler = DROP_RULES[itemType];
@@ -412,118 +435,14 @@ function handleSpecies(actor, item) {
 }
 
 /**
- * Handle class drop: add 1 level of the dropped class to the actor.
- * - If the actor already has that class item, increments its system.level.
- * - If not, creates a new class item at level 1.
- * - Increments system.level and updates system.progression.classLevels.
+ * Handle class drop: never grants a level (FC-145).
+ * A class gains levels only through the Level Up workflow (ProgressionShell -> ProgressionFinalizer -> ActorEngine),
+ * which enforces XP, eligibility, permissions and the HP/feat/talent/skill choices. The sheet intercepts class drops
+ * and opens Level Up (see resolveClassDropAction); this handler refuses so no other caller can write class levels.
  */
 function handleClass(actor, item) {
-  const className = item.name ?? item.system?.class_name ?? item.system?.name ?? '';
-  const classKey = _normalizeKey(className);
-  const classId = _normalizeKey(item.system?.classId ?? item.system?.id ?? className) || classKey;
-  if (!className) {
-    console.warn('Drop rejected: class item has no name');
-    return null;
-  }
-
-  const existingClassLevels = Array.isArray(actor.system?.progression?.classLevels)
-    ? actor.system.progression.classLevels
-    : [];
-  const matchingProgressionEntries = existingClassLevels.filter(entry =>
-    _normalizeKey(entry?.class) === classKey || _normalizeKey(entry?.classId) === classId
-  );
-  const existingProgressionEntry = matchingProgressionEntries[0] ?? null;
-
-  const currentLevel = Math.max(
-    Number(actor.system?.level ?? 0) || 0,
-    existingClassLevels.reduce((sum, entry) => sum + (Number(entry?.level ?? 0) || 0), 0),
-    1
-  );
-  const newLevel = currentLevel + 1;
-
-  // Find existing class item on the actor by stable semantic identity. Do not
-  // key primarily on dropped compendium document IDs; they differ from owned IDs
-  // and can create duplicate "Jedi 3 / Jedi 4" style tracks.
-  const existingClassItem = actor.items.find(i =>
-    i.type === 'class' && (
-      _normalizeKey(i.system?.classId) === classId ||
-      _normalizeKey(i.name) === classKey
-    )
-  );
-
-  const existingClassLevel = Math.max(
-    Number(existingClassItem?.system?.level ?? 0) || 0,
-    ...matchingProgressionEntries.map(entry => Number(entry?.level ?? 0) || 0),
-    0
-  );
-  const newClassLevel = existingClassLevel + 1;
-
-  const updatedClassLevels = (() => {
-    const replacement = {
-      ...(existingProgressionEntry ?? {}),
-      class: existingProgressionEntry?.class || className,
-      classId: existingProgressionEntry?.classId || classId,
-      level: newClassLevel
-    };
-    const rows = [];
-    let inserted = false;
-    for (const entry of existingClassLevels) {
-      const matches = _normalizeKey(entry?.class) === classKey || _normalizeKey(entry?.classId) === classId;
-      if (!matches) {
-        rows.push(entry);
-        continue;
-      }
-      // Collapse duplicate rows for the same class into one canonical row.
-      if (!inserted) {
-        rows.push(replacement);
-        inserted = true;
-      }
-    }
-    if (!inserted) rows.push(replacement);
-    return rows;
-  })();
-
-  const mutationPlan = {
-    update: {
-      'system.level': newLevel,
-      'system.progression.classLevels': updatedClassLevels,
-      'system.progression.lastLeveledClass': {
-        characterLevel: newLevel,
-        classId,
-        className,
-        classLevel: newClassLevel,
-        timestamp: new Date().toISOString()
-      }
-    }
-  };
-
-  if (existingClassItem) {
-    mutationPlan.updateEmbedded = [{
-      _id: existingClassItem.id,
-      update: {
-        'system.level': newClassLevel,
-        'system.classId': existingClassItem.system?.classId || classId
-      }
-    }];
-  } else {
-    const source = item.toObject?.() ?? item;
-    mutationPlan.createEmbedded = [{
-      type: 'Item',
-      data: {
-        ...source,
-        system: {
-          ...(source.system ?? {}),
-          level: 1,
-          classId
-        }
-      }
-    }];
-  }
-
-  return {
-    mutationPlan,
-    uiTargetTab: 'overview'
-  };
+  console.debug(`Drop refused: class "${item?.name}" is gained through Level Up, not by dropping the item`);
+  return null;
 }
 
 /**
