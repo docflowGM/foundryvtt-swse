@@ -63,7 +63,8 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-135 | P1 | CONFIRMED | A system can never be removed from a droid, or from a ship on the older path, and the refund can still be paid | 0 | Fix |
 | FC-136 | P1 | CONFIRMED | Species abilities on the Combat tab open a weapon attack instead of the ability | 0 | Fix |
 | FC-138 | P1 | CONFIRMED | One click in the Alchemy window runs many times, doubling with every redraw | 0 | Fix |
-| FC-140 | P1 | CONFIRMED | The GM cannot change a job's status, and a player's Accept is reported as done | 0 | Fix |
+| FC-140 | P1 | CONFIRMED | The GM cannot change a job's status by hand | 0 | Fix |
+| FC-143 | P1 | CONFIRMED | Reset deletes every item, then fails and leaves the rest of the character | 0 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -130,7 +131,8 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-137 | P2 | CONFIRMED | Alchemy offers armor, shields and medpacs as melee weapons | 0 | Fix |
 | FC-139 | P2 | CONFIRMED | Rapid Alchemy from the Alchemy screen gives no attack bonus | 0 | Fix |
 | FC-141 | P2 | CONFIRMED | Improved Damage Threshold and Force Boon count twice when added to a character | 0 | Fix |
-| FC-142 | P2 | CONFIRMED | A newly installed ship weapon can be fired only at a target on a map, and a refusal is announced as a shot | 0 | Fix |
+| FC-142 | P2 | CONFIRMED | Ship weapons can be fired only at a target on a map, and a refusal is announced as a shot | 0 | Fix |
+| FC-144 | P2 | CONFIRMED | The Store makes every published droid Medium | 0 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -1653,23 +1655,23 @@ The screen reports an active mechanical working. With a vibroblade the attack st
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** The talent's own Combat tab action was not run.
 
-### FC-140 (P1, CONFIRMED): The GM cannot change a job's status, and a player's Accept is reported as done
+### FC-140 (P1, CONFIRMED): The GM cannot change a job's status by hand
 
-Pressing Mark Claimed on the Job Board changes nothing and shows no message; the job stays Open. Setting it to complete or paid through the same service fails the same way. A player's Accept and Submit report success while the job stays Open.
+Pressing Mark Claimed on the Job Board changes nothing and shows no message; the job stays Open. Setting it to complete or paid through the same service fails the same way. Approving the job's objective is a different path and does move the job to Ready to Pay.
 
 - **Done and seen:** Post a contract, open it on the Job Board, press Mark Claimed. Console: allowStatusOverride is not defined.
 - **Where:** `scripts/holonet/subsystems/holonet-messenger-service.js:4423`, `scripts/holonet/subsystems/holonet-messenger-service.js:4682`, `scripts/ui/shell/gm/controllers/GMJobBoardSurfaceController.js:1113-1126`
 - **Affected functions and activities:** SOC-jobs
 - **Kind:** ENGINE EXECUTION
-- **Who and where:** GM on the Job Board; players in Messenger
+- **Who and where:** GM on the Job Board: Claimed, Active, Paid, Failed, Archived and the override
 - **Failure boundary:** The press reaches the service. It stops on the line that hands over the new status.
 - **Cause:** CONFIRMED ROOT CAUSE: the GM-side function reads allowStatusOverride, a name it never receives, so it fails every time.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** The button was pressed by the test while hidden by another tab. Approving objectives uses a different path and works (see FC-062).
+- **Still to examine:** Repeated with real clicks on visible buttons: open the job, Open Dossier, Control, Mark Claimed, then the override. Both fail in the service; the buttons themselves work. The player's screen offers no Accept button.
 
 ### FC-141 (P2, CONFIRMED): Improved Damage Threshold and Force Boon count twice when added to a character
 
-Adding Improved Damage Threshold raises the threshold by 10 where its text says 5. Force Boon's bonus is worked out as 6 where its text says 3. It stays wrong after a reload. A character who arrives with the feat already on it is right.
+Adding Improved Damage Threshold raises the threshold by 10 where its text says 5. Force Boon's bonus becomes 6 where its text says 3: after the next level-up the Force Point maximum was 14 instead of 11. It stays wrong after a reload. A character who arrives with the feat already on it is right.
 
 - **Done and seen:** Note the damage threshold, add Improved Damage Threshold: 18 becomes 28.
 - **Where:** `scripts/engine/feats/defense-avoidance-feat-normalization-hooks.js:72-90`, `scripts/engine/feats/force-point-feat-normalization-hooks.js:35`, `scripts/engine/feats/meta-resource-feat-resolver.js:161`, `scripts/engine/feats/meta-resource-feat-resolver.js:220`
@@ -1679,21 +1681,49 @@ Adding Improved Damage Threshold raises the threshold by 10 where its text says 
 - **Failure boundary:** The feat is added correctly. A second copy of its rule is then written into it.
 - **Cause:** CONFIRMED ROOT CAUSE: a clean-up step for older feats adds the rule without noticing that the published feat already has it.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** All 353 feats were added and compared. Strong in the Force and Fight Through Pain also get a second copy, but theirs sets a value and does no harm. Whether the Force Points a level-up grants use the doubled number was not run. Talents were not compared.
+- **Still to examine:** All 353 feats were added and compared. Strong in the Force and Fight Through Pain also get a second copy, but theirs sets a value and does no harm. All 1,187 talents were compared too, and none gets a second copy. Picking one of these feats inside a level-up or in character creation was not reached; those paths add the feat the same way, so the same result is likely.
 
-### FC-142 (P2, CONFIRMED): A newly installed ship weapon can be fired only at a target on a map, and a refusal is announced as a shot
+### FC-142 (P2, CONFIRMED): Ship weapons can be fired only at a target on a map, and a refusal is announced as a shot
 
-Without a target, or without both ships placed on a map, Fire Weapon is refused with an internal code: TARGET_UNRESOLVED or TARGET_OUTSIDE_CERTIFIED_MOUNT_ARC. The second refusal is followed by the message that Kira fires the cannon. Published ship weapons do not have the map check by default.
+With a valid target but no tokens on a map, an added weapon is refused for its firing arc and a published weapon because the distance cannot be measured. Every refusal is followed by the message that the weapon was fired. With both on a map each fires; an added forward weapon is rightly refused at a target behind.
 
 - **Done and seen:** Install a light laser cannon, assign a gunner, target an NPC, press Fire Weapon.
 - **Where:** `scripts/domain/vehicles/vehicle-attack-preflight.js:55-72`, `scripts/sheets/v2/vehicle-sheet/crew-skill-router.js:181`, `scripts/sheets/v2/vehicle-sheet/crew-skill-router.js:201`
 - **Affected functions and activities:** none recorded
 - **Kind:** VALIDATION
-- **Who and where:** Player and GM, weapons added through the installation service
-- **Failure boundary:** The weapon, gunner and target are accepted. The firing arc is then measured from map positions that do not exist.
-- **Cause:** CONFIRMED ROOT CAUSE: an installed mount must pass a map arc check, with no way for the table to declare it, and the message does not look at the result.
+- **Who and where:** Player and GM; weapons added later and published weapons
+- **Failure boundary:** The weapon, gunner and target are accepted. The arc or distance is then measured from map positions that do not exist.
+- **Cause:** CONFIRMED ROOT CAUSE: arc and range are read only from map tokens, with no way for the table to declare them, and the message does not look at the result.
 - **Evidence:** BEHAVIORALLY_REPRODUCED
-- **Still to examine:** Not tried with both ships on a map. The project policy of 2026-12-05 allows play without a map; whether installed weapons should follow it is the owner's call.
+- **Still to examine:** This conflicts with the project policy of 2026-12-05, which the owner confirms applies here. Being refused with no target at all is a separate matter and is not counted as a defect. The map was simulated.
+
+### FC-143 (P1, CONFIRMED): Reset deletes every item, then fails and leaves the rest of the character
+
+Pressing Reset and confirming deletes all items: a character went from 14 to 0. The rest of the reset is then refused, so level, credits, hit points and abilities stay. The items are still gone after a reload, and character creation does not open.
+
+- **Done and seen:** On a spare character press Reset, then Yes. The error begins "Reset failed: [MUTATION BOUNDARY VIOLATION]".
+- **Where:** `scripts/sheets/v2/actor-sheet-base.js:1895-1943`
+- **Affected functions and activities:** CHR-resume
+- **Kind:** STATE MUTATION
+- **Who and where:** Player and GM, characters and droids
+- **Failure boundary:** The items are deleted first and saved. The system then refuses its own next save.
+- **Cause:** CONFIRMED ROOT CAUSE: the reset replaces whole blocks of character data, which the save guard forbids for this caller, and nothing puts the items back.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** The window does warn that everything will be deleted. Followers and NPCs do not show the button.
+
+### FC-144 (P2, CONFIRMED): The Store makes every published droid Medium
+
+Published droids carry no size field, and the Store fills in Medium without asking. An R5 astromech bought there is Medium. Of 194 published droids, 47 name a size in their own text, and 20 of those are Small, Large or Huge. Size sets which systems fit and what they cost.
+
+- **Done and seen:** Buy an astromech and look at its size.
+- **Where:** `scripts/domain/droids/stock-droid-normalizer.js:113`, `scripts/domain/droids/stock-droid-normalizer.js:289`, `scripts/engine/import/stock-droid-importer-engine.js:202`
+- **Affected functions and activities:** none recorded
+- **Kind:** RULES RESOLUTION
+- **Who and where:** Anyone buying a published droid, and the GM import code, which has the same default
+- **Failure boundary:** The missing size is noticed. A guess is then saved as if it were published.
+- **Cause:** CONFIRMED ROOT CAUSE: the step that prepares stock droids falls back to Medium.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Dragging a droid from the compendium does the opposite: the Garage sees no size and offers nothing (FC-028). The printed sizes were not checked against the books.
 
 ## Shared causes
 
@@ -1713,7 +1743,7 @@ Without a target, or without both ships placed on a map, Fire Weapon is refused 
 | RC-12 Code calls or reads something that does not exist | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088, FC-140 |
 | RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118, FC-120, FC-123, FC-126, FC-139 |
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068, FC-119, FC-122, FC-133 |
-| RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097, FC-130, FC-142 |
-| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115, FC-127, FC-129, FC-135, FC-141 |
+| RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097, FC-130, FC-142, FC-144 |
+| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115, FC-127, FC-129, FC-135, FC-141, FC-143 |
 | RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108, FC-124, FC-134 |
 | RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094, FC-125, FC-131, FC-132, FC-136, FC-137, FC-138 |

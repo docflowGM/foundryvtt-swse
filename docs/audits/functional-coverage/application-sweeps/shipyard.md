@@ -70,3 +70,16 @@ Still open: that uninstall; crew and weapons after an installation; the five com
 - **Firing an added weapon** needs both ships on a map (FC-142).
 
 Still open: firing with both ships on a map; other crew stations after an installation.
+
+## Fourth pass
+
+Fire Weapon, player and GM for an added weapon, GM for a published one:
+
+| Situation | Added weapon | Published weapon |
+|---|---|---|
+| No target | Refused | Refused |
+| Target, no map | Refused: arc | Refused: distance |
+| Map, target ahead | Fires | Fires |
+| Map, target behind | Refused, correct for a forward mount | Fires |
+
+Every refusal is followed by a message that the weapon was fired (FC-142).

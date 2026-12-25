@@ -11,7 +11,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | ID | Function | Level | Status | What was seen | Still open | Findings | Journeys |
 |---|---|---|---|---|---|---|---|
 | CHR-open | Start character creation | 3 | DEFECT_CONFIRMED | Home > Training opens character creation for a player. | Opens player creation for followers too. | FC-004, FC-043 | J-01 |
-| CHR-resume | Resume or restart an unfinished draft | 3 | INTEGRATION_SUPPORTED | Draft reopened at the same step, also in a fresh client after the first one closed halfway. |  |  | J-02 |
+| CHR-resume | Resume or restart an unfinished draft | 3 | DEFECT_CONFIRMED | Draft reopened at the same step, also in a fresh client after the first one closed halfway. | Reset deletes the items and then fails. | FC-143 | J-02 |
 | CHR-navigate | Move between steps and steer the browser panels | 3 | DEFECT_CONFIRMED | All 11 steps walked with Next, from opening to summary. | Skills allows Next with training left. | FC-046 | J-01 |
 | CHR-species | Choose species, variant and Near-Human traits | 3 | DEFECT_CONFIRMED | Species chosen and present after reload. | Console reports a missing item on each redraw. Near-Human cannot be finished. | FC-080 | J-01 |
 | CHR-attributes | Set ability scores | 3 | DEFECT_CONFIRMED | Scores assigned and locked, kept after reload. A Republic Clone gets its fixed array. | Roll for Attributes never appears on the sheet. There is no button to ask the GM for another method. | FC-046, FC-103, FC-109 | J-01 |

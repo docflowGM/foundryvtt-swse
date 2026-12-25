@@ -1,12 +1,12 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `fca321e439983629…` → `8ef38646595235a3…`
+Previous source tree `8ef38646595235a3…` → `82be318fbcec886b…`
 
 | Change | Count |
 |---|---:|
 | Files added | 0 |
 | Files removed | 0 |
-| Files modified | 27 |
+| Files modified | 25 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
 | Dependency edges added / removed | 0 / 0 |
@@ -16,8 +16,8 @@ Previous source tree `fca321e439983629…` → `8ef38646595235a3…`
 
 - `docs/audits/functional-coverage/README.md`
 - `docs/audits/functional-coverage/application-sweep-summary.md`
-- `docs/audits/functional-coverage/application-sweeps/alchemy.md`
 - `docs/audits/functional-coverage/application-sweeps/allies-factions.md`
+- `docs/audits/functional-coverage/application-sweeps/character-sheet.md`
 - `docs/audits/functional-coverage/application-sweeps/droid-garage.md`
 - `docs/audits/functional-coverage/application-sweeps/progression.md`
 - `docs/audits/functional-coverage/application-sweeps/shipyard.md`
@@ -33,11 +33,9 @@ Previous source tree `fca321e439983629…` → `8ef38646595235a3…`
 - `docs/audits/functional-coverage/lifecycle-certification-summary.md`
 - `docs/audits/functional-coverage/lifecycle-defects.md`
 - `docs/audits/functional-coverage/lifecycle-live-test-plan.md`
-- `docs/audits/functional-coverage/lifecycle-traces/progression.md`
-- `docs/audits/functional-coverage/lifecycle-traces/social.md`
+- `docs/audits/functional-coverage/lifecycle-traces/chargen.md`
 - `docs/audits/functional-coverage/player-journey-cross-system-gaps.md`
 - `docs/audits/functional-coverage/player-journey-registry.json`
-- `tools/functional-coverage/audit-reports.mjs`
 - `tools/functional-coverage/certification.mjs`
 - `tools/functional-coverage/findings-phase3.mjs`
 - `tools/functional-coverage/journeys.mjs`

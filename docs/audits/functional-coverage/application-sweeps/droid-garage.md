@@ -48,3 +48,17 @@ Still open: a droid finished in character creation, which is not possible today 
 ## Third pass
 
 - **As its own window**, Install cancels itself after one redraw (FC-138). Nothing opens it that way today.
+
+## Fourth pass
+
+How a droid gets its size:
+
+| How it is made | Size saved | Systems offered of 112 |
+|---|---|---|
+| Dragged from the compendium | Medium in one field, blank in the one the Garage reads | 0 (FC-028) |
+| Bought through the Store | Medium, always (FC-144) | 42 |
+| Custom droid from the Store | The size chosen by the builder | 42 |
+| Character creation | Cannot be finished (FC-051) | none |
+| Importer code | Medium by default; not run | none |
+
+The Store's Medium is a guess, not a published fact. That is why a Store droid "works" where the same droid from the compendium does not.

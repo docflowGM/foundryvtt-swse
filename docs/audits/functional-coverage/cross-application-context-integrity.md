@@ -118,3 +118,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-204 | character | owning player | character | character | Yes |
 | C-217 | published ship | GM | owner | ship | Yes |
 | C-218 | character | owning player | character | character | Yes |
+| C-220 | party | GM | the job | character | Yes |
+| C-222 | character | owning player | character | character | Yes |
+| C-223 | character | owning player | character | character | Yes |

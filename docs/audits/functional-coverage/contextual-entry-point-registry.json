@@ -5354,18 +5354,20 @@
    "contextId": "C-176",
    "journeyId": "J-02",
    "actorType": "droid",
-   "actingUserRole": "owning player",
+   "actingUserRole": "owning player and GM",
    "entryApplication": "Sheet",
    "entryControl": "Reset",
-   "launchedApplication": "Creation steps",
+   "launchedApplication": "None",
    "payingActor": "",
    "receivingActor": "droid",
    "requiredPermissions": "Owner",
-   "completionStatus": "UNKNOWN",
-   "evidenceLevel": 2,
-   "actualFinalState": "Offered on the sheet; not run",
-   "defectKinds": "",
-   "confirmedBlockers": [],
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "All items deleted, then refused; nothing else is reset",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-143"
+   ],
    "executedThrough": "UI",
    "canonicalWorkflow": "Stop creation and come back later",
    "transactionAuthority": [
@@ -5374,7 +5376,9 @@
    "expectedFinalState": "The same draft reopens at the same step",
    "requiredApproval": "None",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
-   "reproductionSteps": []
+   "reproductionSteps": [
+    "On a spare character press Reset, then Yes. The error begins \"Reset failed: [MUTATION BOUNDARY VIOLATION]\"."
+   ]
   },
   {
    "contextId": "C-177",
@@ -5735,9 +5739,9 @@
    "payingActor": "",
    "receivingActor": "follower",
    "requiredPermissions": "Owner",
-   "completionStatus": "UNKNOWN",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
    "evidenceLevel": 3,
-   "actualFinalState": "Worn and saved; Reflex stayed 17. Whether it should rise for a follower was not established",
+   "actualFinalState": "Worn. Reflex stays 17 because level 5 beats armor +4, as the sheet works it out",
    "defectKinds": "",
    "confirmedBlockers": [],
    "executedThrough": "UI",
@@ -6214,9 +6218,9 @@
    "payingActor": "",
    "receivingActor": "recipient",
    "requiredPermissions": "Owner",
-   "completionStatus": "UNKNOWN",
-   "evidenceLevel": 2,
-   "actualFinalState": "Opens as that actor; sending not run",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Sent and stored under that actor's name",
    "defectKinds": "",
    "confirmedBlockers": [],
    "executedThrough": "UI",
@@ -6241,9 +6245,9 @@
    "payingActor": "",
    "receivingActor": "recipient",
    "requiredPermissions": "Owner",
-   "completionStatus": "UNKNOWN",
-   "evidenceLevel": 2,
-   "actualFinalState": "Opens as that actor; sending not run",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Sent and stored under that actor's name",
    "defectKinds": "",
    "confirmedBlockers": [],
    "executedThrough": "UI",
@@ -6268,9 +6272,9 @@
    "payingActor": "",
    "receivingActor": "recipient",
    "requiredPermissions": "Owner",
-   "completionStatus": "UNKNOWN",
-   "evidenceLevel": 2,
-   "actualFinalState": "Opens as that actor; sending not run",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Sent and stored under that actor's name",
    "defectKinds": "",
    "confirmedBlockers": [],
    "executedThrough": "UI",
@@ -6571,6 +6575,213 @@
    ],
    "expectedFinalState": "Paid once, item delivered, receipt written",
    "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-219",
+   "journeyId": "J-02",
+   "actorType": "character",
+   "actingUserRole": "owning player and GM",
+   "entryApplication": "Sheet",
+   "entryControl": "Reset",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "14 items deleted, then refused; still gone after a reload",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-143"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Stop creation and come back later",
+   "transactionAuthority": [
+    "scripts/apps/progression-framework/shell/chargen-persistence.js"
+   ],
+   "expectedFinalState": "The same draft reopens at the same step",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "On a spare character press Reset, then Yes. The error begins \"Reset failed: [MUTATION BOUNDARY VIOLATION]\"."
+   ]
+  },
+  {
+   "contextId": "C-220",
+   "journeyId": "J-54",
+   "actorType": "party",
+   "actingUserRole": "GM",
+   "entryApplication": "Datapad > Job Board",
+   "entryControl": "Submit, Approve, Distribute Credits",
+   "launchedApplication": "Dossier, Settlement",
+   "payingActor": "the job",
+   "receivingActor": "character",
+   "requiredPermissions": "GM",
+   "completionStatus": "BROKEN_TRANSACTION",
+   "evidenceLevel": 3,
+   "actualFinalState": "Reaches Ready to Pay and pays 500; a second press pays 500 again",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-063"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Take a job and get paid",
+   "transactionAuthority": [
+    "scripts/ui/shell/gm/GMJobBoardSurfaceService.js"
+   ],
+   "expectedFinalState": "Objectives approved, credits paid once",
+   "requiredApproval": "GM approval works",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Distribute 2,500 twice: 5,000, 7,500, 10,000. Legacy Direct Pay: 12,500. Award 500 experience twice: 1,000."
+   ]
+  },
+  {
+   "contextId": "C-221",
+   "journeyId": "J-54",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Messenger > Jobs",
+   "entryControl": "Submit objective",
+   "launchedApplication": "Job detail",
+   "payingActor": "",
+   "receivingActor": "GM",
+   "requiredPermissions": "Player",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Works once the hidden job card is made visible",
+   "defectKinds": "",
+   "confirmedBlockers": [
+    "FC-026"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Take a job and get paid",
+   "transactionAuthority": [
+    "scripts/ui/shell/gm/GMJobBoardSurfaceService.js"
+   ],
+   "expectedFinalState": "Objectives approved, credits paid once",
+   "requiredApproval": "GM approval works",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear."
+   ]
+  },
+  {
+   "contextId": "C-222",
+   "journeyId": "J-47",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Store",
+   "entryControl": "Item the GM marked as needing approval",
+   "launchedApplication": "Store in the sheet",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "GM approval",
+   "completionStatus": "BLOCKED_BY_GM_HANDOFF",
+   "evidenceLevel": 3,
+   "actualFinalState": "Added with a note, then checkout fails: the player may not save the request",
+   "defectKinds": "CONTEXT_PERMISSION_FAILURE",
+   "confirmedBlockers": [
+    "FC-025"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Buy something that needs approval",
+   "transactionAuthority": [
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/ui/shell/gm/GMApprovalOperationsService.js"
+   ],
+   "expectedFinalState": "GM approves, item delivered",
+   "requiredApproval": "Request is not delivered",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Player sells an item with GM approval on: no request is stored and no message appears. With Modify World Settings granted, the GM can approve or deny it and the receipt is correct."
+   ]
+  },
+  {
+   "contextId": "C-223",
+   "journeyId": "J-46",
+   "actorType": "character",
+   "actingUserRole": "owning player",
+   "entryApplication": "Store",
+   "entryControl": "Buy with a discount or category markup",
+   "launchedApplication": "Store in the sheet",
+   "payingActor": "character",
+   "receivingActor": "character",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "15 credits becomes 12 at 20% off, and 30 at +100% on weapons",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Buy equipment",
+   "transactionAuthority": [
+    "scripts/ui/shell/StoreSurfaceController.js",
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/chat/store-receipt-chat.js"
+   ],
+   "expectedFinalState": "Paid once, item delivered, receipt written",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": []
+  },
+  {
+   "contextId": "C-224",
+   "journeyId": "J-37",
+   "actorType": "ship with a published weapon",
+   "actingUserRole": "GM",
+   "entryApplication": "Vehicle > Operations",
+   "entryControl": "Fire Weapon",
+   "launchedApplication": "None",
+   "payingActor": "",
+   "receivingActor": "target",
+   "requiredPermissions": "GM",
+   "completionStatus": "PARTIALLY_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Fires with both on a map; refused without one though the screen says it fired",
+   "defectKinds": "CONTEXT_FINALIZATION_MISSING",
+   "confirmedBlockers": [
+    "FC-142"
+   ],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Crew a ship and act from a station",
+   "transactionAuthority": [
+    "scripts/engine/crew/vehicle-crew-assignment-service.js",
+    "scripts/engine/crew/vehicle-crew-action-catalog.js",
+    "scripts/engine/crew/vehicle-custom-station-service.js"
+   ],
+   "expectedFinalState": "Station held and its action affects the fight",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Install a light laser cannon, assign a gunner, target an NPC, press Fire Weapon."
+   ]
+  },
+  {
+   "contextId": "C-225",
+   "journeyId": "J-16",
+   "actorType": "follower",
+   "actingUserRole": "owning player",
+   "entryApplication": "Combat tab, in a fight",
+   "entryControl": "Unarmed",
+   "launchedApplication": "Attack card",
+   "payingActor": "",
+   "receivingActor": "target",
+   "requiredPermissions": "Owner",
+   "completionStatus": "INTEGRATION_VERIFIED_COMPLETE",
+   "evidenceLevel": 3,
+   "actualFinalState": "Rolled on its turn",
+   "defectKinds": "",
+   "confirmedBlockers": [],
+   "executedThrough": "UI",
+   "canonicalWorkflow": "Make an unarmed attack",
+   "transactionAuthority": [
+    "scripts/engine/combat/unarmed-attack-helper.js"
+   ],
+   "expectedFinalState": "Attack, damage and hit points lost",
+   "requiredApproval": "GM applies first",
    "downstreamConsumers": "See lifecycle-cross-system-map.md",
    "reproductionSteps": []
   }

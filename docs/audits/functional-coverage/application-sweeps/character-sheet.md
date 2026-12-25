@@ -43,3 +43,7 @@ FC-002 and FC-024 (weapons cannot be drawn), FC-026 (content dropped from the sh
 - **Species abilities** open a weapon attack instead (FC-136).
 
 Still open: drag and drop between sheets, delegated control, every row instead of one per kind. The code adds no right click menus to the sheet.
+
+## Fourth pass
+
+- **Reset** deletes every item and then fails, for characters and droids (FC-143).

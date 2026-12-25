@@ -159,9 +159,11 @@ What to do, and what you will see if the finding is right. Where no steps were w
 | FC-137 | P2 | Own a jumpsuit and a medpac, open Alchemy > Combat Rites > Rapid Alchemy. | Alchemy offers armor, shields and medpacs as melee weapons |  |  |  |  |
 | FC-138 | P1 | Open Alchemy, click a category and a few targets, then Apply Rapid Alchemy once. | One click in the Alchemy window runs many times, doubling with every redraw |  |  |  |  |
 | FC-139 | P2 | Apply Rapid Alchemy to an owned vibroblade and compare the attack bonus. | Rapid Alchemy from the Alchemy screen gives no attack bonus |  |  |  |  |
-| FC-140 | P1 | Post a contract, open it on the Job Board, press Mark Claimed. Console: allowStatusOverride is not defined. | The GM cannot change a job's status, and a player's Accept is reported as done |  |  |  |  |
+| FC-140 | P1 | Post a contract, open it on the Job Board, press Mark Claimed. Console: allowStatusOverride is not defined. | The GM cannot change a job's status by hand |  |  |  |  |
 | FC-141 | P2 | Note the damage threshold, add Improved Damage Threshold: 18 becomes 28. | Improved Damage Threshold and Force Boon count twice when added to a character |  |  |  |  |
-| FC-142 | P2 | Install a light laser cannon, assign a gunner, target an NPC, press Fire Weapon. | A newly installed ship weapon can be fired only at a target on a map, and a refusal is announced as a shot |  |  |  |  |
+| FC-142 | P2 | Install a light laser cannon, assign a gunner, target an NPC, press Fire Weapon. | Ship weapons can be fired only at a target on a map, and a refusal is announced as a shot |  |  |  |  |
+| FC-143 | P1 | On a spare character press Reset, then Yes. The error begins "Reset failed: [MUTATION BOUNDARY VIOLATION]". | Reset deletes every item, then fails and leaves the rest of the character |  |  |  |  |
+| FC-144 | P2 | Buy an astromech and look at its size. | The Store makes every published droid Medium |  |  |  |  |
 
 ## Every function
 

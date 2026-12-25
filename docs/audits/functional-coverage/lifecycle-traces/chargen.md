@@ -41,8 +41,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 0 test files run its authority, 0 only read its source |
-| Still open | Live check |
-| Findings | none |
+| Still open | Reset deletes the items and then fails. |
+| Findings | FC-143 |
 
 ## CHR-navigate: Move between steps and steer the browser panels
 

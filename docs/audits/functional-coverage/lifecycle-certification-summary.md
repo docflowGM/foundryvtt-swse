@@ -12,14 +12,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Run and outcome checked (level 2) | 39 | 138 |
 | Also checked across systems (level 3) | 99 | 138 |
 | Live in Foundry (level 4) | 0 | 138 |
-| Functions where a defect was demonstrated | 91 | 138 |
-| Run with no defect found | 47 | 138 |
-| New defects, confirmed | 117 | 122 |
-| New defects, not certain until tested live | 5 | 122 |
-| Functions with a step still open | 96 | 138 |
-| Player functions without a proven finish | 92 | 121 |
+| Functions where a defect was demonstrated | 92 | 138 |
+| Run with no defect found | 46 | 138 |
+| New defects, confirmed | 119 | 124 |
+| New defects, not certain until tested live | 5 | 124 |
+| Functions with a step still open | 97 | 138 |
+| Player functions without a proven finish | 93 | 121 |
 | GM functions without a proven finish | 75 | 96 |
-| Called ready in phase 1, defect found now | 75 | 112 |
+| Called ready in phase 1, defect found now | 76 | 112 |
 | Not yet verified in Foundry | 138 | 138 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
@@ -27,6 +27,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 ## Called ready before, defective now
 
 - **CHR-open** Start character creation: FC-004, FC-043
+- **CHR-resume** Resume or restart an unfinished draft: FC-143
 - **CHR-navigate** Move between steps and steer the browser panels: FC-046
 - **CHR-species** Choose species, variant and Near-Human traits: FC-080
 - **CHR-attributes** Set ability scores: FC-046, FC-103, FC-109

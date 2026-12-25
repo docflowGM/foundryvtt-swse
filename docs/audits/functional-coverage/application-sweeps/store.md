@@ -49,3 +49,10 @@ Still open: used and restricted goods, discounts, one actor paying for another. 
 - **A grenade launcher** was bought by a player without any approval step. Whether it should need one depends on the store policy, which was not examined.
 
 Still open: used goods, the approval policy by legality, discounts, one actor paying for another.
+
+## Fourth pass
+
+- **Discount and category markup work:** 15 credits becomes 12 at 20% off, and 30 at +100% on weapons.
+- **Approval:** an item the GM marked as needing approval is added with a note, then the player's checkout fails and the GM gets no request (FC-025). The 5,000 credit threshold applies only after a separate world setting is switched on.
+- **Used goods** exist only for vehicles, which cannot be bought (FC-041).
+- **One actor paying for another:** no control for it was found; the open sheet's actor always pays.

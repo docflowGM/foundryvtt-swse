@@ -46,3 +46,12 @@ Still open: minion advancement and combat, reputation, ownership changes, Intel 
 - **Faction jobs:** the status buttons do nothing (FC-140). Run directly from Claimed to Paid, the character's standing rises by 5, the faction's own score stays at 0, and an error stops the rest (FC-062). Completing twice does not add twice.
 
 Still open: Intel and Contacts from the player's side; changing who owns a follower; minion combat in a fight.
+
+## Fourth pass
+
+- **Jobs with visible buttons only:** Submit, Approve and Distribute Credits work. A second press on Distribute pays again (FC-063). The manual status buttons fail (FC-140). With a faction, Approve gives the character +5 standing, then errors, and the faction stays at 0 (FC-062). Payment still works after that.
+- **Contacts:** a known contact shows on the player's tab, with no buttons.
+- **Followers in a fight:** an unarmed attack rolls normally.
+- **Changing a follower's owner:** no Unassign or transfer button is shown for a normal follower.
+
+Not settled: Intel released by the test did not appear in the player's locker. The test called the service directly, so this may be its own mistake; phase 3 did open Intel released through the screen.

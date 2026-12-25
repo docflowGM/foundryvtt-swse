@@ -181,7 +181,7 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-173 | Earn experience | droid | owning player | Overview tab: Add XP | New total kept, level-up offered |  |  |  |
 | C-174 | Start a fight and roll initiative | follower, NPC, ship | player or GM | Their sheets: None | Order set in the tracker |  |  |  |
 | C-175 | Stop creation and come back later | character | owning player | Home: Training tile | The same draft reopens at the same step |  |  |  |
-| C-176 | Stop creation and come back later | droid | owning player | Sheet: Reset | The same draft reopens at the same step |  |  |  |
+| C-176 | Stop creation and come back later | droid | owning player and GM | Sheet: Reset | The same draft reopens at the same step |  |  |  |
 | C-177 | Gain Force powers, techniques, secrets or maneuvers | character | owning player | Level-up: Force and maneuver steps | The new item is owned and usable |  |  |  |
 | C-178 | Spend and regain Force Points | character | owning player | Overview tab: Spend, Gain | Count correct and kept |  |  |  |
 | C-179 | Spend a Destiny Point | any | player and GM | None: None | Point spent and its effect applied |  |  |  |
@@ -224,3 +224,10 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-216 | Crew a ship and act from a station | ship with an added weapon | player and GM | Vehicle > Operations: Fire Weapon | Station held and its action affects the fight |  |  |  |
 | C-217 | Modify a starship | published ship | GM | None: the installation service run directly: Uninstall | System installed, paid for and used |  |  |  |
 | C-218 | Buy equipment | character | owning player | Store: Buy with the GM markup at 50% | Paid once, item delivered, receipt written |  |  |  |
+| C-219 | Stop creation and come back later | character | owning player and GM | Sheet: Reset | The same draft reopens at the same step |  |  |  |
+| C-220 | Take a job and get paid | party | GM | Datapad > Job Board: Submit, Approve, Distribute Credits | Objectives approved, credits paid once |  |  |  |
+| C-221 | Take a job and get paid | character | owning player | Messenger > Jobs: Submit objective | Objectives approved, credits paid once |  |  |  |
+| C-222 | Buy something that needs approval | character | owning player | Store: Item the GM marked as needing approval | GM approves, item delivered |  |  |  |
+| C-223 | Buy equipment | character | owning player | Store: Buy with a discount or category markup | Paid once, item delivered, receipt written |  |  |  |
+| C-224 | Crew a ship and act from a station | ship with a published weapon | GM | Vehicle > Operations: Fire Weapon | Station held and its action affects the fight |  |  |  |
+| C-225 | Make an unarmed attack | follower | owning player | Combat tab, in a fight: Unarmed | Attack, damage and hit points lost |  |  |  |

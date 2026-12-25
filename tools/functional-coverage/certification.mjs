@@ -12,7 +12,7 @@
  */
 export const CERTIFICATION = {
   'CHR-open': [3, '', 'Home > Training opens character creation for a player.', 'Opens player creation for followers too.', ['FC-043']],
-  'CHR-resume': [3, 'P', 'Draft reopened at the same step, also in a fresh client after the first one closed halfway.', '', []],
+  'CHR-resume': [3, 'P', 'Draft reopened at the same step, also in a fresh client after the first one closed halfway.', 'Reset deletes the items and then fails.', ['FC-143']],
   'CHR-navigate': [3, '', 'All 11 steps walked with Next, from opening to summary.', 'Skills allows Next with training left.', ['FC-046']],
   'CHR-species': [3, 'P', 'Species chosen and present after reload.', 'Console reports a missing item on each redraw. Near-Human cannot be finished.', ['FC-080']],
   'CHR-attributes': [3, 'P', 'Scores assigned and locked, kept after reload. A Republic Clone gets its fixed array.', 'Roll for Attributes never appears on the sheet. There is no button to ask the GM for another method.', ['FC-046', 'FC-103', 'FC-109']],

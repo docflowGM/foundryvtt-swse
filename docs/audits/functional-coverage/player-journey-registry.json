@@ -170,10 +170,11 @@
    "unverified": "Closing Foundry itself",
    "reproduction": [],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
-   "routeCompletion": "ALL_TESTED_ROUTES",
+   "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-175",
-    "C-176"
+    "C-176",
+    "C-219"
    ]
   },
   {
@@ -898,7 +899,8 @@
    "who": "player",
    "initialEntry": "Combat tab",
    "applications": [
-    "Roll dialog"
+    "Roll dialog",
+    "Attack card"
    ],
    "functionIds": [
     "CMB-unarmed"
@@ -908,7 +910,8 @@
    ],
    "requiredPermissions": [
     "Owner of the target",
-    "GM"
+    "GM",
+    "Owner"
    ],
    "gmParticipation": "GM applies first",
    "expectedFinalState": "Attack, damage and hit points lost",
@@ -938,7 +941,8 @@
    "routeCompletion": "SOME_ROUTES",
    "contexts": [
     "C-28",
-    "C-29"
+    "C-29",
+    "C-225"
    ]
   },
   {
@@ -2081,7 +2085,8 @@
     "C-45",
     "C-85",
     "C-110",
-    "C-216"
+    "C-216",
+    "C-224"
    ]
   },
   {
@@ -2623,7 +2628,8 @@
     "C-124",
     "C-142",
     "C-143",
-    "C-218"
+    "C-218",
+    "C-223"
    ]
   },
   {
@@ -2676,7 +2682,8 @@
    "classification": "BLOCKED_BY_GM_HANDOFF",
    "routeCompletion": "NO_ROUTE_FINISHES",
    "contexts": [
-    "C-204"
+    "C-204",
+    "C-222"
    ]
   },
   {
@@ -2967,7 +2974,7 @@
     "Open Messenger as player, then send a call to the GM: badge empty, a direct count says 5, a fresh client shows 5."
    ],
    "classification": "INTEGRATION_VERIFIED_COMPLETE",
-   "routeCompletion": "ALL_TESTED_ROUTES",
+   "routeCompletion": "ALL_RECORDED_ROUTES",
    "contexts": [
     "C-205",
     "C-206",
@@ -3038,7 +3045,8 @@
    "initialEntry": "Messenger > Jobs",
    "applications": [
     "Job detail",
-    "Payout Queue"
+    "Payout Queue",
+    "Dossier, Settlement"
    ],
    "functionIds": [
     "SOC-jobs"
@@ -3086,7 +3094,9 @@
     "C-66",
     "C-67",
     "C-213",
-    "C-214"
+    "C-214",
+    "C-220",
+    "C-221"
    ]
   },
   {

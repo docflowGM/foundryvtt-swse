@@ -57,3 +57,7 @@ Still open: illegal feat and talent picks; using each new grant.
 - **Improved Defenses and Martial Arts I** change defenses. Toughness changed no hit points when added on its own; level-up was not used for that check.
 
 Still open: illegal feat and talent picks; talents compared the same way.
+
+## Fourth pass
+
+- **Talents:** all 1,187 were added and compared; none doubles. Force Boon's doubling reaches real play: 14 Force Points instead of 11 after the next level (FC-141).
