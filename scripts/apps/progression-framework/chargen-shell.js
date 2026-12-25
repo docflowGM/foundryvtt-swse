@@ -115,9 +115,7 @@ export class ChargenShell extends ProgressionShell {
     const canUseUnified = RolloutSettings.shouldUseUnifiedProgressionByDefault();
 
     if (!canUseUnified) {
-      const reason = rolloutMode === 'legacy-fallback'
-        ? 'Legacy fallback mode: unified chargen disabled. Use legacy chargen instead.'
-        : `Unified chargen not available in "${rolloutMode}" mode.`;
+      const reason = `Unified chargen not available in "${rolloutMode}" mode.`;
 
       console.warn(`[ChargenShell] ${reason}`);
       ui.notifications.warn(reason);

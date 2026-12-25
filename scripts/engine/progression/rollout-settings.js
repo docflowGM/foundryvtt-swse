@@ -19,6 +19,11 @@
 import { swseLogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 import { HouseRuleService } from '/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js';
 
+/** Modes that still exist. 'gm-opt-in' and 'legacy-fallback' were retired (FC-004): no legacy path remains behind them. */
+const ROLLOUT_MODES = ['internal', 'beta', 'default'];
+const RETIRED_ROLLOUT_MODES = ['gm-opt-in', 'legacy-fallback'];
+const ROLLOUT_MODE_FALLBACK = 'beta';
+
 export class RolloutSettings {
   /**
    * Initialize all rollout settings.
@@ -37,10 +42,8 @@ export class RolloutSettings {
       type: String,
       choices: {
         'internal': 'Internal/Development (unified system only)',
-        'gm-opt-in': 'GM Opt-In (legacy available, unified opt-in)',
         'beta': 'Beta (unified is default, legacy available)',
         'default': 'Default (unified system is the primary pipeline)',
-        'legacy-fallback': 'Legacy Fallback (for troubleshooting)',
       },
       default: 'beta',
     });
@@ -179,15 +182,38 @@ export class RolloutSettings {
       default: false,
     });
 
+    await this.migrateRetiredRolloutMode();
+
     swseLogger.log('[RolloutSettings] Registered all rollout settings');
   }
 
   /**
    * Get the current rollout mode.
-   * @returns {'internal' | 'gm-opt-in' | 'beta' | 'default' | 'legacy-fallback'}
+   * @returns {'internal' | 'beta' | 'default'}
    */
   static getRolloutMode() {
-    return HouseRuleService.getString('progression-rollout-mode', 'beta');
+    const mode = HouseRuleService.getString('progression-rollout-mode', ROLLOUT_MODE_FALLBACK);
+    // Stored retired/unknown values read as the current canonical default so progression never refuses to open.
+    return ROLLOUT_MODES.includes(mode) ? mode : ROLLOUT_MODE_FALLBACK;
+  }
+
+  /**
+   * One-time safe migration of a stored retired mode ('gm-opt-in', 'legacy-fallback') to the canonical default.
+   * World setting: only a GM may write it; the read-side normalisation covers every other client.
+   * @returns {Promise<boolean>} true when a stored value was rewritten
+   */
+  static async migrateRetiredRolloutMode() {
+    try {
+      if (!game?.user?.isGM) return false;
+      const stored = game.settings.get('foundryvtt-swse', 'progression-rollout-mode');
+      if (!RETIRED_ROLLOUT_MODES.includes(stored)) return false;
+      await game.settings.set('foundryvtt-swse', 'progression-rollout-mode', ROLLOUT_MODE_FALLBACK);
+      swseLogger.log(`[RolloutSettings] Migrated retired rollout mode "${stored}" -> "${ROLLOUT_MODE_FALLBACK}"`);
+      return true;
+    } catch (err) {
+      swseLogger.warn?.('[RolloutSettings] Rollout mode migration skipped', err);
+      return false;
+    }
   }
 
   /**
