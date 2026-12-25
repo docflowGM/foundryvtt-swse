@@ -7,6 +7,7 @@ import { SWSELogger } from "/systems/foundryvtt-swse/scripts/core/logger.js";
 import { PoisonRegistry, normalizePoisonKey } from './poison-registry.js';
 import { activeEffectChangeType } from "/systems/foundryvtt-swse/scripts/utils/active-effect-change-utils.js";
 import { ImplantEffectRules } from "/systems/foundryvtt-swse/scripts/engine/implants/ImplantEffectRules.js";
+import { ImplantRules } from "/systems/foundryvtt-swse/scripts/engine/implants/ImplantRules.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 
 const TURN_TICK_HOOKS = ['combatTurn', 'combatTurnChange'];
@@ -724,7 +725,9 @@ export class PoisonEngine {
     if (actor?.system?.immunities?.poison === true) return true;
     const species = actor?.system?.immunities?.species?.immune || [];
     if (species.some(entry => normalizePoisonKey(entry?.key || entry?.name || entry) === 'poison')) return true;
-    return Array.from(actor?.items || []).some(item => /poison immunity|immune to poison/i.test(`${item.name} ${item.system?.description || item.system?.benefit || ''}`));
+    // FC-121: implant items are governed solely by ImplantEffectRules above (installed/active only); a carried or uninstalled
+    // implant's name/description must never grant immunity.
+    return Array.from(actor?.items || []).some(item => !ImplantRules.isImplantItem(item) && /poison immunity|immune to poison/i.test(`${item.name} ${item.system?.description || item.system?.benefit || ''}`));
   }
 
   static _hasFunctionalBreathMask(actor) {
