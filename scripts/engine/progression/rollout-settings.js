@@ -205,9 +205,9 @@ export class RolloutSettings {
   static async migrateRetiredRolloutMode() {
     try {
       if (!game?.user?.isGM) return false;
-      const stored = game.settings.get('foundryvtt-swse', 'progression-rollout-mode');
+      const stored = HouseRuleService.getString('progression-rollout-mode', ROLLOUT_MODE_FALLBACK);
       if (!RETIRED_ROLLOUT_MODES.includes(stored)) return false;
-      await game.settings.set('foundryvtt-swse', 'progression-rollout-mode', ROLLOUT_MODE_FALLBACK);
+      await HouseRuleService.set('progression-rollout-mode', ROLLOUT_MODE_FALLBACK);
       swseLogger.log(`[RolloutSettings] Migrated retired rollout mode "${stored}" -> "${ROLLOUT_MODE_FALLBACK}"`);
       return true;
     } catch (err) {
