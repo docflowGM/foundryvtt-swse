@@ -122,6 +122,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-127 | P2 | CONFIRMED | A starship built through the Store design route has no speed | 0 | Fix |
 | FC-128 | P2 | CONFIRMED | The Name box on NPC and follower sheets is blank | 0 | Fix |
 | FC-130 | P2 | CONFIRMED | A player can give the GM approval for Cause Mutation themselves | 0 | Fix |
+| FC-133 | P2 | CONFIRMED | The Atlas buttons are not connected on an actor sheet | 0 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -1545,6 +1546,20 @@ Type a name and press Save. The record is renamed "Unnamed Faction", "Unnamed Ba
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** The other fields were not each compared.
 
+### FC-133 (P2, CONFIRMED): The Atlas buttons are not connected on an actor sheet
+
+With the Atlas opened inside a sheet, Pin, Reviewed and Attempt do nothing: nothing is saved and the screen does not change. Players have no way to open it today (FC-010).
+
+- **Done and seen:** Open the Atlas surface on a sheet with one known location and press Pin.
+- **Where:** `scripts/ui/shell/ShellHost.js:439-444`, `scripts/sheets/v2/actor-sheet-base.js:427`
+- **Affected functions and activities:** none recorded
+- **Kind:** CONTROL WIRING
+- **Who and where:** Player and GM
+- **Failure boundary:** The screen is drawn with its buttons. No code listens to them.
+- **Cause:** CONFIRMED ROOT CAUSE: the Atlas is connected by the shared shell code, which actor sheets replace with their own wiring that leaves the Atlas out.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** The filters and notes are wired by the same missing connection and were not tried separately.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -1562,7 +1577,7 @@ Type a name and press Save. The record is renamed "Unnamed Faction", "Unnamed Ba
 | RC-11 Templates and calls that do not match Foundry v13 | FC-034, FC-036, FC-038, FC-057, FC-061 |
 | RC-12 Code calls or reads something that does not exist | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
 | RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118, FC-120, FC-123, FC-126 |
-| RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068, FC-119, FC-122 |
+| RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068, FC-119, FC-122, FC-133 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097, FC-130 |
 | RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115, FC-127, FC-129 |
 | RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108, FC-124 |
