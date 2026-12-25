@@ -10,70 +10,134 @@ Each settles a P0 or a question the emulator cannot answer.
 
 | # | Settles | Steps | Expected if the finding is right | Date | Version | Role | Result |
 |---|---|---|---|---|---|---|---|
-| 1 | FC-026 | Player opens a character, Combat tab, defensive modes | Only Normal is listed; no Fight Defensively or Full Defense |  |  |  |  |
-| 2 | FC-026 | Player: Home > Games > Pazaak > Configure Table > Sit. Close the sheet, open Games again | Active Tables says 0 and there is no Resume |  |  |  |  |
-| 3 | FC-026 | GM posts a contract. Player: Messenger > Jobs | The counter says 1 and no card is drawn |  |  |  |  |
-| 4 | FC-024 | GM drags a published Stormtrooper from the compendium, opens it, presses Draw, then Attack | Draw is withheld; attack says the weapon is stowed |  |  |  |  |
-| 5 | FC-002 | Player presses Draw on their own weapon | Refused: only a GM client can do it |  |  |  |  |
-| 6 | FC-001 | Player attacks an NPC, rolls damage, presses Apply. GM then presses Apply on the same card | Player fails; GM is told it was already applied |  |  |  |  |
-| 7 | FC-029 | Player uses Force Lightning on an NPC | Power spent, hit points unchanged |  |  |  |  |
-| 8 | FC-025 | Turn on GM approval for sales. Player sells an item. GM looks for the request | No request, no message to the player |  |  |  |  |
-| 9 | FC-027 | Player: Allies > Add Follower, finish all steps, Confirm | Creation fails at the end |  |  |  |  |
-| 10 | FC-042 | Player opens a follower: Gear > Store. Record window width and height, add an item, look for Cart and Proceed to Checkout. Add up to seven different items and look again after each. Repeat on a small screen and as GM | Different Store, 600 wide. Proceed to Checkout moves off the screen after 3 to 7 items. Take a screenshot |  |  |  |  |
-| 11 | FC-034 | Player with a token presses a feature's Activate | Message about toggleEffect |  |  |  |  |
-| 12 | FC-038 | Player buys one item. GM opens Datapad > Store | Screen fails to draw |  |  |  |  |
-| 13 | FC-032 | GM opens an untouched published ship and presses Save | Unknown; note any console error |  |  |  |  |
-| 14 | FC-035 | GM opens an NPC, changes hit points, closes and reopens | Name box is blank; check the actor kept its name |  |  |  |  |
-| 15 | FC-063 | Test world only. GM settles a finished job, then presses Distribute Credits a second time | The character is paid twice |  |  |  |  |
-| 16 | FC-062 | GM approves an objective on a job with a client faction | Error in the console; only the first faction change is saved |  |  |  |  |
-| 17 | FC-066 | Player who owns a ship: Home > Shipyard > Modify. Then Allies > Open Full Codebreaker > any button | Nothing happens |  |  |  |  |
-| 18 | FC-060 | Note a pistol's attack and damage, buy Quick Draw at the Workbench, compare | No change |  |  |  |  |
-| 19 | FC-061 | GM: actor sidebar > Import NPC | Error about options.buttons, no window |  |  |  |  |
-| 20 | FC-058 | GM sends a secret note to a player | The player sees one line and nothing to press |  |  |  |  |
-| 21 | FC-051 | Create a droid from Home > Training | Stuck at Droid Systems |  |  |  |  |
-| 22 | FC-065 | GM releases intel without choosing a player | Success message; the player's locker stays empty |  |  |  |  |
-| 23 | FC-066 | Give a droid a size and an owner. Open its Garage from the Systems tab, press Install | Pending Additions stays 0 |  |  |  |  |
-| 24 | FC-071 | Miss with Desperate Gambit, reroll, then press the same button again | A new roll every time |  |  |  |  |
-| 25 | FC-070 | Test world only. On the hosting computer, make a purchase fail (for example with a module that blocks item creation), then compare credits. Repeat from a second computer | Host: credits gone. Second computer: credits back, but an error about the rollback |  |  |  |  |
-| 26 | FC-074 | Player with no token selected presses Custom Tree on the Talents tab | Nothing happens |  |  |  |  |
-| 27 | FC-057 | GM drops a character onto another character's sheet | An empty window |  |  |  |  |
-| 28 | FC-078 | Open a published AT-AT and note its Reflex. Target it, attack with any ready weapon, read the target number on the card | A number far below the sheet, near 1 |  |  |  |  |
-| 29 | FC-079 | Ship owner: Vehicle > Stats, choose any listed system, Begin installation. GM: Install instantly | NONSTANDARD_DETERMINATION_REQUIRED, nothing charged |  |  |  |  |
-| 30 | FC-080 | New character > Species > Near-Human > Select, then choose any trait. Start again and choose the sacrifice first | The builder goes blank; in the other order the trait buttons do nothing. Next stays off |  |  |  |  |
-| 31 | FC-081 | Test world only. Put an added torpedo launcher on a ship, note credits, buy torpedoes | The purchase fails; on the hosting computer the credits are gone |  |  |  |  |
-| 32 | FC-082 | Turn on credit wagers, set up Dejarik with a buy-in, start | No credits taken |  |  |  |  |
-| 33 | FC-085 | Character below half hit points, start a combat, press Use Second Wind on the Summary tab | No swift action available |  |  |  |  |
-| 34 | FC-086 | In that combat press Aim, then Second Wind, on the Combat tab, with the console open | An error about a circular structure or call stack; no action spent |  |  |  |  |
-| 35 | FC-083 | GM: activate an energy shield on a character before wearing it, then after. Deal 12 energy damage | All 12 hit points lost |  |  |  |  |
-| 36 | FC-084 | Test world only. GM sets up a ship's fuel tank. Owner buys fuel. Compare credits and fuel | The purchase fails; on the hosting computer the credits are gone |  |  |  |  |
-| 37 | FC-089 | Turn on credit wagers. Invite someone to Pazaak with a buy-in; they accept | The table starts and nobody pays |  |  |  |  |
-| 38 | FC-088 | Drag a weapon to the hotbar and press it with a target | Nothing happens |  |  |  |  |
-| 39 | FC-087 | Skills > Add Custom Skill, then Roll | Nothing visible; a console error |  |  |  |  |
-| 40 | FC-091 | GM: open the GM Datapad and click Minimize. Then double-click its top edge, and click Restore | Minimize only redraws it; the double-click works; Restore works |  |  |  |  |
-| 41 | FC-092 | Open a character sheet. Click Minimize twice. Double-click its top edge. Repeat on a ship | Nothing changes. If it does shrink, note whether you can bring it back |  |  |  |  |
-| 42 | FC-093 | Roll Stealth from the Skills tab until the total is very low | The card says DC null and Success |  |  |  |  |
-| 43 | FC-099 | Player: Talents tab, Add Talent, Pick from Compendium. Then click another tab, close the sheet and open it | No picker. The sheet stops responding and does not reopen until a reload |  |  |  |  |
-| 44 | FC-072, FC-100 | GM: NPC sheet, GM tab, Open NPC Level-Up, Nonheroic, Yes. Open it again, Undo Last Level-Up | "No progression steps available", then "Failed to revert NPC to snapshot" |  |  |  |  |
-| 45 | FC-095 | GM and player apply 10 damage to one character at the same moment, several times | Some hits are missing from the total |  |  |  |  |
-| 46 | FC-097 | GM logs out. Player accepts a waiting transfer | Nothing changes and nothing is said |  |  |  |  |
-| 47 | FC-098 | Player keeps Messenger open while the GM sends messages, then reloads | The Alerts badge changes only after the reload |  |  |  |  |
-| 48 | FC-099 (second route) | Player: open a character sheet and drop a background on it. Reload. Then drop the Force Training feat on it | The sheet stops responding both times |  |  |  |  |
-| 49 | FC-101 | GM gives a Store item a stock of 1. A player buys it | Refused: no permission to change a setting |  |  |  |  |
-| 50 | FC-102 | Test world only. A player confirms a purchase and closes the browser tab at once. Try several times, compare credits and items | Sometimes the credits are gone and there is no item |  |  |  |  |
-| 51 | FC-103 | Open the Abilities tab of a character | No Roll for Attributes button |  |  |  |  |
-| 52 | FC-104 | Needs FC-026 out of the way. Two players at one table; one moves | The other screen does not change until the table is reopened |  |  |  |  |
-| 53 | FC-105 | Open the roller, tick Dice Challenge, roll twice | NaN in the first column |  |  |  |  |
-| 54 | FC-110 | Copy of a published ship: change the name, press Save, close and reopen the sheet | The old name is back, with no message |  |  |  |  |
-| 55 | FC-111 | Custom ship: Edit, set Current Hull lower, Save, reopen | The old number is back |  |  |  |  |
-| 56 | FC-112 | Use a Force regimen successfully, then open the Force tab | It is not shown there; End Effect is on Summary |  |  |  |  |
-| 57 | FC-113 | Change a class bonus on a defense | The defense does not change |  |  |  |  |
-| 58 | FC-106 | Test world only. GM approves a sale and closes the browser tab at once. Try several times | Sometimes the item is gone, nothing is paid and it cannot be approved again |  |  |  |  |
-| 59 | FC-107 | Test character: write a line in Background on the Biography tab, press F5, open the tab again. Do not type in a real character's blank box: that erases the stored text | The box is blank |  |  |  |  |
-| 60 | FC-108 | GM opens the Datapad on Healing. A player lowers their hit points | The Datapad keeps the old number until another page is opened |  |  |  |  |
-| 61 | FC-109 | Create a Republic Clone and open Attributes | No button to ask for another method |  |  |  |  |
-| 62 | FC-094 | Run the welcome window (reset it in the console first). Click Minimize, drag the top edge, then look for Close and Begin the Session | Minimize and drag do nothing. Note whether Close and Begin the Session are visible |  |  |  |  |
-| 63 | FC-090 | Target a wounded ally, Skills > Treat Injury > First Aid, succeed | Success on the card, no healing |  |  |  |  |
-| 64 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
+| 1 | FC-114 | Use Fight Defensively and note Reflex and the attack bonus. Reload Foundry and look again before changing anything. Then change any field | Reflex 2 higher and attack 5 lower than before the reload; right again after the change |  |  |  |  |
+| 2 | FC-117 | Two players trade a ship, GM approves. Seller opens the ship from the sidebar | The seller can still open and edit it |  |  |  |  |
+| 3 | FC-026 | Player opens a character, Combat tab, defensive modes | Only Normal is listed; no Fight Defensively or Full Defense |  |  |  |  |
+| 4 | FC-026 | Player: Home > Games > Pazaak > Configure Table > Sit. Close the sheet, open Games again | Active Tables says 0 and there is no Resume |  |  |  |  |
+| 5 | FC-026 | GM posts a contract. Player: Messenger > Jobs | The counter says 1 and no card is drawn |  |  |  |  |
+| 6 | FC-024 | GM drags a published Stormtrooper from the compendium, opens it, presses Draw, then Attack | Draw is withheld; attack says the weapon is stowed |  |  |  |  |
+| 7 | FC-002 | Player presses Draw on their own weapon | Refused: only a GM client can do it |  |  |  |  |
+| 8 | FC-001 | Player attacks an NPC, rolls damage, presses Apply. GM then presses Apply on the same card | Player fails; GM is told it was already applied |  |  |  |  |
+| 9 | FC-029 | Player uses Force Lightning on an NPC | Power spent, hit points unchanged |  |  |  |  |
+| 10 | FC-025 | Turn on GM approval for sales. Player sells an item. GM looks for the request | No request, no message to the player |  |  |  |  |
+| 11 | FC-027 | Player: Allies > Add Follower, finish all steps, Confirm | Creation fails at the end |  |  |  |  |
+| 12 | FC-042 | Player opens a follower: Gear > Store. Record window width and height, add an item, look for Cart and Proceed to Checkout. Add up to seven different items and look again after each. Repeat on a small screen and as GM | Different Store, 600 wide. Proceed to Checkout moves off the screen after 3 to 7 items. Take a screenshot |  |  |  |  |
+| 13 | FC-034 | Player with a token presses a feature's Activate | Message about toggleEffect |  |  |  |  |
+| 14 | FC-038 | Player buys one item. GM opens Datapad > Store | Screen fails to draw |  |  |  |  |
+| 15 | FC-032 | GM opens an untouched published ship and presses Save | Unknown; note any console error |  |  |  |  |
+| 16 | FC-035 | GM opens an NPC, changes hit points, closes and reopens | Name box is blank; check the actor kept its name |  |  |  |  |
+| 17 | FC-063 | Test world only. GM settles a finished job, then presses Distribute Credits a second time | The character is paid twice |  |  |  |  |
+| 18 | FC-062 | GM approves an objective on a job with a client faction | Error in the console; only the first faction change is saved |  |  |  |  |
+| 19 | FC-066 | Player who owns a ship: Home > Shipyard > Modify. Then Allies > Open Full Codebreaker > any button | Nothing happens |  |  |  |  |
+| 20 | FC-060 | Note a pistol's attack and damage, buy Quick Draw at the Workbench, compare | No change |  |  |  |  |
+| 21 | FC-061 | GM: actor sidebar > Import NPC | Error about options.buttons, no window |  |  |  |  |
+| 22 | FC-058 | GM sends a secret note to a player | The player sees one line and nothing to press |  |  |  |  |
+| 23 | FC-051 | Create a droid from Home > Training | Stuck at Droid Systems |  |  |  |  |
+| 24 | FC-065 | GM releases intel without choosing a player | Success message; the player's locker stays empty |  |  |  |  |
+| 25 | FC-066 | Give a droid a size and an owner. Open its Garage from the Systems tab, press Install | Pending Additions stays 0 |  |  |  |  |
+| 26 | FC-071 | Miss with Desperate Gambit, reroll, then press the same button again | A new roll every time |  |  |  |  |
+| 27 | FC-070 | Test world only. On the hosting computer, make a purchase fail (for example with a module that blocks item creation), then compare credits. Repeat from a second computer | Host: credits gone. Second computer: credits back, but an error about the rollback |  |  |  |  |
+| 28 | FC-074 | Player with no token selected presses Custom Tree on the Talents tab | Nothing happens |  |  |  |  |
+| 29 | FC-057 | GM drops a character onto another character's sheet | An empty window |  |  |  |  |
+| 30 | FC-078 | Open a published AT-AT and note its Reflex. Target it, attack with any ready weapon, read the target number on the card | A number far below the sheet, near 1 |  |  |  |  |
+| 31 | FC-079 | Ship owner: Vehicle > Stats, choose any listed system, Begin installation. GM: Install instantly | NONSTANDARD_DETERMINATION_REQUIRED, nothing charged |  |  |  |  |
+| 32 | FC-080 | New character > Species > Near-Human > Select, then choose any trait. Start again and choose the sacrifice first | The builder goes blank; in the other order the trait buttons do nothing. Next stays off |  |  |  |  |
+| 33 | FC-081 | Test world only. Put an added torpedo launcher on a ship, note credits, buy torpedoes | The purchase fails; on the hosting computer the credits are gone |  |  |  |  |
+| 34 | FC-082 | Turn on credit wagers, set up Dejarik with a buy-in, start | No credits taken |  |  |  |  |
+| 35 | FC-085 | Character below half hit points, start a combat, press Use Second Wind on the Summary tab | No swift action available |  |  |  |  |
+| 36 | FC-086 | In that combat press Aim, then Second Wind, on the Combat tab, with the console open | An error about a circular structure or call stack; no action spent |  |  |  |  |
+| 37 | FC-083 | GM: activate an energy shield on a character before wearing it, then after. Deal 12 energy damage | All 12 hit points lost |  |  |  |  |
+| 38 | FC-084 | Test world only. GM sets up a ship's fuel tank. Owner buys fuel. Compare credits and fuel | The purchase fails; on the hosting computer the credits are gone |  |  |  |  |
+| 39 | FC-089 | Turn on credit wagers. Invite someone to Pazaak with a buy-in; they accept | The table starts and nobody pays |  |  |  |  |
+| 40 | FC-088 | Drag a weapon to the hotbar and press it with a target | Nothing happens |  |  |  |  |
+| 41 | FC-087 | Skills > Add Custom Skill, then Roll | Nothing visible; a console error |  |  |  |  |
+| 42 | FC-091 | GM: open the GM Datapad and click Minimize. Then double-click its top edge, and click Restore | Minimize only redraws it; the double-click works; Restore works |  |  |  |  |
+| 43 | FC-092 | Open a character sheet. Click Minimize twice. Double-click its top edge. Repeat on a ship | Nothing changes. If it does shrink, note whether you can bring it back |  |  |  |  |
+| 44 | FC-093 | Roll Stealth from the Skills tab until the total is very low | The card says DC null and Success |  |  |  |  |
+| 45 | FC-099 | Player: Talents tab, Add Talent, Pick from Compendium. Then click another tab, close the sheet and open it | No picker. The sheet stops responding and does not reopen until a reload |  |  |  |  |
+| 46 | FC-072, FC-100 | GM: NPC sheet, GM tab, Open NPC Level-Up, Nonheroic, Yes. Open it again, Undo Last Level-Up | "No progression steps available", then "Failed to revert NPC to snapshot" |  |  |  |  |
+| 47 | FC-095 | GM and player apply 10 damage to one character at the same moment, several times | Some hits are missing from the total |  |  |  |  |
+| 48 | FC-097 | GM logs out. Player accepts a waiting transfer | Nothing changes and nothing is said |  |  |  |  |
+| 49 | FC-098 | Player keeps Messenger open while the GM sends messages, then reloads | The Alerts badge changes only after the reload |  |  |  |  |
+| 50 | FC-099 (second route) | Player: open a character sheet and drop a background on it. Reload. Then drop the Force Training feat on it | The sheet stops responding both times |  |  |  |  |
+| 51 | FC-101 | GM gives a Store item a stock of 1. A player buys it | Refused: no permission to change a setting |  |  |  |  |
+| 52 | FC-102 | Test world only. A player confirms a purchase and closes the browser tab at once. Try several times, compare credits and items | Sometimes the credits are gone and there is no item |  |  |  |  |
+| 53 | FC-103 | Open the Abilities tab of a character | No Roll for Attributes button |  |  |  |  |
+| 54 | FC-104 | Needs FC-026 out of the way. Two players at one table; one moves | The other screen does not change until the table is reopened |  |  |  |  |
+| 55 | FC-105 | Open the roller, tick Dice Challenge, roll twice | NaN in the first column |  |  |  |  |
+| 56 | FC-110 | Copy of a published ship: change the name, press Save, close and reopen the sheet | The old name is back, with no message |  |  |  |  |
+| 57 | FC-111 | Custom ship: Edit, set Current Hull lower, Save, reopen | The old number is back |  |  |  |  |
+| 58 | FC-112 | Use a Force regimen successfully, then open the Force tab | It is not shown there; End Effect is on Summary |  |  |  |  |
+| 59 | FC-113 | Change a class bonus on a defense | The defense does not change |  |  |  |  |
+| 60 | FC-106 | Test world only. GM approves a sale and closes the browser tab at once. Try several times | Sometimes the item is gone, nothing is paid and it cannot be approved again |  |  |  |  |
+| 61 | FC-107 | Test character: write a line in Background on the Biography tab, press F5, open the tab again. Do not type in a real character's blank box: that erases the stored text | The box is blank |  |  |  |  |
+| 62 | FC-108 | GM opens the Datapad on Healing. A player lowers their hit points | The Datapad keeps the old number until another page is opened |  |  |  |  |
+| 63 | FC-109 | Create a Republic Clone and open Attributes | No button to ask for another method |  |  |  |  |
+| 64 | FC-094 | Run the welcome window (reset it in the console first). Click Minimize, drag the top edge, then look for Close and Begin the Session | Minimize and drag do nothing. Note whether Close and Begin the Session are visible |  |  |  |  |
+| 65 | FC-090 | Target a wounded ally, Skills > Treat Injury > First Aid, succeed | Success on the card, no healing |  |  |  |  |
+| 66 | FC-076 | Install Duranium Plating on a droid from the separate Garage window, compare Reflex | No change |  |  |  |  |
+
+## Every other finding
+
+What to do, and what you will see if the finding is right. Where no steps were written, the description says what to look for.
+
+| Settles | Priority | Steps | Expected if the finding is right | Date | Version | Role | Result |
+|---|---|---|---|---|---|---|---|
+| FC-003 | P1 | A player's hit with a condition effect on the Trooper: "User lacks permission to update Actor". The same from the GM moved the condition one step. Damage and Force effects fail the same way (FC-001, FC-029). | Player actions that change someone else's actor have no GM relay |  |  |  |  |
+| FC-004 | P2 | Corrected in phase 3: from an open sheet, Level Up still works under both choices, for GM and player. Only the separate route is refused. By reading, the sidebar's new character button meets the same refusal; it was not run. | Two choices of a visible world setting block level-up when no sheet is open |  |  |  |  |
+| FC-005 | P1 | Running an action from the browser on a character and on a ship, as player and as GM: "SWSECombat.runCombatAction is not a function". The window itself also opens empty (FC-057). | The Token HUD Combat Action Browser fails on every action |  |  |  |  |
+| FC-006 | P1 | Change mentor, open and close topics, answer a survey question and retake the survey have no listener. The view model already supports the state they need. Choosing a topic or path works, and the survey in character creation is separate and works. | Eight buttons in the Mentor app do nothing |  |  |  |  |
+| FC-007 | P1 | Inspect, convert, view original, roll back and reconcile are implemented and tested, but the card that holds their seven buttons is included only by a droid sheet tab that is no longer drawn. | Converting a stock droid to a playable droid has no button |  |  |  |  |
+| FC-008 | P1 | The readiness reader marks both as pending until their identity is certified, and the attack gate refuses pending weapons for players and GMs alike. This affects species natural weapons granted in character creation. NPC stat block attacks and droid parts use other paths. | Natural weapons and integrated weapon items can never attack |  |  |  |  |
+| FC-009 | P1 | The Destiny dialog has no launcher, and the hook its effects listen for is never emitted, so opening it would still change nothing. One reaction spends Destiny Points. The sheet shows the total but offers no way to edit it. | Destiny Points cannot be spent for most of their effects |  |  |  |  |
+| FC-010 | P1 | The Atlas screen, its service and its controller are complete, and GMs create facts and leads for it. No tile, button or route opens it, so player leads never arrive. | Players cannot open the Atlas |  |  |  |  |
+| FC-011 | P2 | The coverage matrix lists 56 of 58 techniques and all 15 secrets as registry-only: players can select them, and nothing applies them when a power is used. Table resolution is a valid outcome, but it has not been certified, and the power card does not say so. | Most Force techniques and all Force secrets are text only |  |  |  |  |
+| FC-012 | P2 | The poison waits for the hook swse.forcePointSpent. No code emits it. | Sith Poison never recurs when a Force Point is spent |  |  |  |  |
+| FC-013 | P2 | The rule is applied only through the hook swse.preSkillRoll. No code emits it. | The "Feint Skill" house rule has no effect |  |  |  |  |
+| FC-014 | P2 | allowAbilityReroll, allowDroidDestiny and weaponsOperatorsRollInit can be switched on in the GM Datapad without any effect. republicCloneAbilityAllocation, initiativeRolePriority, houserulePreset and characterCreation are stored but unused. revivifyWindow and limitMoveObjectDamage declare themselves partial. | Other house rules that nothing reads |  |  |  |  |
+| FC-015 | P2 | autoDamageThreshold, safeMode, enableCinematicShields and enableRawCustomizationWorkbench are shown to users and read by nothing. Eleven progression feature switches are read only by a controller nothing uses. | Visible settings with no effect |  |  |  |  |
+| FC-016 | P2 | Adding and removing languages, reopening a feat's unmade choice, entering temporary hit points and entering Destiny Points still have code behind them, but their controls exist only in old panels that are never drawn. Changing a finished character's background works only by dropping an item on the sheet. | Character sheet controls lost in the redesign |  |  |  |  |
+| FC-017 | P2 | 135 of 150 commands say they are unavailable. They are honest about it, and most have a working sheet or GM Datapad equivalent. 110 wait only for a handler. | Most chat commands are announced but unavailable |  |  |  |  |
+| FC-018 | P2 | The import wizard is complete but nothing opens it. The vehicle sheet button is deliberately disabled and says so. | The vehicle importer has no launcher |  |  |  |  |
+| FC-019 | P3 | DamageApp, HouseRulesApp, HouserulesConfig and its menus, ModifierInspectorApp, SWSEXPCalculator, WelcomeDialog, HardeningStatusPanel, GMSuggestionPanel, RebuildOrchestratorModal, SlotResolutionModal, MentorReflectiveDialog, two MentorSuggestionDialogs, the repair panel and the custom item dialog. Most have a current replacement. This is a review queue, not a deletion list. Phase 2 correction: WelcomeDialog does open at start-up, so it is not one of them. | Older apps with no launcher |  |  |  |  |
+| FC-020 | P3 | The receipt listens for swseCreditGrantComplete, which is never emitted. Transfers and adjustments do post receipts. | Credit grants post no chat receipt |  |  |  |  |
+| FC-021 | P3 | The actor, time and buy or sell filters and the sortable headers have no listener. | Store Dashboard filters and column sorting do nothing |  |  |  |  |
+| FC-022 | P3 | MentorSystem listens for four progression events nobody emits, and the combat suggestion hooks are never registered. Players see less advice, but nothing breaks. | Mentor and combat advice wait for events that never come |  |  |  |  |
+| FC-023 | P3 | The three buttons only ever showed a message. #1293 disabled them and labeled them not available yet, so the screen is now honest. Applying a build works. | The Customization Bay cannot save a draft, ask for approval or send a quote |  |  |  |  |
+| FC-028 | P1 | GM opens a Viper probe droid: the Combat tab offers only an unarmed attack. In the Garage all 108 Install buttons are disabled with no explanation. | Published droids have no size, no usable weapons and no installable systems |  |  |  |  |
+| FC-030 | P1 | GM presses Advance Phase, Start Turn, Coordinate Fire, Evasive Action, power − and Repair: no change and no message for any of them. | Vehicle turn, order, maneuver, power and repair buttons do nothing when their house rule is off |  |  |  |  |
+| FC-031 | P1 | GM opens the Shipyard from a published YT-1300: profile unavailable, no systems, Apply disabled. | The Shipyard refuses published ships with a raw error code |  |  |  |  |
+| FC-033 | P1 | Player presses Roll / Use on each of the 52 actions in turn. | Many Combat tab actions fail or roll something unrelated |  |  |  |  |
+| FC-036 | P2 | Player opens the theme picker: the render is refused. | The theme picker cannot open |  |  |  |  |
+| FC-037 | P1 | Seen whenever a multi-step change was refused part way, for example a player building a follower with Create New Actors granted. | When a multi-step change fails, the undo fails too |  |  |  |  |
+| FC-039 | P2 | With a sale waiting (permission granted), the GM opens Approvals and sees no requests. | GM Approvals says the queue is clear while a sale waits |  |  |  |  |
+| FC-040 | P2 | Player opens the Workbench, selects nothing and presses Apply. | The Workbench reports success when nothing was chosen |  |  |  |  |
+| FC-041 | P1 | GM or player opens a ship in the Store and presses New or Used. | Vehicles are listed in the Store but cannot be bought |  |  |  |  |
+| FC-043 | P2 | Player opens a follower and presses Home, then Training. | Followers are treated as unfinished characters on Home |  |  |  |  |
+| FC-044 | P2 | Player opens the GM thread, enters 100 credits and presses Send Credits. | Players cannot send credits to the GM or an NPC |  |  |  |  |
+| FC-045 | P2 | GM presses Extended Rest with a wounded character in the party. | GM rest buttons heal nobody by default |  |  |  |  |
+| FC-046 | P3 | Player walks through character creation, then rolls an ability check. | Placeholder text reaches players |  |  |  |  |
+| FC-047 | P3 | Player picks Withdrawal Strike while levelling. | A feat can be picked that has no legal choice to finish it |  |  |  |  |
+| FC-048 | P2 | Player presses Rest (1 min) with three spent powers: "GM adjudication with a recorded reason is required". GM presses it: all three return. | A player cannot recover Force powers by resting, and cannot ask for it |  |  |  |  |
+| FC-049 | P3 | Open the Store without an actor, add an item, check out: the busy message, every time. | The sidebar Store with no actor always says a purchase is in progress |  |  |  |  |
+| FC-050 | P2 | Search for callers of registerDirectoryHooks: only its definition. | The actor directory never gets its NPC creation buttons |  |  |  |  |
+| FC-052 | P2 | Open the tile on an NPC and complete the steps: Finish does not produce a character. | The NPC character creation tile runs the whole heroic creation and then cannot finish |  |  |  |  |
+| FC-053 | P3 | Roll a skill: "DC null". Roll a full attack: "&nbsp;" is visible. | Roll cards show "DC null", "DC ?" and raw markup |  |  |  |  |
+| FC-054 | P2 | Player spends a maneuver and presses Rest: refused. | A player cannot recover starship maneuvers by resting |  |  |  |  |
+| FC-055 | P2 | Choose nine of four allowed: all are accepted. | The maneuver picker accepts more maneuvers than allowed |  |  |  |  |
+| FC-056 | P2 | Seen in 3 of 4 games, with FC-026 relaxed so the table could open. | Sabacc locks up after a player stands or passes |  |  |  |  |
+| FC-059 | P2 | Start an alchemy project: refused, nothing spent. | Force alchemy is refused, and no screen can approve it |  |  |  |  |
+| FC-064 | P2 | Turn a category off: the visible types setting is unchanged. | GM Store category and rarity switches do not save |  |  |  |  |
+| FC-067 | P3 | Run the toolbar hook as GM with a token selected: two SWSE tools. | Seven planned canvas tools are switched off |  |  |  |  |
+| FC-068 | P2 | Search for callers: only the definition. | Twelve typed commands were never switched on |  |  |  |  |
+| FC-069 | P3 | X-wing, GM configures the launcher, target a character, press Fire Weapon. | Firing a torpedo at a character shows only an internal code |  |  |  |  |
+| FC-073 | P1 | Follower > Gear > Store, add different items, open Cart. The button leaves the screen at 3 items on 1366x657, 6 on 1500x950 and 7 on 1920x969. Earlier runs bought one or two items and missed it. | The older Store window can push Proceed to Checkout off the screen |  |  |  |  |
+| FC-075 | P2 | Garage in its own window: after a few clicks, one Apply ran eight times. It charged once (10 credits) and showed "already in progress" errors. The Dice Console still made one roll per press, thanks to its busy check. In the older Store the extra connection only opens product cards. | Some windows answer one click several times after redrawing |  |  |  |  |
+| FC-077 | P2 | Perception 4 to 14 after installing the YV Sensor Package, described as only for detecting Yuuzhan Vong. Use Computer 3 to 8 to 13 after the two communication systems, each limited to jamming. | Droid sensor and communication bonuses for one situation apply to every check |  |  |  |  |
+| FC-096 | P2 | Level Up, choose Jedi, Next (step 3 of 5), Close, open the sheet, Level Up: step 1 of 3. | Closing or leaving a level-up throws away the choices without a warning |  |  |  |  |
+| FC-115 | P2 | Summary step: Choose Portrait, pick a file, Confirm. The sheet shows the default picture. | The portrait chosen in character creation is dropped at the end |  |  |  |  |
+| FC-116 | P2 | GM: Banned Species = Wookiee. Player: create a character, Species, select Wookiee. It is accepted. | Sixteen more house rules change nothing, including Banned Species |  |  |  |  |
+| FC-118 | P2 | Set the stance as the button does, then read the Reflex an attacker must beat: 19 before and after. | The Fight Defensively and Full Defense stance buttons change no number |  |  |  |  |
 
 ## Every function
 
@@ -133,7 +197,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | CMB-sheet-action | Use a combat action from the Combat tab | Combat tab | 3 |  |  |  |
 | CMB-hud-browser | Use the Token HUD Combat Action Browser | Combat tab | 2 |  |  |  |
 | CMB-economy | Track actions, undo and start a new round | Combat tab | 3 |  |  |  |
-| CMB-stance | Set cover, defensive mode, prone and Cover Allies | Combat tab | 2 |  |  |  |
+| CMB-stance | Set cover, defensive mode, prone and Cover Allies | Combat tab | 3 |  |  |  |
 | CMB-second-wind | Catch a Second Wind and restore it | Overview tab | 3 |  |  |  |
 | CMB-reactions | React to an attack | Prompt or card | 3 |  |  |  |
 | CMB-grapple | Grab, grapple, pin, trip and crush | Combat tab | 2 |  |  |  |

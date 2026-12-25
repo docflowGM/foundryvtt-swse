@@ -35,14 +35,14 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/holonet/subsystems/holonet-messenger-service.js`, `scripts/engine/store/transaction-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works. An item offered for 200 credits: paid and delivered once. |
+| Success | Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works. An item offered for 200 credits: paid and delivered once. A ship moves after GM approval in the Trade Console. |
 | Refusal | Refused and nothing changed |
 | Cancel | Not executed |
 | Second click | A second click did nothing more |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 29 test files run its authority, 5 only read its source |
-| Still open | Player to GM impossible. Accepting with no GM connected is silently lost. Ship and droid transfers not run. |
-| Findings | FC-044, FC-097 |
+| Still open | Player to GM impossible. Accepting with no GM connected is silently lost. The ship list in the offer form is empty today. The seller keeps control of a traded ship. |
+| Findings | FC-026, FC-044, FC-097, FC-117 |
 
 ## SOC-secret-notes: Send, decrypt and destroy secret notes
 

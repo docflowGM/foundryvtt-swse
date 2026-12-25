@@ -235,13 +235,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/apps/progression-framework/shell/mentor-recommendation-controller.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Ask Mentor in level-up shows ranked picks with reasons. |
+| Success | Ask Mentor in level-up shows ranked picks with reasons. Choose selects that class. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 4 only read its source |
-| Still open | Whether Choose selects the class was not established. |
+| Still open | Live check |
 | Findings | none |
 
 ## PRG-custom-tree: Create a custom talent tree or Force tradition

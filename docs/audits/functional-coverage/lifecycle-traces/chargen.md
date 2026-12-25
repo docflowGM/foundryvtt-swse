@@ -281,5 +281,5 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 30 test files run its authority, 22 only read its source |
-| Still open | Choosing a portrait. |
-| Findings | none |
+| Still open | The chosen portrait is dropped at the end. |
+| Findings | FC-115 |

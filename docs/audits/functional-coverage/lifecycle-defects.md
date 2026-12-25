@@ -12,7 +12,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-002 | P0 | HIGH-CONFIDENCE STATIC FINDING | Players cannot draw, stow or ready a weapon, so they cannot attack with it | 2 | Owner decision |
 | FC-024 | P0 | CONFIRMED | No published NPC can draw or fire its weapons, even for the GM | 2 | Fix |
 | FC-025 | P0 | CONFIRMED | Player requests for GM approval never reach the GM | 2 | Owner decision |
-| FC-026 | P0 | CONFIRMED | The sheet drops anything its data mentions twice, so buttons and lists vanish | 6 | Fix |
+| FC-026 | P0 | CONFIRMED | The sheet drops anything its data mentions twice, so buttons and lists vanish | 7 | Fix |
 | FC-063 | P0 | CONFIRMED | Every click on a job payout pays the full amount again | 1 | Fix |
 | FC-003 | P1 | CONFIRMED | Player actions that change someone else's actor have no GM relay | 5 | Owner decision |
 | FC-005 | P1 | CONFIRMED | The Token HUD Combat Action Browser fails on every action | 2 | Owner decision |
@@ -53,6 +53,7 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-099 | P1 | CONFIRMED | Opening a picker at a set step freezes the character sheet: Add Feat, Add Talent, a dropped background, Force Training | 1 | Fix |
 | FC-107 | P1 | CONFIRMED | Saved Biography text comes back as an empty box, and typing in the box erases it | 1 | Fix |
 | FC-110 | P1 | CONFIRMED | Save on a published ship's sheet is always refused, and says nothing | 1 | Fix |
+| FC-114 | P1 | CONFIRMED | Active effects count twice after a reload or a Refresh, until the character next changes | 1 | Fix |
 | FC-004 | P2 | CONFIRMED | Two choices of a visible world setting block level-up when no sheet is open | 2 | Fix |
 | FC-011 | P2 | HIGH-CONFIDENCE STATIC FINDING | Most Force techniques and all Force secrets are text only | 2 | Owner decision |
 | FC-012 | P2 | HIGH-CONFIDENCE STATIC FINDING | Sith Poison never recurs when a Force Point is spent | 1 | Fix |
@@ -104,6 +105,10 @@ Phase 1 found FC-001 to FC-023. Phase 2 added FC-024 to FC-048, phase 3 the rest
 | FC-106 | P2 | CONFIRMED | A client lost while a sale, Workbench upgrade, ship installation or level-up is being saved leaves it half done | 3 | Fix |
 | FC-108 | P2 | CONFIRMED | The GM Datapad, Allies and Mentor screens keep old values when someone else changes them | 1 | Fix |
 | FC-111 | P2 | CONFIRMED | Hit points typed on a custom ship's sheet are stored where nothing reads them | 1 | Fix |
+| FC-115 | P2 | CONFIRMED | The portrait chosen in character creation is dropped at the end | 0 | Fix |
+| FC-116 | P2 | CONFIRMED | Sixteen more house rules change nothing, including Banned Species | 1 | Fix |
+| FC-117 | P2 | CONFIRMED | After trading a ship away, the seller still has full control of it | 1 | Fix |
+| FC-118 | P2 | CONFIRMED | The Fight Defensively and Full Defense stance buttons change no number | 1 | Fix |
 | FC-019 | P3 | HIGH-CONFIDENCE STATIC FINDING | Older apps with no launcher | 0 | Owner decision |
 | FC-020 | P3 | HIGH-CONFIDENCE STATIC FINDING | Credit grants post no chat receipt | 0 | Fix |
 | FC-021 | P3 | HIGH-CONFIDENCE STATIC FINDING | Store Dashboard filters and column sorting do nothing | 1 | Fix |
@@ -1260,6 +1265,76 @@ A typed class bonus is stored but changes no defense, and the box shows the clas
 - **Evidence:** BEHAVIORALLY_REPRODUCED
 - **Still to examine:** Whether the box is meant to be editable.
 
+### FC-114 (P1, CONFIRMED): Active effects count twice after a reload or a Refresh, until the character next changes
+
+Fight Defensively gives Reflex 21 and -5 to attacks. After a reload the same client shows Reflex 23 and -10: the unarmed attack offered drops from +1 to -4, and attackers must beat 23. The sheet's Refresh button does the same. The next change to the character puts it right, so two clients can disagree. In samples of 40 published NPCs and 40 heroic NPCs that carry such effects, every one had at least one doubled number; most is bookkeeping, but Rav's damage threshold of 35 shows as 40.
+
+- **Done and seen:** Use Fight Defensively, note Reflex, reload Foundry, look again before changing anything: 21, then 23.
+- **Where:** `scripts/engine/progression/hooks/system-init-hooks.js:245`, `scripts/sheets/v2/character-like-sheet.js:3352`, `scripts/combat/active-effects-manager.js:114-122`
+- **Affected functions and activities:** CMB-economy, J-19
+- **Kind:** STATE MUTATION
+- **Who and where:** Everyone, any actor with an effect that adds a number
+- **Failure boundary:** The effect is stored once. Preparing the actor a second time adds it again.
+- **Cause:** CONFIRMED ROOT CAUSE in the emulator: at startup every actor is prepared a second time without first being reset, and Refresh does the same. Foundry V13 is expected to add the effect twice too, but this needs a live look.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** A look in Foundry. Which other effects matter in play.
+
+### FC-115 (P2, CONFIRMED): The portrait chosen in character creation is dropped at the end
+
+The picker opens, the picture is chosen and saved in the draft. The character finishes and says complete, but keeps the default picture.
+
+- **Done and seen:** Summary step: Choose Portrait, pick a file, Confirm. The sheet shows the default picture.
+- **Where:** `scripts/apps/progression-framework/shell/progression-finalizer.js:1706-1711`, `scripts/apps/progression-framework/shell/progression-finalizer.js:126-129, 214`
+- **Affected functions and activities:** CHR-finish
+- **Kind:** TRANSACTION FINALIZATION
+- **Who and where:** Players creating a character
+- **Failure boundary:** The draft holds the picture. The final save does not.
+- **Cause:** CONFIRMED ROOT CAUSE: the finalizer adds the picture, then a later step removes the picture field together with the species fields and does not put the chosen one back.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Nothing further offline.
+
+### FC-116 (P2, CONFIRMED): Sixteen more house rules change nothing, including Banned Species
+
+With Wookiee and Rodian banned, a player is still offered the Wookiee as a recommended species and can select it. Also unread: abilityScoreMethod, droidPointBuyPool, conditionTrackAutoApply, conditionTrackProgression, conditionTrackStartDamage, deathSaveDC, enableGlancingHit, enableSubsystemRepairCost, forcePointRecovery, trainingPointsPerRest, weaponRangeReduction, knowledgeSkillMode, prestigeClassSkillPolicy, skillRankClassSkillPolicy and allowDroidFollowerSizeChoice. The system's own list marks eleven of them as wired. On the Datapad's Store page, the history and rollback limits are shown but not enforced by anything either.
+
+- **Done and seen:** GM: Banned Species = Wookiee. Player: create a character, Species, select Wookiee. It is accepted.
+- **Where:** `scripts/engine/chargen/ChargenRules.js:21-38`, `scripts/engine/combat/CombatRules.js:30, 108, 160`, `scripts/engine/combat/ConditionTrackRules.js:27-49`, `scripts/engine/skills/SkillRules.js:27, 79, 186-190`, `scripts/engine/force/ForceRules.js:86`, `scripts/houserules/houserules-manifest.js`
+- **Affected functions and activities:** GMT-house-rules, GMT-world-settings, J-64
+- **Kind:** DOWNSTREAM INTEGRATION
+- **Who and where:** GMs who set them, and their players
+- **Failure boundary:** The setting is saved and reaches every client. No rule asks for it.
+- **Cause:** CONFIRMED ROOT CAUSE: each has a helper that reads it, or none, and nothing calls the helper. Banned Species was run; the others were found by reading.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Settings that are read were not each played through.
+
+### FC-117 (P2, CONFIRMED): After trading a ship away, the seller still has full control of it
+
+Kira gives the Wayfarer to Bolla. The ship moves to Bolla's list, but Kira's player keeps owner permission on it and can still open, change or use it. A sale to the store does remove the old owner.
+
+- **Done and seen:** Trade a ship between two players with GM approval. Read its permissions: both players are owners.
+- **Where:** `scripts/holonet/subsystems/holonet-messenger-service.js:6771-6785`, `scripts/engine/store/resale-authority.js:234-238`
+- **Affected functions and activities:** SOC-trade, J-50
+- **Kind:** PERMISSION
+- **Who and where:** Players trading ships and droids
+- **Failure boundary:** The trade completes. The old permission stays.
+- **Cause:** CONFIRMED ROOT CAUSE: the trade adds the new owner to the existing permissions. The store resale code replaces them. Whether the seller is meant to lose control was not found written down.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** The same check for droids.
+
+### FC-118 (P2, CONFIRMED): The Fight Defensively and Full Defense stance buttons change no number
+
+The buttons are hidden today by FC-026. Behind it, each stores its stance, but Reflex stays 19 on the sheet and for an attacker, and Fight Defensively takes nothing off attack rolls. The Fight Defensively action in the action list does work: Reflex 21 and -5.
+
+- **Done and seen:** Set the stance as the button does, then read the Reflex an attacker must beat: 19 before and after.
+- **Where:** `scripts/combat/rolls/attacks.js:713-740`, `scripts/combat/combat-status.js:153-215`, `scripts/sheets/v2/character-like-sheet.js:4019-4040`
+- **Affected functions and activities:** CMB-stance, J-19
+- **Kind:** DOWNSTREAM INTEGRATION
+- **Who and where:** Players using the stance buttons, once they can see them
+- **Failure boundary:** The stance is stored. Attacks read only cover and prone from it.
+- **Cause:** CONFIRMED ROOT CAUSE: the attack code asks for the stance adjustment but uses only its cover and prone parts, and nothing calls the attack penalty.
+- **Evidence:** BEHAVIORALLY_REPRODUCED
+- **Still to examine:** Nothing further offline.
+
 ## Shared causes
 
 | Cause | Defects |
@@ -1268,7 +1343,7 @@ A typed class bonus is stored but changes no defense, and the box shows the clas
 | RC-2 The sheet redesign moved panels but left their controls behind | FC-007, FC-009, FC-016, FC-109 |
 | RC-3 Code listens for events nobody sends | FC-009, FC-012, FC-013, FC-020, FC-022 |
 | RC-4 Finished screens were never given a way in | FC-006, FC-010, FC-018, FC-019, FC-021 |
-| RC-5 Settings outlived the feature they controlled | FC-004, FC-014, FC-015 |
+| RC-5 Settings outlived the feature they controlled | FC-004, FC-014, FC-015, FC-116 |
 | RC-6 Tests read the source text instead of running it | FC-001, FC-006, FC-021 |
 | RC-7 The sheet removes data the templates need | FC-026, FC-035, FC-103, FC-107, FC-112 |
 | RC-8 Published records miss a field the engines require | FC-024, FC-028, FC-032 |
@@ -1276,9 +1351,9 @@ A typed class bonus is stored but changes no defense, and the box shows the clas
 | RC-10 A refusal or a switched-off rule is not explained | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |
 | RC-11 Templates and calls that do not match Foundry v13 | FC-034, FC-036, FC-038, FC-057, FC-061 |
 | RC-12 Code calls or reads something that does not exist | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
-| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113 |
+| RC-13 A value is written and paid for, but nothing reads it | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118 |
 | RC-14 Finished code that nothing switches on or connects | FC-050, FC-066, FC-068 |
 | RC-15 Success is reported without checking the result | FC-001, FC-040, FC-063, FC-065, FC-097 |
-| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110 |
+| RC-17 The system refuses or breaks its own save | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115 |
 | RC-18 What one client knows is not kept in step with the others, or with its own last save | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108 |
 | RC-16 A window or button relies on something Foundry V13 or the page does not give it | FC-038, FC-072, FC-073, FC-074, FC-075, FC-080, FC-091, FC-092, FC-094 |

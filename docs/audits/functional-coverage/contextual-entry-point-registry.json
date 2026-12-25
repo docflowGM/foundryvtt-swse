@@ -3877,6 +3877,38 @@
    "reproductionSteps": [
     "Custom ship at 80 of 80. Edit: Current Hull 60, Save, reload: 80."
    ]
+  },
+  {
+   "contextId": "C-131",
+   "journeyId": "J-50",
+   "actorType": "character",
+   "actingUserRole": "player to player",
+   "entryApplication": "Messenger",
+   "entryControl": "Ship / Droid",
+   "launchedApplication": "Trade Console for the GM",
+   "payingActor": "character",
+   "receivingActor": "other player's character",
+   "requiredPermissions": "Owner; GM approves",
+   "completionStatus": "BLOCKED_BY_MISSING_UI",
+   "evidenceLevel": 3,
+   "actualFinalState": "No ship is listed. Behind that, the ship moves, but the seller keeps control of it",
+   "defectKinds": "CONTEXT_CHECKOUT_MISSING",
+   "confirmedBlockers": [
+    "FC-026",
+    "FC-117"
+   ],
+   "canonicalWorkflow": "Give an item or asset to another character",
+   "transactionAuthority": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "expectedFinalState": "Item in one inventory only",
+   "requiredApproval": "None",
+   "downstreamConsumers": "See lifecycle-cross-system-map.md",
+   "reproductionSteps": [
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
+    "Trade a ship between two players with GM approval. Read its permissions: both players are owners."
+   ]
   }
  ]
 }

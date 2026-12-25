@@ -115,13 +115,13 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Carried out by | `scripts/engine/inventory/InventoryEngine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
-| Success | Activate installs and switches on an implant: Will 19 to 17, one condition step becomes two, kept after a reload. |
+| Success | Activate installs and switches on an implant: Will 19 to 17, one condition step becomes two, kept after a reload. Deactivate and Remove work and return Will to 19. |
 | Refusal | Not executed |
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
 | Evidence | Level 3, INTEGRATION. 13 test files run its authority, 3 only read its source |
-| Still open | Once installed it cannot be switched off from the panel. Each implant's own benefit. |
+| Still open | Those controls are hidden today. Each implant's own benefit. |
 | Findings | FC-026 |
 
 ## EQP-items: Add, edit and delete items

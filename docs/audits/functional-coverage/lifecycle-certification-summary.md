@@ -9,17 +9,17 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Functions inventoried | 138 | 138 |
 | Lifecycle records written | 138 | 138 |
 | Read in source only (level 1) | 1 | 138 |
-| Run and outcome checked (level 2) | 40 | 138 |
-| Also checked across systems (level 3) | 97 | 138 |
+| Run and outcome checked (level 2) | 39 | 138 |
+| Also checked across systems (level 3) | 98 | 138 |
 | Live in Foundry (level 4) | 0 | 138 |
-| Functions where a defect was demonstrated | 87 | 138 |
-| Run with no defect found | 50 | 138 |
-| New defects, confirmed | 88 | 93 |
-| New defects, not certain until tested live | 5 | 93 |
+| Functions where a defect was demonstrated | 89 | 138 |
+| Run with no defect found | 48 | 138 |
+| New defects, confirmed | 93 | 98 |
+| New defects, not certain until tested live | 5 | 98 |
 | Functions with a step still open | 96 | 138 |
-| Player functions without a proven finish | 89 | 121 |
+| Player functions without a proven finish | 90 | 121 |
 | GM functions without a proven finish | 75 | 96 |
-| Called ready in phase 1, defect found now | 72 | 112 |
+| Called ready in phase 1, defect found now | 73 | 112 |
 | Not yet verified in Foundry | 138 | 138 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
@@ -33,6 +33,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **CHR-skills** Train skills: FC-046
 - **CHR-droid** Build a droid character: FC-051
 - **CHR-nonheroic** Pick Nonheroic starting feats: FC-052
+- **CHR-finish** Name, portrait, credits, hit points and finalize: FC-115
 - **PRG-levelup** Level up: FC-004, FC-072, FC-096, FC-106
 - **PRG-starship-maneuvers** Select starship maneuvers: FC-055, FC-026
 - **PRG-sheet-advancement** Add or remove feats and talents from the sheet: FC-099
@@ -48,8 +49,8 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **CMB-initiative** Roll initiative or Take 10: FC-093
 - **CMB-reroll** Reroll an attack, skill check or Force power from chat: FC-071
 - **CMB-sheet-action** Use a combat action from the Combat tab: FC-033, FC-086, FC-093
-- **CMB-economy** Track actions, undo and start a new round: FC-086
-- **CMB-stance** Set cover, defensive mode, prone and Cover Allies: FC-026
+- **CMB-economy** Track actions, undo and start a new round: FC-086, FC-114
+- **CMB-stance** Set cover, defensive mode, prone and Cover Allies: FC-026, FC-118
 - **CMB-second-wind** Catch a Second Wind and restore it: FC-085, FC-086
 - **CMB-reactions** React to an attack: FC-053
 - **EQP-wear** Wear armor and equip gear: FC-026
@@ -78,7 +79,7 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 - **STO-sell** Sell an item: FC-025, FC-106
 - **STO-approve** Approve, price or refuse store requests: FC-025, FC-039
 - **SOC-messages** Message, manage threads and pin: FC-097, FC-098
-- **SOC-trade** Transfer credits, items and assets: FC-044, FC-097
+- **SOC-trade** Transfer credits, items and assets: FC-026, FC-044, FC-097, FC-117
 - **SOC-secret-notes** Send, decrypt and destroy secret notes: FC-058
 - **SOC-jobs** Track jobs and objectives: FC-026, FC-062, FC-063
 - **SOC-decrypt** Decrypt an intercepted transmission: FC-066

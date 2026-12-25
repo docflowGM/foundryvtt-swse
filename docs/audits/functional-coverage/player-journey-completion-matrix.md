@@ -6,7 +6,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | ID | Activity | Who | UI access | Can finish? | Result | Persists? | Classification | Findings |
 |---|---|---|---|---|---|---|---|---|
-| J-01 | Create a character | player | Home > Training | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-046, FC-080 |
+| J-01 | Create a character | player | Home > Training | Yes | Completes, without the chosen portrait | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-046, FC-080 |
 | J-02 | Stop creation and come back later | player | Home > Training | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-03 | Create a droid, Nonheroic or profile character | both | Home > Training | Partly | A profile character finishes. A droid sticks at Droid Systems; an NPC loses its choices at the end | Not proven | PARTIALLY_COMPLETE | FC-028, FC-051, FC-052 |
 | J-04 | Level up | player | Sheet > Level Up | Yes | Completes for a character when finished in one sitting. Closing halfway loses the choices; a client lost while saving keeps the level only | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-096, FC-106, FC-004, FC-016, FC-047 |
@@ -24,7 +24,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-16 | Make an unarmed attack | player | Combat tab | No | Damage is marked applied but was refused, and nobody can apply it again | Not proven | BROKEN_TRANSACTION | FC-001, FC-003 |
 | J-17 | Apply damage to a target | both | Damage card | Partly | Works for the GM; a failed click locks the card | Not proven | PARTIALLY_COMPLETE | FC-001, FC-003 |
 | J-18 | Attack with a natural or built-in weapon | both | Combat tab | No | Refused, or no button | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-008, FC-028 |
-| J-19 | Defend: cover, prone, fight defensively, full defense | player | Combat tab | No | Cannot find the two stances; cover and prone work | Not proven | BLOCKED_BY_MISSING_UI | FC-026, FC-034 |
+| J-19 | Defend: cover, prone, fight defensively, full defense | player | Combat tab | No | Cannot find the two stances, and behind that they change nothing; cover, prone and the Fight Defensively action work | Not proven | BLOCKED_BY_MISSING_UI | FC-026, FC-034, FC-114, FC-118 |
 | J-20 | Use a listed combat action | player | Combat tab | Partly | Some fail, some roll something else. In a fight at least fourteen cannot be recorded | Not proven | PARTIALLY_COMPLETE | FC-005, FC-033, FC-086, FC-093 |
 | J-21 | React to an attack | player | Prompt or card | Yes | Completes: the player answers the GM's attack with Block | Not proven | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-22 | Grapple or affect another creature | player | Combat tab | No | Refused on a creature they do not own. In a fight Grapple stops with an error first | Seen after reload | BLOCKED_BY_PERMISSIONS | FC-003, FC-086 |
@@ -55,7 +55,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-47 | Buy something that needs approval | player | Store | No | Expected to be refused by default | Seen after reload | BLOCKED_BY_GM_HANDOFF | FC-025 |
 | J-48 | Sell equipment | player | Store > Sell | No | Nothing happens, no message | Not proven | BLOCKED_BY_GM_HANDOFF | FC-025, FC-039, FC-106 |
 | J-49 | Send credits to another person | both | Holonet conversation | Partly | GM to player and player to player work; player to GM cannot | Seen after reload | PARTIALLY_COMPLETE | FC-044, FC-097 |
-| J-50 | Give an item or asset to another character | player | Holonet conversation | Yes | Completes between two players; the GM cannot be chosen | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-044, FC-097 |
+| J-50 | Give an item or asset to another character | player | Holonet conversation | Partly | Items complete between two players, also for a price. Ships cannot be chosen, and the GM cannot be chosen | Seen after reload | PARTIALLY_COMPLETE | FC-026, FC-044, FC-097, FC-117 |
 | J-51 | Review, reverse or repair transactions | gm | Datapad > Store | No | The Store screen fails after the first sale. Failed trades do show in the Trade Console | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-037, FC-038, FC-021, FC-064, FC-070 |
 | J-52 | Send and receive messages | both | Home > Messenger | Yes | Completes while a GM is connected | Seen after reload | INTEGRATION_VERIFIED_COMPLETE | FC-097, FC-098 |
 | J-53 | Send a secret note or decrypt a message | both | Messenger | Partly | Codebreaking inside Allies works. A secret note cannot be opened | Not proven | PARTIALLY_COMPLETE | FC-058, FC-066 |
@@ -69,7 +69,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | J-61 | Prepare factions, intel and locations | gm | Datapad | Partly | All three save. GM-only intel is announced as released | Seen after reload | PARTIALLY_COMPLETE | FC-010, FC-065 |
 | J-62 | Run an NPC in a fight | gm | NPC sheet | No | Weapon refused; only unarmed works | Not proven | BLOCKED_BY_MISSING_ENGINE | FC-024, FC-035 |
 | J-63 | Bring in or adjust an NPC | gm | Compendium, NPC sheet | Partly | Normalize and approval work; the importer always fails, and so does NPC Level-Up and its undo | Not proven | PARTIALLY_COMPLETE | FC-072, FC-100, FC-024, FC-050, FC-057, FC-061 |
-| J-64 | Set house rules and world settings | gm | Datapad > House Rules | Partly | Saved, but some rules are read by nothing | Not proven | PARTIALLY_COMPLETE | FC-004, FC-013, FC-014, FC-015 |
+| J-64 | Set house rules and world settings | gm | Datapad > House Rules | Partly | Saved, but some rules are read by nothing. Banned Species does not ban | Not proven | PARTIALLY_COMPLETE | FC-004, FC-013, FC-014, FC-015, FC-116 |
 | J-65 | Run a skill challenge | gm | Datapad > Skill Challenges | Yes | Completes | Seen after reload | INTEGRATION_VERIFIED_COMPLETE |  |
 | J-66 | Roll dice or type a command | both | Canvas tool, chat | Partly | Dice Console works; twelve typed commands do not exist | Not proven | PARTIALLY_COMPLETE | FC-105, FC-017, FC-068 |
 | J-67 | Write the character's story | both | Biography tab | No | Saved, but the boxes are blank after a reload and typing erases the old text | Seen after reload | BROKEN_DOWNSTREAM_EFFECT | FC-107 |

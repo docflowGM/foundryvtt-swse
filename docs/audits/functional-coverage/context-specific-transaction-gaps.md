@@ -97,5 +97,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-128 | J-67 | droid | owning player and GM | Biography tab: Background, Campaign Log, Character Profile | BROKEN_DOWNSTREAM_EFFECT | The same as for a character | CONTEXT_PERSISTENCE_FAILURE | FC-107 |
 | C-129 | J-68 | published ship | owning player and GM | Vehicle sheet: Save | BLOCKED_BY_MISSING_ENGINE | Every Save refused without a message | CONTEXT_FINALIZATION_MISSING | FC-110 |
 | C-130 | J-68 | custom ship | owning player | Vehicle sheet: Save | PARTIALLY_COMPLETE | Name saved; hit points go back to the old number | CONTEXT_PERSISTENCE_FAILURE | FC-111 |
+| C-131 | J-50 | character | player to player | Messenger: Ship / Droid | BLOCKED_BY_MISSING_UI | No ship is listed. Behind that, the ship moves, but the seller keeps control of it | CONTEXT_CHECKOUT_MISSING | FC-026, FC-117 |
 
 One repair should serve every route that shares a finding. No second Store, relay or stance panel is needed.

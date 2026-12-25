@@ -4,24 +4,24 @@
 
 Evidence comes from a browser emulator that runs the real modules, templates and styles with one GM client and one player client. It is not Foundry, so nothing here is live-verified.
 
-**15 of 68 activities were completed from start to finish.** 29 cannot be completed in the form most people would try, 24 work only for some people or cases, and 0 are not proven either way.
+**14 of 68 activities were completed from start to finish.** 29 cannot be completed in the form most people would try, 25 work only for some people or cases, and 0 are not proven either way.
 
 | Question | Answer |
 |---|---|
 | 1. How many activities exist? | 68 |
 | 2. How many have a path traced from start to finish? | 68 were followed by running at least one step; 0 were only read from button to authority |
-| 3. How many were tested by running them? | 68 in part, 15 completely |
+| 3. How many were tested by running them? | 68 in part, 14 completely |
 | 4. How many are verified live? | 0 |
-| 5. How many have a known blocker? | 29 blocked or broken, 24 partly |
+| 5. How many have a known blocker? | 29 blocked or broken, 25 partly |
 | 6. How many lack a legitimate way to finish? | 29 |
 | 7. Which look successful but are not? | Damage applied by a player (FC-001), a Force power on an enemy (FC-029), Workbench Apply with nothing chosen (FC-040), a paid weapon template (FC-060), intel released while GM only (FC-065). Combat feature activation does the reverse: it reports failure after the effect was added (FC-034) |
 | 8. Which need the GM in an unsupported way? | Drawing weapons, resting to recover Force powers and healing others: the GM must open the player's sheet, and the player has no request button. Approvals, sales and droid or follower creation need a changed Foundry permission or the GM doing it instead |
 | 9. Which connections are incomplete? | See `player-journey-cross-system-gaps.md` |
-| 10. Which causes matter most? | Player clients have no route for changes that need a GM (16 activities); A refusal or a switched-off rule is not explained (15 activities); The system refuses or breaks its own save (9 activities); The sheet removes data the templates need (8 activities) |
+| 10. Which causes matter most? | Player clients have no route for changes that need a GM (16 activities); A refusal or a switched-off rule is not explained (15 activities); The system refuses or breaks its own save (10 activities); The sheet removes data the templates need (9 activities) |
 
 ## Completed
 
-J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; J-07 Earn experience; J-08 Track hit points and condition; J-10 Spend and regain Force Points; J-21 React to an attack; J-24 Start a fight and roll initiative; J-29 Build and attune a lightsaber; J-33 Use a Force power on oneself or a scene; J-46 Buy equipment; J-50 Give an item or asset to another character; J-52 Send and receive messages; J-60 Tell the players something; J-65 Run a skill challenge
+J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; J-07 Earn experience; J-08 Track hit points and condition; J-10 Spend and regain Force Points; J-21 React to an attack; J-24 Start a fight and roll initiative; J-29 Build and attune a lightsaber; J-33 Use a Force power on oneself or a scene; J-46 Buy equipment; J-52 Send and receive messages; J-60 Tell the players something; J-65 Run a skill challenge
 
 ## Blocked or only partly working, most important first
 
@@ -32,11 +32,12 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-15 Make a full attack | player | P0 | Draw | Same block; works once a GM has drawn the weapon (FC-002, FC-053) |
 | J-16 Make an unarmed attack | player | P0 | Apply damage | Damage is marked applied but was refused, and nobody can apply it again (FC-001, FC-003) |
 | J-17 Apply damage to a target | both | P0 | Player click | Works for the GM; a failed click locks the card (FC-001, FC-003) |
-| J-19 Defend: cover, prone, fight defensively, full defense | player | P0 | Fight Defensively and Full Defense | Cannot find the two stances; cover and prone work (FC-026, FC-034) |
+| J-19 Defend: cover, prone, fight defensively, full defense | player | P0 | Fight Defensively and Full Defense | Cannot find the two stances, and behind that they change nothing; cover, prone and the Fight Defensively action work (FC-026, FC-034, FC-114, FC-118) |
 | J-25 Wear armor and use a shield | player | P0 | Damage | Armor works and is kept. A shield never absorbs anything, and worn items cannot be taken off from the panel (FC-026, FC-083) |
 | J-27 Install an implant | player | P0 | Switch off | Activate installs it and its penalties count, also after a reload. It cannot be switched off again from the panel (FC-026) |
 | J-47 Buy something that needs approval | player | P0 | Send request | Expected to be refused by default (FC-025) |
 | J-48 Sell equipment | player | P0 | Send request | Nothing happens, no message (FC-025, FC-039, FC-106) |
+| J-50 Give an item or asset to another character | player | P0 | Choose a ship | Items complete between two players, also for a price. Ships cannot be chosen, and the GM cannot be chosen (FC-026, FC-044, FC-097, FC-117) |
 | J-54 Take a job and get paid | player | P0 | Open the job; payout | The player sees no job card. The GM pays again with every click, and jobs with a faction fail half way (FC-026, FC-062, FC-063) |
 | J-58 Play a game | player | P0 | Open the table | Table starts, but nothing leads to it. Sabacc also locks up. With two people, each must reopen the table to see the other move. Behind that, a Hintaro stake settles correctly and a Dejarik stake is ignored. An invited table starts without its stake (FC-026, FC-104, FC-056, FC-082, FC-089) |
 | J-62 Run an NPC in a fight | gm | P0 | Draw | Weapon refused; only unarmed works (FC-024, FC-035) |
@@ -79,7 +80,7 @@ J-01 Create a character; J-02 Stop creation and come back later; J-04 Level up; 
 | J-66 Roll dice or type a command | both | P2 | Older commands | Dice Console works; twelve typed commands do not exist (FC-105, FC-017, FC-068) |
 | J-42 Import a vehicle | gm | P2 | Start | Cannot find it (FC-018) |
 | J-59 Heal, harm and rest the party | gm | P2 | Rest | Rests report 0 recovered. An open Datapad keeps old hit points (FC-045, FC-108) |
-| J-64 Set house rules and world settings | gm | P2 | Effect | Saved, but some rules are read by nothing (FC-004, FC-013, FC-014, FC-015) |
+| J-64 Set house rules and world settings | gm | P2 | Effect | Saved, but some rules are read by nothing. Banned Species does not ban (FC-004, FC-013, FC-014, FC-015, FC-116) |
 
 ## Not proven either way
 

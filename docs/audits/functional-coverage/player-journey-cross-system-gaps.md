@@ -10,7 +10,7 @@
 | J-15 Make a full attack | Draw | Same block; works once a GM has drawn the weapon | FC-002, FC-053 |
 | J-16 Make an unarmed attack | Apply damage | Damage is marked applied but was refused, and nobody can apply it again | FC-001, FC-003 |
 | J-18 Attack with a natural or built-in weapon | Attack | Refused, or no button | FC-008, FC-028 |
-| J-19 Defend: cover, prone, fight defensively, full defense | Fight Defensively and Full Defense | Cannot find the two stances; cover and prone work | FC-026, FC-034 |
+| J-19 Defend: cover, prone, fight defensively, full defense | Fight Defensively and Full Defense | Cannot find the two stances, and behind that they change nothing; cover, prone and the Fight Defensively action work | FC-026, FC-034, FC-114, FC-118 |
 | J-22 Grapple or affect another creature | Write to target | Refused on a creature they do not own. In a fight Grapple stops with an error first | FC-003, FC-086 |
 | J-25 Wear armor and use a shield | Damage | Armor works and is kept. A shield never absorbs anything, and worn items cannot be taken off from the panel | FC-026, FC-083 |
 | J-28 Upgrade a weapon at the Workbench | Use in combat | Pays and sees the template on the weapon, but attack, damage and draw cost do not change | FC-040, FC-060, FC-106 |
@@ -50,12 +50,13 @@
 | J-37 Crew a ship and act from a station | Attack on a ship | Assigning, firing, damage and torpedoes work through to the target. A shot at a ship is checked against the wrong defense | FC-005, FC-053, FC-078 |
 | J-38 Fly a ship through a turn | Every button | Turn buttons do nothing unless a house rule is on. Torpedoes, mines and bombs work once loaded | FC-030, FC-069, FC-078, FC-081 |
 | J-49 Send credits to another person | Choose recipient | GM to player and player to player work; player to GM cannot | FC-044, FC-097 |
+| J-50 Give an item or asset to another character | Choose a ship | Items complete between two players, also for a price. Ships cannot be chosen, and the GM cannot be chosen | FC-026, FC-044, FC-097, FC-117 |
 | J-53 Send a secret note or decrypt a message | Read the note; full codebreaker | Codebreaking inside Allies works. A secret note cannot be opened | FC-058, FC-066 |
 | J-56 Talk to a mentor | Topics, change, survey | Eight buttons do nothing; the chat window is empty | FC-006, FC-057 |
 | J-59 Heal, harm and rest the party | Rest | Rests report 0 recovered. An open Datapad keeps old hit points | FC-045, FC-108 |
 | J-61 Prepare factions, intel and locations | Release | All three save. GM-only intel is announced as released | FC-010, FC-065 |
 | J-63 Bring in or adjust an NPC | Import | Normalize and approval work; the importer always fails, and so does NPC Level-Up and its undo | FC-072, FC-100, FC-024, FC-050, FC-057, FC-061 |
-| J-64 Set house rules and world settings | Effect | Saved, but some rules are read by nothing | FC-004, FC-013, FC-014, FC-015 |
+| J-64 Set house rules and world settings | Effect | Saved, but some rules are read by nothing. Banned Species does not ban | FC-004, FC-013, FC-014, FC-015, FC-116 |
 | J-66 Roll dice or type a command | Older commands | Dice Console works; twelve typed commands do not exist | FC-105, FC-017, FC-068 |
 
 ## Causes ranked by journeys affected
@@ -64,12 +65,12 @@
 |---|---|---|
 | RC-1 Player clients have no route for changes that need a GM | 16 | FC-002, FC-003, FC-025, FC-027, FC-029, FC-037, FC-048, FC-054, FC-101 |
 | RC-10 A refusal or a switched-off rule is not explained | 15 | FC-030, FC-033, FC-039, FC-040, FC-041, FC-044, FC-045, FC-046, FC-047, FC-049, FC-053, FC-059, FC-069, FC-090, FC-093 |
-| RC-17 The system refuses or breaks its own save | 9 | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110 |
-| RC-7 The sheet removes data the templates need | 8 | FC-026, FC-035, FC-103, FC-107, FC-112 |
+| RC-17 The system refuses or breaks its own save | 10 | FC-081, FC-084, FC-086, FC-099, FC-100, FC-110, FC-114, FC-115 |
+| RC-7 The sheet removes data the templates need | 9 | FC-026, FC-035, FC-103, FC-107, FC-112 |
 | RC-12 Code calls or reads something that does not exist | 8 | FC-005, FC-034, FC-062, FC-064, FC-085, FC-087, FC-088 |
+| RC-13 A value is written and paid for, but nothing reads it | 8 | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113, FC-116, FC-118 |
 | RC-15 Success is reported without checking the result | 8 | FC-001, FC-040, FC-063, FC-065, FC-097 |
 | RC-18 What one client knows is not kept in step with the others, or with its own last save | 8 | FC-095, FC-096, FC-098, FC-102, FC-104, FC-106, FC-108 |
-| RC-13 A value is written and paid for, but nothing reads it | 7 | FC-012, FC-014, FC-015, FC-060, FC-076, FC-082, FC-083, FC-089, FC-111, FC-113 |
 | RC-8 Published records miss a field the engines require | 6 | FC-024, FC-028, FC-032 |
 | RC-14 Finished code that nothing switches on or connects | 6 | FC-050, FC-066, FC-068 |
 | RC-4 Finished screens were never given a way in | 5 | FC-006, FC-010, FC-018, FC-019, FC-021 |
@@ -79,4 +80,4 @@
 | RC-2 The sheet redesign moved panels but left their controls behind | 4 | FC-007, FC-009, FC-016, FC-109 |
 | RC-6 Tests read the source text instead of running it | 4 | FC-001, FC-006, FC-021 |
 | RC-3 Code listens for events nobody sends | 3 | FC-009, FC-012, FC-013, FC-020, FC-022 |
-| RC-5 Settings outlived the feature they controlled | 2 | FC-004, FC-014, FC-015 |
+| RC-5 Settings outlived the feature they controlled | 2 | FC-004, FC-014, FC-015, FC-116 |

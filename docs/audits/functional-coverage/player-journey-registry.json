@@ -114,7 +114,7 @@
     "CHR-finish: Blocked until credits are rolled, then \"Character progression complete\". Class, feats, talent, 32 hit points and 800 credits survive a reload. After a lost client the credits arrive at login and the draft can be finished. Renaming is kept."
    ],
    "failingStage": null,
-   "playerExperience": "Completes",
+   "playerExperience": "Completes, without the chosen portrait",
    "confirmedBroken": [
     "FC-046",
     "FC-080"
@@ -280,7 +280,7 @@
     "PRG-feats: General and class feat selected and granted.",
     "PRG-feat-choice: Choice window opens and is enforced.",
     "PRG-talents: Class talent activated in creation and granted.",
-    "PRG-suggestions: Ask Mentor in level-up shows ranked picks with reasons.",
+    "PRG-suggestions: Ask Mentor in level-up shows ranked picks with reasons. Choose selects that class.",
     "PRG-review: Progress review opens; Choose Feat jumps to the right step."
    ],
    "failingStage": null,
@@ -1007,20 +1007,24 @@
     "Not executed"
    ],
    "persistence": [],
-   "evidenceLevel": 2,
+   "evidenceLevel": 3,
    "evidence": [
     "CMB-stance: Cover, Prone and Normal write their state."
    ],
    "failingStage": "Fight Defensively and Full Defense",
-   "playerExperience": "Cannot find the two stances; cover and prone work",
+   "playerExperience": "Cannot find the two stances, and behind that they change nothing; cover, prone and the Fight Defensively action work",
    "confirmedBroken": [
     "FC-026",
-    "FC-034"
+    "FC-034",
+    "FC-114",
+    "FC-118"
    ],
-   "unverified": "Where the bonus is applied",
+   "unverified": null,
    "reproduction": [
     "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
-    "Player presses Fight Defensively in the feature list: \"Combat feature failed: token.toggleEffect is not a function\", with the effect already on the actor."
+    "Player presses Fight Defensively in the feature list: \"Combat feature failed: token.toggleEffect is not a function\", with the effect already on the actor.",
+    "Use Fight Defensively, note Reflex, reload Foundry, look again before changing anything: 21, then 23.",
+    "Set the stance as the button does, then read the Reflex an attacker must beat: 19 before and after."
    ],
    "classification": "BLOCKED_BY_MISSING_UI",
    "contexts": [
@@ -1380,7 +1384,7 @@
    ],
    "evidenceLevel": 3,
    "evidence": [
-    "EQP-implants: Activate installs and switches on an implant: Will 19 to 17, one condition step becomes two, kept after a reload."
+    "EQP-implants: Activate installs and switches on an implant: Will 19 to 17, one condition step becomes two, kept after a reload. Deactivate and Remove work and return Will to 19."
    ],
    "failingStage": "Switch off",
    "playerExperience": "Activate installs it and its penalties count, also after a reload. It cannot be switched off again from the panel",
@@ -2559,7 +2563,7 @@
    ],
    "evidenceLevel": 3,
    "evidence": [
-    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works. An item offered for 200 credits: paid and delivered once.",
+    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works. An item offered for 200 credits: paid and delivered once. A ship moves after GM approval in the Trade Console.",
     "SHT-credits: GM entry accepted and kept. Player entry refused with a clear message."
    ],
    "failingStage": "Choose recipient",
@@ -2588,7 +2592,8 @@
    "initialEntry": "Holonet conversation",
    "applications": [
     "Transfer card",
-    "Nothing visible"
+    "Nothing visible",
+    "Trade Console for the GM"
    ],
    "functionIds": [
     "SOC-trade"
@@ -2598,7 +2603,8 @@
     "scripts/engine/store/transaction-engine.js"
    ],
    "requiredPermissions": [
-    "Owner"
+    "Owner",
+    "Owner; GM approves"
    ],
    "gmParticipation": "None needed",
    "expectedFinalState": "Item in one inventory only",
@@ -2614,24 +2620,29 @@
    ],
    "evidenceLevel": 3,
    "evidence": [
-    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works. An item offered for 200 credits: paid and delivered once."
+    "SOC-trade: Between two players: 200 credits and an item each move once, even when accepting twice while the sender cancels, when the sender has left, or when the receiver reconnects first. Same in a fresh client. GM to player works. An item offered for 200 credits: paid and delivered once. A ship moves after GM approval in the Trade Console."
    ],
-   "failingStage": null,
-   "playerExperience": "Completes between two players; the GM cannot be chosen",
+   "failingStage": "Choose a ship",
+   "playerExperience": "Items complete between two players, also for a price. Ships cannot be chosen, and the GM cannot be chosen",
    "confirmedBroken": [
+    "FC-026",
     "FC-044",
-    "FC-097"
+    "FC-097",
+    "FC-117"
    ],
-   "unverified": "Trades for a price; ships and droids",
+   "unverified": "Droids",
    "reproduction": [
+    "Player starts a Pazaak table: it exists, but the lobby says 0 live and offers no Resume. GM posts a contract: the board counts 1 but draws no card. With only these two filters changed to drop true loops, the Resume button, job card and stance buttons appear.",
     "Player opens the GM thread, enters 100 credits and presses Send Credits.",
-    "Offer 200 credits, disconnect the GM, press Deposit: no change and no message. GM returns: still nothing. Deposit again: paid once."
+    "Offer 200 credits, disconnect the GM, press Deposit: no change and no message. GM returns: still nothing. Deposit again: paid once.",
+    "Trade a ship between two players with GM approval. Read its permissions: both players are owners."
    ],
-   "classification": "INTEGRATION_VERIFIED_COMPLETE",
+   "classification": "PARTIALLY_COMPLETE",
    "contexts": [
     "C-65",
     "C-82",
-    "C-123"
+    "C-123",
+    "C-131"
    ]
   },
   {
@@ -3347,16 +3358,18 @@
     "GMT-world-settings: All 236 on/off, number and choice settings shown to the GM were changed, read back and restored without an error. Both risky rollout choices were run: level-up from an open sheet still works."
    ],
    "failingStage": "Effect",
-   "playerExperience": "Saved, but some rules are read by nothing",
+   "playerExperience": "Saved, but some rules are read by nothing. Banned Species does not ban",
    "confirmedBroken": [
     "FC-004",
     "FC-013",
     "FC-014",
-    "FC-015"
+    "FC-015",
+    "FC-116"
    ],
    "unverified": "Each rule",
    "reproduction": [
-    "Corrected in phase 3: from an open sheet, Level Up still works under both choices, for GM and player. Only the separate route is refused. By reading, the sidebar's new character button meets the same refusal; it was not run."
+    "Corrected in phase 3: from an open sheet, Level Up still works under both choices, for GM and player. Only the separate route is refused. By reading, the sidebar's new character button meets the same refusal; it was not run.",
+    "GM: Banned Species = Wookiee. Player: create a character, Species, select Wookiee. It is accepted."
    ],
    "classification": "PARTIALLY_COMPLETE",
    "contexts": []

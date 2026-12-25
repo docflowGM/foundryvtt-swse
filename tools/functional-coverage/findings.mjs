@@ -228,7 +228,7 @@ export const ROOT_CAUSES = [
   { id: 'RC-2', title: 'The sheet redesign moved panels but left their controls behind', findings: ['FC-007', 'FC-009', 'FC-016', 'FC-109'] },
   { id: 'RC-3', title: 'Code listens for events nobody sends', findings: ['FC-009', 'FC-012', 'FC-013', 'FC-020', 'FC-022'] },
   { id: 'RC-4', title: 'Finished screens were never given a way in', findings: ['FC-006', 'FC-010', 'FC-018', 'FC-019', 'FC-021'] },
-  { id: 'RC-5', title: 'Settings outlived the feature they controlled', findings: ['FC-004', 'FC-014', 'FC-015'] },
+  { id: 'RC-5', title: 'Settings outlived the feature they controlled', findings: ['FC-004', 'FC-014', 'FC-015', 'FC-116'] },
   { id: 'RC-6', title: 'Tests read the source text instead of running it', findings: ['FC-001', 'FC-006', 'FC-021'] },
   { id: 'RC-7', title: 'The sheet removes data the templates need', findings: ['FC-026', 'FC-035', 'FC-103', 'FC-107', 'FC-112'] },
   { id: 'RC-8', title: 'Published records miss a field the engines require', findings: ['FC-024', 'FC-028', 'FC-032'] },

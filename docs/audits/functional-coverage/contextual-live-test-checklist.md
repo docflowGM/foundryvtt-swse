@@ -136,3 +136,4 @@ For each route check: way in, right screen, right actor, permission, finish, rig
 | C-128 | Write the character's story | droid | owning player and GM | Biography tab: Background, Campaign Log, Character Profile | Text saved and shown again later |  |  |  |
 | C-129 | Edit a ship's name, hit points and notes | published ship | owning player and GM | Vehicle sheet: Save | Changes stored and shown again later |  |  |  |
 | C-130 | Edit a ship's name, hit points and notes | custom ship | owning player | Vehicle sheet: Save | Changes stored and shown again later |  |  |  |
+| C-131 | Give an item or asset to another character | character | player to player | Messenger: Ship / Droid | Item in one inventory only |  |  |  |

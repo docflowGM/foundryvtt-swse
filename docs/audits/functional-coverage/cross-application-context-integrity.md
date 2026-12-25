@@ -91,3 +91,4 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | C-120 | ship with a recorded owner | GM, service run directly | character | ship | Yes |
 | C-123 | character | owning player, no GM connected | sender | character | Yes |
 | C-124 | character | owning player | none | none | Yes |
+| C-131 | character | player to player | character | other player's character | Yes |

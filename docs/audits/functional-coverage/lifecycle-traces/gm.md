@@ -141,8 +141,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 1 only read its source |
-| Still open | Live check |
-| Findings | FC-013, FC-014 |
+| Still open | Many rules are read by nothing. |
+| Findings | FC-013, FC-014, FC-116 |
 
 ## GMT-world-settings: Change world settings that take effect
 
@@ -161,8 +161,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Second click | Not executed |
 | After reload | Not executed |
 | Evidence | Level 3, INTEGRATION. 1 test files run its authority, 5 only read its source |
-| Still open | What each setting changes in play. Text settings and those not shown. |
-| Findings | FC-004, FC-015, FC-072 |
+| Still open | Two of 257 changed numbers on a character or droid sheet when switched one at a time. Of all 271, 30 are read by nothing and 31 more only by unused code or the settings screens. Settings that are read were not each played through. |
+| Findings | FC-004, FC-015, FC-072, FC-116 |
 
 ## GMT-npc: Run NPC stat blocks: attack, damage, add weapons
 
