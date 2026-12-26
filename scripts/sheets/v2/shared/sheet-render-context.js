@@ -159,7 +159,12 @@ export function documentToTemplateData(doc) {
 }
 
 export function sanitizeSheetRenderContext(value, options = {}) {
+  // FC-026: `seen` holds only the CURRENT ancestor chain (added on entry, removed on
+  // exit), so a shared non-circular object may appear many times; only a true
+  // cycle is dropped.
   const seen = new WeakSet();
+  const skipKeys = new Set(options.skipKeys || []);
+  const stubDocuments = options.documentMode === 'stub';
   const rootKey = options.rootKey || 'context';
 
   const sanitize = (entry, key = rootKey) => {
@@ -181,12 +186,27 @@ export function sanitizeSheetRenderContext(value, options = {}) {
     if (typeof AbortSignal !== 'undefined' && entry instanceof AbortSignal) return undefined;
 
     if (entry?.documentName || entry?.constructor?.documentName) {
+      if (stubDocuments) {
+        return {
+          id: entry.id ?? entry._id ?? null,
+          uuid: entry.uuid ?? null,
+          name: entry.name ?? '',
+          type: entry.type ?? entry.documentName ?? entry.constructor?.documentName ?? key
+        };
+      }
       return sanitize(documentToTemplateData(entry), key);
     }
 
     if (seen.has(entry)) return undefined;
     seen.add(entry);
+    try {
+      return sanitizeContainer(entry, key);
+    } finally {
+      seen.delete(entry);
+    }
+  };
 
+  const sanitizeContainer = (entry, key) => {
     if (Array.isArray(entry)) {
       return entry.map((child, index) => sanitize(child, `${key}[${index}]`)).filter(child => child !== undefined);
     }
@@ -206,6 +226,7 @@ export function sanitizeSheetRenderContext(value, options = {}) {
     const out = {};
     for (const [entryKey, entryValue] of Object.entries(entry)) {
       if (entryKey === 'app' || entryKey === 'document' || entryKey === 'shellHost') continue;
+      if (skipKeys.has(entryKey)) continue;
       if (entryKey === 'window' || entryKey === 'ownerDocument' || entryKey === 'defaultView' || entryKey === 'view') continue;
       if (entryKey === 'element' || entryKey === 'html' || entryKey === 'form' || entryKey === 'listeners') continue;
       if (entryKey.startsWith('_') && entryKey !== '_id') continue;

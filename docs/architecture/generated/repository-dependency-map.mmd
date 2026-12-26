@@ -1,28 +1,28 @@
 %% SWSE domain dependency overview: top 45 domain-to-domain static import weights (tests and tools excluded).
-%% sourceTreeDigest 1d0ded8aa94368838744a824a1f2cb54b1088aae37a2b1164025bb17ace5a355
+%% sourceTreeDigest 841ab342ef4f2d2a820b6e99242dcf833be6f6f6c462ce697bd0ad05aa54070e
 flowchart LR
   abilities_effects["abilities-effects (126)"]
-  actor_core["actor-core (220)"]
+  actor_core["actor-core (221)"]
   chat["chat (21)"]
   classes["classes (131)"]
-  combat["combat (480)"]
-  equipment["equipment (394)"]
+  combat["combat (481)"]
+  equipment["equipment (395)"]
   feats["feats (789)"]
-  force["force (354)"]
+  force["force (355)"]
   galactic_profiles["galactic-profiles (211)"]
   games["games (186)"]
   governance["governance (93)"]
-  holonet["holonet (90)"]
+  holonet["holonet (91)"]
   houserules["houserules (48)"]
   infrastructure["infrastructure (118)"]
   mentor_suggestion["mentor-suggestion (561)"]
-  npc_followers["npc-followers (350)"]
-  progression["progression (610)"]
+  npc_followers["npc-followers (351)"]
+  progression["progression (611)"]
   rolls["rolls (48)"]
   species["species (267)"]
   store_economy["store-economy (186)"]
   talents["talents (467)"]
-  ui_shell["ui-shell (437)"]
+  ui_shell["ui-shell (439)"]
   vehicles["vehicles (779)"]
   progression -->|213| infrastructure
   mentor_suggestion -->|117| infrastructure
@@ -60,8 +60,8 @@ flowchart LR
   ui_shell -->|26| actor_core
   ui_shell -->|26| games
   actor_core -->|25| combat
-  actor_core -->|25| ui_shell
   progression -->|25| species
+  actor_core -->|24| ui_shell
   infrastructure -->|24| ui_shell
   ui_shell -->|24| npc_followers
   houserules -->|23| infrastructure

@@ -4410,7 +4410,7 @@ export class HolonetMessengerService {
 
 
   static async threadAction({ actor, threadId, action, recipientIds = [], amount = null, recipientId = null, recordId = null, partyFundCutPercent = null, status = null, statusNote = '', allowStatusOverride = false, objectiveId = null, objectiveStatus = null, objectiveNote = '', bulkObjectiveStatus = '', intelTitle = '', intelBody = '', intelTags = '', jobPatch = null, objectivePatch = null, itemUuids = [], items = [], memo = '', splitMode = '', distributionMode = '', payoutMode = '', tradeIntent = '', requestedCredits = 0, requestedItemsNote = '', assetIds = [], counterCredits = 0, counterItemIds = [], counterAssetIds = [], counterMemo = '', assetActorId = '', primaryActorId = '' }) {
-    const payload = { actorId: actor?.id ?? null, threadId, action, recipientIds, amount, recipientId, recordId, partyFundCutPercent, status, statusNote: String(statusNote || '').trim(), objectiveId: objectiveId ? String(objectiveId) : null, objectiveStatus: objectiveStatus ? String(objectiveStatus) : null, bulkObjectiveStatus: String(bulkObjectiveStatus || '').trim(), objectiveNote: String(objectiveNote || '').trim(), intelTitle: String(intelTitle || '').trim(), intelBody: String(intelBody || '').trim(), intelTags: String(intelTags || '').trim(), itemUuids: safeArray(itemUuids).map(String).filter(Boolean), items: safeArray(items), memo: String(memo || '').trim(), splitMode, distributionMode, payoutMode: String(payoutMode || distributionMode || '').trim(), tradeIntent: String(tradeIntent || '').trim(), requestedCredits: Number(requestedCredits || 0) || 0, requestedItemsNote: String(requestedItemsNote || '').trim(), assetIds: safeArray(assetIds).map(String).filter(Boolean), counterCredits: Number(counterCredits || 0) || 0, counterItemIds: safeArray(counterItemIds).map(String).filter(Boolean), counterAssetIds: safeArray(counterAssetIds).map(String).filter(Boolean), counterMemo: String(counterMemo || '').trim(), assetActorId: String(assetActorId || '').trim(), primaryActorId: String(primaryActorId || '').trim(), jobPatch: jobPatch && typeof jobPatch === 'object' ? jobPatch : null, objectivePatch: objectivePatch && typeof objectivePatch === 'object' ? objectivePatch : null, requesterId: game.user?.id ?? null, senderRecipientId: currentRecipientId() };
+    const payload = { actorId: actor?.id ?? null, threadId, action, recipientIds, amount, recipientId, recordId, partyFundCutPercent, status, statusNote: String(statusNote || '').trim(), objectiveId: objectiveId ? String(objectiveId) : null, objectiveStatus: objectiveStatus ? String(objectiveStatus) : null, bulkObjectiveStatus: String(bulkObjectiveStatus || '').trim(), objectiveNote: String(objectiveNote || '').trim(), intelTitle: String(intelTitle || '').trim(), intelBody: String(intelBody || '').trim(), intelTags: String(intelTags || '').trim(), itemUuids: safeArray(itemUuids).map(String).filter(Boolean), items: safeArray(items), memo: String(memo || '').trim(), splitMode, distributionMode, payoutMode: String(payoutMode || distributionMode || '').trim(), tradeIntent: String(tradeIntent || '').trim(), requestedCredits: Number(requestedCredits || 0) || 0, requestedItemsNote: String(requestedItemsNote || '').trim(), assetIds: safeArray(assetIds).map(String).filter(Boolean), counterCredits: Number(counterCredits || 0) || 0, counterItemIds: safeArray(counterItemIds).map(String).filter(Boolean), counterAssetIds: safeArray(counterAssetIds).map(String).filter(Boolean), counterMemo: String(counterMemo || '').trim(), assetActorId: String(assetActorId || '').trim(), primaryActorId: String(primaryActorId || '').trim(), jobPatch: jobPatch && typeof jobPatch === 'object' ? jobPatch : null, objectivePatch: objectivePatch && typeof objectivePatch === 'object' ? objectivePatch : null, allowStatusOverride: allowStatusOverride === true, requesterId: game.user?.id ?? null, senderRecipientId: currentRecipientId() };
     if (!game.user?.isGM) {
       const requestId = HolonetSocketService.emitRequest('thread-action', payload);
       return { pending: true, requestId, threadId };
@@ -4420,7 +4420,7 @@ export class HolonetMessengerService {
     return this._gmThreadAction(payload);
   }
 
-  static async _gmThreadAction({ actorId, threadId, action, recipientIds = [], amount = null, recipientId = null, recordId = null, partyFundCutPercent = null, status = null, statusNote = '', objectiveId = null, objectiveStatus = null, objectiveNote = '', bulkObjectiveStatus = '', intelTitle = '', intelBody = '', intelTags = '', jobPatch = null, objectivePatch = null, itemUuids = [], items = [], memo = '', splitMode = '', distributionMode = '', payoutMode = '', tradeIntent = '', requestedCredits = 0, requestedItemsNote = '', assetIds = [], counterCredits = 0, counterItemIds = [], counterAssetIds = [], counterMemo = '', assetActorId = '', primaryActorId = '', requesterId = null, senderRecipientId = null, requestId = null } = {}) {
+  static async _gmThreadAction({ actorId, threadId, action, recipientIds = [], amount = null, recipientId = null, recordId = null, partyFundCutPercent = null, status = null, statusNote = '', objectiveId = null, objectiveStatus = null, objectiveNote = '', bulkObjectiveStatus = '', intelTitle = '', intelBody = '', intelTags = '', jobPatch = null, objectivePatch = null, itemUuids = [], items = [], memo = '', splitMode = '', distributionMode = '', payoutMode = '', tradeIntent = '', requestedCredits = 0, requestedItemsNote = '', assetIds = [], counterCredits = 0, counterItemIds = [], counterAssetIds = [], counterMemo = '', assetActorId = '', primaryActorId = '', requesterId = null, senderRecipientId = null, requestId = null, allowStatusOverride = false } = {}) {
     const thread = await HolonetStorage.getThread(threadId);
     if (!thread) return false;
     this._ensureGmObservers(thread);
@@ -5022,6 +5022,26 @@ export class HolonetMessengerService {
       entries: appliedEntries
     });
     return combinedResults;
+  }
+
+  /**
+   * FC-062: notify clients that a job changed faction standing. The standing itself is already saved by FactionRegistryService.applyJobFactionDelta; this is
+   * the notification-only sync (swseHolonet:state-updated), like the other state-updated emitters in this service. It carries no mechanics.
+   */
+  static async _emitJobFactionSync({ thread, factionName = '', status = '', delta = 0, results = [], requesterId = null, autoCreated = false, correction = false } = {}) {
+    HolonetSocketService.emitSync({
+      type: 'state-updated',
+      source: 'job-faction',
+      threadId: thread?.id ?? null,
+      factionName,
+      status,
+      delta,
+      factionIds: Array.from(new Set(safeArray(results).map(result => result?.factionId).filter(Boolean))),
+      affectedActorIds: Array.from(new Set(safeArray(results).map(result => result?.actorId).filter(Boolean))),
+      autoCreated: Boolean(autoCreated),
+      correction: Boolean(correction),
+      requesterId
+    });
   }
 
   static _jobFactionDeltaForStatus(consequences = {}, status = '') {
