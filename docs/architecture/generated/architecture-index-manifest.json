@@ -2,8 +2,8 @@
   "schema": "swse.architecture-context.publish/1",
   "note": "sourceTreeDigest identifies the tracked source tree this snapshot describes; sourceCommit is informational (commit at generation time) and a later publication commit having a different SHA does not make the snapshot stale.",
   "source": {
-    "commit": "d44631dd626712b02b361cb430f91ac12f3a2eb2",
-    "treeDigest": "69729888dc4e21321b73b44ba99ce0690f21110aeb789d928b0edf8c2c705d55",
+    "commit": "11efc445ff8dc893a192da3c67a67aa6151dd6c2",
+    "treeDigest": "161d967518c31101478d05961addb579ef18d9e7ade24eb4cd164819d9aa3521",
     "areaDigests": {
       "(root)": "abdc22fad1448274889a5090f88bde90ff2c64a1853d566aa1f3e4a2b20c6c25",
       ".github": "ef95cd41a0a9bc1d186f1ad821d54bf372b4c07be1fe4056da493f89ca40fb6d",
@@ -19,25 +19,25 @@
       "packs": "350b351996ea5f71a03961f731702e50fe07562d533ca25616f5a3de077ad347",
       "reference": "1988e243846d01a9a7a2743145f72b107f5c153af821cc8d82e05226e77ef8cc",
       "schemas": "8cbe6cb3511452847610a8ea15981268183b077845172c0d7775a1f973300ad9",
-      "scripts": "89838d40c1bea22686e01b809817ec62e4876893f9146ceb71a5dffe11a9111c",
+      "scripts": "52a0ed440b6e2886bf09295af3c40252d8136949409d03d89769b7f9e5fdda8d",
       "styles": "37e1f5f1ccaee83af16a29a539305fe500b7c345c7ca3fa75e42ed41c4e62961",
       "templates": "9eec72833dcc47e4b77863db6347f4fafb18bfc3da4c2184f4c61e6eb00f5200",
-      "tests": "b988359c64019dff60f2a5bb2abfe2a17b4730124f5ecf84a2b5688c614f946e",
+      "tests": "3a70fa375bcee14fd1502b267ed7a46122f0eb0c2d7baa82a816ed0f3a8cd234",
       "tools": "bbb359d67f603b76131e32e64f446255340cbf6dc1667479b579b4fa79e04fb0"
     },
-    "state": "committed",
+    "state": "dirty-working-tree",
     "untrackedFilesExcluded": 0
   },
   "generatorDigest": "dc314d5c22ba7e1cf02b8f2e0f3efe0527d74073010bc7961030bdd3ea8ea854",
   "censusSchema": "swse.architecture-census.import-graph/1",
   "skeletonSchema": "swse.architecture-context.published-skeleton/1",
-  "generatedAt": "2026-12-26T02:27:09.728Z",
+  "generatedAt": "2026-12-26T03:05:01.769Z",
   "totals": {
-    "files": 8924,
+    "files": 8925,
     "directories": 687,
-    "bytes": 413230663,
-    "graphNodes": 8693,
-    "graphEdges": 31573
+    "bytes": 413234022,
+    "graphNodes": 8694,
+    "graphEdges": 31581
   },
   "doctor": {
     "parser": "acorn",
@@ -66,31 +66,31 @@
     },
     "repository-skeleton.md": {
       "bytes": 9889,
-      "sha256": "945fa1444a4b2d51fc566c7e695362781d59370107573c98c6475efaf59971df"
+      "sha256": "55c3637753ae22bee197bef343bd9e9e09b97baad3161c615e05784b92472afc"
     },
     "repository-skeleton.json": {
-      "bytes": 1496989,
-      "sha256": "158e350406fb20ec9cba383071bd89b383d967efc6c8407c8a77337dede9673b"
+      "bytes": 1497141,
+      "sha256": "ce55568a1ef7129ea61d6e5f51db6a49417896d1b497f4fc81cab997f9438f0d"
     },
     "repository-dependency-graph.json": {
-      "bytes": 989074,
-      "sha256": "5b6abe5b325c6bf796f4794efb49508d6721bffa76a2fab4da8b5c7e15a0f164"
+      "bytes": 989248,
+      "sha256": "38c6f4096096bdf09b58626a2e8a625c98a6e5143d3d3b4ecdf0220444c302da"
     },
     "repository-dependency-map.md": {
       "bytes": 11824,
-      "sha256": "d87f935379a49968ff75025c14d8ad6e4c656a4a5e4ad9ca2cb08db5f563fe2d"
+      "sha256": "1427c96f9182d48d92a356aaf1695cfe0ca7ce8d6c83ed885a3d3f8acf17de74"
     },
     "repository-dependency-map.mmd": {
       "bytes": 2362,
-      "sha256": "2eb42985dc2c2152e3b281720e6c9ab3ecdaa1b63727c14a38808f7a89ba67d4"
+      "sha256": "9a686d108532c2ecfa0f80cb01e917b832ec6f0667e2c40f3790273106bf04c5"
     },
     "architecture-doctor.json": {
       "bytes": 671657,
-      "sha256": "95babed807b2b7846912405cf0b1283ac73c0ec76d48b066faee7c396a72d6cd"
+      "sha256": "ed9d1e25fae14d26bdc908581dca37710bb5f4bca66bee213ee3670f003ee0c7"
     },
     "architecture-changes.md": {
-      "bytes": 1683,
-      "sha256": "f3732581685efb109e4bf4b162d3f5d0dd0680cfa64ce41058ae8f51018bb8e4"
+      "bytes": 265,
+      "sha256": "0bcac9568dd9065d65fdf63cef4639acf856af8cb548317842a1d2403b050678"
     }
   }
 }
