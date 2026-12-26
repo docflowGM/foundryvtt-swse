@@ -1,25 +1,36 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `875cee67ad92cca2…` → `3708331291431f18…`
+Previous source tree `3708331291431f18…` → `28a92f4dd50b9b9c…`
 
 | Change | Count |
 |---|---:|
-| Files added | 0 |
+| Files added | 1 |
 | Files removed | 0 |
-| Files modified | 3 |
+| Files modified | 5 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 2 / 0 |
+| Dependency edges added / removed | 2 / 2 |
 | Doctor findings new / resolved | 0 / 0 |
+
+## Files added
+
+- `tests/shell-wp13-reset-containment.test.mjs`
 
 ## Files modified
 
-- `scripts/engine/progression/xp-engine.js`
-- `scripts/holonet/subsystems/holonet-messenger-service.js`
-- `tests/wp02-job-reward-settlement.test.mjs`
+- `scripts/sheets/v2/actor-sheet-base.js`
+- `templates/actors/character/v2-concept/partials/frame/header-block.hbs`
+- `tests/class-force-v2-direct-fp-writer-classification.test.mjs`
+- `tests/credit-write-authority.test.mjs`
+- `tools/functional-coverage/catalog.mjs`
 
 ## Dependency edges added
 
-- `tests/wp02-job-reward-settlement.test.mjs -> scripts/engine/progression/xp-engine.js [import:dynamic]`
-- `tests/wp02-job-reward-settlement.test.mjs -> scripts/engine/progression/xp-engine.js [test-import]`
+- `tests/shell-wp13-reset-containment.test.mjs -> templates/actors/character/v2-concept/partials/frame/header-block.hbs [source-string-reference]`
+- `tests/shell-wp13-reset-containment.test.mjs -> templates/actors/character/v2-concept/partials/frame/header-block.hbs [template-reference]`
+
+## Dependency edges removed
+
+- `scripts/sheets/v2/actor-sheet-base.js -> scripts/apps/dialogs/swse-dialog-v2.js [import:static]`
+- `templates/actors/character/v2-concept/partials/frame/header-block.hbs -> scripts/sheets/v2/actor-sheet-base.js [ui-action-candidate:action:reset-character]`
 
