@@ -493,6 +493,15 @@ export class SWSEV2ActorSheetBase extends
       }, { signal });
     });
 
+    // FC-066/133: branches that only the (shadowed, now removed) ShellHost copy used to wire.
+    root.querySelectorAll('[data-shell-action="open-notifications"]').forEach(el => {
+      el.addEventListener('click', async (ev) => {
+        ev.preventDefault();
+        await this.openDrawer('holonet-notifications');
+        await this.requestSurfaceRender({ reason: 'open-notifications-drawer', surfaceId: this._shellSurface });
+      }, { signal });
+    });
+
     root.querySelectorAll('[data-shell-action="close-drawer"]').forEach(el => {
       el.addEventListener('click', async (ev) => {
         ev.preventDefault();
@@ -630,6 +639,19 @@ export class SWSEV2ActorSheetBase extends
       this._alliesSurfaceController.attach(root);
     } else {
       this._alliesSurfaceController?.destroy?.();
+    }
+    this._syncAtlasSurfaceController(root);
+    this._syncTransmissionDecryptionSurfaceController(root);
+    if (this._shellSurface === 'asset-bay') {
+      this._wireAssetBaySurfaceEvents(root, signal);
+    }
+    if (this._shellSurface === 'customization') {
+      this._wireCustomizationSurfaceEvents(root, signal);
+    }
+    if (this._shellDrawer?.drawerId === 'holonet-notifications') {
+      void this._wireHolonetNotificationDrawerEvents(root, signal).catch((err) => {
+        swseLogger.warn('[SWSEV2CharacterSheet] Holonet notification drawer wiring failed.', err);
+      });
     }
     if (this._shellOverlay?.overlayId === 'upgrade-single-item') {
       this._wireUpgradeOverlayEvents(root, signal);
@@ -935,9 +957,22 @@ export class SWSEV2ActorSheetBase extends
     const homeRoot = root.querySelector('[data-shell-region="surface-home"]');
     if (!homeRoot) return;
 
-    homeRoot.querySelectorAll('[data-route-id]').forEach(el => {
+    // HoloNet feed rows: mark read, then route through the shared record-action router
+    // (FC-066: this branch only existed in the shadowed ShellHost copy).
+    homeRoot.querySelectorAll('[data-holonet-record-id]').forEach(el => {
       el.addEventListener('click', async (ev) => {
         ev.preventDefault();
+        ev.stopPropagation();
+        ev.stopImmediatePropagation?.();
+        await this._handleHomeFeedRecordClick(el);
+      }, { signal });
+    });
+
+    homeRoot.querySelectorAll('[data-route-id]:not([data-holonet-record-id])').forEach(el => {
+      el.addEventListener('click', async (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        ev.stopImmediatePropagation?.();
         if (el.disabled) return;
         const routeId = el.dataset.routeId;
         if (!routeId) return;
@@ -946,6 +981,11 @@ export class SWSEV2ActorSheetBase extends
         if (routeId === 'chargen') surfaceOptions.skipIntro = false;
         if (el.dataset.bayMode) surfaceOptions.bayMode = el.dataset.bayMode;
         if (el.dataset.contextMode) surfaceOptions.contextMode = el.dataset.contextMode;
+        if (el.dataset.tabTarget) surfaceOptions.tab = el.dataset.tabTarget;
+        if (routeId === 'customization' && surfaceOptions.bayMode === 'shipyard' && this.actor?.type === 'vehicle') {
+          await this._openShipyardForAsset(this.actor, { source: 'vehicle-home', contextMode: surfaceOptions.contextMode || 'modifyExisting' });
+          return;
+        }
         homeRoot.querySelectorAll('.swse-app-tile--launching').forEach(tile => tile.classList.remove('swse-app-tile--launching'));
         el.classList.add('swse-app-tile--launching');
         await new Promise(resolve => setTimeout(resolve, 150));
