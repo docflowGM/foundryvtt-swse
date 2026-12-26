@@ -60,7 +60,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 6 test files run its authority, 44 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 6 test files run its authority, 46 only read its source |
 | Still open | Live check |
 | Findings | none |
 

@@ -57,8 +57,8 @@ Tests are counted for the function's authority: "run" tests import and execute i
 
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
-| SHT-tabs | Open the sheet, switch tabs, refresh and use help mode | Both | Ready for a live test | 7 | 6 / 44 |  | Not tested |
-| SHT-ability-roll | Roll an ability check | Both | Ready for a live test | 1 | 6 / 44 |  | Not tested |
+| SHT-tabs | Open the sheet, switch tabs, refresh and use help mode | Both | Ready for a live test | 7 | 6 / 46 |  | Not tested |
+| SHT-ability-roll | Roll an ability check | Both | Ready for a live test | 1 | 6 / 46 |  | Not tested |
 | SHT-condition | Move the condition track and mark conditions persistent | Both | Ready for a live test | 2 | 1 / 1 |  | Not tested |
 | SHT-hp | Edit hit points | Both | Ready for a live test | other | 1 / 1 |  | Not tested |
 | SHT-force-points | Spend and regain Force Points | Both | Ready for a live test | 2 | 165 / 16 |  | Not tested |
@@ -87,7 +87,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | CMB-sheet-action | Use a combat action from the Combat tab | Both | Ready for a live test | 5 | 3 / 1 |  | Not tested |
 | CMB-hud-browser | Use the Token HUD Combat Action Browser | Both | Broken | other | 0 / 0 | FC-005 | Not tested |
 | CMB-economy | Track actions, undo and start a new round | Both | Ready for a live test | 2 | 36 / 1 |  | Not tested |
-| CMB-stance | Set cover, defensive mode, prone and Cover Allies | Both | Ready for a live test | 5 | 6 / 44 |  | Not tested |
+| CMB-stance | Set cover, defensive mode, prone and Cover Allies | Both | Ready for a live test | 5 | 6 / 46 |  | Not tested |
 | CMB-second-wind | Catch a Second Wind and restore it | Both | Ready for a live test | 2 | 1 / 2 |  | Not tested |
 | CMB-reactions | React to an attack | Both | Ready for a live test | other | 4 / 1 |  | Not tested |
 | CMB-grapple | Grab, grapple, pin, trip and crush | Both | Partial | other | 6 / 17 | FC-003 | Not tested |
@@ -116,7 +116,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 |---|---|---|---|---:|---:|---|---|
 | SKL-roll | Roll a skill check | Both | Ready for a live test | 1 | 4 / 22 |  | Not tested |
 | SKL-use | Use a trained or special skill use | Both | Ready for a live test | 1 | 5 / 4 |  | Not tested |
-| SKL-browse | Filter, sort, favorite and expand skills | Both | Ready for a live test | 6 | 6 / 44 |  | Not tested |
+| SKL-browse | Filter, sort, favorite and expand skills | Both | Ready for a live test | 6 | 6 / 46 |  | Not tested |
 | SKL-ability | Change the ability a skill uses | Both | Ready for a live test | 1 | 1 / 0 |  | Not tested |
 | SKL-custom | Add, roll and delete custom skills | Both | Needs tests | 4 | 0 / 0 |  | Not tested |
 | SKL-challenge | Run a skill challenge | GM | Needs tests | 24 | 0 / 0 |  | Not tested |
@@ -177,9 +177,9 @@ Tests are counted for the function's authority: "run" tests import and execute i
 
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
-| SOC-messages | Message, manage threads and pin | Both | Ready for a live test | 35 | 4 / 2 |  | Not tested |
-| SOC-trade | Transfer credits, items and assets | Both | Ready for a live test | 28 | 29 / 5 |  | Not tested |
-| SOC-secret-notes | Send, decrypt and destroy secret notes | Both | Ready for a live test | 8 | 4 / 2 |  | Not tested |
+| SOC-messages | Message, manage threads and pin | Both | Ready for a live test | 35 | 5 / 2 |  | Not tested |
+| SOC-trade | Transfer credits, items and assets | Both | Ready for a live test | 28 | 30 / 5 |  | Not tested |
+| SOC-secret-notes | Send, decrypt and destroy secret notes | Both | Ready for a live test | 8 | 5 / 2 |  | Not tested |
 | SOC-jobs | Track jobs and objectives | Both | Ready for a live test | 9 | 3 / 1 |  | Not tested |
 | SOC-decrypt | Decrypt an intercepted transmission | Player | Needs tests | 12 | 0 / 1 |  | Not tested |
 | SOC-allies | Manage allies, bases, factions and intel | Player | Needs tests | 38 | 0 / 2 |  | Not tested |
@@ -221,5 +221,5 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | WLD-dice | Roll dice in the Dice Console | Both | Ready for a live test | 6 | 2 / 3 |  | Not tested |
 | WLD-commands | Type a chat command | Both | Partial | other | 8 / 0 | FC-017 | Not tested |
 | WLD-hotbar | Drag an item to the hotbar | Both | Needs tests | other | 0 / 0 |  | Not tested |
-| WLD-drop | Drag items and actors onto a sheet | Both | Ready for a live test | other | 6 / 44 |  | Not tested |
+| WLD-drop | Drag items and actors onto a sheet | Both | Ready for a live test | other | 6 / 46 |  | Not tested |
 | WLD-receipts | Use store and Holonet buttons in chat | Both | Needs tests | other | 0 / 9 |  | Not tested |

@@ -2137,6 +2137,12 @@ const forcePoints = [];
 
     const finalContext = {
       ...context,
+      // FC-107/035/103/128: the shared sheet context strips `actor` and `flags`; templates
+      // read these specific plain values instead of the live Document.
+      flags: { 'foundryvtt-swse': foundry.utils.deepClone(actor?.flags?.['foundryvtt-swse'] ?? {}) },
+      actorName: actor?.name ?? '',
+      actorImg: actor?.img ?? '',
+      actorType: actor?.type ?? '',
       _sheetContractVersion,
       _panels: {
         health: true,
@@ -3288,8 +3294,9 @@ const forcePoints = [];
       const previousLabel = button.textContent;
       button.textContent = 'Refreshing...';
       try {
+        // FC-114: ActorEngine.recalcAll is the recalc authority. A direct prepareData() here re-applied active effects
+        // on already-prepared data (additive effects counted twice until the next real update).
         await ActorEngine.recalcAll(this.actor);
-        this.actor?.prepareData?.();
         await this.requestSurfaceRender({
           reason: 'manual-sheet-refresh',
           surfaceId: this._shellSurface ?? 'sheet',

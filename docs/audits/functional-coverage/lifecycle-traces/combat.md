@@ -240,7 +240,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 44 only read its source |
+| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 46 only read its source |
 | Still open | Fight Defensively and Full Defense are missing. With them restored they change no number, on the sheet or for an attacker. |
 | Findings | FC-026, FC-034, FC-118 |
 
