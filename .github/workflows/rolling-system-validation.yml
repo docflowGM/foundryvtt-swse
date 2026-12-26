@@ -128,7 +128,7 @@ jobs:
       - name: Guard — no new undefined names
         run: |
           set -e
-          npm install --prefix "$RUNNER_TEMP/lint-deps" --no-save --no-audit --no-fund eslint@10 globals@17
+          npm install --prefix "$RUNNER_TEMP/lint-deps" --no-save --no-audit --no-fund eslint@10.17.0 globals@17.15.1
           NODE_TOOLS="$RUNNER_TEMP/lint-deps" node tools/check-undefined-names.mjs
 
       - name: Guard — system manifest and declared packs
