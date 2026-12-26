@@ -1,5 +1,5 @@
 # Architecture changes since the previous published snapshot
 
-Initial snapshot. Source tree digest `2ee16f38c829a81cb5a8cd5addea18eaf0f8c15e39f9212594228fe2e1f29ed4`.
+Initial snapshot. Source tree digest `b1b92905656ab9efbad74346b38cbf7985191c4b8dfe31ba985cbda84779539c`.
 
-- Tracked files: 8922; directories: 687; graph nodes: 8691; edges: 31558; Doctor findings: 1203.
+- Tracked files: 8923; directories: 687; graph nodes: 8692; edges: 31565; Doctor findings: 1203.
