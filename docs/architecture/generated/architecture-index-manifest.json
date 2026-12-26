@@ -2,8 +2,8 @@
   "schema": "swse.architecture-context.publish/1",
   "note": "sourceTreeDigest identifies the tracked source tree this snapshot describes; sourceCommit is informational (commit at generation time) and a later publication commit having a different SHA does not make the snapshot stale.",
   "source": {
-    "commit": "836dd9c97d250e034405cc8b677e6bc62e366bc1",
-    "treeDigest": "3a4c9ba4e2a1d97df383530fadbfa393feed76372130cfda34c18b6f6a26c317",
+    "commit": "9a5de704b3f1872a9fdc83b7e2fede978666ec26",
+    "treeDigest": "2ee16f38c829a81cb5a8cd5addea18eaf0f8c15e39f9212594228fe2e1f29ed4",
     "areaDigests": {
       "(root)": "abdc22fad1448274889a5090f88bde90ff2c64a1853d566aa1f3e4a2b20c6c25",
       ".github": "ef95cd41a0a9bc1d186f1ad821d54bf372b4c07be1fe4056da493f89ca40fb6d",
@@ -19,25 +19,25 @@
       "packs": "350b351996ea5f71a03961f731702e50fe07562d533ca25616f5a3de077ad347",
       "reference": "1988e243846d01a9a7a2743145f72b107f5c153af821cc8d82e05226e77ef8cc",
       "schemas": "8cbe6cb3511452847610a8ea15981268183b077845172c0d7775a1f973300ad9",
-      "scripts": "f99cc9de93b67d5603d62fac0538721ada76eb85e09fd9a0bce925f2a3212e6d",
+      "scripts": "84ddd7b9eddfdc3f7e5ef0b8f5a089ea91c5fe61fab85621aaaf656de76af4e2",
       "styles": "37e1f5f1ccaee83af16a29a539305fe500b7c345c7ca3fa75e42ed41c4e62961",
       "templates": "9eec72833dcc47e4b77863db6347f4fafb18bfc3da4c2184f4c61e6eb00f5200",
-      "tests": "f72c13e043d3aef0d708e30f0119dd3964a0b30f3145efa6a9d522687cf8dbc4",
+      "tests": "c014add272f44f7512abf96ea3eee069f99091327da1720743ba78b8a0169ad7",
       "tools": "bbb359d67f603b76131e32e64f446255340cbf6dc1667479b579b4fa79e04fb0"
     },
-    "state": "committed",
+    "state": "dirty-working-tree",
     "untrackedFilesExcluded": 0
   },
   "generatorDigest": "dc314d5c22ba7e1cf02b8f2e0f3efe0527d74073010bc7961030bdd3ea8ea854",
   "censusSchema": "swse.architecture-census.import-graph/1",
   "skeletonSchema": "swse.architecture-context.published-skeleton/1",
-  "generatedAt": "2026-12-26T00:36:30.416Z",
+  "generatedAt": "2026-12-26T01:12:34.944Z",
   "totals": {
-    "files": 8921,
+    "files": 8922,
     "directories": 687,
-    "bytes": 413220404,
-    "graphNodes": 8690,
-    "graphEdges": 31550
+    "bytes": 413223610,
+    "graphNodes": 8691,
+    "graphEdges": 31558
   },
   "doctor": {
     "parser": "acorn",
@@ -66,31 +66,31 @@
     },
     "repository-skeleton.md": {
       "bytes": 9889,
-      "sha256": "aaa2af160ff8c1cc008d58336e6585c43be9cd9dd555c1be6d1256c578a3089d"
+      "sha256": "dec1dbddeece819ded2f2d64a671208162d33587ffc86d6f88c08eae57627899"
     },
     "repository-skeleton.json": {
-      "bytes": 1496538,
-      "sha256": "defb56d219acf1ddc836803dcee98f1b2ed08b0720e0b13a4f1c91596c48542b"
+      "bytes": 1496693,
+      "sha256": "322308dd6ac7035c919908b27ddd2d8c517b34e7aef9033379a2ba75966c7ebd"
     },
     "repository-dependency-graph.json": {
-      "bytes": 988567,
-      "sha256": "548c2569743bd608c2d72e10f78d5bf400838bbecdb5d2bacac7eedd37d82bcd"
+      "bytes": 988748,
+      "sha256": "bff9b5d41fca219f40bc1deb9ba2d3e38a3997e07292777dd141c0cdfa31c652"
     },
     "repository-dependency-map.md": {
       "bytes": 11824,
-      "sha256": "3643e661bfec5ec943231eed2ed503e1b246c20fe3cbffc39bf4fde8307ab66a"
+      "sha256": "3d3ee0727a81661b283b87ae9cf2d816cac9520f490ff4684c3ef47fd3b4385a"
     },
     "repository-dependency-map.mmd": {
       "bytes": 2362,
-      "sha256": "b3539951226a6dd52c28ba7bb9fa2f7bf82d022ed581c5e752ad5a02958f1cb8"
+      "sha256": "ecc8b9bba5a3cca33239460aa977105ac3bba18ebe77d0c6e231c660ea9a5655"
     },
     "architecture-doctor.json": {
       "bytes": 671657,
-      "sha256": "c1225ec2b76b0939f43d93c519c822728655c8b4d2ed814d8053c8f89222dd0b"
+      "sha256": "7368dab6ec7587354edb9a38a4f22caf123a39bcebc51f508d9f425a01eadbaa"
     },
     "architecture-changes.md": {
-      "bytes": 2974,
-      "sha256": "6612351740e1e030ae654e1343e1b76473e727daf909a1b443a4414ca9a38141"
+      "bytes": 265,
+      "sha256": "122602dea27dddf2645a41bc47841f87aace9603de57567ee1a509fc43181ef8"
     }
   }
 }
