@@ -121,7 +121,7 @@
       {{#if challenge.rounds.length}}
       <table class="swse-custom-roll-challenge__history">
         <thead><tr><th>#</th><th>{{localize 'SWSE.PlayerUI.CustomRoll.Formula'}}</th><th>Total</th><th>{{localize 'SWSE.PlayerUI.CustomRoll.ChallengeRunning'}}</th></tr></thead>
-        <tbody>{{#each challenge.rounds}}<tr><td>{{round}}</td><td>{{formula}}</td><td>{{total}}</td><td>{{cumulative}}</td></tr>{{/each}}</tbody>
+        <tbody>{{#each challenge.rounds}}<tr><td>{{this.round}}</td><td>{{formula}}</td><td>{{total}}</td><td>{{cumulative}}</td></tr>{{/each}}</tbody>
       </table>
       {{/if}}
       <div class="swse-custom-roll-challenge__actions">

@@ -123,6 +123,14 @@ jobs:
       - name: Guard — render paths that write (a write renders the sheet again)
         run: NODE_TOOLS="$RUNNER_TEMP/census-deps" node tools/architecture-census/render-write-audit.mjs
 
+      # WP-01: ESLint no-undef over scripts/ and helpers/ (an unknown identifier throws mid-handler). Existing
+      # violations are baseline debt in data/audits/undefined-names-baseline.json; only NEW ones fail.
+      - name: Guard — no new undefined names
+        run: |
+          set -e
+          npm install --prefix "$RUNNER_TEMP/lint-deps" --no-save --no-audit --no-fund eslint@10.17.0 globals@17.15.1
+          NODE_TOOLS="$RUNNER_TEMP/lint-deps" node tools/check-undefined-names.mjs
+
       - name: Guard — system manifest and declared packs
         run: node tools/check-system-manifest.mjs
 

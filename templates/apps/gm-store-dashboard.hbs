@@ -57,7 +57,7 @@
         <tbody>
           {{#each transactions}}
             <tr data-index="{{@index}}">
-              <td>{{#formatDate this.timestamp}}{{/formatDate}}</td>
+              <td>{{formatDate this.timestamp}}</td>
               <td>{{this.actor}}</td>
               <td><span class="type-badge {{lowercase this.type}}">{{this.type}}</span></td>
               <td>{{this.item}}</td>
@@ -106,7 +106,7 @@
           <tbody>
             {{#each pendingSales}}
               <tr data-request-id="{{this.id}}">
-                <td>{{#formatDate this.timestamp}}{{/formatDate}}</td>
+                <td>{{formatDate this.timestamp}}</td>
                 <td>{{this.actor}}</td>
                 <td>{{this.item}}</td>
                 <td>
