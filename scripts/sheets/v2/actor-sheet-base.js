@@ -2,7 +2,6 @@ import { attackStandardCoveredByCharge } from "/systems/foundryvtt-swse/scripts/
 import { RenderAssertions } from "/systems/foundryvtt-swse/scripts/core/render-assertions.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
-import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
 import { SentinelSheetGuardrails } from "/systems/foundryvtt-swse/scripts/governance/sentinel/sentinel-sheet-guardrails.js";
 import { StoreSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/shell/StoreSurfaceController.js";
 import { SettingsSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/shell/SettingsSurfaceController.js";
@@ -537,32 +536,8 @@ export class SWSEV2ActorSheetBase extends
       }, { signal });
     });
 
-    // Reset Character — destructive, requires confirmation
-    root.querySelectorAll('[data-action="reset-character"]').forEach(el => {
-      el.addEventListener('click', async (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        const confirmed = await SWSEDialogV2.confirm({
-          title: '⚠ Reset Character',
-          content: `
-            <div style="text-align:center;padding:8px 0 4px;">
-              <p style="font-size:14px;font-weight:700;color:#ff6b6b;margin:0 0 8px;">
-                This will reset <strong>${this.actor.name}</strong> to a blank slate.
-              </p>
-              <p style="font-size:12px;color:rgba(255,255,255,.65);margin:0;">
-                All items, progression, skills, and history will be permanently deleted.<br>
-                <strong>This cannot be undone.</strong>
-              </p>
-            </div>`,
-          yes: () => true,
-          no: () => false,
-          defaultYes: false,
-          options: { width: 420 }
-        });
-        if (!confirmed) return;
-        await this._resetCharacterToBlank();
-      }, { signal });
-    });
+    // FC-143 / WP-13: the destructive Reset Character entry point is retired until
+    // transaction recovery exists (owner decision D2). No replacement workflow here.
 
     root.querySelectorAll('[data-shell-action="open-home"]').forEach(el => {
       el.addEventListener('click', async (ev) => {
@@ -1874,73 +1849,6 @@ export class SWSEV2ActorSheetBase extends
      DESTRUCTIVE RESET (shared: wired from _wireShellEvents, which every
      actor-type subclass inherits unchanged)
   ============================================================ */
-
-  /**
-   * Wipe all items and reset system data to a blank-slate character.
-   * Called only after the user confirms the destructive reset dialog.
-   */
-  async _resetCharacterToBlank() {
-    const actor = this.actor;
-    try {
-      // Delete all embedded items
-      const itemIds = actor.items.map(i => i.id);
-      if (itemIds.length) {
-        await ActorEngine.deleteEmbeddedDocuments(actor, 'Item', itemIds, {
-          source: 'reset-character-items',
-          meta: { guardKey: 'reset-character-items' }
-        });
-      }
-
-      // Reset system fields to blank defaults. Do not write system.hp.max here:
-      // ActorEngine.recomputeHP() is the sole HP-max writer and will restore the
-      // blank actor to its minimum legal max after class/items are removed.
-      await mutateAndRepaint(this, async () => {
-        await ActorEngine.updateActor(actor, {
-          'system.level': 1,
-          'system.race': '',
-          'system.class': '',
-          'system.classes': [],
-          'system.xp.value': 0,
-          'system.hp.value': 0,
-          'system.credits': 0,
-          'system.forcePoints.value': 0,
-          'system.forcePoints.max': 0,
-          'system.progression': {},
-          'system.skills': {},
-          'system.attributes': {},
-          'system.abilities': {},
-          'system.languages': [],
-          'system.languageIds': [],
-          'flags.foundryvtt-swse': {}
-        }, {
-          source: 'reset-character',
-          meta: { guardKey: 'reset-character' },
-          render: false,
-          suppressAppRefresh: true
-        });
-
-        await ActorEngine.recomputeHP(actor, {
-          source: 'reset-character-hp',
-          meta: { guardKey: 'reset-character-hp' },
-          render: false,
-          suppressAppRefresh: true
-        });
-      }, {
-        reason: 'character-reset',
-        surfaceId: this._shellSurface ?? 'sheet',
-        preserveUi: true
-      });
-
-      // Return to chargen surface
-      await this.setSurface('chargen', { source: 'reset', skipIntro: false });
-      await this.requestSurfaceRender({ reason: 'character-reset', surfaceId: 'chargen' });
-
-      ui?.notifications?.info?.(`${actor.name} has been reset.`);
-    } catch (err) {
-      swseLogger.error('[CharacterSheet] Reset failed:', err);
-      ui?.notifications?.error?.(`Reset failed: ${err.message}`);
-    }
-  }
 
   /* ============================================================
      CANONICAL ROLL EXECUTION (shared: reachable from both the vehicle's
