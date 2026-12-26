@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `7de2080804614525d156840a0510f478e83e0c732001ee707223075328fc8674`
-- Tracked files: **8920**; directories: **687**; graph nodes: **8689**; graph edges: **31545**
+- Source tree digest: `b1b92905656ab9efbad74346b38cbf7985191c4b8dfe31ba985cbda84779539c`
+- Tracked files: **8923**; directories: **687**; graph nodes: **8692**; graph edges: **31565**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -11,7 +11,7 @@
 |---|---:|
 | `scripts` | 2271 |
 | `docs` | 1730 |
-| `tests` | 1359 |
+| `tests` | 1362 |
 | `data` | 1113 |
 | `assets` | 929 |
 | `tools` | 623 |
@@ -39,10 +39,10 @@
 | combat | 481 |
 | droids | 469 |
 | talents | 467 |
-| ui-shell | 437 |
+| ui-shell | 438 |
 | equipment | 394 |
-| force | 354 |
-| npc-followers | 350 |
+| force | 355 |
+| npc-followers | 351 |
 | dev-tooling | 319 |
 | species | 267 |
 | not-in-census | 231 |
@@ -467,7 +467,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1359)
+tests/  (1362)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
