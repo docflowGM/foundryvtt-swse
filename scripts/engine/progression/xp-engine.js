@@ -69,10 +69,18 @@ export function calculateEncounterXP({
 /*                          APPLY XP TO ACTOR                                 */
 /* -------------------------------------------------------------------------- */
 
-export async function applyXP(actor, amount) {
+export async function applyXP(actor, amount, { idempotencyKey = null } = {}) {
 
   if (!isXPEnabled()) return null;
   if (!actor) return null;
+
+  // Optional durable idempotency (WP-02 / FC-063): the settlement marker is written in the SAME ActorEngine update as the XP total, so a retried or
+  // concurrent grant carrying the same key finds it on the (synced) actor and writes nothing.
+  const markerKey = idempotencyKey ? String(idempotencyKey).replace(/[.\s]/g, '_').slice(0, 200) : null;
+  if (markerKey && actor.flags?.['foundryvtt-swse']?.xpSettlements?.[markerKey]) {
+    const total = Number(actor.system?.xp?.total) || 0;
+    return { newTotal: total, newLevel: determineLevelFromXP(total), leveledUp: false, duplicate: true };
+  }
 
   const xpAmount = Math.max(0, Math.floor(Number(amount) || 0));
   if (xpAmount === 0) return null;
@@ -84,7 +92,8 @@ export async function applyXP(actor, amount) {
   const newLevel = determineLevelFromXP(newTotal);
 
   await ActorEngine.updateActor(actor, {
-    'system.xp.total': newTotal
+    'system.xp.total': newTotal,
+    ...(markerKey ? { [`flags.foundryvtt-swse.xpSettlements.${markerKey}`]: { at: Date.now(), amount: xpAmount } } : {})
   });
 
   const leveledUp = newLevel > currentLevel;
