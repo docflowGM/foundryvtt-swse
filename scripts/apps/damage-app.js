@@ -21,21 +21,22 @@ export class DamageApp extends BaseSWSEAppV2 {
     this.bypassDT = false;
   }
 
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/damage-app.hbs' }
+  };
+
+  static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(super.DEFAULT_OPTIONS ?? {}), {
       id: 'damage-app',
-      title: playerUiI18n('SWSE.PlayerUI.Damage.Title'),
-      template: 'modules/foundryvtt-swse/templates/apps/damage-app.hbs',
       position: {
         width: 300,
         height: 'auto'
       },
       window: {
+        title: 'SWSE.PlayerUI.Damage.Title',
         resizable: false
       },
       classes: ['damage-app']
     });
-  }
 
   async _prepareContext(options) {
     const context = await super._prepareContext(options);

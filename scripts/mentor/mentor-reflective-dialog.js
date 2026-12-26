@@ -11,12 +11,14 @@ export class MentorReflectiveDialog extends SWSEFormApplicationV2 {
     this.actor = actor;
   }
 
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/mentor-reflective-dialog.hbs' }
+  };
+
   static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(super.DEFAULT_OPTIONS ?? {}), {
     classes: ['swse', 'mentor-reflective-dialog'],
-    template: 'systems/foundryvtt-swse/templates/apps/mentor-reflective-dialog.hbs',
-    width: 600,
-    height: 400,
-    resizable: true
+    position: { width: 600, height: 400 },
+    window: { resizable: true }
   });
 
   async _prepareContext() {

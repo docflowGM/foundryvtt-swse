@@ -18,14 +18,16 @@ import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-e
 
 export class SWSECombatActionBrowser extends SWSEApplication {
 
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/combat-action-browser.hbs' }
+  };
+
   static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(SWSEApplication.DEFAULT_OPTIONS ?? {}),
     {
       id: 'swse-combat-action-browser',
       classes: ['swse', 'swse-action-browser'],
-      template: 'systems/foundryvtt-swse/templates/apps/combat-action-browser.hbs',
       position: { width: 700, height: 600 },
-      resizable: true,
-      title: 'Combat Actions'
+      window: { title: 'Combat Actions', resizable: true }
     }
   );
 
