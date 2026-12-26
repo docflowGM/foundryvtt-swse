@@ -1,39 +1,49 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `1d0ded8aa9436883…` → `fc7ba1ee1f4a8ed3…`
+Previous source tree `fc7ba1ee1f4a8ed3…` → `3a4c9ba4e2a1d97d…`
 
 | Change | Count |
 |---|---:|
-| Files added | 4 |
+| Files added | 2 |
 | Files removed | 0 |
-| Files modified | 2 |
+| Files modified | 5 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 5 / 0 |
-| Doctor findings new / resolved | 0 / 2 |
+| Dependency edges added / removed | 14 / 2 |
+| Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `tools/functional-coverage/finding-notes.mjs`
-- `tools/functional-coverage/live-tests.mjs`
-- `tools/functional-coverage/master-report.mjs`
-- `tools/functional-coverage/master-report.template.md`
+- `tests/shell-wp13-reset-containment.test.mjs`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs`
 
 ## Files modified
 
-- `scripts/apps/allies/ally-assignment-modal.js`
-- `scripts/ui/shell/AlliesSurfaceController.js`
+- `scripts/sheets/v2/actor-sheet-base.js`
+- `templates/actors/character/v2-concept/partials/frame/header-block.hbs`
+- `tests/class-force-v2-direct-fp-writer-classification.test.mjs`
+- `tests/credit-write-authority.test.mjs`
+- `tools/functional-coverage/catalog.mjs`
 
 ## Dependency edges added
 
-- `tools/functional-coverage/audit-reports.mjs -> tools/functional-coverage/live-tests.mjs [import:static]`
-- `tools/functional-coverage/audit-reports.mjs -> tools/functional-coverage/master-report.mjs [import:static]`
-- `tools/functional-coverage/master-report.mjs -> docs/testing/live-ui-regression-matrix.md [source-string-reference]`
-- `tools/functional-coverage/master-report.mjs -> tools/functional-coverage/finding-notes.mjs [import:static]`
-- `tools/functional-coverage/master-report.mjs -> tools/functional-coverage/live-tests.mjs [import:static]`
+- `tests/shell-wp13-reset-containment.test.mjs -> templates/actors/character/v2-concept/partials/frame/header-block.hbs [source-string-reference]`
+- `tests/shell-wp13-reset-containment.test.mjs -> templates/actors/character/v2-concept/partials/frame/header-block.hbs [template-reference]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> scripts/apps/allies/ally-assignment-modal.js [import:dynamic]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> scripts/apps/allies/ally-assignment-modal.js [test-import]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> templates/shell/partials/surface-allies-base-card.hbs [source-string-reference]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> templates/shell/partials/surface-allies-base-card.hbs [template-reference]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> templates/shell/partials/surface-allies-faction-card.hbs [source-string-reference]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> templates/shell/partials/surface-allies-faction-card.hbs [template-reference]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> templates/shell/partials/surface-allies-organization-card.hbs [source-string-reference]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> templates/shell/partials/surface-allies-organization-card.hbs [template-reference]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/wp16-allies-forms-and-assignment-modal.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
 
-## Resolved Doctor findings
+## Dependency edges removed
 
-- `IMPORT_OUTSIDE_GRAPH tools/functional-coverage/audit-reports.mjs ./live-tests.mjs`
-- `IMPORT_OUTSIDE_GRAPH tools/functional-coverage/audit-reports.mjs ./master-report.mjs`
+- `scripts/sheets/v2/actor-sheet-base.js -> scripts/apps/dialogs/swse-dialog-v2.js [import:static]`
+- `templates/actors/character/v2-concept/partials/frame/header-block.hbs -> scripts/sheets/v2/actor-sheet-base.js [ui-action-candidate:action:reset-character]`
 
