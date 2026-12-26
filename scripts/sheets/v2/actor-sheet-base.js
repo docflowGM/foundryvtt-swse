@@ -8,6 +8,8 @@ import { SettingsSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/s
 import { GamesSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/shell/GamesSurfaceController.js";
 import { HomeSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/shell/HomeSurfaceController.js";
 import { AlliesSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/shell/AlliesSurfaceController.js";
+import { AtlasSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/shell/AtlasSurfaceController.js";
+import { TransmissionDecryptionSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/shell/TransmissionDecryptionSurfaceController.js";
 import { MessengerSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/shell/MessengerSurfaceController.js";
 import { HelpModeManager } from "/systems/foundryvtt-swse/scripts/sheets/v2/HelpModeManager.js";
 import { SWSERoll } from "/systems/foundryvtt-swse/scripts/combat/rolls/enhanced-rolls.js";
@@ -493,6 +495,15 @@ export class SWSEV2ActorSheetBase extends
       }, { signal });
     });
 
+    // FC-066/133: branches that only the (shadowed, now removed) ShellHost copy used to wire.
+    root.querySelectorAll('[data-shell-action="open-notifications"]').forEach(el => {
+      el.addEventListener('click', async (ev) => {
+        ev.preventDefault();
+        await this.openDrawer('holonet-notifications');
+        await this.requestSurfaceRender({ reason: 'open-notifications-drawer', surfaceId: this._shellSurface });
+      }, { signal });
+    });
+
     root.querySelectorAll('[data-shell-action="close-drawer"]').forEach(el => {
       el.addEventListener('click', async (ev) => {
         ev.preventDefault();
@@ -630,6 +641,29 @@ export class SWSEV2ActorSheetBase extends
       this._alliesSurfaceController.attach(root);
     } else {
       this._alliesSurfaceController?.destroy?.();
+    }
+    if (this._shellSurface === 'atlas') {
+      this._atlasSurfaceController ??= new AtlasSurfaceController(this, this.actor);
+      this._atlasSurfaceController.attach(root);
+    } else {
+      this._atlasSurfaceController?.destroy?.();
+    }
+    if (this._shellSurface === 'transmission-decryption') {
+      this._transmissionDecryptionSurfaceController ??= new TransmissionDecryptionSurfaceController(this, this.actor);
+      this._transmissionDecryptionSurfaceController.attach(root);
+    } else {
+      this._transmissionDecryptionSurfaceController?.destroy?.();
+    }
+    if (this._shellSurface === 'asset-bay') {
+      this._wireAssetBaySurfaceEvents(root, signal);
+    }
+    if (this._shellSurface === 'customization') {
+      this._wireCustomizationSurfaceEvents(root, signal);
+    }
+    if (this._shellDrawer?.drawerId === 'holonet-notifications') {
+      void this._wireHolonetNotificationDrawerEvents(root, signal).catch((err) => {
+        swseLogger.warn('[SWSEV2CharacterSheet] Holonet notification drawer wiring failed.', err);
+      });
     }
     if (this._shellOverlay?.overlayId === 'upgrade-single-item') {
       this._wireUpgradeOverlayEvents(root, signal);
@@ -935,9 +969,41 @@ export class SWSEV2ActorSheetBase extends
     const homeRoot = root.querySelector('[data-shell-region="surface-home"]');
     if (!homeRoot) return;
 
-    homeRoot.querySelectorAll('[data-route-id]').forEach(el => {
+    // HoloNet feed rows: mark read, then route through the shared record-action router
+    // (FC-066: this branch only existed in the shadowed ShellHost copy).
+    homeRoot.querySelectorAll('[data-holonet-record-id]').forEach(el => {
       el.addEventListener('click', async (ev) => {
         ev.preventDefault();
+        ev.stopPropagation();
+        ev.stopImmediatePropagation?.();
+        const recordId = el.dataset.holonetRecordId;
+        if (!recordId) return;
+        try {
+          const { HolonetEngine } = await import('/systems/foundryvtt-swse/scripts/holonet/holonet-engine.js');
+          const { HolonetDeliveryRouter } = await import('/systems/foundryvtt-swse/scripts/holonet/subsystems/holonet-delivery-router.js');
+          const recipientId = HolonetDeliveryRouter.getCurrentRecipientId();
+          const record = await HolonetEngine.getRecord?.(recordId);
+          if (recipientId) await HolonetEngine.markRead(recordId, recipientId);
+          if (record && await this._routeHolonetRecordAction(record, el)) return;
+          swseLogger.warn('[SWSEV2CharacterSheet] HoloNet feed record had no actionable route', {
+            recordId,
+            routeId: el.dataset.routeId || null,
+            sourceFamily: record?.sourceFamily || null,
+            intent: record?.intent || null
+          });
+          await this.requestSurfaceRender({ reason: 'holonet-record-read' });
+        } catch (err) {
+          swseLogger.error('[SWSEV2CharacterSheet] Failed to process HoloNet feed record:', err);
+          ui?.notifications?.warn?.('Unable to open that HoloNet item. See console for details.');
+        }
+      }, { signal });
+    });
+
+    homeRoot.querySelectorAll('[data-route-id]:not([data-holonet-record-id])').forEach(el => {
+      el.addEventListener('click', async (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        ev.stopImmediatePropagation?.();
         if (el.disabled) return;
         const routeId = el.dataset.routeId;
         if (!routeId) return;
@@ -946,6 +1012,11 @@ export class SWSEV2ActorSheetBase extends
         if (routeId === 'chargen') surfaceOptions.skipIntro = false;
         if (el.dataset.bayMode) surfaceOptions.bayMode = el.dataset.bayMode;
         if (el.dataset.contextMode) surfaceOptions.contextMode = el.dataset.contextMode;
+        if (el.dataset.tabTarget) surfaceOptions.tab = el.dataset.tabTarget;
+        if (routeId === 'customization' && surfaceOptions.bayMode === 'shipyard' && this.actor?.type === 'vehicle') {
+          await this._openShipyardForAsset(this.actor, { source: 'vehicle-home', contextMode: surfaceOptions.contextMode || 'modifyExisting' });
+          return;
+        }
         homeRoot.querySelectorAll('.swse-app-tile--launching').forEach(tile => tile.classList.remove('swse-app-tile--launching'));
         el.classList.add('swse-app-tile--launching');
         await new Promise(resolve => setTimeout(resolve, 150));
@@ -1756,6 +1827,8 @@ export class SWSEV2ActorSheetBase extends
     }
 
     this._alliesSurfaceController?.destroy?.();
+    this._atlasSurfaceController?.destroy?.();
+    this._transmissionDecryptionSurfaceController?.destroy?.();
 
     return super._onClose(options);
   }

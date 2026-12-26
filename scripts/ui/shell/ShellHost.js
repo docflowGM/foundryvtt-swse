@@ -26,8 +26,6 @@ import { ShellSurfaceState } from '/systems/foundryvtt-swse/scripts/ui/shell/She
 import { ShellMutationGuard } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellMutationGuard.js';
 import { ShellUiStatePreserver } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellUiStatePreserver.js';
 import { MessengerSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/MessengerSurfaceController.js';
-import { AtlasSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/AtlasSurfaceController.js';
-import { TransmissionDecryptionSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/TransmissionDecryptionSurfaceController.js';
 
 /**
  * @param {class} BaseClass - The ApplicationV2 base class to mix into
@@ -353,242 +351,7 @@ export function ShellHostMixin(BaseClass) {
         });
       }
 
-      this._wireShellEvents();
-    }
-
-    /**
-     * Wire shell-level events. Called after every render.
-     * Shell events: back-to-sheet, close-overlay, close-drawer.
-     */
-    _wireShellEvents() {
-      const root = this.element;
-      if (!root) return;
-
-      // Back to sheet (from any route surface)
-      root.querySelectorAll('[data-shell-action="return-to-sheet"]').forEach(el => {
-        el.addEventListener('click', async (ev) => {
-          ev.preventDefault();
-          await this.returnToSheet();
-        });
-      });
-
-
-      // Back to home
-      root.querySelectorAll('[data-shell-action="return-to-home"]').forEach(el => {
-        el.addEventListener('click', async (ev) => {
-          ev.preventDefault();
-          await this.setSurface('home');
-          await this.requestSurfaceRender({ reason: 'return-to-home', surfaceId: 'home' });
-        });
-      });
-
-      // Close overlay
-      root.querySelectorAll('[data-shell-action="close-overlay"]').forEach(el => {
-        el.addEventListener('click', async (ev) => {
-          ev.preventDefault();
-          await this.closeOverlay();
-          await this.requestSurfaceRender({ reason: 'close-overlay' });
-        });
-      });
-
-      root.querySelectorAll('[data-shell-action="open-notifications"]').forEach(el => {
-        el.addEventListener('click', async (ev) => {
-          ev.preventDefault();
-          await this.openDrawer('holonet-notifications');
-          await this.requestSurfaceRender({ reason: 'open-notifications-drawer' });
-        });
-      });
-
-      // Close drawer
-      root.querySelectorAll('[data-shell-action="close-drawer"]').forEach(el => {
-        el.addEventListener('click', async (ev) => {
-          ev.preventDefault();
-          await this.closeDrawer();
-          await this.requestSurfaceRender({ reason: 'close-drawer' });
-        });
-      });
-
-      // Home surface tile events
-      if (this._shellSurface === 'home') {
-        this._wireHomeSurfaceEvents(root);
-      }
-
-      // Upgrade surface events (inline upgrade surface on the shell)
-      if (this._shellSurface === 'upgrade') {
-        this._wireUpgradeSurfaceEvents(root);
-      }
-
-      if (this._shellSurface === 'asset-bay') {
-        this._wireAssetBaySurfaceEvents(root);
-      }
-
-      if (this._shellSurface === 'customization') {
-        this._wireCustomizationSurfaceEvents(root);
-      }
-
-      if (this._shellSurface === 'messenger') {
-        this._messengerSurfaceController ??= new MessengerSurfaceController(this, this.actor || this.document);
-        this._messengerSurfaceController.setActor?.(this.actor || this.document);
-        void this._messengerSurfaceController.attach(root).catch(err => {
-          SWSELogger.error('[ShellHost] Messenger surface event wiring failed:', err);
-        });
-      } else {
-        this._messengerSurfaceController?.destroy?.();
-      }
-
-      if (this._shellSurface === 'atlas') {
-        this._atlasSurfaceController ??= new AtlasSurfaceController(this, this.actor || this.document);
-        this._atlasSurfaceController.attach(root);
-      } else {
-        this._atlasSurfaceController?.destroy?.();
-      }
-
-      if (this._shellSurface === 'transmission-decryption') {
-        this._transmissionDecryptionSurfaceController ??= new TransmissionDecryptionSurfaceController(this, this.actor || this.document);
-        this._transmissionDecryptionSurfaceController.attach(root);
-      } else {
-        this._transmissionDecryptionSurfaceController?.destroy?.();
-      }
-
-      if (this._shellSurface === 'store') {
-        void import('/systems/foundryvtt-swse/scripts/ui/shell/StoreSurfaceController.js').then(({ StoreSurfaceController }) => {
-          if (this._shellSurface !== 'store' || !this.element) return;
-          this._storeSurfaceController ??= new StoreSurfaceController(this, this.actor || this.document);
-          this._storeSurfaceController.attach(this.element);
-        }).catch(err => {
-          SWSELogger.error('[ShellHost] Store surface event wiring failed:', err);
-        });
-      } else {
-        this._storeSurfaceController?.destroy?.();
-      }
-
-      if (this._shellDrawer?.drawerId === 'holonet-notifications') {
-        void this._wireHolonetNotificationDrawerEvents(root).catch(err => {
-          SWSELogger.error('[ShellHost] Holonet notification drawer event wiring failed:', err);
-        });
-      }
-
-      // Overlay-specific events
-      if (this._shellOverlay) {
-        this._wireOverlayEvents(root);
-      }
-
-      // Open-home nav button (available on all surfaces and sheet mode)
-      root.querySelectorAll('[data-shell-action="open-home"]').forEach(el => {
-        el.addEventListener('click', async (ev) => {
-          ev.preventDefault();
-          await this.setSurface('home');
-          await this.requestSurfaceRender({ reason: 'return-to-home', surfaceId: 'home' });
-        });
-      });
-    }
-
-    /**
-     * Wire home surface tile and CommFeed click events.
-     * HoloNet rows are routed before generic app tiles because feed rows can
-     * carry both data-holonet-record-id and data-route-id.
-     */
-    _wireHomeSurfaceEvents(root) {
-      const homeRoot = root.querySelector('[data-shell-region="surface-home"]');
-      if (!homeRoot) return;
-
-      homeRoot.querySelectorAll('[data-holonet-record-id]').forEach(el => {
-        el.addEventListener('click', async (ev) => {
-          ev.preventDefault();
-          ev.stopPropagation();
-          ev.stopImmediatePropagation?.();
-          const recordId = el.dataset.holonetRecordId;
-          if (!recordId) return;
-          try {
-            const { HolonetEngine } = await import('/systems/foundryvtt-swse/scripts/holonet/holonet-engine.js');
-            const { HolonetDeliveryRouter } = await import('/systems/foundryvtt-swse/scripts/holonet/subsystems/holonet-delivery-router.js');
-            const recipientId = HolonetDeliveryRouter.getCurrentRecipientId();
-            const record = await HolonetEngine.getRecord?.(recordId);
-            if (recipientId) await HolonetEngine.markRead(recordId, recipientId);
-            if (record && await this._routeHolonetRecordAction(record, el)) return;
-            SWSELogger.warn('[ShellHost] HoloNet feed record had no actionable route', {
-              recordId,
-              routeId: el.dataset.routeId || null,
-              sourceFamily: record?.sourceFamily || null,
-              intent: record?.intent || null
-            });
-            await this.requestSurfaceRender({ reason: 'holonet-record-read' });
-          } catch (err) {
-            SWSELogger.error('[ShellHost] Failed to process HoloNet feed record:', err);
-            ui?.notifications?.warn?.('Unable to open that HoloNet item. See console for details.');
-          }
-        });
-      });
-
-      homeRoot.querySelectorAll('[data-route-id]:not([data-holonet-record-id])').forEach(el => {
-        el.addEventListener('click', async (ev) => {
-          ev.preventDefault();
-          ev.stopPropagation();
-          ev.stopImmediatePropagation?.();
-          if (el.disabled) return;
-          const routeId = el.dataset.routeId;
-          if (!routeId) return;
-          const surfaceOptions = { source: 'home' };
-          if (el.dataset.bayMode) surfaceOptions.bayMode = el.dataset.bayMode;
-          if (el.dataset.contextMode) surfaceOptions.contextMode = el.dataset.contextMode;
-          if (el.dataset.tabTarget) surfaceOptions.tab = el.dataset.tabTarget;
-
-          const actor = this.actor || this.document;
-          if (routeId === 'customization' && surfaceOptions.bayMode === 'shipyard' && actor?.type === 'vehicle') {
-            await this._openShipyardForAsset(actor, {
-              source: 'vehicle-home',
-              contextMode: surfaceOptions.contextMode || 'modifyExisting'
-            });
-            return;
-          }
-
-          await this.setSurface(routeId, surfaceOptions);
-          await this.requestSurfaceRender({ reason: `${routeId}-home-launch`, surfaceId: routeId });
-        });
-      });
-    }
-
-
-
-    /**
-     * Wire inline Garage / Shipyard customization actions for whatever actor is
-     * bound to the customization surface. This is intentionally generic shell
-     * behavior so owner dashboards, droid sheets, and vehicle sheets all use the
-     * same inline adapter bridge.
-     */
-    _wireCustomizationSurfaceEvents(root) {
-      const surfaceRoot = root.querySelector('[data-shell-region="surface-customization"]');
-      if (!surfaceRoot) return;
-
-      surfaceRoot.addEventListener('click', async (ev) => {
-        const target = ev.target.closest('[data-action]');
-        if (!target) return;
-        const action = target.dataset.action;
-        if (!action) return;
-        ev.preventDefault();
-
-        try {
-          const { CustomizationSurfaceAdapter } = await import(
-            '/systems/foundryvtt-swse/scripts/ui/shell/CustomizationSurfaceAdapter.js'
-          );
-          const mode = surfaceRoot.dataset.bayMode
-            || this._shellSurfaceOptions?.bayMode
-            || this._shellSurfaceOptions?.mode
-            || (this.actor?.type === 'vehicle' ? 'shipyard' : 'garage');
-          const targetActorId = surfaceRoot.dataset.actorId
-            || this._shellSurfaceOptions?.targetActorId
-            || this.actor?.id;
-          const adapter = CustomizationSurfaceAdapter.getForActor?.(this, targetActorId, mode)
-            || CustomizationSurfaceAdapter.get?.(this, targetActorId, mode);
-          if (!adapter) {
-            SWSELogger.warn(`[ShellHost] No customization adapter found for ${targetActorId}/${mode}`);
-            return;
-          }
-          await adapter.handleAction?.(action, target);
-        } catch (err) {
-          SWSELogger.error(`[ShellHost] Customization surface action failed:`, err);
-        }
-      });
+      // Shell event wiring is owned by the sheet class (SWSEV2ActorSheetBase._wireShellEvents, signal-torn-down).
     }
 
     /**
@@ -598,15 +361,13 @@ export function ShellHostMixin(BaseClass) {
      * modifications into Garage or Shipyard so property management stays
      * separate from the owner's main character sheet.
      */
-    _wireAssetBaySurfaceEvents(root) {
+    _wireAssetBaySurfaceEvents(root, signal) {
       const surfaceRoot = root.querySelector('[data-shell-region="surface-asset-bay"]');
       if (!surfaceRoot) {
         SWSELogger.warn('[AssetBay] Surface root not found while wiring events.');
         return;
       }
 
-      if (surfaceRoot.dataset.assetBayWired === 'true') return;
-      surfaceRoot.dataset.assetBayWired = 'true';
       SWSELogger.debug('[AssetBay] Wiring delegated action handler', {
         mode: surfaceRoot.dataset.bayMode || this._shellSurfaceOptions?.bayMode || 'all'
       });
@@ -747,7 +508,7 @@ export function ShellHostMixin(BaseClass) {
           });
           ui.notifications?.error?.(`Asset Bay action failed: ${err.message}`);
         }
-      });
+      }, { signal });
     }
 
 
@@ -1067,7 +828,7 @@ export function ShellHostMixin(BaseClass) {
       return false;
     }
 
-    async _wireHolonetNotificationDrawerEvents(root) {
+    async _wireHolonetNotificationDrawerEvents(root, signal) {
       const drawerRoot = root.querySelector('[data-drawer-id="holonet-notifications"]');
       if (!drawerRoot) return;
 
@@ -1086,7 +847,7 @@ export function ShellHostMixin(BaseClass) {
             return;
           }
           await this.requestSurfaceRender({ reason: 'holonet-record-read' });
-        });
+        }, { signal });
       });
 
       drawerRoot.querySelectorAll('[data-holonet-action="mark-all-read"]').forEach(el => {
@@ -1094,7 +855,7 @@ export function ShellHostMixin(BaseClass) {
           ev.preventDefault();
           await HolonetNoticeCenterService.markAllRead(recipientId);
           await this.requestSurfaceRender({ reason: 'holonet-mark-all-read' });
-        });
+        }, { signal });
       });
     }
 
@@ -1123,170 +884,6 @@ export function ShellHostMixin(BaseClass) {
 
     async _wireMessengerSurfaceEvents(root, signal = null) {
       return this._getMessengerSurfaceController()?.attach(root, signal);
-    }
-
-    /**
-     * Wire upgrade surface events when the shell is in 'upgrade' mode.
-     * Mirrors the event wiring in SWSEUpgradeApp.wireEvents().
-     */
-    _wireUpgradeSurfaceEvents(root) {
-      const upgradeRoot = root.querySelector('[data-shell-region="surface-upgrade"]');
-      if (!upgradeRoot) return;
-
-      const actor = this.actor || this.document;
-
-      // Category tab selection
-      upgradeRoot.querySelectorAll('[data-category-id]').forEach(el => {
-        el.addEventListener('click', () => {
-          const newCat = el.dataset.categoryId;
-          if (this._shellSurfaceOptions.selectedCategoryId === newCat) return;
-          this.patchSurfaceOptions({ selectedCategoryId: newCat, selectedItemId: null });
-          this.requestSurfaceRender({ reason: 'upgrade-category-change' });
-        });
-      });
-
-      // Item rail row selection
-      upgradeRoot.querySelectorAll('[data-item-id]').forEach(el => {
-        el.addEventListener('click', () => {
-          const newItem = el.dataset.itemId;
-          if (this._shellSurfaceOptions.selectedItemId === newItem) return;
-          this.patchSurfaceOptions({ selectedItemId: newItem });
-          this.requestSurfaceRender({ reason: 'upgrade-item-change' });
-        });
-      });
-
-      // Apply upgrade
-      upgradeRoot.querySelectorAll('[data-upgrade-action="apply-upgrade"]').forEach(el => {
-        el.addEventListener('click', async (ev) => {
-          ev.stopPropagation();
-          const { selectedItemId } = this._shellSurfaceOptions;
-          if (!actor || !selectedItemId) return;
-          try {
-            const { CommandBus } = await import('/systems/foundryvtt-swse/scripts/engine/core/CommandBus.js');
-            await CommandBus.execute('APPLY_ITEM_UPGRADE', {
-              actor,
-              itemId: selectedItemId,
-              upgradeId: el.dataset.upgradeId
-            });
-            await this.requestSurfaceRender({ reason: 'upgrade-apply' });
-          } catch (err) {
-            ui.notifications?.error?.(`Failed to apply upgrade: ${err.message}`);
-          }
-        });
-      });
-
-      // Remove upgrade
-      upgradeRoot.querySelectorAll('[data-upgrade-action="remove-upgrade"]').forEach(el => {
-        el.addEventListener('click', async (ev) => {
-          ev.stopPropagation();
-          const { selectedItemId } = this._shellSurfaceOptions;
-          if (!actor || !selectedItemId) return;
-          try {
-            const { CommandBus } = await import('/systems/foundryvtt-swse/scripts/engine/core/CommandBus.js');
-            await CommandBus.execute('REMOVE_ITEM_UPGRADE', {
-              actor,
-              itemId: selectedItemId,
-              upgradeIndex: Number(el.dataset.upgradeIndex)
-            });
-            await this.requestSurfaceRender({ reason: 'upgrade-remove' });
-          } catch (err) {
-            ui.notifications?.error?.(`Failed to remove upgrade: ${err.message}`);
-          }
-        });
-      });
-
-      // Finalize upgrades
-      upgradeRoot.querySelector('[data-action="finalize-upgrades"]')?.addEventListener('click', async () => {
-        const { selectedItemId } = this._shellSurfaceOptions;
-        if (!actor || !selectedItemId) return;
-        try {
-          const { CommandBus } = await import('/systems/foundryvtt-swse/scripts/engine/core/CommandBus.js');
-          await CommandBus.execute('FINALIZE_ITEM_UPGRADES', { actor, itemId: selectedItemId });
-          ui.notifications?.info?.('Upgrades finalized.');
-          await this.requestSurfaceRender({ reason: 'upgrade-finalize' });
-        } catch (err) {
-          ui.notifications?.error?.(`Failed to finalize: ${err.message}`);
-        }
-      });
-    }
-
-    /**
-     * Wire overlay-specific events.
-     */
-    _wireOverlayEvents(root) {
-      const overlayRoot = root.querySelector('[data-shell-region="overlay"]');
-      if (!overlayRoot) return;
-
-      const overlayId = this._shellOverlay?.overlayId;
-      const actor = this.actor || this.document;
-
-      if (overlayId === 'upgrade-single-item') {
-        // Single-item upgrade overlay events (same as upgrade surface but scoped)
-        overlayRoot.querySelectorAll('[data-upgrade-action="apply-upgrade"]').forEach(el => {
-          el.addEventListener('click', async (ev) => {
-            ev.stopPropagation();
-            const focusedItemId = this._shellOverlay?.options?.focusedItemId;
-            if (!actor || !focusedItemId) return;
-            try {
-              const { CommandBus } = await import('/systems/foundryvtt-swse/scripts/engine/core/CommandBus.js');
-              await CommandBus.execute('APPLY_ITEM_UPGRADE', {
-                actor,
-                itemId: focusedItemId,
-                upgradeId: el.dataset.upgradeId
-              });
-              await this.requestSurfaceRender({ reason: 'upgrade-overlay-apply' });
-            } catch (err) {
-              ui.notifications?.error?.(`Failed to apply upgrade: ${err.message}`);
-            }
-          });
-        });
-
-        overlayRoot.querySelectorAll('[data-upgrade-action="remove-upgrade"]').forEach(el => {
-          el.addEventListener('click', async (ev) => {
-            ev.stopPropagation();
-            const focusedItemId = this._shellOverlay?.options?.focusedItemId;
-            if (!actor || !focusedItemId) return;
-            try {
-              const { CommandBus } = await import('/systems/foundryvtt-swse/scripts/engine/core/CommandBus.js');
-              await CommandBus.execute('REMOVE_ITEM_UPGRADE', {
-                actor,
-                itemId: focusedItemId,
-                upgradeIndex: Number(el.dataset.upgradeIndex)
-              });
-              await this.requestSurfaceRender({ reason: 'upgrade-overlay-remove' });
-            } catch (err) {
-              ui.notifications?.error?.(`Failed to remove upgrade: ${err.message}`);
-            }
-          });
-        });
-      }
-
-      // Confirm overlay actions
-      overlayRoot.querySelector('[data-shell-overlay-action="confirm"]')?.addEventListener('click', async () => {
-        const onConfirm = this._shellOverlay?.options?.onConfirm;
-        if (typeof onConfirm === 'function') {
-          try {
-            await onConfirm();
-          } catch (err) {
-            SWSELogger.error('[ShellHost] Overlay confirm callback failed:', err);
-          }
-        }
-        await this.closeOverlay();
-        await this.requestSurfaceRender({ reason: 'overlay-close' });
-      });
-
-      overlayRoot.querySelector('[data-shell-overlay-action="cancel"]')?.addEventListener('click', async () => {
-        const onCancel = this._shellOverlay?.options?.onCancel;
-        if (typeof onCancel === 'function') {
-          try {
-            await onCancel();
-          } catch (err) {
-            SWSELogger.error('[ShellHost] Overlay cancel callback failed:', err);
-          }
-        }
-        await this.closeOverlay();
-        await this.requestSurfaceRender({ reason: 'overlay-close' });
-      });
     }
 
     /**

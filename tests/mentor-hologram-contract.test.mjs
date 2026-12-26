@@ -232,7 +232,7 @@ const read = (relPath) => fs.readFileSync(path.join(ROOT, relPath), 'utf8');
   // and onto the new SWSEV2ActorSheetBase that it — and SWSEV2VehicleSheet —
   // now extend. _wireCustomizationSurfaceEvents lives there now.
   const sheet = read('scripts/sheets/v2/actor-sheet-base.js');
-  const wireStart = sheet.indexOf('_wireCustomizationSurfaceEvents(root, signal)');
+  const wireStart = sheet.indexOf('  _wireCustomizationSurfaceEvents(root, signal) {');
   assert.ok(wireStart !== -1, '_wireCustomizationSurfaceEvents must exist on the actual live sheet base class');
   const wireEnd = sheet.indexOf('\n  }', wireStart);
   const wireBlock = sheet.slice(wireStart, wireEnd);
