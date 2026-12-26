@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `1d0ded8aa94368838744a824a1f2cb54b1088aae37a2b1164025bb17ace5a355`
-- Tracked files: **8915**; directories: **687**; graph nodes: **8684**; graph edges: **31533**
+- Source tree digest: `57639d9673df1887982f21082a26cc51ecc1e88972cb08b44c8763e821c036ee`
+- Tracked files: **8919**; directories: **687**; graph nodes: **8688**; graph edges: **31538**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -14,7 +14,7 @@
 | `tests` | 1358 |
 | `data` | 1113 |
 | `assets` | 929 |
-| `tools` | 619 |
+| `tools` | 623 |
 | `templates` | 515 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -43,7 +43,7 @@
 | equipment | 394 |
 | force | 354 |
 | npc-followers | 350 |
-| dev-tooling | 315 |
+| dev-tooling | 319 |
 | species | 267 |
 | not-in-census | 231 |
 | actor-core | 220 |
@@ -475,7 +475,7 @@ tests/  (1358)
   helpers/  (37)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (619)
+tools/  (623)
   architecture-census/  (25)
   architecture-context/  (10)
   assets/  (1)
@@ -486,7 +486,7 @@ tools/  (619)
   data-prep/  (1)
   feat-scope/  (2)
   foundry-runtime-probes/  (1)
-  functional-coverage/  (9)
+  functional-coverage/  (13)
   lib/  (35)
   macros/  (1)
   mentor-survey/  (18)
