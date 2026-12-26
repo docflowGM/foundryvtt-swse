@@ -1,12 +1,12 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `841ab342ef4f2d2a…` → `54e1a58fa5e78869…`
+Previous source tree `54e1a58fa5e78869…` → `6d2bda567fa2bf3a…`
 
 | Change | Count |
 |---|---:|
 | Files added | 1 |
 | Files removed | 0 |
-| Files modified | 7 |
+| Files modified | 4 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
 | Dependency edges added / removed | 6 / 0 |
@@ -14,24 +14,21 @@ Previous source tree `841ab342ef4f2d2a…` → `54e1a58fa5e78869…`
 
 ## Files added
 
-- `tests/shell-wp11-template-variables.test.mjs`
+- `tests/wp14-drop-handling.test.mjs`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `docs/audits/skill-check-caller-census.md`
+- `scripts/engine/interactions/drop-resolution-engine.js`
+- `scripts/engine/progression/utils/chargen-completion.js`
 - `scripts/sheets/v2/character-like-sheet.js`
-- `scripts/sheets/v2/character-sheet/concept-context.js`
-- `templates/actors/character/v2-concept/partials/frame/header-block.hbs`
-- `templates/actors/npc/v2/partials/npc-header-dossier.hbs`
-- `templates/actors/shared/v2-concept/partials/panels/abilities-panel.hbs`
+- `tests/reconciliation-phase6-advisory.test.mjs`
 
 ## Dependency edges added
 
-- `tests/shell-wp11-template-variables.test.mjs -> templates/actors/character/v2-concept/partials/frame/header-block.hbs [source-string-reference]`
-- `tests/shell-wp11-template-variables.test.mjs -> templates/actors/character/v2-concept/partials/frame/header-block.hbs [template-reference]`
-- `tests/shell-wp11-template-variables.test.mjs -> templates/actors/npc/v2/partials/npc-header-dossier.hbs [source-string-reference]`
-- `tests/shell-wp11-template-variables.test.mjs -> templates/actors/npc/v2/partials/npc-header-dossier.hbs [template-reference]`
-- `tests/shell-wp11-template-variables.test.mjs -> templates/actors/shared/v2-concept/partials/panels/abilities-panel.hbs [source-string-reference]`
-- `tests/shell-wp11-template-variables.test.mjs -> templates/actors/shared/v2-concept/partials/panels/abilities-panel.hbs [template-reference]`
+- `tests/wp14-drop-handling.test.mjs -> scripts/engine/interactions/drop-resolution-engine.js [import:dynamic]`
+- `tests/wp14-drop-handling.test.mjs -> scripts/engine/interactions/drop-resolution-engine.js [test-import]`
+- `tests/wp14-drop-handling.test.mjs -> scripts/engine/progression/utils/chargen-completion.js [import:dynamic]`
+- `tests/wp14-drop-handling.test.mjs -> scripts/engine/progression/utils/chargen-completion.js [test-import]`
+- `tests/wp14-drop-handling.test.mjs -> tests/helpers/session-harness.mjs [import:static]`
+- `tests/wp14-drop-handling.test.mjs -> tests/helpers/session-harness.mjs [test-import]`
 
