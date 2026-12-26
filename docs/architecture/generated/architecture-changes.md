@@ -1,5 +1,18 @@
 # Architecture changes since the previous published snapshot
 
-Initial snapshot. Source tree digest `2ee16f38c829a81cb5a8cd5addea18eaf0f8c15e39f9212594228fe2e1f29ed4`.
+Previous source tree `2ee16f38c829a81c…` → `e09c5279e0cfad3a…`
 
-- Tracked files: 8922; directories: 687; graph nodes: 8691; edges: 31558; Doctor findings: 1203.
+| Change | Count |
+|---|---:|
+| Files added | 0 |
+| Files removed | 0 |
+| Files modified | 1 |
+| Possible moves (identical content) | 0 |
+| Directories added / removed | 0 / 0 |
+| Dependency edges added / removed | 0 / 0 |
+| Doctor findings new / resolved | 0 / 0 |
+
+## Files modified
+
+- `templates/apps/gm-datapad/surfaces/factions.hbs`
+
