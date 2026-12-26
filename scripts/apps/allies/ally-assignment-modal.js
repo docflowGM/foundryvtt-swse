@@ -86,7 +86,7 @@ export class AllyAssignmentModal extends SWSEApplicationV2 {
     // instance's DOM element/render lifecycle colliding with the other's.
     super({ id: `swse-ally-assignment-modal-${sanitizeIdSegment(ownerActor?.id) || 'unknown'}` });
     this.ownerActor = ownerActor;
-    this.state = buildDefaultAllyAssignmentModalState({ targetActorId: preselectedActorId || null });
+    this._modalState = buildDefaultAllyAssignmentModalState({ targetActorId: preselectedActorId || null });
     this._viewModel = { candidates: [], followerSlots: [], hasOpenFollowerSlots: false };
     // The candidate/eligibility view model is built ONCE per modal session
     // (see _prepareContext) rather than on every render — search, mode, and
@@ -167,19 +167,19 @@ export class AllyAssignmentModal extends SWSEApplicationV2 {
     }
     const viewModel = this._viewModel;
 
-    const visibleCandidates = filterNpcAssignmentCandidates(viewModel.candidates, this.state.search)
+    const visibleCandidates = filterNpcAssignmentCandidates(viewModel.candidates, this._modalState.search)
       .map(candidate => ({
         ...candidate,
-        isSelected: candidate.id === this.state.targetActorId,
+        isSelected: candidate.id === this._modalState.targetActorId,
         // A card with no reachable action in either mode is shown (so the
         // GM can see it and why) but its radio input itself is disabled —
         // it must never be selectable into a dead-end state.
         radioDisabled: candidate.canSelect === false
       }));
 
-    const selectedCandidate = findNpcAssignmentCandidate(viewModel, this.state.targetActorId);
+    const selectedCandidate = findNpcAssignmentCandidate(viewModel, this._modalState.targetActorId);
     const selectedHiddenBySearch = Boolean(selectedCandidate)
-      && Boolean(this.state.search)
+      && Boolean(this._modalState.search)
       && !visibleCandidates.some(c => c.id === selectedCandidate.id);
     const allyModeAvailable = isAllyAssignmentModeAvailable(selectedCandidate, 'ally');
     const followerModeAvailable = isAllyAssignmentModeAvailable(selectedCandidate, 'follower');
@@ -192,16 +192,16 @@ export class AllyAssignmentModal extends SWSEApplicationV2 {
     // getOpenFollowerSlotsForConversion() doc comment).
     const followerSlotCards = (viewModel.followerSlots || []).map(slot => ({
       ...slot,
-      isSelected: slot.id === this.state.followerSlotId,
+      isSelected: slot.id === this._modalState.followerSlotId,
       radioDisabled: slot.reserved === true
     }));
 
-    const selectedSlot = findFollowerSlotById(viewModel, this.state.followerSlotId);
+    const selectedSlot = findFollowerSlotById(viewModel, this._modalState.followerSlotId);
     const templateChoices = Array.isArray(selectedSlot?.templateChoices) ? selectedSlot.templateChoices : [];
     const templateOptions = templateChoices.map(id => ({
       id,
       label: followerTemplateLabel(id),
-      isSelected: id === this.state.templateType
+      isSelected: id === this._modalState.templateType
     }));
     const noValidTemplateForSlot = Boolean(selectedSlot) && templateChoices.length === 0;
 
@@ -209,16 +209,16 @@ export class AllyAssignmentModal extends SWSEApplicationV2 {
       ...context,
       ownerActor: this.ownerActor,
       ownerName: this.ownerActor?.name || 'this character',
-      search: this.state.search,
+      search: this._modalState.search,
       candidates: visibleCandidates,
       hasCandidates: visibleCandidates.length > 0,
       totalCandidateCount: viewModel.candidates.length,
       selectedCandidate,
       hasSelection: Boolean(selectedCandidate),
       selectedHiddenBySearch,
-      assignmentMode: this.state.assignmentMode,
-      isAllyMode: this.state.assignmentMode === 'ally',
-      isFollowerMode: this.state.assignmentMode === 'follower',
+      assignmentMode: this._modalState.assignmentMode,
+      isAllyMode: this._modalState.assignmentMode === 'ally',
+      isFollowerMode: this._modalState.assignmentMode === 'follower',
       allyModeAvailable,
       allyModeBlockedReason: selectedCandidate && !allyModeAvailable ? selectedCandidate.assignBlockedReason : null,
       followerModeAvailable,
@@ -229,10 +229,10 @@ export class AllyAssignmentModal extends SWSEApplicationV2 {
       templateOptions,
       needsTemplateChoice: templateOptions.length > 1,
       noValidTemplateForSlot,
-      grantOwnership: this.state.grantOwnership === true,
-      submitting: this.state.submitting === true,
+      grantOwnership: this._modalState.grantOwnership === true,
+      submitting: this._modalState.submitting === true,
       submitError: this._submitError,
-      canConfirm: canConfirmAllyAssignment(viewModel, this.state)
+      canConfirm: canConfirmAllyAssignment(viewModel, this._modalState)
     };
   }
 
@@ -260,7 +260,7 @@ export class AllyAssignmentModal extends SWSEApplicationV2 {
 
     const ownershipToggle = root.querySelector('input[name="grantOwnership"]');
     ownershipToggle?.addEventListener('change', () => {
-      this.state.grantOwnership = ownershipToggle.checked === true;
+      this._modalState.grantOwnership = ownershipToggle.checked === true;
     });
 
     const searchInput = root.querySelector('input[name="search"]');
@@ -292,7 +292,7 @@ export class AllyAssignmentModal extends SWSEApplicationV2 {
 
     root.querySelector('[data-button="clear-search"]')?.addEventListener('click', (event) => {
       event.preventDefault();
-      this.state = { ...this.state, search: '' };
+      this._modalState = { ...this._modalState, search: '' };
       this._submitError = null;
       this._focusSearchAfterRender = true;
       this.render(true);
@@ -328,7 +328,7 @@ export class AllyAssignmentModal extends SWSEApplicationV2 {
 
   /** Debounced search-state update — see the compositionstart/end wiring in _onRender. */
   _queueSearchUpdate(value) {
-    this.state = { ...this.state, search: value };
+    this._modalState = { ...this._modalState, search: value };
     if (this._searchDebounceTimer) clearTimeout(this._searchDebounceTimer);
     this._searchDebounceTimer = setTimeout(() => {
       this._searchDebounceTimer = null;
@@ -339,15 +339,15 @@ export class AllyAssignmentModal extends SWSEApplicationV2 {
 
   _onSelectCandidate(targetActorId) {
     const candidate = findNpcAssignmentCandidate(this._viewModel, targetActorId);
-    let nextMode = this.state.assignmentMode;
+    let nextMode = this._modalState.assignmentMode;
     if (!isAllyAssignmentModeAvailable(candidate, nextMode)) {
       nextMode = isAllyAssignmentModeAvailable(candidate, 'ally')
         ? 'ally'
         : (isAllyAssignmentModeAvailable(candidate, 'follower') ? 'follower' : nextMode);
     }
-    this.state = resolveFollowerSlotSelectionOnModeChange(
+    this._modalState = resolveFollowerSlotSelectionOnModeChange(
       this._viewModel,
-      { ...this.state, targetActorId },
+      { ...this._modalState, targetActorId },
       nextMode
     );
     this._submitError = null;
@@ -355,19 +355,19 @@ export class AllyAssignmentModal extends SWSEApplicationV2 {
   }
 
   _onSelectAssignmentMode(mode) {
-    this.state = resolveFollowerSlotSelectionOnModeChange(this._viewModel, this.state, mode);
+    this._modalState = resolveFollowerSlotSelectionOnModeChange(this._viewModel, this._modalState, mode);
     this._submitError = null;
     this.render(true);
   }
 
   _onSelectFollowerSlot(slotId) {
-    this.state = resolveFollowerSlotSelection(this._viewModel, this.state, slotId);
+    this._modalState = resolveFollowerSlotSelection(this._viewModel, this._modalState, slotId);
     this._submitError = null;
     this.render(true);
   }
 
   _onSelectFollowerTemplate(templateId) {
-    this.state = { ...this.state, templateType: templateId };
+    this._modalState = { ...this._modalState, templateType: templateId };
     this._submitError = null;
     this.render(true);
   }
@@ -391,15 +391,15 @@ export class AllyAssignmentModal extends SWSEApplicationV2 {
    */
   _revalidateAgainstFreshViewModel() {
     const freshViewModel = AlliesSurfaceService.buildNpcAssignmentPickerViewModel(this.ownerActor);
-    const stillValid = canConfirmAllyAssignment(freshViewModel, this.state);
+    const stillValid = canConfirmAllyAssignment(freshViewModel, this._modalState);
     this._viewModel = freshViewModel;
     this._viewModelLoaded = true;
     return stillValid;
   }
 
   async _onConfirm() {
-    if (this.state.submitting === true) return;
-    if (!canConfirmAllyAssignment(this._viewModel, this.state)) return;
+    if (this._modalState.submitting === true) return;
+    if (!canConfirmAllyAssignment(this._viewModel, this._modalState)) return;
 
     if (!this._revalidateAgainstFreshViewModel()) {
       this._submitError = 'The selected NPC, slot, or template is no longer available. Your selections below have been refreshed — please review and try again.';
@@ -408,14 +408,14 @@ export class AllyAssignmentModal extends SWSEApplicationV2 {
     }
 
     this._submitError = null;
-    this.state = { ...this.state, submitting: true };
+    this._modalState = { ...this._modalState, submitting: true };
     this._lockControls();
     // A fresh token per confirm attempt — carried through to
     // FollowerSlotService.reserveFollowerSlot()/AllyAssignmentService so a
     // retried submission (after a transient failure) never gets confused
     // with a different attempt's in-flight slot/target reservation.
     const requestToken = foundry?.utils?.randomID?.() || globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2);
-    const result = { ...buildAllyAssignmentResult(this.state), requestToken };
+    const result = { ...buildAllyAssignmentResult(this._modalState), requestToken };
 
     if (this._onSubmit) {
       let outcome = null;
@@ -428,7 +428,7 @@ export class AllyAssignmentModal extends SWSEApplicationV2 {
         // Stay open: restore an interactive (non-submitting) state, show
         // the failure, and refresh the view model — the GM's selections
         // remain exactly as they were, nothing needs to be reconstructed.
-        this.state = { ...this.state, submitting: false };
+        this._modalState = { ...this._modalState, submitting: false };
         this._submitError = outcome?.error || 'The action could not be completed.';
         this._viewModel = AlliesSurfaceService.buildNpcAssignmentPickerViewModel(this.ownerActor);
         this._viewModelLoaded = true;
