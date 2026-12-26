@@ -146,7 +146,8 @@ function normalizeProject(project) {
     gmGated: project?.gmGated === true,
     progressLabel: project?.progressLabel ?? `${Math.min(safeProgress, safeRequiredUnits)} / ${safeRequiredUnits} ${unit}${safeRequiredUnits === 1 ? '' : 's'}`,
     completionMode,
-    completable: project?.completable ?? projectCanComplete({ ...project, riteId: entry.riteId }, ready)
+    // FC-129: derived from progress and rite on every read, never persisted -- a stored `false` from project creation must not outlive the work.
+    completable: projectCanComplete({ ...project, riteId: entry.riteId }, ready)
   };
 }
 

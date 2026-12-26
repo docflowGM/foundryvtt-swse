@@ -1,55 +1,37 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `73f84842af09a6c1…` → `1d0ded8aa9436883…`
+Previous source tree `841ab342ef4f2d2a…` → `54e1a58fa5e78869…`
 
 | Change | Count |
 |---|---:|
 | Files added | 1 |
 | Files removed | 0 |
-| Files modified | 11 |
+| Files modified | 7 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 11 / 1 |
-| Doctor findings new / resolved | 2 / 0 |
+| Dependency edges added / removed | 6 / 0 |
+| Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `docs/audits/functional-coverage/consolidated-report.md`
+- `tests/shell-wp11-template-variables.test.mjs`
 
 ## Files modified
 
-- `docs/audits/functional-coverage/README.md`
-- `docs/audits/functional-coverage/contextual-live-test-checklist.md`
-- `docs/audits/functional-coverage/cross-application-context-integrity.md`
-- `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/investigation-summary.md`
-- `docs/audits/functional-coverage/lifecycle-defects.md`
-- `docs/audits/functional-coverage/lifecycle-live-test-plan.md`
-- `docs/audits/functional-coverage/player-journey-executive-summary.md`
-- `docs/audits/functional-coverage/player-journey-live-test-plan.md`
-- `tools/functional-coverage/audit-reports.mjs`
-- `tools/functional-coverage/findings-phase3.mjs`
+- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
+- `docs/audits/skill-check-caller-census.md`
+- `scripts/sheets/v2/character-like-sheet.js`
+- `scripts/sheets/v2/character-sheet/concept-context.js`
+- `templates/actors/character/v2-concept/partials/frame/header-block.hbs`
+- `templates/actors/npc/v2/partials/npc-header-dossier.hbs`
+- `templates/actors/shared/v2-concept/partials/panels/abilities-panel.hbs`
 
 ## Dependency edges added
 
-- `docs/audits/functional-coverage/lifecycle-defects.md -> data/force-v2/coverage-matrix.json [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/command-system-architecture.md [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/equipment-ecosystem-e4c1-wp5-checkpoint.md [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/equipment-workspace-post-redesign-review.md [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/h1-module-disposition-review.md [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/character/v2-concept/partials/panels/hp-condition-panel.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/character/v2/partials/feats-panel.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/character/v2/partials/languages-panel.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/droid/v2/partials/droid-build-status-card.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/apps/customization/partials/customization-bay-content.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/shell/partials/surface-mentor.hbs [source-string-reference]`
-
-## Dependency edges removed
-
-- `tools/functional-coverage/audit-reports.mjs -> docs/testing/live-ui-regression-matrix.md [source-string-reference]`
-
-## New Doctor findings
-
-- `IMPORT_OUTSIDE_GRAPH tools/functional-coverage/audit-reports.mjs ./live-tests.mjs`
-- `IMPORT_OUTSIDE_GRAPH tools/functional-coverage/audit-reports.mjs ./master-report.mjs`
+- `tests/shell-wp11-template-variables.test.mjs -> templates/actors/character/v2-concept/partials/frame/header-block.hbs [source-string-reference]`
+- `tests/shell-wp11-template-variables.test.mjs -> templates/actors/character/v2-concept/partials/frame/header-block.hbs [template-reference]`
+- `tests/shell-wp11-template-variables.test.mjs -> templates/actors/npc/v2/partials/npc-header-dossier.hbs [source-string-reference]`
+- `tests/shell-wp11-template-variables.test.mjs -> templates/actors/npc/v2/partials/npc-header-dossier.hbs [template-reference]`
+- `tests/shell-wp11-template-variables.test.mjs -> templates/actors/shared/v2-concept/partials/panels/abilities-panel.hbs [source-string-reference]`
+- `tests/shell-wp11-template-variables.test.mjs -> templates/actors/shared/v2-concept/partials/panels/abilities-panel.hbs [template-reference]`
 

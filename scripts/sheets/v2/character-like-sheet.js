@@ -1943,68 +1943,8 @@ const forcePoints = [];
     const _safeCloneVm = (vm) => {
       if (!vm) return null;
 
-      const seen = new WeakSet();
-      const sanitize = (value, key = '') => {
-        if (value == null) return value;
-
-        const type = typeof value;
-        if (type === 'string' || type === 'number' || type === 'boolean') return value;
-        if (type === 'bigint') return String(value);
-        if (type === 'function' || type === 'symbol') return undefined;
-
-        // Shell/progression VMs are template payloads. They must never carry
-        // live Foundry Documents, Application instances, DOM nodes, AbortSignals,
-        // or callback objects into the character sheet render context. Those
-        // objects are useful to the adapter internally, but they are not needed by
-        // the inline surface partials and they fail structuredClone().
-        if (value instanceof Date) return value.toISOString();
-        if (typeof window !== 'undefined' && value === window) return undefined;
-        if (typeof globalThis !== 'undefined' && value === globalThis) return undefined;
-        if (typeof Window !== 'undefined' && value instanceof Window) return undefined;
-        if (typeof Document !== 'undefined' && value instanceof Document) return undefined;
-        if (typeof HTMLElement !== 'undefined' && value instanceof HTMLElement) return undefined;
-        if (typeof Node !== 'undefined' && value instanceof Node) return undefined;
-        if (typeof AbortController !== 'undefined' && value instanceof AbortController) return undefined;
-        if (typeof AbortSignal !== 'undefined' && value instanceof AbortSignal) return undefined;
-        if (value?.documentName || value?.constructor?.documentName) {
-          return {
-            id: value.id ?? value._id ?? null,
-            uuid: value.uuid ?? null,
-            name: value.name ?? '',
-            type: value.type ?? value.documentName ?? value.constructor?.documentName ?? key
-          };
-        }
-
-        if (seen.has(value)) return undefined;
-        seen.add(value);
-
-        if (Array.isArray(value)) {
-          return value.map((entry) => sanitize(entry)).filter((entry) => entry !== undefined);
-        }
-
-        if (value instanceof Map) {
-          return Object.fromEntries(
-            Array.from(value.entries())
-              .map(([mapKey, mapValue]) => [String(mapKey), sanitize(mapValue, String(mapKey))])
-              .filter(([, mapValue]) => mapValue !== undefined)
-          );
-        }
-
-        if (value instanceof Set) {
-          return Array.from(value.values()).map((entry) => sanitize(entry)).filter((entry) => entry !== undefined);
-        }
-
-        const out = {};
-        for (const [entryKey, entryValue] of Object.entries(value)) {
-          if (entryKey === 'app' || entryKey === 'actor' || entryKey === 'document' || entryKey === 'shellHost') continue;
-          if (entryKey === 'window' || entryKey === 'ownerDocument' || entryKey === 'defaultView' || entryKey === 'view') continue;
-          if (entryKey === 'element' || entryKey === 'html' || entryKey === 'form' || entryKey === 'listeners') continue;
-          if (entryKey.startsWith('_') && entryKey !== '_id') continue;
-          const clean = sanitize(entryValue, entryKey);
-          if (clean !== undefined) out[entryKey] = clean;
-        }
-        return out;
-      };
+      // FC-026: one shared sanitizer (ancestor-chain cycle detection), stubbing live Documents.
+      const sanitize = (value) => sanitizeSheetRenderContext(value, { rootKey: 'shellVm', documentMode: 'stub', skipKeys: ['actor'] });
 
       const sanitized = sanitize(vm);
       try {
@@ -2197,6 +2137,12 @@ const forcePoints = [];
 
     const finalContext = {
       ...context,
+      // FC-107/035/103/128: the shared sheet context strips `actor` and `flags`; templates
+      // read these specific plain values instead of the live Document.
+      flags: { 'foundryvtt-swse': foundry.utils.deepClone(actor?.flags?.['foundryvtt-swse'] ?? {}) },
+      actorName: actor?.name ?? '',
+      actorImg: actor?.img ?? '',
+      actorType: actor?.type ?? '',
       _sheetContractVersion,
       _panels: {
         health: true,
@@ -3348,8 +3294,9 @@ const forcePoints = [];
       const previousLabel = button.textContent;
       button.textContent = 'Refreshing...';
       try {
+        // FC-114: ActorEngine.recalcAll is the recalc authority. A direct prepareData() here re-applied active effects
+        // on already-prepared data (additive effects counted twice until the next real update).
         await ActorEngine.recalcAll(this.actor);
-        this.actor?.prepareData?.();
         await this.requestSurfaceRender({
           reason: 'manual-sheet-refresh',
           surfaceId: this._shellSurface ?? 'sheet',
