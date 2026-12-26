@@ -70,7 +70,7 @@ assert.equal(notif.listeners[0].opts?.signal, n.signal, 'torn down by the render
 import { readFileSync } from 'node:fs';
 const sheetSrc = readFileSync(new URL('../scripts/sheets/v2/actor-sheet-base.js', import.meta.url), 'utf8');
 const homeFn = sheetSrc.slice(sheetSrc.indexOf('  _wireHomeSurfaceEvents(root, signal) {'), sheetSrc.indexOf('  _wireStoreSurfaceEvents(root, signal) {'));
-assert.match(homeFn, /\[data-holonet-record-id\]'\)\.forEach/); assert.match(homeFn, /markRead\(recordId, recipientId\)/);
+assert.match(homeFn, /\[data-holonet-record-id\]'\)\.forEach/); assert.match(homeFn, /_handleHomeFeedRecordClick/);
 assert.match(homeFn, /\[data-route-id\]:not\(\[data-holonet-record-id\]\)/); assert.match(homeFn, /_openShipyardForAsset/); assert.match(homeFn, /tabTarget/);
 assert.equal((homeFn.match(/\{ signal \}/g) || []).length >= 2, true, 'home handlers are torn down by the render signal');
 console.log('shell-wp10-single-wiring-authority OK');

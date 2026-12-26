@@ -8,8 +8,6 @@ import { SettingsSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/s
 import { GamesSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/shell/GamesSurfaceController.js";
 import { HomeSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/shell/HomeSurfaceController.js";
 import { AlliesSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/shell/AlliesSurfaceController.js";
-import { AtlasSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/shell/AtlasSurfaceController.js";
-import { TransmissionDecryptionSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/shell/TransmissionDecryptionSurfaceController.js";
 import { MessengerSurfaceController } from "/systems/foundryvtt-swse/scripts/ui/shell/MessengerSurfaceController.js";
 import { HelpModeManager } from "/systems/foundryvtt-swse/scripts/sheets/v2/HelpModeManager.js";
 import { SWSERoll } from "/systems/foundryvtt-swse/scripts/combat/rolls/enhanced-rolls.js";
@@ -642,18 +640,8 @@ export class SWSEV2ActorSheetBase extends
     } else {
       this._alliesSurfaceController?.destroy?.();
     }
-    if (this._shellSurface === 'atlas') {
-      this._atlasSurfaceController ??= new AtlasSurfaceController(this, this.actor);
-      this._atlasSurfaceController.attach(root);
-    } else {
-      this._atlasSurfaceController?.destroy?.();
-    }
-    if (this._shellSurface === 'transmission-decryption') {
-      this._transmissionDecryptionSurfaceController ??= new TransmissionDecryptionSurfaceController(this, this.actor);
-      this._transmissionDecryptionSurfaceController.attach(root);
-    } else {
-      this._transmissionDecryptionSurfaceController?.destroy?.();
-    }
+    this._syncAtlasSurfaceController(root);
+    this._syncTransmissionDecryptionSurfaceController(root);
     if (this._shellSurface === 'asset-bay') {
       this._wireAssetBaySurfaceEvents(root, signal);
     }
@@ -976,26 +964,7 @@ export class SWSEV2ActorSheetBase extends
         ev.preventDefault();
         ev.stopPropagation();
         ev.stopImmediatePropagation?.();
-        const recordId = el.dataset.holonetRecordId;
-        if (!recordId) return;
-        try {
-          const { HolonetEngine } = await import('/systems/foundryvtt-swse/scripts/holonet/holonet-engine.js');
-          const { HolonetDeliveryRouter } = await import('/systems/foundryvtt-swse/scripts/holonet/subsystems/holonet-delivery-router.js');
-          const recipientId = HolonetDeliveryRouter.getCurrentRecipientId();
-          const record = await HolonetEngine.getRecord?.(recordId);
-          if (recipientId) await HolonetEngine.markRead(recordId, recipientId);
-          if (record && await this._routeHolonetRecordAction(record, el)) return;
-          swseLogger.warn('[SWSEV2CharacterSheet] HoloNet feed record had no actionable route', {
-            recordId,
-            routeId: el.dataset.routeId || null,
-            sourceFamily: record?.sourceFamily || null,
-            intent: record?.intent || null
-          });
-          await this.requestSurfaceRender({ reason: 'holonet-record-read' });
-        } catch (err) {
-          swseLogger.error('[SWSEV2CharacterSheet] Failed to process HoloNet feed record:', err);
-          ui?.notifications?.warn?.('Unable to open that HoloNet item. See console for details.');
-        }
+        await this._handleHomeFeedRecordClick(el);
       }, { signal });
     });
 
@@ -1827,8 +1796,6 @@ export class SWSEV2ActorSheetBase extends
     }
 
     this._alliesSurfaceController?.destroy?.();
-    this._atlasSurfaceController?.destroy?.();
-    this._transmissionDecryptionSurfaceController?.destroy?.();
 
     return super._onClose(options);
   }

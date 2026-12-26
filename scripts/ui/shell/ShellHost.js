@@ -26,6 +26,8 @@ import { ShellSurfaceState } from '/systems/foundryvtt-swse/scripts/ui/shell/She
 import { ShellMutationGuard } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellMutationGuard.js';
 import { ShellUiStatePreserver } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellUiStatePreserver.js';
 import { MessengerSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/MessengerSurfaceController.js';
+import { AtlasSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/AtlasSurfaceController.js';
+import { TransmissionDecryptionSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/TransmissionDecryptionSurfaceController.js';
 
 /**
  * @param {class} BaseClass - The ApplicationV2 base class to mix into
@@ -710,6 +712,52 @@ export function ShellHostMixin(BaseClass) {
       return true;
     }
 
+    /**
+     * Surface-controller attach/teardown, called by the sheet's single wiring authority
+     * (SWSEV2ActorSheetBase._wireShellEvents) after every render.
+     */
+    _syncAtlasSurfaceController(root) {
+      if (this._shellSurface === 'atlas') {
+        this._atlasSurfaceController ??= new AtlasSurfaceController(this, this.actor || this.document);
+        this._atlasSurfaceController.attach(root);
+      } else {
+        this._atlasSurfaceController?.destroy?.();
+      }
+    }
+
+    _syncTransmissionDecryptionSurfaceController(root) {
+      if (this._shellSurface === 'transmission-decryption') {
+        this._transmissionDecryptionSurfaceController ??= new TransmissionDecryptionSurfaceController(this, this.actor || this.document);
+        this._transmissionDecryptionSurfaceController.attach(root);
+      } else {
+        this._transmissionDecryptionSurfaceController?.destroy?.();
+      }
+    }
+
+    /** Home-feed HoloNet row click: mark read, then route the record through the shared action router. */
+    async _handleHomeFeedRecordClick(el) {
+      const recordId = el?.dataset?.holonetRecordId;
+      if (!recordId) return;
+      try {
+        const { HolonetEngine } = await import('/systems/foundryvtt-swse/scripts/holonet/holonet-engine.js');
+        const { HolonetDeliveryRouter } = await import('/systems/foundryvtt-swse/scripts/holonet/subsystems/holonet-delivery-router.js');
+        const recipientId = HolonetDeliveryRouter.getCurrentRecipientId();
+        const record = await HolonetEngine.getRecord?.(recordId);
+        if (recipientId) await HolonetEngine.markRead(recordId, recipientId);
+        if (record && await this._routeHolonetRecordAction(record, el)) return;
+        SWSELogger.warn('[ShellHost] HoloNet feed record had no actionable route', {
+          recordId,
+          routeId: el.dataset.routeId || null,
+          sourceFamily: record?.sourceFamily || null,
+          intent: record?.intent || null
+        });
+        await this.requestSurfaceRender({ reason: 'holonet-record-read' });
+      } catch (err) {
+        SWSELogger.error('[ShellHost] Failed to process HoloNet feed record:', err);
+        ui?.notifications?.warn?.('Unable to open that HoloNet item. See console for details.');
+      }
+    }
+
     async _routeHolonetRecordAction(record, element = null) {
       const routeData = this._holonetRecordRouteData(record, element);
       const family = routeData.sourceFamily;
@@ -904,6 +952,8 @@ export function ShellHostMixin(BaseClass) {
         window.clearTimeout(this._homeRenderGuard.delayedRender);
         this._homeRenderGuard.delayedRender = null;
       }
+      this._atlasSurfaceController?.destroy?.();
+      this._transmissionDecryptionSurfaceController?.destroy?.();
       if (this._holonetSyncHookId != null) {
         Hooks.off('swseHolonetUpdated', this._holonetSyncHookId);
         this._holonetSyncHookId = null;
