@@ -20,7 +20,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 43 only read its source |
+| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 44 only read its source |
 | Still open | Vehicle leaves Operations after a redraw. |
 | Findings | FC-030, FC-035 |
 
@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 6 test files run its authority, 43 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 6 test files run its authority, 44 only read its source |
 | Still open | Card says "DC null". The controls are missing on vehicles. |
 | Findings | FC-026, FC-046 |
 
@@ -251,7 +251,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Who | Player and GM |
 | Way in | `data-shell-action=close-drawer`, `data-shell-action=close-overlay`, `data-shell-action=open-home`, `data-shell-action=open-notifications`, `data-shell-action=return-to-home` and 7 more |
 | Drawn in | `templates/apps/adopt-or-add-dialog.hbs`, `templates/apps/custom-roll/custom-roll-dialog.hbs`, `templates/apps/gm-grant-dialog.hbs` and 17 more |
-| Handled by | `scripts/apps/adopt-or-add-dialog.js`, `scripts/apps/custom-roll/custom-roll-dialog.js`, `scripts/apps/gm-datapad.js` and 4 more |
+| Handled by | `scripts/apps/adopt-or-add-dialog.js`, `scripts/apps/custom-roll/custom-roll-dialog.js`, `scripts/apps/gm-datapad.js` and 3 more |
 | Carried out by | `scripts/ui/shell/ShellHost.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
@@ -260,7 +260,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 4 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 3 only read its source |
 | Still open | Minimize does nothing. Size on opening needs a live look. |
 | Findings | FC-092 |
 

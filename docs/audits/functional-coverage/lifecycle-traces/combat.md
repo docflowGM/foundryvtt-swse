@@ -240,7 +240,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 43 only read its source |
+| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 44 only read its source |
 | Still open | Fight Defensively and Full Defense are missing. With them restored they change no number, on the sheet or for an attacker. |
 | Findings | FC-026, FC-034, FC-118 |
 
@@ -380,6 +380,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not applicable (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 4 only read its source |
+| Evidence | Level 3, INTEGRATION. 4 test files run its authority, 4 only read its source |
 | Still open | A poison item has no Use button, so only the GM can apply one. |
 | Findings | FC-012 |

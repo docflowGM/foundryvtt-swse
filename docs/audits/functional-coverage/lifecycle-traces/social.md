@@ -120,7 +120,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 1 only read its source |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 2 only read its source |
 | Still open | Record names cannot be saved; Assign Existing NPC is dead; a player cannot create a minion. |
 | Findings | FC-027, FC-131, FC-132 |
 
