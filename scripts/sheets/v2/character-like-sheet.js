@@ -3288,8 +3288,9 @@ const forcePoints = [];
       const previousLabel = button.textContent;
       button.textContent = 'Refreshing...';
       try {
+        // FC-114: ActorEngine.recalcAll is the recalc authority. A direct prepareData() here re-applied active effects
+        // on already-prepared data (additive effects counted twice until the next real update).
         await ActorEngine.recalcAll(this.actor);
-        this.actor?.prepareData?.();
         await this.requestSurfaceRender({
           reason: 'manual-sheet-refresh',
           surfaceId: this._shellSurface ?? 'sheet',
