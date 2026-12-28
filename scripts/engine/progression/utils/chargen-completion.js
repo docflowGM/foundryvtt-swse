@@ -146,6 +146,17 @@ export function assertLevelUpEligible(actor) {
   return { ok: false, code, message, resolution: r };
 }
 
+/**
+ * Finalizer-side assertion for a CHARGEN transaction (the mirror of assertLevelUpEligible). Creation may only be finalized for a character that has
+ * not finished it: any state other than INCOMPLETE (complete, legacy-unverified, conflict) is refused so a finished character cannot regenerate
+ * starting credits, Force Points or HP by re-entering creation. EXEMPT actor types keep their own authorities.
+ */
+export function assertChargenReentryAllowed(actor) {
+  const r = resolveChargenCompletion(actor);
+  if (r.state === CHARGEN_STATES.INCOMPLETE || r.state === CHARGEN_STATES.EXEMPT) return { ok: true, resolution: r };
+  return { ok: false, code: 'CHARGEN_ALREADY_COMPLETE', message: 'Character creation is already finished for this character; it cannot be run again. Use level-up, or ask a GM to review the records.', resolution: r };
+}
+
 /** Surface options that mark a distinct, approved workflow (not ordinary level-up): follower creation, GM repair, free-add. */
 const NON_LEVELUP_MODES = new Set(['follower', 'reconcile', 'freeAdd']);
 

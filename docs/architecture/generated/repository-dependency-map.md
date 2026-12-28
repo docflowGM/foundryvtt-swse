@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `81a4af9a64f0b972…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `d2683821616f209c…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -8,7 +8,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| actor-core | 222 | infrastructure (39), combat (25), ui-shell (25), governance (17) | `scripts/governance/actor-engine/actor-engine.js` (490)<br>`scripts/actors/derived/derived-calculator.js` (45)<br>`scripts/actors/derived/level-split.js` (35) | `docs/architecture/v2-contracts/B-ACT-actor-core.md` |
+| actor-core | 222 | infrastructure (39), combat (25), ui-shell (25), governance (17) | `scripts/governance/actor-engine/actor-engine.js` (491)<br>`scripts/actors/derived/derived-calculator.js` (45)<br>`scripts/actors/derived/level-split.js` (35) | `docs/architecture/v2-contracts/B-ACT-actor-core.md` |
 | abilities-effects | 126 | infrastructure (29), actor-core (11), combat (7), equipment (7) | `scripts/engine/abilities/AbilityEngine.js` (47)<br>`scripts/engine/effects/modifiers/ModifierEngine.js` (40)<br>`scripts/engine/effects/modifiers/ModifierTypes.js` (22) | `docs/architecture/v2-contracts/B-ABL-abilities-effects.md` |
 | classes | 131 | infrastructure (2), force (1), houserules (1), progression (1) | `scripts/data/classes-db.js` (29)<br>`scripts/engine/registries/classes-registry.js` (25)<br>`scripts/data/class-normalizer.js` (14) | `docs/architecture/v2-contracts/B-CLS-classes.md` |
 | species | 270 | infrastructure (8), actor-core (3), combat (3), skills (3) | `scripts/engine/registries/species-registry.js` (39)<br>`scripts/species/species-variant-profile.js` (23)<br>`scripts/engine/species/rage-engine.js` (12) | `docs/architecture/v2-contracts/B-SPC-species.md` |
@@ -19,7 +19,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| progression | 612 | infrastructure (213), mentor-suggestion (67), actor-core (57), force (33) | `scripts/engine/progression/utils/snapshot-manager.js` (47)<br>`scripts/apps/progression-framework/shell/progression-finalizer.js` (33)<br>`scripts/apps/progression-framework/shell/progression-reconciler.js` (31) | `docs/architecture/v2-contracts/B-PRG-progression.md` |
+| progression | 613 | infrastructure (213), mentor-suggestion (67), actor-core (57), force (33) | `scripts/engine/progression/utils/snapshot-manager.js` (47)<br>`scripts/apps/progression-framework/shell/progression-finalizer.js` (34)<br>`scripts/apps/progression-framework/shell/progression-reconciler.js` (31) | `docs/architecture/v2-contracts/B-PRG-progression.md` |
 | mentor-suggestion | 561 | infrastructure (117), progression (31), actor-core (14), force (8) | `scripts/engine/suggestion/SuggestionService.js` (26)<br>`scripts/engine/mentor/mentor-dialogues.js` (18)<br>`scripts/mentor/mentor-survey-v2/contract.js` (17) | `docs/architecture/v2-contracts/B-MEN-mentor-suggestion.md` |
 
 ## Skills, feats, talents and Force
