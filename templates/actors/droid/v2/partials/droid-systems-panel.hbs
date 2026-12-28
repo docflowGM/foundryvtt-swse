@@ -44,6 +44,9 @@
       </div>
     {{/if}}
 
+    {{!-- FC-007: source badge, validation list, and the stock-statblock conversion / reconciliation controls (previously only in the undrawn overview tab). --}}
+    {{> "systems/foundryvtt-swse/templates/actors/droid/v2/partials/droid-build-status-card.hbs"}}
+
     <div class="swse-droid-silhouette-grid">
       <section class="swse-droid-system-node node-processor {{#unless droid.resolvedSystems.processor.isConfigured}}is-default{{/unless}}">
         <header>

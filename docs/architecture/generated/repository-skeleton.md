@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `b3aea56f228eb698eab2cb38782478c2a6b47ddfc1593c4d686f951c0d69f865`
-- Tracked files: **8942**; directories: **687**; graph nodes: **8711**; graph edges: **31685**
+- Source tree digest: `e738144605c16e844918fee6c8a257424ccb4c7529f42e4edf743cc5177074f7`
+- Tracked files: **8947**; directories: **687**; graph nodes: **8716**; graph edges: **31715**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2271 |
+| `scripts` | 2273 |
 | `docs` | 1730 |
-| `tests` | 1376 |
+| `tests` | 1379 |
 | `data` | 1115 |
 | `assets` | 929 |
 | `tools` | 626 |
@@ -39,7 +39,7 @@
 | combat | 481 |
 | droids | 469 |
 | talents | 467 |
-| ui-shell | 441 |
+| ui-shell | 445 |
 | equipment | 395 |
 | force | 355 |
 | npc-followers | 351 |
@@ -58,7 +58,7 @@
 | infrastructure | 119 |
 | assets | 110 |
 | governance | 93 |
-| holonet | 91 |
+| holonet | 92 |
 | compendium-packs | 77 |
 | data-registries | 75 |
 | testing | 73 |
@@ -203,7 +203,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2271)
+scripts/  (2273)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -372,7 +372,7 @@ scripts/  (2271)
   talents/  (2)
   theme/  (2)
   tools/  (5)
-  ui/  (116)
+  ui/  (118)
     chat/  (3)
     combat/  (3)
     concept-parity/  (1)
@@ -381,7 +381,7 @@ scripts/  (2271)
     dragdrop/  (1)
     holonet/  (1)
     repair/  (1)
-    shell/  (77)
+    shell/  (79)
     text/  (2)
     theme/  (2)
     utils/  (3)
@@ -467,7 +467,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1376)
+tests/  (1379)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

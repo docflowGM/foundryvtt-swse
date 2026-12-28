@@ -10416,3 +10416,14 @@ form.swse-character-sheet-form-root .swse-concept-header > .swse-concept-resourc
 /* read-only viewers: a disabled input must read as a value, not as a greyed-out field */
 .swse-gauge__value .swse-gauge__input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; cursor: default; }
 .swse-concept-header > .swse-concept-resource-strip .swse-concept-compact-resource { display: flex; align-items: baseline; gap: 8px; }
+
+/* Language chip remove control (FC-016) */
+.swse-concept-chip__remove {
+  background: none;
+  border: 0;
+  padding: 0 0 0 4px;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.swse-concept-chip__remove:hover { opacity: 1; }
