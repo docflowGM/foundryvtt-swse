@@ -7,6 +7,15 @@ export const utilityHelpers = {
   localize: (key) => game.i18n.localize(key),
   checked: (value) => value ? 'checked' : '',
   selected: (value, compare) => value === compare ? 'selected' : '',
+  /**
+   * Display-only date. Usage: {{formatDate value}} or {{formatDate value "short"}}.
+   * Accepts ISO strings, epoch milliseconds and Date objects.
+   */
+  formatDate: (value, format) => {
+    const date = value instanceof Date ? value : new Date(value || NaN);
+    if (!Number.isFinite(date.getTime())) return 'No timestamp';
+    return format === 'short' ? date.toLocaleDateString() : date.toLocaleString();
+  },
   json: (obj) => {
     try {
       return JSON.stringify(obj);

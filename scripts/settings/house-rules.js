@@ -97,20 +97,15 @@ export function registerHouseRuleSettings() {
  * Form application for configuring class → tree access overrides
  */
 export class ClassTreeAccessForm extends BaseSWSEAppV2 {
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            title: 'Class → Tree Access Overrides',
-            id: 'class-tree-access-form',
-            template: 'systems/foundryvtt-swse/templates/apps/class-tree-access-form.html',
-            position: {
-                width: 700,
-                height: 'auto'
-            },
-            window: {
-                resizable: true
-            }
-        });
-    }
+    static PARTS = {
+        content: { template: 'systems/foundryvtt-swse/templates/apps/class-tree-access-form.html' }
+    };
+
+    static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(super.DEFAULT_OPTIONS ?? {}), {
+        id: 'class-tree-access-form',
+        position: { width: 700, height: 'auto' },
+        window: { title: 'Class → Tree Access Overrides', resizable: true }
+    });
 
     async _prepareContext(options) {
         const context = await super._prepareContext(options);

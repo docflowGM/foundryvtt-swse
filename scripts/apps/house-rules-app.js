@@ -14,22 +14,23 @@ export class HouseRulesApp extends BaseSWSEAppV2 {
     this.NS = 'foundryvtt-swse';
   }
 
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/house-rules/house-rules.hbs' }
+  };
+
+  static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(super.DEFAULT_OPTIONS ?? {}), {
       id: 'swse-house-rules-app',
-      title: 'House Rules Configuration',
-      template: 'systems/foundryvtt-swse/templates/apps/house-rules/house-rules.hbs',
       position: {
         width: 800,
         height: 600
       },
       window: {
+        title: 'House Rules Configuration',
         resizable: true,
         draggable: true
       },
       classes: ['swse-house-rules-datapad']
     });
-  }
 
   /**
    * Organize rules into categories (ApplicationV2 lifecycle)

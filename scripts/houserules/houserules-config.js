@@ -16,13 +16,15 @@ import {
 } from "/systems/foundryvtt-swse/scripts/houserules/houserule-menus.js";
 
 export class HouserulesConfig extends SWSEFormApplicationV2 {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/houserules/houserules-config.hbs' }
+  };
+
   static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(SWSEFormApplicationV2.DEFAULT_OPTIONS ?? {}),
     {
       id: 'swse-houserules-config',
-      title: 'SWSE House Rules Configuration',
-      template: 'systems/foundryvtt-swse/templates/apps/houserules/houserules-config.hbs',
+      window: { title: 'SWSE House Rules Configuration', resizable: true },
       position: { width: 700, height: 600 },
-      resizable: true,
       classes: ['swse', 'houserules']
     }
   );

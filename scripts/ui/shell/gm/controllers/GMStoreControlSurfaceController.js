@@ -72,6 +72,20 @@ export class GMStoreControlSurfaceController {
     return mutateAndRepaint(this.host, mutation, { reason, surfaceId: 'store' });
   }
 
+  /**
+   * Mirror a category/rarity checkbox's state onto its card (is-on/is-off and the
+   * ON/OFF label) so the card matches the setting just committed (FC-064).
+   */
+  _syncCategoryCardState(checkbox) {
+    const card = checkbox?.closest?.('.gm-store-category-card');
+    if (!card) return;
+    const on = !!checkbox.checked;
+    card.classList.toggle('is-on', on);
+    card.classList.toggle('is-off', !on);
+    const label = card.querySelector('.gm-store-category-head b');
+    if (label) label.textContent = on ? 'ON' : 'OFF';
+  }
+
   _wireStoreOptions(pageElement, signal) {
     if (!this._assertGM('change store policy')) return;
     const storeOpenToggle = pageElement.querySelector('[name="storeOpen"]');

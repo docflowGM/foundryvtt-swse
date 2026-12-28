@@ -16,9 +16,10 @@ import { checkPublicationSelection, getSoleSnapshotVersion, getPublicationStatus
 const norm = (id) => (id == null || id === '' || id === 'default' ? null : String(id));
 
 function recordedSpeciesName(actor) {
+  // FC-024: published NPC records carry `species: ""` with the name in `race`; a blank species must fall through to `race`.
   const s = actor?.system?.species;
-  const name = typeof s === 'string' ? s : s?.name ?? actor?.system?.race;
-  return typeof name === 'string' && name.trim() ? name.trim() : null;
+  const text = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null);
+  return text(typeof s === 'string' ? s : s?.name) ?? text(actor?.system?.race);
 }
 const recordedVariantId = (actor) => norm(actor?.system?.speciesVariant?.id ?? actor?.flags?.['foundryvtt-swse']?.speciesVariant?.id ?? null);
 

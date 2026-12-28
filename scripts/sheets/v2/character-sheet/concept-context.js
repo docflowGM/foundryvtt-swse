@@ -1595,6 +1595,7 @@ export function buildForceTab(context) {
     hasForcePowers: forceSuiteHand.length > 0,
     hasFormPowers: forceSuiteForms.length > 0,
     hasRegimens: forceSuiteRegimens.length > 0,
+    hasRegimenDiscard: regimenDiscard.length > 0,
     hasLightsaberRegimens: forceSuiteLightsaberRegimens.length > 0,
     hasDiscarded: discard.length > 0,
     counts: {

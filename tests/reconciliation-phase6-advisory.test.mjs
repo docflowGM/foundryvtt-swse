@@ -232,18 +232,15 @@ await check('13. advisory acquisition (default): proven problems never block; th
   assert.equal(acq.getAcquisitionMode(), 'advisory');
 });
 
-await check('14. manual class drop uses the EXISTING class-level writer: +1 level, class item, ledger (no second writer, no Level Up)', () => {
+await check('14. class drop never grants a level (WP-14 / FC-145, owner ruling 2026-12-25): the engine refuses; the sheet opens Level Up instead', () => {
   const actor = { id: 'm', type: 'character', items: [], system: { level: 1, progression: { classLevels: [{ class: 'Soldier', classId: 'soldier', level: 1 }] } } };
   actor.items = [cls('Soldier', 1)];
   const dropped = { id: 'k', type: 'class', name: 'Soldier', system: { classId: 'soldier' }, toObject() { return { name: 'Soldier', type: 'class', system: { classId: 'soldier' } }; } };
-  const plan = DropResolutionEngine._handleItemDrop(actor, dropped);
-  assert.ok(plan?.mutationPlan, 'a class drop yields a mutation plan');
-  const text = JSON.stringify(plan.mutationPlan);
-  assert.match(text, /system\.level/);
-  assert.match(text, /classLevels/);
+  assert.equal(DropResolutionEngine._handleItemDrop(actor, dropped), null, 'no mutation plan: levels are only granted by Level Up');
   const sheetSrc = fs.readFileSync(path.join(ROOT, 'scripts/sheets/v2/character-like-sheet.js'), 'utf8');
+  assert.match(sheetSrc, /droppedDocument\.type === 'class'\) \{\s*return this\._handleClassDrop\(\)/);
   const gateBody = sheetSrc.slice(sheetSrc.indexOf('async _gateItemAcquisition(item)'), sheetSrc.indexOf('async _handleBackgroundDrop'));
-  assert.ok(!gateBody.includes("item.type === 'class'"), 'the acquisition check does not intercept class drops');
+  assert.ok(!gateBody.includes("item.type === 'class'"), 'the acquisition check itself does not special-case classes');
 });
 
 await check('15. wiring (static): handlers use only canonical authorities; the overlay is the four-column interface; ignore uses the flag, not the actor data', () => {
