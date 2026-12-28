@@ -1929,7 +1929,9 @@ export class HolonetMessengerService {
 
   static _messageViewModel(message, actor, participantId, previous = null) {
     const senderLabel = message.sender?.actorName || message.sender?.systemLabel || 'System';
-    const isSystem = Boolean(message.metadata?.systemEvent || message.sender?.type === 'system');
+    // FC-058: secret notes are issued under a system sender but render as note cards, never as divider lines.
+    const hasSecretNote = Boolean(message.metadata?.secretNote);
+    const isSystem = !hasSecretNote && Boolean(message.metadata?.systemEvent || message.sender?.type === 'system');
     const isOwn = !isSystem && (message.sender?.actorId === actor?.id || message.metadata?.senderRecipientId === participantId);
     const imageUrl = message.metadata?.imageUrl && isImagePath(message.metadata.imageUrl) ? String(message.metadata.imageUrl).trim() : null;
     const sameSenderAsPrevious = previous && !isSystem && previous.sender?.actorName === message.sender?.actorName && previous.sender?.actorId === message.sender?.actorId;
