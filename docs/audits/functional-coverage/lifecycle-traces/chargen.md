@@ -29,9 +29,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Step | Record |
 |---|---|
 | Who | Player |
-| Way in | `data-action=resume`, `data-action=start-fresh`, `data-action=start-over`, `data-action=reset-character` |
-| Drawn in | `templates/actors/character/v2-concept/partials/frame/header-block.hbs`, `templates/apps/progression-framework/details-panel/summary-business-details.hbs`, `templates/apps/progression-framework/dialogs/recovery-session-dialog.hbs` |
-| Handled by | `scripts/apps/progression-framework/dialogs/recovery-session-dialog.js`, `scripts/apps/progression-framework/shell/progression-shell.js`, `scripts/sheets/v2/actor-sheet-base.js` |
+| Way in | `data-action=resume`, `data-action=start-fresh`, `data-action=start-over` |
+| Drawn in | `templates/apps/progression-framework/details-panel/summary-business-details.hbs`, `templates/apps/progression-framework/dialogs/recovery-session-dialog.hbs` |
+| Handled by | `scripts/apps/progression-framework/dialogs/recovery-session-dialog.js`, `scripts/apps/progression-framework/shell/progression-shell.js` |
 | Carried out by | `scripts/apps/progression-framework/shell/chargen-persistence.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
@@ -60,7 +60,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 21 only read its source |
+| Evidence | Level 3, INTEGRATION. 4 test files run its authority, 21 only read its source |
 | Still open | Skills allows Next with training left. |
 | Findings | FC-046 |
 

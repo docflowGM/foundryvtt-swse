@@ -107,7 +107,7 @@ Everything needs a look in Foundry, above all real permissions, two computers at
 
 | Method | What was done |
 |---|---|
-| Reading the code | Each control was followed to its handler and to the code that saves the result. Every one of the 829 named controls belongs to a function or has a reviewed reason |
+| Reading the code | Each control was followed to its handler and to the code that saves the result. Every one of the 828 named controls belongs to a function or has a reviewed reason |
 | Browser emulator | The real modules, templates and styles ran in Chromium against a stand-in for Foundry |
 | Window behavior | Windows were opened, redrawn, minimized, closed and reopened. Real mouse clicks were used on the window frame |
 | GM and player | One GM client and one or two player clients, with Foundry's default player permissions |
@@ -155,7 +155,7 @@ First results that turned out to be test mistakes were run again and corrected. 
 | Inventory | Count | How it relates |
 |---|---|---|
 | Functions | 138 | 31 have no control of their own: 6 are automatic, the rest are reached another way or not at all |
-| Controls in the templates | 829 | Each belongs to a function or has a reviewed reason |
+| Controls in the templates | 828 | Each belongs to a function or has a reviewed reason |
 | Activities | 68 | Every function belongs to at least one, or is automatic |
 | Routes | 231 | 216 on screen, 15 directly on the engine; 82 finish (80 on screen) |
 | Entry points | 58 | Launchers, grouped where several behave alike |
