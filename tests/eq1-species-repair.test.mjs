@@ -1,4 +1,4 @@
-// EQ-1 bounded species repair: 28 pack records (and their 14 raw-data twins) whose `race` held only the first word of a registered multi-word species.
+// EQ-1 bounded species repair: 22 pack records (and their 11 raw-data twins) whose `race` held only the first word of a registered multi-word species.
 // Asserts the manifest is applied exactly, every corrected name is a real species.db record, and the deferred / intentionally species-less records are untouched.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -7,7 +7,7 @@ const pack = (n) => rd(`packs/${n}.db`).split('\n').filter(Boolean).map((l) => J
 const manifest = JSON.parse(rd('docs/audits/species-less-actor-repair/eq1-species-repair-manifest.json'));
 const speciesNames = new Set(pack('species').map((d) => d.name));
 
-assert.equal(manifest.length, 42, '28 pack records + 14 raw-data rows');
+assert.equal(manifest.length, 33, '22 pack records + 11 raw-data rows');
 for (const m of manifest) assert.ok(speciesNames.has(m.after), `${m.name}: ${m.after} must be a species.db record`);
 
 const byPack = Object.fromEntries(['heroic', 'nonheroic', 'npc'].map((n) => [n, pack(n)]));
@@ -21,8 +21,8 @@ for (const f of ['data/heroic.json', 'data/nonheroic.json']) {
   for (const m of manifest.filter((x) => x.pack === f)) assert.equal(rows.find((x) => x.Name === m.name).Species, m.after);
 }
 
-// deferred records stay exactly as imported (source not verifiable in the supplied books, or identity ambiguous)
-const DEFERRED = { 'Shimrra Jamaane, Supreme Overlord': 'Yuuzhan', 'Yuuzhan Vong Shaper': 'Yuuzhan', 'Yuuzhan Vong Advance Agent': 'Yuuzhan', 'Praetorite Vong Priest': 'Yuuzhan', Blackhole: 'Sorcerer', Guri: 'Replica', 'Tusken Raider Scout': 'Raiders', 'Gamorrean Basher': 'and' };
+// deferred records (incl. Yuuzhan Vong: multi-publication species, SPECIES-RD-001) stay exactly as imported (source not verifiable in the supplied books, or identity ambiguous)
+const DEFERRED = { 'Choka Skell': 'Yuuzhan', 'Nei Rin': 'Yuuzhan', 'Liaan Lah': 'Yuuzhan', 'Shimrra Jamaane, Supreme Overlord': 'Yuuzhan', 'Yuuzhan Vong Shaper': 'Yuuzhan', 'Yuuzhan Vong Advance Agent': 'Yuuzhan', 'Praetorite Vong Priest': 'Yuuzhan', Blackhole: 'Sorcerer', Guri: 'Replica', 'Tusken Raider Scout': 'Raiders', 'Gamorrean Basher': 'and' };
 for (const [name, tok] of Object.entries(DEFERRED)) {
   const hits = Object.values(byPack).flat().filter((r) => r.name === name);
   assert.ok(hits.length >= 2, name);

@@ -11,26 +11,6 @@
   },
   {
     "pack": "heroic",
-    "line": 23,
-    "id": "0f45ade2f1c671c1",
-    "name": "Choka Skell",
-    "field": "system.race",
-    "before": "Yuuzhan",
-    "after": "Yuuzhan Vong",
-    "source": "Legacy Era Campaign Guide"
-  },
-  {
-    "pack": "heroic",
-    "line": 121,
-    "id": "48bae24d626a55c0",
-    "name": "Nei Rin",
-    "field": "system.race",
-    "before": "Yuuzhan",
-    "after": "Yuuzhan Vong",
-    "source": "Legacy Era Campaign Guide"
-  },
-  {
-    "pack": "heroic",
     "line": 191,
     "id": "76e8cc449c37e70e",
     "name": "Gial Gahan",
@@ -100,16 +80,6 @@
     "source": "Legacy Era Campaign Guide"
   },
   {
-    "pack": "heroic",
-    "line": 350,
-    "id": "d3a305bbfadc3512",
-    "name": "Liaan Lah",
-    "field": "system.race",
-    "before": "Yuuzhan",
-    "after": "Yuuzhan Vong",
-    "source": "Legacy Era Campaign Guide"
-  },
-  {
     "pack": "nonheroic",
     "line": 108,
     "id": "490faf109e2137f0",
@@ -148,26 +118,6 @@
     "before": "Kel",
     "after": "Kel Dor",
     "source": "Clone Wars Campaign Guide"
-  },
-  {
-    "pack": "npc",
-    "line": 54,
-    "id": "0f45ade2f1c671c1",
-    "name": "Choka Skell",
-    "field": "system.race",
-    "before": "Yuuzhan",
-    "after": "Yuuzhan Vong",
-    "source": "Legacy Era Campaign Guide"
-  },
-  {
-    "pack": "npc",
-    "line": 257,
-    "id": "48bae24d626a55c0",
-    "name": "Nei Rin",
-    "field": "system.race",
-    "before": "Yuuzhan",
-    "after": "Yuuzhan Vong",
-    "source": "Legacy Era Campaign Guide"
   },
   {
     "pack": "npc",
@@ -261,16 +211,6 @@
   },
   {
     "pack": "npc",
-    "line": 803,
-    "id": "d3a305bbfadc3512",
-    "name": "Liaan Lah",
-    "field": "system.race",
-    "before": "Yuuzhan",
-    "after": "Yuuzhan Vong",
-    "source": "Legacy Era Campaign Guide"
-  },
-  {
-    "pack": "npc",
     "line": 808,
     "id": "d52e38e2ff66da9e",
     "name": "Mon Calamari Outlaw Tech",
@@ -301,16 +241,6 @@
   },
   {
     "pack": "data/heroic.json",
-    "line": 90,
-    "id": null,
-    "name": "Choka Skell",
-    "field": "Species",
-    "before": "Yuuzhan",
-    "after": "Yuuzhan Vong",
-    "source": "Legacy Era Campaign Guide"
-  },
-  {
-    "pack": "data/heroic.json",
     "line": 92,
     "id": null,
     "name": "Cilghal",
@@ -327,16 +257,6 @@
     "field": "Species",
     "before": "Mon",
     "after": "Mon Calamari",
-    "source": "Legacy Era Campaign Guide"
-  },
-  {
-    "pack": "data/heroic.json",
-    "line": 241,
-    "id": null,
-    "name": "Liaan Lah",
-    "field": "Species",
-    "before": "Yuuzhan",
-    "after": "Yuuzhan Vong",
     "source": "Legacy Era Campaign Guide"
   },
   {
@@ -358,16 +278,6 @@
     "before": "Mon",
     "after": "Mon Calamari",
     "source": "Clone Wars Campaign Guide"
-  },
-  {
-    "pack": "data/heroic.json",
-    "line": 282,
-    "id": null,
-    "name": "Nei Rin",
-    "field": "Species",
-    "before": "Yuuzhan",
-    "after": "Yuuzhan Vong",
-    "source": "Legacy Era Campaign Guide"
   },
   {
     "pack": "data/heroic.json",
