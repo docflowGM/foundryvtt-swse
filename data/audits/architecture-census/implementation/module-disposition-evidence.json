@@ -10512,7 +10512,14 @@
    "documentMutations": 0,
    "deadHooks": [],
    "exportNameCollisionsWithLive": {},
-   "liveEquivalentProbe": null,
+   "liveEquivalentProbe": {
+    "pattern": "/directory-hooks|renderActorDirectory/",
+    "liveHits": 2,
+    "examples": [
+     "scripts/infrastructure/hooks/ui-hooks.js",
+     "scripts/infrastructure/hooks/actor-sidebar-controls.js"
+    ]
+   },
    "deprecatedHeader": false,
    "reexportOnly": false
   },

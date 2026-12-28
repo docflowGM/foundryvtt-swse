@@ -1,6 +1,6 @@
 /**
  * Actor Directory Integration
- * Adds SWSE character creation buttons to the Actor Directory header
+ * Adds the GM NPC creation buttons to the Actor Directory header (character launchers live in actor-sidebar-controls.js)
  * Safe V13 pattern - no sidebar or layout contamination
  */
 
@@ -29,30 +29,8 @@ function handleRenderActorDirectory(app, html, data) {
   const container = document.createElement('div');
   container.classList.add('swse-directory-buttons');
 
-  // Create "Chargen" button
-  const guidedBtn = document.createElement('button');
-  guidedBtn.classList.add('swse-chargen-btn');
-  guidedBtn.type = 'button';
-  guidedBtn.innerHTML = '<i class="fa-solid fa-person"></i> Chargen';
-  guidedBtn.addEventListener('click', async (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    await launchNewProgression({ actorType: 'character' });
-  });
-
-  // Create "Template Character" button
-  const templateBtn = document.createElement('button');
-  templateBtn.classList.add('swse-template-chargen-btn');
-  templateBtn.type = 'button';
-  templateBtn.innerHTML = '<i class="fa-solid fa-id-card"></i> Create From Galactic Profile';
-  templateBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    // One creation path: the transient ProgressionSession opens on the Galactic Profile picker; no actor exists until confirm.
-    launchNewProgression({ actorType: 'character', profilePicker: true }).catch(err => {
-      ui?.notifications?.error?.(`Failed to open Galactic Profile creation: ${err.message}`);
-    });
-  });
+  // Chargen and Galactic Profile launchers are NOT drawn here: actor-sidebar-controls.js already provides them
+  // (swse-chargen, swse-templates) through the same launchNewProgression entry. This header adds only the GM NPC lanes.
 
   // GM-only: nonheroic NPCs (the 8 nonheroic profiles). The creation LANE (NPC + nonheroic subtype) is established
   // BEFORE the picker opens, so only nonheroic profiles are offered. Beast profiles stay blocked (GP-RD-010), so no beast lane.
@@ -71,8 +49,6 @@ function handleRenderActorDirectory(app, html, data) {
   }
 
   // Append buttons to container
-  container.appendChild(guidedBtn);
-  container.appendChild(templateBtn);
   if (nonheroicBtn) container.appendChild(nonheroicBtn);
 
   // GM-only NPC creation through the canonical progression shell. The track is
@@ -93,7 +69,8 @@ function handleRenderActorDirectory(app, html, data) {
     }
   }
 
-  // Add container to header
+  // Players get no buttons from this header; do not draw an empty container.
+  if (!container.children.length) return;
   header.appendChild(container);
 }
 
@@ -105,7 +82,7 @@ export function registerDirectoryHooks() {
   HooksRegistry.register('renderActorDirectory', handleRenderActorDirectory, {
     id: 'swse-actor-directory-creation-buttons',
     priority: 0,
-    description: 'Add Chargen, Galactic Profile and GM NPC creation buttons to the Actor Directory header.',
+    description: 'Add GM NPC creation buttons (Heroic, Nonheroic, Nonheroic from profile) to the Actor Directory header.',
     category: 'ui'
   });
 }

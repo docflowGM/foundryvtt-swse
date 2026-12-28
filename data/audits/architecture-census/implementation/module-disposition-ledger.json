@@ -17313,6 +17313,16 @@
     "v2Equivalent": "reachable at runtime: from index.js through imports, or through a literal import() in a runtime template (e.g. progression-shell.hbs imports progression-rail-resizer.js inline)",
     "uniqueBehaviorOrData": "live code; the census marked it string-referenced-only because it does not follow template inline imports",
     "supportingEvidence": "rule R-ACTIVE-AUTHORITY; static reachability from index.js: LIVE; see module-disposition-evidence.json",
+    "priorProposal": {
+     "disposition": "REPLACE",
+     "confidence": "HIGH",
+     "rule": "R-REPLACED-BY-ACTOR-SIDEBAR-LAUNCHERS",
+     "v2": "registerDirectoryHooks() has no caller; its Chargen button called launchNewProgression({ actorType: character }), which the live actor-sidebar-controls.js already invokes from the Actor Directory launchers (launchNewProgression, including the profile-picker variant)",
+     "unique": "none: a Chargen launcher button on the Actor Directory header that the live sidebar controls already provide through the same progression entry point",
+     "correctedOn": "2026-12-28",
+     "correctedBy": "PR #1316 (WP-29, FC-050; owner-authorized restricted Wave 2)",
+     "correction": "registerDirectoryHooks() is now called once from registerUIHooks; the module draws only the GM NPC creation buttons (Chargen and Galactic Profile launchers stay with actor-sidebar-controls.js)."
+    },
     "regressionRisk": "none from retention"
    },
    "dispositionRule": "R-ACTIVE-AUTHORITY",

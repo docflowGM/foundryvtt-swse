@@ -66,6 +66,8 @@ test('FC-050: directory creation buttons are registered once through the UI hook
   assert.match(dir, /HooksRegistry\.register\('renderActorDirectory'/);
   assert.doesNotMatch(dir, /Hooks\.on\(/);
   assert.match(dir, /id: 'swse-actor-directory-creation-buttons'/);
+  assert.doesNotMatch(dir, /actorType: 'character'/, 'Chargen and Galactic Profile launchers stay with actor-sidebar-controls (no second button)');
+  assert.match(dir, /actorType: 'npc', subtype: track/);
   assert.ok(JSON.parse(read('system.json')).styles.includes('styles/ui/directory-buttons.css'), 'button styles are loaded');
 });
 
