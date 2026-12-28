@@ -1,0 +1,422 @@
+[
+  {
+    "pack": "heroic",
+    "line": 11,
+    "id": "0628c6609a3385e4",
+    "name": "Plo Koon",
+    "field": "system.race",
+    "before": "Kel",
+    "after": "Kel Dor",
+    "source": "Clone Wars Campaign Guide"
+  },
+  {
+    "pack": "heroic",
+    "line": 23,
+    "id": "0f45ade2f1c671c1",
+    "name": "Choka Skell",
+    "field": "system.race",
+    "before": "Yuuzhan",
+    "after": "Yuuzhan Vong",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "heroic",
+    "line": 121,
+    "id": "48bae24d626a55c0",
+    "name": "Nei Rin",
+    "field": "system.race",
+    "before": "Yuuzhan",
+    "after": "Yuuzhan Vong",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "heroic",
+    "line": 191,
+    "id": "76e8cc449c37e70e",
+    "name": "Gial Gahan",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "heroic",
+    "line": 213,
+    "id": "8269e8445c1a282e",
+    "name": "Admiral Ackbar",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Rebellion Era Campaign Guide"
+  },
+  {
+    "pack": "heroic",
+    "line": 214,
+    "id": "82b88c6efabb67f4",
+    "name": "Cilghal",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Jedi Academy Training Manual"
+  },
+  {
+    "pack": "heroic",
+    "line": 285,
+    "id": "aef7c0cc593fe00e",
+    "name": "Pol Temm",
+    "field": "system.race",
+    "before": "Kel",
+    "after": "Kel Dor",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "heroic",
+    "line": 288,
+    "id": "b02d2ac77e419bc6",
+    "name": "Nahdar Vebb",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Clone Wars Campaign Guide"
+  },
+  {
+    "pack": "heroic",
+    "line": 298,
+    "id": "b44c5f45a0d00a97",
+    "name": "Blessed Toxmalb",
+    "field": "system.race",
+    "before": "Sorcerer",
+    "after": "Sorcerer of Rhand",
+    "source": "Unknown Regions"
+  },
+  {
+    "pack": "heroic",
+    "line": 333,
+    "id": "ca931718cfb860de",
+    "name": "Monia Gahan",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "heroic",
+    "line": 350,
+    "id": "d3a305bbfadc3512",
+    "name": "Liaan Lah",
+    "field": "system.race",
+    "before": "Yuuzhan",
+    "after": "Yuuzhan Vong",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "nonheroic",
+    "line": 108,
+    "id": "490faf109e2137f0",
+    "name": "Mon Calamari Resistance Member",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "nonheroic",
+    "line": 169,
+    "id": "68ba4528af856cd4",
+    "name": "Mon Calamari Radical",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Galaxy of Intrigue"
+  },
+  {
+    "pack": "nonheroic",
+    "line": 356,
+    "id": "d52e38e2ff66da9e",
+    "name": "Mon Calamari Outlaw Tech",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Core Rulebook"
+  },
+  {
+    "pack": "npc",
+    "line": 26,
+    "id": "0628c6609a3385e4",
+    "name": "Plo Koon",
+    "field": "system.race",
+    "before": "Kel",
+    "after": "Kel Dor",
+    "source": "Clone Wars Campaign Guide"
+  },
+  {
+    "pack": "npc",
+    "line": 54,
+    "id": "0f45ade2f1c671c1",
+    "name": "Choka Skell",
+    "field": "system.race",
+    "before": "Yuuzhan",
+    "after": "Yuuzhan Vong",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "npc",
+    "line": 257,
+    "id": "48bae24d626a55c0",
+    "name": "Nei Rin",
+    "field": "system.race",
+    "before": "Yuuzhan",
+    "after": "Yuuzhan Vong",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "npc",
+    "line": 258,
+    "id": "490faf109e2137f0",
+    "name": "Mon Calamari Resistance Member",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "npc",
+    "line": 383,
+    "id": "68ba4528af856cd4",
+    "name": "Mon Calamari Radical",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Galaxy of Intrigue"
+  },
+  {
+    "pack": "npc",
+    "line": 440,
+    "id": "76e8cc449c37e70e",
+    "name": "Gial Gahan",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "npc",
+    "line": 486,
+    "id": "8269e8445c1a282e",
+    "name": "Admiral Ackbar",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Rebellion Era Campaign Guide"
+  },
+  {
+    "pack": "npc",
+    "line": 487,
+    "id": "82b88c6efabb67f4",
+    "name": "Cilghal",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Jedi Academy Training Manual"
+  },
+  {
+    "pack": "npc",
+    "line": 651,
+    "id": "aef7c0cc593fe00e",
+    "name": "Pol Temm",
+    "field": "system.race",
+    "before": "Kel",
+    "after": "Kel Dor",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "npc",
+    "line": 660,
+    "id": "b02d2ac77e419bc6",
+    "name": "Nahdar Vebb",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Clone Wars Campaign Guide"
+  },
+  {
+    "pack": "npc",
+    "line": 683,
+    "id": "b44c5f45a0d00a97",
+    "name": "Blessed Toxmalb",
+    "field": "system.race",
+    "before": "Sorcerer",
+    "after": "Sorcerer of Rhand",
+    "source": "Unknown Regions"
+  },
+  {
+    "pack": "npc",
+    "line": 769,
+    "id": "ca931718cfb860de",
+    "name": "Monia Gahan",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "npc",
+    "line": 803,
+    "id": "d3a305bbfadc3512",
+    "name": "Liaan Lah",
+    "field": "system.race",
+    "before": "Yuuzhan",
+    "after": "Yuuzhan Vong",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "npc",
+    "line": 808,
+    "id": "d52e38e2ff66da9e",
+    "name": "Mon Calamari Outlaw Tech",
+    "field": "system.race",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Core Rulebook"
+  },
+  {
+    "pack": "data/heroic.json",
+    "line": 8,
+    "id": null,
+    "name": "Admiral Ackbar",
+    "field": "Species",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Rebellion Era Campaign Guide"
+  },
+  {
+    "pack": "data/heroic.json",
+    "line": 53,
+    "id": null,
+    "name": "Blessed Toxmalb",
+    "field": "Species",
+    "before": "Sorcerer",
+    "after": "Sorcerer of Rhand",
+    "source": "Unknown Regions"
+  },
+  {
+    "pack": "data/heroic.json",
+    "line": 90,
+    "id": null,
+    "name": "Choka Skell",
+    "field": "Species",
+    "before": "Yuuzhan",
+    "after": "Yuuzhan Vong",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "data/heroic.json",
+    "line": 92,
+    "id": null,
+    "name": "Cilghal",
+    "field": "Species",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Jedi Academy Training Manual"
+  },
+  {
+    "pack": "data/heroic.json",
+    "line": 161,
+    "id": null,
+    "name": "Gial Gahan",
+    "field": "Species",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "data/heroic.json",
+    "line": 241,
+    "id": null,
+    "name": "Liaan Lah",
+    "field": "Species",
+    "before": "Yuuzhan",
+    "after": "Yuuzhan Vong",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "data/heroic.json",
+    "line": 276,
+    "id": null,
+    "name": "Monia Gahan",
+    "field": "Species",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "data/heroic.json",
+    "line": 280,
+    "id": null,
+    "name": "Nahdar Vebb",
+    "field": "Species",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Clone Wars Campaign Guide"
+  },
+  {
+    "pack": "data/heroic.json",
+    "line": 282,
+    "id": null,
+    "name": "Nei Rin",
+    "field": "Species",
+    "before": "Yuuzhan",
+    "after": "Yuuzhan Vong",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "data/heroic.json",
+    "line": 305,
+    "id": null,
+    "name": "Plo Koon",
+    "field": "Species",
+    "before": "Kel",
+    "after": "Kel Dor",
+    "source": "Clone Wars Campaign Guide"
+  },
+  {
+    "pack": "data/heroic.json",
+    "line": 306,
+    "id": null,
+    "name": "Pol Temm",
+    "field": "Species",
+    "before": "Kel",
+    "after": "Kel Dor",
+    "source": "Legacy Era Campaign Guide"
+  },
+  {
+    "pack": "data/nonheroic.json",
+    "line": 272,
+    "id": null,
+    "name": "Mon Calamari Outlaw Tech",
+    "field": "Species",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Core Rulebook"
+  },
+  {
+    "pack": "data/nonheroic.json",
+    "line": 273,
+    "id": null,
+    "name": "Mon Calamari Radical",
+    "field": "Species",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Galaxy of Intrigue"
+  },
+  {
+    "pack": "data/nonheroic.json",
+    "line": 274,
+    "id": null,
+    "name": "Mon Calamari Resistance Member",
+    "field": "Species",
+    "before": "Mon",
+    "after": "Mon Calamari",
+    "source": "Legacy Era Campaign Guide"
+  }
+]
