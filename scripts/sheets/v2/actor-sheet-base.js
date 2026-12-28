@@ -28,6 +28,7 @@ import { ShellMutationGuard } from "/systems/foundryvtt-swse/scripts/ui/shell/Sh
 import { ShellUiStatePreserver } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellUiStatePreserver.js";
 import { mutateAndRepaint } from "/systems/foundryvtt-swse/scripts/ui/shell/mutate-and-repaint.js";
 import { ShellRouter } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellRouter.js";
+import { mentorSurfaceRoutePatch } from "/systems/foundryvtt-swse/scripts/ui/shell/surface-route-patches.js";
 import { ThemeResolutionService } from "/systems/foundryvtt-swse/scripts/ui/theme/theme-resolution-service.js";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -1155,23 +1156,30 @@ export class SWSEV2ActorSheetBase extends
     const mentorRoot = root.querySelector('[data-shell-region="surface-mentor"]');
     if (!mentorRoot) return;
 
-    mentorRoot.querySelectorAll('[data-mentor-key]').forEach(el => {
-      el.addEventListener('click', async (ev) => {
-        ev.preventDefault();
-        this.patchSurfaceOptions({ selectedMentorKey: el.dataset.mentorKey, topicKey: null });
-        this.requestSurfaceRender({ reason: 'mentor-selection-change' });
-      }, { signal });
-    });
+    // Every control maps to mentorSurfaceRoutePatch (route state only, no actor write).
+    const applyMentorAction = (action, payload = {}) => {
+      const patch = mentorSurfaceRoutePatch(action, this._shellSurfaceOptions ?? {}, payload);
+      if (!patch) return;
+      this.patchSurfaceOptions(patch);
+      this.requestSurfaceRender({ reason: `mentor-${action}` });
+    };
+    const bindMentor = (selector, action, payloadOf = () => ({})) => {
+      mentorRoot.querySelectorAll(selector).forEach(el => {
+        el.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          applyMentorAction(typeof action === 'function' ? action(el) : action, payloadOf(el));
+        }, { signal });
+      });
+    };
 
-    mentorRoot.querySelectorAll('[data-mentor-topic]').forEach(el => {
-      el.addEventListener('click', async (ev) => {
-        ev.preventDefault();
-        this.patchSurfaceOptions({
-          topicKey: el.dataset.mentorTopic
-        });
-        this.requestSurfaceRender({ reason: 'mentor-topic-change' });
-      }, { signal });
-    });
+    bindMentor('[data-mentor-key]', 'select-mentor', el => ({ mentorKey: el.dataset.mentorKey }));
+    bindMentor('[data-mentor-topic]', 'topic', el => ({ topicKey: el.dataset.mentorTopic }));
+    bindMentor('[data-mentor-ui-action]', el => el.dataset.mentorUiAction);
+    bindMentor('[data-mentor-survey-retake]', 'survey-retake');
+    bindMentor('[data-mentor-survey-answer]', 'survey-answer', el => ({
+      questionIndex: el.dataset.surveyQuestionIndex,
+      choiceIndex: el.dataset.mentorSurveyAnswer
+    }));
 
     mentorRoot.querySelectorAll('[data-mentor-path]').forEach(el => {
       el.addEventListener('click', async (ev) => {

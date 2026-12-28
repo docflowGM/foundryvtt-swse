@@ -4,12 +4,13 @@
       <h3 class="swse-concept-panel__title">Known Languages</h3>
       <p class="swse-concept-panel__hint">Languages recorded on the actor profile and surfaced to the sheet context.</p>
     </div>
+    {{#if @root.editable}}<button type="button" class="swse-concept-btn" data-action="add-language">Add Language</button>{{/if}}
   </header>
 
   <div class="swse-concept-chip-row">
     {{#if languagesPanel.entries.length}}
       {{#each languagesPanel.entries as |language|}}
-        <span class="swse-concept-chip swse-concept-chip--neutral">{{language}}</span>
+        <span class="swse-concept-chip swse-concept-chip--neutral">{{language}}{{#if @root.editable}} <button type="button" class="swse-concept-chip__remove" data-action="remove-language" data-language="{{language}}" aria-label="Remove {{language}}" title="Remove {{language}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</span>
       {{/each}}
     {{else}}
       <span class="swse-concept-chip swse-concept-chip--neutral">No languages recorded</span>

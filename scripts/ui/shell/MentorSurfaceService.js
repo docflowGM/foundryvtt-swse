@@ -225,8 +225,18 @@ function getMentorClassLabel(entry) {
   return entry?.unlockedBy || entry?.className || entry?.mentor?.className || entry?.key || 'Mentor';
 }
 
+// Answers arrive from the surface options as { questionIndex, choiceIndex } (see ui/shell/surface-route-patches.js);
+// scores always come from the canonical question table here, never from the click.
 function normalizeSurveyAnswers(answers = []) {
-  return Array.isArray(answers) ? answers.filter(answer => answer && typeof answer === 'object') : [];
+  if (!Array.isArray(answers)) return [];
+  const rows = [];
+  for (const answer of answers) {
+    if (!answer || typeof answer !== 'object') continue;
+    if (answer.scores) { rows.push(answer); continue; }
+    const choice = SURVEY_QUESTIONS[Number(answer.questionIndex)]?.choices?.[Number(answer.choiceIndex)];
+    if (choice) rows.push({ ...answer, scores: choice.scores });
+  }
+  return rows;
 }
 
 function totalSurveyScores(answers = []) {
@@ -444,7 +454,10 @@ export class MentorSurfaceService {
     const questions = this.getSurveyQuestions();
     const requestedIndex = Number(options.surveyIndex ?? answers.length ?? 0);
     const index = Math.max(0, Math.min(questions.length - 1, Number.isFinite(requestedIndex) ? requestedIndex : 0));
-    const completed = Boolean(stored.completed || getNested(actor, 'system.swse.mentorSurveyCompleted', false)) || answers.length >= questions.length;
+    // In-session answers (or an explicit retake) decide completion; the stored flag only applies when none were given.
+    const storedCompleted = !hasOptionAnswers && !options.resetSurvey
+      && Boolean(stored.completed || getNested(actor, 'system.swse.mentorSurveyCompleted', false));
+    const completed = storedCompleted || answers.length >= questions.length;
     const score = this.scoreSurveyAnswers(answers);
     return {
       questions,
