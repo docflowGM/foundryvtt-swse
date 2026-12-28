@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `1d0ded8aa94368838744a824a1f2cb54b1088aae37a2b1164025bb17ace5a355`
-- Tracked files: **8915**; directories: **687**; graph nodes: **8684**; graph edges: **31533**
+- Source tree digest: `94dfa30015de59a83f27da791bc0ca293ad7b8cc956543dd63bcd2183b932d2a`
+- Tracked files: **8938**; directories: **687**; graph nodes: **8707**; graph edges: **31666**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -11,10 +11,10 @@
 |---|---:|
 | `scripts` | 2271 |
 | `docs` | 1730 |
-| `tests` | 1358 |
-| `data` | 1113 |
+| `tests` | 1372 |
+| `data` | 1115 |
 | `assets` | 929 |
-| `tools` | 619 |
+| `tools` | 626 |
 | `templates` | 515 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -34,19 +34,19 @@
 |---|---:|
 | feats | 789 |
 | vehicles | 779 |
-| progression | 610 |
+| progression | 611 |
 | mentor-suggestion | 561 |
-| combat | 480 |
+| combat | 481 |
 | droids | 469 |
 | talents | 467 |
-| ui-shell | 437 |
-| equipment | 394 |
-| force | 354 |
-| npc-followers | 350 |
-| dev-tooling | 315 |
+| ui-shell | 441 |
+| equipment | 395 |
+| force | 355 |
+| npc-followers | 351 |
+| dev-tooling | 323 |
 | species | 267 |
 | not-in-census | 231 |
-| actor-core | 220 |
+| actor-core | 221 |
 | galactic-profiles | 211 |
 | games | 186 |
 | store-economy | 186 |
@@ -55,13 +55,13 @@
 | skills | 140 |
 | classes | 131 |
 | abilities-effects | 126 |
-| infrastructure | 118 |
+| infrastructure | 119 |
 | assets | 110 |
 | governance | 93 |
-| holonet | 90 |
+| holonet | 91 |
 | compendium-packs | 77 |
-| data-registries | 73 |
-| testing | 72 |
+| data-registries | 75 |
+| testing | 73 |
 | houserules | 48 |
 | rolls | 48 |
 | migration | 32 |
@@ -107,12 +107,12 @@ assets/  (929)
 build/  (12)
   vehicle-phase4b/  (12)
     sources/  (12)
-data/  (1113)
+data/  (1115)
   archetypes/  (6)
   armor/  (3)
   assets/  (1)
   audit/  (1)
-  audits/  (701)
+  audits/  (703)
     archetype-phase-11-2/  (8)
     architecture-census/  (141)
     droids/  (128)
@@ -467,7 +467,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1358)
+tests/  (1372)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
@@ -475,7 +475,7 @@ tests/  (1358)
   helpers/  (37)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (619)
+tools/  (626)
   architecture-census/  (25)
   architecture-context/  (10)
   assets/  (1)
@@ -486,7 +486,7 @@ tools/  (619)
   data-prep/  (1)
   feat-scope/  (2)
   foundry-runtime-probes/  (1)
-  functional-coverage/  (9)
+  functional-coverage/  (13)
   lib/  (35)
   macros/  (1)
   mentor-survey/  (18)

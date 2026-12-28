@@ -5,7 +5,7 @@
   <header class="head">
     <div class="type-chip"><span class="dot"></span>{{#if isSafeZone}}{{localize 'SWSE.Chat.Combat.TacticalDeclaration'}}{{else}}{{localize 'SWSE.Chat.Combat.CombatStatus'}}{{/if}}</div>
     <div class="who">{{actorName}}</div>
-    {{#if round}}<div class="ts">R{{round}}{{#if turn}} · T{{turn}}{{/if}}</div>{{/if}}
+    {{#if this.round}}<div class="ts">R{{this.round}}{{#if turn}} · T{{turn}}{{/if}}</div>{{/if}}
   </header>
 
   <div class="body swse-combat-status-chat-body">

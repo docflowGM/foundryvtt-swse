@@ -17,7 +17,7 @@
   <div class="swse-concept-identity-card">
     <div class="swse-concept-identity-topline">{{actorSheetMode.title}}</div>
     <h1 class="swse-concept-name">
-      <input name="name" type="text" value="{{biographyPanel.identity.name}}" placeholder="Name" {{#unless biographyPanel.identity.canEdit}}disabled{{/unless}} />
+      <input name="name" type="text" value="{{#if biographyPanel.identity.name}}{{biographyPanel.identity.name}}{{else}}{{actorName}}{{/if}}" placeholder="Name" {{#unless biographyPanel.identity.canEdit}}disabled{{/unless}} />
     </h1>
 
     <div class="swse-concept-identity-subline">

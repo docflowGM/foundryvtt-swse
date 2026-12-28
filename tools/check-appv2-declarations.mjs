@@ -30,7 +30,6 @@ const SYSTEM = 'systems/foundryvtt-swse/';
 // "<rule>::<file>::<Class>" -> reason. Remove an entry when its owner repairs it.
 const KNOWN = new Map([
   ['no-parts::scripts/ui/repair/repair-panel.js::RepairPanel', 'FC-019: no launcher; its template (templates/repair-panel.html) does not exist; retire or restore'],
-  ['state::scripts/apps/allies/ally-assignment-modal.js::AllyAssignmentModal', 'FC-131 (WP-16, HOLO)'],
   ['state::scripts/apps/vehicle-import-wizard.js::VehicleImportWizard', 'latent, no launcher (FC-018); not in WP-08 scope'],
   ['dialogv2-no-buttons::scripts/governance/ui/slot-resolution-flow.js::SlotResolutionModal', 'NEW: found by WP-08; same defect class as FC-061, outside its scope'],
   ['single-root::systems/foundryvtt-swse/templates/apps/progression-framework/utility-bar.hbs::ProgressionShell', 'NEW: found by WP-08; progression shell part, owned by PROG'],

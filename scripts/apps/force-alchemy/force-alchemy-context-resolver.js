@@ -216,6 +216,8 @@ function isMeleeWeapon(item) {
   const type = itemTypeToken(item);
   const text = itemCategoryText(item);
   if (type === 'lightsaber' || text.includes('lightsaber')) return false;
+  // FC-137: the branch resolver defaults every unclassified item to 'melee'; only weapon items may be offered as melee weapons.
+  if (type !== 'weapon') return false;
   if (resolveWeaponBranchFamily(item).family === 'lightsaber') return false;
   return canonicalIsMeleeWeapon(item);
 }

@@ -1,55 +1,49 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `73f84842af09a6c1…` → `1d0ded8aa9436883…`
+Previous source tree `65ced70f6a55c0ae…` → `94dfa30015de59a8…`
 
 | Change | Count |
 |---|---:|
-| Files added | 1 |
+| Files added | 2 |
 | Files removed | 0 |
-| Files modified | 11 |
+| Files modified | 21 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 11 / 1 |
-| Doctor findings new / resolved | 2 / 0 |
+| Dependency edges added / removed | 3 / 0 |
+| Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `docs/audits/functional-coverage/consolidated-report.md`
+- `tests/wp08-appv2-declarations.test.mjs`
+- `tools/check-appv2-declarations.mjs`
 
 ## Files modified
 
-- `docs/audits/functional-coverage/README.md`
-- `docs/audits/functional-coverage/contextual-live-test-checklist.md`
-- `docs/audits/functional-coverage/cross-application-context-integrity.md`
-- `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/investigation-summary.md`
-- `docs/audits/functional-coverage/lifecycle-defects.md`
-- `docs/audits/functional-coverage/lifecycle-live-test-plan.md`
-- `docs/audits/functional-coverage/player-journey-executive-summary.md`
-- `docs/audits/functional-coverage/player-journey-live-test-plan.md`
-- `tools/functional-coverage/audit-reports.mjs`
-- `tools/functional-coverage/findings-phase3.mjs`
+- `.github/workflows/rolling-system-validation.yml`
+- `scripts/apps/adopt-or-add-dialog.js`
+- `scripts/apps/combat-action-browser.js`
+- `scripts/apps/damage-app.js`
+- `scripts/apps/gm-grant-dialog.js`
+- `scripts/apps/house-rules-app.js`
+- `scripts/apps/mentor-notes/mentor-notes-app.js`
+- `scripts/apps/modifier-inspector-app.js`
+- `scripts/apps/npc-import-customization-wizard.js`
+- `scripts/apps/npc-template-importer.js`
+- `scripts/apps/progression-framework/dialogs/recovery-session-dialog.js`
+- `scripts/houserules/houserule-menus.js`
+- `scripts/houserules/houserules-config.js`
+- `scripts/mentor/mentor-chat-dialog.js`
+- `scripts/mentor/mentor-reflective-dialog.js`
+- `scripts/settings/house-rules.js`
+- `templates/apps/adopt-or-add-dialog.hbs`
+- `templates/apps/class-tree-access-form.html`
+- `templates/apps/npc-import-customization-wizard.hbs`
+- `templates/apps/npc-template-importer.hbs`
+- `templates/apps/theme-picker-dialog.hbs`
 
 ## Dependency edges added
 
-- `docs/audits/functional-coverage/lifecycle-defects.md -> data/force-v2/coverage-matrix.json [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/command-system-architecture.md [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/equipment-ecosystem-e4c1-wp5-checkpoint.md [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/equipment-workspace-post-redesign-review.md [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> docs/audits/h1-module-disposition-review.md [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/character/v2-concept/partials/panels/hp-condition-panel.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/character/v2/partials/feats-panel.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/character/v2/partials/languages-panel.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/actors/droid/v2/partials/droid-build-status-card.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/apps/customization/partials/customization-bay-content.hbs [source-string-reference]`
-- `docs/audits/functional-coverage/lifecycle-defects.md -> templates/shell/partials/surface-mentor.hbs [source-string-reference]`
-
-## Dependency edges removed
-
-- `tools/functional-coverage/audit-reports.mjs -> docs/testing/live-ui-regression-matrix.md [source-string-reference]`
-
-## New Doctor findings
-
-- `IMPORT_OUTSIDE_GRAPH tools/functional-coverage/audit-reports.mjs ./live-tests.mjs`
-- `IMPORT_OUTSIDE_GRAPH tools/functional-coverage/audit-reports.mjs ./master-report.mjs`
+- `scripts/apps/damage-app.js -> templates/apps/damage-app.hbs [template-reference]`
+- `scripts/apps/modifier-inspector-app.js -> templates/apps/modifier-inspector.hbs [template-reference]`
+- `tools/check-appv2-declarations.mjs -> templates/apps/progression-framework/utility-bar.hbs [source-string-reference]`
 
