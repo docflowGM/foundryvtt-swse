@@ -39,7 +39,6 @@
     "scripts/governance/actor-engine/actor-engine.js::shouldTraceHydration",
     "scripts/governance/mutation/batch-1-validation.js::_currentMutationContext",
     "scripts/governance/sentinel/appv2-audit-runner.js::Sentinel",
-    "scripts/holonet/subsystems/holonet-messenger-service.js::allowStatusOverride",
     "scripts/houserules/houserules-manifest.js::HOULERULE_MANIFEST",
     "scripts/infrastructure/hooks/actor-hooks.js::SWSEDialogV2",
     "scripts/sheets/v2/character-like-sheet.js::DialogV2",
