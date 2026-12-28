@@ -1,4 +1,4 @@
-{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"12427c63cdfc854c4827a50f499b14dc8c997af4cb14b9708b09343ce86f6363","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8944,"directories":687,"bytes":413297435},
+{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"3b424c403625c8ca8193586fc6059d40594a07b0d80d91d065895928a867ab1f","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8944,"directories":687,"bytes":413297815},
 "files": [
 [".eslintrc.json",7823,"file","100644","231f59842bf0f86f61e3011c25d581fba9e3b376","repo-config","data","unreferenced"],
 [".gitattributes",1744,"file","100644","926d27fcd6d099e80dc94335a5e9c931543dfcc6","repo-config","configuration","unreferenced"],
@@ -2907,7 +2907,7 @@
 ["docs/audits/gm-manual-follower-slot-allies.md",21022,"file","100644","da53dbe04707ff6a48bff3ed5388a7caad7dedb8","npc-followers","evidence-or-doc","test-referenced"],
 ["docs/audits/grapple-feat-implementation-addendum-2026-07-03.json",5968,"file","100644","26e8ecd0435ee0c1b23453fe3ccf22cfd37d2ba0","feats","evidence-or-doc","doc-or-data-referenced-only"],
 ["docs/audits/h1-functional-recovery-findings.md",29239,"file","100644","57953a64a818de4aab88a50af8683f06ccdc769c","documentation","evidence-or-doc","doc-or-data-referenced-only"],
-["docs/audits/h1-implementation-queue.md",17957,"file","100644","6d658461818bbe5dfb88488d964fe1fef64a24b1","documentation","evidence-or-doc","test-referenced"],
+["docs/audits/h1-implementation-queue.md",18337,"file","100644","2c87a70512df000e10a885eb9ae1f60a1b8f1eb0","documentation","evidence-or-doc","test-referenced"],
 ["docs/audits/h1-module-disposition-review.md",32895,"file","100644","99de96bf4723ae0593ba47681bb935f79396d38d","documentation","evidence-or-doc","tool-referenced"],
 ["docs/audits/h1-owner-decision-docket.md",17615,"file","100644","18e175086b73d67a88310afaf44ca40c70f47f99","documentation","evidence-or-doc","doc-or-data-referenced-only"],
 ["docs/audits/h1-owner-decision-register.md",13580,"file","100644","29ad3213b8967c13e566cf2eaaac9d1fca6795b1","documentation","evidence-or-doc","unreferenced"],
@@ -8946,7 +8946,7 @@
 ["tools/weapon-damage-packet-smoke-test.mjs",10240,"file","100644","af2cfab098bd4c1758968cc952211c687a261306","combat","tool","node-tool"]
 ],
 "directories": [
-["",8944,413297435],
+["",8944,413297815],
 [".github",8,46077],
 [".github/workflows",7,43008],
 ["Config",2,1436],
@@ -9091,10 +9091,10 @@
 ["data/weapons",1,2215089],
 ["data/worlds",1,180],
 ["design-docs",1,1335],
-["docs",1730,60884562],
+["docs",1730,60884942],
 ["docs/architecture",73,988450],
 ["docs/architecture/v2-contracts",48,628221],
-["docs/audits",1455,48798918],
+["docs/audits",1455,48799298],
 ["docs/audits/architecture-census",17,262537],
 ["docs/audits/combat-tab-ux",3,259242],
 ["docs/audits/core26-npc-reconstruction",75,1584134],
