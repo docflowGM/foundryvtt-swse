@@ -82,6 +82,8 @@ export class NearHumanBuilder {
         .filter(Boolean),
       builderSummary: {
         abilityAdjustments: this._formatAbilityAdjustments(),
+        // FC-080: precomputed for the template, which used an unregistered "some" helper here.
+        hasAttributeChanges: Object.values(this._state.abilityAdjustments).some(v => v !== 0),
         retainedBenefit: this._formatRetainedBenefit(),
         replacedBenefit: this._formatReplacedBenefit(),
       },
@@ -110,7 +112,10 @@ export class NearHumanBuilder {
   }
 
   wireDOM(workSurfaceEl, shell) {
-    if (!workSurfaceEl || this._isWired) return;
+    if (!workSurfaceEl) return;
+    // FC-080: every render replaces the builder's DOM, so listeners attached to the previous
+    // render are dead. Drop them and attach to the current nodes each time instead of wiring once.
+    this._cleanupHandlers();
     this._isWired = true;
 
     // Custom name input (NEW Phase 1)
