@@ -358,7 +358,7 @@ const reset = () => { spent.length = 0; h.log.itemWrites.length = 0; h.log.actor
   for (const f of ['scripts/engine/effects/modifiers/ModifierEngine.js', 'scripts/actors/derived/derived-calculator.js', 'scripts/actors/derived/defense-calculator.js']) {
     const code = strip(read(f)); assert.ok(/weaponPosture/.test(code) && /weaponOccupancy/.test(code) && /fireState\?\.wielded/.test(code), `${f}: cache signature includes the posture, occupancy and grip`);
   }
-  assert.ok(/prepareData/.test(strip(read('scripts/engine/progression/hooks/system-init-hooks.js'))), 'actors are re-prepared after species evidence becomes available');
+  assert.ok(/actor\.reset\?\.\(\)/.test(strip(read('scripts/engine/progression/hooks/system-init-hooks.js'))), 'actors are re-prepared (Document#reset, FC-114) after species evidence becomes available');
   ok('19: derived/modifier cache signatures include posture, occupancy and grip, and actors are re-prepared once species evidence exists');
 }
 

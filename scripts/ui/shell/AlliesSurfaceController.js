@@ -476,7 +476,8 @@ export class AlliesSurfaceController {
     const formData = new FormData(form);
     return {
       factionId: String(formData.get('factionId') ?? '').trim(),
-      name: String(formData.get('name') ?? '').trim(),
+      // FC-132: the card input is named factionName.
+      name: String(formData.get('factionName') ?? formData.get('name') ?? '').trim(),
       type: String(formData.get('type') ?? '').trim(),
       planet: String(formData.get('planet') ?? '').trim(),
       system: String(formData.get('system') ?? '').trim(),
@@ -538,6 +539,11 @@ export class AlliesSurfaceController {
         data[key] = String(value ?? '').trim();
       }
     }
+    // FC-132: the card input is named baseName; the service reads name.
+    if (Object.prototype.hasOwnProperty.call(data, 'baseName')) {
+      data.name = data.baseName;
+      delete data.baseName;
+    }
     return data;
   }
 
@@ -581,7 +587,8 @@ export class AlliesSurfaceController {
   _collectOrganizationForm(form) {
     const formData = new FormData(form);
     return {
-      name: String(formData.get('name') ?? '').trim(),
+      // FC-132: the card input is named organizationName.
+      name: String(formData.get('organizationName') ?? formData.get('name') ?? '').trim(),
       type: String(formData.get('type') ?? '').trim(),
       planet: String(formData.get('planet') ?? '').trim(),
       system: String(formData.get('system') ?? '').trim(),

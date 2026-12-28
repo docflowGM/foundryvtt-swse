@@ -49,16 +49,16 @@ export class LevelupShell extends ProgressionShell {
     const canUseUnified = RolloutSettings.shouldUseUnifiedProgressionByDefault();
 
     if (!canUseUnified) {
-      const reason = rolloutMode === 'legacy-fallback'
-        ? 'Legacy fallback mode: unified level-up disabled. Use legacy level-up instead.'
-        : `Unified level-up not available in "${rolloutMode}" mode.`;
+      const reason = `Unified level-up not available in "${rolloutMode}" mode.`;
 
       console.warn(`[LevelupShell] ${reason}`);
       ui.notifications.warn(reason);
       return null;
     }
 
-    return ProgressionShell.open(actor, 'levelup', options);
+    // FC-072: `.call(this, ...)` so the base open() constructs a LevelupShell (via `new this`), not a bare
+    // ProgressionShell whose _getCanonicalDescriptors() is empty ("No progression steps available").
+    return ProgressionShell.open.call(this, actor, 'levelup', options);
   }
 
   /**
