@@ -138,7 +138,7 @@ domain('vehicles', 'Vehicles and starships', 'VEH', [
 domain('droids', 'Droids and customization', 'DRD', [
   fn('systems', 'Use droid systems and integrated tools', 'both', 'sheets/v2/droid-actor-sheet.js', ['use-droid-part', 'open-droid-system-item']),
   fn('customize', 'Customize a droid or ship in the Customization Bay', 'both', 'apps/customization/customization-bay-app.js', ['customize-droid', 'apply-build', 'apply-system-search', 'browse-systems', 'close-bay', 'designate-signature-device', 'inspect-system', 'open-tech-specialist', 'request-gm-approval', 'reset-build', 'reset-system-filters', 'save-draft', 'set-context', 'set-mode', 'set-system-*', 'store-quote', 'toggle-tech-signature-trait', 'validate-build'], { state: 'PARTIAL', findings: ['FC-023'] }),
-  fn('convert', 'Convert a stock droid to a playable one and reconcile its systems', 'both', 'domain/droids/droid-statblock-conversion-service.js', [], { state: 'UNREACHABLE', findings: ['FC-007'] }),
+  fn('convert', 'Convert a stock droid to a playable one and reconcile its systems', 'both', 'domain/droids/droid-statblock-conversion-service.js', ['inspect-droid-conversion', 'convert-droid-to-playable', 'view-original-droid-statblock', 'rollback-droid-conversion', 'inspect-droid-reconciliation', 'reconcile-droid-systems', 'rollback-droid-reconciliation'], { state: 'UNREACHABLE', findings: ['FC-007'] }),
   fn('integrated', 'Attack with an integrated weapon item', 'both', 'combat/rolls/attack-readiness-gate.js', '@scripts/engine/equipment/equipment-state-reader.js#integrated-droid-weapon', { state: 'BROKEN', findings: ['FC-008'] })
 ]);
 

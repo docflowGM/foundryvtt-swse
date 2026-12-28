@@ -96,7 +96,6 @@ const PROBES = {
   'scripts/apps/damage-app.js': /DamageApp|damage-app/,
   'scripts/visual/energy-shield-visual-service.js': /EnergyShieldVisual|shieldAura/,
   'scripts/engine/progression/hooks/immutability-hook.js': /immutability-hook|ImmutabilityHook/,
-  'scripts/infrastructure/hooks/directory-hooks.js': /directory-hooks|renderActorDirectory/,
   'scripts/automation/upkeep.js': /SWSE_UPKEEP/,
   'scripts/engine/abilities/AbilityExecutionRouter.js': /AbilityExecutionRouter/,
   'scripts/engine/chargen/CharacterGenerationEngine.js': /CharacterGenerationEngine/,
@@ -203,13 +202,6 @@ const CURATED = [
     v2: 'live Destiny Point accounting is ActorEngine point-ledgers; no live module implements Destiny spend effects (swse.destinyPointSpent has no live emitter)',
     unique: 'Destiny Point spend effects (e.g. an Auto Crit handler) and a spending dialog: mechanics content that has never been rules-reviewed',
     question: 'Which Destiny Point spend effects are authorised by the printed rules? The Auto Crit handler in particular needs a ruling before any wiring (CLAUDE.md: no unauthorised rules decisions).'
-  },
-  {
-    id: 'R-REPLACED-BY-ACTOR-SIDEBAR-LAUNCHERS', proposed: 'REPLACE', confidence: 'HIGH', ownerDecision: false,
-    paths: ['scripts/infrastructure/hooks/directory-hooks.js'], replacement: 'scripts/infrastructure/hooks/actor-sidebar-controls.js',
-    v2: 'registerDirectoryHooks() has no caller; its Chargen button called launchNewProgression({ actorType: character }), which the live actor-sidebar-controls.js already invokes from the Actor Directory launchers (launchNewProgression, including the profile-picker variant)',
-    unique: 'none: a Chargen launcher button on the Actor Directory header that the live sidebar controls already provide through the same progression entry point',
-    question: ''
   },
   {
     id: 'R-HOLD-TALENT-EFFECTS-TABLE', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,

@@ -120,6 +120,7 @@
     "styles/ui/character-sheet-svg-panels.css",
     "styles/ui/character-sheet-overflow-contract.css",
     "styles/ui/chat-holo-flourishes.css",
+    "styles/ui/directory-buttons.css",
     "styles/ui/swse-cursors.css",
     "styles/components/breakdown-card.css",
     "styles/apps/store-card-grid.css",

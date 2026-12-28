@@ -1,6 +1,6 @@
 {
  "schema": "swse.module-disposition-evidence/1",
- "liveModuleCount": 1679,
+ "liveModuleCount": 1681,
  "evidence": {
   "scripts/apps/customization/unified-customization-workbench.js": {
    "component": "C046",
@@ -10499,26 +10499,20 @@
    "componentRoots": [
     "scripts/infrastructure/hooks/directory-hooks.js"
    ],
-   "live": false,
+   "live": true,
    "liveImporters": [],
    "testImporters": 0,
    "toolImporters": 0,
-   "runtimeStringRefs": [],
-   "hooks": [
-    "renderActorDirectory"
+   "runtimeStringRefs": [
+    "scripts/infrastructure/hooks/ui-hooks.js"
    ],
+   "hooks": [],
    "globals": [],
    "settingsRegistered": 0,
    "documentMutations": 0,
    "deadHooks": [],
    "exportNameCollisionsWithLive": {},
-   "liveEquivalentProbe": {
-    "pattern": "/directory-hooks|renderActorDirectory/",
-    "liveHits": 1,
-    "examples": [
-     "scripts/infrastructure/hooks/actor-sidebar-controls.js"
-    ]
-   },
+   "liveEquivalentProbe": null,
    "deprecatedHeader": false,
    "reexportOnly": false
   },

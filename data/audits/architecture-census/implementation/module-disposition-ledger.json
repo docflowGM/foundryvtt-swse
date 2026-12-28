@@ -17299,7 +17299,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "REPLACE",
+   "disposition": "ACTIVE_CURRENT_AUTHORITY",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17309,13 +17309,13 @@
    ],
    "review": {
     "purpose": "Actor Directory Integration Adds SWSE character creation buttons to the Actor Directory header Safe V13 pattern - no sidebar or layout contamination",
-    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 0; settings registered: 0; component C158 (1 modules)",
-    "v2Equivalent": "registerDirectoryHooks() has no caller; its Chargen button called launchNewProgression({ actorType: character }), which the live actor-sidebar-controls.js already invokes from the Actor Directory launchers (launchNewProgression, including the profile-picker variant)",
-    "uniqueBehaviorOrData": "none: a Chargen launcher button on the Actor Directory header that the live sidebar controls already provide through the same progression entry point",
-    "supportingEvidence": "rule R-REPLACED-BY-ACTOR-SIDEBAR-LAUNCHERS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 1; hooks: 0; globals: 0; settings registered: 0; component C158 (1 modules)",
+    "v2Equivalent": "reachable at runtime: from index.js through imports, or through a literal import() in a runtime template (e.g. progression-shell.hbs imports progression-rail-resizer.js inline)",
+    "uniqueBehaviorOrData": "live code; the census marked it string-referenced-only because it does not follow template inline imports",
+    "supportingEvidence": "rule R-ACTIVE-AUTHORITY; static reachability from index.js: LIVE; see module-disposition-evidence.json",
     "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-REPLACED-BY-ACTOR-SIDEBAR-LAUNCHERS",
+   "dispositionRule": "R-ACTIVE-AUTHORITY",
    "dispositionConfidence": "HIGH",
    "ownerDecisionRequired": false,
    "executionAuthorized": false
@@ -19496,10 +19496,10 @@
   }
  ],
  "reviewSummary": {
-  "ACTIVE_CURRENT_AUTHORITY": 1,
+  "ACTIVE_CURRENT_AUTHORITY": 2,
   "HOLD_FOR_RULES_REVIEW": 220,
   "INTEGRATE": 125,
-  "REPLACE": 36,
+  "REPLACE": 35,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 72,
   "RETIRE": 21
  }

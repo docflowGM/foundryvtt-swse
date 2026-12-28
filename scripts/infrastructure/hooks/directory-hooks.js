@@ -4,6 +4,7 @@
  * Safe V13 pattern - no sidebar or layout contamination
  */
 
+import { HooksRegistry } from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/hooks-registry.js";
 import { launchNewProgression } from "/systems/foundryvtt-swse/scripts/apps/progression-framework/progression-entry.js";
 
 /**
@@ -100,5 +101,11 @@ function handleRenderActorDirectory(app, html, data) {
  * Register directory hooks
  */
 export function registerDirectoryHooks() {
-  Hooks.on('renderActorDirectory', handleRenderActorDirectory);
+  // Registered once by registerUIHooks (init-hooks); HooksRegistry de-duplicates by id.
+  HooksRegistry.register('renderActorDirectory', handleRenderActorDirectory, {
+    id: 'swse-actor-directory-creation-buttons',
+    priority: 0,
+    description: 'Add Chargen, Galactic Profile and GM NPC creation buttons to the Actor Directory header.',
+    category: 'ui'
+  });
 }
