@@ -131,6 +131,10 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/lint-deps" --no-save --no-audit --no-fund eslint@10.17.0 globals@17.15.1
           NODE_TOOLS="$RUNNER_TEMP/lint-deps" node tools/check-undefined-names.mjs
 
+      # WP-08: AppV2 declarations Foundry v13 ignores or rejects (no PARTS, missing or multi-root template, DialogV2 without buttons).
+      - name: Guard — AppV2 window declarations
+        run: node tools/check-appv2-declarations.mjs
+
       - name: Guard — system manifest and declared packs
         run: node tools/check-system-manifest.mjs
 

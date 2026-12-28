@@ -21,23 +21,24 @@
 import { BaseSWSEAppV2 } from "/systems/foundryvtt-swse/scripts/apps/base/base-swse-appv2.js";
 
 export class AdoptOrAddDialog extends BaseSWSEAppV2 {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/adopt-or-add-dialog.hbs' }
+  };
+
+  static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(super.DEFAULT_OPTIONS ?? {}), {
       id: "swse-adopt-or-add",
-      title: "Actor Drop",
-      template: "systems/foundryvtt-swse/templates/apps/adopt-or-add-dialog.hbs",
       position: {
         width: 400,
         height: "auto"
       },
       window: {
+        title: "Actor Drop",
         icon: "fas fa-object-group",
         minimizable: false,
         resizable: false,
         frame: true
       }
     });
-  }
 
   constructor(actor, callback) {
     super();

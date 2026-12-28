@@ -10,10 +10,13 @@ export class RecoverySessionDialog extends SWSEApplicationV2 {
   // Single-instance guard: only one dialog can exist at a time
   static #instance = null;
 
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/progression-framework/dialogs/recovery-session-dialog.hbs' }
+  };
+
   static DEFAULT_OPTIONS = {
     id: 'swse-recovery-session-dialog',
     classes: ['swse-recovery-dialog'],
-    template: 'systems/foundryvtt-swse/templates/apps/progression-framework/dialogs/recovery-session-dialog.hbs',
     position: {
       width: 420,
       height: 'auto',
