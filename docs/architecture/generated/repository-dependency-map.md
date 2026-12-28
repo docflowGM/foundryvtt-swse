@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `d77a7af9f8b15c04…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `ab2c42775c48bb98…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -67,7 +67,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| data-registries | 73 | progression (13), infrastructure (11), talents (4), classes (2) | `scripts/data/prerequisite-checker.js` (23)<br>`scripts/commands/command-registry.js` (11)<br>`scripts/registries/language-registry.js` (8) | `docs/architecture/v2-contracts/B-DAT-data-registries.md` |
+| data-registries | 75 | progression (13), infrastructure (11), talents (4), classes (2) | `scripts/data/prerequisite-checker.js` (23)<br>`scripts/commands/command-registry.js` (11)<br>`scripts/registries/language-registry.js` (8) | `docs/architecture/v2-contracts/B-DAT-data-registries.md` |
 | compendium-packs | 77 | — | — | — |
 | assets | 110 | — | — | — |
 | localization | 25 | — | — | — |
@@ -87,7 +87,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
 | testing | 72 | — | — | — |
-| dev-tooling | 319 | infrastructure (7), droids (3), actor-core (2), progression (2) | `scripts/debug/item-editor-trace.js` (5)<br>`scripts/debug/contract-warning-helper.js` (2)<br>`scripts/tools/force-suggestion-utils.js` (2) | — |
+| dev-tooling | 322 | infrastructure (7), droids (3), actor-core (2), progression (2) | `scripts/debug/item-editor-trace.js` (5)<br>`scripts/debug/contract-warning-helper.js` (2)<br>`scripts/tools/force-suggestion-utils.js` (2) | — |
 | documentation | 179 | progression (4), classes (2), testing (2) | — | — |
 | repo-config | 18 | — | — | — |
 

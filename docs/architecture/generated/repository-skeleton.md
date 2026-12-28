@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `d77a7af9f8b15c04c4eed8d3b5becf32ef35fd877be20478fa0bbc0bcd23c477`
-- Tracked files: **8931**; directories: **687**; graph nodes: **8700**; graph edges: **31615**
+- Source tree digest: `ab2c42775c48bb98749b671be6b32e337b5c246dbc1790153fe7c8cf369128c0`
+- Tracked files: **8936**; directories: **687**; graph nodes: **8705**; graph edges: **31663**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -11,10 +11,10 @@
 |---|---:|
 | `scripts` | 2271 |
 | `docs` | 1730 |
-| `tests` | 1370 |
-| `data` | 1113 |
+| `tests` | 1371 |
+| `data` | 1115 |
 | `assets` | 929 |
-| `tools` | 623 |
+| `tools` | 625 |
 | `templates` | 515 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -43,7 +43,7 @@
 | equipment | 395 |
 | force | 355 |
 | npc-followers | 351 |
-| dev-tooling | 319 |
+| dev-tooling | 322 |
 | species | 267 |
 | not-in-census | 231 |
 | actor-core | 221 |
@@ -60,7 +60,7 @@
 | governance | 93 |
 | holonet | 91 |
 | compendium-packs | 77 |
-| data-registries | 73 |
+| data-registries | 75 |
 | testing | 72 |
 | houserules | 48 |
 | rolls | 48 |
@@ -107,12 +107,12 @@ assets/  (929)
 build/  (12)
   vehicle-phase4b/  (12)
     sources/  (12)
-data/  (1113)
+data/  (1115)
   archetypes/  (6)
   armor/  (3)
   assets/  (1)
   audit/  (1)
-  audits/  (701)
+  audits/  (703)
     archetype-phase-11-2/  (8)
     architecture-census/  (141)
     droids/  (128)
@@ -467,7 +467,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1370)
+tests/  (1371)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
@@ -475,7 +475,7 @@ tests/  (1370)
   helpers/  (37)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (623)
+tools/  (625)
   architecture-census/  (25)
   architecture-context/  (10)
   assets/  (1)
