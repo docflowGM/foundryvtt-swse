@@ -5,20 +5,21 @@ function nowIso() {
 }
 
 export class GMGrantDialog extends BaseSWSEAppV2 {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
+  static PARTS = {
+    content: { template: 'systems/foundryvtt-swse/templates/apps/gm-grant-dialog.hbs' }
+  };
+
+  static DEFAULT_OPTIONS = foundry.utils.mergeObject(foundry.utils.deepClone(super.DEFAULT_OPTIONS ?? {}), {
       id: 'swse-gm-grant-dialog',
-      title: 'Feat/Talent Grant',
-      template: 'systems/foundryvtt-swse/templates/apps/gm-grant-dialog.hbs',
       position: { width: 520, height: 'auto' },
       window: {
+        title: 'Feat/Talent Grant',
         icon: 'fas fa-award',
         minimizable: false,
         resizable: false,
         frame: true
       }
     });
-  }
 
   static async prompt({ actor, item, openSlots = [] } = {}) {
     if (!actor || !item) return null;

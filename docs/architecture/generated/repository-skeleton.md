@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `6d2bda567fa2bf3a36819fce96910dbdb20d82a23737de873df13e9a07c1003d`
-- Tracked files: **8930**; directories: **687**; graph nodes: **8699**; graph edges: **31609**
+- Source tree digest: `2d3687a6f5b37331f60fbc08978d237f2b76765390eeaee5ba80e3977cb8bb32`
+- Tracked files: **8939**; directories: **687**; graph nodes: **8708**; graph edges: **31668**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -11,10 +11,10 @@
 |---|---:|
 | `scripts` | 2271 |
 | `docs` | 1730 |
-| `tests` | 1369 |
-| `data` | 1113 |
+| `tests` | 1373 |
+| `data` | 1115 |
 | `assets` | 929 |
-| `tools` | 623 |
+| `tools` | 626 |
 | `templates` | 515 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -39,15 +39,15 @@
 | combat | 481 |
 | droids | 469 |
 | talents | 467 |
-| ui-shell | 440 |
+| ui-shell | 441 |
 | equipment | 395 |
 | force | 355 |
 | npc-followers | 351 |
-| dev-tooling | 319 |
+| dev-tooling | 323 |
 | species | 267 |
 | not-in-census | 231 |
 | actor-core | 221 |
-| galactic-profiles | 211 |
+| galactic-profiles | 212 |
 | games | 186 |
 | store-economy | 186 |
 | customization | 180 |
@@ -60,8 +60,8 @@
 | governance | 93 |
 | holonet | 91 |
 | compendium-packs | 77 |
-| data-registries | 73 |
-| testing | 72 |
+| data-registries | 75 |
+| testing | 73 |
 | houserules | 48 |
 | rolls | 48 |
 | migration | 32 |
@@ -107,12 +107,12 @@ assets/  (929)
 build/  (12)
   vehicle-phase4b/  (12)
     sources/  (12)
-data/  (1113)
+data/  (1115)
   archetypes/  (6)
   armor/  (3)
   assets/  (1)
   audit/  (1)
-  audits/  (701)
+  audits/  (703)
     archetype-phase-11-2/  (8)
     architecture-census/  (141)
     droids/  (128)
@@ -467,7 +467,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1369)
+tests/  (1373)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
@@ -475,7 +475,7 @@ tests/  (1369)
   helpers/  (37)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (623)
+tools/  (626)
   architecture-census/  (25)
   architecture-context/  (10)
   assets/  (1)
