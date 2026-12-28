@@ -140,7 +140,7 @@ import { executeGrappleCombatWorkflow } from "/systems/foundryvtt-swse/scripts/s
 import { CombatWorkflowRegistry, markWorkflowRouted } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-registry.js";
 import { FULL_ATTACK_PACKAGES } from "/systems/foundryvtt-swse/scripts/combat/multi-attack.js";
 import { addItemEditorTrace, installItemEditorTrace, summarizeActorItems } from "/systems/foundryvtt-swse/scripts/debug/item-editor-trace.js";
-import { resolveProgressionAction } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
+import { resolveProgressionAction, resolveClassDropAction } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
 
 
 
@@ -7664,6 +7664,16 @@ const forcePoints = [];
       return this._handleBackgroundDrop(droppedDocument);
     }
 
+    // FC-146: an item this actor already owns, dropped back on its own sheet, is a no-op (never a duplicate).
+    if (droppedDocument && droppedDocument.documentName === 'Item' && DropResolutionEngine.isOwnedByActor(this.actor, droppedDocument)) {
+      return;
+    }
+
+    // FC-145: dropping a class never grants a level; it opens the normal Level Up workflow (or is refused).
+    if (droppedDocument && droppedDocument.documentName === 'Item' && droppedDocument.type === 'class') {
+      return this._handleClassDrop();
+    }
+
     // ITEM DROP: validate interactive feat/talent/class acquisitions BEFORE any actor change.
     let acquisition = null;
     if (droppedDocument && droppedDocument.documentName === 'Item') {
@@ -7694,6 +7704,26 @@ const forcePoints = [];
     } catch (err) {
       // console.error('Drop application failed:', err);
       ui?.notifications?.error?.(`Failed to add dropped item: ${err.message}`);
+    }
+  }
+
+  /**
+   * Class item dropped on the sheet: open Level Up through the same launch as the Level Up button, or refuse with the
+   * actor unchanged. Eligibility, XP and finalization stay with the progression authority.
+   * @private
+   */
+  async _handleClassDrop() {
+    const decision = resolveClassDropAction(this.actor);
+    if (decision.action !== 'open-levelup') {
+      ui?.notifications?.warn?.(decision.message);
+      return;
+    }
+    try {
+      await this.setSurface(decision.surfaceId, { source: 'sheet', skipIntro: true });
+      await this.requestSurfaceRender({ reason: 'class-drop-levelup-launch', surfaceId: decision.surfaceId });
+    } catch (err) {
+      swseLogger.error('[CharacterSheet] Class drop Level Up launch failed:', err);
+      ui?.notifications?.error?.(`Could not open Level Up: ${err.message}`);
     }
   }
 
@@ -7807,8 +7837,8 @@ const forcePoints = [];
   /**
    * Advisory acquisition check for dropped Items (shared authority: acquisition-authority.js).
    * Manual building is fully supported: class, feat and talent drops are NEVER blocked or redirected by
-   * default. Classes continue through DropResolutionEngine's existing class-level writer (no second
-   * writer); reconciliation then reports any mechanical discrepancy. A feat/talent drop that has a
+   * default. Class drops are intercepted earlier in _onDrop and open Level Up (FC-145); reconciliation
+   * reports any mechanical discrepancy. A feat/talent drop that has a
    * proven problem (unmet prerequisites, no identified open entitlement) is added and the player gets a
    * non-blocking notice. Opt-in strict mode (getAcquisitionMode() === 'strict') keeps the old behavior:
    * refuse a player on a proven problem; offer a GM the explicit GM-grant dialog (always asked).
