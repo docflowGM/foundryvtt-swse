@@ -241,8 +241,10 @@ export const SystemInitHooks = {
 
             // Species evidence is read live and synchronously by equipment readiness. Actors prepared before the SpeciesRegistry finished
             // initializing fail closed (no ready weapons), so re-prepare them now that the evidence exists.
+            // FC-114: Document#reset() rebuilds prepared data from source and runs prepareData once. Calling prepareData()
+            // directly re-applies active effects on top of already-prepared data (additive effects counted twice).
             try {
-                for (const actor of game.actors?.contents ?? []) actor.prepareData?.();
+                for (const actor of game.actors?.contents ?? []) actor.reset?.();
             } catch (err) {
                 SWSELogger.warn('[System Init] Actor re-preparation after species registry initialization failed:', err?.message);
             }

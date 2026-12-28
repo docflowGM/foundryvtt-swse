@@ -140,7 +140,7 @@ import { executeGrappleCombatWorkflow } from "/systems/foundryvtt-swse/scripts/s
 import { CombatWorkflowRegistry, markWorkflowRouted } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-registry.js";
 import { FULL_ATTACK_PACKAGES } from "/systems/foundryvtt-swse/scripts/combat/multi-attack.js";
 import { addItemEditorTrace, installItemEditorTrace, summarizeActorItems } from "/systems/foundryvtt-swse/scripts/debug/item-editor-trace.js";
-import { resolveProgressionAction } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
+import { resolveProgressionAction, resolveClassDropAction } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
 
 
 
@@ -1943,68 +1943,8 @@ const forcePoints = [];
     const _safeCloneVm = (vm) => {
       if (!vm) return null;
 
-      const seen = new WeakSet();
-      const sanitize = (value, key = '') => {
-        if (value == null) return value;
-
-        const type = typeof value;
-        if (type === 'string' || type === 'number' || type === 'boolean') return value;
-        if (type === 'bigint') return String(value);
-        if (type === 'function' || type === 'symbol') return undefined;
-
-        // Shell/progression VMs are template payloads. They must never carry
-        // live Foundry Documents, Application instances, DOM nodes, AbortSignals,
-        // or callback objects into the character sheet render context. Those
-        // objects are useful to the adapter internally, but they are not needed by
-        // the inline surface partials and they fail structuredClone().
-        if (value instanceof Date) return value.toISOString();
-        if (typeof window !== 'undefined' && value === window) return undefined;
-        if (typeof globalThis !== 'undefined' && value === globalThis) return undefined;
-        if (typeof Window !== 'undefined' && value instanceof Window) return undefined;
-        if (typeof Document !== 'undefined' && value instanceof Document) return undefined;
-        if (typeof HTMLElement !== 'undefined' && value instanceof HTMLElement) return undefined;
-        if (typeof Node !== 'undefined' && value instanceof Node) return undefined;
-        if (typeof AbortController !== 'undefined' && value instanceof AbortController) return undefined;
-        if (typeof AbortSignal !== 'undefined' && value instanceof AbortSignal) return undefined;
-        if (value?.documentName || value?.constructor?.documentName) {
-          return {
-            id: value.id ?? value._id ?? null,
-            uuid: value.uuid ?? null,
-            name: value.name ?? '',
-            type: value.type ?? value.documentName ?? value.constructor?.documentName ?? key
-          };
-        }
-
-        if (seen.has(value)) return undefined;
-        seen.add(value);
-
-        if (Array.isArray(value)) {
-          return value.map((entry) => sanitize(entry)).filter((entry) => entry !== undefined);
-        }
-
-        if (value instanceof Map) {
-          return Object.fromEntries(
-            Array.from(value.entries())
-              .map(([mapKey, mapValue]) => [String(mapKey), sanitize(mapValue, String(mapKey))])
-              .filter(([, mapValue]) => mapValue !== undefined)
-          );
-        }
-
-        if (value instanceof Set) {
-          return Array.from(value.values()).map((entry) => sanitize(entry)).filter((entry) => entry !== undefined);
-        }
-
-        const out = {};
-        for (const [entryKey, entryValue] of Object.entries(value)) {
-          if (entryKey === 'app' || entryKey === 'actor' || entryKey === 'document' || entryKey === 'shellHost') continue;
-          if (entryKey === 'window' || entryKey === 'ownerDocument' || entryKey === 'defaultView' || entryKey === 'view') continue;
-          if (entryKey === 'element' || entryKey === 'html' || entryKey === 'form' || entryKey === 'listeners') continue;
-          if (entryKey.startsWith('_') && entryKey !== '_id') continue;
-          const clean = sanitize(entryValue, entryKey);
-          if (clean !== undefined) out[entryKey] = clean;
-        }
-        return out;
-      };
+      // FC-026: one shared sanitizer (ancestor-chain cycle detection), stubbing live Documents.
+      const sanitize = (value) => sanitizeSheetRenderContext(value, { rootKey: 'shellVm', documentMode: 'stub', skipKeys: ['actor'] });
 
       const sanitized = sanitize(vm);
       try {
@@ -2197,6 +2137,12 @@ const forcePoints = [];
 
     const finalContext = {
       ...context,
+      // FC-107/035/103/128: the shared sheet context strips `actor` and `flags`; templates
+      // read these specific plain values instead of the live Document.
+      flags: { 'foundryvtt-swse': foundry.utils.deepClone(actor?.flags?.['foundryvtt-swse'] ?? {}) },
+      actorName: actor?.name ?? '',
+      actorImg: actor?.img ?? '',
+      actorType: actor?.type ?? '',
       _sheetContractVersion,
       _panels: {
         health: true,
@@ -3348,8 +3294,9 @@ const forcePoints = [];
       const previousLabel = button.textContent;
       button.textContent = 'Refreshing...';
       try {
+        // FC-114: ActorEngine.recalcAll is the recalc authority. A direct prepareData() here re-applied active effects
+        // on already-prepared data (additive effects counted twice until the next real update).
         await ActorEngine.recalcAll(this.actor);
-        this.actor?.prepareData?.();
         await this.requestSurfaceRender({
           reason: 'manual-sheet-refresh',
           surfaceId: this._shellSurface ?? 'sheet',
@@ -7717,6 +7664,16 @@ const forcePoints = [];
       return this._handleBackgroundDrop(droppedDocument);
     }
 
+    // FC-146: an item this actor already owns, dropped back on its own sheet, is a no-op (never a duplicate).
+    if (droppedDocument && droppedDocument.documentName === 'Item' && DropResolutionEngine.isOwnedByActor(this.actor, droppedDocument)) {
+      return;
+    }
+
+    // FC-145: dropping a class never grants a level; it opens the normal Level Up workflow (or is refused).
+    if (droppedDocument && droppedDocument.documentName === 'Item' && droppedDocument.type === 'class') {
+      return this._handleClassDrop();
+    }
+
     // ITEM DROP: validate interactive feat/talent/class acquisitions BEFORE any actor change.
     let acquisition = null;
     if (droppedDocument && droppedDocument.documentName === 'Item') {
@@ -7747,6 +7704,26 @@ const forcePoints = [];
     } catch (err) {
       // console.error('Drop application failed:', err);
       ui?.notifications?.error?.(`Failed to add dropped item: ${err.message}`);
+    }
+  }
+
+  /**
+   * Class item dropped on the sheet: open Level Up through the same launch as the Level Up button, or refuse with the
+   * actor unchanged. Eligibility, XP and finalization stay with the progression authority.
+   * @private
+   */
+  async _handleClassDrop() {
+    const decision = resolveClassDropAction(this.actor);
+    if (decision.action !== 'open-levelup') {
+      ui?.notifications?.warn?.(decision.message);
+      return;
+    }
+    try {
+      await this.setSurface(decision.surfaceId, { source: 'sheet', skipIntro: true });
+      await this.requestSurfaceRender({ reason: 'class-drop-levelup-launch', surfaceId: decision.surfaceId });
+    } catch (err) {
+      swseLogger.error('[CharacterSheet] Class drop Level Up launch failed:', err);
+      ui?.notifications?.error?.(`Could not open Level Up: ${err.message}`);
     }
   }
 
@@ -7860,8 +7837,8 @@ const forcePoints = [];
   /**
    * Advisory acquisition check for dropped Items (shared authority: acquisition-authority.js).
    * Manual building is fully supported: class, feat and talent drops are NEVER blocked or redirected by
-   * default. Classes continue through DropResolutionEngine's existing class-level writer (no second
-   * writer); reconciliation then reports any mechanical discrepancy. A feat/talent drop that has a
+   * default. Class drops are intercepted earlier in _onDrop and open Level Up (FC-145); reconciliation
+   * reports any mechanical discrepancy. A feat/talent drop that has a
    * proven problem (unmet prerequisites, no identified open entitlement) is added and the player gets a
    * non-blocking notice. Opt-in strict mode (getAcquisitionMode() === 'strict') keeps the old behavior:
    * refuse a player on a proven problem; offer a GM the explicit GM-grant dialog (always asked).
