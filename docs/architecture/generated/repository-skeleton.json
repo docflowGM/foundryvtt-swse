@@ -1,4 +1,4 @@
-{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"ab2c42775c48bb98749b671be6b32e337b5c246dbc1790153fe7c8cf369128c0","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8936,"directories":687,"bytes":413272541},
+{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"65ced70f6a55c0aeec81eb924909f4b9b8fdf4d5cdc74a9a3547eba308891aec","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8936,"directories":687,"bytes":413272457},
 "files": [
 [".eslintrc.json",7823,"file","100644","231f59842bf0f86f61e3011c25d581fba9e3b376","repo-config","data","unreferenced"],
 [".gitattributes",1744,"file","100644","926d27fcd6d099e80dc94335a5e9c931543dfcc6","repo-config","configuration","unreferenced"],
@@ -1445,7 +1445,7 @@
 ["data/audits/talent-scope/effect-rows-F01-F11.json",138143,"file","100644","e3683e685a9f3a74ffcf1374584b56c07e967a8b","talents","evidence-data","test-referenced+generic-loader-possible"],
 ["data/audits/talent-scope/talent-family-crosswalk.json",485943,"file","100644","e78fb972415acee5446240e748f541d09969cb8b","talents","evidence-data","test-referenced+generic-loader-possible"],
 ["data/audits/template-helper-collisions-baseline.json",2661,"file","100644","ded61e589fe0fef75a0b5646736d4ee567529f3c","data-registries","evidence-data","generic-loader-possible-only"],
-["data/audits/undefined-names-baseline.json",3157,"file","100644","964ee9ae83f2fe03a245e3f99bb474263088ff05","data-registries","evidence-data","generic-loader-possible-only"],
+["data/audits/undefined-names-baseline.json",3073,"file","100644","61d9d818a45b44a5aedab5b55a0fc50e72363251","data-registries","evidence-data","generic-loader-possible-only"],
 ["data/audits/vehicles/errata/errata-inventory.json",3663,"file","100644","a4848a3ec1af84c0cff8fd8db2928aeb01749792","vehicles","evidence-data","test-referenced+generic-loader-possible"],
 ["data/audits/vehicles/errata/sotg-errata-1.0-publication-proposals.json",2966,"file","100644","79f98dda1e35b69777fe0bfc641e8c7990efb4e7","vehicles","evidence-data","generic-loader-possible-only"],
 ["data/audits/vehicles/errata/sotg-errata-1.0.json",3625,"file","100644","f835bbe074ab5aca60ff789ca8aad01b07643df9","vehicles","evidence-data","generic-loader-possible-only"],
@@ -8938,7 +8938,7 @@
 ["tools/weapon-damage-packet-smoke-test.mjs",10240,"file","100644","af2cfab098bd4c1758968cc952211c687a261306","combat","tool","node-tool"]
 ],
 "directories": [
-["",8936,413272541],
+["",8936,413272457],
 [".github",8,45838],
 [".github/workflows",7,42769],
 ["Config",2,1436],
@@ -8984,12 +8984,12 @@
 ["build",12,3333264],
 ["build/vehicle-phase4b",12,3333264],
 ["build/vehicle-phase4b/sources",12,3333264],
-["data",1115,139393885],
+["data",1115,139393801],
 ["data/archetypes",6,6689],
 ["data/armor",3,16178],
 ["data/assets",1,211],
 ["data/audit",1,427916],
-["data/audits",703,91257266],
+["data/audits",703,91257182],
 ["data/audits/archetype-phase-11-2",8,190419],
 ["data/audits/architecture-census",141,18908393],
 ["data/audits/architecture-census/contracts",77,2115281],
