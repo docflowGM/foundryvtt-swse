@@ -1,6 +1,6 @@
 # DRAFT — WP-23 durable multi-step transaction integrity (provisional id `TBD-WP23`)
 
-**Status: DRAFT, revision 2 (2026-12-28), reflecting Doc's review. Documentation only.** No protected file changed, no implementation authorized. Authority for this draft: Doc's Wave 2 card (2026-12-28) and the FC-063 owner decision of 2026-12-26 (Option 3). Doc must (a) authorize WP-23 implementation separately, (b) assign the amendment id, and (c) approve any protected change. This is an engineering design; **it contains no rules question** and makes no change to a published rule, price, bonus or amount. Foundry behavior marked UNVERIFIED has not been run.
+**Status: DRAFT, revision 3 (2026-12-28), reflecting Doc's two reviews (scope ratified). Documentation only.** No protected file changed, no implementation authorized. Authority for this draft: Doc's Wave 2 card (2026-12-28) and the FC-063 owner decision of 2026-12-26 (Option 3). Doc must (a) authorize WP-23 implementation separately, (b) assign the amendment id, and (c) approve any protected change. This is an engineering design; **it contains no rules question** and makes no change to a published rule, price, bonus or amount. Foundry behavior marked UNVERIFIED has not been run.
 
 ## 1. Problem
 
@@ -20,6 +20,7 @@ Findings that depend on this package: FC-063 (duplicate job payout; held PR #130
 | R-6 | Built on the existing `TransactionEngine` and `ActorEngine` authorities. **No second transaction authority, ledger or transport.** |
 | R-7 | Behavior must not depend on the executing client's enforcement level (`strict` vs `normal`, see `l1-strict-mode-investigation.md`) or on which GM executes. |
 | R-9 | **Two different operations** paying the same actor concurrently never overwrite each other's credit or XP change (Doc 2026-12-28). |
+| R-11 | Credits and XP edits from any origin (sheet field, GM tool, award, level-up, job) use the same path; an absolute SET is distinct from a DELTA and conflicts are surfaced, never silently overwritten (Doc 2026-12-28). |
 | R-10 | An expired executor cannot keep writing effectively after takeover; recovery rests on a proven exclusion mechanism, not on a suspended client honoring a fence. |
 | R-8 | Validation: the same entitlement requested concurrently from independent GM sessions, including an interrupted Party Fund transfer; final balances, XP, settlement records and job status verified **after reload**, through the real handlers. |
 
@@ -52,7 +53,14 @@ Doc's review found that a unique transaction claim **alone does not prevent lost
 
 Acceptance (what Doc asked to be demonstrated): two **different** payouts to the **same** actor, started together from two clients with stale copies, end with `balance = start + delta1 + delta2` and `seq = start seq + 2`, under every interleaving the offline simulator can generate, including a stale-regression-then-repair case. PX-2C and PX-5 (section 8) test the same live.
 
-**Scope consequence (decision needed, 7.4).** The chain only protects pools whose *every* writer uses it. Production credit writers already route through `TransactionEngine` (purchases, sales, adjustments, transfers, progression grants). Direct sheet/GM edits of `system.credits` and `system.xp` are the leak: they must also go through the chain (via TransactionEngine) or be explicitly marked as unprotected. Cost: one small immutable world document per credit/XP operation, so a compaction rule (summarize and prune slots older than the last verified checkpoint) is required.
+**4.2a Operation kinds and scope (ratified by Doc, 2026-12-28).** The chain covers credits and XP **whatever the origin**: job payout, GM award, level-up/progression grant, store purchase or sale, and editable character-sheet fields. Two slot kinds, never conflated:
+| Kind | Meaning | Concurrency rule |
+|---|---|---|
+| `DELTA` | add or subtract an amount (reward, award, spend, level-up grant, "add 1,000") | Retries on the next free slot: two concurrent deltas both apply (`b+d1+d2`). Applied exactly once per `txnId`. |
+| `SET` | a GM deliberately sets an absolute value ("credits 2,000 to 1,500") | Records `expectedSeq` and `expectedBalance` (what the GM saw). If the chain has moved past `expectedSeq` when the slot is created, the create is **refused as a conflict and surfaced to the GM** ("changed since you opened it: now X"); it is never silently applied over, and never silently dropped. Needs `provenance` (acting GM, reason optional, source = sheet/GM tool). |
+Rules: a sheet field that currently writes `system.credits` / `system.xp` must submit an intent to the **existing** V2 authority (`TransactionEngine` credit/XP adjustment, via ActorEngine's public API); no sheet-specific credit or XP engine is added. Authorization uses the authenticated `game.user` and the actor's real ownership/GM role; a player's unauthorized edit is **rejected before a slot is created** (player self-edits that are legitimately allowed today stay allowed under the same existing permission, unchanged by this design). Relaying a player's intent through a GM is WP-41 and is not part of this package. Cost: one small immutable world document per operation, so a compaction rule is required (summarize and prune slots older than the last verified checkpoint, keeping the chain head and checkpoint hash). Required behavior table: add 1,000 credits = one recorded DELTA applied once; award 500 XP = one DELTA; 2,000 to 1,500 = one SET with provenance; two GMs set the same value = one wins, the other gets the conflict; unauthorized player edit = rejected.
+
+This is a design requirement. Modifying protected ActorEngine code is **not** authorized by it.
 
 **4.3 Idempotent steps, roll forward.** Each step's effect and its marker are one single-document update, and the step is "done" iff the target's marker says so. An authorized payout that is partly applied is **completed**, not undone. No whole-actor snapshot restore in multi-client flows (TX-07b).
 
@@ -100,7 +108,7 @@ No protected file is modified by this draft. Preserve AMEND-18/19 patches and th
 3. The four ratified confidentiality rules stand; implementation stays gated on live evidence.
 
 **Still open:**
-4. **Scope of the chain (4.2).** Confirm that every credit and XP writer, including direct sheet/GM edits, must go through `TransactionEngine` and the chain, with a compaction rule for slots. Engineering default: yes for credits and XP; other pools untouched.
+4. ~~Scope of the chain~~ **Ratified 2026-12-28:** all credit and XP writers including editable sheet fields, with DELTA versus SET distinguished (4.2a); compaction rule still to be specified at implementation design.
 5. Where the operation record and slots live (hidden world journal page versus another world document type): whichever PX-1 proves gives server-side uniqueness and GM-restricted visibility.
 6. Probes PX-1, PX-2 (extended), PX-5 and the takeover test in one disposable-world session with a second GM.
 
