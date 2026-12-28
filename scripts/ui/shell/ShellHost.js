@@ -25,6 +25,7 @@ import { assetModifyAuthorization } from '/systems/foundryvtt-swse/scripts/ui/sh
 import { ShellSurfaceState } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellSurfaceState.js';
 import { ShellMutationGuard } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellMutationGuard.js';
 import { ShellUiStatePreserver } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellUiStatePreserver.js';
+import { sheetSurfaceRedrawsOnHolonetSync } from '/systems/foundryvtt-swse/scripts/ui/shell/shell-redraw-rules.js';
 import { MessengerSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/MessengerSurfaceController.js';
 import { AtlasSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/AtlasSurfaceController.js';
 import { TransmissionDecryptionSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/TransmissionDecryptionSurfaceController.js';
@@ -347,7 +348,7 @@ export function ShellHostMixin(BaseClass) {
       if (this._holonetSyncHookId == null) {
         this._holonetSyncHookId = Hooks.on('swseHolonetUpdated', (syncData = {}) => {
           if (!this.rendered) return;
-          if (this._shellSurface === 'home' || this._shellSurface === 'messenger') {
+          if (sheetSurfaceRedrawsOnHolonetSync(this._shellSurface, syncData)) {
             this._scheduleHolonetSurfaceRender(syncData);
           }
         });
