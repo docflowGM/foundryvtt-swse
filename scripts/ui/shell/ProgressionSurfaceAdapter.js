@@ -639,6 +639,17 @@ export class ProgressionSurfaceAdapter {
         case 'start-over':
           await this._app._onStartOver?.(event, target);
           break;
+        // FC-080: the species step does not handle these in handleAction, so the default branch
+        // below used to swallow them. They belong to the shell, same as in its actions map.
+        case 'enter-near-human':
+          await this._app._onEnterNearHuman?.(event, target);
+          break;
+        case 'confirm-near-human':
+          await this._app._onConfirmNearHuman?.(event, target);
+          break;
+        case 'back-to-species':
+          await this._app._onBackToSpecies?.(event, target);
+          break;
         default:
           // Try delegating to active step plugin first
           if (typeof plugin?.handleAction === 'function') {

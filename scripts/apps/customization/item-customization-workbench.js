@@ -735,6 +735,20 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
       && !this._lightsaber?.selectedOwnedSaberId;
   }
 
+  // Selecting an owned lightsaber leaves construction mode so the shell adapter's
+  // saved mode/routeIntent do not clear the selection on the next redraw (FC-124).
+  _selectOwnedLightsaber(itemId) {
+    this._lightsaber.allowAdditionalConstruction = false;
+    if (this.mode === 'construct') this.mode = 'owned';
+    if (this.routeIntent === 'lightsaber-construction') this.routeIntent = null;
+    this.selectedItemId = itemId;
+    this._lightsaber.selectedOwnedSaberId = itemId;
+    this._lightsaber.activeTab = 'crystal';
+    this._lightsaber.selectedFinishKey = null;
+    this._lightsaber.inspectedComponent = null;
+    this._rememberSelectedItem('lightsaber', itemId);
+  }
+
   _enterLightsaberConstructionMode(entryPoint = 'workbench') {
     this.selectedCategory = 'lightsaber';
     this.initialCategory = 'lightsaber';
@@ -1721,12 +1735,7 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
         const itemId = target?.dataset?.itemId;
         if (!itemId) return;
         if (this.selectedCategory === 'lightsaber') {
-          this._lightsaber.allowAdditionalConstruction = false;
-          this._lightsaber.selectedOwnedSaberId = itemId;
-          this._lightsaber.activeTab = 'crystal';
-          this._lightsaber.selectedFinishKey = null;
-          this._lightsaber.inspectedComponent = null;
-          this._rememberSelectedItem('lightsaber', itemId);
+          this._selectOwnedLightsaber(itemId);
         } else {
           this.selectedItemId = itemId;
           this._rememberSelectedItem(this.selectedCategory, itemId);
@@ -2129,11 +2138,7 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
     this.onRoot('click', '[data-action="select-item"]', async (event, target) => {
       event.preventDefault();
       if (this.selectedCategory === 'lightsaber') {
-        this._lightsaber.selectedOwnedSaberId = target.dataset.itemId;
-        this._lightsaber.activeTab = 'crystal';
-        this._lightsaber.selectedFinishKey = null;
-        this._lightsaber.inspectedComponent = null;
-        this._rememberSelectedItem('lightsaber', target.dataset.itemId);
+        this._selectOwnedLightsaber(target.dataset.itemId);
       } else {
         this.selectedItemId = target.dataset.itemId;
         this._rememberSelectedItem(this.selectedCategory, target.dataset.itemId);

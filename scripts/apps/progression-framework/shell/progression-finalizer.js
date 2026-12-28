@@ -1346,8 +1346,12 @@ export class ProgressionFinalizer {
       isDroidProgression,
       backgroundsEnabled,
     });
+    // FC-115: 'img' is one of the keys cleared below so the builder can supply the species portrait, but a portrait the
+    // player chose on the Summary step (staged in the survey draft) must still win over whatever the builder returns.
+    const stagedPortrait = typeof selections.survey?.portraitImg === 'string' ? selections.survey.portraitImg.trim() : '';
     phase4RemoveInlineSpeciesBackgroundSetKeys(plan.set);
     Object.assign(plan.set, fragment.set || {});
+    if (stagedPortrait) plan.set.img = stagedPortrait;
     phase4RemoveMatchingNaturalWeaponItems(plan, fragment.add?.items || []);
     if (Array.isArray(fragment.add?.items) && fragment.add.items.length) {
       plan.add = plan.add || { items: [] };

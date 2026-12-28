@@ -19,7 +19,7 @@ domain('chargen', 'Character creation', 'CHR', [
   fn('open', 'Start character creation', 'both', `${PF}/chargen-shell.js`, ['cmd-chargen', 'continue', 'skip-intro', '@scripts/infrastructure/hooks/actor-sidebar-controls.js#Chargen'], { findings: ['FC-004'] }),
   fn('resume', 'Resume or restart an unfinished draft', 'player', `${PF}/shell/chargen-persistence.js`, ['resume', 'start-fresh', 'start-over']),
   fn('navigate', 'Move between steps and steer the browser panels', 'player', `${PF}/shell/progression-shell.js`, ['next-step', 'previous-step', 'jump-step', 'card-action=true', 'commit-item', 'focus-item', 'toggle-progress-rail', 'toggle-summary-panel', 'toggle-utility-bar', 'reset-utility-filters', 'toggle-mentor', 'ask-mentor', 'close-dialog']),
-  fn('species', 'Choose species, variant and Near-Human traits', 'player', `${PF}/steps/species-step.js`, ['cmd-select-species', 'enter-near-human', 'select-species-*', 'reset-species-browser', 'toggle-species-*']),
+  fn('species', 'Choose species, variant and Near-Human traits', 'player', `${PF}/steps/species-step.js`, ['cmd-select-species', 'enter-near-human', 'confirm-near-human', 'back-to-species', 'select-species-*', 'reset-species-browser', 'toggle-species-*']),
   fn('attributes', 'Set ability scores', 'player', `${PF}/steps/attribute-step.js`, ['attribute-auto-assign', 'attribute-lock', 'roll-attributes']),
   fn('class', 'Choose a class', 'both', `${PF}/steps/class-step.js`, ['cmd-select-class']),
   fn('survey', 'Answer the mentor survey', 'player', `${PF}/steps/mentor-survey-step.js`, 'msurvey-*'),
