@@ -111,7 +111,7 @@ export class DroidSubtypeAdapter extends ProgressionSubtypeAdapter {
       // Degree and size context — used by downstream steps
       degree: defaultDegree,
       degreePackage: degreePackage,
-      size: actor?.system?.droidSize || 'medium',
+      size: actor?.system?.droidSize || '', // D5: the builder step applies the new-droid starting selection; unresolved is never defaulted here
       // Config consumed by rolling/array systems — keeps all droid rules data-driven
       attributeGenerationConfig: {
         abilityCount: 5,
@@ -209,7 +209,7 @@ export class DroidSubtypeAdapter extends ProgressionSubtypeAdapter {
 
     const droidBuild = session?.draftSelections?.droid || {};
     const degree = droidBuild.droidDegree || session?.droidContext?.degree || actor?.system?.droidDegree || '1st-degree';
-    const size = droidBuild.droidSize || session?.droidContext?.size || actor?.system?.droidSize || 'medium';
+    const size = droidBuild.droidSize || session?.droidContext?.size || actor?.system?.droidSize || '';
 
     projectedData.metadata = {
       ...(projectedData.metadata || {}),
@@ -256,7 +256,10 @@ export class DroidSubtypeAdapter extends ProgressionSubtypeAdapter {
     if (!mutationPlan.set) mutationPlan.set = {};
 
     const degree = droidBuild.droidDegree || '1st-degree';
-    const size = droidBuild.droidSize || 'medium';
+    const size = droidBuild.droidSize || '';
+    if (!size) {
+      throw new Error('Droid size is unresolved; choose a size before finalizing the droid build');
+    }
 
     // Write all droid identity and system fields.
     // These are NOT written anywhere in the base _compileMutationPlan path —

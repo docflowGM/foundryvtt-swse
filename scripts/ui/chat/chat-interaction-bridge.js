@@ -284,17 +284,25 @@ function findDamageApplicationReceipt(message, key) {
   }
 }
 
+// Returns true when the receipt was persisted, false when the (best-effort) write failed.
 async function recordDamageApplicationReceipt(message, key, receipt) {
   try {
     const existing = message?.getFlag?.('foundryvtt-swse', 'damageApplications');
     const receipts = Array.isArray(existing) ? existing : [];
-    await message?.setFlag?.('foundryvtt-swse', 'damageApplications', [...receipts, { key, ...receipt }]);
+    // A missing persistence method is a failed save, never a silent success (optional chaining would skip the write and still report true).
+    if (typeof message?.setFlag !== 'function') {
+      console.warn('[SWSE Chat] Damage application receipt could not be saved: the chat message has no setFlag (damage was still applied).');
+      return false;
+    }
+    await message.setFlag('foundryvtt-swse', 'damageApplications', [...receipts, { key, ...receipt }]);
+    return true;
   } catch (err) {
     // Best-effort: a failed receipt write must never undo the damage that
     // was already applied to the actor — it only means a future duplicate
     // click won't be caught, which is a lesser failure than losing the
     // player's already-applied damage.
     console.warn('[SWSE Chat] Failed to record damage application receipt (damage was still applied).', err);
+    return false;
   }
 }
 
@@ -398,22 +406,75 @@ async function handleApplyDamageButton(event, button, message) {
   }
 
   const weaponKey = button.dataset.weapon || button.dataset.weaponId || combatContext?.weaponId || null;
-  const receiptKey = damageApplicationReceiptKey(weaponKey, target?.id ?? (target ? null : 'selected'));
+
+  // P5C-RATCHET-AMEND-26 (FC-001): a receipt is written only after an application is confirmed applied.
+  // Applied = a non-null result whose success is not false. A null, thrown or success:false result stays retryable.
+  const wasApplied = (result) => !!result && typeof result === 'object' && result.success !== false;
+  const { DamageSystem } = await import('/systems/foundryvtt-swse/scripts/combat/damage-system.js');
+  const applySafely = async (actor) => {
+    try {
+      const result = await DamageSystem.applyPacketToActor(actor, packet);
+      return { result, ok: wasApplied(result) };
+    } catch (err) {
+      console.warn('[SWSE Chat] Damage application threw; no receipt written.', err);
+      return { result: null, ok: false };
+    }
+  };
+  const warnReceiptFailure = (names) => ui?.notifications?.warn?.(
+    `Damage was applied to ${names}, but the application record could not be saved. Damage may already have applied: the GM must check current HP and reconcile before retrying this button.`
+  );
+
+  if (!target) {
+    // Selected-token path: keyed by each actor's real uuid (linked and unlinked-synthetic actors are distinct).
+    const legacyKey = damageApplicationReceiptKey(weaponKey, 'selected');
+    if (findDamageApplicationReceipt(message, legacyKey)) {
+      ui?.notifications?.warn?.('Damage from this message was recorded by an older version that did not track which tokens were hit. Nothing was applied; the GM must reconcile it manually (adjust HP by hand if needed).');
+      return;
+    }
+    const controlled = Array.from(globalThis.canvas?.tokens?.controlled ?? []);
+    if (!controlled.length) {
+      ui?.notifications?.warn?.('Select at least one token to apply damage to.');
+      return;
+    }
+    const byUuid = new Map();
+    for (const token of controlled) {
+      const actor = token?.actor ?? null;
+      const uuid = actor?.uuid ?? null;
+      if (actor && uuid && !byUuid.has(uuid)) byUuid.set(uuid, actor);
+    }
+    const failed = [];
+    const unrecorded = [];
+    let skipped = 0;
+    for (const [uuid, actor] of byUuid) {
+      const key = `${legacyKey}:${uuid}`;
+      if (findDamageApplicationReceipt(message, key)) { skipped++; continue; }
+      const { ok } = await applySafely(actor);
+      if (!ok) { failed.push(actor.name ?? uuid); continue; }
+      const saved = await recordDamageApplicationReceipt(message, key, { targetId: actor.id ?? null, targetUuid: uuid, amount: packet.amount, appliedAt: Date.now() });
+      if (!saved) unrecorded.push(actor.name ?? uuid);
+    }
+    if (failed.length) ui?.notifications?.warn?.(`Damage could not be applied to: ${failed.join(', ')}. Those targets can be retried; successful applications were kept.`);
+    if (unrecorded.length) warnReceiptFailure(unrecorded.join(', '));
+    if (!byUuid.size) ui?.notifications?.warn?.('Selected tokens have no actor to apply damage to.');
+    else if (skipped === byUuid.size) ui?.notifications?.warn?.('Damage from this attack has already been applied to the selected targets. Roll a new attack/damage to apply more.');
+    return;
+  }
+
+  const receiptKey = damageApplicationReceiptKey(weaponKey, target.id);
   const existingReceipt = findDamageApplicationReceipt(message, receiptKey);
   if (existingReceipt) {
     ui?.notifications?.warn?.('Damage from this attack has already been applied to this target. Roll a new attack/damage to apply more.');
     return;
   }
 
-  const { DamageSystem } = await import('/systems/foundryvtt-swse/scripts/combat/damage-system.js');
   const hpBefore = Number(target?.system?.hp?.value);
-  let damageResult = null;
-  if (target) {
-    damageResult = await DamageSystem.applyPacketToActor(target, packet);
-  } else {
-    await DamageSystem.applyPacketToSelected(packet);
+  const { result: damageResult, ok: targetApplied } = await applySafely(target);
+  if (!targetApplied) {
+    ui?.notifications?.warn?.(`Damage could not be applied to ${target.name ?? 'the target'}. It was not recorded as applied and can be retried.`);
+    return;
   }
-  await recordDamageApplicationReceipt(message, receiptKey, { targetId: target?.id ?? null, amount: packet.amount, appliedAt: Date.now() });
+  const targetSaved = await recordDamageApplicationReceipt(message, receiptKey, { targetId: target.id ?? null, amount: packet.amount, appliedAt: Date.now() });
+  if (!targetSaved) warnReceiptFailure(target.name ?? 'the target');
 
   // Phase 5D-E: canonical special effects evaluated at attack time (CT riders, overwhelming stun) execute now, once per
   // message + target, through the existing CombatTargetEffectAdapter -> ActorEngine path. Damage is already applied and receipted.

@@ -194,10 +194,11 @@
     },
     {
       "path": "scripts/ui/chat/chat-interaction-bridge.js",
-      "sha256": "76b83633bd72be6e6250f0b40201814718fad5c7d7d81b3e972d1a78bb07cf9e",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
-      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
-      "reason": "Cutover 3 (e2c284b0a): the species reroll chat button is retired; species rerolls run inside the canonical skill check before the result is final."
+      "sha256": "516d6227564795242fb75ad9d6b0ec15e695fc27569a7d3db5a1fb60c5632b44",
+      "approvalRef": "P5C-RATCHET-AMEND-26",
+      "approvedBy": "project owner (amendment text and implementation approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-01",
+      "reason": "FC-001: Apply Damage writes a receipt only after the application is confirmed; failed applications stay retryable; selected tokens are keyed by actor uuid and deduplicated before applying; legacy selected-token receipts fail closed with a GM-reconciliation message; a receipt that cannot be saved (the write throws, or the message has no setFlag) warns that damage may already have applied and must be reconciled before retrying. FC-001 only; no damage calculation changes."
     },
     {
       "path": "scripts/combat/rolls/damage.js",
