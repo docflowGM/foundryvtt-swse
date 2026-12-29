@@ -1,4 +1,4 @@
-{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"6274d6d545f163a98a3a60c2aec6c1558770f279d902b0948b345c9b16f0db84","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":9008,"directories":693,"bytes":413774114},
+{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"d4984061ac7655953747363d81bf2580abba2b08e5e290fd55cc192c9fb02c6c","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":9007,"directories":693,"bytes":413774081},
 "files": [
 [".eslintrc.json",7823,"file","100644","231f59842bf0f86f61e3011c25d581fba9e3b376","repo-config","data","unreferenced"],
 [".gitattributes",1744,"file","100644","926d27fcd6d099e80dc94335a5e9c931543dfcc6","repo-config","configuration","unreferenced"],
@@ -3861,7 +3861,6 @@
 ["lang/ur.json",470208,"file","100644","da3b4d7281239908e1add4f6c4e179e9f10a9b1c","localization","localization","manifest-language"],
 ["lang/vi.json",469736,"file","100644","0d9dac4cc949ddd0050ba626cb0f97a2448dca22","localization","localization","manifest-language"],
 ["lang/zh-CN.json",465604,"file","100644","8b961c164cab7b4b348b22ef814e08fcd8ac4c94","localization","localization","manifest-language"],
-["node_modules",33,"symlink","120000","80861ead3f2c5d630613b3402b6c00c979e1920b","repo-config","other","unreferenced"],
 ["packs/armor-heavy.db",15787,"file","100644","12ed1013b5202d28de2066317ef1d23ba0c853f3","compendium-packs","compendium-source","manifest-pack-source"],
 ["packs/armor-light.db",36092,"file","100644","440ae997884e0121681f5be037ac989e883c0bfd","compendium-packs","compendium-source","manifest-pack-source"],
 ["packs/armor-medium.db",25309,"file","100644","f5972d52d1bc10851a4dcb8f5ecc2301c9c24322","compendium-packs","compendium-source","manifest-pack-source"],
@@ -9010,7 +9009,7 @@
 ["tools/weapon-damage-packet-smoke-test.mjs",10240,"file","100644","af2cfab098bd4c1758968cc952211c687a261306","combat","tool","node-tool"]
 ],
 "directories": [
-["",9008,413774114],
+["",9007,413774081],
 [".github",8,46077],
 [".github/workflows",7,43008],
 ["Config",2,1436],
