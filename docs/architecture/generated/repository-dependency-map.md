@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `72085d3416f73988…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `c7df3f4f8c263fed…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -52,7 +52,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| store-economy | 188 | infrastructure (28), actor-core (13), vehicles (12), ui-shell (8) | `scripts/engine/store/transaction-engine.js` (55)<br>`scripts/engine/store/ledger-service.js` (26)<br>`scripts/utils/credit-normalization.js` (18) | `docs/architecture/v2-contracts/B-STO-store-economy.md` |
+| store-economy | 190 | infrastructure (28), actor-core (13), vehicles (12), ui-shell (9) | `scripts/engine/store/transaction-engine.js` (55)<br>`scripts/engine/store/ledger-service.js` (26)<br>`scripts/utils/credit-normalization.js` (18) | `docs/architecture/v2-contracts/B-STO-store-economy.md` |
 
 ## Holopad, Holonet, chat and GM applications
 
