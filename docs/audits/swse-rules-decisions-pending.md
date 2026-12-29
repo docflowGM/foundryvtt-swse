@@ -6156,6 +6156,24 @@ Status: OPEN (engineering, protected contract).
 - Not changed: the protected `weapons-engine.js` still charges the point and re-checks the builder. A GM adjudication is no longer asked for or recorded for this ability.
 
 
+## DROID-SIZE-FAILCLOSED-SEMANTICS: size-dependent calculation with no size (registered 2026-12-29)
+
+| Field | Record |
+|---|---|
+| Decision ID | DROID-SIZE-FAILCLOSED-SEMANTICS |
+| Rules domain | Droids / combat size modifiers |
+| Feature | Size-dependent combat operations for the 23 stock droids with no published size, and any record with an unresolved size |
+| Source | Owner rulings 2026-12-29 (Store ruling, FC-028/FC-144 follow-up); no printed rule covers an unknown size |
+| Evidence | Fallback inventory in docs/audits/post-1294/droid-size-followup-fc028-fc144.md, section 3 |
+| Confirmed behavior | No size is invented; size-dependent operations fail closed; a GM may determine a size, recorded as a GM override |
+| Unresolved question | For an attack size modifier, damage threshold size modifier, grapple size comparison, scale and the dual-wield light check with no size: does the operation refuse until the GM resolves the size, or proceed with no size modifier? |
+| Options | None from a book |
+| Recommended ruling | None |
+| Implementation impact | Protected combat readers (Amendment C) and house-rule flanking are not changed |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | Blank |
+
 ## SW-FREE-OFFTURN-001: Second Wind whose rule-supplied cost is not swift, taken off the character's own turn (registered 2026-12-29, FC-085 / P5C-RATCHET-AMEND-27)
 
 | Field | Record |

@@ -17,6 +17,7 @@
 import { calculateCarryingCapacity } from "/systems/foundryvtt-swse/scripts/utils/math-utils.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 import { isArmorItemEquipped, isEnergyShieldItem, resolveArmorData, actorHasArmorProficiencyForArmor } from "/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js";
+import { normalizeDroidSizeOrNull } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-rules.js";
 import { alternateMovementModes } from "/systems/foundryvtt-swse/scripts/species/species-movement.js";
 
 /** Skills a heavy load penalizes (-10), Core p. 140. */
@@ -36,7 +37,10 @@ export class EncumbranceEngine {
 
     const totalWeight = this._calculateTotalWeight(actor);
     const strength = Number(SchemaAdapters.getAbilityScore(actor, 'str')) || 10;
-    const size = actor.system.size || 'medium';
+    // FC-028/FC-144: no size, no capacity. An unresolved size is never treated as Medium. Capacity, load category and the
+    // heavy-load penalties are not computed; the state says so. (Per-operation semantics: DROID-SIZE-FAILCLOSED-SEMANTICS.)
+    const size = normalizeDroidSizeOrNull(actor.system.size);
+    if (!size) return this._sizeUnresolvedEncumbranceState(totalWeight, strength);
     const capacity = calculateCarryingCapacity(strength, size);
     const loadCategory = this._determineLoadCategory(totalWeight, capacity);
     const heavyOrWorse = loadCategory === 'heavy' || loadCategory === 'overloaded' || loadCategory === 'beyond';
@@ -177,6 +181,19 @@ export class EncumbranceEngine {
    * Default encumbrance state (used when actor data unavailable)
    * @private
    */
+  static _sizeUnresolvedEncumbranceState(totalWeight = 0, strength = 10) {
+    return {
+      ...this._defaultEncumbranceState(),
+      label: 'Size Unresolved',
+      sizeUnresolved: true,
+      totalWeight,
+      strength,
+      heavyThreshold: null, normalLift: null, strainedLift: null,
+      lightLoad: null, mediumLoad: null, heavyLoad: null, overloadThreshold: null,
+      capacity: null
+    };
+  }
+
   static _defaultEncumbranceState() {
     return {
       state: 'light', label: 'Normal Load', totalWeight: 0, strength: 10,

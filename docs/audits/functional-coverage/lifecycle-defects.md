@@ -701,7 +701,7 @@ P1 · Droid Garage · VALIDATION · BEHAVIORALLY_REPRODUCED
 - **Source:** `scripts/domain/droids/droid-component-prerequisites.js:84`, `scripts/domain/droids/droid-installation-eligibility.js:64`, `scripts/apps/customization/customization-bay-app.js:712`, `packs/droids.db`
 - **How to repeat:** GM opens a Viper probe droid: the Combat tab offers only an unarmed attack. In the Garage all 108 Install buttons are disabled with no explanation.
 - **Known before:** Related to [FC-007](#fc-007) and [FC-008](#fc-008). DROID-RD-002 is an open rules question.
-- **Reaches:** functions EQP-draw, DRD-customize, DRD-integrated; activities J-03, J-14, J-18, J-44; routes C-15, C-16, C-17, C-25, C-26, C-44
+- **Reaches:** functions EQP-draw, DRD-size-override, DRD-customize, DRD-integrated; activities J-03, J-14, J-18, J-44; routes C-15, C-16, C-17, C-25, C-26, C-44
 - **Related:** [FC-007](#fc-007), [FC-008](#fc-008). Similar cause: [FC-024](#fc-024), [FC-032](#fc-032), [FC-089](#fc-089), [FC-111](#fc-111), [FC-125](#fc-125), [FC-127](#fc-127), [FC-132](#fc-132), [FC-144](#fc-144). Cause group: RC-8
 - **Proposed direction (not approved):** WS-5. Source the sizes, then finish [FC-007](#fc-007) and [FC-008](#fc-008). Show the blocking reason on the disabled button now. Needs an owner decision.
 - **Still to verify:** Live test 20.
@@ -2905,7 +2905,7 @@ P2 · Droid Garage · RULES RESOLUTION · BEHAVIORALLY_REPRODUCED
 - **Cause:** CONFIRMED ROOT CAUSE: the step that prepares stock droids falls back to Medium.
 - **Source:** `scripts/domain/droids/stock-droid-normalizer.js:113`, `scripts/domain/droids/stock-droid-normalizer.js:289`, `scripts/engine/import/stock-droid-importer-engine.js:202`
 - **How to repeat:** Buy an astromech and look at its size.
-- **Reaches:** functions none recorded; activities none recorded
+- **Reaches:** functions DRD-size-override; activities none recorded
 - **Related:** [FC-028](#fc-028). Similar cause: [FC-024](#fc-024), [FC-028](#fc-028), [FC-032](#fc-032), [FC-089](#fc-089), [FC-111](#fc-111), [FC-125](#fc-125), [FC-127](#fc-127), [FC-132](#fc-132). Cause group: RC-15
 - **Proposed direction (not approved):** WS-5. Add sourced sizes to the records, and stop saving a guess as fact.
 - **Still to verify:** Dragging a droid from the compendium does the opposite: the Garage sees no size and offers nothing ([FC-028](#fc-028)). The other 81 have no size evidence matched here. One conflict: the Viper probe droid is Large in the census (Core p. 202) and Medium in its own text. Live test 20.
