@@ -29,3 +29,6 @@ Grapple actions, the Unarmed Strike entry on character and droid sheets, dual-wi
 
 ## 5. Governance
 Seven exception entries (new, previous = baseline hash), approvalRef AMEND-31, label `phase-5c-ratchet-baseline-update` and code-owner review by Doc, separate merge approval. No overlap with the wave's amendments 27-29 files (`derived-calculator.js` is deliberately left for part 2).
+
+## 6. Finding: the flanking house-rule module has no runtime importer
+`scripts/houserules/houserule-flanking.js` is listed by the architecture census as an unreferenced module (no static importer, runtime or test). The change in section 1 is correct but may not run today. Whether it is loaded dynamically, or the optional flanking rule is simply not wired in, is an open architecture question; per the orphan-preservation policy it is neither deleted nor reconnected here. Its test is a source assertion for the same reason (importing it from a test moves it to the test-only class and trips the ratchet).

@@ -11,7 +11,7 @@ const { GrappleLegalityEngine } = await import('/systems/foundryvtt-swse/scripts
 const { buildVirtualUnarmedWeapon, buildUnarmedAttackContext, getUnarmedDamage } = await import('/systems/foundryvtt-swse/scripts/engine/combat/unarmed-attack-helper.js');
 const { isLightWeaponForActor } = await import('/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js');
 const { isTwoHandedWeapon } = await import('/systems/foundryvtt-swse/scripts/combat/utils/combat-utils.js');
-const { FlankingMechanics } = await import('/systems/foundryvtt-swse/scripts/houserules/houserule-flanking.js');
+import fs from 'node:fs';
 const { DROID_SIZE_UNRESOLVED_NOTICE } = await import('/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js');
 
 const actor = (id, system = {}, extra = {}) => ({ id, name: id, type: 'npc', system, items: [], ...extra });
@@ -67,10 +67,14 @@ test('two-handed by size: with no recorded wielder size no size comparison is ma
   assert.equal(isTwoHandedWeapon(big, actor('b', {})), false, 'unknown wielder size: not decided by size');
 });
 
-test('flanking house rule: unknown sizes are never "the same size"; an unresolved target is not flanked and the GM is told', () => {
-  assert.equal(FlankingMechanics._isSameSize({ actor: actor('a', {}) }, actor('b', {})), false);
-  assert.equal(FlankingMechanics._isSameSize({ actor: actor('a', { size: 'medium' }) }, actor('b', { size: 'medium' })), true);
-  assert.equal(FlankingMechanics._isSameSize({ actor: actor('a', { size: 'medium' }) }, actor('b', { size: 'large' })), false);
+test('flanking house rule (static): reads the strict size reader, no Medium default, unknown never "the same size"', () => {
+  // houserule-flanking.js has no runtime importer (the architecture census lists it as an unreferenced module), so importing it from a test would
+  // change its census class and trip the architecture ratchet. The behavior is therefore asserted on its source.
+  const src = fs.readFileSync(new URL('../scripts/houserules/houserule-flanking.js', import.meta.url), 'utf8');
+  assert.match(src, /resolveActorSizeOrNull\(target\.actor\)/);
+  assert.match(src, /size1 !== null && size1 === size2/);
+  assert.ok(!/traits\?\.size \|\| 'medium'/.test(src), 'no Medium default left');
+  assert.match(src, /DROID_SIZE_UNRESOLVED_NOTICE/);
 });
 
 test('damage threshold: an unsized creature gets no automatic threshold check or condition-track shift; sized creatures are unchanged', async () => {
