@@ -92,3 +92,6 @@ Order is unchanged from your sheet `post-1294/foundry-probe-sheet-new6-wp41.md`:
 1. **Part A (first gate):** P1, P1b, P2, P2b-f. Bring raw console results for classification before Part B.
 2. Part B P5/P6 sender identity. Part C PX-1, PX-2, PX-2C, PX-5. Part D P8, PX-3. Part E P9, PX-6, P10. Part F strict vs normal (localhost and network address). All keep two GMs; transaction probes report EXCLUSION WORKS / FAILURE DETECTED AND RECOVERED / CORRECTNESS UNPROVEN.
 3. Part G, Wave 1 and 2 live checks, plus: FC-114 (L3) active effects once after reload and Refresh; FC-099 reproduction; FC-007/016 temp HP, Destiny, background controls render and save; FC-107 Biography survives reload; four actor-type sheets render; Allies/Mentor refresh when another client edits.
+
+## Addendum 2026-12-29 (after wave 20 merges through main c568240e)
+Totals recomputed from `reconciliation-ledger.json`: RESOLVED_LIVE 0, RESOLVED_OFFLINE 51, PARTIALLY_RESOLVED 10, OPEN 1 (FC-001, implementation is unmerged PR #1333), BLOCKED 59, UNPROVEN 2 (FC-034, FC-099), INTENTIONALLY_DEFERRED 23 = 146. Baseline above (39/5/21/55/3/23) is preserved as the earlier state. All 12 newly resolved rows have offline tests only; none is live-certified. FC-063 remains blocked on WP-23 (PR #1302 does not resolve it).
