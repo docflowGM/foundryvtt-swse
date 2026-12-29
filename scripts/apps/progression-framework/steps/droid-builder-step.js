@@ -335,11 +335,18 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
       ? JSON.parse(JSON.stringify(existingSystems))
       : {};
 
+    // The actor schema seeds empty placeholder slots (e.g. locomotion { name: '', speed: 0 },
+    // processor { name: '', slotKey }) with NO component identity. A placeholder is not an
+    // installed component: it can never be quoted, so letting it override the chassis baseline
+    // left the quote permanently BLOCKED and Droid Systems unable to complete (FC-051).
+    const hasIdentity = entry => !!entry && typeof entry === 'object'
+      && typeof entry.id === 'string' && entry.id.trim() !== '';
+
     const merged = {
       ...defaults,
       ...existing,
-      locomotion: existing.locomotion || defaults.locomotion || null,
-      processor: existing.processor || defaults.processor || null,
+      locomotion: (hasIdentity(existing.locomotion) ? existing.locomotion : null) || defaults.locomotion || null,
+      processor: (hasIdentity(existing.processor) ? existing.processor : null) || defaults.processor || null,
       appendages: Array.isArray(existing.appendages) && existing.appendages.length > 0
         ? existing.appendages
         : (defaults.appendages || []),

@@ -20,7 +20,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 5 test files run its authority, 2 only read its source |
+| Evidence | Level 3, INTEGRATION. 7 test files run its authority, 2 only read its source |
 | Still open | With no GM connected a call is lost. The alert counter is stale. |
 | Findings | FC-097, FC-098 |
 
@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | A second click did nothing more |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 30 test files run its authority, 5 only read its source |
+| Evidence | Level 3, INTEGRATION. 32 test files run its authority, 5 only read its source |
 | Still open | Player to GM impossible. Accepting with no GM connected is silently lost. The ship list in the offer form is empty today. The seller keeps control of a traded ship. |
 | Findings | FC-026, FC-044, FC-097, FC-117 |
 
@@ -60,7 +60,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 5 test files run its authority, 2 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 7 test files run its authority, 2 only read its source |
 | Still open | The player gets no way to read it. |
 | Findings | FC-058 |
 
@@ -151,7 +151,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Who | Player |
 | Way in | `data-action=open-mentor`, `data-mentor-ui-action=close-topics`, `data-mentor-ui-action=open-topics`, `data-mentor-ui-action=roster` |
 | Drawn in | `templates/actors/character/v2-concept/partials/frame/header-block.hbs`, `templates/shell/partials/surface-mentor.hbs` |
-| Handled by | `scripts/sheets/v2/character-like-sheet.js` |
+| Handled by | `scripts/sheets/v2/character-like-sheet.js`, `scripts/ui/shell/surface-route-patches.js` |
 | Carried out by | `scripts/ui/shell/MentorSurfaceService.js` |
 | Needs | A mentor |
 | Changes | None |
@@ -160,7 +160,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Close the drawer (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 0 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 1 only read its source |
 | Still open | Mentor chat window opens empty. |
 | Findings | FC-006, FC-057 |
 
