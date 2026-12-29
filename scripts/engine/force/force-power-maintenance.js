@@ -1,3 +1,4 @@
+import { formatVsDc } from "/systems/foundryvtt-swse/scripts/chat/dc-label.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { ForcePowerEffectsEngine } from "/systems/foundryvtt-swse/scripts/engine/force/force-power-effects-engine.js";
@@ -299,7 +300,7 @@ export const ForcePowerMaintenance = {
     if (verb === 'concentration') {
       const total = await rollUseTheForce(actor, `Concentration: ${record.powerName}`);
       const out = await this.resolveConcentration(actor, instanceId, { damage, total });
-      await postCard(actor, `<p class="swse-maintained-power__result">${escapeHtml(record.powerName)}: Use the Force ${total} vs DC ${out.dc ?? '?'} - ${out.held ? 'still maintained' : out.held === null ? 'rules deferred' : 'ends'}</p>`);
+      await postCard(actor, `<p class="swse-maintained-power__result">${escapeHtml(record.powerName)}: Use the Force ${total}${formatVsDc(out.dc, { applies: true })} - ${out.held ? 'still maintained' : out.held === null ? 'rules deferred' : 'ends'}</p>`);
       return out;
     }
     return { ok: false, reason: 'unknown-control' };
