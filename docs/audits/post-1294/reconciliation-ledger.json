@@ -1,0 +1,2756 @@
+{
+ "baseline": "origin/main 39fc9f5038ea9b476665fbccd2e6b2c383c93e53",
+ "auditedCommit": "ffddb35",
+ "findings": [
+  {
+   "id": "FC-001",
+   "severity": "P0",
+   "auditEvidence": "reproduced",
+   "title": "A failed \"Apply Damage\" click locks that damage for everyone",
+   "rootCauses": [
+    "RC-6",
+    "RC-15"
+   ],
+   "workPackage": "WP-03 Damage receipt and spend-after-effect order",
+   "protectedPath": true,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "source: chat-interaction-bridge.js still calls recordDamageApplicationReceipt unconditionally after applyPacketToActor/Selected",
+   "note": "Verified still present on main 39fc9f50. FC-001 draft amendment exists; protected files (chat-interaction-bridge, damage-system).",
+   "dependency": "AMEND (protected)",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-002",
+   "severity": "P0",
+   "auditEvidence": "traced",
+   "title": "Players cannot draw, stow or ready a weapon, so they cannot attack with it",
+   "rootCauses": [
+    "RC-1"
+   ],
+   "workPackage": "WP-41 Authenticated GM-intent route",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Player-to-GM request route. WP-41; carrier choice gated on probes P5/P6 and WP-23.",
+   "dependency": "WP-41",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-003",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Player actions that change someone else's actor have no GM relay",
+   "rootCauses": [
+    "RC-1"
+   ],
+   "workPackage": "WP-41 Authenticated GM-intent route",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Player-to-GM request route. WP-41; carrier choice gated on probes P5/P6 and WP-23.",
+   "dependency": "WP-41",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-004",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Two choices of a visible world setting block level-up when no sheet is open",
+   "rootCauses": [
+    "RC-5"
+   ],
+   "workPackage": "WP-05 Level-up entry dispatch and rollout cleanup",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1296 a1a1236b",
+   "evidence": "executes production code (tests/wp05)",
+   "note": "Level Up opens without a sheet; dead rollout modes retired.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-005",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "The Token HUD Combat Action Browser fails on every action",
+   "rootCauses": [
+    "RC-9",
+    "RC-12"
+   ],
+   "workPackage": "WP-25 Combat tab dispatch",
+   "protectedPath": false,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Combat tab dispatch (WP-25); sheet-only part is unprotected and could be done, protected part needs amendment.",
+   "dependency": "AMEND (partly protected)",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-006",
+   "severity": "P1",
+   "auditEvidence": "traced",
+   "title": "Eight buttons in the Mentor app do nothing",
+   "rootCauses": [
+    "RC-4",
+    "RC-6"
+   ],
+   "workPackage": "WP-29 Restore lost sheet and Mentor controls",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1316 e4a2f56d",
+   "evidence": "executes production code (tests/shell-mentor-and-directory-controls)",
+   "note": "Mentor, droid conversion, directory controls restored.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-007",
+   "severity": "P1",
+   "auditEvidence": "traced",
+   "title": "Converting a stock droid to a playable droid has no button",
+   "rootCauses": [
+    "RC-2"
+   ],
+   "workPackage": "WP-29 Restore lost sheet and Mentor controls",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1316 e4a2f56d",
+   "evidence": "executes production code (tests/shell-mentor-and-directory-controls)",
+   "note": "Mentor, droid conversion, directory controls restored.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-008",
+   "severity": "P1",
+   "auditEvidence": "traced",
+   "title": "Natural weapons and integrated weapon items can never attack",
+   "rootCauses": [],
+   "workPackage": "WP-48 Rule-decision-blocked equipment",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Equipment rules (D9) or ModifierEngine amendment (protected); rules decisions belong to owner. 040 sits in WP-20 with 122/060.",
+   "dependency": "D9 rulings",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-009",
+   "severity": "P1",
+   "auditEvidence": "traced",
+   "title": "Destiny Points cannot be spent for most of their effects",
+   "rootCauses": [
+    "RC-2",
+    "RC-3"
+   ],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-010",
+   "severity": "P1",
+   "auditEvidence": "traced",
+   "title": "Players cannot open the Atlas",
+   "rootCauses": [
+    "RC-4"
+   ],
+   "workPackage": "WP-40 Atlas player entry",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Player Atlas tile gated on NEW-6 confidentiality stance and probes P1/P2.",
+   "dependency": "NEW-6",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-011",
+   "severity": "P2",
+   "auditEvidence": "traced",
+   "title": "Most Force techniques and all Force secrets are text only",
+   "rootCauses": [],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-012",
+   "severity": "P2",
+   "auditEvidence": "traced",
+   "title": "Sith Poison never recurs when a Force Point is spent",
+   "rootCauses": [
+    "RC-3",
+    "RC-13"
+   ],
+   "workPackage": "WP-28 Force Point spent event",
+   "protectedPath": true,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-013",
+   "severity": "P2",
+   "auditEvidence": "traced",
+   "title": "The \"Feint Skill\" house rule has no effect",
+   "rootCauses": [
+    "RC-3"
+   ],
+   "workPackage": "WP-47 House rule and setting honesty",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "House-rule honesty: implement or stop offering (D13).",
+   "dependency": "D13",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-014",
+   "severity": "P2",
+   "auditEvidence": "traced",
+   "title": "Other house rules that nothing reads",
+   "rootCauses": [
+    "RC-5",
+    "RC-13"
+   ],
+   "workPackage": "WP-47 House rule and setting honesty",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "House-rule honesty: implement or stop offering (D13).",
+   "dependency": "D13",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-015",
+   "severity": "P2",
+   "auditEvidence": "traced",
+   "title": "Visible settings with no effect",
+   "rootCauses": [
+    "RC-5",
+    "RC-13"
+   ],
+   "workPackage": "WP-47 House rule and setting honesty",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "House-rule honesty: implement or stop offering (D13).",
+   "dependency": "D13",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-016",
+   "severity": "P2",
+   "auditEvidence": "traced",
+   "title": "Character sheet controls lost in the redesign",
+   "rootCauses": [
+    "RC-2"
+   ],
+   "workPackage": "WP-29 Restore lost sheet and Mentor controls",
+   "protectedPath": false,
+   "status": "PARTIALLY_RESOLVED",
+   "fixingPRs": "#1316 e4a2f56d; #1321 6c726d0b",
+   "evidence": "executes production code",
+   "note": "Languages and feat-choice reopen restored. Temp HP, Destiny Points, change-background were read from templates only (not confirmed rendering/saving).",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-017",
+   "severity": "P2",
+   "auditEvidence": "traced",
+   "title": "Most chat commands are announced but unavailable",
+   "rootCauses": [],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-018",
+   "severity": "P2",
+   "auditEvidence": "traced",
+   "title": "The vehicle importer has no launcher",
+   "rootCauses": [
+    "RC-4"
+   ],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-019",
+   "severity": "P3",
+   "auditEvidence": "traced",
+   "title": "Older apps with no launcher",
+   "rootCauses": [
+    "RC-4"
+   ],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-020",
+   "severity": "P3",
+   "auditEvidence": "traced",
+   "title": "Credit grants post no chat receipt",
+   "rootCauses": [
+    "RC-3"
+   ],
+   "workPackage": "WP-30 Messenger and notice fixes",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Doc ruling 2026-12-28 18:33Z",
+   "evidence": "n/a",
+   "note": "Not a defect per owner ruling. Optional cleanup of unused swseCreditGrantComplete listener not authorized.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-021",
+   "severity": "P3",
+   "auditEvidence": "traced",
+   "title": "Store Dashboard filters and column sorting do nothing",
+   "rootCauses": [
+    "RC-4",
+    "RC-6"
+   ],
+   "workPackage": "WP-32 Store launcher consolidation",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Store routing needs D8.1 (retire older Store).",
+   "dependency": "D8",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-022",
+   "severity": "P3",
+   "auditEvidence": "traced",
+   "title": "Mentor and combat advice wait for events that never come",
+   "rootCauses": [
+    "RC-3"
+   ],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-023",
+   "severity": "P3",
+   "auditEvidence": "traced",
+   "title": "The Customization Bay cannot save a draft, ask for approval or send a quote",
+   "rootCauses": [],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-024",
+   "severity": "P0",
+   "auditEvidence": "reproduced",
+   "title": "No published NPC can draw or fire its weapons, even for the GM",
+   "rootCauses": [
+    "RC-8"
+   ],
+   "workPackage": "WP-04 Published NPC weapon reader",
+   "protectedPath": false,
+   "status": "PARTIALLY_RESOLVED",
+   "fixingPRs": "#1304 a92086f1; #1319 cca63e81",
+   "evidence": "executes production code (tests/fc024, eq1)",
+   "note": "Weapon-readiness species fallback + 22 species records repaired. 22 malformed species records and the wider EQ-1 population remain unrepaired by design.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-025",
+   "severity": "P0",
+   "auditEvidence": "reproduced",
+   "title": "Player requests for GM approval never reach the GM",
+   "rootCauses": [
+    "RC-1"
+   ],
+   "workPackage": "WP-41 Authenticated GM-intent route",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Player-to-GM request route. WP-41; carrier choice gated on probes P5/P6 and WP-23.",
+   "dependency": "WP-41",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-026",
+   "severity": "P0",
+   "auditEvidence": "reproduced",
+   "title": "The sheet drops anything its data mentions twice, so buttons and lists vanish",
+   "rootCauses": [
+    "RC-7"
+   ],
+   "workPackage": "WP-09 Render-context sanitizer",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1299 5f8ef0cb",
+   "evidence": "executes production code (tests/shell-wp09)",
+   "note": "Sanitizer drops only true cycles.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-027",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Players cannot finish anything that creates an actor: buying a droid, building a follower",
+   "rootCauses": [
+    "RC-1"
+   ],
+   "workPackage": "WP-41 Authenticated GM-intent route",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Player-to-GM request route. WP-41; carrier choice gated on probes P5/P6 and WP-23.",
+   "dependency": "WP-41",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-028",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Published droids have no size, no usable weapons and no installable systems",
+   "rootCauses": [
+    "RC-8"
+   ],
+   "workPackage": "WP-35 Droid sizes and creation lane",
+   "protectedPath": false,
+   "status": "PARTIALLY_RESOLVED",
+   "fixingPRs": "#1323 39fc9f50",
+   "evidence": "executes production code (tests/stock-droid-size-sourcing)",
+   "note": "171/194 stock droids sized from books; 23 stay unresolved and fail closed per Doc. NOT done: Store/sheet \"Size Unresolved\" disclosure, GM override record, EncumbranceEngine medium fallback (protected-adjacent). Store may still guess Medium until follow-up.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-029",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "A player's damaging Force power is spent but the target takes nothing",
+   "rootCauses": [
+    "RC-1"
+   ],
+   "workPackage": "WP-03 Damage receipt and spend-after-effect order",
+   "protectedPath": true,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "source: chat-interaction-bridge.js still calls recordDamageApplicationReceipt unconditionally after applyPacketToActor/Selected",
+   "note": "Verified still present on main 39fc9f50. FC-001 draft amendment exists; protected files (chat-interaction-bridge, damage-system).",
+   "dependency": "AMEND (protected)",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-030",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Vehicle turn, order, maneuver, power and repair buttons do nothing when their house rule is off",
+   "rootCauses": [
+    "RC-10"
+   ],
+   "workPackage": "WP-50 Triage of two findings no group analysed",
+   "protectedPath": false,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Open on audit baseline; not re-traced on current main. Fix path touches protected combat/roll/derived files or needs live-first confirmation (see WP).",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-031",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "The Shipyard refuses published ships with a raw error code",
+   "rootCauses": [
+    "RC-9"
+   ],
+   "workPackage": "WP-21 Shipyard routed to VehicleInstallationService",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Shipyard/vehicle path (WP-21/22/45) needs D12 decisions; combat routes protected.",
+   "dependency": "D12",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-032",
+   "severity": "P2",
+   "auditEvidence": "suspected",
+   "title": "Save on a published vehicle may be refused as hit point drift",
+   "rootCauses": [
+    "RC-8"
+   ],
+   "workPackage": "WP-22 Published vehicle save and hit point SSOT",
+   "protectedPath": false,
+   "status": "UNPROVEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Audit evidence was \"suspected\"; not reproduced.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-033",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Many Combat tab actions fail or roll something unrelated",
+   "rootCauses": [
+    "RC-10"
+   ],
+   "workPackage": "WP-25 Combat tab dispatch",
+   "protectedPath": false,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Combat tab dispatch (WP-25); sheet-only part is unprotected and could be done, protected part needs amendment.",
+   "dependency": "AMEND (partly protected)",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-034",
+   "severity": "P1",
+   "auditEvidence": "suspected",
+   "title": "Activating a combat feature uses a Foundry call that no longer exists",
+   "rootCauses": [
+    "RC-11",
+    "RC-12"
+   ],
+   "workPackage": "WP-49 Live-first v13 API items",
+   "protectedPath": false,
+   "status": "UNPROVEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "WP-49 live-first v13 API item.",
+   "dependency": "live",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-035",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "The NPC sheet header shows an empty name field",
+   "rootCauses": [
+    "RC-7"
+   ],
+   "workPackage": "WP-11 Template variables (Biography first)",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1301 10f8075d",
+   "evidence": "source-text assertions only (tests/shell-wp11)",
+   "note": "Template variables now supplied. PR body: FC-128 cause was probable. Rendering unproven.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-036",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "The theme picker cannot open",
+   "rootCauses": [
+    "RC-11"
+   ],
+   "workPackage": "WP-08 AppV2 declaration sweep",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1309 60980571",
+   "evidence": "static checker (tests/wp08 + check-appv2-declarations)",
+   "note": "21 windows given PARTS; Import NPC dialogs rebuilt. Static proof of declaration, not of rendering.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-037",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "When a multi-step change fails, the undo fails too",
+   "rootCauses": [
+    "RC-1"
+   ],
+   "workPackage": "WP-23 Mutation safety core (rollback, payload shape, per-actor queue)",
+   "protectedPath": true,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Mutation-safety root cause (rollback, payload shape, per-actor queue, pending-settlement). WP-23/24 design only; implementation unauthorized pending live probes.",
+   "dependency": "WP-23",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-038",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "The GM Store screen crashes after the first sale",
+   "rootCauses": [
+    "RC-11",
+    "RC-16"
+   ],
+   "workPackage": "WP-01 Dead references and template helper sweep",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1308 aef45f17",
+   "evidence": "executes production code (tests/wp01)",
+   "note": "Helper/undefined-name fixes; no-undef and helper CI checks baselined (44 known entries remain).",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-039",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "GM Approvals says the queue is clear while a sale waits",
+   "rootCauses": [
+    "RC-10"
+   ],
+   "workPackage": "WP-41 Authenticated GM-intent route",
+   "protectedPath": false,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Open on audit baseline; not re-traced on current main.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-040",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "The Workbench reports success when nothing was chosen",
+   "rootCauses": [
+    "RC-10",
+    "RC-15"
+   ],
+   "workPackage": "WP-20 Workbench commits through CustomizationWorkflow",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Equipment rules (D9) or ModifierEngine amendment (protected); rules decisions belong to owner. 040 sits in WP-20 with 122/060.",
+   "dependency": "D9 rulings",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-041",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Vehicles are listed in the Store but cannot be bought",
+   "rootCauses": [
+    "RC-10"
+   ],
+   "workPackage": "WP-44 Vehicle purchase diagnosis",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Vehicle purchase: whose credits is a D8 decision.",
+   "dependency": "D8",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-042",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Two different Stores open depending on the button",
+   "rootCauses": [
+    "RC-9"
+   ],
+   "workPackage": "WP-32 Store launcher consolidation",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Store routing needs D8.1 (retire older Store).",
+   "dependency": "D8",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-043",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Followers are treated as unfinished characters on Home",
+   "rootCauses": [
+    "RC-9"
+   ],
+   "workPackage": "WP-38 NPC and follower creation lanes",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "#1322 untouched",
+   "evidence": "n/a",
+   "note": "Followers lane undecided by owner (D11 part 2).",
+   "dependency": "D11",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-044",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Players cannot send credits to the GM or an NPC",
+   "rootCauses": [
+    "RC-10"
+   ],
+   "workPackage": "WP-30 Messenger and notice fixes",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Doc deferral (Wave 2 scope)",
+   "evidence": "n/a",
+   "note": "Deferred by owner; 044/065 await NEW-6, others unscheduled.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-045",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "GM rest buttons heal nobody by default",
+   "rootCauses": [
+    "RC-10"
+   ],
+   "workPackage": "WP-30 Messenger and notice fixes",
+   "protectedPath": false,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Open on audit baseline; not re-traced on current main.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-046",
+   "severity": "P3",
+   "auditEvidence": "reproduced",
+   "title": "Placeholder text reaches players",
+   "rootCauses": [
+    "RC-10"
+   ],
+   "workPackage": "WP-34 Progression leaf defects",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Doc deferral (Wave 2 scope)",
+   "evidence": "n/a",
+   "note": "Deferred by owner; 044/065 await NEW-6, others unscheduled.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-047",
+   "severity": "P3",
+   "auditEvidence": "reproduced",
+   "title": "A feat can be picked that has no legal choice to finish it",
+   "rootCauses": [
+    "RC-10"
+   ],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-048",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "A player cannot recover Force powers by resting, and cannot ask for it",
+   "rootCauses": [
+    "RC-1"
+   ],
+   "workPackage": "WP-41 Authenticated GM-intent route",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Player-to-GM request route. WP-41; carrier choice gated on probes P5/P6 and WP-23.",
+   "dependency": "WP-41",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-049",
+   "severity": "P3",
+   "auditEvidence": "suspected",
+   "title": "The sidebar Store with no actor always says a purchase is in progress",
+   "rootCauses": [
+    "RC-10"
+   ],
+   "workPackage": "WP-32 Store launcher consolidation",
+   "protectedPath": false,
+   "status": "UNPROVEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Audit evidence was \"suspected\"; not reproduced.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-050",
+   "severity": "P2",
+   "auditEvidence": "traced",
+   "title": "The actor directory never gets its NPC creation buttons",
+   "rootCauses": [
+    "RC-14"
+   ],
+   "workPackage": "WP-29 Restore lost sheet and Mentor controls",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1316 e4a2f56d",
+   "evidence": "executes production code (tests/shell-mentor-and-directory-controls)",
+   "note": "Mentor, droid conversion, directory controls restored.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-051",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Droid character creation stops at Droid Systems",
+   "rootCauses": [],
+   "workPackage": "WP-35 Droid sizes and creation lane",
+   "protectedPath": false,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Droid creation stops at Droid Systems; PR #1323 explicitly did NOT clear it.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-052",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "The NPC character creation tile runs the whole heroic creation and then cannot finish",
+   "rootCauses": [],
+   "workPackage": "WP-38 NPC and follower creation lanes",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1322 aef2561d",
+   "evidence": "tests/npc-creation-entry-route (shim-loaded) and npc-v2-convergence",
+   "note": "NPC creation uses one entry resolver, never heroic lane. Followers (FC-043) untouched.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-053",
+   "severity": "P3",
+   "auditEvidence": "reproduced",
+   "title": "Roll cards show \"DC null\", \"DC ?\" and raw markup",
+   "rootCauses": [
+    "RC-10"
+   ],
+   "workPackage": "WP-27 Rolls and game.swse.utils",
+   "protectedPath": false,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "WP-27; 093 and 053 are in unprotected files, 087 in protected scripts/rolls/**.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-054",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "A player cannot recover starship maneuvers by resting",
+   "rootCauses": [
+    "RC-1"
+   ],
+   "workPackage": "WP-41 Authenticated GM-intent route",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Player-to-GM request route. WP-41; carrier choice gated on probes P5/P6 and WP-23.",
+   "dependency": "WP-41",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-055",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "The maneuver picker accepts more maneuvers than allowed",
+   "rootCauses": [],
+   "workPackage": "WP-34 Progression leaf defects",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Doc deferral (Wave 2 scope)",
+   "evidence": "n/a",
+   "note": "Deferred by owner; 044/065 await NEW-6, others unscheduled.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-056",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Sabacc locks up after a player stands or passes",
+   "rootCauses": [],
+   "workPackage": "WP-43 Game stakes",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Game stakes need WP-41/WP-23; Sabacc lock (056) grouped with it.",
+   "dependency": "WP-41/23",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-057",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Several windows open empty",
+   "rootCauses": [
+    "RC-11"
+   ],
+   "workPackage": "WP-08 AppV2 declaration sweep",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1309 60980571",
+   "evidence": "static checker (tests/wp08 + check-appv2-declarations)",
+   "note": "21 windows given PARTS; Import NPC dialogs rebuilt. Static proof of declaration, not of rendering.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-058",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "A player cannot read a secret note",
+   "rootCauses": [],
+   "workPackage": "WP-30 Messenger and notice fixes",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1317 c5d43503",
+   "evidence": "executes production code (tests/holonet-secret-note)",
+   "note": "Secret note renders as a note, not a divider.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-059",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Force alchemy is refused, and no screen can approve it",
+   "rootCauses": [
+    "RC-10"
+   ],
+   "workPackage": "WP-42 GM approval record for GM-gated mechanics",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "GM approval record design (WP-42) needs authenticated route first.",
+   "dependency": "WP-41",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-060",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Paid Workbench templates and gear modifications change nothing in play",
+   "rootCauses": [
+    "RC-13"
+   ],
+   "workPackage": "WP-20 Workbench commits through CustomizationWorkflow",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Equipment rules (D9) or ModifierEngine amendment (protected); rules decisions belong to owner. 040 sits in WP-20 with 122/060.",
+   "dependency": "D9 rulings",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-061",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Import NPC always fails with an error",
+   "rootCauses": [
+    "RC-11"
+   ],
+   "workPackage": "WP-08 AppV2 declaration sweep",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1309 60980571",
+   "evidence": "static checker (tests/wp08 + check-appv2-declarations)",
+   "note": "21 windows given PARTS; Import NPC dialogs rebuilt. Static proof of declaration, not of rendering.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-062",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Closing a job tied to a faction fails half way",
+   "rootCauses": [
+    "RC-12"
+   ],
+   "workPackage": "WP-02 Job reward settlement",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1310 462048f0",
+   "evidence": "executes production code (tests/wp02a)",
+   "note": "Job faction sync and GM status override.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-063",
+   "severity": "P0",
+   "auditEvidence": "reproduced",
+   "title": "Every click on a job payout pays the full amount again",
+   "rootCauses": [
+    "RC-15"
+   ],
+   "workPackage": "WP-02 Job reward settlement",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "#1302 (draft, HELD)",
+   "evidence": "n/a",
+   "note": "Job payout can repeat. Settlement held until WP-23 guarantees implemented (Doc, 2026-12-29 02:40Z).",
+   "dependency": "WP-23",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-064",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "GM Store category and rarity switches do not save",
+   "rootCauses": [
+    "RC-12"
+   ],
+   "workPackage": "WP-01 Dead references and template helper sweep",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1308 aef45f17",
+   "evidence": "executes production code (tests/wp01)",
+   "note": "Helper/undefined-name fixes; no-undef and helper CI checks baselined (44 known entries remain).",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-065",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Intel is reported as released to players who cannot see it",
+   "rootCauses": [
+    "RC-15"
+   ],
+   "workPackage": "WP-30 Messenger and notice fixes",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Doc deferral (Wave 2 scope)",
+   "evidence": "n/a",
+   "note": "Deferred by owner; 044/065 await NEW-6, others unscheduled.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-066",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "The full codebreaker, the Asset Bay, the Droid Garage and the Shipyard are dead when opened on a sheet",
+   "rootCauses": [
+    "RC-14"
+   ],
+   "workPackage": "WP-10 Single sheet wiring authority",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1312 88d59372",
+   "evidence": "executes production code (tests/shell-wp10 drives real _wireShellEvents)",
+   "note": "Single wiring authority. FC-010 (player Atlas tile) not addressed.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-067",
+   "severity": "P3",
+   "auditEvidence": "reproduced",
+   "title": "Seven planned canvas tools are switched off",
+   "rootCauses": [],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-068",
+   "severity": "P2",
+   "auditEvidence": "traced",
+   "title": "Twelve typed commands were never switched on",
+   "rootCauses": [
+    "RC-14"
+   ],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-069",
+   "severity": "P3",
+   "auditEvidence": "reproduced",
+   "title": "Firing a torpedo at a character shows only an internal code",
+   "rootCauses": [
+    "RC-10"
+   ],
+   "workPackage": "WP-45 Ship fire preflight and messages",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Shipyard/vehicle path (WP-21/22/45) needs D12 decisions; combat routes protected.",
+   "dependency": "D12",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-070",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Undoing a failed transaction does not restore the actor",
+   "rootCauses": [],
+   "workPackage": "WP-23 Mutation safety core (rollback, payload shape, per-actor queue)",
+   "protectedPath": true,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Mutation-safety root cause (rollback, payload shape, per-actor queue, pending-settlement). WP-23/24 design only; implementation unauthorized pending live probes.",
+   "dependency": "WP-23",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-071",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "An attack can be rerolled again and again with one use of a feat",
+   "rootCauses": [],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-072",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "NPC Level-Up, and any level-up started without an open sheet, cannot start",
+   "rootCauses": [
+    "RC-16"
+   ],
+   "workPackage": "WP-05 Level-up entry dispatch and rollout cleanup",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1296 a1a1236b",
+   "evidence": "executes production code (tests/wp05)",
+   "note": "Level Up opens without a sheet; dead rollout modes retired.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-073",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "The older Store window can push Proceed to Checkout off the screen",
+   "rootCauses": [
+    "RC-16"
+   ],
+   "workPackage": "WP-32 Store launcher consolidation",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Store routing needs D8.1 (retire older Store).",
+   "dependency": "D8",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-074",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Custom Tree on the Talents tab does nothing, or uses the wrong character",
+   "rootCauses": [
+    "RC-16"
+   ],
+   "workPackage": "WP-34 Progression leaf defects",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Doc deferral (Wave 2 scope)",
+   "evidence": "n/a",
+   "note": "Deferred by owner; 044/065 await NEW-6, others unscheduled.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-075",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Some windows answer one click several times after redrawing",
+   "rootCauses": [
+    "RC-16"
+   ],
+   "workPackage": "WP-07 Shared window listener teardown",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1307 8fefbf54",
+   "evidence": "executes production code (tests/appv2-render-listener-teardown drives real _onRender)",
+   "note": "Per-render AbortController.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-076",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Droid armor and shield generators are paid for but protect nothing",
+   "rootCauses": [
+    "RC-13"
+   ],
+   "workPackage": "WP-36 Droid modifier typing",
+   "protectedPath": true,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Equipment rules (D9) or ModifierEngine amendment (protected); rules decisions belong to owner. 040 sits in WP-20 with 122/060.",
+   "dependency": "D9 rulings",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-077",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Droid sensor and communication bonuses for one situation apply to every check",
+   "rootCauses": [],
+   "workPackage": "WP-36 Droid modifier typing",
+   "protectedPath": true,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Equipment rules (D9) or ModifierEngine amendment (protected); rules decisions belong to owner. 040 sits in WP-20 with 122/060.",
+   "dependency": "D9 rulings",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-078",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Attacks on ships use a much lower Reflex than the ship's sheet shows",
+   "rootCauses": [],
+   "workPackage": "WP-17 Vehicle defense single reader and ship speed",
+   "protectedPath": true,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-079",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "The ship sheet's own systems panel refuses every system",
+   "rootCauses": [],
+   "workPackage": "WP-21 Shipyard routed to VehicleInstallationService",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Shipyard/vehicle path (WP-21/22/45) needs D12 decisions; combat routes protected.",
+   "dependency": "D12",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-080",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "A Near-Human character cannot be created",
+   "rootCauses": [
+    "RC-16"
+   ],
+   "workPackage": "WP-34 Progression leaf defects",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1315 97f5568a",
+   "evidence": "executes production code (tests/wp34a)",
+   "note": "Near-Human creation; portrait persists.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-081",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Ammunition cannot be bought for a launcher added to a ship",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "WP-23 Mutation safety core (rollback, payload shape, per-actor queue)",
+   "protectedPath": true,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Mutation-safety root cause (rollback, payload shape, per-actor queue, pending-settlement). WP-23/24 design only; implementation unauthorized pending live probes.",
+   "dependency": "WP-23",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-082",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Dejarik offers a credit stake but plays for nothing",
+   "rootCauses": [
+    "RC-13"
+   ],
+   "workPackage": "WP-43 Game stakes",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Game stakes need WP-41/WP-23; Sabacc lock (056) grouped with it.",
+   "dependency": "WP-41/23",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-083",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "A personal energy shield never absorbs damage",
+   "rootCauses": [
+    "RC-13"
+   ],
+   "workPackage": "WP-18 Personal shield bridge",
+   "protectedPath": false,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-084",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Fuel and supplies can never be bought for a ship",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "WP-23 Mutation safety core (rollback, payload shape, per-actor queue)",
+   "protectedPath": true,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Mutation-safety root cause (rollback, payload shape, per-actor queue, pending-settlement). WP-23/24 design only; implementation unauthorized pending live probes.",
+   "dependency": "WP-23",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-085",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Second Wind is refused whenever the character is in a fight",
+   "rootCauses": [
+    "RC-12"
+   ],
+   "workPackage": "WP-26 Action recording",
+   "protectedPath": true,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Second Wind refused in combat; WP-26 needs protected amendment.",
+   "dependency": "AMEND (protected)",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-086",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Aim, Reload, Second Wind and at least ten other Combat tab actions cannot be recorded during a fight",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "WP-23 Mutation safety core (rollback, payload shape, per-actor queue)",
+   "protectedPath": true,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Cause unproven (audit); needs live reproduction and protected action-economy amendment. Grouped with WP-23 in plan.",
+   "dependency": "WP-23/live",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-087",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Custom skills cannot be rolled",
+   "rootCauses": [
+    "RC-12"
+   ],
+   "workPackage": "WP-27 Rolls and game.swse.utils",
+   "protectedPath": false,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "WP-27; 093 and 053 are in unprotected files, 087 in protected scripts/rolls/**.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-088",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Weapons and items dragged to the hotbar do nothing when pressed",
+   "rootCauses": [
+    "RC-12"
+   ],
+   "workPackage": "WP-49 Live-first v13 API items",
+   "protectedPath": false,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "WP-49 live-first v13 API item.",
+   "dependency": "live",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-089",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "A stake on a game invitation is ignored",
+   "rootCauses": [
+    "RC-13"
+   ],
+   "workPackage": "WP-43 Game stakes",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Game stakes need WP-41/WP-23; Sabacc lock (056) grouped with it.",
+   "dependency": "WP-41/23",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-090",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Skill uses on the Skills tab only post a roll: First Aid, surgery and repairs change nothing",
+   "rootCauses": [
+    "RC-10"
+   ],
+   "workPackage": "WP-50 Triage of two findings no group analysed",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Per-use coverage ruling (automated/declared/manual) is an owner decision; scripts/rolls/skills.js protected.",
+   "dependency": "D13",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-091",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "The GM Datapad's Minimize button does not minimize it",
+   "rootCauses": [
+    "RC-16"
+   ],
+   "workPackage": "WP-46 Window chrome",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Window chrome needs D14 minimize decision.",
+   "dependency": "D14",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-092",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Minimize on a character, NPC, droid or ship sheet does nothing",
+   "rootCauses": [
+    "RC-16"
+   ],
+   "workPackage": "WP-46 Window chrome",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Window chrome needs D14 minimize decision.",
+   "dependency": "D14",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-093",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "A check with no target number is reported as a success",
+   "rootCauses": [
+    "RC-10"
+   ],
+   "workPackage": "WP-27 Rolls and game.swse.utils",
+   "protectedPath": false,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "WP-27; 093 and 053 are in unprotected files, 087 in protected scripts/rolls/**.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-094",
+   "severity": "P3",
+   "auditEvidence": "reproduced",
+   "title": "On the welcome window, Minimize, dragging the top edge and the resize edges do nothing",
+   "rootCauses": [
+    "RC-16"
+   ],
+   "workPackage": "WP-46 Window chrome",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Window chrome needs D14 minimize decision.",
+   "dependency": "D14",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-095",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Two changes to one actor at the same moment: one is lost",
+   "rootCauses": [
+    "RC-18"
+   ],
+   "workPackage": "WP-23 Mutation safety core (rollback, payload shape, per-actor queue)",
+   "protectedPath": true,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "source: no per-actor queue in actor-engine.js grep",
+   "note": "Lost concurrent update still unaddressed; WP-23 design only (#1314).",
+   "dependency": "WP-23",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-096",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Closing or leaving a level-up throws away the choices without a warning",
+   "rootCauses": [
+    "RC-18"
+   ],
+   "workPackage": "WP-39 Level-up draft lifecycle",
+   "protectedPath": false,
+   "status": "OPEN",
+   "fixingPRs": "#1324 (open draft, CI at c9a5d0e8)",
+   "evidence": "n/a",
+   "note": "Level-up draft persistence not on main yet; actor flag via ActorEngine, draft never commits.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-097",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "With no GM connected, requests to the GM vanish without a word",
+   "rootCauses": [
+    "RC-15"
+   ],
+   "workPackage": "WP-41 Authenticated GM-intent route",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Player-to-GM request route. WP-41; carrier choice gated on probes P5/P6 and WP-23.",
+   "dependency": "WP-41",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-098",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "A player's alert counter does not change until the page is reloaded",
+   "rootCauses": [
+    "RC-18"
+   ],
+   "workPackage": "WP-31 Redraw rule for open windows",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Doc deferral (Wave 2 scope)",
+   "evidence": "n/a",
+   "note": "Deferred by owner; 044/065 await NEW-6, others unscheduled.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-099",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Opening a picker at a set step freezes the character sheet: Add Feat, Add Talent, a dropped background, Force Training",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "WP-37 Targeted-step picker freeze",
+   "protectedPath": false,
+   "status": "UNPROVEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Mechanism unproven (hypothesis C vs E); #1296 body lists it but did not fix. Needs live reproduction.",
+   "dependency": "live",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-100",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Undo Last Level-Up on an NPC reports failure",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "WP-23 Mutation safety core (rollback, payload shape, per-actor queue)",
+   "protectedPath": true,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Mutation-safety root cause (rollback, payload shape, per-actor queue, pending-settlement). WP-23/24 design only; implementation unauthorized pending live probes.",
+   "dependency": "WP-23",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-101",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Players cannot buy anything the GM has given a limited stock",
+   "rootCauses": [
+    "RC-1"
+   ],
+   "workPackage": "WP-41 Authenticated GM-intent route",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Player-to-GM request route. WP-41; carrier choice gated on probes P5/P6 and WP-23.",
+   "dependency": "WP-41",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-102",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "A client lost in the middle of a purchase leaves the credits gone and no item",
+   "rootCauses": [
+    "RC-18"
+   ],
+   "workPackage": "WP-24 Cross-client intent marker for multi-step operations",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Mutation-safety root cause (rollback, payload shape, per-actor queue, pending-settlement). WP-23/24 design only; implementation unauthorized pending live probes.",
+   "dependency": "WP-23",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-103",
+   "severity": "P3",
+   "auditEvidence": "reproduced",
+   "title": "\"Roll for Attributes\" never appears on the Abilities tab",
+   "rootCauses": [
+    "RC-7"
+   ],
+   "workPackage": "WP-11 Template variables (Biography first)",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1301 10f8075d",
+   "evidence": "source-text assertions only (tests/shell-wp11)",
+   "note": "Template variables now supplied. PR body: FC-128 cause was probable. Rendering unproven.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-104",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "At a table with two people, the other person's move does not appear",
+   "rootCauses": [
+    "RC-18"
+   ],
+   "workPackage": "WP-31 Redraw rule for open windows",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1318 7409897d",
+   "evidence": "executes production code (tests/shell-redraw-rules: rule table)",
+   "note": "Redraw rule table; actual two-client repaint unproven.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-105",
+   "severity": "P3",
+   "auditEvidence": "reproduced",
+   "title": "The dice challenge table shows \"NaN\" instead of the round number",
+   "rootCauses": [],
+   "workPackage": "WP-01 Dead references and template helper sweep",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1308 aef45f17",
+   "evidence": "executes production code (tests/wp01)",
+   "note": "Helper/undefined-name fixes; no-undef and helper CI checks baselined (44 known entries remain).",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-106",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "A client lost while a sale, Workbench upgrade, droid or ship installation or level-up is being saved leaves it half done",
+   "rootCauses": [
+    "RC-18"
+   ],
+   "workPackage": "WP-24 Cross-client intent marker for multi-step operations",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Mutation-safety root cause (rollback, payload shape, per-actor queue, pending-settlement). WP-23/24 design only; implementation unauthorized pending live probes.",
+   "dependency": "WP-23",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-107",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Saved Biography text comes back as an empty box, and typing in the box erases it",
+   "rootCauses": [
+    "RC-7"
+   ],
+   "workPackage": "WP-11 Template variables (Biography first)",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1301 10f8075d",
+   "evidence": "source-text assertions only (tests/shell-wp11)",
+   "note": "Template variables now supplied. PR body: FC-128 cause was probable. Rendering unproven.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-108",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "The GM Datapad, Allies and Mentor screens keep old values when someone else changes them",
+   "rootCauses": [
+    "RC-18"
+   ],
+   "workPackage": "WP-31 Redraw rule for open windows",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1318 7409897d; #1321 6c726d0b",
+   "evidence": "executes production code (tests/shell-redraw-rules)",
+   "note": "Datapad, Allies and Mentor refresh. Audit cause was \"probable\"; stale-data repro not re-run.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-109",
+   "severity": "P3",
+   "auditEvidence": "reproduced",
+   "title": "A Republic Clone cannot ask for another way to set ability scores",
+   "rootCauses": [
+    "RC-2"
+   ],
+   "workPackage": "WP-34 Progression leaf defects",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Doc deferral (Wave 2 scope)",
+   "evidence": "n/a",
+   "note": "Deferred by owner; 044/065 await NEW-6, others unscheduled.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-110",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Save on a published ship's sheet is always refused, and says nothing",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "WP-22 Published vehicle save and hit point SSOT",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Shipyard/vehicle path (WP-21/22/45) needs D12 decisions; combat routes protected.",
+   "dependency": "D12",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-111",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Hit points typed on a custom ship's sheet are stored where nothing reads them",
+   "rootCauses": [
+    "RC-13"
+   ],
+   "workPackage": "WP-22 Published vehicle save and hit point SSOT",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Shipyard/vehicle path (WP-21/22/45) needs D12 decisions; combat routes protected.",
+   "dependency": "D12",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-112",
+   "severity": "P3",
+   "auditEvidence": "reproduced",
+   "title": "A Force regimen in use disappears from the Force tab",
+   "rootCauses": [
+    "RC-7"
+   ],
+   "workPackage": "WP-11 Template variables (Biography first)",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1301 10f8075d",
+   "evidence": "source-text assertions only (tests/shell-wp11)",
+   "note": "Template variables now supplied. PR body: FC-128 cause was probable. Rendering unproven.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-113",
+   "severity": "P3",
+   "auditEvidence": "reproduced",
+   "title": "The class bonus boxes on defenses take a number that is never used",
+   "rootCauses": [
+    "RC-13"
+   ],
+   "workPackage": "WP-34 Progression leaf defects",
+   "protectedPath": false,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-114",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Active effects count twice after a reload or a Refresh, until the character next changes",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "WP-06 Actor re-prepare fix",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1298 7166be06",
+   "evidence": "source-text assertions only (tests/wp06); Foundry reset() semantics unproven",
+   "note": "Call sites changed to reset()/recalcAll. Whether doubling is actually gone needs live check L3.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-115",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "The portrait chosen in character creation is dropped at the end",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "WP-34 Progression leaf defects",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1315 97f5568a",
+   "evidence": "executes production code (tests/wp34a)",
+   "note": "Near-Human creation; portrait persists.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-116",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Sixteen more house rules change nothing, including Banned Species",
+   "rootCauses": [
+    "RC-5",
+    "RC-13"
+   ],
+   "workPackage": "WP-47 House rule and setting honesty",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "House-rule honesty: implement or stop offering (D13).",
+   "dependency": "D13",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-117",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "After trading a ship away, the seller still has full control of it",
+   "rootCauses": [],
+   "workPackage": "WP-33 Trade ownership transfer",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Trade ownership transfer needs D10 ruling and atomic trades.",
+   "dependency": "D10/WP-23",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-118",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "The Fight Defensively and Full Defense stance buttons change no number",
+   "rootCauses": [
+    "RC-13"
+   ],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-119",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Five reaction talents are never offered",
+   "rootCauses": [
+    "RC-14"
+   ],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-120",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "The Cardio Implant does not add its 5 hit points",
+   "rootCauses": [
+    "RC-13"
+   ],
+   "workPackage": "WP-51 Cardio Implant max HP through ModifierEngine",
+   "protectedPath": true,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Equipment rules (D9) or ModifierEngine amendment (protected); rules decisions belong to owner. 040 sits in WP-20 with 122/060.",
+   "dependency": "D9 rulings",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-121",
+   "severity": "P3",
+   "auditEvidence": "reproduced",
+   "title": "Carrying a Bio-Stabilizer Implant gives poison immunity without installing it",
+   "rootCauses": [],
+   "workPackage": "WP-15 Bio-Stabilizer poison immunity only when installed",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1306 d59e22dd",
+   "evidence": "executes production code (tests/fc121)",
+   "note": "Poison immunity only when installed.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-122",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Stripping a weapon or armor gives the extra upgrade slot and never applies the penalty",
+   "rootCauses": [
+    "RC-14"
+   ],
+   "workPackage": "WP-20 Workbench commits through CustomizationWorkflow",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Equipment rules (D9) or ModifierEngine amendment (protected); rules decisions belong to owner. 040 sits in WP-20 with 122/060.",
+   "dependency": "D9 rulings",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-123",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Damage crystals add no damage to a lightsaber",
+   "rootCauses": [
+    "RC-13"
+   ],
+   "workPackage": "WP-48 Rule-decision-blocked equipment",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Equipment rules (D9) or ModifierEngine amendment (protected); rules decisions belong to owner. 040 sits in WP-20 with 122/060.",
+   "dependency": "D9 rulings",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-124",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "An existing lightsaber cannot be selected for changes in the Workbench",
+   "rootCauses": [
+    "RC-18"
+   ],
+   "workPackage": "WP-19 Lightsaber Workbench selection",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1313 a042a9f6",
+   "evidence": "methods extracted from source and run (tests/workbench-lightsaber-selection-fc124)",
+   "note": "Selection survives redraw.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-125",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "The older Shipyard path finds no compatible system for a ship whose type is capitalised",
+   "rootCauses": [
+    "RC-16"
+   ],
+   "workPackage": "WP-21 Shipyard routed to VehicleInstallationService",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Shipyard/vehicle path (WP-21/22/45) needs D12 decisions; combat routes protected.",
+   "dependency": "D12",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-126",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Systems installed through the older Shipyard path change no ship statistic",
+   "rootCauses": [
+    "RC-13"
+   ],
+   "workPackage": "WP-21 Shipyard routed to VehicleInstallationService",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Shipyard/vehicle path (WP-21/22/45) needs D12 decisions; combat routes protected.",
+   "dependency": "D12",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-127",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "A starship built through the Store design route has no speed",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "WP-17 Vehicle defense single reader and ship speed",
+   "protectedPath": true,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Open on audit baseline; not re-traced on current main.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-128",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "The Name box on NPC and follower sheets is blank",
+   "rootCauses": [
+    "RC-7"
+   ],
+   "workPackage": "WP-11 Template variables (Biography first)",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1301 10f8075d",
+   "evidence": "source-text assertions only (tests/shell-wp11)",
+   "note": "Template variables now supplied. PR body: FC-128 cause was probable. Rendering unproven.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-129",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "An Alchemy project can never be completed",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "WP-12 Alchemy small fixes",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1305 b147d488",
+   "evidence": "executes production code (tests/fc129-fc137)",
+   "note": "Alchemy completes; non-weapons no longer offered as melee.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-130",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "A player can give the GM approval for Cause Mutation themselves",
+   "rootCauses": [
+    "RC-15"
+   ],
+   "workPackage": "WP-42 GM approval record for GM-gated mechanics",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "GM approval record design (WP-42) needs authenticated route first.",
+   "dependency": "WP-41",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-131",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Assign Existing NPC does nothing",
+   "rootCauses": [
+    "RC-16"
+   ],
+   "workPackage": "WP-16 Allies forms and assignment modal",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1295 42c424f5",
+   "evidence": "executes production code (tests/wp16)",
+   "note": "Assign Existing NPC and name fields. (#1309 also touched the modal declaration.)",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-132",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Faction, base and organization names cannot be saved",
+   "rootCauses": [
+    "RC-16"
+   ],
+   "workPackage": "WP-16 Allies forms and assignment modal",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1295 42c424f5",
+   "evidence": "executes production code (tests/wp16)",
+   "note": "Assign Existing NPC and name fields. (#1309 also touched the modal declaration.)",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-133",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "The Atlas buttons are not connected on an actor sheet",
+   "rootCauses": [
+    "RC-14"
+   ],
+   "workPackage": "WP-10 Single sheet wiring authority",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1312 88d59372",
+   "evidence": "executes production code (tests/shell-wp10 drives real _wireShellEvents)",
+   "note": "Single wiring authority. FC-010 (player Atlas tile) not addressed.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-134",
+   "severity": "P3",
+   "auditEvidence": "reproduced",
+   "title": "Ship damage notices: the first change is not reported, later ones arrive twice",
+   "rootCauses": [
+    "RC-18"
+   ],
+   "workPackage": "WP-45 Ship fire preflight and messages",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Shipyard/vehicle path (WP-21/22/45) needs D12 decisions; combat routes protected.",
+   "dependency": "D12",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-135",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "A system can never be removed from a droid, or from a ship on the older path, and the refund can still be paid",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "WP-23 Mutation safety core (rollback, payload shape, per-actor queue)",
+   "protectedPath": true,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Mutation-safety root cause (rollback, payload shape, per-actor queue, pending-settlement). WP-23/24 design only; implementation unauthorized pending live probes.",
+   "dependency": "WP-23",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-136",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Species abilities on the Combat tab open a weapon attack instead of the ability",
+   "rootCauses": [
+    "RC-16"
+   ],
+   "workPackage": "WP-25 Combat tab dispatch",
+   "protectedPath": false,
+   "status": "OPEN",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Combat tab dispatch (WP-25); sheet-only part is unprotected and could be done, protected part needs amendment.",
+   "dependency": "AMEND (partly protected)",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-137",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Alchemy offers armor, shields and medpacs as melee weapons",
+   "rootCauses": [
+    "RC-16"
+   ],
+   "workPackage": "WP-12 Alchemy small fixes",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1305 b147d488",
+   "evidence": "executes production code (tests/fc129-fc137)",
+   "note": "Alchemy completes; non-weapons no longer offered as melee.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-138",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "One click in the Alchemy window runs many times, doubling with every redraw",
+   "rootCauses": [
+    "RC-16"
+   ],
+   "workPackage": "WP-07 Shared window listener teardown",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1307 8fefbf54",
+   "evidence": "executes production code (tests/appv2-render-listener-teardown drives real _onRender)",
+   "note": "Per-render AbortController.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-139",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Rapid Alchemy from the Alchemy screen gives no attack bonus",
+   "rootCauses": [
+    "RC-13"
+   ],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-140",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "The GM cannot change a job's status by hand",
+   "rootCauses": [
+    "RC-12"
+   ],
+   "workPackage": "WP-02 Job reward settlement",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1310 462048f0",
+   "evidence": "executes production code (tests/wp02a)",
+   "note": "Job faction sync and GM status override.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-141",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Improved Damage Threshold and Force Boon count twice when added to a character",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "DEFER Deferred: owner decision or feat/talent pause",
+   "protectedPath": false,
+   "status": "INTENTIONALLY_DEFERRED",
+   "fixingPRs": "Plan section 4 deferral",
+   "evidence": "n/a",
+   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "dependency": "",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-142",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Ship weapons can be fired only at a target on a map, and a refusal is announced as a shot",
+   "rootCauses": [
+    "RC-15"
+   ],
+   "workPackage": "WP-45 Ship fire preflight and messages",
+   "protectedPath": false,
+   "status": "BLOCKED",
+   "fixingPRs": "-",
+   "evidence": "n/a",
+   "note": "Shipyard/vehicle path (WP-21/22/45) needs D12 decisions; combat routes protected.",
+   "dependency": "D12",
+   "liveRequired": null,
+   "liveVerified": false,
+   "retracedOnMain": false
+  },
+  {
+   "id": "FC-143",
+   "severity": "P0",
+   "auditEvidence": "reproduced",
+   "title": "Reset deletes every item, then fails and leaves the rest of the character",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "WP-13 Reset containment",
+   "protectedPath": false,
+   "status": "PARTIALLY_RESOLVED",
+   "fixingPRs": "#1300 48e69222",
+   "evidence": "source-text assertions only (tests/shell-wp13)",
+   "note": "CONTAINED not resolved: destructive entry point removed; no verified-rollback Reset exists. Doc: no refactor until rollback contract proven.",
+   "dependency": "WP-23",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-144",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "The Store makes every published droid Medium",
+   "rootCauses": [
+    "RC-15"
+   ],
+   "workPackage": "WP-35 Droid sizes and creation lane",
+   "protectedPath": false,
+   "status": "PARTIALLY_RESOLVED",
+   "fixingPRs": "#1323 39fc9f50",
+   "evidence": "executes production code (tests/stock-droid-size-sourcing)",
+   "note": "171/194 stock droids sized from books; 23 stay unresolved and fail closed per Doc. NOT done: Store/sheet \"Size Unresolved\" disclosure, GM override record, EncumbranceEngine medium fallback (protected-adjacent). Store may still guess Medium until follow-up.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-145",
+   "severity": "P1",
+   "auditEvidence": "reproduced",
+   "title": "Dragging a class onto a character sheet gives a level at once",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "WP-14 Drop handling",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1297 8a16dd7a",
+   "evidence": "executes production code (tests/wp14)",
+   "note": "Class drop opens Level Up; same-actor drop is a no-op. Cross-actor drop unchanged by design.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  },
+  {
+   "id": "FC-146",
+   "severity": "P2",
+   "auditEvidence": "reproduced",
+   "title": "Dragging an owned item onto a sheet makes a second copy",
+   "rootCauses": [
+    "RC-17"
+   ],
+   "workPackage": "WP-14 Drop handling",
+   "protectedPath": false,
+   "status": "RESOLVED_OFFLINE",
+   "fixingPRs": "#1297 8a16dd7a",
+   "evidence": "executes production code (tests/wp14)",
+   "note": "Class drop opens Level Up; same-actor drop is a no-op. Cross-actor drop unchanged by design.",
+   "dependency": "",
+   "liveRequired": true,
+   "liveVerified": false,
+   "retracedOnMain": true
+  }
+ ]
+}
