@@ -1,7 +1,7 @@
 // PENDING (not picked up by tests/*.test.mjs or the rolling suite). FC-001 damage-receipt amendment, failing-first behavioral cases.
 // Enable only after the owner approves the amendment: move to tests/ as fc001-damage-receipt.test.mjs.
 // Run (executed offline against the real bridge, real buildDamagePacket; DamageSystem.applyPacketToActor is stubbed per case):
-//   node --import ./tests/helpers/foundry-shim/preload.mjs docs/audits/post-1294/wave20/pending-tests/fc001-damage-receipt.pending.mjs
+//   node --import ./tests/helpers/foundry-shim/preload.mjs tests/pending-defects/wave20/pending-tests/fc001-damage-receipt.pending.mjs
 // Exit code 1 while any case fails. On main 39fc9f50 the cases tagged [MAIN-FAILS] are expected to fail.
 globalThis.HTMLElement = globalThis.HTMLElement ?? class {};
 const warns = [];

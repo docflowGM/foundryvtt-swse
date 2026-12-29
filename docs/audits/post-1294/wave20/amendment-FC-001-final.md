@@ -55,8 +55,8 @@ An engineering correction to an idempotency guard. It changes no published rule,
 
 ## 5. Reconciled behavioral test plan
 
-Executable file: `docs/audits/post-1294/wave20/pending-tests/fc001-damage-receipt.pending.mjs`. It sits outside `tests/`, so `tools/run-rolling-tests.mjs` does not pick it up. Run:
-`node --import ./tests/helpers/foundry-shim/preload.mjs docs/audits/post-1294/wave20/pending-tests/fc001-damage-receipt.pending.mjs`
+Executable file: `tests/pending-defects/wave20/pending-tests/fc001-damage-receipt.pending.mjs`. It sits outside `tests/`, so `tools/run-rolling-tests.mjs` does not pick it up. Run:
+`node --import ./tests/helpers/foundry-shim/preload.mjs tests/pending-defects/wave20/pending-tests/fc001-damage-receipt.pending.mjs`
 It imports the real bridge and the real `buildDamagePacket`, drives the real `handleApplyDamageButton` through `ChatInteractionBridge.bind`, and stubs only `DamageSystem.applyPacketToActor` (to control success, `null` and throw per actor uuid), the message flag store and the canvas. Enable after approval by moving it to `tests/fc001-damage-receipt.test.mjs`; every case must pass with the implementation.
 
 | # | Case | On main (executed) |

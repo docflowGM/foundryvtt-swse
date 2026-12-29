@@ -23,7 +23,7 @@ Note: the icon-only toggle is redundant for the effect itself: the ActiveEffect 
 - TokenDocument has no writable `effects` field.
 
 ## Executable contract
-`node docs/audits/post-1294/wave20/fc034-token-effect-contract.mjs` runs the production manager against a token fake lacking toggleEffect. Result on main: exit 1, `TypeError: token.toggleEffect is not a function` at active-effects-manager.js:54 (from `applyCombatActionEffect` line 303). It proves there is no defensive fallback; it does not prove v13 lacks the method. Kept out of the rolling suite (fails on main by design); a repair PR can promote it to `tests/`.
+`node tests/pending-defects/wave20/fc034-token-effect-contract.mjs` runs the production manager against a token fake lacking toggleEffect. Result on main: exit 1, `TypeError: token.toggleEffect is not a function` at active-effects-manager.js:54 (from `applyCombatActionEffect` line 303). It proves there is no defensive fallback; it does not prove v13 lacks the method. Kept out of the rolling suite (fails on main by design); a repair PR can promote it to `tests/`.
 
 ## Repair design (blocked: protected file)
 The fix must touch `scripts/combat/active-effects-manager.js` (protected). Proposed amendment for owner approval:

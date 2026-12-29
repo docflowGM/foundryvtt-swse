@@ -63,7 +63,7 @@ D-4. XP representation: confirm `system.xp.total` is the single XP pool and whet
 
 ## 5. Acceptance tests to enable after live probes
 
-Companion skipped spec: `docs/audits/post-1294/wave20/wp23-acceptance.skipped.spec.mjs` (outside `tests/`, so `tools/run-rolling-tests.mjs`, which runs `tests/*.test.mjs`, never picks it up). All are offline, run the real handlers against a simulated multi-client store, and reload persisted state between steps. They are descriptions only today. Enabling order is gated by the probe each names. An offline pass is never FOUNDRY_TESTED.
+Companion skipped spec: `tests/pending-defects/wave20/wp23-acceptance.skipped.spec.mjs` (under `tests/pending-defects/` (not a top-level `*.test.mjs`), so `tools/run-rolling-tests.mjs`, which runs `tests/*.test.mjs`, never picks it up). All are offline, run the real handlers against a simulated multi-client store, and reload persisted state between steps. They are descriptions only today. Enabling order is gated by the probe each names. An offline pass is never FOUNDRY_TESTED.
 
 AT-01 (PX-1) Same entitlement, two executors, two tabs of one GM, repeated click: exactly one claim; fund, credit, receipts, system message, Paid each once.
 AT-02 (PX-2C/R-9) Two different DELTA payouts to one actor from stale copies, every interleaving: `balance = start + d1 + d2`, `seq = start + 2`.

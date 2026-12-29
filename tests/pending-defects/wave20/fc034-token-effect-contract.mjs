@@ -1,13 +1,13 @@
 // FC-034 executable contract (investigation, NOT in the rolling suite). Run from repo root:
-//   node docs/audits/post-1294/wave20/fc034-token-effect-contract.mjs
+//   node tests/pending-defects/wave20/fc034-token-effect-contract.mjs
 // Executes PRODUCTION SWSEActiveEffectsManager.applyCombatActionEffect / removeConditionEffects against a
 // "strict-v13" token fake that provides ONLY surfaces whose presence is not in question (actor.effects, token.document.update,
 // actor.toggleStatusEffect) and deliberately omits Token#toggleEffect. Assertion A models the hypothesis; assertion B is the
 // contract any repair must satisfy. Exit 1 on main = defect reproducible under the strict-v13 model. It does NOT prove
 // Foundry v13 lacks the method (see fc034-live-verification-plan.md) -- it proves the production code has no fallback.
 import assert from 'node:assert/strict';
-import { registerFoundryPathLoader } from '../../../../tests/helpers/foundry-shim/register.mjs';
-import { installFoundryShimGlobals } from '../../../../tests/helpers/foundry-shim/globals.mjs';
+import { registerFoundryPathLoader } from '../../helpers/foundry-shim/register.mjs';
+import { installFoundryShimGlobals } from '../../helpers/foundry-shim/globals.mjs';
 globalThis.window = globalThis.window || {}; registerFoundryPathLoader(); installFoundryShimGlobals();
 globalThis.foundry.utils ??= {}; globalThis.foundry.utils.randomID ??= () => 'x'; globalThis.foundry.utils.deepClone ??= (v) => JSON.parse(JSON.stringify(v));
 globalThis.foundry.applications ??= { api: { ApplicationV2: class {}, HandlebarsApplicationV2: class {}, HandlebarsApplicationMixin: (B) => B } };

@@ -51,7 +51,7 @@ Out of scope: FC-086 (sheet self-reference in saved data) must be fixed for the 
 
 ## 6. Failing-first test plan
 
-Executable (pending, outside tests/): `docs/audits/post-1294/wave20/pending-tests/fc085-second-wind-swift-check.mjs`. Executed offline on main: A (fresh turn, swift 1) FAIL allowed=false; B (swift 0) PASS (right answer, wrong reason); C (validateCombat:false) PASS. Exit 1.
+Executable (pending, outside tests/): `tests/pending-defects/wave20/pending-tests/fc085-second-wind-swift-check.mjs`. Executed offline on main: A (fresh turn, swift 1) FAIL allowed=false; B (swift 0) PASS (right answer, wrong reason); C (validateCombat:false) PASS. Exit 1.
 
 To add with the fix (rolling-suite behavioral, executing `ActorEngine.applySecondWind`):
 - T1 in combat, swift remaining: succeeds, heals max(floor(max/4), Con), swift remaining becomes 0, uses decremented once.

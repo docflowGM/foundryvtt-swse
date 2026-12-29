@@ -1,13 +1,13 @@
 // FC-085 failing-first executable contract (investigation, NOT in the rolling suite, NOT under tests/).
-// Run from repo root: node docs/audits/post-1294/wave20/pending-tests/fc085-second-wind-swift-check.mjs
+// Run from repo root: node tests/pending-defects/wave20/pending-tests/fc085-second-wind-swift-check.mjs
 // Executes PRODUCTION SecondWindRules.canUseSecondWind with a combat in which the actor is a combatant and the V2 action tracker
 // (actor flag foundryvtt-swse/actionEconomy, via ActionEconomyPersistence.getTurnState) says a swift action remains / is spent.
 // A = fresh turn, swift remaining       -> must be allowed (FAILS on main: guard reads combatant.resources.swift, which nothing sets)
 // B = swift already spent this turn     -> must be refused (passes on main for the wrong reason)
 // C = validateCombat:false bypass       -> allowed (control, must always pass)
 // Exit 1 while any assertion fails.
-import { registerFoundryPathLoader } from '../../../../../tests/helpers/foundry-shim/register.mjs';
-import { installFoundryShimGlobals } from '../../../../../tests/helpers/foundry-shim/globals.mjs';
+import { registerFoundryPathLoader } from '../../../helpers/foundry-shim/register.mjs';
+import { installFoundryShimGlobals } from '../../../helpers/foundry-shim/globals.mjs';
 globalThis.window ??= {}; registerFoundryPathLoader(); installFoundryShimGlobals();
 globalThis.Hooks ??= { on() {}, once() {}, callAll() {}, call() { return true; } };
 const { SecondWindRules } = await import('/systems/foundryvtt-swse/scripts/engine/combat/SecondWindRules.js');
