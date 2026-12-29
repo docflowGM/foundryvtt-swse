@@ -39,7 +39,10 @@ assert.ok(applyCallIndex >= 0 && recordIndex > applyCallIndex, 'The receipt must
 // never undo already-applied damage, matching the existing Phase 3
 // convention for non-critical message-state writes.
 const recordFnBody = bridge.slice(bridge.indexOf('async function recordDamageApplicationReceipt'), bridge.indexOf('async function handleLegacyDamageRollButton'));
-assert.match(recordFnBody, /try \{[\s\S]*?await message\?\.setFlag\?\.\('foundryvtt-swse', 'damageApplications',[\s\S]*?\} catch \(err\) \{/);
+assert.match(recordFnBody, /try \{[\s\S]*?await message\.setFlag\('foundryvtt-swse', 'damageApplications',[\s\S]*?\} catch \(err\) \{/);
+// FC-001 owner review (2026-12-29): a message without setFlag must be a failed save (return false), never a silent success via optional chaining.
+assert.match(recordFnBody, /typeof message\?\.setFlag !== 'function'[\s\S]*?return false;/);
+assert.doesNotMatch(recordFnBody, /message\?\.setFlag\?\./);
 
 // 5. This still runs AFTER (not instead of) the existing superseded-message
 // guard — duplicate-application protection is additive, not a replacement.
