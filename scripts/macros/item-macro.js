@@ -3,7 +3,13 @@
  * Creates macros from item drops on the hotbar
  */
 
+// Static import keeps the hotbar-use module reachable from the runtime graph; the generated macro command
+// loads the same module by URL at press time.
+import { useHotbarItem } from './use-item-from-hotbar.js';
+
 const SYSTEM_FLAG = 'foundryvtt-swse';
+
+export { useHotbarItem };
 
 /**
  * Create (or reuse) a macro from an item drop and assign it to a hotbar slot.
