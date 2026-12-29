@@ -60,7 +60,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 4 test files run its authority, 21 only read its source |
+| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 21 only read its source |
 | Still open | Skills allows Next with training left. |
 | Findings | FC-046 |
 
@@ -69,8 +69,8 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Step | Record |
 |---|---|
 | Who | Player |
-| Way in | `data-action=cmd-select-species`, `data-action=enter-near-human`, `data-action=select-species-ability-choice`, `data-action=select-species-category`, `data-action=select-species-variant` and 3 more |
-| Drawn in | `templates/actors/character/v2-concept/partials/frame/header-block.hbs`, `templates/apps/progression-framework/details-panel/species-details.hbs`, `templates/apps/progression-framework/steps/species-work-surface.hbs` |
+| Way in | `data-action=cmd-select-species`, `data-action=enter-near-human`, `data-action=confirm-near-human`, `data-action=back-to-species`, `data-action=select-species-ability-choice` and 5 more |
+| Drawn in | `templates/actors/character/v2-concept/partials/frame/header-block.hbs`, `templates/apps/progression-framework/details-panel/species-details.hbs`, `templates/apps/progression-framework/steps/near-human-work-surface.hbs` and 1 more |
 | Handled by | `scripts/apps/progression-framework/shell/progression-shell.js`, `scripts/apps/progression-framework/steps/species-step.js`, `scripts/sheets/v2/character-like-sheet.js` |
 | Carried out by | `scripts/apps/progression-framework/steps/species-step.js` |
 | Needs | Not itemised |
@@ -280,6 +280,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 30 test files run its authority, 22 only read its source |
+| Evidence | Level 3, INTEGRATION. 32 test files run its authority, 22 only read its source |
 | Still open | The chosen portrait is dropped at the end. |
 | Findings | FC-115 |
