@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWSE · HoloComm Aurebesh Translation Mockup</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#16404c 0%,#071923 40%,#030b11 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;color:#dfedf1;padding:36px 16px}
+  .demo{width:min(900px,100%);margin:0 auto;--a:#64dfff;--ag:rgba(74,217,255,.20)}
+  .eyebrow{font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.23em;color:#79bdca}
+  .hero{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:18px}
+  h1{font-size:clamp(24px,4.6vw,36px);font-weight:650;letter-spacing:-.035em;margin:5px 0 4px}
+  .sub{font-size:13px;line-height:1.5;color:#98b8c0;margin:0}
+  .chip{border:1px solid #28586a;border-radius:999px;padding:7px 10px;color:#8fd2df;font:600 10px ui-monospace,monospace;white-space:nowrap}
+  .panel{position:relative;overflow:hidden;border:1px solid #356578;background:linear-gradient(135deg,rgba(15,40,50,.97),rgba(5,20,29,.98));border-radius:15px;box-shadow:0 22px 62px #0008, inset 0 1px 0 #b6f9ff10}
+  .panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0px,transparent 4px,rgba(125,226,255,.013) 5px);z-index:5}
+  .panel:after{content:"";position:absolute;top:-90px;right:-100px;width:300px;height:300px;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(40,185,213,.12),transparent 68%)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #28505c;padding:14px 20px;background:#071b26b8}
+  .brand{display:flex;align-items:center;gap:10px;font:700 11px ui-monospace,monospace;letter-spacing:.13em;color:#c5e6ed}
+  .brandmark{width:24px;height:24px;border:1px solid #48bcd9;border-radius:6px;display:grid;place-items:center;color:#79e8fa;font-size:15px;box-shadow:0 0 15px #37cde436}
+  .signal{display:flex;align-items:center;gap:8px;font:600 10px ui-monospace,monospace;color:#8bbfc8;letter-spacing:.08em}
+  .dot{width:6px;height:6px;background:#62ebc1;border-radius:50%;box-shadow:0 0 10px #62ebc1}
+  .body{display:grid;grid-template-columns:160px minmax(0,1fr);gap:25px;padding:24px}
+  .portrait{height:176px;position:relative;overflow:hidden;border:1px solid #347286;background:radial-gradient(circle at 50% 35%,#285766 0%,#102f3c 40%,#071b26 78%);border-radius:9px;display:grid;place-items:center;box-shadow:inset 0 0 30px #42deff16}
+  .portrait svg{width:113px;opacity:.75;filter:drop-shadow(0 0 11px #4ddcff50)}
+  .portrait:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(110,226,248,.0) 0px,rgba(110,226,248,.0) 5px,rgba(110,226,248,.08) 6px);pointer-events:none}
+  .portrait-label{font:700 10px ui-monospace,monospace;letter-spacing:.14em;margin-top:9px;color:#acc8cf;text-align:center}
+  .portrait-meta{font-size:11px;text-align:center;color:#648b96;margin-top:4px}
+  .conversation{min-width:0}
+  .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .sender{font-weight:650;font-size:16px;letter-spacing:.01em}
+  .channel{font:600 10px ui-monospace,monospace;letter-spacing:.08em;color:var(--a);opacity:.8}
+  .transmission{margin-top:7px;font:11px ui-monospace,monospace;color:#6e9ca6}
+  .message{margin-top:21px;min-height:165px;position:relative;padding:22px 17px;border:1px solid #306076;border-radius:9px;background:linear-gradient(140deg,#0a2836,#071a26 75%);box-shadow:inset 0 0 45px #3de4ff06}
+  .message:before,.message:after{content:"";position:absolute;width:14px;height:14px;border-color:var(--a);opacity:.75;pointer-events:none}
+  .message:before{top:-1px;left:-1px;border-top:2px solid;border-left:2px solid}
+  .message:after{bottom:-1px;right:-1px;border-bottom:2px solid;border-right:2px solid}
+  .message-label{font:600 10px ui-monospace,monospace;letter-spacing:.13em;color:#77b3c1;margin-bottom:18px}
+  .text-wrap{position:relative;min-height:78px}
+  .decode-text{font:500 clamp(15px,2.25vw,21px)/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.01em;position:relative;z-index:1;user-select:text}
+  .word{display:inline-flex;white-space:nowrap;margin-right:.46em;vertical-align:baseline}
+  .glyph{display:inline-block;position:relative;width:.67em;height:1.45em;vertical-align:middle;text-align:center}
+  .glyph>span{position:absolute;inset:0;transition:opacity 160ms ease,transform 180ms ease,filter 180ms ease;will-change:opacity,transform;overflow:visible}
+  .glyph .source{color:#54b7cd;text-shadow:0 0 8px #18a4d366;opacity:.85;transform:translateY(0);filter:blur(0)}
+  .glyph .source .real{display:none}
+  .glyph .target{color:#e7fbff;text-shadow:0 0 11px #67deff44;opacity:0;transform:translateY(3px);filter:blur(2px)}
+  .glyph.done .source{opacity:0;transform:translateY(-3px);filter:blur(2px)}
+  .glyph.done .target{opacity:1;transform:translateY(0);filter:blur(0)}
+  .scan-head{position:absolute;top:0;left:0;width:3px;height:26px;background:#c1faff;border-radius:3px;box-shadow:0 0 6px #85eaff,0 0 22px #38cbfd;opacity:0;pointer-events:none;z-index:2;transition:transform 60ms linear,opacity 200ms ease}
+  .scan-head.visible{opacity:1}
+  .progress-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;font:600 10px ui-monospace,monospace;letter-spacing:.08em;color:#719ba7}
+  .progress-track{height:2px;background:#234454;margin-top:8px;border-radius:4px;overflow:hidden}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#14718d,#83faff);box-shadow:0 0 13px #4cdfff;transition:width 50ms linear}
+  .controls{border-top:1px solid #264c5b;padding:20px 22px 22px;background:#061923b0}
+  .control-title{font:700 10px ui-monospace,monospace;letter-spacing:.16em;color:#91b4be;margin-bottom:12px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font:600 10px ui-monospace,monospace;letter-spacing:.06em;color:#8dacb5}
+  select,.btn{height:37px;border-radius:7px;border:1px solid #326073;background:#0b2937;color:#e4f5f7;font:600 12px ui-sans-serif,system-ui,sans-serif;padding:0 11px;outline-offset:3px}
+  select{min-width:126px;cursor:pointer}
+  .btn{cursor:pointer;transition:border-color .16s,background .16s,transform .16s}
+  .btn:hover{border-color:#6adbf4;background:#164054}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:#185b73;border-color:#399ab6;color:white}
+  .btn.primary:hover{background:#20758f}
+  .buttons{display:flex;gap:8px;margin-left:auto}
+  .footnote{font:11px/1.6 ui-sans-serif,system-ui;color:#688f9b;margin-top:14px}
+  .test-note{margin:16px 0 0;font:12px/1.55 ui-sans-serif,system-ui;color:#92b0bc}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .authentic-aurebesh .source .fake{display:none}
+  .authentic-aurebesh .source .real{display:block;font-family:'SWSE-Aurebesh',sans-serif}
+  @media(max-width:650px){body{padding:17px 10px}.hero{align-items:start}.chip{display:none}.body{grid-template-columns:1fr;padding:16px;gap:12px}.portrait-col{display:none}.message{margin-top:16px;padding:18px 13px;min-height:160px}.buttons{width:100%;margin-left:0}.buttons .btn{flex:1}.controls{padding:16px}.field{flex:1}.field select{width:100%}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="demo" id="swse-aurebesh-demo">
+  <div class="hero">
+    <div><div class="eyebrow">SWSE · UI MOTION STUDY / 01</div><h1>HoloComm translation</h1><p class="sub">Aurebesh resolves into the player's language, like cinematic alien subtitles.</p></div>
+    <div class="chip">INTERACTIVE MOCKUP · NOT IN GAME</div>
+  </div>
+  <section class="panel" aria-label="Mentor HoloComm preview">
+    <header class="topbar"><div class="brand"><span class="brandmark" aria-hidden="true">◇</span> HOLOCOMM // MENTOR LINK</div><div class="signal"><span class="dot"></span> ENCRYPTED CHANNEL · ACTIVE</div></header>
+    <div class="body">
+      <aside class="portrait-col" aria-hidden="true">
+        <div class="portrait"><svg viewBox="0 0 120 160" fill="none" stroke="#79e2f1" stroke-width="2"><path d="M29 135c1-20 11-33 31-33s30 13 31 33v15H29z" fill="#2a7080" fill-opacity=".32"/><ellipse cx="60" cy="65" rx="30" ry="37" fill="#1f6170" fill-opacity=".32"/><path d="M30 63q-8-47 30-47t30 47M37 50h46M43 75q17 12 34 0M43 55l12 4m22-4-12 4M32 87l-11 7m67-7 11 7M51 102l9 16 9-16"/><path d="M19 134h82" opacity=".5"/><circle cx="60" cy="63" r="45" stroke-dasharray="4 9" opacity=".42"/></svg></div>
+        <div class="portrait-label" id="portrait-name">JEDI MENTOR</div><div class="portrait-meta">Holographic projection</div>
+      </aside>
+      <div class="conversation">
+        <div class="meta"><span class="sender" id="sender-name">Master Talan</span><span class="channel">CHANNEL 07 // SECURE</span></div>
+        <div class="transmission">Translation layer: <span id="lang-label">Galactic Basic · English</span></div>
+        <div class="message">
+          <div class="message-label" id="message-label">INCOMING TRANSMISSION // DECODING</div>
+          <div class="text-wrap" id="text-wrap"><div id="decode-text" class="decode-text" aria-hidden="true"></div><div class="scan-head" id="scan-head" aria-hidden="true"></div></div>
+          <div class="sr-only" id="accessible-dialogue" aria-live="polite"></div>
+          <div class="progress-row"><span id="phase-label">ACQUIRING TRANSMISSION</span><span id="percent">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="controls"><div class="control-title">ANIMATION CONTROLS</div>
+      <div class="toolbar">
+        <div class="field"><label for="scene">Mentor sample</label><select id="scene"><option value="jedi">Jedi Mentor</option><option value="scoundrel">Scoundrel Mentor</option><option value="droid">Protocol Droid</option></select></div>
+        <div class="field"><label for="language">Player language</label><select id="language"><option value="en">English</option><option value="es">Español</option></select></div>
+        <div class="field"><label for="speed">Decode speed</label><select id="speed"><option value="slow">Deliberate</option><option value="normal" selected>Cinematic</option><option value="fast">Rapid</option></select></div>
+        <div class="buttons"><button class="btn primary" id="replay" type="button">↻ Replay</button><button class="btn" id="skip" type="button">⇥ Reveal now</button></div>
+      </div>
+      <div class="footnote">Uses placeholder alien glyphs in this standalone demo. If hosted inside your SWSE Foundry system, it can load the existing Aurebesh typeface without including any font files here. Accessibility preference for reduced motion is respected.</div>
+    </div>
+  </section>
+  <p class="test-note"><strong>Design intent:</strong> The whole line is visible immediately as an alien transmission. Only the glyphs change. Text position stays fixed; no typewriter-driven layout shifts or interruption of navigation.</p>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('swse-aurebesh-demo');
+  const $ = id => root.querySelector('#' + id);
+  const samples = {
+    jedi: { name: 'Master Talan', label: 'JEDI MENTOR', en: 'The Force does not choose your path. Your actions do.', es: 'La Fuerza no elige tu camino. Tus acciones sí.' },
+    scoundrel: { name: 'Ol’ Salty', label: 'SCOUNDREL MENTOR', en: 'Every locked door has a price. Make sure it is not yours.', es: 'Toda puerta cerrada tiene un precio. Asegúrate de que no sea el tuyo.' },
+    droid: { name: 'Protocol Unit VX-7', label: 'PROTOCOL DROID', en: 'Analysis complete. Your current loadout favors precision over force.', es: 'Análisis completo. Tu equipo actual favorece la precisión sobre la fuerza.' }
+  };
+  const glyphs = 'ᐱᑲᔓᗑᗴᖵᘐᕼᓰᒍᛕᒪᗰᘉᓍᑭᑫᖇᔕᖶᑌᐯᙡ᙭ᖻᘔ';
+  const substitutions = Object.fromEntries(Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ').map((c,i) => [c,Array.from(glyphs)[i]]));
+  const alias = ch => substitutions[ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()] || (/[.,!?;:]/.test(ch) ? ch : '◇');
+  let frames = [], animation = 0, generation = 0, progress = -1, holding = true;
+  let sentence = '';
+  const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const durations = {slow:58,normal:31,fast:15};
+
+  function setProgress(count) {
+    if (count === progress) return;
+    const old = progress;
+    progress = count;
+    for(let i=Math.max(0,old);i<count;i++) frames[i]?.classList.add('done');
+    const value = frames.length ? Math.round(count / frames.length * 100) : 100;
+    $('percent').textContent = value + '%';
+    $('progress-fill').style.width = value + '%';
+    $('phase-label').textContent = count === 0 ? 'SIGNAL ACQUIRED' : count === frames.length ? 'TRANSLATION COMPLETE' : 'DECODING AUREBESH';
+    $('message-label').textContent = count === frames.length ? 'TRANSMISSION TRANSLATED // READY' : 'INCOMING TRANSMISSION // DECODING';
+    if (count === frames.length) {
+      $('scan-head').classList.remove('visible');
+      $('accessible-dialogue').textContent = sentence;
+    } else if (count > 0 && frames[count - 1]) {
+      const charRect = frames[count - 1].getBoundingClientRect();
+      const parentRect = $('text-wrap').getBoundingClientRect();
+      $('scan-head').style.transform = `translate(${Math.round(charRect.right-parentRect.left)}px,${Math.round(charRect.top-parentRect.top+3)}px)`;
+      $('scan-head').classList.add('visible');
+    }
+  }
+
+  function build() {
+    cancelAnimationFrame(animation); generation++; progress = -1; frames = [];
+    const sample = samples[$('scene').value];
+    sentence = sample[$('language').value];
+    $('sender-name').textContent = sample.name;
+    $('portrait-name').textContent = sample.label;
+    $('lang-label').textContent = $('language').value === 'es' ? 'Galactic Basic · Español' : 'Galactic Basic · English';
+    $('accessible-dialogue').textContent = '';
+    $('decode-text').replaceChildren();
+    for (const token of sentence.match(/\S+|\s+/gu) || []) {
+      if (/^\s+$/u.test(token)) continue;
+      const word = document.createElement('span'); word.className='word';
+      for (const char of Array.from(token)) {
+        const cell = document.createElement('span'); cell.className='glyph';
+        const source=document.createElement('span'); source.className='source'; source.setAttribute('aria-hidden','true');
+        const fake=document.createElement('span'); fake.className='fake'; fake.textContent=alias(char);
+        const real=document.createElement('span'); real.className='real'; real.textContent=char;
+        source.append(fake,real);
+        const target=document.createElement('span'); target.className='target'; target.textContent=char;
+        cell.append(source,target); word.append(cell); frames.push(cell);
+      }
+      $('decode-text').append(word);
+    }
+    setProgress(0);
+    if (media?.matches) {setProgress(frames.length);return;}
+    const run= generation, start=performance.now(), hold=530, speed=durations[$('speed').value] || 31;
+    function tick(now){ if(run!==generation)return;
+      const count=Math.min(frames.length,Math.max(0,Math.floor((now-start-hold)/speed)));
+      setProgress(count);
+      if(count<frames.length)animation=requestAnimationFrame(tick);
+    }
+    animation=requestAnimationFrame(tick);
+  }
+  function reveal(){cancelAnimationFrame(animation);generation++;setProgress(frames.length);}
+  $('replay').addEventListener('click',build);
+  $('skip').addEventListener('click',reveal);
+  for(const id of ['scene','language','speed'])$(id).addEventListener('change',build);
+  if(media?.addEventListener)media.addEventListener('change',build);
+  // Optional: use the already-installed project font when this HTML is hosted
+  // inside the Foundry system. No font bytes are distributed with this demo.
+  try {
+    const face=new FontFace('SWSE-Aurebesh','url(/systems/foundryvtt-swse/assets/fonts/Aurabesh/Aurebesh.otf)');
+    face.load().then(loaded=>{ document.fonts.add(loaded);root.classList.add('authentic-aurebesh'); }).catch(()=>{});
+  }catch(_){}
+  build();
+})();
+</script>
+</body>
+</html>
