@@ -6250,3 +6250,12 @@ Source review: `/mnt/project-files/post-1294/wave20/fc083-personal-shield-source
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
+
+## RESOLUTIONS for SHIELD-RQ-001 and SHIELD-RQ-002 (owner ruling, 2026-12-29; the original rows above are kept as history)
+
+| Decision ID | Status | Resolution (project owner, 2026-12-29) | Implementing commit |
+|---|---|---|---|
+| SHIELD-RQ-001 | `RESOLVED` | Personal energy shields follow the general Core Shield Rating rule: when the damage of an applicable attack **exceeds** the shield's current SR, the shield loses 5 SR (never below 0). The comparison is against qualifying incoming damage before shield mitigation; Damage Reduction is applied afterward. Examples: damage 10 vs SR 10: 0 passes, SR stays 10; 15 vs 10: 5 passes, SR 5; 8 vs 10: 0 passes, SR 10; 20 vs 15: 5 passes, SR 10; 30 vs 5: 25 passes, SR 0. Specific exception preserved: the Core droid shield generator degrades on damage equal to or greater than SR, and must not be replaced or globally changed. Special effects such as shieldbuster torpedoes keep their published exceptions. | None yet; the protected implementation needs its own amendment and approval |
+| SHIELD-RQ-002 | `RESOLVED` | Personal energy shields protect against damage explicitly classified as energy, including sonic (KOTOR Campaign Guide). Blaster and laser attacks qualify when their canonical damage classification establishes energy. Kinetic, physical or other explicitly non-energy damage bypasses the shield. Ion, fire, cold, acid, electricity and Force damage are not energy merely by name; any further classification needs explicit published support, and ambiguity is reported for adjudication, not invented. Use the existing canonical damage classification and damage-packet authorities; no second damage-type registry. For mixed damage, only separable energy components are mitigated; if they cannot be established, record the case for separate adjudication with no invented partial formula. | None yet |
+
+Still unresolved and not authorized for speculative implementation: SHIELD-RQ-003 (multiple SR sources), SHIELD-RQ-004 (recharge and charge restoration), SHIELD-RQ-005 (equipment bonus / inactive state). The first implementation must not combine multiple SR sources, replenish charges automatically, or implement the unverified equipment bonus, and must be functionally honest about what it supports.
