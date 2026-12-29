@@ -375,6 +375,15 @@
       "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. isTwoHandedWeapon skips the size comparison when the wielder has no recorded size instead of comparing against Medium.",
       "previousSha256": "1456442f33c6a59a2e7a2d464c08ef54f36627ca76090eef39d4f32b97a1b891",
       "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/engine/combat/threshold-engine.js",
+      "sha256": "5d1ef2b54d9ac159699db945b275090355e1af290e175698730f5ebc96b1268d",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "b8311d4818a87593e3841bea49cf65b1b70635b27006e00945d00b2b240f724b",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-028/FC-144 (droid draft C): ThresholdEngine.evaluateThreshold makes no threshold check and applies no condition-track shift for a non-vehicle target with no recorded size; the result is flagged sizeUnresolved and the GM is told (Size Unresolved). Sized targets and vehicles are unchanged."
     }
   ],
   "middlewareRegistrations": [

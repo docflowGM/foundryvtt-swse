@@ -599,6 +599,6 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Authority.** The project owner approved droid draft C on 2026-12-29 (strict fail-closed semantics; production-path tests; minimal protected changes). Text, scope and the part-2 boundary: `docs/audits/proposed-p5c-ratchet-amendment-31.md`.
 
-**Protected files changed (six).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/unarmed-attack-helper.js`, `scripts/engine/combat/dual-wield-combat-shape-resolver.js`, `scripts/items/weapon-branch-resolver.js`, `scripts/combat/utils/combat-utils.js`. Each exception carries `previousSha256` (baseline).
+**Protected files changed (seven).** `scripts/engine/combat/threshold-engine.js`, `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/unarmed-attack-helper.js`, `scripts/engine/combat/dual-wield-combat-shape-resolver.js`, `scripts/items/weapon-branch-resolver.js`, `scripts/combat/utils/combat-utils.js`. Each exception carries `previousSha256` (baseline).
 
-**Evidence.** `tests/droid-size-amend-c-size-readers.test.mjs` (6 cases; all fail on main). No FOUNDRY_TESTED claim.
+**Evidence.** `tests/droid-size-amend-c-size-readers.test.mjs` (7 cases; all fail on main). No FOUNDRY_TESTED claim.

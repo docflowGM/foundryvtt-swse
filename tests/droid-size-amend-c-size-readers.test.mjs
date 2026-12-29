@@ -72,3 +72,19 @@ test('flanking house rule: unknown sizes are never "the same size"; an unresolve
   assert.equal(FlankingMechanics._isSameSize({ actor: actor('a', { size: 'medium' }) }, actor('b', { size: 'medium' })), true);
   assert.equal(FlankingMechanics._isSameSize({ actor: actor('a', { size: 'medium' }) }, actor('b', { size: 'large' })), false);
 });
+
+test('damage threshold: an unsized creature gets no automatic threshold check or condition-track shift; sized creatures are unchanged', async () => {
+  globalThis.Hooks ??= { on() {}, once() {}, callAll() {} };
+  const { ThresholdEngine } = await import('/systems/foundryvtt-swse/scripts/engine/combat/threshold-engine.js');
+  const mk = (size) => actor('t', { ...(size ? { size } : {}), derived: { damageThreshold: 15 }, conditionTrack: { current: 0 } });
+  globalThis.__warns = [];
+  const blank = ThresholdEngine.evaluateThreshold({ target: mk(null), damage: 200 });
+  assert.equal(blank.sizeUnresolved, true);
+  assert.equal(blank.thresholdExceeded, false);
+  assert.equal(blank.ctShifts.length, 0);
+  assert.ok(globalThis.__warns.some((w) => w.includes(DROID_SIZE_UNRESOLVED_NOTICE)));
+  const sized = ThresholdEngine.evaluateThreshold({ target: mk('medium'), damage: 20 });
+  assert.notEqual(sized.sizeUnresolved, true);
+  assert.equal(sized.thresholdExceeded, true);
+  assert.ok(sized.ctShifts.length > 0);
+});
