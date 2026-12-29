@@ -121,4 +121,4 @@ The option name `gmAdjudication` and its field names are illustrative; each case
 
 1. Approve the single-protected-file scope (`attacks.js` only) and the helper's location under `scripts/engine/vehicles/`.
 2. D9-RQ-001: may a band be declared for a weapon with no identified range row?
-3. Should a GM-declared Reflex Defense be allowed to override the real Reflex Defense of an authoritative target actor (the draft allows it and records it), or must it only apply when no actor exists?
+3. **Settled for this draft (coordinator, pending Doc):** a GM-declared Reflex Defense applies only when no authoritative target actor exists; when an actor exists its real Reflex Defense is used and the declaration is recorded for audit only.
