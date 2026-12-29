@@ -22,7 +22,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 |---|---|---|---|---:|---:|---|---|
 | CHR-open | Start character creation | Both | Ready for a live test | 3 | 2 / 4 | FC-004 | Not tested |
 | CHR-resume | Resume or restart an unfinished draft | Player | Needs tests | 3 | 0 / 0 |  | Not tested |
-| CHR-navigate | Move between steps and steer the browser panels | Player | Ready for a live test | 13 | 5 / 21 |  | Not tested |
+| CHR-navigate | Move between steps and steer the browser panels | Player | Ready for a live test | 13 | 6 / 21 |  | Not tested |
 | CHR-species | Choose species, variant and Near-Human traits | Player | Ready for a live test | 10 | 2 / 3 |  | Not tested |
 | CHR-attributes | Set ability scores | Player | Ready for a live test | 3 | 1 / 3 |  | Not tested |
 | CHR-class | Choose a class | Both | Needs tests | 1 | 0 / 2 |  | Not tested |
@@ -69,7 +69,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | SHT-languages | Add or remove a language | Both | No way in | 0 | 168 / 16 | FC-016 | Not tested |
 | SHT-credits | Adjust credits on the sheet | Both | Ready for a live test | 1 | 29 / 3 |  | Not tested |
 | SHT-settings | Open settings and pick a theme | Player | Needs tests | 4 | 0 / 0 |  | Not tested |
-| SHT-holopad | Use the holopad: home, overlays, drawers, move and resize | Both | Ready for a live test | 12 | 1 / 4 |  | Not tested |
+| SHT-holopad | Use the holopad: home, overlays, drawers, move and resize | Both | Ready for a live test | 12 | 2 / 4 |  | Not tested |
 | SHT-derived | Defenses, hit points and bonuses recalculate (automatic) | Both | Ready for a live test | other | 24 / 19 |  | Not tested |
 
 ## Combat
@@ -220,6 +220,6 @@ Tests are counted for the function's authority: "run" tests import and execute i
 |---|---|---|---|---:|---:|---|---|
 | WLD-dice | Roll dice in the Dice Console | Both | Ready for a live test | 6 | 2 / 3 |  | Not tested |
 | WLD-commands | Type a chat command | Both | Partial | other | 8 / 0 | FC-017 | Not tested |
-| WLD-hotbar | Drag an item to the hotbar | Both | Needs tests | other | 0 / 0 |  | Not tested |
+| WLD-hotbar | Drag an item to the hotbar | Both | Ready for a live test | other | 1 / 0 |  | Not tested |
 | WLD-drop | Drag items and actors onto a sheet | Both | Ready for a live test | other | 7 / 48 |  | Not tested |
 | WLD-receipts | Use store and Holonet buttons in chat | Both | Needs tests | other | 0 / 9 |  | Not tested |
