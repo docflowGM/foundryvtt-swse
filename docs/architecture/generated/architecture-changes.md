@@ -1,43 +1,53 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `33c2a85e3fa5896b…` → `fefa460e88955d20…`
+Previous source tree `fefa460e88955d20…` → `97683896347b3b1a…`
 
 | Change | Count |
 |---|---:|
 | Files added | 2 |
 | Files removed | 0 |
-| Files modified | 11 |
+| Files modified | 14 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 7 / 0 |
+| Dependency edges added / removed | 14 / 0 |
 | Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `docs/audits/proposed-p5c-ratchet-amendment-26.md`
-- `tests/fc001-damage-receipt.test.mjs`
+- `tests/d8-unfinished-features-hidden.test.mjs`
+- `tests/frameless-sheet-minimize.test.mjs`
 
 ## Files modified
 
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
+- `docs/audits/functional-coverage/consolidated-report.md`
+- `docs/audits/functional-coverage/entry-point-inventory.md`
 - `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
-- `docs/audits/functional-coverage/lifecycle-traces/world.md`
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
+- `docs/audits/functional-coverage/lifecycle-traces/vehicles.md`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/ui/chat/chat-interaction-bridge.js`
-- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
-- `tests/phase4-damage-application-receipt.test.mjs`
+- `scripts/commands/command-help.js`
+- `scripts/sheets/v2/actor-sheet-base.js`
+- `styles/system/gm-datapad-phases.css`
+- `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs`
+- `tests/command-parser-dispatch.test.mjs`
+- `tests/vehicle-sheet-presentation.test.mjs`
+- `tools/functional-coverage/catalog.mjs`
 
 ## Dependency edges added
 
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-26.md [source-string-reference]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/combat/damage-system.js [import:dynamic]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/combat/damage-system.js [test-import]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/ui/chat/chat-interaction-bridge.js [import:dynamic]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/ui/chat/chat-interaction-bridge.js [test-import]`
-- `tests/fc001-damage-receipt.test.mjs -> tests/helpers/foundry-shim/preload.mjs [import:dynamic]`
-- `tests/fc001-damage-receipt.test.mjs -> tests/helpers/foundry-shim/preload.mjs [test-import]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> scripts/scene-controls/api.js [import:dynamic]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> scripts/scene-controls/api.js [test-import]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> scripts/scene-controls/init.js [import:dynamic]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> scripts/scene-controls/init.js [test-import]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tests/frameless-sheet-minimize.test.mjs -> scripts/sheets/v2/actor-sheet-base.js [import:dynamic]`
+- `tests/frameless-sheet-minimize.test.mjs -> scripts/sheets/v2/actor-sheet-base.js [test-import]`
+- `tests/frameless-sheet-minimize.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/frameless-sheet-minimize.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/frameless-sheet-minimize.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/frameless-sheet-minimize.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
 
