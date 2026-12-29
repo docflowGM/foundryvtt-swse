@@ -25,7 +25,13 @@ function classifyHandlerReturn(payload, meta) {
   if (CombatWorkflowResult.isOutcome(payload)) {
     return { ...payload, ...meta, action: meta.action, context: meta.context };
   }
-  if (payload?.cancelled === true) return CombatWorkflowResult.cancelled(payload.reason ?? 'handler-cancelled', { ...meta, payload });
+  if (payload?.cancelled === true) {
+    // Only an explicit user back-out is `cancelled`. A bare { cancelled: true } from the roll path is a pre-roll hook VETO (for example a weapon that
+    // must be reloaded first) and { cancelled: true, reason } from a feature handler is a refusal with a cause; nobody cancelled anything, so
+    // both are `refused` with the reason kept (never silently relabelled as a user cancel).
+    if (payload.userCancelled === true || payload.reason === 'user-cancelled') return CombatWorkflowResult.cancelled('user-cancelled', { ...meta, payload });
+    return CombatWorkflowResult.refused(payload.reason ?? 'blocked-by-pre-roll-hook', { ...meta, detail: payload });
+  }
   if (payload === null || payload === undefined || payload === false) return CombatWorkflowResult.refused('no-effect', meta);
   if (typeof payload === 'object' && (payload.success === false || payload.ok === false)) {
     return CombatWorkflowResult.refused(payload.reason ?? payload.message ?? 'handler-reported-failure', { ...meta, detail: payload });

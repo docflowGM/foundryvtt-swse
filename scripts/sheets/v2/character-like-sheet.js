@@ -6571,7 +6571,12 @@ const forcePoints = [];
     const actionData = context?.action ?? {};
     const actionId = actionData?.id ?? context?.actionId ?? 'full-attack';
     const grappleActionAllowed = await GrappleStateEngine.confirmAction(this.actor, { ...actionData, id: actionId, key: actionId, resolutionMode: 'fullAttack' }, { title: 'Confirm Full Attack' });
-    if (!grappleActionAllowed) return CombatWorkflowResult.cancelled('user-cancelled');
+    if (!grappleActionAllowed) {
+      // confirmAction returns false both when the grapple state BLOCKS the action (it already warned the player) and when the player declines
+      // the soft-confirmation dialog; only the second is a cancel.
+      const blocked = GrappleStateEngine.evaluateAction(this.actor, { ...actionData, id: actionId, key: actionId, resolutionMode: 'fullAttack' })?.allowed === false;
+      return blocked ? CombatWorkflowResult.refused('grapple-state-blocks-action', { notified: true }) : CombatWorkflowResult.cancelled('user-cancelled');
+    }
     const pkgFromId = {
       'double-attack':       FULL_ATTACK_PACKAGES.DOUBLE_ATTACK,
       'triple-attack':       FULL_ATTACK_PACKAGES.TRIPLE_ATTACK,
@@ -6843,7 +6848,10 @@ const forcePoints = [];
     }
 
     const grappleActionAllowed = await GrappleStateEngine.confirmAction(this.actor, { ...actionData, id: actionId, key: actionId }, { title: 'Confirm Grapple-Limited Action' });
-    if (!grappleActionAllowed) return null;
+    if (!grappleActionAllowed) {
+      const blocked = GrappleStateEngine.evaluateAction(this.actor, { ...actionData, id: actionId, key: actionId })?.allowed === false;
+      return blocked ? CombatWorkflowResult.refused('grapple-state-blocks-action', { notified: true }) : CombatWorkflowResult.cancelled('user-cancelled');
+    }
 
     if (this._isAimCombatAction(actionId, actionData)) {
       return await this._executeAimCombatAction(actionId, actionData, options);

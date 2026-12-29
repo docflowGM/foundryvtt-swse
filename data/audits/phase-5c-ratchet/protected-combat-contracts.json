@@ -324,7 +324,7 @@
     },
     {
       "path": "scripts/engine/combat/workflow/combat-workflow-registry.js",
-      "sha256": "3d1362dbfe7c9e8f6080a01e8d937875de1b964143432dba677a833af8e31259",
+      "sha256": "3e0fba193fb67544dae837f8f0b9b5842f973ee33e5167919d36da28436be4bf",
       "approvalRef": "P5C-RATCHET-AMEND-29",
       "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "57a90f8ccedad64f4dbda002725368d1ea2c540af6f09e93e7035dd189c98a4f",

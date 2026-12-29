@@ -50,12 +50,21 @@ test('registry: a handler that refused or did nothing does not report success ev
 });
 
 test('registry: cancelled is distinguishable from refused and from resolved', async () => {
-  const viaFlag = await exec({ legacy: async () => ({ cancelled: true, reason: 'dialog-closed' }) });
+  const viaFlag = await exec({ legacy: async () => ({ cancelled: true, userCancelled: true, reason: 'dialog-closed' }) });
   const viaFactory = await exec({ legacy: async () => CombatWorkflowResult.cancelled('user-cancelled') });
   const refused = await exec({ legacy: async () => null });
   for (const c of [viaFlag, viaFactory]) { assert.equal(c.status, 'cancelled'); assert.equal(c.cancelled, true); assert.equal(c.success, false); }
   assert.equal(refused.status, 'refused'); assert.equal(refused.cancelled, false);
   assert.equal(new Set([viaFlag.status, refused.status]).size, 2);
+});
+
+test('registry: a bare { cancelled: true } (pre-roll hook veto, e.g. needs reload) or one with a cause is refused, never a user cancel', async () => {
+  const veto = await exec({ legacy: async () => ({ cancelled: true }) });
+  assert.equal(veto.status, 'refused'); assert.equal(veto.cancelled, false); assert.equal(veto.success, false); assert.equal(veto.reason, 'blocked-by-pre-roll-hook');
+  const caused = await exec({ legacy: async () => ({ cancelled: true, reason: 'stance-not-activated' }) });
+  assert.equal(caused.status, 'refused'); assert.equal(caused.reason, 'stance-not-activated');
+  const user = await exec({ legacy: async () => ({ cancelled: true, reason: 'user-cancelled' }) });
+  assert.equal(user.status, 'cancelled');
 });
 
 test('registry: existing resolved behavior is unchanged (payload, success, applied effect)', async () => {
