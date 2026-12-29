@@ -1,6 +1,6 @@
 # Post-1294 current-state reconciliation ledger (FC-001 to FC-146)
 
-Baseline: `origin/main` 39fc9f50 (2026-12-29). Original audit (`functional-registry.json`, audited commit ffddb35) is **unchanged**; this file is a separate current-state view.
+Baseline: `origin/main` ce1b4068 (2026-12-29; open rows traced at 39fc9f50, the only change since is #1324). Original audit (`functional-registry.json`, audited commit ffddb35) is **unchanged**; this file is a separate current-state view.
 
 **Nothing here is RESOLVED_LIVE.** The audit certified 0 functions live and no Foundry probe results exist yet. Every row was traced on main 39fc9f50: fixed rows by running the cited test, open rows by reading current source or confirming that no file in the causal chain changed since the audit commit (only 70 runtime files changed; list in the report). The Trace column says which.
 
@@ -9,9 +9,9 @@ Baseline: `origin/main` 39fc9f50 (2026-12-29). Original audit (`functional-regis
 | Status | Count | P0 | P1 | P2 | P3 |
 |---|---|---|---|---|---|
 | RESOLVED_LIVE | 0 | 0 | 0 | 0 | 0 |
-| RESOLVED_OFFLINE | 38 | 1 | 18 | 15 | 4 |
+| RESOLVED_OFFLINE | 39 | 1 | 18 | 16 | 4 |
 | PARTIALLY_RESOLVED | 5 | 2 | 1 | 2 | 0 |
-| OPEN | 22 | 1 | 10 | 8 | 3 |
+| OPEN | 21 | 1 | 10 | 7 | 3 |
 | BLOCKED | 55 | 3 | 19 | 29 | 4 |
 | UNPROVEN | 3 | 0 | 2 | 1 | 0 |
 | INTENTIONALLY_DEFERRED | 23 | 0 | 1 | 14 | 8 |
@@ -21,7 +21,7 @@ Status meanings: RESOLVED_OFFLINE = fix merged on main with a passing test, live
 
 ## Evidence quality of RESOLVED_OFFLINE rows
 
-executes code: 29, source-text only: 6, static checker: 3. Source-text rows (FC-114, FC-107/128/035/103/112) assert that strings exist in files; they repeat audit root cause RC-6 and prove less than the status suggests.
+executes code: 30, source-text only: 6, static checker: 3. Source-text rows (FC-114, FC-107/128/035/103/112) assert that strings exist in files; they repeat audit root cause RC-6 and prove less than the status suggests.
 
 ## Ledger
 
@@ -122,7 +122,7 @@ executes code: 29, source-text only: 6, static checker: 3. Source-text rows (FC-
 | FC-093 | P2 | A check with no target number is reported as a success | OPEN | - | n/a | no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35 |  | WP-27; 093 and 053 are in unprotected files, 087 in protected scripts/rolls/**. |
 | FC-094 | P3 | On the welcome window, Minimize, dragging the top edge and the resize  | BLOCKED | - | n/a | no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35 | D14 | Window chrome needs D14 minimize decision. |
 | FC-095 | P1 | Two changes to one actor at the same moment: one is lost | OPEN | - | source: no per-actor queue in actor-engine.js grep | ActorEngine serializes only Force Point (withForcePointQueue) and Destiny ledger writes; damage-condition-orchestration.js and credit-settlements.js (cited) are unchanged since audit | WP-23 | Lost concurrent update still unaddressed; WP-23 design only (#1314). |
-| FC-096 | P2 | Closing or leaving a level-up throws away the choices without a warnin | OPEN | #1324 (open draft, CI at c9a5d0e8) | n/a | no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35 |  | Level-up draft persistence not on main yet; actor flag via ActorEngine, draft never commits. |
+| FC-096 | P2 | Closing or leaving a level-up throws away the choices without a warnin | RESOLVED_OFFLINE | #1324 ce1b4068 | executes production code (tests/progression-levelup-draft-persistence, shim-load | fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/progression-levelup-draft-pe) |  | Level-up drafts persist via actor flag through ActorEngine; draft never commits or grants; stale draft ignored when character state changed. |
 | FC-097 | P2 | With no GM connected, requests to the GM vanish without a word | BLOCKED | - | n/a | no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35 | WP-41 | Player-to-GM request route. WP-41; carrier choice gated on probes P5/P6 and WP-23. |
 | FC-098 | P2 | A player's alert counter does not change until the page is reloaded | INTENTIONALLY_DEFERRED | Doc deferral (Wave 2 scope) | n/a | no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35 |  | Deferred by owner; 044/065 await NEW-6, others unscheduled. |
 | FC-099 | P1 | Opening a picker at a set step freezes the character sheet: Add Feat,  | UNPROVEN | - | n/a | no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35 | live | Source cannot settle it: the freeze depends on Foundry v13 render/close behaviour (ProgressionSurfaceAdapter 747-769, sheet 5446-5476 were edited by #1296/#1297 but the cited launch path is intact). Needs live reproduction. |
@@ -176,13 +176,13 @@ executes code: 29, source-text only: 6, static checker: 3. Source-text rows (FC-
 
 ## Comparison with the owner list of 43 findings with merged repairs
 
-Ledger fixed-or-partial set: 43. Owner list: 43. In both: 43. Only in ledger: none. Only in owner list: none.
+Ledger fixed-or-partial set: 44. Owner list: 43. In both: 43. Only in ledger: ['FC-096']. Only in owner list: none.
 
 Classification differences (same findings, finer status): FC-016, 024, 028, 143, 144 are PARTIALLY_RESOLVED here; the other 38 are RESOLVED_OFFLINE, meaning merged with a passing test and live check pending. Of those 38, six rest on source-text tests only (FC-114, 107, 128, 035, 103, 112) and FC-066, FC-133 prove wiring, not the full workflows.
 
 P0 differences: the owner list reports FC-002 and FC-025 as Open; here they are BLOCKED, which is also still-open, with the repair gated on WP-41 and probes P5/P6. FC-063 is BLOCKED (held #1302) rather than Open for the same reason. FC-143 is PARTIALLY_RESOLVED (contained). FC-026 is RESOLVED_OFFLINE.
 
-Roll-up for the owner: fully fixed offline 38, partial 5, still open (OPEN, BLOCKED, UNPROVEN, DEFERRED) 103, live-certified 0.
+Roll-up for the owner: fully fixed offline 39, partial 5, still open (OPEN, BLOCKED, UNPROVEN, DEFERRED) 102, live-certified 0.
 
 ## Root-cause closure (member findings by status)
 
@@ -204,5 +204,5 @@ Roll-up for the owner: fully fixed offline 38, partial 5, still open (OPEN, BLOC
 | RC-14 | Finished code that nothing switches on or connects | 6 | 3 | 0 | 0 | 1 | 2 |
 | RC-15 | Success is reported without checking the result | 8 | 0 | 1 | 1 | 5 | 1 |
 | RC-17 | The system refuses or breaks its own save | 15 | 5 | 1 | 2 | 6 | 1 |
-| RC-18 | What one client knows is not kept in step with the others, or with its | 9 | 3 | 0 | 2 | 3 | 1 |
+| RC-18 | What one client knows is not kept in step with the others, or with its | 9 | 4 | 0 | 1 | 3 | 1 |
 | RC-16 | A window or button relies on something Foundry V13 or the page does no | 15 | 8 | 0 | 1 | 5 | 1 |

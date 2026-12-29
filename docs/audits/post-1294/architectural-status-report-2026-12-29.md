@@ -1,34 +1,34 @@
 # SWSE V2 architectural status report, 2026-12-29
 
-Baseline `origin/main` **39fc9f50** (merge of #1323). No code was changed for this report; it is read-only analysis plus a ledger. Nothing is FOUNDRY_TESTED. All merged fixes below are **MERGED, OFFLINE VERIFIED, LIVE VALIDATION PENDING**. Full per-finding data: `reconciliation-ledger.md` / `.json` in this folder (the original audit is untouched).
+Baseline `origin/main` **ce1b4068** (merge of #1324, after #1323 at 39fc9f50). No code was changed for this report; it is read-only analysis plus a ledger. Nothing is FOUNDRY_TESTED. All merged fixes below are **MERGED, OFFLINE VERIFIED, LIVE VALIDATION PENDING**. Full per-finding data: `reconciliation-ledger.md` / `.json` in this folder (the original audit is untouched).
 
 ## 1. Repository baseline
-- Main `39fc9f50`. Rolling System Validation on that SHA was still running when checked; the previous main SHAs (`aef2561d`, `6c726d0b`) were green. Treat 39fc9f50 as unconfirmed until it finishes.
-- Merged since #1294: 1295-1301, 1304-1310, 1312, 1313, 1315-1323 (27 PRs incl. #1311 chip label and #1320 re-entry guard, which map to no FC id).
-- Open: #1324 level-up drafts (draft, head c9a5d0e8, not yet merged when this was written; the planning thread owns the merge), #1302 job payouts (HELD for WP-23), #1314 WP-23 design (docs only, design review), #1250 unrelated Mentor docs.
-- Architecture Context Graph v4: refreshed against 39fc9f50 (8,724 files, 31,754 static edges). `doctor` shows about 1,200 findings, almost all ORPHAN_CANDIDATE; per policy these are leads, not defects. I did not run `publish` because this PR changes docs only.
+- Main `ce1b4068`. Rolling System Validation on ce1b4068 was still running when checked; 39fc9f50 (#1323) finished green. Treat 39fc9f50 as unconfirmed until it finishes.
+- Merged since #1294: 1295-1301, 1304-1310, 1312, 1313, 1315-1323 (28 PRs incl. #1324; #1311 chip label and #1320 re-entry guard, which map to no FC id).
+- Open: #1302 job payouts (HELD for WP-23), #1314 WP-23 design (docs only, design review), #1250 unrelated Mentor docs.
+- Architecture Context Graph v4: refreshed against 39fc9f50, then republished (8,724 files, 31,754 static edges). `doctor` shows about 1,200 findings, almost all ORPHAN_CANDIDATE; per policy these are leads, not defects. I did not run `publish` because this PR changes docs only.
 
 ## 2. Audit reconciliation (146 findings, derived from the ledger)
 | Status | Count | P0 |
 |---|---|---|
 | RESOLVED_LIVE | 0 | 0 |
-| RESOLVED_OFFLINE | 38 | 1 (FC-026) |
+| RESOLVED_OFFLINE | 39 | 1 (FC-026) |
 | PARTIALLY_RESOLVED | 5 | 2 (FC-024, FC-143) |
-| OPEN | 22 | 1 (FC-001) |
+| OPEN | 21 | 1 (FC-001) |
 | BLOCKED | 55 | 3 (FC-002, 025, 063) |
 | UNPROVEN | 3 | 0 |
 | INTENTIONALLY_DEFERRED | 23 | 0 |
 
-**Roll-up:** 38 fixed offline, 5 partial, 103 still open (OPEN + BLOCKED + UNPROVEN + DEFERRED), 0 live-certified.
+**Roll-up:** 39 fixed offline, 5 partial, 102 still open (OPEN + BLOCKED + UNPROVEN + DEFERRED), 0 live-certified.
 
-**Comparison with the owner's list of 43 findings with merged repairs:** the sets are identical (43 in both; none only on one side). The difference is grading: 38 are RESOLVED_OFFLINE and 5 (FC-016, 024, 028, 143, 144) are PARTIAL. For the P0s, FC-002 and FC-025 are "Open" in the owner list and BLOCKED here (still open; repair gated on WP-41 and probes P5/P6), and FC-063 is BLOCKED because #1302 is held.
+**Comparison with the owner's list of 43 findings with merged repairs:** the sets match except FC-096, which merged after the owner's list was written (#1324, `ce1b4068`) and is in the ledger only (44 fixed-or-partial). The rest differ only in grading: 38 of those are RESOLVED_OFFLINE and 5 (FC-016, 024, 028, 143, 144) are PARTIAL. For the P0s, FC-002 and FC-025 are "Open" in the owner list and BLOCKED here (still open; repair gated on WP-41 and probes P5/P6), and FC-063 is BLOCKED because #1302 is held.
 
-**How each row was traced (every row, on main 39fc9f50):**
-- Fixed rows: the fix is mapped to its merged PR and the cited test was run at this baseline (33 of 33 pass).
+**How each row was traced (every row, on main 39fc9f50; main then gained #1324, which touches only progression-shell.js, session-storage.js and one test):**
+- Fixed rows: the fix is mapped to its merged PR and the cited test was run at this baseline (33 of 33 pass at 39fc9f50, plus the FC-096 test at ce1b4068).
 - Open rows: either I read current source and confirmed the audited behavior (FC-001, 002, 005, 008, 009, 010, 012, 013, 021, 025, 031, 049, 051, 063, 095, 130, and others named in the Trace column), or I confirmed no file in the causal chain changed. Only 70 runtime files (scripts, templates, styles, packs, data) changed between the audit commit ffddb35 and main, and none of them belongs to the rows traced that way. The list: `git diff --name-only ffddb35 HEAD`.
 - This second form is real evidence of unchanged behavior but not a fresh execution; the ledger says which form each row uses.
 - UNPROVEN, with the reason source cannot settle it: FC-099 (freeze depends on Foundry v13 render/close behavior; launch path intact), FC-032 (source shows what refuses the write, not whether a normal published ship drifts), FC-034 (whether v13 still provides `token.toggleEffect` is a runtime API fact). FC-049 moved from UNPROVEN to OPEN: store-checkout.js treats a missing actor id as "busy", which is the message the audit saw.
-- Weak evidence inside the 38: 29 execute production code, 3 are a static checker (FC-036/057/061), 6 assert source strings only (FC-114, 107, 128, 035, 103, 112). FC-114's test confirms the call sites changed, not that the doubling is gone.
+- Weak evidence inside the 38: 30 execute production code, 3 are a static checker (FC-036/057/061), 6 assert source strings only (FC-114, 107, 128, 035, 103, 112). FC-114's test confirms the call sites changed, not that the doubling is gone.
 - BLOCKED is broad: it means an owner decision (D8-D14), a protected-contract amendment, or probe results are needed first, not that the repair is hard.
 
 ## 3. Root-cause closure and Phase 4 authority audit
@@ -46,7 +46,7 @@ Per-root-cause counts are in the ledger. Whether the canonical authority is now 
 - GM-only data: the Atlas registry lives in the world setting `gmLocationRegistry`, read by every client; "hidden" means filtered by the interface. Whether that reaches player clients is exactly probe Part A. Unproven.
 
 **C. Progression: largely converged, live pending.**
-- One entry resolver for NPCs (#1322), level-up opens without a sheet and class drops route to Level Up (#1296, #1297), chargen finalization refuses finished characters (#1320). Retired rollout modes were removed with a settings migration. Remaining: FC-096 drafts (#1324 open), FC-051 droid path, FC-043 followers lane undecided, and Reset is contained, not safe (no verified rollback).
+- One entry resolver for NPCs (#1322), level-up opens without a sheet and class drops route to Level Up (#1296, #1297), chargen finalization refuses finished characters (#1320). Retired rollout modes were removed with a settings migration. Level-up drafts persist (#1324, FC-096). Remaining: FC-051 droid path, FC-043 followers lane undecided, and Reset is contained, not safe (no verified rollback).
 
 **D. Foundry V2 application architecture: mostly converged.**
 - 58 modules use the ApplicationV2 base or mixin; one module still extends the v1 `Application` and 13 still define `static get defaultOptions`. A CI check now enforces declarations (#1309). One sheet wiring authority (#1312) and per-render listener teardown (#1307) are in. Open: FC-099 freeze (unproven), minimize chrome (FC-091/092/094, owner decision), older Store window and two Stores (FC-042/073/049).
@@ -72,7 +72,7 @@ Merged with executing or static tests passing at this baseline: FC-004, 006, 007
 
 ## 6. Next repair roadmap (proposals; none authorized)
 Ordered by risk-reduction and independence from the probes.
-1. **Finish queue** (planning thread): #1324 merge; keep #1302 held; #1314 design review.
+1. **Finish queue** (planning thread): keep #1302 held; #1314 design review.
 2. **Part A probes** (Doc): gate for everything below that touches confidentiality or identity.
 3. **WP-25 sheet-only slice** (FC-005, 033, 136): route Combat tab actions by action identity in the unprotected sheet layer; protected `combat-workflow-registry.js` untouched. Failing-first test must run the handler. Needs your go-ahead; could proceed now.
 4. **WP-03 FC-001/FC-029** via the drafted amendment (`post-1294/amendments/DRAFT-amendment-FC-001-damage-receipt.md`): receipt only when damage landed, per actor. Protected; needs amendment + your label.
