@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `d0e1125eaa82f91e464e746ddb837ea4a06c9c1d76c687ce6846036258f7c76e`
-- Tracked files: **8951**; directories: **688**; graph nodes: **8720**; graph edges: **31730**
+- Source tree digest: `16790d49130f86fc99fb300a21633f63528b6a777f95dd8b7f47ba38f2f720b6`
+- Tracked files: **8954**; directories: **688**; graph nodes: **8723**; graph edges: **31744**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -11,10 +11,10 @@
 |---|---:|
 | `scripts` | 2273 |
 | `docs` | 1732 |
-| `tests` | 1381 |
-| `data` | 1115 |
+| `tests` | 1382 |
+| `data` | 1116 |
 | `assets` | 929 |
-| `tools` | 626 |
+| `tools` | 627 |
 | `templates` | 515 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -37,7 +37,7 @@
 | progression | 613 |
 | mentor-suggestion | 561 |
 | combat | 481 |
-| droids | 469 |
+| droids | 472 |
 | talents | 467 |
 | ui-shell | 445 |
 | equipment | 395 |
@@ -107,15 +107,15 @@ assets/  (929)
 build/  (12)
   vehicle-phase4b/  (12)
     sources/  (12)
-data/  (1115)
+data/  (1116)
   archetypes/  (6)
   armor/  (3)
   assets/  (1)
   audit/  (1)
-  audits/  (703)
+  audits/  (704)
     archetype-phase-11-2/  (8)
     architecture-census/  (141)
-    droids/  (128)
+    droids/  (129)
     feat-scope/  (2)
     frozen/  (1)
     phase-5c-ratchet/  (5)
@@ -468,7 +468,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1381)
+tests/  (1382)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
@@ -476,7 +476,7 @@ tests/  (1381)
   helpers/  (37)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (626)
+tools/  (627)
   architecture-census/  (25)
   architecture-context/  (10)
   assets/  (1)
