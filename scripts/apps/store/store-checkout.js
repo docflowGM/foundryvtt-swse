@@ -860,7 +860,7 @@ export async function checkout(store, animateNumberCallback) {
         ui.notifications.warn(`You do not have permission to make purchases for ${actor.name ?? 'this character'}.`);
         return { success: false, error: 'checkout-unauthorized', reason: 'UNAUTHORIZED' };
     }
-    return withPurchaseLock(actor.id, () => checkoutUnguarded(store, animateNumberCallback), () => {
+    return withPurchaseLock(store?.actor?.id, () => checkoutUnguarded(store, animateNumberCallback), () => {
         ui.notifications.warn('A purchase is already in progress.');
         return { success: false, error: 'purchase-in-progress', reason: 'PURCHASE_IN_PROGRESS' };
     });
