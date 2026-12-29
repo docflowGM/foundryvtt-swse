@@ -411,8 +411,50 @@ export async function applySecondWindImpl(engine, actor, options = {}) {
       // EXT-7: snapshot the Condition Track BEFORE the write (in Foundry updateActor mutates the document, so reading it afterwards returns the new value).
       const conditionBefore = Number(actor.system.conditionTrack?.current ?? 0) || 0;
 
+      // FC-085 (P5C-RATCHET-AMEND-27): in a started combat, spend the rule-supplied action cost through the V2 action-economy tracker BEFORE any
+      // write. A refused spend (no action remaining, or policy) changes neither HP nor uses; a failed HP/uses write refunds the spend.
+      // validateCombat:false (Force Revive) and out-of-combat use are unchanged and spend nothing.
+      let actionSpend = null;
+      if (options.validateCombat !== false && game.combat?.started && SecondWindRules.findActorCombatant(actor, game.combat)) {
+        const rawCost = String(secondWindFeatRules.actionCost ?? secondWindFeatRules.actionEconomy?.action ?? (secondWindFeatRules.freeAction ? 'free' : 'swift')).toLowerCase();
+        const { ActionEconomyConsumption } = await import('/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-consumption.js');
+        const costType = ActionEconomyConsumption.normalizeActionType(rawCost);
+        if (costType !== 'free' && costType !== 'passive') {
+          const [{ ActionEconomyPersistence }, { ActionEngine }] = await Promise.all([
+            import('/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-persistence.js'),
+            import('/systems/foundryvtt-swse/scripts/engine/combat/action/action-engine-v2.js')
+          ]);
+          if (costType !== 'reaction') {
+            // No action remaining is refused whatever the enforcement mode (the prior contract); policy modes govern only the spend below.
+            const preview = ActionEngine.previewConsume(ActionEconomyPersistence.getTurnState(actor, game.combat.id), ActionEngine.costForActionType(costType));
+            if (preview?.allowed === false) {
+              const reason = `Cannot use Second Wind: no ${costType} action available`;
+              SWSELogger.warn(`Second Wind attempt blocked for ${actor.name}: ${reason}`);
+              return { success: false, reason };
+            }
+          }
+          actionSpend = await ActionEconomyConsumption.spend(actor, costType, { actionName: 'Second Wind', source: 'second-wind' });
+          if (!actionSpend || actionSpend.allowed === false || actionSpend.permitted === false) {
+            const reason = `Cannot use Second Wind: the ${costType} action could not be spent`;
+            SWSELogger.warn(`Second Wind attempt blocked for ${actor.name}: ${reason}`);
+            return { success: false, reason };
+          }
+        }
+      }
+
       // Batch update: HP restoration + use consumption + optional condition improvement + action grants
-      await engine.updateActor(actor, improvements);
+      try {
+        await engine.updateActor(actor, improvements);
+      } catch (writeErr) {
+        if (actionSpend?.committed) {
+          let refunded = false;
+          try { refunded = await actionSpend.rollback(); } catch (rollbackErr) { SWSELogger.error('Second Wind action rollback threw', { error: rollbackErr }); }
+          writeErr.secondWindActionRefunded = refunded === true;
+          writeErr.secondWindRollbackStatus = actionSpend.rollbackStatus ?? (refunded ? 'refunded' : 'failed');
+          if (!refunded) SWSELogger.error(`Second Wind write failed and the action could not be refunded for ${actor.name}; correct the action tracker by hand`);
+        }
+        throw writeErr;
+      }
       if (activeCombatId) {
         await actor.setFlag?.('foundryvtt-swse', 'secondWindEncounterUsed', activeCombatId);
       }

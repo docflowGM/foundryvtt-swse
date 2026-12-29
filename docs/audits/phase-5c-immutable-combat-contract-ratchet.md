@@ -585,3 +585,13 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 - `scripts/engine/combat/SWSEInitiative.js`: the deterministic Take 10 chat roll calls `Roll#evaluate()` without the removed `async` option. No mechanical change.
 
 **Evidence.** The rolling suite; no dedicated runtime test exists, and live Foundry verification is outstanding.
+
+## Certification amendment P5C-RATCHET-AMEND-27 — FC-085 Second Wind swift action and own-turn rule (APPROVED, 2026-12-29)
+
+**Authority.** The project owner approved the amendment on 2026-12-29 (code-owner review and governance label are applied separately by the owner). Full record: `docs/audits/proposed-p5c-ratchet-amendment-27.md`.
+
+**Protected files changed (two).**
+- `scripts/engine/combat/SecondWindRules.js`: the nonexistent `combatant.resources.swift` read is removed; in a started combat a swift Second Wind is refused unless it is the character's own turn (the actual combatant is identified, including unlinked token identity); a started combat with no current combatant refuses.
+- `scripts/governance/actor-engine/damage-condition-orchestration.js`: `applySecondWindImpl` spends the rule-supplied action cost through the V2 action-economy tracker before any write; a refused spend changes neither HP nor uses; a failed HP/uses write refunds the spend.
+
+**Evidence.** `tests/fc085-second-wind-swift-action.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING).
