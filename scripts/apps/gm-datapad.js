@@ -995,7 +995,7 @@ export class GMDatapad extends BaseSWSEAppV2 {
         ownerCredits: ownerActor?.system?.credits ?? 0,
         ownerName: ownerActor?.name || ownerUser?.name || 'Unknown',
         degree: droidData.degree || 'Unknown',
-        size: droidData.size || 'Medium',
+        size: droidData.size || 'Size Unresolved',
         locomotion: droidData.locomotion?.name || 'None',
         processor: droidData.processor?.name || 'None',
         armor: droidData.armor?.name || 'None',

@@ -220,7 +220,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 2 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 2 test files run its authority, 2 only read its source |
 | Still open | The path cannot pass Droid Systems. |
 | Findings | FC-051 |
 

@@ -10,7 +10,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Level | Investigation coverage: examined by running it | Functional completeness: worked, of those examined |
 |---|---|---|
-| Function | 138 of 138 (100%) | 45 of 138 (33%) with no defect shown |
+| Function | 138 of 139 (99%) | 45 of 138 (33%) with no defect shown |
 | Activity | 68 of 68 (100%) settled as finished, partial or blocked | 12 of 68 (18%) |
 | Route a person can press | 214 of 216 (99%) of those recorded | 80 of 214 (37%) finish |
 | Route run directly on the engine | 15 recorded | 2 finish; none counts as a finished activity |
@@ -20,11 +20,11 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Activities finishing by no route, though one exists | On screen only | 23 |
 | Activities finishing by no route, because no control is shown | On screen only | 6 |
 | Launcher | 57 of 58 (98%) | See `entry-point-inventory.md` |
-| Live in Foundry | 0 of 138 (0%) | Unknown |
+| Live in Foundry | 0 of 139 (0%) | Unknown |
 
 ## A. New coverage
 
-- Functions only read before phase 3: 55. Now: 0.
+- Functions only read before phase 3: 55. Now: 1.
 - Reactions between two clients, full attack, turn changes, poison, damage threshold, lightsaber building, Workbench upgrades checked in combat, job payout, intel, codebreaking, all games.
 - What happens when a purchase fails halfway, repairing failed trades, attack and skill rerolls, custom talent trees, droid conversion, languages, skill challenges, initiative in the tracker.
 - Damage to a ship: damage reduction applies, a small hit does nothing, and a very large one takes it to 0. Whether each allowed droid system changes a number. Credit stakes on games.
@@ -190,9 +190,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 ## E. Not covered yet
 
-- **Functions only read (0):** none
+- **Functions only read (1):** DRD-size-override
 - **Functions with a part still untested (0):** none
-- **Functions whose open step is a known defect or limit, not missing work (97):** CHR-open, CHR-resume, CHR-navigate, CHR-species, CHR-attributes, CHR-skills, CHR-languages, CHR-droid, CHR-nonheroic, CHR-profile, CHR-finish, PRG-levelup, PRG-feats, PRG-feat-choice, PRG-force-secrets, PRG-force-techniques, PRG-starship-maneuvers, PRG-sheet-advancement, PRG-custom-tree, SHT-tabs, SHT-ability-roll, SHT-condition, SHT-hp, SHT-force-points, SHT-biography, SHT-settings, SHT-holopad, CMB-attack, CMB-unarmed, CMB-full-attack, CMB-reroll, CMB-economy, CMB-stance, CMB-reactions, CMB-grapple, CMB-target-effects, CMB-poison, EQP-draw, EQP-ignite, EQP-wear, EQP-activate, EQP-reload, EQP-implants, EQP-customize, EQP-lightsaber, SKL-roll, SKL-use, FRC-use, FRC-recover, FRC-regimen, FRC-alchemy, FRC-techniques, FRC-guardian, FRC-maneuvers, VEH-crew-action, VEH-phase, VEH-power, VEH-ammo, VEH-logistics, VEH-ordnance, VEH-shipyard, VEH-edit, DRD-systems, DRD-customize, DRD-convert, STO-browse, STO-buy, STO-sell, STO-approve, STO-dashboard, STO-repair, SOC-messages, SOC-trade, SOC-secret-notes, SOC-jobs, SOC-decrypt, SOC-allies, SOC-followers, SOC-mentor, SOC-asset-bay, GAM-lobby, GAM-pazaak, GAM-sabacc, GAM-dejarik, GAM-hintaro, GMT-datapad, GMT-healing, GMT-intel, GMT-locations, GMT-house-rules, GMT-world-settings, GMT-npc, GMT-npc-repair, WLD-dice, WLD-commands, WLD-drop, WLD-receipts
+- **Functions whose open step is a known defect or limit, not missing work (98):** CHR-open, CHR-resume, CHR-navigate, CHR-species, CHR-attributes, CHR-skills, CHR-languages, CHR-droid, CHR-nonheroic, CHR-profile, CHR-finish, PRG-levelup, PRG-feats, PRG-feat-choice, PRG-force-secrets, PRG-force-techniques, PRG-starship-maneuvers, PRG-sheet-advancement, PRG-custom-tree, SHT-tabs, SHT-ability-roll, SHT-condition, SHT-hp, SHT-force-points, SHT-biography, SHT-settings, SHT-holopad, CMB-attack, CMB-unarmed, CMB-full-attack, CMB-reroll, CMB-economy, CMB-stance, CMB-reactions, CMB-grapple, CMB-target-effects, CMB-poison, EQP-draw, EQP-ignite, EQP-wear, EQP-activate, EQP-reload, EQP-implants, EQP-customize, EQP-lightsaber, SKL-roll, SKL-use, FRC-use, FRC-recover, FRC-regimen, FRC-alchemy, FRC-techniques, FRC-guardian, FRC-maneuvers, VEH-crew-action, VEH-phase, VEH-power, VEH-ammo, VEH-logistics, VEH-ordnance, VEH-shipyard, VEH-edit, DRD-systems, DRD-size-override, DRD-customize, DRD-convert, STO-browse, STO-buy, STO-sell, STO-approve, STO-dashboard, STO-repair, SOC-messages, SOC-trade, SOC-secret-notes, SOC-jobs, SOC-decrypt, SOC-allies, SOC-followers, SOC-mentor, SOC-asset-bay, GAM-lobby, GAM-pazaak, GAM-sabacc, GAM-dejarik, GAM-hintaro, GMT-datapad, GMT-healing, GMT-intel, GMT-locations, GMT-house-rules, GMT-world-settings, GMT-npc, GMT-npc-repair, WLD-dice, WLD-commands, WLD-drop, WLD-receipts
 - **Activities not settled (0):** none
 - **Routes only read (2):** C-08, C-27
 - **Launchers not run (1):** Creation, last step: Visit Store
