@@ -6173,3 +6173,60 @@ Status: OPEN (engineering, protected contract).
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | Blank |
+
+
+## D9-RQ-001: GM-declared range band for a ship weapon whose Table 10-2 row is not identified (registered 2026-12-29, AMEND-33 draft)
+
+| Field | Record |
+|---|---|
+| Decision ID | D9-RQ-001 |
+| Rules domain | Starship combat / ranged attack penalties |
+| Feature | Token-less ship fire at a declared target (owner ruling D9, 2026-12-29) |
+| Source | Saga Edition Core Rulebook, Table 10-2 (range bands and penalties by weapon) as used by `data/vehicle-weapon-ranges.json`; the page is not recorded in the project text |
+| Evidence | Each weapon has its own row of band limits per scale. The band penalties (point blank, short, medium, long) are applied from the band the attack falls in. `resolveVehicleAttackRange` refuses a weapon with no identified row (`TABLE_NOT_IDENTIFIED`) |
+| Confirmed behavior | A GM may declare the band instead of the engine measuring it (D9). A declared band beyond long range is refused |
+| Unresolved question | When the weapon has no identified Table 10-2 row, the engine cannot know the weapon's longest band. May the GM still declare a band for it, with the band penalty applied and the "beyond long range" check left to the GM? |
+| Options | None established from a book |
+| Recommended ruling | None |
+| Implementation impact | The draft refuses a declared-band attack for a weapon with no identified row (fail closed) until ruled. Weapons with an identified row are not affected |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | Blank |
+
+
+## FC030-HOUSERULE-COSTS: action cost, repair expense and Mechanics DC of the optional starship authorities (registered 2026-12-29, AMEND-34 draft)
+
+| Field | Record |
+|---|---|
+| Decision ID | FC030-HOUSERULE-COSTS |
+| Rules domain | Starship house rules (Enhanced Pilot, Commander, Engineer, Shields, Subsystems, Vehicle Turn Controller) |
+| Feature | Pilot maneuvers, Commander orders, Engineer power allocation and field repair, Shield redistribution, subsystem repair |
+| Source | None recorded. The authorities are optional house rules (`enableEnhanced*`, `enableVehicleTurnController`, `enableSubsystemRepairCost`). Their comments say "Swift Action" or "Standard Action"; `attemptRepair` uses Mechanics DC 15 (damaged) and DC 20 (disabled); `battleAnalysis` uses a DC 15 Knowledge (tactics) check. No book or house-rule document that establishes these numbers has been located |
+| Evidence | The code spends no action for any of these operations. `VehicleRules.subsystemRepairCostEnabled()` has no caller. `SubsystemEngine.repairSubsystem` restores one tier with no check, action or expense |
+| Confirmed behavior | Nothing about cost is confirmed. The numbers above are existing code, not an approved rule |
+| Unresolved question | (1) Which action each operation costs, and whether it must be enforced. (2) Which Mechanics check, DC and expense (if any) apply to `repairSubsystem`. (3) Whether the DC 15 and DC 20 in `attemptRepair` and the DC 15 in `battleAnalysis` are approved house rules |
+| Options | None from a book |
+| Recommended ruling | None |
+| Implementation impact | AMEND-34 changes only the return contract and refusal feedback. It adds no cost, DC or expense and enforces none until the published or explicitly approved cost is recorded here |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | Blank |
+
+
+## AID-ATTACK-RQ-001: Aid Another on an attack roll, stacking and bonus type (registered 2026-12-29, AMEND-35 draft)
+
+| Field | Record |
+|---|---|
+| Decision ID | AID-ATTACK-RQ-001 |
+| Rules domain | Combat / Aid Another (attack roll, interfere) |
+| Feature | The +2 granted to an ally's attack roll and the -2 imposed on an opponent's next attack roll |
+| Source | Saga Edition Core Rulebook, Standard Actions, Aid Another (p.151 as cited in AUD-RQ-SKL-004); Vehicle Combat, Aid Another (cited by the copilot rule as page 170) |
+| Evidence | Aiding an attack roll: make an attack against Reflex Defense 10; on success a single ally gains +2 on its attack roll against that opponent. Interfering: make an attack against Reflex Defense 10; on success the opponent takes -2 on its next attack roll. For crews, a gunner aids with an attack against Reflex Defense 10, a sensor operator with a DC 10 Use Computer check, a commander with a DC 10 Knowledge (tactics) check. No bonus or penalty type is printed |
+| Confirmed behavior | +2 on one ally's attack roll against that opponent; -2 on the opponent's next attack roll; the aid roll is made at Reflex Defense 10 |
+| Unresolved question | (1) May one attack roll receive aid from more than one ally, and do the bonuses stack (the skill-side question is AUD-RQ-SKL-004)? (2) May one opponent's next attack receive -2 from more than one interferer? (3) Does the aid bonus stack with the same ally's other untyped bonuses? The skill side treats the aid as untyped because no type is printed; whether the attack side follows the same reading is not stated |
+| Options | None established by the sources read |
+| Recommended ruling | None |
+| Implementation impact | The draft accepts ONE declared aid and ONE declared interference per roll, untyped like the skill side (existing precedent), and models no multiple aiders. Which later roll receives it is the GM's decision, declared on the roll |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | Blank |
