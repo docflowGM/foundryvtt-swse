@@ -1,17 +1,16 @@
-// PENDING / KNOWN-FAILING PROBE (wave20 agent19, FC-078). Not named *.test.mjs, so tools/run-rolling-tests.mjs does not discover it.
-// Run: node tests/pending-defects/fc-078-vehicle-reflex-async-overwrite.probe.mjs   (exit 1 while the defect exists)
+// FC-078 regression: the production SWSEV2BaseActor._computeDerivedAsync must not overwrite vehicle system.derived.defenses.
+// Run: node tests/fc-078-vehicle-defense-async-overwrite.test.mjs
 // Executes the production sync vehicle pass (buildVehicleDerived), then the production async pass (DerivedCalculator.computeAll +
 // applyDerivedSnapshot, exactly the pair SWSEV2BaseActor._computeDerivedAsync runs), and reads the value attacks read
 // (SchemaAdapters.getDefenseTotalIfPrepared -> system.derived.defenses.<key>.total).
 import assert from 'node:assert/strict';
-import { registerFoundryPathLoader } from '../helpers/foundry-shim/register.mjs';
-import { installFoundryShimGlobals } from '../helpers/foundry-shim/globals.mjs';
+import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
+import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 registerFoundryPathLoader();
 installFoundryShimGlobals();
 
-const { DerivedCalculator } = await import('/systems/foundryvtt-swse/scripts/actors/derived/derived-calculator.js');
+const { SWSEV2BaseActor } = await import('/systems/foundryvtt-swse/scripts/actors/v2/base-actor.js');
 const { buildVehicleDerived } = await import('/systems/foundryvtt-swse/scripts/actors/v2/vehicle-derived-builder.js');
-const { applyDerivedSnapshot } = await import('/systems/foundryvtt-swse/scripts/actors/derived/derived-generation.js');
 const { SchemaAdapters } = await import('/systems/foundryvtt-swse/scripts/utils/schema-adapters.js');
 
 const actor = {
@@ -29,8 +28,7 @@ const syncAttackReflex = SchemaAdapters.getDefenseTotalIfPrepared(actor, 'reflex
 console.log({ sheetReflex, syncAttackReflex, syncFort: SchemaAdapters.getDefenseTotalIfPrepared(actor, 'fortitude') });
 assert.equal(syncAttackReflex, 12, 'precondition: sync vehicle pass publishes Reflex 12');
 
-const updates = await DerivedCalculator.computeAll(actor);      // async pass
-applyDerivedSnapshot(actor.system.derived, updates);            // merge, as _computeDerivedAsync does
+await SWSEV2BaseActor.prototype._computeDerivedAsync.call(actor, actor.system); // production async pass
 
 const attackReflex = SchemaAdapters.getDefenseTotalIfPrepared(actor, 'reflex');
 const attackFort = SchemaAdapters.getDefenseTotalIfPrepared(actor, 'fortitude');
