@@ -5,7 +5,7 @@ Baseline `origin/main` **39fc9f50** (merge of #1323). No code was changed for th
 ## 1. Repository baseline
 - Main `39fc9f50`. Rolling System Validation on that SHA was still running when checked; the previous main SHAs (`aef2561d`, `6c726d0b`) were green. Treat 39fc9f50 as unconfirmed until it finishes.
 - Merged since #1294: 1295-1301, 1304-1310, 1312, 1313, 1315-1323 (27 PRs incl. #1311 chip label and #1320 re-entry guard, which map to no FC id).
-- Open: #1324 level-up drafts (draft, unstable, head c9a5d0e8; merge owned by the planning thread), #1302 job payouts (HELD for WP-23), #1314 WP-23 design (docs only, design review), #1250 unrelated Mentor docs.
+- Open: #1324 level-up drafts (draft, head c9a5d0e8, not yet merged when this was written; the planning thread owns the merge), #1302 job payouts (HELD for WP-23), #1314 WP-23 design (docs only, design review), #1250 unrelated Mentor docs.
 - Architecture Context Graph v4: refreshed against 39fc9f50 (8,724 files, 31,754 static edges). `doctor` shows about 1,200 findings, almost all ORPHAN_CANDIDATE; per policy these are leads, not defects. I did not run `publish` because this PR changes docs only.
 
 ## 2. Audit reconciliation (146 findings, derived from the ledger)
@@ -14,29 +14,57 @@ Baseline `origin/main` **39fc9f50** (merge of #1323). No code was changed for th
 | RESOLVED_LIVE | 0 | 0 |
 | RESOLVED_OFFLINE | 38 | 1 (FC-026) |
 | PARTIALLY_RESOLVED | 5 | 2 (FC-024, FC-143) |
-| OPEN | 21 | 1 (FC-001) |
+| OPEN | 22 | 1 (FC-001) |
 | BLOCKED | 55 | 3 (FC-002, 025, 063) |
-| UNPROVEN | 4 | 0 |
+| UNPROVEN | 3 | 0 |
 | INTENTIONALLY_DEFERRED | 23 | 0 |
 
-Caveats you should weigh:
-- **How much I re-checked.** I ran the 33 test files added or touched by the merged PRs against main: all 33 pass. I spot-read source for FC-001, FC-029 and FC-095 (still present). Every OPEN, BLOCKED and UNPROVEN row otherwise carries the audit baseline and is marked `*` as not re-traced. Some may have been changed incidentally by merged PRs; none was found to be.
-- **Weak evidence inside the 38.** 29 rows have tests that execute production code, 3 are a static checker (FC-036/057/061), and 6 only assert strings in source (FC-114, 107, 128, 035, 103, 112). FC-114 (active effects double-applied) is the notable one: the test confirms the call sites changed, not that the doubling is gone.
-- **BLOCKED is broad.** 55 rows wait on an owner decision (D8-D14), a protected-contract amendment, or probe results. It does not mean they are hard.
-- FC-020 is counted as deferred by your 2026-12-28 ruling (not a defect). FC-043 followers is BLOCKED on an undecided lane.
+**Roll-up:** 38 fixed offline, 5 partial, 103 still open (OPEN + BLOCKED + UNPROVEN + DEFERRED), 0 live-certified.
 
-## 3. Root-cause closure
-Counts by member findings (table in the ledger). My reading:
-- **Eliminated offline (live pending):** RC-7 (sheet removes data templates need; all 6 resolved, 5 only by source-text tests), RC-16/RC-11 mostly (AppV2 declarations, listeners, wiring; 8 of 15 and 4 of 5).
-- **Partial:** RC-8 (published records missing fields: droid sizes 171/194, 22 species records repaired, 22 unresolved; FC-032 unproven), RC-2 (sheet controls: temp HP, Destiny, background unconfirmed), RC-17 (own save refused: 5 of 15), RC-18 (multi-client sync: 3 of 9).
-- **Active, no repair authorized:** RC-1 player-to-GM route (0 of 9; WP-41), RC-13 value paid but never read (0 of 16; mostly equipment rules and protected ModifierEngine), RC-15 success reported without checking (FC-001 still reproduces on main), RC-10 unexplained refusals (0 of 15), RC-9 older routes live beside replacements (Store, Shipyard).
-- **Convergence by area:** Progression entry points are single-authority now (#1296, #1297, #1322, #1320). Sheet wiring has one authority (#1312). Actor mutation is NOT converged: ActorEngine has no per-actor queue (grep), rollback is incomplete, and several consumers still write around it. Equipment and vehicles still have competing Store, Shipyard and Workbench routes.
+**Comparison with the owner's list of 43 findings with merged repairs:** the sets are identical (43 in both; none only on one side). The difference is grading: 38 are RESOLVED_OFFLINE and 5 (FC-016, 024, 028, 143, 144) are PARTIAL. For the P0s, FC-002 and FC-025 are "Open" in the owner list and BLOCKED here (still open; repair gated on WP-41 and probes P5/P6), and FC-063 is BLOCKED because #1302 is held.
+
+**How each row was traced (every row, on main 39fc9f50):**
+- Fixed rows: the fix is mapped to its merged PR and the cited test was run at this baseline (33 of 33 pass).
+- Open rows: either I read current source and confirmed the audited behavior (FC-001, 002, 005, 008, 009, 010, 012, 013, 021, 025, 031, 049, 051, 063, 095, 130, and others named in the Trace column), or I confirmed no file in the causal chain changed. Only 70 runtime files (scripts, templates, styles, packs, data) changed between the audit commit ffddb35 and main, and none of them belongs to the rows traced that way. The list: `git diff --name-only ffddb35 HEAD`.
+- This second form is real evidence of unchanged behavior but not a fresh execution; the ledger says which form each row uses.
+- UNPROVEN, with the reason source cannot settle it: FC-099 (freeze depends on Foundry v13 render/close behavior; launch path intact), FC-032 (source shows what refuses the write, not whether a normal published ship drifts), FC-034 (whether v13 still provides `token.toggleEffect` is a runtime API fact). FC-049 moved from UNPROVEN to OPEN: store-checkout.js treats a missing actor id as "busy", which is the message the audit saw.
+- Weak evidence inside the 38: 29 execute production code, 3 are a static checker (FC-036/057/061), 6 assert source strings only (FC-114, 107, 128, 035, 103, 112). FC-114's test confirms the call sites changed, not that the doubling is gone.
+- BLOCKED is broad: it means an owner decision (D8-D14), a protected-contract amendment, or probe results are needed first, not that the repair is hard.
+
+## 3. Root-cause closure and Phase 4 authority audit
+Per-root-cause counts are in the ledger. Whether the canonical authority is now the only active one, by system (source evidence; the grep counts are rough, not a certification):
+
+**A. Actor mutation and transactions: NOT converged.**
+- ActorEngine is the intended boundary, but a rough grep finds about 62 direct `actor.update(`, 31 `setFlag(`, 13 `createEmbeddedDocuments` and 8 `deleteEmbeddedDocuments` calls outside `governance/actor-engine` and `governance/mutation`. Many are legitimate (world items, sheets deferring to the engine); this has not been classified.
+- Serialization exists only for Force Points (`withForcePointQueue`) and the Destiny ledger. HP, condition, credit and item writes have no per-actor queue, so FC-095 stands. `credit-settlements.js` and `damage-condition-orchestration.js` are unchanged since the audit.
+- Credits: `tests/credit-write-authority.test.mjs` is a static ratchet with an allow-list; two modules remain as named LEGACY_DEBT (progression-event-processor, equipment-engine), both marked runtime-unreachable. Progression credits settle through `credit-grant-settlement.js` and TransactionEngine. The ratchet is text-based and says itself it is not proof of authority.
+- Rollback (FC-070, 037) and pending-settlement markers (FC-102, 106) remain WP-23/24 design only. PR #1314 is unmerged.
+- Competing path: job payouts still have the legacy direct path in `holonet-messenger-service.js` beside TransactionEngine (FC-063).
+
+**B. Security and authorization: NOT converged, unproven.**
+- Player-to-GM requests: no verified sender-identity mechanism (`VERIFIED_IDENTITY_MECHANISMS` is empty), so the equipment player route is off and player weapon draws are rejected (FC-002). Other flows still write world settings from the player client (resale `pendingSales`, FC-025).
+- GM-only data: the Atlas registry lives in the world setting `gmLocationRegistry`, read by every client; "hidden" means filtered by the interface. Whether that reaches player clients is exactly probe Part A. Unproven.
+
+**C. Progression: largely converged, live pending.**
+- One entry resolver for NPCs (#1322), level-up opens without a sheet and class drops route to Level Up (#1296, #1297), chargen finalization refuses finished characters (#1320). Retired rollout modes were removed with a settings migration. Remaining: FC-096 drafts (#1324 open), FC-051 droid path, FC-043 followers lane undecided, and Reset is contained, not safe (no verified rollback).
+
+**D. Foundry V2 application architecture: mostly converged.**
+- 58 modules use the ApplicationV2 base or mixin; one module still extends the v1 `Application` and 13 still define `static get defaultOptions`. A CI check now enforces declarations (#1309). One sheet wiring authority (#1312) and per-render listener teardown (#1307) are in. Open: FC-099 freeze (unproven), minimize chrome (FC-091/092/094, owner decision), older Store window and two Stores (FC-042/073/049).
+
+**E. Equipment, combat and vehicles: NOT converged.**
+- Two Shipyard paths remain: the legacy `VehicleCustomizationEngine` still refuses canonical ships beside `VehicleInstallationService` (FC-031). Two Stores remain (old window vs shell). Combat tab dispatch still routes through `SWSECombat.runCombatAction`, which exists only in an adapter nobody registers (FC-005); Second Wind and action recording are blocked on protected files.
+- Droid sizes: #1323 sourced 171 of 194 and removed the Customization Bay Medium fallback (commit 3b40962c is in main). Medium defaults confirmed still present from source: `EncumbranceEngine.js:39` (carrying capacity), `droid-actor-sheet.js:19` (droid sheet), `chat-interaction-bridge.js:87` (chat), `unarmed-attack-helper.js:58` (unarmed attacks), plus `combat-stat-rules.js`, `combat-utils.js`, `scale-engine.js`, `threshold-engine.js`, `droid-suggestion-engine.js:72`, `droid-trait-rules.js:363`. The Store/sheet "Size Unresolved" disclosure and GM override record are **recorded follow-up work, not started**.
+
+**F. Cross-system workflows: partial.**
+- Datapad, Allies and Mentor now repaint on the redraw rule table (#1318, #1321); two-client behavior unproven. Faction sync and GM job status override fixed (#1310). Job payout repeat (FC-063) held. Trade ownership (FC-117) still leaves the seller's permission; fix needs D10 and atomic trades.
+
+**Select Background (FC-016):** the control is back: `character-record-header.hbs:98` renders `cmd-select-background` when `biographyPanel.identity.canEdit`, which `PanelContextBuilder` sets from `sheet.isEditable`; the handler maps it to the background step (`character-like-sheet.js:3325`). Present and wired by source only, not run in Foundry.
 
 ## 4. Remaining critical problems (P0 and P1 not resolved)
 - **Data loss / correctness:** FC-001 (failed Apply Damage locks everyone out, still reproduces: `chat-interaction-bridge.js` records the receipt unconditionally after `DamageSystem` returns), FC-029 (Force power spent, no damage), FC-095 (lost concurrent update), FC-063 (payout repeats, held), FC-070/037 (undo does not restore).
 - **Security and trust:** NEW-6 (GM-only data readable by clients; unproven until Part A) and WP-41 (no authenticated player-to-GM route: FC-002, 003, 025, 027, 048, 054, 097, 101).
 - **Blocked workflows:** players cannot draw weapons or buy droids/ships fuel and ammo; Combat tab dispatch (FC-005, 033, 136, 085, 086); ship Save and Shipyard (FC-031, 079, 110); personal shields and ship Reflex (FC-083, 078); droid creation stops (FC-051); Workbench strip/templates (FC-060, 122).
-- **Unproven mechanisms:** FC-099 picker freeze, FC-114 live behavior, FC-034, FC-032, FC-049.
+- **Unproven mechanisms:** FC-099 picker freeze, FC-114 live behavior, FC-034, FC-032.
 - **Contained, not fixed:** FC-143 Reset.
 
 ## 5. Completed work (verified)
@@ -49,7 +77,7 @@ Ordered by risk-reduction and independence from the probes.
 3. **WP-25 sheet-only slice** (FC-005, 033, 136): route Combat tab actions by action identity in the unprotected sheet layer; protected `combat-workflow-registry.js` untouched. Failing-first test must run the handler. Needs your go-ahead; could proceed now.
 4. **WP-03 FC-001/FC-029** via the drafted amendment (`post-1294/amendments/DRAFT-amendment-FC-001-damage-receipt.md`): receipt only when damage landed, per actor. Protected; needs amendment + your label.
 5. **WP-37 FC-099**: reproduce live first (probe), then fix.
-6. **WP-35 follow-up (FC-051, FC-028 Store disclosure)** per your Store ruling; protected-adjacent EncumbranceEngine fallback needs an amendment proposal.
+6. **WP-35 follow-up (FC-051; droid-size Store disclosure, GM override record, remaining Medium fallbacks)**: recorded, NOT started; per your Store ruling; protected-adjacent EncumbranceEngine fallback needs an amendment proposal.
 7. **WP-17/18 (FC-078, 083)**: derived-calculator is protected; amendment first.
 8. **WP-23/24 then WP-41** only after probe evidence and review of #1314. These unlock about 25 BLOCKED findings (RC-1 and the mutation family).
 9. **Rules-decision items (D9, FC-076/122/060/123/008)** remain with you; no code.

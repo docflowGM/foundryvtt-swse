@@ -20,7 +20,9 @@
    "dependency": "AMEND (protected)",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "chat-interaction-bridge.js records the receipt after applyPacketToActor/Selected with no success check",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-002",
@@ -39,7 +41,9 @@
    "dependency": "WP-41",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "InventoryEngine/equipment-state-coordinator still reject non-GM (REJECTED_NOT_GM); VERIFIED_IDENTITY_MECHANISMS is empty so the player route stays off",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-003",
@@ -58,7 +62,9 @@
    "dependency": "WP-41",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-004",
@@ -77,7 +83,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/wp05))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-005",
@@ -97,7 +105,9 @@
    "dependency": "AMEND (partly protected)",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "SWSECombat.runCombatAction exists only inside aid-another-action-adapter.js whose registerAidAnotherActionAdapter has no caller",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-006",
@@ -117,7 +127,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/shell-mentor-and-directory-c)",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-007",
@@ -136,7 +148,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/shell-mentor-and-directory-c)",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-008",
@@ -153,7 +167,9 @@
    "dependency": "D9 rulings",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "equipment-state-reader.js pendingKindOf still withholds natural and integrated weapons",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-009",
@@ -173,7 +189,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no emitter of swse.destinyPointSpent; dialog has no launcher",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-010",
@@ -188,11 +206,13 @@
    "status": "BLOCKED",
    "fixingPRs": "-",
    "evidence": "n/a",
-   "note": "Player Atlas tile gated on NEW-6 confidentiality stance and probes P1/P2.",
+   "note": "Controller wired by #1312; no player tile or route exists. Gated on NEW-6 stance and probes P1/P2.",
    "dependency": "NEW-6",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "ShellHost/registry changed (#1312, #1322) but no Atlas tile or route was added; 1312 wired the controller only",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-011",
@@ -209,7 +229,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-012",
@@ -229,7 +251,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "only a listener for swse.forcePointSpent exists (poison-engine.js:30); no emitter",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-013",
@@ -248,7 +272,9 @@
    "dependency": "D13",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "only a listener for swse.preSkillRoll (houserule-mechanics.js:268); no emitter",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-014",
@@ -268,7 +294,9 @@
    "dependency": "D13",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-015",
@@ -288,7 +316,9 @@
    "dependency": "D13",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-016",
@@ -307,7 +337,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code)",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-017",
@@ -324,7 +356,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-018",
@@ -343,7 +377,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-019",
@@ -362,7 +398,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-020",
@@ -381,7 +419,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-021",
@@ -401,7 +441,9 @@
    "dependency": "D8",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "gm-store-dashboard.hbs changed only for formatDate (#1308); no sort/filter listener",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-022",
@@ -420,7 +462,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-023",
@@ -433,11 +477,13 @@
    "status": "INTENTIONALLY_DEFERRED",
    "fixingPRs": "Plan section 4 deferral",
    "evidence": "n/a",
-   "note": "Owner decision (D13: implement or stop offering) or feat/talent pause. Several are rules content.",
+   "note": "Honest but absent: #1293 (pre-audit) disabled and labelled the three buttons; features not built. Deferred by plan.",
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "#1293 (before the audit) disabled the three buttons and labelled them; screen is honest, features absent",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-024",
@@ -456,7 +502,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/fc024, eq1))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-025",
@@ -475,7 +523,9 @@
    "dependency": "WP-41",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "resale-service.enqueueRequest still writes world setting pendingSales from the player client",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-026",
@@ -494,7 +544,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/shell-wp09))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-027",
@@ -513,7 +565,9 @@
    "dependency": "WP-41",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-028",
@@ -532,7 +586,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/stock-droid-size-sourcing))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-029",
@@ -551,7 +607,9 @@
    "dependency": "AMEND (protected)",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "unchanged since audit; same spend-then-apply order",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-030",
@@ -570,7 +628,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-031",
@@ -589,7 +649,9 @@
    "dependency": "D12",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "vehicle-customization-engine.js still returns the canonical-block code; screen still calls it",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-032",
@@ -604,11 +666,13 @@
    "status": "UNPROVEN",
    "fixingPRs": "-",
    "evidence": "n/a",
-   "note": "Audit evidence was \"suspected\"; not reproduced.",
+   "note": "Source shows what refuses the write (vehicle-runtime-contract PUBLISHED_HP_DRIFT when hp.max differs from the printed value) but not whether a normal published ship drifts; the audit fixture was renamed and owned.",
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-033",
@@ -627,7 +691,9 @@
    "dependency": "AMEND (partly protected)",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-034",
@@ -643,11 +709,13 @@
    "status": "UNPROVEN",
    "fixingPRs": "-",
    "evidence": "n/a",
-   "note": "WP-49 live-first v13 API item.",
+   "note": "Source shows the call (active-effects-manager.js:52-55 token.toggleEffect); whether v13 still provides it is a runtime API fact.",
    "dependency": "live",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-035",
@@ -666,7 +734,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (source-text assertions only (tests/shell-wp11))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-036",
@@ -685,7 +755,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (static checker (tests/wp08 + check-appv2-declarations))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-037",
@@ -704,7 +776,9 @@
    "dependency": "WP-23",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-038",
@@ -724,7 +798,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/wp01))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-039",
@@ -743,7 +819,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-040",
@@ -763,7 +841,9 @@
    "dependency": "D9 rulings",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-041",
@@ -782,7 +862,9 @@
    "dependency": "D8",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-042",
@@ -801,7 +883,9 @@
    "dependency": "D8",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-043",
@@ -820,7 +904,9 @@
    "dependency": "D11",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-044",
@@ -839,7 +925,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-045",
@@ -858,7 +946,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-046",
@@ -877,7 +967,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-047",
@@ -896,7 +988,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-048",
@@ -915,7 +1009,9 @@
    "dependency": "WP-41",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-049",
@@ -927,14 +1023,16 @@
    ],
    "workPackage": "WP-32 Store launcher consolidation",
    "protectedPath": false,
-   "status": "UNPROVEN",
+   "status": "OPEN",
    "fixingPRs": "-",
    "evidence": "n/a",
-   "note": "Audit evidence was \"suspected\"; not reproduced.",
+   "note": "Cause now established from source (see trace): with no actor the purchase lock treats the empty key as busy. Repair is routing/launch (WP-32, D8).",
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "store-checkout.js: withPurchaseLock with a missing actor id calls onBusy, i.e. the in-progress message",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-050",
@@ -953,7 +1051,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/shell-mentor-and-directory-c)",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-051",
@@ -970,7 +1070,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "droid-builder-step.js unchanged; #1323 did not touch it",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-052",
@@ -987,7 +1089,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (tests/npc-creation-entry-route (shim-loaded) and npc-v2-conv)",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-053",
@@ -1006,7 +1110,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-054",
@@ -1025,7 +1131,9 @@
    "dependency": "WP-41",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-055",
@@ -1042,7 +1150,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-056",
@@ -1059,7 +1169,9 @@
    "dependency": "WP-41/23",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-057",
@@ -1078,7 +1190,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (static checker (tests/wp08 + check-appv2-declarations))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-058",
@@ -1095,7 +1209,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/holonet-secret-note))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-059",
@@ -1114,7 +1230,9 @@
    "dependency": "WP-41",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-060",
@@ -1133,7 +1251,9 @@
    "dependency": "D9 rulings",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-061",
@@ -1152,7 +1272,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (static checker (tests/wp08 + check-appv2-declarations))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-062",
@@ -1171,7 +1293,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/wp02a))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-063",
@@ -1190,7 +1314,9 @@
    "dependency": "WP-23",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "payoutOccurrenceId is optional in holonet-messenger-service.js and no template or caller sends it",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-064",
@@ -1209,7 +1335,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/wp01))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-065",
@@ -1228,7 +1356,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-066",
@@ -1247,7 +1377,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/shell-wp10 drives real _wire)",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-067",
@@ -1264,7 +1396,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-068",
@@ -1283,7 +1417,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-069",
@@ -1302,7 +1438,9 @@
    "dependency": "D12",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-070",
@@ -1319,7 +1457,9 @@
    "dependency": "WP-23",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-071",
@@ -1336,7 +1476,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-072",
@@ -1355,7 +1497,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/wp05))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-073",
@@ -1374,7 +1518,9 @@
    "dependency": "D8",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-074",
@@ -1393,7 +1539,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-075",
@@ -1412,7 +1560,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/appv2-render-listener-teardo)",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-076",
@@ -1431,7 +1581,9 @@
    "dependency": "D9 rulings",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-077",
@@ -1448,7 +1600,9 @@
    "dependency": "D9 rulings",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-078",
@@ -1465,7 +1619,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-079",
@@ -1482,7 +1638,9 @@
    "dependency": "D12",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-080",
@@ -1501,7 +1659,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/wp34a))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-081",
@@ -1520,7 +1680,9 @@
    "dependency": "WP-23",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-082",
@@ -1539,7 +1701,9 @@
    "dependency": "WP-41/23",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-083",
@@ -1558,7 +1722,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-084",
@@ -1577,7 +1743,9 @@
    "dependency": "WP-23",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-085",
@@ -1596,7 +1764,9 @@
    "dependency": "AMEND (protected)",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-086",
@@ -1615,7 +1785,9 @@
    "dependency": "WP-23/live",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-087",
@@ -1634,7 +1806,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-088",
@@ -1653,7 +1827,9 @@
    "dependency": "live",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-089",
@@ -1672,7 +1848,9 @@
    "dependency": "WP-41/23",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-090",
@@ -1691,7 +1869,9 @@
    "dependency": "D13",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-091",
@@ -1710,7 +1890,9 @@
    "dependency": "D14",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-092",
@@ -1729,7 +1911,9 @@
    "dependency": "D14",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-093",
@@ -1748,7 +1932,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-094",
@@ -1767,7 +1953,9 @@
    "dependency": "D14",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-095",
@@ -1786,7 +1974,9 @@
    "dependency": "WP-23",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "ActorEngine serializes only Force Point (withForcePointQueue) and Destiny ledger writes; damage-condition-orchestration.js and credit-settlements.js (cited) are unchanged since audit",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-096",
@@ -1805,7 +1995,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-097",
@@ -1824,7 +2016,9 @@
    "dependency": "WP-41",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-098",
@@ -1843,7 +2037,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-099",
@@ -1858,11 +2054,13 @@
    "status": "UNPROVEN",
    "fixingPRs": "-",
    "evidence": "n/a",
-   "note": "Mechanism unproven (hypothesis C vs E); #1296 body lists it but did not fix. Needs live reproduction.",
+   "note": "Source cannot settle it: the freeze depends on Foundry v13 render/close behaviour (ProgressionSurfaceAdapter 747-769, sheet 5446-5476 were edited by #1296/#1297 but the cited launch path is intact). Needs live reproduction.",
    "dependency": "live",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-100",
@@ -1881,7 +2079,9 @@
    "dependency": "WP-23",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-101",
@@ -1900,7 +2100,9 @@
    "dependency": "WP-41",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-102",
@@ -1919,7 +2121,9 @@
    "dependency": "WP-23",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-103",
@@ -1938,7 +2142,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (source-text assertions only (tests/shell-wp11))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-104",
@@ -1957,7 +2163,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/shell-redraw-rules: rule tab)",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-105",
@@ -1974,7 +2182,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/wp01))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-106",
@@ -1993,7 +2203,9 @@
    "dependency": "WP-23",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-107",
@@ -2012,7 +2224,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (source-text assertions only (tests/shell-wp11))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-108",
@@ -2031,7 +2245,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/shell-redraw-rules))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-109",
@@ -2050,7 +2266,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-110",
@@ -2069,7 +2287,9 @@
    "dependency": "D12",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-111",
@@ -2088,7 +2308,9 @@
    "dependency": "D12",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-112",
@@ -2107,7 +2329,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (source-text assertions only (tests/shell-wp11))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-113",
@@ -2126,7 +2350,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-114",
@@ -2145,7 +2371,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (source-text assertions only (tests/wp06); Foundry reset() se)",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-115",
@@ -2164,7 +2392,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/wp34a))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-116",
@@ -2184,7 +2414,9 @@
    "dependency": "D13",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-117",
@@ -2201,7 +2433,9 @@
    "dependency": "D10/WP-23",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-118",
@@ -2220,7 +2454,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-119",
@@ -2239,7 +2475,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-120",
@@ -2258,7 +2496,9 @@
    "dependency": "D9 rulings",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-121",
@@ -2275,7 +2515,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/fc121))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-122",
@@ -2294,7 +2536,9 @@
    "dependency": "D9 rulings",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-123",
@@ -2313,7 +2557,9 @@
    "dependency": "D9 rulings",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-124",
@@ -2332,7 +2578,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (methods extracted from source and run (tests/workbench-light)",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-125",
@@ -2351,7 +2599,9 @@
    "dependency": "D12",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-126",
@@ -2370,7 +2620,9 @@
    "dependency": "D12",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-127",
@@ -2389,7 +2641,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-128",
@@ -2408,7 +2662,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (source-text assertions only (tests/shell-wp11))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-129",
@@ -2427,7 +2683,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/fc129-fc137))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-130",
@@ -2446,7 +2704,9 @@
    "dependency": "WP-41",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "resolver still reads selectedConfig.gmConfirmed from client form state",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-131",
@@ -2465,7 +2725,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/wp16))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-132",
@@ -2484,7 +2746,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/wp16))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-133",
@@ -2503,7 +2767,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/shell-wp10 drives real _wire)",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-134",
@@ -2522,7 +2788,9 @@
    "dependency": "D12",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-135",
@@ -2541,7 +2809,9 @@
    "dependency": "WP-23",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-136",
@@ -2560,7 +2830,9 @@
    "dependency": "AMEND (partly protected)",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-137",
@@ -2579,7 +2851,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/fc129-fc137))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-138",
@@ -2598,7 +2872,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/appv2-render-listener-teardo)",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-139",
@@ -2617,7 +2893,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-140",
@@ -2636,7 +2914,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/wp02a))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-141",
@@ -2655,7 +2935,9 @@
    "dependency": "",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-142",
@@ -2674,7 +2956,9 @@
    "dependency": "D12",
    "liveRequired": null,
    "liveVerified": false,
-   "retracedOnMain": false
+   "traceBasis": "no file in the causal chain is among the 70 runtime files changed since audit commit ffddb35",
+   "retracedOnMain": true,
+   "inDocList43": false
   },
   {
    "id": "FC-143",
@@ -2693,7 +2977,9 @@
    "dependency": "WP-23",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (source-text assertions only (tests/shell-wp13))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-144",
@@ -2712,7 +2998,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/stock-droid-size-sourcing))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-145",
@@ -2731,7 +3019,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/wp14))",
+   "retracedOnMain": true,
+   "inDocList43": true
   },
   {
    "id": "FC-146",
@@ -2750,7 +3040,9 @@
    "dependency": "",
    "liveRequired": true,
    "liveVerified": false,
-   "retracedOnMain": true
+   "traceBasis": "fix traced to merged PR; cited test run at main 39fc9f50 (executes production code (tests/wp14))",
+   "retracedOnMain": true,
+   "inDocList43": true
   }
  ]
 }
