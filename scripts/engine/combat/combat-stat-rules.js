@@ -88,7 +88,7 @@ export function normalizeCombatSize(size) {
 }
 
 /**
- * P5C-RATCHET-AMEND-32 (FC-028/FC-144): the ONE strict size reader for operations that depend on a creature's size.
+ * P5C-RATCHET-AMEND-31 (FC-028/FC-144): the ONE strict size reader for operations that depend on a creature's size.
  * Returns one of the nine published sizes, or null when the actor has no recorded size. It never defaults to Medium and never
  * substitutes a zero modifier: an operation that needs the size must refuse (or hand the decision to the GM) when this is null.
  * getActorCombatSize below keeps its numeric-display contract for derived-stat arithmetic (see docs/audits/proposed-p5c-ratchet-amendment-32.md).
@@ -944,7 +944,7 @@ export function getDamageAbilityContribution(actor, weapon, context = {}) {
         const carriedClass = context?.weaponSizeClass ?? context?.attackShape?.weaponSizeClass ?? null;
         const light = carriedClass && typeof carriedClass.classification === 'string'
           ? carriedClass.classification === 'light'
-          : descriptorMatchesAny(sh.descriptor, ['light'], { wielderSize: actor?.system?.size ?? null /* AMEND-32 */, sizeState: ownedSizeStateOf(weapon, context) });
+          : descriptorMatchesAny(sh.descriptor, ['light'], { wielderSize: actor?.system?.size ?? null /* AMEND-31 */, sizeState: ownedSizeStateOf(weapon, context) });
         return !forgo && !light && str > 0 ? str * 2 : str;
       }
     }

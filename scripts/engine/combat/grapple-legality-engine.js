@@ -306,7 +306,7 @@ export class GrappleLegalityEngine {
   }
 
   static getSizeInfo(actor) {
-    // P5C-RATCHET-AMEND-32: an actor with no recorded (or unrecognised) size is UNRESOLVED, never Medium.
+    // P5C-RATCHET-AMEND-31: an actor with no recorded (or unrecognised) size is UNRESOLVED, never Medium.
     const recorded = readActorText(actor, [
       'system.size',
       'system.traits.size',
@@ -367,7 +367,7 @@ export class GrappleLegalityEngine {
     const maxDelta = Number(options.maxTargetSizeDelta ?? options.ruleData?.maxTargetSizeDelta ?? 1);
     const attackerSize = this.getSizeInfo(attacker);
     const targetSize = this.getSizeInfo(target);
-    // P5C-RATCHET-AMEND-32: grapple legality compares sizes. With either size unknown it cannot be decided: refuse until a GM sets the size.
+    // P5C-RATCHET-AMEND-31: grapple legality compares sizes. With either size unknown it cannot be decided: refuse until a GM sets the size.
     if (attackerSize.unresolved || targetSize.unresolved) {
       const who = attackerSize.unresolved ? attacker : target;
       return normalizeResult({

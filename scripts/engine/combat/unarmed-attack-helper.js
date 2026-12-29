@@ -38,7 +38,7 @@ function cloneRule(rule) {
   return deepClone ? deepClone(rule) : JSON.parse(JSON.stringify(rule));
 }
 
-// P5C-RATCHET-AMEND-32: an actor with no recorded size has no unarmed damage table row. Never Medium.
+// P5C-RATCHET-AMEND-31: an actor with no recorded size has no unarmed damage table row. Never Medium.
 function normalizeSize(actor) {
   const raw = String(
     actor?.system?.size
@@ -237,7 +237,7 @@ function appendExtraWeaponDice(baseFormula, extraDice) {
 
 export function getBaseUnarmedDamage(actor, options = {}) {
   const size = normalizeSize(actor);
-  if (!size) return null; // no recorded size: no unarmed damage is invented (AMEND-32)
+  if (!size) return null; // no recorded size: no unarmed damage is invented (AMEND-31)
   const isDroid = actor?.type === 'droid' || actor?.system?.isDroid === true;
   if (!isDroid) return LIVING_UNARMED_BY_SIZE[size] ?? '1d4';
 
@@ -315,7 +315,7 @@ export function buildVirtualUnarmedWeapon(actor, rawOptions = {}) {
   };
   const crushDie = !!variant && slammerCrushDieEligible(actor);
   const baseDamage = getUnarmedDamage(actor, options);
-  // AMEND-32: size unresolved => no virtual unarmed weapon. Callers refuse (and may show the Size Unresolved notice) instead of rolling an invented die.
+  // AMEND-31: size unresolved => no virtual unarmed weapon. Callers refuse (and may show the Size Unresolved notice) instead of rolling an invented die.
   if (baseDamage === null) return null;
   const martialArtsStep = getMartialArtsStep(actor);
   const extraWeaponDice = getUnarmedFamilyExtraWeaponDice(actor);
@@ -377,7 +377,7 @@ export function buildVirtualUnarmedWeapon(actor, rawOptions = {}) {
 
 export function buildUnarmedAttackContext(actor, options = {}) {
   const weapon = buildVirtualUnarmedWeapon(actor, options);
-  if (!weapon) return null; // AMEND-32: size unresolved
+  if (!weapon) return null; // AMEND-31: size unresolved
   return {
     id: weapon.id,
     name: weapon.name,

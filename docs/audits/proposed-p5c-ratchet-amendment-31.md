@@ -30,5 +30,9 @@ Grapple actions, the Unarmed Strike entry on character and droid sheets, dual-wi
 ## 5. Governance
 Seven exception entries (new, previous = baseline hash), approvalRef AMEND-31, label `phase-5c-ratchet-baseline-update` and code-owner review by Doc, separate merge approval. No overlap with the wave's amendments 27-29 files (`derived-calculator.js` is deliberately left for part 2).
 
-## 6. Finding: the flanking house-rule module has no runtime importer
-`scripts/houserules/houserule-flanking.js` is listed by the architecture census as an unreferenced module (no static importer, runtime or test). The change in section 1 is correct but may not run today. Whether it is loaded dynamically, or the optional flanking rule is simply not wired in, is an open architecture question; per the orphan-preservation policy it is neither deleted nor reconnected here. Its test is a source assertion for the same reason (importing it from a test moves it to the test-only class and trips the ratchet).
+## 6. Finding: the flanking house rule is not wired in
+`scripts/houserules/houserule-flanking.js` (FlankingMechanics) is dead today, for three separate reasons:
+1. Its only importer is `houserule-mechanics.js` (HouseruleMechanics), which nothing imports or initializes.
+2. Even if initialized, `Hooks.on('preRollAttack', (actor, target, roll) => ...)` never fires: the attack pipeline calls `swse.preRollAttack` through `callPreRollHook` with a single context object, and `roll.addBonus` is not that object's API.
+3. The `flankingEnabled` setting and its UI are live, but the only flanking an attack actually receives comes from `enhanced-combat-system.js`, which adds a flat +2 whenever its own `_checkFlanking` says so, without consulting `CombatRules.flankingEnabled()`.
+Wiring it up would mean choosing ONE flanking authority (route the attack through CombatRules and one resolver rather than two), reading the `flankingBonus` setting variants, and deciding how the table declares flanking without a canvas (hybrid policy). That is a design decision, not done here. The section 1 change in this file is correct but inert until then. Per the orphan-preservation policy the module is neither deleted nor reconnected.
