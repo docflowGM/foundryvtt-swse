@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `6695ebdcc38fe44e5da6db0e6b6ae0f507251e26241c37785af50403d1598dd7`
-- Tracked files: **8966**; directories: **690**; graph nodes: **8735**; graph edges: **31841**
+- Source tree digest: `67e50593e73ad8abb4a2bcbd4b8f7d04ef341f3f84e0aeea5d57160f04e6c07d`
+- Tracked files: **8971**; directories: **690**; graph nodes: **8740**; graph edges: **31848**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2275 |
-| `docs` | 1733 |
-| `tests` | 1391 |
+| `scripts` | 2276 |
+| `docs` | 1734 |
+| `tests` | 1394 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -33,7 +33,7 @@
 | Domain | Files |
 |---|---:|
 | feats | 789 |
-| vehicles | 779 |
+| vehicles | 784 |
 | progression | 615 |
 | mentor-suggestion | 561 |
 | combat | 483 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1733)
+docs/  (1734)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1458)
+  audits/  (1459)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -176,7 +176,7 @@ docs/  (1733)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
-    post-1294/  (1)
+    post-1294/  (2)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     species-less-actor-repair/  (2)
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2275)
+scripts/  (2276)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -366,8 +366,8 @@ scripts/  (2275)
   sentinel/  (1)
   services/  (1)
   settings/  (5)
-  sheets/  (79)
-    v2/  (79)
+  sheets/  (80)
+    v2/  (80)
   species/  (11)
   state/  (1)
   suggestions/  (2)
@@ -469,7 +469,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1391)
+tests/  (1394)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
