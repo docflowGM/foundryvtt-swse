@@ -8,7 +8,9 @@
 
 import { enhanceSWSEChatMessage } from "/systems/foundryvtt-swse/scripts/ui/chat/chat-surface-enhancer.js";
 import { buildVirtualUnarmedWeapon } from "/systems/foundryvtt-swse/scripts/engine/combat/unarmed-attack-helper.js";
-import { getSelfDestructDamage, hydrateDroidPart } from "/systems/foundryvtt-swse/scripts/data/droid-part-schema.js";
+import { getSelfDestructDamage, hydrateDroidPart, getDroidPartRuleOverlay } from "/systems/foundryvtt-swse/scripts/data/droid-part-schema.js";
+import { firstKnownDroidSize } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-rules.js";
+import { DROID_SIZE_UNRESOLVED_NOTICE } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js";
 import { decodeCombatWorkflowContext } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-context-serializer.js";
 import { buildDamagePacket } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-packet-builder.js";
 import { GrappleLegalityEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/grapple-legality-engine.js";
@@ -83,17 +85,27 @@ function actorFromId(id) {
 }
 
 
+// P5C-RATCHET-AMEND-30 (FC-028/FC-144): an actor with no recorded size has no size. It is never Medium.
 function actorSize(actor) {
-  return String(actor?.system?.size ?? actor?.system?.droidSystems?.size ?? actor?.system?.droidSize ?? 'medium').toLowerCase();
+  return firstKnownDroidSize(actor?.system?.size, actor?.system?.droidSystems?.size, actor?.system?.droidSize);
 }
 
 function buildVirtualDroidPartWeapon(actor, itemId) {
   const ruleId = String(itemId || '').replace(/^swse-droid-part-/, '');
   const part = hydrateDroidPart({ id: ruleId });
-  const profile = part.weaponProfile ?? {};
-  const damage = profile.damageBySize
+  // AMEND-30: hydrateDroidPart resolves through the slugged id ('self-destruct-system' slugs to 'self-destruct'), so the
+  // overlay-only self-destruct entries never hydrate a weaponProfile and this builder fell through to an invented 1d6 for every droid.
+  const profile = part.weaponProfile ?? getDroidPartRuleOverlay()?.[ruleId]?.weaponProfile ?? {};
+  const sizeScaled = !!profile.damageBySize;
+  const damage = sizeScaled
     ? getSelfDestructDamage(actorSize(actor), { miniaturized: profile.miniaturized === true })
     : (profile.damage ?? '1d6');
+  // AMEND-30: size-scaled damage with no known size (or no printed value for that size) is not invented. No weapon is built, so nothing
+  // is rolled or spent; the GM resolves the size (recorded override) or adjudicates the effect at the table.
+  if (sizeScaled && !damage) {
+    ui?.notifications?.warn?.(DROID_SIZE_UNRESOLVED_NOTICE);
+    return null;
+  }
   return {
     id: itemId,
     name: profile.name ?? part.name ?? 'Droid Part',
@@ -378,6 +390,8 @@ async function handleApplyDamageButton(event, button, message) {
   const attacker = actorFromId(button.dataset.attacker || button.dataset.actorId || combatContext?.actorId);
   const target = actorFromId(button.dataset.target) || actorFromId(combatContext?.targetId) || null;
   const weapon = itemFromActor(attacker, button.dataset.weapon || button.dataset.weaponId || combatContext?.weaponId);
+  // AMEND-30: a droid part whose size-scaled damage could not be resolved built no weapon (notice already shown); apply nothing.
+  if (!weapon && String(button.dataset.weapon || button.dataset.weaponId || combatContext?.weaponId || '').startsWith('swse-droid-part-')) return;
   // Phase 5D-I-C-A: a weapon with structured per-target-class damage needs the one unobservable class fact answered (once, stored) before the packet is built
   if (target && combatContext?.special?.targetRules) {
     const { resolveTargetClassFacts } = await import('/systems/foundryvtt-swse/scripts/engine/combat/canonical-special-effects.js');

@@ -19,6 +19,7 @@ const { MetaResourceFeatResolver: M } = await import('/systems/foundryvtt-swse/s
 
 const writes = [];
 ActorEngine.updateActor = async (actor, data) => { writes.push(JSON.parse(JSON.stringify(data))); return actor; };
+ActorEngine.updateActorFlags = async (actor, scope, key, value) => { actor.flags[scope] = { ...(actor.flags[scope] ?? {}), [key]: JSON.parse(JSON.stringify(value)) }; };
 const COMBAT = { id: 'c1', started: true, combatants: [] };
 const mk = (feats, { hp = 20, max = 60, con = 14, ct = 0, uses = 1, flags = {}, swift = true, inCombat = false } = {}) => {
   const items = feats.map((n, i) => ({ id: `f${i}`, type: 'feat', name: n, system: P.packFeat(n).system }));
@@ -27,7 +28,11 @@ const mk = (feats, { hp = 20, max = 60, con = 14, ct = 0, uses = 1, flags = {}, 
     system: { heroicLevel: 6, level: 6, hp: { value: hp, max }, secondWind: { uses }, conditionTrack: { current: ct },
       derived: { attributes: { con: { total: con, mod: Math.floor((con - 10) / 2) } } }, defenses: { fortitude: { classBonus: 0 } } },
     getFlag: (s, k) => a.flags['foundryvtt-swse'][k], setFlag: async (s, k, v) => { a.flags['foundryvtt-swse'][k] = v; }, unsetFlag: async (s, k) => { delete a.flags['foundryvtt-swse'][k]; } };
-  globalThis.game = { ...(globalThis.game ?? {}), combat: inCombat ? { ...COMBAT, combatants: [{ actor: { id: 'a1' }, resources: { swift } }] } : null };
+  // FC-085 (P5C-RATCHET-AMEND-27): the in-combat swift action comes from the V2 action-economy tracker flag (not a combatant resource), and Second Wind
+  // is taken on the character's own turn, so the actor is the current combatant.
+  a.flags['foundryvtt-swse'].actionEconomy = { combatId: 'c1', turnState: { remaining: { standard: swift ? 1 : 0, move: swift ? 1 : 0, swift: swift ? 1 : 0 }, degraded: { standard: 0, move: 0, swift: 0 }, fullRoundUsed: false, history: [] } };
+  const me = { id: 'k1', actor: a };
+  globalThis.game = { ...(globalThis.game ?? {}), user: { isGM: false }, combat: inCombat ? { ...COMBAT, combatants: [me], combatant: me } : null };
   return a;
 };
 const sw = async (feats, o = {}, opts = {}) => { writes.length = 0; const a = mk(feats, o); const r = await ActorEngine.applySecondWind(a, opts); return { r, w: writes[0] ?? null, a }; };
