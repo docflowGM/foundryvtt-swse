@@ -145,3 +145,21 @@ test('combineDroidAbilityMods: an unknown size adds no size modifier and does no
   assert.deepEqual(rules.combineDroidAbilityMods('3rd', undefined), withSize);
   assert.deepEqual(rules.combineDroidAbilityMods('3rd', ''), withSize);
 });
+
+test('follower droid: a chassis with no chosen size is never given Medium (installation refuses; creator writes no size/speed)', async () => {
+  const fs = await import('node:fs');
+  const creator = fs.readFileSync(new URL('../scripts/apps/follower-creator.js', import.meta.url), 'utf8');
+  assert.ok(!/droidConfig\.size \|\| 'medium'/.test(creator), 'follower creator must not default the size to medium');
+  assert.ok(!/droidConfig\.speed \|\| 6/.test(creator), 'follower creator must not invent speed 6');
+  const svc = fs.readFileSync(new URL('../scripts/domain/droids/droid-initial-installation-service.js', import.meta.url), 'utf8');
+  assert.match(svc, /size: droidConfig\?\.size \?\? ''/);
+  const confirm = fs.readFileSync(new URL('../scripts/apps/progression-framework/steps/follower-steps/follower-confirm-step.js', import.meta.url), 'utf8');
+  assert.ok(!/droidConfig\.size \|\| 'medium'/.test(confirm));
+  const { resolveFollowerDroidInstallation } = await import('/systems/foundryvtt-swse/scripts/domain/droids/droid-initial-installation-service.js');
+  const withSystems = { droidDegree: '2nd-degree', droidSystems: { locomotion: { id: 'walking', speed: 6 } } };
+  let sized = null, unsized = null;
+  try { sized = resolveFollowerDroidInstallation({ id: 'f1', system: {} }, { ...withSystems, size: 'medium' }); } catch (e) { sized = e; }
+  try { unsized = resolveFollowerDroidInstallation({ id: 'f1', system: {} }, { ...withSystems }); } catch (e) { unsized = e; }
+  // Whatever a sized chassis does, an unsized one must never install as if Medium: it either throws or installs nothing new.
+  assert.ok(unsized instanceof Error || unsized?.installedSystems == null, 'unsized chassis must not be seeded as Medium');
+});
