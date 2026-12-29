@@ -1,4 +1,4 @@
-// P5C-RATCHET-AMEND-31 (FC-028/FC-144): an unresolved droid size never produces invented damage in the chat bridge.
+// P5C-RATCHET-AMEND-30 (FC-028/FC-144): an unresolved droid size never produces invented damage in the chat bridge.
 // Behavioral, against the real chat-interaction-bridge damage handler. Only DamageSystem.applyPacketToActor and the message are stubbed.
 await import('./helpers/foundry-shim/preload.mjs');
 globalThis.HTMLElement = globalThis.HTMLElement ?? class {};

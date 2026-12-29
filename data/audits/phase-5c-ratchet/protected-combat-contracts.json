@@ -194,8 +194,8 @@
     },
     {
       "path": "scripts/ui/chat/chat-interaction-bridge.js",
-      "sha256": "5a369fcc880ed34ad8ded6f407290b1854d46bd52c3d51016dcfe8ad2724ef40",
-      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "sha256": "c713094c288b6e156d2cdc26ec5b4de9676ab4a7fa4cc050eb92faacd1c1c4bb",
+      "approvalRef": "P5C-RATCHET-AMEND-30",
       "approvedBy": "project owner (droid draft B approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
       "previousApprovalRef": "P5C-RATCHET-AMEND-26",
       "reason": "FC-028/FC-144 (droid draft B): the droid-part virtual weapon in the chat bridge no longer invents damage. actorSize returns no size instead of Medium when none is recorded; size-scaled self-destruct damage resolves from the printed rule overlay (hydrateDroidPart slugs 'self-destruct-system' away from its overlay entry, so every droid previously rolled an invented 1d6); when no printed damage exists for the size, no weapon is built, nothing is rolled or applied, and the Size Unresolved notice is shown. Fixed published damage and GM size overrides are unchanged. AMEND-26 receipt behavior is preserved.",

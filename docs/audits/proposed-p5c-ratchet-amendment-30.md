@@ -1,9 +1,9 @@
-# P5C-RATCHET-AMEND-31: droid size in the chat bridge never produces invented damage (FC-028 / FC-144, droid draft B)
+# P5C-RATCHET-AMEND-30: droid size in the chat bridge never produces invented damage (FC-028 / FC-144, droid draft B)
 
 Owner approval: Doc, 2026-12-29 ("DROID DRAFT B — APPROVED TO IMPLEMENT ... build it after PR #1333, using a separate amendment and manifest exception. Preserve fixed published damage and source-backed GM size overrides."). Code-owner review, the `phase-5c-ratchet-baseline-update` label and the merge approval are separate and stay with Doc. Not folded into AMEND-26 to 29. Evidence: source inspection and executed offline tests. No FOUNDRY_TESTED claim.
 
 ## 1. Scope
-One protected file: `scripts/ui/chat/chat-interaction-bridge.js`. Exception chain: AMEND-01 -> AMEND-26 (sha `516d6227…`) -> AMEND-31. This branch is stacked on PR #1333 (the AMEND-26 content); the manifest entry records `previousSha256` and `previousApprovalRef: P5C-RATCHET-AMEND-26`, so it can only merge after #1333.
+One protected file: `scripts/ui/chat/chat-interaction-bridge.js`. Exception chain: AMEND-01 -> AMEND-26 (sha `516d6227…`) -> AMEND-30. This branch is stacked on PR #1333 (the AMEND-26 content); the manifest entry records `previousSha256` and `previousApprovalRef: P5C-RATCHET-AMEND-26`, so it can only merge after #1333.
 
 ## 2. Finding (verified, failing-first)
 Droid parts used from chat (self-destruct, miniaturized self-destruct) are built as virtual weapons by `buildVirtualDroidPartWeapon(actor, itemId)`.
@@ -25,7 +25,7 @@ Drives the real `.swse-roll-damage-btn` handler with `SWSERoll.rollDamage` captu
 Chat damage-roll and damage-apply buttons for droid parts. No other module imports `actorSize` or `buildVirtualDroidPartWeapon` (module-local).
 
 ## 6. Governance
-New exception entry (path, exact sha256, approvalRef AMEND-31, approvedBy, previousSha256, previousApprovalRef). Governance edits require the label `phase-5c-ratchet-baseline-update` (owner-applied) and code-owner review. Merge only after #1333.
+New exception entry (path, exact sha256, approvalRef AMEND-30, approvedBy, previousSha256, previousApprovalRef). Governance edits require the label `phase-5c-ratchet-baseline-update` (owner-applied) and code-owner review. Merge only after #1333.
 
 ## 7. Not changed
 `droid-part-schema.js` was not touched: the overlay-only definitions (self-destruct and miniaturized) still do not appear in `getAllDroidPartDefinitions` because of the same `slug()` behavior. That is a separate unprotected finding (recorded below); this amendment works around it inside the bridge only.
