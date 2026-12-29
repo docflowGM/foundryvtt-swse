@@ -46304,6 +46304,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "vehicle-designed-starship-speed.test.mjs",
      "vehicle-universal-phase4e-p12-construction-service.test.mjs",
      "vehicle-universal-phase4e-p7-custom-construction.test.mjs"
     ],

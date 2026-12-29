@@ -16,7 +16,7 @@
     {{#if panel.maneuvers}}
       <div class="swse-vehicle-maneuver-list">
         {{#each panel.maneuvers as |maneuver|}}
-          <button type="button" class="swse-vehicle-maneuver-card {{#if maneuver.active}}is-active{{/if}}" data-action="set-maneuver" data-maneuver="{{maneuver.key}}">
+          <button type="button" class="swse-vehicle-maneuver-card {{#if maneuver.active}}is-active{{/if}}{{#unless panel.enabled}} is-rule-off{{/unless}}" data-action="set-maneuver"{{#unless panel.enabled}} aria-disabled="true" title="{{localize "SWSE.ActorUI.OptionalHouseRuleHint"}}"{{/unless}} data-maneuver="{{maneuver.key}}">
             <div class="swse-vehicle-maneuver-header">
               <span class="swse-vehicle-maneuver-name">{{maneuver.label}}</span>
               {{#if maneuver.active}}

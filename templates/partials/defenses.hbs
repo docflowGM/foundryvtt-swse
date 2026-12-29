@@ -55,13 +55,8 @@
 
   <div class="defense-plus">+</div>
 
-  {{!-- Class Bonus (auto + override allowed) --}}
-  <input 
-    type="number"
-    name="system.defenses.{{key}}.classBonus"
-    class="defense-input-sm"
-    value="{{defense.classBonus}}"
-    data-dtype="Number"/>
+  {{!-- Class Bonus: derived from the class item by DefenseCalculator (FC-113); read-only. --}}
+  <span class="defense-input-sm" data-defense-class-bonus="readonly">{{defense.classBonus}}</span>
 
   {{!-- Size Mod (Reflex only) --}}
   {{#if (eq key "reflex")}}

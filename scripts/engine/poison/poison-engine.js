@@ -7,9 +7,14 @@ import { SWSELogger } from "/systems/foundryvtt-swse/scripts/core/logger.js";
 import { PoisonRegistry, normalizePoisonKey } from './poison-registry.js';
 import { activeEffectChangeType } from "/systems/foundryvtt-swse/scripts/utils/active-effect-change-utils.js";
 import { ImplantEffectRules } from "/systems/foundryvtt-swse/scripts/engine/implants/ImplantEffectRules.js"; import { ImplantRules } from "/systems/foundryvtt-swse/scripts/engine/implants/ImplantRules.js";
+import { registerForcePointTriggerConsumer } from "/systems/foundryvtt-swse/scripts/engine/force/force-point-trigger-registry.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 
 const TURN_TICK_HOOKS = ['combatTurn', 'combatTurnChange'];
+
+const FP_RECEIPT_FLAG = 'flags.foundryvtt-swse.poisonForcePointReceipts';
+const FP_RECEIPT_KEEP = 25;
+const _fpReceiptsInFlight = new Set();
 
 export class PoisonEngine {
   static initializeHooks() {
@@ -27,11 +32,38 @@ export class PoisonEngine {
         }
       });
     }
-    Hooks.on('swse.forcePointSpent', async payload => {
-      const actor = payload?.actor || payload?.target || payload;
-      if (actor?.system) await this.tickPoisons(actor, { trigger: 'forcePointSpent' });
-    });
+    // Force Point recurrence is driven by the ActorEngine finalized-receipt outbox (the only authorized producer), not by a
+    // free-standing hook name. The consumer is registered once; the outbox only delivers after a COMMITTED, FINALIZED spend.
+    if (!this._forcePointConsumerUnregister) {
+      this._forcePointConsumerUnregister = registerForcePointTriggerConsumer(event => this.handleForcePointSpend(event));
+    }
     if (globalThis.game?.swse) game.swse.poisonEngineHooksRegistered = true;
+  }
+
+  /**
+   * Spend-trigger consumer. Ticks 'onForcePointSpent' poisons exactly once per finalized Force Point receipt.
+   * Rejects anything that is not a committed Force Point event from the ActorEngine finalize outbox. Throwing leaves the
+   * outbox trigger pending so the ledger retries; the per-receipt marker keeps a retry (e.g. caused by a different consumer
+   * failing) from ticking the poison twice.
+   */
+  static async handleForcePointSpend(event) {
+    if (!event || event.resource !== 'force' || event.committed !== true) return { handled: false, reason: 'not-a-committed-force-spend' };
+    if (event.source !== 'ActorEngine.finalizeForcePointSpend' || !event.receiptId) return { handled: false, reason: 'untrusted-event' };
+    if (!Number.isSafeInteger(event.spent) || event.spent < 1) return { handled: false, reason: 'invalid-amount' };
+    const actor = event.actor;
+    if (!actor?.id || !actor?.system) return { handled: false, reason: 'no-actor' };
+    const key = `${actor.id}:${event.receiptId}`;
+    if (_fpReceiptsInFlight.has(key)) return { handled: false, reason: 'in-flight' };
+    const seen = actor.flags?.['foundryvtt-swse']?.poisonForcePointReceipts;
+    if (Array.isArray(seen) && seen.includes(event.receiptId)) return { handled: false, reason: 'already-handled' };
+    _fpReceiptsInFlight.add(key);
+    try {
+      if (!this._getActivePoisons(actor).length) return { handled: true, results: [] };
+      const results = await this.tickPoisons(actor, { trigger: 'forcePointSpent' });
+      const next = [...(Array.isArray(seen) ? seen : []), event.receiptId].slice(-FP_RECEIPT_KEEP);
+      await ActorEngine.updateActor(actor, { [FP_RECEIPT_FLAG]: next });
+      return { handled: true, results };
+    } finally { _fpReceiptsInFlight.delete(key); }
   }
 
   static getDefinition(key) {

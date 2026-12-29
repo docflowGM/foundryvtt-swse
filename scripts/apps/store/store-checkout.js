@@ -849,9 +849,20 @@ async function withPurchaseLock(actorId, work, onBusy) {
 }
 
 export async function checkout(store, animateNumberCallback) {
+    // Distinguish the three refusals before the lock: a missing wallet actor and an unauthorized
+    // checkout are not "busy". No credit, inventory or TransactionEngine behavior changes here.
+    const actor = store?.actor;
+    if (!actor?.id) {
+        ui.notifications.warn('Select a character before checking out; the Store needs a purchasing actor.');
+        return { success: false, error: 'no-purchasing-actor', reason: 'NO_ACTOR' };
+    }
+    if (actor.isOwner === false) {
+        ui.notifications.warn(`You do not have permission to make purchases for ${actor.name ?? 'this character'}.`);
+        return { success: false, error: 'checkout-unauthorized', reason: 'UNAUTHORIZED' };
+    }
     return withPurchaseLock(store?.actor?.id, () => checkoutUnguarded(store, animateNumberCallback), () => {
         ui.notifications.warn('A purchase is already in progress.');
-        return { success: false, error: 'purchase-in-progress' };
+        return { success: false, error: 'purchase-in-progress', reason: 'PURCHASE_IN_PROGRESS' };
     });
 }
 

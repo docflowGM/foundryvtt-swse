@@ -167,7 +167,13 @@ export class SWSEV2BaseActor extends SWSEActorBase {
       // One shared application routine (DC-A07): the same result leaves the same state on every derived-write path. A repaint is requested only
       // when the authoritative derived snapshot actually differs.
       system.derived ??= {};
-      const changed = updates ? applyDerivedSnapshot(system.derived, updates) : false;
+      // FC-078: vehicles publish system.derived.defenses from the sync vehicle pass (buildVehicleDerived). The character-formula defense
+      // keys from computeAll() must not overwrite them, so drop that subtree for vehicles (hp/initiative/bab/speed are untouched).
+      let applicable = updates;
+      if (updates && this.type === 'vehicle') {
+        applicable = Object.fromEntries(Object.entries(updates).filter(([path]) => path !== 'system.derived.defenses' && !path.startsWith('system.derived.defenses.')));
+      }
+      const changed = applicable ? applyDerivedSnapshot(system.derived, applicable) : false;
 
       // Record which signature the CURRENT destination now reflects,
       // regardless of whether this pass changed anything -- this is what lets

@@ -43,7 +43,15 @@ export class GMHealingSurfaceController {
 
   _wireSelectionControls(pageElement, signal) {
     pageElement.querySelectorAll('input[name="combatRecoveryActorTarget"]').forEach((checkbox) => {
-      checkbox.addEventListener('change', () => this._refreshSelectedCount(pageElement), { signal });
+      checkbox.addEventListener('change', () => {
+        this._refreshSelectedCount(pageElement);
+        // Ticking an actor means "act on the checked actors"; leaving the default
+        // Whole Party target would silently ignore the checkboxes (FC-045).
+        if (checkbox.checked) {
+          const targetSelect = pageElement.querySelector('select[name="combatRecoveryTargetMode"]');
+          if (targetSelect) targetSelect.value = 'selected';
+        }
+      }, { signal });
     });
 
     pageElement.querySelectorAll('[data-combat-target-select]').forEach((button) => {
