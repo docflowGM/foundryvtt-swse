@@ -13,6 +13,7 @@
  * Phase 3: Integrated as a DEPENDENT participant through the progression spine.
  */
 
+import { normalizeDroidSizeOrNull } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-size-rules.js';
 import { grantExactWallet } from '/systems/foundryvtt-swse/scripts/engine/store/credit-grant-settlement.js';
 import { resolveFollowerDroidInstallation } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-initial-installation-service.js';
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -947,10 +948,14 @@ npcLevelUp: {
             const droidCredits = this._resolveFollowerDroidCredits(persistentChoices, droidConfig);
             materialUpdates['system.isDroid'] = true;
             materialUpdates['system.noConstitution'] = true;
-            materialUpdates['system.droidSize'] = droidConfig.size || 'medium';
-            materialUpdates['system.size'] = droidConfig.size || 'medium';
-            materialUpdates['system.speed'] = droidConfig.speed || 6;
-            materialUpdates['system.movement.walk'] = droidConfig.speed || 6;
+            // FC-028/FC-144: a chassis without a chosen size stays unresolved; Medium and its speed are never written for it.
+            const knownFollowerSize = normalizeDroidSizeOrNull(droidConfig.size);
+            if (knownFollowerSize) {
+              materialUpdates['system.droidSize'] = knownFollowerSize;
+              materialUpdates['system.size'] = knownFollowerSize;
+              if (droidConfig.speed) materialUpdates['system.speed'] = droidConfig.speed;
+            }
+            if (droidConfig.speed) materialUpdates['system.movement.walk'] = droidConfig.speed;
             materialUpdates['system.droidSystems'] = droidSystems;
             if (installedSystems) materialUpdates['system.installedSystems'] = installedSystems;
             materialUpdates['system.droidCredits'] = droidCredits;
@@ -1609,10 +1614,14 @@ npcLevelUp: {
                 const droidCredits = this._resolveFollowerDroidCredits(persistentChoices, droidConfig);
                 updateData['system.isDroid'] = true;
                 updateData['system.noConstitution'] = true;
-                updateData['system.droidSize'] = droidConfig.size || 'medium';
-                updateData['system.size'] = droidConfig.size || 'medium';
-                updateData['system.speed'] = droidConfig.speed || 6;
-                updateData['system.movement.walk'] = droidConfig.speed || 6;
+                // FC-028/FC-144: a chassis without a chosen size stays unresolved; Medium and its speed are never written for it.
+                const knownFollowerSize = normalizeDroidSizeOrNull(droidConfig.size);
+                if (knownFollowerSize) {
+                  updateData['system.droidSize'] = knownFollowerSize;
+                  updateData['system.size'] = knownFollowerSize;
+                  if (droidConfig.speed) updateData['system.speed'] = droidConfig.speed;
+                }
+                if (droidConfig.speed) updateData['system.movement.walk'] = droidConfig.speed;
                 updateData['system.droidSystems'] = droidSystems;
                 if (installedSystems) updateData['system.installedSystems'] = installedSystems;
                 updateData['system.droidCredits'] = droidCredits;
