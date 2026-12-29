@@ -1,21 +1,21 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `33c2a85e3fa5896b…` → `fefa460e88955d20…`
+Previous source tree `fefa460e88955d20…` → `543641113e79debc…`
 
 | Change | Count |
 |---|---:|
 | Files added | 2 |
 | Files removed | 0 |
-| Files modified | 11 |
+| Files modified | 16 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 7 / 0 |
+| Dependency edges added / removed | 19 / 0 |
 | Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `docs/audits/proposed-p5c-ratchet-amendment-26.md`
-- `tests/fc001-damage-receipt.test.mjs`
+- `docs/audits/proposed-p5c-ratchet-amendment-31.md`
+- `tests/droid-size-amend-c-size-readers.test.mjs`
 
 ## Files modified
 
@@ -24,20 +24,37 @@ Previous source tree `33c2a85e3fa5896b…` → `fefa460e88955d20…`
 - `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
 - `docs/audits/functional-coverage/lifecycle-traces/combat.md`
-- `docs/audits/functional-coverage/lifecycle-traces/world.md`
 - `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/ui/chat/chat-interaction-bridge.js`
+- `scripts/combat/utils/combat-utils.js`
+- `scripts/engine/combat/combat-stat-rules.js`
+- `scripts/engine/combat/dual-wield-combat-shape-resolver.js`
+- `scripts/engine/combat/grapple-legality-engine.js`
+- `scripts/engine/combat/unarmed-attack-helper.js`
+- `scripts/houserules/houserule-flanking.js`
+- `scripts/items/weapon-branch-resolver.js`
+- `tests/helpers/feat-v2-probes.mjs`
 - `tests/phase-5c-ratchet-protected-contracts.test.mjs`
-- `tests/phase4-damage-application-receipt.test.mjs`
 
 ## Dependency edges added
 
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-26.md [source-string-reference]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/combat/damage-system.js [import:dynamic]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/combat/damage-system.js [test-import]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/ui/chat/chat-interaction-bridge.js [import:dynamic]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/ui/chat/chat-interaction-bridge.js [test-import]`
-- `tests/fc001-damage-receipt.test.mjs -> tests/helpers/foundry-shim/preload.mjs [import:dynamic]`
-- `tests/fc001-damage-receipt.test.mjs -> tests/helpers/foundry-shim/preload.mjs [test-import]`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-31.md [source-string-reference]`
+- `scripts/houserules/houserule-flanking.js -> scripts/domain/droids/droid-size-presentation.js [import:static]`
+- `scripts/houserules/houserule-flanking.js -> scripts/engine/combat/combat-stat-rules.js [import:static]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/combat/utils/combat-utils.js [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/combat/utils/combat-utils.js [test-import]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/domain/droids/droid-size-presentation.js [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/domain/droids/droid-size-presentation.js [test-import]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/combat-stat-rules.js [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/combat-stat-rules.js [test-import]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/grapple-legality-engine.js [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/grapple-legality-engine.js [test-import]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/unarmed-attack-helper.js [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/unarmed-attack-helper.js [test-import]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/houserules/houserule-flanking.js [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/houserules/houserule-flanking.js [test-import]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/items/weapon-branch-resolver.js [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/items/weapon-branch-resolver.js [test-import]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> tests/helpers/foundry-shim/preload.mjs [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> tests/helpers/foundry-shim/preload.mjs [test-import]`
 
