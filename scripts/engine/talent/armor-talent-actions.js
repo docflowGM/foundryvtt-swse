@@ -1,7 +1,7 @@
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { DialogPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
-import { isPersonalShieldActive } from "/systems/foundryvtt-swse/scripts/items/personal-shield-projection.js";
+import { isPersonalShieldActive } from "/systems/foundryvtt-swse/scripts/engine/effects/armor-usage-resolver.js";
 import { isEnergyShieldItem, resolveArmorData } from "/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js";
 
 const NS = 'foundryvtt-swse';

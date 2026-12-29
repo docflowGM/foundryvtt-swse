@@ -7,7 +7,7 @@
  *  - 'keep-item-sr': the GM confirms the item's current SR is correct as is (e.g. the write had in fact landed); clear the record.
  */
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
-import { getUnresolvedShieldOperation } from "/systems/foundryvtt-swse/scripts/items/personal-shield-projection.js";
+import { getUnresolvedShieldOperation } from "/systems/foundryvtt-swse/scripts/engine/effects/armor-usage-resolver.js";
 
 export async function reconcilePersonalShieldOperation(actor, { action } = {}) {
   if (globalThis.game?.user && globalThis.game.user.isGM !== true) return { ok: false, reason: 'gm-only' };

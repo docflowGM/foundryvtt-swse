@@ -33,7 +33,7 @@
 import { ShieldMitigationResolver, isShieldbuster } from "/systems/foundryvtt-swse/scripts/engine/combat/resolvers/shield-mitigation-resolver.js";
 import { DamageReductionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/resolvers/damage-reduction-resolver.js";
 import { TempHPResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/resolvers/temp-hp-resolver.js";
-import { resolveComponentMitigation, buildAdjudicationOutcome } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-component-mitigation.js";
+import { resolveComponentMitigation, buildAdjudicationOutcome, classifyPersonalShieldDamage } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-component-mitigation.js";
 import { DamageTypeRules } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-type-rules.js";
 
 export class DamageMitigationManager {
@@ -99,6 +99,7 @@ export class DamageMitigationManager {
     // STAGE 1: SHIELD RATING
     // ========================================================================
 
+    if (actor?.system?.derived?.shield?.kind === 'personal-item') context.personalShieldSplit = classifyPersonalShieldDamage(currentDamage, context);
     const shieldResult = ShieldMitigationResolver.resolve({
       damage: currentDamage,
       actor,

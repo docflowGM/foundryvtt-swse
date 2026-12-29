@@ -22,7 +22,7 @@
  * - Pure input → output transformer
  */
 
-import { projectPersonalShield } from "/systems/foundryvtt-swse/scripts/items/personal-shield-projection.js";
+import { projectPersonalShield } from "/systems/foundryvtt-swse/scripts/engine/effects/armor-usage-resolver.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
 import { BABCalculator } from "/systems/foundryvtt-swse/scripts/actors/derived/bab-calculator.js";
 import { DefenseCalculator } from "/systems/foundryvtt-swse/scripts/actors/derived/defense-calculator.js";

@@ -65,12 +65,12 @@
     },
     {
       "path": "scripts/actors/derived/derived-calculator.js",
-      "sha256": "5bf9395633bddd08413762bfd2a33accb44bd9a6438f837b8c274cac152947fb",
+      "sha256": "c351badd891adc383832155b74008f3ac6b486cc2df95793e456686ff8661841",
       "approvalRef": "P5C-RATCHET-AMEND-28",
       "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "0bfaa51f863541e3076e3a800b611bac554a2e426384cbb7c6862b9c7640b796",
       "previousApprovalRef": "P5C-RATCHET-AMEND-24",
-      "reason": "FC-083 only: the shield block asks projectPersonalShield (scripts/items/personal-shield-projection.js) first; a worn, active personal energy shield item projects read-only derived.shield {current,max,kind:'personal-item',itemId,stored:false}; several SR sources or an unresolved shield operation project an adjudication flag (never highest-only, sum or silent SR 0); a droid stored shield is tagged kind 'droid-generator'. Actor-level projection otherwise unchanged; vehicles excluded as before."
+      "reason": "FC-083 only: the shield block asks projectPersonalShield (scripts/engine/effects/armor-usage-resolver.js) first; a worn, active personal energy shield item projects read-only derived.shield {current,max,kind:'personal-item',itemId,stored:false}; several SR sources or an unresolved shield operation project an adjudication flag (never highest-only, sum or silent SR 0); a droid stored shield is tagged kind 'droid-generator'. Actor-level projection otherwise unchanged; vehicles excluded as before."
     },
     {
       "path": "scripts/combat/rolls/enhanced-rolls.js",
@@ -334,30 +334,30 @@
     },
     {
       "path": "scripts/engine/combat/resolvers/shield-mitigation-resolver.js",
-      "sha256": "b3489dfc18a2ad736bcd1fc5ce8d7346ddaca82052a159e0a4e290d887a7b31f",
+      "sha256": "97476bcc43e3a37cabd3fdeec2b97cfcdf1b300874b1885d64c167e9a85d57c9",
       "approvalRef": "P5C-RATCHET-AMEND-28",
       "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "3f8927fc6edcaaabcd3ba4ec407045752bc587b990189c302f4eafc534478a05",
       "previousApprovalRef": "baseline",
-      "reason": "FC-083 only: general and personal shields lose 5 SR only when qualifying damage EXCEEDS current SR (comparison before mitigation, floor 0, shieldbuster 10 retained); a droid shield generator (kind 'droid-generator') loses 5 at damage equal to or greater than SR; a personal shield stops only damage declared energy or sonic through normalizeDamageTypeKey (no alias expansion), everything else bypasses; non-separable mixed or unclassified damage, several SR sources and an unresolved shield operation return an adjudication result instead of mitigation."
+      "reason": "FC-083 only: general and personal shields lose 5 SR only when qualifying damage EXCEEDS current SR (comparison before mitigation, floor 0, shieldbuster 10 retained); a droid shield generator (kind 'droid-generator') loses 5 at damage equal to or greater than SR; a personal shield stops only the qualifying (energy or sonic by declared type) share of damage, as split by the mitigation layer (the resolver stays import-free), everything else bypasses; non-separable mixed or unclassified damage, several SR sources and an unresolved shield operation return an adjudication result instead of mitigation."
     },
     {
       "path": "scripts/engine/combat/damage-mitigation-manager.js",
-      "sha256": "edf44baefb714ddc08f6c3584b88017a5aeb3800326e8b55632f7d69661b711f",
+      "sha256": "40c817cc8abc34f1e48092ad3d02251e4ad5936c63904c9ea57e1db48419471f",
       "approvalRef": "P5C-RATCHET-AMEND-28",
       "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "3a1b5c049f1e3056ea6ff4303cc35887b4a07cc1cd93e79a3222c37bed16e528",
       "previousApprovalRef": "baseline",
-      "reason": "FC-083 only: an adjudication result from the shield resolver stops mitigation with an all-zero outcome flagged adjudicationRequired (nothing passes to HP, threshold or condition track). Stage order and every other stage unchanged."
+      "reason": "FC-083 only: passes the personal-shield damage split to the resolver; an adjudication result from the shield resolver stops mitigation with an all-zero outcome flagged adjudicationRequired (nothing passes to HP, threshold or condition track). Stage order and every other stage unchanged."
     },
     {
       "path": "scripts/engine/combat/damage-component-mitigation.js",
-      "sha256": "991262849ea9b631c929ed2c5ddc2421ccfb1e29bf41abfb5e438383d92f650f",
+      "sha256": "e0b69748c24064c8c76a6fd780078dcf49813f7c5fcc6bbbd5a71ee217aed3a9",
       "approvalRef": "P5C-RATCHET-AMEND-28",
       "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "037c79b99c5086f02295f0c7ba70e32ac2e2d8fde899c497b314ee707e3ea99a",
       "previousApprovalRef": "baseline",
-      "reason": "FC-083 only: buildAdjudicationOutcome (the shared all-zero adjudication result); in the component path SR is distributed only over the components that met a personal shield (energy/sonic). Stage order, immunity, DR and resistance unchanged."
+      "reason": "FC-083 only: classifyPersonalShieldDamage (energy/sonic by declared type via normalizeDamageTypeKey, no alias expansion), buildAdjudicationOutcome (the shared all-zero adjudication result); in the component path SR is distributed only over the components that met a personal shield (energy/sonic). Stage order, immunity, DR and resistance unchanged."
     }
   ],
   "middlewareRegistrations": [

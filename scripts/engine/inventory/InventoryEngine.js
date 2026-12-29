@@ -12,7 +12,8 @@ import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-e
 import { LightsaberLightSync } from "/systems/foundryvtt-swse/scripts/utils/lightsaber-light-sync.js";
 import { WeaponVisualProfileResolver } from "/systems/foundryvtt-swse/scripts/engine/visuals/weapon-visual-profile-resolver.js";
 import { isEnergyShieldItem, isArmorItemEquipped, resolveArmorData } from "/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js";
-import { isPersonalShieldActive, getShieldActivationMarker, isEncounterMarkerOpen, currentEncounterKey, SHIELD_ACTIVATION_FLAG, NARRATIVE_ENCOUNTER_KEY } from "/systems/foundryvtt-swse/scripts/items/personal-shield-projection.js";
+import { isPersonalShieldActive, getShieldActivationMarker, isEncounterMarkerOpen, currentEncounterKey, SHIELD_ACTIVATION_FLAG, NARRATIVE_ENCOUNTER_KEY } from "/systems/foundryvtt-swse/scripts/engine/effects/armor-usage-resolver.js";
+import { reconcilePersonalShieldOperation } from "/systems/foundryvtt-swse/scripts/items/personal-shield-reconciliation.js";
 import { isItemActivated } from "/systems/foundryvtt-swse/scripts/engine/inventory/item-activation-state.js";
 import { resolveActionCost } from "/systems/foundryvtt-swse/scripts/engine/feats/action-speed-runtime-patches.js";
 import { ActionEconomyConsumption } from "/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-consumption.js";
@@ -250,6 +251,11 @@ export class InventoryEngine {
 
     if (visualProfile.isLightsaber) await LightsaberLightSync.syncActorTokenLight(actor, item);
     return { ok: true, changed: true, activated: next };
+  }
+
+  /** FC-083 (SH-7): GM reconciliation of an interrupted HP + item-SR operation (see personal-shield-reconciliation.js). */
+  static async reconcileShieldOperation(actor, options = {}) {
+    return reconcilePersonalShieldOperation(actor, options);
   }
 
   /**

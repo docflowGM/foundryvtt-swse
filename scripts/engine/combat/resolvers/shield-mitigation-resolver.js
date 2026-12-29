@@ -19,46 +19,6 @@
  * - Lightsabers DO NOT ignore SR
  */
 
-import { uniqueDamageTypes } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-type-rules.js";
-
-/** FC-083 (SH-3): a personal energy shield stops only damage the canonical normalizer declares energy; sonic counts as energy (KOTOR CG). */
-const PERSONAL_SHIELD_QUALIFYING = new Set(['energy', 'sonic']);
-
-/**
- * Split incoming damage for a PERSONAL shield into the qualifying (energy/sonic) and bypassing parts using each component's DECLARED type only
- * (normalizeDamageTypeKey via uniqueDamageTypes; never the alias-expanding helpers). A component declaring several types that do not all
- * qualify, or no usable type (or only the system's legacy bare-number default), is not separable: no formula is invented, adjudication is required.
- */
-export function classifyPersonalShieldDamage(damage, context = {}) {
-  const raw = context.damageComponents ?? context.damagePacket?.components ?? [];
-  const comps = Array.isArray(raw) ? raw.filter((c) => c && typeof c === 'object') : [];
-  // Declared types only: component.damageTypes is alias-EXPANDED by the packet builders, so it is never read here.
-  const parts = comps.length
-    ? comps.map((c) => ({
-      amount: Math.max(0, Number(c.amount ?? c.rawAmount ?? 0) || 0),
-      types: uniqueDamageTypes([c.originalDamageTypes, c.type ?? c.damageType]),
-      legacy: Array.isArray(c.tags) && c.tags.includes('legacy')
-    }))
-    : [{ amount: damage, types: uniqueDamageTypes(context.damageTypes?.length ? context.damageTypes : [context.damageType]), legacy: false }];
-  const sum = parts.reduce((t, p) => t + p.amount, 0);
-  if (parts.length === 1) {
-    parts[0].amount = damage;
-  } else if (sum !== damage) {
-    if (sum <= 0) return { separable: false, reason: 'mixed-or-unclassified-damage', qualifying: 0, bypassed: damage };
-    let assigned = 0;
-    parts.forEach((p, i) => { const v = i === parts.length - 1 ? Math.max(0, damage - assigned) : Math.floor(p.amount * (damage / sum)); p.amount = v; assigned += v; });
-  }
-  let qualifying = 0;
-  for (const p of parts) {
-    if (p.amount <= 0) continue;
-    if (!p.types.length || p.legacy) return { separable: false, reason: 'mixed-or-unclassified-damage', qualifying: 0, bypassed: damage };
-    const q = p.types.filter((t) => PERSONAL_SHIELD_QUALIFYING.has(t)).length;
-    if (q === p.types.length) qualifying += p.amount;
-    else if (q > 0) return { separable: false, reason: 'mixed-or-unclassified-damage', qualifying: 0, bypassed: damage };
-  }
-  return { separable: true, qualifying, bypassed: damage - qualifying };
-}
-
 /** A shieldbuster attack travels as a rule flag of the attack's workflow context (set by the vehicle weapon authority, never by a name). */
 export const isShieldbuster = (context) => (context?.workflowContext ?? context?.combatContext)?.ruleData?.shieldbuster === true;
 
@@ -103,7 +63,9 @@ export class ShieldMitigationResolver {
     let shieldedDamage = damage;
     let bypassedDamage = 0;
     if (shield.kind === 'personal-item') {
-      const split = classifyPersonalShieldDamage(damage, context);
+      // The split is computed by the mitigation layer (damage-component-mitigation.js: classifyPersonalShieldDamage) so this resolver stays
+      // pure and import-free. A personal shield without a split is unresolved: never silently treated as all-energy.
+      const split = context.personalShieldSplit ?? { separable: false, reason: 'damage-classification-unavailable' };
       if (!split.separable) {
         return { ...this._emptyResult(damage), adjudication: { required: true, reason: split.reason, sources: [{ kind: 'personal-item', itemId: shield.itemId ?? null }] }, blocked: true };
       }
