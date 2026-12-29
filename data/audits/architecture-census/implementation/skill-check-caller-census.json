@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "8f3ca7a5810af12d9c9b223c7dfa4987d11e8811",
+ "reachabilityCommit": "2259610bd7273ea3e78d70b062f0f209b8350436",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -656,7 +656,7 @@
   },
   {
    "file": "scripts/utils/skill-use-filter.js",
-   "line": 372,
+   "line": 373,
    "kind": "skillUseEntry",
    "enclosing": "rollSkillUseApplication",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -666,7 +666,7 @@
   },
   {
    "file": "scripts/utils/skill-use-filter.js",
-   "line": 443,
+   "line": 444,
    "kind": "canonicalEntry",
    "enclosing": "perform",
    "responsibility": "SKILL_CHECK_CANONICAL",

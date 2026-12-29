@@ -115,10 +115,10 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
 | SKL-roll | Roll a skill check | Both | Ready for a live test | 1 | 4 / 22 |  | Not tested |
-| SKL-use | Use a trained or special skill use | Both | Ready for a live test | 1 | 5 / 4 |  | Not tested |
+| SKL-use | Use a trained or special skill use | Both | Ready for a live test | 1 | 6 / 4 |  | Not tested |
 | SKL-browse | Filter, sort, favorite and expand skills | Both | Ready for a live test | 6 | 7 / 48 |  | Not tested |
 | SKL-ability | Change the ability a skill uses | Both | Ready for a live test | 1 | 1 / 0 |  | Not tested |
-| SKL-custom | Add, roll and delete custom skills | Both | Needs tests | 4 | 0 / 0 |  | Not tested |
+| SKL-custom | Add, roll and delete custom skills | Both | Ready for a live test | 4 | 1 / 0 |  | Not tested |
 | SKL-challenge | Run a skill challenge | GM | Needs tests | 24 | 0 / 0 |  | Not tested |
 
 ## The Force and maneuvers
