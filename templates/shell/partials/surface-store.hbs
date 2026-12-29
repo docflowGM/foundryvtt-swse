@@ -58,8 +58,13 @@
           <span class="swse-store-surface__hud-dot {{#if vm.storeContext.cartCount}}warn{{/if}}"></span>
         </div>
         <div class="swse-store-surface__hud-right">
+          {{#if vm.browseOnly}}
+          <span class="swse-store-surface__hud-lbl">Browse only</span>
+          <button type="button" class="swse-store-surface__btn" data-action="choose-purchaser">Choose purchaser</button>
+          {{else}}
           <span class="swse-store-surface__hud-lbl">{{localize "SWSE.ShellUI.RESERVE"}}</span>
           <span class="swse-store-surface__hud-credits">{{vm.actorCredits}}<span class="swse-credit-symbol swse-credit-symbol--suffix" aria-label="{{localize 'SWSE.ShellUI.Credits3'}}"></span></span>
+          {{/if}}
         </div>
       </header>
 

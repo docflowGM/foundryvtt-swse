@@ -9,8 +9,10 @@
  *
  * Owner rulings: a player without a character is prompted to select one; a GM
  * with no purchasing character must choose a valid purchase context. A true
- * browse-only (non-checkout) Holopad state for a GM with no actor needs an
- * actor-less shell surface and is NOT implemented here (see S-1 blocker).
+ * browse-only (non-checkout) Holopad state: StoreSurfaceService.buildViewModel(null,
+ * { browseOnly: true }) and the controller's choose-purchaser/refusal guards exist, but
+ * ShellRouter.openSurface needs an actor sheet as shell host, so launchers still show the
+ * character chooser until an actor-less shell host exists (architecture blocker).
  */
 import { ShellRouter } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellRouter.js';
 
