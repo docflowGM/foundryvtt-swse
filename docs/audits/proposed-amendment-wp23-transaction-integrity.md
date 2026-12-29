@@ -100,6 +100,16 @@ No protected file is modified by this draft. Preserve AMEND-18/19 patches and th
 - **E. Single-write per-recipient claim only (Revision 1).** Rejected after Doc's review: it protects the *entitlement* but not the *balance* against a different concurrent payout.
 - **F. Relative/increment writes.** Foundry offers none.
 
+## 6b. Owner decision: multi-client correctness is the requirement (Doc, 2026-12-29)
+
+WP-23 must remain correct under multiple authenticated clients, including two sessions belonging to one GM, concurrent player and GM mutations, and a future second GM. A single-GM table may simplify the initial user experience and automated recovery workflow, but it does not justify weakening transaction exclusion, stale-write protection or persistent recovery. Implement the smallest architecture that satisfies those guarantees; defer optional automation and compaction, not correctness. "Primary-GM-only" remains not accepted as a guarantee.
+
+**Required in the initial implementation:** exactly-once claim and application; per-recipient serialization for credits and XP (4.2); stale absolute-write rejection (4.2a SET); authenticated permission checks before a claim; persistent operation records and deterministic recovery; protection against two tabs of one GM; protection against concurrent player and GM changes; **prevention of an expired executor applying a stale transaction (the fencing requirement stays; it must be possible to reject a stale executor even without automatic takeover)**; correct Party Fund accounting.
+
+**Potentially deferrable, provided unfinished operations stay recoverable and unsafe writes stay prevented:** automated executor takeover, advanced recovery interfaces, historical slot compaction (already provisional).
+
+**Probes unchanged.** PX-1 and PX-5 keep GM and GM2: a player cannot create a world document, so a GM-plus-player run would show a permission refusal, not duplicate-id arbitration, and must not be read as PX-1/PX-5 evidence. PX-2C tests both GM/GM2 and GM/player write interactions (the player case is a write-interaction test only). PX-6 (takeover/stale executor), P9 (one GM, two tabs) and PX-3 (interrupted operation) are retained. The three-outcome classification (section 8) is unchanged. No implementation authorized.
+
 ## 7. Decisions and open questions
 
 **Recorded from Doc's 2026-12-28 review (design direction, not implementation authorization; WP-23 implementation, PR #1302 release, GM-only data migration and protected-contract changes remain NOT authorized):**
