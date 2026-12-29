@@ -604,3 +604,12 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 - `scripts/governance/actor-engine/damage-condition-orchestration.js`: `applySecondWindImpl` spends the rule-supplied action cost through the V2 action-economy tracker before any write; a refused spend changes neither HP nor uses; a failed HP/uses write refunds the spend.
 
 **Evidence.** `tests/fc085-second-wind-swift-action.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING).
+
+## Certification amendment P5C-RATCHET-AMEND-30 — droid size in the chat bridge never produces invented damage (APPROVED TO IMPLEMENT, 2026-12-29)
+
+**Authority.** The project owner approved droid draft B on 2026-12-29 ("build it after PR #1333, using a separate amendment and manifest exception"). Text and evidence: `docs/audits/proposed-p5c-ratchet-amendment-30.md`. Stacked on AMEND-26; not part of AMEND-26 to 29.
+
+**Protected file changed (one).**
+- `scripts/ui/chat/chat-interaction-bridge.js` (on top of AMEND-26; the exception carries `previousApprovalRef`): an actor with no recorded size has no size; size-scaled droid-part damage resolves only from the printed table for the known size; with no printed value no weapon is built, nothing is rolled or applied and the Size Unresolved notice is shown. Fixed published damage is unchanged.
+
+**Evidence.** `tests/droid-size-amend-b-chat-bridge.test.mjs` (6 cases through the real roll-damage handler; all 6 fail on the AMEND-26 bridge, which rolls 1d6 for every droid). No FOUNDRY_TESTED claim.
