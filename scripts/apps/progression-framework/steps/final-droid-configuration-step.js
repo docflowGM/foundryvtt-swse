@@ -227,7 +227,8 @@ export class FinalDroidConfigurationStep extends ProgressionStepPlugin {
    * Get cost factor based on droid size (shared with DroidBuilderStep).
    */
   _getCostFactor() {
-    const size = this._droidState?.droidSize || 'medium';
+    const size = this._droidState?.droidSize;
+    if (!size) return null; // unresolved size is never defaulted to Medium
     const costFactors = {
       'tiny': 5,
       'small': 2,
@@ -483,7 +484,7 @@ export class FinalDroidConfigurationStep extends ProgressionStepPlugin {
       };
 
       const droidDegree = this._droidState?.droidDegree || actor?.system?.droidDegree || '1st-degree';
-      const droidSize = this._droidState?.droidSize || actor?.system?.droidSize || 'medium';
+      const droidSize = this._droidState?.droidSize || actor?.system?.droidSize || null;
 
       // Get suggestions from SuggestionService
       // PHASE D: Pass DROID_SYSTEMS as available systems and include budget info

@@ -29,6 +29,7 @@
  */
 
 import { DROID_SYSTEMS } from "/systems/foundryvtt-swse/scripts/data/droid-systems.js";
+import { normalizeDroidSizeOrNull } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-rules.js";
 import { getDroidPriceFactor, resolveSourceReviewedDroidQuoteStaged } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-component-quote-authority.js";
 import { resolveInstalledDroidComponents } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-installed-component-resolver.js";
 import { auditAppendageMirror, isPhysicalAppendageDefinition, listLedgerInstances } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-appendage-instance.js";
@@ -840,12 +841,14 @@ export function isWeaponizedDroidPart(part) {
   return Boolean(hydrateDroidPart(part).weaponProfile);
 }
 
+/** Published self-destruct damage for a size, or null when the size is unknown (never a Medium default; FC-028/FC-144). */
 export function getSelfDestructDamage(size, { miniaturized = false } = {}) {
-  const normalized = slug(size || 'medium');
+  const normalized = normalizeDroidSizeOrNull(size);
+  if (!normalized) return null;
   const profile = miniaturized
     ? RAW_OVERLAY['miniaturized-self-destruct-system'].weaponProfile
     : RAW_OVERLAY['self-destruct-system'].weaponProfile;
-  return profile.damageBySize[normalized] ?? profile.damageBySize.medium;
+  return profile.damageBySize[normalized] ?? null;
 }
 
 export function getDroidPartRuleOverlay() {

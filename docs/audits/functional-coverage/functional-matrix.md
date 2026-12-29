@@ -30,7 +30,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | CHR-background | Choose background, homeworld or profession | Player | Ready for a live test | 9 | 1 / 1 |  | Not tested |
 | CHR-skills | Train skills | Player | Ready for a live test | 3 | 2 / 1 |  | Not tested |
 | CHR-languages | Choose languages | Player | Ready for a live test | 5 | 2 / 0 |  | Not tested |
-| CHR-droid | Build a droid character | Player | Ready for a live test | 7 | 1 / 2 |  | Not tested |
+| CHR-droid | Build a droid character | Player | Ready for a live test | 7 | 2 / 2 |  | Not tested |
 | CHR-nonheroic | Pick Nonheroic starting feats | Both | Needs tests | 1 | 0 / 2 |  | Not tested |
 | CHR-profile | Start from a Galactic Profile | Player | Ready for a live test | 6 | 3 / 3 |  | Not tested |
 | CHR-finish | Name, portrait, credits, hit points and finalize | Player | Ready for a live test | 9 | 32 / 22 |  | Not tested |
@@ -157,6 +157,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
 | DRD-systems | Use droid systems and integrated tools | Both | Ready for a live test | 2 | 1 / 7 |  | Not tested |
+| DRD-size-override | Set the size of a stock droid with no published size (GM override, recorded) | GM | Ready for a live test | 1 | 1 / 0 |  | Not tested |
 | DRD-customize | Customize a droid or ship in the Customization Bay | Both | Partial | 19 | 0 / 6 | FC-023 | Not tested |
 | DRD-convert | Convert a stock droid to a playable one and reconcile its systems | Both | No way in | 7 | 0 / 3 | FC-007 | Not tested |
 | DRD-integrated | Attack with an integrated weapon item | Both | Broken | other | 2 / 0 | FC-008 | Not tested |

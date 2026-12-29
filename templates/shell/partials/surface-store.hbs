@@ -411,6 +411,10 @@
 
                 <div class="swse-store-surface__detail-summary">{{vm.storeContext.selectedProductDetail.summary}}</div>
 
+                {{#if vm.storeContext.selectedProductDetail.droidSizeNotice}}
+                <div class="swse-store-surface__detail-summary swse-store-surface__droid-size-notice" role="note">{{vm.storeContext.selectedProductDetail.droidSizeNotice}}</div>
+                {{/if}}
+
                 {{#if vm.storeContext.selectedProductDetail.rows.length}}
                 <div class="swse-store-surface__detail-specs">
                   {{#each vm.storeContext.selectedProductDetail.rows}}
