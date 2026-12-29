@@ -90,10 +90,10 @@ await check('X3', 'inactive second shield does not trigger the conflict flag', a
   assert.equal(d.shield?.current, 10); assert.ok(!d.shield?.adjudication?.required);
 });
 // ---- SH-4: class by published SR band only; nonstandard ratings need a GM-recorded class ----
-await check('C-12', 'SR 12 states no class: NO class is inferred (no penalty guessed), classSource unestablished, GM prompt flag on the contribution', async () => {
+await check('C-12', 'SR 12 states no class: NO class is inferred, classSource unestablished; the wearer is never treated as proficient (fail-closed -5 until a GM records a class) and the contribution flags the unresolved class', async () => {
   const item = shieldItem({ shieldRating: 12, currentSR: 12, armorProficiencyRequired: '' });
   const u = resolveArmorUsageEffects({ items: [item] });
-  assert.equal(u.activeEnergyShields[0].classAdjudicationRequired, true); assert.equal(u.reflexPenalty, 0);
+  assert.equal(u.activeEnergyShields[0].classAdjudicationRequired, true); assert.equal(u.activeEnergyShields[0].proficient, false); assert.equal(u.reflexPenalty, -5);
   const { resolveArmorData } = await import('/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js');
   assert.equal(resolveArmorData(item).classSource, 'unestablished'); assert.equal(resolveArmorData(item).proficiencyRequired, '');
 });
