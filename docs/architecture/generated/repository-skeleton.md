@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `fefa460e88955d20f77a32dcaac73fb4cc2602faf2eb2b9bb04255fc8ad63d22`
-- Tracked files: **9005**; directories: **693**; graph nodes: **8774**; graph edges: **32028**
+- Source tree digest: `6f413805a36a161c9d52df388f95a134c838333182dd2e5ea6a792af73e44943`
+- Tracked files: **9007**; directories: **693**; graph nodes: **8776**; graph edges: **32040**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2280 |
+| `scripts` | 2281 |
 | `docs` | 1745 |
-| `tests` | 1413 |
+| `tests` | 1414 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -48,7 +48,7 @@
 | not-in-census | 231 |
 | actor-core | 226 |
 | galactic-profiles | 212 |
-| store-economy | 188 |
+| store-economy | 190 |
 | games | 186 |
 | documentation | 184 |
 | customization | 181 |
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2280)
+scripts/  (2281)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -374,7 +374,7 @@ scripts/  (2280)
   talents/  (2)
   theme/  (2)
   tools/  (5)
-  ui/  (118)
+  ui/  (119)
     chat/  (3)
     combat/  (3)
     concept-parity/  (1)
@@ -383,7 +383,7 @@ scripts/  (2280)
     dragdrop/  (1)
     holonet/  (1)
     repair/  (1)
-    shell/  (79)
+    shell/  (80)
     text/  (2)
     theme/  (2)
     utils/  (3)
@@ -469,7 +469,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1413)
+tests/  (1414)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

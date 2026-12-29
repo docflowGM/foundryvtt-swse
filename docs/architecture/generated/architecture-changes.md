@@ -1,43 +1,73 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `33c2a85e3fa5896b…` → `fefa460e88955d20…`
+Previous source tree `fefa460e88955d20…` → `6f413805a36a161c…`
 
 | Change | Count |
 |---|---:|
 | Files added | 2 |
 | Files removed | 0 |
-| Files modified | 11 |
+| Files modified | 15 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 7 / 0 |
-| Doctor findings new / resolved | 0 / 0 |
+| Dependency edges added / removed | 19 / 7 |
+| Doctor findings new / resolved | 1 / 0 |
 
 ## Files added
 
-- `docs/audits/proposed-p5c-ratchet-amendment-26.md`
-- `tests/fc001-damage-receipt.test.mjs`
+- `scripts/ui/shell/store-launcher.js`
+- `tests/store-launcher-routing-wp32.test.mjs`
 
 ## Files modified
 
+- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
 - `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
 - `docs/audits/functional-coverage/lifecycle-traces/combat.md`
+- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
+- `docs/audits/functional-coverage/lifecycle-traces/skills.md`
 - `docs/audits/functional-coverage/lifecycle-traces/world.md`
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
+- `docs/audits/h1-module-disposition-review.md`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/ui/chat/chat-interaction-bridge.js`
-- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
-- `tests/phase4-damage-application-receipt.test.mjs`
+- `index.js`
+- `scripts/infrastructure/hooks/actor-sidebar-controls.js`
+- `scripts/infrastructure/hooks/store-sheet-hooks.js`
+- `scripts/sheets/v2/character-like-sheet.js`
+- `scripts/sheets/v2/npc/follower-sheet-parity.js`
 
 ## Dependency edges added
 
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-26.md [source-string-reference]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/combat/damage-system.js [import:dynamic]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/combat/damage-system.js [test-import]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/ui/chat/chat-interaction-bridge.js [import:dynamic]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/ui/chat/chat-interaction-bridge.js [test-import]`
-- `tests/fc001-damage-receipt.test.mjs -> tests/helpers/foundry-shim/preload.mjs [import:dynamic]`
-- `tests/fc001-damage-receipt.test.mjs -> tests/helpers/foundry-shim/preload.mjs [test-import]`
+- `index.js -> scripts/ui/shell/store-launcher.js [import:static]`
+- `scripts/infrastructure/hooks/actor-sidebar-controls.js -> scripts/ui/shell/store-launcher.js [import:static]`
+- `scripts/infrastructure/hooks/store-sheet-hooks.js -> scripts/ui/shell/store-launcher.js [import:static]`
+- `scripts/sheets/v2/npc/follower-sheet-parity.js -> scripts/ui/shell/store-launcher.js [import:static]`
+- `scripts/ui/shell/store-launcher.js -> scripts/ui/shell/ShellRouter.js [import:static]`
+- `tests/store-launcher-routing-wp32.test.mjs -> scripts/apps/store/store-main.js [import:dynamic]`
+- `tests/store-launcher-routing-wp32.test.mjs -> scripts/apps/store/store-main.js [test-import]`
+- `tests/store-launcher-routing-wp32.test.mjs -> scripts/infrastructure/hooks/hooks-registry.js [import:dynamic]`
+- `tests/store-launcher-routing-wp32.test.mjs -> scripts/infrastructure/hooks/hooks-registry.js [test-import]`
+- `tests/store-launcher-routing-wp32.test.mjs -> scripts/infrastructure/hooks/store-sheet-hooks.js [import:dynamic]`
+- `tests/store-launcher-routing-wp32.test.mjs -> scripts/infrastructure/hooks/store-sheet-hooks.js [test-import]`
+- `tests/store-launcher-routing-wp32.test.mjs -> scripts/sheets/v2/npc/follower-sheet-parity.js [import:dynamic]`
+- `tests/store-launcher-routing-wp32.test.mjs -> scripts/sheets/v2/npc/follower-sheet-parity.js [test-import]`
+- `tests/store-launcher-routing-wp32.test.mjs -> scripts/ui/shell/ShellRouter.js [import:dynamic]`
+- `tests/store-launcher-routing-wp32.test.mjs -> scripts/ui/shell/ShellRouter.js [test-import]`
+- `tests/store-launcher-routing-wp32.test.mjs -> scripts/ui/shell/store-launcher.js [import:dynamic]`
+- `tests/store-launcher-routing-wp32.test.mjs -> scripts/ui/shell/store-launcher.js [test-import]`
+- `tests/store-launcher-routing-wp32.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/store-launcher-routing-wp32.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+
+## Dependency edges removed
+
+- `index.js -> scripts/apps/store/store-main.js [import:static]`
+- `scripts/infrastructure/hooks/actor-sidebar-controls.js -> scripts/apps/store/store-main.js [import:static]`
+- `scripts/infrastructure/hooks/actor-sidebar-controls.js -> scripts/ui/shell/ShellRouter.js [import:static]`
+- `scripts/infrastructure/hooks/store-sheet-hooks.js -> scripts/apps/store/store-main.js [import:static]`
+- `scripts/infrastructure/hooks/store-sheet-hooks.js -> scripts/ui/shell/ShellRouter.js [import:static]`
+- `scripts/sheets/v2/character-like-sheet.js -> scripts/apps/store/store-main.js [import:static]`
+- `scripts/sheets/v2/npc/follower-sheet-parity.js -> scripts/apps/store/store-main.js [import:static]`
+
+## New Doctor findings
+
+- `UNUSED_EXPORT_CANDIDATE scripts/apps/store/store-main.js`
 
