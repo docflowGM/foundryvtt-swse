@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "69b94073fac7df0cc39a4922c86a86584bf71990",
+ "reachabilityCommit": "a438925ba487706b86c2b1926730fe0848f622fd",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
