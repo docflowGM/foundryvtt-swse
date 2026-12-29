@@ -118,6 +118,12 @@ Offline, through the **real** engine and Holonet handlers with a simulated multi
 
 Live (probe sheet Part 4): PX-1 unique id arbitration; **PX-2C** two different payouts to the same actor from two GMs using the *naive* absolute write, to measure the baseline lost update; **PX-5** the slot chain: two GMs create slot n+1 with different payloads (one winner), then a deliberate late stale apply and the repair; **PX-6** takeover: executor A claims a slot then is suspended past the lease, GM B takes over and applies, A resumes and writes, final value must be repaired and no payout lost; PX-3 disconnect; L1 strict-versus-normal per client.
 
+**Result classification (Doc, 2026-12-29).** Every PX-1, PX-5 and PX-6 result is recorded as exactly one of:
+- `EXCLUSION WORKS`: the stale or duplicate write was **prevented** (refused by the server or never effective).
+- `FAILURE DETECTED AND RECOVERED`: a bad write landed and was detected and repaired by a defined, designed mechanism.
+- `CORRECTNESS UNPROVEN`: anything else, including a repair done by hand in the console.
+A successful manual repair is **never** evidence that stale writes were prevented. In the probes the console "repair" step only shows the recovery path is *possible*; PX-5 and PX-6 pass as `EXCLUSION WORKS` only if the stale apply itself was refused or had no effect before any repair. Gate order unchanged: Part A confidentiality first; PX-1/5/6 follow the established sequence. Not authorized and not to be started: slot pruning, transaction serialization, protected ActorEngine changes.
+
 ## 9. Status ledger
 
 | Item | State |
