@@ -20,7 +20,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 5 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 6 only read its source |
 | Still open | Minimize redraws instead. Store fails after a transaction. Open pages keep old hit points. |
 | Findings | FC-038, FC-091, FC-108 |
 
