@@ -25,8 +25,12 @@ export function buildHelp({ audience = 'player', query = '', availabilityOf }) {
   }
   const groups = new Map();
   for (const c of ALL_COMMANDS.filter((x) => x.audience === audience)) {
+    const availability = availabilityOf(c).availability;
+    // Owner decision D8 (FC-017): ordinary users are not offered commands that have no handler yet. The catalog entry and
+    // `/swse help <command>` stay honest; GM help still lists planned commands, marked as planned.
+    if (audience !== 'gm' && availability === 'NOT_YET_AVAILABLE') continue;
     if (!groups.has(c.category)) groups.set(c.category, []);
-    groups.get(c.category).push({ path: c.path, description: c.description, availability: availabilityOf(c).availability });
+    groups.get(c.category).push({ path: c.path, description: c.description, availability });
   }
   return { ok: true, audience, groups: [...groups].map(([category, commands]) => ({ category, commands })) };
 }
