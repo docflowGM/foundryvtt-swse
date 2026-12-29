@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `acc8d302b3a95296c1f57a824e5802aa493085c93fba350ab77619a1c1150f18`
-- Tracked files: **9008**; directories: **693**; graph nodes: **8777**; graph edges: **32045**
+- Source tree digest: `8c42f1b9e4d57dea5e448ad9812efc90a0d14ea3d7d47ed487ad149882ec8a47`
+- Tracked files: **9015**; directories: **693**; graph nodes: **8784**; graph edges: **32073**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2280 |
+| `scripts` | 2282 |
 | `docs` | 1747 |
-| `tests` | 1414 |
+| `tests` | 1419 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -40,13 +40,13 @@
 | droids | 479 |
 | talents | 467 |
 | ui-shell | 448 |
-| equipment | 397 |
+| equipment | 400 |
 | force | 357 |
 | npc-followers | 352 |
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
-| actor-core | 227 |
+| actor-core | 228 |
 | galactic-profiles | 212 |
 | store-economy | 188 |
 | documentation | 186 |
@@ -60,8 +60,8 @@
 | holonet | 95 |
 | governance | 93 |
 | compendium-packs | 77 |
+| testing | 77 |
 | data-registries | 75 |
-| testing | 74 |
 | rolls | 49 |
 | houserules | 48 |
 | migration | 32 |
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2280)
+scripts/  (2282)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -348,7 +348,7 @@ scripts/  (2280)
     adapters/  (2)
   infrastructure/  (23)
     hooks/  (23)
-  items/  (51)
+  items/  (53)
     base/  (1)
     weapon-runtime/  (37)
   locations/  (2)
@@ -469,12 +469,12 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1414)
+tests/  (1419)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
     ti4a/  (5)
-  helpers/  (37)
+  helpers/  (38)
     foundry-shim/  (8)
   pending-defects/  (7)
     wave20/  (5)
