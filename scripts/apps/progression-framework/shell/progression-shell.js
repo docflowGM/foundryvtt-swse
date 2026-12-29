@@ -180,6 +180,18 @@ export class ProgressionShell extends SWSEApplicationV2 {
   };
 
   /**
+   * FC-096: which recovery lanes a shell mode uses. Chargen and ordinary level-up persist the
+   * progression session draft (SessionStorage, mode-keyed). The legacy ChargenPersistence
+   * checkpoint is a single mode-agnostic flag and stays chargen-only. Follower / reconcile /
+   * freeAdd are separate approved workflows that share the 'levelup' mode key and never share
+   * the ordinary level-up draft lane.
+   */
+  static resolvePersistenceLanes(mode, options = {}) {
+    const ordinaryLevelup = mode === 'levelup' && !['follower', 'reconcile', 'freeAdd'].includes(options?.mode);
+    return { persistenceEnabled: mode === 'chargen' || ordinaryLevelup, checkpointEnabled: mode === 'chargen' };
+  }
+
+  /**
    * Open the progression shell for an actor.
    *
    * @param {Actor} actor
@@ -312,7 +324,10 @@ export class ProgressionShell extends SWSEApplicationV2 {
     this.buildIntent = new BuildIntent(this); // Observable build state (DEPRECATED: becomes read-only view)
 
     // Persistence state (Phase 8 solution)
-    this.persistenceEnabled = mode === 'chargen'; // Auto-persist only during chargen, not levelup
+    // FC-096: see resolvePersistenceLanes().
+    const lanes = ProgressionShell.resolvePersistenceLanes(mode, options);
+    this.persistenceEnabled = lanes.persistenceEnabled;
+    this.checkpointEnabled = lanes.checkpointEnabled;
     this.lastCheckpointStepId = null;
 
     // Shell UI state
@@ -1410,12 +1425,12 @@ export class ProgressionShell extends SWSEApplicationV2 {
    */
   async _attemptSessionRecovery() {
     if (!this.actor || !this.persistenceEnabled) {
-      return; // No recovery for levelup mode or missing actor
+      return; // No recovery for modes without draft persistence or a missing actor
     }
 
     try {
       const sessionData = SessionStorage.loadSession(this.actor, this.mode);
-      const checkpoint = this.getLastCheckpoint?.() || null;
+      const checkpoint = this.checkpointEnabled ? (this.getLastCheckpoint?.() || null) : null;
 
       if (!sessionData && !checkpoint) {
         swseLogger.debug('[ProgressionShell] No saved session to recover');
@@ -4085,7 +4100,7 @@ export class ProgressionShell extends SWSEApplicationV2 {
       this._markStepCompleted(currentDescriptor?.stepId);
 
       // Phase 3: Auto-save checkpoint after step exit (chargen only)
-      if (this.persistenceEnabled && currentDescriptor?.stepId) {
+      if (this.checkpointEnabled && currentDescriptor?.stepId) {
         const saved = await ChargenPersistence.saveCheckpoint(this, currentDescriptor.stepId);
         if (saved) {
           this.lastCheckpointStepId = currentDescriptor.stepId;
@@ -5481,6 +5496,7 @@ export class ProgressionShell extends SWSEApplicationV2 {
    * @returns {Promise<boolean>}
    */
   async clearCheckpoints() {
+    if (!this.checkpointEnabled) return true;
     const cleared = await ChargenPersistence.clearCheckpoints(this.actor);
     if (cleared) {
       this.lastCheckpointStepId = null;
