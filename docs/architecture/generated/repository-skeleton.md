@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `591589eccce3bef0dace270098a70177f91b003becf0cb2a1387cc59d06f1097`
-- Tracked files: **9005**; directories: **693**; graph nodes: **8774**; graph edges: **32033**
+- Source tree digest: `fefa460e88955d20f77a32dcaac73fb4cc2602faf2eb2b9bb04255fc8ad63d22`
+- Tracked files: **9005**; directories: **693**; graph nodes: **8774**; graph edges: **32028**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,8 +9,8 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2281 |
-| `docs` | 1744 |
+| `scripts` | 2280 |
+| `docs` | 1745 |
 | `tests` | 1413 |
 | `data` | 1116 |
 | `assets` | 929 |
@@ -39,7 +39,7 @@
 | combat | 485 |
 | droids | 479 |
 | talents | 467 |
-| ui-shell | 447 |
+| ui-shell | 448 |
 | equipment | 397 |
 | force | 357 |
 | npc-followers | 352 |
@@ -48,9 +48,9 @@
 | not-in-census | 231 |
 | actor-core | 226 |
 | galactic-profiles | 212 |
-| store-economy | 190 |
+| store-economy | 188 |
 | games | 186 |
-| documentation | 183 |
+| documentation | 184 |
 | customization | 181 |
 | skills | 142 |
 | classes | 132 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1744)
+docs/  (1745)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1469)
+  audits/  (1470)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2281)
+scripts/  (2280)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -374,7 +374,7 @@ scripts/  (2281)
   talents/  (2)
   theme/  (2)
   tools/  (5)
-  ui/  (119)
+  ui/  (118)
     chat/  (3)
     combat/  (3)
     concept-parity/  (1)
@@ -383,7 +383,7 @@ scripts/  (2281)
     dragdrop/  (1)
     holonet/  (1)
     repair/  (1)
-    shell/  (80)
+    shell/  (79)
     text/  (2)
     theme/  (2)
     utils/  (3)
