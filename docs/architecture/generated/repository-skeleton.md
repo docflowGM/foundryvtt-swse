@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `eb79ea71426253dc6654dc85aa9111a3ba1fb092a9c6f341c7b0da64a1812ffe`
-- Tracked files: **9006**; directories: **693**; graph nodes: **8775**; graph edges: **32033**
+- Source tree digest: `591589eccce3bef0dace270098a70177f91b003becf0cb2a1387cc59d06f1097`
+- Tracked files: **9005**; directories: **693**; graph nodes: **8774**; graph edges: **32033**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -20,7 +20,7 @@
 | `packs` | 77 |
 | `lang` | 25 |
 | `reference` | 15 |
-| `(root)` | 14 |
+| `(root)` | 13 |
 | `build` | 12 |
 | `helpers` | 11 |
 | `.github` | 8 |
@@ -67,7 +67,7 @@
 | migration | 32 |
 | localization | 25 |
 | chat | 23 |
-| repo-config | 19 |
+| repo-config | 18 |
 | compat-patches | 16 |
 | settings-config | 12 |
 
