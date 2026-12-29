@@ -94,7 +94,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | CMB-target-effects | Apply an effect or condition to another actor | Both | Partial | other | 1 / 0 | FC-003 | Not tested |
 | CMB-threshold | Damage threshold moves the condition track (automatic) | Both | Ready for a live test | other | 6 / 2 |  | Not tested |
 | CMB-recurring | Recurring damage ticks on the turn (automatic) | Both | Ready for a live test | other | 1 / 1 |  | Not tested |
-| CMB-poison | Poison recurs until treated (automatic) | Both | Partial | other | 4 / 4 | FC-012 | Not tested |
+| CMB-poison | Poison recurs until treated (automatic) | Both | Partial | other | 5 / 4 | FC-012 | Not tested |
 
 ## Equipment
 
@@ -126,7 +126,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
 | FRC-use | Use a Force power | Both | Ready for a live test | 5 | 8 / 3 |  | Not tested |
-| FRC-maintain | Maintain or end a power | Both | Ready for a live test | 1 | 4 / 0 |  | Not tested |
+| FRC-maintain | Maintain or end a power | Both | Ready for a live test | 1 | 4 / 1 |  | Not tested |
 | FRC-recover | Recover spent powers | Both | Ready for a live test | 7 | 8 / 3 |  | Not tested |
 | FRC-regimen | Practice a Force regimen | Player | Ready for a live test | 2 | 1 / 1 |  | Not tested |
 | FRC-talents | Use Force talents from the Force tab | Player | Ready for a live test | 5 | 1 / 0 |  | Not tested |
