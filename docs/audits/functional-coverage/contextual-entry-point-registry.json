@@ -455,7 +455,8 @@
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
-    "scripts/sheets/v2/droid-actor-sheet.js"
+    "scripts/sheets/v2/droid-actor-sheet.js",
+    "scripts/engine/droids/droid-size-override.js"
    ],
    "expectedFinalState": "System installed, paid for and usable",
    "requiredApproval": "None",
@@ -486,7 +487,8 @@
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
-    "scripts/sheets/v2/droid-actor-sheet.js"
+    "scripts/sheets/v2/droid-actor-sheet.js",
+    "scripts/engine/droids/droid-size-override.js"
    ],
    "expectedFinalState": "System installed, paid for and usable",
    "requiredApproval": "None",
@@ -517,7 +519,8 @@
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
-    "scripts/sheets/v2/droid-actor-sheet.js"
+    "scripts/sheets/v2/droid-actor-sheet.js",
+    "scripts/engine/droids/droid-size-override.js"
    ],
    "expectedFinalState": "System installed, paid for and usable",
    "requiredApproval": "None",
@@ -2095,7 +2098,8 @@
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
-    "scripts/sheets/v2/droid-actor-sheet.js"
+    "scripts/sheets/v2/droid-actor-sheet.js",
+    "scripts/engine/droids/droid-size-override.js"
    ],
    "expectedFinalState": "System installed, paid for and usable",
    "requiredApproval": "None",
@@ -2671,7 +2675,8 @@
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
-    "scripts/sheets/v2/droid-actor-sheet.js"
+    "scripts/sheets/v2/droid-actor-sheet.js",
+    "scripts/engine/droids/droid-size-override.js"
    ],
    "expectedFinalState": "System installed, paid for and usable",
    "requiredApproval": "None",
@@ -2863,7 +2868,8 @@
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
-    "scripts/sheets/v2/droid-actor-sheet.js"
+    "scripts/sheets/v2/droid-actor-sheet.js",
+    "scripts/engine/droids/droid-size-override.js"
    ],
    "expectedFinalState": "System installed, paid for and usable",
    "requiredApproval": "None",
@@ -4552,7 +4558,8 @@
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
-    "scripts/sheets/v2/droid-actor-sheet.js"
+    "scripts/sheets/v2/droid-actor-sheet.js",
+    "scripts/engine/droids/droid-size-override.js"
    ],
    "expectedFinalState": "System installed, paid for and usable",
    "requiredApproval": "None",
@@ -4583,7 +4590,8 @@
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
-    "scripts/sheets/v2/droid-actor-sheet.js"
+    "scripts/sheets/v2/droid-actor-sheet.js",
+    "scripts/engine/droids/droid-size-override.js"
    ],
    "expectedFinalState": "System installed, paid for and usable",
    "requiredApproval": "None",
@@ -4614,7 +4622,8 @@
    "canonicalWorkflow": "Modify a droid",
    "transactionAuthority": [
     "scripts/apps/customization/customization-bay-app.js",
-    "scripts/sheets/v2/droid-actor-sheet.js"
+    "scripts/sheets/v2/droid-actor-sheet.js",
+    "scripts/engine/droids/droid-size-override.js"
    ],
    "expectedFinalState": "System installed, paid for and usable",
    "requiredApproval": "None",

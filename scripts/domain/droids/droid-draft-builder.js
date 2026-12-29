@@ -16,6 +16,7 @@
  * returns `ok:false` with explicit codes. It never degrades or substitutes.
  */
 import { DROID_SYSTEMS } from '../../data/droid-systems.js';
+import { getPublishedLocomotionSpeed } from './droid-size-rules.js';
 import { quoteDroidBuild } from './droid-build-quote.js';
 import { buildInitialDroidInstallation } from './droid-initial-installation-service.js';
 import { getDroidSizeDefaultLocomotion } from '../../engine/progression/droids/droid-trait-rules.js';
@@ -41,7 +42,7 @@ export function resolveDroidSystemsSelection({ size, systems } = {}) {
   const locoDef = find(DROID_SYSTEMS.locomotion, locoId);
   if (!locoDef) unknown('locomotion', locoId);
   else {
-    const speed = locoDef.speeds?.[size] ?? locoDef.baseSpeed?.[size] ?? null;
+    const speed = getPublishedLocomotionSpeed(locoDef, size);
     locomotion = { id: locoId, name: locoDef.name, speed, isDefault: locoId === getDroidSizeDefaultLocomotion(size) };
   }
 

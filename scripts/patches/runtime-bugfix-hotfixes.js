@@ -8,6 +8,7 @@
  */
 
 import { buildVirtualUnarmedWeapon } from "/systems/foundryvtt-swse/scripts/engine/combat/unarmed-attack-helper.js";
+import { firstKnownDroidSize } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-rules.js";
 import { getSelfDestructDamage, hydrateDroidPart } from "/systems/foundryvtt-swse/scripts/data/droid-part-schema.js";
 import { decodeCombatWorkflowContext } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-context-serializer.js";
 import { decodeDamageComponents } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-component-rules.js";
@@ -63,8 +64,9 @@ function actorFromSpeaker(message) {
   }
 }
 
+/** Known size or null: an unresolved droid size is never Medium (FC-028/FC-144). */
 function actorSize(actor) {
-  return String(actor?.system?.size ?? actor?.system?.droidSystems?.size ?? actor?.system?.droidSize ?? 'medium').toLowerCase();
+  return firstKnownDroidSize(actor?.system?.size, actor?.system?.droidSystems?.size, actor?.system?.droidSize);
 }
 
 function buildVirtualDroidPartWeapon(actor, itemId) {
@@ -74,6 +76,8 @@ function buildVirtualDroidPartWeapon(actor, itemId) {
   const damage = profile.damageBySize
     ? getSelfDestructDamage(actorSize(actor), { miniaturized: profile.miniaturized === true })
     : (profile.damage ?? '1d6');
+  // Size-scaled damage with no known size: no formula is invented; the virtual weapon does not exist until the size is resolved.
+  if (profile.damageBySize && !damage) return null;
 
   return {
     id: itemId,

@@ -108,6 +108,7 @@ export const CERTIFICATION = {
   'VEH-shipyard': [3, 'P', 'One published vehicle from six compendiums accepts about 25 of 187 modifications through the installation service; a speeder accepts none. The Store design route produced a ship end to end.', 'The Shipyard screen refuses published ships and does not respond on a ship sheet. A designed ship cannot use the installation service.', ['FC-031', 'FC-066', 'FC-125', 'FC-126', 'FC-127']],
   'VEH-import': [2, '', 'The button is drawn but always disabled.', '', []],
   'DRD-systems': [2, '', 'Systems tab and Inspect open.', 'No control to use a system appeared for the test droid.', []],
+  'DRD-size-override': [1, '', '', 'Offline unit tests cover the validation and the ActorEngine write; the button and dialog were never pressed in a client.', ['FC-028', 'FC-144']],
   'DRD-customize': [3, 'RP', 'In its own window, a droid with size and owner recorded: 45 of 112 systems allowed; Tool installed, 10 credits charged once to the owner, kept after reload.', 'Published droids lack size. On the sheet, no Garage button works. Armor and shield generators change nothing; some sensor bonuses apply too widely.', ['FC-028', 'FC-046', 'FC-066', 'FC-075', 'FC-076', 'FC-077', 'FC-135']],
   'DRD-convert': [3, 'R', 'The conversion itself works for the owner, and a second conversion is refused.', 'No button reaches it, and rolling it back fails.', ['FC-007', 'FC-070']],
   'DRD-integrated': [2, '', 'A published droid with a blaster shows only an unarmed attack.', '', ['FC-028']],

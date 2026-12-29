@@ -6,6 +6,9 @@ import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { getDroidPartDefinition, normalizeDroidPartId, getSelfDestructBurstSquares, getSelfDestructDamage, hydrateDroidPart } from "/systems/foundryvtt-swse/scripts/data/droid-part-schema.js";
 import { DroidSheetContextBuilder } from "/systems/foundryvtt-swse/scripts/sheets/v2/droid-sheet/context-builder.js";
+import { firstKnownDroidSize, DROID_PUBLISHED_SIZES } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-rules.js";
+import { DROID_SIZE_UNRESOLVED_NOTICE } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js";
+import { applyDroidSizeOverride } from "/systems/foundryvtt-swse/scripts/engine/droids/droid-size-override.js";
 import { ActorPerfDiagnostics } from "/systems/foundryvtt-swse/scripts/utils/actor-perf-diagnostics.js";
 
 // ---------------------------------------------------------------------------
@@ -15,8 +18,9 @@ import { ActorPerfDiagnostics } from "/systems/foundryvtt-swse/scripts/utils/act
 // verbatim rather than staying behind as dead code in the shared file.
 // ---------------------------------------------------------------------------
 
+/** Known size of the droid, or null when unresolved. Never Medium by default (FC-028/FC-144). */
 function getDroidActorSize(actor) {
-  return String(actor?.system?.size ?? actor?.system?.droidSystems?.size ?? actor?.system?.droidSize ?? 'medium').toLowerCase();
+  return firstKnownDroidSize(actor?.system?.size, actor?.system?.droidSystems?.size, actor?.system?.droidSize);
 }
 
 async function createDroidSelfDestructTemplate(actor, part) {
@@ -61,9 +65,11 @@ async function createDroidSelfDestructTemplate(actor, part) {
 
 function buildDroidPartVirtualWeapon(actor, part) {
   const profile = part?.weaponProfile ?? {};
+  // Unresolved size: no damage formula is invented (null); the caller declines the action.
   const damage = profile.damageBySize
     ? getSelfDestructDamage(getDroidActorSize(actor), { miniaturized: profile.miniaturized === true })
     : (profile.damage ?? '1d6');
+  if (profile.damageBySize && !damage) return null;
 
   return {
     id: `swse-droid-part-${part?.ruleId ?? part?.id ?? 'weapon'}`,
@@ -197,6 +203,32 @@ export class SWSEV2DroidSheet extends SWSEV2CharacterLikeSheet {
     }
   }
 
+  /** GM-only: determine a size for a droid whose published size is unresolved. Recorded as a GM override, never as sourcebook data. */
+  async _promptDroidSizeOverride() {
+    if (!this.actor || this.actor.type !== 'droid') return null;
+    if (game.user?.isGM !== true) {
+      ui.notifications?.warn?.('Only a GM can determine a droid size.');
+      return null;
+    }
+    const options = DROID_PUBLISHED_SIZES.map(s => `<option value="${s}">${s.charAt(0).toUpperCase()}${s.slice(1)}</option>`).join('');
+    const picked = await SWSEDialogV2.prompt({
+      title: 'Determine Droid Size (GM override)',
+      label: 'Set size',
+      content: `<p>${this.actor.name} has no published size. This records a <strong>GM determination</strong>, not a printed value.</p>
+        <div class="form-group"><label>Size</label><select name="size">${options}</select></div>
+        <div class="form-group"><label>Reason or supporting source</label><input type="text" name="reason" /></div>`,
+      callback: (html) => {
+        const root = html?.querySelector ? html : (html?.[0] ?? null);
+        return { size: root?.querySelector?.('[name="size"]')?.value, reason: root?.querySelector?.('[name="reason"]')?.value };
+      }
+    });
+    if (!picked || picked === true) return null;
+    const result = await applyDroidSizeOverride(this.actor, picked);
+    if (!result.ok) ui.notifications?.warn?.(result.message);
+    else ui.notifications?.info?.(`${this.actor.name}: size set to ${result.record.size} (GM override).`);
+    return result;
+  }
+
   async _useDroidPartFromButton(button) {
     if (!button || !this.actor || this.actor.type !== 'droid') return null;
 
@@ -255,6 +287,10 @@ export class SWSEV2DroidSheet extends SWSEV2CharacterLikeSheet {
     }
 
     if (part.weaponProfile?.selfDestruct === true) {
+      if (!getDroidActorSize(this.actor)) {
+        ui.notifications?.warn?.(`${part.name}: ${DROID_SIZE_UNRESOLVED_NOTICE}`);
+        return null;
+      }
       const confirmed = await Dialog.confirm({
         title: 'Confirm Droid Self-Destruct',
         content: `<p><strong>${this.actor.name}</strong> will be marked destroyed. This cannot be repaired or salvaged.</p><p>Continue?</p>`,
@@ -286,8 +322,13 @@ export class SWSEV2DroidSheet extends SWSEV2CharacterLikeSheet {
     }
 
     if (part.weaponProfile?.damage || part.weaponProfile?.damageBySize || datasetWeaponProfile.damage) {
+      const virtualWeapon = buildDroidPartVirtualWeapon(this.actor, part);
+      if (!virtualWeapon) {
+        ui.notifications?.warn?.(`${part.name}: ${DROID_SIZE_UNRESOLVED_NOTICE}`);
+        return null;
+      }
       await postDroidPartChat(this.actor, part);
-      return this._runCanonicalAttackWithPreroll(buildDroidPartVirtualWeapon(this.actor, part), {
+      return this._runCanonicalAttackWithPreroll(virtualWeapon, {
         source: 'droid-systems-tab',
         sourceElement: button,
         companionSource: button,

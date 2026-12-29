@@ -43,7 +43,7 @@ export class DroidBuilderAdapter {
       step._droidState = {
         isDroid: true,
         droidDegree: characterData.droidDegree || '1st-degree',
-        droidSize: characterData.droidSize || 'medium',
+        droidSize: characterData.droidSize || '', // unresolved stays unresolved (D5)
         droidSystems: characterData.droidSystems || {
           locomotion: null,
           processor: { id: 'heuristic', name: 'Heuristic Processor', cost: 0, weight: 5 },

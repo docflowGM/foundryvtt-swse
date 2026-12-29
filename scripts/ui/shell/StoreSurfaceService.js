@@ -6,7 +6,7 @@
  * after reloading cart state from actor flags.
  */
 
-import { resolveDroidSizePresentation } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js';
+import { resolveDroidSizePresentation, DROID_SIZE_UNRESOLVED_NOTICE } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js';
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 import { hydrateStoreListing } from '/systems/foundryvtt-swse/scripts/engine/store/store-catalog.js';
 import { SettingsHelper } from '/systems/foundryvtt-swse/scripts/utils/settings-helper.js';
@@ -299,6 +299,7 @@ function _buildSelectedProductDetail(product = null) {
     summary: summaryText.length > 220 ? `${summaryText.slice(0, 217)}...` : summaryText,
     isVehicle: product.type === 'vehicle',
     isDroid: product.type === 'droid',
+    droidSizeNotice: (product.type === 'droid' && (product.droidSizeStatus ?? resolveDroidSizePresentation(product.system?.size ?? product.system?.droidSize).status) === 'UNRESOLVED') ? DROID_SIZE_UNRESOLVED_NOTICE : '',
     droidSizeUnresolved: product.type === 'droid' && (product.droidSizeStatus ?? resolveDroidSizePresentation(product.system?.size ?? product.system?.droidSize).status) === 'UNRESOLVED',
     canPurchase: product.canPurchase !== false,
     blockedReason: product.blockedReason || ''
