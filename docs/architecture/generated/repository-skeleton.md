@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `cdf07201f1b8c45564910ccded8b1318dcc85970dfef50bac0d50e967a61b04d`
-- Tracked files: **9008**; directories: **693**; graph nodes: **8777**; graph edges: **32057**
+- Source tree digest: `e46727ed56d8370d69a76cf5d05bb61b1c243a12d24c381101a29defaed6227c`
+- Tracked files: **9011**; directories: **693**; graph nodes: **8780**; graph edges: **32073**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,13 +9,13 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2281 |
+| `scripts` | 2282 |
 | `docs` | 1745 |
-| `tests` | 1415 |
+| `tests` | 1416 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
-| `templates` | 515 |
+| `templates` | 516 |
 | `styles` | 212 |
 | `packs` | 77 |
 | `lang` | 25 |
@@ -39,7 +39,7 @@
 | combat | 485 |
 | droids | 479 |
 | talents | 467 |
-| ui-shell | 448 |
+| ui-shell | 449 |
 | equipment | 397 |
 | force | 357 |
 | npc-followers | 352 |
@@ -48,7 +48,7 @@
 | not-in-census | 231 |
 | actor-core | 226 |
 | galactic-profiles | 212 |
-| store-economy | 191 |
+| store-economy | 193 |
 | games | 186 |
 | documentation | 184 |
 | customization | 181 |
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2281)
+scripts/  (2282)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -374,7 +374,7 @@ scripts/  (2281)
   talents/  (2)
   theme/  (2)
   tools/  (5)
-  ui/  (119)
+  ui/  (120)
     chat/  (3)
     combat/  (3)
     concept-parity/  (1)
@@ -383,7 +383,7 @@ scripts/  (2281)
     dragdrop/  (1)
     holonet/  (1)
     repair/  (1)
-    shell/  (80)
+    shell/  (81)
     text/  (2)
     theme/  (2)
     utils/  (3)
@@ -424,7 +424,7 @@ styles/  (212)
   themes/  (7)
   ui/  (9)
   utils/  (3)
-templates/  (515)
+templates/  (516)
   actors/  (211)
     character/  (125)
     droid/  (35)
@@ -464,12 +464,12 @@ templates/  (515)
     components/  (1)
     layouts/  (1)
     partials/  (2)
-  shell/  (38)
+  shell/  (39)
     partials/  (37)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1415)
+tests/  (1416)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
