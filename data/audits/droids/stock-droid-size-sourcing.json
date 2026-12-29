@@ -1,0 +1,3365 @@
+{
+ "schema": "swse-droid-size-sourcing-v1",
+ "pack": "foundryvtt-swse.droids",
+ "purpose": "Evidence ledger for system.size on the stock droid pack (FC-028 / FC-144). A size is written to packs/droids.db only for SOURCED rows; UNRESOLVED rows carry no size and the Store/importer never substitutes Medium.",
+ "method": "Each record was matched to a printed listing in data/audits/droids/droid-publication-census.json (exact name, or a reviewed alias where only the maker prefix/format differs; degree must agree). The census size was then re-read independently in the book text at the listing anchor. A size is SOURCED only when census size, book text and (where several books print the droid) every other listing agree. printedPage is the census printed page.",
+ "limitations": [
+  "Sizes were verified against the supplied text extractions plus the census PDF page checks. They are not a field-by-field statblock certification (mechanicalCertification stays NOT_PERFORMED).",
+  "Droids whose printed statblock is not in the 14 supplied books are UNRESOLVED, never guessed."
+ ],
+ "counts": {
+  "total": 194,
+  "sourced": 171,
+  "unresolved": 23
+ },
+ "rows": [
+  {
+   "id": "02e1a7198873937f",
+   "name": "Viper-Series_Probe_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CORE-DROID-010",
+     "book": "CORE",
+     "printedPage": 202,
+     "listedAs": "Viper Series Probe Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "02e36b37b1f5a328",
+   "name": "Imperial_Warden_Droid",
+   "degree": "4th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "044c875d3ac10d14",
+   "name": "Junk_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "FORCE-DROID-004",
+     "book": "FORCE",
+     "printedPage": 106,
+     "listedAs": "Junk Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "06e4112afce783f0",
+   "name": "T1_Bulk_Loader_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-015",
+     "book": "KOTOR",
+     "printedPage": 88,
+     "listedAs": "T1 Bulk Loader Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "08e3e2edca6d89a0",
+   "name": "Vigilant_2X-Series_Picket_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "GAW-DROID-009",
+     "book": "GAW",
+     "printedPage": 56,
+     "listedAs": "Vigilant 2X Picket Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "0ad9b89d957ec699",
+   "name": "RT_Sifter_Droid",
+   "degree": "5th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "0c99b0f8e9146275",
+   "name": "SD-6_%22Hulk%22_Infantry_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-027",
+     "book": "THREATS",
+     "printedPage": 158,
+     "listedAs": "SD-6 Hulk Infantry Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "0ecb09a9d105d4ed",
+   "name": "Wanderer_Scout_Surveyor_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "UNKNOWN-DROID-005",
+     "book": "UNKNOWN",
+     "printedPage": 46,
+     "listedAs": "Wanderer Scout Surveyor Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "0ed54bac41526055",
+   "name": "HK-50_Assassin_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-008",
+     "book": "KOTOR",
+     "printedPage": 85,
+     "listedAs": "HK-50 Series Assassin Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "0fcc160c24bacfe5",
+   "name": "FLTCH-Series_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-015",
+     "book": "SGD",
+     "printedPage": 96,
+     "listedAs": "FLTCH-Series Battle Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "1036283b0586c23b",
+   "name": "B1-A_Air_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-020",
+     "book": "CLONE",
+     "printedPage": 190,
+     "listedAs": "B1-A Series Air Battle Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "1139f47cf0d10d86",
+   "name": "A-Series_Assassin_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-019",
+     "book": "CLONE",
+     "printedPage": 189,
+     "listedAs": "A-Series Assassin Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "13ad17827ba38b69",
+   "name": "DSH-3_Probe_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "UNKNOWN-DROID-002",
+     "book": "UNKNOWN",
+     "printedPage": 44,
+     "listedAs": "DSH-3 Probe Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "143463fc7703a692",
+   "name": "IW-37_Pincer_Loader_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-013",
+     "book": "CLONE",
+     "printedPage": 73,
+     "listedAs": "IW-37 Pincer Loader Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "14964b4140892a57",
+   "name": "IG-Series_Lancer_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-025",
+     "book": "CLONE",
+     "printedPage": 193,
+     "listedAs": "IG Lancer Combat Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "14bce5078f084543",
+   "name": "Mark_VII_%22Inquisitor%22_Seeker_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "diminutive",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-025",
+     "book": "THREATS",
+     "printedPage": 156,
+     "listedAs": "Mark VII Inquisitor Series Seeker Droid",
+     "size": "diminutive",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "152d7c5f5bd0687d",
+   "name": "Wing_Guard_Patrol_Droid",
+   "degree": "4th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "1662cc4a1006e443",
+   "name": "K-Series_Spaceport_Control_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "SCUM-DROID-001",
+     "book": "SCUM",
+     "printedPage": 96,
+     "listedAs": "Industrial Automaton K-Series Spaceport Control Droid",
+     "size": "medium",
+     "bookText": "OCR_ILLEGIBLE_CENSUS_PDF_CHECKED"
+    }
+   ]
+  },
+  {
+   "id": "172172dfd5996a92",
+   "name": "3PX_Espionage_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-014",
+     "book": "THREATS",
+     "printedPage": 145,
+     "listedAs": "3PX Espionage Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "183ff44f3cd47f3e",
+   "name": "Scorpenek_Annihilator_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "huge",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-004",
+     "book": "SGD",
+     "printedPage": 74,
+     "listedAs": "Annihilator Droid",
+     "size": "huge",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "18cad4d46e201ae8",
+   "name": "B3-Series_Ultra_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-008",
+     "book": "THREATS",
+     "printedPage": 140,
+     "listedAs": "B3 Series Ultra Battle Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "1b79b286425e30a1",
+   "name": "DRK-1_Probe_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-018",
+     "book": "THREATS",
+     "printedPage": 149,
+     "listedAs": "DRK-1 Probe Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "1c35fd1acf5a8620",
+   "name": "V6-Series_Pilot_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-043",
+     "book": "SGD",
+     "printedPage": 152,
+     "listedAs": "V6-Series Pilot Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "1cf5ee7105e0954b",
+   "name": "Mionne_Security_Droid",
+   "degree": "4th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "1f83fdea732e53bb",
+   "name": "DD-13_Medical_Assistant_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-001",
+     "book": "CLONE",
+     "printedPage": 66,
+     "listedAs": "DD-13 Medical Assistant Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "2038f2da098a3957",
+   "name": "IC-M_General_Utility_Droid",
+   "degree": "5th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "Rebellion Era Campaign Guide mentions the IC-M only in narrative text; no statblock found."
+  },
+  {
+   "id": "225b00794765e360",
+   "name": "GE3-Series_Protocol_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-004",
+     "book": "KOTOR",
+     "printedPage": 83,
+     "listedAs": "GE3-Series Protocol Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "229ba927dee878c0",
+   "name": "Mark_I_Assault_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-017",
+     "book": "KOTOR",
+     "printedPage": 165,
+     "listedAs": "Mark I Assault Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "239ca43369d6513a",
+   "name": "BD_Explorer_Droid",
+   "degree": "2nd-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "23d7ea5d3e0c8c7a",
+   "name": "MEV-Series_Medical_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-025",
+     "book": "SGD",
+     "printedPage": 116,
+     "listedAs": "MEV-Series Medical Evacuation Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "262e21c29f6f8ea4",
+   "name": "KM1_Mining_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-023",
+     "book": "SGD",
+     "printedPage": 112,
+     "listedAs": "KM1 Mining Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "28f821fb807d627c",
+   "name": "BL-Series_Legionnaire_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "GOI-DROID-006",
+     "book": "GOI",
+     "printedPage": 75,
+     "listedAs": "BL-Series Battle Legionnaire",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "2aec4c8b47b58535",
+   "name": "LOM-Series_Protocol_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "REBELLION-DROID-004",
+     "book": "REBELLION",
+     "printedPage": 55,
+     "listedAs": "LOM-Series Protocol Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "2b41c19d03d92d7e",
+   "name": "B4J4_Security_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "GOI-DROID-007",
+     "book": "GOI",
+     "printedPage": 75,
+     "listedAs": "B4J4 Security Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "2bb87d9b4655e381",
+   "name": "ASN-121_Assassin_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-002",
+     "book": "THREATS",
+     "printedPage": 135,
+     "listedAs": "ASN-121 Assassin Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "2c45cc0358e490c8",
+   "name": "FA-5_Valet_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-012",
+     "book": "CLONE",
+     "printedPage": 72,
+     "listedAs": "FA-5 Valet Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "2cdc3e761128b6e0",
+   "name": "TT-8L_Gatekeeper_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-041",
+     "book": "SGD",
+     "printedPage": 148,
+     "listedAs": "TT-8L Gatekeeper Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "2ddb24a2229229a8",
+   "name": "Droideka-Series_Destroyer_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CORE-DROID-006",
+     "book": "CORE",
+     "printedPage": 200,
+     "listedAs": "Droideka Series Destroyer Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    },
+    {
+     "listingId": "GAW-DROID-016",
+     "book": "GAW",
+     "printedPage": 211,
+     "listedAs": "Droideka Series Destroyer Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "2e182a32233a1b9e",
+   "name": "KX-Series_Security_Droid",
+   "degree": "4th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "2ea9e1f3f6800831",
+   "name": "RWW-Series_Protocol_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-032",
+     "book": "SGD",
+     "printedPage": 130,
+     "listedAs": "RWW-Series Protocol Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "2fcf39ab1e0fec32",
+   "name": "HK-24_Assassin_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-006",
+     "book": "KOTOR",
+     "printedPage": 84,
+     "listedAs": "HK-24 Series Assassin Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "3032ff5a0e8c2ccc",
+   "name": "G2_Repair_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-016",
+     "book": "SGD",
+     "printedPage": 98,
+     "listedAs": "G2 Repair Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "30d0382d290efb10",
+   "name": "Independent_HK-Series_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-007",
+     "book": "KOTOR",
+     "printedPage": 85,
+     "listedAs": "Independent HK-Series Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "3520596115f9254b",
+   "name": "R8-Series_Astromech_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-031",
+     "book": "SGD",
+     "printedPage": 128,
+     "listedAs": "R8-Series Astromech Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "35df1695827441e5",
+   "name": "IG-110_Lightsaber_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-026",
+     "book": "CLONE",
+     "printedPage": 193,
+     "listedAs": "IG-110 Lightsaber Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "36c8ed4430646a07",
+   "name": "3D-4_Administrative_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "GOI-DROID-003",
+     "book": "GOI",
+     "printedPage": 73,
+     "listedAs": "3D-4 Administrative Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "38d7cbb8e5bf6cfe",
+   "name": "5YQ-Series_Protocol_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-008",
+     "book": "CLONE",
+     "printedPage": 70,
+     "listedAs": "5YQ Protocol Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "39ab00a114c69108",
+   "name": "Behemoth_Junk_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "huge",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "FORCE-DROID-006",
+     "book": "FORCE",
+     "printedPage": 107,
+     "listedAs": "Behemoth Junk Droid",
+     "size": "huge",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "3b35d8e850316efd",
+   "name": "R4-Series_Agromech_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "REBELLION-DROID-002",
+     "book": "REBELLION",
+     "printedPage": 53,
+     "listedAs": "R4-Series Agromech Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "3cfedfaf5defea79",
+   "name": "V2-Series_Commando_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-042",
+     "book": "SGD",
+     "printedPage": 150,
+     "listedAs": "V2-Series Commando Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "3e604fabd66eaf1e",
+   "name": "RO-D_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-030",
+     "book": "SGD",
+     "printedPage": 126,
+     "listedAs": "RO-D-Series Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "3f0a9287e1b7bbb9",
+   "name": "0-LT_Utility_Droid",
+   "degree": "2nd-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "3f586d8eb62ebb9e",
+   "name": "ASP_Labor_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CORE-DROID-011",
+     "book": "CORE",
+     "printedPage": 203,
+     "listedAs": "ASP Series Labor Droid",
+     "size": "medium",
+     "bookText": "OCR_ILLEGIBLE_CENSUS_PDF_CHECKED"
+    }
+   ]
+  },
+  {
+   "id": "3f8f88bef578be02",
+   "name": "ET-74_Communications_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-001",
+     "book": "KOTOR",
+     "printedPage": 81,
+     "listedAs": "ET-74 Communications Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "4096bd9a7a0b667e",
+   "name": "LR-57_Combat_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-029",
+     "book": "CLONE",
+     "printedPage": 195,
+     "listedAs": "LR-57 Combat Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    },
+    {
+     "listingId": "GAW-DROID-022",
+     "book": "GAW",
+     "printedPage": 219,
+     "listedAs": "LR-57 Combat Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "41075645cfa903ba",
+   "name": "NR-1100_Slicer_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "GOI-DROID-002",
+     "book": "GOI",
+     "printedPage": 72,
+     "listedAs": "NR-1100 Slicer Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "4344dced4548f220",
+   "name": "SP-4_Analysis_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-004",
+     "book": "CLONE",
+     "printedPage": 68,
+     "listedAs": "SP-4 Analysis Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "4375445748385b1f",
+   "name": "S19_Astromech_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-034",
+     "book": "SGD",
+     "printedPage": 134,
+     "listedAs": "S19 Astromech Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "480b2a32a6a3ea82",
+   "name": "5-BT_Threat_Analysis_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "tiny",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "GOI-DROID-001",
+     "book": "GOI",
+     "printedPage": 72,
+     "listedAs": "5-BT Threat Analysis Droid",
+     "size": "tiny",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "4885e536eae4060e",
+   "name": "GD16-Series_Pilot_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-017",
+     "book": "SGD",
+     "printedPage": 100,
+     "listedAs": "GD16-Series Pilot Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "496dbea2439e53d4",
+   "name": "Buzz_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "tiny",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-011",
+     "book": "THREATS",
+     "printedPage": 142,
+     "listedAs": "Pistoeka Buzz Droid",
+     "size": "tiny",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "52995c4bc843714c",
+   "name": "DSD1_Dwarf_Spider_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "CORE-DROID-007",
+     "book": "CORE",
+     "printedPage": 201,
+     "listedAs": "Dwarf Spider Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "53b57e9a21601917",
+   "name": "X-1_Viper_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "huge",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-044",
+     "book": "SGD",
+     "printedPage": 154,
+     "listedAs": "X-1 Viper Droid",
+     "size": "huge",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "54264cb25b57cefb",
+   "name": "FSD-6D_Surveillance_Droid",
+   "degree": "4th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "542c5a4dc31b2406",
+   "name": "IX-6_Heavy_Combat_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "LEGACY-DROID-010",
+     "book": "LEGACY",
+     "printedPage": 76,
+     "listedAs": "IX-6 Heavy Combat Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "54d16f274bd15fd8",
+   "name": "IG-86_Sentinel_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-010",
+     "book": "CLONE",
+     "printedPage": 71,
+     "listedAs": "IG-86 Sentinel Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "555727a7e78c41c4",
+   "name": "Mark_IV_Assault_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-018",
+     "book": "KOTOR",
+     "printedPage": 165,
+     "listedAs": "Mark IV Assault Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "57a5e7414a94a073",
+   "name": "E522_Assassin_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-012",
+     "book": "SGD",
+     "printedPage": 90,
+     "listedAs": "E522 Assassin Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "57f7b1bec812e3a5",
+   "name": "GY-I_Information_Analysis_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-019",
+     "book": "SGD",
+     "printedPage": 104,
+     "listedAs": "GY-I Information Analysis Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "58de8bb1bee46be5",
+   "name": "8D_Smelter_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-001",
+     "book": "SGD",
+     "printedPage": 68,
+     "listedAs": "8D Smelter Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "58ff485d198fa06f",
+   "name": "PG-5_Gunnery_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-028",
+     "book": "SGD",
+     "printedPage": 122,
+     "listedAs": "PG-5 Gunnery Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "591ede17771d08c1",
+   "name": "Probe_Droid",
+   "degree": "4th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "Generic name; several published 4th-degree probe droids exist (Viper, K-X12, DP-2 ...). The record cannot be tied to one printed statblock without a source identity decision."
+  },
+  {
+   "id": "5bef6dc47b6d0098",
+   "name": "G0-T0_Infrastructure-Planning_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "tiny",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-002",
+     "book": "KOTOR",
+     "printedPage": 82,
+     "listedAs": "GO-TO Infrastructure-Planning Droid",
+     "size": "tiny",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "5e97f6920c5d6790",
+   "name": "3Z3_Medical_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "LEGACY-DROID-002",
+     "book": "LEGACY",
+     "printedPage": 70,
+     "listedAs": "3Z3 Medical Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "601b62d4ff595e9c",
+   "name": "TC-Series_Protocol_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-020",
+     "book": "THREATS",
+     "printedPage": 151,
+     "listedAs": "TC Series Protocol Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "60be55c70da399b1",
+   "name": "T4_Turret_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-039",
+     "book": "SGD",
+     "printedPage": 144,
+     "listedAs": "Colicoid T4 Turret Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "60c47cfc08d7deb4",
+   "name": "GH-7_Medical_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-016",
+     "book": "THREATS",
+     "printedPage": 147,
+     "listedAs": "GH-7 Medical Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "63715c48433f2806",
+   "name": "FEG-Series_Pilot_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "LEGACY-DROID-004",
+     "book": "LEGACY",
+     "printedPage": 71,
+     "listedAs": "FEG-Series Pilot Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "645446394a5e5ccc",
+   "name": "Brute_Junk_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "FORCE-DROID-005",
+     "book": "FORCE",
+     "printedPage": 107,
+     "listedAs": "Brute Junk Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "65dd33b2c671a897",
+   "name": "TC-SC_Infiltration_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-040",
+     "book": "SGD",
+     "printedPage": 146,
+     "listedAs": "TC-SC Infiltration Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "6618a93fa83ff4b6",
+   "name": "Mark_I_Patrol_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-011",
+     "book": "KOTOR",
+     "printedPage": 87,
+     "listedAs": "Municipal Patrol Droid Mark I",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "6690525f8fec8b3a",
+   "name": "P2-Series_Astromech_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-006",
+     "book": "CLONE",
+     "printedPage": 69,
+     "listedAs": "P2 Series Astromech Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "672eec7f0347c8ed",
+   "name": "Holocam_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "tiny",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "LEGACY-DROID-005",
+     "book": "LEGACY",
+     "printedPage": 72,
+     "listedAs": "Holocam Droid",
+     "size": "tiny",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "69a2e074d7442dbd",
+   "name": "F1_Exploration_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "UNKNOWN-DROID-003",
+     "book": "UNKNOWN",
+     "printedPage": 44,
+     "listedAs": "F1 Exploration Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "6be667ae63e303ee",
+   "name": "A-Series_Medical_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "GAW-DROID-001",
+     "book": "GAW",
+     "printedPage": 51,
+     "listedAs": "A-Series Medical Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "6f2487c5d9fac65a",
+   "name": "LEP_Service_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-037",
+     "book": "SGD",
+     "printedPage": 140,
+     "listedAs": "LEP-Series Service Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "7207a1e0106c5a1e",
+   "name": "Security_Droid",
+   "degree": "4th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "Generic name; several published security droids exist with different sizes. Not tied to one printed statblock."
+  },
+  {
+   "id": "720a91b9ab9aaef6",
+   "name": "CZ-Series_Secretary_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-007",
+     "book": "SGD",
+     "printedPage": 80,
+     "listedAs": "CZ-Series Secretary Droid",
+     "size": "medium",
+     "bookText": "OCR_ILLEGIBLE_CENSUS_PDF_CHECKED"
+    }
+   ]
+  },
+  {
+   "id": "72395550978edc04",
+   "name": "11-17-Series_Mining_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "SCUM-DROID-003",
+     "book": "SCUM",
+     "printedPage": 156,
+     "listedAs": "Roche 11-17 Series Mining Droid",
+     "size": "small",
+     "bookText": "OCR_ILLEGIBLE_CENSUS_PDF_CHECKED"
+    }
+   ]
+  },
+  {
+   "id": "73adaa9462a1ef35",
+   "name": "X_Training_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-009",
+     "book": "CLONE",
+     "printedPage": 71,
+     "listedAs": "BCA-11/X Training Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "73edb07a67b6fe9c",
+   "name": "GNK-Series_Power_Droid",
+   "degree": "5th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "The Scavenger's Guide to Droids discusses GNK power droids in narrative text only; no GNK statblock was found."
+  },
+  {
+   "id": "747cee85e62c1cae",
+   "name": "DT-16_%22Destructor%22_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-010",
+     "book": "SGD",
+     "printedPage": 86,
+     "listedAs": "DT-16 \"Destructor\" Battle Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "7551abb0e914a6da",
+   "name": "R-4_Recon_Droid",
+   "degree": "4th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "76a55fecf7c3bbc2",
+   "name": "Devastator_War_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-012",
+     "book": "KOTOR",
+     "printedPage": 87,
+     "listedAs": "Devastator War Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "793dd3872738203d",
+   "name": "LV8-Series_Guard_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "LEGACY-DROID-008",
+     "book": "LEGACY",
+     "printedPage": 75,
+     "listedAs": "LV8-Series Guard Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "79c5ea6553c3c644",
+   "name": "PK_Worker_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-029",
+     "book": "THREATS",
+     "printedPage": 160,
+     "listedAs": "PK Worker Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "7a6cfec45fe3d6a5",
+   "name": "AD-Series_Weapons_Maintenance_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-003",
+     "book": "SGD",
+     "printedPage": 72,
+     "listedAs": "AD-Series Weapons Maintenance Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "7bb92955fe42cdc2",
+   "name": "EI-9_Network_Security_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-013",
+     "book": "SGD",
+     "printedPage": 92,
+     "listedAs": "EI-9 Network Security Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "7ced0246eecb3a42",
+   "name": "Sabacc_Dealer_Droid",
+   "degree": "1st-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "7e6f68841c6529b6",
+   "name": "B2-HA-Series_Super_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "7ec12cdd395593fe",
+   "name": "Maintenance_Droid",
+   "degree": "2nd-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "Generic name; several published maintenance droids exist. Not tied to one printed statblock."
+  },
+  {
+   "id": "806a15ebd611628b",
+   "name": "BT-16_Perimeter_Security_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "REBELLION-DROID-005",
+     "book": "REBELLION",
+     "printedPage": 55,
+     "listedAs": "BT-16 Perimeter Security Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "8174aef071163519",
+   "name": "88-Series_Administration_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-027",
+     "book": "SGD",
+     "printedPage": 120,
+     "listedAs": "Model 88-Series Administration Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "820b79bc8916569e",
+   "name": "A9G-Series_Archive_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-002",
+     "book": "SGD",
+     "printedPage": 70,
+     "listedAs": "A9G-Series Archive Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "8348b69990e406b5",
+   "name": "XK-V8_Excavation_Droid",
+   "degree": "5th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "840c3fdd3650a47f",
+   "name": "Eradicator-Series_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "GAW-DROID-005",
+     "book": "GAW",
+     "printedPage": 53,
+     "listedAs": "Eradicator-Series Battle Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "8427d6d203b45d80",
+   "name": "B2-AA_Air_Assault_Super_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "GAW-DROID-004",
+     "book": "GAW",
+     "printedPage": 53,
+     "listedAs": "Air Assault Super Battle Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "852ed7a4f928ffde",
+   "name": "MSE-6_Repair_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "tiny",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "FORCE-DROID-011",
+     "book": "FORCE",
+     "printedPage": 198,
+     "listedAs": "MSE-6 Repair Droid",
+     "size": "tiny",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "85d9b1f73fc97dc7",
+   "name": "HV-7_Loading_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "LEGACY-DROID-012",
+     "book": "LEGACY",
+     "printedPage": 77,
+     "listedAs": "HV-7 Loading Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "868b8592e6c0aac6",
+   "name": "Rakatan_Guardian_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-024",
+     "book": "KOTOR",
+     "printedPage": 223,
+     "listedAs": "Rakatan Guardian Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "86a7b6e5e2168e85",
+   "name": "OOM-Series_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-031",
+     "book": "CLONE",
+     "printedPage": 196,
+     "listedAs": "OOM-Series Battle Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    },
+    {
+     "listingId": "GAW-DROID-018",
+     "book": "GAW",
+     "printedPage": 215,
+     "listedAs": "OOM-Series Battle Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "86ec0384fbb1a08a",
+   "name": "T0-D_Interrogation_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-015",
+     "book": "THREATS",
+     "printedPage": 146,
+     "listedAs": "TO-D Interrogation Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "875201235523d5dd",
+   "name": "MR-200-Series_Minesweeper_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "GAW-DROID-011",
+     "book": "GAW",
+     "printedPage": 57,
+     "listedAs": "MR-200 Series Minesweeper Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "895b51eed243a45d",
+   "name": "CA-B2_Cold_Assault_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-022",
+     "book": "CLONE",
+     "printedPage": 191,
+     "listedAs": "Cold Assault Battle Droid",
+     "size": "large",
+     "bookText": "OCR_ILLEGIBLE_CENSUS_PDF_CHECKED"
+    }
+   ]
+  },
+  {
+   "id": "89e83b7c9a128d27",
+   "name": "AZ-Series_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "GAW-DROID-013",
+     "book": "GAW",
+     "printedPage": 181,
+     "listedAs": "Arakyd AZ-Series Battle Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "8a5101c0b51cd2dd",
+   "name": "GG-Series_Hospitality_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-005",
+     "book": "KOTOR",
+     "printedPage": 84,
+     "listedAs": "GG-Series Hospitality Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "8b0f82d985ea3401",
+   "name": "PLNK-Series_Power_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-029",
+     "book": "SGD",
+     "printedPage": 124,
+     "listedAs": "PLNK-Series Power Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "8d3ba74f7dae08e2",
+   "name": "YVH_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-046",
+     "book": "SGD",
+     "printedPage": 158,
+     "listedAs": "YVH-Series Battle Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "8d4d7a30226b8839",
+   "name": "Infiltrator-Series_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-006",
+     "book": "SGD",
+     "printedPage": 78,
+     "listedAs": "Colicoid Infiltrator-Series Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "8e031fcedd699624",
+   "name": "Imperial_Espionage_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "REBELLION-DROID-009",
+     "book": "REBELLION",
+     "printedPage": 127,
+     "listedAs": "Imperial Espionage Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "900767ab8c9d0c15",
+   "name": "MRD-39B_Assassin_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "GOI-DROID-008",
+     "book": "GOI",
+     "printedPage": 208,
+     "listedAs": "MRD-39B Assassin Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "917cbcbc5d1f76ad",
+   "name": "Droideka_Mk_II_Destroyer_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-009",
+     "book": "SGD",
+     "printedPage": 84,
+     "listedAs": "Droideka Mark II",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "92ce7ae00cfbdeed",
+   "name": "EG-6_Power_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-017",
+     "book": "THREATS",
+     "printedPage": 148,
+     "listedAs": "EG-6 Series Power Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "932c593917021af9",
+   "name": "Krath_War_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-023",
+     "book": "KOTOR",
+     "printedPage": 222,
+     "listedAs": "Krath War Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "95642a5452cd1a0d",
+   "name": "R-8009_Utility_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-016",
+     "book": "KOTOR",
+     "printedPage": 89,
+     "listedAs": "R-8009 Utility Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "9a23cbfa06eeb7ef",
+   "name": "AS23_Aerial_Survey_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "UNKNOWN-DROID-001",
+     "book": "UNKNOWN",
+     "printedPage": 43,
+     "listedAs": "AS23 Aerial Survey Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "9ac2479e02ffae34",
+   "name": "BD-3000_Luxury_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "FORCE-DROID-003",
+     "book": "FORCE",
+     "printedPage": 105,
+     "listedAs": "BD-3000 Luxury Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "9d4c0dc59699a9e6",
+   "name": "XLT-014_Labor_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-045",
+     "book": "SGD",
+     "printedPage": 156,
+     "listedAs": "XLT-014 Labor Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "9e8bcb290ea3dd4b",
+   "name": "JK-13_Security_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-027",
+     "book": "CLONE",
+     "printedPage": 194,
+     "listedAs": "JK-13 Security Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "a1772643884db41f",
+   "name": "GX1-Series_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-018",
+     "book": "SGD",
+     "printedPage": 102,
+     "listedAs": "GX1-Series Battle Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "a302ea1630237849",
+   "name": "BLX_Labor_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-005",
+     "book": "SGD",
+     "printedPage": 76,
+     "listedAs": "BLX Labor Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "a33f9cdb9d85ea68",
+   "name": "C-B3_Cortosis_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-023",
+     "book": "CLONE",
+     "printedPage": 192,
+     "listedAs": "C-B3 Cortosis Battle Droid",
+     "size": "medium",
+     "bookText": "OCR_ILLEGIBLE_CENSUS_PDF_CHECKED"
+    }
+   ]
+  },
+  {
+   "id": "a45746ea6916df8f",
+   "name": "M4-Series_Messenger_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "diminutive",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "GOI-DROID-004",
+     "book": "GOI",
+     "printedPage": 74,
+     "listedAs": "M4-Series Messenger Droid",
+     "size": "diminutive",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "a561802871c1aa2e",
+   "name": "EV-Series_Supervisor_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-014",
+     "book": "SGD",
+     "printedPage": 94,
+     "listedAs": "EV-Series Supervisor Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "a562c7a1ea3c6839",
+   "name": "T-Series_Tactical_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "GAW-DROID-008",
+     "book": "GAW",
+     "printedPage": 55,
+     "listedAs": "Tactical Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "a58dc3367c2b2f3e",
+   "name": "WSB-15_Sabotage_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-023",
+     "book": "THREATS",
+     "printedPage": 154,
+     "listedAs": "WSB-15 Sabotage Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "a7f6d12608f6a5f6",
+   "name": "Pit_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-007",
+     "book": "CLONE",
+     "printedPage": 70,
+     "listedAs": "Serv-O-Droid Pit Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "ac6ef021fb7c8e02",
+   "name": "PI-Series_Medical_Assistant_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "LEGACY-DROID-001",
+     "book": "LEGACY",
+     "printedPage": 69,
+     "listedAs": "PI-Series Medical Assistant Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "acb9e30dcae8a4e5",
+   "name": "PK-2M_Mining_Droid",
+   "degree": "5th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "adb083927f371330",
+   "name": "K-X12_Probe_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-010",
+     "book": "KOTOR",
+     "printedPage": 86,
+     "listedAs": "K-X12 Probe Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "ae2cb5c31be89b53",
+   "name": "LE-Series_Repair_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-005",
+     "book": "CLONE",
+     "printedPage": 69,
+     "listedAs": "LE Series Repair Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "af04ffc275d87645",
+   "name": "IT-0_Interrogator_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "FORCE-DROID-007",
+     "book": "FORCE",
+     "printedPage": 195,
+     "listedAs": "IT-O Interrogator",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "af71e64a8802bc62",
+   "name": "R2-Series_Astromech_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CORE-DROID-002",
+     "book": "CORE",
+     "printedPage": 198,
+     "listedAs": "R2 Series Astromech Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "b2a42a82322eaacd",
+   "name": "Shadow_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "huge",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-038",
+     "book": "SGD",
+     "printedPage": 142,
+     "listedAs": "Shadow Droid",
+     "size": "huge",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "b2e515be636b71d2",
+   "name": "MULE_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "UNKNOWN-DROID-004",
+     "book": "UNKNOWN",
+     "printedPage": 45,
+     "listedAs": "MULE Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "b4b1aa32607adcb1",
+   "name": "Z65_Patrol_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "LEGACY-DROID-007",
+     "book": "LEGACY",
+     "printedPage": 74,
+     "listedAs": "Z65 Patrol Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "b54f7fbb69bc4158",
+   "name": "Droideka-Series_Ultra_Destroyer_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "huge",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-033",
+     "book": "CLONE",
+     "printedPage": 198,
+     "listedAs": "Ultra Droideka",
+     "size": "huge",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "b58ed0896362100e",
+   "name": "HK-77_Assassin_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-021",
+     "book": "SGD",
+     "printedPage": 108,
+     "listedAs": "HK-77 Assassin Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "b95c8c88f1f002c1",
+   "name": "M38-Series_Explorer_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-024",
+     "book": "SGD",
+     "printedPage": 114,
+     "listedAs": "M38 Explorer Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "bf2a02322b8ed642",
+   "name": "Q7-Series_Astromech_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "FORCE-DROID-002",
+     "book": "FORCE",
+     "printedPage": 104,
+     "listedAs": "Q7 Series Astromech Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "bfedd297b16f60f2",
+   "name": "R3-Series_Astromech_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-003",
+     "book": "THREATS",
+     "printedPage": 136,
+     "listedAs": "R3 Series Astromech Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "c133df78c1011d2a",
+   "name": "B2-GR-Series_Super_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "c23355ec28d87e31",
+   "name": "HKB-3_Hunter-Killer_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-022",
+     "book": "SGD",
+     "printedPage": 110,
+     "listedAs": "HKB-3 Hunter-Killer Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "c31efa8505462180",
+   "name": "MK-Series_Maintenance_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-026",
+     "book": "SGD",
+     "printedPage": 118,
+     "listedAs": "MK-Series Maintenance Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "c9506459353f4e1b",
+   "name": "RX-Series_Pilot_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-033",
+     "book": "SGD",
+     "printedPage": 132,
+     "listedAs": "RX-Series Pilot Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "c9e15e74df580272",
+   "name": "FX-6_Medical_Assistance_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-015",
+     "book": "CLONE",
+     "printedPage": 160,
+     "listedAs": "FX-6 Medical Assistance Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "ca2b88abea754169",
+   "name": "FA-4_Pilot_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-016",
+     "book": "CLONE",
+     "printedPage": 161,
+     "listedAs": "FA-4 Pilot Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "cb14ac075dd8c7d7",
+   "name": "R7-Series_Astromech_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-006",
+     "book": "THREATS",
+     "printedPage": 138,
+     "listedAs": "R7 Series Astromech Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "cb4623db84f6191e",
+   "name": "H-1ME_Battle_Mechanic_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-020",
+     "book": "SGD",
+     "printedPage": 106,
+     "listedAs": "H-1ME Battle Mechanic Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "cb5e1b8aae371217",
+   "name": "EW-3_Midwife_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-002",
+     "book": "CLONE",
+     "printedPage": 67,
+     "listedAs": "EW-3 Midwife Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "cb64a22efe403163",
+   "name": "T3-Series_Utility_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-003",
+     "book": "KOTOR",
+     "printedPage": 82,
+     "listedAs": "T3-Series Utility Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "ceea238d8afef2a8",
+   "name": "KDY-4_Tech_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "GAW-DROID-002",
+     "book": "GAW",
+     "printedPage": 52,
+     "listedAs": "KDY-4 Tech Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "d18f615e76f42e10",
+   "name": "Shadow_Security_Droid",
+   "degree": "4th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "d464923ab5d2babc",
+   "name": "R-1_Recon_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "FORCE-DROID-010",
+     "book": "FORCE",
+     "printedPage": 197,
+     "listedAs": "R-1 Recon Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "d5c5daf4f401b776",
+   "name": "B1-Series_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CORE-DROID-004",
+     "book": "CORE",
+     "printedPage": 199,
+     "listedAs": "B1 Series Battle Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    },
+    {
+     "listingId": "GAW-DROID-014",
+     "book": "GAW",
+     "printedPage": 210,
+     "listedAs": "B1-Series Battle Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "d6339ec28a58755a",
+   "name": "EVS_Construction_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "colossal",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-012",
+     "book": "THREATS",
+     "printedPage": 143,
+     "listedAs": "EVS Construction Droid",
+     "size": "colossal",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "d6500d615e92ae16",
+   "name": "SD-X_Stealth_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-036",
+     "book": "SGD",
+     "printedPage": 138,
+     "listedAs": "SD-X-Series Stealth Battle Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "d774b4c6d6830639",
+   "name": "Aggressor-Series_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "LEGACY-DROID-009",
+     "book": "LEGACY",
+     "printedPage": 76,
+     "listedAs": "Aggressor-Series Battle Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "d9941e2ab2e505e6",
+   "name": "M-3PO-Series_Protocol_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-019",
+     "book": "THREATS",
+     "printedPage": 150,
+     "listedAs": "M-3PO Series Military Protocol Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "da58493c166be763",
+   "name": "Spelunker_Probe_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-032",
+     "book": "CLONE",
+     "printedPage": 197,
+     "listedAs": "Spelunker Probe Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "dba50f4640e22c5c",
+   "name": "SD-9_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-035",
+     "book": "SGD",
+     "printedPage": 136,
+     "listedAs": "SD-9-Series Battle Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "dda2c68205846f4c",
+   "name": "VX-Series_Artillery_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-001",
+     "book": "THREATS",
+     "printedPage": 134,
+     "listedAs": "VX Series Artillery Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "ddfd9b7e0b43cfb6",
+   "name": "A-DSD_Advanced_Dwarf_Spider_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "huge",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-018",
+     "book": "CLONE",
+     "printedPage": 188,
+     "listedAs": "A-DSD Advanced Dwarf Spider Droid",
+     "size": "huge",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "e1c9f735b6bf9f33",
+   "name": "B2-Series_Super_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CORE-DROID-005",
+     "book": "CORE",
+     "printedPage": 199,
+     "listedAs": "B2 Series Super Battle Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    },
+    {
+     "listingId": "GAW-DROID-015",
+     "book": "GAW",
+     "printedPage": 210,
+     "listedAs": "B2-Series Super Battle Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "e391bc0dec6c8034",
+   "name": "LM-432_%22Muckraker%22_Crab_Droid",
+   "degree": "4th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "The Clone Wars Campaign Guide prints the LM-432 Assault Crab Droid (Huge); \"Muckraker\" is described there as a nickname tied to a jet-sprayer variant. Whether this record is that statblock or a distinct variant is not established."
+  },
+  {
+   "id": "e3ff855f4ce96c56",
+   "name": "R4-Series_Astromech_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-004",
+     "book": "THREATS",
+     "printedPage": 137,
+     "listedAs": "R4 Series Astromech Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "e4f542788ff01596",
+   "name": "IM-6_Medical_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CLONE-DROID-003",
+     "book": "CLONE",
+     "printedPage": 67,
+     "listedAs": "IM-6 Medical Droid",
+     "size": "small",
+     "bookText": "OCR_ILLEGIBLE_CENSUS_PDF_CHECKED"
+    }
+   ]
+  },
+  {
+   "id": "e56173b369a17c07",
+   "name": "DE_Training_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "SGD-DROID-011",
+     "book": "SGD",
+     "printedPage": 88,
+     "listedAs": "Duelist Elite Training Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "e5ad4c20dbafdb2f",
+   "name": "Mark_IV_Sentry_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "diminutive",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-026",
+     "book": "THREATS",
+     "printedPage": 157,
+     "listedAs": "Imperial Mark IV Series Sentry Droid",
+     "size": "diminutive",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "e954247a452663d9",
+   "name": "GRZ-6B_Demolitions_Droid",
+   "degree": "5th-degree",
+   "status": "SOURCED",
+   "size": "gargantuan",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-013",
+     "book": "THREATS",
+     "printedPage": 144,
+     "listedAs": "GRZ-6B Demolitions Droid",
+     "size": "gargantuan",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "ea17aa5e6fad78ef",
+   "name": "3PO-Series_Protocol_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CORE-DROID-003",
+     "book": "CORE",
+     "printedPage": 198,
+     "listedAs": "3PO Series Protocol Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "ec59206e49bb7fbd",
+   "name": "FX-7_Medical_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "REBELLION-DROID-001",
+     "book": "REBELLION",
+     "printedPage": 53,
+     "listedAs": "FX-7 Medical Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "ec990103dbc4e804",
+   "name": "B3-A-Series_Ultra_Battle_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "large",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-009",
+     "book": "THREATS",
+     "printedPage": 141,
+     "listedAs": "B3-A Series Ultra Battle Droid",
+     "size": "large",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "ece3bfeabdffbc63",
+   "name": "R2-R-Series_Astromech_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "alias",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-007",
+     "book": "THREATS",
+     "printedPage": 139,
+     "listedAs": "R2-R Series Reconnaissance Astromech Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "f011c4ed38879500",
+   "name": "RA-7_Protocol_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "FORCE-DROID-008",
+     "book": "FORCE",
+     "printedPage": 196,
+     "listedAs": "RA-7 Protocol Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "f1f38226bc9215f3",
+   "name": "Chiba_DR-10_Protocol_Droid",
+   "degree": "3rd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "GAW-DROID-003",
+     "book": "GAW",
+     "printedPage": 52,
+     "listedAs": "Chiba-DR10 Protocol Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "f2fed9f7f114dc87",
+   "name": "Juggernaut_War_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "KOTOR-DROID-009",
+     "book": "KOTOR",
+     "printedPage": 86,
+     "listedAs": "Juggernaut War Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "f33f22a717031d35",
+   "name": "2-1B_Medical_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "CORE-DROID-001",
+     "book": "CORE",
+     "printedPage": 197,
+     "listedAs": "2-1B Medical Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "f42c7c088bff1935",
+   "name": "Mark_I_Sentinel_Droid",
+   "degree": "4th-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed \"Mark I Sentinel Droid\" statblock found in the supplied books (IG-86 Sentinel Droid is a different listing)."
+  },
+  {
+   "id": "f4d6f71ba980e79a",
+   "name": "Roving_Eye_Observation_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "diminutive",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "LEGACY-DROID-006",
+     "book": "LEGACY",
+     "printedPage": 73,
+     "listedAs": "Roving Eye Observation Droid",
+     "size": "diminutive",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "f74f3aa9fbefef62",
+   "name": "BT7-Series_Valet_Droid",
+   "degree": "3rd-degree",
+   "status": "UNRESOLVED",
+   "size": null,
+   "matchedBy": null,
+   "sources": [],
+   "note": "No printed statblock for this droid was found in the 14 supplied books (not in the publication census). Size must come from its own source before it can be recorded."
+  },
+  {
+   "id": "f83394c4e64ece68",
+   "name": "BL-39_Interrogator_Droid",
+   "degree": "1st-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "LEGACY-DROID-003",
+     "book": "LEGACY",
+     "printedPage": 71,
+     "listedAs": "BL-39 Interrogator Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "f9b248f8d74286aa",
+   "name": "FIII_Footman_Droid",
+   "degree": "4th-degree",
+   "status": "SOURCED",
+   "size": "medium",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "GOI-DROID-005",
+     "book": "GOI",
+     "printedPage": 74,
+     "listedAs": "FIII Footman Droid",
+     "size": "medium",
+     "bookText": "AGREES"
+    }
+   ]
+  },
+  {
+   "id": "fc64b4e2269200da",
+   "name": "R5-Series_Astromech_Droid",
+   "degree": "2nd-degree",
+   "status": "SOURCED",
+   "size": "small",
+   "matchedBy": "name",
+   "sources": [
+    {
+     "listingId": "THREATS-DROID-005",
+     "book": "THREATS",
+     "printedPage": 138,
+     "listedAs": "R5 Series Astromech Droid",
+     "size": "small",
+     "bookText": "AGREES"
+    }
+   ]
+  }
+ ]
+}

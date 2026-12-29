@@ -535,7 +535,7 @@ export class CustomizationBayApp extends BaseSWSEAppV2 {
       wallet: this.#buildWalletContext(wallet),
       profileStats: [
         { label: "Degree", value: humanize(profile.degree) },
-        { label: "Size", value: humanize(profile.size) },
+        { label: "Size", value: profile.size ? humanize(profile.size) : "Unresolved" },
         { label: "Locomotion", value: humanize(profile.locomotion || "Unassigned") },
         { label: "Processor", value: humanize(profile.processor || "Standard") },
         { label: "Appendages", value: String(profile.appendages?.length ?? 0), tone: "neutral" }
@@ -548,7 +548,7 @@ export class CustomizationBayApp extends BaseSWSEAppV2 {
       garageFocus: this.#buildGarageFocus(),
       summaryTitle: "Droid Summary",
       summaryName: profile.actorName ?? this.actor.name,
-      summarySubtitle: `${humanize(profile.degree)} · ${humanize(profile.size)}`,
+      summarySubtitle: `${humanize(profile.degree)} · ${profile.size ? humanize(profile.size) : "Size unresolved"}`,
       budget: this.#buildBudget(currentCredits, previewSummary.netCost, previewSummary.newCredits),
       techSpecialist: this.#buildTechSpecialistContext(MODE.GARAGE),
       // Phase 4 correction — must reflect whether the canonical engine
