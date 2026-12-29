@@ -150,7 +150,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | VEH-ordnance | Mines, ion bombs and interdiction | Both | Ready for a live test | 11 | 5 / 2 |  | Not tested |
 | VEH-shipyard | Modify a ship in the shipyard | Both | Ready for a live test | 10 | 2 / 1 |  | Not tested |
 | VEH-edit | Edit a ship's name, hit points and notes | Both | Needs tests | 1 | 0 / 12 | FC-110, FC-111 | Not tested |
-| VEH-import | Import a vehicle stat block | GM | No way in | 1 | 0 / 8 | FC-018 | Not tested |
+| VEH-import | Import a vehicle stat block | GM | No way in | other | 0 / 8 | FC-018 | Not tested |
 
 ## Droids and customization
 

@@ -1128,3 +1128,30 @@
     flex-basis: 52px;
   }
 }
+
+/* FC-092 / D14.1: frameless actor-sheet minimize. Foundry V13 ApplicationV2
+ * minimize() is a no-op without a frame, so the sheet collapses to the top
+ * bezel strip itself (class toggled by SWSEV2ActorSheetBase._syncTabletMinimizedState).
+ * The DOM is kept (display:none only), so form input is not lost. */
+.is-swse-sheet-minimized {
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+.is-swse-sheet-minimized .swse-v2-screen,
+.is-swse-sheet-minimized .swse-tablet-vent,
+.is-swse-sheet-minimized .swse-tablet-bottom-home,
+.is-swse-sheet-minimized .swse-tablet-bottom-engraving,
+.is-swse-sheet-minimized .swse-tablet-resize-zone,
+.is-swse-sheet-minimized .swse-tablet-resize-grip,
+.is-swse-sheet-minimized .swse-tablet-control--home,
+.is-swse-sheet-minimized .swse-tablet-control--expand,
+.is-swse-sheet-minimized .swse-tablet-serial,
+.is-swse-sheet-minimized .swse-tablet-status-lights {
+  display: none !important;
+}
+.is-swse-sheet-minimized .swse-v2-tablet--concept {
+  height: 76px !important;
+  min-height: 76px !important;
+  max-height: 76px !important;
+  overflow: hidden !important;
+}
