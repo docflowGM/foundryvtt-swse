@@ -1,73 +1,47 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `9c0b0af5f3286105…` → `7e9d6bd7e2e8c3fb…`
+Previous source tree `fde84a72a0542a7d…` → `7c7d2dd49d63fe68…`
 
 | Change | Count |
 |---|---:|
 | Files added | 2 |
 | Files removed | 0 |
-| Files modified | 15 |
+| Files modified | 11 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 19 / 7 |
-| Doctor findings new / resolved | 1 / 0 |
+| Dependency edges added / removed | 11 / 0 |
+| Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `scripts/ui/shell/store-launcher.js`
-- `tests/store-launcher-routing-wp32.test.mjs`
+- `docs/audits/proposed-p5c-ratchet-amendment-30.md`
+- `tests/droid-size-amend-b-chat-bridge.test.mjs`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
+- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
 - `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
 - `docs/audits/functional-coverage/lifecycle-traces/combat.md`
-- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
-- `docs/audits/functional-coverage/lifecycle-traces/skills.md`
 - `docs/audits/functional-coverage/lifecycle-traces/world.md`
-- `docs/audits/h1-module-disposition-review.md`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
+- `docs/audits/post-1294/droid-size-followup-fc028-fc144.md`
 - `docs/audits/skill-check-caller-census.md`
-- `index.js`
-- `scripts/infrastructure/hooks/actor-sidebar-controls.js`
-- `scripts/infrastructure/hooks/store-sheet-hooks.js`
-- `scripts/sheets/v2/character-like-sheet.js`
-- `scripts/sheets/v2/npc/follower-sheet-parity.js`
+- `scripts/ui/chat/chat-interaction-bridge.js`
+- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
 
 ## Dependency edges added
 
-- `index.js -> scripts/ui/shell/store-launcher.js [import:static]`
-- `scripts/infrastructure/hooks/actor-sidebar-controls.js -> scripts/ui/shell/store-launcher.js [import:static]`
-- `scripts/infrastructure/hooks/store-sheet-hooks.js -> scripts/ui/shell/store-launcher.js [import:static]`
-- `scripts/sheets/v2/npc/follower-sheet-parity.js -> scripts/ui/shell/store-launcher.js [import:static]`
-- `scripts/ui/shell/store-launcher.js -> scripts/ui/shell/ShellRouter.js [import:static]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/apps/store/store-main.js [import:dynamic]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/apps/store/store-main.js [test-import]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/infrastructure/hooks/hooks-registry.js [import:dynamic]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/infrastructure/hooks/hooks-registry.js [test-import]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/infrastructure/hooks/store-sheet-hooks.js [import:dynamic]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/infrastructure/hooks/store-sheet-hooks.js [test-import]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/sheets/v2/npc/follower-sheet-parity.js [import:dynamic]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/sheets/v2/npc/follower-sheet-parity.js [test-import]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/ui/shell/ShellRouter.js [import:dynamic]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/ui/shell/ShellRouter.js [test-import]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/ui/shell/store-launcher.js [import:dynamic]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/ui/shell/store-launcher.js [test-import]`
-- `tests/store-launcher-routing-wp32.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/store-launcher-routing-wp32.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-
-## Dependency edges removed
-
-- `index.js -> scripts/apps/store/store-main.js [import:static]`
-- `scripts/infrastructure/hooks/actor-sidebar-controls.js -> scripts/apps/store/store-main.js [import:static]`
-- `scripts/infrastructure/hooks/actor-sidebar-controls.js -> scripts/ui/shell/ShellRouter.js [import:static]`
-- `scripts/infrastructure/hooks/store-sheet-hooks.js -> scripts/apps/store/store-main.js [import:static]`
-- `scripts/infrastructure/hooks/store-sheet-hooks.js -> scripts/ui/shell/ShellRouter.js [import:static]`
-- `scripts/sheets/v2/character-like-sheet.js -> scripts/apps/store/store-main.js [import:static]`
-- `scripts/sheets/v2/npc/follower-sheet-parity.js -> scripts/apps/store/store-main.js [import:static]`
-
-## New Doctor findings
-
-- `UNUSED_EXPORT_CANDIDATE scripts/apps/store/store-main.js`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-30.md [source-string-reference]`
+- `scripts/ui/chat/chat-interaction-bridge.js -> scripts/domain/droids/droid-size-presentation.js [import:static]`
+- `scripts/ui/chat/chat-interaction-bridge.js -> scripts/domain/droids/droid-size-rules.js [import:static]`
+- `tests/droid-size-amend-b-chat-bridge.test.mjs -> scripts/combat/rolls/enhanced-rolls.js [import:dynamic]`
+- `tests/droid-size-amend-b-chat-bridge.test.mjs -> scripts/combat/rolls/enhanced-rolls.js [test-import]`
+- `tests/droid-size-amend-b-chat-bridge.test.mjs -> scripts/domain/droids/droid-size-presentation.js [import:dynamic]`
+- `tests/droid-size-amend-b-chat-bridge.test.mjs -> scripts/domain/droids/droid-size-presentation.js [test-import]`
+- `tests/droid-size-amend-b-chat-bridge.test.mjs -> scripts/ui/chat/chat-interaction-bridge.js [import:dynamic]`
+- `tests/droid-size-amend-b-chat-bridge.test.mjs -> scripts/ui/chat/chat-interaction-bridge.js [test-import]`
+- `tests/droid-size-amend-b-chat-bridge.test.mjs -> tests/helpers/foundry-shim/preload.mjs [import:dynamic]`
+- `tests/droid-size-amend-b-chat-bridge.test.mjs -> tests/helpers/foundry-shim/preload.mjs [test-import]`
 
