@@ -150,7 +150,7 @@ Proposed canonical implementation (declared context, then engine):
 - `swse.coupDeGrace` is emitted from the canonical path after the damage lands, with `killed` reflecting the real result (Sadistic Strike and the CT-shift riders consume it; the feat work is paused, the emission contract is preserved).
 - Then retire the legacy twin (3.4).
 
-DEFERRED_RULES_REVIEW pieces are limited to the ambiguities in section 7 (R-1 to R-3); the rest is explicit in the printed text.
+DEFERRED_RULES_REVIEW pieces are limited to the ambiguities in section 7 (R-1 to R-3 (text now supports "disabled": Core Rulebook, Coup de Grace, reads "An unconscious or disab[led] defender hit by a coup de grace also dies or is destroyed instantly" and the Droids paragraph says a disabled droid is "the equivalent of being unconscious"; the printed word is still OCR-truncated, so keep verification pending)); the rest is explicit in the printed text.
 
 ### 4.3 Aid Another (D10: the published example of GM adjudication)
 

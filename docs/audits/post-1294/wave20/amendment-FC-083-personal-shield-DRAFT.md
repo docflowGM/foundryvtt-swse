@@ -130,8 +130,8 @@ Single revert of the implementation commit restores the five protected files and
 
 - L1: HP and item-SR depletion are two writes (no cross-document transaction).
 - L2: out-of-combat shields have no encounter boundary.
-- Q1: does "explicitly classified energy" include the canonical normalizer's aliases `blaster`, `laser`, `lightsaber` when they are the declared type string? (Engineering recommendation, not a rules ruling: yes, because that is the existing canonical normalization; owner decides.)
-- Q2: confirm that the personal-shield energy-only filter does not apply to the droid generator, and whether the generator's ">= SR" rule should be implemented now (not on main).
+- Q1 (ANSWERED by owner decision 2, items 3 and 6; verified against code 2026-12-29): `normalizeDamageTypeKey` (damage-type-rules.js) maps blaster, laser and lightsaber to `energy`, ion, stun, sonic, fire, cold, electricity and acid to their own keys. Blaster and laser therefore qualify through the canonical classification. Lightsaber is mapped to energy by the same canonical classification but is not named in the ruling; the draft treats it as qualifying only through that classification, which the owner may confirm. Sonic qualifies by explicit ruling. Do not use `expandDamageTypeAliases`.
+- Q2 (first half ANSWERED, second half open and non-blocking): decision 2 concerns personal shields, so the energy-only filter does not apply to the droid generator, which keeps its own rule. Whether to implement the generator's ">= SR" threshold (it behaves as ">" on main) is a separate existing-behavior question; this amendment leaves it unchanged and pins today's behavior with test G3.
 - Q3: how once-per-encounter and "lasts through the end of the encounter" behave when no combat is started. Not established by the source text; slice leaves it unrestricted and unmarked.
 - Q4: ratings between published class bands (e.g. 12): GM supplies the class.
 
