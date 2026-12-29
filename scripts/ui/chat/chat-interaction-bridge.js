@@ -289,7 +289,12 @@ async function recordDamageApplicationReceipt(message, key, receipt) {
   try {
     const existing = message?.getFlag?.('foundryvtt-swse', 'damageApplications');
     const receipts = Array.isArray(existing) ? existing : [];
-    await message?.setFlag?.('foundryvtt-swse', 'damageApplications', [...receipts, { key, ...receipt }]);
+    // A missing persistence method is a failed save, never a silent success (optional chaining would skip the write and still report true).
+    if (typeof message?.setFlag !== 'function') {
+      console.warn('[SWSE Chat] Damage application receipt could not be saved: the chat message has no setFlag (damage was still applied).');
+      return false;
+    }
+    await message.setFlag('foundryvtt-swse', 'damageApplications', [...receipts, { key, ...receipt }]);
     return true;
   } catch (err) {
     // Best-effort: a failed receipt write must never undo the damage that

@@ -13,12 +13,12 @@ const { ChatInteractionBridge } = await import('/systems/foundryvtt-swse/scripts
 const { DamageSystem } = await import('/systems/foundryvtt-swse/scripts/combat/damage-system.js');
 
 const results = [];
-function makeMessage({ failFlagWrite = false, receipts = [] } = {}) {
+function makeMessage({ failFlagWrite = false, receipts = [], noSetFlag = false } = {}) {
   const flags = { damageApplications: receipts };
   return {
     flags,
     getFlag: (_s, k) => flags[k],
-    setFlag: async (_s, k, v) => { if (failFlagWrite) throw new Error('flag write refused'); flags[k] = v; }
+    ...(noSetFlag ? {} : { setFlag: async (_s, k, v) => { if (failFlagWrite) throw new Error('flag write refused'); flags[k] = v; } })
   };
 }
 // uuid-bearing fake actors. linked=true tokens share the world actor (same object); unlinked tokens get synthetic actors that share id but not uuid.
@@ -152,6 +152,20 @@ await run('10 fully absorbed hit (success:true, applied 0) counts as applied', '
   DamageSystem.applyPacketToActor = async () => ({ success: true, applied: 0, newHP: 20, resolution: {} });
   await click(m, { target: 'B', actors: { B } });
   eq(keys(m), ['w1:B'], 'receipt written');
+});
+
+await run('11 message without setFlag: receipt not persisted is a failure (reconcile warning), damage not repeated (targeted)', '[MAIN-FAILS]', async () => {
+  const m = makeMessage({ noSetFlag: true }); stubApply({});
+  await click(m, { target: 'B', actors: { B } });
+  eq(applied, { 'Actor.B': 1 }, 'damage landed once');
+  if (!warns.some(w => /may already have applied/i.test(w) && /reconcile/i.test(w) && /before retrying/i.test(w))) throw new Error('missing-setFlag must raise the reconcile warning; got ' + JSON.stringify(warns));
+  eq(keys(m), [], 'no receipt exists');
+});
+await run('11b message without setFlag: same failure and warning on the selected-token path', '[MAIN-FAILS]', async () => {
+  const m = makeMessage({ noSetFlag: true }); stubApply({});
+  await click(m, { controlled: [tok(other('X'))] });
+  eq(applied, { 'Actor.X': 1 }, 'damage landed once');
+  if (!warns.some(w => /\bX\b/.test(w) && /may already have applied/i.test(w) && /reconcile/i.test(w))) throw new Error('got ' + JSON.stringify(warns));
 });
 
 let failed = 0;
