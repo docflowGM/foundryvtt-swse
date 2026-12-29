@@ -79,6 +79,16 @@ export class ShellRouter {
   }
 
   /**
+   * Open the GM-only, actor-less Holopad Store browse window (no checkout). GM only; the window hosts the existing store surface.
+   * Dynamic import keeps the window module out of the router's static graph.
+   * @returns {Promise<object|null>}
+   */
+  static async openStoreBrowse() {
+    const { openGMStoreBrowse } = await import('/systems/foundryvtt-swse/scripts/ui/shell/gm/GMStoreBrowseApp.js');
+    return openGMStoreBrowse();
+  }
+
+  /**
    * Open a ROUTE surface on the actor's shell host.
    * If no shell is open, opens the actor sheet first (which registers as shell host).
    *

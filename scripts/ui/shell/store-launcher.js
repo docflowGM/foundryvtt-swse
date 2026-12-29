@@ -63,7 +63,7 @@ export async function openStoreForActor(actor = null, options = {}) {
 
   // A GM with no explicit purchaser opens the non-checkout browse window first (no purchaser inferred).
   if (isGM && !options.choosePurchaser) {
-    const openBrowse = deps.openBrowse ?? (async () => (await import('/systems/foundryvtt-swse/scripts/ui/shell/gm/GMStoreBrowseApp.js')).openGMStoreBrowse());
+    const openBrowse = deps.openBrowse ?? (() => router.openStoreBrowse());
     return openBrowse();
   }
 
