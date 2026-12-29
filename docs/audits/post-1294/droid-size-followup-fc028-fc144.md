@@ -28,12 +28,12 @@ Categories: 1 valid new-player-droid default; 2 published or explicitly selected
 | 7 | `gm-datapad.js:998` | 3 | **Fixed** ("Size Unresolved"). |
 | 8 | `DroidCustomizationEngine.getNormalizedDroidProfile` | 3 | Already fixed by #1323. |
 | 9 | `droid-builder-step.js:137,299,733,1718`, `final-droid-configuration-step.js:230,486`, `droid-builder-adapter.js:46`, `default-subtypes.js:114,212,259`, `droid-builder-view-model.js:281` | 1 | **Kept**: builder state for a droid being created; Medium is the editable starting selection (decision 5). Not reachable for stock droids, NPCs or imports. Open edge: lines that read `actor?.system?.droidSize` also run for an existing actor entering a builder; risk is low (builder is chargen) and recorded for the live check. |
-| 10 | `follower-creator.js:950,951,1612,1613`, `follower-droid-builder-step.js:138`, `follower-confirm-step.js:233`, `droid-initial-installation-service.js:130` | 1/2 | **Kept**: follower droid chassis chosen in the follower builder; unconfirmed whether any path reaches an unsized existing droid. Follow-up audit (below). |
+| 10 | `follower-creator.js:950,951,958,1612,1613,1624`, `follower-confirm-step.js:233`, `droid-initial-installation-service.js:130` (`resolveFollowerDroidInstallation`) | 4 | **Fixed (follow-up PR)**: a follower chassis with no chosen size is no longer written as Medium/speed 6, is shown as 'Size Unresolved' on confirm, and is passed to the install gate as unknown (which accepts nothing). `follower-droid-builder-step.js:138` stays: it is the starting selection of a new follower droid (cat 1). |
 | 11 | `droid-suggestion-engine.js:72` | 1 | Kept (suggestions for a droid being built). |
 | 12 | `domain/droids/droid-part-schema.js sizeShift` | — | Unreferenced local function; left in place (orphan policy). |
 | 13 | `math-utils.js:99` (multiplier table) | 4 | Reached only through EncumbranceEngine, which now passes only a known size. Other callers unaudited. |
 | 14 | `item-profile-resolver.js:138` | — | Weapon size, not droid size. Out of scope. |
-| 15 | `houserule-flanking.js:50,121,122` | 4 | Unprotected, not fixed: house-rule flanking reads `traits.size`. Needs the fail-closed semantics ruling (register entry below). |
+| 15 | `houserule-flanking.js:50,121,122` | 4 | **Audited, not changed.** House-rule flanking reads `traits.size` for the large-creature rule and size comparison; an unknown size reads as Medium. Whether unknown size blocks flanking or counts as no-modifier is the same ruling as amendment C (it is outside the protected globs, so it can be fixed in a small unprotected PR as soon as that ruling is recorded). |
 | 16 | `chat-interaction-bridge.js:87` and its `damage \|\| '1d6'` | 4 **P** | Amendment B. |
 | 17 | `scripts/engine/combat/**`: `unarmed-attack-helper.js`, `dual-wield-combat-shape-resolver.js`, `combat-stat-rules.js:78,91,928`, `threshold-engine.js:286`, `scale-engine.js:57`, `combat-option-resolver.js:221`, `grapple-*` | 4 **P** | Amendment C. |
 | 18 | `weapon-branch-resolver.js:297`, `combat/utils/combat-utils.js:140`, `combat/swse-combat.js:93` | 4 **P** | Amendment C. |
@@ -70,4 +70,4 @@ Graph query for the consumers: `node tools/architecture-context/cli.mjs query --
 9. A character or NPC with a blank size (non-droid): encumbrance behaviour is as intended (it now also reports Size Unresolved).
 
 ## 8. Not done / follow-ups
-Amendments B and C (need Doc); rows 9, 10, 13, 15 of section 3 (builder edges, follower paths, flanking); player-requested override; UI to show the override reason on the sheet (data is stored).
+Amendments B and C (need Doc); rows 9, 13 and 15 of section 3 (builder edges, multiplier table, flanking pending the ruling); player-requested override; UI to show the override reason on the sheet (data is stored).
