@@ -82,8 +82,8 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | CMB-natural | Attack with a natural weapon | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
 | CMB-full-attack | Make a full attack | Both | GM only | other | 1 / 7 | FC-002 | Not tested |
 | CMB-roll-damage | Roll damage from the attack card | Both | Ready for a live test | other | 20 / 7 |  | Not tested |
-| CMB-apply-damage | Apply damage from the chat card | Both | Broken | other | 2 / 8 | FC-001, FC-003 | Not tested |
-| CMB-reroll | Reroll an attack, skill check or Force power from chat | Both | Needs tests | 1 | 0 / 9 |  | Not tested |
+| CMB-apply-damage | Apply damage from the chat card | Both | Broken | other | 2 / 9 | FC-001, FC-003 | Not tested |
+| CMB-reroll | Reroll an attack, skill check or Force power from chat | Both | Ready for a live test | 1 | 1 / 9 |  | Not tested |
 | CMB-sheet-action | Use a combat action from the Combat tab | Both | Ready for a live test | 5 | 3 / 1 |  | Not tested |
 | CMB-hud-browser | Use the Token HUD Combat Action Browser | Both | Broken | other | 1 / 1 | FC-005 | Not tested |
 | CMB-economy | Track actions, undo and start a new round | Both | Ready for a live test | 2 | 36 / 1 |  | Not tested |
@@ -222,4 +222,4 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | WLD-commands | Type a chat command | Both | Partial | other | 8 / 0 | FC-017 | Not tested |
 | WLD-hotbar | Drag an item to the hotbar | Both | Ready for a live test | other | 1 / 0 |  | Not tested |
 | WLD-drop | Drag items and actors onto a sheet | Both | Ready for a live test | other | 7 / 48 |  | Not tested |
-| WLD-receipts | Use store and Holonet buttons in chat | Both | Needs tests | other | 0 / 9 |  | Not tested |
+| WLD-receipts | Use store and Holonet buttons in chat | Both | Ready for a live test | other | 1 / 9 |  | Not tested |
