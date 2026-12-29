@@ -144,9 +144,9 @@ export class DroidBuilderViewModelAdapter {
 
     const degree = this.#normalizeDegree(droidState.droidDegree);
     const size = this.#normalizeSize(droidState.droidSize);
-    const costFactor = getDroidSizeCostFactor(size);
+    const costFactor = size ? getDroidSizeCostFactor(size) : 0;
     const degreePackage = getDroidDegreePackage(degree);
-    const sizePackage = getDroidSizePackage(size);
+    const sizePackage = size ? getDroidSizePackage(size) : null;
     const systems = droidState.droidSystems || {};
     const credits = this.#normalizeCredits(droidState.droidCredits, systems);
     const installedGroups = this.#buildInstalledGroups(systems, selectedComponentKey);
@@ -188,13 +188,14 @@ export class DroidBuilderViewModelAdapter {
         degreeOptions: this.#buildDegreeOptions(degree, droidState),
         degreeLocked: !!droidState.speciesDroidBuilder?.fixedDegree,
         size,
-        sizeLabel: this.#titleCase(size),
+        sizeLabel: size ? this.#titleCase(size) : 'Size Unresolved',
         sizeOptions: this.#buildSizeOptions(size, droidState),
         sizeLocked: !!droidState.speciesDroidBuilder?.fixedSize,
         multiplier: costFactor,
         multiplierLabel: `x${costFactor}`,
         sizePackage,
-        abilityMods: combineDroidAbilityMods(degree, size),
+        abilityMods: size ? combineDroidAbilityMods(degree, size) : {},
+        sizeUnresolved: !size,
       },
       budget,
       installedGroups,
@@ -277,7 +278,8 @@ export class DroidBuilderViewModelAdapter {
   }
 
   static #normalizeSize(size) {
-    return String(size || 'medium').trim().toLowerCase();
+    // D5: no Medium fallback - an unresolved size stays '' (callers treat it as unresolved).
+    return String(size || '').trim().toLowerCase();
   }
 
   static #normalizeCredits(credits = {}, systems = {}) {
@@ -842,9 +844,10 @@ export class DroidBuilderViewModelAdapter {
   }
 
   static #calculateSpeed(item, context) {
-    const size = context.size || 'medium';
-    if (item.speeds) return Number(item.speeds[size] ?? item.speeds.medium ?? 0) || 0;
-    if (item.baseSpeed) return Number(item.baseSpeed[size] ?? item.baseSpeed.medium ?? 0) || 0;
+    const size = context.size || '';
+    // Printed speed for THIS size only; a missing size/speed is never borrowed from Medium.
+    if (item.speeds) return Number(item.speeds[size] ?? 0) || 0;
+    if (item.baseSpeed) return Number(item.baseSpeed[size] ?? 0) || 0;
     return Number(context.droidState?.droidSystems?.locomotion?.speed || 0) || 0;
   }
 
