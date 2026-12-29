@@ -54,3 +54,36 @@ test('wiring: ShellHost uses the shared rule; the Datapad registers and removes 
   assert.match(dp, /requestSurfaceRender\(\{ reason: 'gm-datapad-sync'/, 'repaints through the coalesced seam');
   assert.doesNotMatch(read('scripts/ui/shell/shell-redraw-rules.js'), /ActorEngine|\.update\(|setFlag/);
 });
+
+test('FC-108: Allies and Mentor repaint on related actor updates only', () => {
+  const r = rules.sheetSurfaceRedrawsOnActorUpdate;
+  assert.equal(r('allies', { system: { hp: { value: 3 } } }, 'related'), true);
+  assert.equal(r('allies', { flags: { 'foundryvtt-swse': { followerSlots: [] } } }, 'self'), true);
+  assert.equal(r('allies', { name: 'x' }, 'related'), true);
+  assert.equal(r('allies', { system: { hp: {} } }, 'unrelated'), false);
+  assert.equal(r('allies', {}, 'self'), false);
+  assert.equal(r('mentor', { system: { level: 2 } }, 'self'), true);
+  assert.equal(r('mentor', { system: { hp: {} } }, 'related'), false);
+  for (const s of ['sheet', 'home', 'store', 'messenger']) assert.equal(r(s, { system: { a: 1 } }, 'self'), false, s);
+});
+
+test('FC-108: actor relation covers self, assigned allies, beasts and follower slots', () => {
+  const rel = rules.actorUpdateRelation;
+  const owner = { id: 'o', flags: { 'foundryvtt-swse': { followerSlots: [{ actorId: 'f1' }] } } };
+  assert.equal(rel(owner, { id: 'o' }), 'self');
+  assert.equal(rel(owner, { id: 'f1' }), 'related');
+  assert.equal(rel(owner, { id: 'a', flags: { 'foundryvtt-swse': { assignedAllyOwnerId: 'o' } } }), 'related');
+  assert.equal(rel(owner, { id: 'b', flags: { 'foundryvtt-swse': { beast: { ownerId: 'o' } } } }), 'related');
+  assert.equal(rel(owner, { id: 'z' }), 'unrelated');
+});
+
+test('FC-108: ShellHost registers one updateActor listener and removes it on close', () => {
+  const src = read('scripts/ui/shell/ShellHost.js');
+  assert.equal((src.match(/Hooks\.on\('updateActor'/g) || []).length, 1);
+  assert.match(src, /Hooks\.off\('updateActor'/);
+});
+
+test('FC-016: concept feats panel exposes the resolve-feat-choice control and context carries choice state', () => {
+  assert.match(read('templates/actors/character/v2-concept/partials/panels/feats-panel.hbs'), /data-action="resolve-feat-choice"[\s\S]*choiceEditable|choiceEditable[\s\S]*data-action="resolve-feat-choice"/);
+  assert.match(read('scripts/sheets/v2/character-sheet/concept-context.js'), /choiceEditable: feat\?\.choiceEditable === true/);
+});

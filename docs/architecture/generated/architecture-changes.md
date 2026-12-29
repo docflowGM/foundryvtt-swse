@@ -1,6 +1,6 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `49b5a6a8fba401f4…` → `49b5a6a8fba401f4…`
+Previous source tree `4bf0df57a7d55e92…` → `4bf0df57a7d55e92…`
 
 | Change | Count |
 |---|---:|
