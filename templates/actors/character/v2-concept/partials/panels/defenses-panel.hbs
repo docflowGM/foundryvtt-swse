@@ -48,13 +48,11 @@
             </select>
           </label>
 
-          <label class="swse-concept-defense-field">
+          {{!-- FC-113: the class defense bonus is derived from the class item by DefenseCalculator; a typed value was never consumed, so it is shown read-only. --}}
+          <div class="swse-concept-defense-field swse-concept-defense-field--readonly" data-defense-class-bonus="readonly">
             <span>Class</span>
-            <input type="number"
-                   name="{{def.classBonusPath}}"
-                   value="{{def.classDef}}"
-                   {{#unless def.canEdit}}disabled{{/unless}}>
-          </label>
+            <strong>{{numberFormat def.classDef decimals=0 sign=true}}</strong>
+          </div>
 
           {{#if def.armorEditable}}
             <label class="swse-concept-defense-field">

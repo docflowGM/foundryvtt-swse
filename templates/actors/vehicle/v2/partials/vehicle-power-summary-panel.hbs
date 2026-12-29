@@ -28,18 +28,18 @@
     <div class="swse-vehicle-power-controls">
       <div class="swse-vehicle-power-control-row">
         <span>{{localize "SWSE.ActorUI.Weapons2"}}</span>
-        <button type="button" class="swse-vehicle-mini-action" data-action="power-adjust" data-system="weapons" data-direction="down">−</button>
-        <button type="button" class="swse-vehicle-mini-action" data-action="power-adjust" data-system="weapons" data-direction="up">+</button>
+        <button type="button" class="swse-vehicle-mini-action{{#unless panel.enabled}} is-rule-off{{/unless}}" data-action="power-adjust"{{#unless panel.enabled}} aria-disabled="true" title="{{localize "SWSE.ActorUI.OptionalHouseRuleHint"}}"{{/unless}} data-system="weapons" data-direction="down">−</button>
+        <button type="button" class="swse-vehicle-mini-action{{#unless panel.enabled}} is-rule-off{{/unless}}" data-action="power-adjust"{{#unless panel.enabled}} aria-disabled="true" title="{{localize "SWSE.ActorUI.OptionalHouseRuleHint"}}"{{/unless}} data-system="weapons" data-direction="up">+</button>
       </div>
       <div class="swse-vehicle-power-control-row">
         <span>{{localize "SWSE.ActorUI.Shields"}}</span>
-        <button type="button" class="swse-vehicle-mini-action" data-action="power-adjust" data-system="shields" data-direction="down">−</button>
-        <button type="button" class="swse-vehicle-mini-action" data-action="power-adjust" data-system="shields" data-direction="up">+</button>
+        <button type="button" class="swse-vehicle-mini-action{{#unless panel.enabled}} is-rule-off{{/unless}}" data-action="power-adjust"{{#unless panel.enabled}} aria-disabled="true" title="{{localize "SWSE.ActorUI.OptionalHouseRuleHint"}}"{{/unless}} data-system="shields" data-direction="down">−</button>
+        <button type="button" class="swse-vehicle-mini-action{{#unless panel.enabled}} is-rule-off{{/unless}}" data-action="power-adjust"{{#unless panel.enabled}} aria-disabled="true" title="{{localize "SWSE.ActorUI.OptionalHouseRuleHint"}}"{{/unless}} data-system="shields" data-direction="up">+</button>
       </div>
       <div class="swse-vehicle-power-control-row">
         <span>{{localize "SWSE.ActorUI.Engines"}}</span>
-        <button type="button" class="swse-vehicle-mini-action" data-action="power-adjust" data-system="engines" data-direction="down">−</button>
-        <button type="button" class="swse-vehicle-mini-action" data-action="power-adjust" data-system="engines" data-direction="up">+</button>
+        <button type="button" class="swse-vehicle-mini-action{{#unless panel.enabled}} is-rule-off{{/unless}}" data-action="power-adjust"{{#unless panel.enabled}} aria-disabled="true" title="{{localize "SWSE.ActorUI.OptionalHouseRuleHint"}}"{{/unless}} data-system="engines" data-direction="down">−</button>
+        <button type="button" class="swse-vehicle-mini-action{{#unless panel.enabled}} is-rule-off{{/unless}}" data-action="power-adjust"{{#unless panel.enabled}} aria-disabled="true" title="{{localize "SWSE.ActorUI.OptionalHouseRuleHint"}}"{{/unless}} data-system="engines" data-direction="up">+</button>
       </div>
     </div>
 
