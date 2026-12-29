@@ -21,6 +21,10 @@
     <strong class="combat-recovery-status {{#if combatRecovery.hasActiveCombat}}active{{else}}idle{{/if}}">{{combatRecovery.activeCombatLabel}}</strong>
   </div>
 
+  {{#if combatRecovery.partyEmpty}}
+  <div class="gm-phase6-command-strip is-warn" data-combat-party-empty><span><i class="fa-solid fa-triangle-exclamation"></i> {{combatRecovery.partyEmptyNotice}}</span></div>
+  {{/if}}
+
   <div class="combat-recovery-metrics gm-phase6-secondary-metrics" aria-label="Detailed combat and recovery status">
     <div class="combat-recovery-metric"><span>Roster</span><strong>{{combatRecovery.metrics.total}}</strong></div>
     <div class="combat-recovery-metric"><span>Combatants</span><strong>{{combatRecovery.metrics.activeCombatants}}</strong></div>

@@ -15,6 +15,7 @@
 import { digestUniversalVehicleSource } from './vehicle-source-digest.js';
 import { planVehicleInstallation, DEFAULT_VEHICLE_INSTALLATION_RULES } from './vehicle-installation-ledger.js';
 import { CREW_QUALITY } from './vehicle-modification-rules.js';
+import { parseVehicleSpeedText } from '../../utils/movement-normalizer.js';
 
 export const CONSTRUCTION_SCHEMA = 'swse.vehicle.custom-construction.v1';
 const finite = v => typeof v === 'number' && Number.isFinite(v);
@@ -230,6 +231,36 @@ export function validateDesign({ designId, name, frame, systems = [], authorship
   };
 }
 
+
+/**
+ * Map a stock-frame printed speed ("<character squares>/<starship squares>", "-" = none; Starships of the
+ * Galaxy Table 3-9, p. 53) onto the canonical vehicle movement fields that parseVehicleSpeed and the vehicle
+ * sheet read (the same fields the import normalizer persists). The character/starship order is the one the
+ * project's stock-ships data records for the same table (e.g. Light Freighter 12 sq. / 2 sq.). A speed that is
+ * not in the printed form yields no movement fields: nothing is guessed, and no movement mode is invented.
+ * @returns {object} system-field patch ({} when the printed value is absent or unrecognised)
+ */
+export function frameSpeedToMovementFields(printed) {
+  const m = /^\s*(-|\d+)\s*\/\s*(-|\d+)\s*$/.exec(String(printed ?? ''));
+  if (!m) return {};
+  const parts = [];
+  if (m[1] !== '-') parts.push(`${m[1]} squares (Character Scale)`);
+  if (m[2] !== '-') parts.push(`${m[2]} squares (Starship Scale)`);
+  if (!parts.length) return {};
+  const raw = parts.join(', ');
+  const p = parseVehicleSpeedText(raw);
+  return {
+    speed: p.character?.label ?? '', starshipSpeed: p.starship?.label ?? '',
+    characterScaleSpeed: p.character?.squares ?? null, starshipScaleSpeed: p.starship?.squares ?? null,
+    characterScaleSpeedLabel: p.character?.label ?? '', starshipScaleSpeedLabel: p.starship?.label ?? '',
+    characterScaleMovementMode: p.character?.mode ?? '', starshipScaleMovementMode: p.starship?.mode ?? '',
+    vehicleMovementRaw: raw, vehicleMovementStatus: p.status, vehicleMovementDataStatus: 'parsed',
+    vehicleIsImmobile: false,
+    vehicleHasCharacterScaleSpeed: !!p.character, vehicleHasStarshipScaleSpeed: !!p.starship,
+    vehicleMovementModes: p.modes
+  };
+}
+
 /** The sealed construction record carried by the created Actor. Requires a rules-validated design. */
 export function buildConstructionRecord({ designId, name, frame, validation, authorship, crewQuality = null }) {
   if (!validation?.rulesValidated)
@@ -268,6 +299,7 @@ export function buildCustomVehicleActorData({ record, frame, img = 'icons/svg/my
       initiative: d.initiative, crewQuality: record.crewQuality,
       attributes: { str: { base: frame.strength, racial: 0, temp: 0 }, dex: { base: frame.dexterity, racial: 0, temp: 0 }, int: { base: frame.intelligence, racial: 0, temp: 0 } },
       crew: String(frame.crew), passengers: frame.passengers, cargo: frame.cargo, consumables: frame.consumables,
+      ...frameSpeedToMovementFields(d.speed),
       weapons: []
     },
     flags: { 'foundryvtt-swse': { vehicleConstruction: record } },
