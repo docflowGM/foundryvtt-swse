@@ -132,7 +132,7 @@ domain('vehicles', 'Vehicles and starships', 'VEH', [
   fn('ordnance', 'Mines, ion bombs and interdiction', 'both', ['engine/vehicles/vehicle-mine-service.js', 'engine/vehicles/vehicle-ion-bomb-service.js', 'engine/vehicles/vehicle-interdiction-service.js'], ['weapon-action=mine-*', 'weapon-action=ion-bomb-drop', 'weapon-action=gravity-project', 'weapon-action=interdiction-*']),
   fn('shipyard', 'Modify a ship in the shipyard', 'both', 'engine/customization/vehicle-customization-engine.js', ['customize-vehicle', 'shipyard-action=*']),
   fn('edit', 'Edit a ship\'s name, hit points and notes', 'both', 'sheets/v2/vehicle-actor-sheet.js', ['save-vehicle'], { findings: ['FC-110', 'FC-111'], note: 'Split from the shipyard in phase 3, batch 11.' }),
-  fn('import', 'Import a vehicle stat block', 'gm', 'engine/import/vehicle-import-engine.js', 'import-vehicle', { state: 'UNREACHABLE', findings: ['FC-018'], note: 'The sheet button is deliberately disabled.' })
+  fn('import', 'Import a vehicle stat block', 'gm', 'engine/import/vehicle-import-engine.js', '@templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs#import-vehicle', { state: 'UNREACHABLE', findings: ['FC-018'], note: 'The sheet button is hidden (D8, 2026-12-29); its markup is kept as a template comment.' })
 ]);
 
 domain('droids', 'Droids and customization', 'DRD', [
