@@ -108,26 +108,19 @@ async function launch({ withTargetStep, viaPlainRender = false }) {
   console.log('PASS control: launch without a target step completes');
 }
 
-// Reproducer: target step named -> adapter requests a render inside the host render.
+// Fixed: target step named -> adapter activates the step but skips the awaited
+// structural render when running inside the host render.
 {
   const r = await launch({ withTargetStep: true });
-  console.log(`OBSERVED targeted launch outcome on main: ${r.outcome} (host._shellRenderPromise still set: ${r.stuck}, _isRendering: ${r.isRendering})`);
-  assert.equal(r.outcome, 'HUNG',
-    'FC-099 cycle reproduced offline: targeted launch never settles on main. If this now settles, the cycle was fixed - update the investigation doc.');
-  assert.equal(r.stuck, true, 'host keeps a never-settling _shellRenderPromise, so every later requestSurfaceRender coalesces onto it');
-  // Consequence: a later, unrelated repaint request (tab click) returns the same wedged promise.
+  assert.equal(r.outcome, 'settled', 'FC-099: targeted launch must settle');
+  assert.equal(r.stuck, false, 'host must not keep a wedged _shellRenderPromise');
   const later = r.host.requestSurfaceRender({ reason: 'tab-click' });
-  assert.equal(await settles(later, 200), 'HUNG', 'later sheet repaints are also swallowed');
-  console.log('PASS reproducer: targeted launch + later repaints hang (cycle confirmed offline)');
+  assert.equal(await settles(later, 400), 'settled', 'later sheet repaints settle');
+  console.log('PASS targeted launch and later repaints settle (offline only)');
 }
-// Falsifier for the "_shellRenderPromise coalescing" arm: start the host render
-// WITHOUT requestSurfaceRender (plain render). _shellRenderPromise is null, yet the
-// nested requestSurfaceRender spins on `while (this._isRendering)` for the outer
-// render that is itself awaiting it. Second arm of the same cycle.
 {
   const r = await launch({ withTargetStep: true, viaPlainRender: true });
-  console.log(`OBSERVED targeted launch via plain host.render(): ${r.outcome} (_shellRenderPromise set: ${r.stuck})`);
-  assert.equal(r.outcome, 'HUNG', 'cycle also closes through the _isRendering wait loop');
-  console.log('PASS second arm: cycle closes through the _isRendering wait even without promise coalescing');
+  assert.equal(r.outcome, 'settled', 'plain host.render() targeted launch must settle');
+  console.log('PASS plain-render arm settles');
 }
 process.exit(0);
