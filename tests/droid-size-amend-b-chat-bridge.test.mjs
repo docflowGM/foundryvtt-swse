@@ -56,6 +56,17 @@ await run('Fine standard self-destruct has no printed value: nothing rolled', '[
   eq(await click(droid('D5', { size: 'fine' }), SD), null, 'nothing rolled');
 });
 
+await run('fixed printed damage is unaffected by size: Taser rolls its printed 2d6 for sized AND unsized droids', '[UNCHANGED]', async () => {
+  const TASER = 'swse-droid-part-taser';
+  eq((await click(droid('D7', { size: 'medium' }), TASER))?.damage, '2d6', 'printed Taser damage, Medium');
+  eq((await click(droid('D8', { size: 'large', droidSystems: { size: 'large' } }), TASER))?.damage, '2d6', 'printed Taser damage, Large');
+  eq((await click(droid('D9', { size: '' }), TASER))?.damage, '2d6', 'a fixed printed value needs no size');
+  eq(warns.length, 0, 'no Size Unresolved notice for a size-independent part');
+});
+await run('fixed printed damage: Cutting Torch 4d10', '[UNCHANGED]', async () => {
+  eq((await click(droid('D10', { size: '' }), 'swse-droid-part-high-speed-cutting-torch'))?.damage, '4d10', 'printed torch damage');
+});
+
 let failed = 0;
 for (const [n, tag, ok, why] of results) { console.log(`${ok ? 'PASS' : 'FAIL'} ${tag.padEnd(14)} ${n}${ok ? '' : '  -> ' + why}`); if (!ok) failed++; }
 console.log(`${results.length - failed}/${results.length} passed`);

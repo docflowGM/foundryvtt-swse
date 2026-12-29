@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `9f14a87484b597aa38f90eda4ecb3d4a943a185086d1da14611d997fb88e83eb`
-- Tracked files: **9007**; directories: **693**; graph nodes: **8776**; graph edges: **32039**
+- Source tree digest: `7c7d2dd49d63fe68c5f689826ff9fc80a5ccfa1cddb24914b4180505a96d3aba`
+- Tracked files: **9011**; directories: **693**; graph nodes: **8780**; graph edges: **32070**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,8 +10,8 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2280 |
-| `docs` | 1746 |
-| `tests` | 1414 |
+| `docs` | 1747 |
+| `tests` | 1417 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -39,18 +39,18 @@
 | combat | 485 |
 | droids | 479 |
 | talents | 467 |
-| ui-shell | 449 |
+| ui-shell | 450 |
 | equipment | 397 |
 | force | 357 |
 | npc-followers | 352 |
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
-| actor-core | 226 |
+| actor-core | 228 |
 | galactic-profiles | 212 |
 | store-economy | 188 |
+| documentation | 186 |
 | games | 186 |
-| documentation | 185 |
 | customization | 181 |
 | skills | 142 |
 | classes | 132 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1746)
+docs/  (1747)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1471)
+  audits/  (1472)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -469,7 +469,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1414)
+tests/  (1417)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

@@ -25,8 +25,8 @@ assert.match(src, /const hasBar = entry\.bar !== null/);
 const hbs = readFileSync(new URL('../templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs', import.meta.url), 'utf8');
 assert.match(hbs, /\{\{#if resource\.hasBar\}\}/);
 assert.doesNotMatch(hbs, /\{\{#if resource\.bar\}\}/);
-// UI-09: Import is rendered disabled with an explanation, not disabled after render
-assert.match(hbs, /data-action="import-vehicle" disabled aria-disabled="true" title="[^"]+"/);
+// D8/FC-018: unfinished Import Vehicle control is not offered (only an HBS comment record remains)
+assert.doesNotMatch(hbs.replace(/\{\{!--[\s\S]*?--\}\}/g, ''), /import-vehicle/);
 // UI-07: header copy no longer asserts that no mount anywhere is certified
 assert.doesNotMatch(src, /no installed mounts are certified/);
 // UI-06: read-only readiness from resolved facts; never a promise that the weapon can fire

@@ -209,9 +209,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Step | Record |
 |---|---|
 | Who | GM |
-| Way in | `data-action=import-vehicle` |
-| Drawn in | `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs` |
-| Handled by | `scripts/sheets/v2/vehicle-actor-sheet.js` |
+| Way in | `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs` (import-vehicle) |
+| Drawn in | none |
+| Handled by | none |
 | Carried out by | `scripts/engine/import/vehicle-import-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
