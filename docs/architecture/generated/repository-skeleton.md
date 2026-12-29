@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `2db640ab31b036c151ae6ce9bdf15d9b40edd70609dc31b5776c22ad50f506eb`
-- Tracked files: **8955**; directories: **688**; graph nodes: **8724**; graph edges: **31754**
+- Source tree digest: `0fab8fda59b56cc27b16f49ca39e21fabfaf1a4190bb91719bf7c7efa0547450`
+- Tracked files: **8958**; directories: **689**; graph nodes: **8727**; graph edges: **31754**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,7 +10,7 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2273 |
-| `docs` | 1732 |
+| `docs` | 1735 |
 | `tests` | 1383 |
 | `data` | 1116 |
 | `assets` | 929 |
@@ -50,8 +50,8 @@
 | galactic-profiles | 212 |
 | games | 186 |
 | store-economy | 186 |
+| documentation | 182 |
 | customization | 181 |
-| documentation | 179 |
 | skills | 140 |
 | classes | 131 |
 | abilities-effects | 126 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1732)
+docs/  (1735)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1457)
+  audits/  (1460)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -176,6 +176,7 @@ docs/  (1732)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
+    post-1294/  (3)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     species-less-actor-repair/  (2)
