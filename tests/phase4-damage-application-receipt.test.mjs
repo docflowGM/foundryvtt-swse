@@ -24,16 +24,16 @@ assert.match(bridge, /async function recordDamageApplicationReceipt\(message, ke
 const applyFn = bridge.slice(bridge.indexOf('async function handleApplyDamageButton'), bridge.indexOf('async function handleGrappleActionButton'));
 assert.match(applyFn, /const existingReceipt = findDamageApplicationReceipt\(message, receiptKey\);/);
 const receiptCheckIndex = applyFn.indexOf('existingReceipt');
-const damageSystemImportIndex = applyFn.indexOf("import('/systems/foundryvtt-swse/scripts/combat/damage-system.js')");
-assert.ok(receiptCheckIndex >= 0 && damageSystemImportIndex > receiptCheckIndex, 'The receipt check must happen before DamageSystem is invoked.');
+// P5C-RATCHET-AMEND-26: the targeted-path receipt check precedes the targeted application; behavior is covered by tests/fc001-damage-receipt.test.mjs.
+const targetedApplyIndex = applyFn.indexOf('await applySafely(target)');
+assert.ok(receiptCheckIndex >= 0 && targetedApplyIndex > receiptCheckIndex, 'The receipt check must happen before DamageSystem is invoked.');
 assert.match(applyFn, /if \(existingReceipt\) \{\s*\n\s*ui\?\.notifications\?\.warn\?\.\(/);
 
 // 3. A receipt is recorded AFTER a successful apply, not before (so a
 // failed/short-circuited apply above never falsely blocks a later retry).
-const recordIndex = applyFn.indexOf('await recordDamageApplicationReceipt(');
-const applyCallIndex = applyFn.indexOf('DamageSystem.applyPacketToActor(target, packet)');
-const applySelectedIndex = applyFn.indexOf('DamageSystem.applyPacketToSelected(packet)');
-assert.ok(recordIndex > applyCallIndex && recordIndex > applySelectedIndex, 'The receipt must be recorded after the damage packet is applied.');
+const recordIndex = applyFn.indexOf('recordDamageApplicationReceipt(message, receiptKey');
+const applyCallIndex = applyFn.indexOf('DamageSystem.applyPacketToActor(actor, packet)');
+assert.ok(applyCallIndex >= 0 && recordIndex > applyCallIndex, 'The receipt must be recorded after the damage packet is applied.');
 
 // 4. Receipt writes are best-effort (try/catch) — a failed flag write must
 // never undo already-applied damage, matching the existing Phase 3
