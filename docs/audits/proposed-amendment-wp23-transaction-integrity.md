@@ -1,6 +1,6 @@
 # DRAFT — WP-23 durable multi-step transaction integrity (provisional id `TBD-WP23`)
 
-**Status: DRAFT, revision 3 (2026-12-28), reflecting Doc's two reviews (scope ratified). Documentation only.** No protected file changed, no implementation authorized. Authority for this draft: Doc's Wave 2 card (2026-12-28) and the FC-063 owner decision of 2026-12-26 (Option 3). Doc must (a) authorize WP-23 implementation separately, (b) assign the amendment id, and (c) approve any protected change. This is an engineering design; **it contains no rules question** and makes no change to a published rule, price, bonus or amount. Foundry behavior marked UNVERIFIED has not been run.
+**Status: DRAFT, revision 4 (2026-12-29): design principle approved by Doc; slot pruning provisional. Design review continues; NOT authorized for implementation. Documentation only.** No protected file changed, no implementation authorized. Authority for this draft: Doc's Wave 2 card (2026-12-28) and the FC-063 owner decision of 2026-12-26 (Option 3). Doc must (a) authorize WP-23 implementation separately, (b) assign the amendment id, and (c) approve any protected change. This is an engineering design; **it contains no rules question** and makes no change to a published rule, price, bonus or amount. Foundry behavior marked UNVERIFIED has not been run.
 
 ## 1. Problem
 
@@ -58,7 +58,7 @@ Acceptance (what Doc asked to be demonstrated): two **different** payouts to the
 |---|---|---|
 | `DELTA` | add or subtract an amount (reward, award, spend, level-up grant, "add 1,000") | Retries on the next free slot: two concurrent deltas both apply (`b+d1+d2`). Applied exactly once per `txnId`. |
 | `SET` | a GM deliberately sets an absolute value ("credits 2,000 to 1,500") | Records `expectedSeq` and `expectedBalance` (what the GM saw). If the chain has moved past `expectedSeq` when the slot is created, the create is **refused as a conflict and surfaced to the GM** ("changed since you opened it: now X"); it is never silently applied over, and never silently dropped. Needs `provenance` (acting GM, reason optional, source = sheet/GM tool). |
-Rules: a sheet field that currently writes `system.credits` / `system.xp` must submit an intent to the **existing** V2 authority (`TransactionEngine` credit/XP adjustment, via ActorEngine's public API); no sheet-specific credit or XP engine is added. Authorization uses the authenticated `game.user` and the actor's real ownership/GM role; a player's unauthorized edit is **rejected before a slot is created** (player self-edits that are legitimately allowed today stay allowed under the same existing permission, unchanged by this design). Relaying a player's intent through a GM is WP-41 and is not part of this package. Cost: one small immutable world document per operation, so a compaction rule is required (summarize and prune slots older than the last verified checkpoint, keeping the chain head and checkpoint hash). Required behavior table: add 1,000 credits = one recorded DELTA applied once; award 500 XP = one DELTA; 2,000 to 1,500 = one SET with provenance; two GMs set the same value = one wins, the other gets the conflict; unauthorized player edit = rejected.
+Rules: a sheet field that currently writes `system.credits` / `system.xp` must submit an intent to the **existing** V2 authority (`TransactionEngine` credit/XP adjustment, via ActorEngine's public API); no sheet-specific credit or XP engine is added. Authorization uses the authenticated `game.user` and the actor's real ownership/GM role; a player's unauthorized edit is **rejected before a slot is created** (player self-edits that are legitimately allowed today stay allowed under the same existing permission, unchanged by this design). Relaying a player's intent through a GM is WP-41 and is not part of this package. Cost: one small immutable world document per operation. **Slot pruning (PROVISIONAL, Doc 2026-12-29):** no destructive pruning until the live probes establish the storage and exclusion guarantees. Any later compaction must never remove a historical slot in a way that lets an already completed transaction be claimed or applied again (for example by keeping a durable tombstone or checkpoint that still occupies the slot id, or the chain head plus a verified checkpoint hash that makes re-creation of an old id detectable). The mechanism is undecided and stays so until PX-1, PX-5 and PX-6 results are reviewed. Required behavior table: add 1,000 credits = one recorded DELTA applied once; award 500 XP = one DELTA; 2,000 to 1,500 = one SET with provenance; two GMs set the same value = one wins, the other gets the conflict; unauthorized player edit = rejected.
 
 This is a design requirement. Modifying protected ActorEngine code is **not** authorized by it.
 
@@ -108,7 +108,7 @@ No protected file is modified by this draft. Preserve AMEND-18/19 patches and th
 3. The four ratified confidentiality rules stand; implementation stays gated on live evidence.
 
 **Still open:**
-4. ~~Scope of the chain~~ **Ratified 2026-12-28:** all credit and XP writers including editable sheet fields, with DELTA versus SET distinguished (4.2a); compaction rule still to be specified at implementation design.
+4. ~~Scope of the chain~~ **Ratified 2026-12-28** (all credit and XP writers, DELTA versus SET, 4.2a). **Principle approved 2026-12-29:** relative changes preserve every authorized increment/decrement exactly once; absolute changes reject stale assumptions; permissions are checked on authenticated identity before a claim; provenance records who requested and who executed. **Slot pruning: provisional** (no destructive pruning until live probes), see 4.2a.
 5. Where the operation record and slots live (hidden world journal page versus another world document type): whichever PX-1 proves gives server-side uniqueness and GM-restricted visibility.
 6. Probes PX-1, PX-2 (extended), PX-5 and the takeover test in one disposable-world session with a second GM.
 
@@ -123,6 +123,6 @@ Live (probe sheet Part 4): PX-1 unique id arbitration; **PX-2C** two different p
 | Item | State |
 |---|---|
 | Requirements R-1..R-8 | MECHANIC_SPECIFIED (owner decision 2026-12-26) |
-| Design section 4 (rev 2) | PROPOSED; directions 1-3 in section 7 recorded; depends on PX-1, PX-2, PX-5, PX-6 and open item 4 |
+| Design section 4 (rev 4) | PROPOSED; directions 1-3 in section 7 recorded; depends on PX-1, PX-2, PX-5, PX-6 and open item 4 |
 | Implementation | NOT AUTHORIZED |
 | Related held work | PR #1302 FC-063 branch and `tests/wp02-job-reward-settlement.test.mjs` preserved, unmerged |
