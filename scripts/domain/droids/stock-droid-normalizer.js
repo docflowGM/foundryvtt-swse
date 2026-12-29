@@ -38,6 +38,15 @@ function deepClone(value) {
   return value === undefined ? value : JSON.parse(JSON.stringify(value));
 }
 
+/** The nine SWSE size categories a published droid record may carry. Anything else is treated as not published. */
+const PUBLISHED_SIZES = new Set(['fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge', 'gargantuan', 'colossal']);
+
+/** Lower-cased published size, or '' when the record carries none (or carries something that is not a SWSE size). */
+function normalizePublishedSize(value) {
+  const size = String(value ?? '').trim().toLowerCase();
+  return PUBLISHED_SIZES.has(size) ? size : '';
+}
+
 function abilityScoreFromBlock(block, fallback = null) {
   if (block === undefined || block === null) return fallback;
   if (typeof block === 'number' || typeof block === 'string') return numberOrNull(block) ?? fallback;
@@ -110,7 +119,8 @@ function titleCase(value) {
 function normalizeDroidSystems(rawSystems = {}, rawText = '', sourceSystem = {}) {
   const base = deepClone(rawSystems && typeof rawSystems === 'object' ? rawSystems : {}) || {};
   base.degree ??= sourceSystem.droidDegreeKey || sourceSystem.degree || '';
-  base.size ??= String(sourceSystem.size || 'medium').toLowerCase();
+  // FC-028/FC-144: a published chassis size is never guessed. An unsourced record stays '' (UNRESOLVED), not 'medium'.
+  if (!base.size) base.size = normalizePublishedSize(sourceSystem.size || sourceSystem.droidSize);
   base.stateMode ??= 'STOCK';
   base.buildHistory ??= [];
   base.appendages ??= [];
@@ -283,10 +293,12 @@ export class StockDroidNormalizer {
   static _extractIdentity(rawRecord) {
     const system = rawRecord.system || {};
     const degree = system.droidDegree || system.degree || system.droidDegreeKey || '';
+    const size = normalizePublishedSize(system.size || system.droidSize);
     return {
       degree,
       degreeKey: system.droidDegreeKey || String(degree).toLowerCase(),
-      size: system.size || system.droidSize || 'medium',
+      size,
+      sizeStatus: size ? 'PUBLISHED' : 'UNRESOLVED',
       type: rawRecord.type || 'droid',
       category: 'stock-droid',
       role: system.droidRole || '',
@@ -379,6 +391,15 @@ export class StockDroidNormalizer {
       });
     }
 
+    if (!normalizePublishedSize(system.size || system.droidSize)) {
+      warnings.push({
+        level: 'warn',
+        code: 'DROID_SIZE_UNRESOLVED',
+        message: 'No published chassis size is recorded for this droid. It is left unresolved (no Medium default); a GM must set the size from the printed statblock.',
+        field: 'system.size'
+      });
+    }
+
     if (!system.droidSystems && !(system.droidSystemText || rawRecord.flags?.['foundryvtt-swse']?.droidSystemText)) {
       warnings.push({
         level: 'info',
@@ -394,7 +415,7 @@ export class StockDroidNormalizer {
   static _emptyNormalization() {
     return {
       source: { compendiumId: '', uuid: '', name: 'Unknown', img: 'systems/foundryvtt-swse/assets/token-default.png', sourceBook: '', page: null },
-      identity: { degree: '', degreeKey: '', size: 'medium', type: 'droid', category: 'unknown', tags: [], summary: '' },
+      identity: { degree: '', degreeKey: '', size: '', sizeStatus: 'UNRESOLVED', type: 'droid', category: 'unknown', tags: [], summary: '' },
       publishedTotals: {
         abilities: Object.fromEntries(ABILITY_KEYS.map(key => [key, normalizeAbilityBlock(key === 'con' ? 0 : 10)])),
         defenses: { fortitude: 10, reflex: 10, will: 10, flatFooted: 10 },

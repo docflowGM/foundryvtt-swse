@@ -389,7 +389,9 @@ test('NPC-006: an NPC with no identity data is ambiguous and is NOT defaulted to
   const state = npcMode.getNpcProfileState(withFilter(npcActor()));
   assert.equal(state.identityAmbiguous, true);
   assert.notEqual(state.kind, 'nonheroic');
-  const src = read('scripts/apps/progression-framework/progression-entry.js');
+  // FC-052: the resolver moved from progression-entry.js into npc-mode-adapter.js (single authority for every NPC entry).
+  const src = read('scripts/actors/npc/npc-mode-adapter.js');
+  assert.doesNotMatch(read('scripts/apps/progression-framework/progression-entry.js'), /return 'nonheroic';\s*\n\}/, 'fallback `return "nonheroic"` removed');
   assert.doesNotMatch(src, /return 'nonheroic';\s*\n\}/, 'fallback `return "nonheroic"` removed');
   assert.match(src, /identity-ambiguous/);
   assert.match(src, /statblock-conversion-required/);

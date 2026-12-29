@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `97d135a5f7207b5dd44198fd4315b73ee7b215291ca0b3e00d13adf5e38ce265`
-- Tracked files: **8952**; directories: **688**; graph nodes: **8721**; graph edges: **31738**
+- Source tree digest: `2db640ab31b036c151ae6ce9bdf15d9b40edd70609dc31b5776c22ad50f506eb`
+- Tracked files: **8955**; directories: **688**; graph nodes: **8724**; graph edges: **31754**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -11,10 +11,10 @@
 |---|---:|
 | `scripts` | 2273 |
 | `docs` | 1732 |
-| `tests` | 1382 |
-| `data` | 1115 |
+| `tests` | 1383 |
+| `data` | 1116 |
 | `assets` | 929 |
-| `tools` | 626 |
+| `tools` | 627 |
 | `templates` | 515 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -34,15 +34,15 @@
 |---|---:|
 | feats | 789 |
 | vehicles | 779 |
-| progression | 614 |
+| progression | 613 |
 | mentor-suggestion | 561 |
 | combat | 481 |
-| droids | 469 |
+| droids | 472 |
 | talents | 467 |
 | ui-shell | 445 |
 | equipment | 395 |
 | force | 355 |
-| npc-followers | 351 |
+| npc-followers | 352 |
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
@@ -107,15 +107,15 @@ assets/  (929)
 build/  (12)
   vehicle-phase4b/  (12)
     sources/  (12)
-data/  (1115)
+data/  (1116)
   archetypes/  (6)
   armor/  (3)
   assets/  (1)
   audit/  (1)
-  audits/  (703)
+  audits/  (704)
     archetype-phase-11-2/  (8)
     architecture-census/  (141)
-    droids/  (128)
+    droids/  (129)
     feat-scope/  (2)
     frozen/  (1)
     phase-5c-ratchet/  (5)
@@ -468,7 +468,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1382)
+tests/  (1383)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
@@ -476,7 +476,7 @@ tests/  (1382)
   helpers/  (37)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (626)
+tools/  (627)
   architecture-census/  (25)
   architecture-context/  (10)
   assets/  (1)

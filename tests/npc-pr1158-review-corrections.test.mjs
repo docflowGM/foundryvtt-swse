@@ -311,8 +311,12 @@ test('B2: the finalizer independently refuses a statblock NPC (defense in depth 
 });
 
 test('B2: launchProgression runs the guard before it trusts options.subtype', () => {
+  // FC-052: the guard + subtype resolution now live in ONE resolver (npc-mode-adapter) consumed by launchProgression and the Home tile.
+  const resolver = read('scripts/actors/npc/npc-mode-adapter.js');
+  const body = resolver.slice(resolver.indexOf('export function resolveNpcProgressionEntry'));
+  assert.ok(body.indexOf('evaluateNpcProgressionGuard(actor, ctx)') < body.indexOf('resolveNpcProgressionSubtype(actor, { subtype: ctx.subtype })'), 'guard precedes subtype resolution');
   const src = read('scripts/apps/progression-framework/progression-entry.js');
-  assert.ok(src.indexOf('evaluateNpcProgressionGuard(actor, {') < src.indexOf('_resolveNpcProgressionSubtype(actor, options)'), 'guard precedes subtype resolution');
+  assert.match(src, /await evaluateNpcEntryForLaunch\(actor, options\)/);
   assert.match(src, /statblockConversion: options\.statblockConversion|options\.statblockConversion \|\| null/);
 });
 
