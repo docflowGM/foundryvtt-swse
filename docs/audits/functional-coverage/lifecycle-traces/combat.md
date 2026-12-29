@@ -200,7 +200,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Close the window (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 0 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 1 only read its source |
 | Still open | Live check |
 | Findings | FC-005, FC-057 |
 
@@ -240,7 +240,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 47 only read its source |
+| Evidence | Level 3, INTEGRATION. 7 test files run its authority, 48 only read its source |
 | Still open | Fight Defensively and Full Defense are missing. With them restored they change no number, on the sheet or for an attacker. |
 | Findings | FC-026, FC-034, FC-118 |
 

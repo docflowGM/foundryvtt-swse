@@ -49,9 +49,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Step | Record |
 |---|---|
 | Who | Player and GM |
-| Way in | none |
-| Drawn in | none |
-| Handled by | none |
+| Way in | `data-action=inspect-droid-conversion`, `data-action=convert-droid-to-playable`, `data-action=view-original-droid-statblock`, `data-action=rollback-droid-conversion`, `data-action=inspect-droid-reconciliation` and 2 more |
+| Drawn in | `templates/actors/droid/v2/partials/droid-build-status-card.hbs` |
+| Handled by | `scripts/sheets/v2/character-like-sheet.js` |
 | Carried out by | `scripts/domain/droids/droid-statblock-conversion-service.js` |
 | Needs | An imported stock droid |
 | Changes | Droid mode, systems and snapshot |

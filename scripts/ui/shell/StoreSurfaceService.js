@@ -6,6 +6,7 @@
  * after reloading cart state from actor flags.
  */
 
+import { resolveDroidSizePresentation } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js';
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 import { hydrateStoreListing } from '/systems/foundryvtt-swse/scripts/engine/store/store-catalog.js';
 import { SettingsHelper } from '/systems/foundryvtt-swse/scripts/utils/settings-helper.js';
@@ -254,6 +255,8 @@ function _stripHtml(value = '') {
     .trim();
 }
 
+export function buildSelectedProductDetailForTest(product) { return _buildSelectedProductDetail(product); }
+
 function _buildSelectedProductDetail(product = null) {
   if (!product) {
     return {
@@ -268,6 +271,7 @@ function _buildSelectedProductDetail(product = null) {
     { label: 'Type', value: product.typeLabel || product.type || 'Catalog' },
     { label: 'Category', value: product.category || product.categoryKey || 'General' },
     { label: 'Subcategory', value: product.subcategory || '—' },
+    ...(product.type === 'droid' ? [{ label: 'Size', value: product.droidSizeLabel || resolveDroidSizePresentation(product.system?.size ?? product.system?.droidSize).label }] : []),
     { label: 'Availability', value: product.availability || product.rarityLabel || 'Standard' },
     { label: 'Price Status', value: product.vehiclePriceStatusLabel || product.vehiclePriceStatus || '' },
     { label: 'Policy', value: product.blockedReason ? product.blockedReason : (product.canPurchase === false ? 'Blocked' : 'Purchasable') }
@@ -295,6 +299,7 @@ function _buildSelectedProductDetail(product = null) {
     summary: summaryText.length > 220 ? `${summaryText.slice(0, 217)}...` : summaryText,
     isVehicle: product.type === 'vehicle',
     isDroid: product.type === 'droid',
+    droidSizeUnresolved: product.type === 'droid' && (product.droidSizeStatus ?? resolveDroidSizePresentation(product.system?.size ?? product.system?.droidSize).status) === 'UNRESOLVED',
     canPurchase: product.canPurchase !== false,
     blockedReason: product.blockedReason || ''
   };
