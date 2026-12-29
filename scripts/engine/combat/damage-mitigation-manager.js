@@ -33,7 +33,7 @@
 import { ShieldMitigationResolver, isShieldbuster } from "/systems/foundryvtt-swse/scripts/engine/combat/resolvers/shield-mitigation-resolver.js";
 import { DamageReductionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/resolvers/damage-reduction-resolver.js";
 import { TempHPResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/resolvers/temp-hp-resolver.js";
-import { resolveComponentMitigation } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-component-mitigation.js";
+import { resolveComponentMitigation, buildAdjudicationOutcome } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-component-mitigation.js";
 import { DamageTypeRules } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-type-rules.js";
 
 export class DamageMitigationManager {
@@ -104,6 +104,9 @@ export class DamageMitigationManager {
       actor,
       context
     });
+
+    // FC-083: unresolved mitigation (several SR sources, non-separable mixed damage, unresolved shield operation) stops application.
+    if (shieldResult.adjudication?.required) return buildAdjudicationOutcome({ damage, actor, shieldResult });
 
     breakdown.push({
       stage: 'Shield Rating (SR)',

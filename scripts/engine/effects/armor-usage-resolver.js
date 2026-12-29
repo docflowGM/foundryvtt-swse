@@ -99,8 +99,11 @@ function resolveActiveShieldContribution(actor, item) {
   const data = resolveArmorData(item);
   if (!data.activated) return null;
 
-  const proficient = actorHasArmorProficiencyForArmor(actor, item);
-  const shieldRequiredType = data.proficiencyRequired || 'light';
+  // FC-083 (SH-4): no class is inferred for a nonstandard rating; the shield still functions and its ACP applies, but the proficiency
+  // consequence (-5 Reflex, no Dex to Reflex) cannot be decided until a GM records the class.
+  const classUnestablished = data.classSource === 'unestablished';
+  const proficient = classUnestablished ? true : actorHasArmorProficiencyForArmor(actor, item);
+  const shieldRequiredType = data.proficiencyRequired || (classUnestablished ? '' : 'light');
   const listedPenalty = normalizePenalty(data.armorCheckPenalty);
   const categoryDefault = normalizePenalty(getArmorProficiencyPenalty(shieldRequiredType));
   // The listed ACP applies once an Energy Shield is active, regardless of
@@ -116,7 +119,8 @@ function resolveActiveShieldContribution(actor, item) {
     acp,
     maxDexCap: Number.isFinite(data.maxDexBonus) ? data.maxDexBonus : null,
     reflexPenalty: proficient ? 0 : -5,
-    denyPositiveDexToReflex: !proficient
+    denyPositiveDexToReflex: !proficient,
+    classAdjudicationRequired: classUnestablished
   };
 }
 

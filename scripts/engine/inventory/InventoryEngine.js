@@ -12,6 +12,7 @@ import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-e
 import { LightsaberLightSync } from "/systems/foundryvtt-swse/scripts/utils/lightsaber-light-sync.js";
 import { WeaponVisualProfileResolver } from "/systems/foundryvtt-swse/scripts/engine/visuals/weapon-visual-profile-resolver.js";
 import { isEnergyShieldItem, isArmorItemEquipped, resolveArmorData } from "/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js";
+import { isPersonalShieldActive, getShieldActivationMarker, isEncounterMarkerOpen, currentEncounterKey, SHIELD_ACTIVATION_FLAG, NARRATIVE_ENCOUNTER_KEY } from "/systems/foundryvtt-swse/scripts/items/personal-shield-projection.js";
 import { isItemActivated } from "/systems/foundryvtt-swse/scripts/engine/inventory/item-activation-state.js";
 import { resolveActionCost } from "/systems/foundryvtt-swse/scripts/engine/feats/action-speed-runtime-patches.js";
 import { ActionEconomyConsumption } from "/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-consumption.js";
@@ -169,7 +170,8 @@ export class InventoryEngine {
   static async toggleActivated(actor, itemId, options = {}) {
     const item = actor?.items?.get?.(itemId);
     if (!item) return { ok: false, reason: "missing-item" };
-    return this.setActivated(actor, itemId, !isItemActivated(item), options);
+    const active = isEnergyShield(item) ? isPersonalShieldActive(item) : isItemActivated(item);
+    return this.setActivated(actor, itemId, !active, options);
   }
 
   /**
@@ -180,7 +182,10 @@ export class InventoryEngine {
     const item = actor?.items?.get?.(itemId);
     if (!actor || !item) return { ok: false, reason: "missing-item" };
     const next = activated === true;
-    if (isItemActivated(item) === next) return { ok: true, changed: false, activated: next };
+    const shieldItem = isEnergyShield(item);
+    // FC-083: an energy shield whose encounter has ended reads as inactive even if its stored flag is stale.
+    const currentlyActive = shieldItem ? isPersonalShieldActive(item) : isItemActivated(item);
+    if (currentlyActive === next) return { ok: true, changed: false, activated: next };
 
     const update = { _id: itemId, "system.activated": next };
     // isItemActivated() also reads legacy system.active; mirror it so a deactivated item cannot still read as active.
@@ -190,6 +195,17 @@ export class InventoryEngine {
 
     if (next && visualProfile.isLightsaber && !(await this.isWeaponDrawn(actor, item, { deps }))) return { ok: false, reason: "draw-before-activating" };
     if (next && shield && !isArmorItemEquipped(item)) return { ok: false, reason: "equip-before-activating" };
+    // FC-083 (SH-5): once per encounter. Deactivating and re-activating does not bypass it; an encounter that began as a narrative encounter
+    // stays the same encounter when initiative starts. No fixed duration timer: only an encounter end (combat deleted, or a GM ending the
+    // narrative encounter) clears the marker.
+    if (next && shield) {
+      const marker = getShieldActivationMarker(item);
+      if (marker && isEncounterMarkerOpen(marker)) {
+        ui?.notifications?.warn?.(`${item.name} was already activated this encounter; it can be activated once per encounter.`);
+        return { ok: false, reason: "already-activated-this-encounter" };
+      }
+      update[`flags.foundryvtt-swse.${SHIELD_ACTIVATION_FLAG}`] = { encounterKey: currentEncounterKey(), activatedAt: Date.now() };
+    }
 
     if (visualProfile.isLightsaber && next) {
       update["flags.foundryvtt-swse.emitLight"] = true;
@@ -211,6 +227,9 @@ export class InventoryEngine {
         }
         update["system.currentSR"] = shieldRating;
         update["system.charges.current"] = Math.max(0, currentCharges - 1);
+        if (armorStats.classSource === 'unestablished') {
+          ui?.notifications?.warn?.(`${item.name}: Shield Rating ${shieldRating} matches no published class (5-10 light, 15-20 medium, 25+ heavy). A GM must choose its proficiency class on the item; no class is assumed.`);
+        }
       } else {
         update["system.currentSR"] = 0;
       }
@@ -231,6 +250,29 @@ export class InventoryEngine {
 
     if (visualProfile.isLightsaber) await LightsaberLightSync.syncActorTokenLight(actor, item);
     return { ok: true, changed: true, activated: next };
+  }
+
+  /**
+   * FC-083 (SH-5): end an encounter for personal energy shields. Clears active state (and the once-per-encounter marker) of shields
+   * activated in that encounter; charges are NOT replenished. `combatId` ends that combat's shields; omit it to end the GM-defined
+   * narrative encounter. Mutation goes through ActorEngine only.
+   */
+  static async endEncounter({ combatId = null, actors = null } = {}) {
+    const key = combatId ? `combat:${combatId}` : NARRATIVE_ENCOUNTER_KEY;
+    const list = Array.from(actors ?? globalThis.game?.actors ?? []);
+    const ended = [];
+    for (const actor of list) {
+      const updates = [];
+      for (const item of actor?.items ?? []) {
+        if (!isEnergyShield(item)) continue;
+        if (getShieldActivationMarker(item)?.encounterKey !== key) continue;
+        updates.push({ _id: item.id ?? item._id, "system.activated": false, "system.currentSR": 0, [`flags.foundryvtt-swse.-=${SHIELD_ACTIVATION_FLAG}`]: null });
+      }
+      if (!updates.length) continue;
+      await ActorEngine.updateOwnedItems(actor, updates, { source: "InventoryEngine.endEncounter" });
+      ended.push({ actorId: actor.id, itemIds: updates.map((u) => u._id) });
+    }
+    return { ok: true, encounterKey: key, ended };
   }
 
   /**

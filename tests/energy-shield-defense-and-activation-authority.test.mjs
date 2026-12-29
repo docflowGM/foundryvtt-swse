@@ -169,7 +169,8 @@ console.log('  [4/8] Energy Shields (including the previously-stale SR15/20/25/3
         const parts = dotPath.split('.');
         let node = item;
         for (let i = 0; i < parts.length - 1; i++) node = (node[parts[i]] ??= {});
-        node[parts[parts.length - 1]] = value;
+        const last = parts[parts.length - 1];
+        if (last.startsWith('-=')) delete node[last.slice(2)]; else node[last] = value; // Foundry's deletion syntax
       }
     }
   };
@@ -190,8 +191,16 @@ console.log('  [4/8] Energy Shields (including the previously-stale SR15/20/25/3
     assert.equal(shield.system.currentSR, 0, 'deactivate: currentSR must return to 0');
     assert.equal(countShieldContributions(), 0, 'after deactivation, the shield contributes nothing');
 
+    // FC-083 (SH-5, owner ruling): once per encounter. Re-activating inside the same (here: narrative) encounter is refused and spends
+    // no second charge; it becomes possible again only after the encounter ends (charges are not replenished by the end).
+    const refused = await InventoryEngine.toggleActivated(actor, 'shield-1');
+    assert.equal(refused.ok, false, 'same encounter: second activation refused');
+    assert.equal(shield.system.activated, false);
+    assert.equal(shield.system.charges.current, 4, 'refused activation spends no charge');
+    await InventoryEngine.endEncounter({ actors: [actor] });
+    assert.equal(shield.system.charges.current, 4, 'ending the encounter does not replenish charges');
     await InventoryEngine.toggleActivated(actor, 'shield-1');
-    assert.equal(shield.system.activated, true, 'reactivate: system.activated must flip true again');
+    assert.equal(shield.system.activated, true, 'reactivate (new encounter): system.activated must flip true again');
     assert.equal(shield.system.currentSR, 10, 'reactivate: currentSR must be set to the shield rating again');
     assert.equal(shield.system.charges.current, 3, 'reactivate: a second charge must be consumed, not the first re-applied');
     assert.equal(countShieldContributions(), 1, 'after reactivation, the shield contributes exactly once, not twice');

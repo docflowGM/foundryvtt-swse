@@ -326,6 +326,15 @@ export function actorHasArmorProficiencyForArmor(actor, armorOrSystem) {
   return actorHasArmorProficiencyForType(actor, required);
 }
 
+/** Published energy shield classes by Shield Rating (KOTOR Campaign Guide). Any other rating is not established. */
+function shieldClassFromRating(rating) {
+  const sr = Number(rating);
+  if (sr === 5 || sr === 10) return 'light';
+  if (sr === 15 || sr === 20) return 'medium';
+  if (sr >= 25) return 'heavy';
+  return '';
+}
+
 export function resolveArmorData(itemOrSystem = {}) {
   const system = unwrapDocument(itemOrSystem);
   const name = sourceName(itemOrSystem);
@@ -397,7 +406,20 @@ export function resolveArmorData(itemOrSystem = {}) {
     chargesCurrent,
     chargesMax,
     activated: !!(system?.activated || system?.active || currentSR > 0),
-    proficiencyRequired: String(system?.armorProficiencyRequired || (armorType === 'shield' ? '' : armorType) || '').toLowerCase(),
+    // FC-083 (SH-4): a shield's class is its stated class; with none stated it comes only from the published SR bands (5-10 light, 15-20 medium,
+    // 25+ heavy). A nonstandard rating gets NO inferred class ('unestablished'): a GM must record the class on the item (classSource 'gm-custom').
+    proficiencyRequired: (() => {
+      const stated = String(system?.armorProficiencyRequired || '').toLowerCase();
+      if (armorType !== 'shield') return String(stated || armorType || '').toLowerCase();
+      return stated || shieldClassFromRating(shieldRating);
+    })(),
+    classSource: (() => {
+      if (armorType !== 'shield') return 'armor-type';
+      const published = shieldClassFromRating(shieldRating);
+      const stated = String(system?.armorProficiencyRequired || '').toLowerCase();
+      if (stated) return published ? 'item' : 'gm-custom';
+      return published ? 'published-band' : 'unestablished';
+    })(),
     hasRequiredProficiency: system?.armorProficiency === true,
     features: system?.features ?? '',
     cost: toNumber(system?.cost ?? system?.value, 0),
