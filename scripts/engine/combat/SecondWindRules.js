@@ -77,6 +77,31 @@ export class SecondWindRules {
     return arr.find((c) => SecondWindRules.combatantMatchesActor(c, actor)) ?? null;
   }
 
+  /**
+   * Spend the rule-supplied Second Wind action cost through the V2 action-economy tracker (FC-085, P5C-RATCHET-AMEND-27). The action-economy modules
+   * are loaded here (combat layer) so the actor-engine orchestration gains no new upward dependency. No remaining action is refused in every
+   * enforcement mode (the prior contract); policy refusal of the spend is honored. Free/passive costs spend nothing.
+   * @returns {Promise<{ok:boolean, reason?:string, handle:object|null}>}
+   */
+  static async spendActionCost(actor, featRules = {}) {
+    const [{ ActionEconomyConsumption }, { ActionEconomyPersistence }, { ActionEngine }] = await Promise.all([
+      import('/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-consumption.js'),
+      import('/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-persistence.js'),
+      import('/systems/foundryvtt-swse/scripts/engine/combat/action/action-engine-v2.js')
+    ]);
+    const costType = ActionEconomyConsumption.normalizeActionType(getActionCost(featRules));
+    if (costType === 'free' || costType === 'passive') return { ok: true, handle: null };
+    if (costType !== 'reaction') {
+      const preview = ActionEngine.previewConsume(ActionEconomyPersistence.getTurnState(actor, game.combat.id), ActionEngine.costForActionType(costType));
+      if (preview?.allowed === false) return { ok: false, reason: `Cannot use Second Wind: no ${costType} action available`, handle: null };
+    }
+    const handle = await ActionEconomyConsumption.spend(actor, costType, { actionName: 'Second Wind', source: 'second-wind' });
+    if (!handle || handle.allowed === false || handle.permitted === false) {
+      return { ok: false, reason: `Cannot use Second Wind: the ${costType} action could not be spent`, handle: null };
+    }
+    return { ok: true, handle };
+  }
+
   static canUseSecondWind(actor, options = {}, featRules = {}) {
     const heroicLevel = Number(actor.system?.heroicLevel ?? actor.system?.level ?? 0);
     const isHeroic = actor.type === 'character' || heroicLevel > 0;

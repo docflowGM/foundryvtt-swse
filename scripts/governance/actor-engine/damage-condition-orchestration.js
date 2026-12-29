@@ -416,30 +416,12 @@ export async function applySecondWindImpl(engine, actor, options = {}) {
       // validateCombat:false (Force Revive) and out-of-combat use are unchanged and spend nothing.
       let actionSpend = null;
       if (options.validateCombat !== false && game.combat?.started && SecondWindRules.findActorCombatant(actor, game.combat)) {
-        const rawCost = String(secondWindFeatRules.actionCost ?? secondWindFeatRules.actionEconomy?.action ?? (secondWindFeatRules.freeAction ? 'free' : 'swift')).toLowerCase();
-        const { ActionEconomyConsumption } = await import('/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-consumption.js');
-        const costType = ActionEconomyConsumption.normalizeActionType(rawCost);
-        if (costType !== 'free' && costType !== 'passive') {
-          const [{ ActionEconomyPersistence }, { ActionEngine }] = await Promise.all([
-            import('/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-persistence.js'),
-            import('/systems/foundryvtt-swse/scripts/engine/combat/action/action-engine-v2.js')
-          ]);
-          if (costType !== 'reaction') {
-            // No action remaining is refused whatever the enforcement mode (the prior contract); policy modes govern only the spend below.
-            const preview = ActionEngine.previewConsume(ActionEconomyPersistence.getTurnState(actor, game.combat.id), ActionEngine.costForActionType(costType));
-            if (preview?.allowed === false) {
-              const reason = `Cannot use Second Wind: no ${costType} action available`;
-              SWSELogger.warn(`Second Wind attempt blocked for ${actor.name}: ${reason}`);
-              return { success: false, reason };
-            }
-          }
-          actionSpend = await ActionEconomyConsumption.spend(actor, costType, { actionName: 'Second Wind', source: 'second-wind' });
-          if (!actionSpend || actionSpend.allowed === false || actionSpend.permitted === false) {
-            const reason = `Cannot use Second Wind: the ${costType} action could not be spent`;
-            SWSELogger.warn(`Second Wind attempt blocked for ${actor.name}: ${reason}`);
-            return { success: false, reason };
-          }
+        const spent = await SecondWindRules.spendActionCost(actor, secondWindFeatRules);
+        if (!spent.ok) {
+          SWSELogger.warn(`Second Wind attempt blocked for ${actor.name}: ${spent.reason}`);
+          return { success: false, reason: spent.reason };
         }
+        actionSpend = spent.handle;
       }
 
       // Batch update: HP restoration + use consumption + optional condition improvement + action grants

@@ -8,8 +8,8 @@ Owner-approved 2026-12-29 (code-owner review and governance label are applied se
 ## Approved files (exactly two)
 | File | Old hash | New hash |
 |---|---|---|
-| `scripts/engine/combat/SecondWindRules.js` | `ed274c7afe231c4a77b627efc8cd06842fa0d370efa9af6b784180d1b3b17c28` (baseline, no earlier exception) | `122adcac975b783cfe39258bd176dfa90404ea9a3d5a36862ae1757b29ffa340` |
-| `scripts/governance/actor-engine/damage-condition-orchestration.js` | `fe0288695d9240ccfab10c9e6c1ea33c8ccbd20fb385370e71e23aac9267d0e7` (AMEND-10) | `c5314d0bf60f9fc217d2dfe6a0aa373c2039603816a9863b6c96898e269c3fc4` |
+| `scripts/engine/combat/SecondWindRules.js` | `ed274c7afe231c4a77b627efc8cd06842fa0d370efa9af6b784180d1b3b17c28` (baseline, no earlier exception) | `e9a4fdfc843e2fa5c8dfdea176ccf45d7951ee97b9fff26e7855f1e7da82e11e` |
+| `scripts/governance/actor-engine/damage-condition-orchestration.js` | `fe0288695d9240ccfab10c9e6c1ea33c8ccbd20fb385370e71e23aac9267d0e7` (AMEND-10) | `b7493aa9ec837df37821a758c6787b7663780224db0bcd81493d1647f5e46032` |
 
 Manifest entries: `P5C-RATCHET-AMEND-27`, `previousApprovalRef` `baseline` / `P5C-RATCHET-AMEND-10`. Id 27 was unclaimed on origin when checked. Governance edits are limited to the two exception entries, the amendment record section, and the `APPROVED_AMENDMENTS` list in `tests/phase-5c-ratchet-protected-contracts.test.mjs` (expected to conflict trivially with PR 1333 / AMEND-26 and be resolved by keeping both).
 

@@ -263,7 +263,7 @@
     },
     {
       "path": "scripts/engine/combat/SecondWindRules.js",
-      "sha256": "122adcac975b783cfe39258bd176dfa90404ea9a3d5a36862ae1757b29ffa340",
+      "sha256": "e9a4fdfc843e2fa5c8dfdea176ccf45d7951ee97b9fff26e7855f1e7da82e11e",
       "approvalRef": "P5C-RATCHET-AMEND-27",
       "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
       "previousApprovalRef": "baseline",
@@ -271,7 +271,7 @@
     },
     {
       "path": "scripts/governance/actor-engine/damage-condition-orchestration.js",
-      "sha256": "c5314d0bf60f9fc217d2dfe6a0aa373c2039603816a9863b6c96898e269c3fc4",
+      "sha256": "b7493aa9ec837df37821a758c6787b7663780224db0bcd81493d1647f5e46032",
       "approvalRef": "P5C-RATCHET-AMEND-27",
       "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
       "previousApprovalRef": "P5C-RATCHET-AMEND-10",
