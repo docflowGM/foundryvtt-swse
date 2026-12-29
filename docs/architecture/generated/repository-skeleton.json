@@ -1,4 +1,4 @@
-{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"a7478a83663cfe10451d67ce74315846bdee50d815532e975dbe1d99686880fe","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8951,"directories":688,"bytes":413330344},
+{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"97d135a5f7207b5dd44198fd4315b73ee7b215291ca0b3e00d13adf5e38ce265","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":8952,"directories":688,"bytes":413335883},
 "files": [
 [".eslintrc.json",7823,"file","100644","231f59842bf0f86f61e3011c25d581fba9e3b376","repo-config","data","unreferenced"],
 [".gitattributes",1744,"file","100644","926d27fcd6d099e80dc94335a5e9c931543dfcc6","repo-config","configuration","unreferenced"],
@@ -7833,6 +7833,7 @@
 ["tests/progression-interaction-lifecycle.test.mjs",17030,"file","100644","21abf4d352d4586edc67a63abb9a5826e170c596","progression","test","test-file"],
 ["tests/progression-intro-datapad-containment.test.mjs",5033,"file","100644","483f2ca762b8be0cda9fbcb5fbd7b0b032b8370c","progression","test","test-file"],
 ["tests/progression-language-search-folded.test.mjs",4439,"file","100644","f1362fd3d94fc426b387f34083be9b8621aa8af7","progression","test","test-file"],
+["tests/progression-levelup-draft-persistence.test.mjs",5539,"file","100644","854d2f04822f56275531d61dd34fc0c459434734","progression","test","test-file"],
 ["tests/progression-mandatory-step-lifecycle.test.mjs",9292,"file","100644","79c4fa433f2effa1ffc907dc80a0ef77714fc37e","progression","test","test-file"],
 ["tests/progression-mentor-nonblocking.test.mjs",30020,"file","100644","517b4395dd9a1e68ebe5a1e11577d4783fdfe850","progression","test","test-file"],
 ["tests/progression-mentor-portrait-fit.test.mjs",2513,"file","100644","8bb7735b0934402cc0f5c07bf4013c6d54c94cee","mentor-suggestion","test","test-file"],
@@ -8953,7 +8954,7 @@
 ["tools/weapon-damage-packet-smoke-test.mjs",10240,"file","100644","af2cfab098bd4c1758968cc952211c687a261306","combat","tool","node-tool"]
 ],
 "directories": [
-["",8951,413330344],
+["",8952,413335883],
 [".github",8,46077],
 [".github/workflows",7,43008],
 ["Config",2,1436],
@@ -9586,7 +9587,7 @@
 ["templates/v2",16,15043],
 ["templates/v2/npc",16,15043],
 ["templates/v2/npc/panels",12,11056],
-["tests",1381,13299557],
+["tests",1382,13305096],
 ["tests/contract-gap-specs",11,45468],
 ["tests/fixtures",16,260155],
 ["tests/fixtures/skill-engine",1,2433],
