@@ -95,3 +95,6 @@ Order is unchanged from your sheet `post-1294/foundry-probe-sheet-new6-wp41.md`:
 
 ## Addendum 2026-12-29 (after wave 20 merges through main c568240e)
 Totals recomputed from `reconciliation-ledger.json`: RESOLVED_LIVE 0, RESOLVED_OFFLINE 51, PARTIALLY_RESOLVED 10, OPEN 1 (FC-001, implementation is unmerged PR #1333), BLOCKED 59, UNPROVEN 2 (FC-034, FC-099), INTENTIONALLY_DEFERRED 23 = 146. Baseline above (39/5/21/55/3/23) is preserved as the earlier state. All 12 newly resolved rows have offline tests only; none is live-certified. FC-063 remains blocked on WP-23 (PR #1302 does not resolve it).
+
+## Addendum 2026-12-29 (after PR 1333 merged as 828177d7)
+FC-001 moves OPEN to RESOLVED_OFFLINE (merge 828177d7; 17 production-handler tests pass in CI). FC-028 and FC-144 stay PARTIALLY_RESOLVED; PR 1337 (50a949b8) adds the droid builder D5/D6 work and the follow-up record in `droid-size-followup-fc028-fc144.md` section 6. Totals recomputed from `reconciliation-ledger.json`: RESOLVED_LIVE 0, RESOLVED_OFFLINE 52, PARTIALLY_RESOLVED 10, OPEN 0, BLOCKED 59, UNPROVEN 2, INTENTIONALLY_DEFERRED 23 = 146. Open PRs not counted: 1336 (D7/D8), 1339 (Store launcher), 1340 (AMEND-27), 1341 (AMEND-29). Nothing is live-certified.
