@@ -144,7 +144,7 @@ domain('droids', 'Droids and customization', 'DRD', [
 ]);
 
 domain('commerce', 'Store and trade', 'STO', [
-  fn('browse', 'Browse the store', 'player', 'ui/shell/StoreSurfaceController.js', ['cmd-store', 'store-hot-deal-open', 'store-splash-continue', 'store-build-from-scratch', 'store-load-more', 'store-retry', 'standalone-store-retry', 'category-nav', 'family-nav', 'subcategory-nav', 'clear-filters', 'expand-product', 'show-browse', 'show-history', 'detail-back', 'detail-customize-item', 'detail-save-for-later']),
+  fn('browse', 'Browse the store', 'player', 'ui/shell/StoreSurfaceController.js', ['cmd-store', 'store-hot-deal-open', 'store-splash-continue', 'store-build-from-scratch', 'store-load-more', 'store-retry', 'choose-purchaser', 'standalone-store-retry', 'category-nav', 'family-nav', 'subcategory-nav', 'clear-filters', 'expand-product', 'show-browse', 'show-history', 'detail-back', 'detail-customize-item', 'detail-save-for-later']),
   fn('buy', 'Fill a cart and check out', 'player', 'engine/store/transaction-engine.js', ['add-to-cart', 'detail-add-to-cart', 'remove-from-cart', 'remove-cart-row', 'clear-cart', 'view-cart', 'return-to-cart', 'proceed-checkout', 'confirm-checkout']),
   fn('sell', 'Sell an item', 'player', 'engine/store/resale-service.js', 'sell-item'),
   fn('approve', 'Approve, price or refuse store requests', 'gm', 'ui/shell/gm/GMApprovalOperationsService.js', ['approval-*', 'select-approval', '*-sale-request', 'approve-custom', 'deny-custom', 'accept-pending', 'deny-pending', 'set-amount-pending', 'edit-approval', 'preview-approval']),
