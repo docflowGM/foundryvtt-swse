@@ -55,6 +55,53 @@ export class SecondWindRules {
     };
   }
 
+  /**
+   * Does this combatant represent this actor? Identity-aware for unlinked (synthetic) tokens: a token actor matches only its own
+   * combatant (by token id), never another token of the same base actor. A linked or sidebar actor matches by actor id, except for
+   * combatants whose token is explicitly unlinked (those are separate synthetic actors).
+   */
+  static combatantMatchesActor(combatant, actor) {
+    if (!combatant || !actor) return false;
+    if (combatant.actor === actor) return true;
+    const actorTokenId = actor.isToken ? (actor.token?.id ?? actor.parent?.id ?? null) : null;
+    if (actorTokenId) return (combatant.tokenId ?? combatant.token?.id) === actorTokenId;
+    const cActorId = combatant.actor?.id ?? combatant.actor?._id ?? combatant.actorId;
+    if (!cActorId || cActorId !== actor.id) return false;
+    return combatant.token?.actorLink !== false && combatant.actor?.isToken !== true;
+  }
+
+  static findActorCombatant(actor, combat = game?.combat) {
+    const list = combat?.combatants;
+    if (!actor || !list) return null;
+    const arr = Array.isArray(list) ? list : (typeof list.find === 'function' && typeof list.filter === 'function' ? list.filter(() => true) : Array.from(list));
+    return arr.find((c) => SecondWindRules.combatantMatchesActor(c, actor)) ?? null;
+  }
+
+  /**
+   * Spend the rule-supplied Second Wind action cost through the V2 action-economy tracker (FC-085, P5C-RATCHET-AMEND-27). The action-economy modules
+   * are loaded here (combat layer) so the actor-engine orchestration gains no new upward dependency. No remaining action is refused in every
+   * enforcement mode (the prior contract); policy refusal of the spend is honored. Free/passive costs spend nothing.
+   * @returns {Promise<{ok:boolean, reason?:string, handle:object|null}>}
+   */
+  static async spendActionCost(actor, featRules = {}) {
+    const [{ ActionEconomyConsumption }, { ActionEconomyPersistence }, { ActionEngine }] = await Promise.all([
+      import('/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-consumption.js'),
+      import('/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-persistence.js'),
+      import('/systems/foundryvtt-swse/scripts/engine/combat/action/action-engine-v2.js')
+    ]);
+    const costType = ActionEconomyConsumption.normalizeActionType(getActionCost(featRules));
+    if (costType === 'free' || costType === 'passive') return { ok: true, handle: null };
+    if (costType !== 'reaction') {
+      const preview = ActionEngine.previewConsume(ActionEconomyPersistence.getTurnState(actor, game.combat.id), ActionEngine.costForActionType(costType));
+      if (preview?.allowed === false) return { ok: false, reason: `Cannot use Second Wind: no ${costType} action available`, handle: null };
+    }
+    const handle = await ActionEconomyConsumption.spend(actor, costType, { actionName: 'Second Wind', source: 'second-wind' });
+    if (!handle || handle.allowed === false || handle.permitted === false) {
+      return { ok: false, reason: `Cannot use Second Wind: the ${costType} action could not be spent`, handle: null };
+    }
+    return { ok: true, handle };
+  }
+
   static canUseSecondWind(actor, options = {}, featRules = {}) {
     const heroicLevel = Number(actor.system?.heroicLevel ?? actor.system?.level ?? 0);
     const isHeroic = actor.type === 'character' || heroicLevel > 0;
@@ -80,14 +127,23 @@ export class SecondWindRules {
       return { allowed: false, reason: `Second Wind can only be used ${encounterUseCap} time${encounterUseCap === 1 ? '' : 's'} per encounter` };
     }
 
-    if (options.validateCombat !== false) {
-      const inCombat = game.combat?.combatants.some(c => c.actor?.id === actor.id);
-      if (inCombat) {
-        const combatant = game.combat.combatants.find(c => c.actor?.id === actor.id);
+    // FC-085 (P5C-RATCHET-AMEND-27): in a started combat Second Wind is a swift action taken on the character's OWN turn. The old
+    // old per-combatant swift-resource read is removed (nothing ever set it, so every in-combat use was refused); action availability and cost
+    // are enforced by the V2 action-economy tracker in applySecondWindImpl. Out of combat and validateCombat:false are unchanged.
+    if (options.validateCombat !== false && game.combat?.started) {
+      const mine = SecondWindRules.findActorCombatant(actor, game.combat);
+      if (mine) {
         const actionCost = getActionCost(featRules);
         const swiftActions = Math.max(0, Number(featRules.swiftActions ?? featRules.actionEconomy?.swiftActions ?? (actionCost === 'swift' ? 1 : 0)) || 0);
-        if (actionCost === 'swift' && swiftActions > 0 && !combatant?.resources?.swift) {
-          return { allowed: false, reason: 'Cannot use Second Wind: no swift action available' };
+        // A free-cost Second Wind (Fast Surge: "On your turn") is still taken on the character's own turn, but spends no action.
+        if ((actionCost === 'swift' && swiftActions > 0) || actionCost === 'free') {
+          const current = game.combat.combatant ?? null;
+          if (!current) {
+            return { allowed: false, reason: 'Second Wind cannot be taken while no combatant has the current turn' };
+          }
+          if (!SecondWindRules.combatantMatchesActor(current, actor)) {
+            return { allowed: false, reason: 'Second Wind can only be taken on your own turn in combat' };
+          }
         }
       }
     }

@@ -1,6 +1,6 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `9c0b0af5f3286105…` → `8ad988ac84d5f876…`
+Previous source tree `8ad988ac84d5f876…` → `fde84a72a0542a7d…`
 
 | Change | Count |
 |---|---:|
@@ -14,40 +14,40 @@ Previous source tree `9c0b0af5f3286105…` → `8ad988ac84d5f876…`
 
 ## Files added
 
-- `tests/d8-unfinished-features-hidden.test.mjs`
-- `tests/frameless-sheet-minimize.test.mjs`
+- `docs/audits/proposed-p5c-ratchet-amendment-27.md`
+- `tests/fc085-second-wind-swift-action.test.mjs`
 
 ## Files modified
 
+- `data/audits/architecture-census/implementation/feat-mechanical-matrix.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `docs/audits/functional-coverage/consolidated-report.md`
-- `docs/audits/functional-coverage/entry-point-inventory.md`
+- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
 - `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/vehicles.md`
+- `docs/audits/functional-coverage/lifecycle-traces/progression.md`
+- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/commands/command-help.js`
-- `scripts/sheets/v2/actor-sheet-base.js`
-- `styles/system/gm-datapad-phases.css`
-- `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs`
-- `tests/command-parser-dispatch.test.mjs`
-- `tests/vehicle-sheet-presentation.test.mjs`
-- `tools/functional-coverage/catalog.mjs`
+- `docs/audits/swse-rules-decisions-pending.md`
+- `scripts/engine/combat/SecondWindRules.js`
+- `scripts/governance/actor-engine/damage-condition-orchestration.js`
+- `tests/feat-b4-second-wind-family.test.mjs`
+- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
 
 ## Dependency edges added
 
-- `tests/d8-unfinished-features-hidden.test.mjs -> scripts/scene-controls/api.js [import:dynamic]`
-- `tests/d8-unfinished-features-hidden.test.mjs -> scripts/scene-controls/api.js [test-import]`
-- `tests/d8-unfinished-features-hidden.test.mjs -> scripts/scene-controls/init.js [import:dynamic]`
-- `tests/d8-unfinished-features-hidden.test.mjs -> scripts/scene-controls/init.js [test-import]`
-- `tests/d8-unfinished-features-hidden.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/d8-unfinished-features-hidden.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/d8-unfinished-features-hidden.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/d8-unfinished-features-hidden.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/frameless-sheet-minimize.test.mjs -> scripts/sheets/v2/actor-sheet-base.js [import:dynamic]`
-- `tests/frameless-sheet-minimize.test.mjs -> scripts/sheets/v2/actor-sheet-base.js [test-import]`
-- `tests/frameless-sheet-minimize.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/frameless-sheet-minimize.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/frameless-sheet-minimize.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/frameless-sheet-minimize.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-27.md [source-string-reference]`
+- `scripts/engine/combat/SecondWindRules.js -> scripts/engine/combat/action/action-economy-consumption.js [import:dynamic]`
+- `scripts/engine/combat/SecondWindRules.js -> scripts/engine/combat/action/action-economy-persistence.js [import:dynamic]`
+- `scripts/engine/combat/SecondWindRules.js -> scripts/engine/combat/action/action-engine-v2.js [import:dynamic]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> scripts/engine/combat/SecondWindRules.js [import:dynamic]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> scripts/engine/combat/SecondWindRules.js [test-import]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> scripts/engine/system/HouseRuleService.js [import:dynamic]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> scripts/engine/system/HouseRuleService.js [test-import]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
 
