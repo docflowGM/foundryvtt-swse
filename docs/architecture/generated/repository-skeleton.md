@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `70758704deed34c421b58814ff7d8174d27686b33eced84166259627efd85df2`
-- Tracked files: **8956**; directories: **688**; graph nodes: **8725**; graph edges: **31762**
+- Source tree digest: `c600afa1b0aa249b7b09f78eeb0e5978b472ecc2b646c90dbe68218320727abc`
+- Tracked files: **8961**; directories: **688**; graph nodes: **8730**; graph edges: **31794**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2273 |
+| `scripts` | 2274 |
 | `docs` | 1732 |
-| `tests` | 1384 |
+| `tests` | 1388 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -36,7 +36,7 @@
 | vehicles | 779 |
 | progression | 614 |
 | mentor-suggestion | 561 |
-| combat | 481 |
+| combat | 482 |
 | droids | 472 |
 | talents | 467 |
 | ui-shell | 445 |
@@ -53,7 +53,7 @@
 | customization | 181 |
 | documentation | 179 |
 | skills | 140 |
-| classes | 131 |
+| classes | 132 |
 | abilities-effects | 126 |
 | infrastructure | 119 |
 | assets | 110 |
@@ -62,11 +62,11 @@
 | compendium-packs | 77 |
 | data-registries | 75 |
 | testing | 73 |
+| rolls | 49 |
 | houserules | 48 |
-| rolls | 48 |
 | migration | 32 |
 | localization | 25 |
-| chat | 21 |
+| chat | 23 |
 | repo-config | 18 |
 | compat-patches | 16 |
 | settings-config | 12 |
@@ -204,7 +204,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2273)
+scripts/  (2274)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -235,7 +235,7 @@ scripts/  (2273)
   assets/  (1)
   audit/  (2)
   build/  (11)
-  chat/  (8)
+  chat/  (9)
   combat/  (17)
     rolls/  (6)
     systems/  (2)
@@ -468,7 +468,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1384)
+tests/  (1388)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
