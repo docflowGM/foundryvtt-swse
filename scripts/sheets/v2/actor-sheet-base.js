@@ -30,6 +30,7 @@ import { mutateAndRepaint } from "/systems/foundryvtt-swse/scripts/ui/shell/muta
 import { ShellRouter } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellRouter.js";
 import { mentorSurfaceRoutePatch } from "/systems/foundryvtt-swse/scripts/ui/shell/surface-route-patches.js";
 import { ThemeResolutionService } from "/systems/foundryvtt-swse/scripts/ui/theme/theme-resolution-service.js";
+import { evaluateNpcProgressionEntryPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -986,6 +987,16 @@ export class SWSEV2ActorSheetBase extends
         if (routeId === 'customization' && surfaceOptions.bayMode === 'shipyard' && this.actor?.type === 'vehicle') {
           await this._openShipyardForAsset(this.actor, { source: 'vehicle-home', contextMode: surfaceOptions.contextMode || 'modifyExisting' });
           return;
+        }
+        // FC-052: an NPC's creation/advancement track comes from the single NPC entry resolver, never from the tile. A blocked NPC is
+        // routed to the NPC level-up entry / Legal Review instead of opening the heroic character lane.
+        if (this.actor?.type === 'npc' && (routeId === 'chargen' || routeId === 'progression')) {
+          const npcEntry = await evaluateNpcProgressionEntryPort(this.actor, surfaceOptions);
+          if (npcEntry?.blocked) return;
+          if (npcEntry) {
+            surfaceOptions.npcEntryResolved = true;
+            if (npcEntry.subtype) surfaceOptions.subtype = npcEntry.subtype;
+          }
         }
         homeRoot.querySelectorAll('.swse-app-tile--launching').forEach(tile => tile.classList.remove('swse-app-tile--launching'));
         el.classList.add('swse-app-tile--launching');

@@ -628,3 +628,85 @@ export function buildNpcProfileReconciliationPatch(actor, { addedClassItems = []
   }
   return patch;
 }
+
+/**
+ * Resolve which progression track an NPC enters. Authority order: explicit caller subtype, then the NPC profile (explicit
+ * npcProfile, dependent relationships, embedded class records). There is NO silent fallback: an NPC whose identity is ambiguous,
+ * or whose declared identity contradicts its class records, resolves to `{ subtype: null, reason }` and the caller must stop and
+ * ask the GM (statblock NPCs are converted explicitly through the NPC level-up entry, never reinterpreted here).
+ * Pure. @returns {{subtype: string|null, reason: string|null, conflicts: Array}|null} null for non-NPCs
+ */
+export function resolveNpcProgressionSubtype(actor, options = {}) {
+  if (actor?.type !== 'npc') return null;
+
+  let profile = null;
+  try { profile = getNpcProfileState(actor); } catch { profile = null; }
+  const conflicts = profile?.identityConflicts ?? [];
+  const explicit = options?.subtype && !['imported-statblock', 'standard'].includes(options.subtype)
+    ? options.subtype
+    : null;
+  if (conflicts.length && !explicit) return { subtype: null, reason: 'identity-conflict', conflicts };
+  if (explicit) return { subtype: explicit, reason: null, conflicts };
+
+  const kind = profile?.kind;
+  const legalProfile = profile?.legalProfile;
+
+  if (kind === 'beast' || legalProfile === 'beast') return { subtype: 'beast', reason: null, conflicts };
+  if (kind === 'mount' || legalProfile === 'mount') return { subtype: 'mount', reason: null, conflicts };
+  if (kind === 'follower' || legalProfile === 'follower') return { subtype: 'follower', reason: null, conflicts };
+  if (kind === 'minion' || kind === 'privateer' || legalProfile === 'minion') {
+    return { subtype: kind === 'privateer' ? 'privateer' : 'minion', reason: null, conflicts };
+  }
+  if (kind === 'nonheroic' || legalProfile === 'nonheroic') return { subtype: 'nonheroic', reason: null, conflicts };
+  if (kind === 'heroic' || legalProfile === 'heroic') return { subtype: 'heroic', reason: null, conflicts };
+  if (profile?.imported || legalProfile === 'imported-statblock') {
+    return { subtype: null, reason: 'statblock-conversion-required', conflicts };
+  }
+  return { subtype: null, reason: 'identity-ambiguous', conflicts };
+}
+
+/** Progression subtypes that resolve to the `npc` document type (mirrors ProgressionDocumentTargetPolicy; verified by test). */
+const NPC_DOCUMENT_SUBTYPES = new Set(['npc', 'nonheroic', 'beast', 'follower', 'heroic', 'minion', 'privateer', 'mount', 'companion', 'imported-statblock']);
+
+/**
+ * The ONE decision for "may this NPC enter progression, and on which track". Every entry (launchProgression, the holopad Home
+ * tile via ShellSurfaceRegistry) consumes it, so an NPC can never be sent down the heroic character (`actor`) lane and only fail
+ * at finalization. Pure: no notifications, no windows.
+ *
+ * @returns {{applicable:boolean, blocked:boolean, stage:string|null, reason:string|null, message:string, conflicts:Array, subtype:string|null, opensNpcEntry:boolean}}
+ */
+export function resolveNpcProgressionEntry(actor, ctx = {}) {
+  const base = { applicable: true, blocked: false, stage: null, reason: null, message: '', conflicts: [], subtype: null, opensNpcEntry: false };
+  if (actor?.type !== 'npc') return { ...base, applicable: false };
+
+  const guard = evaluateNpcProgressionGuard(actor, ctx);
+  if (guard.blocked) {
+    return {
+      ...base, blocked: true, stage: 'guard', reason: guard.reason, message: guard.message, conflicts: guard.conflicts ?? [],
+      opensNpcEntry: guard.reason === 'statblock-conversion-required'
+    };
+  }
+
+  const resolution = resolveNpcProgressionSubtype(actor, { subtype: ctx.subtype });
+  if (!resolution.subtype) {
+    const message = resolution.reason === 'identity-conflict'
+      ? `NPC progression blocked: ${resolution.conflicts.map(c => c.message).join(' ')} Resolve this in NPC Legal Review & Repair first.`
+      : resolution.reason === 'statblock-conversion-required'
+        ? 'This is an imported statblock NPC. Its published values stay authoritative until you explicitly convert it to calculated progression from the NPC level-up dialog.'
+        : 'This NPC has no established heroic/nonheroic identity. Choose Heroic or Nonheroic from the NPC level-up dialog.';
+    return {
+      ...base, blocked: true, stage: 'identity', reason: resolution.reason, message, conflicts: resolution.conflicts,
+      opensNpcEntry: resolution.reason !== 'identity-conflict'
+    };
+  }
+
+  // Document-type check at ENTRY (FC-052): an NPC document may only enter a track that finalizes onto the NPC document type.
+  if (!NPC_DOCUMENT_SUBTYPES.has(resolution.subtype)) {
+    return {
+      ...base, blocked: true, stage: 'document-type', reason: 'document-type-mismatch', subtype: resolution.subtype,
+      message: `NPC progression blocked: the "${resolution.subtype}" track does not create an NPC. Use the NPC creation or NPC level-up route.`
+    };
+  }
+
+  return { ...base, subtype: resolution.subtype, conflicts: resolution.conflicts };
+}

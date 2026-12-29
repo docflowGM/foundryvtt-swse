@@ -18,6 +18,35 @@ export function sheetSurfaceRedrawsOnHolonetSync(surfaceId, syncData = {}) {
   return false;
 }
 
+/** Actor sheet shell surfaces that show data of the owner's other actors (followers) or the owner's own derived state. */
+const SHEET_ACTOR_SURFACES = new Set(['allies', 'mentor']);
+
+/**
+ * FC-108: Allies and Mentor repaint when an actor update can change what they show.
+ * `relation` is 'self' (the sheet's own actor) or 'related' (a follower/minion/beast assigned to it); unrelated actors never repaint.
+ * Flag-only changes count for Allies (follower slots, assignments live in flags); cosmetic-free diffs do not.
+ */
+export function sheetSurfaceRedrawsOnActorUpdate(surfaceId, changes = {}, relation = 'unrelated') {
+  if (!SHEET_ACTOR_SURFACES.has(surfaceId)) return false;
+  if (relation !== 'self' && relation !== 'related') return false;
+  if (!changes || typeof changes !== 'object') return false;
+  const has = (v) => v && typeof v === 'object' && Object.keys(v).length > 0;
+  if (surfaceId === 'mentor') return relation === 'self' && (has(changes.system) || has(changes.flags));
+  return has(changes.system) || has(changes.flags) || 'name' in changes || 'img' in changes;
+}
+
+/** Is `updated` this owner's own actor, or an ally assigned to it (follower slot, assigned ally, beast owner)? */
+export function actorUpdateRelation(owner, updated) {
+  if (!owner?.id || !updated?.id) return 'unrelated';
+  if (owner.id === updated.id) return 'self';
+  const NS = 'foundryvtt-swse';
+  const f = updated.flags?.[NS] ?? {};
+  if (f.assignedAllyOwnerId === owner.id || f.beast?.ownerId === owner.id || updated.system?.npcProfile?.owner?.actorId === owner.id) return 'related';
+  const slots = owner.flags?.[NS]?.followerSlots;
+  if (Array.isArray(slots) && slots.some((s) => s && (s.actorId === updated.id || s.id === updated.id))) return 'related';
+  return 'unrelated';
+}
+
 /** GM Datapad pages that show holonet-delivered records (new requests, approvals). */
 const DATAPAD_HOLONET_PAGES = new Set(['home', 'approvals']);
 /** GM Datapad pages that show actor values (hit points, credits). */

@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `6359fb278781e6291b792467f2b7179e15fa5aa49047f516bc386e5700421958`
-- Tracked files: **8954**; directories: **688**; graph nodes: **8723**; graph edges: **31744**
+- Source tree digest: `53adf35f15059111c2497bab9c5f88dfc460b865cafe987ea15feefdc49c4e71`
+- Tracked files: **8952**; directories: **688**; graph nodes: **8721**; graph edges: **31740**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -12,9 +12,9 @@
 | `scripts` | 2273 |
 | `docs` | 1732 |
 | `tests` | 1382 |
-| `data` | 1116 |
+| `data` | 1115 |
 | `assets` | 929 |
-| `tools` | 627 |
+| `tools` | 626 |
 | `templates` | 515 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -37,12 +37,12 @@
 | progression | 613 |
 | mentor-suggestion | 561 |
 | combat | 481 |
-| droids | 472 |
+| droids | 469 |
 | talents | 467 |
 | ui-shell | 445 |
 | equipment | 395 |
 | force | 355 |
-| npc-followers | 351 |
+| npc-followers | 352 |
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
@@ -107,15 +107,15 @@ assets/  (929)
 build/  (12)
   vehicle-phase4b/  (12)
     sources/  (12)
-data/  (1116)
+data/  (1115)
   archetypes/  (6)
   armor/  (3)
   assets/  (1)
   audit/  (1)
-  audits/  (704)
+  audits/  (703)
     archetype-phase-11-2/  (8)
     architecture-census/  (141)
-    droids/  (129)
+    droids/  (128)
     feat-scope/  (2)
     frozen/  (1)
     phase-5c-ratchet/  (5)
@@ -476,7 +476,7 @@ tests/  (1382)
   helpers/  (37)
     foundry-shim/  (8)
   skill-engine-specs/  (1)
-tools/  (627)
+tools/  (626)
   architecture-census/  (25)
   architecture-context/  (10)
   assets/  (1)
