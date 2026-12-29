@@ -127,7 +127,7 @@ export function applyInitialInstallationToPlan(mutationPlan, { actor = null, see
  */
 export function resolveFollowerDroidInstallation(follower, droidConfig = {}) {
   const draft = resolveFollowerDroidSystems(droidConfig);
-  const installation = requireInitialDroidInstallation({ actor: follower, seed: follower?.id, droidSystems: draft, size: droidConfig?.size || 'medium' });
+  const installation = requireInitialDroidInstallation({ actor: follower, seed: follower?.id, droidSystems: draft, size: droidConfig?.size ?? '' });
   return {
     draft,
     droidSystems: installation.droidSystems,
