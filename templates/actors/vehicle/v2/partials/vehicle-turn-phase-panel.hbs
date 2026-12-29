@@ -21,8 +21,8 @@
     </div>
 
     <div class="swse-vehicle-panel-actions">
-      <button type="button" class="swse-v2-btn" data-action="advance-phase">{{localize "SWSE.ActorUI.AdvancePhase"}}</button>
-      <button type="button" class="swse-v2-btn" data-action="reset-turn">{{localize "SWSE.ActorUI.StartResetTurn"}}</button>
+      <button type="button" class="swse-v2-btn{{#unless panel.enabled}} is-rule-off{{/unless}}" data-action="advance-phase"{{#unless panel.enabled}} aria-disabled="true" title="{{localize "SWSE.ActorUI.OptionalHouseRuleHint"}}"{{/unless}}>{{localize "SWSE.ActorUI.AdvancePhase"}}</button>
+      <button type="button" class="swse-v2-btn{{#unless panel.enabled}} is-rule-off{{/unless}}" data-action="reset-turn"{{#unless panel.enabled}} aria-disabled="true" title="{{localize "SWSE.ActorUI.OptionalHouseRuleHint"}}"{{/unless}}>{{localize "SWSE.ActorUI.StartResetTurn"}}</button>
     </div>
   </div>
 </section>

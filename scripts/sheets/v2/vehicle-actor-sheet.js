@@ -37,6 +37,7 @@ import { EnhancedEngineer } from "/systems/foundryvtt-swse/scripts/engine/combat
 import { EnhancedPilot } from "/systems/foundryvtt-swse/scripts/engine/combat/starship/enhanced-pilot.js";
 import { EnhancedCommander } from "/systems/foundryvtt-swse/scripts/engine/combat/starship/enhanced-commander.js";
 import { VehicleTurnController } from "/systems/foundryvtt-swse/scripts/engine/combat/starship/vehicle-turn-controller.js";
+import { bindVehicleRuleControls } from "/systems/foundryvtt-swse/scripts/sheets/v2/vehicle-sheet/vehicle-rule-controls.js";
 import { SWSEV2ActorSheetBase } from "/systems/foundryvtt-swse/scripts/sheets/v2/actor-sheet-base.js";
 import { activateBrowseInspect } from "/systems/foundryvtt-swse/scripts/sheets/v2/shared/browse-inspect-ui.js";
 import { applyVehicleTabSemantics, tabKeyAfter } from "/systems/foundryvtt-swse/scripts/sheets/v2/vehicle-sheet/vehicle-tab-navigation.js";
@@ -343,7 +344,11 @@ export class SWSEV2VehicleSheet extends SWSEV2ActorSheetBase {
   }
 
   _requestedVehicleTab() {
-    const requested = this._shellSurfaceOptions?.tab || this.shellSurfaceOptions?.tab;
+    const shellTab = this._shellSurfaceOptions?.tab || this.shellSurfaceOptions?.tab;
+    // A new shell-requested tab wins once; afterwards the user's open tab survives redraws.
+    const shellTabIsNew = shellTab && shellTab !== this._vehicleShellTabSeen;
+    if (shellTabIsNew) this._vehicleShellTabSeen = shellTab;
+    const requested = shellTabIsNew ? shellTab : (this._vehicleActiveTab || shellTab);
     return typeof requested === 'string' && requested.trim() ? requested.trim() : 'overview';
   }
 
@@ -353,6 +358,8 @@ export class SWSEV2VehicleSheet extends SWSEV2ActorSheetBase {
     const hasRequestedTab = [...root.querySelectorAll('.sheet-content .tab')]
       .some(tab => tab.dataset?.tab === requested);
     const target = hasRequestedTab ? requested : 'overview';
+    // Remember the open tab so a redraw (e.g. after a rule control click) keeps it.
+    this._vehicleActiveTab = target;
 
     root.querySelectorAll('.sheet-tabs .item').forEach(button => {
       button.classList.toggle('active', button.dataset?.tab === target);
@@ -540,72 +547,37 @@ export class SWSEV2VehicleSheet extends SWSEV2ActorSheetBase {
       }, { signal });
     });
 
-    root.querySelectorAll('[data-action="repair-subsystem"]').forEach(btn => {
-      btn.addEventListener('click', async (ev) => {
-        ev.preventDefault();
-        const subsystem = ev.currentTarget?.dataset?.subsystem;
-        if (!subsystem || !this.actor) return;
-        await SubsystemEngine.repairSubsystem(this.actor, subsystem);
-      }, { signal });
-    });
-
-    root.querySelectorAll('[data-action="shield-focus"]').forEach(btn => {
-      btn.addEventListener('click', async (ev) => {
-        ev.preventDefault();
-        const zone = ev.currentTarget?.dataset?.zone;
-        if (!zone || !this.actor) return;
-        await EnhancedShields.focusShields(this.actor, zone);
-      }, { signal });
-    });
-
-    root.querySelector('[data-action="shield-equalize"]')?.addEventListener('click', async (ev) => {
-      ev.preventDefault();
-      if (!this.actor) return;
-      await EnhancedShields.equalizeShields(this.actor);
-    }, { signal });
-
-    root.querySelectorAll('[data-action="power-adjust"]').forEach(btn => {
-      btn.addEventListener('click', async (ev) => {
-        ev.preventDefault();
-        const system = ev.currentTarget?.dataset?.system;
-        const direction = ev.currentTarget?.dataset?.direction;
-        if (!system || !direction || !this.actor) return;
-        const allocation = EnhancedEngineer.getPowerAllocation(this.actor);
-        const current = allocation?.[system] ?? 2;
-        allocation[system] = direction === 'up' ? Math.min(4, current + 1) : Math.max(0, current - 1);
-        await EnhancedEngineer.allocatePower(this.actor, allocation);
-      }, { signal });
-    });
-
-    root.querySelectorAll('[data-action="set-maneuver"]').forEach(btn => {
-      btn.addEventListener('click', async (ev) => {
-        ev.preventDefault();
-        const maneuver = ev.currentTarget?.dataset?.maneuver;
-        if (!maneuver || !this.actor) return;
-        await EnhancedPilot.setManeuver(this.actor, maneuver);
-      }, { signal });
-    });
-
-    root.querySelectorAll('[data-action="set-order"]').forEach(btn => {
-      btn.addEventListener('click', async (ev) => {
-        ev.preventDefault();
-        const order = ev.currentTarget?.dataset?.order;
-        if (!order || !this.actor) return;
-        await EnhancedCommander.issueOrder(this.actor, order);
-      }, { signal });
-    });
-
-    root.querySelector('[data-action="advance-phase"]')?.addEventListener('click', async (ev) => {
-      ev.preventDefault();
-      if (!this.actor) return;
-      await VehicleTurnController.advancePhase(this.actor);
-    }, { signal });
-
-    root.querySelector('[data-action="reset-turn"]')?.addEventListener('click', async (ev) => {
-      ev.preventDefault();
-      if (!this.actor) return;
-      await VehicleTurnController.startTurn(this.actor);
-    }, { signal });
+    // Rule-gated controls (turn, order, maneuver, power, shields, repair):
+    // a switched-off house rule now says so instead of failing silently (FC-030).
+    bindVehicleRuleControls(root, this.actor, {
+      rules: {
+        turn: VehicleTurnController,
+        pilot: EnhancedPilot,
+        commander: EnhancedCommander,
+        engineer: EnhancedEngineer,
+        shields: EnhancedShields,
+        subsystems: SubsystemEngine
+      },
+      notify: globalThis.ui?.notifications,
+      localize: (k) => globalThis.game?.i18n?.localize?.(k),
+      run: {
+        'repair-subsystem': (actor, el) => el.dataset?.subsystem && SubsystemEngine.repairSubsystem(actor, el.dataset.subsystem),
+        'shield-focus': (actor, el) => el.dataset?.zone && EnhancedShields.focusShields(actor, el.dataset.zone),
+        'shield-equalize': (actor) => EnhancedShields.equalizeShields(actor),
+        'power-adjust': (actor, el) => {
+          const { system, direction } = el.dataset ?? {};
+          if (!system || !direction) return;
+          const allocation = EnhancedEngineer.getPowerAllocation(actor);
+          const current = allocation?.[system] ?? 2;
+          allocation[system] = direction === 'up' ? Math.min(4, current + 1) : Math.max(0, current - 1);
+          return EnhancedEngineer.allocatePower(actor, allocation);
+        },
+        'set-maneuver': (actor, el) => el.dataset?.maneuver && EnhancedPilot.setManeuver(actor, el.dataset.maneuver),
+        'set-order': (actor, el) => el.dataset?.order && EnhancedCommander.issueOrder(actor, el.dataset.order),
+        'advance-phase': (actor) => VehicleTurnController.advancePhase(actor),
+        'reset-turn': (actor) => VehicleTurnController.startTurn(actor)
+      }
+    }, signal);
 
     root.querySelectorAll('[data-action="save-vehicle"]').forEach(btn => {
       btn.addEventListener('click', async (ev) => {

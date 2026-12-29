@@ -84,6 +84,10 @@ export class GMCombatRecoveryService {
         partyActors: cards.filter((card) => card.partyActor),
         selectedTargetModes: this.buildTargetModes(cards),
         defaultTargetMode: 'party',
+        partyEmpty: cards.every((card) => !card.partyActor),
+        partyEmptyNotice: cards.some((card) => card.partyActor)
+          ? ''
+          : 'The GM party roster is empty, so the default "Whole Party" target matches nobody. Check actors and use Checked Actors, or pick another action target.',
         statusEffects,
         statusEffectsEnabled: statusEffects.length > 0,
         poisonOptions,
@@ -204,6 +208,21 @@ export class GMCombatRecoveryService {
       label,
       count: unique.length
     };
+  }
+
+  /** Explain why a target resolved to nobody (FC-045): never a bare "no match". */
+  static describeEmptyTarget(target = {}) {
+    switch (target.targetMode) {
+      case 'selected':
+        return 'No actors are checked. Check one or more actors in the roster, then press the action again.';
+      case 'active-combat':
+        return 'There are no active combatants. Start a combat, or choose another action target.';
+      case 'all-managed':
+        return 'There are no managed actors to act on.';
+      case 'party':
+      default:
+        return 'The GM party roster is empty, so "Whole Party" matched nobody. Player-linked characters join it automatically; add other actors to the roster, or choose Checked Actors, Active Combatants or All Managed Roster as the action target.';
+    }
   }
 
   static getTypeRank(actor) {
@@ -610,7 +629,7 @@ export class GMCombatRecoveryService {
 
     const target = this.resolveTargetActors(options);
     if (!target.actors.length) {
-      return { success: false, error: 'No actors matched the selected combat recovery target.' };
+      return { success: false, error: this.describeEmptyTarget(target) };
     }
 
     let result;
@@ -843,6 +862,11 @@ export class GMCombatRecoveryService {
     });
 
     const targetLabel = target?.label ? ` for ${target.label}` : '';
+    const hpRuleNote = canApplyHpRecovery
+      ? ''
+      : (HealingRules.recoveryEnabled()
+        ? ' HP recovery was not applied: the recovery house rule requires an extended rest.'
+        : ' HP recovery was not applied: the recovery house rule is disabled in House Rules.');
     return {
       success: true,
       action: restType,
@@ -850,7 +874,7 @@ export class GMCombatRecoveryService {
       healed,
       skipped,
       secondWind,
-      message: `${isFullRest ? 'Extended' : 'Short'} rest${targetLabel} resolved: ${healed.length} recovered, ${secondWind.updated ?? 0} second wind reset, ${skipped.length} skipped.`
+      message: `${isFullRest ? 'Extended' : 'Short'} rest${targetLabel} resolved: ${healed.length} recovered, ${secondWind.updated ?? 0} second wind reset, ${skipped.length} skipped.${hpRuleNote}`
     };
   }
 

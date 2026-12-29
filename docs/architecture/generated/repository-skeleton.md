@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `c600afa1b0aa249b7b09f78eeb0e5978b472ecc2b646c90dbe68218320727abc`
-- Tracked files: **8961**; directories: **688**; graph nodes: **8730**; graph edges: **31794**
+- Source tree digest: `57b77019aba52118963f4a7a3cad9520f48332d24a6edcf3b2de3ac5e4157a70`
+- Tracked files: **8971**; directories: **690**; graph nodes: **8740**; graph edges: **31848**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2274 |
-| `docs` | 1732 |
-| `tests` | 1388 |
+| `scripts` | 2276 |
+| `docs` | 1734 |
+| `tests` | 1394 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -33,13 +33,13 @@
 | Domain | Files |
 |---|---:|
 | feats | 789 |
-| vehicles | 779 |
-| progression | 614 |
+| vehicles | 784 |
+| progression | 615 |
 | mentor-suggestion | 561 |
-| combat | 482 |
-| droids | 472 |
+| combat | 483 |
+| droids | 475 |
 | talents | 467 |
-| ui-shell | 445 |
+| ui-shell | 446 |
 | equipment | 395 |
 | force | 355 |
 | npc-followers | 352 |
@@ -48,25 +48,25 @@
 | not-in-census | 231 |
 | actor-core | 222 |
 | galactic-profiles | 212 |
+| store-economy | 187 |
 | games | 186 |
-| store-economy | 186 |
 | customization | 181 |
 | documentation | 179 |
 | skills | 140 |
-| classes | 132 |
+| classes | 131 |
 | abilities-effects | 126 |
 | infrastructure | 119 |
 | assets | 110 |
+| holonet | 94 |
 | governance | 93 |
-| holonet | 92 |
 | compendium-packs | 77 |
 | data-registries | 75 |
 | testing | 73 |
-| rolls | 49 |
 | houserules | 48 |
+| rolls | 48 |
 | migration | 32 |
 | localization | 25 |
-| chat | 23 |
+| chat | 21 |
 | repo-config | 18 |
 | compat-patches | 16 |
 | settings-config | 12 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1732)
+docs/  (1734)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1457)
+  audits/  (1459)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -176,6 +176,7 @@ docs/  (1732)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
+    post-1294/  (2)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     species-less-actor-repair/  (2)
@@ -204,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2274)
+scripts/  (2276)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -235,7 +236,7 @@ scripts/  (2274)
   assets/  (1)
   audit/  (2)
   build/  (11)
-  chat/  (9)
+  chat/  (8)
   combat/  (17)
     rolls/  (6)
     systems/  (2)
@@ -254,8 +255,8 @@ scripts/  (2274)
     entity-dialog/  (4)
   dialogue/  (3)
     runtime/  (3)
-  domain/  (98)
-    droids/  (27)
+  domain/  (99)
+    droids/  (28)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
@@ -365,8 +366,8 @@ scripts/  (2274)
   sentinel/  (1)
   services/  (1)
   settings/  (5)
-  sheets/  (78)
-    v2/  (78)
+  sheets/  (80)
+    v2/  (80)
   species/  (11)
   state/  (1)
   suggestions/  (2)
@@ -468,7 +469,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1388)
+tests/  (1394)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
