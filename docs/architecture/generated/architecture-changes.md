@@ -1,38 +1,49 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `70bdd30867170643…` → `64dc2f74e289462e…`
+Previous source tree `64dc2f74e289462e…` → `500f23ed9f91c409…`
 
 | Change | Count |
 |---|---:|
-| Files added | 1 |
+| Files added | 2 |
 | Files removed | 0 |
-| Files modified | 2 |
+| Files modified | 10 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 12 / 0 |
+| Dependency edges added / removed | 14 / 0 |
 | Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `tests/xp-duplicate-award-receipt.test.mjs`
+- `tests/d8-unfinished-features-hidden.test.mjs`
+- `tests/frameless-sheet-minimize.test.mjs`
 
 ## Files modified
 
-- `scripts/engine/progression/xp-engine.js`
-- `scripts/holonet/subsystems/holonet-messenger-service.js`
+- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
+- `docs/audits/functional-coverage/functional-matrix.md`
+- `docs/audits/functional-coverage/functional-registry.json`
+- `docs/audits/skill-check-caller-census.md`
+- `scripts/commands/command-help.js`
+- `scripts/sheets/v2/actor-sheet-base.js`
+- `styles/system/gm-datapad-phases.css`
+- `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs`
+- `tests/command-parser-dispatch.test.mjs`
+- `tests/vehicle-sheet-presentation.test.mjs`
 
 ## Dependency edges added
 
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/engine/progression/xp-engine.js [import:dynamic]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/engine/progression/xp-engine.js [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-messenger-service.js [import:dynamic]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-messenger-service.js [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-storage.js [import:dynamic]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-storage.js [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> scripts/scene-controls/api.js [import:dynamic]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> scripts/scene-controls/api.js [test-import]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> scripts/scene-controls/init.js [import:dynamic]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> scripts/scene-controls/init.js [test-import]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/d8-unfinished-features-hidden.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tests/frameless-sheet-minimize.test.mjs -> scripts/sheets/v2/actor-sheet-base.js [import:dynamic]`
+- `tests/frameless-sheet-minimize.test.mjs -> scripts/sheets/v2/actor-sheet-base.js [test-import]`
+- `tests/frameless-sheet-minimize.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/frameless-sheet-minimize.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/frameless-sheet-minimize.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/frameless-sheet-minimize.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
 
