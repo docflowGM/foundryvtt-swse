@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "e960ec9ba5452a5756267a77bed939f2ea413f09",
+ "reachabilityCommit": "97fc48692181ab1a1a9418a75b7f1f27a61c1c4e",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -196,7 +196,7 @@
   },
   {
    "file": "scripts/engine/customization/tech-specialist-modification-service.js",
-   "line": 438,
+   "line": 439,
    "kind": "canonicalEntry",
    "enclosing": "rollMechanics",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -216,7 +216,7 @@
   },
   {
    "file": "scripts/engine/force/force-power-maintenance.js",
-   "line": 80,
+   "line": 81,
    "kind": "rollCoreSkillDomain",
    "enclosing": "rollUseTheForce",
    "responsibility": "FORCE_POWER_CHECK",
@@ -226,7 +226,7 @@
   },
   {
    "file": "scripts/engine/poison/poison-engine.js",
-   "line": 169,
+   "line": 201,
    "kind": "independentD20",
    "enclosing": "resolvePoisonAttack",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -236,7 +236,7 @@
   },
   {
    "file": "scripts/engine/poison/poison-engine.js",
-   "line": 820,
+   "line": 852,
    "kind": "canonicalEntry",
    "enclosing": "_rollSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",
