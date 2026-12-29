@@ -4,7 +4,7 @@
 import { conditionTrackPenaltyForStep } from '/systems/foundryvtt-swse/scripts/utils/condition-track-penalty.js';
 import { InventoryEngine } from '/systems/foundryvtt-swse/scripts/engine/inventory/InventoryEngine.js';
 import { PortraitUploadController } from '/systems/foundryvtt-swse/scripts/sheets/v2/shared/PortraitUploadController.js';
-import { SWSEStore } from '/systems/foundryvtt-swse/scripts/apps/store/store-main.js';
+import { openStoreForActor } from '/systems/foundryvtt-swse/scripts/ui/shell/store-launcher.js';
 import { buildVirtualUnarmedWeapon } from '/systems/foundryvtt-swse/scripts/engine/combat/unarmed-attack-helper.js';
 import { ActorEngine } from '/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js';
 import { getHeroicLevel } from '/systems/foundryvtt-swse/scripts/actors/derived/level-split.js';
@@ -335,11 +335,13 @@ export function injectGearControls(sheet, root, signal) {
     storeButton.addEventListener('click', async event => {
       event.preventDefault();
       event.stopPropagation();
-      await SWSEStore.open(sheet.actor, {
-        entryOrigin: 'follower-npc-gear',
-        onCheckoutComplete: async () => sheet.render(false),
-        onClose: async () => sheet.render(false),
-      });
+      try {
+        // Canonical Holopad Store. The shell owns its own refresh; no legacy window callbacks.
+        await openStoreForActor(sheet.actor, { allowTypes: new Set(['character', 'npc']) });
+      } catch (err) {
+        swseLogger.error?.('[Follower Store] Error opening store:', err);
+        ui?.notifications?.error?.(`Failed to open store: ${err.message}`);
+      }
     }, { signal });
   }
 
