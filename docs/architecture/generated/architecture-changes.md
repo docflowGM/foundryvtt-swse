@@ -1,38 +1,27 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `70bdd30867170643…` → `64dc2f74e289462e…`
+Previous source tree `64dc2f74e289462e…` → `7ee23741ec3f20cd…`
 
 | Change | Count |
 |---|---:|
-| Files added | 1 |
+| Files added | 5 |
 | Files removed | 0 |
 | Files modified | 2 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 12 / 0 |
+| Dependency edges added / removed | 0 / 0 |
 | Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `tests/xp-duplicate-award-receipt.test.mjs`
+- `docs/audits/post-1294/architectural-status-report-2026-12-29.md`
+- `docs/audits/post-1294/reconciliation-ledger.json`
+- `docs/audits/post-1294/reconciliation-ledger.md`
+- `docs/audits/post-1294/wave20/amendment-FC-085-second-wind-DRAFT.md`
+- `docs/audits/post-1294/wave20/fc083-shield-rules-decision-package.md`
 
 ## Files modified
 
-- `scripts/engine/progression/xp-engine.js`
-- `scripts/holonet/subsystems/holonet-messenger-service.js`
-
-## Dependency edges added
-
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/engine/progression/xp-engine.js [import:dynamic]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/engine/progression/xp-engine.js [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-messenger-service.js [import:dynamic]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-messenger-service.js [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-storage.js [import:dynamic]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-storage.js [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `docs/audits/swse-rules-decisions-pending.md`
+- `tests/pending-defects/wave20/pending-tests/fc085-second-wind-swift-check.mjs`
 
