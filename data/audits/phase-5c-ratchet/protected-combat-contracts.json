@@ -194,11 +194,12 @@
     },
     {
       "path": "scripts/ui/chat/chat-interaction-bridge.js",
-      "sha256": "516d6227564795242fb75ad9d6b0ec15e695fc27569a7d3db5a1fb60c5632b44",
-      "approvalRef": "P5C-RATCHET-AMEND-26",
-      "approvedBy": "project owner (amendment text and implementation approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-01",
-      "reason": "FC-001: Apply Damage writes a receipt only after the application is confirmed; failed applications stay retryable; selected tokens are keyed by actor uuid and deduplicated before applying; legacy selected-token receipts fail closed with a GM-reconciliation message; a receipt that cannot be saved (the write throws, or the message has no setFlag) warns that damage may already have applied and must be reconciled before retrying. FC-001 only; no damage calculation changes."
+      "sha256": "5a369fcc880ed34ad8ded6f407290b1854d46bd52c3d51016dcfe8ad2724ef40",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft B approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-26",
+      "reason": "FC-028/FC-144 (droid draft B): the droid-part virtual weapon in the chat bridge no longer invents damage. actorSize returns no size instead of Medium when none is recorded; size-scaled self-destruct damage resolves from the printed rule overlay (hydrateDroidPart slugs 'self-destruct-system' away from its overlay entry, so every droid previously rolled an invented 1d6); when no printed damage exists for the size, no weapon is built, nothing is rolled or applied, and the Size Unresolved notice is shown. Fixed published damage and GM size overrides are unchanged. AMEND-26 receipt behavior is preserved.",
+      "previousSha256": "516d6227564795242fb75ad9d6b0ec15e695fc27569a7d3db5a1fb60c5632b44"
     },
     {
       "path": "scripts/combat/rolls/damage.js",
@@ -222,7 +223,7 @@
       "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
       "previousSha256": "d6c7f506136ee7e81ea56bc491fd0ead515326cd8184a4461846798a36b2d0e1",
       "previousApprovalRef": "P5C-RATCHET-AMEND-17",
-      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek \u2014 Great Fortitude\"). Values and lookup order unchanged."
+      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek — Great Fortitude\"). Values and lookup order unchanged."
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
