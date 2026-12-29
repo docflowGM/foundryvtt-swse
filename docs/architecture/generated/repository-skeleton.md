@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `fefa460e88955d20f77a32dcaac73fb4cc2602faf2eb2b9bb04255fc8ad63d22`
-- Tracked files: **9005**; directories: **693**; graph nodes: **8774**; graph edges: **32028**
+- Source tree digest: `6dcde79242d8d63424c32f9e68e1d18bcfa6adab34b1b45a2e553cc44f01bb50`
+- Tracked files: **9025**; directories: **695**; graph nodes: **8794**; graph edges: **32118**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,8 +10,8 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2280 |
-| `docs` | 1745 |
-| `tests` | 1413 |
+| `docs` | 1755 |
+| `tests` | 1423 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -33,10 +33,10 @@
 | Domain | Files |
 |---|---:|
 | feats | 789 |
-| vehicles | 785 |
+| vehicles | 787 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 485 |
+| combat | 491 |
 | droids | 479 |
 | talents | 467 |
 | ui-shell | 448 |
@@ -48,20 +48,20 @@
 | not-in-census | 231 |
 | actor-core | 226 |
 | galactic-profiles | 212 |
+| documentation | 192 |
 | store-economy | 188 |
 | games | 186 |
-| documentation | 184 |
 | customization | 181 |
 | skills | 142 |
 | classes | 132 |
-| abilities-effects | 127 |
+| abilities-effects | 128 |
 | infrastructure | 119 |
 | assets | 110 |
 | holonet | 95 |
 | governance | 93 |
 | compendium-packs | 77 |
+| testing | 77 |
 | data-registries | 75 |
-| testing | 74 |
 | rolls | 49 |
 | houserules | 48 |
 | migration | 32 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1745)
+docs/  (1755)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1470)
+  audits/  (1480)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -176,7 +176,7 @@ docs/  (1745)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
-    post-1294/  (12)
+    post-1294/  (22)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     species-less-actor-repair/  (2)
@@ -469,15 +469,15 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1413)
+tests/  (1423)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
     ti4a/  (5)
   helpers/  (37)
     foundry-shim/  (8)
-  pending-defects/  (7)
-    wave20/  (5)
+  pending-defects/  (17)
+    wave20/  (15)
   skill-engine-specs/  (1)
 tools/  (627)
   architecture-census/  (25)
