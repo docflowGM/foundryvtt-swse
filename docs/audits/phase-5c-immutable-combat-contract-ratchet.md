@@ -585,3 +585,13 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 - `scripts/engine/combat/SWSEInitiative.js`: the deterministic Take 10 chat roll calls `Roll#evaluate()` without the removed `async` option. No mechanical change.
 
 **Evidence.** The rolling suite; no dedicated runtime test exists, and live Foundry verification is outstanding.
+
+## Certification amendment P5C-RATCHET-AMEND-29 — Combat workflow outcome-status contract (APPROVED, 2026-12-29)
+
+**Authority.** Project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner). Full record: `docs/audits/proposed-p5c-ratchet-amendment-29.md`.
+
+**Protected files changed (two).**
+- `scripts/engine/combat/workflow/combat-workflow-result.js`: the five outcome statuses (resolved, adjudicated, manual, refused, cancelled); only `resolved` claims an applied effect.
+- `scripts/engine/combat/workflow/combat-workflow-registry.js`: every handler return is classified into one status; a null, false, failed or skipped result is refused, never a success envelope.
+
+**Evidence.** `tests/combat-workflow-outcome-status.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING).

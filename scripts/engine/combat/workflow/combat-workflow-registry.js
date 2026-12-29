@@ -16,6 +16,28 @@ export function isWorkflowRouted(options) {
 }
 
 /**
+ * Map what a handler returned to ONE outcome status (P5C-RATCHET-AMEND-29). A truthy return is not assumed to mean "completed":
+ * a null/false return, an explicit failure, or a skipped no-op is `refused`; a handler-declared outcome is preserved as is;
+ * `manual`/`reference` modes can only ever be `manual`; everything else that returned a real result is `resolved`.
+ */
+function classifyHandlerReturn(payload, meta) {
+  const { mode } = meta;
+  if (CombatWorkflowResult.isOutcome(payload)) {
+    return { ...payload, ...meta, action: meta.action, context: meta.context };
+  }
+  if (payload?.cancelled === true) return CombatWorkflowResult.cancelled(payload.reason ?? 'handler-cancelled', { ...meta, payload });
+  if (payload === null || payload === undefined || payload === false) return CombatWorkflowResult.refused('no-effect', meta);
+  if (typeof payload === 'object' && (payload.success === false || payload.ok === false)) {
+    return CombatWorkflowResult.refused(payload.reason ?? payload.message ?? 'handler-reported-failure', { ...meta, detail: payload });
+  }
+  if (typeof payload === 'object' && payload.skipped === true) {
+    return CombatWorkflowResult.refused(payload.reason ?? 'skipped', { ...meta, detail: payload });
+  }
+  if (mode === 'manual' || mode === 'reference') return CombatWorkflowResult.manual(payload, meta);
+  return CombatWorkflowResult.resolved(payload, meta);
+}
+
+/**
  * CombatWorkflowRegistry
  *
  * Thin routing shim for sheet combat actions. It normalizes the action and
@@ -51,7 +73,7 @@ export class CombatWorkflowRegistry {
   async execute({ actor = null, actionId = null, actionData = {}, options = {}, sheet = null, handlers = {} } = {}) {
     const action = normalizeCombatAction(actionId, actionData);
     if (action.executable === false) {
-      return CombatWorkflowResult.cancelled('combat-action-not-executable', { action });
+      return CombatWorkflowResult.refused('combat-action-not-executable', { action });
     }
 
     const context = buildCombatWorkflowContext({ actor, action, actionId, options, sheet });
@@ -74,8 +96,7 @@ export class CombatWorkflowRegistry {
         context,
         workflowContext: context
       });
-      if (payload?.cancelled === true) return CombatWorkflowResult.cancelled(payload.reason ?? 'handler-cancelled', { action, context, payload });
-      return CombatWorkflowResult.ok(payload, { action, context, mode });
+      return classifyHandlerReturn(payload, { action, context, mode });
     } catch (err) {
       console.error('[SWSE] Combat workflow execution failed:', err);
       ui?.notifications?.error?.('Combat action failed. Check console for details.');
