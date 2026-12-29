@@ -1,6 +1,6 @@
 {
  "schema": "swse.module-disposition-evidence/1",
- "liveModuleCount": 1683,
+ "liveModuleCount": 1687,
  "evidence": {
   "scripts/apps/customization/unified-customization-workbench.js": {
    "component": "C046",
@@ -11608,11 +11608,12 @@
    "componentRoots": [
     "scripts/engine/import/vehicle-import-normalizer.js"
    ],
-   "live": false,
+   "live": true,
    "liveImporters": [],
    "testImporters": 0,
    "toolImporters": 0,
    "runtimeStringRefs": [
+    "scripts/domain/vehicles/custom-vehicle-construction.js",
     "scripts/sheets/v2/vehicle-sheet/vehicle-context-builder.js"
    ],
    "hooks": [],
