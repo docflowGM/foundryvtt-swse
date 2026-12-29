@@ -1,73 +1,46 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `9c0b0af5f3286105…` → `7e9d6bd7e2e8c3fb…`
+Previous source tree `7e9d6bd7e2e8c3fb…` → `fc49299e5b363105…`
 
 | Change | Count |
 |---|---:|
-| Files added | 2 |
+| Files added | 1 |
 | Files removed | 0 |
-| Files modified | 15 |
+| Files modified | 8 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 19 / 7 |
-| Doctor findings new / resolved | 1 / 0 |
+| Dependency edges added / removed | 14 / 0 |
+| Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `scripts/ui/shell/store-launcher.js`
-- `tests/store-launcher-routing-wp32.test.mjs`
+- `tests/store-browse-only-no-purchaser.test.mjs`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
 - `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
-- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
-- `docs/audits/functional-coverage/lifecycle-traces/skills.md`
-- `docs/audits/functional-coverage/lifecycle-traces/world.md`
-- `docs/audits/h1-module-disposition-review.md`
 - `docs/audits/skill-check-caller-census.md`
-- `index.js`
-- `scripts/infrastructure/hooks/actor-sidebar-controls.js`
-- `scripts/infrastructure/hooks/store-sheet-hooks.js`
-- `scripts/sheets/v2/character-like-sheet.js`
-- `scripts/sheets/v2/npc/follower-sheet-parity.js`
+- `scripts/ui/shell/StoreSurfaceController.js`
+- `scripts/ui/shell/StoreSurfaceService.js`
+- `scripts/ui/shell/store-launcher.js`
+- `templates/shell/partials/surface-store.hbs`
 
 ## Dependency edges added
 
-- `index.js -> scripts/ui/shell/store-launcher.js [import:static]`
-- `scripts/infrastructure/hooks/actor-sidebar-controls.js -> scripts/ui/shell/store-launcher.js [import:static]`
-- `scripts/infrastructure/hooks/store-sheet-hooks.js -> scripts/ui/shell/store-launcher.js [import:static]`
-- `scripts/sheets/v2/npc/follower-sheet-parity.js -> scripts/ui/shell/store-launcher.js [import:static]`
-- `scripts/ui/shell/store-launcher.js -> scripts/ui/shell/ShellRouter.js [import:static]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/apps/store/store-main.js [import:dynamic]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/apps/store/store-main.js [test-import]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/infrastructure/hooks/hooks-registry.js [import:dynamic]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/infrastructure/hooks/hooks-registry.js [test-import]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/infrastructure/hooks/store-sheet-hooks.js [import:dynamic]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/infrastructure/hooks/store-sheet-hooks.js [test-import]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/sheets/v2/npc/follower-sheet-parity.js [import:dynamic]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/sheets/v2/npc/follower-sheet-parity.js [test-import]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/ui/shell/ShellRouter.js [import:dynamic]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/ui/shell/ShellRouter.js [test-import]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/ui/shell/store-launcher.js [import:dynamic]`
-- `tests/store-launcher-routing-wp32.test.mjs -> scripts/ui/shell/store-launcher.js [test-import]`
-- `tests/store-launcher-routing-wp32.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/store-launcher-routing-wp32.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-
-## Dependency edges removed
-
-- `index.js -> scripts/apps/store/store-main.js [import:static]`
-- `scripts/infrastructure/hooks/actor-sidebar-controls.js -> scripts/apps/store/store-main.js [import:static]`
-- `scripts/infrastructure/hooks/actor-sidebar-controls.js -> scripts/ui/shell/ShellRouter.js [import:static]`
-- `scripts/infrastructure/hooks/store-sheet-hooks.js -> scripts/apps/store/store-main.js [import:static]`
-- `scripts/infrastructure/hooks/store-sheet-hooks.js -> scripts/ui/shell/ShellRouter.js [import:static]`
-- `scripts/sheets/v2/character-like-sheet.js -> scripts/apps/store/store-main.js [import:static]`
-- `scripts/sheets/v2/npc/follower-sheet-parity.js -> scripts/apps/store/store-main.js [import:static]`
-
-## New Doctor findings
-
-- `UNUSED_EXPORT_CANDIDATE scripts/apps/store/store-main.js`
+- `scripts/ui/shell/StoreSurfaceController.js -> scripts/ui/shell/store-launcher.js [import:static]`
+- `templates/shell/partials/surface-store.hbs -> scripts/ui/shell/StoreSurfaceController.js [ui-action-candidate:action:choose-purchaser]`
+- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/apps/store/store-checkout.js [import:dynamic]`
+- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/apps/store/store-checkout.js [test-import]`
+- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/engine/store/store-catalog.js [import:dynamic]`
+- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/engine/store/store-catalog.js [test-import]`
+- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/ui/shell/StoreSurfaceController.js [import:dynamic]`
+- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/ui/shell/StoreSurfaceController.js [test-import]`
+- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/ui/shell/StoreSurfaceService.js [import:dynamic]`
+- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/ui/shell/StoreSurfaceService.js [test-import]`
+- `tests/store-browse-only-no-purchaser.test.mjs -> templates/shell/partials/surface-store.hbs [source-string-reference]`
+- `tests/store-browse-only-no-purchaser.test.mjs -> templates/shell/partials/surface-store.hbs [template-reference]`
+- `tests/store-browse-only-no-purchaser.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/store-browse-only-no-purchaser.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
 
