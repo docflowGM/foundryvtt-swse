@@ -230,7 +230,7 @@ export class FollowerConfirmStep extends FollowerStepBase {
           <div class="confirm-row"><span class="label">Template:</span><span class="value">${templateDisplay}</span></div>
           ${choices.backgroundChoice ? `<div class="confirm-row"><span class="label">Background:</span><span class="value">${choices.backgroundChoice}</span></div>` : ''}
           ${choices.humanTemplateBonus ? `<div class="confirm-row"><span class="label">Human Bonus:</span><span class="value">${this._displayHumanBonus(choices.humanTemplateBonus)}</span></div>` : ''}
-          ${droidConfig ? `<div class="confirm-row"><span class="label">Droid Chassis:</span><span class="value">Degree ${droidConfig.droidDegree || '2nd-degree'}, ${droidConfig.size || 'medium'}, speed ${droidConfig.speed ?? 6}, +2 ${(droidConfig.abilityChoice || 'int').toUpperCase()}</span></div>` : ''}
+          ${droidConfig ? `<div class="confirm-row"><span class="label">Droid Chassis:</span><span class="value">Degree ${droidConfig.droidDegree || '2nd-degree'}, ${droidConfig.size || 'Size Unresolved'}, speed ${droidConfig.speed ?? 6}, +2 ${(droidConfig.abilityChoice || 'int').toUpperCase()}</span></div>` : ''}
         </div>
 
         <div class="confirm-section follower-owner">

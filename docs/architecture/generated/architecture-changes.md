@@ -1,61 +1,53 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `8c42f1b9e4d57dea…` → `1447b9109127d5c9…`
+Previous source tree `8ad988ac84d5f876…` → `fde84a72a0542a7d…`
 
 | Change | Count |
 |---|---:|
-| Files added | 0 |
-| Files removed | 1 |
-| Files modified | 13 |
+| Files added | 2 |
+| Files removed | 0 |
+| Files modified | 14 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 5 / 6 |
-| Doctor findings new / resolved | 1 / 3 |
+| Dependency edges added / removed | 14 / 0 |
+| Doctor findings new / resolved | 0 / 0 |
 
-## Files removed
+## Files added
 
-- `scripts/items/personal-shield-projection.js`
+- `docs/audits/proposed-p5c-ratchet-amendment-27.md`
+- `tests/fc085-second-wind-swift-action.test.mjs`
 
 ## Files modified
 
+- `data/audits/architecture-census/implementation/feat-mechanical-matrix.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
 - `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
+- `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/proposed-p5c-ratchet-amendment-28.md`
+- `docs/audits/functional-coverage/lifecycle-traces/progression.md`
+- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/actors/derived/derived-calculator.js`
-- `scripts/engine/combat/damage-component-mitigation.js`
-- `scripts/engine/combat/damage-mitigation-manager.js`
-- `scripts/engine/combat/resolvers/shield-mitigation-resolver.js`
-- `scripts/engine/effects/armor-usage-resolver.js`
-- `scripts/engine/inventory/InventoryEngine.js`
-- `scripts/engine/talent/armor-talent-actions.js`
-- `scripts/items/personal-shield-reconciliation.js`
+- `docs/audits/swse-rules-decisions-pending.md`
+- `scripts/engine/combat/SecondWindRules.js`
+- `scripts/governance/actor-engine/damage-condition-orchestration.js`
+- `tests/feat-b4-second-wind-family.test.mjs`
+- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
 
 ## Dependency edges added
 
-- `scripts/actors/derived/derived-calculator.js -> scripts/engine/effects/armor-usage-resolver.js [import:static]`
-- `scripts/engine/inventory/InventoryEngine.js -> scripts/engine/effects/armor-usage-resolver.js [import:static]`
-- `scripts/engine/inventory/InventoryEngine.js -> scripts/items/personal-shield-reconciliation.js [import:static]`
-- `scripts/engine/talent/armor-talent-actions.js -> scripts/engine/effects/armor-usage-resolver.js [import:static]`
-- `scripts/items/personal-shield-reconciliation.js -> scripts/engine/effects/armor-usage-resolver.js [import:static]`
-
-## Dependency edges removed
-
-- `scripts/actors/derived/derived-calculator.js -> scripts/items/personal-shield-projection.js [import:static]`
-- `scripts/engine/combat/resolvers/shield-mitigation-resolver.js -> scripts/engine/combat/damage-type-rules.js [import:static]`
-- `scripts/engine/inventory/InventoryEngine.js -> scripts/items/personal-shield-projection.js [import:static]`
-- `scripts/engine/talent/armor-talent-actions.js -> scripts/items/personal-shield-projection.js [import:static]`
-- `scripts/items/personal-shield-projection.js -> scripts/items/armor-data-resolver.js [import:static]`
-- `scripts/items/personal-shield-reconciliation.js -> scripts/items/personal-shield-projection.js [import:static]`
-
-## New Doctor findings
-
-- `UNUSED_EXPORT_CANDIDATE scripts/engine/effects/armor-usage-resolver.js`
-
-## Resolved Doctor findings
-
-- `ORPHAN_CANDIDATE scripts/items/personal-shield-reconciliation.js`
-- `UNUSED_EXPORT_CANDIDATE scripts/engine/combat/resolvers/shield-mitigation-resolver.js`
-- `UNUSED_EXPORT_CANDIDATE scripts/items/personal-shield-projection.js`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-27.md [source-string-reference]`
+- `scripts/engine/combat/SecondWindRules.js -> scripts/engine/combat/action/action-economy-consumption.js [import:dynamic]`
+- `scripts/engine/combat/SecondWindRules.js -> scripts/engine/combat/action/action-economy-persistence.js [import:dynamic]`
+- `scripts/engine/combat/SecondWindRules.js -> scripts/engine/combat/action/action-engine-v2.js [import:dynamic]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> scripts/engine/combat/SecondWindRules.js [import:dynamic]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> scripts/engine/combat/SecondWindRules.js [test-import]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> scripts/engine/system/HouseRuleService.js [import:dynamic]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> scripts/engine/system/HouseRuleService.js [test-import]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/fc085-second-wind-swift-action.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
 
