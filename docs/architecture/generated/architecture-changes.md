@@ -1,38 +1,46 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `70bdd30867170643…` → `64dc2f74e289462e…`
+Previous source tree `64dc2f74e289462e…` → `b0a53eafd2c05bc5…`
 
 | Change | Count |
 |---|---:|
-| Files added | 1 |
+| Files added | 2 |
 | Files removed | 0 |
-| Files modified | 2 |
+| Files modified | 14 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 12 / 0 |
+| Dependency edges added / removed | 7 / 0 |
 | Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `tests/xp-duplicate-award-receipt.test.mjs`
+- `docs/audits/proposed-p5c-ratchet-amendment-26.md`
+- `tests/fc001-damage-receipt.test.mjs`
 
 ## Files modified
 
-- `scripts/engine/progression/xp-engine.js`
-- `scripts/holonet/subsystems/holonet-messenger-service.js`
+- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
+- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
+- `docs/audits/functional-coverage/functional-matrix.md`
+- `docs/audits/functional-coverage/functional-registry.json`
+- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
+- `docs/audits/functional-coverage/lifecycle-traces/progression.md`
+- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
+- `docs/audits/functional-coverage/lifecycle-traces/social.md`
+- `docs/audits/functional-coverage/lifecycle-traces/world.md`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
+- `docs/audits/skill-check-caller-census.md`
+- `scripts/ui/chat/chat-interaction-bridge.js`
+- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
+- `tests/phase4-damage-application-receipt.test.mjs`
 
 ## Dependency edges added
 
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/engine/progression/xp-engine.js [import:dynamic]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/engine/progression/xp-engine.js [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-messenger-service.js [import:dynamic]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-messenger-service.js [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-storage.js [import:dynamic]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-storage.js [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-26.md [source-string-reference]`
+- `tests/fc001-damage-receipt.test.mjs -> scripts/combat/damage-system.js [import:dynamic]`
+- `tests/fc001-damage-receipt.test.mjs -> scripts/combat/damage-system.js [test-import]`
+- `tests/fc001-damage-receipt.test.mjs -> scripts/ui/chat/chat-interaction-bridge.js [import:dynamic]`
+- `tests/fc001-damage-receipt.test.mjs -> scripts/ui/chat/chat-interaction-bridge.js [test-import]`
+- `tests/fc001-damage-receipt.test.mjs -> tests/helpers/foundry-shim/preload.mjs [import:dynamic]`
+- `tests/fc001-damage-receipt.test.mjs -> tests/helpers/foundry-shim/preload.mjs [test-import]`
 
