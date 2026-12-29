@@ -112,4 +112,20 @@ const session = (extra = {}) => ({
   assert.deepEqual(L('levelup', { mode: 'follower' }), [false, false]);
   assert.deepEqual(L('levelup', { mode: 'reconcile' }), [false, false]);
 }
+// 7. Storing a draft is not committing progression: the only write is the draft flag path; no
+//    completion marker, no system.progression stamp, no item or level change, no entitlement flag.
+{
+  const actor = makeActor();
+  const writes = [];
+  const origSet = actor.setFlag;
+  actor.setFlag = async (s, p, v) => { writes.push(p); return origSet(s, p, v); };
+  const before = JSON.stringify({ system: actor.system, items: actor.items });
+  await SessionStorage.saveSession(actor, session({ draftSelections: { feats: [{ id: 'f1' }], talents: [{ id: 't1' }], pendingEntitlements: { feats: 5 } } }), 'levelup');
+  assert.deepEqual(writes, ['progression.levelup.session'], 'draft save wrote something other than the draft flag');
+  assert.equal(JSON.stringify({ system: actor.system, items: actor.items }), before, 'draft save changed actor data or items');
+  assert.equal(SessionStorage.getCompletedMarker(actor, 'levelup'), null, 'draft save stamped a completion marker');
+  assert.equal(actor.getFlag('foundryvtt-swse', 'progression.levelup.completed'), null);
+  assert.equal(actor.getFlag('foundryvtt-swse', 'levelUpEntitlementManifest'), null);
+}
+
 console.log('progression-levelup-draft-persistence: all assertions passed');
