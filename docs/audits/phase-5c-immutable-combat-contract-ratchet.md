@@ -604,3 +604,16 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 - `scripts/governance/actor-engine/damage-condition-orchestration.js`: `applySecondWindImpl` spends the rule-supplied action cost through the V2 action-economy tracker before any write; a refused spend changes neither HP nor uses; a failed HP/uses write refunds the spend.
 
 **Evidence.** `tests/fc085-second-wind-swift-action.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING).
+
+## Certification amendment P5C-RATCHET-AMEND-28 — FC-083 personal energy shields and droid generator threshold (APPROVED, 2026-12-29)
+
+**Authority.** The project owner approved the amendment on 2026-12-29 (code-owner review and governance label are applied separately by the owner). Full record: `docs/audits/proposed-p5c-ratchet-amendment-28.md`. Rulings SH-1 to SH-7 (owner 2026-12-29).
+
+**Protected files changed (five).**
+- `scripts/actors/derived/derived-calculator.js`: a worn, active personal energy shield item projects read-only `derived.shield` (the item stays the SR authority; no editable actor SR); several SR sources or an unresolved shield operation project an adjudication flag.
+- `scripts/engine/combat/resolvers/shield-mitigation-resolver.js`: personal shields stop only energy/sonic damage by declared type (no alias expansion) and lose 5 SR only when qualifying damage exceeds SR; a droid shield generator loses 5 at damage equal to or greater than SR; unresolved cases return an adjudication result.
+- `scripts/engine/combat/damage-mitigation-manager.js`, `scripts/engine/combat/damage-component-mitigation.js`: an adjudication result stops mitigation (all-zero outcome); component SR distribution is limited to qualifying components.
+- `scripts/governance/actor-engine/damage-condition-orchestration.js`: unresolved mitigation stops automatic application; item-SR depletion is written to the shield item through ActorEngine with settlement evidence (not atomic, not exactly-once).
+
+**Evidence.** `tests/fc083-shield-*.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING).
+

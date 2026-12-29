@@ -260,7 +260,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | A second click did nothing more |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 2 only read its source |
+| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 2 only read its source |
 | Still open | Live check |
 | Findings | FC-085, FC-086 |
 

@@ -65,12 +65,12 @@
     },
     {
       "path": "scripts/actors/derived/derived-calculator.js",
-      "sha256": "0bfaa51f863541e3076e3a800b611bac554a2e426384cbb7c6862b9c7640b796",
-      "approvalRef": "P5C-RATCHET-AMEND-24",
-      "approvedBy": "project owner (conditional approval 2026-12-22 of the revised scope; conditions met: published size multipliers, heavy load at >= threshold, -10 kept while overloaded, Juggernaut for any armor, overloaded/over-capacity movement contract, other movement modes)",
-      "reason": "P5C-RATCHET-AMEND-24 (owner rulings SPD-RD-001..003, mechanical) on top of AMEND-23: system.derived.speed is seeded from the single movement resolver (armor and heavy-load restrictions applied once, running, flight, overloaded and over-capacity restrictions, restricted alternate modes) before DERIVED_OVERRIDE abilities add to it. AMEND-23 provenance behaviour preserved.",
-      "previousSha256": "631d41f3ad3ef6561370ebd2714fefeb3d0af637584ea8c7c571e1888d52dcd6",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-23"
+      "sha256": "5bf9395633bddd08413762bfd2a33accb44bd9a6438f837b8c274cac152947fb",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "0bfaa51f863541e3076e3a800b611bac554a2e426384cbb7c6862b9c7640b796",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-24",
+      "reason": "FC-083 only: the shield block asks projectPersonalShield (scripts/items/personal-shield-projection.js) first; a worn, active personal energy shield item projects read-only derived.shield {current,max,kind:'personal-item',itemId,stored:false}; several SR sources or an unresolved shield operation project an adjudication flag (never highest-only, sum or silent SR 0); a droid stored shield is tagged kind 'droid-generator'. Actor-level projection otherwise unchanged; vehicles excluded as before."
     },
     {
       "path": "scripts/combat/rolls/enhanced-rolls.js",
@@ -272,11 +272,12 @@
     },
     {
       "path": "scripts/governance/actor-engine/damage-condition-orchestration.js",
-      "sha256": "b7493aa9ec837df37821a758c6787b7663780224db0bcd81493d1647f5e46032",
-      "approvalRef": "P5C-RATCHET-AMEND-27",
+      "sha256": "efa67952271b07d0c627fda834cd2a99f900ecb4dedaf78ae47e1cdc8b1ee624",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
       "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-10",
-      "reason": "FC-085 only: applySecondWindImpl, in a started combat with the actor as a combatant, spends the rule-supplied action cost through the V2 action-economy tracker (ActionEconomyConsumption.spend) before any write; a refused spend or exhausted action changes neither HP nor uses; a failed HP/uses write refunds the spend through the spend's own rollback. validateCombat:false and out-of-combat behavior unchanged. No HP threshold, healing, use-limit or rider changes."
+      "previousSha256": "b7493aa9ec837df37821a758c6787b7663780224db0bcd81493d1647f5e46032",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-27",
+      "reason": "FC-083 only: applyDamageImpl stops automatic application (no write) on a shield adjudication result and while an unresolved shield operation exists; a personal-item SR loss is written to the shield item through ActorEngine.updateOwnedItems after the HP write, with an operation record riding the HP write and cleared only when the item write is confirmed; failure is surfaced (settled:false) and retained for GM reconciliation (not atomic, not exactly-once). Existing stored system.shields write unchanged; Second Wind code untouched."
     },
     {
       "path": "scripts/engine/combat/full-attack-executor.js",
@@ -330,6 +331,33 @@
       "previousSha256": "75395526a3e89859a40c0d9eecb2ce1d798d93f93f6a7101b953e5dfb72812fd",
       "previousApprovalRef": "baseline",
       "reason": "P5C-RATCHET-AMEND-23 (display provenance only): apply() accepts an optional read-only onApplied callback reporting each override's EFFECTIVE change (after the existing zero/one floors) and source; _applyToTarget returns that change. Applied values and movement/HP floors are unchanged; no derived state is written here (A-03)."
+    },
+    {
+      "path": "scripts/engine/combat/resolvers/shield-mitigation-resolver.js",
+      "sha256": "b3489dfc18a2ad736bcd1fc5ce8d7346ddaca82052a159e0a4e290d887a7b31f",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "3f8927fc6edcaaabcd3ba4ec407045752bc587b990189c302f4eafc534478a05",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-083 only: general and personal shields lose 5 SR only when qualifying damage EXCEEDS current SR (comparison before mitigation, floor 0, shieldbuster 10 retained); a droid shield generator (kind 'droid-generator') loses 5 at damage equal to or greater than SR; a personal shield stops only damage declared energy or sonic through normalizeDamageTypeKey (no alias expansion), everything else bypasses; non-separable mixed or unclassified damage, several SR sources and an unresolved shield operation return an adjudication result instead of mitigation."
+    },
+    {
+      "path": "scripts/engine/combat/damage-mitigation-manager.js",
+      "sha256": "edf44baefb714ddc08f6c3584b88017a5aeb3800326e8b55632f7d69661b711f",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "3a1b5c049f1e3056ea6ff4303cc35887b4a07cc1cd93e79a3222c37bed16e528",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-083 only: an adjudication result from the shield resolver stops mitigation with an all-zero outcome flagged adjudicationRequired (nothing passes to HP, threshold or condition track). Stage order and every other stage unchanged."
+    },
+    {
+      "path": "scripts/engine/combat/damage-component-mitigation.js",
+      "sha256": "991262849ea9b631c929ed2c5ddc2421ccfb1e29bf41abfb5e438383d92f650f",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "037c79b99c5086f02295f0c7ba70e32ac2e2d8fde899c497b314ee707e3ea99a",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-083 only: buildAdjudicationOutcome (the shared all-zero adjudication result); in the component path SR is distributed only over the components that met a personal shield (energy/sonic). Stage order, immunity, DR and resistance unchanged."
     }
   ],
   "middlewareRegistrations": [
