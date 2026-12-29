@@ -183,6 +183,8 @@ The acceptance tests in 6c are not evidence that an implementation is safe; they
 10. Receipts and UI states match the persisted outcome, not optimistic local results.
 Also required: reusing the **same correction operation id** is recognized as a retry (no new entitlement, no new deduction), while a different operation id with identical amounts is a new correction. Distinct identity is by operation id, never by amount, recipient or actor. Classification uses the three outcomes; passing this in a real two-GM session is the evidence, not a single-client unit test.
 
+**PX-7 status: DESIGNED - NOT TESTED** (accepted by Doc 2026-12-29). The two-GM Foundry v13 probe is mandatory evidence. Correction ids are immutable and independent of amounts, recipients and actors, and corrections are serialized through the canonical transaction authority (the 4.2 slot chain). No further rules decision is needed for PX-7.
+
 Status: design only. Nothing here authorizes implementation, protected ActorEngine changes or slot pruning.
 
 ## 7. Decisions and open questions
