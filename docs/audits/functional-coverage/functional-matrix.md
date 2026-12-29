@@ -78,7 +78,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 |---|---|---|---|---:|---:|---|---|
 | CMB-initiative | Roll initiative or Take 10 | Both | Needs tests | 1 | 0 / 4 |  | Not tested |
 | CMB-attack | Attack with a weapon | Both | GM only | 2 | 54 / 29 | FC-002 | Not tested |
-| CMB-unarmed | Make an unarmed attack | Both | Ready for a live test | 2 | 9 / 2 |  | Not tested |
+| CMB-unarmed | Make an unarmed attack | Both | Ready for a live test | 2 | 10 / 2 |  | Not tested |
 | CMB-natural | Attack with a natural weapon | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
 | CMB-full-attack | Make a full attack | Both | GM only | other | 1 / 7 | FC-002 | Not tested |
 | CMB-roll-damage | Roll damage from the attack card | Both | Ready for a live test | other | 20 / 7 |  | Not tested |

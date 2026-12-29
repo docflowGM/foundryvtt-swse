@@ -137,7 +137,7 @@ export function isTwoHandedWeapon(weapon, actor) {
   if (twoHandedCategories.some(cat => category.includes(cat) || name.includes(cat))) return true;
 
   const weaponSize = (weapon.system?.size || '').toLowerCase();
-  const actorSize = (actor.system?.size || 'medium').toLowerCase();
+  const actorSize = (actor.system?.size || '').toLowerCase(); // AMEND-32: no recorded size => no size comparison (never Medium)
   const sizeOrder = ['fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge', 'gargantuan', 'colossal'];
   const actorSizeIndex = sizeOrder.indexOf(actorSize);
   const weaponSizeIndex = sizeOrder.indexOf(weaponSize);

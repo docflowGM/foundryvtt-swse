@@ -594,3 +594,11 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 - `scripts/ui/chat/chat-interaction-bridge.js` (on top of AMEND-01; the exception carries `previousApprovalRef`): `handleApplyDamageButton` writes a receipt only after `DamageSystem.applyPacketToActor` confirms the application (non-null, `success` not `false`); failed applications stay retryable; selected tokens are keyed by actor uuid (`<weapon>:selected:<uuid>`), deduplicated before applying; partial failures keep their successes; a legacy `<weapon>:selected` receipt fails closed with a GM-reconciliation message; the targeted-path key is unchanged. If the receipt cannot be saved after damage landed, the bridge warns that damage may already have applied and must be reconciled before retrying (no exactly-once claim). `damage-system.js` is untouched.
 
 **Evidence.** `tests/fc001-damage-receipt.test.mjs` (15 cases through the real handler; 10 fail on main's bridge), `tests/phase4-damage-application-receipt.test.mjs` (static, updated). This does not fix FC-029 (Force power spend) or FC-003 (unowned-actor writes). Live Foundry verification is outstanding.
+
+## Certification amendment P5C-RATCHET-AMEND-31 — size-dependent operations refuse when the actor has no recorded size (APPROVED TO IMPLEMENT, 2026-12-29; first slice)
+
+**Authority.** The project owner approved droid draft C on 2026-12-29 (strict fail-closed semantics; production-path tests; minimal protected changes). Text, scope and the part-2 boundary: `docs/audits/proposed-p5c-ratchet-amendment-31.md`.
+
+**Protected files changed (six).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/unarmed-attack-helper.js`, `scripts/engine/combat/dual-wield-combat-shape-resolver.js`, `scripts/items/weapon-branch-resolver.js`, `scripts/combat/utils/combat-utils.js`. Each exception carries `previousSha256` (baseline).
+
+**Evidence.** `tests/droid-size-amend-c-size-readers.test.mjs` (6 cases; all fail on main). No FOUNDRY_TESTED claim.

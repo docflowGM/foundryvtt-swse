@@ -294,7 +294,7 @@ export function isLightWeaponForActor(weapon = {}, actor = {}) {
   if ([...traits, ...properties].some((value) => normKey(value) === 'light')) return true;
 
   const weaponSize = normKey(system.size);
-  const actorSize = normKey(actor?.system?.size) || 'medium';
+  const actorSize = normKey(actor?.system?.size); // AMEND-32: no recorded size => no size comparison (never Medium); falls through to the flag/name evidence below
   const sizeOrder = ['fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge', 'gargantuan', 'colossal'];
   const actorSizeIndex = sizeOrder.indexOf(actorSize);
   const weaponSizeIndex = sizeOrder.indexOf(weaponSize);
