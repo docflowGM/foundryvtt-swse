@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `9bf775f4fc3e91db33155d66088a4c8b5bfe36a6a56678a5ea709b327c7feadc`
-- Tracked files: **8963**; directories: **690**; graph nodes: **8732**; graph edges: **31803**
+- Source tree digest: `be1f095dfe2811ecb05fa1da54ac5aa1aedfdec4db7e007e1bd12a4208278808`
+- Tracked files: **8959**; directories: **688**; graph nodes: **8728**; graph edges: **31799**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,8 +10,8 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2274 |
-| `docs` | 1733 |
-| `tests` | 1389 |
+| `docs` | 1732 |
+| `tests` | 1386 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -34,12 +34,12 @@
 |---|---:|
 | feats | 789 |
 | vehicles | 779 |
-| progression | 615 |
+| progression | 614 |
 | mentor-suggestion | 561 |
-| combat | 481 |
-| droids | 475 |
+| combat | 483 |
+| droids | 472 |
 | talents | 467 |
-| ui-shell | 446 |
+| ui-shell | 445 |
 | equipment | 395 |
 | force | 355 |
 | npc-followers | 352 |
@@ -48,8 +48,8 @@
 | not-in-census | 231 |
 | actor-core | 222 |
 | galactic-profiles | 212 |
-| store-economy | 187 |
 | games | 186 |
+| store-economy | 186 |
 | customization | 181 |
 | documentation | 179 |
 | skills | 140 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1733)
+docs/  (1732)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1458)
+  audits/  (1457)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -176,7 +176,6 @@ docs/  (1733)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
-    post-1294/  (1)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     species-less-actor-repair/  (2)
@@ -255,8 +254,8 @@ scripts/  (2274)
     entity-dialog/  (4)
   dialogue/  (3)
     runtime/  (3)
-  domain/  (99)
-    droids/  (28)
+  domain/  (98)
+    droids/  (27)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
@@ -366,8 +365,8 @@ scripts/  (2274)
   sentinel/  (1)
   services/  (1)
   settings/  (5)
-  sheets/  (78)
-    v2/  (78)
+  sheets/  (79)
+    v2/  (79)
   species/  (11)
   state/  (1)
   suggestions/  (2)
@@ -469,7 +468,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1389)
+tests/  (1386)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
