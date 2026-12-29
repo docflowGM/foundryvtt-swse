@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `f08d1a639b88ae5339307b22f3e7fc3f4f282ae14b45b20b1e7373311a50c9c2`
-- Tracked files: **8957**; directories: **688**; graph nodes: **8726**; graph edges: **31780**
+- Source tree digest: `be1f095dfe2811ecb05fa1da54ac5aa1aedfdec4db7e007e1bd12a4208278808`
+- Tracked files: **8959**; directories: **688**; graph nodes: **8728**; graph edges: **31799**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2273 |
+| `scripts` | 2274 |
 | `docs` | 1732 |
-| `tests` | 1385 |
+| `tests` | 1386 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -36,7 +36,7 @@
 | vehicles | 779 |
 | progression | 614 |
 | mentor-suggestion | 561 |
-| combat | 481 |
+| combat | 483 |
 | droids | 472 |
 | talents | 467 |
 | ui-shell | 445 |
@@ -204,7 +204,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2273)
+scripts/  (2274)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -365,8 +365,8 @@ scripts/  (2273)
   sentinel/  (1)
   services/  (1)
   settings/  (5)
-  sheets/  (78)
-    v2/  (78)
+  sheets/  (79)
+    v2/  (79)
   species/  (11)
   state/  (1)
   suggestions/  (2)
@@ -468,7 +468,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1385)
+tests/  (1386)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
