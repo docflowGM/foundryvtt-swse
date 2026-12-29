@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `8c42f1b9e4d57dea5e448ad9812efc90a0d14ea3d7d47ed487ad149882ec8a47`
-- Tracked files: **9015**; directories: **693**; graph nodes: **8784**; graph edges: **32073**
+- Source tree digest: `1447b9109127d5c9d850781a000a5276780406dda95e2d92bf39a615a957c0aa`
+- Tracked files: **9014**; directories: **693**; graph nodes: **8783**; graph edges: **32072**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,7 +9,7 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2282 |
+| `scripts` | 2281 |
 | `docs` | 1747 |
 | `tests` | 1419 |
 | `data` | 1116 |
@@ -40,7 +40,7 @@
 | droids | 479 |
 | talents | 467 |
 | ui-shell | 448 |
-| equipment | 400 |
+| equipment | 399 |
 | force | 357 |
 | npc-followers | 352 |
 | dev-tooling | 323 |
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2282)
+scripts/  (2281)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -348,7 +348,7 @@ scripts/  (2282)
     adapters/  (2)
   infrastructure/  (23)
     hooks/  (23)
-  items/  (53)
+  items/  (52)
     base/  (1)
     weapon-runtime/  (37)
   locations/  (2)
