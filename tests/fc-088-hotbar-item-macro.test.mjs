@@ -1,33 +1,49 @@
-// FC-088 characterization test (executed offline, NOT Foundry-tested).
-// Runs the real production createItemMacro (scripts/macros/item-macro.js, no imports) with stubbed Foundry globals,
-// then executes the generated macro command. Documents the two defects on main:
-//   D1 handleHotbarDrop is async, so Hooks.call("hotbarDrop") sees a Promise, never `false` (checked statically below).
-//   D2 the command routes to actor.useItem, whose non-poison base stub returns null with no message.
+// FC-088 fixed-behavior test (executed offline, NOT Foundry-tested).
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const calls = { created: [], assigned: [], used: [] };
-const item = { name: 'Blaster Pistol', img: 'x.png', type: 'weapon', actor: null };
-item.actor = { useItem: async (i) => { calls.used.push(i); return null; } };
-globalThis.fromUuid = async () => item;
+const calls = { created: [], assigned: [], used: [], attacks: [], warns: [] };
+const mk = (type) => {
+  const it = { name: 'Thing', img: 'x.png', type, actor: null };
+  it.actor = {
+    useItem: async (i) => { calls.used.push(i); return 'used'; },
+    sheet: { _runCanonicalAttackWithPreroll: async (i, o) => { calls.attacks.push([i, o]); return 'atk'; } }
+  };
+  return it;
+};
+let current = mk('weapon');
+globalThis.fromUuid = async () => current;
 globalThis.game = { macros: [], user: { assignHotbarMacro: (m, s) => calls.assigned.push([m, s]) } };
-globalThis.Macro = { create: async (d) => { calls.created.push(d); return d; } };
-globalThis.ui = { notifications: { warn() {} } };
+globalThis.Macro = { create: async (d) => { calls.created.push(d); game.macros.push(d); return d; } };
+globalThis.ui = { notifications: { warn: (m) => calls.warns.push(m), error() {} } };
 
 const { createItemMacro } = await import('../scripts/macros/item-macro.js');
+const { useHotbarItem } = await import('../scripts/macros/use-item-from-hotbar.js');
+
 await createItemMacro({ type: 'Item', uuid: 'Actor.a.Item.b' }, 3);
-assert.equal(calls.created.length, 1);
-assert.equal(calls.assigned[0][1], 3);
+await createItemMacro({ type: 'Item', uuid: 'Actor.a.Item.b' }, 4);
+assert.equal(calls.created.length, 1, 'deduped by item UUID flag');
+assert.equal(calls.created[0].flags['foundryvtt-swse'].itemUuid, 'Actor.a.Item.b');
+assert.deepEqual(calls.assigned.map(a => a[1]), [3, 4]);
 
-const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-await new AsyncFunction(calls.created[0].command)();
-assert.equal(calls.used.length, 1, 'macro reaches actor.useItem');
+// Production routing
+assert.equal(await useHotbarItem(current), 'atk');
+assert.equal(calls.attacks[0][1].source, 'hotbar');
+assert.equal(calls.used.length, 0, 'weapon does not use the null stub');
+current = mk('poison');
+assert.equal(await useHotbarItem(current), 'used');
+current = mk('medpac');
+assert.equal(await useHotbarItem(current), null);
+assert.match(calls.warns.at(-1), /no hotbar use yet/);
+await useHotbarItem({ name: 'Loose', type: 'weapon', actor: null });
+assert.match(calls.warns.at(-1), /not owned/);
 
-// D1: the registered handler is async -> returns a Promise, so Foundry's `=== false` check never prevents default.
-const hooks = fs.readFileSync(new URL('../scripts/infrastructure/hooks/ui-hooks.js', import.meta.url), 'utf8');
-assert.match(hooks, /async function handleHotbarDrop/, 'D1 present on main: async hotbarDrop handler');
-
-// D2: the base-class stub (what non-poison items reach) returns null and warns nothing.
-const base = fs.readFileSync(new URL('../scripts/actors/base/swse-actor-base.js', import.meta.url), 'utf8');
-assert.match(base, /async useItem\(item, options = \{\}\) \{\s*\/\/ Stub[^\n]*\n\s*return null;/, 'D2 present on main: useItem stub returns null');
-console.log('fc-088 characterization: OK (defects D1, D2 reproduced offline)');
+// Hook handler: synchronous false for Item drops, undefined otherwise
+const src = fs.readFileSync(new URL('../scripts/infrastructure/hooks/ui-hooks.js', import.meta.url), 'utf8');
+assert.doesNotMatch(src, /async function handleHotbarDrop/);
+const body = src.match(/function handleHotbarDrop[\s\S]*?\n}\n/)[0];
+const handler = new Function('createItemMacro', 'ui', 'console', `${body}; return handleHotbarDrop;`)(
+  () => Promise.reject(new Error('boom')), globalThis.ui, { error() {} });
+assert.equal(handler({}, { type: 'Item', uuid: 'u' }, 1), false);
+assert.equal(handler({}, { type: 'Macro' }, 1), undefined);
+console.log('fc-088 fixed-behavior: OK');
