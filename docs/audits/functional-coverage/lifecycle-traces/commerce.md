@@ -20,7 +20,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 3 only read its source |
 | Still open | Older Store opens from Gear on followers and NPCs. |
 | Findings | FC-042 |
 
