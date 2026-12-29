@@ -30,7 +30,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | CHR-background | Choose background, homeworld or profession | Player | Ready for a live test | 9 | 1 / 1 |  | Not tested |
 | CHR-skills | Train skills | Player | Ready for a live test | 3 | 2 / 1 |  | Not tested |
 | CHR-languages | Choose languages | Player | Ready for a live test | 5 | 2 / 0 |  | Not tested |
-| CHR-droid | Build a droid character | Player | Ready for a live test | 7 | 1 / 2 |  | Not tested |
+| CHR-droid | Build a droid character | Player | Ready for a live test | 7 | 2 / 2 |  | Not tested |
 | CHR-nonheroic | Pick Nonheroic starting feats | Both | Needs tests | 1 | 0 / 2 |  | Not tested |
 | CHR-profile | Start from a Galactic Profile | Player | Ready for a live test | 6 | 3 / 3 |  | Not tested |
 | CHR-finish | Name, portrait, credits, hit points and finalize | Player | Ready for a live test | 9 | 32 / 22 |  | Not tested |
@@ -48,8 +48,8 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | PRG-force-techniques | Select Force techniques | Player | Needs tests | 4 | 0 / 2 |  | Not tested |
 | PRG-starship-maneuvers | Select starship maneuvers | Player | Needs tests | other | 0 / 0 |  | Not tested |
 | PRG-sheet-advancement | Add or remove feats and talents from the sheet | Both | Ready for a live test | 5 | 3 / 0 |  | Not tested |
-| PRG-xp | Award or enter experience | Both | Ready for a live test | 1 | 2 / 0 |  | Not tested |
-| PRG-review | Validation report, progress review and ability-increase receipts | Both | Ready for a live test | 10 | 168 / 16 |  | Not tested |
+| PRG-xp | Award or enter experience | Both | Ready for a live test | 1 | 3 / 0 |  | Not tested |
+| PRG-review | Validation report, progress review and ability-increase receipts | Both | Ready for a live test | 10 | 169 / 16 |  | Not tested |
 | PRG-suggestions | Ask a mentor what to pick | Player | Ready for a live test | 2 | 1 / 4 |  | Not tested |
 | PRG-custom-tree | Create a custom talent tree or Force tradition | GM | Needs tests | 6 | 0 / 0 |  | Not tested |
 
@@ -61,12 +61,12 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | SHT-ability-roll | Roll an ability check | Both | Ready for a live test | 1 | 7 / 48 |  | Not tested |
 | SHT-condition | Move the condition track and mark conditions persistent | Both | Ready for a live test | 2 | 1 / 1 |  | Not tested |
 | SHT-hp | Edit hit points | Both | Ready for a live test | other | 1 / 1 |  | Not tested |
-| SHT-force-points | Spend and regain Force Points | Both | Ready for a live test | 2 | 168 / 16 |  | Not tested |
+| SHT-force-points | Spend and regain Force Points | Both | Ready for a live test | 2 | 169 / 16 |  | Not tested |
 | SHT-destiny | Spend a Destiny Point for its published effects | Player | No way in | 0 | 0 / 0 | FC-009 | Not tested |
 | SHT-temp-hp | Set temporary hit points | Both | No way in | 0 | 2 / 0 | FC-016 | Not tested |
-| SHT-dark-side | Track the Dark Side Score | Both | Ready for a live test | 1 | 168 / 16 |  | Not tested |
+| SHT-dark-side | Track the Dark Side Score | Both | Ready for a live test | 1 | 169 / 16 |  | Not tested |
 | SHT-biography | Write a background, campaign log and profile | Both | Ready for a live test | other | 1 / 1 | FC-107 | Not tested |
-| SHT-languages | Add or remove a language | Both | No way in | 0 | 168 / 16 | FC-016 | Not tested |
+| SHT-languages | Add or remove a language | Both | No way in | 0 | 169 / 16 | FC-016 | Not tested |
 | SHT-credits | Adjust credits on the sheet | Both | Ready for a live test | 1 | 29 / 3 |  | Not tested |
 | SHT-settings | Open settings and pick a theme | Player | Needs tests | 4 | 0 / 0 |  | Not tested |
 | SHT-holopad | Use the holopad: home, overlays, drawers, move and resize | Both | Ready for a live test | 12 | 2 / 4 |  | Not tested |
@@ -157,6 +157,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
 | DRD-systems | Use droid systems and integrated tools | Both | Ready for a live test | 2 | 1 / 7 |  | Not tested |
+| DRD-size-override | Set the size of a stock droid with no published size (GM override, recorded) | GM | Ready for a live test | 1 | 1 / 0 |  | Not tested |
 | DRD-customize | Customize a droid or ship in the Customization Bay | Both | Partial | 19 | 0 / 6 | FC-023 | Not tested |
 | DRD-convert | Convert a stock droid to a playable one and reconcile its systems | Both | No way in | 7 | 0 / 3 | FC-007 | Not tested |
 | DRD-integrated | Attack with an integrated weapon item | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
@@ -177,9 +178,9 @@ Tests are counted for the function's authority: "run" tests import and execute i
 
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
-| SOC-messages | Message, manage threads and pin | Both | Ready for a live test | 35 | 7 / 2 |  | Not tested |
-| SOC-trade | Transfer credits, items and assets | Both | Ready for a live test | 28 | 32 / 5 |  | Not tested |
-| SOC-secret-notes | Send, decrypt and destroy secret notes | Both | Ready for a live test | 8 | 7 / 2 |  | Not tested |
+| SOC-messages | Message, manage threads and pin | Both | Ready for a live test | 35 | 8 / 2 |  | Not tested |
+| SOC-trade | Transfer credits, items and assets | Both | Ready for a live test | 28 | 33 / 5 |  | Not tested |
+| SOC-secret-notes | Send, decrypt and destroy secret notes | Both | Ready for a live test | 8 | 8 / 2 |  | Not tested |
 | SOC-jobs | Track jobs and objectives | Both | Ready for a live test | 9 | 3 / 1 |  | Not tested |
 | SOC-decrypt | Decrypt an intercepted transmission | Player | Needs tests | 12 | 0 / 1 |  | Not tested |
 | SOC-allies | Manage allies, bases, factions and intel | Player | Needs tests | 38 | 0 / 2 |  | Not tested |

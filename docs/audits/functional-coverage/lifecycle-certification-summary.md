@@ -6,21 +6,21 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 | Measure | Count | Of |
 |---|---|---|
-| Functions inventoried | 138 | 138 |
-| Lifecycle records written | 138 | 138 |
-| Read in source only (level 1) | 0 | 138 |
-| Run and outcome checked (level 2) | 38 | 138 |
-| Also checked across systems (level 3) | 100 | 138 |
-| Live in Foundry (level 4) | 0 | 138 |
-| Functions where a defect was demonstrated | 93 | 138 |
-| Run with no defect found | 45 | 138 |
+| Functions inventoried | 139 | 139 |
+| Lifecycle records written | 139 | 139 |
+| Read in source only (level 1) | 1 | 139 |
+| Run and outcome checked (level 2) | 38 | 139 |
+| Also checked across systems (level 3) | 100 | 139 |
+| Live in Foundry (level 4) | 0 | 139 |
+| Functions where a defect was demonstrated | 93 | 139 |
+| Run with no defect found | 45 | 139 |
 | New defects, confirmed | 121 | 126 |
 | New defects, not certain until tested live | 5 | 126 |
-| Functions with a step still open | 97 | 138 |
+| Functions with a step still open | 98 | 139 |
 | Player functions without a proven finish | 94 | 121 |
-| GM functions without a proven finish | 75 | 96 |
-| Called ready in phase 1, defect found now | 77 | 112 |
-| Not yet verified in Foundry | 138 | 138 |
+| GM functions without a proven finish | 76 | 97 |
+| Called ready in phase 1, defect found now | 77 | 113 |
+| Not yet verified in Foundry | 139 | 139 |
 
 A "proven finish" means level 3 with no demonstrated defect. Player and GM counts both include shared functions.
 
@@ -106,8 +106,8 @@ A "proven finish" means level 3 with no demonstrated defect. Player and GM count
 
 ## Not executed yet: where to resume
 
-These 0 functions were traced from button to authority, but nobody has run them to an outcome:
+These 1 functions were traced from button to authority, but nobody has run them to an outcome:
 
-
+DRD-size-override
 
 To resume, run each through the emulator or, better, through the live test plan, then update its line in `tools/functional-coverage/certification.mjs` and rebuild.
