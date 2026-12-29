@@ -1,3 +1,4 @@
+import { formatVsDc } from '/systems/foundryvtt-swse/scripts/chat/dc-label.js';
 import { verifyStoredPaths, canonicalEqual } from '/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-postcondition.js';
 import { resolveAssetOwnerId } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-asset-owner.js';
 import { TransactionEngine } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-engine.js";
@@ -425,7 +426,7 @@ function makeTraitRecord({ trait, cost, dc, rollTotal, sourceFeat, signatureSeco
 
 async function chatTake10(actor, total, dc, trait) {
   try {
-    await SWSEChat.postHTML({ actor, content: `<div class="swse-chat-card"><h3>Tech Specialist Modification</h3><p><strong>${trait.name}</strong></p><p>Mechanics Take 10 total: <strong>${total}</strong> vs DC ${dc}</p></div>` });
+    await SWSEChat.postHTML({ actor, content: `<div class="swse-chat-card"><h3>Tech Specialist Modification</h3><p><strong>${trait.name}</strong></p><p>Mechanics Take 10 total: <strong>${total}</strong>${formatVsDc(dc, { applies: true })}</p></div>` });
   } catch (_err) {}
 }
 

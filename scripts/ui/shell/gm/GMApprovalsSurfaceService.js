@@ -738,6 +738,11 @@ export class GMApprovalsSurfaceService {
   static async buildViewModel(host) {
     await host._loadPendingDroids();
     await host._loadStorePendingApprovals();
+    // FC-039: player sale requests (`pendingSales`) are resolved on the GM Store surface, not here. They are NOT merged into
+    // approvalRequests (that would need pending-sale authorization decisions, NEW-6/WP-41); we only count them so this
+    // surface does not claim the queue is clear while a sale waits, and point the GM at the surface that resolves them.
+    if (typeof host._loadStorePendingSales === 'function') await host._loadStorePendingSales();
+    const pendingSalesCount = Array.isArray(host.pendingSales) ? host.pendingSales.length : 0;
 
     const droidRequests = host.pendingDroids.map((pending) => buildDroidActorRequest(pending));
     const storeRequests = host.storeApprovals.map((approval, index) => buildStoreApprovalRequest(approval, index));
@@ -779,6 +784,9 @@ export class GMApprovalsSurfaceService {
       approvalRequests,
       selectedApproval,
       hasApprovalRequests: hasRequests,
+      pendingSalesCount,
+      hasPendingSales: pendingSalesCount > 0,
+      pendingSalesLabel: pendingSalesCount === 1 ? '1 player sale request is waiting' : `${pendingSalesCount} player sale requests are waiting`,
       approvalEditMode: !!host.approvalEditMode,
       approvalDenyMode: !!host.approvalDenyMode,
       approvalQueueCounts: {

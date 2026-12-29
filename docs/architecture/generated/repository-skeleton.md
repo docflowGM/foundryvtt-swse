@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `73f8d33ef927d641ffcf7f335e12ea2d341170aaffadf1b67275037d7ee926e7`
-- Tracked files: **8959**; directories: **689**; graph nodes: **8728**; graph edges: **31762**
+- Source tree digest: `70bdd308671706438cf587580b538bc87db7f7e58606ccfaf6f5d88ff2183f7f`
+- Tracked files: **8997**; directories: **693**; graph nodes: **8766**; graph edges: **31962**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2273 |
-| `docs` | 1735 |
-| `tests` | 1384 |
+| `scripts` | 2278 |
+| `docs` | 1743 |
+| `tests` | 1409 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -33,40 +33,40 @@
 | Domain | Files |
 |---|---:|
 | feats | 789 |
-| vehicles | 779 |
-| progression | 614 |
+| vehicles | 785 |
+| progression | 616 |
 | mentor-suggestion | 561 |
-| combat | 481 |
-| droids | 472 |
+| combat | 485 |
+| droids | 475 |
 | talents | 467 |
-| ui-shell | 445 |
-| equipment | 395 |
-| force | 355 |
+| ui-shell | 447 |
+| equipment | 397 |
+| force | 357 |
 | npc-followers | 352 |
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
-| actor-core | 222 |
+| actor-core | 226 |
 | galactic-profiles | 212 |
+| store-economy | 188 |
 | games | 186 |
-| store-economy | 186 |
-| documentation | 182 |
+| documentation | 183 |
 | customization | 181 |
-| skills | 140 |
-| classes | 131 |
-| abilities-effects | 126 |
+| skills | 142 |
+| classes | 132 |
+| abilities-effects | 127 |
 | infrastructure | 119 |
 | assets | 110 |
+| holonet | 94 |
 | governance | 93 |
-| holonet | 92 |
 | compendium-packs | 77 |
 | data-registries | 75 |
-| testing | 73 |
+| testing | 74 |
+| rolls | 49 |
 | houserules | 48 |
-| rolls | 48 |
 | migration | 32 |
 | localization | 25 |
-| chat | 21 |
+| chat | 23 |
 | repo-config | 18 |
 | compat-patches | 16 |
 | settings-config | 12 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1735)
+docs/  (1743)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1460)
+  audits/  (1468)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -176,7 +176,7 @@ docs/  (1735)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
-    post-1294/  (3)
+    post-1294/  (11)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     species-less-actor-repair/  (2)
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2273)
+scripts/  (2278)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -236,7 +236,7 @@ scripts/  (2273)
   assets/  (1)
   audit/  (2)
   build/  (11)
-  chat/  (8)
+  chat/  (9)
   combat/  (17)
     rolls/  (6)
     systems/  (2)
@@ -255,8 +255,8 @@ scripts/  (2273)
     entity-dialog/  (4)
   dialogue/  (3)
     runtime/  (3)
-  domain/  (98)
-    droids/  (27)
+  domain/  (99)
+    droids/  (28)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
@@ -352,7 +352,7 @@ scripts/  (2273)
     base/  (1)
     weapon-runtime/  (37)
   locations/  (2)
-  macros/  (1)
+  macros/  (2)
   maintenance/  (11)
     migrations/  (2)
   mentor/  (44)
@@ -366,8 +366,8 @@ scripts/  (2273)
   sentinel/  (1)
   services/  (1)
   settings/  (5)
-  sheets/  (78)
-    v2/  (78)
+  sheets/  (80)
+    v2/  (80)
   species/  (11)
   state/  (1)
   suggestions/  (2)
@@ -469,13 +469,15 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1384)
+tests/  (1409)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
     ti4a/  (5)
   helpers/  (37)
     foundry-shim/  (8)
+  pending-defects/  (7)
+    wave20/  (5)
   skill-engine-specs/  (1)
 tools/  (627)
   architecture-census/  (25)

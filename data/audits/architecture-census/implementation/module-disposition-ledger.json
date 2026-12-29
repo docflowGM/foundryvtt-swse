@@ -19243,7 +19243,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "REPLACE",
+   "disposition": "ACTIVE_CURRENT_AUTHORITY",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -19253,14 +19253,24 @@
    ],
    "review": {
     "purpose": "scripts/utils/movement-normalizer.js Best-effort parsing of SWSE vehicle speed strings. Examples: - \"Fly 12 Squares (Character Scale), Fly 2 Squares (Starship Scale); (Maximum Velocity 800 km/h)\" - \"Walk 6 squares\" - \"Fly 2 squares (Starshi",
-    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 1; hooks: 0; globals: 0; settings registered: 0; component C037 (2 modules)",
-    "v2Equivalent": "the Phase 4C cutover checkpoint (docs/audits/vehicles/universal-vehicle-phase4c-runtime-cutover-checkpoint.md) records that VehicleImportEngine only accepts canonical source actors, replaces the whole statblock and does not call normalizeVehicleImportData at all; nothing imports these legacy normalizers (movement-normalizer is imported only by vehicle-import-normalizer)",
-    "uniqueBehaviorOrData": "none: legacy statblock normalization that the canonical source-aware import deliberately stopped using, so that unrecognized legacy documents fail closed. Nine tests (phase2c_cp8/cp9a/cp23c4c, vehicle source/gunnery/crew guards, droid strict authority) still import or grep these modules as boundary evidence, so any retirement must repoint those tests first",
-    "supportingEvidence": "rule R-REPLACED-BY-CANONICAL-VEHICLE-IMPORT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 2; hooks: 0; globals: 0; settings registered: 0; component C037 (2 modules)",
+    "v2Equivalent": "reachable at runtime: from index.js through imports, or through a literal import() in a runtime template (e.g. progression-shell.hbs imports progression-rail-resizer.js inline)",
+    "uniqueBehaviorOrData": "live code; the census marked it string-referenced-only because it does not follow template inline imports",
+    "supportingEvidence": "rule R-ACTIVE-AUTHORITY; static reachability from index.js: LIVE; see module-disposition-evidence.json",
+    "priorProposal": {
+     "disposition": "REPLACE",
+     "confidence": "MEDIUM",
+     "rule": "R-REPLACED-BY-CANONICAL-VEHICLE-IMPORT-MOVEMENT",
+     "v2": "listed with the legacy vehicle import normalizers because it was imported only by vehicle-import-normalizer",
+     "unique": "parseVehicleSpeedText, the canonical printed-speed parser (\"character/starship\" and \"-/N\" forms)",
+     "correctedOn": "2026-12-29",
+     "correctedBy": "PR #1328 (FC-127, 20-agent wave)",
+     "correction": "custom-vehicle-construction.js now calls parseVehicleSpeedText to give designed starships their printed speed instead of duplicating a parser."
+    },
     "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-REPLACED-BY-CANONICAL-VEHICLE-IMPORT",
-   "dispositionConfidence": "MEDIUM",
+   "dispositionRule": "R-ACTIVE-AUTHORITY",
+   "dispositionConfidence": "HIGH",
    "ownerDecisionRequired": false,
    "executionAuthorized": false
   },
@@ -19506,10 +19516,10 @@
   }
  ],
  "reviewSummary": {
-  "ACTIVE_CURRENT_AUTHORITY": 2,
+  "ACTIVE_CURRENT_AUTHORITY": 3,
   "HOLD_FOR_RULES_REVIEW": 220,
   "INTEGRATE": 125,
-  "REPLACE": 35,
+  "REPLACE": 34,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 72,
   "RETIRE": 21
  }

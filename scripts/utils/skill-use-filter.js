@@ -1,4 +1,5 @@
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
+import { halfLevel } from "/systems/foundryvtt-swse/scripts/utils/math-utils.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { SkillFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-feat-resolver.js";
 import { resolveSaboteurSkillUse, planQuickSabotage, executeQuickSabotage } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/saboteur-quick-sabotage.js";
@@ -646,6 +647,8 @@ Hooks.once('init', () => {
   if (!game.swse) {game.swse = {};}
   if (!game.swse.utils) {game.swse.utils = {};}
   game.swse.utils.SkillUseFilter = SkillUseFilter;
+  // FC-087: protected custom-skill-roller.js reads game.swse.utils.math.halfLevel; merge, never replace.
+  game.swse.utils.math = { ...(game.swse.utils.math || {}), halfLevel };
 });
 
 SWSELogger.log('SWSE | Skill Use Filter utility loaded');

@@ -14,6 +14,7 @@
  * - Stock droids are listed only when positively certified in data/store/stock-droid-certification.json.
  * - The full source record is hydrated only for an inspected product or a purchase (`hydrateStoreListing`).
  */
+import { resolveDroidSizePresentation } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js';
 import { STORE_PACKS } from '/systems/foundryvtt-swse/scripts/engine/store/store-constants.js';
 import { classifyListing } from '/systems/foundryvtt-swse/scripts/engine/store/store-taxonomy.js';
 import { buildStoreCostRecord } from '/systems/foundryvtt-swse/scripts/engine/store/cost-registry.js';
@@ -78,12 +79,19 @@ export function buildIndexedListing(entry, { domain, pack, rawId: resolvedId = n
   if (!rawId) throw new Error(`STORE_CATALOG_INDEX_ENTRY_WITHOUT_ID: ${pack}`);
   const system = entry.system ?? {};
   const type = entry.type ?? (domain === 'droid' ? 'droid' : domain);
-  return listingBase({
+  const listing = listingBase({
     id: `${pack}.${rawId}`, rawId, sourcePack: pack, sourceUuid: `Compendium.${pack}.${rawId}`,
     name: String(entry.name ?? '').trim() || 'Unnamed', img: entry.img, type, system,
     cls: classifyListing(domain, { system, pack }),
     costRecord: buildStoreCostRecord({ type, system })
   });
+  // FC-028/FC-144: stock droids with no published chassis size stay purchasable but are labelled "Size Unresolved" (never Medium).
+  if (type === 'droid') {
+    const size = resolveDroidSizePresentation(system.size ?? system.droidSize);
+    listing.droidSizeStatus = size.status;
+    listing.droidSizeLabel = size.label;
+  }
+  return listing;
 }
 
 /** Pure: one VehiclePackDataLoader index entry -> StoreListing (published economics, pack-owned category). */

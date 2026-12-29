@@ -40,7 +40,16 @@ export function isVehicleFieldWritable(path, kind) {
     : VEHICLE_WRITABLE_EXACT.has(path) || VEHICLE_WRITABLE_PATTERNS.some((pattern) => pattern.test(path));
 }
 
+/** Current-pool fields the published-source guard requires as finite numbers (DOM .value is always a string). */
+const NUMERIC_POOL = new Set(['system.hp.value', 'system.shields.value']);
+
 export function coerceVehicleFieldValue(path, raw) {
+  if (NUMERIC_POOL.has(path)) {
+    // Blank or non-numeric input stays as typed so the guard refuses it visibly rather than silently storing 0.
+    const text = String(raw ?? '').trim();
+    const n = text === '' ? NaN : Number(text);
+    return Number.isFinite(n) ? n : raw;
+  }
   if (!NULLABLE_INTEGER.has(path)) return raw;
   const text = String(raw ?? '').trim();
   if (!text) return null;

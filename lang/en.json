@@ -8080,6 +8080,7 @@
       "EnhancedEngineer": "Enhanced Engineer",
       "EnhancedPilot": "Enhanced Pilot",
       "OptionalHouseRuleChip": "Optional house rule",
+      "VehicleRuleOff": "is a house rule and is switched off in this world. A GM can enable it in the house rule settings.",
       "OptionalHouseRuleHint": "Not part of the Core rules. Shown because a world house-rule setting is enabled.",
       "EnhancedPilotDataIsNotActiveYetBasic": "Enhanced Pilot data is not active yet. Basic station skill actions remain available from the crew tab.",
       "EnhancedShieldManagementIsDesignedAndWillPopulate": "Enhanced shield management is designed and will populate here when its rule context is active.",

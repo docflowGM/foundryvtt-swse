@@ -4,6 +4,7 @@
  * Provides template helpers for computing and displaying custom skill data.
  */
 
+import { halfLevel } from "/systems/foundryvtt-swse/scripts/utils/math-utils.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 
 /**
@@ -23,12 +24,11 @@ export function registerCustomSkillsHelpers() {
     Handlebars.registerHelper('customSkillTotal', (actor, customSkill) => {
       if (!actor || !customSkill) return 0;
 
-      const utils = game.swse.utils;
       const abilityKey = customSkill.ability || 'int';
       const abilMod = SchemaAdapters.getAbilityMod(actor, abilityKey) || 0;
       const trained = customSkill.trained ? 5 : 0;
       const focus = customSkill.focused ? 5 : 0;
-      const halfLvl = utils.math.halfLevel(actor.system.level) || 0;
+      const halfLvl = halfLevel(actor.system.level) || 0;
       const misc = Number(customSkill.miscMod || 0);
 
       return abilMod + trained + focus + halfLvl + misc;
@@ -38,8 +38,7 @@ export function registerCustomSkillsHelpers() {
   // Half level helper
   if (!Handlebars.helpers.halfLevel) {
     Handlebars.registerHelper('halfLevel', (level) => {
-      const utils = game.swse.utils;
-      return utils.math.halfLevel(Number(level) || 1) || 0;
+      return halfLevel(Number(level) || 1) || 0;
     });
   }
 }

@@ -374,6 +374,7 @@ import { overlayNpcAttackPreviews } from "/systems/foundryvtt-swse/scripts/sheet
 import { buildConceptSheetViewModel, buildActorCombatLoadout } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/concept-context.js";
 import { applyLoadoutPreviews } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/equipment-workspace-context.js";
 import { dedupeCombatActionRows } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-action-identity.js";
+import { classifyCombatActionDispatch, resolveExplicitWeaponId, unsupportedCombatActionMessage } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-action-dispatch.js";
 import { buildLoadoutPreviews } from "/systems/foundryvtt-swse/scripts/combat/rolls/loadout-preview.js";
 import { maybePromptForDatapadRegistration } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/chargen-onboarding.js";
 import { buildSheetActionEconomyContext, sanitizeSheetRenderContext } from "/systems/foundryvtt-swse/scripts/sheets/v2/shared/sheet-render-context.js";
@@ -6924,14 +6925,20 @@ const forcePoints = [];
       });
     }
 
+    // --- Explicit-identity dispatch (WP-25: FC-005 / FC-033 / FC-136) ---
+    // A record reaches an attack, a skill roll or an engine action only by what it DECLARES (see combat-action-dispatch.js). Wording such as
+    // "attack roll", a related-skill list or an item id on a non-weapon item no longer selects a different action. Anything undeclared fails
+    // explicitly here, BEFORE any action economy is spent, and substitutes nothing.
+    const dispatch = classifyCombatActionDispatch(this.actor, actionId, actionData);
+    if (dispatch.route === 'unsupported') {
+      ui?.notifications?.warn?.(unsupportedCombatActionMessage(actionData, actionId));
+      return null;
+    }
+
     // --- Attack routing via Roll Configurator V2 ---
     // Show the preroller FIRST so cancelling never spends the combat action.
-    const weaponId = actionData?.weaponId ?? actionData?.itemId ?? null;
-    const isAttackAction = actionData?.isAttack === true
-      || actionData?.domain === 'attack'
-      || String(actionData?.category ?? '').toLowerCase() === 'attack'
-      || this._combatActionLooksLikeAttack(actionData)
-      || Boolean(weaponId);
+    const weaponId = resolveExplicitWeaponId(this.actor, actionData);
+    const isAttackAction = dispatch.route === 'attack';
 
     if (isAttackAction) {
       // 1. Resolve weapon: direct ID → equipped weapon/lightsaber → virtual unarmed fallback
@@ -7004,7 +7011,7 @@ const forcePoints = [];
     // If the row names a related skill, open the same preroller used by the rest
     // of the sheet and roll that skill after the player confirms.
     const skillKey = this._resolveCombatActionSkillKey(actionData);
-    if (skillKey) {
+    if (dispatch.route === 'skill' && skillKey) {
       const modResult = await showRollModifiersDialog({
         title: `${actionData?.name ?? actionId} — ${this._labelSkillKey(skillKey)}`,
         rollType: skillKey === 'useTheForce' ? 'force' : 'skill',
@@ -7042,7 +7049,12 @@ const forcePoints = [];
       });
     }
 
-    // --- Standard (non-attack) path ---
+    // --- Standard (engine) path: actor-owned combat-action items only (species abilities etc.) ---
+    // A skillAction record with no resolvable skill, or any other undeclared record, is refused before economy is spent.
+    if (dispatch.route !== 'actor-item') {
+      ui?.notifications?.warn?.(unsupportedCombatActionMessage(actionData, actionId));
+      return null;
+    }
     const actionType = this._deriveCombatActionEconomyType(actionData);
     const allowed = await this._applyActionEconomy(actionType, {
       source: options?.source ?? "combat-action",
