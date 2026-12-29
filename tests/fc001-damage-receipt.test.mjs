@@ -1,6 +1,8 @@
 // FC-001 damage-receipt amendment (P5C-RATCHET-AMEND-26): behavioral cases against the real chat-interaction-bridge handler.
 // Executed offline: real bridge and real buildDamagePacket; only DamageSystem.applyPacketToActor, the message flag store and canvas are stubbed.
 // This does not fix FC-029 (Force power spend) or FC-003 (unowned-actor writes).
+// Self-registers the Foundry path loader/shims so the rolling runner (which only preloads a fixed list) can run this file directly.
+await import('./helpers/foundry-shim/preload.mjs');
 globalThis.HTMLElement = globalThis.HTMLElement ?? class {};
 const warns = [];
 globalThis.ui = { notifications: { warn: m => warns.push(String(m)), info: () => {}, error: () => {} } };
