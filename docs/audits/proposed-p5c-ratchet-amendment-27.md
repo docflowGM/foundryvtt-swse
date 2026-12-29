@@ -29,3 +29,6 @@ Manifest entries: `P5C-RATCHET-AMEND-27`, `previousApprovalRef` `baseline` / `P5
 - FC-086 (sheet self-reference in saved data) can still block the tracker write persisting from the sheet button; not addressed here.
 - A free-cost Second Wind (Fast Surge) is not held to the own-turn rule: register entry SW-FREE-OFFTURN-001 (`DEFERRED_RULES_REVIEW`). GM house-rule override: SW-GMOVERRIDE-001 (`DEFERRED_RULES_REVIEW`).
 - Not touched: action-economy-*.js, SecondWindEngine.js, ActorEngine core, calculators. No live Foundry validation.
+
+## Addendum 2026-12-29: free-cost Second Wind
+Fast Surge ("On your turn ... as a free action instead of as a swift action") keeps the own-turn requirement. The check in `SecondWindRules.canUseSecondWind` now covers swift and free costs; free spends nothing. Seize the Moment and the Feeorin trait are not implemented anywhere today and are logged as SW-EXCEPTIONS-FOLLOWUP-001; they are not broken by this change. SecondWindRules.js hash updated in the manifest; new test covers own turn, other turn, no current turn and validateCombat:false.

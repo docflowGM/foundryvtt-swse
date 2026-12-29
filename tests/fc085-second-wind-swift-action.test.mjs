@@ -113,3 +113,17 @@ test('the nonexistent combatant.resources.swift dependency is gone', async () =>
   const fs = await import('node:fs');
   assert.doesNotMatch(fs.readFileSync(new URL('../scripts/engine/combat/SecondWindRules.js', import.meta.url), 'utf8'), /resources\??\.swift/);
 });
+test('Fast Surge (free-cost, "On your turn"): own turn allowed with no swift spend; another combatant\'s turn and no current turn refused', async () => {
+  reset(); const a = mk(); const { me, other } = fight(a);
+  assert.equal(SecondWindRules.canUseSecondWind(a, {}, { freeAction: true }).allowed, true);
+  game.combat.combatant = other;
+  const off = SecondWindRules.canUseSecondWind(a, {}, { freeAction: true });
+  assert.equal(off.allowed, false); assert.match(off.reason, /own turn/);
+  game.combat.combatant = null;
+  assert.equal(SecondWindRules.canUseSecondWind(a, {}, { freeAction: true }).allowed, false);
+  game.combat.combatant = me;
+  assert.equal(swiftLeft(a), 1, 'canUse never spends');
+  // validateCombat:false (Force Revive) still bypasses
+  game.combat.combatant = other;
+  assert.equal(SecondWindRules.canUseSecondWind(a, { validateCombat: false }, { freeAction: true }).allowed, true);
+});

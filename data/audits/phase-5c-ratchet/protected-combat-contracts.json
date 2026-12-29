@@ -264,7 +264,7 @@
     },
     {
       "path": "scripts/engine/combat/SecondWindRules.js",
-      "sha256": "e9a4fdfc843e2fa5c8dfdea176ccf45d7951ee97b9fff26e7855f1e7da82e11e",
+      "sha256": "f5afa698c99fd7a95b23146deda9ae530117184dcbc0246916a023dcfc253be4",
       "approvalRef": "P5C-RATCHET-AMEND-27",
       "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
       "previousApprovalRef": "baseline",

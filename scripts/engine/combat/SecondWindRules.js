@@ -135,13 +135,14 @@ export class SecondWindRules {
       if (mine) {
         const actionCost = getActionCost(featRules);
         const swiftActions = Math.max(0, Number(featRules.swiftActions ?? featRules.actionEconomy?.swiftActions ?? (actionCost === 'swift' ? 1 : 0)) || 0);
-        if (actionCost === 'swift' && swiftActions > 0) {
+        // A free-cost Second Wind (Fast Surge: "On your turn") is still taken on the character's own turn, but spends no action.
+        if ((actionCost === 'swift' && swiftActions > 0) || actionCost === 'free') {
           const current = game.combat.combatant ?? null;
           if (!current) {
-            return { allowed: false, reason: 'Second Wind is a swift action and cannot be taken while no combatant has the current turn' };
+            return { allowed: false, reason: 'Second Wind cannot be taken while no combatant has the current turn' };
           }
           if (!SecondWindRules.combatantMatchesActor(current, actor)) {
-            return { allowed: false, reason: 'Second Wind is a swift action and can only be taken on your own turn in combat' };
+            return { allowed: false, reason: 'Second Wind can only be taken on your own turn in combat' };
           }
         }
       }
