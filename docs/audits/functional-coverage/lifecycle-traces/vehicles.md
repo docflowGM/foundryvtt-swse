@@ -71,7 +71,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Who | Player and GM |
 | Way in | `data-action=advance-phase`, `data-action=reset-turn`, `data-action=set-order`, `data-action=set-maneuver`, `data-action=useManeuver` and 1 more |
 | Drawn in | `templates/actors/vehicle/v2/partials/vehicle-commander-order-panel.hbs`, `templates/actors/vehicle/v2/partials/vehicle-pilot-maneuver-panel.hbs`, `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs` and 1 more |
-| Handled by | `scripts/engine/StarshipManeuversEngine.js`, `scripts/sheets/v2/vehicle-actor-sheet.js` |
+| Handled by | `scripts/engine/StarshipManeuversEngine.js`, `scripts/sheets/v2/vehicle-actor-sheet.js`, `scripts/sheets/v2/vehicle-sheet/vehicle-rule-controls.js` |
 | Carried out by | `scripts/sheets/v2/vehicle-actor-sheet.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
@@ -91,7 +91,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Who | Player and GM |
 | Way in | `data-action=shield-equalize`, `data-action=shield-focus`, `data-action=power-adjust`, `data-action=repair-subsystem` |
 | Drawn in | `templates/actors/vehicle/v2/partials/vehicle-power-summary-panel.hbs`, `templates/actors/vehicle/v2/partials/vehicle-shield-management-panel.hbs`, `templates/actors/vehicle/v2/partials/vehicle-subsystem-detail-panel.hbs` |
-| Handled by | `scripts/sheets/v2/vehicle-actor-sheet.js` |
+| Handled by | `scripts/sheets/v2/vehicle-actor-sheet.js`, `scripts/sheets/v2/vehicle-sheet/vehicle-rule-controls.js` |
 | Carried out by | `scripts/sheets/v2/vehicle-actor-sheet.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |

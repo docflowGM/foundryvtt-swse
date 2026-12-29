@@ -116,6 +116,7 @@ diagnostic commands — static import graphs cannot see callers.**
 | `game.swse.ui.mobileMode` | `MobileMode` | `scripts/ui/mobile-mode-manager.js` |
 | `game.swse.layoutDebug` | instance | `scripts/debug/layout-debug.js` |
 | `game.swse.toggleLayoutDebug` | function | `scripts/debug/layout-debug.js` |
+| `game.swse.utils.math` | `{ halfLevel, ... }` | `scripts/utils/skill-use-filter.js` (init hook merges `halfLevel`; read by the protected custom-skill roller, FC-087) |
 
 Additional keys set by init subsystems (not exhaustive): `game.swse.holonet`,
 `game.swse.hardening`, `game.swse.debug`, `game.swse.inspector`, `game.swse.rolls`,

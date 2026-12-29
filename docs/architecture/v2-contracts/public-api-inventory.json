@@ -1,8 +1,8 @@
 {
  "schema": "swse.public-api-inventory/1",
  "note": "documented = named in dynamic-runtime-entrypoints.md or a v2 contract. Undocumented surfaces are INTERNAL-EXPOSED candidates (D-1): document them as public contracts or stop exposing them.",
- "total": 220,
- "documented": 72,
+ "total": 221,
+ "documented": 73,
  "undocumented": [
   "game.swse.classFeatures",
   "game.swse.combat.aidAnother.actions",
@@ -207,7 +207,7 @@
    "key": "classFeatures",
    "sites": [
     "index.js:137",
-    "scripts/infrastructure/hooks/combat-hooks.js:139"
+    "scripts/infrastructure/hooks/combat-hooks.js:143"
    ],
    "documented": false
   },
@@ -239,7 +239,7 @@
    "surface": "game.swse",
    "key": "combat.secondWind.riderRuntime",
    "sites": [
-    "scripts/engine/feats/second-wind-rider-runtime-patches.js:353"
+    "scripts/engine/feats/second-wind-rider-runtime-patches.js:347"
    ],
    "documented": false
   },
@@ -247,7 +247,7 @@
    "surface": "game.swse",
    "key": "CombatStatusResolver",
    "sites": [
-    "scripts/combat/combat-status.js:214"
+    "scripts/combat/combat-status.js:224"
    ],
    "documented": true
   },
@@ -271,7 +271,7 @@
    "surface": "game.swse",
    "key": "CoreCombatReactionFeatActions",
    "sites": [
-    "scripts/engine/feats/core-combat-reaction-runtime-patches.js:438"
+    "scripts/engine/feats/core-combat-reaction-runtime-patches.js:425"
    ],
    "documented": false
   },
@@ -311,7 +311,7 @@
    "surface": "game.swse",
    "key": "feats.getAimActionRiders",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:519"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:511"
    ],
    "documented": false
   },
@@ -319,7 +319,7 @@
    "surface": "game.swse",
    "key": "feats.getAimingAccuracyDamageRiders",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:522"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:514"
    ],
    "documented": false
   },
@@ -343,7 +343,7 @@
    "surface": "game.swse",
    "key": "feats.getDistractingDroidActions",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:530"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:522"
    ],
    "documented": false
   },
@@ -351,7 +351,7 @@
    "surface": "game.swse",
    "key": "feats.getDroidFocusBonuses",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:529"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:521"
    ],
    "documented": false
   },
@@ -359,7 +359,7 @@
    "surface": "game.swse",
    "key": "feats.getDroidMovementRiders",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:523"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:515"
    ],
    "documented": false
   },
@@ -367,7 +367,7 @@
    "surface": "game.swse",
    "key": "feats.getDroidSensorActions",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:525"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:517"
    ],
    "documented": false
   },
@@ -375,7 +375,7 @@
    "surface": "game.swse",
    "key": "feats.getDroidShieldRiders",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:524"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:516"
    ],
    "documented": false
   },
@@ -383,7 +383,7 @@
    "surface": "game.swse",
    "key": "feats.getDroidSkillSwapActions",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:526"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:518"
    ],
    "documented": false
   },
@@ -391,7 +391,7 @@
    "surface": "game.swse",
    "key": "feats.getDroidSpecialAttackActions",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:521"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:513"
    ],
    "documented": false
   },
@@ -399,7 +399,7 @@
    "surface": "game.swse",
    "key": "feats.getDroidThresholdRiders",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:527"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:519"
    ],
    "documented": false
   },
@@ -407,7 +407,7 @@
    "surface": "game.swse",
    "key": "feats.getLeaderOfDroidsPolicy",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:528"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:520"
    ],
    "documented": false
   },
@@ -415,7 +415,7 @@
    "surface": "game.swse",
    "key": "feats.getReturnFireReactions",
    "sites": [
-    "scripts/engine/feats/return-fire-runtime-patches.js:191"
+    "scripts/engine/feats/return-fire-runtime-patches.js:186"
    ],
    "documented": false
   },
@@ -431,7 +431,7 @@
    "surface": "game.swse",
    "key": "feats.getUnarmedHitRiders",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:520"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:512"
    ],
    "documented": false
   },
@@ -519,7 +519,7 @@
    "surface": "game.swse",
    "key": "feats.spendReturnFire",
    "sites": [
-    "scripts/engine/feats/return-fire-runtime-patches.js:192"
+    "scripts/engine/feats/return-fire-runtime-patches.js:187"
    ],
    "documented": false
   },
@@ -567,7 +567,7 @@
    "surface": "game.swse",
    "key": "GrappleFeatActions",
    "sites": [
-    "scripts/engine/feats/grapple-feat-actions.js:384"
+    "scripts/engine/feats/grapple-feat-actions.js:379"
    ],
    "documented": false
   },
@@ -591,7 +591,7 @@
    "surface": "game.swse",
    "key": "houserules",
    "sites": [
-    "scripts/houserules/houserules-config.js:177"
+    "scripts/houserules/houserules-config.js:179"
    ],
    "documented": false
   },
@@ -599,7 +599,7 @@
    "surface": "game.swse",
    "key": "houserules.audit",
    "sites": [
-    "scripts/houserules/houserules-config.js:178"
+    "scripts/houserules/houserules-config.js:180"
    ],
    "documented": false
   },
@@ -672,7 +672,7 @@
    "surface": "game.swse",
    "key": "poisonEngine",
    "sites": [
-    "scripts/engine/poison/poison-engine.js:17"
+    "scripts/engine/poison/poison-engine.js:22"
    ],
    "documented": true
   },
@@ -680,7 +680,7 @@
    "surface": "game.swse",
    "key": "poisonEngineHooksRegistered",
    "sites": [
-    "scripts/engine/poison/poison-engine.js:34"
+    "scripts/engine/poison/poison-engine.js:40"
    ],
    "documented": false
   },
@@ -792,7 +792,15 @@
    "surface": "game.swse",
    "key": "utils",
    "sites": [
-    "scripts/utils/skill-use-filter.js:599"
+    "scripts/utils/skill-use-filter.js:648"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "utils.math",
+   "sites": [
+    "scripts/utils/skill-use-filter.js:651"
    ],
    "documented": true
   },
@@ -800,7 +808,7 @@
    "surface": "game.swse",
    "key": "utils.SkillUseFilter",
    "sites": [
-    "scripts/utils/skill-use-filter.js:600"
+    "scripts/utils/skill-use-filter.js:649"
    ],
    "documented": false
   },
@@ -816,7 +824,7 @@
    "surface": "globalThis",
    "key": "__swseDatapadRegistrationOnboardingInitialized",
    "sites": [
-    "scripts/sheets/v2/character-sheet/chargen-onboarding.js:262"
+    "scripts/sheets/v2/character-sheet/chargen-onboarding.js:263"
    ],
    "documented": false
   },
@@ -824,7 +832,7 @@
    "surface": "globalThis",
    "key": "_swseManifestPresetsCache",
    "sites": [
-    "scripts/houserules/houserules-config.js:184"
+    "scripts/houserules/houserules-config.js:186"
    ],
    "documented": false
   },
@@ -881,7 +889,7 @@
    "key": "SWSE_DEBUG_COMPENDIUM_NATIVE_ONLY",
    "sites": [
     "scripts/core/compendium-directory-click-repair.js:559",
-    "scripts/governance/sentinel/sentinel-compendium-forensics.js:359"
+    "scripts/governance/sentinel/sentinel-compendium-forensics.js:397"
    ],
    "documented": false
   },
@@ -1022,7 +1030,7 @@
    "surface": "SWSE-global",
    "key": "__consularTalentActionsRegistered",
    "sites": [
-    "scripts/engine/talent/consular-talent-actions.js:995"
+    "scripts/engine/talent/consular-talent-actions.js:1019"
    ],
    "documented": false
   },
@@ -1038,7 +1046,7 @@
    "surface": "SWSE-global",
    "key": "__lightsaberTalentActionsRegistered",
    "sites": [
-    "scripts/engine/talent/lightsaber-talent-actions.js:736"
+    "scripts/engine/talent/lightsaber-talent-actions.js:737"
    ],
    "documented": false
   },
@@ -1046,7 +1054,7 @@
    "surface": "SWSE-global",
    "key": "__sentinelTalentActionsRegistered",
    "sites": [
-    "scripts/engine/talent/sentinel-talent-actions.js:615"
+    "scripts/engine/talent/sentinel-talent-actions.js:604"
    ],
    "documented": false
   },
@@ -1054,7 +1062,7 @@
    "surface": "SWSE-global",
    "key": "__sithTalentActionsRegistered",
    "sites": [
-    "scripts/engine/talent/sith-talent-actions.js:762"
+    "scripts/engine/talent/sith-talent-actions.js:772"
    ],
    "documented": false
   },
@@ -1110,7 +1118,7 @@
    "surface": "SWSE-global",
    "key": "CoreCombatReactionFeatActions",
    "sites": [
-    "scripts/engine/feats/core-combat-reaction-runtime-patches.js:437"
+    "scripts/engine/feats/core-combat-reaction-runtime-patches.js:424"
    ],
    "documented": false
   },
@@ -1182,7 +1190,7 @@
    "surface": "SWSE-global",
    "key": "ForceAdeptTalentActions",
    "sites": [
-    "scripts/engine/talent/force-adept-talent-actions.js:665"
+    "scripts/engine/talent/force-adept-talent-actions.js:676"
    ],
    "documented": false
   },
@@ -1206,7 +1214,7 @@
    "surface": "SWSE-global",
    "key": "ForceTrainingEntitlementRuntime",
    "sites": [
-    "scripts/engine/feats/force-training-entitlement-runtime-patches.js:158"
+    "scripts/engine/feats/force-training-entitlement-runtime-patches.js:159"
    ],
    "documented": false
   },
@@ -1222,7 +1230,7 @@
    "surface": "SWSE-global",
    "key": "GrappleFeatActions",
    "sites": [
-    "scripts/engine/feats/grapple-feat-actions.js:383"
+    "scripts/engine/feats/grapple-feat-actions.js:378"
    ],
    "documented": false
   },
@@ -1411,7 +1419,7 @@
    "surface": "SWSE-global",
    "key": "VehicleCrewAssignmentService",
    "sites": [
-    "scripts/engine/crew/vehicle-crew-assignment-service.js:457"
+    "scripts/engine/crew/vehicle-crew-assignment-service.js:458"
    ],
    "documented": false
   },
@@ -1475,7 +1483,7 @@
    "surface": "window",
    "key": "_progressionDebugEnabled",
    "sites": [
-    "scripts/apps/progression-framework/shell/progression-shell.js:251"
+    "scripts/apps/progression-framework/shell/progression-shell.js:275"
    ],
    "documented": false
   },
@@ -1853,7 +1861,7 @@
    "surface": "window",
    "key": "SWSERoll",
    "sites": [
-    "scripts/combat/rolls/enhanced-rolls.js:2015"
+    "scripts/combat/rolls/enhanced-rolls.js:2019"
    ],
    "documented": true
   },
@@ -1909,7 +1917,7 @@
    "surface": "window",
    "key": "title",
    "sites": [
-    "scripts/apps/custom-roll/custom-roll-dialog.js:68",
+    "scripts/apps/custom-roll/custom-roll-dialog.js:74",
     "scripts/apps/store/store-main.js:152",
     "scripts/apps/store/store-splash.js:472"
    ],

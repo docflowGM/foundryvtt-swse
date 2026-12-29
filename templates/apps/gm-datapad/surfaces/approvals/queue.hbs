@@ -1,4 +1,11 @@
 {{!-- GM Approvals queue and review packet. --}}
+      {{#if hasPendingSales}}
+      <div class="gm-approval-sales-notice swse-ui-panel" data-approval-pending-sales>
+        <i class="fa-solid fa-store"></i>
+        <p><strong>{{pendingSalesLabel}}.</strong> Sale requests are resolved on the Store surface, not in this queue.</p>
+        <button type="button" data-nav-to="store">Open Store sale queue</button>
+      </div>
+      {{/if}}
       {{#if hasApprovalRequests}}
       <div class="gm-approval-console">
         <aside class="gm-approval-queue swse-ui-panel" aria-label="Approval request queue">
@@ -162,7 +169,7 @@
       {{else}}
       <div class="gm-approval-empty-state swse-ui-panel">
         <i class="fa-solid fa-check-double"></i>
-        <h3>No pending approvals</h3>
-        <p>The approval queue is clear. New game settlements, restricted store purchases, custom droids, ships, or vehicles will appear here as summary packets.</p>
+        <h3>{{#if hasPendingSales}}No packets in this queue{{else}}No pending approvals{{/if}}</h3>
+        <p>{{#if hasPendingSales}}No droid, ship, store-item, game or faction packets are waiting here, but player sale requests are waiting on the Store surface. {{else}}The approval queue is clear.{{/if}} New game settlements, restricted store purchases, custom droids, ships, or vehicles will appear here as summary packets.</p>
       </div>
       {{/if}}

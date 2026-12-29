@@ -41,8 +41,8 @@ The map below is parsed by `tests/h1-implementation-queue-complete.test.mjs`: ev
 | P10 Platform, macro and infra | 23 | low-medium | policy only | partly | this workstream |
 | P11 Tested-but-unwired features | 31 | per feature | per feature | per feature | this workstream |
 | P12 Galactic profile generators | 150 | low (content library, one consumer decision) | content review | no | this workstream |
-| P13 Retire/replace candidates | 54 | none (no new function) | no (macro check only) | partly | this workstream, after owner approval |
-| P14 Retain / active | 74 | none | no | no | no action |
+| P13 Retire/replace candidates | 53 | none (no new function) | no (macro check only) | partly | this workstream, after owner approval |
+| P14 Retain / active | 75 | none | no | no | no action |
 | **Total** | **475** | | | | |
 
 ## 2. Recommended order
@@ -160,3 +160,5 @@ All 24 decisions are POLICY SETTLED (see `h1-owner-decision-register.md`, which 
 
 
 **2026-12-28 correction (PR #1316, FC-050):** `scripts/infrastructure/hooks/directory-hooks.js` moved from P13 (rule `R-REPLACED-BY-ACTOR-SIDEBAR-LAUNCHERS`, proposed REPLACE) to P14: it is now called from `registerUIHooks` because it also draws the GM NPC creation buttons the sidebar launchers do not provide. The original proposal is preserved on the ledger row as `priorProposal`. P13 is now 54 and P14 one higher.
+
+**2026-12-29 correction (PR #1328, FC-127):** `scripts/utils/movement-normalizer.js` moved from P13 (rule `R-REPLACED-BY-CANONICAL-VEHICLE-IMPORT`, proposed REPLACE) to P14: `custom-vehicle-construction.js` now calls its `parseVehicleSpeedText` to give designed starships their printed speed. The original proposal is preserved on the ledger row as `priorProposal`. P13 is now 53 and P14 75.

@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 5 test files run its authority, 4 only read its source |
+| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 4 only read its source |
 | Still open | Buttons have no label. |
 | Findings | FC-026, FC-090, FC-093 |
 
@@ -100,7 +100,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 0 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 0 only read its source |
 | Still open | Live check |
 | Findings | FC-087 |
 

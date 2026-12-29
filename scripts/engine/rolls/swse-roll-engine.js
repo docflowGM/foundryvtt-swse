@@ -792,7 +792,10 @@ export class SWSERollEngine {
     const meta = [];
     const total = Number(roll?.total);
     const dcRaw = context?.dc ?? context?.targetDc ?? context?.targetDC ?? context?.defenseDc ?? null;
-    const dc = Number(dcRaw);
+    // FC-093: Number(null) and Number('') are 0, which made every roll without a target number a "Success".
+    // Only a present numeric target number can produce a verdict.
+    const hasDc = dcRaw !== null && dcRaw !== undefined && !(typeof dcRaw === 'string' && dcRaw.trim() === '');
+    const dc = hasDc ? Number(dcRaw) : NaN;
 
     if (Number.isFinite(dc)) {
       const passed = context?.passed ?? context?.success ?? (Number.isFinite(total) ? total >= dc : null);

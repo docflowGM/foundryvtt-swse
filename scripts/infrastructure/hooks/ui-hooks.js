@@ -113,9 +113,12 @@ function handleRenderChatMessage(message, html, data) {
  * @param {number} slot - The hotbar slot
  * @returns {boolean} False to prevent default handling
  */
-async function handleHotbarDrop(bar, data, slot) {
-    if (data.type === 'Item') {
-        await createItemMacro(data, slot);
-        return false;
-    }
+function handleHotbarDrop(bar, data, slot) {
+    if (data?.type !== 'Item') {return;}
+    // Must return false synchronously: Foundry checks `=== false`, a Promise would not cancel default handling.
+    createItemMacro(data, slot).catch(err => {
+        console.error('SWSE | Hotbar macro creation failed', err);
+        ui.notifications?.error?.(`Hotbar macro failed: ${err.message}`);
+    });
+    return false;
 }
