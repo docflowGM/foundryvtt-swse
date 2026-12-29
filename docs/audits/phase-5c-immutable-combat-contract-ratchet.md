@@ -586,6 +586,15 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Evidence.** The rolling suite; no dedicated runtime test exists, and live Foundry verification is outstanding.
 
+## Certification amendment P5C-RATCHET-AMEND-26 — FC-001 damage-application receipts only after confirmed application (APPROVED, 2026-12-29)
+
+**Authority.** The project owner approved the amendment on 2026-12-29: id assigned, Option 1, legacy receipts fail closed. Text and evidence: `docs/audits/proposed-p5c-ratchet-amendment-26.md`.
+
+**Protected file changed (one).**
+- `scripts/ui/chat/chat-interaction-bridge.js` (on top of AMEND-01; the exception carries `previousApprovalRef`): `handleApplyDamageButton` writes a receipt only after `DamageSystem.applyPacketToActor` confirms the application (non-null, `success` not `false`); failed applications stay retryable; selected tokens are keyed by actor uuid (`<weapon>:selected:<uuid>`), deduplicated before applying; partial failures keep their successes; a legacy `<weapon>:selected` receipt fails closed with a GM-reconciliation message; the targeted-path key is unchanged. If the receipt cannot be saved after damage landed, the bridge warns that damage may already have applied and must be reconciled before retrying (no exactly-once claim). `damage-system.js` is untouched.
+
+**Evidence.** `tests/fc001-damage-receipt.test.mjs` (15 cases through the real handler; 10 fail on main's bridge), `tests/phase4-damage-application-receipt.test.mjs` (static, updated). This does not fix FC-029 (Force power spend) or FC-003 (unowned-actor writes). Live Foundry verification is outstanding.
+
 ## Certification amendment P5C-RATCHET-AMEND-29 — Combat workflow outcome-status contract (APPROVED, 2026-12-29)
 
 **Authority.** Project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner). Full record: `docs/audits/proposed-p5c-ratchet-amendment-29.md`.

@@ -41996,10 +41996,10 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "droid-size-unresolved-safety.test.mjs",
      "elite-droid-talent-tree-hydration.test.mjs",
      "feat-b2a-attack-options.test.mjs",
-     "feat-b2c-attack-option-fields.test.mjs",
-     "feat-b4b-damage-ct-rules.test.mjs"
+     "feat-b2c-attack-option-fields.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

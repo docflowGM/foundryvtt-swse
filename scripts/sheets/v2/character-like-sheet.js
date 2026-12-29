@@ -2711,6 +2711,14 @@ const forcePoints = [];
         return;
       }
 
+      const sizeOverrideButton = ev.target.closest("[data-action='droid-size-override']");
+      if (sizeOverrideButton) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        await this._promptDroidSizeOverride?.();
+        return;
+      }
+
       const rollButton = ev.target.closest("[data-action='roll-weapon'], [data-action='roll-weapon-attack']");
       if (rollButton) {
         ev.preventDefault();

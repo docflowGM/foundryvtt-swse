@@ -30,7 +30,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | CHR-background | Choose background, homeworld or profession | Player | Ready for a live test | 9 | 1 / 1 |  | Not tested |
 | CHR-skills | Train skills | Player | Ready for a live test | 3 | 2 / 1 |  | Not tested |
 | CHR-languages | Choose languages | Player | Ready for a live test | 5 | 2 / 0 |  | Not tested |
-| CHR-droid | Build a droid character | Player | Ready for a live test | 7 | 1 / 2 |  | Not tested |
+| CHR-droid | Build a droid character | Player | Ready for a live test | 7 | 2 / 2 |  | Not tested |
 | CHR-nonheroic | Pick Nonheroic starting feats | Both | Needs tests | 1 | 0 / 2 |  | Not tested |
 | CHR-profile | Start from a Galactic Profile | Player | Ready for a live test | 6 | 3 / 3 |  | Not tested |
 | CHR-finish | Name, portrait, credits, hit points and finalize | Player | Ready for a live test | 9 | 32 / 22 |  | Not tested |
@@ -57,8 +57,8 @@ Tests are counted for the function's authority: "run" tests import and execute i
 
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
-| SHT-tabs | Open the sheet, switch tabs, refresh and use help mode | Both | Ready for a live test | 7 | 8 / 48 |  | Not tested |
-| SHT-ability-roll | Roll an ability check | Both | Ready for a live test | 1 | 8 / 48 |  | Not tested |
+| SHT-tabs | Open the sheet, switch tabs, refresh and use help mode | Both | Ready for a live test | 7 | 7 / 48 |  | Not tested |
+| SHT-ability-roll | Roll an ability check | Both | Ready for a live test | 1 | 7 / 48 |  | Not tested |
 | SHT-condition | Move the condition track and mark conditions persistent | Both | Ready for a live test | 2 | 1 / 1 |  | Not tested |
 | SHT-hp | Edit hit points | Both | Ready for a live test | other | 1 / 1 |  | Not tested |
 | SHT-force-points | Spend and regain Force Points | Both | Ready for a live test | 2 | 169 / 16 |  | Not tested |
@@ -82,12 +82,12 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | CMB-natural | Attack with a natural weapon | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
 | CMB-full-attack | Make a full attack | Both | GM only | other | 1 / 7 | FC-002 | Not tested |
 | CMB-roll-damage | Roll damage from the attack card | Both | Ready for a live test | other | 20 / 7 |  | Not tested |
-| CMB-apply-damage | Apply damage from the chat card | Both | Broken | other | 2 / 8 | FC-001, FC-003 | Not tested |
-| CMB-reroll | Reroll an attack, skill check or Force power from chat | Both | Needs tests | 1 | 0 / 9 |  | Not tested |
-| CMB-sheet-action | Use a combat action from the Combat tab | Both | Ready for a live test | 5 | 4 / 1 |  | Not tested |
-| CMB-hud-browser | Use the Token HUD Combat Action Browser | Both | Broken | other | 2 / 1 | FC-005 | Not tested |
+| CMB-apply-damage | Apply damage from the chat card | Both | Broken | other | 2 / 9 | FC-001, FC-003 | Not tested |
+| CMB-reroll | Reroll an attack, skill check or Force power from chat | Both | Ready for a live test | 1 | 1 / 9 |  | Not tested |
+| CMB-sheet-action | Use a combat action from the Combat tab | Both | Ready for a live test | 5 | 3 / 1 |  | Not tested |
+| CMB-hud-browser | Use the Token HUD Combat Action Browser | Both | Broken | other | 1 / 1 | FC-005 | Not tested |
 | CMB-economy | Track actions, undo and start a new round | Both | Ready for a live test | 2 | 36 / 1 |  | Not tested |
-| CMB-stance | Set cover, defensive mode, prone and Cover Allies | Both | Ready for a live test | 5 | 8 / 48 |  | Not tested |
+| CMB-stance | Set cover, defensive mode, prone and Cover Allies | Both | Ready for a live test | 5 | 7 / 48 |  | Not tested |
 | CMB-second-wind | Catch a Second Wind and restore it | Both | Ready for a live test | 2 | 1 / 2 |  | Not tested |
 | CMB-reactions | React to an attack | Both | Ready for a live test | other | 4 / 1 |  | Not tested |
 | CMB-grapple | Grab, grapple, pin, trip and crush | Both | Partial | other | 6 / 17 | FC-003 | Not tested |
@@ -116,7 +116,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 |---|---|---|---|---:|---:|---|---|
 | SKL-roll | Roll a skill check | Both | Ready for a live test | 1 | 4 / 22 |  | Not tested |
 | SKL-use | Use a trained or special skill use | Both | Ready for a live test | 1 | 6 / 4 |  | Not tested |
-| SKL-browse | Filter, sort, favorite and expand skills | Both | Ready for a live test | 6 | 8 / 48 |  | Not tested |
+| SKL-browse | Filter, sort, favorite and expand skills | Both | Ready for a live test | 6 | 7 / 48 |  | Not tested |
 | SKL-ability | Change the ability a skill uses | Both | Ready for a live test | 1 | 1 / 0 |  | Not tested |
 | SKL-custom | Add, roll and delete custom skills | Both | Ready for a live test | 4 | 1 / 0 |  | Not tested |
 | SKL-challenge | Run a skill challenge | GM | Needs tests | 24 | 0 / 0 |  | Not tested |
@@ -157,6 +157,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
 | DRD-systems | Use droid systems and integrated tools | Both | Ready for a live test | 2 | 1 / 7 |  | Not tested |
+| DRD-size-override | Set the size of a stock droid with no published size (GM override, recorded) | GM | Ready for a live test | 1 | 1 / 0 |  | Not tested |
 | DRD-customize | Customize a droid or ship in the Customization Bay | Both | Partial | 19 | 0 / 6 | FC-023 | Not tested |
 | DRD-convert | Convert a stock droid to a playable one and reconcile its systems | Both | No way in | 7 | 0 / 3 | FC-007 | Not tested |
 | DRD-integrated | Attack with an integrated weapon item | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
@@ -221,5 +222,5 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | WLD-dice | Roll dice in the Dice Console | Both | Ready for a live test | 6 | 2 / 3 |  | Not tested |
 | WLD-commands | Type a chat command | Both | Partial | other | 8 / 0 | FC-017 | Not tested |
 | WLD-hotbar | Drag an item to the hotbar | Both | Ready for a live test | other | 1 / 0 |  | Not tested |
-| WLD-drop | Drag items and actors onto a sheet | Both | Ready for a live test | other | 8 / 48 |  | Not tested |
-| WLD-receipts | Use store and Holonet buttons in chat | Both | Needs tests | other | 0 / 9 |  | Not tested |
+| WLD-drop | Drag items and actors onto a sheet | Both | Ready for a live test | other | 7 / 48 |  | Not tested |
+| WLD-receipts | Use store and Holonet buttons in chat | Both | Ready for a live test | other | 1 / 9 |  | Not tested |
