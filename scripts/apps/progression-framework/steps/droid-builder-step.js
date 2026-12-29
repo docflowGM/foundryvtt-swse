@@ -13,6 +13,7 @@
  * - Preserves full droid package in committed selection
  */
 
+import { getPublishedLocomotionSpeed } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-size-rules.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { DROID_SYSTEMS } from '../../../data/droid-systems.js';
 import { quoteDroidBuilderSelection } from '../../../domain/droids/droid-builder-quote-consumer.js';
@@ -677,7 +678,7 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
       ...(sys.locomotionEnhancements || []), ...(sys.appendageEnhancements || [])].filter(Boolean);
     for (const entry of quotedEntries) {
       if (entry.quoteStatus === 'BLOCKED' || !Number.isFinite(entry.cost) || !Number.isFinite(entry.weight)) {
-        issues.push(`Unresolved component quote: ${entry.name || entry.id || 'unknown'}`);
+        issues.push(`Unresolved component quote: ${entry.name || entry.id || 'unknown'}${entry.quoteBlockingReason ? ` — ${entry.quoteBlockingReason} (change the size or choose another component)` : ''}`);
       }
     }
 
@@ -1063,9 +1064,8 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
    */
   _calculateLocomotionSpeed(system) {
     const size = this._droidState?.droidSize;
-    const printed = system?.speeds?.[size] ?? system?.baseSpeed?.[size];
-    // Stationary (0) is valid. Missing size speeds must not fabricate 6.
-    return Number.isFinite(printed) && printed >= 0 ? printed : null;
+    // Stationary (0) is valid. Missing size speeds must not fabricate 6. Fine/Diminutive read the 'Up to Small' column.
+    return getPublishedLocomotionSpeed(system, size);
   }
 
   /**

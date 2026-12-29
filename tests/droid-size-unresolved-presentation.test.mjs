@@ -19,7 +19,7 @@ test('presentation helper never maps unknown to Medium', () => {
     const r = P.resolveDroidSizePresentation(v);
     assert.equal(r.status, 'UNRESOLVED'); assert.equal(r.label, 'Size Unresolved'); assert.equal(r.key, '');
   }
-  assert.deepEqual(P.resolveDroidSizePresentation('Large'), { status: 'RESOLVED', key: 'large', label: 'Large', unresolved: false });
+  assert.deepEqual(P.resolveDroidSizePresentation('Large'), { status: 'RESOLVED', key: 'large', label: 'Large', unresolved: false, source: 'PUBLISHED' });
 });
 
 test('Store listing for an unsized droid is purchasable-shaped and labelled Size Unresolved; system.size is untouched', () => {

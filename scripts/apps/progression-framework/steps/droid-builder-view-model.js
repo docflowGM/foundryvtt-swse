@@ -9,6 +9,7 @@
  * authority. The existing DroidBuilderStep remains responsible for state changes.
  */
 
+import { getPublishedLocomotionSpeed } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-size-rules.js';
 import { DROID_SYSTEMS } from '../../../data/droid-systems.js';
 import { quoteDroidBuilderSelection } from '../../../domain/droids/droid-builder-quote-consumer.js';
 import {
@@ -842,9 +843,8 @@ export class DroidBuilderViewModelAdapter {
   }
 
   static #calculateSpeed(item, context) {
-    const size = context.size || 'medium';
-    if (item.speeds) return Number(item.speeds[size] ?? item.speeds.medium ?? 0) || 0;
-    if (item.baseSpeed) return Number(item.baseSpeed[size] ?? item.baseSpeed.medium ?? 0) || 0;
+    // Printed speed for the chosen size only (Fine/Diminutive read the 'Up to Small' column); never Medium's speed for another size.
+    if (item.speeds || item.baseSpeed) return getPublishedLocomotionSpeed(item, context.size) ?? 0;
     return Number(context.droidState?.droidSystems?.locomotion?.speed || 0) || 0;
   }
 
