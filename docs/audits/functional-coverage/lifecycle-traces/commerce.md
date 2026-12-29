@@ -9,7 +9,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Step | Record |
 |---|---|
 | Who | Player |
-| Way in | `data-action=cmd-store`, `data-action=store-hot-deal-open`, `data-action=store-splash-continue`, `data-action=store-build-from-scratch`, `data-action=store-load-more` and 12 more |
+| Way in | `data-action=cmd-store`, `data-action=store-hot-deal-open`, `data-action=store-splash-continue`, `data-action=store-build-from-scratch`, `data-action=store-load-more` and 13 more |
 | Drawn in | `scripts/apps/store/store-splash.js`, `templates/actors/character/v2-concept/partials/frame/header-block.hbs`, `templates/apps/store/store-card-grid.hbs` and 2 more |
 | Handled by | `scripts/apps/store/store-main.js`, `scripts/apps/store/store-splash.js`, `scripts/sheets/v2/actor-sheet-base.js` and 2 more |
 | Carried out by | `scripts/ui/shell/StoreSurfaceController.js` |
@@ -20,7 +20,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 3 only read its source |
 | Still open | Older Store opens from Gear on followers and NPCs. |
 | Findings | FC-042 |
 
