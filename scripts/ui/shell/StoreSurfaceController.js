@@ -72,7 +72,7 @@ export class StoreSurfaceController {
     root.querySelectorAll('[data-action="choose-purchaser"]').forEach(el => {
       el.addEventListener('click', async ev => {
         ev.preventDefault();
-        await openStoreForActor(null);
+        await openStoreForActor(null, { choosePurchaser: true });
       }, { signal });
     });
 
