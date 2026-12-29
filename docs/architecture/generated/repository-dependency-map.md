@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `70758704deed34c4…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `03753de0d971d689…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -45,7 +45,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 |---|---:|---|---|---|
 | droids | 472 | actor-core (15), infrastructure (12), progression (8), ui-shell (3) | `scripts/data/droid-part-schema.js` (35)<br>`scripts/domain/droids/droid-installed-component-resolver.js` (21)<br>`scripts/data/droid-systems.js` (20) | `docs/architecture/v2-contracts/B-DRD-droids.md` |
 | npc-followers | 352 | actor-core (22), infrastructure (16), ui-shell (8), progression (7) | `scripts/allies/faction-registry-service.js` (25)<br>`scripts/apps/follower-creator.js` (17)<br>`scripts/domain/followers/follower-slot-occupancy.js` (17) | `docs/architecture/v2-contracts/B-NPC-npc-followers.md` |
-| vehicles | 779 | actor-core (39), combat (37), infrastructure (17), rolls (9) | `scripts/domain/vehicles/vehicle-weapon-damage.js` (42)<br>`scripts/domain/vehicles/vehicle-installation-ledger.js` (41)<br>`scripts/domain/vehicles/vehicle-modification-effects.js` (28) | `docs/architecture/v2-contracts/B-VEH-vehicles.md` |
+| vehicles | 784 | actor-core (39), combat (37), infrastructure (18), rolls (9) | `scripts/domain/vehicles/vehicle-weapon-damage.js` (42)<br>`scripts/domain/vehicles/vehicle-installation-ledger.js` (41)<br>`scripts/domain/vehicles/vehicle-modification-effects.js` (28) | `docs/architecture/v2-contracts/B-VEH-vehicles.md` |
 | galactic-profiles | 212 | infrastructure (4), npc-followers (3), holonet (2), actor-core (1) | `scripts/generation/lib/weighted-random.js` (56)<br>`scripts/locations/location-registry-service.js` (27)<br>`scripts/generation/npc-concept.js` (13) | `docs/architecture/v2-contracts/B-GAL-galactic-profiles.md` |
 
 ## Economy and transactions

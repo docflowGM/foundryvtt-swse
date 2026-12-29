@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `70758704deed34c421b58814ff7d8174d27686b33eced84166259627efd85df2`
-- Tracked files: **8956**; directories: **688**; graph nodes: **8725**; graph edges: **31762**
+- Source tree digest: `03753de0d971d689f49f95e4c8d6b22fc68ddce3eedf592451029490cab3f076`
+- Tracked files: **8961**; directories: **690**; graph nodes: **8730**; graph edges: **31769**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2273 |
-| `docs` | 1732 |
-| `tests` | 1384 |
+| `scripts` | 2274 |
+| `docs` | 1733 |
+| `tests` | 1387 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -33,7 +33,7 @@
 | Domain | Files |
 |---|---:|
 | feats | 789 |
-| vehicles | 779 |
+| vehicles | 784 |
 | progression | 614 |
 | mentor-suggestion | 561 |
 | combat | 481 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1732)
+docs/  (1733)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1457)
+  audits/  (1458)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -176,6 +176,7 @@ docs/  (1732)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
+    post-1294/  (1)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     species-less-actor-repair/  (2)
@@ -204,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2273)
+scripts/  (2274)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -365,8 +366,8 @@ scripts/  (2273)
   sentinel/  (1)
   services/  (1)
   settings/  (5)
-  sheets/  (78)
-    v2/  (78)
+  sheets/  (79)
+    v2/  (79)
   species/  (11)
   state/  (1)
   suggestions/  (2)
@@ -468,7 +469,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1384)
+tests/  (1387)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
