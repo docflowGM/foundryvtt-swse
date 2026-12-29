@@ -6230,3 +6230,27 @@ Status: OPEN (engineering, protected contract).
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | Blank |
+
+## CDG-RD-001..003: Coup de Grace attack roll, multiplier and death (registered 2026-12-29; history kept)
+
+Original questions (first drafted in `docs/audits/post-1294/wave20/amendment-combat-tab-remainder-DRAFT.md` as R-1 to R-3, Core Rulebook, Full-Round Actions, Coup de Grace; the passage had OCR losses):
+
+- CDG-RD-001: does the "automatic critical hit" skip the attack roll, or is a roll made and the critical then automatic on a hit. Options from the source: (a) no roll, automatic hit and critical; (b) roll as normal, critical automatic on a hit.
+- CDG-RD-002: whether feats or talents that modify a critical multiplier apply to a Coup de Grace. Options: fixed x2; the actor's resolved multiplier.
+- CDG-RD-003: the exact word and meaning of "unconscious or disab[led]" defender hit by a Coup de Grace.
+
+| Field | Record |
+|---|---|
+| Source | Core Rulebook p.154 (printed page as supplied by the project owner) |
+| Status | Original status `DEFERRED_RULES_REVIEW`; history kept |
+| Resolution | As relayed to the P5C-RATCHET-AMEND-32 draft task on 2026-12-29 by the coordinator (owner-verified against page 154; the implementer has not read the printed page, and the owner ruling's own date is to be confirmed by the project owner): R-1 a valid Coup de Grace needs no attack roll; it automatically hits and scores a critical, a natural 1 or ordinary miss cannot negate it. R-2 damage is the published double damage (x2); the weapon's ordinary critical multiplier is not substituted; only a specific published effect that explicitly modifies Coup de Grace may change it. R-3 an unconscious or disabled defender struck by it dies or is destroyed immediately; a defender reduced to 0 hit points by it dies (droid: destroyed); vehicles and objects are ineligible; condition-track state is not equated with helplessness. |
+| Implementing commit | None yet. Draft: `docs/audits/post-1294/wave20/amendment-FC-032-coup-de-grace-DRAFT.md` (P5C-RATCHET-AMEND-32, not approved) |
+
+## CDG-RD-004..007: Coup de Grace residual questions (registered 2026-12-29)
+
+All four share: Rules domain combat / Coup de Grace; Source Core Rulebook, Full-Round Actions, Coup de Grace (p.154 per the owner) plus the cited authority; Status `DEFERRED_RULES_REVIEW`; Decision authority project owner; Resolution blank; Recommended ruling none. Each blocks only the named effect; the action cost, eligibility, no-roll automatic hit, x2 damage and the 0 HP / unconscious / disabled death consequences (CDG-RD-001..003 as relayed) do not depend on them.
+
+- CDG-RD-004 Critical-hit riders. Established: a Coup de Grace "automatically scores a critical hit" with double damage. Unresolved: whether effects that trigger on a critical hit (critical-only bonus damage formulas, critical die replacement, target effects on critical, rider damage that the engine doubles on a critical) apply to a Coup de Grace, or only the printed double damage does. Options (source-supported): (a) printed text only, x2 of the weapon's ordinary damage; (b) because a critical hit is scored, critical-conditioned effects apply as for any critical hit. Impact: the damage-composition inputs for a Coup de Grace; the x2 itself is not affected.
+- CDG-RD-005 Force Point rescue. Established: a defender reduced to 0 HP, or an unconscious or disabled defender hit, dies or is destroyed immediately. Unresolved: whether the existing Force Point "avoid death" rescue (offered by the damage orchestration for threshold deaths) may be used against a Coup de Grace death. Options: none found in the text read. Impact: whether `forceRescueEligible` may be true on a Coup de Grace resolution.
+- CDG-RD-006 Stun and ion weapons. Established: death or destruction at 0 HP or when unconscious or disabled. Unresolved: whether a Coup de Grace delivered with stun-mode or ion damage kills or destroys, because stun and ion have their own printed 0 HP outcomes (knock unconscious, disable). Options: not source-established by the passage. Impact: the damage-type guard on the death consequence.
+- CDG-RD-007 Identifying "unconscious or disabled". Established: the owner ruled that condition-track state is not equated with helplessness. Unresolved: which signal establishes an "unconscious" or "disabled" defender for the immediate-death branch when the defender is not declared helpless in the same breath: the condition track's bottom step, the droid disabled state, or a table declaration only. Impact: whether the engine may read those states as verified or must treat them as GM-confirmed.
