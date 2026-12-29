@@ -2,8 +2,8 @@
   "schema": "swse.architecture-context.publish/1",
   "note": "sourceTreeDigest identifies the tracked source tree this snapshot describes; sourceCommit is informational (commit at generation time) and a later publication commit having a different SHA does not make the snapshot stale.",
   "source": {
-    "commit": "0f7a6645657c40dd418a385a8199206a976fd747",
-    "treeDigest": "70bdd308671706438cf587580b538bc87db7f7e58606ccfaf6f5d88ff2183f7f",
+    "commit": "3977b3b6d45753002b8907f4a653291f09fa6949",
+    "treeDigest": "64dc2f74e289462e77a71360df8d301859e11b5ee68045462ead6763c49e3cdc",
     "areaDigests": {
       "(root)": "a511ca419d8049ea37b8bd90915aab2074e9a76ea8d1284ac4a57883ac590c31",
       ".github": "0e686305fa5446e352dfa5d821cbf1c1935761b07175f53c898f128bc7d2a046",
@@ -19,25 +19,25 @@
       "packs": "b7cbfe65427b979d449a61eaf025a35053a485fd5853317553f9370539d479b7",
       "reference": "1988e243846d01a9a7a2743145f72b107f5c153af821cc8d82e05226e77ef8cc",
       "schemas": "8cbe6cb3511452847610a8ea15981268183b077845172c0d7775a1f973300ad9",
-      "scripts": "0ee9f6bbd6f85c4dfd65b1fbaa0a991ba44fda2bd6275e7beacd173ac391b31a",
+      "scripts": "91ce466d6cbfd0fc88005a4eec1a4acd39ce9416c6f178d02591a9bcbc3a15ce",
       "styles": "17d6bc8394ecfc94f59eb12e07c2acfd4e087402daba9dadc4e42ac052c99408",
       "templates": "e042638583588f0aa9d337c9e8446f42d67c54d8fa73f6c2727d1269e552c175",
-      "tests": "22c8a054d9f6c7491e5a4589556b9e954ed8f55be1aa21b37e2422de0c65a572",
+      "tests": "5b610dd468137ab9e9ef0a074f4842a01d1b803d0b1c7c11cde4ec2c005385c2",
       "tools": "ce8382f7764990f3796514cd2669e12984df0815ef5c00149e7406939bcacfac"
     },
-    "state": "committed",
+    "state": "dirty-working-tree",
     "untrackedFilesExcluded": 0
   },
   "generatorDigest": "672de4970bb114334bb7dd23724a9d1d48d09a543dc6e612a6cf6877265428d3",
   "censusSchema": "swse.architecture-census.import-graph/1",
   "skeletonSchema": "swse.architecture-context.published-skeleton/1",
-  "generatedAt": "2026-12-29T07:58:08.495Z",
+  "generatedAt": "2026-12-29T08:23:57.927Z",
   "totals": {
-    "files": 8997,
+    "files": 8998,
     "directories": 693,
-    "bytes": 413657856,
-    "graphNodes": 8766,
-    "graphEdges": 31962
+    "bytes": 413663705,
+    "graphNodes": 8767,
+    "graphEdges": 31974
   },
   "doctor": {
     "parser": "acorn",
@@ -66,31 +66,31 @@
     },
     "repository-skeleton.md": {
       "bytes": 9987,
-      "sha256": "288781d1eb0cc3379cbb7f96309fcf3c29a6d5735fc68a69c2169ee3cba27ab5"
+      "sha256": "8a183af7e5da34fa037953473887a109f0345db6f99bb6696d42eed418bc957b"
     },
     "repository-skeleton.json": {
-      "bytes": 1508530,
-      "sha256": "a624d70cbfae41c6e18780a5b65c1d0409324308c68289c404b974a620a998f3"
+      "bytes": 1508670,
+      "sha256": "b0ef5e4b602456e4b244cafb570ff27a762524997d3517061fe8b9fc6f63319f"
     },
     "repository-dependency-graph.json": {
-      "bytes": 998163,
-      "sha256": "f6141f75a66ebb0933af0eb74c96fa9a504765af3f011ec784cc0da0d8aa81cf"
+      "bytes": 998387,
+      "sha256": "c5bb700f8146df2b0cd3fc108edf77a5ef3208a3d45c01c1ef594d26a3e1104e"
     },
     "repository-dependency-map.md": {
       "bytes": 11814,
-      "sha256": "b280a8eb49e22fb10d8f939312be635ee58683993f6d8d82c2bbcb866d032725"
+      "sha256": "1d69fba87bfa12f15b2759e4e69aee803cd036af0f84974abffd2fb5d5ab1d7d"
     },
     "repository-dependency-map.mmd": {
       "bytes": 2362,
-      "sha256": "054cc288bdf6d5744506d59abd4eb5f4513a04f6df00c74c4503be467d23d8cb"
+      "sha256": "ee8e77887a8f6ff8368bea40c0f7fe98c556407f29a264174c02e22b423ec16c"
     },
     "architecture-doctor.json": {
       "bytes": 671887,
-      "sha256": "dce128297e298efe5762fbea82f609c3ac0b68d8ee7dc807850abcda8e5569ab"
+      "sha256": "97b179c99f30053632f7047ac8ba41ae4c8b705364ad4076ee717056ae61c913"
     },
     "architecture-changes.md": {
-      "bytes": 6511,
-      "sha256": "82f459601d948bc554d83a3e06062baea4b66cec1a4168b329ca85d1c0d61afa"
+      "bytes": 1925,
+      "sha256": "c0926968c97efbb3279d75fcbb2e89d05bbd5015793216e4e806f126603d8676"
     }
   }
 }
