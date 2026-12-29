@@ -50,8 +50,10 @@ test('nothing imports a retired module or references its classes (grep gate acro
 test('every character-creation entry point routes through the shared ProgressionSession (no direct actor creation)', () => {
   const dir = read('scripts/infrastructure/hooks/directory-hooks.js');
   const side = read('scripts/infrastructure/hooks/actor-sidebar-controls.js');
+  // The character Galactic Profile launcher is owned by the sidebar controls; the directory header adds only the GM NPC lanes (FC-050).
+  assert.match(side, /launchNewProgression\(\{ actorType: 'character', profilePicker: true \}\)/, 'sidebar: Galactic Profile creation must open the profile picker');
+  assert.doesNotMatch(dir, /actorType: 'character'/, 'directory header does not duplicate the sidebar character launchers');
   for (const [name, src] of [['directory', dir], ['sidebar', side]]) {
-    assert.match(src, /launchNewProgression\(\{ actorType: 'character', profilePicker: true \}\)/, `${name}: Galactic Profile creation must open the profile picker`);
     assert.equal(/createActor|Actor\.create|ActorEngine\.createActor/.test(src), false, `${name}: no direct actor creation`);
   }
   const shell = read('scripts/apps/progression-framework/chargen-shell.js');

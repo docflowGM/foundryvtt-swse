@@ -28,7 +28,9 @@ import { ShellMutationGuard } from "/systems/foundryvtt-swse/scripts/ui/shell/Sh
 import { ShellUiStatePreserver } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellUiStatePreserver.js";
 import { mutateAndRepaint } from "/systems/foundryvtt-swse/scripts/ui/shell/mutate-and-repaint.js";
 import { ShellRouter } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellRouter.js";
+import { mentorSurfaceRoutePatch } from "/systems/foundryvtt-swse/scripts/ui/shell/surface-route-patches.js";
 import { ThemeResolutionService } from "/systems/foundryvtt-swse/scripts/ui/theme/theme-resolution-service.js";
+import { evaluateNpcProgressionEntryPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -493,6 +495,15 @@ export class SWSEV2ActorSheetBase extends
       }, { signal });
     });
 
+    // FC-066/133: branches that only the (shadowed, now removed) ShellHost copy used to wire.
+    root.querySelectorAll('[data-shell-action="open-notifications"]').forEach(el => {
+      el.addEventListener('click', async (ev) => {
+        ev.preventDefault();
+        await this.openDrawer('holonet-notifications');
+        await this.requestSurfaceRender({ reason: 'open-notifications-drawer', surfaceId: this._shellSurface });
+      }, { signal });
+    });
+
     root.querySelectorAll('[data-shell-action="close-drawer"]').forEach(el => {
       el.addEventListener('click', async (ev) => {
         ev.preventDefault();
@@ -630,6 +641,19 @@ export class SWSEV2ActorSheetBase extends
       this._alliesSurfaceController.attach(root);
     } else {
       this._alliesSurfaceController?.destroy?.();
+    }
+    this._syncAtlasSurfaceController(root);
+    this._syncTransmissionDecryptionSurfaceController(root);
+    if (this._shellSurface === 'asset-bay') {
+      this._wireAssetBaySurfaceEvents(root, signal);
+    }
+    if (this._shellSurface === 'customization') {
+      this._wireCustomizationSurfaceEvents(root, signal);
+    }
+    if (this._shellDrawer?.drawerId === 'holonet-notifications') {
+      void this._wireHolonetNotificationDrawerEvents(root, signal).catch((err) => {
+        swseLogger.warn('[SWSEV2CharacterSheet] Holonet notification drawer wiring failed.', err);
+      });
     }
     if (this._shellOverlay?.overlayId === 'upgrade-single-item') {
       this._wireUpgradeOverlayEvents(root, signal);
@@ -935,9 +959,22 @@ export class SWSEV2ActorSheetBase extends
     const homeRoot = root.querySelector('[data-shell-region="surface-home"]');
     if (!homeRoot) return;
 
-    homeRoot.querySelectorAll('[data-route-id]').forEach(el => {
+    // HoloNet feed rows: mark read, then route through the shared record-action router
+    // (FC-066: this branch only existed in the shadowed ShellHost copy).
+    homeRoot.querySelectorAll('[data-holonet-record-id]').forEach(el => {
       el.addEventListener('click', async (ev) => {
         ev.preventDefault();
+        ev.stopPropagation();
+        ev.stopImmediatePropagation?.();
+        await this._handleHomeFeedRecordClick(el);
+      }, { signal });
+    });
+
+    homeRoot.querySelectorAll('[data-route-id]:not([data-holonet-record-id])').forEach(el => {
+      el.addEventListener('click', async (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        ev.stopImmediatePropagation?.();
         if (el.disabled) return;
         const routeId = el.dataset.routeId;
         if (!routeId) return;
@@ -946,6 +983,21 @@ export class SWSEV2ActorSheetBase extends
         if (routeId === 'chargen') surfaceOptions.skipIntro = false;
         if (el.dataset.bayMode) surfaceOptions.bayMode = el.dataset.bayMode;
         if (el.dataset.contextMode) surfaceOptions.contextMode = el.dataset.contextMode;
+        if (el.dataset.tabTarget) surfaceOptions.tab = el.dataset.tabTarget;
+        if (routeId === 'customization' && surfaceOptions.bayMode === 'shipyard' && this.actor?.type === 'vehicle') {
+          await this._openShipyardForAsset(this.actor, { source: 'vehicle-home', contextMode: surfaceOptions.contextMode || 'modifyExisting' });
+          return;
+        }
+        // FC-052: an NPC's creation/advancement track comes from the single NPC entry resolver, never from the tile. A blocked NPC is
+        // routed to the NPC level-up entry / Legal Review instead of opening the heroic character lane.
+        if (this.actor?.type === 'npc' && (routeId === 'chargen' || routeId === 'progression')) {
+          const npcEntry = await evaluateNpcProgressionEntryPort(this.actor, surfaceOptions);
+          if (npcEntry?.blocked) return;
+          if (npcEntry) {
+            surfaceOptions.npcEntryResolved = true;
+            if (npcEntry.subtype) surfaceOptions.subtype = npcEntry.subtype;
+          }
+        }
         homeRoot.querySelectorAll('.swse-app-tile--launching').forEach(tile => tile.classList.remove('swse-app-tile--launching'));
         el.classList.add('swse-app-tile--launching');
         await new Promise(resolve => setTimeout(resolve, 150));
@@ -1115,23 +1167,30 @@ export class SWSEV2ActorSheetBase extends
     const mentorRoot = root.querySelector('[data-shell-region="surface-mentor"]');
     if (!mentorRoot) return;
 
-    mentorRoot.querySelectorAll('[data-mentor-key]').forEach(el => {
-      el.addEventListener('click', async (ev) => {
-        ev.preventDefault();
-        this.patchSurfaceOptions({ selectedMentorKey: el.dataset.mentorKey, topicKey: null });
-        this.requestSurfaceRender({ reason: 'mentor-selection-change' });
-      }, { signal });
-    });
+    // Every control maps to mentorSurfaceRoutePatch (route state only, no actor write).
+    const applyMentorAction = (action, payload = {}) => {
+      const patch = mentorSurfaceRoutePatch(action, this._shellSurfaceOptions ?? {}, payload);
+      if (!patch) return;
+      this.patchSurfaceOptions(patch);
+      this.requestSurfaceRender({ reason: `mentor-${action}` });
+    };
+    const bindMentor = (selector, action, payloadOf = () => ({})) => {
+      mentorRoot.querySelectorAll(selector).forEach(el => {
+        el.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          applyMentorAction(typeof action === 'function' ? action(el) : action, payloadOf(el));
+        }, { signal });
+      });
+    };
 
-    mentorRoot.querySelectorAll('[data-mentor-topic]').forEach(el => {
-      el.addEventListener('click', async (ev) => {
-        ev.preventDefault();
-        this.patchSurfaceOptions({
-          topicKey: el.dataset.mentorTopic
-        });
-        this.requestSurfaceRender({ reason: 'mentor-topic-change' });
-      }, { signal });
-    });
+    bindMentor('[data-mentor-key]', 'select-mentor', el => ({ mentorKey: el.dataset.mentorKey }));
+    bindMentor('[data-mentor-topic]', 'topic', el => ({ topicKey: el.dataset.mentorTopic }));
+    bindMentor('[data-mentor-ui-action]', el => el.dataset.mentorUiAction);
+    bindMentor('[data-mentor-survey-retake]', 'survey-retake');
+    bindMentor('[data-mentor-survey-answer]', 'survey-answer', el => ({
+      questionIndex: el.dataset.surveyQuestionIndex,
+      choiceIndex: el.dataset.mentorSurveyAnswer
+    }));
 
     mentorRoot.querySelectorAll('[data-mentor-path]').forEach(el => {
       el.addEventListener('click', async (ev) => {

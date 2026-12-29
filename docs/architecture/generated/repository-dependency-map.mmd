@@ -1,30 +1,30 @@
 %% SWSE domain dependency overview: top 45 domain-to-domain static import weights (tests and tools excluded).
-%% sourceTreeDigest 28a92f4dd50b9b9c4d7c033437bf2a8bb6035418d458dfd0a224a8f405af361c
+%% sourceTreeDigest f08d1a639b88ae5339307b22f3e7fc3f4f282ae14b45b20b1e7373311a50c9c2
 flowchart LR
   abilities_effects["abilities-effects (126)"]
-  actor_core["actor-core (220)"]
+  actor_core["actor-core (222)"]
   chat["chat (21)"]
   classes["classes (131)"]
-  combat["combat (480)"]
-  equipment["equipment (394)"]
+  combat["combat (481)"]
+  equipment["equipment (395)"]
   feats["feats (789)"]
-  force["force (354)"]
-  galactic_profiles["galactic-profiles (211)"]
+  force["force (355)"]
+  galactic_profiles["galactic-profiles (212)"]
   games["games (186)"]
   governance["governance (93)"]
-  holonet["holonet (91)"]
+  holonet["holonet (93)"]
   houserules["houserules (48)"]
-  infrastructure["infrastructure (118)"]
+  infrastructure["infrastructure (119)"]
   mentor_suggestion["mentor-suggestion (561)"]
-  npc_followers["npc-followers (350)"]
-  progression["progression (610)"]
+  npc_followers["npc-followers (352)"]
+  progression["progression (614)"]
   rolls["rolls (48)"]
-  species["species (267)"]
+  species["species (270)"]
   store_economy["store-economy (186)"]
   talents["talents (467)"]
-  ui_shell["ui-shell (438)"]
+  ui_shell["ui-shell (445)"]
   vehicles["vehicles (779)"]
-  progression -->|213| infrastructure
+  progression -->|214| infrastructure
   mentor_suggestion -->|117| infrastructure
   combat -->|105| equipment
   ui_shell -->|88| holonet
@@ -38,7 +38,7 @@ flowchart LR
   combat -->|50| infrastructure
   feats -->|44| combat
   ui_shell -->|43| equipment
-  actor_core -->|39| infrastructure
+  actor_core -->|40| infrastructure
   vehicles -->|39| actor_core
   force -->|38| infrastructure
   vehicles -->|37| combat
@@ -53,15 +53,15 @@ flowchart LR
   governance -->|30| infrastructure
   progression -->|30| houserules
   abilities_effects -->|29| infrastructure
-  ui_shell -->|29| store_economy
   force -->|28| actor_core
   store_economy -->|28| infrastructure
+  ui_shell -->|28| store_economy
   progression -->|27| classes
   ui_shell -->|26| actor_core
   ui_shell -->|26| games
   actor_core -->|25| combat
+  actor_core -->|25| ui_shell
   progression -->|25| species
-  actor_core -->|24| ui_shell
   infrastructure -->|24| ui_shell
   ui_shell -->|24| npc_followers
   houserules -->|23| infrastructure

@@ -369,7 +369,8 @@ export class DroidCustomizationEngine {
     const droidSystems = actor.system?.droidSystems ?? {};
     const installedSystems = actor.system?.installedSystems ?? {};
     const degree = actor.system?.degree ?? 'independent';
-    const size = droidSystems.size ?? 'medium';
+    // FC-028/144: no Medium guess. '' = size unresolved (display only; nothing here computes from it).
+    const size = String(droidSystems.size || actor.system?.size || '').toLowerCase();
 
     return {
       success: true,

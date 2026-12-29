@@ -1084,7 +1084,15 @@ function buildTalentsTab(context, options = {}) {
     name: feat?.name || 'Unnamed Feat',
     source: feat?.source || '',
     description: excerpt(feat?.description, 160),
-    virtual: feat?.virtual === true
+    virtual: feat?.virtual === true,
+    // FC-016: display-only choice state from FeatChoiceResolver (via the feat panel rows); the sheet emits an intent only.
+    requiresChoice: feat?.requiresChoice === true,
+    choiceMissing: feat?.choiceMissing === true,
+    choiceLocked: feat?.choiceLocked === true,
+    choiceInvalid: feat?.choiceInvalid === true,
+    choiceInvalidReason: feat?.choiceInvalidReason || '',
+    choiceEditable: feat?.choiceEditable === true,
+    choiceLabel: feat?.choiceLabel || ''
   }));
 
   const speciesAbilityEntries = options.isDroidActor ? [] : asArray(context.racialAbilitiesPanel?.entries).map((ability, index) => ({
@@ -1595,6 +1603,7 @@ export function buildForceTab(context) {
     hasForcePowers: forceSuiteHand.length > 0,
     hasFormPowers: forceSuiteForms.length > 0,
     hasRegimens: forceSuiteRegimens.length > 0,
+    hasRegimenDiscard: regimenDiscard.length > 0,
     hasLightsaberRegimens: forceSuiteLightsaberRegimens.length > 0,
     hasDiscarded: discard.length > 0,
     counts: {

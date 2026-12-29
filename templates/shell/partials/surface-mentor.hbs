@@ -146,7 +146,7 @@
               {{#if vm.survey.completed}}
                 <div class="ms-survey-readout">
                   <div class="ms-survey-readout__title">{{vm.survey.archetype.name}}</div>
-                  <div class="ms-survey-readout__body">Suggestion bias saved to this character.</div>
+                  <div class="ms-survey-readout__body">This result is for this conversation only; it is not saved to the character.</div>
                   <div class="ms-score-chips">
                     {{#each vm.survey.scores}}
                       <span class="ms-score-chip">{{@key}} {{this}}</span>

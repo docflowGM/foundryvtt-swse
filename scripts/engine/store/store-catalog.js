@@ -47,7 +47,7 @@ export const INDEX_SYSTEM_KEYS = Object.freeze({
     'active', 'isImplant', 'implant', 'implantTrainingRelevant', 'staticSheetPolicy'],
   droid: ['droidSystemText', 'degree', 'droidDegreeKey', 'droidRole', 'droidRoleLabel', 'type', 'category', 'costNumeric', 'cost', 'cl', 'incomplete',
     'senses', 'baseAttackBonus', 'grapple', 'initiative', 'perception', 'reflexDefense', 'flatFooted', 'fortitudeDefense', 'willDefense', 'HP',
-    'damageThreshold', 'speed', 'damageReduction']
+    'damageThreshold', 'speed', 'damageReduction', 'size']
 });
 const AVAILABILITY_CLASSES = ['illegal', 'military', 'restricted', 'licensed', 'rare'];
 const RARITY_LABELS = { illegal: 'Illegal', military: 'Military', restricted: 'Restricted', licensed: 'Licensed', rare: 'Rare', standard: 'Standard' };

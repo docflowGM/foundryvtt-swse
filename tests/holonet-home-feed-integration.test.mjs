@@ -171,8 +171,10 @@ const taskRow = tpl.match(/<button class="swse-home-feed-row swse-home-task-row[
 assert.match(taskRow, /data-route-id="\{\{this\.routeId\}\}"/, 'task row carries the route id');
 assert.doesNotMatch(taskRow, /data-holonet-record-id/, 'task row is not a Holonet record (no read state)');
 assert.doesNotMatch(tpl.slice(tpl.indexOf('swse-home-tasks'), tpl.indexOf('swse-home-tasks') + 900), /isUnread|ACK/, 'task rows have no unread/ACK markup');
-const host = await readFile('scripts/ui/shell/ShellHost.js', 'utf8');
-assert.match(host, /\[data-route-id\]:not\(\[data-holonet-record-id\]\)/, 'ShellHost routes id-less route buttons through setSurface');
+// WP-10: the sheet's _wireShellEvents is the single wiring authority; the home feed/route handlers live there (ShellHost keeps the router).
+const host = await readFile('scripts/sheets/v2/actor-sheet-base.js', 'utf8');
+assert.match(host, /\[data-route-id\]:not\(\[data-holonet-record-id\]\)/, 'the sheet routes id-less route buttons through setSurface');
+assert.match(host, /\[data-holonet-record-id\]'\)\.forEach/, 'the sheet wires HoloNet feed record rows');
 assert.match(host, /await this\.setSurface\(routeId, surfaceOptions\)/);
 for (const routeId of ['chargen', 'progression']) {
   assert.match(await readFile('scripts/ui/shell/ShellRouter.js', 'utf8').catch(() => host), new RegExp(`['"]${routeId}['"]`), `${routeId} is a known shell surface`);

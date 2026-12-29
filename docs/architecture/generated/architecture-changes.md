@@ -1,36 +1,44 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `3708331291431f18…` → `28a92f4dd50b9b9c…`
+Previous source tree `70758704deed34c4…` → `f08d1a639b88ae53…`
 
 | Change | Count |
 |---|---:|
 | Files added | 1 |
 | Files removed | 0 |
-| Files modified | 5 |
+| Files modified | 2 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 2 / 2 |
+| Dependency edges added / removed | 18 / 0 |
 | Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `tests/shell-wp13-reset-containment.test.mjs`
+- `tests/wp02-job-reward-settlement.test.mjs`
 
 ## Files modified
 
-- `scripts/sheets/v2/actor-sheet-base.js`
-- `templates/actors/character/v2-concept/partials/frame/header-block.hbs`
-- `tests/class-force-v2-direct-fp-writer-classification.test.mjs`
-- `tests/credit-write-authority.test.mjs`
-- `tools/functional-coverage/catalog.mjs`
+- `scripts/engine/progression/xp-engine.js`
+- `scripts/holonet/subsystems/holonet-messenger-service.js`
 
 ## Dependency edges added
 
-- `tests/shell-wp13-reset-containment.test.mjs -> templates/actors/character/v2-concept/partials/frame/header-block.hbs [source-string-reference]`
-- `tests/shell-wp13-reset-containment.test.mjs -> templates/actors/character/v2-concept/partials/frame/header-block.hbs [template-reference]`
-
-## Dependency edges removed
-
-- `scripts/sheets/v2/actor-sheet-base.js -> scripts/apps/dialogs/swse-dialog-v2.js [import:static]`
-- `templates/actors/character/v2-concept/partials/frame/header-block.hbs -> scripts/sheets/v2/actor-sheet-base.js [ui-action-candidate:action:reset-character]`
+- `tests/wp02-job-reward-settlement.test.mjs -> scripts/allies/faction-registry-service.js [import:dynamic]`
+- `tests/wp02-job-reward-settlement.test.mjs -> scripts/allies/faction-registry-service.js [test-import]`
+- `tests/wp02-job-reward-settlement.test.mjs -> scripts/engine/progression/xp-engine.js [import:dynamic]`
+- `tests/wp02-job-reward-settlement.test.mjs -> scripts/engine/progression/xp-engine.js [test-import]`
+- `tests/wp02-job-reward-settlement.test.mjs -> scripts/engine/store/transaction-engine.js [import:dynamic]`
+- `tests/wp02-job-reward-settlement.test.mjs -> scripts/engine/store/transaction-engine.js [test-import]`
+- `tests/wp02-job-reward-settlement.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
+- `tests/wp02-job-reward-settlement.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
+- `tests/wp02-job-reward-settlement.test.mjs -> scripts/holonet/subsystems/holonet-messenger-service.js [import:dynamic]`
+- `tests/wp02-job-reward-settlement.test.mjs -> scripts/holonet/subsystems/holonet-messenger-service.js [test-import]`
+- `tests/wp02-job-reward-settlement.test.mjs -> scripts/holonet/subsystems/holonet-socket-service.js [import:dynamic]`
+- `tests/wp02-job-reward-settlement.test.mjs -> scripts/holonet/subsystems/holonet-socket-service.js [test-import]`
+- `tests/wp02-job-reward-settlement.test.mjs -> scripts/holonet/subsystems/holonet-storage.js [import:dynamic]`
+- `tests/wp02-job-reward-settlement.test.mjs -> scripts/holonet/subsystems/holonet-storage.js [test-import]`
+- `tests/wp02-job-reward-settlement.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/wp02-job-reward-settlement.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/wp02-job-reward-settlement.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/wp02-job-reward-settlement.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
 

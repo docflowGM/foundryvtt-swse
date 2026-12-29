@@ -50,13 +50,6 @@ export class RolloutController {
    * @private
    */
   static _canUseUnifiedProgression(actor) {
-    const mode = RolloutSettings.getRolloutMode();
-
-    // In "legacy-fallback" mode, unified is not primary
-    if (mode === 'legacy-fallback') {
-      return false;
-    }
-
     // Check if actor type is supported by unified system
     const actorType = actor.type;
     const subtype = actor.system?.details?.subtype;

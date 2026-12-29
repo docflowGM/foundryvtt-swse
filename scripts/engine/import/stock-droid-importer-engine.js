@@ -199,7 +199,8 @@ export class StockDroidImporterEngine {
       droidRoleLabel: identity.roleLabel || '',
       race: 'Droid',
       species: 'Droid',
-      size: String(identity.size || 'medium').toLowerCase(),
+      // FC-028/FC-144: never default to Medium. '' = size unresolved (normalizer emits DROID_SIZE_UNRESOLVED).
+      size: String(identity.size || '').toLowerCase(),
       category: 'Droid',
       cost: identity.cost || 0,
       costNumeric: identity.cost || 0,

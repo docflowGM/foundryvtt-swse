@@ -209,7 +209,10 @@ const CURATED = [
     paths: ['scripts/infrastructure/hooks/directory-hooks.js'], replacement: 'scripts/infrastructure/hooks/actor-sidebar-controls.js',
     v2: 'registerDirectoryHooks() has no caller; its Chargen button called launchNewProgression({ actorType: character }), which the live actor-sidebar-controls.js already invokes from the Actor Directory launchers (launchNewProgression, including the profile-picker variant)',
     unique: 'none: a Chargen launcher button on the Actor Directory header that the live sidebar controls already provide through the same progression entry point',
-    question: ''
+    question: '',
+    // Dated addition (the original proposal above is kept as written). The premise "nothing is lost" was incomplete: the module also
+    // draws the GM Heroic NPC, Nonheroic NPC and Nonheroic-from-profile creation buttons, which actor-sidebar-controls.js does not provide.
+    reconnected: { on: '2026-12-28', by: 'PR #1316 (WP-29, FC-050; owner-authorized restricted Wave 2)', note: 'registerDirectoryHooks() is now called once from registerUIHooks; the module draws only the GM NPC creation buttons (Chargen and Galactic Profile launchers stay with actor-sidebar-controls.js).' }
   },
   {
     id: 'R-HOLD-TALENT-EFFECTS-TABLE', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
@@ -778,6 +781,7 @@ for (const g of CURATED) {
   for (const p of g.members) {
     const r = byPath.get(p);
     if (!r) throw new Error(`curated path not in ledger: ${p}`);
+    if (g.reconnected) { if (!live.has(p)) throw new Error(`reconnected module is not live: ${p}`); continue; }
     if (live.has(p)) throw new Error(`curated module is LIVE (premise false): ${p}`);
     if (g.id !== 'R-F4-GENERATION-HOLD') for (const f of live) if (stripComments(text.get(f) ?? '').includes(p.replace(/^scripts\//, '')) && f !== p) throw new Error(`live code references curated module ${p} from ${f}`);
   }
@@ -815,7 +819,8 @@ const RULES = [
   {
     id: 'R-ACTIVE-AUTHORITY',
     when: (r) => live.has(r.path),
-    out: () => ({
+    out: (r) => ({
+      priorProposal: (() => { const g = curatedByPath.get(r.path); return g?.reconnected ? { disposition: g.proposed, confidence: g.confidence, rule: g.id, v2: g.v2, unique: g.unique, correctedOn: g.reconnected.on, correctedBy: g.reconnected.by, correction: g.reconnected.note } : undefined; })(),
       proposed: 'ACTIVE_CURRENT_AUTHORITY', confidence: 'HIGH', ownerDecision: false,
       v2: 'reachable at runtime: from index.js through imports, or through a literal import() in a runtime template (e.g. progression-shell.hbs imports progression-rail-resizer.js inline)',
       unique: 'live code; the census marked it string-referenced-only because it does not follow template inline imports',
@@ -913,6 +918,7 @@ for (const r of rows) {
     v2Equivalent: out?.v2 ?? null,
     uniqueBehaviorOrData: out?.unique ?? null,
     supportingEvidence: out ? `rule ${out.ruleId ?? rule.id}; static reachability from index.js: ${e.live ? 'LIVE' : 'NOT LIVE'}; see module-disposition-evidence.json` : `static reachability: ${e.live ? 'LIVE' : 'NOT LIVE'}; no rule conclusive`,
+    ...(out?.priorProposal ? { priorProposal: out.priorProposal } : {}),
     regressionRisk: out ? (out.ownerDecision ? 'requires owner decision before any change' : 'none from retention') : 'UNASSESSED (functionality comparison required)'
   };
   delete r.dispositionRule; delete r.dispositionConfidence; delete r.ownerDecisionRequired; delete r.executionAuthorized; delete r.ownerQuestion; delete r.reviewQueue;

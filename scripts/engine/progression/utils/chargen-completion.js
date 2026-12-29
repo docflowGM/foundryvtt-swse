@@ -146,6 +146,17 @@ export function assertLevelUpEligible(actor) {
   return { ok: false, code, message, resolution: r };
 }
 
+/**
+ * Finalizer-side assertion for a CHARGEN transaction (the mirror of assertLevelUpEligible). Creation may only be finalized for a character that has
+ * not finished it: any state other than INCOMPLETE (complete, legacy-unverified, conflict) is refused so a finished character cannot regenerate
+ * starting credits, Force Points or HP by re-entering creation. EXEMPT actor types keep their own authorities.
+ */
+export function assertChargenReentryAllowed(actor) {
+  const r = resolveChargenCompletion(actor);
+  if (r.state === CHARGEN_STATES.INCOMPLETE || r.state === CHARGEN_STATES.EXEMPT) return { ok: true, resolution: r };
+  return { ok: false, code: 'CHARGEN_ALREADY_COMPLETE', message: 'Character creation is already finished for this character; it cannot be run again. Use level-up, or ask a GM to review the records.', resolution: r };
+}
+
 /** Surface options that mark a distinct, approved workflow (not ordinary level-up): follower creation, GM repair, free-add. */
 const NON_LEVELUP_MODES = new Set(['follower', 'reconcile', 'freeAdd']);
 
@@ -173,4 +184,19 @@ export function resolveProgressionAction(actor) {
   if (r.route === 'levelup' || r.route === 'exempt') return { surfaceId: 'progression', label: 'Level Up', resolution: r };
   if (r.route === 'review') return { surfaceId: 'review', label: 'Review Character Record', resolution: r };
   return { surfaceId: 'chargen', label: r.ledger?.level > 0 || r.problems.includes('OPEN_CHARGEN_SESSION') ? 'Continue Character Creation' : 'Chargen', resolution: r };
+}
+
+/**
+ * FC-145: decide what dropping a class item on an actor sheet does. A class drop never grants a level; it enters the
+ * normal Level Up workflow, which owns XP, eligibility, permissions and finalization. If Level Up is unavailable the
+ * drop is refused and the actor is left unchanged.
+ *   -> { action: 'open-levelup', surfaceId: 'progression' }
+ *   -> { action: 'refuse', message }
+ */
+export function resolveClassDropAction(actor, { user = globalThis.game?.user } = {}) {
+  const canEdit = actor?.isOwner === true || user?.isGM === true;
+  if (!canEdit) return { action: 'refuse', message: 'You do not have permission to level up this character.' };
+  const eligibility = assertLevelUpEligible(actor);
+  if (!eligibility.ok) return { action: 'refuse', message: eligibility.message };
+  return { action: 'open-levelup', surfaceId: 'progression' };
 }

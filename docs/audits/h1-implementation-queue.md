@@ -22,7 +22,7 @@ The map below is parsed by `tests/h1-implementation-queue-complete.test.mjs`: ev
   "P10-platform-macro-infra": ["R-INTEGRATE-CHAT-COMMANDS", "R-INTEGRATE-MACRO-ROLLS-GLOBAL", "R-INTEGRATE-PHASE5-EXTENSION-HOOKS", "R-INTEGRATE-FOUNDRY-COMPAT-GUARDS", "R-INTEGRATE-CORE-HARDENING-SUITE", "R-INTEGRATE-COSMETIC-SERVICES", "R-INTEGRATE-CHARACTER-EXPORT-MODEL", "R-INTEGRATE-ACTION-AUTHORITY-GROUNDWORK-UTIL", "R-INTEGRATE-VEHICLE-IMPORT-WIZARD"],
   "P11-tested-but-unwired": ["R-TESTED-UNWIRED-FEATURE"],
   "P12-galactic-profile-generators": ["R-F4-GENERATION-HOLD"],
-  "P13-retire-replace-candidates": ["R-RETIRED-EXECUTED", "R-COMPAT-WRAPPER", "R-DEPRECATED-SUPERSEDED", "R-UNIMPORTED-BARREL", "R-DUPLICATE-OF-LIVE", "R-DATA-MIRRORED-IN-JSON", "R-REPLACED-BY-MENTOR-RAIL", "R-REPLACED-BY-PROGRESSION-ENTRY", "R-REPLACED-BY-SUMMARY-STEP-NAMING", "R-REPLACED-BY-DROP-RESOLUTION-ENGINE", "R-REPLACED-BY-CUSTOMIZATION-WORKFLOW", "R-REPLACED-BY-CANONICAL-VEHICLE-IMPORT", "R-REPLACED-BY-CLASS-STEP-AVAILABILITY", "R-REPLACED-BY-CANONICAL-TALENT-REGISTRY", "R-REPLACED-BY-TREE-AUTHORITY", "R-REPLACED-BY-BUILD-INTENT-AFFINITY", "R-REPLACED-BY-ACTOR-SIDEBAR-LAUNCHERS", "R-REPLACED-BY-IN-CLASS-SHEET-LISTENERS", "R-REPLACED-BY-CONTEXT-PANEL-REGISTRY", "R-REPLACED-BY-MUTATE-AND-REPAINT"],
+  "P13-retire-replace-candidates": ["R-RETIRED-EXECUTED", "R-COMPAT-WRAPPER", "R-DEPRECATED-SUPERSEDED", "R-UNIMPORTED-BARREL", "R-DUPLICATE-OF-LIVE", "R-DATA-MIRRORED-IN-JSON", "R-REPLACED-BY-MENTOR-RAIL", "R-REPLACED-BY-PROGRESSION-ENTRY", "R-REPLACED-BY-SUMMARY-STEP-NAMING", "R-REPLACED-BY-DROP-RESOLUTION-ENGINE", "R-REPLACED-BY-CUSTOMIZATION-WORKFLOW", "R-REPLACED-BY-CANONICAL-VEHICLE-IMPORT", "R-REPLACED-BY-CLASS-STEP-AVAILABILITY", "R-REPLACED-BY-CANONICAL-TALENT-REGISTRY", "R-REPLACED-BY-TREE-AUTHORITY", "R-REPLACED-BY-BUILD-INTENT-AFFINITY", "R-REPLACED-BY-IN-CLASS-SHEET-LISTENERS", "R-REPLACED-BY-CONTEXT-PANEL-REGISTRY", "R-REPLACED-BY-MUTATE-AND-REPAINT"],
   "P14-retain-and-active": ["R-ACTIVE-AUTHORITY", "R-DEV-TOOLING-HEADER", "R-DEV-DIAGNOSTIC", "R-RETAIN-PHASE5-DIAGNOSTICS", "R-RETAIN-ONE-SHOT-DATA-MIGRATIONS", "R-RETAIN-UI-HELPER-UTILS", "R-RETAIN-TEMPLATE-ID-MIGRATION-UTILS", "R-RETAIN-CLASS-ARCHETYPE-GUARD"]
 }
 ```
@@ -41,8 +41,8 @@ The map below is parsed by `tests/h1-implementation-queue-complete.test.mjs`: ev
 | P10 Platform, macro and infra | 23 | low-medium | policy only | partly | this workstream |
 | P11 Tested-but-unwired features | 31 | per feature | per feature | per feature | this workstream |
 | P12 Galactic profile generators | 150 | low (content library, one consumer decision) | content review | no | this workstream |
-| P13 Retire/replace candidates | 55 | none (no new function) | no (macro check only) | partly | this workstream, after owner approval |
-| P14 Retain / active | 73 | none | no | no | no action |
+| P13 Retire/replace candidates | 54 | none (no new function) | no (macro check only) | partly | this workstream, after owner approval |
+| P14 Retain / active | 74 | none | no | no | no action |
 | **Total** | **475** | | | | |
 
 ## 2. Recommended order
@@ -157,3 +157,6 @@ A package moves from "queued" to "ready" when its owner decision (docket) is ans
 ## 5. Owner rulings applied (2026-12-05)
 
 All 24 decisions are POLICY SETTLED (see `h1-owner-decision-register.md`, which tracks implemented/tested/certified status separately). Corrections to this queue: P07 GM suggestion/insight rows are **retained dormant for Holopad** (D-15), not retired; P10 gains an approved `game.swse.rolls` facade and slash commands behind a contract (D-18); the vehicle import wizard is TODO only (D-19). Execution is phased: Phase 1 low-risk (D-23, D-07, D-22(B)/(C)), Phase 2 D-13(A) retirements, Phase 3 contracts (D-18, D-16 handoff, D-17), Phase 4 conditional (D-24, D-08).
+
+
+**2026-12-28 correction (PR #1316, FC-050):** `scripts/infrastructure/hooks/directory-hooks.js` moved from P13 (rule `R-REPLACED-BY-ACTOR-SIDEBAR-LAUNCHERS`, proposed REPLACE) to P14: it is now called from `registerUIHooks` because it also draws the GM NPC creation buttons the sidebar launchers do not provide. The original proposal is preserved on the ledger row as `priorProposal`. P13 is now 54 and P14 one higher.

@@ -164,7 +164,7 @@
             </div>
           {{/if}}
         {{/each}}
-        {{#unless (some nearHuman.builderSummary.abilityAdjustments)}}
+        {{#unless nearHuman.builderSummary.hasAttributeChanges}}
           <div class="prog-nh-summary__attr-none">None</div>
         {{/unless}}
       </div>
@@ -208,6 +208,17 @@
       {{else}}
         <i class="fas fa-circle-notch fa-spin"></i> Build in progress…
       {{/if}}
+    </div>
+
+    <!-- FC-080: the builder had no way to confirm the build or return to the species list -->
+    <div class="prog-nh-actions">
+      <button class="prog-btn" data-action="back-to-species" type="button">
+        <i class="fas fa-arrow-left"></i> Back to Species
+      </button>
+      <button class="prog-btn prog-btn--primary" data-action="confirm-near-human" type="button"
+              {{#unless nearHuman.validation.isValid}}disabled{{/unless}}>
+        <i class="fas fa-check"></i> Confirm Near-Human
+      </button>
     </div>
   </div>
 

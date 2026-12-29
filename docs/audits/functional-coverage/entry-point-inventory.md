@@ -79,6 +79,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 
 ## Controls inside the screens
 
-The scan lists all 829 named controls in `functional-registry.json`. 829 belong to a function that was run. That is a count by function, not proof that each control was pressed.
+The scan lists all 828 named controls in `functional-registry.json`. 828 belong to a function that was run. That is a count by function, not proof that each control was pressed.
 
 Home tiles and tab launchers were listed for a character, follower, droid, NPC and ship, as the owning player and as the GM (NPC: GM only). A player who does not own the actor was not tested.
