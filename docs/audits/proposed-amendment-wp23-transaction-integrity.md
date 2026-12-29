@@ -170,6 +170,19 @@ The acceptance tests in 6c are not evidence that an implementation is safe; they
 
 **Probe addition (PX-7, two GMs, naive baseline then chain).** GM and GM2 each apply a "remove 600 credits" correction at the same instant to an actor holding 600. With the naive absolute write both clients read 600 and write 0 (appears fine), but each reports 600 applied, so the reported total is 1,200 against 600 available: this is the baseline defect. PX-7 is recorded with the three-outcome classification and is not run until the sequence reaches Part C to E.
 
+**PX-7 acceptance criteria (Doc, 2026-12-29).** Two independently authorized corrections, each requesting removal of 600 credits from the same actor holding 600, submitted concurrently by two GMs, are **not duplicates**: both must be preserved. Expected durable outcome:
+1. Combined applied deduction = 600 (never 1,200).
+2. Final balance = 0 (never negative).
+3. Combined outstanding shortfall = 600.
+4. Both corrections remain durably recorded with **distinct identities**.
+5. Each correction records its own `requested`, `applied` and `shortfall`.
+6. The serialized winning order decides how much each applies (e.g. 600/0 and 0/600 shortfall 600); the test assumes nothing about which GM wins.
+7. Neither correction is silently discarded, overwritten or treated as a duplicate of the other.
+8. Replaying either correction (including after disconnect or takeover) applies no additional deduction.
+9. Both GM clients eventually read the same authoritative settlement evidence.
+10. Receipts and UI states match the persisted outcome, not optimistic local results.
+Also required: reusing the **same correction operation id** is recognized as a retry (no new entitlement, no new deduction), while a different operation id with identical amounts is a new correction. Distinct identity is by operation id, never by amount, recipient or actor. Classification uses the three outcomes; passing this in a real two-GM session is the evidence, not a single-client unit test.
+
 Status: design only. Nothing here authorizes implementation, protected ActorEngine changes or slot pruning.
 
 ## 7. Decisions and open questions
