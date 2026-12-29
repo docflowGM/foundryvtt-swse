@@ -194,11 +194,12 @@
     },
     {
       "path": "scripts/ui/chat/chat-interaction-bridge.js",
-      "sha256": "516d6227564795242fb75ad9d6b0ec15e695fc27569a7d3db5a1fb60c5632b44",
-      "approvalRef": "P5C-RATCHET-AMEND-26",
-      "approvedBy": "project owner (amendment text and implementation approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-01",
-      "reason": "FC-001: Apply Damage writes a receipt only after the application is confirmed; failed applications stay retryable; selected tokens are keyed by actor uuid and deduplicated before applying; legacy selected-token receipts fail closed with a GM-reconciliation message; a receipt that cannot be saved (the write throws, or the message has no setFlag) warns that damage may already have applied and must be reconciled before retrying. FC-001 only; no damage calculation changes."
+      "sha256": "c713094c288b6e156d2cdc26ec5b4de9676ab4a7fa4cc050eb92faacd1c1c4bb",
+      "approvalRef": "P5C-RATCHET-AMEND-30",
+      "approvedBy": "project owner (droid draft B approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-26",
+      "reason": "FC-028/FC-144 (droid draft B): the droid-part virtual weapon in the chat bridge no longer invents damage. actorSize returns no size instead of Medium when none is recorded; size-scaled self-destruct damage resolves from the printed rule overlay (hydrateDroidPart slugs 'self-destruct-system' away from its overlay entry, so every droid previously rolled an invented 1d6); when no printed damage exists for the size, no weapon is built, nothing is rolled or applied, and the Size Unresolved notice is shown. Fixed published damage and GM size overrides are unchanged. AMEND-26 receipt behavior is preserved.",
+      "previousSha256": "516d6227564795242fb75ad9d6b0ec15e695fc27569a7d3db5a1fb60c5632b44"
     },
     {
       "path": "scripts/combat/rolls/damage.js",
@@ -222,7 +223,7 @@
       "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
       "previousSha256": "d6c7f506136ee7e81ea56bc491fd0ead515326cd8184a4461846798a36b2d0e1",
       "previousApprovalRef": "P5C-RATCHET-AMEND-17",
-      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek \u2014 Great Fortitude\"). Values and lookup order unchanged."
+      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek — Great Fortitude\"). Values and lookup order unchanged."
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
@@ -263,11 +264,20 @@
       "reason": "Aiming Accuracy, Turn and Burn, Sensor Link, Droid Shield Mastery and Distracting Droid cards advertised automationBoundary runtime-helper with no reachable executor (the CombatOptionResolver getters are never called and no workflow handler is registered for their resolutionModes). The cards now declare manualResolution true and automationBoundary guided so CombatWorkflowRegistry routes them to the manual Use / Note handler. No new handler, no rule change; the four other droid cards are unchanged. Review follow-up: Droid Shield Mastery (two swift actions) and Turn and Burn (move OR reaction plus Force Point) set spendAction false and state the cost to spend manually in the card description, so the sheet's manual workflow does not fabricate a one-action debit."
     },
     {
+      "path": "scripts/engine/combat/SecondWindRules.js",
+      "sha256": "f5afa698c99fd7a95b23146deda9ae530117184dcbc0246916a023dcfc253be4",
+      "approvalRef": "P5C-RATCHET-AMEND-27",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-085 only: canUseSecondWind drops the nonexistent combatant.resources.swift read; in a started combat a swift Second Wind is refused unless it is the character's own turn (own combatant identified including unlinked token identity; started combat with no current combatant refuses). validateCombat:false and out-of-combat behavior unchanged. HP threshold, healing, use limits and published exceptions unchanged."
+    },
+    {
       "path": "scripts/governance/actor-engine/damage-condition-orchestration.js",
-      "sha256": "fe0288695d9240ccfab10c9e6c1ea33c8ccbd20fb385370e71e23aac9267d0e7",
-      "approvalRef": "P5C-RATCHET-AMEND-10",
-      "approvedBy": "project owner (EXT-9 hp.bonus correction and EXT-7 Second Wind rider interface authorized 2026-12-11)",
-      "reason": "EXT-9: damage resolution no longer persists system.hp.bonus (max-HP accounting input; system.hp.temp stays the pool). EXT-7 (P5C-RATCHET-AMEND-08): applySecondWindImpl builds an accurate committed outcome, issues an execution id and calls the neutral post-success rider registry once; pre-commit declarative rules unchanged."
+      "sha256": "b7493aa9ec837df37821a758c6787b7663780224db0bcd81493d1647f5e46032",
+      "approvalRef": "P5C-RATCHET-AMEND-27",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-10",
+      "reason": "FC-085 only: applySecondWindImpl, in a started combat with the actor as a combatant, spends the rule-supplied action cost through the V2 action-economy tracker (ActionEconomyConsumption.spend) before any write; a refused spend or exhausted action changes neither HP nor uses; a failed HP/uses write refunds the spend through the spend's own rollback. validateCombat:false and out-of-combat behavior unchanged. No HP threshold, healing, use-limit or rider changes."
     },
     {
       "path": "scripts/engine/combat/full-attack-executor.js",
