@@ -1,42 +1,19 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `d0e1125eaa82f91e…` → `16790d49130f86fc…`
+Previous source tree `16790d49130f86fc…` → `6359fb278781e629…`
 
 | Change | Count |
 |---|---:|
-| Files added | 3 |
+| Files added | 0 |
 | Files removed | 0 |
-| Files modified | 0 |
+| Files modified | 2 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 15 / 1 |
+| Dependency edges added / removed | 0 / 0 |
 | Doctor findings new / resolved | 0 / 0 |
 
-## Files added
+## Files modified
 
-- `data/audits/droids/stock-droid-size-sourcing.json`
-- `tests/stock-droid-size-sourcing.test.mjs`
-- `tools/generate-stock-droid-sizes.mjs`
-
-## Dependency edges added
-
-- `data/audits/droids/stock-droid-size-sourcing.json -> data/audits/droids/droid-publication-census.json [source-string-reference]`
-- `data/audits/droids/stock-droid-size-sourcing.json -> packs/droids.db [source-string-reference]`
-- `data/audits/phase-5c-authority-classification.json -> data/audits/droids/stock-droid-size-sourcing.json [source-string-reference]`
-- `tests/stock-droid-size-sourcing.test.mjs -> data/audits/droids/stock-droid-size-sourcing.json [source-string-reference]`
-- `tests/stock-droid-size-sourcing.test.mjs -> packs/droids.db [source-string-reference]`
-- `tests/stock-droid-size-sourcing.test.mjs -> scripts/domain/droids/stock-droid-normalizer.js [import:dynamic]`
-- `tests/stock-droid-size-sourcing.test.mjs -> scripts/domain/droids/stock-droid-normalizer.js [test-import]`
-- `tests/stock-droid-size-sourcing.test.mjs -> scripts/engine/import/stock-droid-importer-engine.js [import:dynamic]`
-- `tests/stock-droid-size-sourcing.test.mjs -> scripts/engine/import/stock-droid-importer-engine.js [test-import]`
-- `tests/stock-droid-size-sourcing.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/stock-droid-size-sourcing.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/stock-droid-size-sourcing.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/stock-droid-size-sourcing.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tools/generate-stock-droid-sizes.mjs -> data/audits/droids/droid-publication-census.json [source-string-reference]`
-- `tools/generate-stock-droid-sizes.mjs -> data/audits/droids/stock-droid-size-sourcing.json [source-string-reference]`
-
-## Dependency edges removed
-
-- `tools/migrate-phase-5c-weapon-references.mjs -> packs/droids.db [source-string-reference]`
+- `scripts/apps/customization/customization-bay-app.js`
+- `scripts/engine/customization/droid-customization-engine.js`
 
