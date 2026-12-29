@@ -1,43 +1,38 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `70bdd30867170643…` → `155986e02266f374…`
+Previous source tree `70bdd30867170643…` → `64dc2f74e289462e…`
 
 | Change | Count |
 |---|---:|
-| Files added | 2 |
+| Files added | 1 |
 | Files removed | 0 |
-| Files modified | 11 |
+| Files modified | 2 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 7 / 0 |
+| Dependency edges added / removed | 12 / 0 |
 | Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `docs/audits/proposed-p5c-ratchet-amendment-26.md`
-- `tests/fc001-damage-receipt.test.mjs`
+- `tests/xp-duplicate-award-receipt.test.mjs`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
-- `docs/audits/functional-coverage/functional-matrix.md`
-- `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
-- `docs/audits/functional-coverage/lifecycle-traces/world.md`
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
-- `docs/audits/skill-check-caller-census.md`
-- `scripts/ui/chat/chat-interaction-bridge.js`
-- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
-- `tests/phase4-damage-application-receipt.test.mjs`
+- `scripts/engine/progression/xp-engine.js`
+- `scripts/holonet/subsystems/holonet-messenger-service.js`
 
 ## Dependency edges added
 
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-26.md [source-string-reference]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/combat/damage-system.js [import:dynamic]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/combat/damage-system.js [test-import]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/ui/chat/chat-interaction-bridge.js [import:dynamic]`
-- `tests/fc001-damage-receipt.test.mjs -> scripts/ui/chat/chat-interaction-bridge.js [test-import]`
-- `tests/fc001-damage-receipt.test.mjs -> tests/helpers/foundry-shim/preload.mjs [import:dynamic]`
-- `tests/fc001-damage-receipt.test.mjs -> tests/helpers/foundry-shim/preload.mjs [test-import]`
+- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/engine/progression/xp-engine.js [import:dynamic]`
+- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/engine/progression/xp-engine.js [test-import]`
+- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
+- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
+- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-messenger-service.js [import:dynamic]`
+- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-messenger-service.js [test-import]`
+- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-storage.js [import:dynamic]`
+- `tests/xp-duplicate-award-receipt.test.mjs -> scripts/holonet/subsystems/holonet-storage.js [test-import]`
+- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/xp-duplicate-award-receipt.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
 

@@ -5431,6 +5431,7 @@ export class HolonetMessengerService {
     if (perActorAmount <= 0) return false;
 
     const actors = targetRows.map(row => row.actor);
+    const awardedActors = []; // actors whose XP was actually applied now; a duplicate stopped by the idempotency marker is not an award
     const atomic = await this._executeAtomicJobRewardSettlement({
       thread,
       actors,
@@ -5439,6 +5440,7 @@ export class HolonetMessengerService {
         for (const actor of actors) {
           const result = await applyXP(actor, perActorAmount, { idempotencyKey: payoutOccurrenceId ? this._payoutIdempotencyKey(thread, payoutOccurrenceId, `actor:${actor.id}`) : null });
           if (!result) throw new Error(`XP payout failed for ${actor.name}`);
+          if (result.applied !== false) awardedActors.push(actor);
         }
         return { success: true, actors: actors.length, perActorAmount };
       }
@@ -5446,21 +5448,26 @@ export class HolonetMessengerService {
     if (!atomic?.success) return false;
 
     await this._markPayoutOccurrenceSettled(thread, payoutOccurrenceId);
-    await this._recordJobRewardSettlement(thread, { type: 'xp', amount: value, payoutMode: mode, perActorAmount, recipientActorIds: actors.map(actor => actor.id), requesterId });
+    if (!awardedActors.length) {
+      // Every recipient already carries this entitlement's XP marker: nothing was applied, so no award record, receipt or message is issued.
+      ui.notifications?.warn?.('Duplicate XP award not applied: every recipient already received this job\'s XP.');
+      return true;
+    }
+    await this._recordJobRewardSettlement(thread, { type: 'xp', amount: value, payoutMode: mode, perActorAmount, recipientActorIds: awardedActors.map(actor => actor.id), requesterId });
 
-    const targetNames = actors.map(actor => actor.name).join(', ');
+    const targetNames = awardedActors.map(actor => actor.name).join(', ');
     await this._publishReceiptMessage(thread, {
       title: 'Job XP Receipt',
       eventType: 'job-xp-receipt',
       amount: perActorAmount,
       lines: [`Mode: ${mode}`, `Recipients: ${targetNames}`, `Each: ${perActorAmount.toLocaleString()} XP`]
     });
-    await this._publishSystemMessage(thread, `Job Board awarded ${perActorAmount.toLocaleString()} XP to ${actors.length} recipient(s).`, {
+    await this._publishSystemMessage(thread, `Job Board awarded ${perActorAmount.toLocaleString()} XP to ${awardedActors.length} recipient(s).`, {
       eventType: 'job-xp-payout',
       amount: value,
       payoutMode: mode,
       perActorAmount,
-      recipientActorIds: actors.map(actor => actor.id),
+      recipientActorIds: awardedActors.map(actor => actor.id),
       requesterId,
       senderRecipientId
     });

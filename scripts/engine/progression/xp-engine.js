@@ -79,7 +79,7 @@ export async function applyXP(actor, amount, { idempotencyKey = null } = {}) {
   const markerKey = idempotencyKey ? String(idempotencyKey).replace(/[.\s]/g, '_').slice(0, 200) : null;
   if (markerKey && actor.flags?.['foundryvtt-swse']?.xpSettlements?.[markerKey]) {
     const total = Number(actor.system?.xp?.total) || 0;
-    return { newTotal: total, newLevel: determineLevelFromXP(total), leveledUp: false, duplicate: true };
+    return { newTotal: total, newLevel: determineLevelFromXP(total), leveledUp: false, applied: false, duplicate: true };
   }
 
   const xpAmount = Math.max(0, Math.floor(Number(amount) || 0));
@@ -102,7 +102,7 @@ export async function applyXP(actor, amount, { idempotencyKey = null } = {}) {
     Hooks.call('swseXPLevelGained', actor, newLevel);
   }
 
-  return { newTotal, newLevel, leveledUp };
+  return { newTotal, newLevel, leveledUp, applied: true };
 }
 
 /* -------------------------------------------------------------------------- */
