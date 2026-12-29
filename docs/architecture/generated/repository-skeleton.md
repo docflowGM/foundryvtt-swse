@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `64301e7ef64362e7465a128f2a3569198565006f1e278717f140950bc11ca1e1`
-- Tracked files: **8971**; directories: **692**; graph nodes: **8740**; graph edges: **31809**
+- Source tree digest: `690bd178d266972fe8711879cf59daec3982ea3d5986c26dc30254a7d64f07c1`
+- Tracked files: **8972**; directories: **692**; graph nodes: **8741**; graph edges: **31809**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,7 +9,7 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2273 |
+| `scripts` | 2274 |
 | `docs` | 1743 |
 | `tests` | 1388 |
 | `data` | 1116 |
@@ -40,7 +40,7 @@
 | droids | 472 |
 | talents | 467 |
 | ui-shell | 445 |
-| equipment | 396 |
+| equipment | 397 |
 | force | 356 |
 | npc-followers | 352 |
 | dev-tooling | 323 |
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2273)
+scripts/  (2274)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -352,7 +352,7 @@ scripts/  (2273)
     base/  (1)
     weapon-runtime/  (37)
   locations/  (2)
-  macros/  (1)
+  macros/  (2)
   maintenance/  (11)
     migrations/  (2)
   mentor/  (44)
@@ -476,7 +476,7 @@ tests/  (1388)
     ti4a/  (5)
   helpers/  (37)
     foundry-shim/  (8)
-  pending-defects/  (2)
+  pending-defects/  (1)
   skill-engine-specs/  (1)
 tools/  (627)
   architecture-census/  (25)
