@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `b0a53eafd2c05bc52403f288ed99ddd8a16a7006e004d58ba9b933c5bf97f79a`
-- Tracked files: **9000**; directories: **693**; graph nodes: **8769**; graph edges: **31981**
+- Source tree digest: `33c2a85e3fa5896beb3258144061876e483d5fbcc291f4419d9187e377d01701`
+- Tracked files: **9003**; directories: **693**; graph nodes: **8772**; graph edges: **32021**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2278 |
+| `scripts` | 2280 |
 | `docs` | 1744 |
-| `tests` | 1411 |
+| `tests` | 1412 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -34,12 +34,12 @@
 |---|---:|
 | feats | 789 |
 | vehicles | 785 |
-| progression | 616 |
+| progression | 617 |
 | mentor-suggestion | 561 |
 | combat | 485 |
-| droids | 475 |
+| droids | 479 |
 | talents | 467 |
-| ui-shell | 448 |
+| ui-shell | 447 |
 | equipment | 397 |
 | force | 357 |
 | npc-followers | 352 |
@@ -50,7 +50,7 @@
 | galactic-profiles | 212 |
 | store-economy | 188 |
 | games | 186 |
-| documentation | 184 |
+| documentation | 183 |
 | customization | 181 |
 | skills | 142 |
 | classes | 132 |
@@ -176,7 +176,7 @@ docs/  (1744)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
-    post-1294/  (11)
+    post-1294/  (12)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     species-less-actor-repair/  (2)
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2278)
+scripts/  (2280)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -255,12 +255,12 @@ scripts/  (2278)
     entity-dialog/  (4)
   dialogue/  (3)
     runtime/  (3)
-  domain/  (99)
-    droids/  (28)
+  domain/  (100)
+    droids/  (29)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (877)
+  engine/  (878)
     HP/  (3)
     abilities/  (36)
     actions/  (6)
@@ -276,7 +276,7 @@ scripts/  (2278)
     crew/  (10)
     customization/  (33)
     darkside/  (3)
-    droids/  (1)
+    droids/  (2)
     effects/  (24)
     encumbrance/  (1)
     equipment/  (21)
@@ -469,7 +469,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1411)
+tests/  (1412)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

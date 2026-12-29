@@ -1,3 +1,4 @@
+import { normalizeDroidSizeOrNull, DROID_NEW_PLAYER_DEFAULT_SIZE } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-size-rules.js';
 import { getDroidPriceFactor } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-component-quote-authority.js';
 /**
  * ============================================
@@ -360,14 +361,15 @@ export const DROID_SIZE_PACKAGES = {
  * Get size package by ID
  */
 export function getDroidSizePackage(size) {
-  return DROID_SIZE_PACKAGES[size] || DROID_SIZE_PACKAGES['medium'];
+  // FC-028/FC-144: an unknown size has no package. It is never Medium's.
+  return DROID_SIZE_PACKAGES[normalizeDroidSizeOrNull(size)] ?? null;
 }
 
 /**
  * Get ability modifiers for a size
  */
 export function getDroidSizeAbilityMods(size) {
-  return getDroidSizePackage(size).abilityMods;
+  return getDroidSizePackage(size)?.abilityMods ?? null;
 }
 
 /**
@@ -381,14 +383,14 @@ export function getDroidSizeCostFactor(size) {
  * Get default locomotion for a size (used in custom droid setup)
  */
 export function getDroidSizeDefaultLocomotion(size) {
-  return getDroidSizePackage(size).defaultLocomotion;
+  return getDroidSizePackage(size)?.defaultLocomotion ?? null;
 }
 
 /**
  * Get base speed for a size (used in custom droid setup)
  */
 export function getDroidSizeBaseSpeed(size) {
-  return getDroidSizePackage(size).baseSpeed;
+  return getDroidSizePackage(size)?.baseSpeed ?? null;
 }
 
 /**
@@ -397,7 +399,8 @@ export function getDroidSizeBaseSpeed(size) {
  */
 export function combineDroidAbilityMods(degree, size) {
   const degMods = getDroidDegreeAbilityMods(degree);
-  const sizeMods = getDroidSizeAbilityMods(size);
+  // Unknown size contributes no size modifier (it is not treated as Medium; Medium's own modifiers happen to be empty).
+  const sizeMods = getDroidSizeAbilityMods(size) ?? {};
 
   const combined = {};
   const allKeys = new Set([...Object.keys(degMods), ...Object.keys(sizeMods)]);
@@ -482,8 +485,9 @@ export function getPCDroidAllowedHeroicClasses(allowJediHouserule = false) {
  * Get PC droid default locomotion by size
  */
 export function getPCDroidDefaultLocomotion(size) {
-  return PC_DROID_CHARGEN_DEFAULTS.locomotion[size]
-    || PC_DROID_CHARGEN_DEFAULTS.locomotion.medium;
+  // Published creation defaults exist for Small (tracked) and Medium (walking) only. Any other size has no default
+  // locomotion (GM-controlled); it is never given Medium's.
+  return PC_DROID_CHARGEN_DEFAULTS.locomotion[normalizeDroidSizeOrNull(size)] ?? null;
 }
 
 /**
@@ -492,10 +496,11 @@ export function getPCDroidDefaultLocomotion(size) {
 export function getPCDroidStartingConfig(degree, size) {
   return {
     degree: degree || '1st-degree',
-    size: size || 'medium',
+    // The ONLY legitimate Medium default: the starting selection of a NEW player-created droid (editable in the builder).
+    size: normalizeDroidSizeOrNull(size) ?? DROID_NEW_PLAYER_DEFAULT_SIZE,
     processor: PC_DROID_CHARGEN_DEFAULTS.processor,
     appendages: PC_DROID_CHARGEN_DEFAULTS.appendages,
-    locomotion: getPCDroidDefaultLocomotion(size),
+    locomotion: getPCDroidDefaultLocomotion(normalizeDroidSizeOrNull(size) ?? DROID_NEW_PLAYER_DEFAULT_SIZE),
     constructionBudget: PC_DROID_CHARGEN_DEFAULTS.constructionBudget,
     pointBuyPool: PC_DROID_CHARGEN_DEFAULTS.pointBuyPool,
     standardArray: PC_DROID_CHARGEN_DEFAULTS.standardArray
