@@ -110,6 +110,38 @@ WP-23 must remain correct under multiple authenticated clients, including two se
 
 **Probes unchanged.** PX-1 and PX-5 keep GM and GM2: a player cannot create a world document, so a GM-plus-player run would show a permission refusal, not duplicate-id arbitration, and must not be read as PX-1/PX-5 evidence. PX-2C tests both GM/GM2 and GM/player write interactions (the player case is a write-interaction test only). PX-6 (takeover/stale executor), P9 (one GM, two tabs) and PX-3 (interrupted operation) are retained. The three-outcome classification (section 8) is unchanged. No implementation authorized.
 
+## 6c. Owner ruling: FC-063 job payouts (Doc, 2026-12-29) and acceptance criteria
+
+**Ruling.** One application per **entitlement**, not one payment opportunity per job. A job supports three distinct operations:
+| Operation | Required behavior |
+|---|---|
+| Original payout | Pays every authorized recipient their allocated credits and XP exactly once. |
+| Supplemental payment | A GM pays a recipient the original payout omitted, without repeating earlier payments. |
+| Correction | A GM records an audited adjustment (for example -500 credits) **linked to the original settlement**, without modifying or replaying it. |
+
+**Interim state (accepted as temporary).** PR #1302 is on main (`bb449dc0`) and refuses any second payout of a job reward (`_jobRewardEntitlementSettled`, entitlement identity = job thread + type; the coarse `entitlement:credits` / `entitlement:xp`). This stays until WP-23 provides the guarantees; it is **not** the final architecture and must not be removed earlier. No second payout authority, and no repeat-payout workaround, is to be created.
+
+**FC-063 acceptance criteria (updated; all required):**
+1. Every job settlement has a durable, unique identity; each **recipient and reward type** inside it is its own tracked entitlement line.
+2. Retrying a completed line does nothing (no credit, XP, fund entry, receipt or message).
+3. Missing or incomplete lines stay recoverable (state visible after reload; GM can Complete, Cancel Unapplied, Escalate/Compensate per 4.6).
+4. Supplemental payment and correction are separate audited operations; the original settlement history is never rewritten.
+5. All credit and XP effects go through the 4.2 slot chain via `TransactionEngine`/`ActorEngine`; nothing writes `system.credits` / `system.xp` directly.
+6. **A receipt or chat/XP message states a credit or XP award only if the corresponding slot is SETTLED** (never from a "success" return that did not apply it).
+7. Tests exercise the real handlers and persisted state, including after reload, with two GM sessions and an interrupted Party Fund step (R-8).
+
+**Entitlement model (design).**
+- Line identity: `H(jobThreadId, 'orig', recipientActorId, rewardType)`. Each line has state `PENDING -> CLAIMED -> SETTLED` (or `NEEDS_GM`), the amount fixed at claim time and the slot id(s) that applied it. **Job Paid is derived**: every authorized line SETTLED. A job with some lines settled and others not shows **Partially paid** (a new derived state), never Paid.
+- **Supplemental** (a GM action on a line that is `PENDING`/missing, i.e. no SETTLED original for that recipient and type): identity `H(jobThreadId, 'supp', recipientActorId, rewardType, operationId)` where `operationId` is minted once when the GM confirms and is durable, so a double click or retry maps to the same line. It is **refused** if an original line for that recipient and type is SETTLED, and refused for a recipient with an unresolved/unverified legacy line (below).
+- **Correction**: a signed `DELTA` slot with `correctsLine` (the original line id), mandatory reason and requester/executor provenance; each correction has its own operation id and is itself exactly-once. It never edits or replays the original; the original line stays SETTLED and the job history shows the correction beside it.
+- Credit and XP are separate lines per recipient; the Party Fund cut is a separate fund entry (4.4) tied to the same line, not a separate payout.
+
+**Migration of settlements marked paid under #1302.** Existing jobs carry `rewardSettlement` (`types`, `payoutOccurrences`, `history`, `creditsPaid`, `xpPaid`) and status `paid`. Import is **non-destructive and idempotent**: old fields stay read-only. For each type, history entries that name recipients and amounts become `LEGACY_SETTLED` per-recipient lines. Where history does not identify the recipients (only job-level `types[type]` or a bare `paid` status), the type becomes one `LEGACY_UNVERIFIED_RECIPIENTS` line: it blocks any repeat original payout (as today) and blocks supplemental payment until a GM verifies, from balances and receipts, which recipients were actually paid. Verification is an audited journal entry, never an inference by code.
+
+**The XP receipt defect (explicit correctness defect, stays open).** `applyXP(actor, amount, { idempotencyKey })` (`scripts/engine/progression/xp-engine.js:72`) returns success for a duplicate attempt, so a receipt can say XP was awarded when nothing was applied. Design requirement: the result distinguishes `applied` from `duplicate` (and failure), and receipts/messages are generated only from `applied` evidence or SETTLED slots (criterion 6). Until WP-23 lands this is recorded as an open FC-063 sub-defect, not a resolved item; whether it can be fixed earlier in a small unprotected PR is a separate decision for Doc.
+
+**Open questions for Doc (new):** (a) May a correction drive a balance below zero, or must it be refused or recorded as a shortfall? (b) May an XP correction reduce XP below a level threshold, and does that ever change level? (Neither is decided here; both change game state and stay unspecified.) (c) Should a supplemental payment be limited to recipients authorized in the original package, or may a GM add a new recipient (that would be a new authorization)?
+
 ## 7. Decisions and open questions
 
 **Recorded from Doc's 2026-12-28 review (design direction, not implementation authorization; WP-23 implementation, PR #1302 release, GM-only data migration and protected-contract changes remain NOT authorized):**
@@ -141,4 +173,5 @@ A successful manual repair is **never** evidence that stale writes were prevente
 | Requirements R-1..R-8 | MECHANIC_SPECIFIED (owner decision 2026-12-26) |
 | Design section 4 (rev 4) | PROPOSED; directions 1-3 in section 7 recorded; depends on PX-1, PX-2, PX-5, PX-6 and open item 4 |
 | Implementation | NOT AUTHORIZED |
+| FC-063 acceptance criteria | UPDATED per Doc 2026-12-29 (6c); #1302 interim restriction stays |
 | Related held work | PR #1302 FC-063 branch and `tests/wp02-job-reward-settlement.test.mjs` preserved, unmerged |
