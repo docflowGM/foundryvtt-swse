@@ -1,5 +1,14 @@
 # Architecture changes since the previous published snapshot
 
-Initial snapshot. Source tree digest `f4c29fbbd39f315f9b2c32c8e6022b47f62c78d10e9a469e104b09f48fbbeb42`.
+Previous source tree `f4c29fbbd39f315f…` → `f4c29fbbd39f315f…`
 
-- Tracked files: 8959; directories: 688; graph nodes: 8728; edges: 31799; Doctor findings: 1203.
+| Change | Count |
+|---|---:|
+| Files added | 0 |
+| Files removed | 0 |
+| Files modified | 0 |
+| Possible moves (identical content) | 0 |
+| Directories added / removed | 0 / 0 |
+| Dependency edges added / removed | 0 / 0 |
+| Doctor findings new / resolved | 0 / 0 |
+
