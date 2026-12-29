@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `fefa460e88955d20f77a32dcaac73fb4cc2602faf2eb2b9bb04255fc8ad63d22`
-- Tracked files: **9005**; directories: **693**; graph nodes: **8774**; graph edges: **32028**
+- Source tree digest: `de996d2aa2d5c61b9c4b2e8cdcd77c4d04553aa3909a4ffc43c931ea11dfcb9c`
+- Tracked files: **9009**; directories: **693**; graph nodes: **8778**; graph edges: **32053**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2280 |
-| `docs` | 1745 |
-| `tests` | 1413 |
+| `scripts` | 2281 |
+| `docs` | 1746 |
+| `tests` | 1414 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -20,7 +20,7 @@
 | `packs` | 77 |
 | `lang` | 25 |
 | `reference` | 15 |
-| `(root)` | 13 |
+| `(root)` | 14 |
 | `build` | 12 |
 | `helpers` | 11 |
 | `.github` | 8 |
@@ -36,7 +36,7 @@
 | vehicles | 785 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 485 |
+| combat | 487 |
 | droids | 479 |
 | talents | 467 |
 | ui-shell | 448 |
@@ -50,7 +50,7 @@
 | galactic-profiles | 212 |
 | store-economy | 188 |
 | games | 186 |
-| documentation | 184 |
+| documentation | 185 |
 | customization | 181 |
 | skills | 142 |
 | classes | 132 |
@@ -67,7 +67,7 @@
 | migration | 32 |
 | localization | 25 |
 | chat | 23 |
-| repo-config | 18 |
+| repo-config | 19 |
 | compat-patches | 16 |
 | settings-config | 12 |
 
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1745)
+docs/  (1746)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1470)
+  audits/  (1471)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2280)
+scripts/  (2281)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -374,9 +374,9 @@ scripts/  (2280)
   talents/  (2)
   theme/  (2)
   tools/  (5)
-  ui/  (118)
+  ui/  (119)
     chat/  (3)
-    combat/  (3)
+    combat/  (4)
     concept-parity/  (1)
     dialogue/  (3)
     discovery/  (10)
@@ -469,7 +469,7 @@ templates/  (515)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1413)
+tests/  (1414)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
