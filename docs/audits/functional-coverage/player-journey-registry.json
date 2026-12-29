@@ -2452,11 +2452,13 @@
    ],
    "functionIds": [
     "DRD-customize",
-    "DRD-systems"
+    "DRD-systems",
+    "DRD-size-override"
    ],
    "authorities": [
     "scripts/apps/customization/customization-bay-app.js",
-    "scripts/sheets/v2/droid-actor-sheet.js"
+    "scripts/sheets/v2/droid-actor-sheet.js",
+    "scripts/engine/droids/droid-size-override.js"
    ],
    "requiredPermissions": [
     "Asset ownership record",

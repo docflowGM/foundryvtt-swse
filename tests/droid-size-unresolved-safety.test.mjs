@@ -138,3 +138,10 @@ test('GM override: writes size + provenance through the mutation authority; refu
   assert.equal(r2.size, 'huge'); assert.equal(r2.previousSize, 'large'); assert.equal(r2.originalStatus, 'UNRESOLVED');
   assert.equal(r2.history.length, 1); assert.equal(r2.history[0].size, 'large'); assert.equal(r2.history[0].setAt, 1000);
 });
+
+test('combineDroidAbilityMods: an unknown size adds no size modifier and does not throw (galactic-profile droid prerequisites)', async () => {
+  const rules = await import('/systems/foundryvtt-swse/scripts/engine/progression/droids/droid-trait-rules.js');
+  const withSize = rules.combineDroidAbilityMods('3rd', 'medium');
+  assert.deepEqual(rules.combineDroidAbilityMods('3rd', undefined), withSize);
+  assert.deepEqual(rules.combineDroidAbilityMods('3rd', ''), withSize);
+});

@@ -662,6 +662,7 @@ Do the action once, repeat it, then reload Foundry and look again.
 | VEH-edit | Edit a ship's name, hit points and notes | Vehicle sheet > Save | 3 |  |  |  |
 | VEH-import | Import a vehicle stat block | None | 2 |  | n/a |  |
 | DRD-systems | Use droid systems and integrated tools | Droid > Systems > Open Garage | 2 |  |  |  |
+| DRD-size-override | Set the size of a stock droid with no published size (GM override, recorded) | Droid > Systems > Open Garage | 1 |  | n/a |  |
 | DRD-customize | Customize a droid or ship in the Customization Bay | Droid > Systems > Open Garage | 3 |  |  |  |
 | DRD-convert | Convert a stock droid to a playable one and reconcile its systems | None | 3 |  |  |  |
 | DRD-integrated | Attack with an integrated weapon item | Combat tab | 2 |  |  |  |

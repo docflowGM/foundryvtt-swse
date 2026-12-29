@@ -399,7 +399,8 @@ export function getDroidSizeBaseSpeed(size) {
  */
 export function combineDroidAbilityMods(degree, size) {
   const degMods = getDroidDegreeAbilityMods(degree);
-  const sizeMods = getDroidSizeAbilityMods(size);
+  // Unknown size contributes no size modifier (it is not treated as Medium; Medium's own modifiers happen to be empty).
+  const sizeMods = getDroidSizeAbilityMods(size) ?? {};
 
   const combined = {};
   const allKeys = new Set([...Object.keys(degMods), ...Object.keys(sizeMods)]);
