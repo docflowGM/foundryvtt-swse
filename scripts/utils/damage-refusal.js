@@ -102,9 +102,13 @@ export const isClearableOperationKey = (key) => CLEARABLE_SITH_KEYS.includes(key
 export async function chargeHeldForcePoint(actor, rec, reason = '') {
   const ActorEngine = await engine();
   const gmAdjudication = { reason: `Terminal clear of refused operation ${rec.id}: ${String(reason ?? '').trim()}` };
-  const params = rec.abilitySourceRef
-    ? { useKind: 'ability-option', abilitySourceRef: rec.abilitySourceRef, gmAdjudication }
-    : (rec.powerId ? { useKind: 'roll-bonus', rollDomain: 'force-power.activation', domain: 'force-power.activation', targetItemInstanceId: rec.powerId, powerId: rec.powerId, gmAdjudication } : null);
+  let params = null;
+  if (rec.abilitySourceRef) params = { useKind: 'ability-option', abilitySourceRef: rec.abilitySourceRef, gmAdjudication };
+  else if (rec.powerId) {
+    // The Force power's own spend context lives with the Force executor's damage integration (its domain owner).
+    const { forcePowerChargeParams } = await import('/systems/foundryvtt-swse/scripts/engine/force/phase6-force-direct-damage.js');
+    params = { ...forcePowerChargeParams(rec.powerId), gmAdjudication };
+  }
   if (!params) return false;
   const receipt = await ActorEngine.spendForcePoints(actor, 1, params);
   if (!receipt?.spent) return false;

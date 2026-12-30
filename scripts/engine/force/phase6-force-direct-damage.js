@@ -169,6 +169,9 @@ export async function resolveForceSlam({ caster, power, checkTotal, targets = []
   return { success: true, formula, rolledDamage: damageRoll.total, damageType: 'force', roll: damageRoll.roll, results };
 }
 
+/** The Force Point spend context of a Force power activation, shared by the resume path and the GM terminal clear. */
+export const forcePowerChargeParams = (powerId) => ({ useKind: 'roll-bonus', rollDomain: 'force-power.activation', domain: 'force-power.activation', targetItemInstanceId: powerId, powerId });
+
 /** GM terminal clear of a held Force Lightning / Force Slam operation: the same shared helper, semantics and ledger as the Sith talents. */
 export async function clearHeldForceOperation(actor, powerId, { reason } = {}) {
   return clearHeldOperation(actor, `force_${powerId}`, { reason });
