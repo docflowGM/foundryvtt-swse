@@ -81,7 +81,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | CMB-unarmed | Make an unarmed attack | Both | Ready for a live test | 2 | 10 / 2 |  | Not tested |
 | CMB-natural | Attack with a natural weapon | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
 | CMB-full-attack | Make a full attack | Both | GM only | other | 1 / 7 | FC-002 | Not tested |
-| CMB-roll-damage | Roll damage from the attack card | Both | Ready for a live test | other | 20 / 7 |  | Not tested |
+| CMB-roll-damage | Roll damage from the attack card | Both | Ready for a live test | other | 21 / 7 |  | Not tested |
 | CMB-apply-damage | Apply damage from the chat card | Both | Broken | other | 3 / 9 | FC-001, FC-003 | Not tested |
 | CMB-reroll | Reroll an attack, skill check or Force power from chat | Both | Ready for a live test | 1 | 2 / 9 |  | Not tested |
 | CMB-sheet-action | Use a combat action from the Combat tab | Both | Ready for a live test | 5 | 4 / 1 |  | Not tested |

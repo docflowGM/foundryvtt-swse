@@ -22,7 +22,7 @@ import { isNpcStatblockMode } from "/systems/foundryvtt-swse/scripts/actors/npc/
 import { getStockAttackFlatBonus, getStockDamageFormula } from "/systems/foundryvtt-swse/scripts/actors/droid/droid-mode-adapter.js";
 import { buildStockDroidDamageFormula } from "/systems/foundryvtt-swse/scripts/domain/droids/stock-droid-damage-formula.js";
 import {
-  getDamageAbilityContribution,
+  getDamageAbilityResolution,
   getHalfLevelDamageBonus,
   getRangePenalty,
   getWeaponAttackAbility,
@@ -784,7 +784,9 @@ export function resolveDamageBonus(actor, weapon, context = {}) {
   }
 
   const halfLvl = getHalfLevelDamageBonus(actor, weapon, { ...context, weapon, isWeaponDamage: true });
-  const abilityMod = getDamageAbilityContribution(actor, weapon, context);
+  // AMEND-40: an ability term that cannot be settled (two-handed Strength, light status depends on an unrecorded wielder size) is NaN and carried as a flag; the damage rollers refuse it
+  const abilityResolution = getDamageAbilityResolution(actor, weapon, context);
+  const abilityMod = abilityResolution.value;
   const enhancement = getWeaponFlatDamageBonus(weapon);
   const rageMod = RageEngine.collectAttackModifiers(actor, weapon, context).damageBonus || 0;
   const rapidAlchemyMod = rapidAlchemyDamageBonusInternal(actor, weapon);
@@ -819,7 +821,7 @@ export function resolveDamageBonus(actor, weapon, context = {}) {
   if (trustySidearm !== 0) components['Trusty Sidearm'] = trustySidearm;
   if (assassinMark !== 0) components['Mark'] = assassinMark;
 
-  return { total, components, flags: { damageBaseOnly: false }, typedModifierLedger: typedDamagePool.ledger };
+  return { total, components, flags: { damageBaseOnly: false, ...(abilityResolution.unresolved ? { abilityUnresolved: abilityResolution.unresolved } : {}) }, typedModifierLedger: typedDamagePool.ledger };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1128,6 +1130,8 @@ export function resolveDamageComposition(actor, weapon, context = {}) {
 
   return {
     bonus,
+    // AMEND-40: set when the ability term could not be settled; consumers refuse to roll (the total is NaN)
+    abilityUnresolved: bonus.flags?.abilityUnresolved ?? null,
     dice: {
       base,
       extraWeaponDice,

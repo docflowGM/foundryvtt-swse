@@ -918,7 +918,45 @@ export function getHalfLevelDamageBonus(actor, item = null, context = {}) {
   return level;
 }
 
+// P5C-RATCHET-AMEND-40: whether a weapon counts as "light" depends on the WIELDER'S size. When the wielder has no recorded size, a positive Strength modifier
+// on a two-handed melee attack cannot be settled automatically if the weapon's light status actually changes with size: the damage total is not computed
+// (the number is NaN and `unresolved` names the open question); the damage rollers refuse and hand the GM the question. Weapons whose status does not
+// depend on size (flagged light, light at every size, not light at any size), forgone doubling and Strength penalties resolve normally.
+const DAMAGE_SIZE_LADDER = ['fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge', 'gargantuan', 'colossal'];
+function lightStatusDependsOnSize(test) {
+  let sawLight = false, sawHeavy = false;
+  for (const size of DAMAGE_SIZE_LADDER) { if (test(size)) sawLight = true; else sawHeavy = true; if (sawLight && sawHeavy) return true; }
+  return false;
+}
+function unresolvedTwoHandedStrength(weapon, str) {
+  return {
+    value: Number.NaN,
+    unresolved: {
+      reason: 'twoHandedStrengthNeedsWielderSize',
+      weaponName: weapon?.name ?? 'this weapon',
+      gmDecides: [`Whether ${weapon?.name ?? 'this weapon'} counts as a light weapon for a wielder with no recorded size: Strength +${str} stays single if it is light, doubles to +${str * 2} if it is not`],
+      singleStrength: str,
+      doubledStrength: str * 2
+    }
+  };
+}
+
+/** The damage ability term and, when it cannot be settled, why. getDamageAbilityContribution() is this value (NaN when unresolved). */
+export function getDamageAbilityResolution(actor, weapon, context = {}) {
+  return resolveDamageAbility(actor, weapon, context);
+}
+
 export function getDamageAbilityContribution(actor, weapon, context = {}) {
+  return resolveDamageAbility(actor, weapon, context).value;
+}
+
+function resolveDamageAbility(actor, weapon, context = {}) {
+  const r = damageAbilityBody(actor, weapon, context);
+  return typeof r === 'number' ? { value: r, unresolved: null } : r;
+}
+
+// returns a number, or the unresolved result of unresolvedTwoHandedStrength()
+function damageAbilityBody(actor, weapon, context = {}) {
   // Same vehicle-domain fix as getHalfLevelDamageBonus() above: a gunner's
   // own STR/DEX ability modifier does not apply to vehicle weapon damage.
   if (isVehicleWeapon(weapon)) return 0;
@@ -949,6 +987,11 @@ export function getDamageAbilityContribution(actor, weapon, context = {}) {
         const light = carriedClass && typeof carriedClass.classification === 'string'
           ? carriedClass.classification === 'light'
           : descriptorMatchesAny(sh.descriptor, ['light'], { wielderSize: actor?.system?.size ?? null /* AMEND-31 */, sizeState: ownedSizeStateOf(weapon, context) });
+        // AMEND-40: no recorded wielder size and a light status that changes with size: the doubling question is the GM's, not an assumed answer
+        if (!forgo && str > 0 && !(carriedClass && typeof carriedClass.classification === 'string') && resolveActorSizeOrNull(actor) === null) {
+          const sizeState = ownedSizeStateOf(weapon, context);
+          if (lightStatusDependsOnSize((size) => descriptorMatchesAny(sh.descriptor, ['light'], { wielderSize: size, sizeState }))) return unresolvedTwoHandedStrength(weapon, str);
+        }
         return !forgo && !light && str > 0 ? str * 2 : str;
       }
     }
@@ -972,6 +1015,10 @@ export function getDamageAbilityContribution(actor, weapon, context = {}) {
   const strMod = SchemaAdapters.getAbilityMod(actor, 'str');
   // Legacy / custom fallback only (a canonical weapon with a known grip is handled above from the wielder's actual hands). Core Rulebook, Damage:
   // a melee weapon wielded two-handed adds DOUBLE the Strength BONUS (positive only), except with a light weapon. This used to be floor(STR x 1.5).
-  if (system.twoHanded === true) return strMod > 0 && !isLightMeleeWeapon(weapon, resolveActorSizeOrNull(actor)) ? strMod * 2 : strMod;
+  if (system.twoHanded === true) {
+    const wielder = resolveActorSizeOrNull(actor);
+    if (strMod > 0 && wielder === null && isMeleeWeapon(weapon) && lightStatusDependsOnSize((size) => canonicalKind(weapon, ['light'], { wielderSize: size }) === true)) return unresolvedTwoHandedStrength(weapon, strMod);
+    return strMod > 0 && !isLightMeleeWeapon(weapon, wielder) ? strMod * 2 : strMod;
+  }
   return strMod;
 }

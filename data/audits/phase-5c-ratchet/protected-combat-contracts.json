@@ -78,13 +78,6 @@
       "reason": "Main (d90ad30fa, Command System/Dice Console): /swse initiative launcher over the canonical workflow. Not changed on this branch."
     },
     {
-      "path": "scripts/engine/combat/combat-roll-math.js",
-      "sha256": "25ac32ede88795e46834b38d0c11fdc4e5acb143cfa0c5045d10403c62dee86b",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
-      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
-      "reason": "Cutover 1a (787d31857): explanation labels renamed stackUnlessSameSource -> stackUnlessSameCircumstance (Core p.241, AUD-RQ-SKL-004); no arithmetic change."
-    },
-    {
       "path": "scripts/engine/combat/damage-packet-builder.js",
       "sha256": "d7a0abe9b768bb80253133fd60193e27eaece002fedd6f8dcf1bb6b887c2f56b",
       "approvalRef": "P5C-RATCHET-AMEND-01",
@@ -168,13 +161,6 @@
       "previousApprovalRef": "P5C-RATCHET-AMEND-26",
       "reason": "FC-028/FC-144 (droid draft B): the droid-part virtual weapon in the chat bridge no longer invents damage. actorSize returns no size instead of Medium when none is recorded; size-scaled self-destruct damage resolves from the printed rule overlay (hydrateDroidPart slugs 'self-destruct-system' away from its overlay entry, so every droid previously rolled an invented 1d6); when no printed damage exists for the size, no weapon is built, nothing is rolled or applied, and the Size Unresolved notice is shown. Fixed published damage and GM size overrides are unchanged. AMEND-26 receipt behavior is preserved.",
       "previousSha256": "516d6227564795242fb75ad9d6b0ec15e695fc27569a7d3db5a1fb60c5632b44"
-    },
-    {
-      "path": "scripts/combat/rolls/damage.js",
-      "sha256": "ba1527aef2c7a315d7784083c97be790dd89fd71d2a72d531ce3d608a8fe3304",
-      "approvalRef": "P5C-RATCHET-AMEND-04",
-      "approvedBy": "project owner (damage-die reroll executor approved 2026-12-11, Amendment Proposal 02 Part 1)",
-      "reason": "Amendment 02 Part 1: one declaration-gated, player-optional call after the damage roll to the damage-die reroll executor, plus a card flavor line naming the rerolled die. Inert without a damageRerolls declaration; formula composition, critical multiplier, typed modifiers and the Sport Hunter value reroll are unchanged."
     },
     {
       "path": "scripts/engine/combat/damage-die-reroll.js",
@@ -373,24 +359,6 @@
       "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged."
     },
     {
-      "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "9a5ee2e88b11c663104ed9e329bca828f0d6d848ca6925038e680bb20774f3a3",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-21"
-    },
-    {
-      "path": "scripts/engine/combat/combat-stat-rules.js",
-      "sha256": "d23d4717ffb5e21a0a291219615827c23468707fd0e23a9d8660217472ea1cd1",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "11421f5fada4135f74b7ad60fafbb27b256491877851584d95ec2e385876335b",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-31"
-    },
-    {
       "path": "scripts/engine/combat/grapple-legality-engine.js",
       "sha256": "077214b0466b105b37658e82fbe4c3b24ea60146a48797d1a4207532243d1e9c",
       "approvalRef": "P5C-RATCHET-AMEND-36",
@@ -443,6 +411,42 @@
       "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
       "previousSha256": "1689037f50f62fabb1ee089834ec501eab2203e569ea848cc08aa43ba9de3a80",
       "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/engine/combat/combat-stat-rules.js",
+      "sha256": "0bf48bd7c313a193d5799b9657de814f718bce9359bcb241ae2f3b795c7b8c1a",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged.",
+      "previousSha256": "d23d4717ffb5e21a0a291219615827c23468707fd0e23a9d8660217472ea1cd1",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+    },
+    {
+      "path": "scripts/engine/combat/combat-roll-math.js",
+      "sha256": "f4bd91151fe5f636206f897c1af35e90c3c919e65d859435c6e580b01453a354",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged.",
+      "previousSha256": "25ac32ede88795e46834b38d0c11fdc4e5acb143cfa0c5045d10403c62dee86b",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
+    },
+    {
+      "path": "scripts/combat/rolls/damage.js",
+      "sha256": "52a3636f2bb75e477b589b18a17c6459c4579c68d1294e7bc15916239853a043",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged.",
+      "previousSha256": "ba1527aef2c7a315d7784083c97be790dd89fd71d2a72d531ce3d608a8fe3304",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-04"
+    },
+    {
+      "path": "scripts/combat/rolls/attacks.js",
+      "sha256": "af3abb42db7facd14ead6e9f73534d23e5c7f9bb5bee7d4c6ff5e0a719e9465f",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged.",
+      "previousSha256": "9a5ee2e88b11c663104ed9e329bca828f0d6d848ca6925038e680bb20774f3a3",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
     }
   ],
   "middlewareRegistrations": [

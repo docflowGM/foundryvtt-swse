@@ -120,7 +120,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 20 test files run its authority, 7 only read its source |
+| Evidence | Level 3, INTEGRATION. 21 test files run its authority, 7 only read its source |
 | Still open | Live check |
 | Findings | none |
 

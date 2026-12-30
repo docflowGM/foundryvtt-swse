@@ -1693,6 +1693,11 @@ export async function rollAttackAndDamageWithNarration(actor, weapon, options = 
   // third hand-rolled formula builder.
   const damageContext = { ...rollOptions, target, isCritical, critMultiplier: attackCritMultiplier };
   const damageComposition = resolveDamageComposition(actor, weapon, damageContext);
+  if (damageComposition.abilityUnresolved) {
+    // AMEND-40: the attack stands; the damage total is the GM's question (1341 adjudicated outcome, nothing applied)
+    ui.notifications?.warn?.(`${weapon?.name ?? 'Weapon'}: damage not rolled. ${damageComposition.abilityUnresolved.gmDecides.join(' ')}. GM adjudicates.`);
+    return { attack: attackRoll, damage: null, outcome, ammoSpend, actionOptionSpend, adjudicated: true, damageUnresolved: damageComposition.abilityUnresolved, gmDecides: damageComposition.abilityUnresolved.gmDecides };
+  }
   const dmgFormula = buildDamageFormula(damageComposition, { isAreaAttack: isAreaAttack(weapon, damageContext) });
   const damageRoll = await RollEngine.safeRoll(dmgFormula, actor?.getRollData?.() ?? {}, { actor, domain: 'combat.damage' });
 
