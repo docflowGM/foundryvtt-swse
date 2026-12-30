@@ -6174,6 +6174,79 @@ Status: OPEN (engineering, protected contract).
 | Decision authority | Project owner |
 | Resolution | Blank |
 
+
+## FLANK-RQ-001: meaning of "flanked" beyond the attacker's own melee flank (registered 2026-12-29)
+
+| Field | Record |
+|---|---|
+| Decision ID | FLANK-RQ-001 |
+| Rules domain | Combat / flanking |
+| Feature | Channel Aggression, Deployment Tactics, Backstabber, Advantageous Positioning, Ranged Flank |
+| Source | Core Rulebook (flanking rule; Channel Aggression, Deployment Tactics), Scum and Villainy (Backstabber text in Galaxy at War; Advantageous Positioning, Ranged Flank); page numbers as in pack records |
+| Evidence | The Core flanking rule defines flanking only for the attacker's own melee attack with an ally opposite. Channel Aggression and Deployment Tactics refer to a "flanked opponent" without saying flanked by whom or for what attack type. Ranged Flank lets a pistol or rifle user count as flanking, while the Core rule gives no flanking bonus to ranged attacks. |
+| Confirmed behavior | Melee attacker with an ally opposite gains +2; no flanking bonus on ranged attacks. |
+| Unresolved question | (a) Is an opponent "flanked" for these talents when flanked by anyone, or only by the talent user and an ally? (b) Does a ranged attacker count as flanking for these talents, given no ranged bonus? (c) Do these talents apply to ranged or Force attacks? |
+| Options | None supported by the text. |
+| Recommended ruling | None |
+| Implementation impact | Attack and damage contributions of the five talents are not activated; resolver reserves a source field only. |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | Blank |
+
+## FLANK-RQ-002: scope of Watch Your Back "no benefit from flanking" (registered 2026-12-29)
+
+| Field | Record |
+|---|---|
+| Decision ID | FLANK-RQ-002 |
+| Rules domain | Combat / flanking |
+| Feature | Watch Your Back (Clone Wars Campaign Guide, p.26 per pack record) |
+| Source | Same; OCR text found in the project books file |
+| Evidence | If adjacent to at least one ally, enemies gain no benefit from flanking you or any adjacent allies. |
+| Confirmed behavior | The protection depends on adjacency to an ally and covers adjacent allies. |
+| Unresolved question | Does "benefit from flanking" cover only the +2 bonus, or also talent effects that trigger on flanking (Backstabber, Advantageous Positioning, Channel Aggression, Pack Hunter damage)? |
+| Options | None supported by the text. |
+| Recommended ruling | None |
+| Implementation impact | Resolver can report `BENEFIT_NEGATED` for the +2 only after this is ruled; talent effects stay unactivated. |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | Blank |
+
+## FLANK-RQ-003: "considered flanked" (Dedicated Guardian, Team Effort) versus "cannot be flanked" (registered 2026-12-29)
+
+| Field | Record |
+|---|---|
+| Decision ID | FLANK-RQ-003 |
+| Rules domain | Combat / flanking |
+| Feature | Dedicated Guardian, Team Effort (Galaxy of Intrigue, p.24 per pack record); Swift Flank (Jedi Academy Training Manual) |
+| Source | Same |
+| Evidence | Team Effort: until the end of your next turn, an enemy adjacent to you and to your protected ally is considered flanked. Swift Flank: the opponent is considered flanked for your attack if the spaces flank it. Neither mentions defenders that cannot be flanked. |
+| Confirmed behavior | The enemy is treated as flanked for the stated benefit. |
+| Unresolved question | Whose attacks benefit from Team Effort (anyone, or you and your protected ally)? Does "considered flanked" override a defender that cannot be flanked (Uncanny Dodge II, Wanderer droid, Watch-Beast)? |
+| Options | None supported by the text. |
+| Recommended ruling | None |
+| Implementation impact | Granted-flanking sources are not activated; no prevention override exists in the resolver. |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | Blank |
+
+## FLANK-RQ-004: Cantina Brawler scope disagrees across three repository records (registered 2026-12-29)
+
+| Field | Record |
+|---|---|
+| Decision ID | FLANK-RQ-004 |
+| Rules domain | Talent / flanking |
+| Feature | Cantina Brawler (Scum and Villainy, p.17 per pack record) |
+| Source | The OCR file does not contain the talent text; only the pack and repository records are available |
+| Evidence | Pack benefit: while flanked, +2 on attack and damage rolls. `talent-prerequisite-authority.js`: +2 on Unarmed attack and damage rolls. Runtime ATTACK_OPTION: Unarmed Strike and species natural weapons only. |
+| Confirmed behavior | While flanked, +2 attack and damage. |
+| Unresolved question | Is the bonus limited to unarmed attacks? The three records disagree and no verified source text is available. |
+| Options | The two readings above. |
+| Recommended ruling | None |
+| Implementation impact | Existing runtime option is left as is; no change made. Feat and talent work remains paused. |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | Blank |
+
 ## SW-FREE-OFFTURN-001: Second Wind whose rule-supplied cost is not swift, taken off the character's own turn (registered 2026-12-29, FC-085 / P5C-RATCHET-AMEND-27)
 
 | Field | Record |
@@ -6291,3 +6364,35 @@ Status: OPEN (engineering, protected contract).
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
+
+## FLANK-RQ-005: which class levels set Channel Aggression's damage dice (registered 2026-12-30)
+
+| Field | Record |
+|---|---|
+| Decision ID | FLANK-RQ-005 |
+| Rules domain | Talent / flanking damage rider |
+| Feature | Channel Aggression (Core Rulebook, Dark Side Devotee tree; p.213 per handoff) |
+| Source | Core Rulebook OCR text; pack record text |
+| Evidence | The printed and pack text read "1d6 per class level (maximum 10d6)" after a Force Point is spent on a hit against a flanked or Dex-denied target. The 2026-12-30 owner handoff reads this as "Force Adept class level, not total character level". |
+| Confirmed behavior | 1d6 per class level, capped at 10d6, free action, Force Point cost, after a successful attack. |
+| Unresolved question | Does "class level" mean levels in one class (which), the character's Force Adept levels, or total character level? |
+| Options | The text names none. |
+| Recommended ruling | None |
+| Implementation impact | Channel Aggression's damage dice are not automated; the current action card is player-driven. |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | Blank |
+
+## FLANK-RULINGS-2026-12-30: owner rulings on FLANK-RQ-002, 003(b) and 004, and the Dirty Tactics partial clearance (recorded 2026-12-30)
+
+Append-only. The original entries above are unchanged. Source: owner message of 2026-12-30 after rechecking the Clone Wars Campaign Guide, Galaxy of Intrigue, Jedi Academy Training Manual, Core Rulebook and the scanned Scum and Villainy pages.
+
+| Item | Ruling | Basis | Implementing commit |
+|---|---|---|---|
+| FLANK-RQ-002 (Watch Your Back), the +2 part | Approved as a narrow exception to the feat/talent pause. Watch Your Back negates enemy flanking benefits (it is not "cannot be flanked"). It suppresses the ordinary +2 now; future flanking-dependent benefits must pass the same negation check. Adjacency is declared by an authenticated GM, evaluated per attack. | Printed rule (Clone Wars Campaign Guide, p.26 per pack record) | None yet (AMEND-45 draft) |
+| FLANK-RQ-002, talent effects that need a flank | Not ruled here. The ruling says future benefits must pass the same check; which talent effects count as "benefit from flanking" stays with the ruling for each talent. | n/a | n/a |
+| FLANK-RQ-003(b) (Team Effort, Swift Flank versus cannot-be-flanked) | Neither overrides a defender's published cannot-be-flanked protection. Their considered-flanked wording replaces positioning requirements, not defender immunity. | **Owner interpretation of how the printed rules interact, not a printed statement** (Galaxy of Intrigue p.24; Jedi Academy Training Manual, Swift Flank) | None; the talents and the power stay unimplemented |
+| FLANK-RQ-003(a) (whose attacks benefit from Team Effort) | Still open. | n/a | n/a |
+| FLANK-RQ-004 (Cantina Brawler) | The +2 applies to unarmed attack and damage rolls while the holder is flanked; not to ordinary held weapons. Printed text states the restriction. The pack benefit text omits it; correcting it is a separate data change and does not activate the talent. | Scum and Villainy p.17 (owner reading of the scanned page; the OCR text file has no usable text for it) | None |
+| Dirty Tactics | The shared resolver may support replacing the flanking bonus (+4 total, never +6). The talent itself (standard action, once per encounter, line of sight, termination) is not activated. | Scum and Villainy p.14 | None |
+| FLANK-RQ-001, FLANK-RQ-005 | Unchanged, `DEFERRED_RULES_REVIEW`. | n/a | n/a |
