@@ -36,7 +36,6 @@ import { openForceAlchemyWorkbench } from "/systems/foundryvtt-swse/scripts/apps
 import { getForceAlchemySuggestedRiteForItem } from "/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-context-resolver.js";
 import { launchFollowerProgression, launchMinionCreation } from "/systems/foundryvtt-swse/scripts/apps/progression-framework/progression-entry.js";
 import { isFollowerSlotOccupied, resolveFollowerSlotActorId } from "/systems/foundryvtt-swse/scripts/domain/followers/follower-slot-occupancy.js";
-import { SWSEStore } from "/systems/foundryvtt-swse/scripts/apps/store/store-main.js";
 import { initiateResale } from "/systems/foundryvtt-swse/scripts/apps/store/resale-ui.js";
 import { MentorNotesApp } from "/systems/foundryvtt-swse/scripts/apps/mentor-notes/mentor-notes-app.js";
 import { CombatExecutor } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-executor.js";
@@ -138,6 +137,8 @@ import { CombinedFeatActionResolver } from "/systems/foundryvtt-swse/scripts/eng
 import { FullAttackExecutor } from "/systems/foundryvtt-swse/scripts/engine/combat/full-attack-executor.js";
 import { executeGrappleCombatWorkflow } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/grapple-workflow.js";
 import { CombatWorkflowRegistry, markWorkflowRouted } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-registry.js";
+import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-result.js";
+import { presentCombatOutcome, outcomeCardHtml } from "/systems/foundryvtt-swse/scripts/ui/combat/combat-outcome-presenter.js";
 import { FULL_ATTACK_PACKAGES } from "/systems/foundryvtt-swse/scripts/combat/multi-attack.js";
 import { addItemEditorTrace, installItemEditorTrace, summarizeActorItems } from "/systems/foundryvtt-swse/scripts/debug/item-editor-trace.js";
 import { resolveProgressionAction, resolveClassDropAction } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
@@ -6569,7 +6570,12 @@ const forcePoints = [];
     const actionData = context?.action ?? {};
     const actionId = actionData?.id ?? context?.actionId ?? 'full-attack';
     const grappleActionAllowed = await GrappleStateEngine.confirmAction(this.actor, { ...actionData, id: actionId, key: actionId, resolutionMode: 'fullAttack' }, { title: 'Confirm Full Attack' });
-    if (!grappleActionAllowed) return null;
+    if (!grappleActionAllowed) {
+      // confirmAction returns false both when the grapple state BLOCKS the action (it already warned the player) and when the player declines
+      // the soft-confirmation dialog; only the second is a cancel.
+      const blocked = GrappleStateEngine.evaluateAction(this.actor, { ...actionData, id: actionId, key: actionId, resolutionMode: 'fullAttack' })?.allowed === false;
+      return blocked ? CombatWorkflowResult.refused('grapple-state-blocks-action', { notified: true }) : CombatWorkflowResult.cancelled('user-cancelled');
+    }
     const pkgFromId = {
       'double-attack':       FULL_ATTACK_PACKAGES.DOUBLE_ATTACK,
       'triple-attack':       FULL_ATTACK_PACKAGES.TRIPLE_ATTACK,
@@ -6607,7 +6613,7 @@ const forcePoints = [];
         sourceType: actionData?.sourceType ?? null,
         combatContext: context
       });
-      if (!allowed) return null;
+      if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
     }
 
     return await this._announceManualCombatAction(actionId, actionData, {
@@ -6637,35 +6643,35 @@ const forcePoints = [];
     const awaitingReload = !!weapon && FireStateStore.readFireState(weapon)?.needsReload === true;
     if (!trackingOn && !awaitingReload) {
       ui?.notifications?.info?.('Ammunition tracking is disabled; reload does not need to be resolved.');
-      return { skipped: true, reason: 'ammo-tracking-disabled', actionId };
+      return CombatWorkflowResult.refused('ammo-tracking-disabled', { notified: true, actionId });
     }
 
     if (!weapon) {
       ui?.notifications?.warn?.('No reloadable equipped weapon found.');
-      return null;
+      return CombatWorkflowResult.refused('no-reloadable-weapon', { notified: true });
     }
 
     if (!AmmoSystem.weaponUsesAmmunition(weapon) && !awaitingReload) {
       ui?.notifications?.warn?.(`${weapon.name} does not use tracked ammunition.`);
-      return null;
+      return CombatWorkflowResult.refused('weapon-has-no-tracked-ammunition', { notified: true });
     }
 
     const currentAmmo = Number(weapon.system?.ammunition?.current ?? 0) || 0;
     const maxAmmo = AmmoSystem.maxAmmo(weapon);
     if (!awaitingReload && (maxAmmo <= 0 || currentAmmo >= maxAmmo)) {
       ui?.notifications?.info?.(`${weapon.name} is already fully loaded.`);
-      return { skipped: true, reason: 'already-full', weaponId: weapon.id };
+      return CombatWorkflowResult.refused('already-full', { notified: true, weaponId: weapon.id });
     }
 
     // Phase 5D-I-D-F: published alternative reloads (second crew member's Move action; the mortar's single shell) are CHOSEN, never assumed.
     const mode = await this._chooseReloadMode(weapon, options, context);
-    if (!mode) return null;
+    if (!mode) return CombatWorkflowResult.cancelled('user-cancelled');
 
     if (mode.kind === 'second-crew') {
       const result = await FireStateStore.reloadBySecondCrew(this.actor, weapon, mode.crew, { source: options?.source ?? context?.source?.invocation ?? 'reload' });
       if (!result?.ok) {
         ui?.notifications?.warn?.(`${weapon.name}: the second-crew reload could not be performed (${String(result?.reason ?? 'unavailable').replace(/-/g, ' ')}).`);
-        return null;
+        return CombatWorkflowResult.refused('second-crew-reload-failed', { notified: true });
       }
       ui?.notifications?.info?.(`${weapon.name} reloaded by ${result.chargedTo.name ?? 'the second crew member'} (${result.action} action).`);
       try {
@@ -6683,7 +6689,7 @@ const forcePoints = [];
       actionName: actionData?.name ?? 'Reload',
       combatContext: context
     });
-    if (spend?.allowed === false || spend?.permitted === false) return null;
+    if (spend?.allowed === false || spend?.permitted === false) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
 
     let result;
     try {
@@ -6698,7 +6704,7 @@ const forcePoints = [];
     if (result?.success === false) {
       await spend?.rollback?.();   // undoes only this reload's own expenditure; if it cannot, the economy authority tells the player (spend.rollbackStatus)
       ui?.notifications?.error?.(result.message || 'Reload failed.');
-      return null;
+      return CombatWorkflowResult.refused('reload-failed', { notified: true });
     }
 
     ui?.notifications?.info?.(result.message || `${weapon.name} reloaded.`);
@@ -6773,7 +6779,7 @@ const forcePoints = [];
       showCover: false,
       showConcealment: false
     });
-    if (modResult === null) return null;
+    if (modResult === null) return CombatWorkflowResult.cancelled('user-cancelled');
 
     const actionType = this._deriveCombatActionEconomyType(actionData);
     const allowed = await this._applyActionEconomy(actionType, {
@@ -6783,7 +6789,7 @@ const forcePoints = [];
       skillKey,
       combatContext: context
     });
-    if (!allowed) return null;
+    if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
 
     const dc = this._extractCombatActionDc(actionData);
     return await rollSkillCheck(this.actor, skillKey, {
@@ -6811,7 +6817,7 @@ const forcePoints = [];
     });
     if (!gated.allowed) {
       ui?.notifications?.warn?.(gated.reason || 'This actor has not unlocked this action.');
-      return null;
+      return presentCombatOutcome(CombatWorkflowResult.refused('action-not-unlocked', { notified: true, message: gated.reason ?? null }), actionData);
     }
     actionData = gated.actionData;
     options = gated.options;
@@ -6829,8 +6835,8 @@ const forcePoints = [];
         sheet: this,
         handlers: this._createCombatWorkflowHandlers(options)
       });
-      if (result?.cancelled === true) return null;
-      return result?.payload ?? result;
+      // The outer call returns the outcome-status envelope (resolved | adjudicated | manual | refused | cancelled), never a bare payload or null.
+      return presentCombatOutcome(result, actionData);
     }
 
     if (options?.combatContext) {
@@ -6841,7 +6847,10 @@ const forcePoints = [];
     }
 
     const grappleActionAllowed = await GrappleStateEngine.confirmAction(this.actor, { ...actionData, id: actionId, key: actionId }, { title: 'Confirm Grapple-Limited Action' });
-    if (!grappleActionAllowed) return null;
+    if (!grappleActionAllowed) {
+      const blocked = GrappleStateEngine.evaluateAction(this.actor, { ...actionData, id: actionId, key: actionId })?.allowed === false;
+      return blocked ? CombatWorkflowResult.refused('grapple-state-blocks-action', { notified: true }) : CombatWorkflowResult.cancelled('user-cancelled');
+    }
 
     if (this._isAimCombatAction(actionId, actionData)) {
       return await this._executeAimCombatAction(actionId, actionData, options);
@@ -6924,7 +6933,7 @@ const forcePoints = [];
           sourceName: actionData?.sourceName ?? null,
           sourceType: actionData?.sourceType ?? null
         });
-        if (!allowed) return null;
+        if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
       }
 
       return await this._announceManualCombatAction(actionId, actionData, {
@@ -6940,7 +6949,7 @@ const forcePoints = [];
     const dispatch = classifyCombatActionDispatch(this.actor, actionId, actionData);
     if (dispatch.route === 'unsupported') {
       ui?.notifications?.warn?.(unsupportedCombatActionMessage(actionData, actionId));
-      return null;
+      return CombatWorkflowResult.refused('no-automated-handler', { notified: true });
     }
 
     // --- Attack routing via Roll Configurator V2 ---
@@ -6973,7 +6982,7 @@ const forcePoints = [];
         sourceElement: options?.sourceElement ?? null,
         sheet: this
       });
-      if (modResult === null) return null; // Cancelled — economy untouched
+      if (modResult === null) return CombatWorkflowResult.cancelled('user-cancelled'); // Cancelled — economy untouched
 
       // 3. Preflight ammunition before action economy is spent. The roll path
       // performs the actual spend/rollback through AmmoSystem.
@@ -6986,7 +6995,7 @@ const forcePoints = [];
       const ammoCheck = AmmoSystem.preflightAmmunition(this.actor, weapon, ammoCost, { ...modResult, actionData, actionId });
       if (ammoCheck?.ok === false) {
         ui?.notifications?.error?.(ammoCheck.message || `${weapon.name} does not have enough ammunition.`);
-        return null;
+        return CombatWorkflowResult.refused('insufficient-ammunition', { notified: true });
       }
 
       // 4. Now spend the economy
@@ -6997,7 +7006,7 @@ const forcePoints = [];
         actionName: actionData?.name ?? actionId,
         combatContext: options?.combatContext ?? actionData?.workflowContext ?? null
       });
-      if (!allowed) return null;
+      if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
 
       // 5. Roll
       return await SWSERoll.rollAttack(this.actor, weapon, {
@@ -7030,7 +7039,7 @@ const forcePoints = [];
         showCover: false,
         showConcealment: false
       });
-      if (modResult === null) return null;
+      if (modResult === null) return CombatWorkflowResult.cancelled('user-cancelled');
 
       const actionType = this._deriveCombatActionEconomyType(actionData);
       const allowed = await this._applyActionEconomy(actionType, {
@@ -7040,7 +7049,7 @@ const forcePoints = [];
         skillKey,
         combatContext: options?.combatContext ?? actionData?.workflowContext ?? null
       });
-      if (!allowed) return null;
+      if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
 
       const dc = this._extractCombatActionDc(actionData);
       const combinedFeatBonus = CombinedFeatActionResolver.getSkillBonus(this.actor, skillKey, actionId);
@@ -7061,7 +7070,7 @@ const forcePoints = [];
     // A skillAction record with no resolvable skill, or any other undeclared record, is refused before economy is spent.
     if (dispatch.route !== 'actor-item') {
       ui?.notifications?.warn?.(unsupportedCombatActionMessage(actionData, actionId));
-      return null;
+      return CombatWorkflowResult.refused('no-automated-handler', { notified: true });
     }
     const actionType = this._deriveCombatActionEconomyType(actionData);
     const allowed = await this._applyActionEconomy(actionType, {
@@ -7070,7 +7079,7 @@ const forcePoints = [];
       actionName: actionData?.name ?? actionId,
       combatContext: options?.combatContext ?? actionData?.workflowContext ?? null
     });
-    if (!allowed) return null;
+    if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
 
     const payload = {
       actor: this.actor,
@@ -7102,7 +7111,7 @@ const forcePoints = [];
     }
 
     ui?.notifications?.warn?.("Combat action could not be executed.");
-    return null;
+    return CombatWorkflowResult.refused('execution-unavailable', { notified: true });
   }
 
 
@@ -7119,7 +7128,7 @@ const forcePoints = [];
         sourceType: 'talent',
         combatContext: options?.combatContext ?? actionData?.workflowContext ?? null
       });
-      if (!allowed) return null;
+      if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
     }
 
     if (kind === 'adeptNegotiator') return ConsularTalentActions.promptAdeptNegotiator(this.actor, { sourceElement: options?.sourceElement ?? null });
@@ -7171,7 +7180,7 @@ const forcePoints = [];
         sourceType: 'talent',
         combatContext: options?.combatContext ?? actionData?.workflowContext ?? null
       });
-      if (!allowed) return null;
+      if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
     }
 
     if (kind === 'clearMind') return SentinelTalentActions.announceClearMind(this.actor);
@@ -7215,7 +7224,7 @@ const forcePoints = [];
         sourceType: 'talent',
         combatContext: options?.combatContext ?? actionData?.workflowContext ?? null
       });
-      if (!allowed) return null;
+      if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
     }
 
     return JediPrestigeTalentActions.execute(this.actor, kind, actionData, options);
@@ -7235,7 +7244,7 @@ const forcePoints = [];
         sourceType: 'talent',
         combatContext: options?.combatContext ?? actionData?.workflowContext ?? null
       });
-      if (!allowed) return null;
+      if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
     }
 
     return SithTalentActions.execute(this.actor, kind, actionData, options);
@@ -7255,7 +7264,7 @@ const forcePoints = [];
         sourceType: 'talent',
         combatContext: options?.combatContext ?? actionData?.workflowContext ?? null
       });
-      if (!allowed) return null;
+      if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
     }
 
     return ForceAdeptTalentActions.execute(this.actor, kind, actionData, options);
@@ -7277,7 +7286,7 @@ const forcePoints = [];
             swiftCount: 2,
             combatContext: options?.combatContext ?? actionData?.workflowContext ?? null
           });
-          if (!allowed) return null;
+          if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
         }
       }
       return LightsaberFormEngine.promptTrakata(this.actor);
@@ -7296,7 +7305,7 @@ const forcePoints = [];
         sourceType: 'talent',
         combatContext: options?.combatContext ?? actionData?.workflowContext ?? null
       });
-      if (!allowed) return null;
+      if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
     }
 
     if (kind === 'block') return LightsaberTalentActions.promptBlock(this.actor, { sourceElement: options?.sourceElement ?? null });
@@ -7361,7 +7370,7 @@ const forcePoints = [];
         sourceType: 'talent',
         combatContext: options?.combatContext ?? actionData?.workflowContext ?? null
       });
-      if (!allowed) return null;
+      if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
     }
 
     if (kind === 'shieldExpert') return ArmorTalentActions.promptShieldExpert(this.actor);
@@ -7382,7 +7391,7 @@ const forcePoints = [];
         sourceType: 'talent',
         combatContext: options?.combatContext ?? actionData?.workflowContext ?? null
       });
-      if (!allowed) return null;
+      if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
     }
 
     if (kind === 'aversion') return ForceExecutor.activateAversion(this.actor);
@@ -7407,7 +7416,7 @@ const forcePoints = [];
         sourceType: 'talent',
         combatContext: options?.combatContext ?? actionData?.workflowContext ?? null
       });
-      if (!allowed) return null;
+      if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
     }
 
     if (kind === 'claimBonusForcePoint') return GuardianSpiritActions.claimGuardianBonusForcePoint(this.actor);
@@ -7433,6 +7442,8 @@ const forcePoints = [];
     const description = escape(actionData?.description ?? actionData?.notes ?? 'Resolve this action using the source ability text.');
     const resources = Array.isArray(actionData?.resources) ? actionData.resources.filter(Boolean).map(escape) : [];
     const requirements = Array.isArray(actionData?.requiredContext) ? actionData.requiredContext.filter(Boolean).map(escape) : [];
+    const gmDecides = Array.isArray(options?.gmDecides) ? options.gmDecides.filter(Boolean).map(String) : [];
+    const status = gmDecides.length ? 'adjudicated' : 'manual';
 
     const content = `
       <section class="swse-chat-card swse-chat-card--manual-action">
@@ -7445,15 +7456,20 @@ const forcePoints = [];
           ${resources.length ? `<p><strong>Use:</strong> ${resources.join(', ')}</p>` : ''}
           ${requirements.length ? `<p><strong>Requirements:</strong> ${requirements.join(', ')}</p>` : ''}
           <p>${description}</p>
+          ${outcomeCardHtml(status, gmDecides)}
         </div>
       </section>`;
 
+    // The card is a manual (or, with declared GM decisions, adjudicated) outcome: it never claims an effect was applied.
+    const wrap = (payload) => (status === 'adjudicated'
+      ? CombatWorkflowResult.adjudicated(payload, { gmDecides })
+      : CombatWorkflowResult.manual(payload));
     try {
-      return await SWSEChat.postHTML({ actor: this.actor, content });
+      return wrap(await SWSEChat.postHTML({ actor: this.actor, content }));
     } catch (err) {
       console.warn('[SWSE] Failed to create manual combat action chat card:', err);
       ui?.notifications?.info?.(`${actionData?.name ?? actionId}: ${actionData?.description ?? actionData?.notes ?? 'Resolve manually.'}`);
-      return { manual: true, actionId, actionData };
+      return wrap({ manual: true, actionId, actionData });
     }
   }
 
@@ -7473,7 +7489,7 @@ const forcePoints = [];
         swiftCount,
         combatContext: options?.combatContext ?? actionData?.workflowContext ?? null
       });
-      if (!allowed) return null;
+      if (!allowed) return CombatWorkflowResult.refused('action-economy-denied', { notified: true });
     }
 
     return await this._announceManualCombatAction(actionId, {

@@ -6,6 +6,7 @@
  * after reloading cart state from actor flags.
  */
 
+import { buildVehicleAmmoSurfaceView } from '/systems/foundryvtt-swse/scripts/ui/shell/store-vehicle-ammo-surface.js';
 import { resolveDroidSizePresentation, DROID_SIZE_UNRESOLVED_NOTICE } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js';
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 import { hydrateStoreListing } from '/systems/foundryvtt-swse/scripts/engine/store/store-catalog.js';
@@ -49,6 +50,8 @@ const _instanceInflight = new Map();
 const _instanceVersion = new Map();
 // actorId -> last initialization failure ({ code, cause }); cleared on success / retry. Failed instances are never cached.
 const _initFailures = new Map();
+// Browse-only (no purchaser) catalog instance key. Never an actor id; never persists a cart.
+const BROWSE_KEY = '__browse__';
 
 const STORE_SPLASH_COMPANIES = [
   ['Adarian government', 'ADG'], ['AestheTech Incorporated', 'ATI'], ['Arlen-Dempler Luxury Speeders', 'ADLS'],
@@ -580,7 +583,15 @@ export class StoreSurfaceService {
    */
   static async getOrCreateInstance(actor) {
     if (!actor) return null;
-    const actorId = actor.id;
+    return StoreSurfaceService._getOrCreate(actor.id, actor);
+  }
+
+  /** Actor-less catalog instance for the browse-only state. Has no purchaser, so no cart or credits. */
+  static async getOrCreateBrowseInstance() {
+    return StoreSurfaceService._getOrCreate(BROWSE_KEY, null);
+  }
+
+  static async _getOrCreate(actorId, actor) {
     if (_instanceCache.has(actorId)) return _instanceCache.get(actorId);
     if (_instanceInflight.has(actorId)) return _instanceInflight.get(actorId);
 
@@ -698,8 +709,16 @@ export class StoreSurfaceService {
    */
   static async buildViewModel(actor, options = {}) {
     try {
-      if (!actor) {
+      // Browse-only: an explicit, actor-less catalog view with checkout disabled. Never infers a purchaser.
+      const browseOnly = !actor && options.browseOnly === true;
+      if (!actor && !browseOnly) {
         return { id: 'store', title: 'Rendarr\'s Outfitters', error: 'No actor selected' };
+      }
+
+      // Vehicle ammunition / fuel / supplies: a lightweight purchase view (existing purchase workflow), no catalog build.
+      if (actor && options.vehicleAmmunition?.vehicleId) {
+        const vehicleAmmunition = await buildVehicleAmmoSurfaceView(actor, options.vehicleAmmunition);
+        if (vehicleAmmunition) return { id: 'store', title: vehicleAmmunition.title || 'Rendarr\'s Outfitters', actorName: actor.name, vehicleAmmunition };
       }
 
       // Temporary stability mode: bypass the store splash and enter Browse directly.
@@ -753,9 +772,11 @@ export class StoreSurfaceService {
         };
       }
 
-      const storeInstance = await StoreSurfaceService.getOrCreateInstance(actor);
+      const storeInstance = browseOnly
+        ? await StoreSurfaceService.getOrCreateBrowseInstance()
+        : await StoreSurfaceService.getOrCreateInstance(actor);
       if (!storeInstance) {
-        const failure = StoreSurfaceService.getInitFailure(actor.id);
+        const failure = StoreSurfaceService.getInitFailure(browseOnly ? BROWSE_KEY : actor.id);
         return {
           id: 'store', title: 'Rendarr\'s Outfitters',
           error: 'The Store catalog could not be loaded. No purchases are possible until it loads.',
@@ -804,7 +825,7 @@ export class StoreSurfaceService {
       }
 
       // Reload cart from actor flags (reflects any controller mutations)
-      storeInstance.cart = storeInstance._loadCartFromActor();
+      storeInstance.cart = storeInstance._loadCartFromActor();   // no actor => empty cart
 
       // Index-first catalog: load the full canonical record (description, statblock) only for the inspected product.
       const inspected = storeInstance.selectedProductId ? storeInstance.itemsById?.get(storeInstance.selectedProductId) : null;
@@ -874,14 +895,18 @@ export class StoreSurfaceService {
 
       const rawCartEntries = Array.isArray(storeContext.cartEntries) ? storeContext.cartEntries : [];
       const cartTotal = Number(storeContext.cartTotal ?? 0) || 0;
-      const credits = Number(storeContext.credits ?? 0) || 0;
-      const checkoutState = _buildCheckoutState({
-        storeInstance,
-        storeContext,
-        credits,
-        cartTotal,
-        cartEntries: rawCartEntries
-      });
+      const credits = browseOnly ? 0 : (Number(storeContext.credits ?? 0) || 0);
+      const checkoutState = browseOnly
+        ? {
+            storeOpen: SettingsHelper.getSafe?.('storeOpen', true) !== false,
+            cartCount: 0, approvalCount: 0, hasApprovalEntries: false,
+            cartRemainingActual: 0, cartRemainingActualLabel: '0', cartRemainingNeg: false,
+            checkoutBlocked: true, canCheckout: false,
+            checkoutBlockedReason: 'Choose a purchaser to check out.',
+            checkoutWarnings: ['Browse only: choose a purchasing character before checkout.'],
+            hasCheckoutWarnings: true
+          }
+        : _buildCheckoutState({ storeInstance, storeContext, credits, cartTotal, cartEntries: rawCartEntries });
 
       const categorySummary = buildStoreDepartments(navigationModel.topCategories, storeInstance.storeInventory?.metadata);
 
@@ -957,8 +982,9 @@ export class StoreSurfaceService {
       return {
         id: 'store',
         title: 'Rendarr\'s Outfitters',
-        actorName: actor.name,
+        actorName: actor?.name ?? null,
         actorCredits: credits,
+        browseOnly,
         sheetTheme: splashContext.sheetTheme,
         sheetMotionStyle: splashContext.sheetMotionStyle,
         surfaceStyleInline: splashContext.surfaceStyleInline,

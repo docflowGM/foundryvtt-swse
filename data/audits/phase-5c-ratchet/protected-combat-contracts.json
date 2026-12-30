@@ -223,7 +223,7 @@
       "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
       "previousSha256": "d6c7f506136ee7e81ea56bc491fd0ead515326cd8184a4461846798a36b2d0e1",
       "previousApprovalRef": "P5C-RATCHET-AMEND-17",
-      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek — Great Fortitude\"). Values and lookup order unchanged."
+      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek \u2014 Great Fortitude\"). Values and lookup order unchanged."
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
@@ -331,6 +331,24 @@
       "previousSha256": "75395526a3e89859a40c0d9eecb2ce1d798d93f93f6a7101b953e5dfb72812fd",
       "previousApprovalRef": "baseline",
       "reason": "P5C-RATCHET-AMEND-23 (display provenance only): apply() accepts an optional read-only onApplied callback reporting each override's EFFECTIVE change (after the existing zero/one floors) and source; _applyToTarget returns that change. Applied values and movement/HP floors are unchanged; no derived state is written here (A-03)."
+    },
+    {
+      "path": "scripts/engine/combat/workflow/combat-workflow-registry.js",
+      "sha256": "3e0fba193fb67544dae837f8f0b9b5842f973ee33e5167919d36da28436be4bf",
+      "approvalRef": "P5C-RATCHET-AMEND-29",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "57a90f8ccedad64f4dbda002725368d1ea2c540af6f09e93e7035dd189c98a4f",
+      "previousApprovalRef": "baseline",
+      "reason": "P5C-RATCHET-AMEND-29 (combat workflow outcome-status contract only): execute() classifies every handler return into exactly one status (resolved, adjudicated, manual, refused, cancelled); a null, false, failed or skipped handler result is refused and never a success envelope; a handler-declared outcome is preserved; manual and reference modes can only be manual; a record that is not executable is refused. No routing, eligibility, action-economy or rules behavior changes."
+    },
+    {
+      "path": "scripts/engine/combat/workflow/combat-workflow-result.js",
+      "sha256": "284f402cbb701a6ea0bee15c1ef7d7b89678a397caea151fbb2e1e3fb6ffcbff",
+      "approvalRef": "P5C-RATCHET-AMEND-29",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "8383bac3cc91bc491ea937eca18ad75d054e0eea6fdf12124d7431c2c064f7ae",
+      "previousApprovalRef": "baseline",
+      "reason": "P5C-RATCHET-AMEND-29 (combat workflow outcome-status contract only): adds the five outcome statuses (resolved, adjudicated, manual, refused, cancelled) with success and effectApplied flags (only resolved claims an applied effect); ok() remains an alias of resolved; failed() now reports status refused. No rules behavior changes."
     },
     {
       "path": "scripts/engine/combat/combat-stat-rules.js",

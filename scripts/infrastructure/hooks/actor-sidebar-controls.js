@@ -12,8 +12,7 @@
 import { HooksRegistry } from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/hooks-registry.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { launchProgression, launchNewProgression } from "/systems/foundryvtt-swse/scripts/apps/progression-framework/progression-entry.js";
-import { SWSEStore } from "/systems/foundryvtt-swse/scripts/apps/store/store-main.js";
-import { ShellRouter } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellRouter.js";
+import { openStoreForActor } from "/systems/foundryvtt-swse/scripts/ui/shell/store-launcher.js";
 import { NPCTemplateImporter } from "/systems/foundryvtt-swse/scripts/apps/npc-template-importer.js";
 import { GMDatapad } from "/systems/foundryvtt-swse/scripts/apps/gm-datapad.js";
 import { DossierDragDropService } from "/systems/foundryvtt-swse/scripts/ui/dragdrop/dossier-drag-drop-service.js";
@@ -53,24 +52,10 @@ function onClickChargen(app) {
 }
 
 function onClickStore(app) {
-  // Store can work with or without a selected actor
   const actor = app?.actor ?? app?.document;
-
-  // If we have a character, open store for that character
-  if (actor && actor.type === 'character') {
-    SWSELogger.log(`[Actor Sidebar] Opening Store for: ${actor.name}`);
-    // Route through shell when available, fall back to standalone
-    ShellRouter.openSurface(actor, 'store').catch(err => {
-      SWSELogger.error('[Actor Sidebar] Error opening store:', err);
-      ui?.notifications?.error?.(`Failed to open store: ${err.message}`);
-    });
-    return;
-  }
-
-  // Otherwise open generic store (no actor context available)
-  SWSELogger.log('[Actor Sidebar] Opening Store (no actor selected)');
-  SWSEStore.open().catch(err => {
-    SWSELogger.error('[Actor Sidebar] Error opening generic store:', err);
+  SWSELogger.log(`[Actor Sidebar] Opening Holopad Store (${actor?.name ?? 'no actor selected'})`);
+  openStoreForActor(actor ?? null).catch(err => {
+    SWSELogger.error('[Actor Sidebar] Error opening store:', err);
     ui?.notifications?.error?.(`Failed to open store: ${err.message}`);
   });
 }
