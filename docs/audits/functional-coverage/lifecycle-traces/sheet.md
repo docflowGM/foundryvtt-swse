@@ -260,7 +260,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 2 test files run its authority, 4 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 2 test files run its authority, 5 only read its source |
 | Still open | Minimize does nothing. Size on opening needs a live look. |
 | Findings | FC-092 |
 

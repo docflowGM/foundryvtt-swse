@@ -550,7 +550,7 @@
    "executedThrough": "UI",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
-    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/engine/vehicles/vehicle-installation-service.js",
     "scripts/ui/shell/AssetBaySurfaceService.js"
    ],
    "expectedFinalState": "System installed, paid for and used",
@@ -2066,7 +2066,7 @@
    "executedThrough": "UI",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
-    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/engine/vehicles/vehicle-installation-service.js",
     "scripts/ui/shell/AssetBaySurfaceService.js"
    ],
    "expectedFinalState": "System installed, paid for and used",
@@ -2999,7 +2999,7 @@
    "executedThrough": "UI",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
-    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/engine/vehicles/vehicle-installation-service.js",
     "scripts/ui/shell/AssetBaySurfaceService.js"
    ],
    "expectedFinalState": "System installed, paid for and used",
@@ -3030,7 +3030,7 @@
    "executedThrough": "UI",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
-    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/engine/vehicles/vehicle-installation-service.js",
     "scripts/ui/shell/AssetBaySurfaceService.js"
    ],
    "expectedFinalState": "System installed, paid for and used",
@@ -3061,7 +3061,7 @@
    "executedThrough": "ENGINE_DIRECT",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
-    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/engine/vehicles/vehicle-installation-service.js",
     "scripts/ui/shell/AssetBaySurfaceService.js"
    ],
    "expectedFinalState": "System installed, paid for and used",
@@ -3683,7 +3683,7 @@
    "executedThrough": "ENGINE_DIRECT",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
-    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/engine/vehicles/vehicle-installation-service.js",
     "scripts/ui/shell/AssetBaySurfaceService.js"
    ],
    "expectedFinalState": "System installed, paid for and used",
@@ -4655,7 +4655,7 @@
    "executedThrough": "ENGINE_DIRECT",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
-    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/engine/vehicles/vehicle-installation-service.js",
     "scripts/ui/shell/AssetBaySurfaceService.js"
    ],
    "expectedFinalState": "System installed, paid for and used",
@@ -4688,7 +4688,7 @@
    "executedThrough": "ENGINE_DIRECT",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
-    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/engine/vehicles/vehicle-installation-service.js",
     "scripts/ui/shell/AssetBaySurfaceService.js"
    ],
    "expectedFinalState": "System installed, paid for and used",
@@ -6551,7 +6551,7 @@
    "executedThrough": "ENGINE_DIRECT",
    "canonicalWorkflow": "Modify a starship",
    "transactionAuthority": [
-    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/engine/vehicles/vehicle-installation-service.js",
     "scripts/ui/shell/AssetBaySurfaceService.js"
    ],
    "expectedFinalState": "System installed, paid for and used",
