@@ -6338,3 +6338,7 @@ Original question preserved above. Owner ruling (2026-12-30): Force Lightning an
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
+
+### DARK-HEALING-REFUSED-DAMAGE-001 / FORCE-SLAM-REFUSED-DAMAGE-001: terminal clear takes back every restored cost (implementation record, 2026-12-30)
+
+Owner ruling applied (no new rules question): a terminally refused operation must not allow repeat attempts through provisional refunds. The GM clear (`clearHeldOperation`) takes back everything the refusal restored, all or nothing; if any step cannot be confirmed nothing changes and the operation stays pending. Restored-cost table: Force Lightning / Force Slam restore the suite use (power un-discarded) and, when a Force Point was spent and its refund confirmed, the Force Point; Dark Healing restores the Force Point and the debited standard action (action re-debited only in the same combat turn, otherwise the expiry is recorded); Dark Healing Field and Channel Aggression restore the Force Point only (no printed action contract). Residual limitation: two GMs on different clients clearing at the same instant are narrowed (serialized per client, held record re-read inside, pre-commit identity check) but there is no cross-client lock. Test: `tests/held-operation-gm-clear.test.mjs`. OFFLINE VERIFIED, LIVE VALIDATION PENDING.
