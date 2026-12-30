@@ -614,6 +614,16 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Evidence.** `tests/droid-size-amend-b-chat-bridge.test.mjs` (6 cases through the real roll-damage handler; all 6 fail on the AMEND-26 bridge, which rolls 1d6 for every droid). No FOUNDRY_TESTED claim.
 
+## Certification amendment P5C-RATCHET-AMEND-29 — Combat workflow outcome-status contract (APPROVED, 2026-12-29)
+
+**Authority.** Project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner). Full record: `docs/audits/proposed-p5c-ratchet-amendment-29.md`.
+
+**Protected files changed (two).**
+- `scripts/engine/combat/workflow/combat-workflow-result.js`: the five outcome statuses (resolved, adjudicated, manual, refused, cancelled); only `resolved` claims an applied effect.
+- `scripts/engine/combat/workflow/combat-workflow-registry.js`: every handler return is classified into one status; a null, false, failed or skipped result is refused, never a success envelope.
+
+**Evidence.** `tests/combat-workflow-outcome-status.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING).
+
 ## Certification amendment P5C-RATCHET-AMEND-38 — published "cannot be flanked" protections are enforced (APPROVED TO IMPLEMENT, 2026-12-30)
 
 **Authority.** The project owner approved implementation now (flanking decision 4, 2026-12-30); code-owner review and the governance label are still owed. Design: `docs/audits/post-1294/flanking-authority-design.md` (PR 1345). This is the first slice of the flanking program and is independent of AMEND-37.
