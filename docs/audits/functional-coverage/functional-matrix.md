@@ -59,7 +59,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 |---|---|---|---|---:|---:|---|---|
 | SHT-tabs | Open the sheet, switch tabs, refresh and use help mode | Both | Ready for a live test | 7 | 8 / 49 |  | Not tested |
 | SHT-ability-roll | Roll an ability check | Both | Ready for a live test | 1 | 8 / 49 |  | Not tested |
-| SHT-condition | Move the condition track and mark conditions persistent | Both | Ready for a live test | 2 | 3 / 1 |  | Not tested |
+| SHT-condition | Move the condition track and mark conditions persistent | Both | Ready for a live test | 2 | 4 / 1 |  | Not tested |
 | SHT-hp | Edit hit points | Both | Ready for a live test | other | 1 / 1 |  | Not tested |
 | SHT-force-points | Spend and regain Force Points | Both | Ready for a live test | 2 | 176 / 16 |  | Not tested |
 | SHT-destiny | Spend a Destiny Point for its published effects | Player | No way in | 0 | 0 / 0 | FC-009 | Not tested |
@@ -82,19 +82,19 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | CMB-natural | Attack with a natural weapon | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
 | CMB-full-attack | Make a full attack | Both | GM only | other | 1 / 7 | FC-002 | Not tested |
 | CMB-roll-damage | Roll damage from the attack card | Both | Ready for a live test | other | 21 / 7 |  | Not tested |
-| CMB-apply-damage | Apply damage from the chat card | Both | Broken | other | 6 / 9 | FC-001, FC-003 | Not tested |
-| CMB-reroll | Reroll an attack, skill check or Force power from chat | Both | Ready for a live test | 1 | 4 / 9 |  | Not tested |
+| CMB-apply-damage | Apply damage from the chat card | Both | Broken | other | 7 / 9 | FC-001, FC-003 | Not tested |
+| CMB-reroll | Reroll an attack, skill check or Force power from chat | Both | Ready for a live test | 1 | 5 / 9 |  | Not tested |
 | CMB-sheet-action | Use a combat action from the Combat tab | Both | Ready for a live test | 5 | 4 / 1 |  | Not tested |
 | CMB-hud-browser | Use the Token HUD Combat Action Browser | Both | Broken | other | 2 / 1 | FC-005 | Not tested |
 | CMB-economy | Track actions, undo and start a new round | Both | Ready for a live test | 2 | 37 / 1 |  | Not tested |
 | CMB-stance | Set cover, defensive mode, prone and Cover Allies | Both | Ready for a live test | 5 | 8 / 49 |  | Not tested |
-| CMB-second-wind | Catch a Second Wind and restore it | Both | Ready for a live test | 2 | 3 / 2 |  | Not tested |
-| CMB-reactions | React to an attack | Both | Ready for a live test | other | 6 / 2 |  | Not tested |
+| CMB-second-wind | Catch a Second Wind and restore it | Both | Ready for a live test | 2 | 4 / 2 |  | Not tested |
+| CMB-reactions | React to an attack | Both | Ready for a live test | other | 7 / 2 |  | Not tested |
 | CMB-grapple | Grab, grapple, pin, trip and crush | Both | Partial | other | 9 / 18 | FC-003 | Not tested |
 | CMB-target-effects | Apply an effect or condition to another actor | Both | Partial | other | 2 / 0 | FC-003 | Not tested |
-| CMB-threshold | Damage threshold moves the condition track (automatic) | Both | Ready for a live test | other | 9 / 4 |  | Not tested |
+| CMB-threshold | Damage threshold moves the condition track (automatic) | Both | Ready for a live test | other | 10 / 4 |  | Not tested |
 | CMB-recurring | Recurring damage ticks on the turn (automatic) | Both | Ready for a live test | other | 2 / 1 |  | Not tested |
-| CMB-poison | Poison recurs until treated (automatic) | Both | Partial | other | 8 / 4 | FC-012 | Not tested |
+| CMB-poison | Poison recurs until treated (automatic) | Both | Partial | other | 9 / 4 | FC-012 | Not tested |
 
 ## Equipment
 
@@ -114,7 +114,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
-| SKL-roll | Roll a skill check | Both | Ready for a live test | 1 | 4 / 24 |  | Not tested |
+| SKL-roll | Roll a skill check | Both | Ready for a live test | 1 | 4 / 25 |  | Not tested |
 | SKL-use | Use a trained or special skill use | Both | Ready for a live test | 1 | 6 / 4 |  | Not tested |
 | SKL-browse | Filter, sort, favorite and expand skills | Both | Ready for a live test | 6 | 8 / 49 |  | Not tested |
 | SKL-ability | Change the ability a skill uses | Both | Ready for a live test | 1 | 1 / 0 |  | Not tested |
@@ -223,4 +223,4 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | WLD-commands | Type a chat command | Both | Partial | other | 8 / 0 | FC-017 | Not tested |
 | WLD-hotbar | Drag an item to the hotbar | Both | Ready for a live test | other | 1 / 0 |  | Not tested |
 | WLD-drop | Drag items and actors onto a sheet | Both | Ready for a live test | other | 8 / 49 |  | Not tested |
-| WLD-receipts | Use store and Holonet buttons in chat | Both | Ready for a live test | other | 4 / 9 |  | Not tested |
+| WLD-receipts | Use store and Holonet buttons in chat | Both | Ready for a live test | other | 5 / 9 |  | Not tested |
