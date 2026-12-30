@@ -16,7 +16,7 @@
 
 import { TooltipRegistry } from "/systems/foundryvtt-swse/scripts/ui/discovery/tooltip-registry.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
-import { computeGrappleBonus, getGrappleSizeModifier } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { computeGrappleBonus, getGrappleSizeModifier, isActorSizeUnresolved } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { conditionTrackPenaltyForStep } from '/systems/foundryvtt-swse/scripts/utils/condition-track-penalty.js';
 
 export class CombatStatsTooltip {
@@ -134,10 +134,12 @@ export class CombatStatsTooltip {
       semantic: (usesDex ? dexMod : strMod) > 0 ? 'positive' : ((usesDex ? dexMod : strMod) < 0 ? 'negative' : 'neutral')
     });
 
+    // AMEND-36: with no recorded size the size term is absent, and the tooltip says so instead of showing a published-looking +0.
+    const sizeUnresolved = isActorSizeUnresolved(actor);
     rows.push({
-      label: 'Size modifier',
-      value: sizeMod,
-      semantic: sizeMod > 0 ? 'positive' : (sizeMod < 0 ? 'negative' : 'neutral')
+      label: sizeUnresolved ? 'Size modifier (Size Unresolved: not included)' : 'Size modifier',
+      value: sizeUnresolved ? '\u2014' : sizeMod,
+      semantic: sizeUnresolved ? 'neutral' : (sizeMod > 0 ? 'positive' : (sizeMod < 0 ? 'negative' : 'neutral'))
     });
 
     if (speciesBonus) {

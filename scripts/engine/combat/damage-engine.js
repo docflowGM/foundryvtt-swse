@@ -78,6 +78,23 @@ export class DamageEngine {
 
       const result = await ActorEngine.applyDamage(actor, riderPlan.damagePacket);
 
+      // Owner correction 2026-12-30 (AMEND-28): refused / adjudication-required damage settles nothing. Report it so callers stop.
+      if (result?.adjudicationRequired === true || result?.blocked === true) {
+        return {
+          success: false,
+          adjudicationRequired: true,
+          adjudication: result?.adjudication ?? null,
+          damageApplied: 0,
+          oldHP,
+          newHP: result?.newHP ?? oldHP,
+          isMassiveDamage,
+          conditionShifted: false,
+          reason: 'Damage not applied: GM adjudication required',
+          damageTimingRiders: [],
+          damageTimingRidersSkipped: riderPlan.skipped === true
+        };
+      }
+
       return {
         success: true,
         // HP actually lost after full mitigation (resolution.damageToHP).
@@ -96,7 +113,7 @@ export class DamageEngine {
       console.error('[DamageEngine] Error applying damage:', err);
       return {
         success: false,
-        reason: `Failed to apply damage: ${err.message}`,
+        reason: `Damage failed: ${err.message}`,
         error: err
       };
     }

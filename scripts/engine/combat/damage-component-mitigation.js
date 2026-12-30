@@ -12,6 +12,44 @@ import { DamageReductionResolver } from "/systems/foundryvtt-swse/scripts/engine
 import { TempHPResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/resolvers/temp-hp-resolver.js";
 import { expandDamageTypeAliases, uniqueDamageTypes, DamageTypeRules } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-type-rules.js";
 
+/** FC-083 (SH-3): a personal energy shield stops only damage the canonical normalizer declares energy; sonic counts as energy (KOTOR CG). */
+const PERSONAL_SHIELD_QUALIFYING = new Set(['energy', 'sonic']);
+
+/**
+ * Split incoming damage for a PERSONAL shield into the qualifying (energy/sonic) and bypassing parts using each component's DECLARED type only
+ * (normalizeDamageTypeKey via uniqueDamageTypes; never the alias-expanding helpers). A component declaring several types that do not all
+ * qualify, or no usable type (or only the system's legacy bare-number default), is not separable: no formula is invented, adjudication is required.
+ */
+export function classifyPersonalShieldDamage(damage, context = {}) {
+  const raw = context.damageComponents ?? context.damagePacket?.components ?? [];
+  const comps = Array.isArray(raw) ? raw.filter((c) => c && typeof c === 'object') : [];
+  // Declared types only: component.damageTypes is alias-EXPANDED by the packet builders, so it is never read here.
+  const parts = comps.length
+    ? comps.map((c) => ({
+      amount: Math.max(0, Number(c.amount ?? c.rawAmount ?? 0) || 0),
+      types: uniqueDamageTypes([c.originalDamageTypes, c.type ?? c.damageType]),
+      legacy: Array.isArray(c.tags) && c.tags.includes('legacy')
+    }))
+    : [{ amount: damage, types: uniqueDamageTypes(context.damageTypes?.length ? context.damageTypes : [context.damageType]), legacy: false }];
+  const sum = parts.reduce((t, p) => t + p.amount, 0);
+  if (parts.length === 1) {
+    parts[0].amount = damage;
+  } else if (sum !== damage) {
+    if (sum <= 0) return { separable: false, reason: 'mixed-or-unclassified-damage', qualifying: 0, bypassed: damage };
+    let assigned = 0;
+    parts.forEach((p, i) => { const v = i === parts.length - 1 ? Math.max(0, damage - assigned) : Math.floor(p.amount * (damage / sum)); p.amount = v; assigned += v; });
+  }
+  let qualifying = 0;
+  for (const p of parts) {
+    if (p.amount <= 0) continue;
+    if (!p.types.length || p.legacy) return { separable: false, reason: 'mixed-or-unclassified-damage', qualifying: 0, bypassed: damage };
+    const q = p.types.filter((t) => PERSONAL_SHIELD_QUALIFYING.has(t)).length;
+    if (q === p.types.length) qualifying += p.amount;
+    else if (q > 0) return { separable: false, reason: 'mixed-or-unclassified-damage', qualifying: 0, bypassed: damage };
+  }
+  return { separable: true, qualifying, bypassed: damage - qualifying };
+}
+
 function asArray(value) {
   if (Array.isArray(value)) return value;
   if (value === undefined || value === null || value === '') return [];
@@ -115,7 +153,13 @@ function normalizeComponents(rawComponents = [], totalDamage = 0, fallbackType =
   });
 }
 
-function distributeReduction(components = [], field = 'afterShield', reduction = 0, appliedField = '') {
+function distributeReduction(components = [], field = 'afterShield', reduction = 0, appliedField = '', include = null) {
+  if (typeof include === 'function') {
+    const eligible = components.filter(include);
+    if (!eligible.length) return components;
+    const reduced = new Map(distributeReduction(eligible, field, reduction, appliedField).map((c) => [c.key, c]));
+    return components.map((c) => reduced.get(c.key) ?? c);
+  }
   const amount = Math.max(0, Math.floor(asNumber(reduction, 0)));
   if (!components.length || amount <= 0) return components;
   const total = components.reduce((sum, component) => sum + Math.max(0, asNumber(component[field], 0)), 0);
@@ -226,6 +270,36 @@ function makeBreakdown({ damage, shieldResult, afterImmunityTotal, genericDRResu
   ];
 }
 
+/**
+ * FC-083 (SH-3/SH-6/SH-7): mitigation that cannot be resolved without GM adjudication (several SR sources, non-separable mixed damage,
+ * unresolved shield operation). Nothing is mitigated AND nothing is passed on: every stage reads 0 so no hit-point, threshold or condition
+ * effect can be derived from it; callers must check `shield.adjudication.required` and stop automatic application.
+ */
+export function buildAdjudicationOutcome({ damage, actor, shieldResult }) {
+  const adjudication = { ...(shieldResult?.adjudication ?? {}), pendingDamage: damage };
+  return {
+    originalDamage: damage,
+    afterShield: 0,
+    afterDR: 0,
+    afterResistance: 0,
+    afterTempHP: 0,
+    hpDamage: 0,
+    adjudicationRequired: true,
+    adjudication,
+    shield: { applied: 0, degraded: 0, remaining: 0, source: ShieldMitigationResolver.getSRSource(actor) || 'None', adjudication },
+    immunity: { applied: 0, types: [] },
+    damageReduction: { applied: 0, source: '', bypassed: false },
+    resistance: { applied: 0, types: [] },
+    tempHP: { absorbed: 0, before: 0, after: 0 },
+    breakdown: [{ stage: 'Shield Rating (SR)', input: damage, output: 0, mitigation: 0, details: { adjudicationRequired: true, reason: adjudication.reason ?? null, source: 'ShieldMitigationResolver' } }],
+    components: [],
+    componentMitigation: false,
+    mitigated: false,
+    totalMitigation: 0,
+    mitigationPercent: 0
+  };
+}
+
 export function resolveComponentMitigation({ damage, actor, damageType = 'normal', weapon = null, sourceActor = null, attacker = null, options = {} } = {}) {
   const damagePacket = options.damagePacket ?? {};
   const rawComponents = options.damageComponents ?? damagePacket.components ?? [];
@@ -243,9 +317,17 @@ export function resolveComponentMitigation({ damage, actor, damageType = 'normal
     damagePacket,
     componentMitigation: true
   };
+  if (actor?.system?.derived?.shield?.kind === 'personal-item') baseContext.personalShieldSplit = classifyPersonalShieldDamage(damage, baseContext);
 
   const shieldResult = ShieldMitigationResolver.resolve({ damage, actor, context: baseContext });
-  let staged = distributeReduction(components, 'afterShield', shieldResult.srApplied, 'shieldApplied');
+  if (shieldResult.adjudication?.required) return buildAdjudicationOutcome({ damage, actor, shieldResult });
+  // FC-083: SR is spent only on the components that met it (a personal shield stops energy/sonic only); bypassed components keep their amounts.
+  const personalShield = actor?.system?.derived?.shield?.kind === 'personal-item';
+  const qualifies = personalShield ? (component) => {
+    const types = uniqueDamageTypes([component.originalComponent?.originalDamageTypes, component.originalComponent?.damageTypes, component.originalComponent?.type ?? component.originalComponent?.damageType, component.type]);
+    return types.length > 0 && types.every((t) => t === 'energy' || t === 'sonic');
+  } : null;
+  let staged = distributeReduction(components, 'afterShield', shieldResult.srApplied, 'shieldApplied', qualifies);
   staged = syncStage(staged, 'afterShield', 'afterDR');
 
   const afterShieldTotal = staged.reduce((sum, component) => sum + Math.max(0, asNumber(component.afterShield, 0)), 0);

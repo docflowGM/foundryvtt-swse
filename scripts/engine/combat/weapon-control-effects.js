@@ -8,6 +8,7 @@
 //   * exposes the control actions (swift shock, tractor move / hurl, release) and the uniform escape-options query;
 //   * ends controls cleanly when their source weapon, controller or target disappears.
 // Damage is dealt through ActorEngine.applyDamage and condition-track moves through CombatTargetEffectAdapter -- the same engines as every other effect.
+import { isReflexIncomplete } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { getReadiedWeapons, isWeaponReadied } from "/systems/foundryvtt-swse/scripts/engine/equipment/combat-readiness.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { GrappleStateEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/grapple-state-engine.js";
@@ -17,6 +18,14 @@ import { abilityKeysOfActor } from "/systems/foundryvtt-swse/scripts/items/weapo
 import { controlRecord, controlDeclarationOf, sizeGate, rangeGate, dueRecurring, recurringEventId, maneuverLegality, CONTROL_END_REASONS } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/control-rules.js";
 import { statusEffectData, hasWeaponEffect } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/outcome-effects.js";
 import { fallingObjectDamage } from "/systems/foundryvtt-swse/scripts/engine/combat/falling-object-rules.js";
+
+
+// P5C-RATCHET-AMEND-36: a character/npc/droid with no recorded size has an INCOMPLETE Reflex Defense. It is reported as NaN, so the
+// attack counts as unobserved (the GM resolves it) instead of being decided against a number that lacks its size term.
+function reflexOfTarget(target) {
+  if (target && isReflexIncomplete(target)) return NaN;
+  return Number(target?.system?.derived?.defenses?.reflex?.total);
+}
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 
 const sizeOf = (actor) => String(actor?.system?.size ?? actor?.system?.derived?.size ?? '').trim().toLowerCase() || null;
@@ -200,7 +209,7 @@ async function initiateControl(rec, decl, ctx) {
   // the second attack roll (Shock Whip): normal attack bonus, no grab penalty -- a miss ends the follow-up
   if (decl.grab.secondAttack) {
     const bonus = await ctx.bonusFor?.(attacker, weapon);
-    const reflex = Number(target?.system?.derived?.defenses?.reflex?.total);
+    const reflex = reflexOfTarget(target);
     if (!Number.isFinite(bonus) || !Number.isFinite(reflex)) return { applied: false, reason: 'second-attack-unobserved' };
     const total = await rollTotal(`1d20 + ${bonus}`);
     if (total < reflex) return { applied: false, reason: 'second-attack-missed', result: { total, reflex } };
@@ -325,7 +334,7 @@ export async function hurlTractoredObject({ controller, target, weapon, squares,
   if (!(squares >= 0 && squares <= Number(held.control.tractor.hurlSquares))) return { ok: false, reason: 'beyond-declared-hurl-range' };
   const fall = fallingObjectDamage(sizeOf(target), fallingTable ? { table: fallingTable } : undefined);
   if (!fall.ok) return { ok: false, reason: fall.reason };
-  const reflex = Number(target?.system?.derived?.defenses?.reflex?.total);
+  const reflex = reflexOfTarget(target);
   if (!Number.isFinite(Number(attackBonus)) || !Number.isFinite(reflex)) return { ok: false, reason: 'attack-unobserved' };
   const total = await rollTotal(`1d20 + ${attackBonus}`);
   const hit = total >= reflex;

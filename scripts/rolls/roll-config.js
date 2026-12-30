@@ -4,6 +4,7 @@
  * @module rolls/roll-config
  */
 
+import { isReflexDefenseIncomplete } from "/systems/foundryvtt-swse/scripts/utils/reflex-defense-incomplete.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -486,12 +487,19 @@ function swseLabelFromKey(value = '') {
     .replace(/\b\w/g, c => c.toUpperCase());
 }
 
+// Reads the marker DefenseCalculator sets on the same derived Reflex this picker would otherwise offer.
+function reflexIncomplete(actor) {
+  return !!actor && ['character', 'npc', 'droid'].includes(actor.type) && isReflexDefenseIncomplete(actor.system?.derived?.defenses?.reflex);
+}
+
 function selectedTargetRows() {
   const targets = Array.from(game.user?.targets ?? []);
   return targets.map(token => ({
     id: token?.id ?? token?.document?.id ?? '',
     name: token?.name ?? token?.document?.name ?? token?.actor?.name ?? 'Target',
-    defense: Number(token?.actor?.system?.defenses?.reflex?.total ?? token?.actor?.system?.derived?.defenses?.reflex?.total ?? 10) || 10
+    // P5C-RATCHET-AMEND-36: an unsized character/npc/droid has an INCOMPLETE Reflex Defense; it is not offered as a defense value (the GM supplies one).
+    defenseIncomplete: reflexIncomplete(token?.actor),
+    defense: reflexIncomplete(token?.actor) ? null : Number(token?.actor?.system?.defenses?.reflex?.total ?? token?.actor?.system?.derived?.defenses?.reflex?.total ?? 10) || 10
   }));
 }
 
@@ -501,7 +509,8 @@ function combatantRows() {
     .map(c => ({
       id: c.actor.id,
       name: c.name ?? c.actor.name,
-      defense: Number(c.actor.system?.defenses?.reflex?.total ?? c.actor.system?.derived?.defenses?.reflex?.total ?? 10) || 10
+      defenseIncomplete: reflexIncomplete(c.actor),
+      defense: reflexIncomplete(c.actor) ? null : Number(c.actor.system?.defenses?.reflex?.total ?? c.actor.system?.derived?.defenses?.reflex?.total ?? 10) || 10
     }));
 }
 
@@ -920,7 +929,8 @@ function buildRollPreviewRail(model) {
   const source = model.weaponName || model.skillKey || model.abilityKey || model.title;
   const base = Number(model.baseTotal ?? 0) || 0;
   const dc = model.targetRows?.[0]?.defense ?? 15;
-  const hitChance = Math.max(5, Math.min(95, (21 - Math.max(1, Number(dc) - base)) * 5));
+  // AMEND-36: with an incomplete target Reflex there is no hit chance to project (the bar is empty), not one computed from an invented defense.
+  const hitChance = model.targetRows?.[0]?.defenseIncomplete ? 0 : Math.max(5, Math.min(95, (21 - Math.max(1, Number(dc) - base)) * 5));
   const breakdownRows = model.breakdown?.length ? model.breakdown : [{ label: 'Base Bonus', value: base }];
   return `<aside class="rcd-rail">
     <section class="rcd-rail-sec rcd-rail-sec--preview">

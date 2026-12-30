@@ -22,7 +22,7 @@ import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { getHeroicLevel, getClassLevel } from "/systems/foundryvtt-swse/scripts/actors/derived/level-split.js";
 import { getClassData } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/class-data-loader.js"; // STATIC import (no dynamic)
 import { evaluateStatePredicates } from "/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-state.js";
-import { getReflexSizeModifier } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { getReflexSizeModifier, isActorSizeUnresolved, reflexIncompleteReasons as reflexIncompleteReasonsOf } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { ModifierEngine } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js";
 import { ModifierUtils } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierUtils.js";
 import { isEnergyShieldItem, isArmorItemEquipped, resolveArmorData } from "/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js";
@@ -842,6 +842,12 @@ export class DefenseCalculator {
 
     const conditionPenalty = getConditionPenalty();
     const reflexSizeModifier = getReflexSizeModifier(actor);
+    // AMEND-36: with no recorded size the size term above is ABSENT (0), not a published +0. The Reflex total is flagged incomplete.
+    const reflexSizeUnresolved = isActorSizeUnresolved(actor);
+    // AMEND-39: an ACTIVE shield with an unresolved class leaves nonproficiency (-5 Reflex, Dex loss) unknown. No number changes; the
+    // Reflex is marked incomplete so attacks against it are GM-adjudicated until the class is reconciled. Not stored.
+    const reflexIncompleteReasons = reflexIncompleteReasonsOf(actor);
+    const reflexIncomplete = reflexIncompleteReasons.length > 0;
 
     const reflexState = defensesState?.reflex ?? {};
     const fortitudeState = defensesState?.fortitude ?? {};
@@ -1024,6 +1030,9 @@ export class DefenseCalculator {
       reflex: {
         base: reflexBase,
         total: reflexTotal,
+        sizeUnresolved: reflexSizeUnresolved,
+        incomplete: reflexIncomplete,
+        incompleteReasons: reflexIncompleteReasons,
         adjustment: refAdjust,
         stateBonus: refStateBonus,
         classBonus: reflexClassBonus,
@@ -1035,6 +1044,9 @@ export class DefenseCalculator {
         armorBonus: reflexArmorBonus,
         armorContribution: reflexLevelTerm,
         sizeModifier: reflexSizeModifier,
+        sizeUnresolved: reflexSizeUnresolved,
+        incomplete: reflexIncomplete,
+        incompleteReasons: reflexIncompleteReasons,
         abilityKey: reflexAbilityKey,
         abilityMod: reflexAbilityMod,
         // Pin removes the positive Dex bonus above from the total -- this
@@ -1083,6 +1095,9 @@ export class DefenseCalculator {
         armorBonus: reflexArmorBonus,
         armorContribution: reflexLevelTerm,
         sizeModifier: reflexSizeModifier,
+        sizeUnresolved: reflexSizeUnresolved,
+        incomplete: reflexIncomplete,
+        incompleteReasons: reflexIncompleteReasons,
         abilityKey: reflexAbilityKey,
         abilityMod: 0,
         conditionPenalty

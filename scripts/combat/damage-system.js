@@ -4,6 +4,7 @@ import { escapeHTML } from "/systems/foundryvtt-swse/scripts/utils/security-util
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { buildDamageApplyOptions, finalizeDamagePacketForTarget } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-packet-builder.js";
 import { RecurringDamageEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/recurring-damage-engine.js";
+import { isDamageRefused, damageRefusedMessage, DAMAGE_REFUSED_TEXT } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
 
 /**
  * SWSE Damage System (v13+)
@@ -43,7 +44,8 @@ export class DamageSystem {
 
     for (const token of tokens) {
       try {
-        await token.actor.applyDamage(amount, options);
+        const result = await token.actor.applyDamage(amount, options);
+        if (isDamageRefused(result)) ui.notifications.warn(damageRefusedMessage(token.actor.name));
       } catch (err) {
         swseLogger.error(err);
         ui.notifications.error('Failed to apply damage.');
@@ -67,6 +69,11 @@ export class DamageSystem {
     const options = buildDamageApplyOptions(targetPacket);
     try {
       const result = await actor.applyDamage(amount, options);
+      // Owner correction 2026-12-30 (AMEND-28): refused / adjudication-required damage settles nothing: no recurring-damage queue, no "takes N" notice.
+      if (result?.adjudicationRequired === true || result?.success === false) {
+        ui.notifications.warn(`${actor.name}: damage was not applied; GM adjudication is required. Nothing was recorded.`);
+        return result;
+      }
       const applied = Math.max(0, Number(result?.applied ?? amount) || 0);
       if (targetPacket.recurringDamage && targetPacket.disposition?.damageAllowed !== false) {
         await RecurringDamageEngine.queueRecurringDamage(actor, targetPacket.recurringDamage, {
@@ -173,7 +180,12 @@ export class DamageSystem {
               const ignoreTemp = (html?.[0] ?? html)?.querySelector('[name="ignoreTemp"]')?.checked;
 
               try {
-                await target.applyDamage(amount, { checkThreshold, ignoreTemp });
+                const result = await target.applyDamage(amount, { checkThreshold, ignoreTemp });
+                if (isDamageRefused(result)) {
+                  ui.notifications.warn(damageRefusedMessage(target.name));
+                  resolve(null);
+                  return;
+                }
               } catch (err) {
                 swseLogger.error(err);
                 ui.notifications.error('Failed to apply damage.');

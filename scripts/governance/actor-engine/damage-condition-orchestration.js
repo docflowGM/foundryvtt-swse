@@ -34,6 +34,13 @@ export async function applyDamageImpl(engine, actor, damagePacket) {
         source: damagePacket.source
       });
 
+      // FC-083 (SH-7): an interrupted HP + item-SR operation that nobody reconciled blocks further automated damage to this actor.
+      const unresolvedOp = actor.flags?.['foundryvtt-swse']?.shieldOperation;
+      if (unresolvedOp && unresolvedOp.state !== 'settled') {
+        ui?.notifications?.error?.(`${actor.name}: an earlier shield operation is unresolved. A GM must reconcile it before damage is applied automatically.`);
+        return { applied: 0, newHP: Number(actor.system?.hp?.value ?? 0), conditionShifted: false, adjudicationRequired: true, blocked: true, reason: 'unresolved-shield-operation', operation: unresolvedOp, resolution: null };
+      }
+
       const { DamageResolutionEngine } = await import("/systems/foundryvtt-swse/scripts/engine/combat/damage-resolution-engine.js");
 
       // Canonical Damage Packet (Phase 3 foundation): normalize every applyDamage
@@ -60,6 +67,14 @@ export async function applyDamageImpl(engine, actor, damagePacket) {
         },
       });
 
+      // FC-083 (SH-3/SH-6): unresolved shield mitigation STOPS automatic application. Nothing is written; the GM adjudicates.
+      const shieldAdjudication = resolution.mitigation?.shield?.adjudication;
+      if (shieldAdjudication?.required) {
+        SWSELogger.warn(`Damage to ${actor.name} not applied automatically: GM adjudication required`, shieldAdjudication);
+        ui?.notifications?.warn?.(`${actor.name}: shield mitigation needs GM adjudication (${shieldAdjudication.reason ?? 'unresolved'}). No damage was applied.`);
+        return { applied: 0, newHP: resolution.hpBefore, conditionShifted: false, adjudicationRequired: true, adjudication: shieldAdjudication, resolution };
+      }
+
       await engine._maybeResolveForcePointRescue(actor, resolution, damagePacket);
 
       const updates = {
@@ -82,6 +97,25 @@ export async function applyDamageImpl(engine, actor, damagePacket) {
       const shieldMitigation = resolution.mitigation?.shield;
       if (shieldMitigation && Number(shieldMitigation.degraded) > 0 && actor.system?.derived?.shield?.stored === true) {
         updates['system.shields.value'] = Math.max(0, Number(shieldMitigation.remaining) || 0);
+      }
+
+      // FC-083: a personal shield's SR lives on the shield ITEM. The HP write carries an operation record (same document update, so it is
+      // atomic with HP); the item write follows through ActorEngine and clears the record only when it is confirmed. This is NOT a
+      // cross-document transaction: a failure between the two writes leaves the record for GM reconciliation.
+      const derivedShield = actor.system?.derived?.shield;
+      let shieldOp = null;
+      if (shieldMitigation && Number(shieldMitigation.degraded) > 0 && derivedShield?.kind === 'personal-item' && derivedShield.itemId) {
+        shieldOp = {
+          id: globalThis.foundry?.utils?.randomID?.() || globalThis.crypto?.randomUUID?.() || String(Date.now()),
+          state: 'pending',
+          itemId: derivedShield.itemId,
+          srBefore: Number(derivedShield.current) || 0,
+          srAfter: Math.max(0, Number(shieldMitigation.remaining) || 0),
+          hpBefore: resolution.hpBefore ?? null,
+          hpAfter: resolution.hpAfter ?? null,
+          createdAt: Date.now()
+        };
+        updates['flags.foundryvtt-swse.shieldOperation'] = shieldOp;
       }
 
       if (resolution.conditionAfter !== undefined && resolution.conditionAfter !== (actor.system?.conditionTrack?.current ?? 0)) {
@@ -124,6 +158,27 @@ export async function applyDamageImpl(engine, actor, damagePacket) {
         throw writeErr;
       }
       if (rescueReceipt) await engine._settleForcePointRescue(actor, rescueReceipt, resolution, null);
+
+      let shieldSettlement = { state: 'none' };
+      if (shieldOp) {
+        shieldSettlement = { state: 'pending', operationId: shieldOp.id };
+        try {
+          await engine.updateOwnedItems(actor, [{ _id: shieldOp.itemId, 'system.currentSR': shieldOp.srAfter }], { source: 'applyDamage.personalShield' });
+          try {
+            await engine.updateActor(actor, { 'flags.foundryvtt-swse.-=shieldOperation': null }, { render: false });
+            shieldSettlement = { state: 'settled', operationId: shieldOp.id };
+          } catch (clearErr) {
+            shieldSettlement = { state: 'unreconciled', operationId: shieldOp.id, reason: 'operation-record-not-cleared', error: String(clearErr?.message ?? clearErr) };
+          }
+        } catch (itemErr) {
+          shieldSettlement = { state: 'unreconciled', operationId: shieldOp.id, reason: 'item-sr-write-failed', error: String(itemErr?.message ?? itemErr) };
+          try { await engine.updateActor(actor, { 'flags.foundryvtt-swse.shieldOperation': { ...shieldOp, state: 'item-write-failed', error: shieldSettlement.error } }, { render: false }); } catch (_e) { /* the pending record from the HP write already marks the operation unresolved */ }
+        }
+        if (shieldSettlement.state !== 'settled') {
+          SWSELogger.error(`Damage to ${actor.name} applied to HP but the shield item SR is not confirmed; GM reconciliation required`, { shieldOp, shieldSettlement });
+          ui?.notifications?.error?.(`${actor.name}: hit points were updated but the shield's SR is unconfirmed. A GM must reconcile the shield before further automated damage.`);
+        }
+      }
       // Notification only (local to the client that applied the damage): consumers such as Force power maintenance
       // react to damage actually taken; they never alter this resolution.
       try { globalThis.Hooks?.callAll?.('swse.damageApplied', { actor, damageToHP: resolution.damageToHP ?? 0, source: damagePacket.source ?? null }); } catch (_e) { /* listeners never break damage */ }
@@ -139,6 +194,8 @@ export async function applyDamageImpl(engine, actor, damagePacket) {
         applied: resolution.damageToHP,
         newHP: resolution.hpAfter,
         conditionShifted: resolution.conditionAfter !== (actor.system?.conditionTrack?.current ?? 0),
+        shieldSettlement,
+        settled: shieldSettlement.state === 'none' || shieldSettlement.state === 'settled',
         resolution
       };
 
