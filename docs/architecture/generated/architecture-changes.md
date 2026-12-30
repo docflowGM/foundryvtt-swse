@@ -1,64 +1,61 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `7f412424fb4ad9a9…` → `7bc97810055d0437…`
+Previous source tree `7bc97810055d0437…` → `1adadacf8fa36483…`
 
 | Change | Count |
 |---|---:|
-| Files added | 2 |
+| Files added | 3 |
 | Files removed | 0 |
-| Files modified | 9 |
+| Files modified | 6 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 30 / 0 |
-| Doctor findings new / resolved | 0 / 0 |
+| Dependency edges added / removed | 25 / 0 |
+| Doctor findings new / resolved | 1 / 0 |
 
 ## Files added
 
-- `tests/flanking-declaration-confirmation.test.mjs`
-- `tests/flanking-legacy-token-path-inert.test.mjs`
+- `scripts/engine/store/settlement/job-entitlements.js`
+- `tests/wp23-job-entitlements.test.mjs`
+- `tests/wp23-settlement-routing.test.mjs`
 
 ## Files modified
 
-- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
-- `scripts/combat/rolls/attacks.js`
-- `scripts/engine/combat/combat-option-resolver.js`
-- `scripts/engine/combat/combat-roll-math.js`
-- `scripts/rolls/roll-config.js`
-- `tests/attack-bonus-math-integrity.test.mjs`
-- `tests/flanking-prevention-published-creatures.test.mjs`
-- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
+- `scripts/engine/progression/xp-engine.js`
+- `scripts/engine/store/credit-settlements.js`
+- `scripts/engine/store/gm-credit-edit.js`
+- `scripts/engine/store/settlement/foundry-adapters.js`
+- `scripts/engine/store/settlement/settlement-service.js`
+- `scripts/engine/store/settlement/slot-chain.js`
 
 ## Dependency edges added
 
-- `scripts/engine/combat/combat-option-resolver.js -> scripts/engine/execution/rules/rule-enum.js [import:static]`
-- `scripts/engine/combat/combat-option-resolver.js -> scripts/engine/resolution/resolution-context.js [import:static]`
-- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/abilities/passive/published-rule-passive-adapter.js [import:dynamic]`
-- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/abilities/passive/published-rule-passive-adapter.js [test-import]`
-- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/combat/combat-option-resolver.js [import:dynamic]`
-- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/combat/combat-option-resolver.js [test-import]`
-- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/combat/combat-roll-math.js [import:dynamic]`
-- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/combat/combat-roll-math.js [test-import]`
-- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/effects/modifiers/ModifierTypes.js [import:dynamic]`
-- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/effects/modifiers/ModifierTypes.js [test-import]`
-- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/execution/rules/rule-collector.js [import:dynamic]`
-- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/execution/rules/rule-collector.js [test-import]`
-- `tests/flanking-declaration-confirmation.test.mjs -> scripts/rolls/roll-config.js [import:dynamic]`
-- `tests/flanking-declaration-confirmation.test.mjs -> scripts/rolls/roll-config.js [test-import]`
-- `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [import:dynamic]`
-- `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [test-import]`
-- `tests/flanking-legacy-token-path-inert.test.mjs -> scripts/engine/combat/CombatEngine.js [import:dynamic]`
-- `tests/flanking-legacy-token-path-inert.test.mjs -> scripts/engine/combat/CombatEngine.js [test-import]`
-- `tests/flanking-legacy-token-path-inert.test.mjs -> scripts/engine/combat/ui/CombatUIAdapter.js [import:dynamic]`
-- `tests/flanking-legacy-token-path-inert.test.mjs -> scripts/engine/combat/ui/CombatUIAdapter.js [test-import]`
-- `tests/flanking-legacy-token-path-inert.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/flanking-legacy-token-path-inert.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/flanking-legacy-token-path-inert.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/flanking-legacy-token-path-inert.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/flanking-legacy-token-path-inert.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [import:dynamic]`
-- `tests/flanking-legacy-token-path-inert.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [test-import]`
+- `scripts/engine/progression/xp-engine.js -> scripts/engine/store/settlement/foundry-adapters.js [import:dynamic]`
+- `scripts/engine/progression/xp-engine.js -> scripts/engine/store/settlement/settlement-service.js [import:dynamic]`
+- `scripts/engine/store/credit-settlements.js -> scripts/engine/store/settlement/settlement-service.js [import:static]`
+- `scripts/engine/store/gm-credit-edit.js -> scripts/engine/store/settlement/foundry-adapters.js [import:static]`
+- `scripts/engine/store/settlement/job-entitlements.js -> docs/audits/proposed-amendment-wp23-transaction-integrity.md [source-string-reference]`
+- `tests/wp23-job-entitlements.test.mjs -> scripts/engine/store/settlement/job-entitlements.js [import:static]`
+- `tests/wp23-job-entitlements.test.mjs -> scripts/engine/store/settlement/job-entitlements.js [test-import]`
+- `tests/wp23-job-entitlements.test.mjs -> scripts/engine/store/settlement/slot-chain.js [import:static]`
+- `tests/wp23-job-entitlements.test.mjs -> scripts/engine/store/settlement/slot-chain.js [test-import]`
+- `tests/wp23-job-entitlements.test.mjs -> tests/helpers/wp23-sim-world.mjs [import:static]`
+- `tests/wp23-job-entitlements.test.mjs -> tests/helpers/wp23-sim-world.mjs [test-import]`
+- `tests/wp23-settlement-routing.test.mjs -> scripts/engine/progression/xp-engine.js [import:dynamic]`
+- `tests/wp23-settlement-routing.test.mjs -> scripts/engine/progression/xp-engine.js [test-import]`
+- `tests/wp23-settlement-routing.test.mjs -> scripts/engine/store/gm-credit-edit.js [import:dynamic]`
+- `tests/wp23-settlement-routing.test.mjs -> scripts/engine/store/gm-credit-edit.js [test-import]`
+- `tests/wp23-settlement-routing.test.mjs -> scripts/engine/store/transaction-engine.js [import:dynamic]`
+- `tests/wp23-settlement-routing.test.mjs -> scripts/engine/store/transaction-engine.js [test-import]`
+- `tests/wp23-settlement-routing.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
+- `tests/wp23-settlement-routing.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
+- `tests/wp23-settlement-routing.test.mjs -> scripts/utils/logger.js [import:dynamic]`
+- `tests/wp23-settlement-routing.test.mjs -> scripts/utils/logger.js [test-import]`
+- `tests/wp23-settlement-routing.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/wp23-settlement-routing.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/wp23-settlement-routing.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/wp23-settlement-routing.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+
+## New Doctor findings
+
+- `ORPHAN_CANDIDATE scripts/engine/store/settlement/job-entitlements.js`
 
