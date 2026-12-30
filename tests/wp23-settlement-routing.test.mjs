@@ -29,7 +29,7 @@ let n = 0; const ok = (m) => console.log(`  [${++n}] ${m} OK`);
 
 function install({ gate, duplicatesAccepted = false, isGM = true }) {
   const actors = new Map(); const journal = new Map(); const calls = { plan: [], update: [], create: 0 };
-  const actor = { id: 'ZZ', name: 'ZZ-X', isOwner: true, type: 'character', system: { credits: 600, xp: { total: 0 } }, flags: {}, items: [], effects: [], getFlag(s, k) { return this.flags?.[s]?.[k]; } };
+  const actor = { id: 'ZZ', name: 'ZZ-X', isOwner: true, type: 'character', system: { credits: 600, xp: { total: 0 } }, flags: {}, items: [], effects: [], getFlag(s, k) { return this.flags?.[s]?.[k]; }, toObject() { return JSON.parse(JSON.stringify({ system: this.system, flags: this.flags })); } };
   actors.set('ZZ', actor);
   class JE { static async create(data, { keepId } = {}) {
       if (journal.has(data._id) && !duplicatesAccepted) throw new Error(`Journal Entry id [${data._id}] already exists`);
@@ -51,6 +51,17 @@ function install({ gate, duplicatesAccepted = false, isGM = true }) {
   assert.equal(w.calls.update.length, 1); assert.equal(w.journal.size, 0); assert.equal(w.calls.create, 0);
   assert.equal(w.actor.flags['foundryvtt-swse']?.chain, undefined);
   ok('gate off: applyXP takes the existing path; no settlement document and no chain flag');
+}
+// 1b. gate OFF (the default): a GM credit adjustment and the sheet GM credit edit behave exactly as before: they SUCCEED on the old path and create no chain document
+{
+  const w = install({ gate: false });
+  const r = await TransactionEngine.executeCreditAdjustment({ actor: w.actor, amount: 400, transactionContext: 'gm-credit-adjustment', reason: 'bonus', idempotencyKey: 'gm-off-1' });
+  assert.equal(r.success, true, 'gate off: the GM edit is not refused'); assert.ok(!r.chained && !r.refused);
+  assert.equal(w.actor.system.credits, 1000); assert.equal(w.journal.size, 0); assert.equal(w.calls.create, 0);
+  assert.equal(w.actor.flags['foundryvtt-swse']?.chain, undefined);
+  const e = await applyGovernedCreditEdit(w.actor, 1500, { user: globalThis.game.user });
+  assert.equal(e.status, 'adjusted'); assert.equal(w.actor.system.credits, 1500); assert.equal(w.journal.size, 0);
+  ok('gate off (default): GM credit adjustment and the sheet GM credit edit succeed on the existing path with no settlement document and no refusal');
 }
 // 2. gate ON: XP via the chain; duplicate key is a duplicate (applied:false), level hook once
 {

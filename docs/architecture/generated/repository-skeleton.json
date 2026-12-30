@@ -1,4 +1,4 @@
-{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"302f0d9f4da3dfde6546d8f64a38b30f9ed04e0cf0aa170caae04e01eecaebc5","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":9044,"directories":694,"bytes":414093427},
+{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"492e20d3b70dd227eae29cdb28e11d9e83d2434e78015e0826d8a4005be814c8","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":9044,"directories":694,"bytes":414094560},
 "files": [
 [".eslintrc.json",7823,"file","100644","231f59842bf0f86f61e3011c25d581fba9e3b376","repo-config","data","unreferenced"],
 [".gitattributes",1744,"file","100644","926d27fcd6d099e80dc94335a5e9c931543dfcc6","repo-config","configuration","unreferenced"],
@@ -8413,7 +8413,7 @@
 ["tests/wp23-journal-write-allowlist.test.mjs",7139,"file","100644","4276bc136a71ab49df7753cb5e94d686426ed8af","store-economy","test","test-file"],
 ["tests/wp23-settlement-chain.test.mjs",16939,"file","100644","cac7874c011aed6587235d3bf5cb37cdd643ff06","store-economy","test","test-file"],
 ["tests/wp23-settlement-gate.test.mjs",8764,"file","100644","f1d40ebeb2f2f2ca7947292e69caac6c30913899","store-economy","test","test-file"],
-["tests/wp23-settlement-routing.test.mjs",9057,"file","100644","a9cfa9dfd56b062129cf630ca2ccb7018020e3da","store-economy","test","test-file"],
+["tests/wp23-settlement-routing.test.mjs",10190,"file","100644","489fff420b4e464150c2f207420e3cb2e81bd2c8","store-economy","test","test-file"],
 ["tests/wp34a-near-human-portrait.test.mjs",4622,"file","100644","5c97f0568408bc71a1832d8087c84ffbc54981a9","progression","test","test-file"],
 ["tests/wp3b-gate1-identity-probe-logic.test.mjs",17434,"file","100644","6e2aebdb8497ac252ca47d5abae79b0d11b34c42","testing","test","test-file"],
 ["tests/xp-duplicate-award-receipt.test.mjs",5270,"file","100644","2fd4559780aa7ffc047021baa7604ecdf90ac340","holonet","test","test-file"],
@@ -9046,7 +9046,7 @@
 ["tools/weapon-damage-packet-smoke-test.mjs",10240,"file","100644","af2cfab098bd4c1758968cc952211c687a261306","combat","tool","node-tool"]
 ],
 "directories": [
-["",9044,414093427],
+["",9044,414094560],
 [".github",8,46077],
 [".github/workflows",7,43008],
 ["Config",2,1436],
@@ -9682,7 +9682,7 @@
 ["templates/v2",16,15043],
 ["templates/v2/npc",16,15043],
 ["templates/v2/npc/panels",12,11056],
-["tests",1432,13591092],
+["tests",1432,13592225],
 ["tests/contract-gap-specs",11,45468],
 ["tests/fixtures",16,260155],
 ["tests/fixtures/skill-engine",1,2433],
