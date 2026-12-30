@@ -6174,6 +6174,25 @@ Status: OPEN (engineering, protected contract).
 | Decision authority | Project owner |
 | Resolution | Blank |
 
+
+## SHIELD-RQ-001 to 005: personal energy shield questions from the FC-083 source review (opened 2026-12-29)
+
+Source review: `/mnt/project-files/post-1294/wave20/fc083-personal-shield-source-review.md` (also attached to the wave 20 thread). **For every row below the printed page numbers are not established: the books were read as text without page numbers, so the page of each citation must still be checked against the PDF before a ruling is recorded.** The questions are registered unanswered; no recommended ruling is given.
+
+### SHIELD-RQ-001: Energy shield: which damage lowers the SR by 5
+
+| Field | Record |
+|---|---|
+| Decision ID | SHIELD-RQ-001 |
+| Rules domain | Equipment / combat (personal energy shields), related finding FC-083 |
+| Feature | Energy shield: which damage lowers the SR by 5 |
+| Source | Core Rulebook, Combat, Shield Rating (SR): damage that exceeds the SR lowers it by 5; Core Droid Systems, Shield Generator: damage equal to or greater than the SR lowers it; KOTOR Campaign Guide, Energy Shields: personal shield SR works exactly as vehicle and starship shields. Printed page: not yet checked against the PDF |
+| Evidence | Paraphrased in the source review document |
+| Confirmed behavior | SR is reduced by 5, cumulatively, when an attack's damage triggers it (the trigger wording differs between the two Core entries) |
+| Unresolved question | Does a personal energy shield lose SR when damage exceeds the SR, or when damage is equal to or greater than the SR? |
+| Options | (a) exceeds, as in Core's general rule; (b) equal to or greater, as in Core's droid shield generator entry |
+| Recommended ruling | None |
+| Implementation impact | FC-083 personal shield absorption stays unimplemented (protected ShieldMitigationResolver and derived calculator); Shield Expert and Field Detection talent actions that touch SR stay as they are |
 ## SW-FREE-OFFTURN-001: Second Wind whose rule-supplied cost is not swift, taken off the character's own turn (registered 2026-12-29, FC-085 / P5C-RATCHET-AMEND-27)
 
 | Field | Record |
@@ -6192,6 +6211,86 @@ Status: OPEN (engineering, protected contract).
 | Decision authority | Project owner |
 | Resolution | |
 
+### SHIELD-RQ-002: Energy shield: which damage types count as energy damage
+
+| Field | Record |
+|---|---|
+| Decision ID | SHIELD-RQ-002 |
+| Rules domain | Equipment / combat (personal energy shields), related finding FC-083 |
+| Feature | Energy shield: which damage types count as energy damage |
+| Source | KOTOR Campaign Guide, Energy Shields: an energy shield protects only against weapons that deal energy damage and a weapon dealing any other damage type bypasses the SR entirely; KOTOR Sonic Damage: sonic damage is energy damage in all ways. Printed page: not yet checked against the PDF |
+| Evidence | Paraphrased in the source review document |
+| Confirmed behavior | Energy damage is stopped by the SR; sonic counts as energy; other types are not listed |
+| Unresolved question | Do ion, fire, cold, acid, electricity or force damage count as energy damage for an energy shield? |
+| Options | None found in the books searched |
+| Recommended ruling | None |
+| Implementation impact | FC-083 personal shield absorption stays unimplemented (protected ShieldMitigationResolver and derived calculator); Shield Expert and Field Detection talent actions that touch SR stay as they are |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
+### SHIELD-RQ-003: Energy shield: stacking with other shield ratings
+
+| Field | Record |
+|---|---|
+| Decision ID | SHIELD-RQ-003 |
+| Rules domain | Equipment / combat (personal energy shields), related finding FC-083 |
+| Feature | Energy shield: stacking with other shield ratings |
+| Source | Core Rulebook, Shield Rating (SR) and Droid Shield Generator; KOTOR Campaign Guide, Energy Shields. Printed page: not yet checked against the PDF |
+| Evidence | Paraphrased in the source review document |
+| Confirmed behavior | Characters, devices, vehicles and droids can each have an SR; a personal shield works like a vehicle shield |
+| Unresolved question | What happens when a target has a personal energy shield and another SR source (droid generator, a second personal shield, or a vehicle shield)? Do they stack, or does only one apply? |
+| Options | None found in the books searched |
+| Recommended ruling | None |
+| Implementation impact | FC-083 personal shield absorption stays unimplemented (protected ShieldMitigationResolver and derived calculator); Shield Expert and Field Detection talent actions that touch SR stay as they are |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
+### SHIELD-RQ-004: Energy shield: recharging and recovery of charges
+
+| Field | Record |
+|---|---|
+| Decision ID | SHIELD-RQ-004 |
+| Rules domain | Equipment / combat (personal energy shields), related finding FC-083 |
+| Feature | Energy shield: recharging and recovery of charges |
+| Source | KOTOR Campaign Guide, Energy Shields (5 charges, once per encounter, lasts to the end of the encounter) and Shield Expert (once per encounter, swift action, regain 10 SR); Core Rulebook, Recharge Shields (devices, vehicles) and the droid Endurance recharge. Printed page: not yet checked against the PDF |
+| Evidence | Paraphrased in the source review document |
+| Confirmed behavior | Shield Expert restores 10 SR once per encounter; Core's Mechanics and Endurance recharge texts cover devices, vehicles and droids |
+| Unresolved question | Can a worn personal energy shield be recharged by the Core Mechanics action, and how do its 5 charges recover? |
+| Options | None found in the books searched |
+| Recommended ruling | None |
+| Implementation impact | FC-083 personal shield absorption stays unimplemented (protected ShieldMitigationResolver and derived calculator); Shield Expert and Field Detection talent actions that touch SR stay as they are |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
+### SHIELD-RQ-005: Energy shield: equipment bonus while worn but inactive
+
+| Field | Record |
+|---|---|
+| Decision ID | SHIELD-RQ-005 |
+| Rules domain | Equipment / combat (personal energy shields), related finding FC-083 |
+| Feature | Energy shield: equipment bonus while worn but inactive |
+| Source | KOTOR Campaign Guide, Energy Shields table (light, medium, heavy rows list +4, +3, +2) and text (Maximum Dexterity and templates apply only when activated; armor check penalty applies while active). Printed page: not yet checked against the PDF |
+| Evidence | Paraphrased in the source review document |
+| Confirmed behavior | The text names what applies only while activated; the table column that the +4/+3/+2 sits in is garbled in the text version |
+| Unresolved question | Does the table's equipment bonus apply while the shield is worn but not activated, and to which defense? |
+| Options | None found; the PDF table must be read first |
+| Recommended ruling | None |
+| Implementation impact | FC-083 personal shield absorption stays unimplemented (protected ShieldMitigationResolver and derived calculator); Shield Expert and Field Detection talent actions that touch SR stay as they are |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
+## RESOLUTIONS for SHIELD-RQ-001 and SHIELD-RQ-002 (owner ruling, 2026-12-29; the original rows above are kept as history)
+
+| Decision ID | Status | Resolution (project owner, 2026-12-29) | Implementing commit |
+|---|---|---|---|
+| SHIELD-RQ-001 | `RESOLVED` | Personal energy shields follow the general Core Shield Rating rule: when the damage of an applicable attack **exceeds** the shield's current SR, the shield loses 5 SR (never below 0). The comparison is against qualifying incoming damage before shield mitigation; Damage Reduction is applied afterward. Examples: damage 10 vs SR 10: 0 passes, SR stays 10; 15 vs 10: 5 passes, SR 5; 8 vs 10: 0 passes, SR 10; 20 vs 15: 5 passes, SR 10; 30 vs 5: 25 passes, SR 0. Specific exception preserved: the Core droid shield generator degrades on damage equal to or greater than SR, and must not be replaced or globally changed. Special effects such as shieldbuster torpedoes keep their published exceptions. | None yet; the protected implementation needs its own amendment and approval |
+| SHIELD-RQ-002 | `RESOLVED` | Personal energy shields protect against damage explicitly classified as energy, including sonic (KOTOR Campaign Guide). Blaster and laser attacks qualify when their canonical damage classification establishes energy. Kinetic, physical or other explicitly non-energy damage bypasses the shield. Ion, fire, cold, acid, electricity and Force damage are not energy merely by name; any further classification needs explicit published support, and ambiguity is reported for adjudication, not invented. Use the existing canonical damage classification and damage-packet authorities; no second damage-type registry. For mixed damage, only separable energy components are mitigated; if they cannot be established, record the case for separate adjudication with no invented partial formula. | None yet |
+
+Still unresolved and not authorized for speculative implementation: SHIELD-RQ-003 (multiple SR sources), SHIELD-RQ-004 (recharge and charge restoration), SHIELD-RQ-005 (equipment bonus / inactive state). The first implementation must not combine multiple SR sources, replenish charges automatically, or implement the unverified equipment bonus, and must be functionally honest about what it supports.
 ## SW-GMOVERRIDE-001: GM house-rule override of the own-turn restriction on Second Wind (registered 2026-12-29, FC-085 / P5C-RATCHET-AMEND-27)
 
 - Authority: not authorized. The amendment states there is no automatic exception and that a GM house-rule override is not implemented now.
