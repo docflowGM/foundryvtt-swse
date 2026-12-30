@@ -63,7 +63,7 @@ function world({ hull = 'fighter', credits = 500000, gm = true } = {}) {
   owner = { id: 'owner1', name: 'Owner', isOwner: true, system: { credits }, flags: {}, toObject() { return { system: this.system }; }, getFlag: () => [] };
   Object.assign(globalThis.game, { user: Object.assign(globalThis.game.user ?? {}, { id: gm ? 'gm1' : 'u1', isGM: gm }), actors: { get: id => ({ owner1: owner, veh1: vehicle })[id], contents: [] }, users: new Map(), combat: null });
   ActorEngine.applyMutationPlan = async (actor, plan) => {
-    if (actor.id === 'veh1') for (const [k, v] of Object.entries(plan.set ?? {})) { const m = /^flags\.foundryvtt-swse\.(.+)$/.exec(k); if (m) src.flags['foundryvtt-swse'][m[1]] = structuredClone(v); }
+    if (actor.id === 'veh1') for (const [k, v] of Object.entries(plan.set ?? {})) { const m = /^flags\.foundryvtt-swse\.(?:==)?(.+)$/.exec(k); if (m) src.flags['foundryvtt-swse'][m[1]] = structuredClone(v); }
     if (plan.set?.['system.credits'] !== undefined) actor.system.credits = plan.set['system.credits'];
   };
   const snaps = new Map();
