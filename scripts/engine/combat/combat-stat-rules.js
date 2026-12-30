@@ -225,13 +225,14 @@ function canonicalKind(weapon, tokens, opts = {}) {
   const shape = shapeOfWeapon(weapon);
   if (shape.source === 'legacy') return null;
   if (shape.source !== 'canonical') return false;
-  // AMEND-36: the light-weapon test depends on the wielder's size. canonicalKind has no actor, so it passes none; the caller supplies the wielder size when it matters.
-  return descriptorMatchesAny(shape.descriptor, tokens, { wielderSize: null, ...opts });
+  // AMEND-36: only the 'light' test depends on the wielder's size; the caller supplies it (opts.wielderSize). No size is ever assumed here: a missing
+  // wielder size leaves the light question unanswered (not light), exactly as AMEND-31 does for the hands path.
+  return descriptorMatchesAny(shape.descriptor, tokens, { ...opts });
 }
 
-export function isLightMeleeWeapon(weapon) {
+export function isLightMeleeWeapon(weapon, wielderSize = null) {
   if (!isMeleeWeapon(weapon)) return false;
-  { const c = canonicalKind(weapon, ['light']); if (c !== null) return c; }
+  { const c = canonicalKind(weapon, ['light'], { wielderSize }); if (c !== null) return c; }
   const system = weapon?.system ?? {};
   if (system.light === true || system.isLight === true || system.properties?.includes?.('light')) return true;
   const text = [
@@ -971,6 +972,6 @@ export function getDamageAbilityContribution(actor, weapon, context = {}) {
   const strMod = SchemaAdapters.getAbilityMod(actor, 'str');
   // Legacy / custom fallback only (a canonical weapon with a known grip is handled above from the wielder's actual hands). Core Rulebook, Damage:
   // a melee weapon wielded two-handed adds DOUBLE the Strength BONUS (positive only), except with a light weapon. This used to be floor(STR x 1.5).
-  if (system.twoHanded === true) return strMod > 0 && !isLightMeleeWeapon(weapon) ? strMod * 2 : strMod;
+  if (system.twoHanded === true) return strMod > 0 && !isLightMeleeWeapon(weapon, resolveActorSizeOrNull(actor)) ? strMod * 2 : strMod;
   return strMod;
 }

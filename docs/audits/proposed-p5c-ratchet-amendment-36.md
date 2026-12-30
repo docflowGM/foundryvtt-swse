@@ -44,3 +44,14 @@ Every attack against an unsized character, npc or droid target now goes to GM ad
 
 ## Governance
 Thirteen exception entries (AMEND-36; previous hash and approval recorded for each; three are new protected-file entries from the baseline), the ratchet doc section, `APPROVED_AMENDMENTS`. Needs the `phase-5c-ratchet-baseline-update` label, code-owner review and a separate merge approval. Note `derived-calculator.js` is also changed by the shield amendment (PR 1347): its exception entry must be rebased onto whichever lands first.
+
+
+## Correction after independent review: wielder size for the light-weapon test (combat-stat-rules.js)
+
+The first AMEND-36 head changed `canonicalKind` to pass `wielderSize: null`, which made `isLightMeleeWeapon` false for every canonical weapon and wielder
+(a regression: a Medium wielder's two-handed vibrodagger doubled Strength). Fixed in this amendment, not by restoring a Medium default:
+- `isLightMeleeWeapon(weapon, wielderSize = null)` passes the wielder's size to the descriptor; the two-handed Strength line passes `resolveActorSizeOrNull(actor)`.
+- A wielder with no recorded size leaves the light question unanswered (not light), the same behavior AMEND-31 already has on the canonical hands path (line ~950). So an unsized wielder two-handing a canonical weapon through the legacy fallback still doubles positive Strength; this is recorded as a remaining unresolved-size path, not settled behavior.
+- Only the `light` token reads the wielder size in `descriptorMatchesAny`; every other `canonicalKind` caller (advanced-melee, pistols, lightsabers, thrown/grenade) is unaffected.
+- Rules effect for Doc: on main this legacy two-handed fallback always classified against a Medium wielder. It now classifies against the actual wielder (the printed rule: light is relative to the wielder). For Medium wielders nothing changes. Of 203 canonical weapons, 75 have a size-dependent light status; they differ from main only for non-Medium wielders on this fallback path (for example the Short and Guard Shoto lightsaber chassis are no longer light for a Small or smaller wielder, and the Dueling and Archaic chassis become light for a Large or larger wielder). The canonical hands path already used the actual wielder size since AMEND-31.
+- Test: `tests/droid-size-amend-d-light-weapon-wielder.test.mjs` (5, failing before the fix).

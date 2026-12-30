@@ -383,7 +383,7 @@
     },
     {
       "path": "scripts/engine/combat/combat-stat-rules.js",
-      "sha256": "f069130517e83d5c727baa8174b96e3a1459f01f58fb684c6e3cb19ed399d76e",
+      "sha256": "d23d4717ffb5e21a0a291219615827c23468707fd0e23a9d8660217472ea1cd1",
       "approvalRef": "P5C-RATCHET-AMEND-36",
       "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
       "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
