@@ -84,3 +84,64 @@ export async function terminateRefusedOperation(actor, key, { reason, charge = n
   await ActorEngine.unsetActorFlag(actor, NS, opPath(key), { recalc: false });
   return { ok: true, operationId: rec.id, chargedForcePoint: charged };
 }
+
+/* ------------------------------------------------------------------------------------------------------------------
+ * ONE shared GM terminal clear for every held operation (Dark Healing, Dark Healing Field, Channel Aggression, Force Lightning, Force Slam).
+ * Affliction has no clear path by design: it is a recurring trigger, not a once-per-use operation, and its stored roll is resolved only by the
+ * damage landing (or the GM resolving the damage), so there is nothing to abandon.
+ * Semantics (owner pending/terminal ruling 2026-12-30): GM only (authenticated game.user.isGM), written reason required, recorded
+ * {id, key, reason, clearedAt, clearedBy, chargedForcePoint}, held roll deleted, provisional Force Point refund re-charged, and refused (operation
+ * stays pending) when the charge cannot be confirmed.
+ * ---------------------------------------------------------------------------------------------------------------- */
+export const HELD_CLEAR_CARD_ACTION = 'swse-gm-clear-held-operation';
+export const HELD_CLEAR_CARD_REASON = 'GM cleared the held operation from its refusal card.';
+export const CLEARABLE_SITH_KEYS = Object.freeze(['darkHealing', 'darkHealingField', 'channelAggression']);
+export const isClearableOperationKey = (key) => CLEARABLE_SITH_KEYS.includes(key) || /^force_.+/.test(String(key ?? ''));
+
+/** Re-charge the Force Point that the refusal provisionally returned. True only when the spend is finalized. */
+export async function chargeHeldForcePoint(actor, rec, reason = '') {
+  const ActorEngine = await engine();
+  const gmAdjudication = { reason: `Terminal clear of refused operation ${rec.id}: ${String(reason ?? '').trim()}` };
+  let params = null;
+  if (rec.abilitySourceRef) params = { useKind: 'ability-option', abilitySourceRef: rec.abilitySourceRef, gmAdjudication };
+  else if (rec.powerId) {
+    // The Force power's own spend context lives with the Force executor's damage integration (its domain owner).
+    const { forcePowerChargeParams } = await import('/systems/foundryvtt-swse/scripts/engine/force/phase6-force-direct-damage.js');
+    params = { ...forcePowerChargeParams(rec.powerId), gmAdjudication };
+  }
+  if (!params) return false;
+  const receipt = await ActorEngine.spendForcePoints(actor, 1, params);
+  if (!receipt?.spent) return false;
+  const fin = await ActorEngine.finalizeForcePointSpend(actor, receipt);
+  return fin?.finalized === true;
+}
+
+/** The single entry point. Returns { ok, reason?, operationId?, chargedForcePoint? }. */
+export async function clearHeldOperation(actor, key, { reason } = {}) {
+  if (!isClearableOperationKey(key)) return { ok: false, reason: 'not-clearable' };
+  return terminateRefusedOperation(actor, key, { reason, charge: (rec) => chargeHeldForcePoint(actor, rec, reason) });
+}
+
+/** GM-facing control for a refusal chat card. Players never see it enabled; the click handler re-checks game.user.isGM. */
+export function heldOperationClearButtonHtml(actor, key) {
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return `<p class="swse-gm-only"><button type="button" class="swse-gm-clear-held-operation" data-action="${HELD_CLEAR_CARD_ACTION}" data-actor-id="${esc(actor?.id)}" data-operation-key="${esc(key)}">GM: clear held operation</button></p>`;
+}
+
+/** renderChatMessageHTML pass: hides the control from non-GMs and binds it for the GM. Idempotent. */
+export function bindHeldOperationClearButtons(root) {
+  root?.querySelectorAll?.(`[data-action="${HELD_CLEAR_CARD_ACTION}"]`).forEach(button => {
+    if (!globalThis.game?.user?.isGM) { (button.closest?.('.swse-gm-only') ?? button).remove?.(); return; }
+    if (button.dataset.swseBound === 'true') return;
+    button.dataset.swseBound = 'true';
+    button.addEventListener('click', async event => {
+      event.preventDefault();
+      const actor = globalThis.game?.actors?.get?.(button.dataset.actorId);
+      if (!actor) { globalThis.ui?.notifications?.warn?.('Actor could not be resolved.'); return; }
+      button.disabled = true;
+      const out = await clearHeldOperation(actor, button.dataset.operationKey, { reason: HELD_CLEAR_CARD_REASON });
+      if (out.ok) globalThis.ui?.notifications?.info?.('Held operation cleared.');
+      else { globalThis.ui?.notifications?.warn?.(`Operation not cleared: ${out.reason}.`); button.disabled = false; }
+    });
+  });
+}

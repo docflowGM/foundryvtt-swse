@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "3635d9bf15b8110ad55ddb662af441cabc471435",
+ "reachabilityCommit": "09305e91d6d95491cd9321048398578cc3c1c8c3",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -206,7 +206,7 @@
   },
   {
    "file": "scripts/engine/force/force-executor.js",
-   "line": 285,
+   "line": 286,
    "kind": "rollCoreSkillDomain",
    "enclosing": "_executeForcePowerBase",
    "responsibility": "FORCE_POWER_CHECK",
@@ -226,7 +226,17 @@
   },
   {
    "file": "scripts/engine/force/phase6-force-direct-damage.js",
-   "line": 199,
+   "line": 173,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "forcePowerChargeParams",
+   "responsibility": "FORCE_POWER_CHECK",
+   "domainOwner": "force-executor",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/force/phase6-force-direct-damage.js",
+   "line": 208,
    "kind": "rollCoreSkillDomain",
    "enclosing": "resumeFail",
    "responsibility": "FORCE_POWER_CHECK",
@@ -406,7 +416,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 526,
+   "line": 516,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -416,7 +426,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 527,
+   "line": 517,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -426,7 +436,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 793,
+   "line": 783,
    "kind": "independentD20",
    "enclosing": "promptEmbraceTheDarkSide",
    "responsibility": "SKILL_CHECK_BYPASS",

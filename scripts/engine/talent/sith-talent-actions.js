@@ -11,7 +11,7 @@ import { isMeleeWeapon as canonicalIsMeleeWeapon } from "/systems/foundryvtt-sws
 import { ConditionTrackFeatActions } from "/systems/foundryvtt-swse/scripts/engine/feats/condition-track-feat-actions.js";
 import { isResponsibleGM } from "/systems/foundryvtt-swse/scripts/utils/responsible-gm.js";
 import { increaseDarkSideScore } from '/systems/foundryvtt-swse/scripts/engine/darkside/dark-side-score-writer.js';
-import { isDamageRefused, DAMAGE_REFUSED_TEXT, readRefusedOperation, writeRefusedOperation, clearRefusedOperationRecord, markRefusedOperationRefund, terminateRefusedOperation } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
+import { isDamageRefused, DAMAGE_REFUSED_TEXT, readRefusedOperation, writeRefusedOperation, clearRefusedOperationRecord, markRefusedOperationRefund, clearHeldOperation, CLEARABLE_SITH_KEYS, heldOperationClearButtonHtml } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
 
 const NS = 'foundryvtt-swse';
 
@@ -400,7 +400,7 @@ export class SithTalentActions {
     if (!refusal) return settled;
     const refunded = forcePointRefundConfirmed(actor, fp.receipt);
     await markRefusedOperationRefund(actor, 'darkHealing', refusal.rec, { refunded, abilitySourceRef: 'sith:Dark Healing' });
-    await postCard(actor, 'Dark Healing', `<p>${esc(actor.name)} attacks <strong>${esc(target.name)}</strong> (attack ${refusal.attackTotal ?? '?'}, ${refusal.damage} Force damage rolled): ${DAMAGE_REFUSED_TEXT}. No Force damage, no healing. ${refundWording(refunded)} The rolled values are kept; a retry reuses them.</p>`, { targetActorId: target.id, hit: refusal.hit, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
+    await postCard(actor, 'Dark Healing', `<p>${esc(actor.name)} attacks <strong>${esc(target.name)}</strong> (attack ${refusal.attackTotal ?? '?'}, ${refusal.damage} Force damage rolled): ${DAMAGE_REFUSED_TEXT}. No Force damage, no healing. ${refundWording(refunded)} The rolled values are kept; a retry reuses them.</p>${heldOperationClearButtonHtml(actor, 'darkHealing')}`, { targetActorId: target.id, hit: refusal.hit, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
     return { refused: true, adjudicationRequired: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null, targetActorId: target.id, attackTotal: refusal.attackTotal, rolledDamage: refusal.damage };
   }
 
@@ -411,18 +411,8 @@ export class SithTalentActions {
    */
   static async clearRefusedOperation(actor, key, { reason } = {}) {
     if (!game?.user?.isGM) { ui?.notifications?.warn?.('Only a GM may clear an operation held for adjudication.'); return false; }
-    if (!['darkHealing', 'darkHealingField', 'channelAggression'].includes(key)) return false;
-    const out = await terminateRefusedOperation(actor, key, {
-      reason,
-      charge: async (rec) => {
-        const ref = rec.abilitySourceRef;
-        if (!ref) return false;
-        const receipt = await ActorEngine.spendForcePoints(actor, 1, { useKind: 'ability-option', abilitySourceRef: ref, gmAdjudication: { reason: `Terminal clear of refused operation ${rec.id}: ${String(reason ?? '').trim()}` } });
-        if (!receipt?.spent) return false;
-        const fin = await ActorEngine.finalizeForcePointSpend(actor, receipt);
-        return fin?.finalized === true;
-      }
-    });
+    if (!CLEARABLE_SITH_KEYS.includes(key)) return false;
+    const out = await clearHeldOperation(actor, key, { reason });
     if (!out.ok) ui?.notifications?.warn?.(`Operation not cleared: ${out.reason}.`);
     return out.ok;
   }
@@ -510,7 +500,7 @@ export class SithTalentActions {
     if (!refusal) return settled;
     const refunded = forcePointRefundConfirmed(actor, fp.receipt);
     await markRefusedOperationRefund(actor, 'darkHealingField', refusal.rec, { refunded, abilitySourceRef: 'sith:Dark Healing Field' });
-    await postCard(actor, 'Dark Healing Field', `<p>${esc(actor.name)}: ${DAMAGE_REFUSED_TEXT} for every target.</p><ul>${refusal.rows.join('')}</ul><p>No use was recorded and no healing was applied. ${refundWording(refunded)} The rolled values are kept; a retry against the same targets reuses them.</p>`, { targetCount: refusal.targetCount, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
+    await postCard(actor, 'Dark Healing Field', `<p>${esc(actor.name)}: ${DAMAGE_REFUSED_TEXT} for every target.</p><ul>${refusal.rows.join('')}</ul><p>No use was recorded and no healing was applied. ${refundWording(refunded)} The rolled values are kept; a retry against the same targets reuses them.</p>${heldOperationClearButtonHtml(actor, 'darkHealingField')}`, { targetCount: refusal.targetCount, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
     return { refused: true, adjudicationRequired: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null, targetCount: refusal.targetCount };
   }
 
@@ -737,7 +727,7 @@ export class SithTalentActions {
     if (!refusal) return settled;
     const refunded = forcePointRefundConfirmed(actor, fp.receipt);
     await markRefusedOperationRefund(actor, 'channelAggression', refusal.rec, { refunded, abilitySourceRef: 'sith:Channel Aggression' });
-    await postCard(actor, 'Channel Aggression', `<p>${esc(actor.name)} rolled ${refusal.damage} bonus damage against <strong>${esc(target.name)}</strong>: ${DAMAGE_REFUSED_TEXT}. ${refundWording(refunded)} The rolled damage is kept; a retry reuses it.</p>`, { targetActorId: target.id, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
+    await postCard(actor, 'Channel Aggression', `<p>${esc(actor.name)} rolled ${refusal.damage} bonus damage against <strong>${esc(target.name)}</strong>: ${DAMAGE_REFUSED_TEXT}. ${refundWording(refunded)} The rolled damage is kept; a retry reuses it.</p>${heldOperationClearButtonHtml(actor, 'channelAggression')}`, { targetActorId: target.id, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
     return { refused: true, adjudicationRequired: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null, targetActorId: target.id, rolledDamage: refusal.damage };
   }
 
