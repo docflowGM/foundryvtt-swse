@@ -44416,10 +44416,10 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "amend-39-hit-consumers-null.test.mjs",
      "equipment-e4c1-wp5-c2-attack-integrity.test.mjs",
      "equipment-e4c1-wp5-c3-trust-boundaries.test.mjs",
-     "feat-b2c-attack-option-fields.test.mjs",
-     "feat-tags-pass2-owner-adjudication.test.mjs"
+     "feat-b2c-attack-option-fields.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
