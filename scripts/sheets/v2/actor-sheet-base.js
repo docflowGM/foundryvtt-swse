@@ -1,5 +1,7 @@
 import { attackStandardCoveredByCharge } from "/systems/foundryvtt-swse/scripts/engine/feats/core-attack-option-action-economy.js";
 import { RenderAssertions } from "/systems/foundryvtt-swse/scripts/core/render-assertions.js";
+import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
+import { CharacterResetService } from "/systems/foundryvtt-swse/scripts/engine/progression/reset/character-reset-service.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { SentinelSheetGuardrails } from "/systems/foundryvtt-swse/scripts/governance/sentinel/sentinel-sheet-guardrails.js";
@@ -548,8 +550,37 @@ export class SWSEV2ActorSheetBase extends
       }, { signal });
     });
 
-    // FC-143 / WP-13: the destructive Reset Character entry point is retired until
-    // transaction recovery exists (owner decision D2). No replacement workflow here.
+    // FC-143: the ONLY Reset entry point is CharacterResetService, gated by the world setting
+    // `characterResetEnabled` (default OFF). The old in-sheet delete-then-update method stays retired.
+    root.querySelectorAll('[data-action="request-character-reset"]').forEach(el => {
+      el.addEventListener('click', async (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const confirmed = await SWSEDialogV2.confirm({
+          title: 'Reset Character',
+          content: `<p>Reset <strong>${foundry.utils.escapeHTML?.(this.actor.name) ?? 'this character'}</strong> to an uncompleted character? Items, progression, skills and attributes are removed. Credits and XP are kept. A snapshot is saved first, and an interrupted reset can be finished or undone from the sheet.</p>`,
+          yes: () => true, no: () => false, defaultYes: false
+        });
+        const r = await CharacterResetService.requestReset(this.actor, { user: game.user, confirmed: confirmed === true });
+        if (r.status === 'COMPLETE') {
+          await this.setSurface('chargen', { source: 'reset', skipIntro: false });
+          await this.requestSurfaceRender({ reason: 'character-reset', surfaceId: 'chargen' });
+          ui.notifications?.info?.(`${this.actor.name} has been reset.`);
+        } else if (r.status !== 'CANCELLED') {
+          ui.notifications?.warn?.(`Reset did not finish (${r.status}). ${r.error ?? ''} Use "Finish interrupted reset" or "Undo interrupted reset".`);
+          await this.requestSurfaceRender({ reason: 'character-reset-pending', surfaceId: this._shellSurface ?? 'sheet' });
+        }
+      }, { signal });
+    });
+    root.querySelectorAll('[data-action="reconcile-character-reset"]').forEach(el => {
+      el.addEventListener('click', async (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const r = await CharacterResetService.reconcileReset(this.actor, { decision: el.dataset.decision, user: game.user });
+        ui.notifications?.[r.status === 'COMPLETE' || r.status === 'RESTORED' ? 'info' : 'warn']?.(`Reset reconcile: ${r.status}${r.conflicts?.length ? ` (${r.conflicts.length} conflicts need the GM)` : ''}`);
+        await this.requestSurfaceRender({ reason: 'character-reset-reconcile', surfaceId: this._shellSurface ?? 'sheet' });
+      }, { signal });
+    });
 
     root.querySelectorAll('[data-shell-action="open-home"]').forEach(el => {
       el.addEventListener('click', async (ev) => {

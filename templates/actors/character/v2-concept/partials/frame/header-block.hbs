@@ -87,6 +87,11 @@
         <button type="button" data-action="open-validation-report" class="swse-concept-btn swse-concept-btn--alert" title="{{conceptLayout.validationIndicator.title}}" aria-label="{{conceptLayout.validationIndicator.title}}">!{{#if conceptLayout.validationIndicator.count}}<span class="swse-concept-btn__count">{{conceptLayout.validationIndicator.count}}</span>{{/if}}</button>
       {{/if}}
       <button type="button" data-action="toggle-help-mode" class="swse-concept-btn swse-concept-btn--help" title="{{helpLevelDescription}}">{{helpLevelLabel}}</button>
+      {{#if characterReset.canRequest}}<button type="button" data-action="request-character-reset" class="swse-concept-btn swse-concept-btn--danger" title="Reset this character (snapshot first; recoverable if interrupted)">Reset</button>{{/if}}
+      {{#if characterReset.pending}}
+        <button type="button" data-action="reconcile-character-reset" data-decision="resume" class="swse-concept-btn swse-concept-btn--alert" title="A character reset was interrupted. Finish it.">Finish interrupted reset</button>
+        <button type="button" data-action="reconcile-character-reset" data-decision="restore" class="swse-concept-btn swse-concept-btn--alert" title="A character reset was interrupted. Put back what it removed.">Undo interrupted reset</button>
+      {{/if}}
     </div>
   </div>
 
