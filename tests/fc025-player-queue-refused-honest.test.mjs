@@ -32,3 +32,20 @@ const actor = { id: 'a1', name: 'Hero', items: { get: () => ({ name: 'Old Blaste
   assert.deepEqual([bad.ok, bad.error], [false, GM_REQUEST_NOT_DELIVERED]); assert.equal(notes.length, 0, 'notify:false leaves telling the player to the caller');
 }
 console.log('fc025-player-queue-refused-honest: ok');
+
+globalThis.foundry.applications ??= {};
+globalThis.foundry.applications.api ??= { ApplicationV2: class {}, HandlebarsApplicationMixin: B => class extends B {}, DialogV2: class {} };
+globalThis.foundry.utils ??= {};
+globalThis.foundry.utils.deepClone ??= v => JSON.parse(JSON.stringify(v));
+globalThis.foundry.utils.randomID ??= () => Math.random().toString(36).slice(2, 10);
+// store checkout: the approval-request submit that checkout() calls for approval-gated cart lines
+{
+  const { submitStoreItemApprovalRequest } = await import('/systems/foundryvtt-swse/scripts/apps/store/store-checkout.js');
+  notes.length = 0; hookFired = false;
+  const r = await submitStoreItemApprovalRequest(actor, [{ name: 'Heavy Repeater', finalCost: 5000, cost: 5000 }]);
+  assert.equal(r.success, false);
+  assert.match(r.error, /could not reach the GM/); assert.match(r.error, /Nothing was spent or changed/); assert.match(r.error, /ask your GM/);
+  assert.equal(hookFired, false, 'no swseStoreApprovalRequested for a request nobody received');
+  assert.equal(notes.length, 0, 'the caller shows r.error once; the guard stays quiet here so the player is not told twice');
+}
+console.log('fc025 store-checkout approval: ok');

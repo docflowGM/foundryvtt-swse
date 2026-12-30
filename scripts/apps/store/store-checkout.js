@@ -800,7 +800,7 @@ function removeApprovedRequestEntriesFromCart(cart = {}, entries = []) {
     }
 }
 
-async function submitStoreItemApprovalRequest(actor, approvalItems = []) {
+export async function submitStoreItemApprovalRequest(actor, approvalItems = []) {
     if (!actor || !approvalItems.length) {
         return { success: false, error: 'No approval items were supplied.' };
     }
