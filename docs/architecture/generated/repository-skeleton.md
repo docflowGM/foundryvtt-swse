@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `cc7861c8bb0b831f66da9c8eeff3796cbfb11d8556cf5972407c1b0ca100904e`
-- Tracked files: **9048**; directories: **694**; graph nodes: **8817**; graph edges: **32308**
+- Source tree digest: `08ade656d8155c74efbb8c2fe91ca11f67a6ed9143b22b40672439cb567843e7`
+- Tracked files: **9050**; directories: **694**; graph nodes: **8819**; graph edges: **32343**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2290 |
+| `scripts` | 2289 |
 | `docs` | 1755 |
-| `tests` | 1435 |
+| `tests` | 1438 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -32,14 +32,14 @@
 
 | Domain | Files |
 |---|---:|
-| vehicles | 790 |
 | feats | 789 |
+| vehicles | 787 |
 | progression | 617 |
 | mentor-suggestion | 561 |
 | combat | 490 |
 | droids | 479 |
 | talents | 467 |
-| ui-shell | 451 |
+| ui-shell | 452 |
 | equipment | 397 |
 | force | 357 |
 | npc-followers | 352 |
@@ -48,8 +48,8 @@
 | not-in-census | 231 |
 | actor-core | 228 |
 | galactic-profiles | 212 |
-| store-economy | 204 |
-| documentation | 191 |
+| store-economy | 205 |
+| documentation | 192 |
 | games | 186 |
 | customization | 181 |
 | skills | 142 |
@@ -57,7 +57,7 @@
 | abilities-effects | 130 |
 | infrastructure | 119 |
 | assets | 110 |
-| holonet | 95 |
+| holonet | 97 |
 | governance | 93 |
 | compendium-packs | 77 |
 | data-registries | 75 |
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2290)
+scripts/  (2289)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -374,7 +374,7 @@ scripts/  (2290)
   talents/  (2)
   theme/  (2)
   tools/  (5)
-  ui/  (123)
+  ui/  (122)
     chat/  (3)
     combat/  (4)
     concept-parity/  (1)
@@ -383,7 +383,7 @@ scripts/  (2290)
     dragdrop/  (1)
     holonet/  (1)
     repair/  (1)
-    shell/  (83)
+    shell/  (82)
     text/  (2)
     theme/  (2)
     utils/  (3)
@@ -469,7 +469,7 @@ templates/  (516)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1435)
+tests/  (1438)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
