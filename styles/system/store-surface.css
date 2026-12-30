@@ -4156,3 +4156,28 @@ form.swse-character-sheet-form-root .swse-sheet-v2-shell--surface-store .swse-st
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+/* Cart view: rows scroll inside the list; summary + Clear/Proceed actions stay pinned at the bottom of the pane
+   (previously the list overflowed visibly and the actions floated over the rows). */
+.swse-shell-surface--store .swse-store-surface__pane-cart {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px;
+  overflow: hidden !important;
+}
+
+.swse-shell-surface--store .swse-store-surface__pane-cart .swse-store-surface__cart-list {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+}
+
+.swse-shell-surface--store .swse-store-surface__pane-cart .swse-store-surface__cart-row {
+  flex: 0 0 auto;
+}
+
+.swse-shell-surface--store .swse-store-surface__pane-cart .swse-store-surface__cart-summary {
+  flex: 0 0 auto;
+}
