@@ -90,9 +90,10 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
   const searchEl = $('[data-eqw-search]');
   const rowName = (id) => $(`[data-eqw-row="${CSS.escape(id)}"] strong`)?.childNodes?.[0]?.textContent?.trim() ?? id;
   const catOf = (id) => $(`[data-eqw-row="${CSS.escape(id)}"]`)?.dataset.eqwCat ?? null;
-  // Posture changes run only on a GM client (equipment-state coordinator); other viewers see the outcome but get no control that must fail.
-  const canAct = globalThis.game?.user?.isGM === true;
-  const GM_ONLY = 'Drawing and stowing are carried out by the GM.';
+  // Posture changes run on a GM client or for the authenticated OWNER of the actor (FC-002, equipment-state coordinator); other viewers (observers,
+  // limited) see the outcome but get no control that must fail.
+  const canAct = globalThis.game?.user?.isGM === true || actor.isOwner === true;
+  const GM_ONLY = 'Only the owner of this character or a GM can draw and stow its weapons.';
   if (!canAct) $$('[data-action="toggle-weapon-readiness"], [data-action="draw-and-ignite-lightsaber"]').forEach((b) => { b.disabled = true; b.title = GM_ONLY; });
   const usableSlots = () => $$('[data-eqw-slot]').filter((b) => b.getAttribute('aria-disabled') !== 'true').map((b) => b.dataset.eqwSlot);
   const assess = (itemId, slotId) => assessHand(actor, itemId, slotId, usableSlots().filter((x) => x !== slotId));

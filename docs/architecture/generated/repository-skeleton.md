@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `6d38adf540fe894d5de49a45af13f5303b0f238beaaaaafcdeafac32d8b67e71`
-- Tracked files: **9081**; directories: **696**; graph nodes: **8850**; graph edges: **32520**
+- Source tree digest: `6304fcc01e8908b18280ea904d8842c75567cba2d334676c538a1ef10e99ab16`
+- Tracked files: **9091**; directories: **697**; graph nodes: **8860**; graph edges: **32554**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2291 |
-| `docs` | 1763 |
-| `tests` | 1459 |
+| `scripts` | 2292 |
+| `docs` | 1769 |
+| `tests` | 1462 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 628 |
@@ -40,7 +40,7 @@
 | droids | 481 |
 | talents | 467 |
 | ui-shell | 456 |
-| equipment | 400 |
+| equipment | 401 |
 | force | 357 |
 | npc-followers | 356 |
 | dev-tooling | 323 |
@@ -48,8 +48,8 @@
 | not-in-census | 231 |
 | actor-core | 229 |
 | galactic-profiles | 212 |
-| store-economy | 203 |
-| documentation | 195 |
+| store-economy | 206 |
+| documentation | 201 |
 | games | 186 |
 | customization | 182 |
 | skills | 142 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1763)
+docs/  (1769)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1488)
+  audits/  (1494)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -177,7 +177,7 @@ docs/  (1763)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
-    post-1294/  (13)
+    post-1294/  (19)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     species-less-actor-repair/  (2)
@@ -206,7 +206,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2291)
+scripts/  (2292)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -261,7 +261,7 @@ scripts/  (2291)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (884)
+  engine/  (885)
     HP/  (3)
     abilities/  (37)
     actions/  (6)
@@ -308,7 +308,7 @@ scripts/  (2291)
     skill-challenges/  (8)
     skills/  (17)
     species/  (5)
-    store/  (30)
+    store/  (31)
     suggestion/  (121)
     system/  (1)
     talent/  (17)
@@ -471,7 +471,7 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1459)
+tests/  (1462)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

@@ -108,7 +108,7 @@ ok('placement submits through InventoryEngine.requestWeaponPosture: non-GM refus
 // 5. fail-closed notices come from the authorities
 {
   const vm = vmOf(actor, { isGM: false });
-  assert.ok(vm.notices.some((x) => /GM client/.test(x.text)), 'players are told draw/stow is executed on a GM client');
+  assert.ok(vm.notices.some((x) => /owner of this character or a GM/.test(x.text)), 'non-owner viewers are told who can draw/stow');
   const none = buildEquipmentWorkspace(mkActor([]), { groups: [], readiness: { state: null }, isGM: true });
   assert.equal(none.available, false); assert.equal(none.slots.length, 0); assert.ok(none.notices.length);
 }

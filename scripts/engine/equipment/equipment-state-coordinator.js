@@ -1,5 +1,5 @@
 /**
- * Equipment state coordinator -- GM-LOCAL EXECUTION FOUNDATION (E4-C1 WP3-A, NOT CONVERGED).
+ * Equipment state coordinator -- LOCAL EXECUTION FOUNDATION (E4-C1 WP3-A; owner context FC-002; NOT CONVERGED).
  *
  * The one writer of `system.weaponPosture`, `system.weaponOccupancy` and the posture-relevant grip choice (`flags.foundryvtt-swse.fireState.wielded`).
  * Callers submit an INTENT (stow / equip / ready with EXPLICIT appendages and grip); they never submit field updates. The coordinator creates no
@@ -7,10 +7,12 @@
  * the draw/holster action cost from resolveActionCost(), the spend from ActionEconomyConsumption. It never stows, selects hands or reassigns a
  * weapon on its own; a conflict or a missing choice is reported and nothing is written.
  *
- * Execution authority (WP3-A): ONLY an explicitly authorized local GM execution context (GM_LOCAL_CONTEXT, with `game.user.isGM`). There is no
- * player request route, no socket handler and no fallback: without that context the outcome is NO_AUTHORITATIVE_EXECUTOR / REJECTED_NOT_GM. A
- * request carries no requester identity (unsupported fields are refused). Independent GM tabs and direct document edits remain possible sources
- * of races that this module can detect after the fact but cannot prevent; per-actor serialization is process-local.
+ * Execution authority: an explicit LOCAL context only. GM_LOCAL_CONTEXT needs `game.user.isGM`. OWNER_LOCAL_CONTEXT (FC-002) lets a non-GM
+ * client change posture of weapons on an actor the authenticated `game.user` OWNS (the actor must grant that user OWNER permission; Foundry also
+ * enforces ownership on every document write). Without a context the outcome is NO_AUTHORITATIVE_EXECUTOR; a GM context on a non-GM client is
+ * REJECTED_NOT_GM; an owner context for a non-owner is REJECTED_NOT_OWNER. A request carries no requester identity (unsupported fields are
+ * refused) and there is no socket handler. Journal reconciliation and recovery stay GM-only. Independent clients and direct document edits remain
+ * possible sources of races that this module can detect after the fact but cannot prevent; per-actor serialization is process-local.
  *
  * Pipeline (one actor at a time, FIFO): read -> resolve -> plan (hypothetical overlay through the SAME reader) -> require confirmation (the
  * caller echoes the plan digest) -> re-read and reject a changed plan (STALE_STATE) -> validate the exact field changes -> journal PREPARED ->
@@ -32,6 +34,12 @@ import { readFireState, planWielding } from '/systems/foundryvtt-swse/scripts/en
 
 /** The explicit local GM execution context. A request is executed only when this exact object is supplied. */
 export const GM_LOCAL_CONTEXT = Object.freeze({ kind: 'gm-local-execution', remote: false });
+/**
+ * FC-002: the owner-local execution context. A non-GM user may change posture of weapons on an actor they OWN, from their own client. Identity is
+ * never taken from the request: the user is Foundry's authenticated `game.user` (Foundry also enforces document ownership on every write), and
+ * the actor must grant that user OWNER permission. Journal reconciliation and recovery stay GM-only.
+ */
+export const OWNER_LOCAL_CONTEXT = Object.freeze({ kind: 'owner-local-execution', remote: false });
 export const INTENT_TYPES = Object.freeze(['stow', 'equip', 'ready', 'ready-ignite']);
 export const GRIPS = Object.freeze(['one-handed', 'two-handed']);
 /** Field paths the coordinator may write on a weapon Item. Nothing else is ever sent. */
@@ -59,6 +67,7 @@ export const OUTCOME = Object.freeze({
   DEFERRED_RULES_REVIEW: 'DEFERRED_RULES_REVIEW',
   REJECTED_PRECONDITION: 'REJECTED_PRECONDITION',
   REJECTED_NOT_GM: 'REJECTED_NOT_GM',
+  REJECTED_NOT_OWNER: 'REJECTED_NOT_OWNER',
   NO_AUTHORITATIVE_EXECUTOR: 'NO_AUTHORITATIVE_EXECUTOR',
   STALE_STATE: 'STALE_STATE',
   UNRESOLVED_TRANSACTION: 'UNRESOLVED_TRANSACTION',
@@ -191,7 +200,7 @@ async function defaultIsLightsaber(item) {
 function readDeps(deps) {
   if (deps === undefined || deps === null) return {};
   if (!isPlain(deps)) throw new EquipmentIntentError('INVALID_DEPS', 'deps must be an object');
-  for (const k of ['writeItems', 'writeJournal', 'writeRecovery', 'resolveActionCost', 'spendAction', 'spendMarkerPresent', 'isLightsaber', 'resolveCombinedDrawIgnite', 'resolveBladeColor', 'isGm', 'loadSpecies', 'readOwnedPaths', 'now', 'currentUserId']) {
+  for (const k of ['writeItems', 'writeJournal', 'writeRecovery', 'resolveActionCost', 'spendAction', 'spendMarkerPresent', 'isLightsaber', 'resolveCombinedDrawIgnite', 'resolveBladeColor', 'isGm', 'currentUser', 'loadSpecies', 'readOwnedPaths', 'now', 'currentUserId']) {
     if (deps[k] !== undefined && typeof deps[k] !== 'function') throw new EquipmentIntentError('INVALID_DEPS', `deps.${k} must be a function`);
   }
   if (deps.ledger !== undefined && !(deps.ledger instanceof Map)) throw new EquipmentIntentError('INVALID_DEPS', 'deps.ledger must be a Map');
@@ -445,13 +454,35 @@ export async function executeEquipmentIntent(actor, request, options = {}, deps)
   const intentDigest = fingerprintIntent({ schema: 1, actorId: actor.id ?? null, intent });
   const ctx = { requestId: request.requestId, intentDigest };
 
-  // authority: explicit local GM context only; no player route, no fallback
-  if (options.context !== GM_LOCAL_CONTEXT) return outcomeOf(OUTCOME.NO_AUTHORITATIVE_EXECUTOR, ctx, { issues: [issue('no-authoritative-executor', 'blocking', 'Equipment-state changes run only in an explicitly authorized local GM execution context. There is no player-originated route and no owner fallback.')] });
-  const isGm = d.isGm ? d.isGm() : globalThis.game?.user?.isGM === true;
-  if (!isGm) return outcomeOf(OUTCOME.REJECTED_NOT_GM, ctx, { issues: [issue('not-a-gm', 'blocking', 'The local user is not a GM; nothing is executed.')] });
+  // authority: an explicit local context only. GM_LOCAL_CONTEXT needs a GM client; OWNER_LOCAL_CONTEXT (FC-002) needs the authenticated local
+  // user to own this actor. Neither accepts identity from the request, and there is no remote route here.
+  if (options.context === OWNER_LOCAL_CONTEXT) {
+    const denied = ownerDenial(actor, d);
+    if (denied) return outcomeOf(OUTCOME.REJECTED_NOT_OWNER, ctx, { issues: [issue('not-the-owner', 'blocking', denied)] });
+  } else {
+    if (options.context !== GM_LOCAL_CONTEXT) return outcomeOf(OUTCOME.NO_AUTHORITATIVE_EXECUTOR, ctx, { issues: [issue('no-authoritative-executor', 'blocking', 'Equipment-state changes run only in an explicitly authorized local execution context (GM or the actor owner). Requester identity is never accepted from a request.')] });
+    const isGm = d.isGm ? d.isGm() : globalThis.game?.user?.isGM === true;
+    if (!isGm) return outcomeOf(OUTCOME.REJECTED_NOT_GM, ctx, { issues: [issue('not-a-gm', 'blocking', 'The local user is not a GM; nothing is executed.')] });
+  }
 
   const ledger = d.ledger ?? defaultLedger;
   return enqueue(actor.id, () => runExecution(actor, request, intent, ctx, ledger, d));
+}
+
+/**
+ * FC-002: why the local user may NOT act as owner of this actor, or null. The user is the authenticated `game.user` (a test may inject
+ * `deps.currentUser`); an actor that does not grant that user OWNER permission is refused. A GM is not special-cased here (use GM_LOCAL_CONTEXT).
+ */
+function ownerDenial(actor, deps) {
+  let user = null;
+  try { user = deps.currentUser ? deps.currentUser() : globalThis.game?.user ?? null; } catch { user = null; }
+  if (!user || !nonEmpty(user.id)) return 'There is no authenticated local user; nothing is executed.';
+  let owns = false;
+  try {
+    if (typeof actor.testUserPermission === 'function') owns = actor.testUserPermission(user, 'OWNER') === true;
+    else owns = Number(actor.ownership?.[user.id] ?? actor.ownership?.default) >= 3;
+  } catch { owns = false; }
+  return owns ? null : 'The local user does not own this actor; nothing is executed.';
 }
 
 async function runExecution(actor, request, intent, ctx, ledger, deps) {
@@ -751,4 +782,4 @@ async function runReconcile(actor, requestId, options, deps, base) {
   return deepFreeze({ ...base, status: RECONCILE_STATUS.RECONCILED, phaseBefore: entry.phase, phaseAfter, resolved: phaseAfter === TXN_PHASE.FINALIZED || phaseAfter === TXN_PHASE.NOT_APPLIED, evidence, ...(compensation ? { compensation: note.compensation } : {}) });
 }
 
-export default { IGNITE_PATHS, planEquipmentIntent, executeEquipmentIntent, inspectEquipmentTransaction, diagnoseEquipmentJournal, recoverEquipmentJournal, reconcileEquipmentTransaction, RECONCILE_STATUS, RECONCILE_RESOLUTIONS, validateIntent, GM_LOCAL_CONTEXT, OUTCOME, OWNED_PATHS, INTENT_TYPES, GRIPS, EquipmentIntentError, DEFERRED_DECISION_ID };
+export default { OWNER_LOCAL_CONTEXT, IGNITE_PATHS, planEquipmentIntent, executeEquipmentIntent, inspectEquipmentTransaction, diagnoseEquipmentJournal, recoverEquipmentJournal, reconcileEquipmentTransaction, RECONCILE_STATUS, RECONCILE_RESOLUTIONS, validateIntent, GM_LOCAL_CONTEXT, OUTCOME, OWNED_PATHS, INTENT_TYPES, GRIPS, EquipmentIntentError, DEFERRED_DECISION_ID };

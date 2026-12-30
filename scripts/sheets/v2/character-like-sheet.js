@@ -3163,7 +3163,7 @@ const forcePoints = [];
 
       try {
         const weapon = this.actor.items.get(itemId);
-        if (!weapon || this._warnAttackBlocked(weapon)) return;
+        if (!weapon || await this._attackBlockedAfterDraw(weapon)) return;
 
         await this._runCanonicalAttackWithPreroll(weapon, {
           customModifier: 0,
@@ -4108,7 +4108,7 @@ const forcePoints = [];
           || weapon.system?.damage
           || weapon.system?.damageFormula
           || weapon.system?.weapon?.damage);
-        if (!isRollableWeapon || this._warnAttackBlocked(weapon)) return;
+        if (!isRollableWeapon || await this._attackBlockedAfterDraw(weapon)) return;
 
         await this._runCanonicalAttackWithPreroll(weapon, {
           source: "combat-tab",
@@ -7650,6 +7650,26 @@ const forcePoints = [];
   /* ============================================================
      DROP HANDLING (TAB-AGNOSTIC)
   ============================================================ */
+
+  /**
+   * FC-002: the attack entry guard. A ready weapon passes. A cleanly stowed one is drawn first (the Draw button's route, with the hand/grip choice
+   * dialog), and the attack continues only if the weapon is VERIFIED ready afterwards; otherwise the player is told why and nothing is rolled.
+   * @returns {Promise<boolean>} true when the attack must NOT proceed
+   */
+  async _attackBlockedAfterDraw(weapon) {
+    if (!this._warnAttackBlockedQuiet(weapon)) return false;
+    if (!weapon || this.actor?.items?.get?.(weapon.id) !== weapon) return this._warnAttackBlocked(weapon);
+    const itemId = weapon.id;
+    const result = await requestWithPostureChoices(weapon, () => InventoryEngine.readyForAttack(this.actor, itemId), (choice) => InventoryEngine.readyForAttack(this.actor, itemId, choice));
+    if (result?.cancelled) return true;
+    if (result?.ok && result.readyForAttack) { await this.requestSurfaceRender?.({ reason: "weapon-readiness-change" }); return false; }
+    ui?.notifications?.warn?.(`${weapon.name} cannot attack: ${result?.message ?? "it is not ready"}.`);
+    return true;
+  }
+
+  _warnAttackBlockedQuiet(weapon) {
+    return !!describeAttackBlock(this.actor, weapon);
+  }
 
   /** Say why a weapon cannot attack BEFORE the roll dialog opens. Advice only: the attack gate re-checks at execution. */
   _warnAttackBlocked(weapon) {
