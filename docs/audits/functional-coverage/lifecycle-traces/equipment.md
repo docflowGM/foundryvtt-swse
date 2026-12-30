@@ -20,7 +20,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Hand choice cancel writes nothing (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 16 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 17 test files run its authority, 3 only read its source |
 | Still open | NPC and droid refused for everyone. |
 | Findings | FC-002, FC-024, FC-028 |
 
@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 16 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 17 test files run its authority, 3 only read its source |
 | Still open | Draw is refused for players. |
 | Findings | FC-002 |
 
