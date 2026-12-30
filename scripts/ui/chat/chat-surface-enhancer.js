@@ -11,6 +11,7 @@
 import { TooltipRegistry } from "/systems/foundryvtt-swse/scripts/ui/discovery/tooltip-registry.js";
 import { AbilityWordHighlighter } from "/systems/foundryvtt-swse/scripts/ui/text/ability-word-highlighter.js";
 import { SignedNumberHighlighter } from "/systems/foundryvtt-swse/scripts/ui/text/signed-number-highlighter.js";
+import { declaredWeaponDamageType, UNTYPED_WEAPON_NOTICE } from "/systems/foundryvtt-swse/scripts/utils/weapon-damage-type-declared.js";
 import { SWSEChatEventBridge } from "/systems/foundryvtt-swse/scripts/ui/chat/chat-event-bridge.js";
 
 export const SWSE_CHAT_SURFACE_SELECTOR = [
@@ -243,6 +244,21 @@ function hideUnauthorizedReactionStrips(surface) {
   }
 }
 
+/** Attack card note (read-only): a hit whose weapon declares no damage type will resolve as 'normal' (an energy shield will not stop it). */
+export function annotateUntypedWeaponAttackCard(surface) {
+  const button = surface?.querySelector?.('.swse-roll-damage-btn[data-attacker][data-weapon]');
+  if (!button || surface.dataset?.swseUntypedChecked === 'true') return false;
+  surface.dataset.swseUntypedChecked = 'true';
+  const weapon = globalThis.game?.actors?.get?.(button.dataset.attacker)?.items?.get?.(button.dataset.weapon);
+  if (!weapon || declaredWeaponDamageType(weapon)) return false;
+  const note = globalThis.document?.createElement?.('div');
+  if (!note) return false;
+  note.className = 'swse-untyped-weapon-note';
+  note.textContent = UNTYPED_WEAPON_NOTICE;
+  button.before?.(note);
+  return true;
+}
+
 export function enhanceSWSEChatMessage(message, html) {
   const root = normalizeRoot(html);
   if (!root) return false;
@@ -270,6 +286,7 @@ export function enhanceSWSEChatMessage(message, html) {
     try { TooltipRegistry.bind(surface); } catch (err) { console.warn('[SWSE Chat] Tooltip binding failed', err); }
     try { bindRollCardToggle(surface); } catch (err) { console.warn('[SWSE Chat] Roll card toggle binding failed', err); }
     try { bindHolonetKeyboard(surface); } catch (err) { console.warn('[SWSE Chat] Holonet keyboard binding failed', err); }
+    try { annotateUntypedWeaponAttackCard(surface); } catch (err) { console.warn('[SWSE Chat] Untyped weapon note failed', err); }
     try { hideUnauthorizedReactionStrips(surface); } catch (err) { console.warn('[SWSE Chat] Reaction visibility binding failed', err); }
   }
 

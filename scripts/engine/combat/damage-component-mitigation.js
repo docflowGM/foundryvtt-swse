@@ -14,6 +14,8 @@ import { expandDamageTypeAliases, uniqueDamageTypes, DamageTypeRules } from "/sy
 
 /** FC-083 (SH-3): a personal energy shield stops only damage the canonical normalizer declares energy; sonic counts as energy (KOTOR CG). */
 const PERSONAL_SHIELD_QUALIFYING = new Set(['energy', 'sonic']);
+const UNTYPED_DAMAGE_KEY = 'normal';
+export const UNTYPED_DAMAGE_REASON = 'damage-type-missing';
 
 /**
  * Split incoming damage for a PERSONAL shield into the qualifying (energy/sonic) and bypassing parts using each component's DECLARED type only
@@ -42,9 +44,15 @@ export function classifyPersonalShieldDamage(damage, context = {}) {
   let qualifying = 0;
   for (const p of parts) {
     if (p.amount <= 0) continue;
-    if (!p.types.length || p.legacy) return { separable: false, reason: 'mixed-or-unclassified-damage', qualifying: 0, bypassed: damage };
-    const q = p.types.filter((t) => PERSONAL_SHIELD_QUALIFYING.has(t)).length;
-    if (q === p.types.length) qualifying += p.amount;
+    // D1 (Doc 2026-12-30): a MISSING damage type must not silently bypass an active shield. 'normal' is the normalizer's key for "no type" (its
+    // 'untyped' alias; it is not one of the canonical damage types), so a component whose only type is the sentinel declared nothing. It is not
+    // separable and stops for GM adjudication: nothing is settled, no source rule is applied. The source rules do not say how an untyped hit
+    // meets a shield (swse-rules-decisions-pending.md); only refuse-to-settle is implemented.
+    // A component that carries the no-type key at all (alone, or beside names/groups the normalizer passed through) declared nothing usable.
+    if (!p.types.length || p.types.includes(UNTYPED_DAMAGE_KEY) || p.legacy) return { separable: false, reason: UNTYPED_DAMAGE_REASON, qualifying: 0, bypassed: damage };
+    const declared = p.types;
+    const q = declared.filter((t) => PERSONAL_SHIELD_QUALIFYING.has(t)).length;
+    if (q === declared.length) qualifying += p.amount;
     else if (q > 0) return { separable: false, reason: 'mixed-or-unclassified-damage', qualifying: 0, bypassed: damage };
   }
   return { separable: true, qualifying, bypassed: damage - qualifying };

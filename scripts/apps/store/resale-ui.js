@@ -45,7 +45,7 @@ export async function initiateResale(item, actor, { attempt = 0 } = {}) {
     const go = await confirm('No automatic value', `<h3>${esc(item.name)}</h3><p>${why}</p><p>You can ask the GM to appraise it. Nothing is sold until the GM sets an offer and approves.</p>`);
     if (!go) return;
     const queued = await ResaleService.requestItemSale({ actor, itemId: item.id, quantity, quote });
-    ui.notifications[queued.success ? 'info' : 'warn'](queued.success ? `${item.name} was sent to the GM for appraisal.` : `${item.name} is already awaiting GM review.`);
+    if (queued.error !== 'gm-unreachable') ui.notifications[queued.success ? 'info' : 'warn'](queued.success ? `${item.name} was sent to the GM for appraisal.` : `${item.name} is already awaiting GM review.`);
     return;
   }
 
@@ -57,7 +57,7 @@ export async function initiateResale(item, actor, { attempt = 0 } = {}) {
 
   if (!auto.allowed) {
     const queued = await ResaleService.requestItemSale({ actor, itemId: item.id, quantity, quote });
-    ui.notifications[queued.success ? 'info' : 'warn'](queued.success ? `${item.name} was sent to the GM for approval at ${q.payout.toLocaleString()} credits.` : `${item.name} is already awaiting GM review.`);
+    if (queued.error !== 'gm-unreachable') ui.notifications[queued.success ? 'info' : 'warn'](queued.success ? `${item.name} was sent to the GM for approval at ${q.payout.toLocaleString()} credits.` : `${item.name} is already awaiting GM review.`);
     return;
   }
   const result = await ResaleService.executeAutomaticSale({ actor, itemId: item.id, quantity, shownQuote: q });
@@ -78,5 +78,6 @@ export async function initiateAssetResale(assetActor, ownerActor) {
   if (!go) return;
   const queued = await ResaleService.requestAssetSale({ ownerActor, assetActorId: assetActor.id });
   if (queued.success) ui.notifications.info(`${assetActor.name} was sent to the GM for appraisal.`);
+  else if (queued.error === 'gm-unreachable') { /* the write guard already told the player the request did not reach the GM */ }
   else ui.notifications.warn(queued.error === 'already-pending' ? `${assetActor.name} is already awaiting GM review.` : `${assetActor.name} cannot be sold: ${queued.error}`);
 }

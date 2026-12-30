@@ -5,6 +5,7 @@ import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/co
 import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.js";
 import { SWSEInitiative } from "/systems/foundryvtt-swse/scripts/engine/combat/SWSEInitiative.js";
 import { DamageEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-engine.js";
+import { resolveDamagePacketType } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-packet-builder.js";
 import { ThresholdEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/threshold-engine.js";
 import { ScaleEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/scale-engine.js";
 import { SubsystemEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/starship/subsystem-engine.js";
@@ -301,7 +302,13 @@ export class CombatEngine {
     damage = preDamageContext.damage; // Allow hooks to modify damage
 
     /* HP */
-    const damageResult = await DamageEngine.applyDamage(target, damage);
+    // P5C-RATCHET-AMEND-43: the weapon's damage type travels to the damage authority through the same resolver the chat Apply Damage path uses
+    // (resolveDamagePacketType), so a personal shield (energy only) and every other type-gated mitigation engage on this path too. No type found
+    // resolves to 'normal' (the no-type key) and is reported (damageTypeResolved:false) rather than guessed. D1 (Doc 2026-12-30): the no-type key never bypasses an active personal shield; the mitigation layer refuses it for GM adjudication (this branch below), and the refusal result carries damageTypeResolved too.
+    const weaponCombatDamageType = weapon.system.combat?.damageType;
+    const resolvedDamageType = resolveDamagePacketType({ weapon, options: { ...options, damageType: options.damageType ?? weaponCombatDamageType } });
+    const damageTypeResolved = !!(options.damageType ?? weaponCombatDamageType ?? weapon.system.damageType ?? weapon.system.damage?.type ?? weapon.system.damageTypes) || resolvedDamageType !== 'normal';
+    const damageResult = await DamageEngine.applyDamage(target, damage, { damageType: resolvedDamageType });
 
     /* Owner correction 2026-12-30 (AMEND-28): refused / blocked / adjudication-required damage SETTLES NOTHING.
        No threshold on raw damage, no condition-track shift, no poison riders, no vehicle subsystem escalation,
@@ -324,6 +331,7 @@ export class CombatEngine {
           damageRoll,
           damage,
           damageApplied: 0,
+          damageTypeResolved,
           attacker,
           target,
           weapon
@@ -360,6 +368,8 @@ export class CombatEngine {
       damageRoll,
       damage,
       damageApplied: damageResult,
+      damageType: resolvedDamageType,
+      damageTypeResolved,
       threshold: thresholdResult,
       context,
       reactions,
