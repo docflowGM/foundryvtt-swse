@@ -20,7 +20,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 4 test files run its authority, 25 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 4 test files run its authority, 26 only read its source |
 | Still open | With no target number the card always says Success. |
 | Findings | FC-046, FC-093 |
 
