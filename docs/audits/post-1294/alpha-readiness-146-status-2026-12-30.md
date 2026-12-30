@@ -2,7 +2,7 @@
 Date: 2026-12-30. **Refreshed against `origin/main` ed434380** (adds #1360, #1361, #1364 on top of 04634f4a; #1375 and earlier already counted). Recheck main again just before play. Docs-only, read-only report: no gameplay code changed, nothing merged.
 
 ## 0. One-page tester card (phone, in play order)
-Doc plays on a real server. Use disposable actors for anything marked D. Not being tested tonight: shields, Aid Another (new), WP-23 gate (leave OFF).
+Doc plays on a real server. Use disposable actors for anything marked D. Not being tested tonight: shields, Aid Another (new), Watch Your Back / expanded flanking (AMEND-45, not built yet), WP-23 gate (leave OFF).
 **Before anyone plays (GM, console F12):** run the T0 snippet in section 3.0. Screenshot the table. Any `false`/wrong status = that fix is NOT installed; skip its test.
 1. **Sheets (T4):** open character, NPC, droid, vehicle; click every tab; no blank tab, no red console error. Minimize works. Type Biography text, reload, text still there.
 2. **Store (T6):** open Store from sheet, sidebar, Token HUD. Always the same Holopad Store. GM sells twice: no crash.
@@ -14,7 +14,8 @@ Doc plays on a real server. Use disposable actors for anything marked D. Not bei
 8. **Level up (T8):** level up a PC and an NPC; cancel midway (warning); drag a class onto a sheet: Level Up opens, level unchanged.
 9. **House rules (T9):** unwired rules are not listed. If autoRemoveOnRest was saved ON, a rest now removes temporary effects.
 10. **D only (T7):** ship ammo and fuel purchase, droid system removal then reload world. Credits drop once, item delivered once, removal stays.
-11. **Safety checks:** WP-23 gate `wp23-settlement-chain` must be false; a job payout pays once per click on the legacy path (known open defect if it repeats; just record).
+11. **Flanking, merged behavior only (#1352, #1353):** as GM, declare a flank on a melee attack: +2 applies once (check the attack card shows it once). As a player, declare your own flank: no +2, and the card says why (waiting for GM confirmation). Attack a Wanderer droid or a Watch-Beast: no flank bonus even with a GM declaration. Do not test Watch Your Back or +4 replacement: AMEND-45 is approved to build but is not merged or installed.
+12. **Safety checks:** WP-23 gate `wp23-settlement-chain` must be false; a job payout pays once per click on the legacy path (known open defect if it repeats; just record).
 Record per failure: what you clicked, expected, what happened, screenshot, console text, build commit.
 
 **Count.** Doc first wrote "135" and then corrected it to **146**. The original audit (`functional-registry.json`, audited commit ffddb35) yields FC-001..FC-146 and every row below is one of those. Total = 146.
@@ -136,6 +137,7 @@ Use disposable actors in a test world. Capture console log, screenshot, chat car
 Needs two authenticated users: T1 variant, T16. Needs disposable actors: T5, T7, T11, T13. Unsafe tonight: enabling the WP-23 gate, player-initiated GM-approval requests (WP-41 not built), trades, game stakes.
 
 ### 3.2 Not in main (do not test)
+AMEND-45 (flanking resolver, Watch Your Back, +4 replacement, pre-roll preview) is owner-approved to build (2026-12-30) but not built or merged; do not report it as installed. Dirty Tactics, Team Effort, Swift Flank and Cantina Brawler stay inactive.
 Personal shields (#1347, #1363, held), weapon damage type (#1381), Aid Another attack side (#1362, #1382, held and excluded tonight), token-less ship fire (#1370), Coup de Grace (#1371), ship HP single source (#1376), healing and chargen house-rule restores (#1377, #1379). Flanking cannot-be-flanked (#1352) and resolver slice 1 (#1353) are merged but have no ledger row. Optional bonus test: a player declares a flank and the GM confirms +2; with no authenticated path there is no +2 and the attack is never blocked; Wanderer droid and Watch-Beast cannot be flanked.
 
 ### 3.3 Merged but never player-tested, in priority order
