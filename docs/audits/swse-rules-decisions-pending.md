@@ -6246,3 +6246,32 @@ Status: OPEN (engineering, protected contract).
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | Blank |
+
+## SW-FREE-OFFTURN-001: Second Wind whose rule-supplied cost is not swift, taken off the character's own turn (registered 2026-12-29, FC-085 / P5C-RATCHET-AMEND-27)
+
+| Field | Record |
+|---|---|
+| Decision ID | SW-FREE-OFFTURN-001 |
+| Rules domain | Second Wind / action economy |
+| Feature | Second Wind when a feat changes its action cost (for example Fast Surge, a free action) |
+| Source | Core Rulebook "Second Wind" (swift action). Fast Surge, REGC p.29 (free action instead of swift), as already encoded in `MetaResourceFeatResolver` |
+| Evidence | The owner's FC-085 ruling (2026-12-29) establishes that a swift action is taken on the character's own turn in combat. It says nothing about a free-action Second Wind |
+| Confirmed behavior | Swift cost: own turn only; the swift action is spent. Free cost: nothing is spent (unchanged) |
+| Unresolved question | May a Second Wind that costs a free action be caught off the character's own turn in combat? |
+| Options | None recorded from a book |
+| Recommended ruling | None |
+| Implementation impact | Only a swift-cost Second Wind is held to the own-turn rule. A free-cost Second Wind keeps its previous behavior (no own-turn check, no spend). No behavior was invented for it |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
+## SW-GMOVERRIDE-001: GM house-rule override of the own-turn restriction on Second Wind (registered 2026-12-29, FC-085 / P5C-RATCHET-AMEND-27)
+
+- Authority: not authorized. The amendment states there is no automatic exception and that a GM house-rule override is not implemented now.
+- Not implemented: the own-turn refusal applies in NONE, LOOSE and STRICT action-economy modes alike. `validateCombat:false` (Force Revive) remains the only bypass, as before.
+- Status: `DEFERRED_RULES_REVIEW` until the owner authorizes a design.
+
+### SW-FREE-OFFTURN-001: RESOLUTION NOTE (appended 2026-12-29; original entry above is preserved)
+- Source (OCR text, section headings only, printed page not yet checked against the PDF): Rebellion Era Campaign Guide, feat Fast Surge: "On your turn, you can catch a second wind as a free action instead of as a swift action."
+- Effect: Fast Surge changes the action cost only; its text keeps the use on the character's own turn. AMEND-27 therefore applies the own-turn check to a free-cost Second Wind as well and spends no action for it. This follows the printed "On your turn" wording, not a new interpretation. Implementing commit: the AMEND-27 branch (claude/wave20r3-amend27).
+- Separate source-backed exceptions NOT built (talent work is paused): Legacy Era Campaign Guide talent Seize the Moment (reaction; an ally takes its second wind immediately as a free action, off the ally's turn) and Knights of the Old Republic Campaign Guide Feeorin Inborn Resilience (Second Wind while unconscious, no action, only when the Feeorin would normally get a turn). Neither has a runtime path in the current code, so AMEND-27 does not break them. Follow-up: SW-EXCEPTIONS-FOLLOWUP-001, status DEFERRED_RULES_REVIEW (design only, no recommended ruling).

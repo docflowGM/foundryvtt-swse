@@ -11,7 +11,9 @@ const { EncumbranceEngine: E } = await import('/systems/foundryvtt-swse/scripts/
 const { RowTransformers } = await import('/systems/foundryvtt-swse/scripts/sheets/v2/context/RowTransformers.js');
 
 let n = 0; const ok = (m) => console.log(`  [${++n}] ${m} OK`);
-const it = (type, system, id = Math.random().toString(36).slice(2)) => ({ id, type, name: id, system });
+// Deterministic ids: random base36 ids (also used as names) could contain the substring 'lbs' by chance and fail the no-'lbs' ledger assertion below.
+let itemSeq = 0;
+const it = (type, system, id = `item-${++itemSeq}`) => ({ id, type, name: id, system });
 const actor = (items, str = 10) => ({ items, type: 'character', system: { attributes: { str: { total: str } }, size: 'medium' } });
 
 // one item / multiple items / quantity

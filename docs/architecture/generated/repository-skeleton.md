@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `8ad988ac84d5f8760e638ecf957d5600e1504bcee1d9461ff3b980ec3f449a13`
-- Tracked files: **9007**; directories: **693**; graph nodes: **8776**; graph edges: **32045**
+- Source tree digest: `da0fb4d1fa2810a994172407b5d2d03b545390d7d7e66e2b764973c14e072909`
+- Tracked files: **9017**; directories: **693**; graph nodes: **8786**; graph edges: **32112**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,13 +9,13 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2280 |
-| `docs` | 1745 |
-| `tests` | 1415 |
+| `scripts` | 2282 |
+| `docs` | 1747 |
+| `tests` | 1420 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
-| `templates` | 515 |
+| `templates` | 516 |
 | `styles` | 212 |
 | `packs` | 77 |
 | `lang` | 25 |
@@ -39,18 +39,18 @@
 | combat | 485 |
 | droids | 479 |
 | talents | 467 |
-| ui-shell | 449 |
+| ui-shell | 451 |
 | equipment | 397 |
 | force | 357 |
 | npc-followers | 352 |
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
-| actor-core | 227 |
+| actor-core | 228 |
 | galactic-profiles | 212 |
-| store-economy | 188 |
+| store-economy | 193 |
+| documentation | 186 |
 | games | 186 |
-| documentation | 184 |
 | customization | 181 |
 | skills | 142 |
 | classes | 132 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1745)
+docs/  (1747)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1470)
+  audits/  (1472)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2280)
+scripts/  (2282)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -374,7 +374,7 @@ scripts/  (2280)
   talents/  (2)
   theme/  (2)
   tools/  (5)
-  ui/  (118)
+  ui/  (120)
     chat/  (3)
     combat/  (3)
     concept-parity/  (1)
@@ -383,7 +383,7 @@ scripts/  (2280)
     dragdrop/  (1)
     holonet/  (1)
     repair/  (1)
-    shell/  (79)
+    shell/  (81)
     text/  (2)
     theme/  (2)
     utils/  (3)
@@ -424,7 +424,7 @@ styles/  (212)
   themes/  (7)
   ui/  (9)
   utils/  (3)
-templates/  (515)
+templates/  (516)
   actors/  (211)
     character/  (125)
     droid/  (35)
@@ -464,12 +464,12 @@ templates/  (515)
     components/  (1)
     layouts/  (1)
     partials/  (2)
-  shell/  (38)
+  shell/  (39)
     partials/  (37)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1415)
+tests/  (1420)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

@@ -20,7 +20,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 7 test files run its authority, 48 only read its source |
+| Evidence | Level 3, INTEGRATION. 7 test files run its authority, 49 only read its source |
 | Still open | Vehicle leaves Operations after a redraw. |
 | Findings | FC-030, FC-035 |
 
@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 7 test files run its authority, 48 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 7 test files run its authority, 49 only read its source |
 | Still open | Card says "DC null". The controls are missing on vehicles. |
 | Findings | FC-026, FC-046 |
 
@@ -100,7 +100,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 169 test files run its authority, 16 only read its source |
+| Evidence | Level 3, INTEGRATION. 170 test files run its authority, 16 only read its source |
 | Still open | Two presses on two screens at once move one point. |
 | Findings | FC-095 |
 
@@ -160,7 +160,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 169 test files run its authority, 16 only read its source |
+| Evidence | Level 3, INTEGRATION. 170 test files run its authority, 16 only read its source |
 | Still open | Live check |
 | Findings | none |
 
@@ -200,7 +200,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 169 test files run its authority, 16 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 170 test files run its authority, 16 only read its source |
 | Still open | Live check |
 | Findings | FC-016 |
 
