@@ -25,15 +25,17 @@ export class GMStoreBrowseApp extends HandlebarsApplicationMixin(ApplicationV2) 
     body: { template: 'systems/foundryvtt-swse/templates/shell/gm-store-browse.hbs' }
   };
 
-  _shellSurfaceOptions = { browseOnly: true };
+  _browseOptions = { browseOnly: true };
   _controller = null;
 
   // ---- host contract used by StoreSurfaceController (no actor: browse-only) ----
   get actor() { return null; }
-  get shellSurfaceOptions() { return this._shellSurfaceOptions; }
+  get shellSurfaceOptions() { return this._browseOptions; }
+  /** Read by StoreSurfaceController as host._shellSurfaceOptions (read only; this window is not a ShellHost). */
+  get _shellSurfaceOptions() { return this._browseOptions; }
 
   patchSurfaceOptions(patch = {}, { render = true } = {}) {
-    this._shellSurfaceOptions = { ...this._shellSurfaceOptions, ...patch, browseOnly: true };
+    this._browseOptions = { ...this._browseOptions, ...patch, browseOnly: true };
     if (render) void this.render();
   }
 
@@ -44,7 +46,7 @@ export class GMStoreBrowseApp extends HandlebarsApplicationMixin(ApplicationV2) 
 
   async _prepareContext(options) {
     if (!game.user?.isGM) return { denied: true };
-    const vm = await StoreSurfaceService.buildViewModel(null, { ...this._shellSurfaceOptions, browseOnly: true });
+    const vm = await StoreSurfaceService.buildViewModel(null, { ...this._browseOptions, browseOnly: true });
     return { denied: false, vm };
   }
 
