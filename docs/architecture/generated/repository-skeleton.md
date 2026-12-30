@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `d95bd991d4656a06501ce1091809abaeee2ef1ef8dc172f0e37fbe72140cbe92`
-- Tracked files: **9025**; directories: **693**; graph nodes: **8794**; graph edges: **32195**
+- Source tree digest: `c86b7298bfbd90286b375713fad9c26fa6e242e455b22c6c93f45f593543ceaf`
+- Tracked files: **9030**; directories: **693**; graph nodes: **8799**; graph edges: **32239**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,8 +10,8 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2285 |
-| `docs` | 1748 |
-| `tests` | 1424 |
+| `docs` | 1749 |
+| `tests` | 1428 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -36,7 +36,7 @@
 | vehicles | 787 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 487 |
+| combat | 489 |
 | droids | 479 |
 | talents | 467 |
 | ui-shell | 451 |
@@ -48,8 +48,8 @@
 | not-in-census | 231 |
 | actor-core | 228 |
 | galactic-profiles | 212 |
-| store-economy | 193 |
-| documentation | 187 |
+| store-economy | 194 |
+| documentation | 188 |
 | games | 186 |
 | customization | 181 |
 | skills | 142 |
@@ -62,8 +62,8 @@
 | compendium-packs | 77 |
 | data-registries | 75 |
 | testing | 74 |
+| houserules | 49 |
 | rolls | 49 |
-| houserules | 48 |
 | migration | 32 |
 | localization | 25 |
 | chat | 23 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1748)
+docs/  (1749)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1473)
+  audits/  (1474)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -469,7 +469,7 @@ templates/  (516)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1424)
+tests/  (1428)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

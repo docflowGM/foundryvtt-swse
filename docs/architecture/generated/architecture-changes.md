@@ -1,20 +1,21 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `1c2031d603fa491a…` → `d95bd991d4656a06…`
+Previous source tree `7b43172b3c6e2b1d…` → `c86b7298bfbd9028…`
 
 | Change | Count |
 |---|---:|
-| Files added | 1 |
+| Files added | 2 |
 | Files removed | 0 |
 | Files modified | 9 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 20 / 0 |
+| Dependency edges added / removed | 30 / 0 |
 | Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
 - `tests/flanking-declaration-confirmation.test.mjs`
+- `tests/flanking-legacy-token-path-inert.test.mjs`
 
 ## Files modified
 
@@ -50,4 +51,14 @@ Previous source tree `1c2031d603fa491a…` → `d95bd991d4656a06…`
 - `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
 - `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [import:dynamic]`
 - `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [test-import]`
+- `tests/flanking-legacy-token-path-inert.test.mjs -> scripts/engine/combat/CombatEngine.js [import:dynamic]`
+- `tests/flanking-legacy-token-path-inert.test.mjs -> scripts/engine/combat/CombatEngine.js [test-import]`
+- `tests/flanking-legacy-token-path-inert.test.mjs -> scripts/engine/combat/ui/CombatUIAdapter.js [import:dynamic]`
+- `tests/flanking-legacy-token-path-inert.test.mjs -> scripts/engine/combat/ui/CombatUIAdapter.js [test-import]`
+- `tests/flanking-legacy-token-path-inert.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/flanking-legacy-token-path-inert.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/flanking-legacy-token-path-inert.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/flanking-legacy-token-path-inert.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tests/flanking-legacy-token-path-inert.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [import:dynamic]`
+- `tests/flanking-legacy-token-path-inert.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [test-import]`
 

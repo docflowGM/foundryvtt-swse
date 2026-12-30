@@ -5,6 +5,8 @@
 
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { CombatRules } from "/systems/foundryvtt-swse/scripts/engine/combat/CombatRules.js";
+import { resolveActorSizeOrNull } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { DROID_SIZE_UNRESOLVED_NOTICE } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js";
 
 const NS = 'foundryvtt-swse';
 
@@ -47,7 +49,12 @@ export class FlankingMechanics {
 
     // Check if target can be flanked based on size
     if (largeCreatureRule !== 'all') {
-      const targetSize = target.actor?.system?.traits?.size || 'medium';
+      // FC-028/FC-144: the large-creature rule needs the target's size. An actor with no recorded size is not flankable by this rule until a GM sets it; never Medium.
+      const targetSize = resolveActorSizeOrNull(target.actor);
+      if (!targetSize) {
+        ui?.notifications?.warn?.(`${target.actor?.name ?? 'Target'}: ${DROID_SIZE_UNRESOLVED_NOTICE} Flanking is not applied.`);
+        return 0;
+      }
       if (largeCreatureRule === 'mediumOrSmaller' && !['tiny', 'small', 'medium'].includes(targetSize)) {
         return 0;
       }
@@ -118,9 +125,9 @@ export class FlankingMechanics {
    * @private
    */
   static _isSameSize(token1, actor2) {
-    const size1 = token1.actor?.system?.traits?.size || 'medium';
-    const size2 = actor2?.system?.traits?.size || 'medium';
-    return size1 === size2;
+    const size1 = resolveActorSizeOrNull(token1.actor);
+    const size2 = resolveActorSizeOrNull(actor2);
+    return size1 !== null && size1 === size2; // an unknown size is never 'the same size'
   }
 
   /**
