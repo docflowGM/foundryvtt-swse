@@ -27,6 +27,7 @@
  *     drift, it does not throw).
  */
 
+import { resolveDroidSizePresentation, DROID_SIZE_UNRESOLVED_NOTICE } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js";
 import { SchemaAdapters } from '/systems/foundryvtt-swse/scripts/utils/schema-adapters.js';
 import { AbilityEngine } from "/systems/foundryvtt-swse/scripts/engine/abilities/AbilityEngine.js";
 import { buildDroidComponentBrowser } from "/systems/foundryvtt-swse/scripts/sheets/v2/droid-sheet/droid-component-browser.js";
@@ -430,6 +431,8 @@ export class DroidSheetContextBuilder {
 
   buildDroidSummaryPanel() {
     const droidSystems = this.system?.droidSystems ?? {};
+    const sizeOverride = this.actor?.flags?.['foundryvtt-swse']?.droidSizeOverride ?? null;
+    const sizePresentation = resolveDroidSizePresentation(droidSystems.size || this.system?.size || this.system?.droidSize, { override: sizeOverride });
     const creditsSpent = Number(droidSystems.credits?.spent ?? 0);
     const creditsTotal = Number(droidSystems.credits?.total ?? 0);
     const creditsRemaining = creditsTotal - creditsSpent;
@@ -452,6 +455,13 @@ export class DroidSheetContextBuilder {
       // Phase 1: Project core droidSystems summary for backwards-compatible template migration
       degree: droidSystems.degree ?? "",
       size: droidSystems.size ?? "",
+      // FC-028/FC-144: unknown size is displayed as "Size Unresolved", never as Medium (presentation only; no value is written).
+      sizeStatus: sizePresentation.status,
+      sizeLabel: sizePresentation.label,
+      sizeUnresolved: sizePresentation.unresolved,
+      sizeNotice: sizePresentation.unresolved ? DROID_SIZE_UNRESOLVED_NOTICE : '',
+      sizeSource: sizePresentation.source,
+      canOverrideSize: sizePresentation.unresolved && globalThis.game?.user?.isGM === true,
       stateMode: droidSystems.stateMode ?? "",
       creditsSpent,
       creditsTotal,

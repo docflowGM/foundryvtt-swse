@@ -32,7 +32,6 @@ const BUILTINS = new Set([
 
 // Owned elsewhere; remove the entry when the owning package registers or rewrites the call.
 const KNOWN_UNREGISTERED = new Map([
-  ['some', 'FC-080 (WP-34, PROG): templates/apps/progression-framework/steps/near-human-work-surface.hbs'],
   // Found by this check (WP-01); not in any FC finding and outside WP-01's scope. Reported, not fixed.
   ['canIncrement', 'NEW: templates/partials/chargen/near-human.hbs'],
   ['canDecrement', 'NEW: templates/partials/chargen/near-human.hbs'],

@@ -22,6 +22,7 @@ import { registerForceClassFeatureSheetHooks } from "/systems/foundryvtt-swse/sc
 import registerChargenSheetHooks from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/chargen-sheet-hooks.js";
 import registerStoreSheetHooks from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/store-sheet-hooks.js";
 import registerMentorSheetHooks from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/mentor-sheet-hooks.js";
+import { registerDirectoryHooks } from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/directory-hooks.js";
 import registerActorSidebarControls from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/actor-sidebar-controls.js";
 import registerCustomRollSidebarControl from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/custom-roll-sidebar-control.js";
 import registerPlaytestBotLauncher from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/playtest-bot-launcher.js";
@@ -73,6 +74,7 @@ export function registerUIHooks() {
 
     // Actor sidebar controls (Chargen, Store, Templates)
     registerActorSidebarControls();
+    registerDirectoryHooks(); // FC-050: Heroic/Nonheroic NPC and profile creation buttons in the Actor Directory
     registerGMContactCanvasDropHooks();
 
     // Chat sidebar custom roll launcher
@@ -111,9 +113,12 @@ function handleRenderChatMessage(message, html, data) {
  * @param {number} slot - The hotbar slot
  * @returns {boolean} False to prevent default handling
  */
-async function handleHotbarDrop(bar, data, slot) {
-    if (data.type === 'Item') {
-        await createItemMacro(data, slot);
-        return false;
-    }
+function handleHotbarDrop(bar, data, slot) {
+    if (data?.type !== 'Item') {return;}
+    // Must return false synchronously: Foundry checks `=== false`, a Promise would not cancel default handling.
+    createItemMacro(data, slot).catch(err => {
+        console.error('SWSE | Hotbar macro creation failed', err);
+        ui.notifications?.error?.(`Hotbar macro failed: ${err.message}`);
+    });
+    return false;
 }

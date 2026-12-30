@@ -8,7 +8,9 @@
 
 import { enhanceSWSEChatMessage } from "/systems/foundryvtt-swse/scripts/ui/chat/chat-surface-enhancer.js";
 import { buildVirtualUnarmedWeapon } from "/systems/foundryvtt-swse/scripts/engine/combat/unarmed-attack-helper.js";
-import { getSelfDestructDamage, hydrateDroidPart } from "/systems/foundryvtt-swse/scripts/data/droid-part-schema.js";
+import { getSelfDestructDamage, hydrateDroidPart, getDroidPartRuleOverlay } from "/systems/foundryvtt-swse/scripts/data/droid-part-schema.js";
+import { firstKnownDroidSize } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-rules.js";
+import { DROID_SIZE_UNRESOLVED_NOTICE } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js";
 import { decodeCombatWorkflowContext } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-context-serializer.js";
 import { buildDamagePacket } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-packet-builder.js";
 import { GrappleLegalityEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/grapple-legality-engine.js";
@@ -83,17 +85,27 @@ function actorFromId(id) {
 }
 
 
+// P5C-RATCHET-AMEND-30 (FC-028/FC-144): an actor with no recorded size has no size. It is never Medium.
 function actorSize(actor) {
-  return String(actor?.system?.size ?? actor?.system?.droidSystems?.size ?? actor?.system?.droidSize ?? 'medium').toLowerCase();
+  return firstKnownDroidSize(actor?.system?.size, actor?.system?.droidSystems?.size, actor?.system?.droidSize);
 }
 
 function buildVirtualDroidPartWeapon(actor, itemId) {
   const ruleId = String(itemId || '').replace(/^swse-droid-part-/, '');
   const part = hydrateDroidPart({ id: ruleId });
-  const profile = part.weaponProfile ?? {};
-  const damage = profile.damageBySize
+  // AMEND-30: hydrateDroidPart resolves through the slugged id ('self-destruct-system' slugs to 'self-destruct'), so the
+  // overlay-only self-destruct entries never hydrate a weaponProfile and this builder fell through to an invented 1d6 for every droid.
+  const profile = part.weaponProfile ?? getDroidPartRuleOverlay()?.[ruleId]?.weaponProfile ?? {};
+  const sizeScaled = !!profile.damageBySize;
+  const damage = sizeScaled
     ? getSelfDestructDamage(actorSize(actor), { miniaturized: profile.miniaturized === true })
     : (profile.damage ?? '1d6');
+  // AMEND-30: size-scaled damage with no known size (or no printed value for that size) is not invented. No weapon is built, so nothing
+  // is rolled or spent; the GM resolves the size (recorded override) or adjudicates the effect at the table.
+  if (sizeScaled && !damage) {
+    ui?.notifications?.warn?.(DROID_SIZE_UNRESOLVED_NOTICE);
+    return null;
+  }
   return {
     id: itemId,
     name: profile.name ?? part.name ?? 'Droid Part',
@@ -284,17 +296,25 @@ function findDamageApplicationReceipt(message, key) {
   }
 }
 
+// Returns true when the receipt was persisted, false when the (best-effort) write failed.
 async function recordDamageApplicationReceipt(message, key, receipt) {
   try {
     const existing = message?.getFlag?.('foundryvtt-swse', 'damageApplications');
     const receipts = Array.isArray(existing) ? existing : [];
-    await message?.setFlag?.('foundryvtt-swse', 'damageApplications', [...receipts, { key, ...receipt }]);
+    // A missing persistence method is a failed save, never a silent success (optional chaining would skip the write and still report true).
+    if (typeof message?.setFlag !== 'function') {
+      console.warn('[SWSE Chat] Damage application receipt could not be saved: the chat message has no setFlag (damage was still applied).');
+      return false;
+    }
+    await message.setFlag('foundryvtt-swse', 'damageApplications', [...receipts, { key, ...receipt }]);
+    return true;
   } catch (err) {
     // Best-effort: a failed receipt write must never undo the damage that
     // was already applied to the actor — it only means a future duplicate
     // click won't be caught, which is a lesser failure than losing the
     // player's already-applied damage.
     console.warn('[SWSE Chat] Failed to record damage application receipt (damage was still applied).', err);
+    return false;
   }
 }
 
@@ -370,6 +390,8 @@ async function handleApplyDamageButton(event, button, message) {
   const attacker = actorFromId(button.dataset.attacker || button.dataset.actorId || combatContext?.actorId);
   const target = actorFromId(button.dataset.target) || actorFromId(combatContext?.targetId) || null;
   const weapon = itemFromActor(attacker, button.dataset.weapon || button.dataset.weaponId || combatContext?.weaponId);
+  // AMEND-30: a droid part whose size-scaled damage could not be resolved built no weapon (notice already shown); apply nothing.
+  if (!weapon && String(button.dataset.weapon || button.dataset.weaponId || combatContext?.weaponId || '').startsWith('swse-droid-part-')) return;
   // Phase 5D-I-C-A: a weapon with structured per-target-class damage needs the one unobservable class fact answered (once, stored) before the packet is built
   if (target && combatContext?.special?.targetRules) {
     const { resolveTargetClassFacts } = await import('/systems/foundryvtt-swse/scripts/engine/combat/canonical-special-effects.js');
@@ -398,22 +420,75 @@ async function handleApplyDamageButton(event, button, message) {
   }
 
   const weaponKey = button.dataset.weapon || button.dataset.weaponId || combatContext?.weaponId || null;
-  const receiptKey = damageApplicationReceiptKey(weaponKey, target?.id ?? (target ? null : 'selected'));
+
+  // P5C-RATCHET-AMEND-26 (FC-001): a receipt is written only after an application is confirmed applied.
+  // Applied = a non-null result whose success is not false. A null, thrown or success:false result stays retryable.
+  const wasApplied = (result) => !!result && typeof result === 'object' && result.success !== false;
+  const { DamageSystem } = await import('/systems/foundryvtt-swse/scripts/combat/damage-system.js');
+  const applySafely = async (actor) => {
+    try {
+      const result = await DamageSystem.applyPacketToActor(actor, packet);
+      return { result, ok: wasApplied(result) };
+    } catch (err) {
+      console.warn('[SWSE Chat] Damage application threw; no receipt written.', err);
+      return { result: null, ok: false };
+    }
+  };
+  const warnReceiptFailure = (names) => ui?.notifications?.warn?.(
+    `Damage was applied to ${names}, but the application record could not be saved. Damage may already have applied: the GM must check current HP and reconcile before retrying this button.`
+  );
+
+  if (!target) {
+    // Selected-token path: keyed by each actor's real uuid (linked and unlinked-synthetic actors are distinct).
+    const legacyKey = damageApplicationReceiptKey(weaponKey, 'selected');
+    if (findDamageApplicationReceipt(message, legacyKey)) {
+      ui?.notifications?.warn?.('Damage from this message was recorded by an older version that did not track which tokens were hit. Nothing was applied; the GM must reconcile it manually (adjust HP by hand if needed).');
+      return;
+    }
+    const controlled = Array.from(globalThis.canvas?.tokens?.controlled ?? []);
+    if (!controlled.length) {
+      ui?.notifications?.warn?.('Select at least one token to apply damage to.');
+      return;
+    }
+    const byUuid = new Map();
+    for (const token of controlled) {
+      const actor = token?.actor ?? null;
+      const uuid = actor?.uuid ?? null;
+      if (actor && uuid && !byUuid.has(uuid)) byUuid.set(uuid, actor);
+    }
+    const failed = [];
+    const unrecorded = [];
+    let skipped = 0;
+    for (const [uuid, actor] of byUuid) {
+      const key = `${legacyKey}:${uuid}`;
+      if (findDamageApplicationReceipt(message, key)) { skipped++; continue; }
+      const { ok } = await applySafely(actor);
+      if (!ok) { failed.push(actor.name ?? uuid); continue; }
+      const saved = await recordDamageApplicationReceipt(message, key, { targetId: actor.id ?? null, targetUuid: uuid, amount: packet.amount, appliedAt: Date.now() });
+      if (!saved) unrecorded.push(actor.name ?? uuid);
+    }
+    if (failed.length) ui?.notifications?.warn?.(`Damage could not be applied to: ${failed.join(', ')}. Those targets can be retried; successful applications were kept.`);
+    if (unrecorded.length) warnReceiptFailure(unrecorded.join(', '));
+    if (!byUuid.size) ui?.notifications?.warn?.('Selected tokens have no actor to apply damage to.');
+    else if (skipped === byUuid.size) ui?.notifications?.warn?.('Damage from this attack has already been applied to the selected targets. Roll a new attack/damage to apply more.');
+    return;
+  }
+
+  const receiptKey = damageApplicationReceiptKey(weaponKey, target.id);
   const existingReceipt = findDamageApplicationReceipt(message, receiptKey);
   if (existingReceipt) {
     ui?.notifications?.warn?.('Damage from this attack has already been applied to this target. Roll a new attack/damage to apply more.');
     return;
   }
 
-  const { DamageSystem } = await import('/systems/foundryvtt-swse/scripts/combat/damage-system.js');
   const hpBefore = Number(target?.system?.hp?.value);
-  let damageResult = null;
-  if (target) {
-    damageResult = await DamageSystem.applyPacketToActor(target, packet);
-  } else {
-    await DamageSystem.applyPacketToSelected(packet);
+  const { result: damageResult, ok: targetApplied } = await applySafely(target);
+  if (!targetApplied) {
+    ui?.notifications?.warn?.(`Damage could not be applied to ${target.name ?? 'the target'}. It was not recorded as applied and can be retried.`);
+    return;
   }
-  await recordDamageApplicationReceipt(message, receiptKey, { targetId: target?.id ?? null, amount: packet.amount, appliedAt: Date.now() });
+  const targetSaved = await recordDamageApplicationReceipt(message, receiptKey, { targetId: target.id ?? null, amount: packet.amount, appliedAt: Date.now() });
+  if (!targetSaved) warnReceiptFailure(target.name ?? 'the target');
 
   // Phase 5D-E: canonical special effects evaluated at attack time (CT riders, overwhelming stun) execute now, once per
   // message + target, through the existing CombatTargetEffectAdapter -> ActorEngine path. Damage is already applied and receipted.

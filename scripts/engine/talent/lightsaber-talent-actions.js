@@ -1,3 +1,4 @@
+import { formatVsDc } from '/systems/foundryvtt-swse/scripts/chat/dc-label.js';
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { createEffectOnActor } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
 import { DialogPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
@@ -376,7 +377,7 @@ export class LightsaberTalentActions {
     if (success) {
       await ActorEngine.updateActorFlags(actor, NS, 'lastSuccessfulBlock', { encounterId: encounterId(), round: game?.combat?.round ?? null, turn: game?.combat?.turn ?? null, usedAt: Date.now(), area: choice.area }, { recalc: false });
     }
-    await postCard(actor, 'Block', `<p>${esc(actor.name)} attempts to Block a melee attack (${roll.roll?.total ?? '?'} vs DC ${choice.dc}).</p>
+    await postCard(actor, 'Block', `<p>${esc(actor.name)} attempts to Block a melee attack (${roll.roll?.total ?? "unknown"}${formatVsDc(choice.dc, { applies: true })}).</p>
       <p><strong>${success ? 'Success' : 'Failure'}:</strong> ${success ? (choice.area ? 'For a melee area attack, take half damage if the attack hit or no damage if it missed.' : 'The melee attack is negated.') : 'The melee attack is not negated.'}</p>
       ${penalty ? `<p><strong>Cumulative Block/Deflect penalty:</strong> ${penalty}</p>` : ''}
       ${weaponMods.notes.length ? `<p><strong>Weapon (${esc(reactionWeapon.weapon?.name ?? 'weapon')}):</strong> ${esc(weaponMods.notes.join('; '))}.</p>` : ''}
@@ -460,7 +461,7 @@ export class LightsaberTalentActions {
     if (success) {
       await ActorEngine.updateActorFlags(actor, NS, 'lastSuccessfulDeflect', { encounterId: encounterId(), round: game?.combat?.round ?? null, turn: game?.combat?.turn ?? null, usedAt: Date.now(), area: choice.area }, { recalc: false });
     }
-    await postCard(actor, 'Deflect', `<p>${esc(actor.name)} attempts to Deflect a ranged attack (${roll.roll?.total ?? '?'} vs DC ${choice.dc}).</p>
+    await postCard(actor, 'Deflect', `<p>${esc(actor.name)} attempts to Deflect a ranged attack (${roll.roll?.total ?? "unknown"}${formatVsDc(choice.dc, { applies: true })}).</p>
       <p><strong>${success ? 'Success' : 'Failure'}:</strong> ${success ? (choice.area ? 'For autofire/Force Lightning-style barrages, take half damage if the attack hit or no damage if it missed.' : 'The ranged attack is negated.') : 'The ranged attack is not negated.'}</p>
       ${penalty ? `<p><strong>Cumulative Block/Deflect penalty:</strong> ${penalty}</p>` : ''}
       ${weaponMods.notes.length ? `<p><strong>Weapon (${esc(reactionWeapon.weapon?.name ?? 'weapon')}):</strong> ${esc(weaponMods.notes.join('; '))}.</p>` : ''}

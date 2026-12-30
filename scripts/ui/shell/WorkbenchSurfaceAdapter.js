@@ -249,7 +249,10 @@ export class WorkbenchSurfaceAdapter {
     return this._shellHost.patchSurfaceState('workbench', {
       category: workbench.selectedCategory ?? null,
       initialCategory: workbench.initialCategory ?? workbench.selectedCategory ?? null,
-      itemId: workbench.selectedItemId ?? null,
+      // Lightsaber selection lives in _lightsaber.selectedOwnedSaberId, not selectedItemId (FC-124).
+      itemId: (workbench.selectedCategory === 'lightsaber'
+        ? workbench._lightsaber?.selectedOwnedSaberId
+        : workbench.selectedItemId) ?? null,
       mode: workbench.mode ?? 'owned',
       routeIntent: workbench.routeIntent ?? null,
       entryPoint: workbench.entryPoint ?? null,

@@ -325,7 +325,7 @@ const setPath = (obj, path, value) => { const parts = path.split('.'); let node 
       const sheet = { actor: a, requestSurfaceRender: async () => {}, _deriveCombatActionEconomyType: () => 'standard', _chooseReloadMode: async () => ({ kind: 'ordinary' }),
         _spendActionEconomy: async () => { paid += 1; return { allowed: true, permitted: true, committed: true, rollback: async () => { rolledBack += 1; } }; } };
       zero(); const res = await proto._executeReloadCombatWorkflow.call(sheet, { action: { id: 'reload' }, weaponId: w.id }, {});
-      assert.equal(res, null, `the reload is reported as failed (tracked ammunition ${tracked})`); assert.equal(paid, 1); assert.equal(rolledBack, 1, 'the reload action is given back'); assert.equal(w.flags['foundryvtt-swse'].fireState.needsReload, true);
+      assert.equal(res?.status, 'refused', `the reload is reported as failed (tracked ammunition ${tracked})`); assert.equal(paid, 1); assert.equal(rolledBack, 1, 'the reload action is given back'); assert.equal(w.flags['foundryvtt-swse'].fireState.needsReload, true);
       assert.ok(notes.error.some((m) => /could not be recorded|reload/i.test(m)), 'the player is told');
     }
   } finally { ActorEngine.updateOwnedItems = origUpdate; console.warn = warn; globalThis.Hooks = realHooks; globalThis.game = { ...(globalThis.game ?? {}), settings: undefined }; }
@@ -390,7 +390,7 @@ const remaining = (actor) => AEP.getTurnState(actor, 'cmb1').remaining;
         zero(); const res = await sproto._executeReloadCombatWorkflow.call(sheet, { action: { id: 'reload' }, weaponId: w.id }, {});
         ActionEconomyConsumption.spend = realAEC;
         const st = AEP.getTurnState(actor, 'cmb1').remaining;
-        assert.equal(res, null);
+        assert.equal(res?.status, 'refused');
         if (!interfering) { assert.equal(st.standard, 1, 'the failed reload gave its action back'); assert.ok(!notes.warn.some((m) => /could not be refunded/.test(m))); }
         else { assert.equal(st.swift, 0, 'the other action recorded meanwhile is not undone'); assert.equal(st.standard, 0, 'the reload action is left as it was'); assert.ok(notes.warn.some((m) => /could not be refunded/.test(m)), 'the player is told it was not refunded'); }
       }

@@ -28,7 +28,9 @@ import { ShellMutationGuard } from "/systems/foundryvtt-swse/scripts/ui/shell/Sh
 import { ShellUiStatePreserver } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellUiStatePreserver.js";
 import { mutateAndRepaint } from "/systems/foundryvtt-swse/scripts/ui/shell/mutate-and-repaint.js";
 import { ShellRouter } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellRouter.js";
+import { mentorSurfaceRoutePatch } from "/systems/foundryvtt-swse/scripts/ui/shell/surface-route-patches.js";
 import { ThemeResolutionService } from "/systems/foundryvtt-swse/scripts/ui/theme/theme-resolution-service.js";
+import { evaluateNpcProgressionEntryPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -42,6 +44,7 @@ const TABLET_MARGIN = 24;
 const TABLET_MIN_SCALE = 0.55;
 const TABLET_MAX_SCALE = 1.0;
 const TABLET_MIN_WIDTH = Math.round(TABLET_BASE_WIDTH * TABLET_MIN_SCALE);
+const TABLET_MINIMIZED_HEIGHT = 76;
 const TABLET_MIN_HEIGHT = Math.round(TABLET_BASE_HEIGHT * TABLET_MIN_SCALE);
 
 /**
@@ -724,25 +727,67 @@ export class SWSEV2ActorSheetBase extends
     root.style.setProperty('--swse-tablet-scaled-height', `${height}px`);
   }
 
-  /** Minimize the frameless datapad from its custom top bezel. */
+  /**
+   * Minimize/restore toggle for the datapad (bezel button, bezel double-click).
+   *
+   * Foundry V13 ApplicationV2#minimize()/maximize() are no-ops for an
+   * application without a frame (`hasFrame === false`), and this sheet is
+   * `frame: false`, so the native call alone never did anything (FC-092).
+   * Framed hosts keep the native path.  Frameless hosts collapse to the top
+   * bezel strip in place: the DOM (and therefore any unsaved form input) is
+   * kept, nothing is re-rendered, and the prior rectangle is restored exactly.
+   */
   async _minimizeTabletWindow() {
     try {
-      if (typeof this.minimize === 'function') {
-        await this.minimize();
+      if (this.hasFrame) {
+        if (this.minimized) await this.maximize?.();
+        else await this.minimize?.();
         return;
       }
-
-      const appRoot = this.element?.closest?.('.application') || this.element;
-      const nativeMinimize = appRoot?.querySelector?.('[data-action="minimize"], .window-header .header-button.minimize');
-      if (nativeMinimize) {
-        nativeMinimize.click();
-        return;
-      }
-
-      swseLogger.warn('[SWSEV2CharacterSheet] Minimize requested, but no ApplicationV2 minimize handler was available.');
+      this._setTabletMinimized(this._swseTabletMinimized !== true);
     } catch (err) {
       swseLogger.warn('[SWSEV2CharacterSheet] Failed to minimize datapad shell.', err);
     }
+  }
+
+  _setTabletMinimized(minimized) {
+    if (minimized) {
+      if (this._swseTabletMinimized === true) return;
+      const p = this.position ?? {};
+      this._swseTabletPreMinimizeRect = {
+        left: p.left, top: p.top, width: p.width, height: p.height
+      };
+      this._swseTabletMinimized = true;
+      this._syncTabletMinimizedState();
+      this.setPosition?.({ height: TABLET_MINIMIZED_HEIGHT });
+      return;
+    }
+    if (this._swseTabletMinimized !== true) return;
+    const rect = this._swseTabletPreMinimizeRect;
+    this._swseTabletMinimized = false;
+    this._swseTabletPreMinimizeRect = null;
+    this._syncTabletMinimizedState();
+    if (rect) this.setPosition?.(rect);
+  }
+
+  /** Re-apply minimized chrome to the current DOM (also called after every render). */
+  _syncTabletMinimizedState(root = this.element) {
+    const el = root instanceof HTMLElement ? root : root?.[0];
+    if (!el) return;
+    const minimized = this._swseTabletMinimized === true;
+    el.classList.toggle('is-swse-sheet-minimized', minimized);
+    el.dataset.swseSheetMinimized = minimized ? 'true' : 'false';
+    if (minimized) {
+      el.style.removeProperty('min-height');
+    } else {
+      this._applyTabletMinimumSize(el);
+    }
+    el.querySelectorAll?.('[data-action="tablet-minimize"]').forEach((button) => {
+      const label = minimized ? 'Restore' : 'Minimize';
+      button.setAttribute('title', label);
+      button.setAttribute('aria-label', label);
+      button.textContent = minimized ? '\u25A3' : '\u2212';
+    });
   }
 
   /**
@@ -986,6 +1031,16 @@ export class SWSEV2ActorSheetBase extends
           await this._openShipyardForAsset(this.actor, { source: 'vehicle-home', contextMode: surfaceOptions.contextMode || 'modifyExisting' });
           return;
         }
+        // FC-052: an NPC's creation/advancement track comes from the single NPC entry resolver, never from the tile. A blocked NPC is
+        // routed to the NPC level-up entry / Legal Review instead of opening the heroic character lane.
+        if (this.actor?.type === 'npc' && (routeId === 'chargen' || routeId === 'progression')) {
+          const npcEntry = await evaluateNpcProgressionEntryPort(this.actor, surfaceOptions);
+          if (npcEntry?.blocked) return;
+          if (npcEntry) {
+            surfaceOptions.npcEntryResolved = true;
+            if (npcEntry.subtype) surfaceOptions.subtype = npcEntry.subtype;
+          }
+        }
         homeRoot.querySelectorAll('.swse-app-tile--launching').forEach(tile => tile.classList.remove('swse-app-tile--launching'));
         el.classList.add('swse-app-tile--launching');
         await new Promise(resolve => setTimeout(resolve, 150));
@@ -1155,23 +1210,30 @@ export class SWSEV2ActorSheetBase extends
     const mentorRoot = root.querySelector('[data-shell-region="surface-mentor"]');
     if (!mentorRoot) return;
 
-    mentorRoot.querySelectorAll('[data-mentor-key]').forEach(el => {
-      el.addEventListener('click', async (ev) => {
-        ev.preventDefault();
-        this.patchSurfaceOptions({ selectedMentorKey: el.dataset.mentorKey, topicKey: null });
-        this.requestSurfaceRender({ reason: 'mentor-selection-change' });
-      }, { signal });
-    });
+    // Every control maps to mentorSurfaceRoutePatch (route state only, no actor write).
+    const applyMentorAction = (action, payload = {}) => {
+      const patch = mentorSurfaceRoutePatch(action, this._shellSurfaceOptions ?? {}, payload);
+      if (!patch) return;
+      this.patchSurfaceOptions(patch);
+      this.requestSurfaceRender({ reason: `mentor-${action}` });
+    };
+    const bindMentor = (selector, action, payloadOf = () => ({})) => {
+      mentorRoot.querySelectorAll(selector).forEach(el => {
+        el.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          applyMentorAction(typeof action === 'function' ? action(el) : action, payloadOf(el));
+        }, { signal });
+      });
+    };
 
-    mentorRoot.querySelectorAll('[data-mentor-topic]').forEach(el => {
-      el.addEventListener('click', async (ev) => {
-        ev.preventDefault();
-        this.patchSurfaceOptions({
-          topicKey: el.dataset.mentorTopic
-        });
-        this.requestSurfaceRender({ reason: 'mentor-topic-change' });
-      }, { signal });
-    });
+    bindMentor('[data-mentor-key]', 'select-mentor', el => ({ mentorKey: el.dataset.mentorKey }));
+    bindMentor('[data-mentor-topic]', 'topic', el => ({ topicKey: el.dataset.mentorTopic }));
+    bindMentor('[data-mentor-ui-action]', el => el.dataset.mentorUiAction);
+    bindMentor('[data-mentor-survey-retake]', 'survey-retake');
+    bindMentor('[data-mentor-survey-answer]', 'survey-answer', el => ({
+      questionIndex: el.dataset.surveyQuestionIndex,
+      choiceIndex: el.dataset.mentorSurveyAnswer
+    }));
 
     mentorRoot.querySelectorAll('[data-mentor-path]').forEach(el => {
       el.addEventListener('click', async (ev) => {
@@ -1497,6 +1559,7 @@ export class SWSEV2ActorSheetBase extends
   _applyTabletMinimumSize(root = this.element) {
     const el = root instanceof HTMLElement ? root : root?.[0];
     if (!el) return;
+    if (this._swseTabletMinimized === true) return;
 
     el.style.setProperty('--swse-tablet-min-width', `${TABLET_MIN_WIDTH}px`);
     el.style.setProperty('--swse-tablet-min-height', `${TABLET_MIN_HEIGHT}px`);
@@ -1587,6 +1650,7 @@ export class SWSEV2ActorSheetBase extends
     }
 
     await super._onRender(context, options);
+    this._syncTabletMinimizedState();
 
     // ═══ DIAGNOSTICS: After Foundry render ═══
     characterSheetDiagnostics.snapshot('_onRender AFTER super._onRender', this);

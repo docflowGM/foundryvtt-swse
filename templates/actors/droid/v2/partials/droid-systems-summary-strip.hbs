@@ -45,10 +45,16 @@
         </div>
       {{/if}}
 
-      {{#if droidPanels.droidSummary.size}}
+      {{#if droidPanels.droidSummary.sizeLabel}}
         <div class="config-item swse-metric-chip">
           <span class="label">{{localize "SWSE.ActorUI.Size"}}</span>
-          <span class="value">{{droidPanels.droidSummary.size}}</span>
+          <span class="value">{{droidPanels.droidSummary.sizeLabel}}</span>
+        </div>
+      {{/if}}
+      {{#if droidPanels.droidSummary.sizeNotice}}
+        <div class="config-item swse-droid-size-notice" role="note">
+          <span class="value">{{droidPanels.droidSummary.sizeNotice}}</span>
+          {{#if droidPanels.droidSummary.canOverrideSize}}<button type="button" class="holo-btn tiny" data-action="droid-size-override">Set size (GM)</button>{{/if}}
         </div>
       {{/if}}
 

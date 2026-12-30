@@ -13,6 +13,7 @@
  * - Preserves full droid package in committed selection
  */
 
+import { getPublishedLocomotionSpeed } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-size-rules.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { DROID_SYSTEMS } from '../../../data/droid-systems.js';
 import { quoteDroidBuilderSelection } from '../../../domain/droids/droid-builder-quote-consumer.js';
@@ -32,6 +33,13 @@ import {
 } from '../../../engine/progression/droids/droid-trait-rules.js';
 import { DroidBuilderViewModelAdapter } from './droid-builder-view-model.js';
 import { isFollowerDroidChassisApplicable, getApplicableFollowerDroidChassisOptions } from './follower-droid-chassis-applicability.js';
+
+/**
+ * D5 (owner decision): starting selection for a NEW player-created custom droid. Editable; never applied to
+ * existing actors, published stock droids, NPCs or records with an unresolved size. Core Rulebook: Medium
+ * droid = walking, speed 6 (the Small option remains: tracked, speed 4, +2 Dex -2 Str).
+ */
+export const NEW_PLAYER_DROID_STARTING_SIZE = 'medium';
 
 export class DroidBuilderStep extends ProgressionStepPlugin {
   constructor(descriptor) {
@@ -128,18 +136,26 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
       || speciesDroidBuilder?.defaultDegree
       || actor?.system?.droidDegree
       || '1st-degree').toLowerCase();
-    const size = (speciesDroidBuilder?.fixedSize
+    // D5: an EDITABLE Medium starting selection applies ONLY to a brand-new player-created custom droid.
+    // An existing actor, stock/standard-model droid, or any record whose size is otherwise unresolved stays
+    // unresolved (size '') and must be chosen explicitly; it is never defaulted to Medium.
+    const recordedSize = (speciesDroidBuilder?.fixedSize
       || draftDroid.droidSize
       || shell?.progressionSession?.droidContext?.size
       || speciesDroidBuilder?.defaultSize
       || actor?.system?.droidSize
-      || 'medium').toLowerCase();
-    const defaultLocomotionId = getDroidSizeDefaultLocomotion(size);
-    const defaultSpeed = getDroidSizeBaseSpeed(size);
-    const costFactor = getDroidSizeCostFactor(size);
+      || '');
+    const ctxSource = shell?.progressionSession?.droidContext?.sizeSource;
+    const sizeIsNewDroidStart = (!recordedSize && this._isNewPlayerDroidStart(actor, creationMode, draftDroid))
+      || (ctxSource === 'new-droid-starting-selection' && !actor?.system?.droidSize && !draftDroid.droidSize);
+    const size = String(recordedSize || (sizeIsNewDroidStart ? NEW_PLAYER_DROID_STARTING_SIZE : '')).toLowerCase();
+    const sizeResolved = !!size;
+    const defaultLocomotionId = sizeResolved ? getDroidSizeDefaultLocomotion(size) : null;
+    const defaultSpeed = sizeResolved ? getDroidSizeBaseSpeed(size) : null;
+    const costFactor = sizeResolved ? getDroidSizeCostFactor(size) : null;
 
     const defaultDroidSystems = {
-      locomotion: {
+      locomotion: !sizeResolved ? null : {
         id: defaultLocomotionId,
         name: this._getLocomotionName(defaultLocomotionId),
         speed: defaultSpeed,
@@ -183,6 +199,8 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
       isStandardModel: isStandardModel,
       droidDegree: degree,
       droidSize: size,
+      // 'new-droid-starting-selection' (editable D5 default) | 'recorded' | 'unresolved'
+      sizeSource: sizeIsNewDroidStart ? 'new-droid-starting-selection' : (sizeResolved ? 'recorded' : 'unresolved'),
       speciesDroidBuilder: speciesDroidBuilder ? JSON.parse(JSON.stringify(speciesDroidBuilder)) : null,
       sourceSpecies: speciesContext?.identity?.name || null,
 
@@ -219,7 +237,7 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
           { id: 'hand-2', name: 'Hand (Left)', type: 'hand', cost: 0, weight: 0, isGranted: true }
         ],
         // Size-based default locomotion
-        locomotion: {
+        locomotion: !sizeResolved ? null : {
           id: defaultLocomotionId,
           name: this._getLocomotionName(defaultLocomotionId),
           isDefault: true,
@@ -295,7 +313,11 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
     }
 
     const degree = draftDroid?.droidDegree || session.droidContext.degree || actor?.system?.droidDegree || '1st-degree';
-    const size = draftDroid?.droidSize || session.droidContext.size || actor?.system?.droidSize || 'medium';
+    let size = draftDroid?.droidSize || session.droidContext.size || actor?.system?.droidSize || '';
+    if (!size && this._isNewPlayerDroidStart(actor, session.droidContext.creationMode || draftDroid?.creationMode || 'custom', draftDroid)) {
+      size = NEW_PLAYER_DROID_STARTING_SIZE;
+      session.droidContext.sizeSource = 'new-droid-starting-selection';
+    }
 
     session.subtype = session.subtype || 'droid';
     session.droidContext = {
@@ -325,6 +347,23 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
   }
 
   /**
+   * D5: true only for a brand-new player-created custom droid (no recorded size anywhere, actor droid state
+   * still NEW/absent, no installed locomotion identity, not a standard/stock model).
+   * @private
+   */
+  _isNewPlayerDroidStart(actor, creationMode, draftDroid = {}) {
+    if (creationMode === 'standard-model') return false;
+    const ds = actor?.system?.droidSystems || null;
+    const stateMode = ds?.stateMode;
+    if (stateMode && stateMode !== 'NEW') return false;
+    const hasLoco = !!(ds?.locomotion && typeof ds.locomotion.id === 'string' && ds.locomotion.id.trim());
+    if (hasLoco) return false;
+    const draftLoco = draftDroid?.droidSystems?.locomotion;
+    if (draftLoco && typeof draftLoco.id === 'string' && draftLoco.id.trim()) return false;
+    return true;
+  }
+
+  /**
    * Merge recovered/actor droid systems over required RAW defaults.  This keeps
    * partial legacy data from producing a null builder state or an empty surface.
    * @private
@@ -335,11 +374,18 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
       ? JSON.parse(JSON.stringify(existingSystems))
       : {};
 
+    // The actor schema seeds empty placeholder slots (e.g. locomotion { name: '', speed: 0 },
+    // processor { name: '', slotKey }) with NO component identity. A placeholder is not an
+    // installed component: it can never be quoted, so letting it override the chassis baseline
+    // left the quote permanently BLOCKED and Droid Systems unable to complete (FC-051).
+    const hasIdentity = entry => !!entry && typeof entry === 'object'
+      && typeof entry.id === 'string' && entry.id.trim() !== '';
+
     const merged = {
       ...defaults,
       ...existing,
-      locomotion: existing.locomotion || defaults.locomotion || null,
-      processor: existing.processor || defaults.processor || null,
+      locomotion: (hasIdentity(existing.locomotion) ? existing.locomotion : null) || defaults.locomotion || null,
+      processor: (hasIdentity(existing.processor) ? existing.processor : null) || defaults.processor || null,
       appendages: Array.isArray(existing.appendages) && existing.appendages.length > 0
         ? existing.appendages
         : (defaults.appendages || []),
@@ -649,9 +695,21 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
     const constraints = this._droidState?.speciesDroidBuilder || null;
 
     // Normal validation for provisional mode
+    // D5: an unresolved size is never defaulted; the player must choose one.
+    if (!this._droidState?.droidSize) {
+      issues.push('Droid size unresolved - choose a size (e.g. Medium or Small) before building');
+    }
+
     // Check required systems
     if (!sys.locomotion) {
       issues.push('Locomotion system required');
+    }
+
+    // D6: the chosen locomotion is kept across size changes; if it cannot be priced for the current size,
+    // block finalization and say why (never silently swap the locomotion).
+    if (sys.locomotion && sys.locomotion.quoteStatus === 'BLOCKED' && this._droidState?.droidSize) {
+      issues.push(`Locomotion "${sys.locomotion.name || sys.locomotion.id}" cannot be validated/priced at size ${this._droidState.droidSize}`
+        + ` (${sys.locomotion.quoteBlockingReason || 'no published price or speed'}); it was kept - choose another locomotion or size`);
     }
 
     if (!sys.processor) {
@@ -670,7 +728,7 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
       ...(sys.locomotionEnhancements || []), ...(sys.appendageEnhancements || [])].filter(Boolean);
     for (const entry of quotedEntries) {
       if (entry.quoteStatus === 'BLOCKED' || !Number.isFinite(entry.cost) || !Number.isFinite(entry.weight)) {
-        issues.push(`Unresolved component quote: ${entry.name || entry.id || 'unknown'}`);
+        issues.push(`Unresolved component quote: ${entry.name || entry.id || 'unknown'}${entry.quoteBlockingReason ? ` — ${entry.quoteBlockingReason} (change the size or choose another component)` : ''}`);
       }
     }
 
@@ -722,8 +780,8 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
    * Get cost factor based on droid size.
    */
   _getCostFactor() {
-    const size = this._droidState?.droidSize || 'medium';
-    return getDroidSizeCostFactor(size);
+    const size = this._droidState?.droidSize;
+    return size ? getDroidSizeCostFactor(size) : null;
   }
 
   /**
@@ -763,6 +821,8 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
     }
 
     this._droidState.droidSize = normalized;
+    this._droidState.sizeSource = 'declared';
+    if (shell?.progressionSession?.droidContext) shell.progressionSession.droidContext.sizeSource = 'declared';
     this._droidState.buildState.isDeferred = false;
     this._droidState.buildState.mode = 'provisional';
     this._refreshSizeDependentSystems();
@@ -838,6 +898,8 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
     const credits = this._droidState?.droidCredits;
     if (!sys || !credits) return;
     this._dedupeInstalledSingletonSystems();
+    // Unresolved size: nothing can be quoted (no Medium fallback). validation blocks finalization.
+    if (!this._droidState.droidSize) return;
 
     // The shared construction-quote authority (domain/droids/droid-build-quote.js) re-prices every installed component from
     // its IDENTITY and derives the legitimate free grants. The builder no longer holds a second copy of that logic, and
@@ -1056,9 +1118,8 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
    */
   _calculateLocomotionSpeed(system) {
     const size = this._droidState?.droidSize;
-    const printed = system?.speeds?.[size] ?? system?.baseSpeed?.[size];
-    // Stationary (0) is valid. Missing size speeds must not fabricate 6.
-    return Number.isFinite(printed) && printed >= 0 ? printed : null;
+    // Stationary (0) is valid. Missing size speeds must not fabricate 6. Fine/Diminutive read the 'Up to Small' column.
+    return getPublishedLocomotionSpeed(system, size);
   }
 
   /**
@@ -1708,7 +1769,7 @@ export class DroidBuilderStep extends ProgressionStepPlugin {
       };
 
       const droidDegree = this._droidState?.droidDegree || actor?.system?.droidDegree || '1st-degree';
-      const droidSize = this._droidState?.droidSize || actor?.system?.droidSize || 'medium';
+      const droidSize = this._droidState?.droidSize || actor?.system?.droidSize || null;
 
       // Get suggestions from SuggestionService
       // PHASE D: Pass DROID_SYSTEMS as available systems and include budget info

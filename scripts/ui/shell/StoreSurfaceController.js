@@ -21,6 +21,8 @@ import {
 
 import { normalizeAvailabilityText } from '/systems/foundryvtt-swse/scripts/apps/store/store-shared.js';
 import { StoreSurfaceService } from '/systems/foundryvtt-swse/scripts/ui/shell/StoreSurfaceService.js';
+import { openStoreForActor } from '/systems/foundryvtt-swse/scripts/ui/shell/store-launcher.js';
+import { bindVehicleAmmoSurface } from '/systems/foundryvtt-swse/scripts/ui/shell/store-vehicle-ammo-surface.js';
 import { initRendarrStoreSplash } from '/systems/foundryvtt-swse/scripts/apps/store/store-splash.js';
 
 function cartEntryCount(cart = {}) {
@@ -38,6 +40,15 @@ export class StoreSurfaceController {
     this._abort = null;
   }
 
+  /** Browse-only state: no purchasing actor. Cart, checkout and purchaser-dependent actions are refused. */
+  isBrowseOnly() {
+    return !(this._host?.actor ?? this._actor);
+  }
+
+  _refuseBrowseOnly() {
+    ui.notifications?.warn?.('Browse only: choose a purchaser before adding to a cart or checking out.');
+  }
+
   /** Wire all store surface events. Called after each render. */
   attach(root) {
     this._actor = this._host?.actor ?? this._actor;
@@ -50,11 +61,23 @@ export class StoreSurfaceController {
     this._hydrateControls(root);
     this._attachScrollBridge(root, signal);
 
+    // Vehicle ammunition / fuel / supplies view: the same purchase workflow, hosted by this surface.
+    const ammoCtx = this._host?._shellSurfaceOptions?.vehicleAmmunition;
+    if (ammoCtx?.vehicleId && this._actor) bindVehicleAmmoSurface(this._host, this._actor, ammoCtx, root, signal);
+
     root.querySelectorAll('[data-shell-action="return-to-home"]').forEach(el => {
       el.addEventListener('click', async ev => {
         ev.preventDefault();
         await this._host.setSurface('home');
         await this._requestRender('store-return-home');
+      }, { signal });
+    });
+
+    // Explicit purchaser choice: the launcher prompts (never infers) and opens the normal per-actor Holopad Store.
+    root.querySelectorAll('[data-action="choose-purchaser"]').forEach(el => {
+      el.addEventListener('click', async ev => {
+        ev.preventDefault();
+        await openStoreForActor(null, { choosePurchaser: true });
       }, { signal });
     });
 
@@ -328,6 +351,7 @@ export class StoreSurfaceController {
       el.addEventListener('click', async ev => {
         ev.preventDefault();
         ev.stopPropagation();
+        if (this.isBrowseOnly()) { this._refuseBrowseOnly(); return; }
         const store = await StoreSurfaceService.getOrCreateInstance(this._actor);
         if (!store) return;
         store.cart = store._loadCartFromActor();
@@ -351,6 +375,7 @@ export class StoreSurfaceController {
       el.addEventListener('click', async ev => {
         ev.preventDefault();
         ev.stopPropagation();
+        if (this.isBrowseOnly()) { this._refuseBrowseOnly(); return; }
         const button = ev.currentTarget;
         if (button?.dataset?.busy === 'true') return;
         const store = await StoreSurfaceService.getOrCreateInstance(this._actor);
@@ -612,6 +637,7 @@ export class StoreSurfaceController {
   }
 
   async _addToCart({ id, itemType = 'item', condition = '', rerenderPatch = null }) {
+    if (this.isBrowseOnly()) { this._refuseBrowseOnly(); return; }
     const store = await StoreSurfaceService.getOrCreateInstance(this._actor);
     if (!store) return;
 

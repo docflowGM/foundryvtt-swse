@@ -988,6 +988,7 @@ function mirrorEncumbrance(actor, system) {
   system.derived.encumbrance.runMultiplier = encState.runMultiplier;
   system.derived.encumbrance.removeDexToReflex = encState.removeDexToReflex;
   system.derived.encumbrance.affectedSkills = encState.affectedSkills;
+  system.derived.encumbrance.sizeUnresolved = encState.sizeUnresolved === true;
 }
 
 /**

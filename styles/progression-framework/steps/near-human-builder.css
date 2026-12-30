@@ -618,3 +618,15 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* FC-080: confirm / back controls */
+.progression-shell .prog-nh-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+}
+.progression-shell .prog-nh-actions .prog-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

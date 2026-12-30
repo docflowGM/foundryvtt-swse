@@ -1,30 +1,30 @@
 %% SWSE domain dependency overview: top 45 domain-to-domain static import weights (tests and tools excluded).
-%% sourceTreeDigest 2d3687a6f5b37331f60fbc08978d237f2b76765390eeaee5ba80e3977cb8bb32
+%% sourceTreeDigest 6275dbcf682ee59253b19bffddaa1aa68a04052bcef92f5e2447c15e8cb13599
 flowchart LR
-  abilities_effects["abilities-effects (126)"]
-  actor_core["actor-core (221)"]
-  chat["chat (21)"]
-  classes["classes (131)"]
-  combat["combat (481)"]
-  equipment["equipment (395)"]
+  abilities_effects["abilities-effects (127)"]
+  actor_core["actor-core (228)"]
+  chat["chat (23)"]
+  classes["classes (132)"]
+  combat["combat (487)"]
+  equipment["equipment (397)"]
   feats["feats (789)"]
-  force["force (355)"]
+  force["force (357)"]
   galactic_profiles["galactic-profiles (212)"]
   games["games (186)"]
   governance["governance (93)"]
-  holonet["holonet (91)"]
+  holonet["holonet (95)"]
   houserules["houserules (48)"]
   infrastructure["infrastructure (119)"]
   mentor_suggestion["mentor-suggestion (561)"]
-  npc_followers["npc-followers (351)"]
-  progression["progression (611)"]
-  rolls["rolls (48)"]
-  species["species (267)"]
-  store_economy["store-economy (186)"]
+  npc_followers["npc-followers (352)"]
+  progression["progression (617)"]
+  rolls["rolls (49)"]
+  species["species (270)"]
+  store_economy["store-economy (193)"]
   talents["talents (467)"]
-  ui_shell["ui-shell (441)"]
-  vehicles["vehicles (779)"]
-  progression -->|213| infrastructure
+  ui_shell["ui-shell (451)"]
+  vehicles["vehicles (787)"]
+  progression -->|214| infrastructure
   mentor_suggestion -->|117| infrastructure
   combat -->|105| equipment
   ui_shell -->|88| holonet
@@ -34,11 +34,11 @@ flowchart LR
   combat -->|62| actor_core
   progression -->|57| actor_core
   feats -->|56| actor_core
-  ui_shell -->|51| combat
+  ui_shell -->|54| combat
   combat -->|50| infrastructure
   feats -->|44| combat
   ui_shell -->|43| equipment
-  actor_core -->|39| infrastructure
+  actor_core -->|40| infrastructure
   vehicles -->|39| actor_core
   force -->|38| infrastructure
   vehicles -->|37| combat

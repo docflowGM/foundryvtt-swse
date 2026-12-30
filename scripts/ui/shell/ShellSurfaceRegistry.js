@@ -11,6 +11,7 @@
  */
 
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
+import { resolveNpcProgressionEntry } from '/systems/foundryvtt-swse/scripts/actors/npc/npc-mode-adapter.js';
 import { resolveSurfaceGuard } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
 
 export class ShellSurfaceRegistry {
@@ -387,6 +388,23 @@ export class ShellSurfaceRegistry {
   }
 
   /**
+   * FC-052: an NPC must never enter the heroic `actor` lane through a holopad surface. launchProgression and the Home tile resolve
+   * the NPC track first (resolveNpcProgressionEntry) and mark the options `npcEntryResolved`; any other way of reaching these surfaces
+   * (restored surface, direct setSurface) is resolved here, side-effect free. Returns the refusal text, or null to proceed.
+   */
+  static _resolveNpcSurfaceBlock(actor, options, surfaceId) {
+    if (actor?.type !== 'npc' || options?.npcEntryResolved === true) return null;
+    if (options?.mode === 'follower' || options?.progressionMode === 'follower') return null;
+    const entry = resolveNpcProgressionEntry(actor, { subtype: options?.subtype });
+    if (entry.blocked) {
+      SWSELogger.warn('[ShellSurfaceRegistry] NPC progression surface refused', { actor: actor.id, surfaceId, stage: entry.stage, reason: entry.reason });
+      return entry.message;
+    }
+    if (entry.subtype && !options?.subtype && options) options.subtype = entry.subtype;
+    return null;
+  }
+
+  /**
    * Progression surface VM — inline via ProgressionSurfaceAdapter.
    * Creates/reuses a ProgressionShell instance that renders content into the holopad surface.
    */
@@ -397,6 +415,8 @@ export class ShellSurfaceRegistry {
 
     // Independent of ShellHost.setSurface: a restored/persisted or directly-set `progression` surface still cannot render
     // the level-up flow for a character whose chargen is incomplete or whose records conflict.
+    const npcBlock = this._resolveNpcSurfaceBlock(actor, options, 'progression');
+    if (npcBlock) return { id: 'progression', title: 'Level Up', error: npcBlock };
     const guard = resolveSurfaceGuard(actor, 'progression', options ?? {});
     if (guard.action === 'block') {
       return { id: 'progression', title: 'Level Up', error: guard.message };
@@ -428,6 +448,9 @@ export class ShellSurfaceRegistry {
     if (!actor) {
       return { id: 'chargen', title: 'Character Creation', error: 'No actor selected' };
     }
+
+    const npcBlock = this._resolveNpcSurfaceBlock(actor, options, 'chargen');
+    if (npcBlock) return { id: 'chargen', title: 'Character Creation', error: npcBlock };
 
     try {
       const { ProgressionSurfaceAdapter } = await import(

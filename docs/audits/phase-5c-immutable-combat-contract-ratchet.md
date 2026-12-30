@@ -585,3 +585,41 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 - `scripts/engine/combat/SWSEInitiative.js`: the deterministic Take 10 chat roll calls `Roll#evaluate()` without the removed `async` option. No mechanical change.
 
 **Evidence.** The rolling suite; no dedicated runtime test exists, and live Foundry verification is outstanding.
+
+## Certification amendment P5C-RATCHET-AMEND-26 — FC-001 damage-application receipts only after confirmed application (APPROVED, 2026-12-29)
+
+**Authority.** The project owner approved the amendment on 2026-12-29: id assigned, Option 1, legacy receipts fail closed. Text and evidence: `docs/audits/proposed-p5c-ratchet-amendment-26.md`.
+
+**Protected file changed (one).**
+- `scripts/ui/chat/chat-interaction-bridge.js` (on top of AMEND-01; the exception carries `previousApprovalRef`): `handleApplyDamageButton` writes a receipt only after `DamageSystem.applyPacketToActor` confirms the application (non-null, `success` not `false`); failed applications stay retryable; selected tokens are keyed by actor uuid (`<weapon>:selected:<uuid>`), deduplicated before applying; partial failures keep their successes; a legacy `<weapon>:selected` receipt fails closed with a GM-reconciliation message; the targeted-path key is unchanged. If the receipt cannot be saved after damage landed, the bridge warns that damage may already have applied and must be reconciled before retrying (no exactly-once claim). `damage-system.js` is untouched.
+
+**Evidence.** `tests/fc001-damage-receipt.test.mjs` (15 cases through the real handler; 10 fail on main's bridge), `tests/phase4-damage-application-receipt.test.mjs` (static, updated). This does not fix FC-029 (Force power spend) or FC-003 (unowned-actor writes). Live Foundry verification is outstanding.
+
+## Certification amendment P5C-RATCHET-AMEND-27 — FC-085 Second Wind swift action and own-turn rule (APPROVED, 2026-12-29)
+
+**Authority.** The project owner approved the amendment on 2026-12-29 (code-owner review and governance label are applied separately by the owner). Full record: `docs/audits/proposed-p5c-ratchet-amendment-27.md`.
+
+**Protected files changed (two).**
+- `scripts/engine/combat/SecondWindRules.js`: the nonexistent `combatant.resources.swift` read is removed; in a started combat a swift Second Wind is refused unless it is the character's own turn (the actual combatant is identified, including unlinked token identity); a started combat with no current combatant refuses.
+- `scripts/governance/actor-engine/damage-condition-orchestration.js`: `applySecondWindImpl` spends the rule-supplied action cost through the V2 action-economy tracker before any write; a refused spend changes neither HP nor uses; a failed HP/uses write refunds the spend.
+
+**Evidence.** `tests/fc085-second-wind-swift-action.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING).
+
+## Certification amendment P5C-RATCHET-AMEND-30 — droid size in the chat bridge never produces invented damage (APPROVED TO IMPLEMENT, 2026-12-29)
+
+**Authority.** The project owner approved droid draft B on 2026-12-29 ("build it after PR #1333, using a separate amendment and manifest exception"). Text and evidence: `docs/audits/proposed-p5c-ratchet-amendment-30.md`. Stacked on AMEND-26; not part of AMEND-26 to 29.
+
+**Protected file changed (one).**
+- `scripts/ui/chat/chat-interaction-bridge.js` (on top of AMEND-26; the exception carries `previousApprovalRef`): an actor with no recorded size has no size; size-scaled droid-part damage resolves only from the printed table for the known size; with no printed value no weapon is built, nothing is rolled or applied and the Size Unresolved notice is shown. Fixed published damage is unchanged.
+
+**Evidence.** `tests/droid-size-amend-b-chat-bridge.test.mjs` (6 cases through the real roll-damage handler; all 6 fail on the AMEND-26 bridge, which rolls 1d6 for every droid). No FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-29 — Combat workflow outcome-status contract (APPROVED, 2026-12-29)
+
+**Authority.** Project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner). Full record: `docs/audits/proposed-p5c-ratchet-amendment-29.md`.
+
+**Protected files changed (two).**
+- `scripts/engine/combat/workflow/combat-workflow-result.js`: the five outcome statuses (resolved, adjudicated, manual, refused, cancelled); only `resolved` claims an applied effect.
+- `scripts/engine/combat/workflow/combat-workflow-registry.js`: every handler return is classified into one status; a null, false, failed or skipped result is refused, never a success envelope.
+
+**Evidence.** `tests/combat-workflow-outcome-status.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING).

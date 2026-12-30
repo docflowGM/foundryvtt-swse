@@ -48,7 +48,7 @@ test('ownership is identity-first: a same-named item with a different canonical 
 // ---- 2. reachability: every path that can run a combat action ------------------------------------------------------------------------------
 test('inventory: only the known callers invoke the sheet action runner, the multi-attack router and the full-attack executor', () => {
   const callers = (needle, exclude = []) => SCRIPTS.filter((p) => !exclude.some((e) => p.endsWith(e)) && code(p).includes(needle)).map((p) => p.replace(/\\/g, '/')).sort();
-  assert.deepEqual(callers('_runCanonicalCombatAction(', ['character-like-sheet.js']), ['scripts/sheets/v2/character-sheet/combat-ui.js'], 'combat-ui.js calls the sheet runner, which holds the gate');
+  assert.deepEqual(callers('_runCanonicalCombatAction(', ['character-like-sheet.js']), ['scripts/apps/combat-action-browser.js', 'scripts/sheets/v2/character-sheet/combat-ui.js'], 'combat-ui.js and the Token HUD browser (FC-005) call the sheet runner, which holds the gate');
   assert.deepEqual(callers('executeCombatFeatureMultiattack(', ['combat-feature-handlers.js']), ['scripts/engine/combat/features/combat-feature-legacy-action-bridge.js']);
   assert.deepEqual(callers('FullAttackExecutor.execute(', ['full-attack-executor.js']), ['scripts/sheets/v2/character-like-sheet.js']);
   assert.deepEqual(callers('CombatWorkflowRegistry.getDefault()', ['combat-workflow-registry.js']), ['scripts/sheets/v2/character-like-sheet.js']);

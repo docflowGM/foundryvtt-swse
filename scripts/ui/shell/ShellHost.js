@@ -25,6 +25,7 @@ import { assetModifyAuthorization } from '/systems/foundryvtt-swse/scripts/ui/sh
 import { ShellSurfaceState } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellSurfaceState.js';
 import { ShellMutationGuard } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellMutationGuard.js';
 import { ShellUiStatePreserver } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellUiStatePreserver.js';
+import { sheetSurfaceRedrawsOnHolonetSync, sheetSurfaceRedrawsOnActorUpdate, actorUpdateRelation } from '/systems/foundryvtt-swse/scripts/ui/shell/shell-redraw-rules.js';
 import { MessengerSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/MessengerSurfaceController.js';
 import { AtlasSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/AtlasSurfaceController.js';
 import { TransmissionDecryptionSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/TransmissionDecryptionSurfaceController.js';
@@ -55,6 +56,8 @@ export function ShellHostMixin(BaseClass) {
 
     /** @type {number|null} Holonet sync hook id */
     _holonetSyncHookId = null;
+    _actorSyncHookId = null;
+    _actorRenderDebounce = null;
 
     /** @type {Set<string>} Thread ids currently being auto-marked read. */
     _holonetReadSyncInFlight = new Set();
@@ -347,9 +350,24 @@ export function ShellHostMixin(BaseClass) {
       if (this._holonetSyncHookId == null) {
         this._holonetSyncHookId = Hooks.on('swseHolonetUpdated', (syncData = {}) => {
           if (!this.rendered) return;
-          if (this._shellSurface === 'home' || this._shellSurface === 'messenger') {
+          if (sheetSurfaceRedrawsOnHolonetSync(this._shellSurface, syncData)) {
             this._scheduleHolonetSurfaceRender(syncData);
           }
+        });
+      }
+
+      // FC-108: Allies/Mentor repaint on actor updates through the same rules table (UI only, debounced, no actor writes).
+      if (this._actorSyncHookId == null) {
+        this._actorSyncHookId = Hooks.on('updateActor', (updated, changes = {}) => {
+          if (!this.rendered) return;
+          const owner = this.actor || this.document;
+          const relation = actorUpdateRelation(owner, updated);
+          if (!sheetSurfaceRedrawsOnActorUpdate(this._shellSurface, changes, relation)) return;
+          if (this._actorRenderDebounce) window.clearTimeout(this._actorRenderDebounce);
+          this._actorRenderDebounce = window.setTimeout(() => {
+            this._actorRenderDebounce = null;
+            if (this.rendered) void this.requestSurfaceRender({ reason: 'actor-sync', surfaceId: this._shellSurface });
+          }, 120);
         });
       }
 
@@ -957,6 +975,14 @@ export function ShellHostMixin(BaseClass) {
       if (this._holonetSyncHookId != null) {
         Hooks.off('swseHolonetUpdated', this._holonetSyncHookId);
         this._holonetSyncHookId = null;
+      }
+      if (this._actorSyncHookId != null) {
+        Hooks.off('updateActor', this._actorSyncHookId);
+        this._actorSyncHookId = null;
+      }
+      if (this._actorRenderDebounce) {
+        window.clearTimeout(this._actorRenderDebounce);
+        this._actorRenderDebounce = null;
       }
       return super.close(options);
     }

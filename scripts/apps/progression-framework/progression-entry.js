@@ -16,6 +16,7 @@
  */
 
 import { registerCommandLauncher } from "/systems/foundryvtt-swse/scripts/commands/register-commands.js";
+import { registerUiPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { computeCenteredPosition } from "/systems/foundryvtt-swse/scripts/utils/sheet-position.js";
 import { resolveChargenCompletion, isJudgedActorType, CHARGEN_STATES } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js";
@@ -23,7 +24,7 @@ import { attestChargenComplete } from "/systems/foundryvtt-swse/scripts/engine/p
 import { ProgressionDocumentTargetPolicy } from "./policies/progression-document-target-policy.js";
 import { ActorAbilityBridge } from "/systems/foundryvtt-swse/scripts/adapters/ActorAbilityBridge.js";
 import { ShellRouter } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellRouter.js";
-import { getNpcProfileState, evaluateNpcProgressionGuard } from "/systems/foundryvtt-swse/scripts/actors/npc/npc-mode-adapter.js";
+import { getNpcProfileState, resolveNpcProgressionEntry } from "/systems/foundryvtt-swse/scripts/actors/npc/npc-mode-adapter.js";
 import { SnapshotManager } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/snapshot-manager.js";
 import { evaluateProgressionGuard } from "/systems/foundryvtt-swse/scripts/actors/droid/droid-mode-adapter.js";
 
@@ -62,47 +63,6 @@ function _isOwnerSyncedMinion(actor) {
     || profile?.kind === 'minion'
     || profile?.kind === 'privateer'
     || profile?.mode === 'owner-sync';
-}
-
-/**
- * Resolve which progression track an NPC enters. Authority order: explicit
- * caller subtype, then the NPC mode adapter's profile (explicit npcProfile,
- * dependent relationships, embedded class records). There is NO silent
- * fallback: an NPC whose identity is ambiguous, or whose declared identity
- * contradicts its class records, resolves to `{ subtype: null, reason }` and
- * the caller must stop and ask the GM (statblock NPCs must be converted
- * explicitly through the NPC level-up entry, never reinterpreted here).
- *
- * @returns {{subtype: string|null, reason: string|null, conflicts: Array}|null} null for non-NPCs
- */
-function _resolveNpcProgressionSubtype(actor, options = {}) {
-  if (actor?.type !== 'npc') return null;
-
-  const profile = _getNpcProgressionProfile(actor);
-  const conflicts = profile?.identityConflicts ?? [];
-  const explicit = options?.subtype && !['imported-statblock', 'standard'].includes(options.subtype)
-    ? options.subtype
-    : null;
-  if (conflicts.length && !explicit) {
-    return { subtype: null, reason: 'identity-conflict', conflicts };
-  }
-  if (explicit) return { subtype: explicit, reason: null, conflicts };
-
-  const kind = profile?.kind;
-  const legalProfile = profile?.legalProfile;
-
-  if (kind === 'beast' || legalProfile === 'beast') return { subtype: 'beast', reason: null, conflicts };
-  if (kind === 'mount' || legalProfile === 'mount') return { subtype: 'mount', reason: null, conflicts };
-  if (kind === 'follower' || legalProfile === 'follower') return { subtype: 'follower', reason: null, conflicts };
-  if (kind === 'minion' || kind === 'privateer' || legalProfile === 'minion') {
-    return { subtype: kind === 'privateer' ? 'privateer' : 'minion', reason: null, conflicts };
-  }
-  if (kind === 'nonheroic' || legalProfile === 'nonheroic') return { subtype: 'nonheroic', reason: null, conflicts };
-  if (kind === 'heroic' || legalProfile === 'heroic') return { subtype: 'heroic', reason: null, conflicts };
-  if (profile?.imported || legalProfile === 'imported-statblock') {
-    return { subtype: null, reason: 'statblock-conversion-required', conflicts };
-  }
-  return { subtype: null, reason: 'identity-ambiguous', conflicts };
 }
 
 function _isStatblockAuthorityNpc(actor) {
@@ -225,6 +185,38 @@ export function registerChargenReconciliationApi() {
 }
 registerChargenReconciliationApi();
 
+/**
+ * Resolve an NPC's progression entry through the single resolver (resolveNpcProgressionEntry) and, when it is blocked, surface the
+ * reason and route the GM to the explicit decision point (NPC level-up entry / Legal Review). Never infers an identity.
+ * Used by launchProgression and by the holopad Home tile, so both lanes behave identically.
+ *
+ * @returns {Promise<null|{blocked:boolean, subtype:string|null, reason:string|null}>} null for non-NPCs
+ */
+export async function evaluateNpcEntryForLaunch(actor, options = {}) {
+  if (actor?.type !== 'npc') return null;
+  const conversion = options.statblockConversion || null;
+  const entry = resolveNpcProgressionEntry(actor, {
+    subtype: options.subtype,
+    conversion,
+    originSnapshotExists: conversion ? SnapshotManager.hasStatblockOriginSnapshot(actor, conversion.originSnapshot) : false,
+  });
+  if (!entry.blocked) return entry;
+
+  ui?.notifications?.warn?.(entry.message);
+  SWSELogger.warn('[Progression Entry] NPC progression not started', { actor: actor.id, stage: entry.stage, reason: entry.reason, conflicts: entry.conflicts });
+  if (entry.opensNpcEntry && actor.id) {
+    try {
+      const { SWSENpcLevelUpEntry } = await import('/systems/foundryvtt-swse/scripts/apps/levelup/npc-levelup-entry.js');
+      new SWSENpcLevelUpEntry(actor).render(true);
+    } catch (entryErr) {
+      SWSELogger.warn('[Progression Entry] Could not open NPC level-up entry:', entryErr);
+    }
+  }
+  return entry;
+}
+
+registerUiPort('npcProgressionEntry', evaluateNpcEntryForLaunch);
+
 export async function launchNewProgression(options = {}) {
   // NPC identity comes from explicit creation data, never inference: a new NPC
   // must name its track, and that track is written into its npcProfile so the
@@ -293,55 +285,15 @@ export async function launchProgression(actor, options = {}) {
     return;
   }
 
-  // CENTRAL NPC AUTHORITY GUARD (fail closed): evaluated BEFORE any caller-supplied
-  // subtype or declared heroic/nonheroic profile is trusted, for every entry point.
-  if (actor.type === 'npc') {
-    const conversion = options.statblockConversion || null;
-    const npcGuard = evaluateNpcProgressionGuard(actor, {
-      subtype: options.subtype,
-      conversion,
-      originSnapshotExists: conversion ? SnapshotManager.hasStatblockOriginSnapshot(actor, conversion.originSnapshot) : false,
-    });
-    if (npcGuard.blocked) {
-      ui?.notifications?.warn?.(npcGuard.message);
-      SWSELogger.warn('[Progression Entry] NPC progression blocked by authority guard', { actor: actor.id, reason: npcGuard.reason });
-      if (npcGuard.reason === 'statblock-conversion-required' && actor.id) {
-        try {
-          const { SWSENpcLevelUpEntry } = await import('/systems/foundryvtt-swse/scripts/apps/levelup/npc-levelup-entry.js');
-          new SWSENpcLevelUpEntry(actor).render(true);
-        } catch (entryErr) {
-          SWSELogger.warn('[Progression Entry] Could not open NPC level-up entry:', entryErr);
-        }
-      }
-      return;
-    }
-  }
-
-  // ROUTING LOGIC: Route to ChargenShell (new actors) or LevelupShell (existing actors)
-  const npcResolution = _resolveNpcProgressionSubtype(actor, options);
-  if (npcResolution && !npcResolution.subtype) {
-    // No silent Nonheroic (or any other) default: stop and route the GM to the
-    // explicit decision point (NPC level-up entry / Legal Review).
-    const message = npcResolution.reason === 'identity-conflict'
-      ? `NPC progression blocked: ${npcResolution.conflicts.map(c => c.message).join(' ')} Resolve this in NPC Legal Review & Repair first.`
-      : npcResolution.reason === 'statblock-conversion-required'
-        ? 'This is an imported statblock NPC. Its published values stay authoritative until you explicitly convert it to calculated progression from the NPC level-up dialog.'
-        : 'This NPC has no established heroic/nonheroic identity. Choose Heroic or Nonheroic from the NPC level-up dialog.';
-    ui?.notifications?.warn?.(message);
-    SWSELogger.warn('[Progression Entry] NPC progression not started: identity unresolved', { actor: actor.id, reason: npcResolution.reason, conflicts: npcResolution.conflicts });
-    if (npcResolution.reason !== 'identity-conflict' && actor.id) {
-      try {
-        const { SWSENpcLevelUpEntry } = await import('/systems/foundryvtt-swse/scripts/apps/levelup/npc-levelup-entry.js');
-        new SWSENpcLevelUpEntry(actor).render(true);
-      } catch (entryErr) {
-        SWSELogger.warn('[Progression Entry] Could not open NPC level-up entry:', entryErr);
-      }
-    }
-    return;
-  }
-  if (npcResolution?.subtype && !options.subtype) {
-    options = { ...options, subtype: npcResolution.subtype, npcProfileState: _getNpcProgressionProfile(actor) };
-    SWSELogger.debug('[Progression Entry] NPC subtype inferred', { subtype: npcResolution.subtype, npcProfileState: options.npcProfileState });
+  // CENTRAL NPC ENTRY AUTHORITY (fail closed): one resolver (npc-mode-adapter) decides, for every entry point, whether an NPC may
+  // enter progression and on which track. It runs BEFORE any caller-supplied subtype or declared profile is trusted, and it is
+  // the same resolver the holopad Home tile uses (ShellSurfaceRegistry), so no surface can open the heroic `actor` lane for an NPC.
+  const npcEntry = await evaluateNpcEntryForLaunch(actor, options);
+  if (npcEntry && npcEntry.blocked) return;
+  if (npcEntry) options = { ...options, npcEntryResolved: true };
+  if (npcEntry?.subtype && !options.subtype) {
+    options = { ...options, subtype: npcEntry.subtype, npcProfileState: _getNpcProgressionProfile(actor) };
+    SWSELogger.debug('[Progression Entry] NPC subtype inferred', { subtype: npcEntry.subtype, npcProfileState: options.npcProfileState });
   }
 
   const isChargenIncomplete = _isChargenIncomplete(actor, options);

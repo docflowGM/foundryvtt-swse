@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `2d3687a6f5b37331f60fbc08978d237f2b76765390eeaee5ba80e3977cb8bb32`
-- Tracked files: **8939**; directories: **687**; graph nodes: **8708**; graph edges: **31668**
+- Source tree digest: `6275dbcf682ee59253b19bffddaa1aa68a04052bcef92f5e2447c15e8cb13599`
+- Tracked files: **9022**; directories: **693**; graph nodes: **8791**; graph edges: **32150**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,13 +9,13 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2271 |
-| `docs` | 1730 |
-| `tests` | 1373 |
-| `data` | 1115 |
+| `scripts` | 2284 |
+| `docs` | 1748 |
+| `tests` | 1422 |
+| `data` | 1116 |
 | `assets` | 929 |
-| `tools` | 626 |
-| `templates` | 515 |
+| `tools` | 627 |
+| `templates` | 516 |
 | `styles` | 212 |
 | `packs` | 77 |
 | `lang` | 25 |
@@ -33,40 +33,40 @@
 | Domain | Files |
 |---|---:|
 | feats | 789 |
-| vehicles | 779 |
-| progression | 611 |
+| vehicles | 787 |
+| progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 481 |
-| droids | 469 |
+| combat | 487 |
+| droids | 479 |
 | talents | 467 |
-| ui-shell | 441 |
-| equipment | 395 |
-| force | 355 |
-| npc-followers | 351 |
+| ui-shell | 451 |
+| equipment | 397 |
+| force | 357 |
+| npc-followers | 352 |
 | dev-tooling | 323 |
-| species | 267 |
+| species | 270 |
 | not-in-census | 231 |
-| actor-core | 221 |
+| actor-core | 228 |
 | galactic-profiles | 212 |
+| store-economy | 193 |
+| documentation | 187 |
 | games | 186 |
-| store-economy | 186 |
-| customization | 180 |
-| documentation | 179 |
-| skills | 140 |
-| classes | 131 |
-| abilities-effects | 126 |
+| customization | 181 |
+| skills | 142 |
+| classes | 132 |
+| abilities-effects | 127 |
 | infrastructure | 119 |
 | assets | 110 |
+| holonet | 95 |
 | governance | 93 |
-| holonet | 91 |
 | compendium-packs | 77 |
 | data-registries | 75 |
-| testing | 73 |
+| testing | 74 |
+| rolls | 49 |
 | houserules | 48 |
-| rolls | 48 |
 | migration | 32 |
 | localization | 25 |
-| chat | 21 |
+| chat | 23 |
 | repo-config | 18 |
 | compat-patches | 16 |
 | settings-config | 12 |
@@ -107,15 +107,15 @@ assets/  (929)
 build/  (12)
   vehicle-phase4b/  (12)
     sources/  (12)
-data/  (1115)
+data/  (1116)
   archetypes/  (6)
   armor/  (3)
   assets/  (1)
   audit/  (1)
-  audits/  (703)
+  audits/  (704)
     archetype-phase-11-2/  (8)
     architecture-census/  (141)
-    droids/  (128)
+    droids/  (129)
     feat-scope/  (2)
     frozen/  (1)
     phase-5c-ratchet/  (5)
@@ -161,10 +161,10 @@ data/  (1115)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1730)
+docs/  (1748)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1455)
+  audits/  (1473)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -176,8 +176,10 @@ docs/  (1730)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
+    post-1294/  (12)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
+    species-less-actor-repair/  (2)
     transaction-integrity/  (60)
     vehicles/  (133)
   design/  (94)
@@ -203,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2271)
+scripts/  (2284)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -234,7 +236,7 @@ scripts/  (2271)
   assets/  (1)
   audit/  (2)
   build/  (11)
-  chat/  (8)
+  chat/  (9)
   combat/  (17)
     rolls/  (6)
     systems/  (2)
@@ -253,12 +255,12 @@ scripts/  (2271)
     entity-dialog/  (4)
   dialogue/  (3)
     runtime/  (3)
-  domain/  (98)
-    droids/  (27)
+  domain/  (100)
+    droids/  (29)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (877)
+  engine/  (878)
     HP/  (3)
     abilities/  (36)
     actions/  (6)
@@ -274,7 +276,7 @@ scripts/  (2271)
     crew/  (10)
     customization/  (33)
     darkside/  (3)
-    droids/  (1)
+    droids/  (2)
     effects/  (24)
     encumbrance/  (1)
     equipment/  (21)
@@ -350,7 +352,7 @@ scripts/  (2271)
     base/  (1)
     weapon-runtime/  (37)
   locations/  (2)
-  macros/  (1)
+  macros/  (2)
   maintenance/  (11)
     migrations/  (2)
   mentor/  (44)
@@ -364,24 +366,24 @@ scripts/  (2271)
   sentinel/  (1)
   services/  (1)
   settings/  (5)
-  sheets/  (78)
-    v2/  (78)
+  sheets/  (80)
+    v2/  (80)
   species/  (11)
   state/  (1)
   suggestions/  (2)
   talents/  (2)
   theme/  (2)
   tools/  (5)
-  ui/  (116)
+  ui/  (122)
     chat/  (3)
-    combat/  (3)
+    combat/  (4)
     concept-parity/  (1)
     dialogue/  (3)
     discovery/  (10)
     dragdrop/  (1)
     holonet/  (1)
     repair/  (1)
-    shell/  (77)
+    shell/  (82)
     text/  (2)
     theme/  (2)
     utils/  (3)
@@ -422,7 +424,7 @@ styles/  (212)
   themes/  (7)
   ui/  (9)
   utils/  (3)
-templates/  (515)
+templates/  (516)
   actors/  (211)
     character/  (125)
     droid/  (35)
@@ -462,20 +464,22 @@ templates/  (515)
     components/  (1)
     layouts/  (1)
     partials/  (2)
-  shell/  (38)
+  shell/  (39)
     partials/  (37)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1373)
+tests/  (1422)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
     ti4a/  (5)
   helpers/  (37)
     foundry-shim/  (8)
+  pending-defects/  (7)
+    wave20/  (5)
   skill-engine-specs/  (1)
-tools/  (626)
+tools/  (627)
   architecture-census/  (25)
   architecture-context/  (10)
   assets/  (1)

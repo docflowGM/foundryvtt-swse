@@ -49,19 +49,9 @@
     {{/if}}
   {{/if}}
 
-  {{#if droid.garage.canConvert}}
-    <div class="swse-droid-garage-cta swse-droid-conversion-cta">
-      <span class="swse-droid-garage-cta-text">{{localize "SWSE.ActorUI.StockImportDetectedConvertItIntoAGarage"}}</span>
-      <button type="button" class="convert-to-custom-droid holo-btn small" aria-label="{{localize 'SWSE.ActorUI.ConvertStockDroidToCustomGarageBuild'}}">
-        <i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "SWSE.ActorUI.ConvertStockDroid"}}
-      </button>
-    </div>
-  {{/if}}
-
   {{!--
     PHASE 3 — Droid Stock-Statblock Authority.
-    Distinct from the "Convert Stock Droid" CTA above (which targets the
-    unrelated, unreachable legacy full-custom-Garage-build conversion — see
+    The legacy full-custom-Garage "Convert Stock Droid" button was removed (no handler; see
     docs/audits/droid-stock-statblock-authority-phase-3.md). This section
     governs only the lightweight calculation-mode flip: does the droid use
     its published statblock totals (BAB/defenses/Initiative/Damage

@@ -42,8 +42,8 @@ Tests passed while play sessions kept hitting dead ends. The question was theref
 
 | Measure | Means | Result |
 |---|---|---|
-| Investigation coverage | How much was examined by running it | 138 of 138 functions, 68 of 68 activities, 214 of 216 on-screen routes |
-| Functional completeness | How much worked, of what was examined | 45 of 138 functions with no defect demonstrated; 6 of 68 activities finish by every recorded route |
+| Investigation coverage | How much was examined by running it | 138 of 139 functions, 68 of 68 activities, 214 of 216 on-screen routes |
+| Functional completeness | How much worked, of what was examined | 45 of 139 functions with no defect demonstrated; 6 of 68 activities finish by every recorded route |
 | Live certification | What was seen working in Foundry V13 | 0 |
 
 A long list of findings means the first measure is high. It does not mean the audit went badly.
@@ -107,7 +107,7 @@ Everything needs a look in Foundry, above all real permissions, two computers at
 
 | Method | What was done |
 |---|---|
-| Reading the code | Each control was followed to its handler and to the code that saves the result. Every one of the 828 named controls belongs to a function or has a reviewed reason |
+| Reading the code | Each control was followed to its handler and to the code that saves the result. Every one of the 838 named controls belongs to a function or has a reviewed reason |
 | Browser emulator | The real modules, templates and styles ran in Chromium against a stand-in for Foundry |
 | Window behavior | Windows were opened, redrawn, minimized, closed and reopened. Real mouse clicks were used on the window frame |
 | GM and player | One GM client and one or two player clients, with Foundry's default player permissions |
@@ -154,8 +154,8 @@ First results that turned out to be test mistakes were run again and corrected. 
 
 | Inventory | Count | How it relates |
 |---|---|---|
-| Functions | 138 | 31 have no control of their own: 6 are automatic, the rest are reached another way or not at all |
-| Controls in the templates | 828 | Each belongs to a function or has a reviewed reason |
+| Functions | 139 | 31 have no control of their own: 6 are automatic, the rest are reached another way or not at all |
+| Controls in the templates | 838 | Each belongs to a function or has a reviewed reason |
 | Activities | 68 | Every function belongs to at least one, or is automatic |
 | Routes | 231 | 216 on screen, 15 directly on the engine; 82 finish (80 on screen) |
 | Entry points | 58 | Launchers, grouped where several behave alike |
@@ -176,13 +176,13 @@ First results that turned out to be test mistakes were run again and corrected. 
 | Skills | 6 | 3 | 3 |
 | The Force and maneuvers | 10 | 5 | 5 |
 | Vehicles and starships | 11 | 8 | 3 |
-| Droids and customization | 4 | 3 | 1 |
+| Droids and customization | 5 | 3 | 2 |
 | Store and trade | 7 | 5 | 2 |
 | Holonet, allies and mentors | 10 | 10 | 0 |
 | Minigames | 5 | 5 | 0 |
 | GM tools | 11 | 8 | 3 |
 | World utilities | 5 | 2 | 3 |
-| **Total** | 138 | 93 | 45 |
+| **Total** | 139 | 93 | 46 |
 
 Each function's record is in the [certification matrix](lifecycle-certification-matrix.md), and its trace from button to saved result is in `lifecycle-traces/`.
 
@@ -1391,7 +1391,7 @@ These worked when run directly. No screen completes them, so they are not finish
 
 ## Part XII. Limits of the coverage
 
-- **No live certification.** 0 of 138 functions have been seen in Foundry V13.
+- **No live certification.** 0 of 139 functions have been seen in Foundry V13.
 - **Samples, not everything.** Most runs used a few characters at levels 1 to 12 and a selection of published items, NPCs, droids and ships.
 - **Droid sizes:** 81 of 194 have no evidence matched.
 - **Item combinations:** each upgrade was tried mostly alone. Melee templates other than the first were not used in combat.

@@ -16,7 +16,7 @@
     {{#if panel.orders}}
       <div class="swse-vehicle-order-list">
         {{#each panel.orders as |order|}}
-          <button type="button" class="swse-vehicle-order-card {{#if order.active}}is-active{{/if}}" data-action="set-order" data-order="{{order.key}}">
+          <button type="button" class="swse-vehicle-order-card {{#if order.active}}is-active{{/if}}{{#unless panel.enabled}} is-rule-off{{/unless}}" data-action="set-order"{{#unless panel.enabled}} aria-disabled="true" title="{{localize "SWSE.ActorUI.OptionalHouseRuleHint"}}"{{/unless}} data-order="{{order.key}}">
             <div class="swse-vehicle-order-header">
               <span class="swse-vehicle-order-name">{{order.label}}</span>
               {{#if order.active}}

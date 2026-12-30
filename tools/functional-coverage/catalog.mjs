@@ -19,7 +19,7 @@ domain('chargen', 'Character creation', 'CHR', [
   fn('open', 'Start character creation', 'both', `${PF}/chargen-shell.js`, ['cmd-chargen', 'continue', 'skip-intro', '@scripts/infrastructure/hooks/actor-sidebar-controls.js#Chargen'], { findings: ['FC-004'] }),
   fn('resume', 'Resume or restart an unfinished draft', 'player', `${PF}/shell/chargen-persistence.js`, ['resume', 'start-fresh', 'start-over']),
   fn('navigate', 'Move between steps and steer the browser panels', 'player', `${PF}/shell/progression-shell.js`, ['next-step', 'previous-step', 'jump-step', 'card-action=true', 'commit-item', 'focus-item', 'toggle-progress-rail', 'toggle-summary-panel', 'toggle-utility-bar', 'reset-utility-filters', 'toggle-mentor', 'ask-mentor', 'close-dialog']),
-  fn('species', 'Choose species, variant and Near-Human traits', 'player', `${PF}/steps/species-step.js`, ['cmd-select-species', 'enter-near-human', 'select-species-*', 'reset-species-browser', 'toggle-species-*']),
+  fn('species', 'Choose species, variant and Near-Human traits', 'player', `${PF}/steps/species-step.js`, ['cmd-select-species', 'enter-near-human', 'confirm-near-human', 'back-to-species', 'select-species-*', 'reset-species-browser', 'toggle-species-*']),
   fn('attributes', 'Set ability scores', 'player', `${PF}/steps/attribute-step.js`, ['attribute-auto-assign', 'attribute-lock', 'roll-attributes']),
   fn('class', 'Choose a class', 'both', `${PF}/steps/class-step.js`, ['cmd-select-class']),
   fn('survey', 'Answer the mentor survey', 'player', `${PF}/steps/mentor-survey-step.js`, 'msurvey-*'),
@@ -132,18 +132,19 @@ domain('vehicles', 'Vehicles and starships', 'VEH', [
   fn('ordnance', 'Mines, ion bombs and interdiction', 'both', ['engine/vehicles/vehicle-mine-service.js', 'engine/vehicles/vehicle-ion-bomb-service.js', 'engine/vehicles/vehicle-interdiction-service.js'], ['weapon-action=mine-*', 'weapon-action=ion-bomb-drop', 'weapon-action=gravity-project', 'weapon-action=interdiction-*']),
   fn('shipyard', 'Modify a ship in the shipyard', 'both', 'engine/customization/vehicle-customization-engine.js', ['customize-vehicle', 'shipyard-action=*']),
   fn('edit', 'Edit a ship\'s name, hit points and notes', 'both', 'sheets/v2/vehicle-actor-sheet.js', ['save-vehicle'], { findings: ['FC-110', 'FC-111'], note: 'Split from the shipyard in phase 3, batch 11.' }),
-  fn('import', 'Import a vehicle stat block', 'gm', 'engine/import/vehicle-import-engine.js', 'import-vehicle', { state: 'UNREACHABLE', findings: ['FC-018'], note: 'The sheet button is deliberately disabled.' })
+  fn('import', 'Import a vehicle stat block', 'gm', 'engine/import/vehicle-import-engine.js', '@templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs#import-vehicle', { state: 'UNREACHABLE', findings: ['FC-018'], note: 'The sheet button is hidden (D8, 2026-12-29); its markup is kept as a template comment.' })
 ]);
 
 domain('droids', 'Droids and customization', 'DRD', [
   fn('systems', 'Use droid systems and integrated tools', 'both', 'sheets/v2/droid-actor-sheet.js', ['use-droid-part', 'open-droid-system-item']),
+  fn('size-override', 'Set the size of a stock droid with no published size (GM override, recorded)', 'gm', 'engine/droids/droid-size-override.js', ['droid-size-override']),
   fn('customize', 'Customize a droid or ship in the Customization Bay', 'both', 'apps/customization/customization-bay-app.js', ['customize-droid', 'apply-build', 'apply-system-search', 'browse-systems', 'close-bay', 'designate-signature-device', 'inspect-system', 'open-tech-specialist', 'request-gm-approval', 'reset-build', 'reset-system-filters', 'save-draft', 'set-context', 'set-mode', 'set-system-*', 'store-quote', 'toggle-tech-signature-trait', 'validate-build'], { state: 'PARTIAL', findings: ['FC-023'] }),
-  fn('convert', 'Convert a stock droid to a playable one and reconcile its systems', 'both', 'domain/droids/droid-statblock-conversion-service.js', [], { state: 'UNREACHABLE', findings: ['FC-007'] }),
+  fn('convert', 'Convert a stock droid to a playable one and reconcile its systems', 'both', 'domain/droids/droid-statblock-conversion-service.js', ['inspect-droid-conversion', 'convert-droid-to-playable', 'view-original-droid-statblock', 'rollback-droid-conversion', 'inspect-droid-reconciliation', 'reconcile-droid-systems', 'rollback-droid-reconciliation'], { state: 'UNREACHABLE', findings: ['FC-007'] }),
   fn('integrated', 'Attack with an integrated weapon item', 'both', 'combat/rolls/attack-readiness-gate.js', '@scripts/engine/equipment/equipment-state-reader.js#integrated-droid-weapon', { state: 'BROKEN', findings: ['FC-008'] })
 ]);
 
 domain('commerce', 'Store and trade', 'STO', [
-  fn('browse', 'Browse the store', 'player', 'ui/shell/StoreSurfaceController.js', ['cmd-store', 'store-hot-deal-open', 'store-splash-continue', 'store-build-from-scratch', 'store-load-more', 'store-retry', 'standalone-store-retry', 'category-nav', 'family-nav', 'subcategory-nav', 'clear-filters', 'expand-product', 'show-browse', 'show-history', 'detail-back', 'detail-customize-item', 'detail-save-for-later']),
+  fn('browse', 'Browse the store', 'player', 'ui/shell/StoreSurfaceController.js', ['cmd-store', 'store-hot-deal-open', 'store-splash-continue', 'store-build-from-scratch', 'store-load-more', 'store-retry', 'choose-purchaser', 'standalone-store-retry', 'category-nav', 'family-nav', 'subcategory-nav', 'clear-filters', 'expand-product', 'show-browse', 'show-history', 'detail-back', 'detail-customize-item', 'detail-save-for-later']),
   fn('buy', 'Fill a cart and check out', 'player', 'engine/store/transaction-engine.js', ['add-to-cart', 'detail-add-to-cart', 'remove-from-cart', 'remove-cart-row', 'clear-cart', 'view-cart', 'return-to-cart', 'proceed-checkout', 'confirm-checkout']),
   fn('sell', 'Sell an item', 'player', 'engine/store/resale-service.js', 'sell-item'),
   fn('approve', 'Approve, price or refuse store requests', 'gm', 'ui/shell/gm/GMApprovalOperationsService.js', ['approval-*', 'select-approval', '*-sale-request', 'approve-custom', 'deny-custom', 'accept-pending', 'deny-pending', 'set-amount-pending', 'edit-approval', 'preview-approval']),

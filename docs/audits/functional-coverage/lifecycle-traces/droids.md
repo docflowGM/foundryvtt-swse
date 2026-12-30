@@ -24,6 +24,26 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Still open | No control to use a system appeared for the test droid. |
 | Findings | none |
 
+## DRD-size-override: Set the size of a stock droid with no published size (GM override, recorded)
+
+| Step | Record |
+|---|---|
+| Who | GM |
+| Way in | `data-action=droid-size-override` |
+| Drawn in | `templates/actors/droid/v2/partials/droid-systems-panel.hbs` |
+| Handled by | `scripts/sheets/v2/character-like-sheet.js` |
+| Carried out by | `scripts/engine/droids/droid-size-override.js` |
+| Needs | Not itemised |
+| Changes | Through the listed authority; the changed fields were not itemised |
+| Success | Not executed. Read:  |
+| Refusal | Not executed |
+| Cancel | Not executed |
+| Second click | Not executed |
+| After reload | Not executed |
+| Evidence | Level 1, STATIC TRACE. 1 test files run its authority, 0 only read its source |
+| Still open | Offline unit tests cover the validation and the ActorEngine write; the button and dialog were never pressed in a client. |
+| Findings | FC-028, FC-144 |
+
 ## DRD-customize: Customize a droid or ship in the Customization Bay
 
 | Step | Record |
@@ -49,9 +69,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Step | Record |
 |---|---|
 | Who | Player and GM |
-| Way in | none |
-| Drawn in | none |
-| Handled by | none |
+| Way in | `data-action=inspect-droid-conversion`, `data-action=convert-droid-to-playable`, `data-action=view-original-droid-statblock`, `data-action=rollback-droid-conversion`, `data-action=inspect-droid-reconciliation` and 2 more |
+| Drawn in | `templates/actors/droid/v2/partials/droid-build-status-card.hbs` |
+| Handled by | `scripts/sheets/v2/character-like-sheet.js` |
 | Carried out by | `scripts/domain/droids/droid-statblock-conversion-service.js` |
 | Needs | An imported stock droid |
 | Changes | Droid mode, systems and snapshot |

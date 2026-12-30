@@ -25,6 +25,7 @@ import { LedgerService } from "/systems/foundryvtt-swse/scripts/engine/store/led
 import { ThemeResolutionService } from "/systems/foundryvtt-swse/scripts/ui/theme/theme-resolution-service.js";
 import { GMSurfaceRegistry } from "/systems/foundryvtt-swse/scripts/ui/shell/gm/GMSurfaceRegistry.js";
 import { GMSurfaceControllerRegistry } from "/systems/foundryvtt-swse/scripts/ui/shell/gm/controllers/GMSurfaceControllerRegistry.js";
+import { datapadPageRedrawsOnHolonetSync, datapadPageRedrawsOnActorUpdate } from "/systems/foundryvtt-swse/scripts/ui/shell/shell-redraw-rules.js";
 import { ShellSurfaceState } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellSurfaceState.js";
 import { ShellMutationGuard } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellMutationGuard.js";
 import { ShellUiStatePreserver } from "/systems/foundryvtt-swse/scripts/ui/shell/ShellUiStatePreserver.js";
@@ -994,7 +995,7 @@ export class GMDatapad extends BaseSWSEAppV2 {
         ownerCredits: ownerActor?.system?.credits ?? 0,
         ownerName: ownerActor?.name || ownerUser?.name || 'Unknown',
         degree: droidData.degree || 'Unknown',
-        size: droidData.size || 'Medium',
+        size: droidData.size || 'Size Unresolved',
         locomotion: droidData.locomotion?.name || 'None',
         processor: droidData.processor?.name || 'None',
         armor: droidData.armor?.name || 'None',
@@ -1440,6 +1441,7 @@ export class GMDatapad extends BaseSWSEAppV2 {
     const root = this.element;
     if (!(root instanceof HTMLElement)) return;
 
+    this._ensureGmDatapadSyncHooks();
     this._centerGmDatapadOnFirstRender();
     this._wireGmDatapadViewportGuards();
     this._syncGmDatapadViewportState();
@@ -2330,7 +2332,41 @@ export class GMDatapad extends BaseSWSEAppV2 {
    */
 
 
+  /**
+   * FC-108: an open Datapad repaints when actor values or holonet records change elsewhere. Rules live in
+   * ui/shell/shell-redraw-rules.js; repaint goes through requestSurfaceRender (coalesced, UI state preserved), debounced here.
+   */
+  _ensureGmDatapadSyncHooks() {
+    if (this._gmSyncHooks) return;
+    const schedule = () => {
+      if (this._gmSyncTimer) return;
+      this._gmSyncTimer = window.setTimeout(() => {
+        this._gmSyncTimer = null;
+        if (!this.rendered || this.closing) return;
+        // Never repaint under someone who is typing; try again when the field loses focus.
+        const active = this.element?.querySelector?.(':focus');
+        if (active?.matches?.('input:not([type=checkbox]):not([type=radio]):not([type=button]), textarea, select')) {
+          active.addEventListener('focusout', schedule, { once: true });
+          return;
+        }
+        void this.requestSurfaceRender({ reason: 'gm-datapad-sync', surfaceId: this.currentPage });
+      }, 150);
+    };
+    const onHolonet = (syncData = {}) => { if (datapadPageRedrawsOnHolonetSync(this.currentPage, syncData)) schedule(); };
+    const onActor = (_actor, changes = {}) => { if (datapadPageRedrawsOnActorUpdate(this.currentPage, changes)) schedule(); };
+    this._gmSyncHooks = [['swseHolonetUpdated', onHolonet], ['updateActor', onActor]];
+    for (const [name, fn] of this._gmSyncHooks) Hooks.on(name, fn);
+  }
+
+  _teardownGmDatapadSyncHooks() {
+    for (const [name, fn] of this._gmSyncHooks ?? []) Hooks.off(name, fn);
+    this._gmSyncHooks = null;
+    if (this._gmSyncTimer) window.clearTimeout(this._gmSyncTimer);
+    this._gmSyncTimer = null;
+  }
+
   async close(options = {}) {
+    this._teardownGmDatapadSyncHooks();
     if (this.constructor._activeInstance === this) this.constructor._activeInstance = null;
     // Tear down per-render frame/nav listeners.
     this._gmFrameAbort?.abort();

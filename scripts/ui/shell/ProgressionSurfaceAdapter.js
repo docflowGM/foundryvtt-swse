@@ -282,7 +282,14 @@ export class ProgressionSurfaceAdapter {
       // interception then picks inline-vs-host itself, so bootstrap (no
       // mounted host yet) is still handled correctly by that one decision
       // point rather than needing a second one here.
-      await this._app.requestRender({ reason: 'progression-surface-refresh', structural: true, force: true, preserveScroll: true });
+      // FC-099: when this runs inside the host's own render (launch via
+      // requestSurfaceRender / render), that render is awaiting this call and
+      // already paints the surface from the step state set above. Awaiting a
+      // structural render here would wait on the render that is waiting on us.
+      const hostRenderInProgress = !!(this._shellHost?._shellRenderPromise || this._shellHost?._isRendering);
+      if (!hostRenderInProgress) {
+        await this._app.requestRender({ reason: 'progression-surface-refresh', structural: true, force: true, preserveScroll: true });
+      }
       return true;
     } catch (err) {
       SWSELogger.error('[ProgressionSurfaceAdapter] Failed to advance past intro:', err);
@@ -639,6 +646,17 @@ export class ProgressionSurfaceAdapter {
         case 'start-over':
           await this._app._onStartOver?.(event, target);
           break;
+        // FC-080: the species step does not handle these in handleAction, so the default branch
+        // below used to swallow them. They belong to the shell, same as in its actions map.
+        case 'enter-near-human':
+          await this._app._onEnterNearHuman?.(event, target);
+          break;
+        case 'confirm-near-human':
+          await this._app._onConfirmNearHuman?.(event, target);
+          break;
+        case 'back-to-species':
+          await this._app._onBackToSpecies?.(event, target);
+          break;
         default:
           // Try delegating to active step plugin first
           if (typeof plugin?.handleAction === 'function') {
@@ -765,7 +783,14 @@ export class ProgressionSurfaceAdapter {
       // PHASE 4: route through the scheduler (see advancePastIntro() for why) —
       // the very first call during _initialize() legitimately has no mounted
       // inline host yet, which app.render()'s own fallback already handles.
-      await this._app.requestRender({ reason: 'progression-surface-refresh', structural: true, force: true, preserveScroll: true });
+      // FC-099: when this runs inside the host's own render (launch via
+      // requestSurfaceRender / render), that render is awaiting this call and
+      // already paints the surface from the step state set above. Awaiting a
+      // structural render here would wait on the render that is waiting on us.
+      const hostRenderInProgress = !!(this._shellHost?._shellRenderPromise || this._shellHost?._isRendering);
+      if (!hostRenderInProgress) {
+        await this._app.requestRender({ reason: 'progression-surface-refresh', structural: true, force: true, preserveScroll: true });
+      }
       return true;
     } catch (err) {
       SWSELogger.error('[ProgressionSurfaceAdapter] Failed to navigate to requested step:', err);

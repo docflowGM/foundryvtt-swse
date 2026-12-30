@@ -71,7 +71,7 @@ export const JOURNEYS = [
   ['J-41', 'Buy a vehicle', 'player', ['STO-buy'], 'Store > Vehicles', 'Ship owned, credits paid once', EN, 'New or Used', '"Cannot be purchased right now"', 'Cause', ['FC-041', 'FC-027'], ''],
   ['J-42', 'Import a vehicle', 'gm', ['VEH-import'], 'None', 'Actor created', UI, 'Start', 'Cannot find it', '', ['FC-018'], ''],
   ['J-43', 'Buy a droid', 'player', ['STO-buy'], 'Store > Droids', 'Droid owned, credits paid once', PM, 'Create actor', 'Refused by default', '', ['FC-027'], ''],
-  ['J-44', 'Modify a droid', 'both', ['DRD-customize', 'DRD-systems'], 'Droid > Systems > Open Garage', 'System installed, paid for and usable', EN, 'Install', 'Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet', '', ['FC-028', 'FC-023', 'FC-066', 'FC-076', 'FC-077'], ''],
+  ['J-44', 'Modify a droid', 'both', ['DRD-customize', 'DRD-systems', 'DRD-size-override'], 'Droid > Systems > Open Garage', 'System installed, paid for and usable', EN, 'Install', 'Install does nothing. Published droids have every system switched off; a droid with size and owner still cannot install from its sheet', '', ['FC-028', 'FC-023', 'FC-066', 'FC-076', 'FC-077'], ''],
   ['J-45', 'Turn a stock droid into a playable one', 'both', ['DRD-convert'], 'None', 'Playable droid with its systems', UI, 'Start', 'Cannot find it', '', ['FC-007'], ''],
   // Commerce
   ['J-46', 'Buy equipment', 'player', ['STO-browse', 'STO-buy', 'STO-receipt'], 'Home > Store', 'Paid once, item delivered, receipt written', IV, '', 'Completes for goods without a stock limit', 'Using the bought weapon (see J-14)', ['FC-101', 'FC-102'], ''],

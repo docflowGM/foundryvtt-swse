@@ -48,3 +48,8 @@ export const ForceRollDialogPort = Object.freeze({
 export function launchProgressionSuiteStepPort(...args) {
   return resolvePort('progressionSuiteLauncher')(...args);
 }
+
+/** Resolves an NPC's progression track before a surface opens; blocked NPCs are routed to the NPC level-up entry (registered by apps/progression-framework/progression-entry.js). */
+export function evaluateNpcProgressionEntryPort(...args) {
+  return resolvePort('npcProgressionEntry')(...args);
+}

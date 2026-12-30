@@ -113,7 +113,7 @@ export class SessionStorage {
       });
       return;
     }
-    entry.pendingSnapshot = this._compileSessionData(session, mode);
+    entry.pendingSnapshot = this._compileSessionData(session, mode, actor);
     entry.pendingActor = actor;
     if (entry.timer) clearTimeout(entry.timer);
     entry.timer = setTimeout(() => {
@@ -155,7 +155,7 @@ export class SessionStorage {
       });
       return false;
     }
-    entry.pendingSnapshot = this._compileSessionData(session, mode);
+    entry.pendingSnapshot = this._compileSessionData(session, mode, actor);
     entry.pendingActor = actor;
     if (entry.timer) {
       clearTimeout(entry.timer);
@@ -402,6 +402,14 @@ export class SessionStorage {
         return null;
       }
 
+      if (this._isStaleLevelupDraft(actor, sessionData, mode)) {
+        swseLogger.warn('[SessionStorage] Ignoring level-up draft saved against a different character state', {
+          actorId: actor.id,
+          sessionId: sessionData.sessionId || null,
+        });
+        return null;
+      }
+
       if (this._isCompletedSession(actor, sessionData, mode)) {
         swseLogger.warn('[SessionStorage] Ignoring completed/stale progression session', {
           actorId: actor.id,
@@ -616,7 +624,7 @@ export class SessionStorage {
    * Compile session data for storage.
    * @private
    */
-  static _compileSessionData(session, mode) {
+  static _compileSessionData(session, mode, actor = null) {
     // Keep a stable session id for the lifetime of this shell. A changing id
     // makes every autosave look dirty and can feed actor-update render storms.
     const sessionId = session.sessionId || `${mode}-${session.actorId}-${session.createdAt || Date.now()}`;
@@ -628,6 +636,11 @@ export class SessionStorage {
       subtype: session.subtype,
       timestamp: new Date().toISOString(),
       version: 1,
+
+      // FC-096: a level-up draft is only meaningful against the character
+      // state it was started on. Stored so loadSession() can refuse a draft
+      // once the actor has levelled, changed class, or been re-finalized.
+      ...(mode === 'levelup' && actor ? { baseline: this._levelupBaseline(actor) } : {}),
 
       // User selections (the primary recoverable state). PHASE 4.1: a true
       // deep clone — this snapshot is queued and written up to
@@ -646,6 +659,30 @@ export class SessionStorage {
       // Entitlements for reference (recomputed on restore)
       derivedEntitlements: this._cloneSessionPayload(session.derivedEntitlements),
     };
+  }
+
+  /**
+   * Fingerprint of the actor state a level-up draft is built on: actor level,
+   * class items with their levels, and the last completed progression session.
+   * XP and credits are deliberately excluded; entitlements are recomputed on
+   * restore, so spending or gaining them must not discard a draft.
+   * @private
+   */
+  static _levelupBaseline(actor) {
+    const num = (v) => Number(v) || 0;
+    const classes = Array.from(actor?.items || [])
+      .filter(i => i?.type === 'class')
+      .map(i => `${i.id ?? i._id ?? i.name}:${num(i.system?.level)}`)
+      .sort();
+    const level = num(actor?.system?.level ?? actor?.system?.details?.level?.value);
+    const lastCompleted = actor?.system?.progression?.completedSessionId || '';
+    return `L${level}|${classes.join(',')}|${lastCompleted}`;
+  }
+
+  /** @private A level-up draft without a matching baseline is never resumed. */
+  static _isStaleLevelupDraft(actor, sessionData, mode) {
+    if (mode !== 'levelup') return false;
+    return !sessionData?.baseline || sessionData.baseline !== this._levelupBaseline(actor);
   }
 
   /**

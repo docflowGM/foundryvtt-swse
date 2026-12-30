@@ -59,7 +59,7 @@
               </div>
               <div class="defense-breakdown-row">
                 <span class="defense-breakdown-label">Class Bonus</span>
-                <input type="number" name="{{def.classBonusPath}}" value="{{def.classDef}}" class="misc-input" {{#unless def.canEdit}}disabled{{/unless}} />
+                <span class="defense-breakdown-value" data-defense-class-bonus="readonly">{{numberFormat def.classDef decimals=0 sign=true}}</span>
               </div>
               {{#if def.speciesBonus}}
                 <div class="defense-breakdown-row">

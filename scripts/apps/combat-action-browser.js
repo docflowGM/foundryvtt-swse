@@ -12,8 +12,9 @@
 
 import { CombatActionsMapper } from "/systems/foundryvtt-swse/scripts/combat/utils/combat-actions-mapper.js";
 import { SWSERoll } from "/systems/foundryvtt-swse/scripts/combat/rolls/enhanced-rolls.js";
-import { SWSECombat } from "/systems/foundryvtt-swse/scripts/combat/systems/enhanced-combat-system.js";
 import SWSEApplication from "/systems/foundryvtt-swse/scripts/apps/base/swse-application-v2.js";
+import { presentCombatOutcome } from "/systems/foundryvtt-swse/scripts/ui/combat/combat-outcome-presenter.js";
+import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-result.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 
 export class SWSECombatActionBrowser extends SWSEApplication {
@@ -298,6 +299,18 @@ export class SWSECombatActionBrowser extends SWSEApplication {
       .find(a => a.key === key || a.id === key);
     if (!action) {return;}
 
-    await SWSECombat.runCombatAction(actor, action);
+    // FC-005: SWSECombat.runCombatAction was never defined at runtime (only a never-registered adapter patch defined it). The canonical runner is
+    // the actor sheet's gated, workflow-routed combat action runner; route the explicit action key there. Actors whose sheet has no such runner
+    // (vehicles) fail explicitly rather than reaching a non-existent handler or a different action.
+    const sheet = actor.sheet;
+    if (typeof sheet?._runCanonicalCombatAction !== 'function') {
+      ui.notifications?.warn?.(`${action.name ?? 'This combat action'} cannot be run from here: ${actor.name}'s sheet has no combat action runner. Nothing was rolled and no action was spent.`);
+      return CombatWorkflowResult.refused('no-combat-action-runner', { notified: true });
+    }
+    // The sheet runner returns the outcome-status envelope and presents it; presentCombatOutcome is idempotent, so a runner that did not
+    // present (or a legacy return) is still shown honestly here rather than dropped.
+    const outcome = await sheet._runCanonicalCombatAction(action.key ?? action.id, action, { source: 'combat-action-browser' });
+    if (CombatWorkflowResult.isOutcome(outcome)) return presentCombatOutcome(outcome, action);
+    return outcome ?? presentCombatOutcome(CombatWorkflowResult.refused('no-effect'), action);
   }
 }

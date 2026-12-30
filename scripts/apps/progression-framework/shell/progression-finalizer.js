@@ -94,7 +94,7 @@ import { applyForceKnowledgePostApply, buildForceKnowledgePostApplyEntry } from 
 import { choiceCandidates, firstScalar } from '/systems/foundryvtt-swse/scripts/engine/progression/feats/choice-candidates.js';
 import { ProgressionMetadataPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/progression-metadata-plan-builder.js';
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
-import { assertLevelUpEligible } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
+import { assertLevelUpEligible, assertChargenReentryAllowed } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-completion.js';
 
 /* -------------------------------------------------------------------------- */
 /* PHASE 4 consolidation helpers                                              */
@@ -429,6 +429,19 @@ export class ProgressionFinalizer {
       }
 
       this._assertNpcProgressionAuthority(sessionState, actor);
+
+      // CREATION RE-ENTRY GUARD (fail closed, BEFORE anything is compiled, prompted or applied): a character whose creation is already finished may
+      // not finalize a NEW creation session. Chargen finalization sets the starting credit balance (and Force Points, HP, class and species), so a
+      // fresh session id on a finished actor would regenerate starting credits after they were spent. The UI routing is only a convenience; this is
+      // the boundary, so a direct shell call, a restored saved session or a stale window is refused here. `committed: true` keeps the draft lifecycle
+      // from ever discarding the real actor.
+      if (sessionState.mode === 'chargen') {
+        const reentry = assertChargenReentryAllowed(actor);
+        if (!reentry.ok) {
+          swseLogger.error('[ProgressionFinalizer] Refusing chargen finalization for an actor whose creation is already finished', { actorId: actor.id, state: reentry.resolution?.state, evidence: reentry.resolution?.evidence });
+          return { success: false, committed: true, chargenAlreadyComplete: true, code: reentry.code, error: `${reentry.message} Nothing was changed.` };
+        }
+      }
 
       // LEVEL-UP ELIGIBILITY (fail closed, BEFORE anything is compiled, prompted or applied): an ordinary level-up may only
       // be finalized for a character whose chargen completion is recorded and whose class-level ledger is consistent. This is
@@ -1346,8 +1359,12 @@ export class ProgressionFinalizer {
       isDroidProgression,
       backgroundsEnabled,
     });
+    // FC-115: 'img' is one of the keys cleared below so the builder can supply the species portrait, but a portrait the
+    // player chose on the Summary step (staged in the survey draft) must still win over whatever the builder returns.
+    const stagedPortrait = typeof selections.survey?.portraitImg === 'string' ? selections.survey.portraitImg.trim() : '';
     phase4RemoveInlineSpeciesBackgroundSetKeys(plan.set);
     Object.assign(plan.set, fragment.set || {});
+    if (stagedPortrait) plan.set.img = stagedPortrait;
     phase4RemoveMatchingNaturalWeaponItems(plan, fragment.add?.items || []);
     if (Array.isArray(fragment.add?.items) && fragment.add.items.length) {
       plan.add = plan.add || { items: [] };

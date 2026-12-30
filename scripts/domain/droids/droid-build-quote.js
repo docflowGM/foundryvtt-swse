@@ -19,6 +19,7 @@
  * A numeric quote is not permission to install or to charge: ownership, approval and payment remain the commerce layer's.
  */
 import { DROID_SYSTEMS } from '../../data/droid-systems.js';
+import { getPublishedLocomotionSpeed } from './droid-size-rules.js';
 import { quoteDroidBuilderSelection } from './droid-builder-quote-consumer.js';
 import { getDroidPriceFactor } from './droid-component-quote-authority.js';
 import { getDroidSizeDefaultLocomotion } from '../../engine/progression/droids/droid-trait-rules.js';
@@ -96,10 +97,8 @@ export function quoteDroidBuild(rawBuild, { speciesDroidBuilder = null } = {}) {
   const size = snapshot.size;
   const reasons = [];
   const lines = [];
-  const speedOf = def => {
-    const printed = def?.speeds?.[size] ?? def?.baseSpeed?.[size];
-    return Number.isFinite(printed) && printed >= 0 ? printed : null;
-  };
+  // Fine/Diminutive read Core's 'Up to Small' speed column (getPublishedLocomotionSpeed).
+  const speedOf = def => getPublishedLocomotionSpeed(def, size);
 
   // The installed view the component quoters read (identities + derived locomotion speed only).
   const locoDef = snapshot.locomotion ? defs.locomotion?.find(d => d.id === snapshot.locomotion) : null;

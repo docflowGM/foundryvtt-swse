@@ -44,6 +44,9 @@
       </div>
     {{/if}}
 
+    {{!-- FC-007: source badge, validation list, and the stock-statblock conversion / reconciliation controls (previously only in the undrawn overview tab). --}}
+    {{> "systems/foundryvtt-swse/templates/actors/droid/v2/partials/droid-build-status-card.hbs"}}
+
     <div class="swse-droid-silhouette-grid">
       <section class="swse-droid-system-node node-processor {{#unless droid.resolvedSystems.processor.isConfigured}}is-default{{/unless}}">
         <header>
@@ -269,8 +272,14 @@
       {{#if droidPanels.droidSummary.degree}}
         <div class="config-item swse-metric-chip"><span class="label">{{localize "SWSE.ActorUI.Degree2"}}</span><span class="value">{{droidPanels.droidSummary.degree}}</span></div>
       {{/if}}
-      {{#if droidPanels.droidSummary.size}}
-        <div class="config-item swse-metric-chip"><span class="label">{{localize "SWSE.ActorUI.Size"}}</span><span class="value">{{droidPanels.droidSummary.size}}</span></div>
+      {{#if droidPanels.droidSummary.sizeLabel}}
+        <div class="config-item swse-metric-chip"><span class="label">{{localize "SWSE.ActorUI.Size"}}</span><span class="value">{{droidPanels.droidSummary.sizeLabel}}</span></div>
+      {{/if}}
+      {{#if droidPanels.droidSummary.sizeNotice}}
+        <div class="config-item swse-droid-size-notice" role="note">
+          <span class="value">{{droidPanels.droidSummary.sizeNotice}}</span>
+          {{#if droidPanels.droidSummary.canOverrideSize}}<button type="button" class="holo-btn tiny" data-action="droid-size-override">Set size (GM)</button>{{/if}}
+        </div>
       {{/if}}
       {{#if droidPanels.locomotion.name}}
         <div class="config-item swse-metric-chip"><span class="label">{{localize "SWSE.ActorUI.Locomotion2"}}</span><span class="value">{{droidPanels.locomotion.name}}</span></div>
