@@ -1,6 +1,7 @@
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { DialogPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
+import { isPersonalShieldActive } from "/systems/foundryvtt-swse/scripts/engine/effects/armor-usage-resolver.js";
 import { isEnergyShieldItem, resolveArmorData } from "/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js";
 
 const NS = 'foundryvtt-swse';
@@ -23,7 +24,8 @@ function isActiveEnergyShield(item) {
   const armor = resolveArmorData(item);
   const max = Number(armor.shieldRating ?? 0) || 0;
   if (max <= 0) return false;
-  return armor.activated === true || Number(armor.currentSR ?? 0) > 0 || item.system?.equipped === true;
+  // FC-083: one shared "active" predicate (worn, activated, encounter still open); equipped alone is not active.
+  return isPersonalShieldActive(item);
 }
 
 function energyShieldRows(actor) {

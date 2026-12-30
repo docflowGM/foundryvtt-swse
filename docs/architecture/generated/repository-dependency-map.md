@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `f92b9cd54d34037a…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `d78c641fe877ad39…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -8,8 +8,8 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| actor-core | 228 | infrastructure (40), combat (25), ui-shell (24), governance (17) | `scripts/governance/actor-engine/actor-engine.js` (497)<br>`scripts/actors/derived/derived-calculator.js` (47)<br>`scripts/actors/derived/level-split.js` (35) | `docs/architecture/v2-contracts/B-ACT-actor-core.md` |
-| abilities-effects | 127 | infrastructure (29), actor-core (11), combat (7), equipment (7) | `scripts/engine/abilities/AbilityEngine.js` (47)<br>`scripts/engine/effects/modifiers/ModifierEngine.js` (40)<br>`scripts/engine/effects/modifiers/ModifierTypes.js` (22) | `docs/architecture/v2-contracts/B-ABL-abilities-effects.md` |
+| actor-core | 229 | infrastructure (40), combat (25), ui-shell (24), governance (17) | `scripts/governance/actor-engine/actor-engine.js` (499)<br>`scripts/actors/derived/derived-calculator.js` (47)<br>`scripts/actors/derived/level-split.js` (35) | `docs/architecture/v2-contracts/B-ACT-actor-core.md` |
+| abilities-effects | 128 | infrastructure (29), actor-core (11), combat (7), equipment (7) | `scripts/engine/abilities/AbilityEngine.js` (47)<br>`scripts/engine/effects/modifiers/ModifierEngine.js` (40)<br>`scripts/engine/effects/modifiers/ModifierTypes.js` (22) | `docs/architecture/v2-contracts/B-ABL-abilities-effects.md` |
 | classes | 132 | infrastructure (2), force (1), houserules (1), progression (1) | `scripts/data/classes-db.js` (29)<br>`scripts/engine/registries/classes-registry.js` (25)<br>`scripts/data/class-normalizer.js` (14) | `docs/architecture/v2-contracts/B-CLS-classes.md` |
 | species | 270 | infrastructure (8), actor-core (3), combat (3), skills (3) | `scripts/engine/registries/species-registry.js` (39)<br>`scripts/species/species-variant-profile.js` (23)<br>`scripts/engine/species/rage-engine.js` (12) | `docs/architecture/v2-contracts/B-SPC-species.md` |
 | rolls | 49 | combat (18), infrastructure (15), chat (11), equipment (9) | `scripts/engine/roll-engine.js` (78)<br>`scripts/rolls/skills.js` (30)<br>`scripts/rolls/roll-config.js` (29) | `docs/architecture/v2-contracts/B-ROL-rolls.md` |
@@ -35,15 +35,15 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| combat | 488 | equipment (105), actor-core (62), infrastructure (50), vehicles (36) | `scripts/combat/rolls/attacks.js` (71)<br>`scripts/engine/combat/action/action-economy-consumption.js` (62)<br>`scripts/engine/combat/combat-option-resolver.js` (55) | `docs/architecture/v2-contracts/B-CMB-combat.md` |
-| equipment | 397 | combat (11), droids (9), infrastructure (9), ui-shell (9) | `scripts/items/weapon-runtime/index.js` (88)<br>`scripts/engine/equipment/combat-readiness.js` (38)<br>`scripts/items/weapon-branch-resolver.js` (36) | `docs/architecture/v2-contracts/B-EQP-equipment.md` |
+| combat | 488 | equipment (106), actor-core (62), infrastructure (50), vehicles (36) | `scripts/combat/rolls/attacks.js` (71)<br>`scripts/engine/combat/action/action-economy-consumption.js` (62)<br>`scripts/engine/combat/combat-option-resolver.js` (55) | `docs/architecture/v2-contracts/B-CMB-combat.md` |
+| equipment | 399 | combat (11), droids (9), infrastructure (9), ui-shell (9) | `scripts/items/weapon-runtime/index.js` (88)<br>`scripts/engine/equipment/combat-readiness.js` (38)<br>`scripts/items/weapon-branch-resolver.js` (36) | `docs/architecture/v2-contracts/B-EQP-equipment.md` |
 | customization | 181 | actor-core (17), infrastructure (14), store-economy (14), droids (13) | `scripts/engine/customization/droid-customization-engine.js` (12)<br>`scripts/apps/customization/item-customization-router.js` (11)<br>`scripts/engine/upgrades/UpgradeService.js` (11) | `docs/architecture/v2-contracts/B-CUS-customization.md` |
 
 ## Droids, NPCs and vehicles
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| droids | 481 | actor-core (16), infrastructure (12), progression (8), ui-shell (3) | `scripts/data/droid-part-schema.js` (36)<br>`scripts/data/droid-systems.js` (21)<br>`scripts/domain/droids/droid-installed-component-resolver.js` (21) | `docs/architecture/v2-contracts/B-DRD-droids.md` |
+| droids | 479 | actor-core (16), infrastructure (12), progression (8), ui-shell (3) | `scripts/data/droid-part-schema.js` (36)<br>`scripts/data/droid-systems.js` (21)<br>`scripts/domain/droids/droid-installed-component-resolver.js` (21) | `docs/architecture/v2-contracts/B-DRD-droids.md` |
 | npc-followers | 352 | actor-core (22), infrastructure (16), ui-shell (8), progression (7) | `scripts/allies/faction-registry-service.js` (26)<br>`scripts/apps/follower-creator.js` (17)<br>`scripts/domain/followers/follower-slot-occupancy.js` (17) | `docs/architecture/v2-contracts/B-NPC-npc-followers.md` |
 | vehicles | 787 | actor-core (39), combat (37), infrastructure (18), store-economy (10) | `scripts/domain/vehicles/vehicle-weapon-damage.js` (42)<br>`scripts/domain/vehicles/vehicle-installation-ledger.js` (41)<br>`scripts/domain/vehicles/vehicle-modification-effects.js` (28) | `docs/architecture/v2-contracts/B-VEH-vehicles.md` |
 | galactic-profiles | 212 | infrastructure (4), npc-followers (3), holonet (2), actor-core (1) | `scripts/generation/lib/weighted-random.js` (56)<br>`scripts/locations/location-registry-service.js` (27)<br>`scripts/generation/npc-concept.js` (13) | `docs/architecture/v2-contracts/B-GAL-galactic-profiles.md` |
@@ -86,7 +86,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| testing | 74 | — | — | — |
+| testing | 77 | — | — | — |
 | dev-tooling | 323 | infrastructure (7), droids (3), actor-core (2), progression (2) | `scripts/debug/item-editor-trace.js` (5)<br>`scripts/debug/contract-warning-helper.js` (2)<br>`scripts/tools/force-suggestion-utils.js` (2) | — |
 | documentation | 189 | progression (4), classes (2), testing (2) | — | — |
 | repo-config | 18 | — | — | — |

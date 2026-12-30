@@ -605,6 +605,25 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Evidence.** `tests/fc085-second-wind-swift-action.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING).
 
+## Certification amendment P5C-RATCHET-AMEND-28 — FC-083 personal energy shields and droid generator threshold (APPROVED, 2026-12-29)
+
+**Authority.** The project owner approved the amendment on 2026-12-29 (code-owner review and governance label are applied separately by the owner). Full record: `docs/audits/proposed-p5c-ratchet-amendment-28.md`. Rulings SH-1 to SH-7 (owner 2026-12-29).
+
+**Protected files changed (five).**
+- `scripts/actors/derived/derived-calculator.js`: a worn, active personal energy shield item projects read-only `derived.shield` (the item stays the SR authority; no editable actor SR); several SR sources or an unresolved shield operation project an adjudication flag.
+- `scripts/engine/combat/resolvers/shield-mitigation-resolver.js`: personal shields stop only energy/sonic damage by declared type (no alias expansion) and lose 5 SR only when qualifying damage exceeds SR; a droid shield generator loses 5 at damage equal to or greater than SR; unresolved cases return an adjudication result.
+- `scripts/engine/combat/damage-mitigation-manager.js`, `scripts/engine/combat/damage-component-mitigation.js`: an adjudication result stops mitigation (all-zero outcome); component SR distribution is limited to qualifying components.
+- `scripts/governance/actor-engine/damage-condition-orchestration.js`: unresolved mitigation stops automatic application; item-SR depletion is written to the shield item through ActorEngine with settlement evidence (not atomic, not exactly-once).
+
+**Evidence.** `tests/fc083-shield-*.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING).
+
+**Owner corrections (2026-12-30), unprotected files only (`armor-data-resolver.js`, `armor-usage-resolver.js`, `InventoryEngine.js`; the five protected files above are unchanged).**
+- The published SR band decides a shield's class (5-10 light, 15-20 medium, 25+ heavy). A stated class that contradicts its band (for example SR 25 labeled Light) is a conflict and is never honored silently; a nonstandard rating needs a GM determination even if a class is stated. No source-verified exception data exists in the shipped shields (all six match their band), so none is honored; a verified exception is represented by an explicit GM override.
+- Activation of an unresolved shield is refused before any swift action, charge or write. A GM determination is stored in the separate item flag `shieldClassDetermination` (class, stated class, published class, GM, time, and the Shield Rating it was made for); the item's own class and rating are never rewritten. A changed rating invalidates the determination.
+- An already-active unresolved shield is kept active with its SR. It is neither proficient nor nonproficient: no -5 Reflex and no Dex loss is applied, and `resolveArmorUsageEffects().unresolvedShieldClass` lists it. `projectPersonalShield` projects an adjudication (`shield-class-unresolved`), so the existing mitigation layer stops automatic damage settlement. After the GM reconciles, the required class and the wearer's actual proficiency feats decide the published penalties.
+- Not built (needs a protected attack-side amendment, not drafted without owner direction): halting an attack roll against the Reflex Defense of a wearer whose active shield class is unresolved. Until then the Reflex Defense is computed without a fabricated penalty and the unresolved state is visible in the usage result and the damage stop.
+
+
 ## Certification amendment P5C-RATCHET-AMEND-30 — droid size in the chat bridge never produces invented damage (APPROVED TO IMPLEMENT, 2026-12-29)
 
 **Authority.** The project owner approved droid draft B on 2026-12-29 ("build it after PR #1333, using a separate amendment and manifest exception"). Text and evidence: `docs/audits/proposed-p5c-ratchet-amendment-30.md`. Stacked on AMEND-26; not part of AMEND-26 to 29.

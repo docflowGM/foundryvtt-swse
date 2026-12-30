@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `f92b9cd54d34037a9e3985849fb26220fc5a1ebc6845f891261b3dcc7cd2fb0a`
-- Tracked files: **9028**; directories: **693**; graph nodes: **8797**; graph edges: **32193**
+- Source tree digest: `d78c641fe877ad39fb819b37f8e8fcd3cadf7149268ef7ac20a3ee651d0d49c6`
+- Tracked files: **9033**; directories: **693**; graph nodes: **8802**; graph edges: **32219**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2284 |
+| `scripts` | 2285 |
 | `docs` | 1750 |
-| `tests` | 1426 |
+| `tests` | 1430 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -37,16 +37,16 @@
 | progression | 617 |
 | mentor-suggestion | 561 |
 | combat | 488 |
-| droids | 481 |
+| droids | 479 |
 | talents | 467 |
 | ui-shell | 451 |
-| equipment | 397 |
+| equipment | 399 |
 | force | 357 |
 | npc-followers | 352 |
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
-| actor-core | 228 |
+| actor-core | 229 |
 | galactic-profiles | 212 |
 | store-economy | 193 |
 | documentation | 189 |
@@ -54,14 +54,14 @@
 | customization | 181 |
 | skills | 142 |
 | classes | 132 |
-| abilities-effects | 127 |
+| abilities-effects | 128 |
 | infrastructure | 119 |
 | assets | 110 |
 | holonet | 95 |
 | governance | 93 |
 | compendium-packs | 77 |
+| testing | 77 |
 | data-registries | 75 |
-| testing | 74 |
 | houserules | 49 |
 | rolls | 49 |
 | migration | 32 |
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2284)
+scripts/  (2285)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -348,7 +348,7 @@ scripts/  (2284)
     adapters/  (2)
   infrastructure/  (23)
     hooks/  (23)
-  items/  (51)
+  items/  (52)
     base/  (1)
     weapon-runtime/  (37)
   locations/  (2)
@@ -469,12 +469,12 @@ templates/  (516)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1426)
+tests/  (1430)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
     ti4a/  (5)
-  helpers/  (37)
+  helpers/  (38)
     foundry-shim/  (8)
   pending-defects/  (7)
     wave20/  (5)

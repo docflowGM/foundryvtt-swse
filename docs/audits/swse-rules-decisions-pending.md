@@ -6219,3 +6219,14 @@ Status: OPEN (engineering, protected contract).
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
+
+## SHIELD-IMPL-001 to 004: open questions left by the FC-083 implementation (registered 2026-12-29, P5C-RATCHET-AMEND-28)
+
+Source for all four: Knights of the Old Republic Campaign Guide, Equipment, "Energy Shields" (OCR section heading; printed page not established). SHIELD-RQ-003 (several SR sources), SHIELD-RQ-004 (recharge, charge restoration) and SHIELD-RQ-005 (equipment bonus) stay `DEFERRED_RULES_REVIEW` and are NOT implemented; the implementation only flags them for GM adjudication. Recommended ruling for every entry below: none. Decision authority: project owner. Resolution: blank.
+
+| ID | Question | Established | Current behavior (no rule invented) |
+|---|---|---|---|
+| SHIELD-IMPL-001 | Damage with no declared type (a bare number, the system's legacy default) against a personal shield | Only energy damage is stopped; other types bypass | Automatic application stops and the GM adjudicates the hit (damage is neither assumed energy nor assumed non-energy) |
+| SHIELD-IMPL-002 | Class for a shield whose SR is outside the published bands (for example 12), and a stated class that disagrees with the SR band | Bands 5-10 light, 15-20 medium, 25+ heavy; wrong proficiency while active: -5 Reflex, no Dex bonus to Reflex | No class is inferred for a nonstandard SR; its proficiency consequence is not applied and a GM prompt appears until a GM records the class on the item (then used as `gm-custom`). A class stated on a standard rating is kept as stated |
+| SHIELD-IMPL-003 | When does a GM-defined narrative encounter end, and does the end of a combat started inside it end it | The shield lasts until the end of the encounter; once per encounter | The narrative encounter stays open until a GM ends it (`InventoryEngine.endEncounter`); starting initiative inside it neither ends it nor grants another activation; a combat-bound activation ends with that combat. No UI exists yet for the GM action |
+| SHIELD-IMPL-004 | How a hit that mixes energy and non-energy damage in ONE component, or lists several types for one component, is split | Only energy damage is stopped | Separable components (each wholly energy/sonic, or wholly other) are handled per component; a component mixing both stops automatic application for GM adjudication; no split formula exists |

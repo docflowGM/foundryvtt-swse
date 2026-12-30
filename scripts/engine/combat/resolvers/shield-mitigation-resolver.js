@@ -46,6 +46,12 @@ export class ShieldMitigationResolver {
     const derived = actor.system.derived || {};
     const shield = derived.shield || {};
 
+    // FC-083 (SH-6/SH-7): several SR sources, or an unresolved interrupted shield operation, are an unresolved mitigation. Return no
+    // mitigation AND an adjudication flag: callers must STOP automatic application (never read this as "no shield").
+    if (shield.adjudication?.required) {
+      return { ...this._emptyResult(damage), adjudication: { ...shield.adjudication }, blocked: true };
+    }
+
     // Current SR from derived layer (highest source, already resolved)
     const srCurrent = shield.current ?? 0;
 
@@ -53,22 +59,40 @@ export class ShieldMitigationResolver {
       return this._emptyResult(damage);
     }
 
+    // Personal shield item: only energy/sonic damage meets SR (SH-3); everything else bypasses it entirely.
+    let shieldedDamage = damage;
+    let bypassedDamage = 0;
+    if (shield.kind === 'personal-item') {
+      // The split is computed by the mitigation layer (damage-component-mitigation.js: classifyPersonalShieldDamage) so this resolver stays
+      // pure and import-free. A personal shield without a split is unresolved: never silently treated as all-energy.
+      const split = context.personalShieldSplit ?? { separable: false, reason: 'damage-classification-unavailable' };
+      if (!split.separable) {
+        return { ...this._emptyResult(damage), adjudication: { required: true, reason: split.reason, sources: [{ kind: 'personal-item', itemId: shield.itemId ?? null }] }, blocked: true };
+      }
+      shieldedDamage = split.qualifying;
+      bypassedDamage = split.bypassed;
+    }
+
     // ========================================
     // APPLY SR TO DAMAGE
     // ========================================
 
-    let damageAfter = Math.max(0, damage - srCurrent);
-    const damageAbsorbed = damage - damageAfter;
+    const shieldedAfter = Math.max(0, shieldedDamage - srCurrent);
+    const damageAfter = shieldedAfter + bypassedDamage;
+    const damageAbsorbed = shieldedDamage - shieldedAfter;
 
     // ========================================
-    // SR DEGRADATION (if damage > SR)
+    // SR DEGRADATION
     // ========================================
+    // Personal and general shields (SH-1): the comparison uses the qualifying damage BEFORE mitigation and requires it to EXCEED current SR.
+    // Droid shield generator (SH-2): a separate exception, equal to or greater than SR. Shieldbuster loses 10.
 
     let srDegraded = 0;
     let srRemaining = srCurrent;
+    const degrades = shield.kind === 'droid-generator' ? shieldedDamage >= srCurrent : shieldedDamage > srCurrent;
 
-    if (damage > srCurrent) {
-      // RAW: degradation is 5 SR per hit exceeding SR; a shieldbuster torpedo costs 10 instead (Starships of the Galaxy, Shieldbuster Torpedoes)
+    if (shieldedDamage > 0 && degrades) {
+      // RAW: degradation is 5 SR per hit; a shieldbuster torpedo costs 10 instead (Starships of the Galaxy, Shieldbuster Torpedoes)
       srDegraded = isShieldbuster(context) ? 10 : 5;
       srRemaining = Math.max(0, srCurrent - srDegraded);
     }
@@ -79,7 +103,10 @@ export class ShieldMitigationResolver {
       srApplied: damageAbsorbed,
       srDegraded: srDegraded,
       srRemaining: srRemaining,
-      mitigated: damageAbsorbed > 0
+      mitigated: damageAbsorbed > 0,
+      shieldKind: shield.kind ?? null,
+      qualifyingDamage: shieldedDamage,
+      bypassedDamage
     };
   }
 

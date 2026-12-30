@@ -223,11 +223,12 @@
     },
     {
       "path": "scripts/governance/actor-engine/damage-condition-orchestration.js",
-      "sha256": "b7493aa9ec837df37821a758c6787b7663780224db0bcd81493d1647f5e46032",
-      "approvalRef": "P5C-RATCHET-AMEND-27",
+      "sha256": "efa67952271b07d0c627fda834cd2a99f900ecb4dedaf78ae47e1cdc8b1ee624",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
       "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-10",
-      "reason": "FC-085 only: applySecondWindImpl, in a started combat with the actor as a combatant, spends the rule-supplied action cost through the V2 action-economy tracker (ActionEconomyConsumption.spend) before any write; a refused spend or exhausted action changes neither HP nor uses; a failed HP/uses write refunds the spend through the spend's own rollback. validateCombat:false and out-of-combat behavior unchanged. No HP threshold, healing, use-limit or rider changes."
+      "previousSha256": "b7493aa9ec837df37821a758c6787b7663780224db0bcd81493d1647f5e46032",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-27",
+      "reason": "FC-083 only: applyDamageImpl stops automatic application (no write) on a shield adjudication result and while an unresolved shield operation exists; a personal-item SR loss is written to the shield item through ActorEngine.updateOwnedItems after the HP write, with an operation record riding the HP write and cleared only when the item write is confirmed; failure is surfaced (settled:false) and retained for GM reconciliation (not atomic, not exactly-once). Existing stored system.shields write unchanged; Second Wind code untouched."
     },
     {
       "path": "scripts/engine/combat/full-attack-executor.js",
@@ -283,6 +284,33 @@
       "reason": "P5C-RATCHET-AMEND-23 (display provenance only): apply() accepts an optional read-only onApplied callback reporting each override's EFFECTIVE change (after the existing zero/one floors) and source; _applyToTarget returns that change. Applied values and movement/HP floors are unchanged; no derived state is written here (A-03)."
     },
     {
+      "path": "scripts/engine/combat/resolvers/shield-mitigation-resolver.js",
+      "sha256": "97476bcc43e3a37cabd3fdeec2b97cfcdf1b300874b1885d64c167e9a85d57c9",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "3f8927fc6edcaaabcd3ba4ec407045752bc587b990189c302f4eafc534478a05",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-083 only: general and personal shields lose 5 SR only when qualifying damage EXCEEDS current SR (comparison before mitigation, floor 0, shieldbuster 10 retained); a droid shield generator (kind 'droid-generator') loses 5 at damage equal to or greater than SR; a personal shield stops only the qualifying (energy or sonic by declared type) share of damage, as split by the mitigation layer (the resolver stays import-free), everything else bypasses; non-separable mixed or unclassified damage, several SR sources and an unresolved shield operation return an adjudication result instead of mitigation."
+    },
+    {
+      "path": "scripts/engine/combat/damage-mitigation-manager.js",
+      "sha256": "40c817cc8abc34f1e48092ad3d02251e4ad5936c63904c9ea57e1db48419471f",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "3a1b5c049f1e3056ea6ff4303cc35887b4a07cc1cd93e79a3222c37bed16e528",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-083 only: passes the personal-shield damage split to the resolver; an adjudication result from the shield resolver stops mitigation with an all-zero outcome flagged adjudicationRequired (nothing passes to HP, threshold or condition track). Stage order and every other stage unchanged."
+    },
+    {
+      "path": "scripts/engine/combat/damage-component-mitigation.js",
+      "sha256": "e0b69748c24064c8c76a6fd780078dcf49813f7c5fcc6bbbd5a71ee217aed3a9",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "037c79b99c5086f02295f0c7ba70e32ac2e2d8fde899c497b314ee707e3ea99a",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-083 only: classifyPersonalShieldDamage (energy/sonic by declared type via normalizeDamageTypeKey, no alias expansion), buildAdjudicationOutcome (the shared all-zero adjudication result); in the component path SR is distributed only over the components that met a personal shield (energy/sonic). Stage order, immunity, DR and resistance unchanged."
+    },
+    {
       "path": "scripts/engine/combat/workflow/combat-workflow-registry.js",
       "sha256": "3e0fba193fb67544dae837f8f0b9b5842f973ee33e5167919d36da28436be4bf",
       "approvalRef": "P5C-RATCHET-AMEND-29",
@@ -329,10 +357,10 @@
     },
     {
       "path": "scripts/actors/derived/derived-calculator.js",
-      "sha256": "8404bd7489fdc1a769cae6c210031f159cc43d56e171e7f8bcbf38afae3fe65c",
+      "sha256": "f46da8f9aa57a7092147b12939b25eba1386858bef8e471b38dbb32c556b27dc",
       "approvalRef": "P5C-RATCHET-AMEND-36",
       "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-28 change (FC-083 projectPersonalShield, droid-generator kind); both amendments branch from previousSha256 0bfaa51f, so the merged file has one combined exception (see the AMEND-28 and AMEND-36 ratchet sections).",
       "previousSha256": "0bfaa51f863541e3076e3a800b611bac554a2e426384cbb7c6862b9c7640b796",
       "previousApprovalRef": "P5C-RATCHET-AMEND-24"
     },
