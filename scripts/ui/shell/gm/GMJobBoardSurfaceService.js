@@ -859,10 +859,18 @@ function xpThresholdWarning(actorId) {
  * this function only attaches actor names and labels. It calculates nothing and writes nothing.
  */
 export async function buildSettlementDisplay(threadId) {
-  let view = null;
-  try { view = HolonetMessengerService.jobSettlementView(await HolonetStorage.getThread(threadId)); } catch (_err) { view = null; }
-  if (!view?.visible) return { visible: false, corrections: [], supplementals: [], reconciliation: [] };
+  let view = null; let thread = null;
+  try { thread = await HolonetStorage.getThread(threadId); view = HolonetMessengerService.jobSettlementView(thread); } catch (_err) { view = null; }
   const name = id => game.actors?.get(id)?.name || id || 'Unknown recipient';
+  // What the legacy path already paid for this job (read from the recorded settlement history; display only), so a GM can see it before paying again.
+  const paid = (Array.isArray(thread?.metadata?.job?.rewardSettlement?.history) ? thread.metadata.job.rewardSettlement.history : []).slice(-12).map(e => {
+    const who = (e.recipientActorIds || []).map(name).join(', ');
+    const what = e.type === 'credits' ? `${Number(e.amount || 0).toLocaleString()} credits${e.perActorAmount ? ` (${Number(e.perActorAmount).toLocaleString()} each)` : ''}${e.partyFundCut ? `, ${Number(e.partyFundCut).toLocaleString()} to the Party Fund` : ''}`
+      : e.type === 'xp' ? `${Number(e.amount || 0).toLocaleString()} XP` : e.type === 'items' ? `items: ${(e.itemNames || e.itemUuids || []).join(', ')}` : String(e.type || 'reward');
+    return { when: e.at ? String(e.at).slice(0, 16).replace('T', ' ') : '', text: `${what}${who ? ` → ${who}` : ''}` };
+  });
+  if (!view?.visible && !paid.length) return { visible: false, corrections: [], supplementals: [], reconciliation: [], paid: [] };
+  if (!view) view = { corrections: [], supplementals: [], reconciliation: [] };
   const corrections = (view.corrections || []).map(c => ({
     ...c,
     recipientName: name(c.actorId),
@@ -872,7 +880,7 @@ export async function buildSettlementDisplay(threadId) {
   }));
   const supplementals = (view.supplementals || []).map(r => ({ ...r, recipientName: name(r.actorId), stateLabel: r.settled ? 'Supplemental award applied' : 'Supplemental award not settled' }));
   const reconciliation = (view.reconciliation || []).map(r => ({ ...r, recipientNames: (r.recipientActorIds || []).map(name).join(', ') }));
-  return { visible: true, corrections, supplementals, reconciliation };
+  return { visible: true, corrections, supplementals, reconciliation, paid };
 }
 
 export async function resolveJobIntel(threadId) {

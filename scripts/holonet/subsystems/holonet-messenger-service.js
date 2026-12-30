@@ -5191,7 +5191,21 @@ export class HolonetMessengerService {
    * Take the one settlement claim for a job reward. Returns a release function, or null when the entitlement is already settled or another payout of it is
    * running in this client (a double click). Cross-client races are not serialised here: the credit ledger's idempotencyKey covers credits; see the PR notes.
    */
+  /**
+   * FC-063 containment (settlement switch OFF): the legacy payout path has no compare-and-swap, so two GM clients clicking Pay at the same moment could
+   * both pass the settled check. Exactly one client may execute a legacy job reward: Foundry's elected active GM (every client agrees who it is). Any other
+   * GM is refused before anything is read or written. With the switch ON the settlement chain's own lease and slots protect the payout instead.
+   */
+  static _legacyPayoutExecutorAllowed({ always = false } = {}) {
+    if (!always && settlementChainSettingOn()) return true; // item rewards are not settlement-chain entries, so they pass { always: true }
+    const active = game.users?.activeGM;
+    if (active?.id && active.id === game.user?.id) return true;
+    ui.notifications?.warn?.(`Job rewards are paid from one GM client at a time. ${active?.name ? `${active.name} must pay this job from their client` : 'No active GM could be identified, so the payout cannot run'}; nothing was paid.`);
+    return false;
+  }
+
   static _claimJobRewardEntitlement(thread, type) {
+    if (!this._legacyPayoutExecutorAllowed()) return null;
     const label = type === 'xp' ? 'experience' : 'credits';
     if (this._jobRewardEntitlementSettled(thread, type)) {
       ui.notifications?.warn?.(`This job's ${label} reward is already settled and cannot be paid again.`);
@@ -5204,6 +5218,30 @@ export class HolonetMessengerService {
     }
     JOB_REWARD_CLAIMS_IN_FLIGHT.add(key);
     return () => JOB_REWARD_CLAIMS_IN_FLIGHT.delete(key);
+  }
+
+  /** Recipient+item pairs already delivered for this job: the recorded grants plus any earlier item settlement in the history (recipients x item uuids). */
+  static _jobItemGrantKeys(thread) {
+    const rs = thread?.metadata?.job?.rewardSettlement ?? {};
+    const keys = new Set(safeArray(rs.itemGrants));
+    for (const entry of safeArray(rs.history)) {
+      if (entry?.type !== 'items') continue;
+      for (const actorId of safeArray(entry.recipientActorIds)) for (const uuid of safeArray(entry.itemUuids)) keys.add(`${actorId}:${uuid}`);
+    }
+    return keys;
+  }
+
+  /**
+   * FC-063 legacy Party Fund share: applied once per payout occurrence. The ledger entry carries the occurrence key and is written FIRST, so an interrupted
+   * payout that is retried finds the key and does not add the share again (a crash between the two writes under-credits the fund, which is visible in the
+   * ledger, rather than duplicating it). Without an occurrence key (non-job callers) behavior is unchanged.
+   */
+  static async _legacyFundShare(thread, occurrenceId, lane, amount, ledgerEntry) {
+    const key = this._payoutIdempotencyKey(thread, occurrenceId, `party-fund:${lane}`);
+    if (key && getPartyFundLedger().some(entry => entry?.idempotencyKey === key)) return { applied: false, duplicate: true };
+    await appendPartyFundLedger({ ...ledgerEntry, ...(key ? { idempotencyKey: key } : {}) });
+    await setPartyFundBalance(getPartyFundBalance() + amount);
+    return { applied: true };
   }
 
   static _payoutOccurrenceSettled(thread, occurrenceId) {
@@ -5238,6 +5276,7 @@ export class HolonetMessengerService {
     if (entry.type) job.rewardSettlement.types[entry.type] = now;
     if (entry.type === 'credits') job.rewardSettlement.creditsPaid = (Number(job.rewardSettlement.creditsPaid || 0) || 0) + (Number(entry.amount || 0) || 0);
     if (entry.type === 'xp') job.rewardSettlement.xpPaid = (Number(job.rewardSettlement.xpPaid || 0) || 0) + (Number(entry.amount || 0) || 0);
+    if (entry.type === 'items') job.rewardSettlement.itemGrants = uniqueStringArray([...(job.rewardSettlement.itemGrants || []), ...safeArray(entry.itemGrantKeys)]);
     if (entry.type === 'items') job.rewardSettlement.itemUuids = uniqueStringArray([...(job.rewardSettlement.itemUuids || []), ...safeArray(entry.itemUuids)]);
     if (entry.type === 'assets') job.rewardSettlement.assetActorIds = uniqueStringArray([...(job.rewardSettlement.assetActorIds || []), ...safeArray(entry.assetActorIds)]);
     job.updatedAt = now;
@@ -5267,9 +5306,8 @@ export class HolonetMessengerService {
         actors: [],
         context: { rewardType: 'credits', payoutMode: 'party-fund', amount: value, requesterId },
         operation: async () => {
-          await setPartyFundBalance(before + value);
-          await appendPartyFundLedger({ type: 'job-payout-to-fund', amount: value, threadId: thread.id, requesterId });
-          return { success: true, before, after: before + value };
+          await this._legacyFundShare(thread, payoutOccurrenceId, 'party-fund-payout', value, { type: 'job-payout-to-fund', amount: value, threadId: thread.id, requesterId });
+          return { success: true, before, after: getPartyFundBalance() };
         }
       });
       if (!atomic?.success) return false;
@@ -5299,8 +5337,7 @@ export class HolonetMessengerService {
             const line = await this._chainedPartyFundLine(thread, payoutOccurrenceId, fundAmount, { requesterId, kind: 'party-fund-job-cut', targetActorId: targetActor.id });
             if (!line.success) throw new Error(`Party Fund share not applied: ${line.error}`);
           } else {
-            await setPartyFundBalance(fundBefore + fundAmount);
-            await appendPartyFundLedger({ type: 'job-cut', amount: fundAmount, percent: pct, threadId: thread.id, targetActorId: targetActor.id, requesterId });
+            await this._legacyFundShare(thread, payoutOccurrenceId, 'job-cut', fundAmount, { type: 'job-cut', amount: fundAmount, percent: pct, threadId: thread.id, targetActorId: targetActor.id, requesterId });
           }
         }
         if (playerAmount > 0) {
@@ -5387,8 +5424,7 @@ export class HolonetMessengerService {
             const line = await this._chainedPartyFundLine(thread, payoutOccurrenceId, fundAmount, { requesterId, kind: 'party-fund-job-cut' });
             if (!line.success) failedLines.push(`Party Fund: ${line.error}`);
           } else {
-            await setPartyFundBalance(fundBefore + fundAmount);
-            await appendPartyFundLedger({ type: 'job-cut', amount: fundAmount, percent: Math.max(0, Math.min(100, Math.floor(Number(partyFundCutPercent) || 0))), threadId: thread.id, requesterId, payoutMode: mode });
+            await this._legacyFundShare(thread, payoutOccurrenceId, 'job-cut', fundAmount, { type: 'job-cut', amount: fundAmount, percent: Math.max(0, Math.min(100, Math.floor(Number(partyFundCutPercent) || 0))), threadId: thread.id, requesterId, payoutMode: mode });
           }
         }
         if (perActorAmount > 0) {
@@ -5605,6 +5641,23 @@ export class HolonetMessengerService {
     }
 
     const actors = plans.map(plan => plan.actor);
+    // FC-063: an item reward is delivered once per recipient and item (the identity is the job, the recipient and the item), never once per click.
+    // Items are not settlement-chain entries, so one executor is required whether or not the switch is on.
+    if (!this._legacyPayoutExecutorAllowed({ always: true })) return false;
+    const grantKeys = plans.flatMap((plan, index) => {
+      const uuids = mode === 'round-robin-unique' && requestedUuids.length === plans.length ? [requestedUuids[index]] : requestedUuids;
+      return uuids.map(uuid => `${plan.actor.id}:${uuid}`);
+    });
+    const already = this._jobItemGrantKeys(thread);
+    const repeated = grantKeys.filter(key => already.has(key));
+    if (repeated.length) {
+      ui.notifications?.warn?.('This job\'s item reward was already awarded to that recipient and cannot be awarded again. Nothing was delivered.');
+      return false;
+    }
+    const claimKey = `${thread?.id}:items`;
+    if (JOB_REWARD_CLAIMS_IN_FLIGHT.has(claimKey)) { ui.notifications?.warn?.('This job\'s item award is already in progress.'); return false; }
+    JOB_REWARD_CLAIMS_IN_FLIGHT.add(claimKey);
+    try {
     const atomic = await this._executeAtomicJobRewardSettlement({
       thread,
       actors,
@@ -5619,7 +5672,7 @@ export class HolonetMessengerService {
     });
     if (!atomic?.success) return false;
 
-    await this._recordJobRewardSettlement(thread, { type: 'items', itemUuids: requestedUuids, distributionMode: mode, recipientActorIds: actors.map(actor => actor.id), itemNames: resolved.createdNames, requesterId });
+    await this._recordJobRewardSettlement(thread, { type: 'items', itemUuids: requestedUuids, distributionMode: mode, recipientActorIds: actors.map(actor => actor.id), itemNames: resolved.createdNames, itemGrantKeys: grantKeys, requesterId });
 
     const summaryLines = plans.map(plan => `${plan.actor.name}: ${plan.names.join(', ')}`);
     await this._publishReceiptMessage(thread, {
@@ -5636,6 +5689,7 @@ export class HolonetMessengerService {
       senderRecipientId
     });
     return true;
+    } finally { JOB_REWARD_CLAIMS_IN_FLIGHT.delete(claimKey); }
   }
 
 
