@@ -79,12 +79,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-roll-math.js",
-      "sha256": "5849085fa6291962d89bd7ea50e2823c0b2cf478abc6c5a288c7a86bdb396d03",
-      "approvalRef": "P5C-RATCHET-AMEND-35",
-      "approvedBy": "project owner rulings of 2026-12-30 (character attack-side declared-aid input only; vehicle-gunner recipient is a separate follow-up); code-owner review and governance label are applied separately by the owner and NOT applied here",
-      "reason": "AMEND-35: resolveAttackBonus accepts an explicitly declared Aid Another on the attack roll (aidedByAlly, one untyped +2 per recipient roll; declared HKB-3 Simultaneous Fire aiders stack; aidAnotherInterference -2), joined to the existing typed pool; provenance player-declared or GM-confirmed only for a real GM; no cross-actor writes. Owner ruling AID-ATTACK-RQ-001.",
-      "previousSha256": "3f221e5f00b918c95e7102fdb5d2af2fa14b1e1fe72d399f55bfb3205aa21b24",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-37"
+      "sha256": "7ab9b9a00ffb605fa44177479855f9d6e9684c85f051fc958f829b165576c11f",
+      "approvalRef": "P5C-RATCHET-AMEND-44",
+      "approvedBy": "pending: draft built at the project owner's direction 2026-12-30 for the owner's final review; governance label, code-owner review and merge approval NOT applied",
+      "reason": "AMEND-44 (Aid Another binding, stacked on AMEND-35): resolveDeclaredAidContributions takes the recipient actor and grants the single +2 only when a successful, unconsumed aid record (flag foundryvtt-swse.aidAnother, written through ActorEngine by scripts/engine/aid-another/) is bound to that recipient and, when both are known, to the attacked opponent; a bare per-roll aidedByAlly declaration no longer grants it. The declaredAid ledger entry carries aidOperationId. This function stays a pure read (no writes, so the live preview is repeatable). HKB-3 GM-confirmed stacking and the interference declaration are unchanged. Chain 37 -> 35 -> 44.",
+      "previousSha256": "5849085fa6291962d89bd7ea50e2823c0b2cf478abc6c5a288c7a86bdb396d03",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-35"
     },
     {
       "path": "scripts/engine/combat/damage-packet-builder.js",
@@ -395,12 +395,12 @@
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "c5cf767ba5294c85e386625282819d9f5382feabb84e2749007a0d4c2a5cda91",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "c0ce4756e45658a9d7bb4fbc5121315720a55427d6fa9122e9edd1bb0f662b31",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-37"
+      "sha256": "6081ef85cefdaab8c64753a20fc2048c1e05dd4aa9c439a4241277f987e167d4",
+      "approvalRef": "P5C-RATCHET-AMEND-44",
+      "approvedBy": "pending: draft built at the project owner's direction 2026-12-30 for the owner's final review; governance label, code-owner review and merge approval NOT applied",
+      "reason": "AMEND-44 (Aid Another binding): one added call, settleAidAnotherForAttack, after the attack is rolled and the outcome resolved and before fire state is committed. It consumes the bound aid record the roll's ledger applied (once, idempotent) and, for an aid attack (rollOptions.aidAnotherAttack), records the aider's actual result against Reflex Defense 10 (a failed aid records nothing). No change to the roll, the total, the hit decision or any other write. Chain 37 -> 36 -> 44.",
+      "previousSha256": "c5cf767ba5294c85e386625282819d9f5382feabb84e2749007a0d4c2a5cda91",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
     },
     {
       "path": "scripts/engine/combat/combat-stat-rules.js",

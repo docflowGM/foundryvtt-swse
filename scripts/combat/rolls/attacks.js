@@ -1,3 +1,4 @@
+import { settleAidAnotherForAttack } from "/systems/foundryvtt-swse/scripts/engine/aid-another/aid-another-binding.js";
 import { checkAttackSourceReadiness, refuseUnreadyAttack, routedVehicleWeapon, revalidateAttackSource } from "/systems/foundryvtt-swse/scripts/combat/rolls/attack-readiness-gate.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { ForceExecutor } from "/systems/foundryvtt-swse/scripts/engine/force/force-executor.js";
@@ -1267,6 +1268,9 @@ export async function rollAttack(actor, weapon, options = {}) {
   });
   const isHit = outcome.hit;
   const isCritical = outcome.critical;
+  // P5C-RATCHET-AMEND-44: the recipient's roll consumes the bound Aid Another record its ledger applied (once); an aid attack records its own result
+  // against Reflex Defense 10 from this roll. A failed aid records nothing. See engine/aid-another/aid-another-binding.js.
+  await settleAidAnotherForAttack({ actor, target, roll, attackBonusResolution, rollOptions, attackOperationId: `${weapon?.id ?? 'weapon'}:${roll?.total}:${Date.now()}` });
   // Phase 5D-G: the shot was fired -- record owned fire state (cooldown, reload, reset, preparation) for the next attack
   await FireStateStore.commitFired(actor, weapon, rollOptions.weaponRuntime, rollOptions, temporalSpend.paid);
   const reactionContext = await attachAttackEvent(buildReactionContextForAttack(actor, target, weapon, roll.total), { actor, target, weapon, attackTotal: roll.total, naturalD20: d20, hit: isHit, critical: isCritical });
