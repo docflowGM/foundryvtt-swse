@@ -99,11 +99,12 @@ function resolveActiveShieldContribution(actor, item) {
   const data = resolveArmorData(item);
   if (!data.activated) return null;
 
-  // FC-083 (SH-4): no class is inferred for a nonstandard rating. Until a GM records one the wearer is never treated as proficient
-  // (fail-closed: the published nonproficiency consequence applies and the part says the class is unresolved).
+  // FC-083 (SH-4, owner 2026-12-30): a shield whose class is UNRESOLVED (nonstandard rating, or a stated class contradicting its SR band) is
+  // neither proficient nor nonproficient: the required class is not known, so no Reflex penalty and no Dex loss is fabricated, the item stays
+  // active with its SR, and the unresolved classification is reported for GM reconciliation (damage mitigation stops via projectPersonalShield).
   const classUnestablished = data.classSource === 'unestablished' || data.classSource === 'conflict';
   const classConflict = data.classSource === 'conflict';
-  const proficient = classUnestablished ? false : actorHasArmorProficiencyForArmor(actor, item);
+  const proficient = classUnestablished ? null : actorHasArmorProficiencyForArmor(actor, item);
   const shieldRequiredType = data.proficiencyRequired || (classUnestablished ? '' : 'light');
   const listedPenalty = normalizePenalty(data.armorCheckPenalty);
   const categoryDefault = normalizePenalty(getArmorProficiencyPenalty(shieldRequiredType));
@@ -119,8 +120,8 @@ function resolveActiveShieldContribution(actor, item) {
     armorType: shieldRequiredType,
     acp,
     maxDexCap: Number.isFinite(data.maxDexBonus) ? data.maxDexBonus : null,
-    reflexPenalty: proficient ? 0 : -5,
-    denyPositiveDexToReflex: !proficient,
+    reflexPenalty: proficient === false ? -5 : 0,
+    denyPositiveDexToReflex: proficient === false,
     classAdjudicationRequired: classUnestablished,
     classConflict
   };
@@ -180,7 +181,7 @@ export function resolveArmorUsageEffects(actor) {
       parts.push({
         semanticKey: 'shield.reflexNonproficiency',
         sourceId: shieldItem.id,
-        sourceName: `${shieldItem.name || 'Energy Shield'} (${contribution.classConflict ? 'Nonproficiency: stated shield class conflicts with its Shield Rating, GM must resolve' : contribution.classAdjudicationRequired ? 'Nonproficiency: shield class unresolved, GM must choose' : 'Nonproficiency'})`,
+        sourceName: `${shieldItem.name || 'Energy Shield'} (Nonproficiency)`,
         value: contribution.reflexPenalty,
         effect: 'reflexPenalty',
         active: true,
@@ -199,6 +200,13 @@ export function resolveArmorUsageEffects(actor) {
     .filter(value => Number.isFinite(value));
   const maxDexCap = maxDexCandidates.length ? Math.min(...maxDexCandidates) : null;
 
+  const unresolvedShieldClass = activeEnergyShields.filter(c => c.classAdjudicationRequired).map(c => ({
+    itemId: c.item?.id ?? c.item?._id ?? null,
+    name: c.item?.name || 'Energy Shield',
+    reason: c.classConflict ? 'stated-class-conflicts-with-shield-rating' : 'nonstandard-shield-rating',
+    shieldRating: c.data?.shieldRating ?? null,
+    statedClass: c.data?.statedClass ?? ''
+  }));
   const reflexPenalty = activeEnergyShields.reduce((sum, c) => sum + (c.reflexPenalty || 0), 0);
   const denyPositiveDexToReflex = activeEnergyShields.some(c => c.denyPositiveDexToReflex);
 
@@ -210,6 +218,7 @@ export function resolveArmorUsageEffects(actor) {
     maxDexCap,
     reflexPenalty,
     denyPositiveDexToReflex,
+    unresolvedShieldClass,
     parts
   };
 }
@@ -318,6 +327,12 @@ export function projectPersonalShield(actor, gameRef = globalThis.game) {
   if (op && (active.length || actorLevel)) return { status: 'conflict', shield: adjudicationShield('unresolved-shield-operation', sources, { operationId: op.id ?? null }) };
 
   if (!active.length) return { status: 'none' };
+  // Owner 2026-12-30: an active shield whose class is unresolved keeps its state and SR, but its mitigation is not settled automatically
+  // (the Reflex outcome depends on the required class too). The mitigation layer stops on adjudication.required, like any SR conflict.
+  const unresolved = active.filter((item) => ['unestablished', 'conflict'].includes(resolveArmorData(item).classSource));
+  if (unresolved.length) {
+    return { status: 'conflict', shield: adjudicationShield('shield-class-unresolved', sources, { itemIds: unresolved.map((item) => item.id ?? item._id) }) };
+  }
   if (sources.length > 1) return { status: 'conflict', shield: adjudicationShield('multiple-sr-sources', sources) };
 
   const item = active[0];

@@ -617,6 +617,12 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Evidence.** `tests/fc083-shield-*.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING).
 
+**Owner corrections (2026-12-30), unprotected files only (`armor-data-resolver.js`, `armor-usage-resolver.js`, `InventoryEngine.js`; the five protected files above are unchanged).**
+- The published SR band decides a shield's class (5-10 light, 15-20 medium, 25+ heavy). A stated class that contradicts its band (for example SR 25 labeled Light) is a conflict and is never honored silently; a nonstandard rating needs a GM determination even if a class is stated. No source-verified exception data exists in the shipped shields (all six match their band), so none is honored; a verified exception is represented by an explicit GM override.
+- Activation of an unresolved shield is refused before any swift action, charge or write. A GM determination is stored in the separate item flag `shieldClassDetermination` (class, stated class, published class, GM, time, and the Shield Rating it was made for); the item's own class and rating are never rewritten. A changed rating invalidates the determination.
+- An already-active unresolved shield is kept active with its SR. It is neither proficient nor nonproficient: no -5 Reflex and no Dex loss is applied, and `resolveArmorUsageEffects().unresolvedShieldClass` lists it. `projectPersonalShield` projects an adjudication (`shield-class-unresolved`), so the existing mitigation layer stops automatic damage settlement. After the GM reconciles, the required class and the wearer's actual proficiency feats decide the published penalties.
+- Not built (needs a protected attack-side amendment, not drafted without owner direction): halting an attack roll against the Reflex Defense of a wearer whose active shield class is unresolved. Until then the Reflex Defense is computed without a fabricated penalty and the unresolved state is visible in the usage result and the damage stop.
+
 
 ## Certification amendment P5C-RATCHET-AMEND-30 — droid size in the chat bridge never produces invented damage (APPROVED TO IMPLEMENT, 2026-12-29)
 

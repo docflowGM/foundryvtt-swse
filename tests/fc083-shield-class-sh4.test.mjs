@@ -1,7 +1,7 @@
 // FC-083 SH-4: a nonstandard Shield Rating gets NO inferred class. Activation is refused until a GM records a class (custom determination);
 // an already-active unresolved shield is never treated as proficient.
 import assert from 'node:assert/strict';
-import { check, finish, makeActor, shieldItem, InventoryEngine, stubOwnedItemWrites, spyActionEconomy } from './helpers/fc083-shield-harness.mjs';
+import { check, finish, makeActor, shieldItem, feat, derive, mitigate, InventoryEngine, stubOwnedItemWrites, spyActionEconomy } from './helpers/fc083-shield-harness.mjs';
 const { resolveArmorUsageEffects } = await import('/systems/foundryvtt-swse/scripts/engine/effects/armor-usage-resolver.js');
 const { resolveArmorData } = await import('/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js');
 
@@ -55,13 +55,14 @@ await check('S5', 'only a GM can record a class; invalid classes and published-b
     assert.equal((await InventoryEngine.setShieldClass(odd(12), 'shield1', 'heavy')).ok, true);
   } finally { w.restore(); }
 });
-await check('S6', 'an ALREADY ACTIVE unresolved shield is never proficient: -5 Reflex, no Dex to Reflex, and the unresolved class is flagged', async () => {
+await check('S6', 'an ALREADY ACTIVE unresolved shield is UNRESOLVED, not nonproficient: no -5 Reflex and no Dex loss is fabricated, and the class is flagged for GM reconciliation (owner 2026-12-30)', async () => {
   const item = shieldItem({ shieldRating: 12, currentSR: 12, activated: true, armorProficiencyRequired: '' });
   const u = resolveArmorUsageEffects({ items: [item] });
   const c = u.activeEnergyShields[0];
-  assert.equal(c.classAdjudicationRequired, true); assert.equal(c.proficient, false);
-  assert.equal(u.reflexPenalty, -5); assert.equal(u.denyPositiveDexToReflex, true);
-  assert.match(u.parts.find(p => p.semanticKey === 'shield.reflexNonproficiency').sourceName, /class unresolved/i);
+  assert.equal(c.classAdjudicationRequired, true); assert.equal(c.proficient, null);
+  assert.equal(u.reflexPenalty, 0); assert.equal(u.denyPositiveDexToReflex, false);
+  assert.ok(!u.parts.some(p => p.semanticKey === 'shield.reflexNonproficiency'));
+  assert.deepEqual(u.unresolvedShieldClass.map(x => x.name), ['Energy Shield']);
 });
 
 console.log('SH-4 (owner 2026-12-30): a stated class that contradicts the published SR band');
@@ -81,14 +82,36 @@ await check('S8', 'a player cannot activate a conflicting shield: refused before
     assert.equal(actor.items.get('shield1').system.armorProficiencyRequired, 'light'); assert.equal(actor.items.get('shield1').system.shieldRating, 25);
   } finally { w.restore(); e.restore(); }
 });
-await check('S9', 'an already-active conflicting SR 25 "Light" shield never gives the Light-only wearer proficiency', async () => {
-  const item = shieldItem({ shieldRating: 25, currentSR: 25, activated: true, armorProficiencyRequired: 'light' });
-  const u = resolveArmorUsageEffects({ items: [item] });
-  const c = u.activeEnergyShields[0];
-  assert.equal(c.classAdjudicationRequired, true); assert.equal(c.proficient, false);
-  assert.equal(u.reflexPenalty, -5); assert.equal(u.denyPositiveDexToReflex, true);
-  assert.match(u.parts.find(p => p.semanticKey === 'shield.reflexNonproficiency').sourceName, /conflicts with its Shield Rating/i);
+await check('S9', 'an already-active SR 25 "Light" shield: a Heavy-proficient wearer AND a Light-only wearer both get NO fabricated penalty before reconciliation', async () => {
+  for (const feats of [[feat('heavy')], [feat('light')], []]) {
+    const item = shieldItem({ shieldRating: 25, currentSR: 25, activated: true, armorProficiencyRequired: 'light' });
+    const u = resolveArmorUsageEffects({ items: [item, ...feats] });
+    const c = u.activeEnergyShields[0];
+    assert.equal(c.classAdjudicationRequired, true); assert.equal(c.classConflict, true);
+    assert.equal(u.reflexPenalty, 0, 'no invented -5'); assert.equal(u.denyPositiveDexToReflex, false);
+    assert.equal(u.unresolvedShieldClass.length, 1);
+  }
 });
+await check('S9b', 'an already-active unresolved shield is KEPT (not deactivated, SR not erased) and its damage mitigation stops for GM adjudication: no silent HP settlement, no full damage as if unshielded', async () => {
+  const item = shieldItem({ shieldRating: 25, currentSR: 25, activated: true, armorProficiencyRequired: 'light' });
+  const actor = makeActor({ items: [item, feat('heavy')] }); await derive(actor);
+  const sh = actor.system.derived.shield;
+  assert.equal(sh.adjudication.required, true); assert.equal(sh.adjudication.reason, 'shield-class-unresolved');
+  assert.equal(actor.items.get('shield1').system.activated, true); assert.equal(actor.items.get('shield1').system.currentSR, 25);
+  const r = mitigate(actor, 20, 'energy');
+  assert.equal(r.adjudicationRequired, true); assert.equal(r.hpDamage, 0); assert.equal(r.shield.adjudication.reason, 'shield-class-unresolved');
+});
+await check('S9c', 'after GM reconciliation the published benefits and penalties apply from the REQUIRED class and the wearer\'s actual feats: SR works, Heavy wearer is clean, Light-only wearer takes -5 and loses Dex', async () => {
+  const mk = (feats) => { const item = shieldItem({ shieldRating: 25, currentSR: 25, activated: true, armorProficiencyRequired: 'light' }); item.flags = { 'foundryvtt-swse': { shieldClassDetermination: { class: 'heavy', source: 'gm-override', shieldRating: 25 } } }; return { item, items: [item, ...feats] }; };
+  const heavy = resolveArmorUsageEffects({ items: mk([feat('heavy')]).items });
+  assert.equal(heavy.reflexPenalty, 0); assert.equal(heavy.unresolvedShieldClass.length, 0); assert.equal(heavy.activeEnergyShields[0].proficient, true);
+  const light = resolveArmorUsageEffects({ items: mk([feat('light')]).items });
+  assert.equal(light.reflexPenalty, -5); assert.equal(light.denyPositiveDexToReflex, true);
+  const { item, items } = mk([feat('light')]); const actor = makeActor({ items }); await derive(actor);
+  assert.ok(!actor.system.derived.shield.adjudication, 'projection is a normal single shield again'); assert.equal(actor.system.derived.shield.current, 25);
+  const r = mitigate(actor, 20, 'energy'); assert.notEqual(r.adjudicationRequired, true);
+});
+
 await check('S10', 'a GM resolves the conflict explicitly: recorded separately (class, stated, published, GM, time), item data untouched; activation then proceeds', async () => {
   asUser(true); const actor = odd(25, { armorProficiencyRequired: 'light' }); const w = stubOwnedItemWrites(); const e = spyActionEconomy();
   try {
