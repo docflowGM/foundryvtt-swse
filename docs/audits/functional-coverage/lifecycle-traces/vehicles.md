@@ -80,7 +80,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 12 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 14 only read its source |
 | Still open | Does nothing, silently, with them off. |
 | Findings | FC-030 |
 
@@ -100,7 +100,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 12 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 14 only read its source |
 | Still open | Does nothing, silently, with them off. |
 | Findings | FC-030 |
 
@@ -109,9 +109,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Step | Record |
 |---|---|
 | Who | Player and GM |
-| Way in | `data-weapon-action=ammo-config`, `data-weapon-action=ammo-config-clear`, `data-weapon-action=ammo-grant`, `data-weapon-action=buy-ammo`, `data-weapon-action=buy-ammo-all` and 7 more |
-| Drawn in | `templates/actors/vehicle/v2/partials/vehicle-schema-panel.hbs`, `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs`, `templates/actors/vehicle/v2/partials/vehicle-weapon-mount-panel.hbs` and 2 more |
-| Handled by | `scripts/apps/store/store-main.js`, `scripts/apps/store/store-vehicle-ammunition.js`, `scripts/sheets/v2/vehicle-sheet/vehicle-weapon-ops.js` |
+| Way in | `data-weapon-action=ammo-config`, `data-weapon-action=ammo-config-clear`, `data-weapon-action=ammo-grant`, `data-weapon-action=buy-ammo`, `data-weapon-action=buy-ammo-all` and 6 more |
+| Drawn in | `templates/actors/vehicle/v2/partials/vehicle-schema-panel.hbs`, `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs`, `templates/actors/vehicle/v2/partials/vehicle-weapon-mount-panel.hbs` and 1 more |
+| Handled by | `scripts/apps/store/store-vehicle-ammunition.js`, `scripts/sheets/v2/vehicle-sheet/vehicle-weapon-ops.js` |
 | Carried out by | `scripts/engine/vehicles/vehicle-ammunition-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
@@ -140,7 +140,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 2 only read its source |
+| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 2 only read its source |
 | Still open | Purchase with approval, behind that. |
 | Findings | FC-084, FC-070 |
 
@@ -172,7 +172,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Way in | `data-action=customize-vehicle`, `data-shipyard-action=buy-ammunition`, `data-shipyard-action=gm-complete`, `data-shipyard-action=gm-instant`, `data-shipyard-action=gm-reload` and 5 more |
 | Drawn in | `templates/actors/vehicle/v2/partials/vehicle-schema-panel.hbs`, `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs`, `templates/actors/vehicle/v2/partials/vehicle-subsystem-detail-panel.hbs` |
 | Handled by | `scripts/sheets/v2/vehicle-actor-sheet.js`, `scripts/sheets/v2/vehicle-sheet/vehicle-shipyard-actions.js`, `scripts/sheets/v2/vehicle-sheet/vehicle-systems-browser.js` |
-| Carried out by | `scripts/engine/customization/vehicle-customization-engine.js` |
+| Carried out by | `scripts/engine/vehicles/vehicle-installation-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
 | Success | One published vehicle from six compendiums accepts about 25 of 187 modifications through the installation service; a speeder accepts none. The Store design route produced a ship end to end. |
@@ -180,7 +180,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 1 only read its source |
+| Evidence | Level 3, INTEGRATION. 17 test files run its authority, 7 only read its source |
 | Still open | The Shipyard screen refuses published ships and does not respond on a ship sheet. A designed ship cannot use the installation service. |
 | Findings | FC-031, FC-066, FC-125, FC-126, FC-127 |
 
@@ -200,7 +200,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 12 only read its source |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 14 only read its source |
 | Still open | Published ships refuse every Save. Hit points on other ships go to a field nothing reads. |
 | Findings | FC-110, FC-111 |
 

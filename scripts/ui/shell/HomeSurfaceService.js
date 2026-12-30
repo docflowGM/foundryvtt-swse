@@ -785,7 +785,7 @@ export class HomeSurfaceService {
         locked: false,
         status: 'ONLINE',
         statusTone: '',
-        description: 'Modify hull, systems, and components'
+        description: 'Open the ship sheet Shipyard panel (installations)'
       },
       {
         id: 'abilities',

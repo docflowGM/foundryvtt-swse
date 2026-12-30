@@ -445,6 +445,12 @@ export class VehicleFactory {
           value: templateSystem.hull?.value ?? templateSystem.hull?.max ?? 50,
           max: templateSystem.hull?.max ?? templateSystem.hull?.value ?? 50
         },
+        // D12.2: system.hp is the canonical hit-point field; the hull mirror above is written identically so they never diverge.
+        hp: {
+          value: templateSystem.hp?.value ?? templateSystem.hull?.value ?? templateSystem.hull?.max ?? 50,
+          max: templateSystem.hp?.max ?? templateSystem.hull?.max ?? templateSystem.hull?.value ?? 50,
+          temp: templateSystem.hp?.temp ?? 0
+        },
         shields: {
           value: templateSystem.shields?.value ?? templateSystem.shields?.max ?? 0,
           max: templateSystem.shields?.max ?? templateSystem.shields?.value ?? 0

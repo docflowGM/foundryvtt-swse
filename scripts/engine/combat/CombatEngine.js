@@ -1,4 +1,7 @@
 
+import { isActorSizeUnresolved } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { DROID_SIZE_UNRESOLVED_NOTICE } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js";
+import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-result.js";
 import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.js";
 import { SWSEInitiative } from "/systems/foundryvtt-swse/scripts/engine/combat/SWSEInitiative.js";
 import { DamageEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-engine.js";
@@ -146,6 +149,25 @@ export class CombatEngine {
 
       /* Apply attack penalty from damaged subsystems */
       subsystemPenalty = penalties.attackPenalty ?? 0;
+    }
+
+    /* P5C-RATCHET-AMEND-36 (FC-028/FC-144): a character, npc or droid with no recorded size has an INCOMPLETE Reflex Defense (its size term is
+       absent). The attack is not decided against it: no hit, no miss, no damage, no condition-track shift. The roll stands and the GM adjudicates. */
+    if (['character', 'npc', 'droid'].includes(target.type) && isActorSizeUnresolved(target)) {
+      ui?.notifications?.warn?.(`${target.name ?? 'Target'}: Reflex Defense is incomplete. ${DROID_SIZE_UNRESOLVED_NOTICE}`);
+      // The 1341 outcome envelope (status 'adjudicated': success true, effectApplied false). The legacy fields stay so existing callers still read them.
+      return CombatWorkflowResult.adjudicated({ attackRoll, attacker, target, weapon }, {
+        gmDecides: ['Whether the attack hits (the target Reflex Defense is incomplete: no recorded size)'],
+        reason: `Reflex Defense is incomplete. ${DROID_SIZE_UNRESOLVED_NOTICE}`,
+        hit: null,
+        adjudicated: true,
+        sizeUnresolved: true,
+        attackRoll,
+        context: { attacker, target, weapon, roll: attackRoll, defenseType: 'reflex', defenseValue: null, hit: null },
+        attacker,
+        target,
+        weapon
+      });
     }
 
     /* HIT RESOLUTION CONTEXT */

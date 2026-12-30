@@ -399,6 +399,8 @@ export class PanelContextBuilder {
         rulesBonusClass,
         sizeModifier,
         sizeModClass,
+        // P5C-RATCHET-AMEND-36: no recorded size => the size term is absent and this total is incomplete (shown on the breakdown tooltip).
+        sizeUnresolved: derivedDefense?.sizeUnresolved === true,
         armorEditable: systemKey === 'reflex',
         armorPath: systemKey === 'reflex' ? 'system.defenses.reflex.armor' : null,
         abilityKey,
@@ -1525,7 +1527,11 @@ export class PanelContextBuilder {
     // Unified Misc (tooltip surface) for Damage Threshold and speed, from the derived parts and per-source ledgers.
     const breakdowns = derived.modifiers?.breakdown ?? {};
     const dtMisc = buildDamageThresholdMiscColumn(derived.damageThresholdParts ?? null, breakdowns['defense.damageThreshold'] ?? null, damageThreshold);
-    const damageThresholdBreakdown = dtMisc?.summary ?? '';
+    // P5C-RATCHET-AMEND-36: a total whose size term is absent (no recorded size) is shown as INCOMPLETE, never as a finished number.
+    const sizeIncompleteNote = ' \u00b7 Size Unresolved: the size term is not included';
+    const damageThresholdSizeUnresolved = derived.damageThresholdParts?.sizeUnresolved === true;
+    const grappleSizeUnresolved = gp?.sizeUnresolved === true;
+    const damageThresholdBreakdown = (dtMisc?.summary ?? '') + (damageThresholdSizeUnresolved ? sizeIncompleteNote : '');
     const speedMisc = buildSpeedMiscColumn({ base: derived.speed?.base, total: derived.speed?.total, contributions: derived.speedContributions ?? [], restriction: derived.speed?.restriction ?? null });
     const speedBreakdown = speedMisc?.summary ?? '';
 
@@ -1554,7 +1560,9 @@ export class PanelContextBuilder {
         perceptionTotal,
         bab,
         grappleBonus,
-        grappleBreakdown,
+        grappleBreakdown: grappleBreakdown + (grappleSizeUnresolved ? sizeIncompleteNote : ''),
+        grappleSizeUnresolved,
+        damageThresholdSizeUnresolved,
         damageThresholdBreakdown,
         speedBreakdown,
         damageThreshold,

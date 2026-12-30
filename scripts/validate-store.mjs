@@ -286,7 +286,7 @@ function checkDeadFiles() {
   const deadFiles = [
     { path: 'styles/apps/store.css', desc: 'Legacy Store stylesheet' },
     { path: 'styles/apps/store-cards.css', desc: 'Legacy card styles' },
-    { path: 'templates/apps/store/store.hbs', desc: 'Legacy Store template' },
+    { path: 'templates/apps/store/store-card-grid.hbs', desc: 'Retired standalone Store window template (D1)' },
     { path: 'templates/apps/store/store.html', desc: 'Static Store template' }
   ];
 

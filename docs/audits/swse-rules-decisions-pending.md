@@ -6228,6 +6228,20 @@ Source for all four: Knights of the Old Republic Campaign Guide, Equipment, "Ene
 | Options | None recorded from a source |
 | Recommended ruling | None |
 | Implementation impact | Force Slam keeps applying prone on a Fortitude hit independent of whether the damage landed. Its damage is still refused by the engine and is not reported as landed by the shared notices |
+## HR-CT-001: conditionTrackVariant, conditionTrackStartDamage, conditionTrackProgression (registered 2026-12-30, Wave 20 R5 house-rule restore, condition/death/recovery group)
+
+| Field | Record |
+|---|---|
+| Decision ID | HR-CT-001 |
+| Rules domain | Condition track house rules |
+| Feature | conditionTrackVariant, conditionTrackStartDamage, conditionTrackProgression |
+| Source | None printed. These are project house-rule settings; the only text is each setting's registered name and hint. Analysis: `post-1294/wave20/houserule-restore-condition-death.md` (local) |
+| Evidence | Hints: "Chooses the condition track rule set" (swseStandard / simplified / criticalConditions); "Damage threshold before condition track penalties begin to apply" (default 0); "HP damage needed to advance one condition track step" (default 5). The only readers are ConditionTrackRules getters (protected) with no caller; the getter defaults ("standard", "standard") do not match the registered defaults. |
+| Confirmed behavior | The standard condition track and its Damage Threshold step already run through the canonical authorities and do not read these keys. |
+| Unresolved question | What are the rules of the "simplified" and "criticalConditions" variants? Does start damage / HP-per-step replace or add to the Damage Threshold rule? |
+| Options | None from a book |
+| Recommended ruling | None |
+| Implementation impact | Settings stay hidden (manifest unwired). No competing condition-step logic is built. |
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
@@ -6277,6 +6291,20 @@ The owner transaction policy names a "Force power refused because the engine can
 | Options | None recorded from a source |
 | Recommended ruling | None |
 | Implementation impact | A refused target in a partially resolved use is never retried automatically and never rerolled; the GM adjudicates it from the recorded roll |
+## HR-CT-002: conditionTrackAutoApply, autoApplyFromConditionTrack, statusEffectDurationTracking (registered 2026-12-30, Wave 20 R5 house-rule restore, condition/death/recovery group)
+
+| Field | Record |
+|---|---|
+| Decision ID | HR-CT-002 |
+| Rules domain | Condition track / status effects |
+| Feature | conditionTrackAutoApply, autoApplyFromConditionTrack, statusEffectDurationTracking |
+| Source | None printed. These are project house-rule settings; the only text is each setting's registered name and hint. Analysis: `post-1294/wave20/houserule-restore-condition-death.md` (local) |
+| Evidence | Hints: "Automatically apply status effects when the condition track advances"; "Condition track automatically applies matching status effects"; "How long status effects last before automatic removal" (rounds / scenes / manual). The dormant StatusEffectsMechanics.autoApplyConditionEffects maps CT steps 1-4 to fatigued, exhausted, stunned, helpless; that mapping appears only in code, not in any setting text or source. The dormant duration code decrements a flag on every updateActor event. |
+| Confirmed behavior | The GM console can apply and remove status effects manually (statusEffectsEnabled partial). Temporary effects are removed on rest when autoRemoveOnRest is on (built in this PR). |
+| Unresolved question | Which status effect, if any, corresponds to each condition track step (the standard track already applies its own penalties)? What does a "round" or "scene" duration count? |
+| Options | None from a book |
+| Recommended ruling | None |
+| Implementation impact | Settings stay hidden. The updateActor duration hook and the CT-to-effect mapping are not registered. |
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
@@ -6295,6 +6323,20 @@ The owner transaction policy names a "Force power refused because the engine can
 | Options | None recorded from a source |
 | Recommended ruling | None |
 | Implementation impact | Not changed: the power stays spent and the refused damage is reported as refused by the shared notices |
+## HR-DEATH-001: deathSystem (standard / threeStrikes / negative CON), deathSaveDC, strike fields (registered 2026-12-30, Wave 20 R5 house-rule restore, condition/death/recovery group)
+
+| Field | Record |
+|---|---|
+| Decision ID | HR-DEATH-001 |
+| Rules domain | Death / dying |
+| Feature | deathSystem (standard / threeStrikes / negative CON), deathSaveDC, strike fields |
+| Source | None printed. These are project house-rule settings; the only text is each setting's registered name and hint. Analysis: `post-1294/wave20/houserule-restore-condition-death.md` (local) |
+| Evidence | Hint: object { system, strikesUntilDeath, returnToHP, strikeRemoval, displayStrikes, deathAtNegativeCon, massiveDamageThreshold }; manifest text "Standard uses -10 HP. Three Strikes uses death saves. Negative CON uses negative constitution score"; deathSaveDC "Used only in the Three Strikes system". Sole reader CombatRules getters (protected); no caller. Existing authority: threshold-engine eliminateInstantDeath (live), and AMEND-32 (PR 1371) which persists the single `dead` status for Coup de Grace only. |
+| Confirmed behavior | Ordinary death/unconscious handling is the existing threshold and condition-track path; CDG-RD-009 (persisting `dead` for ordinary threshold deaths) is already deferred. |
+| Unresolved question | Are Three Strikes and Negative CON intended variants and what are their exact rules (save timing, strike removal, return HP, what -10 HP means in SWSE)? How do they relate to CDG-RD-009? |
+| Options | None from a book |
+| Recommended ruling | None |
+| Implementation impact | Settings stay hidden. No competing death hook is registered. |
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
@@ -6317,6 +6359,20 @@ Original question preserved above. Owner ruling (2026-12-30): Force Lightning an
 | Options | None recorded from a source |
 | Recommended ruling | None |
 | Implementation impact | None until ruled; as implemented a held operation can outlast the encounter |
+## HR-REC-001: recoveryTiming and the Treat Injury family (healingSkillEnabled, firstAid*, longTermCare*, performSurgery*, surgeryFailureDamage, criticalCare*, revivifyEnabled, revivifyWindow) (registered 2026-12-30, Wave 20 R5 house-rule restore, condition/death/recovery group)
+
+| Field | Record |
+|---|---|
+| Decision ID | HR-REC-001 |
+| Rules domain | Recovery / healing house rules |
+| Feature | recoveryTiming and the Treat Injury family (healingSkillEnabled, firstAid*, longTermCare*, performSurgery*, surgeryFailureDamage, criticalCare*, revivifyEnabled, revivifyWindow) |
+| Source | None printed. These are project house-rule settings; the only text is each setting's registered name and hint. Analysis: `post-1294/wave20/houserule-restore-condition-death.md` (local) |
+| Evidence | recoveryTiming hint: "When recovery applies during rest periods" (afterRest / perDay / both). Family hints name formulas ("levelPlusDC", "characterLevel", "conBonus", "fixed") without defining them. The live GM recovery console (gm-combat-recovery-service.js:30-34) hard-codes its own DCs and amounts (First Aid 5, Surgery 10, Critical Care/Stabilize 1, Revivify 1) which differ from the settings text; its "Critical Care" is a stabilize action, not the "repeated Medpac use" the setting describes. revivifyWindow text says its enforcement is not implemented. |
+| Confirmed behavior | The GM console performs recovery and Treat Injury workflows manually and is the live authority; RecoveryMechanics.performRecovery is live through it. |
+| Unresolved question | Do the settings replace the console amounts, and what do the named formulas mean? What does "perDay" / "both" timing mean for a GM-confirmed rest? Is the console "Critical Care" the setting's Critical Care? |
+| Options | None from a book |
+| Recommended ruling | None |
+| Implementation impact | Settings stay hidden. No automatic rest recovery hook is registered; the console is unchanged. |
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
@@ -6342,3 +6398,19 @@ Original question preserved above. Owner ruling (2026-12-30): Force Lightning an
 ### DARK-HEALING-REFUSED-DAMAGE-001 / FORCE-SLAM-REFUSED-DAMAGE-001: terminal clear takes back every restored cost (implementation record, 2026-12-30)
 
 Owner ruling applied (no new rules question): a terminally refused operation must not allow repeat attempts through provisional refunds. The GM clear (`clearHeldOperation`) takes back everything the refusal restored, all or nothing; if any step cannot be confirmed nothing changes and the operation stays pending. Restored-cost table: Force Lightning / Force Slam restore the suite use (power un-discarded) and, when a Force Point was spent and its refund confirmed, the Force Point; Dark Healing restores the Force Point and the debited standard action (action re-debited only in the same combat turn, otherwise the expiry is recorded); Dark Healing Field and Channel Aggression restore the Force Point only (no printed action contract). Residual limitation: two GMs on different clients clearing at the same instant are narrowed (serialized per client, held record re-read inside, pre-commit identity check) but there is no cross-client lock. Test: `tests/held-operation-gm-clear.test.mjs`. OFFLINE VERIFIED, LIVE VALIDATION PENDING.
+## DROID-SIZE-SCALE-001: scale of a creature with no recorded size (registered 2026-12-30, FC-028/FC-144 part 2)
+| Field | Value |
+|---|---|
+| Decision ID | DROID-SIZE-SCALE-001 |
+| Rules domain | Scale (character vs starship scale) |
+| Feature | `ScaleEngine.getActorScale` (`scripts/engine/combat/scale-engine.js`), 9 callers: an actor with no recorded size is treated as character scale |
+| Source | Not yet researched; the printed scale rules and which creature sizes (if any) operate at starship scale have not been confirmed from the books for this entry |
+| Evidence | The code treats a vehicle as starship scale, Gargantuan and the Colossal sizes as starship scale, and everything else, including a creature with a blank size, as character scale |
+| Confirmed behavior | Vehicles are starship scale (code); sized creatures follow the size lists above |
+| Unresolved question | Does a creature whose size is unknown count as character scale, or must scale-dependent calculations refuse or go to the GM like the other size-dependent operations? |
+| Options | None recorded from a book |
+| Recommended ruling | None |
+| Implementation impact | `getActorScale` is unchanged by AMEND-36. Until ruled, a creature with no recorded size is assumed character scale in mixed-scale comparisons |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
