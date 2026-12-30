@@ -6,6 +6,7 @@
     <a class="item swse-ui-tab active" data-action="tab" data-tab="overview">{{localize "SWSE.ActorUI.Overview"}}</a>
     <a class="item swse-ui-tab" data-action="tab" data-tab="combat">{{localize "SWSE.ActorUI.Combat"}}</a>
     <a class="item swse-ui-tab" data-action="tab" data-tab="stats">{{localize "SWSE.ActorUI.Stats"}}</a>
+    <a class="item swse-ui-tab" data-action="tab" data-tab="skills">{{localize "SWSE.ActorUI.Skills"}}</a>
     <a class="item swse-ui-tab" data-action="tab" data-tab="features">{{localize "SWSE.ActorUI.Features"}}</a>
     {{#if npcConcept.showGearTab}}<a class="item swse-ui-tab" data-action="tab" data-tab="gear">{{localize "SWSE.ActorUI.Gear"}}</a>{{/if}}
     {{#if npcConcept.showRelationshipsTab}}<a class="item swse-ui-tab" data-action="tab" data-tab="relationships">{{localize "SWSE.ActorUI.Relationships"}}</a>{{/if}}
@@ -276,7 +277,11 @@
             {{/if}}
           </div>
         </section>
+      </div>
+    </section>
 
+    <section class="tab flexcol" data-tab-group="primary" data-tab="skills">
+      <div class="swse-npc-col-stack">
         <section class="swse-npc-card swse-npc-card--skills">
           <header class="swse-npc-card__header">
             <div><h3 class="swse-section-title">{{localize "SWSE.ActorUI.Skills"}}</h3></div>
