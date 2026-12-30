@@ -35,7 +35,8 @@ import { ModifierEngine } from "/systems/foundryvtt-swse/scripts/engine/effects/
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
-import { getDamageThresholdSizeBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { getDamageThresholdSizeBonus, resolveActorSizeOrNull } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { DROID_SIZE_UNRESOLVED_NOTICE } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js";
 import { ConditionTrackRules } from "/systems/foundryvtt-swse/scripts/engine/combat/ConditionTrackRules.js";
 import { ImplantEffectRules } from "/systems/foundryvtt-swse/scripts/engine/implants/ImplantEffectRules.js";
 import { wornArmorStunThresholdBonus } from "/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-effects.js";
@@ -306,6 +307,16 @@ export class ThresholdEngine {
    */
   static evaluateThreshold({ target, damage, isStun = false, isIon = false, attacker = null, thresholdAdjustment = 0, eventThresholdBonus = 0 }) {
     if (!target) return ThresholdResult.empty();
+
+    // P5C-RATCHET-AMEND-31 (FC-028/FC-144): the damage threshold includes a size bonus. For a creature with no recorded size the threshold cannot be
+    // established, so no threshold check is made and no condition-track shift is applied automatically: the GM adjudicates (sets a size, or applies the
+    // published threshold rule at the table). The result is flagged so nothing presents it as a completed mechanical result. Vehicles keep their own path.
+    if (target.type !== 'vehicle' && !resolveActorSizeOrNull(target)) {
+      ui?.notifications?.warn?.(`${target.name ?? 'Target'}: damage threshold not checked. ${DROID_SIZE_UNRESOLVED_NOTICE}`);
+      const unresolved = new ThresholdResult(target, damage, 0);
+      unresolved.sizeUnresolved = true;
+      return unresolved;
+    }
 
     // Phase 5D-I-C-A: effective threshold of this damage event = stored threshold + the attack's own adjustment + the bonus that applies to
     // this kind of damage (getDamageThreshold's eventThresholdBonus, e.g. the equipment bonus against stun); none of it is persisted

@@ -36,7 +36,7 @@ import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/co
 import { RageEngine } from "/systems/foundryvtt-swse/scripts/engine/species/rage-engine.js";
 import { ModifierEngine } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js";
 import { ModifierUtils } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierUtils.js";
-import { getStackingRule } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierTypes.js";
+import { getStackingRule, ModifierType } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierTypes.js";
 import { buildModifierLedger } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/modifier-breakdown-builder.js";
 import { resolveAttackWeaponRuntime, resolveCanonicalAttackProficiency, resolveCanonicalAbilityAttackBonus, rangeBandForDistance, summarizeAttackRuntime, resolveCanonicalDamage, summarizeCanonicalDamage } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/attack-consumer.js";
 import { WeaponRuntimeError, ERROR_CODES } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/errors.js";
@@ -400,6 +400,17 @@ export function rapidAlchemyAttackBonus(actor, weapon) {
 // Canonical resolvers
 // ─────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Published "cannot be Flanked" protection of a defender (Uncanny Dodge II, stock creatures that carry
+ * RULES.CANNOT_BE_FLANKED as published data). Read through the one canonical rule snapshot; no actor-name
+ * checks. Used by resolveAttackBonus() to withhold the flanking benefit and by the attack dialog to say why.
+ * @returns {{prevented:boolean, rule:string|null}}
+ */
+export function getFlankingPrevention(targetActor) {
+  const prevented = !!targetActor && new ResolutionContext(targetActor).hasRule(RULES.CANNOT_BE_FLANKED);
+  return { prevented, rule: prevented ? RULES.CANNOT_BE_FLANKED : null };
+}
+
 export function resolveAttackBonus(actor, weapon, actionId = null, context = {}) {
   // PHASE 3 — Droid Stock-Statblock Authority: a stock-imported droid's
   // integrated weapon Items carry their PUBLISHED attack total in
@@ -596,8 +607,17 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
   const normalizeAttackModifierTarget = (mod) => (mod && mod.target !== 'global.attack' && ATTACK_TARGET_ALIASES.has(mod.target))
     ? { ...mod, target: 'global.attack' }
     : mod;
+  // A defender with a published CANNOT_BE_FLANKED protection withholds the flanking benefit entirely; a GM or
+  // player declaration of position cannot override it. The withheld contribution stays in the ledger with its reason.
+  const flankingPrevention = getFlankingPrevention(resolvedTargetActor);
+  const preventedFlanking = flankingPrevention.prevented
+    ? situationalContributions.filter((mod) => mod && mod.type === ModifierType.FLANKING)
+    : [];
+  const allowedSituationalContributions = preventedFlanking.length
+    ? situationalContributions.filter((mod) => !preventedFlanking.includes(mod))
+    : situationalContributions;
   const typedAttackModifierPool = ModifierUtils.filterModifiers(
-    [...effectIntentModifiers, ...situationalContributions, ...typedCombatOptionContributions, ...weaponAttackContributions]
+    [...effectIntentModifiers, ...allowedSituationalContributions, ...typedCombatOptionContributions, ...weaponAttackContributions]
       .map(normalizeAttackModifierTarget),
     'global.attack', true
   );
@@ -616,9 +636,12 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
     if (rule === 'stackUnlessSameCircumstance') return `suppressed: another ${type} contribution for the same circumstance has an equal or higher value and already applies (stackUnlessSameCircumstance stacking)`;
     return `suppressed: another ${type} contribution already applies (${rule} stacking)`;
   };
-  const suppressedTypedModifiers = typedAttackModifierPool
-    .filter(mod => !appliedTypedModifiers.includes(mod))
-    .map(modifier => ({ modifier, reason: describeStackingSuppression(modifier.type) }));
+  const suppressedTypedModifiers = [
+    ...typedAttackModifierPool
+      .filter(mod => !appliedTypedModifiers.includes(mod))
+      .map(modifier => ({ modifier, reason: describeStackingSuppression(modifier.type) })),
+    ...preventedFlanking.map(modifier => ({ modifier: normalizeAttackModifierTarget(modifier), reason: 'withheld: the defender cannot be flanked (CANNOT_BE_FLANKED)' }))
+  ];
   const typedModifierLedger = buildModifierLedger(appliedTypedModifiers, suppressedTypedModifiers, 'combat.attack');
 
   const combatOptionBonus = attackOptionModifiers.attackBonus || 0;

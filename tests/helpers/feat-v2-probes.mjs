@@ -18,7 +18,7 @@ const items = (arr) => { const a = [...arr]; a.get = (id) => a.find((i) => i.id 
 const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
 export function makeActor({ bab = 5, str = 2, dex = 2, feats = [] } = {}) {
   return {
-    id: 'probe', type: 'character', flags: {}, system: { bab, attributes: { str: ab(str), dex: ab(dex), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {} },
+    id: 'probe', type: 'character', flags: {}, system: { size: 'medium', bab, attributes: { str: ab(str), dex: ab(dex), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {} },
     items: items(feats.map((f, i) => ({ id: `f${i}`, type: 'feat', name: f.name, system: f.system, flags: f.flags ?? {} }))), effects: [], getFlag() { return undefined; }
   };
 }
