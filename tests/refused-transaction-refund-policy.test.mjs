@@ -147,11 +147,14 @@ await test('4 a retry against a different target is blocked while an operation i
   assert.equal(a.system.forcePoints.value, before, 'nothing spent'); assert.ok(warns.some(w => /held for GM adjudication/.test(w)));
   assert.equal(await SithTalentActions.clearRefusedOperation(a, 'darkHealing'), false, 'non-GM cannot clear');
   globalThis.game.user.isGM = true;
-  assert.equal(await SithTalentActions.clearRefusedOperation(a, 'darkHealing'), true);
+  assert.equal(await SithTalentActions.clearRefusedOperation(a, 'darkHealing'), false, 'a clear needs a written reason');
+  assert.equal(await SithTalentActions.clearRefusedOperation(a, 'darkHealing', { reason: 'abandoned target' }), true);
   globalThis.game.user.isGM = false;
+  assert.equal(a.system.forcePoints.value, 5, 'terminal clear re-charges the provisionally refunded Force Point');
   rollQueue = [20, 5]; mode = 'ok';
-  assert.ok((await SithTalentActions.promptDarkHealing(a)).healed !== undefined || true);
-  assert.deepEqual(applied.map(x => x.amount), [5]);
+  await SithTalentActions.promptDarkHealing(a);
+  assert.deepEqual(applied.map(x => x.amount), [5], 'new operation, fresh roll');
+  assert.equal(a.system.forcePoints.value, 4, 'the new use spends its own Force Point: no free reroll');
 });
 
 await test('5 Improved Dark Healing miss with landed half damage is a resolved action (no refund); refused half damage IS refunded', async () => {
@@ -220,6 +223,77 @@ await test('9 Affliction refused: stays pending with ITS rolled 2d6 (identity ke
   mode = 'ok'; await hooks.combatTurn(combat);
   assert.deepEqual(applied.map(x => x.amount), [9], 'landed once with the original roll');
   assert.equal(flagOf(v, 'pendingAfflictions'), undefined, 'cleared after landing');
+});
+
+// test 9 replaced game.user (a GM, no targets); restore the player user with the target accessor
+globalThis.game.user = { id: 'u', isGM: false, targets: { get size() { return targetsSel.length; }, values: () => targetsSel.map(a => ({ actor: a })), [Symbol.iterator]: function* () { for (const a of targetsSel) yield { actor: a }; } } };
+await test('10 pending does not expire with the encounter: retry in a new encounter reuses the stored roll (no free reroll)', async () => {
+  const a = mkActor('s10', [talent('Dark Healing')]); selectTargets(target);
+  globalThis.game.combat = { started: true, id: 'enc-A', round: 1, combatant: { actor: a } };
+  rollQueue = [20, 9];
+  const first = await SithTalentActions.promptDarkHealing(a);
+  globalThis.game.combat = { started: true, id: 'enc-B', round: 1, combatant: { actor: a } };
+  const n = rolls.length; rollQueue = [1, 1]; mode = 'ok';
+  const r = await SithTalentActions.promptDarkHealing(a);
+  globalThis.game.combat = null;
+  assert.equal(rolls.length, n, 'no fresh roll after the encounter changed');
+  assert.deepEqual(applied.map(x => x.amount), [9]);
+  assert.ok(r && !r.refused);
+  assert.equal(flagOf(a, 'refusedOperations.darkHealing'), undefined);
+  assert.ok(first.operationId);
+});
+
+await test('11 GM clear is terminal: recorded (id, reason), roll never reusable, Force Point re-charged; refund + clear + retry is NOT a free roll', async () => {
+  const a = mkActor('s11', [talent('Dark Healing')]); selectTargets(target);
+  rollQueue = [20, 9];
+  const first = await SithTalentActions.promptDarkHealing(a);
+  assert.equal(a.system.forcePoints.value, 6);
+  globalThis.game.user.isGM = true;
+  assert.equal(await SithTalentActions.clearRefusedOperation(a, 'darkHealing', { reason: 'GM voided' }), true);
+  globalThis.game.user.isGM = false;
+  const led = flagOf(a, 'clearedOperations');
+  assert.equal(led.length, 1); assert.equal(led[0].id, first.operationId); assert.equal(led[0].reason, 'GM voided'); assert.equal(led[0].chargedForcePoint, true);
+  assert.equal(flagOf(a, 'refusedOperations.darkHealing'), undefined, 'no held record left');
+  assert.equal(a.system.forcePoints.value, 5, 'the voided roll cost its Force Point');
+  rollQueue = [20, 4]; mode = 'ok';
+  const n = rolls.length;
+  await SithTalentActions.promptDarkHealing(a);
+  assert.equal(rolls.length, n + 2, 'new operation rolls fresh');
+  assert.deepEqual(applied.map(x => x.amount), [4], 'the cleared 9 is never reused');
+  assert.equal(a.system.forcePoints.value, 4, 'second Force Point spent normally; total 2 FP for 2 rolls');
+});
+
+await test('12 GM clear that cannot re-charge the Force Point leaves the operation pending (no free reroll)', async () => {
+  const a = mkActor('s12', [talent('Dark Healing')]); selectTargets(target);
+  rollQueue = [20, 9];
+  await SithTalentActions.promptDarkHealing(a);
+  a.system.forcePoints.value = 0; // spent elsewhere meanwhile
+  globalThis.game.user.isGM = true;
+  assert.equal(await SithTalentActions.clearRefusedOperation(a, 'darkHealing', { reason: 'x' }), false);
+  globalThis.game.user.isGM = false;
+  assert.ok(flagOf(a, 'refusedOperations.darkHealing'), 'still held'); assert.equal(flagOf(a, 'clearedOperations'), undefined);
+});
+
+await test('13 resumed retry is recorded honestly: same operation id, resumedOperationId on the card, one application', async () => {
+  const a = mkActor('s13', [talent('Dark Healing')]); selectTargets(target);
+  rollQueue = [20, 9];
+  const first = await SithTalentActions.promptDarkHealing(a);
+  mode = 'ok';
+  await SithTalentActions.promptDarkHealing(a);
+  assert.ok(cards.map(cardFlags).some(f => f.resumedOperationId === first.operationId && f.reusedRoll === true), 'card records the resume');
+  assert.equal(applied.length, 1);
+});
+
+await test('14 refused op leaves no HP, condition, or completed-effect receipt; Channel Aggression abandon: other target blocked until clear', async () => {
+  const a = mkActor('s14', [talent('Channel Aggression')]); a.items.push({ id: 'cls', type: 'class', name: 'Sith Apprentice', system: { level: 3 } });
+  selectTargets(target); rollQueue = [11];
+  const hp = a.system.hp.value;
+  await SithTalentActions.promptChannelAggression(a);
+  assert.equal(a.system.hp.value, hp); assert.equal(a.system.conditionTrack.current, 0); assert.equal(target.system.hp.value, 10);
+  assert.ok(!cards.map(cardFlags).some(f => f.forcePointSpent === true), 'no completed-effect card');
+  selectTargets(mkActor('other2'));
+  assert.equal(await SithTalentActions.promptChannelAggression(a), null);
+  assert.ok(warns.some(w => /held for GM adjudication/.test(w)));
 });
 
 console.log(`${passed} passed, ${failures.length} failed`);
