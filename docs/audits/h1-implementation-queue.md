@@ -39,10 +39,10 @@ The map below is parsed by `tests/h1-implementation-queue-complete.test.mjs`: ev
 | P08 Mentor | 15 | medium | no | no | this workstream; placement via Unified Dialogue |
 | P09 Progression product surfaces | 24 | medium | partly (registries are data content) | partly | this workstream (ProgressionShell) |
 | P10 Platform, macro and infra | 23 | low-medium | policy only | partly | this workstream |
-| P11 Tested-but-unwired features | 31 | per feature | per feature | per feature | this workstream |
+| P11 Tested-but-unwired features | 30 | per feature | per feature | per feature | this workstream |
 | P12 Galactic profile generators | 150 | low (content library, one consumer decision) | content review | no | this workstream |
 | P13 Retire/replace candidates | 53 | none (no new function) | no (macro check only) | partly | this workstream, after owner approval |
-| P14 Retain / active | 75 | none | no | no | no action |
+| P14 Retain / active | 76 | none | no | no | no action |
 | **Total** | **475** | | | | |
 
 ## 2. Recommended order

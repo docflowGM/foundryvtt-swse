@@ -623,3 +623,44 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 - `scripts/engine/combat/workflow/combat-workflow-registry.js`: every handler return is classified into one status; a null, false, failed or skipped result is refused, never a success envelope.
 
 **Evidence.** `tests/combat-workflow-outcome-status.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING).
+
+## Certification amendment P5C-RATCHET-AMEND-38 — published "cannot be flanked" protections are enforced (APPROVED TO IMPLEMENT, 2026-12-30)
+
+**Authority.** The project owner approved implementation now (flanking decision 4, 2026-12-30); code-owner review and the governance label are still owed. Design: `docs/audits/post-1294/flanking-authority-design.md` (PR 1345). This is the first slice of the flanking program and is independent of AMEND-37.
+
+**Protected files changed (three) and added (one).**
+- `scripts/engine/combat/combat-roll-math.js`: `getFlankingPrevention()` reads `RULES.CANNOT_BE_FLANKED` from the canonical rule snapshot; `resolveAttackBonus()` withholds FLANKING-typed situational contributions against a protected defender and lists them in the ledger as withheld. A GM or player position declaration cannot override it.
+- `scripts/rolls/roll-config.js`: preview text only; the Flanking control says the selected target cannot be flanked. No number is computed in the dialog.
+- `scripts/engine/abilities/ability-execution-coordinator.js`: one registration call, and the registration cache key now includes `publishedRules`.
+- New `scripts/engine/abilities/passive/published-rule-passive-adapter.js`: registers published stock-creature rules carried as data (`flags.foundryvtt-swse.publishedRules`) through the existing passive pipeline. Allowlist of exactly one rule type, `CANNOT_BE_FLANKED` (the owner approved this rule, not a general mechanism); every other type is ignored. No actor-name matching and no text parsing.
+
+**Data (not protected).** `packs/droids.db` Wanderer Scout Surveyor Droid ("360-Degree Vision ... cannot be Flanked") and `packs/beasts.db` Watch-Beast ("Defensive Awareness") each gain one `publishedRules` entry, as do the duplicate Watch-Beast in `packs/npc.db` and Durge (`packs/npc.db`, `packs/heroic.db`), whose embedded Uncanny Dodge II items are stripped copies that carry no executable rule. The Uncanny Dodge II talent record already carried the rule. Kissai and Massassi gain Uncanny Dodge II only as a once-per-encounter reaction, so they are not given an always-on rule.
+
+**Scope note.** Today only the +2 flanking bonus is withheld, because no other flanking-dependent benefit exists in code yet (the talents are paused). Anything AMEND-37 or later work adds that depends on a successful flank must call `getFlankingPrevention()`.
+
+**Not changed.** The live +2 still comes from the manual Flanking checkbox; confirmation, declaration sources and benefit-negation (Watch Your Back, FLANK-RQ-002) stay with AMEND-37. Talents that depend on a successful flank are not implemented (paused), so there is nothing of theirs to suppress yet.
+
+**Evidence.** `tests/flanking-prevention-published-creatures.test.mjs` (6 cases, real pack records, real attack resolution; the first protected-defender assertion fails on main). OFFLINE VERIFIED, LIVE VALIDATION PENDING. Open: whether stock actors materialised in Foundry keep `flags.foundryvtt-swse.publishedRules` (static trace says flags are kept, as `beastData` is; runtime probe needed).
+
+## Certification amendment P5C-RATCHET-AMEND-37 — flanking is resolved per attack; a declaration counts only when an authenticated GM confirms it (SLICE 1, APPROVED TO IMPLEMENT, 2026-12-30)
+
+**Authority.** The project owner ruled on 2026-12-29/30: declared-only flanking (no token geometry); GM confirmation before an unverified declaration contributes; an authenticated GM declaration is itself confirmation; the published +2 melee flanking is independent of the optional house rule. Draft and design: `docs/audits/post-1294/amendment-flanking-DRAFT.md`, `flanking-authority-design.md` (PR 1345). Stacked on AMEND-38. Code-owner review and label still owed.
+
+**Protected files changed (four).**
+- `scripts/engine/combat/combat-option-resolver.js`: `resolveFlankingState()`, one pure resolver. Order: declared, eligible (melee, character scale), defender protection, confirmation. A GM confirmation never overrides a cannot-be-flanked defender.
+- `scripts/engine/combat/combat-roll-math.js`: `resolveAttackBonus()` consults the resolver per attack; only a CONFIRMED declaration contributes; a withheld one stays in the ledger with its reason; `flags.flanking` carries state and source (`gm-confirmed` or `player-declared`).
+- `scripts/rolls/roll-config.js`: preview text only. No number is computed in the dialog.
+- `scripts/combat/rolls/attacks.js`: vehicle and starship attacks drop FLANKING contributions.
+
+**Behavior change.** A player's flanking declaration yields no +2 until an authenticated confirmation path exists (WP-41, not built here); the attack itself still resolves normally and the dialog says why. An authenticated GM user's declaration gives +2 with source `gm-confirmed`.
+
+**Not in this slice.** Declaration provenance beyond the two sources, the confirmation route, benefit negation (Watch Your Back, FLANK-RQ-002), damage-side and talent contributions (FLANK-RQ-001/003/004 and the feat/talent pause), retirement of the unreachable flanking code, defender-side "is flanked" facts.
+
+**Evidence.** `tests/flanking-declaration-confirmation.test.mjs` (9 cases; the player-declaration case fails on AMEND-38). `attack-bonus-math-integrity` updated: its flanking block now runs as a GM user. OFFLINE VERIFIED, LIVE VALIDATION PENDING.
+## Certification amendment P5C-RATCHET-AMEND-31 — size-dependent operations refuse when the actor has no recorded size (APPROVED TO IMPLEMENT, 2026-12-29; first slice)
+
+**Authority.** The project owner approved droid draft C on 2026-12-29 (strict fail-closed semantics; production-path tests; minimal protected changes). Text, scope and the part-2 boundary: `docs/audits/proposed-p5c-ratchet-amendment-31.md`.
+
+**Protected files changed (seven).** `scripts/engine/combat/threshold-engine.js`, `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/unarmed-attack-helper.js`, `scripts/engine/combat/dual-wield-combat-shape-resolver.js`, `scripts/items/weapon-branch-resolver.js`, `scripts/combat/utils/combat-utils.js`. Each exception carries `previousSha256` (baseline).
+
+**Evidence.** `tests/droid-size-amend-c-size-readers.test.mjs` (7 cases; all fail on main). No FOUNDRY_TESTED claim.
