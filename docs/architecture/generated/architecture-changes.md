@@ -1,19 +1,22 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `2f86cae29a1e75df…` → `b251819a8d5324bb…`
+Previous source tree `ae7d16d0aae4c280…` → `e4e7895ad8d7ced3…`
 
 | Change | Count |
 |---|---:|
-| Files added | 7 |
+| Files added | 10 |
 | Files removed | 0 |
-| Files modified | 0 |
+| Files modified | 4 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 1 / 0 |
-| Dependency edges added / removed | 22 / 0 |
-| Doctor findings new / resolved | 3 / 1 |
+| Dependency edges added / removed | 24 / 0 |
+| Doctor findings new / resolved | 3 / 0 |
 
 ## Files added
 
+- `docs/audits/l1-strict-mode-investigation.md`
+- `docs/audits/proposed-amendment-wp03-fc001-damage-receipt.md`
+- `docs/audits/proposed-amendment-wp23-transaction-integrity.md`
 - `docs/audits/wp23-slice1-live-test.md`
 - `scripts/engine/store/settlement/foundry-adapters.js`
 - `scripts/engine/store/settlement/settlement-service.js`
@@ -22,12 +25,21 @@ Previous source tree `2f86cae29a1e75df…` → `b251819a8d5324bb…`
 - `tests/wp23-settlement-chain.test.mjs`
 - `tests/wp23-settlement-gate.test.mjs`
 
+## Files modified
+
+- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
+- `docs/audits/h1-module-disposition-review.md`
+- `scripts/core/settings.js`
+- `scripts/engine/store/transaction-engine.js`
+
 ## Directories added
 
 - `scripts/engine/store/settlement/`
 
 ## Dependency edges added
 
+- `docs/audits/post-1294/wave20/agent20-transaction-dependency-map.md -> docs/audits/proposed-amendment-wp23-transaction-integrity.md [source-string-reference]`
+- `docs/audits/proposed-amendment-wp03-fc001-damage-receipt.md -> data/audits/phase-5c-ratchet/protected-combat-contracts.json [source-string-reference]`
 - `scripts/engine/store/settlement/foundry-adapters.js -> scripts/engine/store/settlement/slot-chain.js [import:static]`
 - `scripts/engine/store/settlement/foundry-adapters.js -> scripts/governance/actor-engine/actor-engine.js [import:static]`
 - `scripts/engine/store/settlement/settlement-service.js -> scripts/engine/store/settlement/foundry-adapters.js [import:static]`
@@ -56,8 +68,4 @@ Previous source tree `2f86cae29a1e75df…` → `b251819a8d5324bb…`
 - `UNUSED_EXPORT_CANDIDATE scripts/engine/store/settlement/foundry-adapters.js`
 - `UNUSED_EXPORT_CANDIDATE scripts/engine/store/settlement/settlement-service.js`
 - `UNUSED_EXPORT_CANDIDATE scripts/engine/store/settlement/slot-chain.js`
-
-## Resolved Doctor findings
-
-- `IMPORT_OUTSIDE_GRAPH scripts/engine/store/transaction-engine.js /systems/foundryvtt-swse/scripts/engine/store/settlement/settlement-service.js`
 

@@ -2,6 +2,14 @@
 
 **Status: OFFLINE_TESTED only. Nothing here has run in Foundry.** Slice 1 adds the settlement slot chain behind a GM test gate. Credit and XP behavior everywhere else is unchanged. Use only dedicated test actors with known balances, in a disposable world.
 
+## Do these first, before enabling the gate anywhere
+1. **PX-1 (two GMs, GM and GM2):** both create the same settlement document id at the same moment. Exactly one must succeed and the other must be refused. Until this passes live, "exactly once" across clients is an assumption, not evidence. The built-in self-test only shows that one client sees a duplicate refused.
+2. **Player read check:** the settlement journals that hold balances are created with ownership NONE. As a player, confirm you cannot see them (Journal sidebar, `game.journal` in the console, or reading `game.journal.get(id)`). Record exactly what a player can read.
+
+**The gate must stay OFF in any world that has players until both checks pass.** Test only in a disposable world with test actors.
+
+**Known placeholder in slice 1:** the executor fence is an always-true placeholder (`fence: async () => true`). A suspended or superseded executor is therefore NOT stopped yet; the real fence ships in slice 2, before any credit or XP caller is wired to the chain. Slice 1 gives no stale-executor protection.
+
 ## Enable (GM)
 Settings > System Settings > "Settlement chain (WP-23 test gate)" = on (world setting, restricted). Off by default; off means every `executeSettlementOperation` call is refused and nothing changes.
 

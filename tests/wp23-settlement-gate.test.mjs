@@ -59,4 +59,15 @@ const settingsWith = (v) => () => ({ get: (sys, key) => { assert.equal(key, GATE
   assert.equal(r.status, REFUSED); assert.equal(r.reason, 'gate-off');
   ok('TransactionEngine.executeSettlementOperation is the entry point and refuses when the setting is off');
 }
+// duplicate detection never trusts error wording: it re-reads the document by id
+{
+  const { foundryDocStore } = await import('/systems/foundryvtt-swse/scripts/engine/store/settlement/foundry-adapters.js');
+  const docs = new Map();
+  const mk = (failWith) => foundryDocStore({ journal: () => ({ get: (id) => docs.get(id) }), JournalEntryClass: () => ({ create: async (d) => { if (failWith) throw new Error(failWith); docs.set(d._id, { id: d._id, flags: d.flags }); } }) });
+  assert.deepEqual(await mk(null).create('IDAAAAAAAAAAAAAA', { type: 'slot' }), { created: true });
+  assert.deepEqual(await mk('some unrelated wording').create('IDAAAAAAAAAAAAAA', { type: 'slot' }), { created: false }); // doc exists: confirmed by re-read
+  await assert.rejects(() => mk('user lacks permission: does not exist or already denied').create('IDBBBBBBBBBBBBBB', { type: 'slot' })); // wording matches, but nothing owns the id: NOT CONFIRMED
+  await assert.rejects(() => mk('network down').create('IDCCCCCCCCCCCCCC', { type: 'slot' }));
+  ok('duplicate detection re-reads by id; an unrecognized or misleading error with no owning document is not confirmed and refuses');
+}
 console.log(`wp23-settlement-gate: ${n} checks passed`);
