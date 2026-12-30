@@ -1,46 +1,74 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `02e6f8706d95ae0d…` → `96a2fb3261f8bc26…`
+Previous source tree `96a2fb3261f8bc26…` → `7b43172b3c6e2b1d…`
 
 | Change | Count |
 |---|---:|
-| Files added | 1 |
+| Files added | 2 |
 | Files removed | 0 |
-| Files modified | 11 |
+| Files modified | 13 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 5 / 3 |
-| Doctor findings new / resolved | 0 / 0 |
+| Dependency edges added / removed | 27 / 2 |
+| Doctor findings new / resolved | 1 / 0 |
 
 ## Files added
 
-- `tests/legacy-store-window-retired.test.mjs`
+- `scripts/engine/abilities/passive/published-rule-passive-adapter.js`
+- `tests/flanking-prevention-published-creatures.test.mjs`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `docs/audits/functional-coverage/consolidated-report.md`
-- `docs/audits/functional-coverage/entry-point-inventory.md`
-- `docs/audits/functional-coverage/functional-matrix.md`
-- `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/commerce.md`
-- `docs/audits/skill-check-caller-census.md`
-- `scripts/apps/progression-framework/steps/confirm-step.js`
-- `scripts/apps/store/store-main.js`
-- `templates/apps/store/store-card-grid.hbs`
-- `tools/functional-coverage/catalog.mjs`
+- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
+- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
+- `data/store/stock-droid-certification.json`
+- `docs/audits/h1-module-disposition-review.md`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
+- `packs/beasts.db`
+- `packs/droids.db`
+- `packs/heroic.db`
+- `packs/npc.db`
+- `scripts/engine/abilities/ability-execution-coordinator.js`
+- `scripts/engine/combat/combat-roll-math.js`
+- `scripts/rolls/roll-config.js`
+- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
 
 ## Dependency edges added
 
-- `scripts/apps/progression-framework/steps/confirm-step.js -> scripts/ui/shell/store-launcher.js [import:dynamic]`
-- `tests/legacy-store-window-retired.test.mjs -> templates/apps/store/store-card-grid.hbs [source-string-reference]`
-- `tests/legacy-store-window-retired.test.mjs -> templates/apps/store/store-card-grid.hbs [template-reference]`
-- `tests/legacy-store-window-retired.test.mjs -> templates/shell/partials/surface-store.hbs [source-string-reference]`
-- `tests/legacy-store-window-retired.test.mjs -> templates/shell/partials/surface-store.hbs [template-reference]`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> packs/beasts.db [source-string-reference]`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> packs/droids.db [source-string-reference]`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> packs/heroic.db [source-string-reference]`
+- `scripts/engine/abilities/ability-execution-coordinator.js -> scripts/engine/abilities/passive/published-rule-passive-adapter.js [import:static]`
+- `scripts/engine/abilities/passive/published-rule-passive-adapter.js -> scripts/engine/abilities/passive/passive-adapter.js [import:static]`
+- `scripts/engine/abilities/passive/published-rule-passive-adapter.js -> scripts/engine/abilities/passive/passive-types.js [import:static]`
+- `scripts/engine/abilities/passive/published-rule-passive-adapter.js -> scripts/engine/execution/rules/rule-enum.js [import:static]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> scripts/engine/abilities/ability-execution-coordinator.js [import:dynamic]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> scripts/engine/abilities/ability-execution-coordinator.js [test-import]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> scripts/engine/abilities/passive/passive-adapter.js [import:dynamic]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> scripts/engine/abilities/passive/passive-adapter.js [test-import]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> scripts/engine/abilities/passive/published-rule-passive-adapter.js [import:dynamic]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> scripts/engine/abilities/passive/published-rule-passive-adapter.js [test-import]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> scripts/engine/combat/combat-roll-math.js [import:dynamic]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> scripts/engine/combat/combat-roll-math.js [test-import]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> scripts/engine/effects/modifiers/ModifierTypes.js [import:dynamic]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> scripts/engine/effects/modifiers/ModifierTypes.js [test-import]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> scripts/engine/execution/rules/rule-collector.js [import:dynamic]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> scripts/engine/execution/rules/rule-collector.js [test-import]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> scripts/rolls/roll-config.js [import:dynamic]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> scripts/rolls/roll-config.js [test-import]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [import:dynamic]`
+- `tests/flanking-prevention-published-creatures.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [test-import]`
 
 ## Dependency edges removed
 
-- `scripts/apps/progression-framework/steps/confirm-step.js -> scripts/apps/store/store-main.js [import:dynamic]`
-- `scripts/apps/store/store-main.js -> scripts/apps/customization/item-customization-router.js [import:static]`
-- `templates/apps/store/store-card-grid.hbs -> scripts/apps/store/store-main.js [ui-action-candidate:action:detail-customize-item]`
+- `tests/talent-phase-3d-applicator.test.mjs -> packs/heroic.db [source-string-reference]`
+- `tools/generate-stock-droid-certification.mjs -> packs/droids.db [source-string-reference]`
+
+## New Doctor findings
+
+- `UNUSED_EXPORT_CANDIDATE scripts/engine/abilities/passive/published-rule-passive-adapter.js`
 
