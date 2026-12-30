@@ -1,7 +1,8 @@
 import { DamageSystem } from "/systems/foundryvtt-swse/scripts/combat/damage-system.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
+import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
-import { isDamageRefused, DAMAGE_REFUSED_TEXT, readRefusedOperation, writeRefusedOperation, clearRefusedOperationRecord } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
+import { isDamageRefused, DAMAGE_REFUSED_TEXT, readRefusedOperation, writeRefusedOperation, clearRefusedOperationRecord, clearHeldOperation, heldOperationClearButtonHtml } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
 
 const normalize = value => String(value ?? '').trim().toLowerCase();
 
@@ -168,6 +169,11 @@ export async function resolveForceSlam({ caster, power, checkTotal, targets = []
   return { success: true, formula, rolledDamage: damageRoll.total, damageType: 'force', roll: damageRoll.roll, results };
 }
 
+/** GM terminal clear of a held Force Lightning / Force Slam operation: the same shared helper, semantics and ledger as the Sith talents. */
+export async function clearHeldForceOperation(actor, powerId, { reason } = {}) {
+  return clearHeldOperation(actor, `force_${powerId}`, { reason });
+}
+
 export function installPhase6ForceDamage(ForceExecutor) {
   if (!ForceExecutor || ForceExecutor.__phase6ForceDamageInstalled) return;
 
@@ -259,9 +265,12 @@ export function installPhase6ForceDamage(ForceExecutor) {
           refunded = Number(actor.system?.forcePoints?.value ?? 0) > before;
         }
       }
-      const record = { ...(resumed ? { id: resumed.id, createdAt: resumed.createdAt } : {}), targetIds, checkTotal: result.roll, dc: result.dc ?? null, damage: rolledDamage, forcePointSpent: spentFp, forcePointRefunded: refunded, suiteUseRestored: true, retries: (resumed?.retries ?? 0) + (resumed ? 1 : 0) };
+      const record = { ...(resumed ? { id: resumed.id, createdAt: resumed.createdAt } : {}), powerId, targetIds, checkTotal: result.roll, dc: result.dc ?? null, damage: rolledDamage, forcePointSpent: spentFp, forcePointRefunded: refunded, suiteUseRestored: true, retries: (resumed?.retries ?? 0) + (resumed ? 1 : 0) };
       rec = await writeRefusedOperation(actor, heldKey, record);
       await ui?.notifications?.warn?.(`${power?.name}: ${DAMAGE_REFUSED_TEXT}.`);
+      try {
+        await SWSEChat.postHTML({ actor, content: `<section class="swse-chat-card swse-chat-card--force-refused"><header class="swse-chat-card__header"><strong>${power?.name ?? 'Force power'}</strong></header><div class="swse-chat-card__body"><p>${DAMAGE_REFUSED_TEXT}. Nothing was applied or recorded. ${refunded ? 'The Force Point was returned.' : (spentFp ? 'The Force Point refund could not be confirmed; a GM must verify the Force Point total.' : '')} The rolled values are kept; a retry against the same targets reuses them.</p>${heldOperationClearButtonHtml(actor, heldKey)}</div></section>`, flags: { 'foundryvtt-swse': { forcePowerRefused: true, operationId: rec?.id ?? null } } });
+      } catch (_e) { /* the notification above already told the player */ }
       return {
         success: false, refused: true, adjudicationRequired: true, outcome: 'refused', damageType: 'force', powerName: power?.name,
         error: `${power?.name}: ${DAMAGE_REFUSED_TEXT}. Nothing was applied or recorded.`,
