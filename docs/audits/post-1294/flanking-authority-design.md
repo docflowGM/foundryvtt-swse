@@ -57,7 +57,7 @@ One shared contract, no new engine. Home: `CombatOptionResolver` already owns th
 `resolveFlankingState({ attacker, defender, weapon, attackType, declaration, mode })` -> `{ state, source, protection, contributions: { attack[], damage[] }, ledger[], reasons[] }`
 
 - `mode: 'preview'` never persists and never rolls; `mode: 'resolve'` is called by the attack engine at roll time. The dialog calls preview and renders the result; it never adds numbers itself.
-- `state`: `NOT_DECLARED`, `INELIGIBLE` (reason: ranged, wrong domain, ...), `DECLARED_PENDING_GM`, `CONFIRMED`, `PREVENTED` (cannot be flanked), `BENEFIT_NEGATED`, `UNEVALUABLE` (a protection that cannot yet be read; fails closed to GM).
+- `state`: `NOT_DECLARED`, `AWAITING_GM_UNAVAILABLE`, `INELIGIBLE` (reason: ranged, wrong domain, ...), `DECLARED_PENDING_GM`, `CONFIRMED`, `PREVENTED` (cannot be flanked), `BENEFIT_NEGATED`, `UNEVALUABLE` (a protection that cannot yet be read; fails closed to GM).
 - `source`: `verified` (only if an optional token suggestion is later accepted), `player-declared`, `gm-confirmed`, `granted` (Swift Flank, Team Effort, Ranged Flank).
 - `protection` keeps the four situations in the owner's section 5 as separate values; there is no single immunity flag.
 
@@ -73,9 +73,14 @@ Tokenless play: the declaration is the input; the GM-confirmation path is the ex
 
 Per attack: the declaration is read from the individual attack, not carried across a full attack or multi-target sequence.
 
-## 4. Spatial invariant versus the new message (needs a decision)
+## 4. Owner rulings on the design questions (2026-12-29, recorded 2026-12-30)
 
-On 2026-12-15 the owner ruled feat/talent spatial requirements are acknowledged in text, never coded, with no extra confirmation dialogs. The 2026-12-29 message says positioning may be verified where possible and GM-confirmed where not, and governs flanking. See Q-FLANK-1 and Q-FLANK-2.
+- FLANK-1: declared-only. No token geometry. Published positioning requirements are established by player declaration and GM adjudication, not ignored. (Resolves the conflict with the 2026-12-15 spatial invariant: the invariant stands; the declaration is the input.)
+- FLANK-2: an unverified declaration needs GM confirmation before it contributes a bonus. A player may withdraw the declaration and attack normally. With no connected GM or no authenticated confirmation path there is no +2, and an ordinary non-flanking attack is never blocked. No unauthenticated shortcut around WP-41.
+- FLANK-3: retire the Half Damage Reduction and +1 AC Penalty choices from the active UI, keep saved values; published +2 melee flanking is independent of the optional setting. Pre-roll dialog previews, the attack engine decides.
+- Do not unpause general feat/talent implementation.
+
+Consequence found while writing the amendment: `VERIFIED_IDENTITY_MECHANISMS` in the equipment request transport is empty and nothing installs it, so no authenticated player-to-GM confirmation route exists today. Until WP-41 supplies one, a player's declaration yields no +2 (state `AWAITING_GM_UNAVAILABLE`, shown in the dialog); a declaration made by an authenticated GM user (`game.user.isGM`, never a caller-supplied flag) counts as `gm-confirmed`. The GM-self-confirm part is my engineering reading of "authenticated confirmation", not a stated ruling; it is listed in the amendment for Doc's review.
 
 ## 5. Protected-file inventory (per `protected-combat-contracts.json` globs)
 
@@ -114,7 +119,7 @@ Records used: real `packs/talents.db` entries (Uncanny Dodge II, Watch Your Back
 
 Not implemented by this design: any geometry, any talent record change, any feat/talent activation, any starship flanking.
 
-## 8. Questions that books and earlier rulings do not answer
+## 8. Questions
 
-Design: Q-FLANK-1 geometry suggestion versus declared only; Q-FLANK-2 whether a declared flank waits for GM confirmation; Q-FLANK-3 fate of the undefined variants (`halfDamageReduction`, `acBonus`) and the meaning of `flankingEnabled`.
+Design questions Q-FLANK-1..3 are answered in section 4. The protected scope is in `amendment-flanking-DRAFT.md`.
 Rules (registered `DEFERRED_RULES_REVIEW` in `swse-rules-decisions-pending.md`): FLANK-RQ-001 to FLANK-RQ-004.
