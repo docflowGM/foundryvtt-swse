@@ -1,78 +1,89 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `914764e87d4f5c15…` → `da0fb4d1fa2810a9…`
+Previous source tree `82849a53e494587d…` → `2e1c094a24a124c9…`
 
 | Change | Count |
 |---|---:|
-| Files added | 4 |
+| Files added | 3 |
 | Files removed | 0 |
-| Files modified | 17 |
+| Files modified | 19 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 30 / 0 |
-| Doctor findings new / resolved | 1 / 0 |
+| Dependency edges added / removed | 44 / 0 |
+| Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `scripts/ui/shell/gm/GMStoreBrowseApp.js`
-- `templates/shell/gm-store-browse.hbs`
-- `tests/gm-store-browse-window.test.mjs`
-- `tests/store-browse-only-no-purchaser.test.mjs`
+- `docs/audits/proposed-p5c-ratchet-amendment-40.md`
+- `tests/droid-size-amend-40-callers.test.mjs`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `docs/audits/functional-coverage/consolidated-report.md`
-- `docs/audits/functional-coverage/entry-point-inventory.md`
+- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
+- `data/audits/weapon-phase-5d-h-closure-census.json`
 - `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/commerce.md`
-- `docs/audits/h1-module-disposition-review.md`
+- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/load-templates.js`
-- `scripts/ui/shell/ShellRouter.js`
-- `scripts/ui/shell/StoreSurfaceController.js`
-- `scripts/ui/shell/StoreSurfaceService.js`
-- `scripts/ui/shell/store-launcher.js`
-- `templates/shell/partials/surface-store.hbs`
-- `tests/store-launcher-routing-wp32.test.mjs`
-- `tools/functional-coverage/catalog.mjs`
+- `scripts/combat/rolls/attacks.js`
+- `scripts/combat/rolls/damage.js`
+- `scripts/combat/rolls/enhanced-rolls.js`
+- `scripts/combat/rolls/loadout-preview.js`
+- `scripts/combat/systems/enhanced-combat-system.js`
+- `scripts/combat/utils/combat-utils.js`
+- `scripts/engine/combat/combat-roll-math.js`
+- `scripts/engine/combat/combat-stat-rules.js`
+- `scripts/engine/combat/ui/CombatUIAdapter.js`
+- `scripts/ui/weapon-tooltip.js`
+- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
 
 ## Dependency edges added
 
-- `scripts/load-templates.js -> templates/shell/gm-store-browse.hbs [source-string-reference]`
-- `scripts/load-templates.js -> templates/shell/gm-store-browse.hbs [template-reference]`
-- `scripts/ui/shell/ShellRouter.js -> scripts/ui/shell/gm/GMStoreBrowseApp.js [import:dynamic]`
-- `scripts/ui/shell/StoreSurfaceController.js -> scripts/ui/shell/store-launcher.js [import:static]`
-- `scripts/ui/shell/gm/GMStoreBrowseApp.js -> scripts/ui/shell/StoreSurfaceController.js [import:static]`
-- `scripts/ui/shell/gm/GMStoreBrowseApp.js -> scripts/ui/shell/StoreSurfaceService.js [import:static]`
-- `scripts/ui/shell/gm/GMStoreBrowseApp.js -> templates/shell/gm-store-browse.hbs [source-string-reference]`
-- `scripts/ui/shell/gm/GMStoreBrowseApp.js -> templates/shell/gm-store-browse.hbs [template-reference]`
-- `templates/shell/gm-store-browse.hbs -> templates/shell/partials/surface-store.hbs [source-string-reference]`
-- `templates/shell/partials/surface-store.hbs -> scripts/ui/shell/StoreSurfaceController.js [ui-action-candidate:action:choose-purchaser]`
-- `tests/gm-store-browse-window.test.mjs -> scripts/ui/shell/StoreSurfaceController.js [import:dynamic]`
-- `tests/gm-store-browse-window.test.mjs -> scripts/ui/shell/StoreSurfaceController.js [test-import]`
-- `tests/gm-store-browse-window.test.mjs -> scripts/ui/shell/StoreSurfaceService.js [import:dynamic]`
-- `tests/gm-store-browse-window.test.mjs -> scripts/ui/shell/StoreSurfaceService.js [test-import]`
-- `tests/gm-store-browse-window.test.mjs -> scripts/ui/shell/gm/GMStoreBrowseApp.js [import:dynamic]`
-- `tests/gm-store-browse-window.test.mjs -> scripts/ui/shell/gm/GMStoreBrowseApp.js [test-import]`
-- `tests/gm-store-browse-window.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/gm-store-browse-window.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/apps/store/store-checkout.js [import:dynamic]`
-- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/apps/store/store-checkout.js [test-import]`
-- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/engine/store/store-catalog.js [import:dynamic]`
-- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/engine/store/store-catalog.js [test-import]`
-- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/ui/shell/StoreSurfaceController.js [import:dynamic]`
-- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/ui/shell/StoreSurfaceController.js [test-import]`
-- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/ui/shell/StoreSurfaceService.js [import:dynamic]`
-- `tests/store-browse-only-no-purchaser.test.mjs -> scripts/ui/shell/StoreSurfaceService.js [test-import]`
-- `tests/store-browse-only-no-purchaser.test.mjs -> templates/shell/partials/surface-store.hbs [source-string-reference]`
-- `tests/store-browse-only-no-purchaser.test.mjs -> templates/shell/partials/surface-store.hbs [template-reference]`
-- `tests/store-browse-only-no-purchaser.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/store-browse-only-no-purchaser.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-
-## New Doctor findings
-
-- `UNUSED_EXPORT_CANDIDATE scripts/ui/shell/gm/GMStoreBrowseApp.js`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-40.md [source-string-reference]`
+- `scripts/combat/systems/enhanced-combat-system.js -> scripts/engine/combat/combat-stat-rules.js [import:static]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/chat/swse-chat.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/chat/swse-chat.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/combat/rolls/enhanced-rolls.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/combat/rolls/enhanced-rolls.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/combat/rolls/loadout-preview.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/combat/rolls/loadout-preview.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/combat/utils/combat-utils.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/combat/utils/combat-utils.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/combat/action/action-economy-consumption.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/combat/action/action-economy-consumption.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/combat/combat-roll-math.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/combat/combat-roll-math.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/inventory/ammo-system.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/inventory/ammo-system.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/roll-engine.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/roll-engine.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/items/weapon-runtime/index.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/items/weapon-runtime/index.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/ui/weapon-tooltip.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/ui/weapon-tooltip.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/weapon-runtime-fixture.mjs [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/weapon-runtime-fixture.mjs [test-import]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/combat/rolls/damage.js [import:dynamic]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/combat/rolls/damage.js [test-import]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/engine/combat/combat-roll-math.js [import:dynamic]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/engine/combat/combat-roll-math.js [test-import]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/engine/combat/combat-stat-rules.js [import:dynamic]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/engine/combat/combat-stat-rules.js [test-import]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/items/weapon-runtime/index.js [import:dynamic]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/items/weapon-runtime/index.js [test-import]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> tests/helpers/weapon-runtime-fixture.mjs [import:dynamic]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> tests/helpers/weapon-runtime-fixture.mjs [test-import]`
 

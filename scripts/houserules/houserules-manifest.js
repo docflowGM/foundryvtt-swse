@@ -1188,11 +1188,11 @@ export const HOUSERULE_MANIFEST = [
     key: 'recoveryEnabled',
     name: 'Enable Recovery & Healing',
     category: 'recovery',
-    description: 'Enables specialized recovery mechanics during rest.',
+    description: 'Partly working: the GM recovery console (Combat/Recovery) applies recovery when the GM triggers it. Nothing happens automatically at the end of a rest.',
     type: 'boolean',
     choices: null,
     default: false,
-    status: 'wired',
+    status: 'partial',
     tags: ['house-rule', 'automation'],
     presetVisible: true,
     config: true
@@ -1275,11 +1275,11 @@ export const HOUSERULE_MANIFEST = [
     key: 'recoveryRequiresFullRest',
     name: 'Recovery Requires Full Rest',
     category: 'recovery',
-    description: 'Must be a full night rest (8 hours) instead of a short rest.',
+    description: 'Partly working: the GM recovery console shows and honors this when the GM triggers recovery. It is not enforced automatically at rest time.',
     type: 'boolean',
     choices: null,
     default: true,
-    status: 'wired',
+    status: 'partial',
     tags: ['house-rule'],
     presetVisible: false,
     config: true
@@ -1380,9 +1380,9 @@ export const HOUSERULE_MANIFEST = [
     type: 'string',
     choices: {
       plusTwo: '+2 Attack Bonus',
-      plusThree: '+3 Attack Bonus',
-      halfDamageReduction: 'Half Damage Reduction',
-      acBonus: '+1 AC Penalty'
+      plusThree: '+3 Attack Bonus'
+      // halfDamageReduction / acBonus retired from the selectable UI (owner decision FLANK-3, 2026-12-30): no mechanic defines them.
+      // Saved values are preserved; they are simply no longer offered.
     },
     default: 'plusTwo',
     status: 'wired',
@@ -1533,11 +1533,11 @@ export const HOUSERULE_MANIFEST = [
     key: 'statusEffectsEnabled',
     name: 'Enable Status Effects',
     category: 'combat',
-    description: 'Enables the condition/status effect tracking system.',
+    description: 'Partly working: the GM console can apply and remove status effects. Automatic application from damage or rest is not active.',
     type: 'boolean',
     choices: null,
     default: false,
-    status: 'wired',
+    status: 'partial',
     tags: ['house-rule', 'automation'],
     presetVisible: true,
     config: true
@@ -1597,7 +1597,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'boolean',
     choices: null,
     default: false,
-    status: 'unwired',
+    status: 'wired',
     tags: ['automation'],
     presetVisible: false,
     config: true

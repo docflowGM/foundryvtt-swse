@@ -416,6 +416,8 @@ export function composeWeaponDamage(actor, weapon, rollContext, workflowContext,
   }
   const compositionContext = { ...rollContext, weapon, canonicalDamage, forceTwoHanded: rollContext.twoHanded || false };
   const composition = resolveDamageComposition(actor, weapon, compositionContext);
+  // AMEND-40: an unsettled ability term is the GM's question, never a rolled total
+  if (composition.abilityUnresolved) return { refusal: { message: `${weapon.name}: damage not rolled. ${composition.abilityUnresolved.gmDecides.join(' ')}. GM adjudicates.`, abilityUnresolved: composition.abilityUnresolved } };
 
   // Add Force Point bonus if present
   const fpBonus = rollContext.fpBonus || 0;

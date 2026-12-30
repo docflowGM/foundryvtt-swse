@@ -42,6 +42,17 @@ function normalizeSize(value) {
   return 'medium';
 }
 
+function knownSizeOrNull(value) {
+  const raw = String(value ?? '').trim().toLowerCase().replace(/[_\s]+/g, '-');
+  if (!raw) return null;
+  if (raw === 'med') return 'medium';
+  if (raw === 'garg') return 'gargantuan';
+  if (raw === 'col') return 'colossal';
+  if (raw in SIZE_ORDER) return raw;
+  const compact = raw.replace(/[^a-z]/g, '');
+  return compact in SIZE_ORDER ? compact : null;
+}
+
 function firstFinite(...values) {
   for (const value of values) {
     const n = Number(value);
@@ -291,10 +302,20 @@ function mergeResults(...results) {
 
 export class GrappleLegalityEngine {
   static normalizeSize(value) {
-    return normalizeSize(value);
+    // AMEND-36: a blank or unrecognised size is NOT Medium. Returns null (callers refuse or ask the GM).
+    return knownSizeOrNull(value);
   }
 
   static getSizeInfo(actor) {
+    // P5C-RATCHET-AMEND-31: an actor with no recorded (or unrecognised) size is UNRESOLVED, never Medium.
+    const recorded = readActorText(actor, [
+      'system.size',
+      'system.traits.size',
+      'system.details.size',
+      'system.droidSize',
+      'system.droidSystems.size'
+    ]);
+    if (!knownSizeOrNull(recorded)) return { size: null, label: 'Size Unresolved', rank: null, unresolved: true };
     const size = normalizeSize(readActorText(actor, [
       'system.size',
       'system.traits.size',
@@ -320,6 +341,8 @@ export class GrappleLegalityEngine {
     if (explicit !== null && explicit >= 0) return explicit;
 
     const size = this.getSizeInfo(actor).size;
+    // AMEND-36: reach depends on size. With no recorded size there is no reach to infer (null), not the Medium default of 1.
+    if (size === null) return null;
     if (['fine', 'diminutive', 'tiny'].includes(size)) return 0;
     if (size === 'large') return 2;
     if (size === 'huge') return 3;
@@ -329,7 +352,8 @@ export class GrappleLegalityEngine {
   }
 
   static sizeDelta(attacker, target) {
-    return this.getSizeInfo(target).rank - this.getSizeInfo(attacker).rank;
+    const a = this.getSizeInfo(attacker).rank; const t = this.getSizeInfo(target).rank;
+    return a === null || t === null ? null : t - a;
   }
 
   static validateTargetPair(attacker, target) {
@@ -346,6 +370,15 @@ export class GrappleLegalityEngine {
     const maxDelta = Number(options.maxTargetSizeDelta ?? options.ruleData?.maxTargetSizeDelta ?? 1);
     const attackerSize = this.getSizeInfo(attacker);
     const targetSize = this.getSizeInfo(target);
+    // P5C-RATCHET-AMEND-31: grapple legality compares sizes. With either size unknown it cannot be decided: refuse until a GM sets the size.
+    if (attackerSize.unresolved || targetSize.unresolved) {
+      const who = attackerSize.unresolved ? attacker : target;
+      return normalizeResult({
+        allowed: false,
+        reason: `${who?.name ?? 'An actor'}: Size Unresolved — GM verification required for size-dependent mechanics.`,
+        details: { attackerSize, targetSize, sizeUnresolved: true }
+      });
+    }
     const delta = targetSize.rank - attackerSize.rank;
     if (Number.isFinite(maxDelta) && delta > maxDelta) {
       return normalizeResult({
@@ -359,7 +392,17 @@ export class GrappleLegalityEngine {
 
   static validateReach(attacker, target, options = {}) {
     if (options.requiresReach === false || options.ignoreReach === true) return normalizeResult({ allowed: true });
-    const reach = Number(options.reachSquares ?? options.ruleData?.reachSquares ?? this.getReachSquares(attacker));
+    const reachRaw = options.reachSquares ?? options.ruleData?.reachSquares ?? this.getReachSquares(attacker);
+    const reach = reachRaw === null || reachRaw === undefined ? NaN : Number(reachRaw);
+    // AMEND-36: no recorded size means no reach to compare against (validateSize already refuses the grapple itself); never fall back to Medium reach.
+    if (!Number.isFinite(reach)) {
+      return normalizeResult({
+        allowed: true,
+        soft: true,
+        warnings: ['Reach is unknown because the attacker has no recorded size (Size Unresolved). The GM must confirm reach.'],
+        details: { reachSquares: null, sizeUnresolved: true }
+      });
+    }
     const distance = bestDistanceSquares(attacker, target);
     if (distance === null) {
       return normalizeResult({

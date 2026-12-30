@@ -613,3 +613,82 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 - `scripts/ui/chat/chat-interaction-bridge.js` (on top of AMEND-26; the exception carries `previousApprovalRef`): an actor with no recorded size has no size; size-scaled droid-part damage resolves only from the printed table for the known size; with no printed value no weapon is built, nothing is rolled or applied and the Size Unresolved notice is shown. Fixed published damage is unchanged.
 
 **Evidence.** `tests/droid-size-amend-b-chat-bridge.test.mjs` (6 cases through the real roll-damage handler; all 6 fail on the AMEND-26 bridge, which rolls 1d6 for every droid). No FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-29 — Combat workflow outcome-status contract (APPROVED, 2026-12-29)
+
+**Authority.** Project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner). Full record: `docs/audits/proposed-p5c-ratchet-amendment-29.md`.
+
+**Protected files changed (two).**
+- `scripts/engine/combat/workflow/combat-workflow-result.js`: the five outcome statuses (resolved, adjudicated, manual, refused, cancelled); only `resolved` claims an applied effect.
+- `scripts/engine/combat/workflow/combat-workflow-registry.js`: every handler return is classified into one status; a null, false, failed or skipped result is refused, never a success envelope.
+
+**Evidence.** `tests/combat-workflow-outcome-status.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING).
+
+## Certification amendment P5C-RATCHET-AMEND-38 — published "cannot be flanked" protections are enforced (APPROVED TO IMPLEMENT, 2026-12-30)
+
+**Authority.** The project owner approved implementation now (flanking decision 4, 2026-12-30); code-owner review and the governance label are still owed. Design: `docs/audits/post-1294/flanking-authority-design.md` (PR 1345). This is the first slice of the flanking program and is independent of AMEND-37.
+
+**Protected files changed (three) and added (one).**
+- `scripts/engine/combat/combat-roll-math.js`: `getFlankingPrevention()` reads `RULES.CANNOT_BE_FLANKED` from the canonical rule snapshot; `resolveAttackBonus()` withholds FLANKING-typed situational contributions against a protected defender and lists them in the ledger as withheld. A GM or player position declaration cannot override it.
+- `scripts/rolls/roll-config.js`: preview text only; the Flanking control says the selected target cannot be flanked. No number is computed in the dialog.
+- `scripts/engine/abilities/ability-execution-coordinator.js`: one registration call, and the registration cache key now includes `publishedRules`.
+- New `scripts/engine/abilities/passive/published-rule-passive-adapter.js`: registers published stock-creature rules carried as data (`flags.foundryvtt-swse.publishedRules`) through the existing passive pipeline. Allowlist of exactly one rule type, `CANNOT_BE_FLANKED` (the owner approved this rule, not a general mechanism); every other type is ignored. No actor-name matching and no text parsing.
+
+**Data (not protected).** `packs/droids.db` Wanderer Scout Surveyor Droid ("360-Degree Vision ... cannot be Flanked") and `packs/beasts.db` Watch-Beast ("Defensive Awareness") each gain one `publishedRules` entry, as do the duplicate Watch-Beast in `packs/npc.db` and Durge (`packs/npc.db`, `packs/heroic.db`), whose embedded Uncanny Dodge II items are stripped copies that carry no executable rule. The Uncanny Dodge II talent record already carried the rule. Kissai and Massassi gain Uncanny Dodge II only as a once-per-encounter reaction, so they are not given an always-on rule.
+
+**Scope note.** Today only the +2 flanking bonus is withheld, because no other flanking-dependent benefit exists in code yet (the talents are paused). Anything AMEND-37 or later work adds that depends on a successful flank must call `getFlankingPrevention()`.
+
+**Not changed.** The live +2 still comes from the manual Flanking checkbox; confirmation, declaration sources and benefit-negation (Watch Your Back, FLANK-RQ-002) stay with AMEND-37. Talents that depend on a successful flank are not implemented (paused), so there is nothing of theirs to suppress yet.
+
+**Evidence.** `tests/flanking-prevention-published-creatures.test.mjs` (6 cases, real pack records, real attack resolution; the first protected-defender assertion fails on main). OFFLINE VERIFIED, LIVE VALIDATION PENDING. Open: whether stock actors materialised in Foundry keep `flags.foundryvtt-swse.publishedRules` (static trace says flags are kept, as `beastData` is; runtime probe needed).
+
+## Certification amendment P5C-RATCHET-AMEND-37 — flanking is resolved per attack; a declaration counts only when an authenticated GM confirms it (SLICE 1, APPROVED TO IMPLEMENT, 2026-12-30)
+
+**Authority.** The project owner ruled on 2026-12-29/30: declared-only flanking (no token geometry); GM confirmation before an unverified declaration contributes; an authenticated GM declaration is itself confirmation; the published +2 melee flanking is independent of the optional house rule. Draft and design: `docs/audits/post-1294/amendment-flanking-DRAFT.md`, `flanking-authority-design.md` (PR 1345). Stacked on AMEND-38. Code-owner review and label still owed.
+
+**Protected files changed (four).**
+- `scripts/engine/combat/combat-option-resolver.js`: `resolveFlankingState()`, one pure resolver. Order: declared, eligible (melee, character scale), defender protection, confirmation. A GM confirmation never overrides a cannot-be-flanked defender.
+- `scripts/engine/combat/combat-roll-math.js`: `resolveAttackBonus()` consults the resolver per attack; only a CONFIRMED declaration contributes; a withheld one stays in the ledger with its reason; `flags.flanking` carries state and source (`gm-confirmed` or `player-declared`).
+- `scripts/rolls/roll-config.js`: preview text only. No number is computed in the dialog.
+- `scripts/combat/rolls/attacks.js`: vehicle and starship attacks drop FLANKING contributions.
+
+**Behavior change.** A player's flanking declaration yields no +2 until an authenticated confirmation path exists (WP-41, not built here); the attack itself still resolves normally and the dialog says why. An authenticated GM user's declaration gives +2 with source `gm-confirmed`.
+
+**Not in this slice.** Declaration provenance beyond the two sources, the confirmation route, benefit negation (Watch Your Back, FLANK-RQ-002), damage-side and talent contributions (FLANK-RQ-001/003/004 and the feat/talent pause), retirement of the unreachable flanking code, defender-side "is flanked" facts.
+
+**Evidence.** `tests/flanking-declaration-confirmation.test.mjs` (9 cases; the player-declaration case fails on AMEND-38). `attack-bonus-math-integrity` updated: its flanking block now runs as a GM user. OFFLINE VERIFIED, LIVE VALIDATION PENDING.
+## Certification amendment P5C-RATCHET-AMEND-31 — size-dependent operations refuse when the actor has no recorded size (APPROVED TO IMPLEMENT, 2026-12-29; first slice)
+
+**Authority.** The project owner approved droid draft C on 2026-12-29 (strict fail-closed semantics; production-path tests; minimal protected changes). Text, scope and the part-2 boundary: `docs/audits/proposed-p5c-ratchet-amendment-31.md`.
+
+**Protected files changed (seven).** `scripts/engine/combat/threshold-engine.js`, `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/unarmed-attack-helper.js`, `scripts/engine/combat/dual-wield-combat-shape-resolver.js`, `scripts/items/weapon-branch-resolver.js`, `scripts/combat/utils/combat-utils.js`. Each exception carries `previousSha256` (baseline).
+
+**Evidence.** `tests/droid-size-amend-c-size-readers.test.mjs` (7 cases; all fail on main). No FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-34 — starship authorities return structured success/failure results (APPROVED, 2026-12-30)
+
+**Authority.** The project owner approved the FC-030 vehicle authority feedback amendment on 2026-12-30 (structured success/failure responses; no unverified house-rule action costs, skill checks or repair expenses; every caller of a changed return value updated in the same change). Draft: `docs/audits/post-1294/wave20/amendment-34-FC030-vehicle-authority-feedback-DRAFT.md`. Register: `FC030-HOUSERULE-COSTS` stays `DEFERRED_RULES_REVIEW`.
+
+**Contract.** Each state-changing method returns a `CombatWorkflowResult` (AMEND-29): success is `resolved` with `ok:true` and the existing payload; a refusal is `refused` with `ok:false`, a stable `reason`, a human `message` and, when the authority already showed a notification, `notified:true`. A refusal writes nothing, spends nothing and posts no success card. Reasons: `NOT_A_VEHICLE`, `RULE_OFF`, `DESTROYED_NEEDS_DRYDOCK`, `NOTHING_TO_REPAIR`, `UNKNOWN_MANEUVER`, `UNKNOWN_ORDER`, `OVER_BUDGET`, `INVALID_POWER_LEVEL`, `SAME_SYSTEM`, `AT_MINIMUM`, `AT_MAXIMUM`, `INVALID_ZONE`, `OVER_CAPACITY`, `NEGATIVE_VALUE`. No action cost, Mechanics DC or repair expense is added or changed.
+
+**Protected files changed (six).** `scripts/engine/combat/starship/subsystem-engine.js` (`repairSubsystem`; no new gate, unchanged side effects), `scripts/engine/combat/starship/vehicle-turn-controller.js` (`startTurn`, `advancePhase`, `skipPhase`; advancing past the last phase still runs `endTurn`, clearing `crewActed`, and resolves `{ok:true, phase:null, turnEnded:true}`), `scripts/engine/combat/starship/enhanced-pilot.js` (`setManeuver`, `attemptTrickManeuver` honors a refusal), `scripts/engine/combat/starship/enhanced-commander.js` (`issueOrder`, `battleAnalysis` honors a refusal), `scripts/engine/combat/starship/enhanced-engineer.js` (`allocatePower`, `reroutePower`, `attemptRepair` honors a `repairSubsystem` refusal), `scripts/engine/combat/starship/enhanced-shields.js` (`redistribute`, `focusShields`, `equalizeShields`). Each exception carries `previousSha256` (baseline). `CombatEngine.js` is not edited: `startVehicleTurn` and `advanceVehiclePhase` are pass-throughs.
+
+**Callers migrated (unprotected).** `scripts/sheets/v2/vehicle-sheet/vehicle-rule-controls.js` (reads the result and notifies `message` on a refusal), `scripts/sheets/v2/vehicle-actor-sheet.js` (run table returns a `MISSING_TARGET` refusal instead of a bare falsy value).
+
+**Evidence.** `tests/vehicle-authority-feedback-fc030.test.mjs` (failing first; includes the endTurn/crewActed parity regression; all pass), `tests/vehicle-authority-result-callers-fc030.test.mjs` (caller registry; fails if a caller treats a result as boolean/null or discards it), `tests/vehicle-optional-rules-isolation.test.mjs`, `tests/vehicle-rule-controls-fc030.test.mjs`. OFFLINE VERIFIED, LIVE VALIDATION PENDING; no FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-36 — unresolved size is never an invented size term (FC-028/FC-144 part 2, PENDING FINAL REVIEW)
+
+**Authority.** The project owner required the remaining invented size modifiers to be eliminated (2026-12-29). Design route A was selected by the coordinator and may be changed by the owner at review. Text and evidence: `docs/audits/proposed-p5c-ratchet-amendment-36.md`.
+
+**Protected files changed (thirteen).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/threshold-engine.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/CombatEngine.js`, `scripts/engine/combat/weapon-control-effects.js`, `scripts/combat/rolls/attacks.js`, `scripts/combat/rolls/enhanced-rolls.js`, `scripts/combat/utils/combat-utils.js`, `scripts/combat/systems/enhanced-combat-system.js`, `scripts/combat/systems/grappling-system.js`, `scripts/rolls/roll-config.js`, `scripts/actors/derived/defense-calculator.js`, `scripts/actors/derived/derived-calculator.js`: sizeUnresolved markers on Reflex, damage threshold and grapple; no defense value or verdict (GM adjudication) for an attack against an incomplete Reflex; the Grapple bonus is refused when incomplete; no Medium reach or Medium default size.
+
+**Evidence.** `tests/droid-size-amend-d-derived-sizes.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED until the follow-up covering `CombatEngine` and the legacy attack paths.
+
+## Certification amendment P5C-RATCHET-AMEND-40 — a two-handed Strength term is never settled for an unsized wielder (FC-028/FC-144 part 3, PENDING FINAL REVIEW)
+
+**Authority.** Doc's 2026-12-30 ruling (section 5): any automated effect that needs an unresolved size must refuse or go to the GM. Stacked on AMEND-36; built as a separate amendment at the coordinator's direction.
+
+**Protected files changed (nine).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/combat-roll-math.js`, `scripts/combat/rolls/damage.js`, `scripts/combat/rolls/attacks.js`, `scripts/combat/rolls/enhanced-rolls.js`, `scripts/combat/utils/combat-utils.js`, `scripts/combat/systems/enhanced-combat-system.js`, `scripts/engine/combat/ui/CombatUIAdapter.js`, `scripts/combat/rolls/loadout-preview.js`.
+
+**Evidence.** `tests/droid-size-amend-40-two-handed-strength.test.mjs` and `tests/droid-size-amend-40-callers.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED. Full detail: `docs/audits/proposed-p5c-ratchet-amendment-40.md`.

@@ -1,6 +1,7 @@
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { VehicleRules } from "/systems/foundryvtt-swse/scripts/engine/combat/vehicle/VehicleRules.js";
+import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-result.js";
 
 /**
  * EnhancedEngineer — Power allocation and repair action system.
@@ -20,6 +21,13 @@ import { VehicleRules } from "/systems/foundryvtt-swse/scripts/engine/combat/veh
  * Does NOT directly modify attack rolls or defense — provides modifiers
  * that other engines consume.
  */
+
+/**
+ * AMEND-34 (FC-030): structured results. A refusal is a CombatWorkflowResult `refused` outcome (nothing was written, spent or posted); `ok`
+ * mirrors `success`, `reason` is a stable code and `message` is the human text. No cost, DC or expense is implied (FC030-HOUSERULE-COSTS stays deferred).
+ */
+const refuse = (reason, message, extra = {}) => CombatWorkflowResult.refused(reason, { ok: false, message, ...extra });
+const resolve = (payload = {}) => CombatWorkflowResult.resolved(payload, { ok: true, ...payload });
 
 export class EnhancedEngineer {
 
@@ -158,17 +166,19 @@ export class EnhancedEngineer {
    *
    * @param {Actor} vehicle
    * @param {{ weapons: number, shields: number, engines: number }} allocation
-   * @returns {Promise<boolean>}
+   * @returns {Promise<object>} `{ ok:true, status:'resolved', allocation, total, budget }` or a `refused` result
+   *   (NOT_A_VEHICLE, RULE_OFF, OVER_BUDGET, INVALID_POWER_LEVEL)
    */
   static async allocatePower(vehicle, allocation) {
-    if (!this.enabled || !vehicle || vehicle.type !== 'vehicle') return false;
+    if (!vehicle || vehicle.type !== 'vehicle') return refuse('NOT_A_VEHICLE', 'Power allocation needs a vehicle.');
+    if (!this.enabled) return refuse('RULE_OFF', 'The Enhanced Engineer house rule is off.');
 
     const budget = this.getPowerBudget(vehicle);
     const total = (allocation.weapons ?? 2) + (allocation.shields ?? 2) + (allocation.engines ?? 2);
 
     if (total > budget) {
       ui.notifications?.warn(`Power allocation (${total}) exceeds budget (${budget}).`);
-      return false;
+      return refuse('OVER_BUDGET', `Power allocation (${total}) exceeds budget (${budget}).`, { total, budget, notified: true });
     }
 
     // Validate ranges
@@ -176,7 +186,7 @@ export class EnhancedEngineer {
       const val = allocation[sys] ?? 2;
       if (val < 0 || val > 4) {
         ui.notifications?.warn(`Invalid power level for ${sys}: ${val}. Must be 0-4.`);
-        return false;
+        return refuse('INVALID_POWER_LEVEL', `Invalid power level for ${sys}: ${val}. Must be 0-4.`, { system: sys, notified: true });
       }
     }
 
@@ -202,7 +212,7 @@ export class EnhancedEngineer {
       actor: vehicle
     });
 
-    return true;
+    return resolve({ allocation: { weapons: allocation.weapons ?? 2, shields: allocation.shields ?? 2, engines: allocation.engines ?? 2 }, total, budget });
   }
 
   /**
@@ -212,11 +222,11 @@ export class EnhancedEngineer {
    * @param {Actor} vehicle
    * @param {string} boostSystem - System to increase
    * @param {string} reduceSystem - System to decrease
-   * @returns {Promise<boolean>}
+   * @returns {Promise<object>} the `allocatePower` result, or a `refused` result (RULE_OFF, SAME_SYSTEM, AT_MINIMUM, AT_MAXIMUM)
    */
   static async reroutePower(vehicle, boostSystem, reduceSystem) {
-    if (!this.enabled) return false;
-    if (boostSystem === reduceSystem) return false;
+    if (!this.enabled) return refuse('RULE_OFF', 'The Enhanced Engineer house rule is off.');
+    if (boostSystem === reduceSystem) return refuse('SAME_SYSTEM', 'Choose two different systems to reroute power between.');
 
     const current = this.getPowerAllocation(vehicle);
 
@@ -229,11 +239,11 @@ export class EnhancedEngineer {
     // Reduce one, boost the other
     if (newAllocation[reduceSystem] <= 0) {
       ui.notifications?.warn(`${reduceSystem} is already at minimum power.`);
-      return false;
+      return refuse('AT_MINIMUM', `${reduceSystem} is already at minimum power.`, { system: reduceSystem, notified: true });
     }
     if (newAllocation[boostSystem] >= 4) {
       ui.notifications?.warn(`${boostSystem} is already at maximum power.`);
-      return false;
+      return refuse('AT_MAXIMUM', `${boostSystem} is already at maximum power.`, { system: boostSystem, notified: true });
     }
 
     newAllocation[reduceSystem] -= 1;
@@ -258,7 +268,7 @@ export class EnhancedEngineer {
    */
   static async attemptRepair(vehicle, engineer, subsystem, mechanicsCheck) {
     if (!vehicle || vehicle.type !== 'vehicle') {
-      return { success: false, message: 'Not a vehicle.' };
+      return { success: false, ok: false, status: 'refused', reason: 'NOT_A_VEHICLE', message: 'Not a vehicle.' };
     }
 
     // DC based on current damage tier
@@ -278,7 +288,11 @@ export class EnhancedEngineer {
     }
 
     if (mechanicsCheck >= dc) {
-      await SubsystemEngine.repairSubsystem(vehicle, subsystem);
+      const repaired = await SubsystemEngine.repairSubsystem(vehicle, subsystem);
+      if (!repaired?.ok) {
+        // The authority refused (rule off, nothing to repair, ...): no "Repair Successful" card and no success result.
+        return { success: false, ok: false, status: 'refused', reason: repaired?.reason ?? 'REFUSED', message: repaired?.message ?? `${subsystem} could not be repaired.` };
+      }
 
       const msg = `${engineer.name} successfully repairs ${subsystem} (rolled ${mechanicsCheck} vs DC ${dc}).`;
       await SWSEChat.postHTML({

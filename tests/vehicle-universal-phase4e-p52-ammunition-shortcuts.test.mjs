@@ -121,14 +121,14 @@ test('BOTH BUTTONS open the same store context: global lists everything, the wea
   assert.equal(bad.reason, 'LAUNCHER_NOT_A_FINITE_AMMUNITION_WEAPON');
   // openVehicleAmmunitionStore -> the existing SWSEStore.open(actor, options)
   const calls = [];
-  const Store = { open: async (actor, o) => { calls.push([actor.id, o]); return { app: true }; } };
+  const Store = async (actor, opts) => { calls.push([actor.id, opts.routeOptions, 'store']); return { app: true }; };
   globalThis.game.user.character = owner;
-  const app = await SC.openVehicleAmmunitionStore(v, { launcherKey: `stock:${w.id}`, store: Store, game: globalThis.game });
+  const app = await SC.openVehicleAmmunitionStore(v, { launcherKey: `stock:${w.id}`, launch: Store, game: globalThis.game });
   assert.ok(app);
-  assert.deepEqual([calls[0][0], calls[0][1].vehicleAmmunition, calls[0][1].entryOrigin, calls[0][1].closeAfterCheckout], ['owner1', { vehicleId: 'veh1', launcherKey: `stock:${w.id}`, mode: 'ammunition' }, 'vehicle-sheet-ammunition', false]);
+  assert.deepEqual([calls[0][0], calls[0][1].vehicleAmmunition, calls[0][1].entryOrigin, calls[0][2]], ['owner1', { vehicleId: 'veh1', launcherKey: `stock:${w.id}`, mode: 'ammunition' }, 'vehicle-sheet-ammunition', 'store']);
   // no payer resolved: nobody is debited by default
   v.system.ownedByActorId = null; globalThis.game.user.character = null; warns.length = 0; calls.length = 0;
-  assert.equal(await SC.openVehicleAmmunitionStore(v, { store: Store, game: globalThis.game, notify: globalThis.ui.notifications }), null);
+  assert.equal(await SC.openVehicleAmmunitionStore(v, { launch: Store, game: globalThis.game, notify: globalThis.ui.notifications }), null);
   assert.equal(calls.length, 0);
   setUser(true);
 });
@@ -146,8 +146,8 @@ test('STORE CONTEXT: lists only this vehicle\'s launcher ammunition with publish
   fundState.enabled = false;
   view = await SV.buildVehicleAmmunitionView(weapon);
   assert.deepEqual([view.showPaymentChoice, view.payments.map(p => p.id), JSON.stringify(view).includes('10,000'), JSON.stringify(view).includes('Party Fund')], [false, ['credits'], false, false], 'no inactive controls or balances');
-  const html = readFileSync('templates/apps/store/store-card-grid.hbs', 'utf8');
-  assert.match(html, /currentView 'vehicle-ammunition'/);
+  const html = readFileSync('templates/shell/partials/surface-store.hbs', 'utf8');
+  assert.match(html, /vm\.vehicleAmmunition/);
   assert.match(html, /data-vehicle-ammo-qty/);
   assert.match(html, /showPaymentChoice/);
   setUser(true);

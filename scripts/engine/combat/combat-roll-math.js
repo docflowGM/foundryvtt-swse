@@ -22,7 +22,8 @@ import { isNpcStatblockMode } from "/systems/foundryvtt-swse/scripts/actors/npc/
 import { getStockAttackFlatBonus, getStockDamageFormula } from "/systems/foundryvtt-swse/scripts/actors/droid/droid-mode-adapter.js";
 import { buildStockDroidDamageFormula } from "/systems/foundryvtt-swse/scripts/domain/droids/stock-droid-damage-formula.js";
 import {
-  getDamageAbilityContribution,
+  getDamageAbilityResolution,
+  sizeUnresolvedError,
   getHalfLevelDamageBonus,
   getRangePenalty,
   getWeaponAttackAbility,
@@ -36,7 +37,7 @@ import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/co
 import { RageEngine } from "/systems/foundryvtt-swse/scripts/engine/species/rage-engine.js";
 import { ModifierEngine } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js";
 import { ModifierUtils } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierUtils.js";
-import { getStackingRule } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierTypes.js";
+import { getStackingRule, ModifierType } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierTypes.js";
 import { buildModifierLedger } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/modifier-breakdown-builder.js";
 import { resolveAttackWeaponRuntime, resolveCanonicalAttackProficiency, resolveCanonicalAbilityAttackBonus, rangeBandForDistance, summarizeAttackRuntime, resolveCanonicalDamage, summarizeCanonicalDamage } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/attack-consumer.js";
 import { WeaponRuntimeError, ERROR_CODES } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/errors.js";
@@ -400,6 +401,17 @@ export function rapidAlchemyAttackBonus(actor, weapon) {
 // Canonical resolvers
 // ─────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Published "cannot be Flanked" protection of a defender (Uncanny Dodge II, stock creatures that carry
+ * RULES.CANNOT_BE_FLANKED as published data). Read through the one canonical rule snapshot; no actor-name
+ * checks. Used by resolveAttackBonus() to withhold the flanking benefit and by the attack dialog to say why.
+ * @returns {{prevented:boolean, rule:string|null}}
+ */
+export function getFlankingPrevention(targetActor) {
+  const prevented = !!targetActor && new ResolutionContext(targetActor).hasRule(RULES.CANNOT_BE_FLANKED);
+  return { prevented, rule: prevented ? RULES.CANNOT_BE_FLANKED : null };
+}
+
 export function resolveAttackBonus(actor, weapon, actionId = null, context = {}) {
   // PHASE 3 — Droid Stock-Statblock Authority: a stock-imported droid's
   // integrated weapon Items carry their PUBLISHED attack total in
@@ -596,8 +608,25 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
   const normalizeAttackModifierTarget = (mod) => (mod && mod.target !== 'global.attack' && ATTACK_TARGET_ALIASES.has(mod.target))
     ? { ...mod, target: 'global.attack' }
     : mod;
+  // Flanking is resolved HERE, per attack, by the one resolver (CombatOptionResolver.resolveFlankingState): the dialog only
+  // declares it. A declaration contributes only when CONFIRMED (authenticated GM user); a published CANNOT_BE_FLANKED
+  // defender, a ranged attack or a vehicle attack withholds it. Withheld contributions stay in the ledger with the reason.
+  const flankingDeclarations = situationalContributions.filter((mod) => mod && mod.type === ModifierType.FLANKING);
+  const flankingResolution = flankingDeclarations.length
+    ? CombatOptionResolver.resolveFlankingState({
+        declared: true,
+        attackType: context.attackType ?? null,
+        domain: isVehicleWeapon(weapon) ? 'vehicle' : 'character',
+        targetActor: resolvedTargetActor,
+        user: game.user ?? null
+      })
+    : null;
+  const preventedFlanking = flankingResolution && !flankingResolution.bonusAllowed ? flankingDeclarations : [];
+  const allowedSituationalContributions = flankingResolution && flankingResolution.bonusAllowed
+    ? situationalContributions
+    : (preventedFlanking.length ? situationalContributions.filter((mod) => !preventedFlanking.includes(mod)) : situationalContributions);
   const typedAttackModifierPool = ModifierUtils.filterModifiers(
-    [...effectIntentModifiers, ...situationalContributions, ...typedCombatOptionContributions, ...weaponAttackContributions]
+    [...effectIntentModifiers, ...allowedSituationalContributions, ...typedCombatOptionContributions, ...weaponAttackContributions]
       .map(normalizeAttackModifierTarget),
     'global.attack', true
   );
@@ -616,9 +645,12 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
     if (rule === 'stackUnlessSameCircumstance') return `suppressed: another ${type} contribution for the same circumstance has an equal or higher value and already applies (stackUnlessSameCircumstance stacking)`;
     return `suppressed: another ${type} contribution already applies (${rule} stacking)`;
   };
-  const suppressedTypedModifiers = typedAttackModifierPool
-    .filter(mod => !appliedTypedModifiers.includes(mod))
-    .map(modifier => ({ modifier, reason: describeStackingSuppression(modifier.type) }));
+  const suppressedTypedModifiers = [
+    ...typedAttackModifierPool
+      .filter(mod => !appliedTypedModifiers.includes(mod))
+      .map(modifier => ({ modifier, reason: describeStackingSuppression(modifier.type) })),
+    ...preventedFlanking.map(modifier => ({ modifier: normalizeAttackModifierTarget(modifier), reason: `withheld: ${flankingResolution.reason}` }))
+  ];
   const typedModifierLedger = buildModifierLedger(appliedTypedModifiers, suppressedTypedModifiers, 'combat.attack');
 
   const combatOptionBonus = attackOptionModifiers.attackBonus || 0;
@@ -701,6 +733,8 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
   // into Gunner BAB + Vehicle INT — preserved verbatim so that contract is
   // unaffected by this branch no longer being an unconditional early return.
   const flags = isStockDroidFlat ? { stockDroidFlat: true } : (isNpcFlat ? { npcFlat: true } : {});
+  // Resolved flanking state of this attack (declaration source and why a bonus was or was not granted), for the ledger and chat card.
+  if (flankingResolution) flags.flanking = { state: flankingResolution.state, source: flankingResolution.source, reason: flankingResolution.reason };
   return { total, components, flags, typedModifierLedger, weaponRuntime: summarizeAttackRuntime(weaponRuntime, canonicalProficiency) };
 }
 
@@ -784,7 +818,16 @@ export function resolveDamageBonus(actor, weapon, context = {}) {
   }
 
   const halfLvl = getHalfLevelDamageBonus(actor, weapon, { ...context, weapon, isWeaponDamage: true });
-  const abilityMod = getDamageAbilityContribution(actor, weapon, context);
+  // AMEND-40: an ability term that cannot be settled (two-handed Strength, light status depends on an unrecorded wielder size) is an explicit unresolved result:
+  // the total is null (never a number), `unresolved` names the GM's question, and the damage rollers refuse it
+  const abilityResolution = getDamageAbilityResolution(actor, weapon, context);
+  if (abilityResolution.unresolved) {
+    const unresolvedComponents = {};
+    const halfLvlPart = halfLvl; if (halfLvlPart !== 0) unresolvedComponents['½ Level'] = halfLvlPart;
+    unresolvedComponents['Ability'] = null;
+    return { total: null, unresolved: abilityResolution.unresolved, components: unresolvedComponents, flags: { damageBaseOnly: false, abilityUnresolved: abilityResolution.unresolved }, typedModifierLedger: [] };
+  }
+  const abilityMod = abilityResolution.value;
   const enhancement = getWeaponFlatDamageBonus(weapon);
   const rageMod = RageEngine.collectAttackModifiers(actor, weapon, context).damageBonus || 0;
   const rapidAlchemyMod = rapidAlchemyDamageBonusInternal(actor, weapon);
@@ -819,7 +862,7 @@ export function resolveDamageBonus(actor, weapon, context = {}) {
   if (trustySidearm !== 0) components['Trusty Sidearm'] = trustySidearm;
   if (assassinMark !== 0) components['Mark'] = assassinMark;
 
-  return { total, components, flags: { damageBaseOnly: false }, typedModifierLedger: typedDamagePool.ledger };
+  return { total, components, flags: { damageBaseOnly: false, ...(abilityResolution.unresolved ? { abilityUnresolved: abilityResolution.unresolved } : {}) }, typedModifierLedger: typedDamagePool.ledger };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1128,6 +1171,8 @@ export function resolveDamageComposition(actor, weapon, context = {}) {
 
   return {
     bonus,
+    // AMEND-40: set when the ability term could not be settled; consumers refuse to roll (the total is NaN)
+    abilityUnresolved: bonus.flags?.abilityUnresolved ?? null,
     dice: {
       base,
       extraWeaponDice,
@@ -1227,6 +1272,8 @@ export function markRerollWeaponDice(formula, values) {
 
 export function buildDamageFormula(composition, options = {}) {
   const { extraTerms = [], isAreaAttack: isArea = false } = options;
+  // AMEND-40: a composition with an unsettled ability term has no formula (its bonus total is null, and `|| 0` below would otherwise read it as zero)
+  if (composition?.abilityUnresolved) throw sizeUnresolvedError(composition.abilityUnresolved);
   const dice = composition?.dice ?? {};
 
   const stepped = stepDamageDieFormula(dice.base, dice.dieStepIncreases || 0);

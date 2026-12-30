@@ -64,29 +64,6 @@
       "reason": "Take 10 Initiative: drop the removed {async:true} option from the deterministic chat roll's Roll#evaluate. No bonus, roll or tracker behaviour changes."
     },
     {
-      "path": "scripts/actors/derived/derived-calculator.js",
-      "sha256": "0bfaa51f863541e3076e3a800b611bac554a2e426384cbb7c6862b9c7640b796",
-      "approvalRef": "P5C-RATCHET-AMEND-24",
-      "approvedBy": "project owner (conditional approval 2026-12-22 of the revised scope; conditions met: published size multipliers, heavy load at >= threshold, -10 kept while overloaded, Juggernaut for any armor, overloaded/over-capacity movement contract, other movement modes)",
-      "reason": "P5C-RATCHET-AMEND-24 (owner rulings SPD-RD-001..003, mechanical) on top of AMEND-23: system.derived.speed is seeded from the single movement resolver (armor and heavy-load restrictions applied once, running, flight, overloaded and over-capacity restrictions, restricted alternate modes) before DERIVED_OVERRIDE abilities add to it. AMEND-23 provenance behaviour preserved.",
-      "previousSha256": "631d41f3ad3ef6561370ebd2714fefeb3d0af637584ea8c7c571e1888d52dcd6",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-23"
-    },
-    {
-      "path": "scripts/combat/rolls/enhanced-rolls.js",
-      "sha256": "5d41bde354cf17bc3285fe5c3a9c2607e0e6dc73ff94c00507b6c519213252ba",
-      "approvalRef": "P5C-RATCHET-AMEND-09",
-      "approvedBy": "project owner (EXT-8 committed attack-result provenance and shared weapon-context resolution authorized 2026-12-11)",
-      "reason": "EXT-8: the autofire/burst attack message persists the committed attack provenance (Force Point die already in that roll's total)."
-    },
-    {
-      "path": "scripts/combat/systems/grappling-system.js",
-      "sha256": "0176afde37e51f5e0fbf156fa2bda41380e08cefdad46f90453ed6b74032cf8e",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
-      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
-      "reason": "Cutover 4a/4 (38b25d98d, 2ae2c96e2): opposed grapple checks use the canonical skill check, and rerolls resolve before the grapple consumer reads the result."
-    },
-    {
       "path": "scripts/combat/utils/combat-actions-mapper.js",
       "sha256": "57da76a9a5c6e43ceedad749d052277812e14fba1dc6d881a396a1caf7c82642",
       "approvalRef": "P5C-RATCHET-AMEND-01",
@@ -102,10 +79,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-roll-math.js",
-      "sha256": "25ac32ede88795e46834b38d0c11fdc4e5acb143cfa0c5045d10403c62dee86b",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
-      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
-      "reason": "Cutover 1a (787d31857): explanation labels renamed stackUnlessSameSource -> stackUnlessSameCircumstance (Core p.241, AUD-RQ-SKL-004); no arithmetic change."
+      "sha256": "142784d8c94cb6e66156417eb48f8d4af6e14db341662cae46be996be32ed8e8",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "3f221e5f00b918c95e7102fdb5d2af2fa14b1e1fe72d399f55bfb3205aa21b24",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-37"
     },
     {
       "path": "scripts/engine/combat/damage-packet-builder.js",
@@ -168,15 +147,6 @@
       "reason": "Cutover 1a (787d31857): the same Core p.241 stacking in the shared modifier utilities."
     },
     {
-      "path": "scripts/rolls/roll-config.js",
-      "sha256": "76df76716c0ce0517885acc670b63f22d8b8dda61a01d0033b0675ddb52199b8",
-      "approvalRef": "P5C-RATCHET-AMEND-22",
-      "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
-      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): ability pre-roll dialog accents use the established --swse-ability-* palette. Presentation only.",
-      "previousSha256": "9d48ebe28192ce21f87c61cda33367d6ccb257320ad05a4e8d5943d62d76f2f6",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
-    },
-    {
       "path": "scripts/rolls/skills-reference.js",
       "sha256": null,
       "approvalRef": "P5C-RATCHET-AMEND-01",
@@ -203,10 +173,12 @@
     },
     {
       "path": "scripts/combat/rolls/damage.js",
-      "sha256": "ba1527aef2c7a315d7784083c97be790dd89fd71d2a72d531ce3d608a8fe3304",
-      "approvalRef": "P5C-RATCHET-AMEND-04",
-      "approvedBy": "project owner (damage-die reroll executor approved 2026-12-11, Amendment Proposal 02 Part 1)",
-      "reason": "Amendment 02 Part 1: one declaration-gated, player-optional call after the damage roll to the damage-die reroll executor, plus a card flavor line naming the rerolled die. Inert without a damageRerolls declaration; formula composition, critical multiplier, typed modifiers and the Sport Hunter value reroll are unchanged."
+      "sha256": "52a3636f2bb75e477b589b18a17c6459c4579c68d1294e7bc15916239853a043",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "ba1527aef2c7a315d7784083c97be790dd89fd71d2a72d531ce3d608a8fe3304",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-04"
     },
     {
       "path": "scripts/engine/combat/damage-die-reroll.js",
@@ -215,24 +187,6 @@
       "approvalRef": "P5C-RATCHET-AMEND-04",
       "approvedBy": "project owner (damage-die reroll executor approved 2026-12-11, Amendment Proposal 02 Part 1; owner review of PR #1199 requires the executor in the protected damage domain with an explicit file authorization)",
       "reason": "Amendment 02 Part 1: new protected file, the executor for declared DAMAGE_DIE_REROLL entries (target lowestDie, outcome keepSecond; Assured Attack, Rebellion Era Campaign Guide p.28). Player-optional, all damage dice of the roll eligible, once per roll, both results preserved, fail-closed if the roll cannot recompute its total."
-    },
-    {
-      "path": "scripts/actors/derived/defense-calculator.js",
-      "sha256": "ad6aff17e0b2cf9287861bc74a151b88353f3c7915f1d163dfe468b66d84723d",
-      "approvalRef": "P5C-RATCHET-AMEND-22",
-      "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
-      "previousSha256": "d6c7f506136ee7e81ea56bc491fd0ead515326cd8184a4461846798a36b2d0e1",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-17",
-      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek — Great Fortitude\"). Values and lookup order unchanged."
-    },
-    {
-      "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad",
-      "approvalRef": "P5C-RATCHET-AMEND-21",
-      "approvedBy": "project owner clarified no spatial enforcement; this draft also threads existing option cover suppression through the shared defense authority",
-      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged. Command Cover uses only explicitly declared ally count, no canvas geometry. Combat status stores the declaration and roll time reads it for numeric bonus. The attack resolver now receives CombatOptionResolver's resolved suppresses.coverBonus/suppresses.cover flags, so numerical cover suppression is effective without losing prone, Dodge or related defenses.",
-      "previousSha256": "653b886a105677da937694259757c5d572d6b00dacd0712b31256c5a1ae60eed",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-21 (draft enforcing Total Cover)"
     },
     {
       "path": "scripts/engine/combat/dodge-designation.js",
@@ -244,10 +198,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-option-resolver.js",
-      "sha256": "d600c86a8a2bde22923e9bf412c22724204113bf87df3059eaf687694e20c987",
-      "approvalRef": "P5C-RATCHET-AMEND-11",
-      "approvedBy": "project owner (weapon-proficiency gate authorization 2026-12-14, Sport Hunter / F08-PRQ-001)",
-      "reason": "Declarative gate requiresProficientWeapon consumed by ruleAppliesToWeapon (optional trailing actor argument, passed at all 14 call sites) and optionAllowedForWeapon, through the one shared predicate. Rules without the field are unchanged."
+      "sha256": "71b8a17d2a7a5c92bcf182b6053ef260d906223d0fe1db2e107f15fd145d33cf",
+      "approvalRef": "P5C-RATCHET-AMEND-37",
+      "approvedBy": "project owner (flanking decisions 1-3 and GM-declaration confirmation approved 2026-12-30; code-owner review and label pending)",
+      "reason": "resolveFlankingState(): one pure resolver of a single attack's flanking state (not declared, ineligible, prevented, confirmed by an authenticated GM user, awaiting GM with no confirmation path). Imports ResolutionContext and RULES only; no attack arithmetic changes.",
+      "previousSha256": "d600c86a8a2bde22923e9bf412c22724204113bf87df3059eaf687694e20c987",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-11"
     },
     {
       "path": "scripts/engine/combat/weapon-target-gate-classifiers.js",
@@ -331,6 +287,257 @@
       "previousSha256": "75395526a3e89859a40c0d9eecb2ce1d798d93f93f6a7101b953e5dfb72812fd",
       "previousApprovalRef": "baseline",
       "reason": "P5C-RATCHET-AMEND-23 (display provenance only): apply() accepts an optional read-only onApplied callback reporting each override's EFFECTIVE change (after the existing zero/one floors) and source; _applyToTarget returns that change. Applied values and movement/HP floors are unchanged; no derived state is written here (A-03)."
+    },
+    {
+      "path": "scripts/engine/combat/workflow/combat-workflow-registry.js",
+      "sha256": "3e0fba193fb67544dae837f8f0b9b5842f973ee33e5167919d36da28436be4bf",
+      "approvalRef": "P5C-RATCHET-AMEND-29",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "57a90f8ccedad64f4dbda002725368d1ea2c540af6f09e93e7035dd189c98a4f",
+      "previousApprovalRef": "baseline",
+      "reason": "P5C-RATCHET-AMEND-29 (combat workflow outcome-status contract only): execute() classifies every handler return into exactly one status (resolved, adjudicated, manual, refused, cancelled); a null, false, failed or skipped handler result is refused and never a success envelope; a handler-declared outcome is preserved; manual and reference modes can only be manual; a record that is not executable is refused. No routing, eligibility, action-economy or rules behavior changes."
+    },
+    {
+      "path": "scripts/engine/combat/workflow/combat-workflow-result.js",
+      "sha256": "284f402cbb701a6ea0bee15c1ef7d7b89678a397caea151fbb2e1e3fb6ffcbff",
+      "approvalRef": "P5C-RATCHET-AMEND-29",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "8383bac3cc91bc491ea937eca18ad75d054e0eea6fdf12124d7431c2c064f7ae",
+      "previousApprovalRef": "baseline",
+      "reason": "P5C-RATCHET-AMEND-29 (combat workflow outcome-status contract only): adds the five outcome statuses (resolved, adjudicated, manual, refused, cancelled) with success and effectApplied flags (only resolved claims an applied effect); ok() remains an alias of resolved; failed() now reports status refused. No rules behavior changes."
+    },
+    {
+      "path": "scripts/engine/abilities/ability-execution-coordinator.js",
+      "sha256": "9c4ced6785b4cc62e3fe5f50905bdd50abf1d0d4633cfe08a329d0a6ab877198",
+      "approvalRef": "P5C-RATCHET-AMEND-38",
+      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
+      "previousSha256": "56a2646d9f40115194592751aa43089dae2688f3513833f15223f5d737298f37",
+      "previousApprovalRef": "baseline",
+      "reason": "One call registering published stock-creature rules (data, CANNOT_BE_FLANKED only) through the existing passive pipeline after the species adapter; the registration cache key includes the published rules so editing them re-registers."
+    },
+    {
+      "path": "scripts/engine/abilities/passive/published-rule-passive-adapter.js",
+      "added": true,
+      "sha256": "c45bda479055a1c4a3ae94da67fee93beaf54ccf98814be93e6a82a47ac01fda",
+      "approvalRef": "P5C-RATCHET-AMEND-38",
+      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
+      "reason": "New protected file: registers published stock-creature rules carried as data (flags.foundryvtt-swse.publishedRules) through the existing PassiveAdapter and RuleCollector. No actor-name matching, no text parsing; only the allowlisted rule type CANNOT_BE_FLANKED is accepted; every other entry is ignored."
+    },
+    {
+      "path": "scripts/engine/combat/unarmed-attack-helper.js",
+      "sha256": "41128f2da473464c4b237b3ffb7337c16df7bc1cc8aad7d00e93fd57d2c1776c",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. No recorded size means no unarmed damage row: getBaseUnarmedDamage/getUnarmedDamage return null, buildVirtualUnarmedWeapon and buildUnarmedAttackContext return null.",
+      "previousSha256": "dbdbe7108493b1e72f4dfa67192e7e79819504ad84bbf25e07522bca847ec8eb",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/engine/combat/dual-wield-combat-shape-resolver.js",
+      "sha256": "714678bd4b8d27c67ae01b8032f54a48b21424f06b77508f65243c866709fbe4",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. The light-weapon descriptor check receives no wielder size (null) instead of 'medium', so an unknown wielder size cannot qualify a weapon as light.",
+      "previousSha256": "e141394006a6f6b02d5d42ffb70ea48f43a983549854a7b233b089c26b5bfe89",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/items/weapon-branch-resolver.js",
+      "sha256": "535b26d52e7dcda852dcc03a01e5c287c8d85ce174542121612513464bbc8604",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. isLightWeaponForActor skips the size comparison when the wielder has no recorded size instead of comparing against Medium.",
+      "previousSha256": "060440b1e0b10a8e2adb182f6a2844454195b93e73bb11716dceef84c61251a1",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/actors/derived/derived-calculator.js",
+      "sha256": "8404bd7489fdc1a769cae6c210031f159cc43d56e171e7f8bcbf38afae3fe65c",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "0bfaa51f863541e3076e3a800b611bac554a2e426384cbb7c6862b9c7640b796",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-24"
+    },
+    {
+      "path": "scripts/combat/rolls/enhanced-rolls.js",
+      "sha256": "55b26916ab4ec0cf190fc07aa20ed9037611b9c1c75172e8c5846c0177632d56",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "bf1ff3017d10e456866f78f265383bd662ea363b2b36534e89e02cfd68e3389e",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+    },
+    {
+      "path": "scripts/combat/systems/grappling-system.js",
+      "sha256": "22166ff86be736cbd1568d3c1de7b51f6c93a47f17430ea79a8f884c5bf172ec",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "0176afde37e51f5e0fbf156fa2bda41380e08cefdad46f90453ed6b74032cf8e",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
+    },
+    {
+      "path": "scripts/rolls/roll-config.js",
+      "sha256": "956c8e586dd1332ba63850e8ccc91a85ccc1084952ffbaac81eba1c572396dab",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "8264650bd09fbcb810b3b137fa82538f88e8ffe25fbcfd40af788c473bf91472",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-37"
+    },
+    {
+      "path": "scripts/actors/derived/defense-calculator.js",
+      "sha256": "e478d051cb0dc1f72b9dfa574b7c55e1d27a7a192bfe491e87754da219c22918",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "previousSha256": "ad6aff17e0b2cf9287861bc74a151b88353f3c7915f1d163dfe468b66d84723d",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-22",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged."
+    },
+    {
+      "path": "scripts/combat/rolls/attacks.js",
+      "sha256": "d72209f15b9e164f28ec052a870edc5b9a411e063740edcd60e5fd25eaeb44d8",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "c5cf767ba5294c85e386625282819d9f5382feabb84e2749007a0d4c2a5cda91",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+    },
+    {
+      "path": "scripts/engine/combat/combat-stat-rules.js",
+      "sha256": "0d81a1309d06a9cfb1f9e317e5192895cef1f6f59a758184b160fd2cce5ca15e",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "d23d4717ffb5e21a0a291219615827c23468707fd0e23a9d8660217472ea1cd1",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+    },
+    {
+      "path": "scripts/engine/combat/grapple-legality-engine.js",
+      "sha256": "077214b0466b105b37658e82fbe4c3b24ea60146a48797d1a4207532243d1e9c",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "200dbc46ccba33dc659aa05aab9c8db150c5ea6a57a7373552199ea682f5c2d6",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-31"
+    },
+    {
+      "path": "scripts/combat/utils/combat-utils.js",
+      "sha256": "f7135e894b2997ddc24a0420071789adbf15fccff4f3ef544851d38a8574fd8b",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "92bcc82f1c7a72f0993c63d95c0f96537ae71e0b8edf803720a73e2b99f5ffb4",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+    },
+    {
+      "path": "scripts/engine/combat/threshold-engine.js",
+      "sha256": "5066b64274cd7b5aa2e90a2516572fca7f35fd4d6e03a4f98d80b5bd1dbded68",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "previousSha256": "5d1ef2b54d9ac159699db945b275090355e1af290e175698730f5ebc96b1268d",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-31",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged."
+    },
+    {
+      "path": "scripts/combat/systems/enhanced-combat-system.js",
+      "sha256": "9bcc1400883e093a43faf23acbd16fe3fe1e0ddffae36f4cc713b656a52c5d6e",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "74e56f04901dfe76a8d8f96eeddc1a45317dcea2250ddd3b9a68d77f4d3f943b",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+    },
+    {
+      "path": "scripts/engine/combat/CombatEngine.js",
+      "sha256": "0493d6984f0e56e693ba8edffdbbac89fb89f5235f4df6afa636e9c8b7910ae6",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "7978e40eadfb89311d5c94748fcd844272617695950211a9d8b2887311acf52b",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/engine/combat/weapon-control-effects.js",
+      "sha256": "021f3d1ce18f72e14bcc164860e216f0d4844fd3cf263bb5784f1bde0ab29b84",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "1689037f50f62fabb1ee089834ec501eab2203e569ea848cc08aa43ba9de3a80",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/engine/combat/starship/subsystem-engine.js",
+      "sha256": "2645181a006ed77aac106c6d94f062a85f9eb84a16ed3d1b446ac121b7b242f5",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "e65fedbebb85465173e2eaf348ebe482ac510e4710b5ebe8564053935f7e97bc",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: SubsystemEngine.repairSubsystem returns a structured CombatWorkflowResult (resolved with oldTier/newTier, or refused with a stable reason: NOT_A_VEHICLE, RULE_OFF, UNKNOWN_SUBSYSTEM, DESTROYED_NEEDS_DRYDOCK, NOTHING_TO_REPAIR) instead of a bare null, and has its own enabled gate. No cost, check or expense is added (FC030-HOUSERULE-COSTS stays deferred)."
+    },
+    {
+      "path": "scripts/engine/combat/starship/vehicle-turn-controller.js",
+      "sha256": "e45103cf300d986338ea85e1e284c9cddda15875b0cfe293a45138d29c919a3b",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "59b7b8c2aa7cd9488bed9f48ebd736b0c52b65a14f78fb64773501aa622f3e56",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: startTurn, advancePhase and skipPhase return structured results (resolved with the phase, or refused: NOT_A_VEHICLE, RULE_OFF, TURN_COMPLETE); a finished turn no longer rewrites turnState. No cost or action enforcement is added."
+    },
+    {
+      "path": "scripts/engine/combat/starship/enhanced-pilot.js",
+      "sha256": "d289bdde49dd82a4364d08fe2715d406b563e9895d55e4d7533814d70fd0fc01",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "49fbf0e0eb54c896658bd511055549fc1dd2f5ac1fddad546c7096279e7bd708",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: setManeuver returns a structured result (refused: NOT_A_VEHICLE, RULE_OFF, UNKNOWN_MANEUVER); attemptTrickManeuver stops and reports a refusal instead of posting a success card. No cost is added."
+    },
+    {
+      "path": "scripts/engine/combat/starship/enhanced-commander.js",
+      "sha256": "8ec1ea17b44c602f9278d6a4220de09aa5eeb34d99ce4bd6b1d7f499a436fc0e",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "a3cf57a9f1acdfa9eb104e1e7c6fed3d36f0e83330574ab8d88903c4294ffd97",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: issueOrder returns a structured result (refused: NOT_A_VEHICLE, RULE_OFF, UNKNOWN_ORDER); battleAnalysis stops on a refusal and reveals no target data. No cost or DC is added or changed."
+    },
+    {
+      "path": "scripts/engine/combat/starship/enhanced-engineer.js",
+      "sha256": "3dcc3ab345ed423d4a482959e8904c4b9b4f830c9a64d904822d82d7fbca26b1",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "a2b4561ee361fce7d7d91c398ccba4bd9e317d4744a62db4eb9706298783af18",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: allocatePower and reroutePower return structured results (refused: NOT_A_VEHICLE, RULE_OFF, OVER_BUDGET, INVALID_POWER_LEVEL, SAME_SYSTEM, UNKNOWN_SYSTEM, AT_MINIMUM, AT_MAXIMUM); attemptRepair honors a repairSubsystem refusal. No cost, DC or expense is added or changed."
+    },
+    {
+      "path": "scripts/engine/combat/starship/enhanced-shields.js",
+      "sha256": "2b999d9624d05070743a22d280446450e0e4ab5c1f0e90779ec34ec6f8b5af83",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "21b42c167708fe821559de8152e3c32baa61226bb45d4f33dc8a20cfb99080aa",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: redistribute, focusShields and equalizeShields return structured results (refused: NOT_A_VEHICLE, RULE_OFF, NO_SHIELDS, INVALID_ZONE, OVER_CAPACITY, NEGATIVE_VALUE); a ship with no shields no longer posts a \"Shields Redistributed\" success card. No cost is added."
+    },
+    {
+      "path": "scripts/engine/combat/ui/CombatUIAdapter.js",
+      "sha256": "994baef1ac57d27019cc550ad08864b9a6bdaf2e0cc378c086e9c20bdfecd673",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "1b8cc311f2b2ee45160c4f4c95f75411274078b973d603fd5afdec7e79c22491",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/combat/rolls/loadout-preview.js",
+      "sha256": "50067787b0a37fc58c5419461022a88dcb05c366068d5da7b38937a24dfdb05e",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "cca838c4ab10783ccb6946f3eb62b62bfa4de0cb905a3a7a7e9a4c39910c6fd7",
+      "previousApprovalRef": "baseline"
     }
   ],
   "middlewareRegistrations": [

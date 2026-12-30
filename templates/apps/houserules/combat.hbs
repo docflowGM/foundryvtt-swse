@@ -357,12 +357,7 @@
           <option value="plusThree" {{#if (eq flankingBonus "plusThree")}}selected{{/if}}>
             +3 Attack Bonus
           </option>
-          <option value="halfDamageReduction" {{#if (eq flankingBonus "halfDamageReduction")}}selected{{/if}}>
-            Half Damage Reduction
-          </option>
-          <option value="acBonus" {{#if (eq flankingBonus "acBonus")}}selected{{/if}}>
-            +1 AC Penalty
-          </option>
+          {{!-- halfDamageReduction / acBonus retired from the selectable UI (FLANK-3, 2026-12-30); saved values preserved --}}
         </select>
       </div>
 

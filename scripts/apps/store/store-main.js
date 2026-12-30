@@ -12,7 +12,6 @@
  * - No direct mutation of actor currency/items here (handled by checkout module)
  */
 
-import { BaseSWSEAppV2 } from "/systems/foundryvtt-swse/scripts/apps/base/base-swse-appv2.js";
 import { StoreEngine } from "/systems/foundryvtt-swse/scripts/engine/store/store-engine.js";
 import { LedgerService } from "/systems/foundryvtt-swse/scripts/engine/store/ledger-service.js";
 import { TransactionEngine } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-engine.js";
@@ -22,7 +21,6 @@ import { GearSuggestions } from "/systems/foundryvtt-swse/scripts/engine/suggest
 import { buildStoreSuggestionContext } from "/systems/foundryvtt-swse/scripts/engine/suggestion/equipment/store-suggestion-context.js";
 import { MentorProseGenerator } from "/systems/foundryvtt-swse/scripts/engine/suggestion/equipment/mentor-prose-generator.js";
 import { ReviewThreadAssembler } from "/systems/foundryvtt-swse/scripts/apps/store/review-thread-assembler.js";
-import { StoreCardInteractions } from "/systems/foundryvtt-swse/scripts/apps/store/store-card-interactions.js";
 import { resolveStoreGlyph } from "/systems/foundryvtt-swse/scripts/apps/store/store-glyph-map.js";
 import {
   safeString,
@@ -66,10 +64,8 @@ import {
   vehiclePriceStatusLabel
 } from "/systems/foundryvtt-swse/scripts/apps/store/store-shared.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
-import { initVehicleAmmunitionContext, buildVehicleAmmunitionView, bindVehicleAmmunition } from "/systems/foundryvtt-swse/scripts/apps/store/store-vehicle-ammunition.js";
 import { SettingsHelper } from "/systems/foundryvtt-swse/scripts/utils/settings-helper.js";
 import { isStoreItemPurchasable, summarizeStorePolicy } from "/systems/foundryvtt-swse/scripts/engine/store/policy-service.js";
-import { openItemCustomization } from "/systems/foundryvtt-swse/scripts/apps/customization/item-customization-router.js";
 import { getRendarrLine } from "/systems/foundryvtt-swse/scripts/apps/store/dialogue/rendarr-dialogue.js";
 import { getRendarrPortraitPath } from "/systems/foundryvtt-swse/scripts/mentor/mentor-portrait-registry.js";
 import { resolveStoreDescription, getStoreCurrencySymbol } from "/systems/foundryvtt-swse/scripts/apps/store/store-description-resolver.js";
@@ -109,50 +105,15 @@ function hasStorePrice(value) {
   return positiveCreditOrNull(value) !== null;
 }
 
-export class SWSEStore extends BaseSWSEAppV2 {
+export class SWSEStore {
 
-  static DEFAULT_OPTIONS = {
-    id: 'swse-store',
-    tag: 'section',
-    window: {
-      title: 'SWSE.Store.Title',
-      width: 1200,
-      height: 800,
-      resizable: true
-    },
-    classes: ['swse', 'store', 'swse-app-store', 'card-grid-store']
-  };
-
-  static PARTS = {
-    content: {
-      template: 'systems/foundryvtt-swse/templates/apps/store/store-card-grid.hbs'
-    }
-  };
-
-  static get defaultOptions() {
-    const base = super.defaultOptions ?? super.DEFAULT_OPTIONS ?? {};
-    const legacy = this.DEFAULT_OPTIONS ?? {};
-    const clone = foundry.utils?.deepClone?.(base)
-      ?? foundry.utils?.duplicate?.(base)
-      ?? { ...base };
-    return foundry.utils.mergeObject(clone, legacy);
-  }
-
-
-
-  static async open(actor = null, options = {}) {
-    const app = new this(actor, options);
-    app.render(true);
-    return app;
-  }
+  // Owner decision 2026-12-30 (D1): the standalone Store window is retired. This is a plain (non-Application) class: the headless
+  // catalog/cart model that StoreSurfaceService instantiates for the Holopad Store. It has no DOM, template, render or close.
 
   constructor(actor = null, options = {}) {
-    super(options);
-    if (this.options?.window) {
-      this.options.window.title = storeI18n('SWSE.Store.Title');
-    }
+    this.options = options ?? {};
     this.actor = actor ?? null;
-    this.object = actor ?? null; // AppV2 contract: object is the document being edited
+    this.object = actor ?? null;
 
     this.itemsById = new Map();      // Engine provides this
     this.storeInventory = null;      // Engine inventory cache
@@ -162,25 +123,8 @@ export class SWSEStore extends BaseSWSEAppV2 {
     this.cart = emptyCart();
     this._loaded = false;
 
-    // P2-1: Pagination for large inventories
-    this.currentPage = 1;
-    this.itemsPerPage = 50;
-    this.totalVisibleItems = 0;
-
-    this.cardInteractions = null;    // Card floating/expansion controller
-
-    // Initialize loading overlay
-    const useAurebesh = SettingsHelper.getSafe('useAurebesh', false);
-    const skipOverlay = SettingsHelper.getSafe('storeSkipLoadingOverlay', false);
-    const reduceMotion = game.user?.getFlag?.('core', 'reduce-motion') ?? false;
-
-    this.loadingOverlay = null;
-
     this._onCheckoutComplete = typeof options.onCheckoutComplete === 'function' ? options.onCheckoutComplete : null;
-    this._onStoreClosed = typeof options.onClose === 'function' ? options.onClose : null;
-    this._closeAfterCheckout = options.closeAfterCheckout !== false;
     this._checkoutCompleted = false;
-    this._closeHandled = false;
 
     this.currentView = 'browse';
     this.currentCategory = 'weapons';
@@ -198,33 +142,9 @@ export class SWSEStore extends BaseSWSEAppV2 {
     this.selectedProductId = null;
     this.entryOrigin = options.entryOrigin || options.origin || 'unknown';
     this.storeCurrencySymbol = getStoreCurrencySymbol();
-    // opened by the vehicle sheet's Buy Ammunition shortcuts: the store starts in its vehicle-ammunition context
-    initVehicleAmmunitionContext(this, options);
   }
 
 
-
-  async close(options = {}) {
-    // Clean up global event listeners
-    if (this._escapeKeyHandler) {
-      document.removeEventListener('keydown', this._escapeKeyHandler);
-      this._escapeKeyHandler = null;
-    }
-    const result = await super.close(options);
-    if (!this._closeHandled) {
-      this._closeHandled = true;
-      try {
-        await this._onStoreClosed?.({
-          actor: this.actor,
-          checkoutCompleted: this._checkoutCompleted,
-          app: this
-        });
-      } catch (err) {
-        console.warn('[SWSE Store] onClose callback failed:', err);
-      }
-    }
-    return result;
-  }
 
   async _handleCheckoutCompletion(payload = {}) {
     this._checkoutCompleted = true;
@@ -238,9 +158,6 @@ export class SWSEStore extends BaseSWSEAppV2 {
     } catch (err) {
       console.warn('[SWSE Store] onCheckoutComplete callback failed:', err);
     }
-    if (this._closeAfterCheckout) {
-      await this.close();
-    }
   }
 
   async _prepareContext(_options) {
@@ -248,7 +165,7 @@ export class SWSEStore extends BaseSWSEAppV2 {
       try {
         await this._initialize();
       } catch (err) {
-        // The legacy standalone window must fail closed just like the shell-native Store.
+        // The model fails closed.
         // No stock, prices, cart, or checkout controls are rendered until initialization succeeds.
         return {
           storeError: true,
@@ -269,7 +186,6 @@ export class SWSEStore extends BaseSWSEAppV2 {
     const categorySummary = this._buildCategorySummary(allItems);
     const currentCategoryLabel = this._getCurrentCategoryLabel(categorySummary);
     const selectedProduct = await this._buildSelectedProductView();
-    const vehicleAmmunition = this.vehicleAmmo ? await buildVehicleAmmunitionView(this) : null;
 
     // Phase 2: Build hierarchical navigation model
     const navigationModel = buildStoreNavigationModel(this.storeInventory, {
@@ -301,7 +217,6 @@ export class SWSEStore extends BaseSWSEAppV2 {
       cartRemaining,
       cartEntries,
       currentView,
-      vehicleAmmunition,
       currentCategory: this.currentCategory,
       currentSubcategory: this.currentSubcategory,
       currentFamily: this.currentFamily,
@@ -597,16 +512,13 @@ export class SWSEStore extends BaseSWSEAppV2 {
   async _runInitialize() {
     // PHASE 1: Load cart from actor
     this.cart = this._loadCartFromActor();
-    this.loadingOverlay?.advancePhase?.();
 
     // PHASE 2: Load inventory (DELEGATED TO ENGINE). Throws a StoreInventoryError carrying the original cause on failure.
     this.storeInventory = null;
     await this._loadStoreInventory();
-    this.loadingOverlay?.advancePhase?.();
 
     // PHASE 3: Load reviews pack
     await this._loadReviewsData();
-    this.loadingOverlay?.advancePhase?.();
 
     // PHASE 4: Wire suggestion engine for all items.
     // Shell-native store uses render windowing and can defer expensive scoring
@@ -614,11 +526,9 @@ export class SWSEStore extends BaseSWSEAppV2 {
     if (this.actor && !this._shellSkipInitialSuggestions) {
       await this._generateSuggestionsForAllItems();
     }
-    this.loadingOverlay?.advancePhase?.();
 
     // Ready only after every initialization phase has settled successfully.
     this._loaded = true;
-    // PHASE 5: Mark render as complete (handled in _onRender)
   }
 
   async _loadReviewsData() {
@@ -1183,592 +1093,6 @@ export class SWSEStore extends BaseSWSEAppV2 {
 
 
 
-  async _onRender(context, options) {
-    // Phase 3: Enforce super._onRender call (AppV2 contract)
-    await super._onRender(context, options);
-
-    const root = this.element;
-    if (!(root instanceof HTMLElement)) {return;}
-
-    // Abort previous render's listeners
-    this._renderAbort?.abort();
-    this._renderAbort = new AbortController();
-    const { signal } = this._renderAbort;
-
-    if (context?.storeError) {
-      const retry = root.querySelector('[data-action="standalone-store-retry"]');
-      retry?.addEventListener('click', async ev => {
-        ev.preventDefault();
-        retry.disabled = true;
-        try {
-          const { loadStoreCatalog } = await import('/systems/foundryvtt-swse/scripts/engine/store/store-catalog.js');
-          await loadStoreCatalog({ refresh: true });
-        } catch (err) {
-          SWSELogger.warn('[SWSE Store] Retry source catalog unavailable:', err?.message ?? err);
-        }
-        this._loaded = false;
-        this.storeInventory = null;
-        this.itemsById.clear();
-        await this.render({ force: true });
-      }, { signal });
-      return;
-    }
-
-    // Initialize card floating/expansion controller
-    if (this.cardInteractions) {
-      this.cardInteractions.destroy();
-    }
-    this.cardInteractions = new StoreCardInteractions(root);
-
-    // Search functionality
-    const searchInput = root.querySelector('#store-search');
-    const availabilityFilter = root.querySelector('#store-availability-filter');
-    const sortSelect = root.querySelector('#store-sort');
-    const vehicleSizeFilter = root.querySelector('#store-vehicle-size-filter');
-    const vehicleClFilter = root.querySelector('#store-vehicle-cl-filter');
-    const vehicleRoleFilter = root.querySelector('#store-vehicle-role-filter');
-    const vehicleCrewFilter = root.querySelector('#store-vehicle-crew-filter');
-    const vehiclePassengerFilter = root.querySelector('#store-vehicle-passenger-filter');
-    const vehicleCargoFilter = root.querySelector('#store-vehicle-cargo-filter');
-    const vehicleHyperdriveFilter = root.querySelector('#store-vehicle-hyperdrive-filter');
-    const vehicleWeaponsFilter = root.querySelector('#store-vehicle-weapons-filter');
-    const vehicleShieldsFilter = root.querySelector('#store-vehicle-shields-filter');
-
-    const updateGrid = () => this._filterAndSortGrid(root);
-
-    if (searchInput) {
-      searchInput.addEventListener('input', updateGrid, { signal });
-    }
-    if (availabilityFilter) {
-      availabilityFilter.addEventListener('change', updateGrid, { signal });
-    }
-    if (sortSelect) {
-      sortSelect.addEventListener('change', updateGrid, { signal });
-    }
-    if (vehicleSizeFilter) {
-      vehicleSizeFilter.addEventListener('change', () => {
-        this.currentVehicleSize = vehicleSizeFilter.value || null;
-        this.currentPage = 1;
-        updateGrid();
-      }, { signal });
-    }
-    if (vehicleClFilter) {
-      vehicleClFilter.addEventListener('change', () => {
-        this.currentVehicleCl = vehicleClFilter.value || null;
-        this.currentPage = 1;
-        updateGrid();
-      }, { signal });
-    }
-    if (vehicleRoleFilter) {
-      vehicleRoleFilter.addEventListener('change', () => {
-        this.currentVehicleRole = vehicleRoleFilter.value || null;
-        this.currentPage = 1;
-        updateGrid();
-      }, { signal });
-    }
-    if (vehicleCrewFilter) {
-      vehicleCrewFilter.addEventListener('change', () => {
-        this.currentVehicleCrew = vehicleCrewFilter.value || null;
-        this.currentPage = 1;
-        updateGrid();
-      }, { signal });
-    }
-    if (vehiclePassengerFilter) {
-      vehiclePassengerFilter.addEventListener('change', () => {
-        this.currentVehiclePassenger = vehiclePassengerFilter.value || null;
-        this.currentPage = 1;
-        updateGrid();
-      }, { signal });
-    }
-    if (vehicleCargoFilter) {
-      vehicleCargoFilter.addEventListener('change', () => {
-        this.currentVehicleCargo = vehicleCargoFilter.value || null;
-        this.currentPage = 1;
-        updateGrid();
-      }, { signal });
-    }
-    if (vehicleHyperdriveFilter) {
-      vehicleHyperdriveFilter.addEventListener('change', () => {
-        this.currentVehicleHyperdrive = vehicleHyperdriveFilter.value || null;
-        this.currentPage = 1;
-        updateGrid();
-      }, { signal });
-    }
-    if (vehicleWeaponsFilter) {
-      vehicleWeaponsFilter.addEventListener('change', () => {
-        this.currentVehicleWeapons = vehicleWeaponsFilter.value || null;
-        this.currentPage = 1;
-        updateGrid();
-      }, { signal });
-    }
-    if (vehicleShieldsFilter) {
-      vehicleShieldsFilter.addEventListener('change', () => {
-        this.currentVehicleShields = vehicleShieldsFilter.value || null;
-        this.currentPage = 1;
-        updateGrid();
-      }, { signal });
-    }
-
-    bindVehicleAmmunition(this, root, signal);
-    root.querySelectorAll('[data-action="show-vehicle-ammunition"]').forEach(btn => {
-      btn.addEventListener('click', () => { this.currentView = 'vehicle-ammunition'; this.render(); }, { signal });
-    });
-
-    root.querySelectorAll('[data-action="show-browse"]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        this.currentView = 'browse';
-        this.render();
-      }, { signal });
-    });
-    root.querySelectorAll('[data-action="view-cart"]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        this.currentView = 'cart';
-        this.render();
-      }, { signal });
-    });
-    root.querySelectorAll('[data-action="show-history"]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        this.currentView = 'history';
-        this.render();
-      }, { signal });
-    });
-    root.querySelectorAll('[data-action="category-nav"]').forEach(btn => {
-      btn.addEventListener('click', ev => {
-        this.currentCategory = ev.currentTarget?.dataset?.category || '';
-        this.currentSubcategory = null;
-        this.currentFamily = null;
-        this.currentVehicleSize = null;
-        this.currentVehicleCl = null;
-        this.currentVehicleRole = null;
-        this.currentVehicleCrew = null;
-        this.currentVehiclePassenger = null;
-        this.currentVehicleCargo = null;
-        this.currentVehicleHyperdrive = null;
-        this.currentVehicleWeapons = null;
-        this.currentVehicleShields = null;
-        this.currentPage = 1;
-        this.currentView = 'browse';
-        this.render();
-      }, { signal });
-    });
-
-    root.querySelectorAll('[data-action="family-nav"]').forEach(btn => {
-      btn.addEventListener('click', ev => {
-        this.currentFamily = ev.currentTarget?.dataset?.family || null;
-        this.currentSubcategory = null;
-        this.currentVehicleRole = null;
-        this.currentPage = 1;
-        this.currentView = 'browse';
-        this.render();
-      }, { signal });
-    });
-
-    root.querySelectorAll('[data-action="subcategory-nav"]').forEach(btn => {
-      btn.addEventListener('click', ev => {
-        this.currentSubcategory = ev.currentTarget?.dataset?.subcategory || null;
-        this.currentFamily = ev.currentTarget?.dataset?.family || null;
-        this.currentVehicleRole = null;
-        this.currentPage = 1;
-        this.currentView = 'browse';
-        this.render();
-      }, { signal });
-    });
-    root.querySelectorAll('[data-action="clear-filters"]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        this.currentCategory = 'weapons';
-        this.currentSubcategory = null;
-        this.currentFamily = null;
-        this.currentVehicleSize = null;
-        this.currentVehicleCl = null;
-        this.currentVehicleRole = null;
-        this.currentVehicleCrew = null;
-        this.currentVehiclePassenger = null;
-        this.currentVehicleCargo = null;
-        this.currentVehicleHyperdrive = null;
-        this.currentVehicleWeapons = null;
-        this.currentVehicleShields = null;
-        this.currentPage = 1;
-        const searchInput = root.querySelector('#store-search');
-        const availability = root.querySelector('#store-availability-filter');
-        const sort = root.querySelector('#store-sort');
-        if (searchInput) searchInput.value = '';
-        if (availability) availability.value = '';
-        if (sort) sort.value = 'suggested';
-        this.render();
-      }, { signal });
-    });
-    root.querySelectorAll('[data-action="remove-cart-row"]').forEach(btn => {
-      btn.addEventListener('click', async ev => {
-        const typeLabel = (ev.currentTarget?.dataset?.type || '').toLowerCase();
-        const type = typeLabel === 'droid' ? 'droids' : typeLabel === 'vehicle' ? 'vehicles' : 'items';
-        const id = ev.currentTarget?.dataset?.id;
-        if (!id) {return;}
-        removeFromCartById(this.cart, type, id);
-        await this._persistCart();
-        this.render();
-      }, { signal });
-    });
-    // Detail qty controls
-    const detailQtyInput = root.querySelector('.detail-qty-input');
-    const detailQtyMinus = root.querySelector('.detail-qty-minus');
-    const detailQtyPlus = root.querySelector('.detail-qty-plus');
-
-    if (detailQtyMinus) {
-      detailQtyMinus.addEventListener('click', () => {
-        const val = Math.max(1, (parseInt(detailQtyInput?.value) || 1) - 1);
-        if (detailQtyInput) detailQtyInput.value = val;
-      }, { signal });
-    }
-
-    if (detailQtyPlus) {
-      detailQtyPlus.addEventListener('click', () => {
-        const val = Math.min(999, (parseInt(detailQtyInput?.value) || 1) + 1);
-        if (detailQtyInput) detailQtyInput.value = val;
-      }, { signal });
-    }
-
-    if (detailQtyInput) {
-      detailQtyInput.addEventListener('change', () => {
-        const val = Math.max(1, Math.min(999, parseInt(detailQtyInput.value) || 1));
-        detailQtyInput.value = val;
-      }, { signal });
-    }
-
-    root.querySelectorAll('[data-action="detail-add-to-cart"]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        if (!this.selectedProductId) {return;}
-        const item = this.itemsById.get(this.selectedProductId);
-        const policyCheck = isStoreItemPurchasable(item);
-        if (!policyCheck.ok) {
-          ui.notifications.warn(policyCheck.reason || storeI18n('SWSE.Store.Notifications.ListingCannotPurchase'));
-          return;
-        }
-        const qty = parseInt(detailQtyInput?.value) || 1;
-        for (let i = 0; i < qty; i++) {
-          addItemToCart(this, this.selectedProductId, i === 0 ? (line => this._setRendarrLine(line)) : null, { quantity: 1 });
-        }
-        await this._persistCart();
-        this.selectedProductId = null;
-        this.currentView = 'cart';
-        this.render();
-      }, { signal });
-    });
-
-    root.querySelectorAll('[data-action="detail-customize-item"]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const item = this.itemsById.get(this.selectedProductId);
-        if (!item || !this.actor) return;
-        openItemCustomization(this.actor, item, {
-          mode: 'store-stage',
-          applyMode: 'stage-to-cart',
-          sourceItem: item,
-          onStage: async ({ cartEntry }) => {
-            this.cart.items.push(cartEntry);
-            await this._persistCart?.();
-            this.selectedProductId = null;
-            this.currentView = 'cart';
-            this.render();
-          }
-        });
-      }, { signal });
-    });
-
-    root.querySelectorAll('[data-action="detail-save-for-later"]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const item = this.itemsById.get(this.selectedProductId);
-        if (!item || !this.actor) return;
-        // clone: never mutate the live flag array in place (Foundry diffing could then see no change)
-        const current = [...asArray(this.actor.getFlag('foundryvtt-swse', 'storeSavedForLater'))];
-        const exists = current.some(entry => entry?.id === item.id);
-        if (!exists) {
-          current.push({
-            id: item.id,
-            name: item.name,
-            type: item.type,
-            cost: item.type === 'vehicle' ? (resolveVehicleStoreCosts(item).newCost ?? Number.MAX_SAFE_INTEGER) : (Number(item.finalCost ?? Number.MAX_SAFE_INTEGER) || Number.MAX_SAFE_INTEGER),
-            savedAt: Date.now()
-          });
-          await ActorEngine.updateActorFlags(this.actor, 'foundryvtt-swse', 'storeSavedForLater', current, { recalc: false });
-        }
-        ui.notifications.info(storeI18n('SWSE.Store.Notifications.SavedForLater', { name: item.name }));
-      }, { signal });
-    });
-    // Card expand buttons → Detail view
-    root.querySelectorAll('[data-action="expand-product"]').forEach(btn => {
-      btn.addEventListener('click', ev => {
-        const itemId = ev.currentTarget?.dataset?.itemId;
-        if (itemId) {
-          this.selectedProductId = itemId;
-          this.currentView = 'detail';
-          this.render();
-        }
-      }, { signal });
-    });
-
-    // Add to cart buttons (cards)
-    root.querySelectorAll('[data-action="add-to-cart"]').forEach(btn => {
-      btn.addEventListener('click', async ev => {
-        ev.stopPropagation();
-        const id = ev.currentTarget?.dataset?.itemId;
-        if (!id) {return;}
-        const item = this.itemsById.get(id);
-        const policyCheck = isStoreItemPurchasable(item);
-        if (!policyCheck.ok) {
-          ui.notifications.warn(policyCheck.reason || storeI18n('SWSE.Store.Notifications.ListingCannotPurchase'));
-          return;
-        }
-        addItemToCart(this, id, line => this._setRendarrLine(line));
-        await this._persistCart();
-        this.render();
-      }, { signal });
-    });
-
-
-    // Custom builders
-    const customDroidBtn = root.querySelector('.create-custom-droid');
-    if (customDroidBtn) {
-      customDroidBtn.addEventListener('click', async () => {
-        if (!this.actor) {return;}
-        await buildDroidWithBuilder(this.actor, () => this.render());
-      }, { signal });
-    }
-
-    const customStarshipBtn = root.querySelector('.create-custom-starship');
-    if (customStarshipBtn) {
-      customStarshipBtn.addEventListener('click', async () => {
-        if (!this.actor) {return;}
-        await createCustomStarship(this.actor, () => this.render());
-      }, { signal });
-    }
-
-    const checkoutBtn = root.querySelector('#checkout-cart');
-    if (checkoutBtn) {
-      checkoutBtn.addEventListener('click', () => {
-        this.currentView = 'checkout';
-        this.render();
-      }, { signal });
-    }
-
-    const confirmCheckoutBtn = root.querySelector('#confirm-checkout');
-    if (confirmCheckoutBtn) {
-      confirmCheckoutBtn.addEventListener('click', async () => {
-        const result = await checkout(this, (el, v) => this._animateNumber(el, v));
-        if (result?.success === true) {
-          this.currentView = 'history';
-          this.render();
-        }
-      }, { signal });
-    }
-
-    const clearBtn = root.querySelector('#clear-cart');
-    if (clearBtn) {
-      clearBtn.addEventListener('click', async () => {
-        clearCart(this.cart);
-        await this._persistCart();
-        this.render();
-      }, { signal });
-    }
-
-    // Initial render once DOM exists
-    this._renderCartUI();
-    if (root.querySelector('#products-grid')) {
-      this._filterAndSortGrid(root);
-    }
-
-    // PHASE 5: Complete: All rendering done, fade out overlay
-    this.loadingOverlay?.advancePhase?.();
-    this.loadingOverlay?.complete?.();
-  }
-
-  _setRendarrLine(line) {
-    const el = this.element?.querySelector?.('.holo-message');
-    if (!el) {return;}
-    el.textContent = `"${line}"`;
-  }
-
-  _animateNumber(el, value) {
-    if (!el) {return;}
-    el.textContent = value;
-  }
-
-  _filterAndSortGrid(root) {
-    const grid = root.querySelector('#products-grid');
-    if (!grid) {return;}
-
-    // P2-4: Safe search term handling (Unicode-safe, case-insensitive)
-    const rawSearchTerm = root.querySelector('#store-search')?.value || '';
-    const searchTerm = rawSearchTerm.toLowerCase().trim();
-    const categoryFilter = this.currentCategory || '';
-    const availabilityFilter = root.querySelector('#store-availability-filter')?.value || '';
-    const sortValue = root.querySelector('#store-sort')?.value || 'suggested';
-    const vehicleSizeFilter = root.querySelector('#store-vehicle-size-filter')?.value || this.currentVehicleSize || '';
-    const vehicleClFilter = root.querySelector('#store-vehicle-cl-filter')?.value || this.currentVehicleCl || '';
-    const vehicleRoleFilter = root.querySelector('#store-vehicle-role-filter')?.value || this.currentVehicleRole || '';
-    const vehicleCrewFilter = root.querySelector('#store-vehicle-crew-filter')?.value || this.currentVehicleCrew || '';
-    const vehiclePassengerFilter = root.querySelector('#store-vehicle-passenger-filter')?.value || this.currentVehiclePassenger || '';
-    const vehicleCargoFilter = root.querySelector('#store-vehicle-cargo-filter')?.value || this.currentVehicleCargo || '';
-    const vehicleHyperdriveFilter = root.querySelector('#store-vehicle-hyperdrive-filter')?.value || this.currentVehicleHyperdrive || '';
-    const vehicleWeaponsFilter = root.querySelector('#store-vehicle-weapons-filter')?.value || this.currentVehicleWeapons || '';
-    const vehicleShieldsFilter = root.querySelector('#store-vehicle-shields-filter')?.value || this.currentVehicleShields || '';
-
-    const cards = grid.querySelectorAll('.product-card');
-    let visibleCards = [];
-
-    // Filter cards
-    cards.forEach(card => {
-      const itemId = card.dataset.itemId;
-      const item = this.itemsById.get(itemId);
-      if (!item) return;
-
-      const name = (item.name || '').toLowerCase();
-      const desc = (item.system?.description || '').toString().toLowerCase();
-      const cardCategory = (card.dataset.categoryKey || card.dataset.category || '').toLowerCase();
-      const cardSubcategory = normalizeStoreFilterValue(card.dataset.subcategory || '');
-      const cardFamily = card.dataset.family || '';
-      const cardSize = normalizeStoreFilterValue(card.dataset.vehicleSize || '');
-      const cardCl = normalizeStoreFilterValue(card.dataset.vehicleCl || '');
-      const cardRole = normalizeStoreFilterValue(card.dataset.vehicleRole || '');
-      const cardCrew = normalizeStoreFilterValue(card.dataset.vehicleCrew || '');
-      const cardPassenger = normalizeStoreFilterValue(card.dataset.vehiclePassenger || '');
-      const cardCargo = normalizeStoreFilterValue(card.dataset.vehicleCargo || '');
-      const cardHyperdrive = normalizeStoreFilterValue(card.dataset.vehicleHyperdrive || '');
-      const cardWeapons = normalizeStoreFilterValue(card.dataset.vehicleWeapons || '');
-      const cardShields = normalizeStoreFilterValue(card.dataset.vehicleShields || '');
-
-      const matchesSearch = !searchTerm || name.includes(searchTerm) || desc.includes(searchTerm);
-      const matchesCategory = !categoryFilter || cardCategory === String(categoryFilter).toLowerCase();
-      const matchesSubcategory = !this.currentSubcategory || cardSubcategory === normalizeStoreFilterValue(this.currentSubcategory);
-      const matchesFamily = !(['weapons', 'droids', 'vehicles'].includes(this.currentCategory) && this.currentFamily) || cardFamily === this.currentFamily;
-      const matchesAvailability = availabilityMatches(item, availabilityFilter);
-      const matchesVehicleSize = !(this.currentCategory === 'vehicles' && vehicleSizeFilter) || cardSize === normalizeStoreFilterValue(vehicleSizeFilter);
-      const matchesVehicleCl = !(this.currentCategory === 'vehicles' && vehicleClFilter) || cardCl === normalizeStoreFilterValue(vehicleClFilter);
-      const matchesVehicleRole = !(this.currentCategory === 'vehicles' && vehicleRoleFilter) || cardRole === normalizeStoreFilterValue(vehicleRoleFilter);
-      const matchesVehicleCrew = !(this.currentCategory === 'vehicles' && vehicleCrewFilter) || cardCrew === normalizeStoreFilterValue(vehicleCrewFilter);
-      const matchesVehiclePassenger = !(this.currentCategory === 'vehicles' && vehiclePassengerFilter) || cardPassenger === normalizeStoreFilterValue(vehiclePassengerFilter);
-      const matchesVehicleCargo = !(this.currentCategory === 'vehicles' && vehicleCargoFilter) || cardCargo === normalizeStoreFilterValue(vehicleCargoFilter);
-      const matchesVehicleHyperdrive = !(this.currentCategory === 'vehicles' && vehicleHyperdriveFilter) || cardHyperdrive === normalizeStoreFilterValue(vehicleHyperdriveFilter);
-      const matchesVehicleWeapons = !(this.currentCategory === 'vehicles' && vehicleWeaponsFilter) || cardWeapons === normalizeStoreFilterValue(vehicleWeaponsFilter);
-      const matchesVehicleShields = !(this.currentCategory === 'vehicles' && vehicleShieldsFilter) || cardShields === normalizeStoreFilterValue(vehicleShieldsFilter);
-
-      if (matchesSearch && matchesCategory && matchesSubcategory && matchesFamily && matchesAvailability && matchesVehicleSize && matchesVehicleCl && matchesVehicleRole && matchesVehicleCrew && matchesVehiclePassenger && matchesVehicleCargo && matchesVehicleHyperdrive && matchesVehicleWeapons && matchesVehicleShields) {
-        visibleCards.push({ card, item });
-      }
-    });
-
-    // Sort visible cards
-    if (sortValue === 'price-asc') {
-      visibleCards.sort((a, b) => (a.item.finalCost ?? 0) - (b.item.finalCost ?? 0));
-    } else if (sortValue === 'price-desc') {
-      visibleCards.sort((a, b) => (b.item.finalCost ?? 0) - (a.item.finalCost ?? 0));
-    } else if (sortValue === 'name-asc') {
-      visibleCards.sort((a, b) => (a.item.name || '').localeCompare(b.item.name || ''));
-    }
-    // 'suggested' is default (already sorted by suggestion score)
-
-    // P2-1: Pagination - hide all cards first
-    cards.forEach(card => card.style.display = 'none');
-
-    // Calculate pagination
-    const totalVisible = visibleCards.length;
-    this.totalVisibleItems = totalVisible;
-    const totalPages = Math.ceil(totalVisible / this.itemsPerPage);
-
-    // Reset page if it's beyond range
-    if (this.currentPage > totalPages) {
-      this.currentPage = Math.max(1, totalPages);
-    }
-
-    // Show only cards for current page
-    const startIdx = (this.currentPage - 1) * this.itemsPerPage;
-    const endIdx = startIdx + this.itemsPerPage;
-    const paginatedCards = visibleCards.slice(startIdx, endIdx);
-
-    paginatedCards.forEach(({ card }) => {
-      grid.appendChild(card);
-      card.style.display = '';
-    });
-
-    // Show/hide empty state
-    const emptyState = grid.parentElement?.querySelector('.empty-state');
-    if (emptyState) {
-      emptyState.style.display = totalVisible === 0 ? 'flex' : 'none';
-    }
-
-    root.querySelectorAll('[data-results-count]').forEach(el => {
-      el.textContent = String(totalVisible);
-    });
-    root.querySelectorAll('[data-cart-count]').forEach(el => {
-      el.textContent = String((this.cart.items.length + this.cart.droids.length + this.cart.vehicles.length) || 0);
-    });
-    root.querySelectorAll('[data-action="category-nav"]').forEach(btn => {
-      const isActive = (btn.dataset.category || '') === (categoryFilter || '');
-      btn.classList.toggle('is-active', isActive);
-    });
-    const allBtn = root.querySelector('[data-action="category-nav"][data-category=""]');
-    if (allBtn) {
-      allBtn.classList.toggle('is-active', !categoryFilter);
-    }
-    root.querySelectorAll('[data-action="subcategory-nav"]').forEach(btn => {
-      const sub = btn.dataset.subcategory || '';
-      const isActive = normalizeStoreFilterValue(sub) === normalizeStoreFilterValue(this.currentSubcategory || '');
-      btn.classList.toggle('is-active', isActive);
-      btn.classList.toggle('active', isActive);
-    });
-
-    // Render pagination controls
-    this._renderPaginationControls(root, this.currentPage, totalPages);
-  }
-
-  /**
-   * P2-1: Render pagination controls
-   */
-  _renderPaginationControls(root, currentPage, totalPages) {
-    let paginationContainer = root.querySelector('#pagination-controls');
-    if (!paginationContainer) {
-      const gridContainer = root.querySelector('#products-grid')?.parentElement;
-      if (!gridContainer) return;
-      paginationContainer = document.createElement('div');
-      paginationContainer.id = 'pagination-controls';
-      paginationContainer.style.cssText = 'display: flex; justify-content: center; align-items: center; gap: 10px; padding: 15px; flex-wrap: wrap;';
-      gridContainer.appendChild(paginationContainer);
-    }
-
-    if (totalPages <= 1) {
-      paginationContainer.innerHTML = '';
-      return;
-    }
-
-    paginationContainer.innerHTML = `
-      <button id="prev-page-btn" class="pagination-btn" ${currentPage <= 1 ? 'disabled' : ''}>← ${storeI18n('SWSE.Store.Pagination.Previous')}</button>
-      <span id="page-info" style="font-size: 0.9em; color: #888;">${storeI18n('SWSE.Store.Pagination.PageOf', { current: currentPage, total: totalPages })}</span>
-      <button id="next-page-btn" class="pagination-btn" ${currentPage >= totalPages ? 'disabled' : ''}>${storeI18n('SWSE.Store.Pagination.Next')} →</button>
-    `;
-
-    const prevBtn = paginationContainer.querySelector('#prev-page-btn');
-    const nextBtn = paginationContainer.querySelector('#next-page-btn');
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        if (this.currentPage > 1) {
-          this.currentPage--;
-          this._filterAndSortGrid(root);
-          root.querySelector('#products-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        if (this.currentPage < totalPages) {
-          this.currentPage++;
-          this._filterAndSortGrid(root);
-          root.querySelector('#products-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    }
-  }
-
-
   _buildTechnicalDetails(item, sys, itemType) {
     const details = [];
     const escapeHtml = (value) => String(value ?? '')
@@ -1990,77 +1314,12 @@ export class SWSEStore extends BaseSWSEAppV2 {
     }).join('');
   }
 
-  _getCurrencySymbol() {
-    return this.storeCurrencySymbol || getStoreCurrencySymbol();
-  }
-
-  _renderCartUI() {
-    const rootEl = this.element;
-    if (!rootEl) {return;}
-
-    const subtotal = calculateCartTotal(this.cart);
-    const credits = LedgerService.getCurrentCredits(this.actor);
-    const remaining = credits - subtotal;
-    const count = (this.cart.items.length + this.cart.droids.length + this.cart.vehicles.length) || 0;
-
-    rootEl.querySelectorAll('[data-cart-count]').forEach(el => {
-      el.textContent = String(count);
-    });
-    rootEl.querySelectorAll('[data-cart-total]').forEach(el => {
-      el.textContent = String(subtotal);
-    });
-    rootEl.querySelectorAll('[data-cart-remaining]').forEach(el => {
-      el.textContent = String(Math.max(0, remaining));
-    });
-  }
-
   /**
-   * Animate credit reconciliation after purchase
+   * store-checkout.js awaits this after a purchase. The standalone window's credit counter animation is retired (D1); the Holopad Store
+   * re-renders its own ledger, so there is nothing to animate on the headless model.
    */
-  async animateCreditReconciliation(fromCredits, toCredits, duration = 600) {
-    const rootEl = this.element;
-    if (!rootEl) {return;}
-
-    const remainingEl = rootEl.querySelector('#cart-remaining');
-    if (!remainingEl) {return;}
-
-    const reduceMotion = game.user?.getFlag?.('core', 'reduce-motion') ?? false;
-
-    if (reduceMotion) {
-      // Skip animation, jump to final value
-      remainingEl.textContent = String(Math.max(0, toCredits));
-      return;
-    }
-
-    // Animate from fromCredits to toCredits
-    remainingEl.classList.add('credits-reconciling');
-
-    // Use requestAnimationFrame for smooth animation
-    const startTime = performance.now();
-    const animate = (currentTime) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-
-      // Ease-out curve for natural deceleration
-      const easeProgress = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(fromCredits - (fromCredits - toCredits) * easeProgress);
-
-      remainingEl.textContent = String(Math.max(0, current));
-
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      } else {
-        remainingEl.classList.remove('credits-reconciling');
-        remainingEl.textContent = String(Math.max(0, toCredits));
-      }
-    };
-
-    requestAnimationFrame(animate);
-
-    // Wait for animation to complete
-    return new Promise(resolve => {
-      setTimeout(resolve, duration);
-    });
+  async animateCreditReconciliation(_fromCredits, _toCredits, _duration = 600) {
+    return undefined;
   }
 
 }
