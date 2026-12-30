@@ -15,7 +15,7 @@ import { WeaponRangeProfileResolver } from "/systems/foundryvtt-swse/scripts/ite
 import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js";
 import { getCoreAttackOptionEconomy } from "/systems/foundryvtt-swse/scripts/engine/feats/core-attack-option-action-economy.js";
 import { weaponSupportsAutofire as canonicalWeaponSupportsAutofire } from "/systems/foundryvtt-swse/scripts/engine/combat/weapon-target-gate-classifiers.js";
-import { resolveAttackBonus, getTargetActorFromOptions } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-roll-math.js";
+import { resolveAttackBonus, getTargetActorFromOptions, getFlankingPrevention } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-roll-math.js";
 import { isRangedWeapon as canonicalIsRangedWeapon, isMeleeWeapon as canonicalIsMeleeWeapon } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
 import { buildAttackForms, findAttackForm, attackFormSelection } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/attack-form-options.js";
 import { WeaponRuntimeError } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/errors.js";
@@ -1161,6 +1161,9 @@ export function deriveAttackModalState(actor, weapon, live = {}) {
   const contexts = CombatOptionResolver.getAvailableAttackContexts(actor, weapon, base);
   // an attack inside Double / Triple / Full Attack cannot be a Charge attack (a Charge is a Standard action with one attack): no Charge control
   if (sequence) contexts.charge = false;
+  // Preview only: say why flanking cannot help against a defender with a published CANNOT_BE_FLANKED protection.
+  // The attack engine (resolveAttackBonus) is what withholds the bonus; this adds no number.
+  if (contexts.flanking && getFlankingPrevention(live.target).prevented) contexts.flankingPrevented = true;
   const combatOptions = live.combatOptions ?? {};
   const ctx = { ...base, aim: live.aim === true, charge: live.charge === true, autofire: live.autofire === true, combatOptions, attackOptions: live.attackOptions ?? {} };
   const resolved = CombatOptionResolver.getAttackOptionsWithState(actor, weapon, ctx).filter((o) => !(sequence && (o.requiresCharge === true || getCoreAttackOptionEconomy(o.id)?.economy === 'autoChargeIfMissing'))).map((o) => {
@@ -1194,7 +1197,7 @@ export function contextControlsHtml(contexts = {}, actor = null, previous = {}) 
   return `<h5>Attack Context</h5>
               ${contexts.aim ? `<label class="swse-roll-config-option">${box('aiming', previous.aiming === true)} <span><b>Aim</b><small>No direct attack bonus. Tick only if you have already taken the Aim action (two swift actions) for this attack; ticking declares it and does not spend or verify it. Otherwise selecting an Aim-dependent option (Careful Shot, Deadeye) makes the roll spend Aim for you.</small></span></label>` : ''}
               ${contexts.charge ? `<label class="swse-roll-config-option">${box('charging', previous.charging === true)} <span><b>Charging</b><small>${_chargingLabel(actor)} Tick only if this attack ends a charge you have already made; ticking declares it and does not spend the Charge action. Selecting a Charge-dependent option makes the roll spend it for you.</small></span></label>` : ''}
-              ${contexts.flanking ? `<label class="swse-roll-config-option">${box('flanking', previous.flanking === true)} <span><b>Flanking</b><small>+2 melee attack when applicable.</small></span></label>` : ''}`;
+              ${contexts.flanking ? `<label class="swse-roll-config-option">${box('flanking', previous.flanking === true)} <span><b>Flanking</b><small>+2 melee attack when applicable.${contexts.flankingPrevented ? ' The selected target cannot be flanked, so no flanking bonus will apply.' : ''}</small></span></label>` : ''}`;
 }
 
 /**

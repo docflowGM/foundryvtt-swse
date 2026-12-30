@@ -558,8 +558,7 @@ export class ConfirmStep extends ProgressionStepPlugin {
   }
 
   /**
-   * Enter store.
-   * Returns a promise that resolves when store is closed.
+   * Enter store: opens the Holopad Store for the actor. Does not wait for it to close.
    */
   async enterStore(actor, shell = null) {
     // Galactic Profile sessions keep equipment/credits as draft-only plan state; the actor-backed store stays closed.
@@ -567,39 +566,17 @@ export class ConfirmStep extends ProgressionStepPlugin {
       globalThis.ui?.notifications?.info?.('This Galactic Profile already includes its starting equipment and credits. Shopping opens after the character is created.');
       return null;
     }
-    const { SWSEStore } = await import('../../../apps/store/store-main.js');
     this._storeVisited = true;
-
-    return new Promise(resolve => {
-      let settled = false;
-      const settle = async () => {
-        if (settled) return;
-        settled = true;
-        if (shell?.render) {
-          shell.requestRender({ preserveScroll: true, reason: 'confirm-step:settle' });
-        }
-        resolve();
-      };
-
-      SWSEStore.open(actor, {
-        closeAfterCheckout: true,
-        onCheckoutComplete: async ({ actor: updatedActor }) => {
-          if (updatedActor) {
-            actor = updatedActor;
-          }
-        },
-        onClose: async ({ actor: updatedActor, checkoutCompleted }) => {
-          this._storeVisited = true;
-          if (updatedActor) {
-            actor = updatedActor;
-          }
-          await settle();
-        }
-      }).catch(err => {
-        swseLogger.error('[ConfirmStep.enterStore] Failed to open store', err);
-        settle();
-      });
-    });
+    // The Holopad Store (the one Store; the standalone window is retired) opens on the character's own shell. It has no close callback, so
+    // this does not wait for it: purchases land on the actor through the normal checkout and the actor-sync render shows them here.
+    const { openStoreForActor } = await import('../../../ui/shell/store-launcher.js');
+    try {
+      await openStoreForActor(actor, { routeOptions: { entryOrigin: 'progression-confirm' } });
+    } catch (err) {
+      swseLogger.error('[ConfirmStep.enterStore] Failed to open store', err);
+    }
+    if (shell?.render) shell.requestRender({ preserveScroll: true, reason: 'confirm-step:store-opened' });
+    return null;
   }
 
   /**
