@@ -1,6 +1,6 @@
 /**
  * The vehicle sheet's two ammunition shortcuts -- the Combat tab's Buy Ammunition button and a Buy Ammo button on every finite-ammunition weapon card --
- * both open the SAME existing SWSE Store in its vehicle-ammunition context. The global button lists everything this vehicle's launchers use; the weapon button
+ * both open the SAME Holopad Store in its vehicle-ammunition view. The global button lists everything this vehicle's launchers use; the weapon button
  * opens it with that launcher's ammunition already selected (the player still confirms the quantity, total and payment source). Weapons with unlimited ammunition
  * get no button; an unresolved price is a disabled state, never an invented one.
  */
@@ -29,7 +29,7 @@ export function resolvePayerActor(vehicle, game = globalThis.game) {
 }
 
 /** Open the store for this vehicle (optionally preselecting a launcher). @returns {Promise<object|null>} the store app, or null with a notice */
-export async function openVehicleAmmunitionStore(vehicle, { launcherKey = null, mode = 'ammunition', game = globalThis.game, notify = globalThis.ui?.notifications, store = null, choosePayer = null } = {}) {
+export async function openVehicleAmmunitionStore(vehicle, { launcherKey = null, mode = 'ammunition', game = globalThis.game, notify = globalThis.ui?.notifications, launch = null, choosePayer = null } = {}) {
   let payer = resolvePayerActor(vehicle, game);
   if (!payer && game?.user?.isGM === true) {
     // a GM with no resolved owner picks among the vehicle's RECORDED owners explicitly; nobody is debited by default
@@ -37,6 +37,7 @@ export async function openVehicleAmmunitionStore(vehicle, { launcherKey = null, 
     payer = owners.length === 1 ? owners[0] : (owners.length > 1 && choosePayer ? await choosePayer(owners) : null);
   }
   if (!payer) { notify?.warn?.('No purchasing character is resolved for this vehicle: record an owner for it (or ask the GM).'); return null; }
-  const Store = store ?? (await import("/systems/foundryvtt-swse/scripts/apps/store/store-main.js")).SWSEStore;
-  return Store.open(payer, { entryOrigin: 'vehicle-sheet-ammunition', vehicleAmmunition: { vehicleId: vehicle.id, launcherKey, mode }, closeAfterCheckout: false, onCheckoutComplete: () => { try { vehicle.sheet?.render?.(); } catch (_e) { /* ignore */ } } });
+  // The one Holopad Store, in its vehicle-ammunition view (the existing purchase workflow; no second store).
+  const open = launch ?? (await import("/systems/foundryvtt-swse/scripts/ui/shell/store-launcher.js")).openStoreForActor;
+  return open(payer, { routeOptions: { entryOrigin: 'vehicle-sheet-ammunition', vehicleAmmunition: { vehicleId: vehicle.id, launcherKey, mode } } });
 }

@@ -1,0 +1,8 @@
+{{!-- GM browse-only Holopad Store window: hosts the existing store surface partial (no second Store). --}}
+<section class="swse-gm-store-browse__body">
+  {{#if denied}}
+    <p class="swse-gm-store-browse__denied">Only a GM can browse the store without a purchasing character.</p>
+  {{else}}
+    {{> "systems/foundryvtt-swse/templates/shell/partials/surface-store.hbs" vm=vm}}
+  {{/if}}
+</section>
