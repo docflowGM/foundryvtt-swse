@@ -149,7 +149,7 @@ export async function applyOperation(ctx, op) {
     const n = state.seq + 1;
     const slotRecord = { schema: CHAIN_SCHEMA_VERSION, type: 'slot', actorId: op.actorId, pool: op.pool, n, operationId: op.operationId, kind: op.kind,
       requested: outcome.requested, applied: outcome.applied, shortfall: outcome.shortfall, before: state.balance, after: outcome.after,
-      ...(drift ? { drift } : {}), requester: op.requester, executor: op.executor, linksTo: op.linksTo ?? null, createdAt: ctx.now() };
+      ...(drift ? { drift } : {}), requester: op.requester, executor: op.executor, linksTo: op.linksTo ?? null, audit: op.audit ?? null, createdAt: ctx.now() };
     if (!(await ctx.fence())) return { status: STATUS.STALE_EXECUTOR, operationId: op.operationId };
     const slotMade = await ctx.docs.create(await slotDocId(op.actorId, op.pool, n), slotRecord);
     if (slotMade.created) { mine = slotRecord; break; }
