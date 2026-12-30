@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `08ade656d8155c74efbb8c2fe91ca11f67a6ed9143b22b40672439cb567843e7`
-- Tracked files: **9050**; directories: **694**; graph nodes: **8819**; graph edges: **32343**
+- Source tree digest: `b4d8d74d67bd475e76d9882eb7043a7fe02d6a7fdc4d944e2894c22296172b4e`
+- Tracked files: **9047**; directories: **694**; graph nodes: **8816**; graph edges: **32296**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,13 +9,13 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2289 |
+| `scripts` | 2288 |
 | `docs` | 1755 |
 | `tests` | 1438 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
-| `templates` | 516 |
+| `templates` | 514 |
 | `styles` | 212 |
 | `packs` | 77 |
 | `lang` | 25 |
@@ -48,7 +48,7 @@
 | not-in-census | 231 |
 | actor-core | 228 |
 | galactic-profiles | 212 |
-| store-economy | 205 |
+| store-economy | 202 |
 | documentation | 192 |
 | games | 186 |
 | customization | 181 |
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2289)
+scripts/  (2288)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -218,7 +218,7 @@ scripts/  (2289)
   applications/  (5)
     lightsaber/  (4)
     vehicle/  (1)
-  apps/  (241)
+  apps/  (240)
     allies/  (1)
     base/  (3)
     choices/  (1)
@@ -231,7 +231,7 @@ scripts/  (2289)
     mentor/  (2)
     mentor-notes/  (1)
     progression-framework/  (169)
-    store/  (13)
+    store/  (12)
     talent-tree-workbench/  (8)
   assets/  (1)
   audit/  (2)
@@ -424,7 +424,7 @@ styles/  (212)
   themes/  (7)
   ui/  (9)
   utils/  (3)
-templates/  (516)
+templates/  (514)
   actors/  (211)
     character/  (125)
     droid/  (35)
@@ -435,7 +435,7 @@ templates/  (516)
     droid/  (1)
     lightsaber/  (2)
     vehicle/  (1)
-  apps/  (173)
+  apps/  (171)
     allies/  (1)
     choices/  (1)
     custom-roll/  (1)
@@ -447,7 +447,7 @@ templates/  (516)
     house-rules/  (1)
     houserules/  (9)
     progression-framework/  (73)
-    store/  (3)
+    store/  (1)
     upgrade/  (4)
   chat/  (10)
   components/  (9)
