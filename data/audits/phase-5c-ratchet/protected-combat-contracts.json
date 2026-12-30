@@ -79,12 +79,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-roll-math.js",
-      "sha256": "55fdf0a7e4b51d0a0e020d55d5e35b2651dde2fabc9c42262ec73b3777798376",
-      "approvalRef": "P5C-RATCHET-AMEND-38",
-      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
-      "reason": "getFlankingPrevention() reads RULES.CANNOT_BE_FLANKED from the canonical rule snapshot; resolveAttackBonus() withholds FLANKING-typed situational contributions for a protected defender and records them in the ledger as suppressed. No other attack arithmetic changes.",
-      "previousSha256": "25ac32ede88795e46834b38d0c11fdc4e5acb143cfa0c5045d10403c62dee86b",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
+      "sha256": "3f221e5f00b918c95e7102fdb5d2af2fa14b1e1fe72d399f55bfb3205aa21b24",
+      "approvalRef": "P5C-RATCHET-AMEND-37",
+      "approvedBy": "project owner (flanking decisions 1-3 and GM-declaration confirmation approved 2026-12-30; code-owner review and label pending)",
+      "reason": "resolveAttackBonus() asks the resolver per attack: a declared FLANKING contribution applies only when CONFIRMED; otherwise it is withheld and ledgered with the reason, and the state is returned in flags.flanking. Replaces AMEND-38 prevention-only filter.",
+      "previousSha256": "55fdf0a7e4b51d0a0e020d55d5e35b2651dde2fabc9c42262ec73b3777798376",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-38"
     },
     {
       "path": "scripts/engine/combat/damage-packet-builder.js",
@@ -196,10 +196,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-option-resolver.js",
-      "sha256": "d600c86a8a2bde22923e9bf412c22724204113bf87df3059eaf687694e20c987",
-      "approvalRef": "P5C-RATCHET-AMEND-11",
-      "approvedBy": "project owner (weapon-proficiency gate authorization 2026-12-14, Sport Hunter / F08-PRQ-001)",
-      "reason": "Declarative gate requiresProficientWeapon consumed by ruleAppliesToWeapon (optional trailing actor argument, passed at all 14 call sites) and optionAllowedForWeapon, through the one shared predicate. Rules without the field are unchanged."
+      "sha256": "71b8a17d2a7a5c92bcf182b6053ef260d906223d0fe1db2e107f15fd145d33cf",
+      "approvalRef": "P5C-RATCHET-AMEND-37",
+      "approvedBy": "project owner (flanking decisions 1-3 and GM-declaration confirmation approved 2026-12-30; code-owner review and label pending)",
+      "reason": "resolveFlankingState(): one pure resolver of a single attack's flanking state (not declared, ineligible, prevented, confirmed by an authenticated GM user, awaiting GM with no confirmation path). Imports ResolutionContext and RULES only; no attack arithmetic changes.",
+      "previousSha256": "d600c86a8a2bde22923e9bf412c22724204113bf87df3059eaf687694e20c987",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-11"
     },
     {
       "path": "scripts/engine/combat/weapon-target-gate-classifiers.js",
@@ -375,12 +377,12 @@
     },
     {
       "path": "scripts/rolls/roll-config.js",
-      "sha256": "74fc1a28a3a5d2bd0256bf952193f1f6c3af14e80c4add3724aedc8c1a0f5993",
+      "sha256": "956c8e586dd1332ba63850e8ccc91a85ccc1084952ffbaac81eba1c572396dab",
       "approvalRef": "P5C-RATCHET-AMEND-36",
       "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
       "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "a296674e9ae9fae2c9980ca0e3b7ac7f9b22da1f66b7173b4fd21eb26341f9ab",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-38"
+      "previousSha256": "8264650bd09fbcb810b3b137fa82538f88e8ffe25fbcfd40af788c473bf91472",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-37"
     },
     {
       "path": "scripts/actors/derived/defense-calculator.js",
@@ -393,12 +395,12 @@
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "9a5ee2e88b11c663104ed9e329bca828f0d6d848ca6925038e680bb20774f3a3",
+      "sha256": "c5cf767ba5294c85e386625282819d9f5382feabb84e2749007a0d4c2a5cda91",
       "approvalRef": "P5C-RATCHET-AMEND-36",
       "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
       "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-21"
+      "previousSha256": "c0ce4756e45658a9d7bb4fbc5121315720a55427d6fa9122e9edd1bb0f662b31",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-37"
     },
     {
       "path": "scripts/engine/combat/combat-stat-rules.js",

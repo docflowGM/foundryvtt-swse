@@ -175,7 +175,11 @@ export async function computeFinalAttackComposition(actor, weapon, rollOptions =
   // situationalContributions at all, so a vehicle gunner attack's Charge/
   // Flanking contributions must still be resolved and added here, exactly
   // as before this round.
-  const situationalContributions = Array.isArray(rollOptions.situationalContributions) ? rollOptions.situationalContributions : [];
+  const declaredSituationalContributions = Array.isArray(rollOptions.situationalContributions) ? rollOptions.situationalContributions : [];
+  // Flanking is a character-scale melee condition; a vehicle or starship attack never takes it (CombatOptionResolver.resolveFlankingState).
+  const situationalContributions = isVehicleAttack
+    ? declaredSituationalContributions.filter((mod) => mod?.type !== ModifierType.FLANKING)
+    : declaredSituationalContributions;
   const situationalDetail = isVehicleAttack
     ? ModifierUtils.getModifierDetail(situationalContributions, 'global.attack')
     : { total: 0, applied: [], breakdown: [] };

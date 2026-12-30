@@ -4527,7 +4527,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-F2",
    "reviewPriority": "NORMAL",
-   "disposition": "INTEGRATE",
+   "disposition": "ACTIVE_CURRENT_AUTHORITY",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -4537,17 +4537,16 @@
    ],
    "review": {
     "purpose": "Equipment executor lease (WP3-B). Exactly one GM client should execute player-originated equipment requests. The lease names that client: { userId, sessionId, epoch, expiresAt }. A GM claims it when it is free or expired, renews it while it",
-    "consumersAndRegistrations": "live importers: 0; tests: 1; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C020 (3 modules)",
-    "v2Equivalent": "none identified; imported only by tests (and tools), never by a runtime module",
-    "uniqueBehaviorOrData": "implemented and offline-tested but unwired; wiring or superseding it is a product decision",
-    "supportingEvidence": "rule R-TESTED-UNWIRED-FEATURE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "requires owner decision before any change"
+    "consumersAndRegistrations": "live importers: 0; tests: 1; tools: 0; runtime string refs: 1; hooks: 0; globals: 0; settings registered: 0; component C020 (3 modules)",
+    "v2Equivalent": "reachable at runtime: from index.js through imports, or through a literal import() in a runtime template (e.g. progression-shell.hbs imports progression-rail-resizer.js inline)",
+    "uniqueBehaviorOrData": "live code; the census marked it string-referenced-only because it does not follow template inline imports",
+    "supportingEvidence": "rule R-ACTIVE-AUTHORITY; static reachability from index.js: LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-TESTED-UNWIRED-FEATURE",
-   "dispositionConfidence": "LOW",
-   "ownerDecisionRequired": true,
-   "executionAuthorized": false,
-   "ownerQuestion": "Is this feature intended to ship (wire it) or superseded (name the V2 equivalent)? Retain until answered."
+   "dispositionRule": "R-ACTIVE-AUTHORITY",
+   "dispositionConfidence": "HIGH",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/engine/equipment/equipment-player-request-route.js",
@@ -19516,9 +19515,9 @@
   }
  ],
  "reviewSummary": {
-  "ACTIVE_CURRENT_AUTHORITY": 3,
+  "ACTIVE_CURRENT_AUTHORITY": 4,
   "HOLD_FOR_RULES_REVIEW": 220,
-  "INTEGRATE": 125,
+  "INTEGRATE": 124,
   "REPLACE": 34,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 72,
   "RETIRE": 21
