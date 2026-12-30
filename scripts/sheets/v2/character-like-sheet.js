@@ -1,5 +1,6 @@
 import { getDragEventData } from '/systems/foundryvtt-swse/scripts/utils/drag-data.js';
 import { getResetStatus } from '/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/character-reset-service.js';
+import { isResponsibleGM } from '/systems/foundryvtt-swse/scripts/utils/responsible-gm.js';
 import { TransactionEngine } from '/systems/foundryvtt-swse/scripts/engine/store/transaction-engine.js';
 import { activateCombatTab } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-tab-ui.js";
 import { activateEquipmentWorkspace, EQW_DRAG_TYPE } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/equipment-workspace-ui.js";
@@ -2174,7 +2175,7 @@ const forcePoints = [];
       // Phase 9: Tier-aware help system context
       helpLevel: this._helpLevel,
       helpLevelLabel: HelpModeManager.getHelpLevelLabel(this._helpLevel),
-      characterReset: (() => { const st = getResetStatus(this.actor); const on = game.settings?.get?.('foundryvtt-swse', 'characterResetEnabled') === true; const can = !!(game.user?.isGM || this.actor?.isOwner); return { canRequest: on && can && !st.pending, pending: st.pending && can, pendingState: st.state }; })(),
+      characterReset: (() => { const st = getResetStatus(this.actor); const on = game.settings?.get?.('foundryvtt-swse', 'characterResetEnabled') === true; const can = !!(game.user?.isGM || this.actor?.isOwner); const gmRecover = isResponsibleGM(game.user); return { canRequest: on && can && !st.pending, pending: st.pending && gmRecover, pendingOwnerNotice: st.pending && can && !gmRecover, pendingState: st.state }; })(),
       helpLevelDescription: HelpModeManager.getHelpLevelDescription(this._helpLevel),
       // ═════════════════════════════════════════════════════════════════
       // PHASE 11: THEME & MOTION CONTROL CONTEXT

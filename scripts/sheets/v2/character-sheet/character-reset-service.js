@@ -12,7 +12,10 @@
  *  4. Every forward step and every restore step is STATE-BASED and drift-aware. A document that changed since the
  *     snapshot (a concurrent edit) is skipped and reported as a conflict, never overwritten.
  *  5. If any step fails the journal stays (state PREPARED or PENDING). A retry resumes from the journal; it never takes
- *     a second snapshot, so a retry cannot compound damage. The owner or a GM can then `resume` or `restore`.
+ *     a second snapshot, so a retry cannot compound damage. A GM on the active GM client can then `resume` or `restore`
+ *     (owners cannot: the lock is process-local, so owner + GM recovery would race; no compare-and-swap exists).
+ *  6. Before every mutating batch and before every journal write the LIVE journal is re-read; if it is gone or its operationId
+ *     changed (another client finished, restored or restarted), this pass aborts with SUPERSEDED and mutates nothing more.
  *
  * Deliberately NOT owned by Reset: system.credits and system.xp (WP-23 settlement authority owns them),
  * identity and ownership. Every write goes through ActorEngine (no direct document write here).
@@ -28,8 +31,10 @@ export const RESET_STATE = Object.freeze({ PREPARED: 'PREPARED', PENDING: 'PENDI
 export const RESET_STATUS = Object.freeze({
   DISABLED: 'DISABLED', FORBIDDEN: 'FORBIDDEN', CANCELLED: 'CANCELLED', IN_PROGRESS: 'IN_PROGRESS',
   PENDING_EXISTS: 'PENDING_EXISTS', COMPLETE: 'COMPLETE', PENDING: 'PENDING', RESTORED: 'RESTORED',
-  NOTHING_PENDING: 'NOTHING_PENDING', UNAVAILABLE: 'UNAVAILABLE', INVALID: 'INVALID'
+  NOTHING_PENDING: 'NOTHING_PENDING', UNAVAILABLE: 'UNAVAILABLE', INVALID: 'INVALID', SUPERSEDED: 'SUPERSEDED'
 });
+/** Options flag on restore createEmbeddedDocuments; follower, talent-effects, force-power and starship createItem handlers return early on it. */
+export const RESET_RESTORE_GUARD_KEY = 'character-reset-restore';
 
 /** Scalar/array fields Reset returns to a blank value (leaf paths only; strict-mode safe). Credits and XP are excluded on purpose. */
 export const RESET_SCALAR_TARGETS = Object.freeze({
@@ -125,6 +130,10 @@ async function resolveDeps(deps = {}) {
   out.newId ??= () => globalThis.foundry?.utils?.randomID?.(16) ?? `reset-${Date.now()}-${Math.floor(Math.random() * 1e9)}`;
   out.now ??= () => Date.now();
   out.canManage ??= (actor, user) => !!(user?.isGM || actor?.testUserPermission?.(user, 'OWNER'));
+  if (!out.canRecover) {
+    const { isResponsibleGM } = await import('/systems/foundryvtt-swse/scripts/utils/responsible-gm.js');
+    out.canRecover = (_actor, user) => isResponsibleGM(user);
+  }
   return out;
 }
 
@@ -143,6 +152,16 @@ export function getResetStatus(actor) {
   };
 }
 
+class SupersededError extends Error {}
+
+/** Re-read the LIVE journal: it must still exist with the same operationId, else another client has superseded this pass. */
+function assertLive(actor, journal) {
+  const live = readJournal(actor);
+  if (!live || live.operationId !== journal.operationId) throw new SupersededError('journal superseded by another client');
+  return live;
+}
+const supersededResult = (journal) => ({ status: RESET_STATUS.SUPERSEDED, operationId: journal.operationId });
+
 async function journalWrite(engine, actor, journal) {
   await engine.updateActorFlags(actor, RESET_SCOPE, RESET_JOURNAL_KEY, journal, { recalc: false, source: 'character-reset-journal' });
 }
@@ -153,20 +172,27 @@ async function runForward(actor, journal, d) {
   const conflicts = [];
   const snapById = new Map(journal.items.map((it) => [itemId(it), it]));
 
-  // Items: only ids that were in the snapshot, only if unchanged since the snapshot.
-  const present = new Map(itemList(actor).map((i) => [i.id, i]));
-  const toDelete = [];
-  for (const [id, snap] of snapById) {
-    const cur = present.get(id);
-    if (!cur) continue;
-    if (same(itemSource(cur), snap)) toDelete.push({ id, type: snap.type });
-    else conflicts.push({ kind: 'item-changed', id, name: snap.name });
-  }
+  // Items: only ids that were in the snapshot, only if unchanged since the snapshot. The live journal is re-checked and the
+  // present items re-read immediately before each batch (a stale resume must never delete inventory another client restored).
   // Locked Force powers refuse deletion while their granting feat still exists, so powers go in a second batch.
-  const first = toDelete.filter((x) => x.type !== 'force-power').map((x) => x.id);
-  const second = toDelete.filter((x) => x.type === 'force-power').map((x) => x.id);
+  const batch = (isPower) => {
+    const present = new Map(itemList(actor).map((i) => [i.id, i]));
+    const ids = [];
+    for (const [id, snap] of snapById) {
+      if ((snap.type === 'force-power') !== isPower) continue;
+      const cur = present.get(id);
+      if (!cur) continue;
+      if (same(itemSource(cur), snap)) ids.push(id);
+      else if (!conflicts.some((c) => c.id === id)) conflicts.push({ kind: 'item-changed', id, name: snap.name });
+    }
+    return ids;
+  };
   journal.step = 'items';
+  assertLive(actor, journal);
+  const first = batch(false);
   if (first.length) await engine.deleteEmbeddedDocuments(actor, 'Item', first, { source: 'character-reset' });
+  assertLive(actor, journal);
+  const second = batch(true);
   if (second.length) await engine.deleteEmbeddedDocuments(actor, 'Item', second, { source: 'character-reset' });
 
   // Fields: only owned paths, only if still at the snapshot value (or already blank).
@@ -179,8 +205,10 @@ async function runForward(actor, journal, d) {
     else conflicts.push({ kind: 'field-changed', path: e.path });
   }
   journal.step = 'fields';
+  assertLive(actor, journal);
   if (Object.keys(payload).length) await engine.updateActor(actor, payload, { source: 'character-reset' });
   journal.step = 'hp';
+  assertLive(actor, journal);
   await engine.recomputeHP(actor, { source: 'character-reset-hp' });
 
   // Verify against the real document state, never the promise results.
@@ -196,6 +224,9 @@ async function runForward(actor, journal, d) {
 async function runRestore(actor, journal, d) {
   const { engine } = d;
   const conflicts = [];
+  const idsBefore = new Set(itemList(actor).map((i) => i.id));
+  journal.step = 'restore-items';
+  assertLive(actor, journal);
   const present = new Map(itemList(actor).map((i) => [i.id, i]));
   const toCreate = [];
   for (const snap of journal.items) {
@@ -203,8 +234,21 @@ async function runRestore(actor, journal, d) {
     if (!cur) toCreate.push(clone(snap));
     else if (!same(itemSource(cur), snap)) conflicts.push({ kind: 'item-changed', id: itemId(snap), name: snap.name });
   }
-  journal.step = 'restore-items';
-  if (toCreate.length) await engine.createEmbeddedDocuments(actor, 'Item', toCreate, { source: 'character-reset-restore', keepId: true });
+  const createOpts = { source: 'character-reset-restore', keepId: true, meta: { guardKey: RESET_RESTORE_GUARD_KEY } };
+  if (toCreate.length) {
+    try {
+      await engine.createEmbeddedDocuments(actor, 'Item', toCreate, createOpts);
+    } catch (error) {
+      // Another client restored the same ids first: "already exists" for a journaled id is success. Create only what is still missing.
+      if (!/already exist|duplicate/i.test(String(error?.message ?? error))) throw error;
+      const have = new Set(itemList(actor).map((i) => i.id));
+      const missingNow = toCreate.filter((x) => !have.has(itemId(x)));
+      if (missingNow.length) {
+        assertLive(actor, journal);
+        await engine.createEmbeddedDocuments(actor, 'Item', missingNow, createOpts);
+      }
+    }
+  }
 
   const src = sourceOf(actor);
   const payload = {};
@@ -215,8 +259,10 @@ async function runRestore(actor, journal, d) {
     else conflicts.push({ kind: 'field-changed', path: e.path });
   }
   journal.step = 'restore-fields';
+  assertLive(actor, journal);
   if (Object.keys(payload).length) await engine.updateActor(actor, payload, { source: 'character-reset-restore' });
   journal.step = 'restore-hp';
+  assertLive(actor, journal);
   await engine.recomputeHP(actor, { source: 'character-reset-restore-hp' });
 
   const nowIds = new Set(itemList(actor).map((i) => i.id));
@@ -225,11 +271,19 @@ async function runRestore(actor, journal, d) {
   const fieldsLeft = journal.fields
     .filter((e) => matches(getPath(srcNow, e.path), blankState(e)) && !matches(getPath(srcNow, e.path), isAbsent(e.previous) ? { __absent: true } : e.previous))
     .map((e) => ({ kind: 'field-not-restored', path: e.path }));
+  // Post-restore check: items that exist now, are not in the journal and were not there before restore were created by a hook
+  // (follower, talent-effects, force-power, starship) despite the restore guard. Reported, never deleted.
+  const journaled = new Set(journal.items.map(itemId));
+  journal.hookCreated = itemList(actor).filter((i) => !journaled.has(i.id) && !idsBefore.has(i.id)).map((i) => {
+    const dup = journal.items.some((s) => s.type === i.type && s.name === i.name);
+    return { id: i.id, name: i.name, type: i.type, duplicatesJournaledItem: dup };
+  });
   return [...conflicts, ...missing, ...fieldsLeft];
 }
 
 async function recordFailure(engine, actor, journal, error) {
   try {
+    assertLive(actor, journal); // never recreate a journal another client cleared or replaced
     await journalWrite(engine, actor, { ...journal, state: RESET_STATE.PENDING, error: String(error?.message ?? error), failedAt: Date.now() });
   } catch (_e) {
     // The journal written before the first deletion already marks the actor pending (any non-COMPLETE state is pending).
@@ -249,16 +303,19 @@ async function finishForward(actor, journal, d) {
   try {
     unresolved = await runForward(actor, journal, d);
   } catch (error) {
+    if (error instanceof SupersededError) return supersededResult(journal);
     await recordFailure(engine, actor, journal, error);
     return { status: RESET_STATUS.PENDING, operationId: journal.operationId, step: journal.step, error: String(error?.message ?? error) };
   }
   try {
+    assertLive(actor, journal);
     if (unresolved.length) {
       await journalWrite(engine, actor, { ...journal, state: RESET_STATE.PENDING, conflicts: unresolved, error: 'conflicts' });
       return { status: RESET_STATUS.PENDING, operationId: journal.operationId, conflicts: unresolved };
     }
     await journalWrite(engine, actor, { ...journal, state: RESET_STATE.COMPLETE, step: 'done', conflicts: [], error: null, completedAt: d.now() });
   } catch (error) {
+    if (error instanceof SupersededError) return supersededResult(journal);
     await recordFailure(engine, actor, journal, error);
     return { status: RESET_STATUS.PENDING, operationId: journal.operationId, step: 'journal-complete', error: String(error?.message ?? error) };
   }
@@ -303,7 +360,8 @@ export async function requestReset(actor, { user, confirmed = false, deps } = {}
 
 /**
  * Reconcile a pending reset. decision: 'resume' (finish the reset from the journal) or 'restore' (put back what Reset removed).
- * Allowed for a GM or an owner of the actor.
+ * Allowed only for a GM on the active GM client (`canRecover`, default isResponsibleGM): owner + GM recovery races
+ * without a real lock. Owners keep the Reset REQUEST (default OFF) but cannot resume or restore.
  */
 export async function reconcileReset(actor, { decision, user, deps } = {}) {
   const d0 = deps ?? {};
@@ -312,7 +370,7 @@ export async function reconcileReset(actor, { decision, user, deps } = {}) {
   void isEnabled;
   if (!actor) return { status: RESET_STATUS.INVALID };
   const d = await resolveDeps(d0);
-  if (!d.canManage(actor, user)) return { status: RESET_STATUS.FORBIDDEN };
+  if (!d.canRecover(actor, user)) return { status: RESET_STATUS.FORBIDDEN };
   return withLock(actor, async () => {
     const journal = clone(readJournal(actor));
     if (!journal || (journal.state === RESET_STATE.COMPLETE && decision === 'resume')) return { status: RESET_STATUS.NOTHING_PENDING };
@@ -322,20 +380,25 @@ export async function reconcileReset(actor, { decision, user, deps } = {}) {
       try {
         unresolved = await runRestore(actor, journal, d);
       } catch (error) {
+        if (error instanceof SupersededError) return supersededResult(journal);
         await recordFailure(d.engine, actor, journal, error);
         return { status: RESET_STATUS.PENDING, operationId: journal.operationId, step: journal.step, error: String(error?.message ?? error) };
       }
+      const hookCreated = journal.hookCreated ?? [];
       try {
+        assertLive(actor, journal);
         if (unresolved.length) {
           await journalWrite(d.engine, actor, { ...journal, state: RESET_STATE.PENDING, conflicts: unresolved, error: 'restore-conflicts' });
-          return { status: RESET_STATUS.PENDING, operationId: journal.operationId, conflicts: unresolved };
+          return { status: RESET_STATUS.PENDING, operationId: journal.operationId, conflicts: unresolved, hookCreated };
         }
+        // A clean restore ALWAYS clears the journal (a stale PENDING journal over restored inventory would make Resume delete it again).
         await d.engine.unsetActorFlag(actor, RESET_SCOPE, RESET_JOURNAL_KEY, { recalc: false });
       } catch (error) {
+        if (error instanceof SupersededError) return supersededResult(journal);
         await recordFailure(d.engine, actor, journal, error);
         return { status: RESET_STATUS.PENDING, operationId: journal.operationId, step: 'journal-clear', error: String(error?.message ?? error) };
       }
-      return { status: RESET_STATUS.RESTORED, operationId: journal.operationId };
+      return { status: RESET_STATUS.RESTORED, operationId: journal.operationId, hookCreated };
     }
     return { status: RESET_STATUS.INVALID };
   });

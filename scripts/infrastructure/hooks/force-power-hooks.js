@@ -26,6 +26,7 @@ function isProgressionManagedForceMutation(itemOrActor, options = {}) {
     || options?.meta?.skipForcePowerHook === true;
 
   if (suppress) return true;
+  if (guardKey === 'character-reset-restore') return true; // FC-143: restore re-creates journaled items
   if (guardKey.includes('force-power-grant')) return true;
   if (source.includes('progressionfinalizer')
       || source.includes('actoreengine.applyprogression')

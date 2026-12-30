@@ -66,7 +66,7 @@ ok(`failure injected at each of ${totalCalls} mutation boundaries: untouched or 
 for (let k = 2; k <= totalCalls; k++) {
   const a = makeActor();
   await requestReset(a, { user: OWNER, confirmed: true, deps: deps(makeEngine(a, { failAt: k, veto: (act, i) => i.type === 'force-power' && act._items.has('i1') })) });
-  const r = await reconcileReset(a, { decision: 'resume', user: OWNER, deps: deps(makeEngine(a, { veto: (act, i) => i.type === 'force-power' && act._items.has('i1') })) });
+  const r = await reconcileReset(a, { decision: 'resume', user: GM, deps: deps(makeEngine(a, { veto: (act, i) => i.type === 'force-power' && act._items.has('i1') })) });
   assert.equal(r.status, S.COMPLETE, `k=${k} ${JSON.stringify(r)}`); assert.ok(BLANK(a)); assert.equal(a._source.system.credits, 777);
 }
 ok('resume after a failure at every boundary completes the reset (retries resume, never compound)');
@@ -115,7 +115,7 @@ ok('failure at every restore boundary is retryable and never duplicates or loses
   const a = makeActor(); const e = makeEngine(a, { onCall: async () => { await new Promise((r) => setTimeout(r, 5)); } });
   const [r1, r2] = await Promise.all([requestReset(a, { user: OWNER, confirmed: true, deps: deps(e) }), requestReset(a, { user: OWNER, confirmed: true, deps: deps(e) })]);
   assert.deepEqual([r1.status, r2.status].sort(), [S.COMPLETE, S.IN_PROGRESS].sort());
-  const done = await reconcileReset(a, { decision: 'resume', user: OWNER, deps: deps(makeEngine(a)) });
+  const done = await reconcileReset(a, { decision: 'resume', user: GM, deps: deps(makeEngine(a)) });
   assert.equal(done.status, S.NOTHING_PENDING);
   assert.equal((await reconcileReset(a, { decision: 'restore', user: STRANGER, deps: deps(makeEngine(a)) })).status, S.FORBIDDEN);
   // a second legitimate reset after a COMPLETE one replaces the record and works

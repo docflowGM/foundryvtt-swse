@@ -64,6 +64,6 @@ export const GM = { id: 'gm', isGM: true };
 export const STRANGER = { id: 'u9', isGM: false };
 export const deps = (engine, extra = {}) => ({
   engine, isEnabled: () => true, getModel: () => MODEL, newId: (() => { let i = 0; return () => `op${++i}`; })(), now: () => 1,
-  canManage: (actor, user) => !!(user?.isGM || user?.id === 'u1'), ...extra
+  canManage: (actor, user) => !!(user?.isGM || user?.id === 'u1'), canRecover: (actor, user) => user?.isGM === true, ...extra
 });
 export const snapshotAll = (actor) => clone({ src: actor._source, items: actor.items.map((i) => i.toObject()), name: actor.name, img: actor.img, ownership: actor.ownership, folder: actor.folder, proto: actor.prototypeToken });

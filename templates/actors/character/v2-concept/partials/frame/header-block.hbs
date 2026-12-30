@@ -92,6 +92,7 @@
         <button type="button" data-action="reconcile-character-reset" data-decision="resume" class="swse-concept-btn swse-concept-btn--alert" title="A character reset was interrupted. Finish it.">Finish interrupted reset</button>
         <button type="button" data-action="reconcile-character-reset" data-decision="restore" class="swse-concept-btn swse-concept-btn--alert" title="A character reset was interrupted. Put back what it removed.">Undo interrupted reset</button>
       {{/if}}
+      {{#if characterReset.pendingOwnerNotice}}<span class="swse-concept-btn swse-concept-btn--alert" title="A character reset was interrupted. Ask the GM to finish or undo it from the GM client.">Reset interrupted: ask the GM</span>{{/if}}
     </div>
   </div>
 
