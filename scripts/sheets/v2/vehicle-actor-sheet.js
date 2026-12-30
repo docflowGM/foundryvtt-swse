@@ -550,6 +550,8 @@ export class SWSEV2VehicleSheet extends SWSEV2ActorSheetBase {
 
     // Rule-gated controls (turn, order, maneuver, power, shields, repair):
     // a switched-off house rule now says so instead of failing silently (FC-030).
+    // AMEND-34: a control without its data target answers with a structured refusal, never a bare falsy value.
+    const missingTarget = (what) => ({ ok: false, status: 'refused', reason: 'MISSING_TARGET', message: `No ${what} was selected for this control.` });
     bindVehicleRuleControls(root, this.actor, {
       rules: {
         turn: VehicleTurnController,
@@ -562,19 +564,19 @@ export class SWSEV2VehicleSheet extends SWSEV2ActorSheetBase {
       notify: globalThis.ui?.notifications,
       localize: (k) => globalThis.game?.i18n?.localize?.(k),
       run: {
-        'repair-subsystem': (actor, el) => el.dataset?.subsystem && SubsystemEngine.repairSubsystem(actor, el.dataset.subsystem),
-        'shield-focus': (actor, el) => el.dataset?.zone && EnhancedShields.focusShields(actor, el.dataset.zone),
+        'repair-subsystem': (actor, el) => el.dataset?.subsystem ? SubsystemEngine.repairSubsystem(actor, el.dataset.subsystem) : missingTarget('subsystem'),
+        'shield-focus': (actor, el) => el.dataset?.zone ? EnhancedShields.focusShields(actor, el.dataset.zone) : missingTarget('shield zone'),
         'shield-equalize': (actor) => EnhancedShields.equalizeShields(actor),
         'power-adjust': (actor, el) => {
           const { system, direction } = el.dataset ?? {};
-          if (!system || !direction) return;
+          if (!system || !direction) return missingTarget('power system');
           const allocation = EnhancedEngineer.getPowerAllocation(actor);
           const current = allocation?.[system] ?? 2;
           allocation[system] = direction === 'up' ? Math.min(4, current + 1) : Math.max(0, current - 1);
           return EnhancedEngineer.allocatePower(actor, allocation);
         },
-        'set-maneuver': (actor, el) => el.dataset?.maneuver && EnhancedPilot.setManeuver(actor, el.dataset.maneuver),
-        'set-order': (actor, el) => el.dataset?.order && EnhancedCommander.issueOrder(actor, el.dataset.order),
+        'set-maneuver': (actor, el) => el.dataset?.maneuver ? EnhancedPilot.setManeuver(actor, el.dataset.maneuver) : missingTarget('maneuver'),
+        'set-order': (actor, el) => el.dataset?.order ? EnhancedCommander.issueOrder(actor, el.dataset.order) : missingTarget('order'),
         'advance-phase': (actor) => VehicleTurnController.advancePhase(actor),
         'reset-turn': (actor) => VehicleTurnController.startTurn(actor)
       }

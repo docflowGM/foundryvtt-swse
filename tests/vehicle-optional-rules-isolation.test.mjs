@@ -20,12 +20,14 @@ for (const m of [EnhancedShields, EnhancedEngineer, EnhancedPilot, EnhancedComma
 const trap = () => { throw new Error('mutation reached while the optional rule is off'); };
 const vehicle = { type: 'vehicle', name: 'V', system: { shields: { max: 40 }, enhancedShields: { fore: 10, aft: 10, port: 10, starboard: 10 } }, update: trap, updateEmbeddedDocuments: trap, setFlag: trap };
 assert.deepEqual(await EnhancedShields.applyDamageToZone(vehicle, 'fore', 25), { absorbed: 0, overflow: 25 }, 'Core damage passes through untouched (the unconditional CombatEngine shield step is a no-op)');
-assert.equal(await EnhancedShields.focusShields(vehicle, 'fore'), false);
-assert.equal(await EnhancedShields.equalizeShields(vehicle), false);
-assert.equal(await EnhancedEngineer.allocatePower(vehicle, { weapons: 4 }), false);
-assert.equal(await EnhancedPilot.setManeuver(vehicle, 'allOutMovement'), false);
-assert.equal(await EnhancedCommander.issueOrder(vehicle, 'focusFire'), false);
-assert.equal(await VehicleTurnController.advancePhase(vehicle), null, 'turn controller is inert when off');
+// AMEND-34: a refusal is a structured result (no bare false/null); the stable reason says the house rule is off.
+const ruleOff = (r, what) => { assert.equal(r?.ok, false, `${what}: ok:false`); assert.equal(r?.status, 'refused', `${what}: refused`); assert.equal(r?.reason, 'RULE_OFF', `${what}: RULE_OFF`); };
+ruleOff(await EnhancedShields.focusShields(vehicle, 'fore'), 'focusShields');
+ruleOff(await EnhancedShields.equalizeShields(vehicle), 'equalizeShields');
+ruleOff(await EnhancedEngineer.allocatePower(vehicle, { weapons: 4 }), 'allocatePower');
+ruleOff(await EnhancedPilot.setManeuver(vehicle, 'allOutMovement'), 'setManeuver');
+ruleOff(await EnhancedCommander.issueOrder(vehicle, 'focusFire'), 'issueOrder');
+ruleOff(await VehicleTurnController.advancePhase(vehicle), 'advancePhase (turn controller is inert when off)');
 assert.equal(vehicle.system.enhancedShields.fore, 10, 'no state changed');
 console.log('vehicle optional rules isolation: ok');
 

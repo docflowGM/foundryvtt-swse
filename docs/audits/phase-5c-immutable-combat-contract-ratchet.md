@@ -665,6 +665,18 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Evidence.** `tests/droid-size-amend-c-size-readers.test.mjs` (7 cases; all fail on main). No FOUNDRY_TESTED claim.
 
+## Certification amendment P5C-RATCHET-AMEND-34 — starship authorities return structured success/failure results (APPROVED, 2026-12-30)
+
+**Authority.** The project owner approved the FC-030 vehicle authority feedback amendment on 2026-12-30 (structured success/failure responses; no unverified house-rule action costs, skill checks or repair expenses; every caller of a changed return value updated in the same change). Draft: `docs/audits/post-1294/wave20/amendment-34-FC030-vehicle-authority-feedback-DRAFT.md`. Register: `FC030-HOUSERULE-COSTS` stays `DEFERRED_RULES_REVIEW`.
+
+**Contract.** Each state-changing method returns a `CombatWorkflowResult` (AMEND-29): success is `resolved` with `ok:true` and the existing payload; a refusal is `refused` with `ok:false`, a stable `reason`, a human `message` and, when the authority already showed a notification, `notified:true`. A refusal writes nothing, spends nothing and posts no success card. Reasons: `NOT_A_VEHICLE`, `RULE_OFF`, `DESTROYED_NEEDS_DRYDOCK`, `NOTHING_TO_REPAIR`, `UNKNOWN_MANEUVER`, `UNKNOWN_ORDER`, `OVER_BUDGET`, `INVALID_POWER_LEVEL`, `SAME_SYSTEM`, `AT_MINIMUM`, `AT_MAXIMUM`, `INVALID_ZONE`, `OVER_CAPACITY`, `NEGATIVE_VALUE`. No action cost, Mechanics DC or repair expense is added or changed.
+
+**Protected files changed (six).** `scripts/engine/combat/starship/subsystem-engine.js` (`repairSubsystem`; no new gate, unchanged side effects), `scripts/engine/combat/starship/vehicle-turn-controller.js` (`startTurn`, `advancePhase`, `skipPhase`; advancing past the last phase still runs `endTurn`, clearing `crewActed`, and resolves `{ok:true, phase:null, turnEnded:true}`), `scripts/engine/combat/starship/enhanced-pilot.js` (`setManeuver`, `attemptTrickManeuver` honors a refusal), `scripts/engine/combat/starship/enhanced-commander.js` (`issueOrder`, `battleAnalysis` honors a refusal), `scripts/engine/combat/starship/enhanced-engineer.js` (`allocatePower`, `reroutePower`, `attemptRepair` honors a `repairSubsystem` refusal), `scripts/engine/combat/starship/enhanced-shields.js` (`redistribute`, `focusShields`, `equalizeShields`). Each exception carries `previousSha256` (baseline). `CombatEngine.js` is not edited: `startVehicleTurn` and `advanceVehiclePhase` are pass-throughs.
+
+**Callers migrated (unprotected).** `scripts/sheets/v2/vehicle-sheet/vehicle-rule-controls.js` (reads the result and notifies `message` on a refusal), `scripts/sheets/v2/vehicle-actor-sheet.js` (run table returns a `MISSING_TARGET` refusal instead of a bare falsy value).
+
+**Evidence.** `tests/vehicle-authority-feedback-fc030.test.mjs` (failing first; includes the endTurn/crewActed parity regression; all pass), `tests/vehicle-authority-result-callers-fc030.test.mjs` (caller registry; fails if a caller treats a result as boolean/null or discards it), `tests/vehicle-optional-rules-isolation.test.mjs`, `tests/vehicle-rule-controls-fc030.test.mjs`. OFFLINE VERIFIED, LIVE VALIDATION PENDING; no FOUNDRY_TESTED claim.
+
 ## Certification amendment P5C-RATCHET-AMEND-36 — unresolved size is never an invented size term (FC-028/FC-144 part 2, PENDING FINAL REVIEW)
 
 **Authority.** The project owner required the remaining invented size modifiers to be eliminated (2026-12-29). Design route A was selected by the coordinator and may be changed by the owner at review. Text and evidence: `docs/audits/proposed-p5c-ratchet-amendment-36.md`.
