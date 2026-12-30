@@ -2,8 +2,8 @@
   "schema": "swse.architecture-context.publish/1",
   "note": "sourceTreeDigest identifies the tracked source tree this snapshot describes; sourceCommit is informational (commit at generation time) and a later publication commit having a different SHA does not make the snapshot stale.",
   "source": {
-    "commit": "5ee7bf61006051e56bc6a0a13c091f3bf3d4d76c",
-    "treeDigest": "7c81b51d94a061456b0cef04df47cfc4d6c0fdd87521472ce1b3ef58e80ee1a7",
+    "commit": "46abb10047c284a4ceb0efc4e5f6dbdf4ded4d2f",
+    "treeDigest": "5fdea3136b744325df21ec6fb76df8d57070eb48fb25dc10f95ca8e398370439",
     "areaDigests": {
       "(root)": "35f232a18bddccbdd706851f72174dd489ac25398dde433eb61272ea51f7d747",
       ".github": "0e686305fa5446e352dfa5d821cbf1c1935761b07175f53c898f128bc7d2a046",
@@ -11,9 +11,9 @@
       "assets": "b9b556a849b252ff26d0df9a0a813b48a6316cb164bb4edff9818a0a7899afb7",
       "build": "f6f88d13b351659009be5d2e3712cc72436115040a9b68e30714500eb1324cfc",
       "data": "a5abba221b23bd61ac41fd3a3cb27cfe78943c91fa49c558b4f1fcb47b45247f",
-      "data/audits": "8bd149fc2ab6828066b73168cc86e8d347d1863c1926888349704f9b8bfbc32a",
+      "data/audits": "acfe1a8f0777be30a39ba732f2c88ba72dc385edfa8f828c2f6f3c8aba4d3c87",
       "design-docs": "60f96cd04ab9228bc6bb76266edd4fa2993c5ecc2352e68b8ce1a9b334fddc28",
-      "docs": "6cde72a74392a34adfa237d028372228814731c2f492da8c3565e8fba3b5c89d",
+      "docs": "98c161ec605b6b30b17961c2154ff1ed9253785e6e8d27a7e78e4bc4887a8da4",
       "helpers": "a21ca9c8a1af2329e8ea952f4db907822ca6cdc15261882185ada6b195575f59",
       "lang": "5b130971de1af2adff34c6dfce7057930b159b1e088ebc6d7787cf04b195b9f0",
       "packs": "b7cbfe65427b979d449a61eaf025a35053a485fd5853317553f9370539d479b7",
@@ -22,7 +22,7 @@
       "scripts": "0c2b4ca4ef0c075105cdb78d01c91053e83500797ead8453be01ce668a098732",
       "styles": "16c2db58a00ede57aa7bc6a2184f1bb6ce4ab43db171955714f7111602246235",
       "templates": "a93a2fbc71864341b7dc24990e1593189bfc20eaac377f9ce577f8b760276b86",
-      "tests": "016cc1bef011b5a2dda13e566cb37b3eae9ae9b6a718f3261c69d8795cacc6ca",
+      "tests": "39a9fe44c9dec42dc9952cc7098804f7371cbdf430f84f44e1a3d1c57d9978c4",
       "tools": "5dd75ab2c5a78eb692e6408616237a0cb7e0bb8cb8d4aaebc44d26a1f8b86152"
     },
     "state": "dirty-working-tree",
@@ -31,13 +31,13 @@
   "generatorDigest": "672de4970bb114334bb7dd23724a9d1d48d09a543dc6e612a6cf6877265428d3",
   "censusSchema": "swse.architecture-census.import-graph/1",
   "skeletonSchema": "swse.architecture-context.published-skeleton/1",
-  "generatedAt": "2026-12-30T05:09:25.958Z",
+  "generatedAt": "2026-12-30T05:15:24.609Z",
   "totals": {
     "files": 9036,
     "directories": 693,
-    "bytes": 414055208,
+    "bytes": 414055165,
     "graphNodes": 8805,
-    "graphEdges": 32286
+    "graphEdges": 32284
   },
   "doctor": {
     "parser": "acorn",
@@ -66,31 +66,31 @@
     },
     "repository-skeleton.md": {
       "bytes": 9988,
-      "sha256": "b92a6e8c2dfabcf16b826621b9df18963ed8e180c97f1fbb81e8ad815b8265dc"
+      "sha256": "05ad7204c09dbb237c2724683e79c85e2daeffe8ca5409c8b9dd9081c8d77a10"
     },
     "repository-skeleton.json": {
-      "bytes": 1514545,
-      "sha256": "2e24417fa8e1afd17fee533a2a068703087b520743176b6c880dd99ad834b7f9"
+      "bytes": 1514551,
+      "sha256": "d9c7eeac0b6b25c7631cc43d8a0636ebafa9cf135c0a3dc3d3f22ce42f4e78b4"
     },
     "repository-dependency-graph.json": {
-      "bytes": 1005098,
-      "sha256": "c42c4519d3cee5d9eab7b371eb7fafadb227e1c44e91de8f994cd4001040fd99"
+      "bytes": 1005068,
+      "sha256": "0e8f0f335b99fa57f9acf01d1006d24c32e3c40147037eaddd20ddffebc5aae0"
     },
     "repository-dependency-map.md": {
       "bytes": 11814,
-      "sha256": "7c8da7d1be9d285c8693e9fd0fa9851c77c180b7ff5b42ff7614e319ed93a97b"
+      "sha256": "09b9203a1a72422835bc8c84a2a07b77796da02254238f09426447cf7633de99"
     },
     "repository-dependency-map.mmd": {
       "bytes": 2362,
-      "sha256": "1e4e212ed080e55b1b9235c3db11e3f5bfe59a7244c5aabdde92039b5493924d"
+      "sha256": "082af6a452dd88a584b22ce45afc26c5b031d86d4f92fc85afda1ba6a61802d3"
     },
     "architecture-doctor.json": {
-      "bytes": 676077,
-      "sha256": "4a67d8a047080bd30538564b5bd83061f9916f647ce72b1b0aa44b76bafcbc2a"
+      "bytes": 676088,
+      "sha256": "51a0466f2e3d0a05cd23b8f4f32fe0d80000e06329ab73fae4c9988fb135287f"
     },
     "architecture-changes.md": {
-      "bytes": 4944,
-      "sha256": "9ad2cbdd2a0f251cb7e7557636537445b138e4bc63e6d849d9304af8c0b063dd"
+      "bytes": 796,
+      "sha256": "a838b683f4e06634181063acd8446978dafe4d9c279755fc108704c758e59b51"
     }
   }
 }
