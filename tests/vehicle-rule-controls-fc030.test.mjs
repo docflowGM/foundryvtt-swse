@@ -34,4 +34,24 @@ for (const enabled of [false, true]) {
     assert.equal(warns.length, 0);
   }
 }
+
+// AMEND-34: a structured refusal is reported with its message; a success (or an unrelated value) adds nothing; an authority that already notified is not repeated.
+{
+  const cases = [
+    [{ ok: false, status: 'refused', reason: 'NOTHING_TO_REPAIR', message: 'Engines is not damaged.' }, ['Engines is not damaged.']],
+    [{ ok: false, status: 'refused', reason: 'OVER_BUDGET', message: 'over', notified: true }, []],
+    [{ ok: false, status: 'refused', reason: 'X' }, [/could not be completed \(X\)/]],
+    [{ ok: true, status: 'resolved', phase: 'pilot' }, []],
+    [undefined, []]
+  ];
+  for (const [result, expected] of cases) {
+    const h = makeRoot(); const warns = [];
+    const rules = Object.fromEntries(['turn', 'pilot', 'commander', 'engineer', 'shields', 'subsystems'].map(k => [k, { enabled: true }]));
+    const run = { 'repair-subsystem': async () => result };
+    bindVehicleRuleControls(h.root, {}, { rules, run, notify: { warn: m => warns.push(m) } });
+    await h.click('repair-subsystem');
+    assert.equal(warns.length, expected.length, JSON.stringify(result));
+    expected.forEach((e, i) => assert.match(warns[i], e instanceof RegExp ? e : new RegExp(e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))));
+  }
+}
 console.log('vehicle-rule-controls-fc030: ok');

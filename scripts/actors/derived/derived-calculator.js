@@ -36,7 +36,7 @@ import { getHalfCharacterLevel, getLevelSplit } from "/systems/foundryvtt-swse/s
 import { CANONICAL_SKILL_DEFS, canonicalizeSkillKey, normalizeSkillMap } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
 import { SkillRules } from "/systems/foundryvtt-swse/scripts/engine/skills/SkillRules.js";
 import { isRankedModeEnabled, deriveTrainedFromRanks } from "/systems/foundryvtt-swse/scripts/engine/skills/ranked-skills-engine.js";
-import { getDamageThresholdSizeBonus, getGrappleSizeModifier, computeGrappleBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { getDamageThresholdSizeBonus, getGrappleSizeModifier, computeGrappleBonus, isActorSizeUnresolved } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { DamageTypeRules } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-type-rules.js";
 import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js";
 import { ActorPerfDiagnostics } from "/systems/foundryvtt-swse/scripts/utils/actor-perf-diagnostics.js";
@@ -402,6 +402,8 @@ export class DerivedCalculator {
       updates['system.derived.grappleBonusParts'] = {
         core: coreGrappleBonus,
         staticModifiers: grappleStaticModifier,
+        // P5C-RATCHET-AMEND-36: with no recorded size the core's size term is ABSENT (0), so this bonus is INCOMPLETE, not a finished total.
+        sizeUnresolved: isActorSizeUnresolved(actor),
         total: grappleBonus
       };
 
@@ -931,6 +933,8 @@ export class DerivedCalculator {
           basisLabel: thresholdFeatRules.useWillAsBase ? (thresholdFeatRules.useBestFortitudeOrWill && fortitudeTotal >= willTotal ? 'Fortitude' : 'Will') : 'Fortitude',
           basis: thresholdDefenseBase,
           size: damageThresholdSize,
+          // P5C-RATCHET-AMEND-36: no recorded size => the size term above is absent (0), so this threshold is INCOMPLETE, not a finished total.
+          sizeUnresolved: isActorSizeUnresolved(actor),
           modifiers: modifierMap['defense.damageThreshold'] || 0,
           featFlat: thresholdFeatRules.flatBonus || 0,
           houseRuleLevel: damageThresholdHouseRule,

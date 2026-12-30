@@ -88,7 +88,8 @@ console.log('  [2/4] SchemaAdapters.getDefenseTotal() is now defined in terms of
 {
   const actor = {
     type: 'character',
-    system: { derived: { defenses: { reflex: { total: 29 }, fortitude: { total: 22 }, will: { total: 18 } } } }
+    // a real character always records a size (AMEND-36: an unsized actor's Reflex is incomplete and decides no hit)
+    system: { size: 'medium', derived: { defenses: { reflex: { total: 29 }, fortitude: { total: 22 }, will: { total: 18 } } } }
   };
   assert.equal(getTargetReflex(actor), 29);
   assert.equal(getTargetDefense(actor, 'fortitude'), 22);
@@ -110,7 +111,7 @@ console.log('  [3/4] a prepared V2 character actor: attacks.js and SchemaAdapter
   // editable field for this actor shape (see GMApprovalsSurfaceService.js's
   // 'system.defenses.reflex.total' editable row) and this actor has never
   // run DerivedCalculator, so system.derived.defenses does not exist.
-  const npcStatblock = { type: 'npc', system: { defenses: { reflex: { total: 22 }, fortitude: { total: 19 } } } };
+  const npcStatblock = { type: 'npc', system: { size: 'medium', defenses: { reflex: { total: 22 }, fortitude: { total: 19 } } } };
   assert.equal(getTargetReflex(npcStatblock), 22, 'an NPC statblock actor with no prepared derived defenses must fall back to its legacy Reflex field');
   assert.equal(getTargetDefense(npcStatblock, 'fortitude'), 19, 'an NPC statblock actor with no prepared derived defenses must fall back to its legacy Fortitude field');
 
@@ -121,7 +122,7 @@ console.log('  [3/4] a prepared V2 character actor: attacks.js and SchemaAdapter
   // The fallback must never compete with prepared data, regardless of the
   // actor's type tag -- an NPC or vehicle that DOES have prepared derived
   // defenses must use them, exactly like a character actor.
-  const preparedNpc = { type: 'npc', system: { derived: { defenses: { reflex: { total: 31 } } }, defenses: { reflex: { total: 5 } } } };
+  const preparedNpc = { type: 'npc', system: { size: 'medium', derived: { defenses: { reflex: { total: 31 } } }, defenses: { reflex: { total: 5 } } } };
   assert.equal(getTargetReflex(preparedNpc), 31, 'an NPC actor that DOES have prepared derived defenses must use them, never the legacy field, regardless of actor.type');
 }
 

@@ -1,76 +1,89 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `ddc7d97cbfabaffb…` → `180ac792527c0338…`
+Previous source tree `82849a53e494587d…` → `2e1c094a24a124c9…`
 
 | Change | Count |
 |---|---:|
 | Files added | 3 |
 | Files removed | 0 |
-| Files modified | 25 |
+| Files modified | 19 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 15 / 3 |
-| Doctor findings new / resolved | 1 / 0 |
+| Dependency edges added / removed | 44 / 0 |
+| Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `docs/audits/shipyard-retirement-d3-d4-status.md`
-- `scripts/ui/shell/canonical-shipyard-route.js`
-- `tests/shipyard-legacy-retirement-d3.test.mjs`
+- `docs/audits/proposed-p5c-ratchet-amendment-40.md`
+- `tests/droid-size-amend-40-callers.test.mjs`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `docs/audits/functional-coverage/contextual-entry-point-registry.json`
+- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
+- `data/audits/weapon-phase-5d-h-closure-census.json`
 - `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/droids.md`
-- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
-- `docs/audits/functional-coverage/lifecycle-traces/social.md`
-- `docs/audits/functional-coverage/lifecycle-traces/vehicles.md`
-- `docs/audits/functional-coverage/player-journey-registry.json`
-- `docs/audits/h1-module-disposition-review.md`
+- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/applications/vehicle/vehicle-customization-router.js`
-- `scripts/apps/customization/customization-bay-app.js`
-- `scripts/drag-drop/drop-handler.js`
-- `scripts/engine/upgrades/UpgradeService.js`
-- `scripts/engine/vehicles/vehicle-factory.js`
-- `scripts/sheets/v2/vehicle-actor-sheet.js`
-- `scripts/sheets/v2/vehicle-sheet/vehicle-edit-form-contract.js`
-- `scripts/ui/shell/AssetBaySurfaceService.js`
-- `scripts/ui/shell/HomeSurfaceService.js`
-- `scripts/ui/shell/ShellHost.js`
-- `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs`
-- `tests/customization-bay-foundation-contract.test.mjs`
-- `tools/functional-coverage/catalog.mjs`
+- `scripts/combat/rolls/attacks.js`
+- `scripts/combat/rolls/damage.js`
+- `scripts/combat/rolls/enhanced-rolls.js`
+- `scripts/combat/rolls/loadout-preview.js`
+- `scripts/combat/systems/enhanced-combat-system.js`
+- `scripts/combat/utils/combat-utils.js`
+- `scripts/engine/combat/combat-roll-math.js`
+- `scripts/engine/combat/combat-stat-rules.js`
+- `scripts/engine/combat/ui/CombatUIAdapter.js`
+- `scripts/ui/weapon-tooltip.js`
+- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
 
 ## Dependency edges added
 
-- `scripts/applications/vehicle/vehicle-customization-router.js -> scripts/ui/shell/canonical-shipyard-route.js [import:static]`
-- `scripts/sheets/v2/vehicle-actor-sheet.js -> scripts/ui/shell/canonical-shipyard-route.js [import:static]`
-- `scripts/ui/shell/ShellHost.js -> scripts/ui/shell/canonical-shipyard-route.js [import:static]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/applications/vehicle/vehicle-customization-router.js [import:dynamic]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/applications/vehicle/vehicle-customization-router.js [test-import]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/sheets/v2/vehicle-sheet/vehicle-edit-form-contract.js [import:dynamic]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/sheets/v2/vehicle-sheet/vehicle-edit-form-contract.js [test-import]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/ui/shell/canonical-shipyard-route.js [import:dynamic]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/ui/shell/canonical-shipyard-route.js [test-import]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs [source-string-reference]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs [template-reference]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-
-## Dependency edges removed
-
-- `scripts/applications/vehicle/vehicle-customization-router.js -> scripts/ui/shell/ShellRouter.js [import:static]`
-- `scripts/engine/upgrades/UpgradeService.js -> scripts/engine/customization/vehicle-customization-engine.js [import:static]`
-- `tests/vehicle-universal-phase4e-v2-rendering.test.mjs -> templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs [source-string-reference]`
-
-## New Doctor findings
-
-- `UNUSED_EXPORT_CANDIDATE scripts/ui/shell/canonical-shipyard-route.js`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-40.md [source-string-reference]`
+- `scripts/combat/systems/enhanced-combat-system.js -> scripts/engine/combat/combat-stat-rules.js [import:static]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/chat/swse-chat.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/chat/swse-chat.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/combat/rolls/enhanced-rolls.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/combat/rolls/enhanced-rolls.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/combat/rolls/loadout-preview.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/combat/rolls/loadout-preview.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/combat/utils/combat-utils.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/combat/utils/combat-utils.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/combat/action/action-economy-consumption.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/combat/action/action-economy-consumption.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/combat/combat-roll-math.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/combat/combat-roll-math.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/inventory/ammo-system.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/inventory/ammo-system.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/roll-engine.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/engine/roll-engine.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/items/weapon-runtime/index.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/items/weapon-runtime/index.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/ui/weapon-tooltip.js [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> scripts/ui/weapon-tooltip.js [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [test-import]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/weapon-runtime-fixture.mjs [import:dynamic]`
+- `tests/droid-size-amend-40-callers.test.mjs -> tests/helpers/weapon-runtime-fixture.mjs [test-import]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/combat/rolls/damage.js [import:dynamic]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/combat/rolls/damage.js [test-import]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/engine/combat/combat-roll-math.js [import:dynamic]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/engine/combat/combat-roll-math.js [test-import]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/engine/combat/combat-stat-rules.js [import:dynamic]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/engine/combat/combat-stat-rules.js [test-import]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/items/weapon-runtime/index.js [import:dynamic]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> scripts/items/weapon-runtime/index.js [test-import]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> tests/helpers/weapon-runtime-fixture.mjs [import:dynamic]`
+- `tests/droid-size-amend-40-two-handed-strength.test.mjs -> tests/helpers/weapon-runtime-fixture.mjs [test-import]`
 

@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `180ac792527c03388ef50dc0b7277990e6d17aef8bcb9ba28c11113788eb9f53`
-- Tracked files: **9053**; directories: **694**; graph nodes: **8822**; graph edges: **32328**
+- Source tree digest: `2e1c094a24a124c95b3bcee3720ef83324d5a20337d1f9edcc05e87008ca5df1`
+- Tracked files: **9064**; directories: **694**; graph nodes: **8833**; graph edges: **32436**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,8 +10,8 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2289 |
-| `docs` | 1756 |
-| `tests` | 1442 |
+| `docs` | 1759 |
+| `tests` | 1450 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -32,15 +32,15 @@
 
 | Domain | Files |
 |---|---:|
-| vehicles | 791 |
+| vehicles | 792 |
 | feats | 789 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 490 |
-| droids | 479 |
+| combat | 493 |
+| droids | 481 |
 | talents | 467 |
 | ui-shell | 452 |
-| equipment | 397 |
+| equipment | 398 |
 | force | 357 |
 | npc-followers | 352 |
 | dev-tooling | 323 |
@@ -49,7 +49,7 @@
 | actor-core | 229 |
 | galactic-profiles | 212 |
 | store-economy | 202 |
-| documentation | 192 |
+| documentation | 194 |
 | games | 186 |
 | customization | 182 |
 | skills | 142 |
@@ -62,7 +62,7 @@
 | compendium-packs | 77 |
 | data-registries | 75 |
 | testing | 75 |
-| houserules | 49 |
+| houserules | 51 |
 | rolls | 49 |
 | migration | 32 |
 | localization | 25 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1756)
+docs/  (1759)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1481)
+  audits/  (1484)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -176,7 +176,7 @@ docs/  (1756)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
-    post-1294/  (12)
+    post-1294/  (13)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     species-less-actor-repair/  (2)
@@ -469,7 +469,7 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1442)
+tests/  (1450)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

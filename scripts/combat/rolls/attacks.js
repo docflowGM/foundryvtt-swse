@@ -23,7 +23,8 @@ import {
   getTargetActorFromOptions
 } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-roll-math.js";
 import { rollDamage as canonicalRollDamage } from "/systems/foundryvtt-swse/scripts/combat/rolls/damage.js";
-import { isAreaAttack } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { isAreaAttack, isActorSizeUnresolved } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { DROID_SIZE_UNRESOLVED_NOTICE } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js";
 import { AttackOutcomeResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/attack-outcome-resolver.js";
 import { AttackEventAuthority } from "/systems/foundryvtt-swse/scripts/engine/combat/reactions/attack-event-authority.js";
 import { buildLedgerFromComponents, buildInvocationLedgerEntry, buildModifierLedger } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/modifier-breakdown-builder.js";
@@ -680,8 +681,19 @@ function normalizeDefenseKey(value = 'reflex') {
 // coincidence, not by construction. This round removes that duplication.
 // See docs/audits/v2-math-integrity-authority-ledger.md's Grapple domain
 // section, "Certification-correction addendum 8".
+// P5C-RATCHET-AMEND-36 (FC-028/FC-144): a creature's Reflex Defense includes a size term. With no recorded size that term is absent, so the
+// stored Reflex total is INCOMPLETE and must not decide a hit. The attack is then resolved the way a target-less one is: the roll is shown
+// and the GM adjudicates (defense value null). Vehicles have their own defense math and are not affected.
+function reflexIsSizeIncomplete(actor, key) {
+  return key === 'reflex' && !!actor && ['character', 'npc', 'droid'].includes(actor.type) && isActorSizeUnresolved(actor);
+}
+
 function getTargetDefenseValue(actor, key) {
   if (!actor) return null;
+  if (reflexIsSizeIncomplete(actor, key)) {
+    ui?.notifications?.warn?.(`${actor.name ?? 'Target'}: Reflex Defense is incomplete. ${DROID_SIZE_UNRESOLVED_NOTICE}`);
+    return null;
+  }
   const prepared = SchemaAdapters.getDefenseTotalIfPrepared(actor, key);
   if (prepared !== null) return prepared;
   const legacy = actor.system?.defenses?.[key]?.total ?? actor.system?.defenses?.[key]?.value ?? null;
@@ -1685,6 +1697,11 @@ export async function rollAttackAndDamageWithNarration(actor, weapon, options = 
   // third hand-rolled formula builder.
   const damageContext = { ...rollOptions, target, isCritical, critMultiplier: attackCritMultiplier };
   const damageComposition = resolveDamageComposition(actor, weapon, damageContext);
+  if (damageComposition.abilityUnresolved) {
+    // AMEND-40: the attack stands; the damage total is the GM's question (1341 adjudicated outcome, nothing applied)
+    ui.notifications?.warn?.(`${weapon?.name ?? 'Weapon'}: damage not rolled. ${damageComposition.abilityUnresolved.gmDecides.join(' ')}. GM adjudicates.`);
+    return { attack: attackRoll, damage: null, outcome, ammoSpend, actionOptionSpend, adjudicated: true, damageUnresolved: damageComposition.abilityUnresolved, gmDecides: damageComposition.abilityUnresolved.gmDecides };
+  }
   const dmgFormula = buildDamageFormula(damageComposition, { isAreaAttack: isAreaAttack(weapon, damageContext) });
   const damageRoll = await RollEngine.safeRoll(dmgFormula, actor?.getRollData?.() ?? {}, { actor, domain: 'combat.damage' });
 
