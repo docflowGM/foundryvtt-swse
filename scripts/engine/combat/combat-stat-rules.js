@@ -930,7 +930,7 @@ function lightStatusDependsOnSize(test) {
 }
 function unresolvedTwoHandedStrength(weapon, str) {
   return {
-    value: Number.NaN,
+    value: null,
     unresolved: {
       reason: 'twoHandedStrengthNeedsWielderSize',
       weaponName: weapon?.name ?? 'this weapon',
@@ -946,9 +946,20 @@ export function getDamageAbilityResolution(actor, weapon, context = {}) {
   return resolveDamageAbility(actor, weapon, context);
 }
 
+/** The number form. An unsettled term never becomes a number: it throws SIZE_UNRESOLVED (`error.unresolved` carries the GM's question). */
 export function getDamageAbilityContribution(actor, weapon, context = {}) {
-  return resolveDamageAbility(actor, weapon, context).value;
+  const r = resolveDamageAbility(actor, weapon, context);
+  if (r.unresolved) throw sizeUnresolvedError(r.unresolved);
+  return r.value;
 }
+
+export function sizeUnresolvedError(unresolved) {
+  const err = new Error(`Size Unresolved: ${unresolved?.gmDecides?.join(' ') ?? 'a size-dependent value cannot be settled'}`);
+  err.code = 'SIZE_UNRESOLVED';
+  err.unresolved = unresolved ?? null;
+  return err;
+}
+export function isSizeUnresolvedError(err) { return err?.code === 'SIZE_UNRESOLVED'; }
 
 function resolveDamageAbility(actor, weapon, context = {}) {
   const r = damageAbilityBody(actor, weapon, context);

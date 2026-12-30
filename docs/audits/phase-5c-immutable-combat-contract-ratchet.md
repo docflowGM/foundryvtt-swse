@@ -644,6 +644,6 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Authority.** Doc's 2026-12-30 ruling (section 5): any automated effect that needs an unresolved size must refuse or go to the GM. Stacked on AMEND-36; built as a separate amendment at the coordinator's direction.
 
-**Protected files changed (four).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/combat-roll-math.js`, `scripts/combat/rolls/damage.js`, `scripts/combat/rolls/attacks.js`.
+**Protected files changed (nine).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/combat-roll-math.js`, `scripts/combat/rolls/damage.js`, `scripts/combat/rolls/attacks.js`, `scripts/combat/rolls/enhanced-rolls.js`, `scripts/combat/utils/combat-utils.js`, `scripts/combat/systems/enhanced-combat-system.js`, `scripts/engine/combat/ui/CombatUIAdapter.js`, `scripts/combat/rolls/loadout-preview.js`.
 
-**Evidence.** `tests/droid-size-amend-40-two-handed-strength.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED. Full detail: `docs/audits/proposed-p5c-ratchet-amendment-40.md`.
+**Evidence.** `tests/droid-size-amend-40-two-handed-strength.test.mjs` and `tests/droid-size-amend-40-callers.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED. Full detail: `docs/audits/proposed-p5c-ratchet-amendment-40.md`.

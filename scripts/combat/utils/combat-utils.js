@@ -2,7 +2,7 @@ import { conditionTrackPenaltyForStep } from '/systems/foundryvtt-swse/scripts/u
 import { ResolutionContext } from '../../engine/resolution/resolution-context.js';
 import { RULES } from '../../engine/execution/rules/rule-enum.js';
 import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-result.js";
-import { getHalfLevelDamageBonus, isMeleeWeapon as isRawMeleeWeapon, isRangedWeapon as isRawRangedWeapon, isActorSizeUnresolved } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { getHalfLevelDamageBonus, isMeleeWeapon as isRawMeleeWeapon, isRangedWeapon as isRawRangedWeapon, isActorSizeUnresolved, sizeUnresolvedError } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { isLightWeaponForActor } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
 import { ModifierEngine } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js";
 import { evaluateStatePredicates } from "/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-state.js";
@@ -211,7 +211,10 @@ function computePassiveStateDamageBonus(actor, weapon, context = {}) {
  * Existing callers receive canonical SSOT math through this wrapper.
  */
 export function computeDamageBonus(actor, weapon, options = {}) {
-  return resolveDamageBonus(actor, weapon, options).total;
+  const result = resolveDamageBonus(actor, weapon, options);
+  // AMEND-40: an unsettled term is never returned as a number (callers build "dice + bonus" formulas from this): it throws SIZE_UNRESOLVED
+  if (result.unresolved) throw sizeUnresolvedError(result.unresolved);
+  return result.total;
 }
 
 /* -------------------------------------------------------------------------- */

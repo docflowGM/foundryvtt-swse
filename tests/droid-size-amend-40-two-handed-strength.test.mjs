@@ -1,5 +1,5 @@
 // P5C-RATCHET-AMEND-40 (FC-028/FC-144, droid size, damage stop): a two-handed melee attack by a wielder with NO recorded size, with positive Strength, on a weapon whose
-// light status changes with size, has no automatic damage total. The ability term is NaN, `unresolved` names the GM's question, and the damage rollers refuse.
+// light status changes with size, has no automatic damage total. The ability term is null, `unresolved` names the GM's question, and the damage rollers refuse.
 // Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally. Production modules, real canonical records.
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -28,8 +28,8 @@ test('fallback path: unsized wielder + positive Strength + canonical size-depend
   const w = canon('weapon-vibrodagger', { twoHanded: true });
   const r = getDamageAbilityResolution(actor(null), w);
   assert.ok(r.unresolved, 'unresolved');
-  assert.ok(Number.isNaN(r.value));
-  assert.ok(Number.isNaN(getDamageAbilityContribution(actor(null), w)));
+  assert.equal(r.value, null, 'no number');
+  assert.throws(() => getDamageAbilityContribution(actor(null), w), (e) => e.code === 'SIZE_UNRESOLVED' && e.unresolved.singleStrength === 3, 'the number API throws, never NaN');
   assert.equal(r.unresolved.singleStrength, 3);
   assert.equal(r.unresolved.doubledStrength, 6);
   assert.match(r.unresolved.gmDecides[0], /light weapon/);
@@ -37,7 +37,7 @@ test('fallback path: unsized wielder + positive Strength + canonical size-depend
 test('hands path (AMEND-31): the same stop for a canonical form wielded with two hands; a sized wielder is unchanged', () => {
   const w = canon('weapon-vibrodagger');
   const r = getDamageAbilityResolution(actor(null), w, handsCtx('weapon-vibrodagger'));
-  assert.ok(r.unresolved && Number.isNaN(r.value));
+  assert.ok(r.unresolved && r.value === null);
   assert.equal(getDamageAbilityContribution(actor('medium'), w, handsCtx('weapon-vibrodagger')), 3, 'sized Medium: light dagger, single Strength');
   assert.equal(getDamageAbilityContribution(actor('medium'), canon('weapon-vibrosword'), { weaponForm: { identityKey: 'weapon-vibrosword', profileId: 'melee' }, wieldedHands: 2 }), 6, 'sized Medium: doubled');
 });

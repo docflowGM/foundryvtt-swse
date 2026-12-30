@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `eebfe7ed8d970e80…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `9a48de7a646bec62…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -35,8 +35,8 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| combat | 488 | equipment (105), actor-core (62), infrastructure (50), vehicles (36) | `scripts/combat/rolls/attacks.js` (71)<br>`scripts/engine/combat/action/action-economy-consumption.js` (62)<br>`scripts/engine/combat/combat-option-resolver.js` (55) | `docs/architecture/v2-contracts/B-CMB-combat.md` |
-| equipment | 398 | combat (11), droids (9), infrastructure (9), ui-shell (9) | `scripts/items/weapon-runtime/index.js` (89)<br>`scripts/engine/equipment/combat-readiness.js` (38)<br>`scripts/items/weapon-branch-resolver.js` (36) | `docs/architecture/v2-contracts/B-EQP-equipment.md` |
+| combat | 489 | equipment (105), actor-core (62), infrastructure (50), vehicles (36) | `scripts/combat/rolls/attacks.js` (71)<br>`scripts/engine/combat/action/action-economy-consumption.js` (62)<br>`scripts/engine/combat/combat-option-resolver.js` (55) | `docs/architecture/v2-contracts/B-CMB-combat.md` |
+| equipment | 398 | combat (11), droids (9), infrastructure (9), ui-shell (9) | `scripts/items/weapon-runtime/index.js` (90)<br>`scripts/engine/equipment/combat-readiness.js` (38)<br>`scripts/items/weapon-branch-resolver.js` (36) | `docs/architecture/v2-contracts/B-EQP-equipment.md` |
 | customization | 181 | actor-core (17), infrastructure (14), store-economy (14), droids (13) | `scripts/engine/customization/droid-customization-engine.js` (12)<br>`scripts/apps/customization/item-customization-router.js` (11)<br>`scripts/engine/upgrades/UpgradeService.js` (11) | `docs/architecture/v2-contracts/B-CUS-customization.md` |
 
 ## Droids, NPCs and vehicles
@@ -88,7 +88,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 |---|---:|---|---|---|
 | testing | 74 | — | — | — |
 | dev-tooling | 323 | infrastructure (7), droids (3), actor-core (2), progression (2) | `scripts/debug/item-editor-trace.js` (5)<br>`scripts/debug/contract-warning-helper.js` (2)<br>`scripts/tools/force-suggestion-utils.js` (2) | — |
-| documentation | 189 | progression (4), classes (2), testing (2) | — | — |
+| documentation | 190 | progression (4), classes (2), testing (2) | — | — |
 | repo-config | 18 | — | — | — |
 
 ## Other / unmapped domains

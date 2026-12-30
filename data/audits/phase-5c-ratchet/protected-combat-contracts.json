@@ -323,15 +323,6 @@
       "previousApprovalRef": "P5C-RATCHET-AMEND-24"
     },
     {
-      "path": "scripts/combat/rolls/enhanced-rolls.js",
-      "sha256": "bf1ff3017d10e456866f78f265383bd662ea363b2b36534e89e02cfd68e3389e",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "5d41bde354cf17bc3285fe5c3a9c2607e0e6dc73ff94c00507b6c519213252ba",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-09"
-    },
-    {
       "path": "scripts/combat/systems/grappling-system.js",
       "sha256": "22166ff86be736cbd1568d3c1de7b51f6c93a47f17430ea79a8f884c5bf172ec",
       "approvalRef": "P5C-RATCHET-AMEND-36",
@@ -368,15 +359,6 @@
       "previousApprovalRef": "P5C-RATCHET-AMEND-31"
     },
     {
-      "path": "scripts/combat/utils/combat-utils.js",
-      "sha256": "92bcc82f1c7a72f0993c63d95c0f96537ae71e0b8edf803720a73e2b99f5ffb4",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "1dccc488d68b8075db52c93cca85c7e2dba448dd6942cd66fddd9d89ebabf207",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-31"
-    },
-    {
       "path": "scripts/engine/combat/threshold-engine.js",
       "sha256": "5066b64274cd7b5aa2e90a2516572fca7f35fd4d6e03a4f98d80b5bd1dbded68",
       "approvalRef": "P5C-RATCHET-AMEND-36",
@@ -384,15 +366,6 @@
       "previousSha256": "5d1ef2b54d9ac159699db945b275090355e1af290e175698730f5ebc96b1268d",
       "previousApprovalRef": "P5C-RATCHET-AMEND-31",
       "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged."
-    },
-    {
-      "path": "scripts/combat/systems/enhanced-combat-system.js",
-      "sha256": "74e56f04901dfe76a8d8f96eeddc1a45317dcea2250ddd3b9a68d77f4d3f943b",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "c6adee09fe821ebc011e3fe1bd78bede519609ef7ebce0849d669b26a3da6d21",
-      "previousApprovalRef": "baseline"
     },
     {
       "path": "scripts/engine/combat/CombatEngine.js",
@@ -414,19 +387,19 @@
     },
     {
       "path": "scripts/engine/combat/combat-stat-rules.js",
-      "sha256": "0bf48bd7c313a193d5799b9657de814f718bce9359bcb241ae2f3b795c7b8c1a",
+      "sha256": "0d81a1309d06a9cfb1f9e317e5192895cef1f6f59a758184b160fd2cce5ca15e",
       "approvalRef": "P5C-RATCHET-AMEND-40",
       "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
-      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged.",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
       "previousSha256": "d23d4717ffb5e21a0a291219615827c23468707fd0e23a9d8660217472ea1cd1",
       "previousApprovalRef": "P5C-RATCHET-AMEND-36"
     },
     {
       "path": "scripts/engine/combat/combat-roll-math.js",
-      "sha256": "f4bd91151fe5f636206f897c1af35e90c3c919e65d859435c6e580b01453a354",
+      "sha256": "8ed48be9f106704f0757b00e0d20f343d8713d13a0ef89e9d6631723e7c0eaf8",
       "approvalRef": "P5C-RATCHET-AMEND-40",
       "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
-      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged.",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
       "previousSha256": "25ac32ede88795e46834b38d0c11fdc4e5acb143cfa0c5045d10403c62dee86b",
       "previousApprovalRef": "P5C-RATCHET-AMEND-01"
     },
@@ -435,7 +408,7 @@
       "sha256": "52a3636f2bb75e477b589b18a17c6459c4579c68d1294e7bc15916239853a043",
       "approvalRef": "P5C-RATCHET-AMEND-40",
       "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
-      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged.",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
       "previousSha256": "ba1527aef2c7a315d7784083c97be790dd89fd71d2a72d531ce3d608a8fe3304",
       "previousApprovalRef": "P5C-RATCHET-AMEND-04"
     },
@@ -444,9 +417,54 @@
       "sha256": "af3abb42db7facd14ead6e9f73534d23e5c7f9bb5bee7d4c6ff5e0a719e9465f",
       "approvalRef": "P5C-RATCHET-AMEND-40",
       "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
-      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged.",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
       "previousSha256": "9a5ee2e88b11c663104ed9e329bca828f0d6d848ca6925038e680bb20774f3a3",
       "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+    },
+    {
+      "path": "scripts/combat/rolls/enhanced-rolls.js",
+      "sha256": "55b26916ab4ec0cf190fc07aa20ed9037611b9c1c75172e8c5846c0177632d56",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "bf1ff3017d10e456866f78f265383bd662ea363b2b36534e89e02cfd68e3389e",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+    },
+    {
+      "path": "scripts/combat/utils/combat-utils.js",
+      "sha256": "f7135e894b2997ddc24a0420071789adbf15fccff4f3ef544851d38a8574fd8b",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "92bcc82f1c7a72f0993c63d95c0f96537ae71e0b8edf803720a73e2b99f5ffb4",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+    },
+    {
+      "path": "scripts/combat/systems/enhanced-combat-system.js",
+      "sha256": "9bcc1400883e093a43faf23acbd16fe3fe1e0ddffae36f4cc713b656a52c5d6e",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "74e56f04901dfe76a8d8f96eeddc1a45317dcea2250ddd3b9a68d77f4d3f943b",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+    },
+    {
+      "path": "scripts/engine/combat/ui/CombatUIAdapter.js",
+      "sha256": "994baef1ac57d27019cc550ad08864b9a6bdaf2e0cc378c086e9c20bdfecd673",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "1b8cc311f2b2ee45160c4f4c95f75411274078b973d603fd5afdec7e79c22491",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/combat/rolls/loadout-preview.js",
+      "sha256": "50067787b0a37fc58c5419461022a88dcb05c366068d5da7b38937a24dfdb05e",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "cca838c4ab10783ccb6946f3eb62b62bfa4de0cb905a3a7a7e9a4c39910c6fd7",
+      "previousApprovalRef": "baseline"
     }
   ],
   "middlewareRegistrations": [
