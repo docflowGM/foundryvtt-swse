@@ -69,7 +69,6 @@ import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { initVehicleAmmunitionContext, buildVehicleAmmunitionView, bindVehicleAmmunition } from "/systems/foundryvtt-swse/scripts/apps/store/store-vehicle-ammunition.js";
 import { SettingsHelper } from "/systems/foundryvtt-swse/scripts/utils/settings-helper.js";
 import { isStoreItemPurchasable, summarizeStorePolicy } from "/systems/foundryvtt-swse/scripts/engine/store/policy-service.js";
-import { openItemCustomization } from "/systems/foundryvtt-swse/scripts/apps/customization/item-customization-router.js";
 import { getRendarrLine } from "/systems/foundryvtt-swse/scripts/apps/store/dialogue/rendarr-dialogue.js";
 import { getRendarrPortraitPath } from "/systems/foundryvtt-swse/scripts/mentor/mentor-portrait-registry.js";
 import { resolveStoreDescription, getStoreCurrencySymbol } from "/systems/foundryvtt-swse/scripts/apps/store/store-description-resolver.js";
@@ -140,11 +139,8 @@ export class SWSEStore extends BaseSWSEAppV2 {
 
 
 
-  static async open(actor = null, options = {}) {
-    const app = new this(actor, options);
-    app.render(true);
-    return app;
-  }
+  // Owner decision 2026-12-30 (D1): the standalone Store window is retired. There is no `open()` here: every entry point opens the Holopad
+  // Store (ShellRouter / openStoreForActor). This class is still the headless catalog/cart model that StoreSurfaceService instantiates.
 
   constructor(actor = null, options = {}) {
     super(options);
@@ -1451,25 +1447,6 @@ export class SWSEStore extends BaseSWSEAppV2 {
         this.selectedProductId = null;
         this.currentView = 'cart';
         this.render();
-      }, { signal });
-    });
-
-    root.querySelectorAll('[data-action="detail-customize-item"]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const item = this.itemsById.get(this.selectedProductId);
-        if (!item || !this.actor) return;
-        openItemCustomization(this.actor, item, {
-          mode: 'store-stage',
-          applyMode: 'stage-to-cart',
-          sourceItem: item,
-          onStage: async ({ cartEntry }) => {
-            this.cart.items.push(cartEntry);
-            await this._persistCart?.();
-            this.selectedProductId = null;
-            this.currentView = 'cart';
-            this.render();
-          }
-        });
       }, { signal });
     });
 

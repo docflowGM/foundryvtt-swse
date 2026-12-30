@@ -287,6 +287,23 @@
       "reason": "P5C-RATCHET-AMEND-29 (combat workflow outcome-status contract only): adds the five outcome statuses (resolved, adjudicated, manual, refused, cancelled) with success and effectApplied flags (only resolved claims an applied effect); ok() remains an alias of resolved; failed() now reports status refused. No rules behavior changes."
     },
     {
+      "path": "scripts/engine/abilities/ability-execution-coordinator.js",
+      "sha256": "9c4ced6785b4cc62e3fe5f50905bdd50abf1d0d4633cfe08a329d0a6ab877198",
+      "approvalRef": "P5C-RATCHET-AMEND-38",
+      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
+      "previousSha256": "56a2646d9f40115194592751aa43089dae2688f3513833f15223f5d737298f37",
+      "previousApprovalRef": "baseline",
+      "reason": "One call registering published stock-creature rules (data, CANNOT_BE_FLANKED only) through the existing passive pipeline after the species adapter; the registration cache key includes the published rules so editing them re-registers."
+    },
+    {
+      "path": "scripts/engine/abilities/passive/published-rule-passive-adapter.js",
+      "added": true,
+      "sha256": "c45bda479055a1c4a3ae94da67fee93beaf54ccf98814be93e6a82a47ac01fda",
+      "approvalRef": "P5C-RATCHET-AMEND-38",
+      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
+      "reason": "New protected file: registers published stock-creature rules carried as data (flags.foundryvtt-swse.publishedRules) through the existing PassiveAdapter and RuleCollector. No actor-name matching, no text parsing; only the allowlisted rule type CANNOT_BE_FLANKED is accepted; every other entry is ignored."
+    },
+    {
       "path": "scripts/engine/combat/unarmed-attack-helper.js",
       "sha256": "41128f2da473464c4b237b3ffb7337c16df7bc1cc8aad7d00e93fd57d2c1776c",
       "approvalRef": "P5C-RATCHET-AMEND-31",
@@ -333,12 +350,12 @@
     },
     {
       "path": "scripts/rolls/roll-config.js",
-      "sha256": "6ee7169e25fa80791d762c64452e94d8c99ade9d5be1dcf4497e84c8967aec15",
+      "sha256": "74fc1a28a3a5d2bd0256bf952193f1f6c3af14e80c4add3724aedc8c1a0f5993",
       "approvalRef": "P5C-RATCHET-AMEND-36",
       "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
       "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "76df76716c0ce0517885acc670b63f22d8b8dda61a01d0033b0675ddb52199b8",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-22"
+      "previousSha256": "a296674e9ae9fae2c9980ca0e3b7ac7f9b22da1f66b7173b4fd21eb26341f9ab",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-38"
     },
     {
       "path": "scripts/actors/derived/defense-calculator.js",
@@ -396,12 +413,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-roll-math.js",
-      "sha256": "8ed48be9f106704f0757b00e0d20f343d8713d13a0ef89e9d6631723e7c0eaf8",
+      "sha256": "34fbdce51d8d18fbdcd245dc2788ef65cac47b0900dd3229d06cb75e58a53b88",
       "approvalRef": "P5C-RATCHET-AMEND-40",
       "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
       "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
-      "previousSha256": "25ac32ede88795e46834b38d0c11fdc4e5acb143cfa0c5045d10403c62dee86b",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
+      "previousSha256": "55fdf0a7e4b51d0a0e020d55d5e35b2651dde2fabc9c42262ec73b3777798376",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-38"
     },
     {
       "path": "scripts/combat/rolls/damage.js",
