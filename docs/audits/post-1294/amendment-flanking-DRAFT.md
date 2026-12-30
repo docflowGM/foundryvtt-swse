@@ -28,9 +28,9 @@ AMEND-35 (Aid Another attack-side input) and AMEND-29 touch the same attack path
 ## Failing-first tests
 The 15 in design section 6, trimmed to this scope: ordinary confirmed flank; declared with no authenticated path (no +2, attack proceeds); GM-user declaration confirmed; prevention by Uncanny Dodge II and rule-bearing actors, not overridden by GM confirmation; ranged and vehicle ineligible; per-attack declarations in a two-target full attack; no double application across entry points; setting on and off keeps published +2; retired choices ignored; preview equals resolved state. Real registry records only.
 
-## Open items for Doc
-1. Confirm that an authenticated GM user's own declaration counts as `gm-confirmed` (my reading, not a stated ruling).
-2. The Wanderer droid and Watch-Beast state "cannot be flanked" only in stat-block text; giving the actor the `CANNOT_BE_FLANKED` rule is a data change. Include it in this amendment, or leave those actors to the paused data work?
+## Owner answers (2026-12-30)
+1. An authenticated GM declaration counts as confirmation of positioning; no second dialog. The engine still evaluates eligibility independently; confirmation never bypasses Uncanny Dodge II, a published cannot-be-flanked trait, Watch Your Back or other benefit negation, weapon restrictions, size requirements or published exceptions. Source recorded as `gm-confirmed`. A player's declaration stays an unverified request until the authorized path exists (WP-41).
+2. The Wanderer droid and Watch-Beast protections are enforced now through the same prevention authority. Split out as P5C-RATCHET-AMEND-38 (PR 1352) so this amendment does not carry them. Item 4 of the scope above is therefore limited to the resolver calling the same reader.
 
 ## Governance
 Doc's id, scope approval, failing-first tests, manifest hashes, review comment and label from Doc, separate merge approval. Not folded into amendments 27-35.
