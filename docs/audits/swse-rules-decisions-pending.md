@@ -6292,3 +6292,20 @@ Status: OPEN (engineering, protected contract).
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
+
+## DROID-SIZE-SCALE-001: scale of a creature with no recorded size (registered 2026-12-30, FC-028/FC-144 part 2)
+| Field | Value |
+|---|---|
+| Decision ID | DROID-SIZE-SCALE-001 |
+| Rules domain | Scale (character vs starship scale) |
+| Feature | `ScaleEngine.getActorScale` (`scripts/engine/combat/scale-engine.js`), 9 callers: an actor with no recorded size is treated as character scale |
+| Source | Not yet researched; the printed scale rules and which creature sizes (if any) operate at starship scale have not been confirmed from the books for this entry |
+| Evidence | The code treats a vehicle as starship scale, Gargantuan and the Colossal sizes as starship scale, and everything else, including a creature with a blank size, as character scale |
+| Confirmed behavior | Vehicles are starship scale (code); sized creatures follow the size lists above |
+| Unresolved question | Does a creature whose size is unknown count as character scale, or must scale-dependent calculations refuse or go to the GM like the other size-dependent operations? |
+| Options | None recorded from a book |
+| Recommended ruling | None |
+| Implementation impact | `getActorScale` is unchanged by AMEND-36. Until ruled, a creature with no recorded size is assumed character scale in mixed-scale comparisons |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
