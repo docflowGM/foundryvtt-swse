@@ -5,13 +5,14 @@
  *
  * The scale/hyperdrive fields below are canonical: they are written by the vehicle import normalizer
  * (engine/import/vehicle-import-normalizer.js) and read by sheets/holonet consumers, so a custom vehicle may edit them.
- * `system.hull.*` remains the LEGACY hit-point mirror (derived builder reads system.hp first); resolving that fork is an
- * open engineering decision and is intentionally not changed here.
+ * D12.2 / D4: ship current hit points are `system.hp.value` (the one canonical field). `system.hull.*` is a legacy import
+ * mirror and is no longer writable from the sheet. `system.hp.max` is writable only by ActorEngine.recomputeHP (HP SSOT),
+ * so the sheet shows the maximum read-only.
  */
 export const VEHICLE_WRITABLE_EXACT = Object.freeze(new Set([
   'name', 'img',
   'system.category', 'system.type', 'system.size', 'system.challengeLevel', 'system.cost', 'system.availability',
-  'system.hull.value', 'system.hull.max', 'system.shields.value', 'system.shields.max', 'system.shieldRating',
+  'system.hp.value', 'system.shields.value', 'system.shields.max', 'system.shieldRating',
   'system.damageReduction', 'system.reflexDefense', 'system.fortitudeDefense', 'system.damageThreshold', 'system.armorBonus',
   'system.speed', 'system.maxVelocity', 'system.maneuver', 'system.hyperdrive',
   'system.hyperdrive_class', 'system.backup_class',

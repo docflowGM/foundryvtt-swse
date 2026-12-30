@@ -27,15 +27,16 @@ const read = (relPath) => fs.readFileSync(path.join(ROOT, relPath), 'utf8');
   assert.ok(modifyStart !== -1, 'Asset Bay "modify" action handler must exist in ShellHost.js');
   assert.ok(modifyEnd !== -1 && modifyEnd > modifyStart, 'Asset Bay "grant-access" action handler must follow "modify"');
   const modifyBlock = shellHost.slice(modifyStart, modifyEnd);
-  assert.doesNotMatch(
+  // D3/D12.1: ships no longer use the inline Bay; the Asset Bay hands them to the canonical Shipyard (vehicle sheet panel).
+  assert.match(
     modifyBlock,
-    /this\._openShipyardForAsset\(/,
-    'Asset Bay "modify" must not special-case vehicles through a call to _openShipyardForAsset/VehicleCustomizationRouter — that opens a second, separate shell instead of staying in the owner\'s Holopad'
+    /targetActor\.type === 'vehicle'[\s\S]*?this\._openShipyardForAsset\(targetActor/,
+    'Asset Bay "modify" on a ship must open the canonical Shipyard'
   );
   assert.match(
     modifyBlock,
     /this\.setSurface\('customization',/,
-    'both Garage and Shipyard must route through the same inline setSurface(\'customization\', ...) call'
+    'Droid Garage must keep the inline setSurface(\'customization\', ...) call'
   );
   // ownerActorId must still be threaded through for both lanes (Part 2).
   assert.match(modifyBlock, /ownerActorId:/, 'ownerActorId must be threaded through the Asset Bay route');
@@ -284,7 +285,7 @@ const VEHICLE_SYSTEM = 'engine_basic'; // 5000cr, compatible with 'transport'
   let assetMutatedBeforeFailure = false;
   SharedActorEngine.applyMutationPlan = async function persistenceFailsAfterAssetWrite(target, plan, options) {
     const out = await realApply.call(this, target, plan, options);
-    if (target.id === droid.id && plan?.set?.['system.installedSystems']) {
+    if (target.id === droid.id && plan?.set?.['system.==installedSystems']) {
       assetMutatedBeforeFailure = Object.keys(droid.system.installedSystems ?? {}).length > 0;
       throw new Error('Simulated persistence failure after both legs were applied (Correction 8 two-actor rollback regression test)');
     }
