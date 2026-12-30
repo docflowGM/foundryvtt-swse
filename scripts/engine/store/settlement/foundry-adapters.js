@@ -30,7 +30,7 @@ export function foundryDocStore({ journal = () => game.journal, JournalEntryClas
       }
     },
     async read(id) { return flag(journal().get(id)); },
-    async remove(id) { await journal().get(id)?.delete(); },
+    async remove(id) { await JournalEntryClass().deleteDocuments([id]); }, // cleanup of the self-test probe document only (see wp23-journal-write-allowlist.test.mjs)
     async update(id, record) {
       const doc = journal().get(id);
       if (!doc) throw new Error(`settlement document ${id} not found`);
@@ -74,4 +74,17 @@ export async function evaluateGate({ settings = () => game.settings, user = () =
   const probe = await verifySlotUniqueness(docs, await docId('selftest', user().id, Date.now(), Math.random()));
   if (!probe.ok) return { enabled: false, reason: 'self-test-failed', probe };
   return { enabled: true, evidence: 'offline-or-single-client' };
+}
+
+export const LEASE_SETTING = 'wp23-settlement-lease';
+/**
+ * Lease record store for the executor fence: a hidden GM-only world setting (same record shape as equipment-executor-lease.js, which this reuses).
+ * Exception note: this is a world-setting write, not actor data. Limits: no compare-and-swap; claim is write-then-read-back, so this NARROWS the stale-executor
+ * window but does not give exactly-once by itself. The slot chain is the authority for exactly-once; the fence only stops a superseded executor's late actor write.
+ */
+export function settingLeaseStore({ settings = () => game.settings } = {}) {
+  return {
+    async read() { return settings().get(SYSTEM, LEASE_SETTING) ?? null; },
+    async write(record) { await settings().set(SYSTEM, LEASE_SETTING, record); }
+  };
 }

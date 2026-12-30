@@ -1,6 +1,6 @@
-# WP-23: proposed architecture-ratchet baseline change (PROPOSAL, needs Doc's approval)
+# WP-23: architecture-ratchet baseline change (APPROVED by Doc 2026-12-30: 144 to 150, exactly six journal writes)
 
-**Status: not applied.** The ratchet (`tools/architecture-census/check-architecture.mjs`, baseline `data/audits/architecture-census/implementation/ratchet-baseline.json`) currently fails PR #1314 on P-A02 (direct document writes). No limit has been changed, and no code was renamed to avoid the detector.
+**Status: approved and applied in PR #1314 (baseline aggregate 144 to 150; `slot-chain.js` 6). Enforced by `tests/wp23-journal-write-allowlist.test.mjs`, which fails on a seventh site, any other file using the allowance, or any actor-state write in the settlement code.** Original context: the ratchet (`tools/architecture-census/check-architecture.mjs`, baseline `data/audits/architecture-census/implementation/ratchet-baseline.json`) currently fails PR #1314 on P-A02 (direct document writes). No code was renamed to avoid the detector.
 
 ## What the detector sees
 The P-A02 probe counts `create/update/delete/...` calls whose receiver *name* looks document-like (`docs`, `doc`). In WP-23 these are the settlement chain's writes to its own **world JournalEntry** records (operation claims and immutable slots). They never touch actor or owned-item data; actor changes go through `ActorEngine.applyMutationPlan` (zero direct actor writes in the settlement code).
@@ -25,3 +25,15 @@ Aggregate `runtimeDirectDocumentWriteSites`: 144 to 150 (+6). Per-file P-A02: sl
 
 ## Not proposed
 Renaming methods or receivers to dodge the detector (rejected: it hides real world writes from the ratchet). Applying `--adopt-new` or `--lower` without Doc's approval.
+
+## Approved inventory (all six are world JournalEntry records owned by the settlement authority; none touches credits, XP, entitlements or any ActorEngine-owned state)
+| # | Site (`slot-chain.js`) | Call | Document | Purpose |
+|---|---|---|---|---|
+| 1 | operation claim | create | settlement operation record | durable operation identity; one per operation id |
+| 2 | slot create | create | immutable slot | the exactly-once claim of chain position n (duplicate id refused by the server, PX-1) |
+| 3 | operation REJECTED | update | operation record | records a refused SET or overdraw |
+| 4 | operation SETTLED | update | operation record | written only after a fresh read shows the actor cache reached the slot |
+| 5 | probe create #1 | create | self-test probe | gate self-test |
+| 6 | probe create #2 | create | self-test probe | the duplicate that must be refused |
+
+**Disclosed, not counted by the detector:** the self-test's cleanup of its own probe document (`foundry-adapters.js` `remove`, via `JournalEntry.deleteDocuments`). It is restricted by the allowlist test to the probe and is not a seventh approved write site. Actor credits and XP change only through `ActorEngine.applyMutationPlan`.

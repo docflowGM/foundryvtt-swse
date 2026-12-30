@@ -662,6 +662,15 @@ game.settings.register('foundryvtt-swse', 'performanceDiagnostics', {
     default: 'raw'
   });
 
+  // WP-23: executor lease record for the settlement fence (hidden, GM-written; same shape as equipment-executor-lease.js).
+  game.settings.register('foundryvtt-swse', 'wp23-settlement-lease', {
+    scope: 'world',
+    config: false,
+    restricted: true,
+    type: Object,
+    default: null
+  });
+
   // WP-23: GM-controlled test gate for the credit/XP settlement slot chain. OFF by default; with it off, credit and XP behavior is unchanged.
   game.settings.register('foundryvtt-swse', 'wp23-settlement-chain', {
     name: 'Settlement chain (WP-23 test gate)',

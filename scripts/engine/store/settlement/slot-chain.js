@@ -164,6 +164,9 @@ export async function applyOperation(ctx, op) {
   // stale write that still lands is detected and repaired by healPool below, and is classified as recovery, not prevention.
   if (!(await ctx.fence())) return { status: STATUS.STALE_EXECUTOR, operationId: op.operationId, slot: mine.n };
   const healed = await healPool(ctx, op.actorId, op.pool);
+  // Never record SETTLED unless a fresh read shows the actor cache actually reached this slot: a record must not claim a committed actor change after a failed or suppressed write.
+  const verified = await port.read();
+  if (!verified || Number(verified.seq) < mine.n) return { status: STATUS.INDETERMINATE, operationId: op.operationId, slot: mine.n, error: 'the actor change is not confirmed; the operation stays claimed and a retry or recovery completes it without repeating the slot', retrySafe: true };
 
   // 3. Settle the operation record from the slot (persisted evidence), not from local variables.
   const result = { slot: mine.n, requested: mine.requested, applied: mine.applied, shortfall: mine.shortfall, before: mine.before, after: mine.after, ...(mine.drift ? { drift: mine.drift } : {}) };
