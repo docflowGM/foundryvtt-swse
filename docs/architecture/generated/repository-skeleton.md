@@ -1,6 +1,6 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `a7e401e750ea459e859531167cea7ca7e71722091cd026a3b6a1a78ecf81e26f`
+- Source tree digest: `92ee83193bce6c7c6566a683c0faf9cf878d410160740458e03a6c8cde07565f`
 - Tracked files: **9048**; directories: **694**; graph nodes: **8817**; graph edges: **32302**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
@@ -33,7 +33,7 @@
 | Domain | Files |
 |---|---:|
 | feats | 789 |
-| vehicles | 788 |
+| vehicles | 787 |
 | progression | 617 |
 | mentor-suggestion | 561 |
 | combat | 490 |
@@ -46,7 +46,7 @@
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
-| actor-core | 228 |
+| actor-core | 229 |
 | galactic-profiles | 212 |
 | store-economy | 202 |
 | documentation | 192 |
