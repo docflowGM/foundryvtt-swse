@@ -229,12 +229,12 @@
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad",
-      "approvalRef": "P5C-RATCHET-AMEND-21",
-      "approvedBy": "project owner clarified no spatial enforcement; this draft also threads existing option cover suppression through the shared defense authority",
-      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged. Command Cover uses only explicitly declared ally count, no canvas geometry. Combat status stores the declaration and roll time reads it for numeric bonus. The attack resolver now receives CombatOptionResolver's resolved suppresses.coverBonus/suppresses.cover flags, so numerical cover suppression is effective without losing prone, Dodge or related defenses.",
-      "previousSha256": "653b886a105677da937694259757c5d572d6b00dacd0712b31256c5a1ae60eed",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-21 (draft enforcing Total Cover)"
+      "sha256": "17e4b66423fe0fea712fb9d85b6af3c8618107c23226f9bf81e4b14d816dfe03",
+      "approvalRef": "P5C-RATCHET-AMEND-33",
+      "approvedBy": "project owner rulings of 2026-12-29 and 2026-12-30 (D9 GM-adjudicated ship fire; D9-RQ-001); code-owner review and governance label are applied separately by the owner and NOT applied here",
+      "reason": "AMEND-33: vehicle branch of rollAttack accepts an explicit gmAdjudication declaration (authenticated game.user.isGM only), validated by scripts/engine/vehicles/vehicle-gm-adjudication.js: known published or GM-authorized custom range profile required, canonical band penalty through the existing range ledger, GM-confirmed arc and line of sight, authoritative target actor Reflex wins over a declared Reflex, a declared label never selects an actor, result and chat stamped gm-adjudicated (outcome status adjudicated). The automatic path is unchanged without a declaration.",
+      "previousSha256": "b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-21"
     },
     {
       "path": "scripts/engine/combat/dodge-designation.js",

@@ -666,3 +666,20 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 - Attack dialog toggles that fill these inputs are an interface need for the UI refactor.
 
 **Evidence.** `tests/aid-another-attack-declared-input.test.mjs` (14 contracts fail on main code). OFFLINE VERIFIED, LIVE VALIDATION PENDING. No FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-33 — GM-adjudicated ship fire at a declared target, no map or token (D9; DRAFT PR, review and label NOT applied)
+
+**Authority.** Owner rulings D9 (2026-12-29) and the 2026-12-30 decisions in `docs/audits/post-1294/wave20/amendment-33-D9-tokenless-ship-fire-DRAFT.md`, register entry D9-RQ-001 (resolution note of 2026-12-30). Code-owner review and the governance label are applied separately by the owner; none is claimed here. Stacked on PR 1362 (AMEND-35), which edits `combat-roll-math.js`, not `attacks.js`.
+
+**Protected file changed (one).** `scripts/combat/rolls/attacks.js` (exception carries `previousSha256` and `previousApprovalRef` P5C-RATCHET-AMEND-21). In the vehicle branch, an explicit `rollOptions.gmAdjudication` declaration is validated by `resolveGmAdjudicatedVehicleFire` before any cost. Without a declaration the automatic path is unchanged. With one:
+- Only an authenticated `game.user.isGM` may declare (read inside the helper; `isGM`, `gm`, `user`, `source` in the declaration or options grant nothing; non-GM refused). No relay (WP-41 untouched).
+- A known range profile is required: the weapon's published Table 10-2 row, or a profile the GM explicitly authorises as custom (`rangeProfile: {gmAuthorized: true, label}`). A band alone for an unidentified weapon is refused (D9-RQ-001 ruling). The band must be point blank, short, medium or long; "beyond long" is refused. The penalty is the canonical one through the existing range ledger (one `range` entry); no number is accepted from the declaration.
+- Firing arc (`in-arc`) and line of sight (`clear`) are explicit GM confirmations; missing or blocked is refused. Cover is recorded as unknown unless declared and then reaches the roll only through an actor's existing cover input.
+- An authoritative target actor (real actor with id) supplies its own Reflex Defense; a declared Reflex applies only with no such actor, and is otherwise recorded as audit-only. A caller `targetContext` cannot override an actor's defense. A declared target label never selects an actor, sets a target id or authorises damage; no HP is written.
+- Result: `automation: 'gm-adjudicated'`, `outcomeStatus: 'adjudicated'`, `gmDecides`, provenance (`gm-declared`, authenticated GM) on every declared fact; chat flag `gmAdjudicated` and a "GM-ADJUDICATED, not measured" flavor; no hit or miss is claimed without a defense (the natural 1 / natural 20 rules of `AttackOutcomeResolver` still apply).
+
+Unprotected: new `scripts/engine/vehicles/vehicle-gm-adjudication.js`; `scripts/domain/vehicles/vehicle-attack-preflight.js` accepts a `gmDeclared` arc and target key only when `user.isGM` is re-verified there.
+
+**Not done (recorded).** Roll-dialog and card template wiring for the GM entry and badge (UI refactor). Refusals return null with a warning (existing `rollAttack` convention); mapping to `CombatWorkflowResult.refused` belongs to the Fire Weapon workflow action. Damage stays the explicit existing path. Area weapons with no determinable scale are refused (fail closed).
+
+**Evidence.** `tests/vehicle-gm-adjudicated-fire.test.mjs` (28 checks; fail on base, pass here). OFFLINE VERIFIED, LIVE VALIDATION PENDING. No FOUNDRY_TESTED claim.
