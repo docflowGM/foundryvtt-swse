@@ -347,14 +347,18 @@ export function resolveDeclaredAidContributions(context = {}, existingContributi
   const sfRaw = Number(readAidDeclaration(context, 'aidAnotherSimultaneousFireAiders'));
   const sfCount = Number.isInteger(sfRaw) && sfRaw >= 1 ? sfRaw : 0;
   if (!already(id => id === 'aid-another' || id.startsWith('aid-another-simultaneous-fire'))) {
-    if (sfCount >= 1) {
+    const gmConfirmed = globalThis.game?.user?.isGM === true;
+    if (sfCount >= 2 && gmConfirmed) {
       for (let i = 1; i <= sfCount; i++) {
         out.push(entry(`aid-another-simultaneous-fire-${i}`, perAid, 'Aid Another (HKB-3 Simultaneous Fire)',
-          `Aid Another: +${perAid} (${aidSource}: HKB-3 Simultaneous Fire aider ${i}; published exception, attack bonuses stack)`));
+          `Aid Another: +${perAid} (${aidSource}: HKB-3 Simultaneous Fire aider ${i} of ${sfCount}; published exception, attack bonuses stack; GM-confirmed)`));
       }
-    } else if (isDeclaredTrue(readAidDeclaration(context, 'aidedByAlly'))) {
+    } else if (sfCount >= 1 || isDeclaredTrue(readAidDeclaration(context, 'aidedByAlly'))) {
+      const note = sfCount >= 2
+        ? '; stacking above one aid requires GM confirmation (HKB-3 Simultaneous Fire count not applied)'
+        : '; one aid bonus per roll';
       out.push(entry('aid-another', perAid, 'Aid Another',
-        `Aid Another: +${perAid} (${aidSource}: this attack roll was aided by an ally; one aid bonus per roll; the GM may overrule)`));
+        `Aid Another: +${perAid} (${aidSource}: this attack roll was aided by an ally${note}; the GM may overrule)`));
     }
   }
   if (!already(id => id === 'aid-another-interference') && isDeclaredTrue(readAidDeclaration(context, 'aidAnotherInterference'))) {
@@ -755,7 +759,7 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
   const flags = isStockDroidFlat ? { stockDroidFlat: true } : (isNpcFlat ? { npcFlat: true } : {});
   // AMEND-35: declared Aid Another provenance (the ledger keeps the description, not the `aidSource` field), so a card or preview can say
   // the aid was declared, never verified. Empty when nothing was declared.
-  const declaredAid = declaredAidContributions.map(c => ({ id: c.id, value: c.value, aidSource: c.aidSource }));
+  const declaredAid = declaredAidContributions.map(c => ({ id: c.id, value: c.value, aidSource: c.aidSource, description: c.description }));
   return { total, components, flags, typedModifierLedger, declaredAid, weaponRuntime: summarizeAttackRuntime(weaponRuntime, canonicalProficiency) };
 }
 

@@ -67,14 +67,28 @@ check('N0 control: no declaration changes nothing', roll({ aidedByAlly: false })
   const ones = roll({ aidAnotherInterference: true, workflowContext: { aidAnotherInterference: true } });
   check('N6c interference repeated is applied once (-2)', ones.total - base === -2, `delta=${ones.total - base}`);
 }
-// N7 published exception: HKB-3 Simultaneous Fire stacks the aid attack bonuses of multiple HKB-3 aiders (declared count)
+// N7 published exception: HKB-3 Simultaneous Fire stacks the aid attack bonuses of multiple HKB-3 aiders (declared count),
+// but stacking above the one ordinary +2 requires an authenticated GM (game.user.isGM); a caller-supplied source/isGM never elevates.
 {
-  check('N7a one HKB-3 aider = +2', roll({ aidAnotherSimultaneousFireAiders: 1 }).total - base === 2);
-  check('N7b three HKB-3 aiders stack: +6', roll({ aidAnotherSimultaneousFireAiders: 3 }).total - base === 6, `delta=${roll({ aidAnotherSimultaneousFireAiders: 3 }).total - base}`);
-  check('N7c Simultaneous Fire replaces, never adds to, the single ordinary aid (no +8)', roll({ aidedByAlly: true, aidAnotherSimultaneousFireAiders: 3 }).total - base === 6);
+  const savedGame = globalThis.game;
+  const withUser = (isGM, fn) => { globalThis.game = { ...savedGame, user: { isGM } }; try { return fn(); } finally { globalThis.game = savedGame; } };
+  check('N7a one HKB-3 aider = +2 (no GM needed)', roll({ aidAnotherSimultaneousFireAiders: 1 }).total - base === 2);
+  const p10 = withUser(false, () => roll({ aidAnotherSimultaneousFireAiders: 10 }));
+  check('N7b a player declaring 10 aiders gets exactly +2', p10.total - base === 2, `delta=${p10.total - base}`);
+  check('N7b2 the reason is recorded on the declaredAid entry', p10.raw.declaredAid.length === 1 && /stacking above one aid requires GM confirmation/.test(p10.raw.declaredAid[0].description), JSON.stringify(p10.raw.declaredAid));
+  const spoof = withUser(false, () => roll({ aidAnotherSimultaneousFireAiders: 10, aidAnotherSource: 'gm-confirmed', isGM: true }));
+  check('N7b3 spoofed gm-confirmed source/isGM from a non-GM stays +2', spoof.total - base === 2 && spoof.raw.declaredAid[0].aidSource === 'player-declared', `delta=${spoof.total - base}`);
+  check('N7b4 with no game.user at all, stays +2', roll({ aidAnotherSimultaneousFireAiders: 3 }).total - base === 2);
+  check('N7c GM-confirmed: three HKB-3 aiders stack +6', withUser(true, () => roll({ aidAnotherSimultaneousFireAiders: 3 }).total) - base === 6);
+  check('N7c2 GM case replaces, never adds to, the ordinary aid (no +8)', withUser(true, () => roll({ aidedByAlly: true, aidAnotherSimultaneousFireAiders: 3 }).total) - base === 6);
+  check('N7c3 non-GM with aidedByAlly and count 3 is one +2', withUser(false, () => roll({ aidedByAlly: true, aidAnotherSimultaneousFireAiders: 3 }).total) - base === 2);
   check('N7d a non-integer or zero count is not a declaration', roll({ aidAnotherSimultaneousFireAiders: 0 }).total === base && roll({ aidAnotherSimultaneousFireAiders: 1.5 }).total === base && roll({ aidAnotherSimultaneousFireAiders: 'x' }).total === base);
-  const r = roll({ aidAnotherSimultaneousFireAiders: 2 });
-  check('N7e each stacked entry is untyped and player-declared', r.raw.declaredAid.length === 2 && r.raw.declaredAid.every((e) => e.aidSource === 'player-declared'));
+  const r = withUser(true, () => roll({ aidAnotherSimultaneousFireAiders: 2 }));
+  check('N7e each stacked entry (GM) is untyped and carries a valid source', r.raw.declaredAid.length === 2 && r.raw.declaredAid.every((e) => e.aidSource === 'player-declared' || e.aidSource === 'gm-confirmed'));
+  const ctx = { aidAnotherSimultaneousFireAiders: 4 };
+  const a = P.makeActor({});
+  const par = (isGM) => withUser(isGM, () => { const pv = P.math.resolveAttackBonus(a, M, null, { ...ctx }); const en = P.math.resolveAttackBonus(a, M, null, { ...ctx, workflowContext: { ...ctx } }); return pv.total === en.total && JSON.stringify(pv.typedModifierLedger) === JSON.stringify(en.typedModifierLedger); });
+  check('N7f preview/engine parity for the HKB-3 count, GM and non-GM', par(true) && par(false));
 }
 // N8 provenance: player-declared by default; gm-confirmed only for a real GM; a caller-supplied source string never elevates (no unauthenticated shortcut)
 {

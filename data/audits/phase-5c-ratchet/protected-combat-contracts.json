@@ -102,7 +102,7 @@
     },
     {
       "path": "scripts/engine/combat/combat-roll-math.js",
-      "sha256": "ae47c2879578bba16c6203c4b05db75ebedc527d504be1c1e5a8bf4f1cabda9b",
+      "sha256": "d2afa87224053e4bc0259cf165e797af82aca4fd82762e75173cf5ffb535c509",
       "approvalRef": "P5C-RATCHET-AMEND-35",
       "approvedBy": "project owner rulings of 2026-12-30 (character attack-side declared-aid input only; vehicle-gunner recipient is a separate follow-up); code-owner review and governance label are applied separately by the owner and NOT applied here",
       "reason": "AMEND-35: resolveAttackBonus accepts an explicitly declared Aid Another on the attack roll (aidedByAlly, one untyped +2 per recipient roll; declared HKB-3 Simultaneous Fire aiders stack; aidAnotherInterference -2), joined to the existing typed pool; provenance player-declared or GM-confirmed only for a real GM; no cross-actor writes. Owner ruling AID-ATTACK-RQ-001.",
