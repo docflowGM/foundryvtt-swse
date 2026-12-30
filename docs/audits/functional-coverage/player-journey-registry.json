@@ -2232,7 +2232,7 @@
     "SOC-asset-bay"
    ],
    "authorities": [
-    "scripts/engine/customization/vehicle-customization-engine.js",
+    "scripts/engine/vehicles/vehicle-installation-service.js",
     "scripts/ui/shell/AssetBaySurfaceService.js"
    ],
    "requiredPermissions": [

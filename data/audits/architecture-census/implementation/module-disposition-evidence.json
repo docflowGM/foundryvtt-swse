@@ -1,6 +1,6 @@
 {
  "schema": "swse.module-disposition-evidence/1",
- "liveModuleCount": 1695,
+ "liveModuleCount": 1700,
  "evidence": {
   "scripts/apps/customization/unified-customization-workbench.js": {
    "component": "C046",
@@ -2629,11 +2629,13 @@
    "componentRoots": [
     "scripts/engine/equipment/equipment-request-transport.js"
    ],
-   "live": false,
+   "live": true,
    "liveImporters": [],
    "testImporters": 1,
    "toolImporters": 0,
-   "runtimeStringRefs": [],
+   "runtimeStringRefs": [
+    "scripts/engine/store/settlement/settlement-service.js"
+   ],
    "hooks": [],
    "globals": [],
    "settingsRegistered": 0,

@@ -43,6 +43,7 @@ import { inspectLedgerContinuity, LEDGER_STATUS, correctionKey } from "/systems/
 import { assetApprovalLockKey, normalizeTransactionRecord, parseTransactionCost } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-helpers.js";
 
 import { executeCreditAdjustmentImpl, executeCreditTransferImpl } from "/systems/foundryvtt-swse/scripts/engine/store/credit-settlements.js";
+import { executeSettlementOperation, healSettlementPool, readJobSettlementEvidence } from "/systems/foundryvtt-swse/scripts/engine/store/settlement/settlement-service.js";
 import { executeRollbackCorrectionImpl } from "/systems/foundryvtt-swse/scripts/engine/store/rollback-settlement.js";
 import { executeAssetCustomizationTransactionImpl, executeAssetApprovalTransactionImpl, executeSaleTransactionImpl, executeAssetSaleTransactionImpl, reconcileAssetSaleImpl } from "/systems/foundryvtt-swse/scripts/engine/store/asset-settlements.js";
 import { executeMutationTransactionImpl } from "/systems/foundryvtt-swse/scripts/engine/store/mutation-settlement.js";
@@ -230,6 +231,23 @@ export class TransactionEngine {
    */
   static async executeCreditAdjustment(context = {}, options = {}) {
     return executeCreditAdjustmentImpl(this, ...arguments);
+  }
+
+  /**
+   * WP-23: cross-client settlement of credits or XP through the slot chain (DELTA / SET / CORRECTION, durable operation id). GM-only and gated by the
+   * `wp23-settlement-chain` setting; gate off or self-test failed returns { status: 'REFUSED' } and changes nothing (no fallback to the old path).
+   */
+  static async executeSettlementOperation(input = {}, deps = {}) {
+    return executeSettlementOperation(input, deps);
+  }
+
+  /** Read-only persisted evidence for a job (GM only). */
+  static readJobSettlementEvidence(jobId, deps = {}) {
+    return readJobSettlementEvidence(jobId, deps);
+  }
+
+  static async healSettlementPool(actorId, pool, deps = {}) {
+    return healSettlementPool(actorId, pool, deps);
   }
 
   /**

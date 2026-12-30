@@ -55,6 +55,15 @@ function coerceSpeedIntegers(actor, changes) {
  * @param {Object} payload - The actor update payload
  * @returns {Object} A clone of the payload with all undefined values removed
  */
+/**
+ * Foundry forced-replace key: any dot-path segment starting with `==` (e.g. `==receipts`,
+ * `flags.foundryvtt-swse.==ledger`). The value under such a key replaces the stored value
+ * wholesale, so an empty object there is intentional data, not noise.
+ */
+function isReplaceKey(key) {
+  return String(key).split('.').some(seg => seg.startsWith('=='));
+}
+
 function removeUndefinedValues(payload) {
   if (!payload || typeof payload !== 'object') {
     return payload;
@@ -65,7 +74,7 @@ function removeUndefinedValues(payload) {
   const undefinedKeys = [];
 
   // Recursive walk to remove all undefined values
-  const walk = (obj) => {
+  const walk = (obj, inReplace = false) => {
     if (!obj || typeof obj !== 'object') return;
 
     const keysToDelete = [];
@@ -74,9 +83,11 @@ function removeUndefinedValues(payload) {
         keysToDelete.push(key);
         undefinedKeys.push(key);
       } else if (value && typeof value === 'object' && !Array.isArray(value)) {
-        walk(value);
+        // Under a forced-replace (`==`) key the value is a literal replacement: keep its empty objects.
+        const replaceScope = inReplace || isReplaceKey(key);
+        walk(value, replaceScope);
         // If the object is now empty after recursive cleanup, mark it for deletion
-        if (Object.keys(value).length === 0) {
+        if (Object.keys(value).length === 0 && !replaceScope) {
           keysToDelete.push(key);
         }
       }
@@ -117,6 +128,27 @@ function toFoundryDotPathPayload(payload) {
   for (const [key, value] of Object.entries(withoutUndefined)) {
     if (String(key).startsWith('-=')) flat[key] = value;
   }
+
+  // Preserve Foundry forced-replace (`==`) values as whole leaves.  flattenObject would
+  // otherwise split the replacement into child paths (changing its meaning) and drop any
+  // intentionally empty object such as `receipts: {}`.
+  const keepReplaceLeaves = (obj, prefix) => {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj) || obj.constructor !== Object) return;
+    for (const [key, value] of Object.entries(obj)) {
+      const path = prefix ? `${prefix}.${key}` : key;
+      if (String(key).split('.').pop().startsWith('==')) {
+        for (const flatKey of Object.keys(flat)) {
+          if (flatKey.startsWith(`${path}.`)) delete flat[flatKey];
+        }
+        flat[path] = value;
+      } else if (value && typeof value === 'object' && !Array.isArray(value) && value.constructor === Object) {
+        // An already-flattened `...==key.receipts: {}` entry: flattenObject drops the empty object.
+        if (Object.keys(value).length === 0 && isReplaceKey(path)) flat[path] = value;
+        else keepReplaceLeaves(value, path);
+      }
+    }
+  };
+  keepReplaceLeaves(withoutUndefined, '');
 
   return flat;
 }

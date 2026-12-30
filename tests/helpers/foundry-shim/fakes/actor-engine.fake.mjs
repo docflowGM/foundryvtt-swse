@@ -46,6 +46,11 @@ function setPath(target, dotPath, value) {
     delete node[lastKey.slice(2)];
     return;
   }
+  // Foundry's replace key: `==name` replaces the stored object with the given value outright (no merge).
+  if (lastKey.startsWith('==')) {
+    node[lastKey.slice(2)] = value;
+    return;
+  }
   node[lastKey] = value;
 }
 
