@@ -28,7 +28,7 @@ assert.doesNotMatch(read('index.js'), /CharacterReset|requestReset|characterRese
 // 4. the setting exists and defaults OFF; the service refuses (no engine access) before reading anything when OFF
 const settings = read('scripts/core/settings.js');
 assert.match(settings, /'characterResetEnabled'[\s\S]{0,400}default: false/);
-const svc = read('scripts/engine/progression/reset/character-reset-service.js');
+const svc = read('scripts/sheets/v2/character-sheet/character-reset-service.js');
 assert.match(svc, /if \(!isEnabled\(\)\) return \{ status: RESET_STATUS\.DISABLED \}/);
 // 5. progression "Start Over" resets only the in-memory session and deletes no actor document
 const shell = read('scripts/apps/progression-framework/shell/progression-shell.js');

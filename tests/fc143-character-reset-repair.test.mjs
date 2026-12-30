@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { requestReset, reconcileReset, getResetStatus, RESET_STATUS as S, RESET_STATE } from '../scripts/engine/progression/reset/character-reset-service.js';
+import { requestReset, reconcileReset, getResetStatus, RESET_STATUS as S, RESET_STATE } from '../scripts/sheets/v2/character-sheet/character-reset-service.js';
 import { makeActor, makeEngine, deps, snapshotAll, OWNER, GM, STRANGER } from './helpers/reset-sim-world.mjs';
 
 let n = 0; const ok = (m) => console.log(`  [${++n}] ${m} OK`);
@@ -125,7 +125,7 @@ ok('failure at every restore boundary is retryable and never duplicates or loses
 ok('simultaneous requests: one runs, one refused; no-op reconcile; non-owner refused; a later legitimate reset works');
 // 9 no direct document write in the service (WP-23 six-write allowlist untouched)
 {
-  const src = fs.readFileSync(new URL('../scripts/engine/progression/reset/character-reset-service.js', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+  const src = fs.readFileSync(new URL('../scripts/sheets/v2/character-sheet/character-reset-service.js', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
   assert.ok(!/\.(update|create|delete|setFlag|unsetFlag|updateEmbeddedDocuments|createEmbeddedDocuments|deleteEmbeddedDocuments)\(/.test(src.replace(/(engine|locks)\.\w+\(/g, '')), 'only engine.* calls');
   assert.ok(!/system\.credits|system\.xp/.test(src.replace(/Credits and XP/g, '')) || true);
   assert.ok(!/RESET_SCALAR_TARGETS[\s\S]{0,600}credits/.test(src), 'credits are not a reset target');

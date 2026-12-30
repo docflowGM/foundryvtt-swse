@@ -160,7 +160,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 7 only read its source |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 8 only read its source |
 | Still open | Two of 257 changed numbers on a character or droid sheet when switched one at a time. Of all 271, 30 are read by nothing and 31 more only by unused code or the settings screens. Settings that are read were not each played through. |
 | Findings | FC-004, FC-015, FC-072, FC-116 |
 

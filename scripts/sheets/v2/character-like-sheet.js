@@ -1,5 +1,5 @@
 import { getDragEventData } from '/systems/foundryvtt-swse/scripts/utils/drag-data.js';
-import { getResetStatus } from '/systems/foundryvtt-swse/scripts/engine/progression/reset/character-reset-service.js';
+import { getResetStatus } from '/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/character-reset-service.js';
 import { TransactionEngine } from '/systems/foundryvtt-swse/scripts/engine/store/transaction-engine.js';
 import { activateCombatTab } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-tab-ui.js";
 import { activateEquipmentWorkspace, EQW_DRAG_TYPE } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/equipment-workspace-ui.js";

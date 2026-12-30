@@ -1,7 +1,6 @@
 import { attackStandardCoveredByCharge } from "/systems/foundryvtt-swse/scripts/engine/feats/core-attack-option-action-economy.js";
 import { RenderAssertions } from "/systems/foundryvtt-swse/scripts/core/render-assertions.js";
-import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
-import { CharacterResetService } from "/systems/foundryvtt-swse/scripts/engine/progression/reset/character-reset-service.js";
+import { CharacterResetService } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/character-reset-service.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { SentinelSheetGuardrails } from "/systems/foundryvtt-swse/scripts/governance/sentinel/sentinel-sheet-guardrails.js";
@@ -556,10 +555,10 @@ export class SWSEV2ActorSheetBase extends
       el.addEventListener('click', async (ev) => {
         ev.preventDefault();
         ev.stopPropagation();
-        const confirmed = await SWSEDialogV2.confirm({
-          title: 'Reset Character',
+        const confirmed = await foundry.applications.api.DialogV2.confirm({
+          window: { title: 'Reset Character' },
           content: `<p>Reset <strong>${foundry.utils.escapeHTML?.(this.actor.name) ?? 'this character'}</strong> to an uncompleted character? Items, progression, skills and attributes are removed. Credits and XP are kept. A snapshot is saved first, and an interrupted reset can be finished or undone from the sheet.</p>`,
-          yes: () => true, no: () => false, defaultYes: false
+          rejectClose: false
         });
         const r = await CharacterResetService.requestReset(this.actor, { user: game.user, confirmed: confirmed === true });
         if (r.status === 'COMPLETE') {
