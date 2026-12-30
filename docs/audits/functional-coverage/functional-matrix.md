@@ -67,7 +67,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | SHT-dark-side | Track the Dark Side Score | Both | Ready for a live test | 1 | 171 / 16 |  | Not tested |
 | SHT-biography | Write a background, campaign log and profile | Both | Ready for a live test | other | 1 / 1 | FC-107 | Not tested |
 | SHT-languages | Add or remove a language | Both | No way in | 0 | 171 / 16 | FC-016 | Not tested |
-| SHT-credits | Adjust credits on the sheet | Both | Ready for a live test | 1 | 29 / 3 |  | Not tested |
+| SHT-credits | Adjust credits on the sheet | Both | Ready for a live test | 1 | 30 / 3 |  | Not tested |
 | SHT-settings | Open settings and pick a theme | Player | Needs tests | 4 | 0 / 0 |  | Not tested |
 | SHT-holopad | Use the holopad: home, overlays, drawers, move and resize | Both | Ready for a live test | 12 | 2 / 4 |  | Not tested |
 | SHT-derived | Defenses, hit points and bonuses recalculate (automatic) | Both | Ready for a live test | other | 24 / 19 |  | Not tested |
@@ -167,7 +167,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
 | STO-browse | Browse the store | Player | Ready for a live test | 17 | 2 / 4 |  | Not tested |
-| STO-buy | Fill a cart and check out | Player | Ready for a live test | 9 | 29 / 3 |  | Not tested |
+| STO-buy | Fill a cart and check out | Player | Ready for a live test | 9 | 30 / 3 |  | Not tested |
 | STO-sell | Sell an item | Player | Ready for a live test | 1 | 1 / 0 |  | Not tested |
 | STO-approve | Approve, price or refuse store requests | GM | Ready for a live test | 18 | 2 / 6 |  | Not tested |
 | STO-dashboard | Review and reverse transactions | GM | Partial | 2 | 0 / 0 | FC-021 | Not tested |
@@ -179,7 +179,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
 | SOC-messages | Message, manage threads and pin | Both | Ready for a live test | 35 | 8 / 2 |  | Not tested |
-| SOC-trade | Transfer credits, items and assets | Both | Ready for a live test | 28 | 33 / 5 |  | Not tested |
+| SOC-trade | Transfer credits, items and assets | Both | Ready for a live test | 28 | 34 / 5 |  | Not tested |
 | SOC-secret-notes | Send, decrypt and destroy secret notes | Both | Ready for a live test | 8 | 8 / 2 |  | Not tested |
 | SOC-jobs | Track jobs and objectives | Both | Ready for a live test | 9 | 3 / 1 |  | Not tested |
 | SOC-decrypt | Decrypt an intercepted transmission | Player | Needs tests | 12 | 0 / 1 |  | Not tested |
