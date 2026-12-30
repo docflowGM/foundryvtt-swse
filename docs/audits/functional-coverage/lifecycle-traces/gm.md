@@ -140,7 +140,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 1 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 1 test files run its authority, 1 only read its source |
 | Still open | Many rules are read by nothing. |
 | Findings | FC-013, FC-014, FC-116 |
 

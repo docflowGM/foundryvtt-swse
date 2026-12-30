@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `1c2031d603fa491a21db793f80c57ce92994c09aebd2a2d8a71893f964f269ac`
-- Tracked files: **9024**; directories: **693**; graph nodes: **8793**; graph edges: **32175**
+- Source tree digest: `02e6f8706d95ae0d8a91584c8776a7cf0fecff65bb9e2b6f38e2aef32485cff6`
+- Tracked files: **9025**; directories: **693**; graph nodes: **8794**; graph edges: **32182**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2285 |
-| `docs` | 1748 |
-| `tests` | 1423 |
+| `scripts` | 2284 |
+| `docs` | 1749 |
+| `tests` | 1424 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -36,7 +36,7 @@
 | vehicles | 787 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 487 |
+| combat | 488 |
 | droids | 479 |
 | talents | 467 |
 | ui-shell | 451 |
@@ -49,12 +49,12 @@
 | actor-core | 228 |
 | galactic-profiles | 212 |
 | store-economy | 193 |
-| documentation | 187 |
+| documentation | 188 |
 | games | 186 |
 | customization | 181 |
 | skills | 142 |
 | classes | 132 |
-| abilities-effects | 129 |
+| abilities-effects | 127 |
 | infrastructure | 119 |
 | assets | 110 |
 | holonet | 95 |
@@ -62,8 +62,8 @@
 | compendium-packs | 77 |
 | data-registries | 75 |
 | testing | 74 |
+| houserules | 49 |
 | rolls | 49 |
-| houserules | 48 |
 | migration | 32 |
 | localization | 25 |
 | chat | 23 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1748)
+docs/  (1749)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1473)
+  audits/  (1474)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2285)
+scripts/  (2284)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -260,9 +260,9 @@ scripts/  (2285)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (879)
+  engine/  (878)
     HP/  (3)
-    abilities/  (37)
+    abilities/  (36)
     actions/  (6)
     analysis/  (10)
     archetype/  (4)
@@ -469,7 +469,7 @@ templates/  (516)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1423)
+tests/  (1424)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

@@ -7,7 +7,7 @@ import { getActorSheetThemeOptions } from "/systems/foundryvtt-swse/scripts/them
 import { getActorSheetMotionStyleOptions } from "/systems/foundryvtt-swse/scripts/theme/actor-sheet-motion-registry.js";
 import { ThemeResolutionService } from "/systems/foundryvtt-swse/scripts/ui/theme/theme-resolution-service.js";
 import { registerHolonetSettings } from "/systems/foundryvtt-swse/scripts/holonet/integration/holonet-init.js";
-import { registerHouseruleSettings } from "/systems/foundryvtt-swse/scripts/houserules/houserule-settings.js";
+import { registerHouseruleSettings, hideNonfunctionalHouseruleSettings } from "/systems/foundryvtt-swse/scripts/houserules/houserule-settings.js";
 import { registerHouseRuleSettings } from "/systems/foundryvtt-swse/scripts/settings/house-rules.js";
 import { registerGameSettings } from "/systems/foundryvtt-swse/scripts/games/game-settings.js";
 import { registerFactionRegistrySettings } from "/systems/foundryvtt-swse/scripts/allies/faction-registry-service.js";
@@ -685,6 +685,9 @@ game.settings.register('foundryvtt-swse', 'themePromptShown', {
 
   // Register class-tree / follower / dark side prestige houlerule settings
   registerHouseRuleSettings();
+
+  // Hide settings with no reachable runtime reader from the settings sheet (registration and saved values preserved)
+  hideNonfunctionalHouseruleSettings();
 
   // Register Holopad Games settings
   registerGameSettings();

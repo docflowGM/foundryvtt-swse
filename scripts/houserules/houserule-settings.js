@@ -1,5 +1,6 @@
 // scripts/houserules/register-houserule-settings.js
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
+import { HOUSERULE_MANIFEST } from "/systems/foundryvtt-swse/scripts/houserules/houserules-manifest.js";
 
 /**
  * Register all houserule-related Foundry settings.
@@ -1270,9 +1271,8 @@ export function registerHouseruleSettings() {
     type: String,
     choices: {
       plusTwo: '+2 Attack Bonus',
-      plusThree: '+3 Attack Bonus',
-      halfDamageReduction: 'Half Damage Reduction',
-      acBonus: '+1 AC Penalty'
+      plusThree: '+3 Attack Bonus'
+      // halfDamageReduction / acBonus retired from the selectable UI (FLANK-3, 2026-12-30); saved values are preserved
     },
     default: 'plusTwo'
   });
@@ -1897,4 +1897,22 @@ export function registerHouseruleSettings() {
   SWSELogger.info('SWSE | Houserule settings registered successfully.');
   SWSELogger.debug('SWSE | Known partial settings: revivifyWindow (no enforcement logic), limitMoveObjectDamage (no force-power hook).');
   SWSELogger.debug('SWSE | Run game.swse.houserules.audit() in the browser console for a full diagnostic.');
+}
+
+/**
+ * Owner decision 2026-12-30: house-rule settings verified to have no reachable runtime reader (manifest status 'unwired') are not
+ * offered in Foundry's settings sheet. Registration, defaults and saved values are untouched; only the `config` display flag is cleared.
+ * The manifest is the single source of truth (pinned by tests/houserule-manifest-status-truth.test.mjs). Call after every registrar has run.
+ * @returns {string[]} keys hidden
+ */
+export function hideNonfunctionalHouseruleSettings(settings = globalThis.game?.settings, ns = 'foundryvtt-swse') {
+  const hidden = [];
+  const map = settings?.settings;
+  if (!map?.get) return hidden;
+  for (const entry of HOUSERULE_MANIFEST) {
+    if (entry.status !== 'unwired') continue;
+    const reg = map.get(`${ns}.${entry.key}`);
+    if (reg && reg.config !== false) { reg.config = false; hidden.push(entry.key); }
+  }
+  return hidden;
 }
