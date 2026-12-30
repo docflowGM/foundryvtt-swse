@@ -1,6 +1,7 @@
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { VehicleRules } from "/systems/foundryvtt-swse/scripts/engine/combat/vehicle/VehicleRules.js";
+import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-result.js";
 
 /**
  * EnhancedCommander — Tactical boosts, coordination, and battlefield control.
@@ -17,6 +18,13 @@ import { VehicleRules } from "/systems/foundryvtt-swse/scripts/engine/combat/veh
  * Does NOT modify subsystem states, power allocation, or maneuvers.
  * Provides modifiers consumed by combat resolution and crew actions.
  */
+
+/**
+ * AMEND-34 (FC-030): structured results. A refusal is a CombatWorkflowResult `refused` outcome (nothing was written, spent or posted); `ok`
+ * mirrors `success`, `reason` is a stable code and `message` is the human text. No cost, DC or expense is implied (FC030-HOUSERULE-COSTS stays deferred).
+ */
+const refuse = (reason, message, extra = {}) => CombatWorkflowResult.refused(reason, { ok: false, message, ...extra });
+const resolve = (payload = {}) => CombatWorkflowResult.resolved(payload, { ok: true, ...payload });
 
 export class EnhancedCommander {
 
@@ -142,14 +150,15 @@ export class EnhancedCommander {
    * @param {Actor} vehicle
    * @param {string} order
    * @param {Actor} [commander] - The commander crew member
-   * @returns {Promise<boolean>}
+   * @returns {Promise<object>} `{ ok:true, status:'resolved', order }` or a `refused` result (NOT_A_VEHICLE, RULE_OFF, UNKNOWN_ORDER)
    */
   static async issueOrder(vehicle, order, commander = null) {
-    if (!this.enabled || !vehicle || vehicle.type !== 'vehicle') return false;
+    if (!vehicle || vehicle.type !== 'vehicle') return refuse('NOT_A_VEHICLE', 'Orders need a vehicle.');
+    if (!this.enabled) return refuse('RULE_OFF', 'The Enhanced Commander house rule is off.');
 
     if (!this.ORDER_DATA[order]) {
       ui.notifications?.warn(`Unknown order: ${order}`);
-      return false;
+      return refuse('UNKNOWN_ORDER', `Unknown order: ${order}`, { notified: true });
     }
 
     // PHASE 2B: Route through ActorEngine
@@ -169,7 +178,7 @@ export class EnhancedCommander {
       actor: commander ?? vehicle
     });
 
-    return true;
+    return resolve({ order });
   }
 
   /**
@@ -201,7 +210,11 @@ export class EnhancedCommander {
   static async battleAnalysis(vehicle, target, commander, tacticsCheck) {
     if (!this.enabled) return { success: false, info: null };
 
-    await this.issueOrder(vehicle, this.ORDERS.BATTLE_ANALYSIS, commander);
+    const issued = await this.issueOrder(vehicle, this.ORDERS.BATTLE_ANALYSIS, commander);
+    if (!issued?.ok) {
+      // The order was refused: nothing was declared, so no target data is revealed and no card is posted.
+      return { success: false, ok: false, status: 'refused', reason: issued?.reason ?? 'REFUSED', message: issued?.message ?? 'The order could not be issued.', info: null };
+    }
 
     const dc = 15;
     if (tacticsCheck < dc) {

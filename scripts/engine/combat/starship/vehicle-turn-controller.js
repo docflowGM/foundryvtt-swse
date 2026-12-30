@@ -20,6 +20,14 @@
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { VehicleRules } from "/systems/foundryvtt-swse/scripts/engine/combat/vehicle/VehicleRules.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
+import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-result.js";
+
+/**
+ * AMEND-34 (FC-030): structured results. A refusal is a CombatWorkflowResult `refused` outcome (nothing was written, spent or posted); `ok`
+ * mirrors `success`, `reason` is a stable code and `message` is the human text. No cost, DC or expense is implied (FC030-HOUSERULE-COSTS stays deferred).
+ */
+const refuse = (reason, message, extra = {}) => CombatWorkflowResult.refused(reason, { ok: false, message, ...extra });
+const resolve = (payload = {}) => CombatWorkflowResult.resolved(payload, { ok: true, ...payload });
 
 export class VehicleTurnController {
 
@@ -122,10 +130,11 @@ export class VehicleTurnController {
    * Called at the start of the vehicle's combat turn.
    *
    * @param {Actor} vehicle
-   * @returns {Promise<void>}
+   * @returns {Promise<object>} `{ ok:true, status:'resolved', phase }` or a `refused` result (NOT_A_VEHICLE, RULE_OFF)
    */
   static async startTurn(vehicle) {
-    if (!this.enabled || !vehicle || vehicle.type !== 'vehicle') return;
+    if (!vehicle || vehicle.type !== 'vehicle') return refuse('NOT_A_VEHICLE', 'The turn controller needs a vehicle.');
+    if (!this.enabled) return refuse('RULE_OFF', 'The Vehicle Turn Controller house rule is off.');
 
     // PHASE 2B: Route through ActorEngine
     await ActorEngine.updateActor(vehicle, {
@@ -152,25 +161,28 @@ export class VehicleTurnController {
         <strong>${vehicle.name}'s Turn Begins</strong><br>
         Phase: <strong>Commander</strong>
       </div>` });
+
+    return resolve({ phase: 'commander' });
   }
 
   /**
    * Advance to the next phase.
    *
    * @param {Actor} vehicle
-   * @returns {Promise<string|null>} The new phase, or null if turn is over
+   * @returns {Promise<object>} `{ ok:true, status:'resolved', phase }` or a `refused` result (NOT_A_VEHICLE, RULE_OFF, TURN_COMPLETE).
+   *   TURN_COMPLETE (the last phase is already current) writes and posts nothing.
    */
   static async advancePhase(vehicle) {
-    if (!this.enabled || !vehicle || vehicle.type !== 'vehicle') return null;
+    if (!vehicle || vehicle.type !== 'vehicle') return refuse('NOT_A_VEHICLE', 'The turn controller needs a vehicle.');
+    if (!this.enabled) return refuse('RULE_OFF', 'The Vehicle Turn Controller house rule is off.');
 
     const state = this.getTurnState(vehicle);
     const currentIdx = state.phaseIndex;
     const nextIdx = currentIdx + 1;
 
     if (nextIdx >= this.PHASES.length) {
-      // Turn complete
-      await this.endTurn(vehicle);
-      return null;
+      // Turn already complete: refuse without rewriting turnState (the previous behavior re-wrote it on every press)
+      return refuse('TURN_COMPLETE', `${vehicle.name}'s turn is already complete.`);
     }
 
     const newPhase = this.PHASES[nextIdx];
@@ -191,14 +203,14 @@ export class VehicleTurnController {
         <em>${phaseInfo.description}</em>
       </div>` });
 
-    return newPhase;
+    return resolve({ phase: newPhase });
   }
 
   /**
    * Skip current phase and advance.
    *
    * @param {Actor} vehicle
-   * @returns {Promise<string|null>}
+   * @returns {Promise<object>} the `advancePhase` result
    */
   static async skipPhase(vehicle) {
     return this.advancePhase(vehicle);

@@ -412,6 +412,60 @@
       "previousSha256": "b8311d4818a87593e3841bea49cf65b1b70635b27006e00945d00b2b240f724b",
       "previousApprovalRef": "baseline",
       "reason": "FC-028/FC-144 (droid draft C): ThresholdEngine.evaluateThreshold makes no threshold check and applies no condition-track shift for a non-vehicle target with no recorded size; the result is flagged sizeUnresolved and the GM is told (Size Unresolved). Sized targets and vehicles are unchanged."
+    },
+    {
+      "path": "scripts/engine/combat/starship/subsystem-engine.js",
+      "sha256": "31a761fbfa4e73d4791de3a56c15d10415ef8a4d06c059ef5cba444909859723",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "e65fedbebb85465173e2eaf348ebe482ac510e4710b5ebe8564053935f7e97bc",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: SubsystemEngine.repairSubsystem returns a structured CombatWorkflowResult (resolved with oldTier/newTier, or refused with a stable reason: NOT_A_VEHICLE, RULE_OFF, UNKNOWN_SUBSYSTEM, DESTROYED_NEEDS_DRYDOCK, NOTHING_TO_REPAIR) instead of a bare null, and has its own enabled gate. No cost, check or expense is added (FC030-HOUSERULE-COSTS stays deferred)."
+    },
+    {
+      "path": "scripts/engine/combat/starship/vehicle-turn-controller.js",
+      "sha256": "a0ba26ca9ab6708084dc469d54b7526947987f70a9cf45f1d898114fbf0110c7",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "59b7b8c2aa7cd9488bed9f48ebd736b0c52b65a14f78fb64773501aa622f3e56",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: startTurn, advancePhase and skipPhase return structured results (resolved with the phase, or refused: NOT_A_VEHICLE, RULE_OFF, TURN_COMPLETE); a finished turn no longer rewrites turnState. No cost or action enforcement is added."
+    },
+    {
+      "path": "scripts/engine/combat/starship/enhanced-pilot.js",
+      "sha256": "b6a09f2c6d6f7471a10d14f720fe3653e9bc095f3f5c4bd8c3138d0ba8003e7a",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "49fbf0e0eb54c896658bd511055549fc1dd2f5ac1fddad546c7096279e7bd708",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: setManeuver returns a structured result (refused: NOT_A_VEHICLE, RULE_OFF, UNKNOWN_MANEUVER); attemptTrickManeuver stops and reports a refusal instead of posting a success card. No cost is added."
+    },
+    {
+      "path": "scripts/engine/combat/starship/enhanced-commander.js",
+      "sha256": "1c6cc0b77f0ff370202eded87815f694c570c0b49a77f0b06dcadadc7b8b4cc8",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "a3cf57a9f1acdfa9eb104e1e7c6fed3d36f0e83330574ab8d88903c4294ffd97",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: issueOrder returns a structured result (refused: NOT_A_VEHICLE, RULE_OFF, UNKNOWN_ORDER); battleAnalysis stops on a refusal and reveals no target data. No cost or DC is added or changed."
+    },
+    {
+      "path": "scripts/engine/combat/starship/enhanced-engineer.js",
+      "sha256": "5efc83dbd9d0c2543d5002b9d2d68844351c766100c2127ec3f093bb1079a1b8",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "a2b4561ee361fce7d7d91c398ccba4bd9e317d4744a62db4eb9706298783af18",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: allocatePower and reroutePower return structured results (refused: NOT_A_VEHICLE, RULE_OFF, OVER_BUDGET, INVALID_POWER_LEVEL, SAME_SYSTEM, UNKNOWN_SYSTEM, AT_MINIMUM, AT_MAXIMUM); attemptRepair honors a repairSubsystem refusal. No cost, DC or expense is added or changed."
+    },
+    {
+      "path": "scripts/engine/combat/starship/enhanced-shields.js",
+      "sha256": "dc22762990f7cdda482c98a7eb913b9d111def1219577de59cc3767d689e458e",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "21b42c167708fe821559de8152e3c32baa61226bb45d4f33dc8a20cfb99080aa",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: redistribute, focusShields and equalizeShields return structured results (refused: NOT_A_VEHICLE, RULE_OFF, NO_SHIELDS, INVALID_ZONE, OVER_CAPACITY, NEGATIVE_VALUE); a ship with no shields no longer posts a \"Shields Redistributed\" success card. No cost is added."
     }
   ],
   "middlewareRegistrations": [

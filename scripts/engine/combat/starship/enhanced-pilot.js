@@ -18,6 +18,14 @@
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { VehicleRules } from "/systems/foundryvtt-swse/scripts/engine/combat/vehicle/VehicleRules.js";
+import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-result.js";
+
+/**
+ * AMEND-34 (FC-030): structured results. A refusal is a CombatWorkflowResult `refused` outcome (nothing was written, spent or posted); `ok`
+ * mirrors `success`, `reason` is a stable code and `message` is the human text. No cost, DC or expense is implied (FC030-HOUSERULE-COSTS stays deferred).
+ */
+const refuse = (reason, message, extra = {}) => CombatWorkflowResult.refused(reason, { ok: false, message, ...extra });
+const resolve = (payload = {}) => CombatWorkflowResult.resolved(payload, { ok: true, ...payload });
 
 export class EnhancedPilot {
 
@@ -115,14 +123,15 @@ export class EnhancedPilot {
    *
    * @param {Actor} vehicle
    * @param {string} maneuver - Maneuver key
-   * @returns {Promise<boolean>}
+   * @returns {Promise<object>} `{ ok:true, status:'resolved', maneuver }` or a `refused` result (NOT_A_VEHICLE, RULE_OFF, UNKNOWN_MANEUVER)
    */
   static async setManeuver(vehicle, maneuver) {
-    if (!this.enabled || !vehicle || vehicle.type !== 'vehicle') return false;
+    if (!vehicle || vehicle.type !== 'vehicle') return refuse('NOT_A_VEHICLE', 'Maneuvers need a vehicle.');
+    if (!this.enabled) return refuse('RULE_OFF', 'The Enhanced Pilot house rule is off.');
 
     if (!this.MANEUVER_DATA[maneuver]) {
       ui.notifications?.warn(`Unknown maneuver: ${maneuver}`);
-      return false;
+      return refuse('UNKNOWN_MANEUVER', `Unknown maneuver: ${maneuver}`, { notified: true });
     }
 
     // PHASE 2B: Route through ActorEngine
@@ -140,7 +149,7 @@ export class EnhancedPilot {
       actor: vehicle
     });
 
-    return true;
+    return resolve({ maneuver });
   }
 
   /**
@@ -175,7 +184,11 @@ export class EnhancedPilot {
   static async attemptTrickManeuver(vehicle, targetVehicle, pilotCheck, targetPilotCheck) {
     if (!this.enabled) return { success: false, message: 'Enhanced Pilot not enabled.' };
 
-    await this.setManeuver(vehicle, this.MANEUVERS.TRICK);
+    const declared = await this.setManeuver(vehicle, this.MANEUVERS.TRICK);
+    if (!declared?.ok) {
+      // The maneuver was refused: nothing was declared, so no success or failure card is posted.
+      return { success: false, ok: false, status: 'refused', reason: declared?.reason ?? 'REFUSED', message: declared?.message ?? 'The trick maneuver could not be declared.' };
+    }
 
     if (pilotCheck > targetPilotCheck) {
       const msg = `Trick Maneuver succeeds! ${vehicle.name} (${pilotCheck}) outmaneuvers ${targetVehicle.name} (${targetPilotCheck}). Target is flat-footed until end of next turn.`;
