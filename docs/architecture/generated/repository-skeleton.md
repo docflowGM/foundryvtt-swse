@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `3417ad3d46b22f5fcdc296c4023bd6e1344900818a22c28d993b615779b1e5c8`
-- Tracked files: **9067**; directories: **694**; graph nodes: **8836**; graph edges: **32445**
+- Source tree digest: `39846647a59e631eb6b3c6619593cc146c9fffece9761093bf8920f8eceb3abf`
+- Tracked files: **9069**; directories: **695**; graph nodes: **8838**; graph edges: **32464**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,8 +10,8 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2290 |
-| `docs` | 1759 |
-| `tests` | 1452 |
+| `docs` | 1760 |
+| `tests` | 1453 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -39,7 +39,7 @@
 | combat | 493 |
 | droids | 481 |
 | talents | 467 |
-| ui-shell | 454 |
+| ui-shell | 452 |
 | equipment | 398 |
 | force | 357 |
 | npc-followers | 352 |
@@ -48,16 +48,16 @@
 | not-in-census | 231 |
 | actor-core | 229 |
 | galactic-profiles | 212 |
-| store-economy | 202 |
-| documentation | 194 |
+| store-economy | 203 |
+| documentation | 195 |
 | games | 186 |
 | customization | 182 |
 | skills | 142 |
 | classes | 132 |
 | abilities-effects | 130 |
-| infrastructure | 119 |
+| infrastructure | 120 |
 | assets | 110 |
-| holonet | 97 |
+| holonet | 98 |
 | governance | 93 |
 | compendium-packs | 77 |
 | testing | 76 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1759)
+docs/  (1760)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1484)
+  audits/  (1485)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -260,7 +260,7 @@ scripts/  (2290)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (883)
+  engine/  (884)
     HP/  (3)
     abilities/  (37)
     actions/  (6)
@@ -298,6 +298,7 @@ scripts/  (2290)
     progression/  (170)
     registries/  (3)
     repair/  (1)
+    requests/  (1)
     resolution/  (1)
     roll/  (10)
     rolls/  (1)
@@ -366,8 +367,8 @@ scripts/  (2290)
   sentinel/  (1)
   services/  (1)
   settings/  (5)
-  sheets/  (81)
-    v2/  (81)
+  sheets/  (80)
+    v2/  (80)
   species/  (11)
   state/  (1)
   suggestions/  (2)
@@ -469,12 +470,12 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1452)
+tests/  (1453)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
     ti4a/  (5)
-  helpers/  (39)
+  helpers/  (38)
     foundry-shim/  (8)
   pending-defects/  (7)
     wave20/  (5)
