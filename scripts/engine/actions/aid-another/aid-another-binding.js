@@ -16,7 +16,7 @@
  * No authority is created here: the write goes through ActorEngine, the hit test through the existing resolveAttackOutcome.
  */
 import { resolveAttackOutcome } from '/systems/foundryvtt-swse/scripts/engine/combat/attack-outcome-resolver.js';
-import { AID_ANOTHER_FLAG_SCOPE, AID_ANOTHER_FLAG_KEY, AID_ANOTHER_ATTACK_DEFENSE, AID_ANOTHER_ATTACK_BONUS, idOf, readAidRecords, findAidForAttack } from '/systems/foundryvtt-swse/scripts/engine/aid-another/aid-another-records.js';
+import { AID_ANOTHER_FLAG_SCOPE, AID_ANOTHER_FLAG_KEY, AID_ANOTHER_ATTACK_DEFENSE, AID_ANOTHER_ATTACK_BONUS, idOf, readAidRecords, findAidForAttack } from '/systems/foundryvtt-swse/scripts/engine/actions/aid-another/aid-another-records.js';
 import { ActorEngine } from '/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js';
 
 export { readAidRecords, findAidForAttack };

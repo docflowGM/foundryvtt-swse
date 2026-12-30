@@ -55,7 +55,7 @@ import { markBonusFor, markDamageBonus } from "/systems/foundryvtt-swse/scripts/
 import { trustySidearmDamageBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/class-gunslinger-trusty-sidearm.js";
 import { collectSharedDamageDiceTerms } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-item-dice-contributions.js";
 import { resolveVehicleWeaponDamage } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-weapon-damage.js";
-import { findAidForAttack } from "/systems/foundryvtt-swse/scripts/engine/aid-another/aid-another-records.js";
+import { findAidForAttack } from "/systems/foundryvtt-swse/scripts/engine/actions/aid-another/aid-another-records.js";
 import { canonicalFeatSlug } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/ability-selector.js";
 import { criticalPostMultiplierDice } from "/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-effects.js";
 

@@ -7,7 +7,7 @@ import * as P from './helpers/feat-v2-probes.mjs';
 globalThis.Hooks ??= { on() {}, once() {}, callAll() {}, call() { return true; } };
 globalThis.game = { ...(globalThis.game ?? {}), combat: null, user: { isGM: false } };
 const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
-const B = await import('/systems/foundryvtt-swse/scripts/engine/aid-another/aid-another-binding.js');
+const B = await import('/systems/foundryvtt-swse/scripts/engine/actions/aid-another/aid-another-binding.js');
 
 const writes = [];
 ActorEngine.updateActorFlags = async (a, scope, key, value) => { writes.push({ id: a.id, key }); a.flags[scope] = { ...(a.flags[scope] ?? {}), [key]: JSON.parse(JSON.stringify(value)) }; return a; };
