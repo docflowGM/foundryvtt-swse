@@ -28,6 +28,14 @@ import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { VehicleRules } from "/systems/foundryvtt-swse/scripts/engine/combat/vehicle/VehicleRules.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
+import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-result.js";
+
+/**
+ * AMEND-34 (FC-030): structured results. A refusal is a CombatWorkflowResult `refused` outcome (nothing was written, spent or posted); `ok`
+ * mirrors `success`, `reason` is a stable code and `message` is the human text. No cost, DC or expense is implied (FC030-HOUSERULE-COSTS stays deferred).
+ */
+const refuse = (reason, message, extra = {}) => CombatWorkflowResult.refused(reason, { ok: false, message, ...extra });
+const resolve = (payload = {}) => CombatWorkflowResult.resolved(payload, { ok: true, ...payload });
 
 export class SubsystemEngine {
 
@@ -191,18 +199,23 @@ export class SubsystemEngine {
    *
    * @param {Actor} vehicle
    * @param {string} subsystem
-   * @returns {Promise<{oldTier: string, newTier: string}|null>}
+   * @returns {Promise<object>} `{ ok:true, status:'resolved', oldTier, newTier }` or `{ ok:false, status:'refused', reason, message }`.
+   *   Refusal reasons: NOT_A_VEHICLE, DESTROYED_NEEDS_DRYDOCK, NOTHING_TO_REPAIR. A refusal writes and posts nothing.
    */
   static async repairSubsystem(vehicle, subsystem) {
-    if (!vehicle || vehicle.type !== 'vehicle') return null;
+    if (!vehicle || vehicle.type !== 'vehicle') return refuse('NOT_A_VEHICLE', 'Subsystem repair needs a vehicle.');
 
     const currentTier = this.getSubsystemTier(vehicle, subsystem);
 
     // Can't repair destroyed in combat (needs dry dock)
-    if (currentTier === this.TIERS.DESTROYED) return null;
+    if (currentTier === this.TIERS.DESTROYED) {
+      return refuse('DESTROYED_NEEDS_DRYDOCK', `${this._formatSubsystemName(subsystem)} is destroyed and cannot be repaired in the field (it needs a drydock).`);
+    }
 
     const newTier = this._getPreviousTier(currentTier);
-    if (newTier === currentTier) return null;
+    if (newTier === currentTier) {
+      return refuse('NOTHING_TO_REPAIR', `${this._formatSubsystemName(subsystem)} is not damaged; there is nothing to repair.`);
+    }
 
     await this._setSubsystemTier(vehicle, subsystem, newTier);
 
@@ -211,7 +224,7 @@ export class SubsystemEngine {
         ${this._formatSubsystemName(subsystem)}: ${currentTier} → ${newTier}
       </div>` });
 
-    return { oldTier: currentTier, newTier };
+    return resolve({ oldTier: currentTier, newTier });
   }
 
   /* -------------------------------------------------------------------------- */

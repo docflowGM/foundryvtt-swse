@@ -80,7 +80,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 13 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 14 only read its source |
 | Still open | Does nothing, silently, with them off. |
 | Findings | FC-030 |
 
@@ -100,7 +100,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 13 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 0 test files run its authority, 14 only read its source |
 | Still open | Does nothing, silently, with them off. |
 | Findings | FC-030 |
 
@@ -200,7 +200,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 13 only read its source |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 14 only read its source |
 | Still open | Published ships refuse every Save. Hit points on other ships go to a field nothing reads. |
 | Findings | FC-110, FC-111 |
 

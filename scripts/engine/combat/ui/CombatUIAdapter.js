@@ -217,7 +217,13 @@ export class CombatUIAdapter {
     // weapon three-gate W7: a canonical weapon's damage is the selected profile's (damage.js via SWSERoll), never the Item-level field below
     const { isCanonicalHintedWeapon, SWSECombat } = await import("/systems/foundryvtt-swse/scripts/combat/systems/enhanced-combat-system.js");
     if (isCanonicalHintedWeapon(weapon)) return SWSECombat.rollDamage(attacker, weapon, target, opts);
-    const dmgBonus = computeDamageBonus(attacker, weapon);
+    let dmgBonus;
+    try { dmgBonus = computeDamageBonus(attacker, weapon); } catch (err) {
+      // AMEND-40: Size Unresolved: no formula is built from an unsettled bonus; the GM decides
+      if (err?.code !== 'SIZE_UNRESOLVED') throw err;
+      ui.notifications?.warn?.(`${weapon.name}: damage not rolled. ${err.message}. GM adjudicates.`);
+      return null;
+    }
     const base = weapon.system?.damage ?? '1d6';
     const formula = `${base} + ${dmgBonus}`;
     const roll = await RollEngine.safeRoll(formula, attacker.getRollData?.() ?? {}, { actor: attacker, domain: 'combat.damage.ui', context: { weaponId: weapon.id, targetId: target?.id ?? null } });

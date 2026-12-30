@@ -817,10 +817,15 @@ export class SWSERoll {
           );
 
           // Apply damage reduction for area attacks (not burst fire)
-          let finalDamage = damageRoll?.total ?? 0;
-          let damageType = 'full';
+          // AMEND-40: a refused damage roll (for example an unsettled two-handed Strength term) is not zero damage: the card says the GM decides and
+          // none of the damage math below (half damage, Evasion) is applied. The attack and its ammunition stand.
+          const damageUnresolved = !damageRoll;
+          let finalDamage = damageUnresolved ? null : (damageRoll.total ?? 0);
+          let damageType = damageUnresolved ? 'unresolved' : 'full';
 
-          if (!options.burstFire) {
+          if (damageUnresolved) {
+            // no damage arithmetic
+          } else if (!options.burstFire) {
             // Area attack - apply Evasion talent rules
             if (isHit) {
               damageType = 'full';
@@ -878,7 +883,9 @@ export class SWSERoll {
           </div>
           <div class="attack-result">
             <div class="roll-total">${tr.roll}</div>
-            ${tr.isHit
+            ${tr.damageType === 'unresolved'
+              ? `<div class="attack-outcome ${tr.isHit ? 'hit' : 'miss'}">${tr.isHit ? 'HIT' : 'MISS'} — Damage not rolled: the GM decides</div>`
+              : tr.isHit
               ? `<div class="attack-outcome hit">HIT — Full Damage (${tr.finalDamage})</div>`
               : (options.burstFire
                 ? `<div class="attack-outcome miss">MISS — Half Damage (${tr.finalDamage})</div>`
