@@ -6289,3 +6289,20 @@ Source for all four: Knights of the Old Republic Campaign Guide, Equipment, "Ene
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
+
+## D9-RQ-001: GM-declared range band for a ship weapon with no identified range profile (registered 2026-12-29 in the AMEND-33 draft; resolved by owner ruling 2026-12-30)
+
+| Field | Record |
+|---|---|
+| Decision ID | D9-RQ-001 |
+| Rules domain | Vehicle combat / ranged attacks, range bands |
+| Feature | GM-adjudicated ship fire at a declared target with no map or token (AMEND-33) |
+| Source | Published vehicle weapon range table (Table 10-2 as cited in the AMEND-33 draft); printed page not re-verified in this entry |
+| Confirmed behavior | A weapon with an identified published range row has canonical band penalties; a GM may declare the band for it |
+| Unresolved question (original) | May a GM declare a band for a weapon whose range row is not identified? |
+| Options | None recommended |
+| Recommended ruling | None |
+| Status | Resolved (preserved original question) |
+| Decision authority | Project owner |
+| Resolution | 2026-12-30 owner ruling: an unidentified weapon range profile is not permission to invent a band. Automatic resolution is refused until a known published or explicitly GM-authorized custom range profile exists; a declared band alone never manufactures weapon data. |
+| Implementing commit | AMEND-33 draft PR: `scripts/engine/vehicles/vehicle-gm-adjudication.js` (reason `GM_ADJUDICATION_RANGE_PROFILE_UNKNOWN`), `tests/vehicle-gm-adjudicated-fire.test.mjs` G4a-d. OFFLINE VERIFIED, LIVE VALIDATION PENDING. |
