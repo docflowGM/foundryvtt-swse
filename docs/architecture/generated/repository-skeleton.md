@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `fafc00f01e13b162649ab07c4d257a1e9a472404cffae9fcc746da9f74f1103b`
-- Tracked files: **9078**; directories: **694**; graph nodes: **8847**; graph edges: **32581**
+- Source tree digest: `2010587f98a02d84356b839eb9de1260999e53d679685c0bd58f739077cefb0c`
+- Tracked files: **9085**; directories: **694**; graph nodes: **8854**; graph edges: **32643**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2291 |
+| `scripts` | 2292 |
 | `docs` | 1760 |
-| `tests` | 1461 |
+| `tests` | 1467 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -32,7 +32,7 @@
 
 | Domain | Files |
 |---|---:|
-| vehicles | 792 |
+| vehicles | 795 |
 | feats | 789 |
 | progression | 617 |
 | mentor-suggestion | 561 |
@@ -53,13 +53,13 @@
 | games | 186 |
 | customization | 182 |
 | skills | 142 |
-| classes | 132 |
+| classes | 133 |
 | abilities-effects | 131 |
-| infrastructure | 119 |
+| infrastructure | 120 |
 | assets | 110 |
 | holonet | 97 |
 | governance | 93 |
-| testing | 78 |
+| testing | 80 |
 | compendium-packs | 77 |
 | data-registries | 75 |
 | houserules | 51 |
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2291)
+scripts/  (2292)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -387,7 +387,7 @@ scripts/  (2291)
     text/  (2)
     theme/  (2)
     utils/  (3)
-  utils/  (55)
+  utils/  (56)
     flags/  (1)
   validate/  (1)
   validation/  (4)
@@ -469,7 +469,7 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1461)
+tests/  (1467)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
