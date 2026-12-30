@@ -100,7 +100,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 4 only read its source |
 | Still open | Roll for Attributes never appears on the sheet. There is no button to ask the GM for another method. |
 | Findings | FC-046, FC-103, FC-109 |
 
