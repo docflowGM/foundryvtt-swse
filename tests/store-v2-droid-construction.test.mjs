@@ -178,4 +178,23 @@ let record;
   assert.equal(poor.success, false, 'insufficient credits refused');
   ok('failed delivery plan, mismatched total and insufficient credits all refuse with no debit');
 }
+// 9. FC-025: an ordinary player whose queue write is refused is told plainly; nothing is queued or charged
+{
+  K._resetStoreDroidConstructionTokens();
+  const owner = { id: 'a1', name: 'Buyer', isOwner: true, system: { credits: 5000 } };
+  Object.assign(globalThis.game.user, { isGM: false, id: 'u1' });
+  globalThis.game.actors = { get: () => owner, contents: [owner] };
+  let writes = 0; const notes = [];
+  globalThis.game.settings = { settings: { has: () => true }, get: () => [], set: async () => { writes += 1; throw new Error('User u1 lacks permission to create Setting'); } };
+  globalThis.ui = { notifications: { error: m => notes.push(m), info() {}, warn() {} } };
+  const w = console.warn; console.warn = () => {};
+  const token = K.beginStoreDroidConstruction({ id: 'a1' }, 'u1', Date.now());
+  const r = await K.submitStoreDroidConstruction({ token, selection: withExtra(), name: 'Rusty' });
+  console.warn = w;
+  assert.equal(r.success, false); assert.equal(writes, 1);
+  assert.match(r.error, /could not reach the GM/); assert.match(r.error, /Nothing was spent or changed/); assert.match(r.error, /ask your GM/);
+  assert.equal(notes.length, 1, 'the player is told, not left with a silent close');
+  assert.equal(owner.system.credits, 5000, 'nothing charged');
+  ok('FC-025: a refused queue write tells the player the droid request did not reach the GM and charges nothing');
+}
 console.log(`store-v2-droid-construction: ${n} checks ok`);
