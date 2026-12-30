@@ -1597,7 +1597,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'boolean',
     choices: null,
     default: false,
-    status: 'unwired',
+    status: 'wired',
     tags: ['automation'],
     presetVisible: false,
     config: true
