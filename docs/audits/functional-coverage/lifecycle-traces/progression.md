@@ -200,7 +200,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 0 only read its source |
+| Evidence | Level 3, INTEGRATION. 4 test files run its authority, 0 only read its source |
 | Still open | Live check |
 | Findings | none |
 
@@ -220,7 +220,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 170 test files run its authority, 16 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 171 test files run its authority, 16 only read its source |
 | Still open | Live check |
 | Findings | none |
 
