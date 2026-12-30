@@ -10437,3 +10437,8 @@ form.swse-character-sheet-form-root .swse-concept-header > .swse-concept-resourc
 .swse-character-sheet-form-root .tab[data-tab="gear"] > .swse-concept-dashboard {
   zoom: 1.5;
 }
+
+/* Highlighted words inside feat/talent descriptions (e.g. Dexterity, Strength) were nested spans
+   that inherited inline-flex from the meta rule, splitting the sentence into columns. Keep prose inline. */
+.swse-concept-ledger-row__meta > span { display: block; }
+.swse-concept-ledger-row__meta span span { display: inline; }
