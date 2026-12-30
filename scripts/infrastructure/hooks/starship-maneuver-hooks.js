@@ -20,6 +20,7 @@ export function initializeStarshipManeuverHooks() {
 
     // PHASE 10: Guard against re-entrant item creation from maneuver grants
     if (options?.meta?.guardKey === 'starship-maneuver-grant') {return;}
+    if (options?.meta?.guardKey === 'character-reset-restore') {return;} // FC-143: restore re-creates journaled items
 
     // Only process feats
     if (item.type !== 'feat') {return;}

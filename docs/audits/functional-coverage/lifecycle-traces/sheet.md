@@ -9,9 +9,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Step | Record |
 |---|---|
 | Who | Player and GM |
-| Way in | `data-action=sheet-tab`, `data-action=tab`, `data-action=refresh-sheet`, `data-action=toggle-help-mode`, `data-action=toggle-abilities` and 2 more |
+| Way in | `data-action=sheet-tab`, `data-action=tab`, `data-action=refresh-sheet`, `data-action=toggle-help-mode`, `data-action=toggle-abilities` and 4 more |
 | Drawn in | `templates/actors/character/v2-concept/character-sheet.hbs`, `templates/actors/character/v2-concept/partials/frame/header-block.hbs`, `templates/actors/character/v2-concept/partials/frame/tabs-bar.hbs` and 4 more |
-| Handled by | `scripts/apps/customization/item-customization-workbench.js`, `scripts/apps/progression-framework/shell/progression-reconciler.js`, `scripts/holonet/emitters/home-feed-task-emitter.js` and 3 more |
+| Handled by | `scripts/apps/customization/item-customization-workbench.js`, `scripts/apps/progression-framework/shell/progression-reconciler.js`, `scripts/holonet/emitters/home-feed-task-emitter.js` and 4 more |
 | Carried out by | `scripts/sheets/v2/character-like-sheet.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
@@ -20,7 +20,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 8 test files run its authority, 49 only read its source |
+| Evidence | Level 3, INTEGRATION. 8 test files run its authority, 51 only read its source |
 | Still open | Vehicle leaves Operations after a redraw. |
 | Findings | FC-030, FC-035 |
 
@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 8 test files run its authority, 49 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 8 test files run its authority, 51 only read its source |
 | Still open | Card says "DC null". The controls are missing on vehicles. |
 | Findings | FC-026, FC-046 |
 
