@@ -452,7 +452,7 @@
     },
     {
       "path": "scripts/engine/combat/CombatEngine.js",
-      "sha256": "307382e1e7da8b95cc70a4fe017620a295f20d00fb37cdff55ff0106151783ce",
+      "sha256": "946f8749bf3fde678a84fdd0d4eac2e3da3a820a39ffc33f02eb3cda7d1a468f",
       "approvalRef": "P5C-RATCHET-AMEND-28",
       "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "0493d6984f0e56e693ba8edffdbbac89fb89f5235f4df6afa636e9c8b7910ae6",
