@@ -684,3 +684,11 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 **Protected files changed (thirteen).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/threshold-engine.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/CombatEngine.js`, `scripts/engine/combat/weapon-control-effects.js`, `scripts/combat/rolls/attacks.js`, `scripts/combat/rolls/enhanced-rolls.js`, `scripts/combat/utils/combat-utils.js`, `scripts/combat/systems/enhanced-combat-system.js`, `scripts/combat/systems/grappling-system.js`, `scripts/rolls/roll-config.js`, `scripts/actors/derived/defense-calculator.js`, `scripts/actors/derived/derived-calculator.js`: sizeUnresolved markers on Reflex, damage threshold and grapple; no defense value or verdict (GM adjudication) for an attack against an incomplete Reflex; the Grapple bonus is refused when incomplete; no Medium reach or Medium default size.
 
 **Evidence.** `tests/droid-size-amend-d-derived-sizes.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED until the follow-up covering `CombatEngine` and the legacy attack paths.
+
+## Certification amendment P5C-RATCHET-AMEND-40 — a two-handed Strength term is never settled for an unsized wielder (FC-028/FC-144 part 3, PENDING FINAL REVIEW)
+
+**Authority.** Doc's 2026-12-30 ruling (section 5): any automated effect that needs an unresolved size must refuse or go to the GM. Stacked on AMEND-36; built as a separate amendment at the coordinator's direction.
+
+**Protected files changed (nine).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/combat-roll-math.js`, `scripts/combat/rolls/damage.js`, `scripts/combat/rolls/attacks.js`, `scripts/combat/rolls/enhanced-rolls.js`, `scripts/combat/utils/combat-utils.js`, `scripts/combat/systems/enhanced-combat-system.js`, `scripts/engine/combat/ui/CombatUIAdapter.js`, `scripts/combat/rolls/loadout-preview.js`.
+
+**Evidence.** `tests/droid-size-amend-40-two-handed-strength.test.mjs` and `tests/droid-size-amend-40-callers.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED. Full detail: `docs/audits/proposed-p5c-ratchet-amendment-40.md`.

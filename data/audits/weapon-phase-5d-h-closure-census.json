@@ -2590,9 +2590,9 @@
     ]
   },
   "heuristics": {
-    "totalSites": 223,
+    "totalSites": 227,
     "byClass": {
-      "DISPLAY": 126,
+      "DISPLAY": 130,
       "IDENTITY_FALLBACK": 25,
       "LEGACY_GATED": 58,
       "NON_COMBAT_DOMAIN": 5,
