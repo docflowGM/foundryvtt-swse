@@ -24,9 +24,15 @@
  * @param {number|null} [input.targetDefense=null] - Defense to beat, or null when unknown (GM adjudication/no target).
  * @param {number} [input.criticalThreshold=20] - Natural roll at/above which a hit becomes a critical threat.
  * @param {number} [input.critMultiplier=2] - Damage multiplier to apply on a confirmed critical.
+ * @param {boolean} [input.coupDeGrace=false] - P5C-RATCHET-AMEND-32 (Core Rulebook, Full-Round Actions, Coup de Grace): a declared Coup de Grace has no
+ *   attack roll. It automatically hits and automatically scores a critical hit for the fixed printed x2; a natural 1, a missing roll or a total below
+ *   defense cannot negate it and the weapon's own critical multiplier is not substituted. Eligibility (helpless, not a vehicle/object) is the caller's.
  * @returns {{hit: boolean|null, automaticHit: boolean, automaticMiss: boolean, critical: boolean, criticalThreat: boolean, damageMultiplier: number, reason: string}}
  */
 export function resolveAttackOutcome(input = {}) {
+  if (input.coupDeGrace === true) {
+    return { hit: true, automaticHit: true, automaticMiss: false, critical: true, criticalThreat: true, damageMultiplier: 2, reason: 'coup-de-grace-automatic' };
+  }
   const naturalD20 = Number(input.naturalD20);
   const total = Number(input.total);
   const targetDefense = input.targetDefense == null ? null : Number(input.targetDefense);

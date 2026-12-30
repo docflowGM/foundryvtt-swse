@@ -6225,3 +6225,11 @@ Status: OPEN (engineering, protected contract).
 
 ### AMEND-35 recipient scope: DECISION NOTE (2026-12-30)
 - Decision: AMEND-35 delivers the character attack-side declared-aid input first. The vehicle-gunner recipient (`attacks.js`) is a separate follow-up.
+
+
+## AMEND-32 implementation notes and remaining deferred items (2026-12-30; append-only)
+
+Implementing the owner rulings CDG-RD-001..007 (their resolution notes live in the rulings-register PR; originals preserved there).
+- CDG-RD-004 remains `DEFERRED_RULES_REVIEW` (Core Rulebook, Full-Round Actions, Coup de Grace): whether critical-conditioned riders apply to a Coup de Grace. Implemented state: ONLY the printed fixed x2; no critical die replacement, critical bonus formula or post-multiplier critical dice. Options: (a) printed text only; (b) critical riders as for any critical hit. Recommended ruling: none.
+- CDG-RD-008 (new): a threshold rule that prevents instant death (`preventInstantDeath`) versus the Coup de Grace death. Implemented state: the existing prevention is respected (no Coup de Grace kill is added when it fired). Question: may a Coup de Grace override it? Options: not found in the source text read. Recommended ruling: none. Status `DEFERRED_RULES_REVIEW`.
+- CDG-RD-009 (new, design): whether ordinary threshold deaths (HP 0 and damage at or above threshold) should also persist the single `dead` status. Implemented state: only Coup de Grace kills do. Status `DEFERRED_RULES_REVIEW`.

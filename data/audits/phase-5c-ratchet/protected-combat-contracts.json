@@ -102,12 +102,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-roll-math.js",
-      "sha256": "3acad987e97097b9091dc4c9be9df2632d2f5e1f23af8fa6a72760d692445bdf",
-      "approvalRef": "P5C-RATCHET-AMEND-35",
-      "approvedBy": "project owner rulings of 2026-12-30 (character attack-side declared-aid input only; vehicle-gunner recipient is a separate follow-up); code-owner review and governance label are applied separately by the owner and NOT applied here",
-      "reason": "AMEND-35: resolveAttackBonus accepts an explicitly declared Aid Another on the attack roll (aidedByAlly, one untyped +2 per recipient roll; declared HKB-3 Simultaneous Fire aiders stack; aidAnotherInterference -2), joined to the existing typed pool; provenance player-declared or GM-confirmed only for a real GM; no cross-actor writes. Owner ruling AID-ATTACK-RQ-001.",
-      "previousSha256": "55fdf0a7e4b51d0a0e020d55d5e35b2651dde2fabc9c42262ec73b3777798376",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-38"
+      "sha256": "dd09fef7260314838c23144d57f92bc2a6a134d7d29c6ec3c454af96f714bd38",
+      "approvalRef": "P5C-RATCHET-AMEND-32",
+      "approvedBy": "project owner rulings of 2026-12-29/30 (Coup de Grace, register CDG-RD-001..007); code-owner review and governance label are applied separately by the owner and NOT applied here",
+      "reason": "AMEND-32: resolveDamageComposition applies a fixed x2 (not the weapon multiplier) for a declared coupDeGrace critical and adds no critical-conditioned riders (CDG-RD-004 deferred). No change without the declaration.",
+      "previousSha256": "3acad987e97097b9091dc4c9be9df2632d2f5e1f23af8fa6a72760d692445bdf",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-35"
     },
     {
       "path": "scripts/engine/combat/damage-packet-builder.js",
@@ -275,11 +275,12 @@
     },
     {
       "path": "scripts/governance/actor-engine/damage-condition-orchestration.js",
-      "sha256": "b7493aa9ec837df37821a758c6787b7663780224db0bcd81493d1647f5e46032",
-      "approvalRef": "P5C-RATCHET-AMEND-27",
-      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-10",
-      "reason": "FC-085 only: applySecondWindImpl, in a started combat with the actor as a combatant, spends the rule-supplied action cost through the V2 action-economy tracker (ActionEconomyConsumption.spend) before any write; a refused spend or exhausted action changes neither HP nor uses; a failed HP/uses write refunds the spend through the spend's own rollback. validateCombat:false and out-of-combat behavior unchanged. No HP threshold, healing, use-limit or rider changes."
+      "sha256": "a29498c152cfe006a0f7ba8cd3d88497b90375e896156cabac3d4467d922dcd5",
+      "approvalRef": "P5C-RATCHET-AMEND-32",
+      "approvedBy": "project owner rulings of 2026-12-29/30 (Coup de Grace, register CDG-RD-001..007); code-owner review and governance label are applied separately by the owner and NOT applied here",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-27",
+      "reason": "AMEND-32: a real Coup de Grace creature death persists as ONE dead status effect through ActorEngine.createEmbeddedDocuments after rescue is decided; refused/adjudicated damage returns earlier and never persists death; a droid keeps droidState.",
+      "previousSha256": "b7493aa9ec837df37821a758c6787b7663780224db0bcd81493d1647f5e46032"
     },
     {
       "path": "scripts/engine/combat/full-attack-executor.js",
@@ -297,10 +298,12 @@
     },
     {
       "path": "scripts/engine/combat/damage-resolution-engine.js",
-      "sha256": "ab89cbf81eb79d458ffd4473a6b845ccfb4613c8b65c965c7f375786df1e720d",
-      "approvalRef": "P5C-RATCHET-AMEND-10",
-      "approvedBy": "project owner (EXT-9 approved with amendments 2026-12-11: remove the dead bonusHitPoints modifier path after confirming no legitimate producer)",
-      "reason": "EXT-9: the bonusHitPoints modifier collection and its bonusHpBefore/bonusHpAfter result fields are removed. Producer audit: no shipped record, pack or script emits a modifier with that domain; system.hp.temp is the one damage-absorbing pool (temp-hp-resolver)."
+      "sha256": "0712126d427cc815be41e87ea4d39d67c26b825646aeb2f54ec1615035b2535d",
+      "approvalRef": "P5C-RATCHET-AMEND-32",
+      "approvedBy": "project owner rulings of 2026-12-29/30 (Coup de Grace, register CDG-RD-001..007); code-owner review and governance label are applied separately by the owner and NOT applied here",
+      "reason": "AMEND-32: for a declared coupDeGrace a creature/droid that is unconscious (state-verified; a disabled droid only with authenticated GM confirmation) or reduced to 0 HP dies/is destroyed regardless of threshold; stun and ion never kill; Force Point avoidance only under its printed condition (CDG-RD-005/006/007).",
+      "previousSha256": "ab89cbf81eb79d458ffd4473a6b845ccfb4613c8b65c965c7f375786df1e720d",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-10"
     },
     {
       "path": "scripts/engine/abilities/passive/passive-adapter.js",
@@ -431,6 +434,24 @@
       "previousSha256": "b8311d4818a87593e3841bea49cf65b1b70635b27006e00945d00b2b240f724b",
       "previousApprovalRef": "baseline",
       "reason": "FC-028/FC-144 (droid draft C): ThresholdEngine.evaluateThreshold makes no threshold check and applies no condition-track shift for a non-vehicle target with no recorded size; the result is flagged sizeUnresolved and the GM is told (Size Unresolved). Sized targets and vehicles are unchanged."
+    },
+    {
+      "path": "scripts/engine/combat/CombatEngine.js",
+      "previousSha256": "7978e40eadfb89311d5c94748fcd844272617695950211a9d8b2887311acf52b",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-01",
+      "sha256": "a546ebdd7fd6acffe8d4be61eeb5aece3c25500948921de63dadf67f7f4ba4a4",
+      "approvalRef": "P5C-RATCHET-AMEND-32",
+      "approvedBy": "project owner rulings of 2026-12-29/30 (Coup de Grace, register CDG-RD-001..007); code-owner review and governance label are applied separately by the owner and NOT applied here",
+      "reason": "AMEND-32: retires the legacy Coup de Grace duplicates (executeCoupDeGrace, the combat:9 key branch, the isCoupDeGrace block and its swse.coupDeGrace emission) after parity tests; the canonical workflow owns the action and emits the same event."
+    },
+    {
+      "path": "scripts/engine/combat/attack-outcome-resolver.js",
+      "previousSha256": "0cefc96bd22338c56954321324a4f089c3e2fbb26630135d6a386078fc5738ae",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-01",
+      "sha256": "d369e362f8f9784c7342298e49b32e9ded68f3884399ab4af4065649ffb568ea",
+      "approvalRef": "P5C-RATCHET-AMEND-32",
+      "approvedBy": "project owner rulings of 2026-12-29/30 (Coup de Grace, register CDG-RD-001..007); code-owner review and governance label are applied separately by the owner and NOT applied here",
+      "reason": "AMEND-32: resolveAttackOutcome accepts a declared coupDeGrace: automatic hit, automatic critical, fixed x2, no roll; a natural 1 cannot negate it. No change without the declaration."
     }
   ],
   "middlewareRegistrations": [

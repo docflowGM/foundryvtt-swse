@@ -1113,6 +1113,11 @@ export function resolveDamageComposition(actor, weapon, context = {}) {
   }
   const canonicalBase = (canonicalDamage.source === 'canonical' && canonicalDamage.status === 'ordinary') ? canonicalDamage.base : null;
   const isCriticalRoll = context?.critical === true || context?.isCritical === true;
+  // P5C-RATCHET-AMEND-32: a declared Coup de Grace is an automatic critical for the printed fixed x2 ONLY. The weapon's own multiplier is not
+  // substituted, and critical-conditioned riders (critical die replacement/step, critical bonus formulas, post-multiplier critical dice) are
+  // deliberately not added until the owner rules CDG-RD-004 (DEFERRED_RULES_REVIEW).
+  const coupDeGrace = isCriticalRoll && (context?.coupDeGrace === true || context?.workflowContext?.coupDeGrace === true);
+  const criticalRiders = isCriticalRoll && !coupDeGrace;
 
   // ── Dice shape ────────────────────────────────────────────────────────
   // A stock-statblock droid's published formula (see
@@ -1133,12 +1138,12 @@ export function resolveDamageComposition(actor, weapon, context = {}) {
   if (vehicleDamage) bonus = { total: 0, components: {}, flags: { damageBaseOnly: true, vehicleWeaponFormula: true }, typedModifierLedger: [] };
   const shape = (canonicalBase !== null && !bonus.flags?.stockDamageFormula) ? (canonicalDamage.damageShape ?? null) : null;
   let canonicalBaseForRoll = canonicalBase;
-  if (shape && isCriticalRoll) {
+  if (shape && criticalRiders) {
     for (const r of shape.criticalDieReplacements) canonicalBaseForRoll = replaceBaseDieSize(canonicalBaseForRoll, r.fromDieSize, r.toDieSize);
   }
   const base = bonus.flags?.stockDamageFormula ?? canonicalBaseForRoll ?? vehicleDamage?.formula ?? String(weapon?.system?.damage ?? weapon?.system?.damageFormula ?? '1d6');
   const weaponMultiplier = shape?.baseMultiplier ?? vehicleDamage?.multiplier ?? 1;
-  const criticalDieStepIncreases = isCriticalRoll ? Number(optionModifiers.criticalDamageDieStepBonus || 0) : 0;
+  const criticalDieStepIncreases = criticalRiders ? Number(optionModifiers.criticalDamageDieStepBonus || 0) : 0;
   const dieStepIncreases = Number(optionModifiers.damageDieStepIncreases || 0) + criticalDieStepIncreases;
   // Damage audit correction #1 "COLLAPSE damageExtraWeaponDice /
   // damageDiceStepBonus DUPLICATE SURFACE": every producer in
@@ -1166,11 +1171,11 @@ export function resolveDamageComposition(actor, weapon, context = {}) {
   const otherDiceTerms = collectSharedDamageDiceTerms(actor, weapon, context);
 
   // ── Critical state ───────────────────────────────────────────────────
-  const multiplier = resolveCriticalMultiplier(actor, weapon, context, optionModifiers);
-  const mechanicBonusFormulas = (shape && isCriticalRoll) ? shape.criticalBonusFormulas.map((f) => f.formula) : [];
+  const multiplier = coupDeGrace ? 2 : resolveCriticalMultiplier(actor, weapon, context, optionModifiers);
+  const mechanicBonusFormulas = (shape && criticalRiders) ? shape.criticalBonusFormulas.map((f) => f.formula) : [];
   // Modification V2 (Durasteel Bonding): certified dice added after the critical multiplier, sized from this attack's rolled weapon die
-  const modificationCritical = isCriticalRoll ? criticalPostMultiplierDice(weapon, stepDamageDieFormula(base, dieStepIncreases)) : { terms: [], unresolved: [] };
-  const bonusFormula = isCriticalRoll ? [getCriticalDamageBonusFormula(actor, weapon), ...mechanicBonusFormulas, ...modificationCritical.terms].filter(Boolean).join(' + ') : '';
+  const modificationCritical = criticalRiders ? criticalPostMultiplierDice(weapon, stepDamageDieFormula(base, dieStepIncreases)) : { terms: [], unresolved: [] };
+  const bonusFormula = criticalRiders ? [getCriticalDamageBonusFormula(actor, weapon), ...mechanicBonusFormulas, ...modificationCritical.terms].filter(Boolean).join(' + ') : '';
 
   // ── Typed damage-modifier vocabulary unification ────────────────────
   // Damage SSOT correction (independent review of 4d05a80, "Blocker 2"):

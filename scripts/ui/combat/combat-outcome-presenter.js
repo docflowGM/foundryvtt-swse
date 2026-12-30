@@ -30,6 +30,10 @@ export function describeCombatOutcome(outcome, action = {}) {
   switch (outcome.status) {
     case 'resolved': return { level: null, message: '' };
     case 'adjudicated': {
+      // AMEND-32: a GM-confirmed droid helplessness is applied on the GM's confirmation; say so instead of "not applied".
+      if (outcome.appliedOnGmConfirmation === true && !(Array.isArray(outcome.gmDecides) && outcome.gmDecides.length)) {
+        return { level: 'info', message: `${name}: applied on the GM's confirmation.` };
+      }
       const decides = Array.isArray(outcome.gmDecides) && outcome.gmDecides.length ? ` GM decides: ${outcome.gmDecides.join('; ')}.` : '';
       return { level: 'info', message: `${name}: adjudicated. The calculation was performed; the effect was not applied automatically.${decides}` };
     }
