@@ -554,8 +554,8 @@ export function ShellHostMixin(BaseClass) {
 
     async _openShipyardForAsset(targetVehicle, options = {}) {
       try {
-        const { openCanonicalShipyard } = await import('/systems/foundryvtt-swse/scripts/ui/shell/canonical-shipyard-route.js');
-        return await openCanonicalShipyard(targetVehicle);
+        const { VehicleCustomizationRouter } = await import('/systems/foundryvtt-swse/scripts/applications/vehicle/vehicle-customization-router.js');
+        return await VehicleCustomizationRouter.openVehicleCustomization(targetVehicle);
       } catch (err) {
         SWSELogger.error('[ShellHost] Failed to open the canonical Shipyard:', err);
         ui.notifications?.error?.('Failed to open the Shipyard. See console for details.');

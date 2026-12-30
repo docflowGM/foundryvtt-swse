@@ -72,7 +72,7 @@ assert.equal(route.resolveShipyardTarget({ type: 'character' }, { targetActorId:
   const modify = host.slice(mStart, mEnd);
   assert.match(modify, /targetActor\.type === 'vehicle'[\s\S]*?this\._openShipyardForAsset\(targetActor/, 'Asset Bay modify on a ship uses the canonical Shipyard');
   assert.match(modify, /this\.setSurface\('customization',/, 'Droid Garage keeps its inline Bay route');
-  assert.doesNotMatch(host.slice(host.indexOf('async _openShipyardForAsset')), /VehicleCustomizationRouter/);
+  assert.match(host.slice(host.indexOf('async _openShipyardForAsset')), /VehicleCustomizationRouter\.openVehicleCustomization/, 'router (now canonical) stays the single launcher');
   const sheet = read('scripts/sheets/v2/vehicle-actor-sheet.js');
   const b = sheet.indexOf('[data-action="customize-vehicle"]');
   const handler = sheet.slice(b, b + 700);
