@@ -1,4 +1,4 @@
-{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"c86b7298bfbd90286b375713fad9c26fa6e242e455b22c6c93f45f593543ceaf","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":9030,"directories":693,"bytes":413948209},
+{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"a7f80068c8b7b06b677c1d5734b1a754210c0d7d003622c6ab6828cf79a0f32b","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":9030,"directories":693,"bytes":413948233},
 "files": [
 [".eslintrc.json",7823,"file","100644","231f59842bf0f86f61e3011c25d581fba9e3b376","repo-config","data","unreferenced"],
 [".gitattributes",1744,"file","100644","926d27fcd6d099e80dc94335a5e9c931543dfcc6","repo-config","configuration","unreferenced"],
@@ -7796,7 +7796,7 @@
 ["tests/phase-5c-canonical-production-negative.test.mjs",10129,"file","100644","8025cca20fee930286e18e311f8cc897e80e5599","data-registries","test","test-file"],
 ["tests/phase-5c-ratchet-combat-invariants.test.mjs",3212,"file","100644","82b66273305425d12be1bb782376cadf8f0680ab","combat","test","test-file"],
 ["tests/phase-5c-ratchet-feat-contracts.test.mjs",19969,"file","100644","781fb627b6edf6031ac4472a29fba7b7e9c643c8","abilities-effects","test","test-file"],
-["tests/phase-5c-ratchet-protected-contracts.test.mjs",21694,"file","100644","9503449f36c976c488f2a9ced75ed611a6df7762","testing","test","test-file"],
+["tests/phase-5c-ratchet-protected-contracts.test.mjs",21718,"file","100644","144ad33bb66e002f73c52c1cc324916c71fa5d1d","testing","test","test-file"],
 ["tests/phase2-critical-confirmation-removal.test.mjs",1992,"file","100644","4a9d3b1e3eb3910d66b3b415cdd99b66159dd150","testing","test","test-file"],
 ["tests/phase2-legacy-facade-delegation.test.mjs",1777,"file","100644","fd14de247bfe33fd05088f935ad8dba31e64c6f4","testing","test","test-file"],
 ["tests/phase2-multi-target-outcome-independence.test.mjs",2310,"file","100644","e093707f592fa3d8b9ff620af88c237f8e036e58","testing","test","test-file"],
@@ -9032,7 +9032,7 @@
 ["tools/weapon-damage-packet-smoke-test.mjs",10240,"file","100644","af2cfab098bd4c1758968cc952211c687a261306","combat","tool","node-tool"]
 ],
 "directories": [
-["",9030,413948209],
+["",9030,413948233],
 [".github",8,46077],
 [".github/workflows",7,43008],
 ["Config",2,1436],
@@ -9667,7 +9667,7 @@
 ["templates/v2",16,15043],
 ["templates/v2/npc",16,15043],
 ["templates/v2/npc/panels",12,11056],
-["tests",1428,13548443],
+["tests",1428,13548467],
 ["tests/contract-gap-specs",11,45468],
 ["tests/fixtures",16,260155],
 ["tests/fixtures/skill-engine",1,2433],
