@@ -6213,3 +6213,21 @@ Source for all four: Knights of the Old Republic Campaign Guide, Equipment, "Ene
 | SHIELD-IMPL-002 | Class for a shield whose SR is outside the published bands (for example 12), and a stated class that disagrees with the SR band | Bands 5-10 light, 15-20 medium, 25+ heavy; wrong proficiency while active: -5 Reflex, no Dex bonus to Reflex | No class is inferred for a nonstandard SR; its proficiency consequence is not applied and a GM prompt appears until a GM records the class on the item (then used as `gm-custom`). A class stated on a standard rating is kept as stated |
 | SHIELD-IMPL-003 | When does a GM-defined narrative encounter end, and does the end of a combat started inside it end it | The shield lasts until the end of the encounter; once per encounter | The narrative encounter stays open until a GM ends it (`InventoryEngine.endEncounter`); starting initiative inside it neither ends it nor grants another activation; a combat-bound activation ends with that combat. No UI exists yet for the GM action |
 | SHIELD-IMPL-004 | How a hit that mixes energy and non-energy damage in ONE component, or lists several types for one component, is split | Only energy damage is stopped | Separable components (each wholly energy/sonic, or wholly other) are handled per component; a component mixing both stops automatic application for GM adjudication; no split formula exists |
+
+## FORCE-SLAM-REFUSED-DAMAGE-001: Force Slam prone versus refused / adjudication-required damage (registered 2026-12-30, P5C-RATCHET-AMEND-28 owner correction)
+
+| Field | Entry |
+|---|---|
+| Decision ID | FORCE-SLAM-REFUSED-DAMAGE-001 |
+| Rules domain | Force powers; damage refusal / GM adjudication |
+| Feature | Force Slam (`scripts/engine/force/phase6-force-direct-damage.js`; Force Slam is defended by Fortitude, `hitCondition: 'prone'`) |
+| Source | Force Slam definition as certified in the project's Force power records; printed page not re-verified in this entry |
+| Evidence (paraphrased) | The runtime applies the prone condition to a target when the Fortitude attack hits. That step does not read the outcome of the damage application |
+| Confirmed behavior | Damage routed through ActorEngine can now be refused for GM adjudication (shield class unresolved, shield operation, multiple SR sources, non-separable damage). A refused result settles nothing in the callers listed in the AMEND-28 owner correction. Force Slam is NOT changed by this correction |
+| Unresolved question | When a Force Slam hit lands but its damage is refused for GM adjudication, is the target still knocked prone, or does prone wait for the adjudicated damage? |
+| Options | None recorded from a source |
+| Recommended ruling | None |
+| Implementation impact | Force Slam keeps applying prone on a Fortitude hit independent of whether the damage landed. Its damage is still refused by the engine and is not reported as landed by the shared notices |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |

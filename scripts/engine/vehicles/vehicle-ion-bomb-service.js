@@ -22,6 +22,7 @@ import { ION_BOMB_ATTACK_PENALTY, ION_BOMB_DAMAGE, BOMB_REASONS, tokenInBlast } 
 import { sceneGridSize, tokenOnScene } from "/systems/foundryvtt-swse/scripts/engine/vehicles/vehicle-scene-state.js";
 import { VehicleAmmunitionService } from "/systems/foundryvtt-swse/scripts/engine/vehicles/vehicle-ammunition-service.js";
 import { resolveOperatorPayer } from "/systems/foundryvtt-swse/scripts/engine/vehicles/vehicle-fire-mode-service.js";
+import { isDamageRefused } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
 
 const refuse = (reason, extra = {}) => ({ ok: false, reason, ...extra });
 const reflexOf = a => Number(a?.system?.derived?.defenses?.reflex?.total ?? a?.system?.defenses?.reflex?.total);
@@ -73,9 +74,9 @@ export async function drop({ vehicle, weapon, scene = globalThis.canvas?.scene ?
       const packet = finalizeDamagePacketForTarget(buildDamagePacket({ attacker: null, target, weapon: null, amount: Math.floor(Number(dmg?.total ?? 0)), options: { damageType: 'ion', hit: out.hit === true }, workflowContext }), target);
       const options = buildDamageApplyOptions(packet);
       const applied = packet.amount > 0 ? await ActorEngine.applyDamage(target, { amount: packet.amount, type: options.damageType, source: 'Ion bomb', sourceActor: vehicle, options }) : null;
-      results.push({ targetId: target.id, hit: out.hit === true, amount: packet.amount, damageToHP: applied?.resolution?.damageToHP ?? 0 });
+      results.push({ targetId: target.id, hit: out.hit === true, amount: packet.amount, damageToHP: isDamageRefused(applied) ? 0 : (applied?.resolution?.damageToHP ?? 0), refused: isDamageRefused(applied) });
     }
-    return { ok: true, square, attackTotal: atk.total, results, paidBy: who.payer?.id ?? null };
+    return { ok: true, square, attackTotal: atk.total, results, refusedCount: results.filter(r => r.refused).length, paidBy: who.payer?.id ?? null };
   } catch (err) {
     // the bomb falls only after the roll succeeds; a failure before any damage was applied returns the bomb and the action
     if (err?.bombRoll && ammo?.ok) { await VehicleAmmunitionService.refundLaunch(ammo); await spend?.rollback?.(); return refuse(BOMB_REASONS.ROLL_UNAVAILABLE); }

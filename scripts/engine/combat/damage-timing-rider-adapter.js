@@ -13,6 +13,8 @@
  * - All final damage application remains ActorEngine.applyDamage().
  */
 
+import { isDamageRefused, DAMAGE_REFUSED_TEXT } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
+
 function asArray(value) {
   if (value === undefined || value === null) return [];
   return Array.isArray(value) ? value : [value];
@@ -371,6 +373,10 @@ export class DamageTimingRiderAdapter {
     });
     const result = await import("/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js")
       .then(module => module.ActorEngine.applyDamage(actor, plan.damagePacket));
+    // AMEND-28 owner correction: refused damage settles nothing; report no riders as applied.
+    if (isDamageRefused(result)) {
+      return { ...plan, appliedRiders: [], refused: true, success: false, adjudicationRequired: true, reason: DAMAGE_REFUSED_TEXT, result };
+    }
     return { ...plan, result };
   }
 }

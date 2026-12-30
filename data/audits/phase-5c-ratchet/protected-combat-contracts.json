@@ -203,10 +203,12 @@
     },
     {
       "path": "scripts/combat/rolls/damage.js",
-      "sha256": "ba1527aef2c7a315d7784083c97be790dd89fd71d2a72d531ce3d608a8fe3304",
-      "approvalRef": "P5C-RATCHET-AMEND-04",
-      "approvedBy": "project owner (damage-die reroll executor approved 2026-12-11, Amendment Proposal 02 Part 1)",
-      "reason": "Amendment 02 Part 1: one declaration-gated, player-optional call after the damage roll to the damage-die reroll executor, plus a card flavor line naming the rerolled die. Inert without a damageRerolls declaration; formula composition, critical multiplier, typed modifiers and the Sport Hunter value reroll are unchanged."
+      "sha256": "bfa3d461840044a89255305be7a8fe15480d90d815fd7a823145b892ae64d237",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "ba1527aef2c7a315d7784083c97be790dd89fd71d2a72d531ce3d608a8fe3304",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-04",
+      "reason": "Owner correction 2026-12-30 (message leak): applyDamage(token, amount) reads the actor result and posts the refusal text instead of 'takes N damage!' when damage was refused / adjudication-required. No other behavior changes."
     },
     {
       "path": "scripts/engine/combat/damage-die-reroll.js",
@@ -223,7 +225,7 @@
       "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
       "previousSha256": "d6c7f506136ee7e81ea56bc491fd0ead515326cd8184a4461846798a36b2d0e1",
       "previousApprovalRef": "P5C-RATCHET-AMEND-17",
-      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek — Great Fortitude\"). Values and lookup order unchanged."
+      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek \u2014 Great Fortitude\"). Values and lookup order unchanged."
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
@@ -443,12 +445,12 @@
     },
     {
       "path": "scripts/combat/damage-system.js",
-      "sha256": "9e5e3437500e429370eea1a241aa65d805765c5c335a60a38d2ea2c746f50b3c",
+      "sha256": "1ef3feb065e506b3d130f7d01c304422dce5b265b7b92eaaf49874e2c0e4f59f",
       "approvalRef": "P5C-RATCHET-AMEND-28",
       "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "aa28c380f0aabaa54e7649d5d0055171559b395033f5baef67660a1830e9988c",
       "previousApprovalRef": "baseline",
-      "reason": "Owner correction 2026-12-30 (refused damage settles nothing): applyPacketToActor returns an adjudication-required / success:false application result before queuing recurring damage or posting a 'takes N damage' notice. No other behavior changes."
+      "reason": "Owner correction 2026-12-30 (refused damage settles nothing): applyPacketToActor returns an adjudication-required / success:false application result before queuing recurring damage or posting a 'takes N damage' notice. No other behavior changes. Message-leak extension: applyToSelected and the Apply Damage dialog read the engine result and report 'damage refused, GM adjudication required' instead of reading as applied."
     },
     {
       "path": "scripts/engine/combat/CombatEngine.js",
@@ -485,6 +487,15 @@
       "previousSha256": "467f5ba0283e92e057dba5f746d67101b8b070a3b3e010ac399e0abe40286566",
       "previousApprovalRef": "baseline",
       "reason": "Owner correction 2026-12-30 (refused damage settles nothing): ram returns the refused damage result before the threshold check, condition-track shift and subsystem escalation. Applied rams unchanged."
+    },
+    {
+      "path": "scripts/engine/combat/damage-timing-rider-adapter.js",
+      "sha256": "5607259cf97ac431c635596ccbacd41313cd089cb3af7e0fb538bb5dd79e9d7c",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "9b00316961a8c378b2e908501150603297432408d7f9a4af78470c63155d3292",
+      "previousApprovalRef": "baseline",
+      "reason": "Owner correction 2026-12-30 (message leak): applyDamage reports a refused / adjudication-required engine result as refused (no applied riders, success:false) instead of an applied plan. No other behavior changes."
     }
   ],
   "middlewareRegistrations": [

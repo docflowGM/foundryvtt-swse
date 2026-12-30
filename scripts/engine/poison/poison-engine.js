@@ -9,6 +9,7 @@ import { activeEffectChangeType } from "/systems/foundryvtt-swse/scripts/utils/a
 import { ImplantEffectRules } from "/systems/foundryvtt-swse/scripts/engine/implants/ImplantEffectRules.js"; import { ImplantRules } from "/systems/foundryvtt-swse/scripts/engine/implants/ImplantRules.js";
 import { registerForcePointTriggerConsumer } from "/systems/foundryvtt-swse/scripts/engine/force/force-point-trigger-registry.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
+import { isDamageRefused, DAMAGE_REFUSED_TEXT } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
 
 const TURN_TICK_HOOKS = ['combatTurn', 'combatTurnChange'];
 
@@ -585,7 +586,13 @@ export class PoisonEngine {
     let amount = hit ? roll.total : Math.floor(roll.total / 2);
     // Poison Resistance: when a Poison attack succeeds the holder takes half damage (round down, as the halfOnMiss path does).
     if (hit && this._poisonResistance(targetActor).halfDamage) amount = Math.floor(amount / 2);
-    if (amount > 0) await DamageEngine.applyDamage(targetActor, amount, { damageType: 'poison', targetTempHP: true });
+    let refused = false;
+    if (amount > 0) {
+      const dealt = await DamageEngine.applyDamage(targetActor, amount, { damageType: 'poison', targetTempHP: true });
+      // AMEND-28 owner correction: refused / adjudication-required damage did not land.
+      refused = isDamageRefused(dealt) || dealt?.success === false;
+    }
+    if (refused) return { applied: false, refused: true, amount: 0, rolledAmount: amount, formula: damageData.formula, rollTotal: roll.total, halfOnMiss: !hit && damageData.halfOnMiss };
     return { applied: amount > 0, amount, formula: damageData.formula, rollTotal: roll.total, halfOnMiss: !hit && damageData.halfOnMiss };
   }
 
@@ -874,7 +881,8 @@ export class PoisonEngine {
     if (blocked) lines.push(`<p><strong>Blocked:</strong> ${escapeHtml(blocked)}</p>`);
     if (result) {
       lines.push(`<p><strong>Poison Attack:</strong> ${result.total} vs ${escapeHtml(result.defenseKey)} ${result.defense} — ${result.hit ? '<strong>success</strong>' : 'fails'}.</p>`);
-      if (result.damage?.applied) lines.push(`<p><strong>Damage:</strong> ${result.damage.amount}${result.damage.halfOnMiss ? ' (half on miss)' : ''}</p>`);
+      if (result.damage?.refused) lines.push(`<p><strong>Damage:</strong> ${result.damage.rolledAmount} rolled; ${DAMAGE_REFUSED_TEXT}.</p>`);
+      else if (result.damage?.applied) lines.push(`<p><strong>Damage:</strong> ${result.damage.amount}${result.damage.halfOnMiss ? ' (half on miss)' : ''}</p>`);
       if (result.condition?.applied) lines.push(`<p><strong>Condition Track:</strong> -${result.condition.steps} step${result.condition.steps === 1 ? '' : 's'}${result.condition.persistent ? ' (persistent poison condition)' : ''}.</p>`);
       if (result.sideEffects?.length) lines.push(`<p><strong>Side Effects:</strong> ${result.sideEffects.map(escapeHtml).join(', ')}</p>`);
     }
