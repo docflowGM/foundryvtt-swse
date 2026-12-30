@@ -6382,3 +6382,17 @@ Status: OPEN (engineering, protected contract).
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | Blank |
+
+## FLANK-RULINGS-2026-12-30: owner rulings on FLANK-RQ-002, 003(b) and 004, and the Dirty Tactics partial clearance (recorded 2026-12-30)
+
+Append-only. The original entries above are unchanged. Source: owner message of 2026-12-30 after rechecking the Clone Wars Campaign Guide, Galaxy of Intrigue, Jedi Academy Training Manual, Core Rulebook and the scanned Scum and Villainy pages.
+
+| Item | Ruling | Basis | Implementing commit |
+|---|---|---|---|
+| FLANK-RQ-002 (Watch Your Back), the +2 part | Approved as a narrow exception to the feat/talent pause. Watch Your Back negates enemy flanking benefits (it is not "cannot be flanked"). It suppresses the ordinary +2 now; future flanking-dependent benefits must pass the same negation check. Adjacency is declared by an authenticated GM, evaluated per attack. | Printed rule (Clone Wars Campaign Guide, p.26 per pack record) | None yet (AMEND-45 draft) |
+| FLANK-RQ-002, talent effects that need a flank | Not ruled here. The ruling says future benefits must pass the same check; which talent effects count as "benefit from flanking" stays with the ruling for each talent. | n/a | n/a |
+| FLANK-RQ-003(b) (Team Effort, Swift Flank versus cannot-be-flanked) | Neither overrides a defender's published cannot-be-flanked protection. Their considered-flanked wording replaces positioning requirements, not defender immunity. | **Owner interpretation of how the printed rules interact, not a printed statement** (Galaxy of Intrigue p.24; Jedi Academy Training Manual, Swift Flank) | None; the talents and the power stay unimplemented |
+| FLANK-RQ-003(a) (whose attacks benefit from Team Effort) | Still open. | n/a | n/a |
+| FLANK-RQ-004 (Cantina Brawler) | The +2 applies to unarmed attack and damage rolls while the holder is flanked; not to ordinary held weapons. Printed text states the restriction. The pack benefit text omits it; correcting it is a separate data change and does not activate the talent. | Scum and Villainy p.17 (owner reading of the scanned page; the OCR text file has no usable text for it) | None |
+| Dirty Tactics | The shared resolver may support replacing the flanking bonus (+4 total, never +6). The talent itself (standard action, once per encounter, line of sight, termination) is not activated. | Scum and Villainy p.14 | None |
+| FLANK-RQ-001, FLANK-RQ-005 | Unchanged, `DEFERRED_RULES_REVIEW`. | n/a | n/a |
