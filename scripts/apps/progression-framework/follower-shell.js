@@ -107,7 +107,7 @@ export class FollowerShell extends ProgressionShell {
       }),
     ];
 
-    if (ChargenRules.backgroundsEnabled()) return descriptors;
+    if (ChargenRules.followerBackgroundsEnabled()) return descriptors;
     return descriptors.filter(descriptor => descriptor?.stepId !== 'background');
   }
 

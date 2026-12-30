@@ -103,8 +103,8 @@ export class DroidSubtypeAdapter extends ProgressionSubtypeAdapter {
       // Creation mode: 'custom' (build from scratch) or 'standard-model' (import stock droid)
       // Default to custom unless explicitly set; user chooses in intro/splash
       creationMode: 'custom',
-      // Point-buy pool: droids get 20 points, actors get 25 (SWSE core rule)
-      pointBuyPool: 20,
+      // Point-buy pool: droids get 20 points by default (droidPointBuyPool house rule, default 20), actors get 25 (SWSE core rule)
+      pointBuyPool: ChargenRules.getDroidPointBuyPool(),
       // CON is not a droid ability; enforced to 0 in contributeMutationPlan
       excludedAbilities: ['con'],
       conBase: 0,

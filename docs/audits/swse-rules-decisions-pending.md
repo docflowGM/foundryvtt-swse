@@ -6202,3 +6202,21 @@ Status: OPEN (engineering, protected contract).
 - Source (OCR text, section headings only, printed page not yet checked against the PDF): Rebellion Era Campaign Guide, feat Fast Surge: "On your turn, you can catch a second wind as a free action instead of as a swift action."
 - Effect: Fast Surge changes the action cost only; its text keeps the use on the character's own turn. AMEND-27 therefore applies the own-turn check to a free-cost Second Wind as well and spends no action for it. This follows the printed "On your turn" wording, not a new interpretation. Implementing commit: the AMEND-27 branch (claude/wave20r3-amend27).
 - Separate source-backed exceptions NOT built (talent work is paused): Legacy Era Campaign Guide talent Seize the Moment (reaction; an ally takes its second wind immediately as a free action, off the ally's turn) and Knights of the Old Republic Campaign Guide Feeorin Inborn Resilience (Second Wind while unconscious, no action, only when the Feeorin would normally get a turn). Neither has a runtime path in the current code, so AMEND-27 does not break them. Follow-up: SW-EXCEPTIONS-FOLLOWUP-001, status DEFERRED_RULES_REVIEW (design only, no recommended ruling).
+
+## HR-CHARGEN-001: character-creation house rules whose text does not define their behavior (registered 2026-12-30, Wave 20 R5 house-rule restore, chargen group)
+
+| Field | Record |
+|---|---|
+| Decision ID | HR-CHARGEN-001 |
+| Rules domain | Character creation house rules |
+| Feature | abilityScoreMethod, allowAbilityReroll, allowPlayersNonheroic, allowDroidDestiny, allowHumanFollowerNormalBonus, allowDroidFollowerSizeChoice, characterCreation |
+| Source | None printed. Project house-rule settings; the only text is each setting's registered name, choices and hint |
+| Evidence | abilityScoreMethod offers 4d6-drop, Organic (24d6), Point Buy, Standard Array, 3d6 and 2d6+6, while the live attribute step offers point-buy, array, standard (4d6 drop lowest) and organic (18 dice) and has no 3d6 or 2d6+6 method; the setting's default (4d6drop) would lock out point buy if it restricted the step. allowAbilityReroll says "low stat sets" without a threshold. allowPlayersNonheroic is named "Allow Non-Heroic Player Characters" but its hint says players can access the NPC (non-heroic) generator; the NPC creation buttons are GM-only today. allowDroidDestiny says droids can have Destiny Points "like organics" but Destiny Points are not granted at chargen and the ledger is in protected governance files. allowHumanFollowerNormalBonus needs the follower cross-template Human bonus step, which is not in the follower shell step list. allowDroidFollowerSizeChoice interacts with the droid size rulings. characterCreation is an internal blob |
+| Confirmed behavior | bannedSpecies, droidPointBuyPool (droid chargen) and enableFollowerBackgrounds are fully defined by their text and were restored (chargen PR) |
+| Unresolved question | Which of these are intended behaviors and what exactly do they do (see the decision document for per-key questions)? |
+| Options | None from a book |
+| Recommended ruling | None |
+| Implementation impact | The listed keys stay hidden and no chargen path reads them |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |

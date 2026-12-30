@@ -9,6 +9,7 @@
 import { progressionRoot } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/shell-root.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { buildOptionCardAction } from '../shell/option-card-action.js';
+import { ChargenRules } from '/systems/foundryvtt-swse/scripts/engine/chargen/ChargenRules.js';
 import { SpeciesRegistry } from '/systems/foundryvtt-swse/scripts/engine/registries/species-registry.js';
 import { buildPublicationComparison, checkPublicationSelection, getSoleSnapshotVersion, isSupersededLegacyVariant, PUBLICATION_SELECTION_ERRORS } from '/systems/foundryvtt-swse/scripts/species/species-publication-selection.js';
 import { applySpeciesVariantProfile } from '/systems/foundryvtt-swse/scripts/species/species-variant-profile.js';
@@ -1093,7 +1094,8 @@ export class SpeciesStep extends ProgressionStepPlugin {
   }
 
   _applyFilters() {
-    let filtered = [...this._allSpecies];
+    // bannedSpecies house rule (Wave 20 R5): banned species are not offered to non-GM users; GMs may always select any species.
+    let filtered = ChargenRules.filterSelectableSpecies(this._allSpecies);
     const hasSearchQuery = !!String(this._searchQuery || '').trim();
 
     if (hasSearchQuery) {
