@@ -92,7 +92,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | CMB-reactions | React to an attack | Both | Ready for a live test | other | 4 / 1 |  | Not tested |
 | CMB-grapple | Grab, grapple, pin, trip and crush | Both | Partial | other | 6 / 17 | FC-003 | Not tested |
 | CMB-target-effects | Apply an effect or condition to another actor | Both | Partial | other | 1 / 0 | FC-003 | Not tested |
-| CMB-threshold | Damage threshold moves the condition track (automatic) | Both | Ready for a live test | other | 7 / 2 |  | Not tested |
+| CMB-threshold | Damage threshold moves the condition track (automatic) | Both | Ready for a live test | other | 8 / 2 |  | Not tested |
 | CMB-recurring | Recurring damage ticks on the turn (automatic) | Both | Ready for a live test | other | 1 / 1 |  | Not tested |
 | CMB-poison | Poison recurs until treated (automatic) | Both | Partial | other | 5 / 4 | FC-012 | Not tested |
 

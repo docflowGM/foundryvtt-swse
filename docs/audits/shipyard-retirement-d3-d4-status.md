@@ -31,5 +31,8 @@ No unprotected change was made: payer is already the purchasing character per th
 ## D4 changes (unprotected)
 Edit form "Hull current" now writes `system.hp.value`; `system.hull.value|max` removed from the writable contract; custom-path `VehicleFactory` writes `system.hp` beside the hull mirror; drop-handler vehicle template no longer writes a number into `system.hull` (writes `system.hp.value` when the template has a hull value).
 
-## Protected files not edited; amendment needed
-`scripts/engine/combat/threshold-engine.js` lines ~510 (Last Grasp reads `vehicle.system.hull.value`) and ~659 (death prevention writes `system.hull.value`), and `enhanced-commander.js` ~226 (displays `system.hull`): replace with `system.hp.value`/`system.hp.max`. Needs the manifest exception, APPROVED_AMENDMENTS entry and ratchet-doc section; not applied or claimed approved.
+## Protected files: amendment AMEND-41 (draft, approval pending)
+`threshold-engine.js` (Last Grasp read, death-prevention write via ActorEngine) and `enhanced-commander.js` (display) now use `system.hp`; see the ratchet doc section P5C-RATCHET-AMEND-41 and `tests/amend-41-ship-hp-single-source.test.mjs`. A legacy hull-only vehicle (no `system.hp.value`) fails closed: Last Grasp refused with nothing charged, death prevention refused with nothing written and a GM warning, Battle Analysis shows `?/?`. Not applied or claimed approved until the owner approves the amendment.
+
+## Remaining `system.hull` readers/writers in scripts (all unprotected, none a competing writer)
+Fallback-only readers that prefer `system.hp` and consult hull solely for legacy records, left as the documented compatibility path: `vehicle-derived-builder.js` (hp > hull > number), `vehicle-import-normalizer.js` (coercion; also emits the hull mirror), `vehicle-context-builder.js`, `HomeSurfaceService.js`, `healing-emitter.js`. Template/reference reads: `store-main.js` (statblock hull), `vehicle-factory.js` (template hull seeds hp and the mirror). Retiring the mirror itself needs a migration decision (Q-H3 family); not done here.

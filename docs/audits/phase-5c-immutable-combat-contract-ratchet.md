@@ -664,3 +664,13 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 **Protected files changed (seven).** `scripts/engine/combat/threshold-engine.js`, `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/unarmed-attack-helper.js`, `scripts/engine/combat/dual-wield-combat-shape-resolver.js`, `scripts/items/weapon-branch-resolver.js`, `scripts/combat/utils/combat-utils.js`. Each exception carries `previousSha256` (baseline).
 
 **Evidence.** `tests/droid-size-amend-c-size-readers.test.mjs` (7 cases; all fail on main). No FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-41 — ship HP has one source, system.hp, in the three protected readers/writers (DRAFT; approval, code-owner review and label pending)
+
+**Authority.** Owner decision D4 (2026-12-29): one authoritative source for ship HP; system data owns current/max HP; published statblock values stay immutable reference and never compete with runtime HP; damage and repair go through canonical mutation authorities. Status and the unprotected half: `docs/audits/shipyard-retirement-d3-d4-status.md`. This amendment is a draft and does not claim approval.
+
+**Protected files changed (two).** `scripts/engine/combat/threshold-engine.js` (exception re-cites AMEND-41; `previousApprovalRef` AMEND-31) and `scripts/engine/combat/starship/enhanced-commander.js` (`previousApprovalRef` baseline).
+
+**Behavior change.** (1) Last Grasp reads `vehicle.system.hp.value` (was `system.hull.value`). (2) Instant-death prevention on a vehicle writes `system.hp.value` through `ActorEngine.updateActor` (was `system.hull.value`); characters unchanged; it now returns `{applied, reason?}`. (3) Battle Analysis shows a vehicle's `system.hp` value/max. Last Grasp and death-prevention rules are otherwise unchanged; no HP rule is added. (4) A vehicle record with no numeric `system.hp.value` (legacy hull-only) fails closed: Last Grasp is refused with no Force Point spent; death prevention is refused with nothing written, no "Death Prevented" card and a GM warning (`NO_SHIP_HP`); Battle Analysis shows `?/?`. No silent 0.
+
+**Evidence.** `tests/amend-41-ship-hp-single-source.test.mjs` (9 cases; fail on main); `class-force-v2-threshold-cutover` fixtures moved to `system.hp`. OFFLINE VERIFIED, LIVE VALIDATION PENDING.
