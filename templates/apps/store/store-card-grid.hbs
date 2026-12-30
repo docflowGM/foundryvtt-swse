@@ -248,7 +248,6 @@
               <input type="number" class="detail-qty-input" value="1" min="1" max="999" />
               <button type="button" class="detail-qty-plus holo-btn secondary">+</button>
               <button type="button" class="detail-add-btn holo-btn" data-action="detail-add-to-cart" {{#unless selectedProduct.canPurchase}}disabled title="{{selectedProduct.blockedReason}}"{{/unless}}>{{localize 'SWSE.Store.Detail.AddToCart'}}</button>
-              <button type="button" class="detail-customize-btn holo-btn secondary" data-action="detail-customize-item">{{localize 'SWSE.Store.Detail.Customize'}}</button>
               <button type="button" class="detail-save-btn holo-btn secondary" data-action="detail-save-for-later">{{localize 'SWSE.Store.Detail.SaveForLater'}}</button>
             </div>
           </div>
