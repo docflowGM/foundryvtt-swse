@@ -1,12 +1,12 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `ed58703a684f0f31…` → `7293cc0597aa864c…`
+Previous source tree `7293cc0597aa864c…` → `1117d9e3bbfd1e9a…`
 
 | Change | Count |
 |---|---:|
-| Files added | 6 |
+| Files added | 1 |
 | Files removed | 0 |
-| Files modified | 28 |
+| Files modified | 16 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
 | Dependency edges added / removed | 20 / 0 |
@@ -14,64 +14,47 @@ Previous source tree `ed58703a684f0f31…` → `7293cc0597aa864c…`
 
 ## Files added
 
-- `.github/workflows/release-package.yml`
-- `scripts/sheets/v2/character-sheet/character-reset-service.js`
-- `tests/fc143-character-reset-repair.test.mjs`
-- `tests/fc143-cross-client-review.test.mjs`
-- `tests/fc143-reset-recovery-hardening.test.mjs`
-- `tests/helpers/reset-sim-world.mjs`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `docs/audits/functional-coverage/consolidated-report.md`
-- `docs/audits/functional-coverage/entry-point-inventory.md`
 - `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/chargen.md`
 - `docs/audits/functional-coverage/lifecycle-traces/combat.md`
-- `docs/audits/functional-coverage/lifecycle-traces/gm.md`
+- `docs/audits/functional-coverage/lifecycle-traces/equipment.md`
+- `docs/audits/functional-coverage/lifecycle-traces/progression.md`
 - `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
-- `docs/audits/functional-coverage/lifecycle-traces/skills.md`
-- `docs/audits/functional-coverage/lifecycle-traces/social.md`
-- `docs/audits/functional-coverage/lifecycle-traces/world.md`
-- `docs/audits/h1-module-disposition-review.md`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/core/settings.js`
-- `scripts/infrastructure/hooks/follower-hooks.js`
-- `scripts/infrastructure/hooks/force-power-hooks.js`
-- `scripts/infrastructure/hooks/starship-maneuver-hooks.js`
-- `scripts/infrastructure/hooks/talent-effects-hooks.js`
-- `scripts/sheets/v2/actor-sheet-base.js`
+- `scripts/engine/equipment/equipment-state-coordinator.js`
+- `scripts/engine/inventory/InventoryEngine.js`
 - `scripts/sheets/v2/character-like-sheet.js`
-- `system.json`
-- `templates/actors/character/v2-concept/partials/frame/header-block.hbs`
-- `tests/class-force-v2-direct-fp-writer-classification.test.mjs`
-- `tests/compendium-identity-map.test.mjs`
-- `tests/shell-wp13-reset-containment.test.mjs`
-- `tools/functional-coverage/catalog.mjs`
+- `scripts/sheets/v2/character-sheet/equipment-workspace-context.js`
+- `scripts/sheets/v2/character-sheet/equipment-workspace-ui.js`
+- `tests/equipment-e4c1-wp4-writer-convergence.test.mjs`
+- `tests/equipment-workspace.test.mjs`
+- `tests/weapon-readiness-production-path.test.mjs`
 
 ## Dependency edges added
 
-- `scripts/sheets/v2/actor-sheet-base.js -> scripts/sheets/v2/character-sheet/character-reset-service.js [import:static]`
-- `scripts/sheets/v2/character-like-sheet.js -> scripts/sheets/v2/character-sheet/character-reset-service.js [import:static]`
-- `scripts/sheets/v2/character-like-sheet.js -> scripts/utils/responsible-gm.js [import:static]`
-- `scripts/sheets/v2/character-sheet/character-reset-service.js -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
-- `scripts/sheets/v2/character-sheet/character-reset-service.js -> scripts/utils/responsible-gm.js [import:dynamic]`
-- `templates/actors/character/v2-concept/partials/frame/header-block.hbs -> scripts/sheets/v2/actor-sheet-base.js [ui-action-candidate:action:reconcile-character-reset]`
-- `templates/actors/character/v2-concept/partials/frame/header-block.hbs -> scripts/sheets/v2/actor-sheet-base.js [ui-action-candidate:action:request-character-reset]`
-- `tests/fc143-character-reset-repair.test.mjs -> scripts/sheets/v2/character-sheet/character-reset-service.js [import:static]`
-- `tests/fc143-character-reset-repair.test.mjs -> scripts/sheets/v2/character-sheet/character-reset-service.js [test-import]`
-- `tests/fc143-character-reset-repair.test.mjs -> tests/helpers/reset-sim-world.mjs [import:static]`
-- `tests/fc143-character-reset-repair.test.mjs -> tests/helpers/reset-sim-world.mjs [test-import]`
-- `tests/fc143-cross-client-review.test.mjs -> scripts/sheets/v2/character-sheet/character-reset-service.js [import:static]`
-- `tests/fc143-cross-client-review.test.mjs -> scripts/sheets/v2/character-sheet/character-reset-service.js [test-import]`
-- `tests/fc143-cross-client-review.test.mjs -> tests/helpers/reset-sim-world.mjs [import:static]`
-- `tests/fc143-cross-client-review.test.mjs -> tests/helpers/reset-sim-world.mjs [test-import]`
-- `tests/fc143-reset-recovery-hardening.test.mjs -> data/audits/phase-5c-ratchet/protected-combat-contracts.json [source-string-reference]`
-- `tests/fc143-reset-recovery-hardening.test.mjs -> scripts/sheets/v2/character-sheet/character-reset-service.js [import:static]`
-- `tests/fc143-reset-recovery-hardening.test.mjs -> scripts/sheets/v2/character-sheet/character-reset-service.js [test-import]`
-- `tests/fc143-reset-recovery-hardening.test.mjs -> tests/helpers/reset-sim-world.mjs [import:static]`
-- `tests/fc143-reset-recovery-hardening.test.mjs -> tests/helpers/reset-sim-world.mjs [test-import]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> scripts/engine/combat/action/action-economy-consumption.js [import:dynamic]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> scripts/engine/combat/action/action-economy-consumption.js [test-import]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> scripts/engine/equipment/combat-readiness.js [import:dynamic]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> scripts/engine/equipment/combat-readiness.js [test-import]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> scripts/engine/equipment/equipment-state-coordinator.js [import:dynamic]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> scripts/engine/equipment/equipment-state-coordinator.js [test-import]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> scripts/engine/inventory/InventoryEngine.js [import:dynamic]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> scripts/engine/inventory/InventoryEngine.js [test-import]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> scripts/items/weapon-runtime/index.js [import:dynamic]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> scripts/items/weapon-runtime/index.js [test-import]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> tests/helpers/equipment-coordinator-harness.mjs [import:dynamic]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> tests/helpers/equipment-coordinator-harness.mjs [test-import]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> tests/helpers/weapon-runtime-fixture.mjs [import:dynamic]`
+- `tests/equipment-fc002-owner-weapon-draw.test.mjs -> tests/helpers/weapon-runtime-fixture.mjs [test-import]`
 
