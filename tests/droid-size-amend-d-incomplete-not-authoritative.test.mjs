@@ -31,12 +31,15 @@ const util = resolveAttackAgainstTarget(roll, target(''));
 const utilSized = resolveAttackAgainstTarget(roll, target('large'));
 let grappleUnsized = null; try { await SWSEGrappling._rollGrappleBonus(target(''), { mode: 'attackGrapple' }); grappleUnsized = 'resolved'; } catch (e) { grappleUnsized = e.code ?? e.message; }
 let grappleSized = null; try { grappleSized = await SWSEGrappling._rollGrappleBonus(target('large'), { mode: 'attackGrapple' }); } catch (e) { grappleSized = 'threw ' + e.message; }
-process.stdout.write('\\n@@' + JSON.stringify({ eng: { hit: eng.hit, adjudicated: eng.adjudicated, sizeUnresolved: eng.sizeUnresolved, damage: eng.damage ?? null, damageApplied: eng.damageApplied ?? null, defenseValue: eng.context?.defenseValue }, util, utilSized, grappleUnsized, grappleSized, warned: warns.some((w) => w.includes('Size Unresolved')) }));
+process.stdout.write('\\n@@' + JSON.stringify({ eng: { status: eng.status, success: eng.success, effectApplied: eng.effectApplied, gmDecides: eng.gmDecides, hit: eng.hit, adjudicated: eng.adjudicated, sizeUnresolved: eng.sizeUnresolved, damage: eng.damage ?? null, damageApplied: eng.damageApplied ?? null, defenseValue: eng.context?.defenseValue }, util: { status: util.status, effectApplied: util.effectApplied, hit: util.hit, reflex: util.reflex, adjudicated: util.adjudicated }, utilSized, grappleUnsized, grappleSized, warned: warns.some((w) => w.includes('Size Unresolved')) }));
 `);
 test('CombatEngine.resolveAttack: no hit, no miss, no damage against an incomplete Reflex; the GM adjudicates', () => {
   assert.equal(B.eng.hit, null); assert.equal(B.eng.adjudicated, true); assert.equal(B.eng.sizeUnresolved, true);
   assert.equal(B.eng.damage, null); assert.equal(B.eng.damageApplied, null); assert.equal(B.eng.defenseValue, null);
   assert.equal(B.warned, true);
+  // mapped onto the 1341 outcome envelope: handled, nothing applied, the GM decides
+  assert.equal(B.eng.status, 'adjudicated'); assert.equal(B.eng.success, true); assert.equal(B.eng.effectApplied, false); assert.ok(B.eng.gmDecides.length >= 1);
+  assert.equal(B.util.status, 'adjudicated'); assert.equal(B.util.effectApplied, false);
 });
 test('resolveAttackAgainstTarget: null verdict for an unsized target, a real verdict for a sized one', () => {
   assert.equal(B.util.hit, null); assert.equal(B.util.reflex, null); assert.equal(B.util.adjudicated, true);

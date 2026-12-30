@@ -64,33 +64,6 @@
       "reason": "Take 10 Initiative: drop the removed {async:true} option from the deterministic chat roll's Roll#evaluate. No bonus, roll or tracker behaviour changes."
     },
     {
-      "path": "scripts/actors/derived/derived-calculator.js",
-      "sha256": "8404bd7489fdc1a769cae6c210031f159cc43d56e171e7f8bcbf38afae3fe65c",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "0bfaa51f863541e3076e3a800b611bac554a2e426384cbb7c6862b9c7640b796",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-24"
-    },
-    {
-      "path": "scripts/combat/rolls/enhanced-rolls.js",
-      "sha256": "bf1ff3017d10e456866f78f265383bd662ea363b2b36534e89e02cfd68e3389e",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "5d41bde354cf17bc3285fe5c3a9c2607e0e6dc73ff94c00507b6c519213252ba",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-09"
-    },
-    {
-      "path": "scripts/combat/systems/grappling-system.js",
-      "sha256": "22166ff86be736cbd1568d3c1de7b51f6c93a47f17430ea79a8f884c5bf172ec",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "0176afde37e51f5e0fbf156fa2bda41380e08cefdad46f90453ed6b74032cf8e",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
-    },
-    {
       "path": "scripts/combat/utils/combat-actions-mapper.js",
       "sha256": "57da76a9a5c6e43ceedad749d052277812e14fba1dc6d881a396a1caf7c82642",
       "approvalRef": "P5C-RATCHET-AMEND-01",
@@ -172,15 +145,6 @@
       "reason": "Cutover 1a (787d31857): the same Core p.241 stacking in the shared modifier utilities."
     },
     {
-      "path": "scripts/rolls/roll-config.js",
-      "sha256": "6ee7169e25fa80791d762c64452e94d8c99ade9d5be1dcf4497e84c8967aec15",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "76df76716c0ce0517885acc670b63f22d8b8dda61a01d0033b0675ddb52199b8",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-22"
-    },
-    {
       "path": "scripts/rolls/skills-reference.js",
       "sha256": null,
       "approvalRef": "P5C-RATCHET-AMEND-01",
@@ -219,24 +183,6 @@
       "approvalRef": "P5C-RATCHET-AMEND-04",
       "approvedBy": "project owner (damage-die reroll executor approved 2026-12-11, Amendment Proposal 02 Part 1; owner review of PR #1199 requires the executor in the protected damage domain with an explicit file authorization)",
       "reason": "Amendment 02 Part 1: new protected file, the executor for declared DAMAGE_DIE_REROLL entries (target lowestDie, outcome keepSecond; Assured Attack, Rebellion Era Campaign Guide p.28). Player-optional, all damage dice of the roll eligible, once per roll, both results preserved, fail-closed if the roll cannot recompute its total."
-    },
-    {
-      "path": "scripts/actors/derived/defense-calculator.js",
-      "sha256": "e478d051cb0dc1f72b9dfa574b7c55e1d27a7a192bfe491e87754da219c22918",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "previousSha256": "ad6aff17e0b2cf9287861bc74a151b88353f3c7915f1d163dfe468b66d84723d",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-22",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged."
-    },
-    {
-      "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "9a5ee2e88b11c663104ed9e329bca828f0d6d848ca6925038e680bb20774f3a3",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-21"
     },
     {
       "path": "scripts/engine/combat/dodge-designation.js",
@@ -337,22 +283,22 @@
       "reason": "P5C-RATCHET-AMEND-23 (display provenance only): apply() accepts an optional read-only onApplied callback reporting each override's EFFECTIVE change (after the existing zero/one floors) and source; _applyToTarget returns that change. Applied values and movement/HP floors are unchanged; no derived state is written here (A-03)."
     },
     {
-      "path": "scripts/engine/combat/combat-stat-rules.js",
-      "sha256": "f069130517e83d5c727baa8174b96e3a1459f01f58fb684c6e3cb19ed399d76e",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "11421f5fada4135f74b7ad60fafbb27b256491877851584d95ec2e385876335b",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-31"
+      "path": "scripts/engine/combat/workflow/combat-workflow-registry.js",
+      "sha256": "3e0fba193fb67544dae837f8f0b9b5842f973ee33e5167919d36da28436be4bf",
+      "approvalRef": "P5C-RATCHET-AMEND-29",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "57a90f8ccedad64f4dbda002725368d1ea2c540af6f09e93e7035dd189c98a4f",
+      "previousApprovalRef": "baseline",
+      "reason": "P5C-RATCHET-AMEND-29 (combat workflow outcome-status contract only): execute() classifies every handler return into exactly one status (resolved, adjudicated, manual, refused, cancelled); a null, false, failed or skipped handler result is refused and never a success envelope; a handler-declared outcome is preserved; manual and reference modes can only be manual; a record that is not executable is refused. No routing, eligibility, action-economy or rules behavior changes."
     },
     {
-      "path": "scripts/engine/combat/grapple-legality-engine.js",
-      "sha256": "077214b0466b105b37658e82fbe4c3b24ea60146a48797d1a4207532243d1e9c",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "200dbc46ccba33dc659aa05aab9c8db150c5ea6a57a7373552199ea682f5c2d6",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-31"
+      "path": "scripts/engine/combat/workflow/combat-workflow-result.js",
+      "sha256": "284f402cbb701a6ea0bee15c1ef7d7b89678a397caea151fbb2e1e3fb6ffcbff",
+      "approvalRef": "P5C-RATCHET-AMEND-29",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "8383bac3cc91bc491ea937eca18ad75d054e0eea6fdf12124d7431c2c064f7ae",
+      "previousApprovalRef": "baseline",
+      "reason": "P5C-RATCHET-AMEND-29 (combat workflow outcome-status contract only): adds the five outcome statuses (resolved, adjudicated, manual, refused, cancelled) with success and effectApplied flags (only resolved claims an applied effect); ok() remains an alias of resolved; failed() now reports status refused. No rules behavior changes."
     },
     {
       "path": "scripts/engine/combat/unarmed-attack-helper.js",
@@ -382,8 +328,80 @@
       "previousApprovalRef": "baseline"
     },
     {
+      "path": "scripts/actors/derived/derived-calculator.js",
+      "sha256": "8404bd7489fdc1a769cae6c210031f159cc43d56e171e7f8bcbf38afae3fe65c",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "0bfaa51f863541e3076e3a800b611bac554a2e426384cbb7c6862b9c7640b796",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-24"
+    },
+    {
+      "path": "scripts/combat/rolls/enhanced-rolls.js",
+      "sha256": "bf1ff3017d10e456866f78f265383bd662ea363b2b36534e89e02cfd68e3389e",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "5d41bde354cf17bc3285fe5c3a9c2607e0e6dc73ff94c00507b6c519213252ba",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-09"
+    },
+    {
+      "path": "scripts/combat/systems/grappling-system.js",
+      "sha256": "22166ff86be736cbd1568d3c1de7b51f6c93a47f17430ea79a8f884c5bf172ec",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "0176afde37e51f5e0fbf156fa2bda41380e08cefdad46f90453ed6b74032cf8e",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
+    },
+    {
+      "path": "scripts/rolls/roll-config.js",
+      "sha256": "6ee7169e25fa80791d762c64452e94d8c99ade9d5be1dcf4497e84c8967aec15",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "76df76716c0ce0517885acc670b63f22d8b8dda61a01d0033b0675ddb52199b8",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-22"
+    },
+    {
+      "path": "scripts/actors/derived/defense-calculator.js",
+      "sha256": "e478d051cb0dc1f72b9dfa574b7c55e1d27a7a192bfe491e87754da219c22918",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "previousSha256": "ad6aff17e0b2cf9287861bc74a151b88353f3c7915f1d163dfe468b66d84723d",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-22",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged."
+    },
+    {
+      "path": "scripts/combat/rolls/attacks.js",
+      "sha256": "9a5ee2e88b11c663104ed9e329bca828f0d6d848ca6925038e680bb20774f3a3",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-21"
+    },
+    {
+      "path": "scripts/engine/combat/combat-stat-rules.js",
+      "sha256": "f069130517e83d5c727baa8174b96e3a1459f01f58fb684c6e3cb19ed399d76e",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "11421f5fada4135f74b7ad60fafbb27b256491877851584d95ec2e385876335b",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-31"
+    },
+    {
+      "path": "scripts/engine/combat/grapple-legality-engine.js",
+      "sha256": "077214b0466b105b37658e82fbe4c3b24ea60146a48797d1a4207532243d1e9c",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "200dbc46ccba33dc659aa05aab9c8db150c5ea6a57a7373552199ea682f5c2d6",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-31"
+    },
+    {
       "path": "scripts/combat/utils/combat-utils.js",
-      "sha256": "0c0f18c14234030e3328e2fa42203ff8abbebf047a2185a1c9394e5ac27874a7",
+      "sha256": "92bcc82f1c7a72f0993c63d95c0f96537ae71e0b8edf803720a73e2b99f5ffb4",
       "approvalRef": "P5C-RATCHET-AMEND-36",
       "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
       "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
@@ -410,7 +428,7 @@
     },
     {
       "path": "scripts/engine/combat/CombatEngine.js",
-      "sha256": "20441005dfd59d870481fc5cc924cf1169564ae88b8140d470e1e4ffc7868d77",
+      "sha256": "0493d6984f0e56e693ba8edffdbbac89fb89f5235f4df6afa636e9c8b7910ae6",
       "approvalRef": "P5C-RATCHET-AMEND-36",
       "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
       "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",

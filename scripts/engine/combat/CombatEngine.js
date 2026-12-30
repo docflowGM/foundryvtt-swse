@@ -1,6 +1,7 @@
 
 import { isActorSizeUnresolved } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { DROID_SIZE_UNRESOLVED_NOTICE } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js";
+import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-result.js";
 import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.js";
 import { SWSEInitiative } from "/systems/foundryvtt-swse/scripts/engine/combat/SWSEInitiative.js";
 import { DamageEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-engine.js";
@@ -153,17 +154,19 @@ export class CombatEngine {
        absent). The attack is not decided against it: no hit, no miss, no damage, no condition-track shift. The roll stands and the GM adjudicates. */
     if (['character', 'npc', 'droid'].includes(target.type) && isActorSizeUnresolved(target)) {
       ui?.notifications?.warn?.(`${target.name ?? 'Target'}: Reflex Defense is incomplete. ${DROID_SIZE_UNRESOLVED_NOTICE}`);
-      return {
+      // The 1341 outcome envelope (status 'adjudicated': success true, effectApplied false). The legacy fields stay so existing callers still read them.
+      return CombatWorkflowResult.adjudicated({ attackRoll, attacker, target, weapon }, {
+        gmDecides: ['Whether the attack hits (the target Reflex Defense is incomplete: no recorded size)'],
+        reason: `Reflex Defense is incomplete. ${DROID_SIZE_UNRESOLVED_NOTICE}`,
         hit: null,
         adjudicated: true,
         sizeUnresolved: true,
-        reason: `Reflex Defense is incomplete. ${DROID_SIZE_UNRESOLVED_NOTICE}`,
         attackRoll,
         context: { attacker, target, weapon, roll: attackRoll, defenseType: 'reflex', defenseValue: null, hit: null },
         attacker,
         target,
         weapon
-      };
+      });
     }
 
     /* HIT RESOLUTION CONTEXT */
