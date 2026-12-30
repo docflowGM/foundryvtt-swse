@@ -974,9 +974,10 @@ export class SpeciesStep extends ProgressionStepPlugin {
   getRemainingPicks() {
     if (this._mode === 'near-human-builder') {
       const validation = this._nearHumanBuilder.validate();
+      // The footer renders "<count> <label> Remaining", so the count must be the real number of open decisions.
       return [{
-        label: validation.isValid ? 'Near-Human ready — confirm to continue' : 'Near-Human build in progress',
-        count: 0,
+        label: 'Near-Human choices',
+        count: validation.remainingCount,
         isWarning: !validation.isValid,
       }];
     }
