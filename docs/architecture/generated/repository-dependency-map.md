@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `834596fe23ec34bc…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `fd25892bc9032d58…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -52,14 +52,14 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| store-economy | 205 | infrastructure (29), actor-core (14), vehicles (14), ui-shell (9) | `scripts/engine/store/transaction-engine.js` (58)<br>`scripts/engine/store/ledger-service.js` (26)<br>`scripts/engine/store/store-catalog.js` (18) | `docs/architecture/v2-contracts/B-STO-store-economy.md` |
+| store-economy | 205 | infrastructure (29), actor-core (14), vehicles (14), ui-shell (9) | `scripts/engine/store/transaction-engine.js` (59)<br>`scripts/engine/store/ledger-service.js` (26)<br>`scripts/engine/store/store-catalog.js` (18) | `docs/architecture/v2-contracts/B-STO-store-economy.md` |
 
 ## Holopad, Holonet, chat and GM applications
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
 | ui-shell | 451 | holonet (88), infrastructure (79), combat (54), equipment (43) | `scripts/apps/dialogs/swse-dialog-v2.js` (61)<br>`scripts/apps/base/base-swse-appv2.js` (27)<br>`scripts/ui/shell/request-shell-render.js` (23) | `docs/architecture/v2-contracts/B-UIS-ui-shell.md` |
-| holonet | 96 | games (7), ui-shell (5), actor-core (4), houserules (4) | `scripts/holonet/contracts/enums.js` (52)<br>`scripts/holonet/subsystems/holonet-storage.js` (35)<br>`scripts/holonet/contracts/holonet-audience.js` (28) | `docs/architecture/v2-contracts/B-HOL-holonet.md` |
+| holonet | 97 | games (7), store-economy (5), ui-shell (5), actor-core (4) | `scripts/holonet/contracts/enums.js` (52)<br>`scripts/holonet/subsystems/holonet-storage.js` (36)<br>`scripts/holonet/contracts/holonet-audience.js` (28) | `docs/architecture/v2-contracts/B-HOL-holonet.md` |
 | chat | 23 | combat (2), infrastructure (2), rolls (2), holonet (1) | `scripts/chat/swse-chat.js` (157)<br>`scripts/chat/dc-label.js` (4)<br>`scripts/chat/action-chat-engine.js` (2) | `docs/architecture/v2-contracts/B-CHT-chat.md` |
 | games | 186 | holonet (8), store-economy (4), progression (1) | `scripts/games/game-session-store.js` (39)<br>`scripts/games/game-notification-service.js` (27)<br>`scripts/games/games/pazaak/pazaak-deck.js` (16) | `docs/architecture/v2-contracts/B-GAM-games.md` |
 

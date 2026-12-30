@@ -10,6 +10,7 @@
 import { ActorEngine } from '/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js';
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 import { TransactionEngine } from '/systems/foundryvtt-swse/scripts/engine/store/transaction-engine.js';
+import * as JobLines from '/systems/foundryvtt-swse/scripts/engine/store/settlement/job-entitlements.js';
 import { settlementChainSettingOn } from '/systems/foundryvtt-swse/scripts/engine/store/settlement/foundry-adapters.js';
 import { StoreAcquisitionService } from '/systems/foundryvtt-swse/scripts/engine/store/acquisition-service.js';
 import { AssetGrantService } from '/systems/foundryvtt-swse/scripts/engine/assets/AssetGrantService.js';
@@ -4933,6 +4934,21 @@ export class HolonetMessengerService {
         await this._gmComposeCreditOperation({ actorId, threadId, mode: status || 'send', recipientIds, amount, splitMode, memo, requesterId, senderRecipientId, requestId });
         break;
       }
+      case 'job-supplemental-award': {
+        if (!isGm) return false; // GM-only; authority is the authenticated requester, never a caller flag
+        await this._gmJobSupplementalAward({ thread, recipientId, rewardType: status || 'credits', amount, reason: memo, requestId, requesterId });
+        break;
+      }
+      case 'job-correction': {
+        if (!isGm) return false;
+        await this._gmJobCorrection({ thread, recipientId, rewardType: status || 'credits', amount, reason: memo, requestId, requesterId });
+        break;
+      }
+      case 'job-legacy-reconcile': {
+        if (!isGm) return false;
+        await this._gmJobReconcileLegacy({ thread, rewardType: status || 'credits', recipientIds, evidence: memo, requesterId });
+        break;
+      }
       case 'contribute-party-fund': {
         await this._gmContributeToPartyFund({ actorId, thread, amount, requesterId, senderRecipientId });
         break;
@@ -5706,6 +5722,11 @@ export class HolonetMessengerService {
 
     if (recipientId === PARTY_FUND_RECIPIENT_ID) {
       if (!requesterIsGm) return this._gmContributeToPartyFund({ actorId, thread, amount: value, requesterId, senderRecipientId });
+      if (settlementChainSettingOn()) {
+        // a job payout to the fund is a chain line (stable per occurrence); a plain GM deposit has no occurrence id, so it is refused while gated rather than risk a double click paying twice
+        if (asJobPayout) return this._gmAtomicJobCreditPayout({ thread, amount: value, recipientId: PARTY_FUND_RECIPIENT_ID, requesterId, senderRecipientId, partyFundCutPercent: 0, payoutOccurrenceId });
+        return !(await this._refuseLegacyPartyFundWhileGated(thread, 'Party Fund deposit'));
+      }
       const before = getPartyFundBalance();
       await setPartyFundBalance(before + value);
       await appendPartyFundLedger({ type: asJobPayout ? 'job-payout-to-fund' : 'gm-deposit', amount: value, threadId: thread.id, requesterId });
@@ -5966,7 +5987,91 @@ export class HolonetMessengerService {
     }
   }
 
+  /**
+   * WP-23: with the settlement test gate on, the Party Fund's authority is the settlement journal. A legacy fund write (a player contribution, a GM charge or payment, a GM deposit)
+   * would move credits without a chain entry, so the derived balance would ignore it. Refuse whole, with a clear message; nothing moves. Player requests are not accepted until WP-41.
+   */
+  static async _refuseLegacyPartyFundWhileGated(thread, what) {
+    if (!settlementChainSettingOn()) return false;
+    const message = `${what} refused: the settlement test gate is on and the Party Fund balance is derived from the settlement journal, so this legacy fund write is blocked. Nothing moved. Job payouts to the fund are recorded through the journal; turn the gate off to use this action.`;
+    ui.notifications?.warn?.(message);
+    if (thread) await this._publishSystemMessage(thread, message, { eventType: 'party-fund-legacy-refused' });
+    return true;
+  }
+
+  // ---- WP-23: GM-authorized supplemental awards, audited corrections and legacy reconciliation (all gated; none changes the original settlement) ----
+  static _jobActionActor(recipientId) {
+    const recipient = this._recipientFromStableId(recipientId);
+    return recipient?.actorId ? game.actors?.get(recipient.actorId) : null;
+  }
+
+  static async _jobActionNotify(thread, message, eventType) {
+    ui.notifications?.warn?.(message);
+    if (thread) await this._publishSystemMessage(thread, message, { eventType });
+    return false;
+  }
+
+  /** D3: a NEW explicitly authorized award with its own immutable identity (the operation id is the request id), linked to the job. The original package is never touched. */
+  static async _gmJobSupplementalAward({ thread, recipientId, rewardType = 'credits', amount, reason = '', requestId = null, requesterId = null } = {}) {
+    if (!this._isRequesterGm(requesterId)) return false;
+    if (!settlementChainSettingOn()) return this._jobActionNotify(thread, 'Supplemental awards need the settlement test gate; it is off, so nothing was awarded.', 'job-supplemental-refused');
+    const actor = this._jobActionActor(recipientId);
+    if (!actor) return this._jobActionNotify(thread, 'Supplemental award refused: no recipient actor.', 'job-supplemental-refused');
+    if (!requestId) return this._jobActionNotify(thread, 'Supplemental award refused: it needs a request id so a repeat click cannot pay twice.', 'job-supplemental-refused');
+    const plan = JobLines.planSupplementalAward({ jobId: thread.id, recipientActorId: actor.id, type: rewardType, amount, operationId: requestId, authorization: { gmUserId: requesterId || game.user?.id, reason } });
+    if (!plan.ok) return this._jobActionNotify(thread, `Supplemental award refused: ${plan.error}`, 'job-supplemental-refused');
+    const r = await TransactionEngine.executeSettlementOperation(plan.operation);
+    if (r?.status === 'DUPLICATE') { ui.notifications?.info?.('That supplemental award was already recorded; nothing was paid again.'); return true; }
+    if (r?.status !== 'APPLIED') return this._jobActionNotify(thread, `Supplemental award not applied (${r?.status ?? 'unknown'}): ${r?.error ?? r?.message ?? ''}`.trim(), 'job-supplemental-failed');
+    await this._publishSystemMessage(thread, `Supplemental ${rewardType === 'xp' ? `${r.applied.toLocaleString()} XP` : formatCredits(r.applied)} awarded to ${actor.name} (GM-authorized: ${String(reason).trim()}).`, { eventType: 'job-supplemental-award', operationId: plan.operation.operationId, recipientActorId: actor.id, rewardType, requesterId });
+    return true;
+  }
+
+  /** D1/D2: a separate, linked, audited removal. Applies what the balance allows, records requested/applied/shortfall, never edits or replays the original, never goes negative, never changes level. */
+  static async _gmJobCorrection({ thread, recipientId, rewardType = 'credits', amount, reason = '', requestId = null, requesterId = null } = {}) {
+    if (!this._isRequesterGm(requesterId)) return false;
+    if (!settlementChainSettingOn()) return this._jobActionNotify(thread, 'Corrections need the settlement test gate; it is off, so nothing was changed.', 'job-correction-refused');
+    const actor = this._jobActionActor(recipientId);
+    if (!actor) return this._jobActionNotify(thread, 'Correction refused: no recipient actor.', 'job-correction-refused');
+    if (!requestId) return this._jobActionNotify(thread, 'Correction refused: it needs a request id so a repeat click cannot deduct twice.', 'job-correction-refused');
+    const entitlement = rewardType === 'xp' ? JOB_XP_ENTITLEMENT_ID : JOB_CREDIT_ENTITLEMENT_ID;
+    const line = { actorId: actor.id, type: rewardType, id: this._payoutIdempotencyKey(thread, entitlement, `actor:${actor.id}`) ?? `job:${thread.id}:${rewardType}:${actor.id}` };
+    const plan = JobLines.planCorrection({ jobId: thread.id, line, amount: -Math.abs(Math.floor(Number(amount) || 0)), operationId: requestId, reason });
+    if (!plan.ok) return this._jobActionNotify(thread, `Correction refused: ${plan.error}`, 'job-correction-refused');
+    const r = await TransactionEngine.executeSettlementOperation(plan.operation);
+    if (r?.status === 'DUPLICATE') { ui.notifications?.info?.('That correction was already recorded; nothing was deducted again.'); return true; }
+    if (r?.status !== 'APPLIED') return this._jobActionNotify(thread, `Correction not applied (${r?.status ?? 'unknown'}): ${r?.error ?? r?.message ?? ''}`.trim(), 'job-correction-failed');
+    const ui_state = JobLines.correctionUiState({ state: 'SETTLED', result: r });
+    const unit = rewardType === 'xp' ? ' XP' : ' credits';
+    const warn = rewardType === 'xp' ? ' XP may now be below the current level threshold; the level is NOT changed.' : '';
+    await this._publishSystemMessage(thread, `Correction for ${actor.name}: requested ${Math.abs(r.requested).toLocaleString()}${unit}, applied ${Math.abs(r.applied).toLocaleString()}${unit}${r.shortfall > 0 ? `, unresolved shortfall ${r.shortfall.toLocaleString()}${unit} (not collected automatically)` : ''}.${warn}`, { eventType: 'job-correction', state: ui_state, operationId: plan.operation.operationId, recipientActorId: actor.id, rewardType, requesterId });
+    return true;
+  }
+
+  /** #1302 settlements: GM-started, evidence-backed, append-only. Never infers recipients from balances; never repeats or changes a payment. */
+  static async _gmJobReconcileLegacy({ thread, rewardType = 'credits', recipientIds = [], evidence = '', requesterId = null } = {}) {
+    if (!this._isRequesterGm(requesterId)) return false;
+    const job = thread?.metadata?.job;
+    const actors = safeArray(recipientIds).map(id => this._jobActionActor(id)).filter(Boolean);
+    if (!job || !job.rewardSettlement?.types?.[rewardType]) return this._jobActionNotify(thread, 'Reconciliation refused: this job has no recorded legacy settlement for that reward.', 'job-reconcile-refused');
+    if (!actors.length || !String(evidence ?? '').trim()) return this._jobActionNotify(thread, 'Reconciliation refused: name the recipients who were actually paid and give the evidence. Recipients are never inferred from balances.', 'job-reconcile-refused');
+    job.rewardSettlement.reconciliation = [...safeArray(job.rewardSettlement.reconciliation), { id: foundry.utils.randomID(12), at: nowIso(), type: rewardType, recipientActorIds: actors.map(a => a.id), evidence: String(evidence).trim(), gmUserId: requesterId || game.user?.id || null }].slice(-100);
+    await HolonetStorage.saveThread(thread);
+    await this._publishSystemMessage(thread, `GM reconciled the legacy ${rewardType} settlement: paid recipients recorded as ${actors.map(a => a.name).join(', ')}. No payment was made or repeated.`, { eventType: 'job-legacy-reconciled', rewardType, requesterId });
+    return true;
+  }
+
+  /** Persisted-state view for a job: derived from the journal evidence only, never from local variables. Presentation reads this and calculates nothing. */
+  static jobSettlementView(thread) {
+    const records = TransactionEngine.readJobSettlementEvidence(thread?.id);
+    const corrections = records.filter(r => r.kind === 'CORRECTION').map(r => ({ operationId: r.operationId, actorId: r.actorId, state: JobLines.correctionUiState({ state: r.state, result: r.result }), requested: r.result?.requested ?? null, applied: r.result?.applied ?? null, shortfall: r.result?.shortfall ?? null }));
+    const supplementals = records.filter(r => r.linksTo?.kind === 'supplemental').map(r => ({ operationId: r.operationId, actorId: r.actorId, settled: r.state === 'SETTLED' }));
+    const reconciliation = safeArray(thread?.metadata?.job?.rewardSettlement?.reconciliation);
+    return { corrections, supplementals, reconciliation, visible: records.length > 0 || reconciliation.length > 0 };
+  }
+
   static async _gmContributeToPartyFund({ actorId, thread, amount, requesterId = null, senderRecipientId = null } = {}) {
+    if (await this._refuseLegacyPartyFundWhileGated(thread, 'Party Fund contribution')) return false;
     if (!isPartyFundEnabled()) return false;
     const value = parsePositiveCredits(amount);
     if (!value) return false;
@@ -6059,6 +6164,7 @@ export class HolonetMessengerService {
 
   static async _gmChargePartyFund({ thread, amount, requesterId = null } = {}) {
     if (!game.users?.get(requesterId)?.isGM && !game.user?.isGM) return false;
+    if (await this._refuseLegacyPartyFundWhileGated(thread, 'Party Fund charge')) return false;
     if (!isPartyFundEnabled()) return false;
     const value = parsePositiveCredits(amount);
     if (!value) return false;
@@ -6075,6 +6181,7 @@ export class HolonetMessengerService {
 
   static async _gmPayFromPartyFund({ thread, amount, recipientId, requesterId = null } = {}) {
     if (!game.users?.get(requesterId)?.isGM && !game.user?.isGM) return false;
+    if (await this._refuseLegacyPartyFundWhileGated(thread, 'Party Fund payment')) return false;
     if (!isPartyFundEnabled()) return false;
     const value = parsePositiveCredits(amount);
     if (!value) return false;
