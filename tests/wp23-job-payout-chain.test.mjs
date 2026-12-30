@@ -47,14 +47,36 @@ const mkThread = () => ({ id: 'T1', participants: ['A', 'B', 'C'].map((id) => ({
   assert.ok((t.metadata.job.rewardSettlement.payoutOccurrences).includes('REQ1'));
   ok('gate on: a failed recipient keeps the others paid exactly once, no rollback, no false receipt; retrying the same payout pays only the missing recipient');
 }
-// 2. gate on: Party Fund shares are refused whole
+// 2. gate on: a Party Fund payout is one chain line with a stable id; retry never pays the fund twice; a failed fund line is not marked settled
 {
-  const t = mkThread(); paid.clear(); messages.length = 0;
+  const t = mkThread(); paid.clear(); messages.length = 0; const fundOps = new Map(); let fundFail = true;
+  TransactionEngine.executeSettlementOperation = async (input) => {
+    assert.equal(input.actorId, 'party-fund'); assert.equal(input.pool, 'credits'); assert.equal(input.kind, 'DELTA'); assert.equal(input.linksTo.jobId, 'T1');
+    if (fundFail) return { status: 'REFUSED', error: 'lease not held' };
+    if (fundOps.has(input.operationId)) return { status: 'DUPLICATE', result: { after: 1000 } };
+    fundOps.set(input.operationId, input.amount); return { status: 'APPLIED', after: 1000 };
+  };
   const r = await S._gmDistributeJobCredits({ thread: t, amount: 1000, payoutMode: 'partyFund', requesterId: 'gm', payoutOccurrenceId: 'REQ2' });
-  assert.equal(r, false); assert.equal(paid.size, 0);
-  assert.ok(messages.some((m) => /Party Fund is not yet on the settlement chain/.test(m)));
-  assert.ok(!(t.metadata.job.rewardSettlement?.payoutOccurrences ?? []).includes('REQ2'));
-  ok('gate on: a payout that touches the Party Fund is refused whole; nothing is paid and the occurrence stays unsettled');
+  assert.equal(r, false); assert.equal(fundOps.size, 0);
+  assert.ok(!(t.metadata.job.rewardSettlement?.payoutOccurrences ?? []).includes('REQ2'), 'a failed fund line leaves the occurrence unsettled');
+  fundFail = false;
+  assert.equal(await S._gmDistributeJobCredits({ thread: t, amount: 1000, payoutMode: 'partyFund', requesterId: 'gm', payoutOccurrenceId: 'REQ2' }), true);
+  assert.equal(fundOps.size, 1);
+  assert.ok([...fundOps.keys()][0].includes('REQ2') && [...fundOps.keys()][0].includes('party-fund'), 'stable per-occurrence id');
+  assert.ok(messages.some((m) => /Party Fund received/.test(m)));
+  ok('gate on: the Party Fund is one chain line with a stable id; a failure leaves the payout retryable and unsettled; the retry pays it once');
+}
+// 2b. gate on: legacy Party Fund writes (player contribution, GM charge/payment/deposit) are refused whole; gate off they are untouched code paths
+{
+  messages.length = 0;
+  const t = mkThread();
+  assert.equal(await S._gmContributeToPartyFund({ actorId: 'A', thread: t, amount: 100, requesterId: 'gm' }), false);
+  assert.equal(await S._gmChargePartyFund({ thread: t, amount: 100, requesterId: 'gm' }), false);
+  assert.equal(await S._gmPayFromPartyFund({ thread: t, amount: 100, recipientId: 'actor:A', requesterId: 'gm' }), false);
+  assert.equal(messages.filter((m) => /derived from the settlement journal/.test(m)).length, 3);
+  const r = await S._gmTransferCredits({ actorId: 'A', thread: t, amount: 100, recipientId: 'party-fund', requesterId: 'gm', asJobPayout: false });
+  assert.notEqual(r, true, 'a plain GM deposit with no occurrence id is refused while gated');
+  ok('gate on: player contributions and GM fund charges, payments and deposits are refused whole, with a clear message and nothing moved');
 }
 // 3. gate off: failure rolls back exactly as before
 {

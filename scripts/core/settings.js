@@ -7,7 +7,7 @@ import { getActorSheetThemeOptions } from "/systems/foundryvtt-swse/scripts/them
 import { getActorSheetMotionStyleOptions } from "/systems/foundryvtt-swse/scripts/theme/actor-sheet-motion-registry.js";
 import { ThemeResolutionService } from "/systems/foundryvtt-swse/scripts/ui/theme/theme-resolution-service.js";
 import { registerHolonetSettings } from "/systems/foundryvtt-swse/scripts/holonet/integration/holonet-init.js";
-import { registerHouseruleSettings, hideNonfunctionalHouseruleSettings } from "/systems/foundryvtt-swse/scripts/houserules/houserule-settings.js";
+import { registerHouseruleSettings, hideNonfunctionalHouseruleSettings, registerHouseruleRuntimeHooks } from "/systems/foundryvtt-swse/scripts/houserules/houserule-settings.js";
 import { registerHouseRuleSettings } from "/systems/foundryvtt-swse/scripts/settings/house-rules.js";
 import { registerGameSettings } from "/systems/foundryvtt-swse/scripts/games/game-settings.js";
 import { registerFactionRegistrySettings } from "/systems/foundryvtt-swse/scripts/allies/faction-registry-service.js";
@@ -627,17 +627,6 @@ game.settings.register('foundryvtt-swse', 'performanceDiagnostics', {
     default: true
   });
 
-  // Store: Skip loading overlay animation
-  game.settings.register('foundryvtt-swse', 'storeSkipLoadingOverlay', {
-    name: 'Skip Store Loading Overlay',
-    hint: 'When enabled, the Store skips the animated loading overlay and opens immediately. Useful for slower machines or accessibility preferences.',
-    scope: 'client',
-    config: true,
-    type: Boolean,
-    default: false
-  });
-
-
   game.settings.register('foundryvtt-swse', 'enableRawCustomizationWorkbench', {
     name: 'Enable RAW Customization Workbench',
     hint: 'Routes supported item customization (blaster, melee weapon, armor, gear) through the new RAW-compliant workbench. Disable to fall back to legacy category apps.',
@@ -660,6 +649,15 @@ game.settings.register('foundryvtt-swse', 'performanceDiagnostics', {
       jediOnly: 'Jedi 7 + Force Sensitive + Lightsaber Proficiency'
     },
     default: 'raw'
+  });
+
+  // WP-23: Party Fund chain cache `{ seq, balance, operationId }` (hidden; the authority is the settlement journal, this is only the cache).
+  game.settings.register('foundryvtt-swse', 'wp23-party-fund-cache', {
+    scope: 'world',
+    config: false,
+    restricted: true,
+    type: Object,
+    default: {}
   });
 
   // WP-23: executor lease record for the settlement fence (hidden, GM-written; same shape as equipment-executor-lease.js).
@@ -708,6 +706,9 @@ game.settings.register('foundryvtt-swse', 'themePromptShown', {
 
   // Hide settings with no reachable runtime reader from the settings sheet (registration and saved values preserved)
   hideNonfunctionalHouseruleSettings();
+
+  // Runtime hooks for house rules that have a live consumer (autoRemoveOnRest)
+  registerHouseruleRuntimeHooks();
 
   // Register Holopad Games settings
   registerGameSettings();

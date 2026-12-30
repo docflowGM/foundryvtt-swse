@@ -1,12 +1,12 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `9554b303e93680dc…` → `5d930f419c3c4c10…`
+Previous source tree `9578d84d22a40333…` → `dd006b5ea15a1bf8…`
 
 | Change | Count |
 |---|---:|
 | Files added | 4 |
 | Files removed | 0 |
-| Files modified | 33 |
+| Files modified | 30 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
 | Dependency edges added / removed | 21 / 0 |
@@ -26,10 +26,7 @@ Previous source tree `9554b303e93680dc…` → `5d930f419c3c4c10…`
 - `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
 - `docs/audits/functional-coverage/lifecycle-traces/combat.md`
-- `docs/audits/functional-coverage/lifecycle-traces/commerce.md`
-- `docs/audits/functional-coverage/lifecycle-traces/progression.md`
 - `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
-- `docs/audits/functional-coverage/lifecycle-traces/social.md`
 - `docs/audits/functional-coverage/lifecycle-traces/vehicles.md`
 - `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
 - `docs/audits/skill-check-caller-census.md`
