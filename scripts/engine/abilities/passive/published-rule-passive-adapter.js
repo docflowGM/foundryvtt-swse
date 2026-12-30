@@ -12,13 +12,18 @@
  * This adapter registers each valid entry as a PASSIVE/RULE pseudo-ability through
  * the existing PassiveAdapter, so the existing RuleCollector / ResolutionContext
  * snapshot is the single reader (same path as Uncanny Dodge II). It never matches
- * on an actor name and never parses free text. An entry with an unknown rule type
- * or one that needs parameters is ignored, not guessed.
+ * on an actor name and never parses free text. Only types in PUBLISHED_RULE_ALLOWLIST
+ * (CANNOT_BE_FLANKED) are registered; any other entry is ignored, not guessed.
  */
 import { PassiveAdapter } from "/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-adapter.js";
 import { PASSIVE_SUBTYPES } from "/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-types.js";
-import { isValidRule } from "/systems/foundryvtt-swse/scripts/engine/execution/rules/rule-enum.js";
-import { getRuleDefinition } from "/systems/foundryvtt-swse/scripts/engine/execution/rules/rule-definitions.js";
+import { RULES } from "/systems/foundryvtt-swse/scripts/engine/execution/rules/rule-enum.js";
+
+/**
+ * The owner approved exactly one published-data rule (CANNOT_BE_FLANKED, 2026-12-30). This is an allowlist, not a general
+ * mechanism: adding a type needs its own owner-approved amendment.
+ */
+export const PUBLISHED_RULE_ALLOWLIST = Object.freeze([RULES.CANNOT_BE_FLANKED]);
 
 export class PublishedRulePassiveAdapter {
   /** The declared entries on an actor (data only; never mutates). */
@@ -31,7 +36,7 @@ export class PublishedRulePassiveAdapter {
     const entries = this.getPublishedRules(actor);
     for (const [index, entry] of entries.entries()) {
       const type = String(entry.type ?? '');
-      if (!isValidRule(type) || getRuleDefinition(type)?.params !== null) continue;
+      if (!PUBLISHED_RULE_ALLOWLIST.includes(type)) continue;
       const trait = String(entry.trait ?? type);
       PassiveAdapter.register(actor, {
         id: `published-rule:${type}:${index}`,

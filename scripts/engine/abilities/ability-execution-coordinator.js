@@ -47,7 +47,8 @@ export class AbilityExecutionCoordinator {
       race: actor?.system?.race ?? null,
       species: actor?.system?.species ?? null,
       variant: actor?.system?.speciesVariant?.id ?? actor?.flags?.['foundryvtt-swse']?.speciesVariant?.id ?? null,
-      snapshot: actorUsesResolvedSnapshot(actor)
+      snapshot: actorUsesResolvedSnapshot(actor),
+      publishedRules: actor?.flags?.['foundryvtt-swse']?.publishedRules ?? null
     });
 
     return [actor?.id ?? 'no-actor-id', actor?.type ?? 'actor', speciesState, abilities].join('|');
