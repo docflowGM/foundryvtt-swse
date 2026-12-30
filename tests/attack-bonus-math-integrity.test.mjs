@@ -539,6 +539,8 @@ ok('computeAttackSituationalContext(): every toggle combination matches the veri
   //       Effect (not a hand-built Modifier standing in for one), and
   //       separately proves computeFinalAttackComposition() (what the
   //       dialog preview and the real roll both call) agrees with it.
+  // AMEND-37 slice 1: a flanking declaration contributes only when confirmed by an authenticated GM user (see flanking-declaration-confirmation.test.mjs).
+  const __wasGM = game.user.isGM; game.user.isGM = true;
   const { computeFinalAttackComposition } = await import('/systems/foundryvtt-swse/scripts/combat/rolls/attacks.js');
   const { computeAttackSituationalContext } = await import('/systems/foundryvtt-swse/scripts/rolls/roll-config.js');
   const { createModifier, ModifierType, ModifierSource } = await import(
@@ -714,6 +716,7 @@ ok('computeAttackSituationalContext(): every toggle combination matches the veri
     const ledgerSum = result.attackComponentLedger.filter(e => e.applied !== false).reduce((sum, e) => sum + (Number(e.value) || 0), 0);
     assert.equal(ledgerSum, result.atkBonus);
   }
+  game.user.isGM = __wasGM;
 }
 ok('unified typed attack-modifier stacking: Charge is COMPETENCE per published SWSE evidence; a real Active Effect competence bonus and Charge correctly collide (only the higher applies, +4 not +6) across what used to be two separate stacking islands; Powerful Charge (untyped) stacks on top regardless; Flanking (a different type) always stacks with Charge; two same-type collisions (Flanking-vs-Flanking, Effect-vs-Effect) both resolve via the shared ModifierUtils authority; suppressed contributions remain visible in the ledger with a reason; ledger-sum parity holds throughout; and the dialog preview / real roll seam (computeFinalAttackComposition) agrees with resolveAttackBonus() in every case');
 
