@@ -2,8 +2,8 @@
   "schema": "swse.architecture-context.publish/1",
   "note": "sourceTreeDigest identifies the tracked source tree this snapshot describes; sourceCommit is informational (commit at generation time) and a later publication commit having a different SHA does not make the snapshot stale.",
   "source": {
-    "commit": "f582d73524c822ac676380ab72ec721c89bf2716",
-    "treeDigest": "2e1c094a24a124c95b3bcee3720ef83324d5a20337d1f9edcc05e87008ca5df1",
+    "commit": "ed434380de207fcd18c764db7d3e427d04c784a2",
+    "treeDigest": "33c042cc82276fc4e7790492020ee7b9cc98598481fa88617edef349a92e99b3",
     "areaDigests": {
       "(root)": "35f232a18bddccbdd706851f72174dd489ac25398dde433eb61272ea51f7d747",
       ".github": "0e686305fa5446e352dfa5d821cbf1c1935761b07175f53c898f128bc7d2a046",
@@ -19,23 +19,23 @@
       "packs": "1a19cd79e73ec8ee023d4f3dfda8fd31c7b1fc481eb0921b4b9ef01b90650aae",
       "reference": "1988e243846d01a9a7a2743145f72b107f5c153af821cc8d82e05226e77ef8cc",
       "schemas": "8cbe6cb3511452847610a8ea15981268183b077845172c0d7775a1f973300ad9",
-      "scripts": "fae1da6340e59cec300e28daec6541dbf72bee7b28dd11789315e017f803f4ca",
+      "scripts": "0127e2604bde4ce6802e02205c8f111de358aadaacb2647e6a4216ed9c8efc78",
       "styles": "16c2db58a00ede57aa7bc6a2184f1bb6ce4ab43db171955714f7111602246235",
-      "templates": "b1ac4409a83e5874b239d0965a74439da20134eafc2d0560877fcae00696fcdd",
-      "tests": "a57fc22f7be4b54d582d9d323ec41580103f29d24a229ea4a7b0a61570f0fc0e",
+      "templates": "9eaa4671ed9261160561f9b022f9d12aefb474b00662b46f8e4d68ec06a8aa61",
+      "tests": "46f2f7c23fee539f407e43f5abb7674aeebf73c8aa99b9c9f5f904f9e810842d",
       "tools": "d88795e2f52166cbf334b377eba158139cf74bad9c0643da1c800dd22bbe7c78"
     },
     "state": "dirty-working-tree",
-    "untrackedFilesExcluded": 0
+    "untrackedFilesExcluded": 1
   },
   "generatorDigest": "672de4970bb114334bb7dd23724a9d1d48d09a543dc6e612a6cf6877265428d3",
   "censusSchema": "swse.architecture-census.import-graph/1",
   "skeletonSchema": "swse.architecture-context.published-skeleton/1",
-  "generatedAt": "2026-12-30T17:55:05.732Z",
+  "generatedAt": "2026-12-30T20:27:21.030Z",
   "totals": {
     "files": 9064,
     "directories": 694,
-    "bytes": 414219530,
+    "bytes": 414225239,
     "graphNodes": 8833,
     "graphEdges": 32436
   },
@@ -66,31 +66,31 @@
     },
     "repository-skeleton.md": {
       "bytes": 9988,
-      "sha256": "0b402a373a25242b8b47f89ba56eeefe3b69674a428880b2e7099b7c20c26d32"
+      "sha256": "c83c0393d7aa3803ed87196dbcf5194d74784b8cd34e334cb192ef99347ca86d"
     },
     "repository-skeleton.json": {
-      "bytes": 1519030,
-      "sha256": "7ea8e52b8e1c54988cd28b0c7b5e19336cb5f654b8a856cbd5c860c768e5352d"
+      "bytes": 1519031,
+      "sha256": "dd311326c8380d759ba9afb8d40687ec22c4ff52e4e69f1103e3160ccf548292"
     },
     "repository-dependency-graph.json": {
       "bytes": 1007802,
-      "sha256": "0a60e3f56347369a068811347c799aec38e24683f95cb4a72714e630b6ad61f2"
+      "sha256": "b672a70598d418a7bf6f82b5ce16768080e2a15fa75703f45bb6be7ef4307760"
     },
     "repository-dependency-map.md": {
       "bytes": 11821,
-      "sha256": "2faac70b3fd327b3a0afd2d8c263c05a77e4a1a540868f56be47c0ba8d91e17b"
+      "sha256": "02614f88cc53545b155b3cb27821a67f8780c439156391bcac065c1d25639811"
     },
     "repository-dependency-map.mmd": {
       "bytes": 2362,
-      "sha256": "39c786cdcdb9ef1998fa9011dce54edf11d7edbaba812a3384b398c13d16d89d"
+      "sha256": "f672d60f9af4ff24bd0322eef3ae929b8bcbf43b57bb2aab23aa59b034766029"
     },
     "architecture-doctor.json": {
       "bytes": 678013,
-      "sha256": "911fa82ba1d3b443c07cb147daecefaa6705b64c2b55d513544383e6f0663d26"
+      "sha256": "8acdc9ae69807d3c1d55cb1f66678b995828cc5f1a2604879344300a1c84265e"
     },
     "architecture-changes.md": {
-      "bytes": 6392,
-      "sha256": "f7da5f6d29cf31b4d1ee78a6badee80c248fd6b514a2c25b74da131cff164863"
+      "bytes": 687,
+      "sha256": "97e028d420ab004b3a9d9f86bcdb700b44164410d9ff77f9cb0b512375aba73c"
     }
   }
 }
