@@ -20,7 +20,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 8 test files run its authority, 2 only read its source |
+| Evidence | Level 3, INTEGRATION. 10 test files run its authority, 2 only read its source |
 | Still open | With no GM connected a call is lost. The alert counter is stale. |
 | Findings | FC-097, FC-098 |
 
@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | A second click did nothing more |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 33 test files run its authority, 5 only read its source |
+| Evidence | Level 3, INTEGRATION. 37 test files run its authority, 5 only read its source |
 | Still open | Player to GM impossible. Accepting with no GM connected is silently lost. The ship list in the offer form is empty today. The seller keeps control of a traded ship. |
 | Findings | FC-026, FC-044, FC-097, FC-117 |
 
@@ -60,7 +60,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 8 test files run its authority, 2 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 10 test files run its authority, 2 only read its source |
 | Still open | The player gets no way to read it. |
 | Findings | FC-058 |
 
@@ -80,7 +80,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 1 only read its source |
+| Evidence | Level 3, INTEGRATION. 4 test files run its authority, 1 only read its source |
 | Still open | Pays again on each click, also after a reload. Fails half way with a faction. Player sees no card. |
 | Findings | FC-026, FC-062, FC-063, FC-140 |
 

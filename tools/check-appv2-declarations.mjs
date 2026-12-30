@@ -33,7 +33,6 @@ const KNOWN = new Map([
   ['state::scripts/apps/vehicle-import-wizard.js::VehicleImportWizard', 'latent, no launcher (FC-018); not in WP-08 scope'],
   ['dialogv2-no-buttons::scripts/governance/ui/slot-resolution-flow.js::SlotResolutionModal', 'NEW: found by WP-08; same defect class as FC-061, outside its scope'],
   ['single-root::systems/foundryvtt-swse/templates/apps/progression-framework/utility-bar.hbs::ProgressionShell', 'NEW: found by WP-08; progression shell part, owned by PROG'],
-  ['size::scripts/apps/store/store-main.js::SWSEStore', 'FC-073: older Store window; deferred to the Store routing decision (D8)'],
   ['size::scripts/apps/gm-datapad.js::GMDatapad', 'latent sibling of FC-073; reported by WP-08'],
   ['size::scripts/apps/gm-store-dashboard.js::GMStoreDashboard', 'latent sibling of FC-073; reported by WP-08'],
   ['size::scripts/ui/discovery/feature-tour.js::FeatureTourApp', 'latent sibling of FC-073; reported by WP-08']
