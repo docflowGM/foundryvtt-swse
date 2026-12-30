@@ -11,18 +11,21 @@ import { verifySlotUniqueness, docId } from '/systems/foundryvtt-swse/scripts/en
 
 export const GATE_SETTING = 'wp23-settlement-chain';
 const SYSTEM = 'foundryvtt-swse';
-const DUPLICATE_RX = /exist|duplicate|unique|already/i;
 
 export function foundryDocStore({ journal = () => game.journal, JournalEntryClass = () => globalThis.JournalEntry } = {}) {
   const flag = (doc) => doc?.flags?.[SYSTEM]?.settlement ?? null;
   return {
     async create(id, record) {
+      // Exception to "no direct document writes": settlement records are WORLD journal entries (not actor data), created only through this adapter with a deterministic id.
       try {
         await JournalEntryClass().create({ _id: id, name: `SWSE settlement ${record.type}`, ownership: { default: 0 }, flags: { [SYSTEM]: { settlement: record } } }, { keepId: true });
         return { created: true };
       } catch (error) {
-        if (DUPLICATE_RX.test(String(error?.message ?? error))) return { created: false };
-        throw error; // an unknown failure is NOT a refusal: it is indeterminate
+        // Never trust the wording of an error. Confirm by re-reading the document by id: if it exists and carries a settlement record, the create was refused because
+        // someone else owns the id (the caller reads the owner's record). Anything else is NOT CONFIRMED: throw, so the operation refuses and nothing is assumed.
+        const existing = flag(journal().get(id));
+        if (existing) return { created: false };
+        throw error;
       }
     },
     async read(id) { return flag(journal().get(id)); },
