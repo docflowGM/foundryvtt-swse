@@ -1,4 +1,4 @@
-# DRAFT protected amendment: unified flanking authority (id to be assigned by Doc; AMEND-35 is the last taken)
+# DRAFT protected amendment P5C-RATCHET-AMEND-37: unified flanking authority (id assigned by the coordinator; 36 is reserved for the second droid size repair)
 
 Status: DRAFT. Nothing applied. Scope is the owner's FLANK-1..3 (2026-12-29) plus the flanking addendum. Design and evidence: `flanking-authority-design.md`. Open rules questions FLANK-RQ-001..004 stay `DEFERRED_RULES_REVIEW`; the talents they touch are not activated. Feat and talent work stays paused.
 
