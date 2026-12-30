@@ -1,4 +1,4 @@
-{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"4fc4f3e3e7afb0887fbac0b69f1e370a73b06ae65ef8e9417a4db97bde0c3ad5","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":9045,"directories":694,"bytes":414105842},
+{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"3919c639dce4c95ac0e2d921ff8a1336e3a04617b3ba66f64e95f7b3647464e9","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":9046,"directories":694,"bytes":414109999},
 "files": [
 [".eslintrc.json",7823,"file","100644","231f59842bf0f86f61e3011c25d581fba9e3b376","repo-config","data","unreferenced"],
 [".gitattributes",1744,"file","100644","926d27fcd6d099e80dc94335a5e9c931543dfcc6","repo-config","configuration","unreferenced"],
@@ -8412,6 +8412,7 @@
 ["tests/wp23-job-entitlements.test.mjs",8694,"file","100644","8514e64eb1cabcdb7b509b1e8bdc222affaca85a","store-economy","test","test-file"],
 ["tests/wp23-job-payout-chain.test.mjs",6550,"file","100644","63ff6adac466e2831194c34f033deebe642164d1","holonet","test","test-file"],
 ["tests/wp23-journal-write-allowlist.test.mjs",7139,"file","100644","4276bc136a71ab49df7753cb5e94d686426ed8af","store-economy","test","test-file"],
+["tests/wp23-party-fund-port.test.mjs",4157,"file","100644","2c9fd6c6413334080df7324a572b565a7e036d63","store-economy","test","test-file"],
 ["tests/wp23-settlement-chain.test.mjs",16939,"file","100644","cac7874c011aed6587235d3bf5cb37cdd643ff06","store-economy","test","test-file"],
 ["tests/wp23-settlement-gate.test.mjs",8764,"file","100644","f1d40ebeb2f2f2ca7947292e69caac6c30913899","store-economy","test","test-file"],
 ["tests/wp23-settlement-routing.test.mjs",9057,"file","100644","a9cfa9dfd56b062129cf630ca2ccb7018020e3da","store-economy","test","test-file"],
@@ -9047,7 +9048,7 @@
 ["tools/weapon-damage-packet-smoke-test.mjs",10240,"file","100644","af2cfab098bd4c1758968cc952211c687a261306","combat","tool","node-tool"]
 ],
 "directories": [
-["",9045,414105842],
+["",9046,414109999],
 [".github",8,46077],
 [".github/workflows",7,43008],
 ["Config",2,1436],
@@ -9683,7 +9684,7 @@
 ["templates/v2",16,15043],
 ["templates/v2/npc",16,15043],
 ["templates/v2/npc/panels",12,11056],
-["tests",1433,13597642],
+["tests",1434,13601799],
 ["tests/contract-gap-specs",11,45468],
 ["tests/fixtures",16,260155],
 ["tests/fixtures/skill-engine",1,2433],
