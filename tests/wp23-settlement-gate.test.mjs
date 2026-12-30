@@ -14,6 +14,7 @@ globalThis.localStorage ??= { getItem: () => null, setItem: () => {}, removeItem
 globalThis.ui = { notifications: { warn() {}, info() {}, error() {} } };
 globalThis.Hooks = globalThis.Hooks ?? { callAll: () => {}, on: () => {} };
 
+const { memoryLeaseStore } = await import('/systems/foundryvtt-swse/scripts/engine/equipment/equipment-executor-lease.js');
 const { executeSettlementOperation, REFUSED } = await import('/systems/foundryvtt-swse/scripts/engine/store/settlement/settlement-service.js');
 const { evaluateGate, GATE_SETTING } = await import('/systems/foundryvtt-swse/scripts/engine/store/settlement/foundry-adapters.js');
 const { TransactionEngine } = await import('/systems/foundryvtt-swse/scripts/engine/store/transaction-engine.js');
@@ -46,11 +47,29 @@ const settingsWith = (v) => () => ({ get: (sys, key) => { assert.equal(key, GATE
 }
 { // gate on, self-test passes, GM: applies through the chain; identity captured from the authenticated user and the page session
   const world = makeWorld({ seed: 3, actors: { A: { credits: 0 } } }); const c = world.client('g1');
-  const r = await executeSettlementOperation({ ...input, requester: { userId: 'forged' } }, { docs: c.docs, port: c.port, user: () => gm, sessionId: 'tab-1', gateDeps: { settings: settingsWith(true), user: () => gm, docs: c.docs } });
+  const r = await executeSettlementOperation({ ...input, requester: { userId: 'forged' } }, { docs: c.docs, port: c.port, user: () => gm, sessionId: 'tab-1', leaseStore: memoryLeaseStore(), gateDeps: { settings: settingsWith(true), user: () => gm, docs: c.docs } });
   assert.equal(r.status, 'APPLIED'); assert.equal(world.server.actors.A.credits, 100);
   const slot = [...world.server.docs.values()].find((d) => d.type === 'slot');
   assert.equal(slot.requester.userId, 'u1'); assert.equal(slot.executor.sessionId, 'tab-1'); assert.equal(r.evidence, 'offline-or-single-client');
   ok('gate on + GM: applied; requester is the authenticated user (forged value ignored), executor carries the tab session id');
+}
+{ // real fence: a second tab cannot execute while another holds the lease; a superseded executor's late write is suppressed
+  const store = memoryLeaseStore();
+  const world = makeWorld({ seed: 4, actors: { A: { credits: 0 } } }); const c = world.client('g1');
+  const base = { docs: c.docs, port: c.port, user: () => gm, leaseStore: store, gateDeps: { settings: settingsWith(true), user: () => gm, docs: c.docs } };
+  const first = await executeSettlementOperation({ ...input, operationId: 'op-a' }, { ...base, sessionId: 'tab-1' });
+  assert.equal(first.status, 'APPLIED');
+  const other = await executeSettlementOperation({ ...input, operationId: 'op-b' }, { ...base, sessionId: 'tab-2' });
+  assert.equal(other.status, REFUSED); assert.match(other.reason, /held-by-another/);
+  assert.equal(world.server.actors.A.credits, 100, 'the refused tab changed nothing');
+  // supersede mid-operation: tab-1 is suspended right before its actor write; the lease is taken over (expired) by tab-2
+  const w2 = makeWorld({ seed: 5, actors: { A: { credits: 0 } } }); const c2 = w2.client('g1'); const s2 = memoryLeaseStore();
+  let clock = 1000; const now = () => clock;
+  let hooked = false; c2.hooks.beforeApply = async () => { if (hooked) return; hooked = true; clock += 60_000; await executeSettlementOperation({ ...input, operationId: 'op-c' }, { docs: c2.docs, port: c2.port, user: () => gm, leaseStore: s2, sessionId: 'tab-2', now, gateDeps: { settings: settingsWith(true), user: () => gm, docs: c2.docs } }); };
+  const late = await executeSettlementOperation({ ...input, operationId: 'op-d' }, { docs: c2.docs, port: c2.port, user: () => gm, leaseStore: s2, sessionId: 'tab-1', now, gateDeps: { settings: settingsWith(true), user: () => gm, docs: c2.docs } });
+  await w2.settle();
+  assert.notEqual(late.status, 'APPLIED', 'a superseded executor must not report applied');
+  ok('executor lease fence: a second tab is refused while the lease is held; a superseded executor stops before its actor write (narrows the window, does not prove exactly-once)');
 }
 { // TransactionEngine exposes it, gate off by default setting
   assert.equal(typeof TransactionEngine.executeSettlementOperation, 'function');

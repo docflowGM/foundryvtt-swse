@@ -36,7 +36,7 @@ function install({ gate, duplicatesAccepted = false, isGM = true }) {
       const doc = { id: data._id, flags: JSON.parse(JSON.stringify(data.flags)), async update(u) { for (const [k, v] of Object.entries(u)) setPath(doc, k, v); }, async delete() { journal.delete(doc.id); } };
       journal.set(data._id, doc); return doc; } }
   globalThis.JournalEntry = JE;
-  globalThis.game = { settings: { get: (s, k) => (k === 'wp23-settlement-chain' ? gate : (k === 'enableExperienceSystem' ? true : undefined)) }, user: { id: 'gm1', isGM, name: 'GM' }, actors: { get: (id) => actors.get(id) }, journal: { get: (id) => journal.get(id) } };
+  const store = {}; globalThis.game = { settings: { get: (s, k) => (k === 'wp23-settlement-chain' ? gate : (k === 'enableExperienceSystem' ? true : store[k])), set: async (s, k, v) => { store[k] = JSON.parse(JSON.stringify(v)); } }, user: { id: 'gm1', isGM, name: 'GM' }, actors: { get: (id) => actors.get(id) }, journal: { get: (id) => journal.get(id) } };
   SeamAE.applyMutationPlan = async (a, plan) => { calls.plan.push(plan); for (const [k, v] of Object.entries(plan.set ?? {})) setPath(a, k, v); return { success: true }; };
   SeamAE.updateActor = async (a, data) => { calls.update.push(data); for (const [k, v] of Object.entries(data)) setPath(a, k, v); return a; };
   return { actor, journal, calls };
