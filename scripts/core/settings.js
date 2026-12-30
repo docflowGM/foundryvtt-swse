@@ -34,6 +34,18 @@ export async function registerSystemSettings() {
     });
   }
 
+  // FC-143: Character Reset repair. Default OFF; interrupted resets can still be reconciled while OFF.
+  if (!game.settings.settings.has('foundryvtt-swse.characterResetEnabled')) {
+    game.settings.register('foundryvtt-swse', 'characterResetEnabled', {
+      name: 'Enable Character Reset (experimental)',
+      hint: 'Shows a Reset button on character sheets. Reset snapshots everything it owns before deleting anything and can be resumed or restored if interrupted. Live validation pending: leave OFF unless the GM has tested it on a copy.',
+      scope: 'world',
+      config: true,
+      type: Boolean,
+      default: false
+    });
+  }
+
   if (!game.settings.settings.has('foundryvtt-swse.maxTemplatesPerItem')) {
     game.settings.register('foundryvtt-swse', 'maxTemplatesPerItem', {
       name: 'Maximum Templates Per Item',

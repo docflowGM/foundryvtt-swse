@@ -1,12 +1,12 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `ed58703a684f0f31…` → `7217bf978f5cc1c3…`
+Previous source tree `7293cc0597aa864c…` → `a3ea85444db5cfb0…`
 
 | Change | Count |
 |---|---:|
-| Files added | 3 |
+| Files added | 2 |
 | Files removed | 0 |
-| Files modified | 4 |
+| Files modified | 2 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
 | Dependency edges added / removed | 12 / 0 |
@@ -14,7 +14,6 @@ Previous source tree `ed58703a684f0f31…` → `7217bf978f5cc1c3…`
 
 ## Files added
 
-- `.github/workflows/release-package.yml`
 - `scripts/ui/combat/flanking-protection-candidates.js`
 - `tests/flanking-protection-candidates.test.mjs`
 
@@ -22,8 +21,6 @@ Previous source tree `ed58703a684f0f31…` → `7217bf978f5cc1c3…`
 
 - `scripts/engine/execution/rules/rule-definitions.js`
 - `scripts/engine/execution/rules/rule-enum.js`
-- `system.json`
-- `tests/compendium-identity-map.test.mjs`
 
 ## Dependency edges added
 
