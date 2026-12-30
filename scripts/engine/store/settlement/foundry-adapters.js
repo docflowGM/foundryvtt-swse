@@ -7,6 +7,7 @@
  * arbitration (PX-1 with two GMs does). That is why the setting is an explicit test gate and every result carries `evidence: 'offline-or-single-client'`.
  */
 import { ActorEngine } from '/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js';
+import { patchDocument } from '/systems/foundryvtt-swse/scripts/core/document-api-v13.js';
 import { verifySlotUniqueness, docId } from '/systems/foundryvtt-swse/scripts/engine/store/settlement/slot-chain.js';
 
 export const GATE_SETTING = 'wp23-settlement-chain';
@@ -33,7 +34,9 @@ export function foundryDocStore({ journal = () => game.journal, JournalEntryClas
     async update(id, record) {
       const doc = journal().get(id);
       if (!doc) throw new Error(`settlement document ${id} not found`);
-      await doc.update({ [`flags.${SYSTEM}.settlement`]: record });
+      // Sanctioned facade for unowned (world) documents; it swallows errors and returns null, which this adapter must treat as a failed write.
+      const done = await patchDocument(doc, { [`flags.${SYSTEM}.settlement`]: record });
+      if (done === null || done === undefined) throw new Error(`settlement document ${id} update failed`);
     }
   };
 }
