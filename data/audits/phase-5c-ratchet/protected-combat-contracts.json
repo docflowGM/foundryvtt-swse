@@ -357,21 +357,21 @@
     },
     {
       "path": "scripts/actors/derived/derived-calculator.js",
-      "sha256": "f46da8f9aa57a7092147b12939b25eba1386858bef8e471b38dbb32c556b27dc",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-28 change (FC-083 projectPersonalShield, droid-generator kind); both amendments branch from previousSha256 0bfaa51f, so the merged file has one combined exception (see the AMEND-28 and AMEND-36 ratchet sections).",
-      "previousSha256": "0bfaa51f863541e3076e3a800b611bac554a2e426384cbb7c6862b9c7640b796",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-24"
+      "sha256": "7775250638964b7b7c7ccbd50c858ab26da2770bb2e0c5cc3c2aa6ad7f1ec7d0",
+      "approvalRef": "P5C-RATCHET-AMEND-39",
+      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Forwards the Reflex sizeUnresolved/incomplete/incompleteReasons markers into system.derived.defenses.reflex (the AMEND-36 marker was not forwarded, so the roll-config picker reader never saw it).",
+      "previousSha256": "f46da8f9aa57a7092147b12939b25eba1386858bef8e471b38dbb32c556b27dc",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
     },
     {
       "path": "scripts/combat/rolls/enhanced-rolls.js",
-      "sha256": "bf1ff3017d10e456866f78f265383bd662ea363b2b36534e89e02cfd68e3389e",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "5d41bde354cf17bc3285fe5c3a9c2607e0e6dc73ff94c00507b6c519213252ba",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-09"
+      "sha256": "98ea8befd315c8a6c1ca5357b2d1ffaa0524bb036704b5eae35ad19c9c978a60",
+      "approvalRef": "P5C-RATCHET-AMEND-39",
+      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change.",
+      "previousSha256": "bf1ff3017d10e456866f78f265383bd662ea363b2b36534e89e02cfd68e3389e",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
     },
     {
       "path": "scripts/combat/systems/grappling-system.js",
@@ -384,39 +384,39 @@
     },
     {
       "path": "scripts/rolls/roll-config.js",
-      "sha256": "6ee7169e25fa80791d762c64452e94d8c99ade9d5be1dcf4497e84c8967aec15",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "76df76716c0ce0517885acc670b63f22d8b8dda61a01d0033b0675ddb52199b8",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-22"
+      "sha256": "a8bf92578d68d501e1ccad3987eb7957bef63d9c2faeb25196eb5dee9eb0a35a",
+      "approvalRef": "P5C-RATCHET-AMEND-39",
+      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change.",
+      "previousSha256": "6ee7169e25fa80791d762c64452e94d8c99ade9d5be1dcf4497e84c8967aec15",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
     },
     {
       "path": "scripts/actors/derived/defense-calculator.js",
-      "sha256": "e478d051cb0dc1f72b9dfa574b7c55e1d27a7a192bfe491e87754da219c22918",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "previousSha256": "ad6aff17e0b2cf9287861bc74a151b88353f3c7915f1d163dfe468b66d84723d",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-22",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged."
+      "sha256": "39263fac0d23221c39ea6d8c5d94949160dd404b873fe89d886f86866b4ac4b9",
+      "approvalRef": "P5C-RATCHET-AMEND-39",
+      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
+      "previousSha256": "e478d051cb0dc1f72b9dfa574b7c55e1d27a7a192bfe491e87754da219c22918",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36",
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Marks the derived Reflex incomplete (incomplete:true, incompleteReasons) when resolveArmorUsageEffects().unresolvedShieldClass is non-empty (an active shield whose class is unresolved). No number changes."
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "9a5ee2e88b11c663104ed9e329bca828f0d6d848ca6925038e680bb20774f3a3",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-21"
+      "sha256": "8ae6c19e01315ebd4beb12119d0302c63b69a30677175ed1f9313055d42bd94b",
+      "approvalRef": "P5C-RATCHET-AMEND-39",
+      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change.",
+      "previousSha256": "9a5ee2e88b11c663104ed9e329bca828f0d6d848ca6925038e680bb20774f3a3",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
     },
     {
       "path": "scripts/engine/combat/combat-stat-rules.js",
-      "sha256": "f069130517e83d5c727baa8174b96e3a1459f01f58fb684c6e3cb19ed399d76e",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "11421f5fada4135f74b7ad60fafbb27b256491877851584d95ec2e385876335b",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-31"
+      "sha256": "1afea79f3a27087e3a906022f13a3ea943623980057b09a7de816490c650307b",
+      "approvalRef": "P5C-RATCHET-AMEND-39",
+      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change.",
+      "previousSha256": "f069130517e83d5c727baa8174b96e3a1459f01f58fb684c6e3cb19ed399d76e",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
     },
     {
       "path": "scripts/engine/combat/grapple-legality-engine.js",
@@ -429,12 +429,12 @@
     },
     {
       "path": "scripts/combat/utils/combat-utils.js",
-      "sha256": "92bcc82f1c7a72f0993c63d95c0f96537ae71e0b8edf803720a73e2b99f5ffb4",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "1dccc488d68b8075db52c93cca85c7e2dba448dd6942cd66fddd9d89ebabf207",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-31"
+      "sha256": "f255abbf0c3b41dd51aed207a9d1f44ccf79641de39f6cbe84012d019c77d5a6",
+      "approvalRef": "P5C-RATCHET-AMEND-39",
+      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change.",
+      "previousSha256": "92bcc82f1c7a72f0993c63d95c0f96537ae71e0b8edf803720a73e2b99f5ffb4",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
     },
     {
       "path": "scripts/engine/combat/threshold-engine.js",
@@ -456,21 +456,21 @@
     },
     {
       "path": "scripts/engine/combat/CombatEngine.js",
-      "sha256": "0493d6984f0e56e693ba8edffdbbac89fb89f5235f4df6afa636e9c8b7910ae6",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "7978e40eadfb89311d5c94748fcd844272617695950211a9d8b2887311acf52b",
-      "previousApprovalRef": "baseline"
+      "sha256": "50a6541e6cf71ebae760f5bdb883d6152f788fb793c44246d38312a70c109643",
+      "approvalRef": "P5C-RATCHET-AMEND-39",
+      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change.",
+      "previousSha256": "0493d6984f0e56e693ba8edffdbbac89fb89f5235f4df6afa636e9c8b7910ae6",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
     },
     {
       "path": "scripts/engine/combat/weapon-control-effects.js",
-      "sha256": "021f3d1ce18f72e14bcc164860e216f0d4844fd3cf263bb5784f1bde0ab29b84",
-      "approvalRef": "P5C-RATCHET-AMEND-36",
-      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
-      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
-      "previousSha256": "1689037f50f62fabb1ee089834ec501eab2203e569ea848cc08aa43ba9de3a80",
-      "previousApprovalRef": "baseline"
+      "sha256": "45dffd970b20f9240a4668c37c4400c484f74ccb62d029cfb93920efb0982e1f",
+      "approvalRef": "P5C-RATCHET-AMEND-39",
+      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change.",
+      "previousSha256": "021f3d1ce18f72e14bcc164860e216f0d4844fd3cf263bb5784f1bde0ab29b84",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
     }
   ],
   "middlewareRegistrations": [

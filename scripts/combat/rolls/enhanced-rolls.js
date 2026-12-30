@@ -1,4 +1,4 @@
-import { isActorSizeUnresolved } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { isReflexIncomplete } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { AUTOFIRE_ATTACK_PENALTY } from "/systems/foundryvtt-swse/scripts/engine/combat/autofire-rules.js";
 import { isVehicleManagedWeaponItem } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-weapon-damage.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -101,7 +101,7 @@ function normalizeDefenseKey(value = 'reflex') {
 
 // P5C-RATCHET-AMEND-36: an unsized character/npc/droid has an INCOMPLETE Reflex Defense; it decides no hit (the GM adjudicates).
 function reflexIncomplete(actor) {
-  return !!actor && ['character', 'npc', 'droid'].includes(actor.type) && isActorSizeUnresolved(actor);
+  return isReflexIncomplete(actor);
 }
 
 function getDefenseValue(actor, defenseType = 'reflex') {

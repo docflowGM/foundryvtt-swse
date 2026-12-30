@@ -23,8 +23,8 @@ import {
   getTargetActorFromOptions
 } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-roll-math.js";
 import { rollDamage as canonicalRollDamage } from "/systems/foundryvtt-swse/scripts/combat/rolls/damage.js";
-import { isAreaAttack, isActorSizeUnresolved } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
-import { DROID_SIZE_UNRESOLVED_NOTICE } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js";
+import { isAreaAttack, isReflexIncomplete, reflexIncompleteReasons } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { reflexIncompleteNotice } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js";
 import { AttackOutcomeResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/attack-outcome-resolver.js";
 import { AttackEventAuthority } from "/systems/foundryvtt-swse/scripts/engine/combat/reactions/attack-event-authority.js";
 import { buildLedgerFromComponents, buildInvocationLedgerEntry, buildModifierLedger } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/modifier-breakdown-builder.js";
@@ -681,13 +681,13 @@ function normalizeDefenseKey(value = 'reflex') {
 // stored Reflex total is INCOMPLETE and must not decide a hit. The attack is then resolved the way a target-less one is: the roll is shown
 // and the GM adjudicates (defense value null). Vehicles have their own defense math and are not affected.
 function reflexIsSizeIncomplete(actor, key) {
-  return key === 'reflex' && !!actor && ['character', 'npc', 'droid'].includes(actor.type) && isActorSizeUnresolved(actor);
+  return key === 'reflex' && isReflexIncomplete(actor);
 }
 
 function getTargetDefenseValue(actor, key) {
   if (!actor) return null;
   if (reflexIsSizeIncomplete(actor, key)) {
-    ui?.notifications?.warn?.(`${actor.name ?? 'Target'}: Reflex Defense is incomplete. ${DROID_SIZE_UNRESOLVED_NOTICE}`);
+    ui?.notifications?.warn?.(`${actor.name ?? 'Target'}: Reflex Defense is incomplete. ${reflexIncompleteNotice(reflexIncompleteReasons(actor))}`);
     return null;
   }
   const prepared = SchemaAdapters.getDefenseTotalIfPrepared(actor, key);

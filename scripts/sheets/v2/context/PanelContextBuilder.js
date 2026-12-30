@@ -401,6 +401,8 @@ export class PanelContextBuilder {
         sizeModClass,
         // P5C-RATCHET-AMEND-36: no recorded size => the size term is absent and this total is incomplete (shown on the breakdown tooltip).
         sizeUnresolved: derivedDefense?.sizeUnresolved === true,
+        // P5C-RATCHET-AMEND-39: an active shield with an unresolved class leaves nonproficiency unknown; attacks against this Reflex are GM-adjudicated.
+        shieldClassUnresolved: Array.isArray(derivedDefense?.incompleteReasons) && derivedDefense.incompleteReasons.includes('shield-class-unresolved'),
         armorEditable: systemKey === 'reflex',
         armorPath: systemKey === 'reflex' ? 'system.defenses.reflex.armor' : null,
         abilityKey,

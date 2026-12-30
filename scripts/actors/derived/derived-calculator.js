@@ -446,7 +446,12 @@ export class DerivedCalculator {
           sizeModifier: defenses.reflex.sizeModifier ?? 0,
           abilityKey: defenses.reflex.abilityKey ?? 'dex',
           abilityMod: defenses.reflex.abilityMod ?? 0,
-          conditionPenalty: defenses.reflex.conditionPenalty ?? 0
+          conditionPenalty: defenses.reflex.conditionPenalty ?? 0,
+          // P5C-RATCHET-AMEND-36/39: the incomplete markers DefenseCalculator sets travel with the derived Reflex (readers use
+          // isReflexDefenseIncomplete: sizeUnresolved || incomplete). Recomputed every pass; never stored.
+          sizeUnresolved: defenses.reflex.sizeUnresolved === true,
+          incomplete: defenses.reflex.incomplete === true,
+          incompleteReasons: Array.isArray(defenses.reflex.incompleteReasons) ? [...defenses.reflex.incompleteReasons] : []
         };
       }
       if (defenses.will) {

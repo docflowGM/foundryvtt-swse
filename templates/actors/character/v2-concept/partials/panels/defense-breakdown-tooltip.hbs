@@ -19,6 +19,12 @@
     <span>Armor</span>
     <strong>{{numberFormat defense.armorBonus decimals=0 sign=true}}</strong>
   </div>
+  {{#if defense.shieldClassUnresolved}}
+    <div class="swse-concept-defense-breakdown__row">
+      <span>Shield</span>
+      <strong class="mod--negative">Shield class unresolved: GM must reconcile; total is incomplete</strong>
+    </div>
+  {{/if}}
   {{#if defense.sizeUnresolved}}
     <div class="swse-concept-defense-breakdown__row">
       <span>Size</span>

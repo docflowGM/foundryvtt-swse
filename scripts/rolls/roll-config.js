@@ -4,6 +4,7 @@
  * @module rolls/roll-config
  */
 
+import { isReflexDefenseIncomplete } from "/systems/foundryvtt-swse/scripts/utils/reflex-defense-incomplete.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -488,7 +489,7 @@ function swseLabelFromKey(value = '') {
 
 // Reads the marker DefenseCalculator sets on the same derived Reflex this picker would otherwise offer.
 function reflexIncomplete(actor) {
-  return !!actor && ['character', 'npc', 'droid'].includes(actor.type) && actor.system?.derived?.defenses?.reflex?.sizeUnresolved === true;
+  return !!actor && ['character', 'npc', 'droid'].includes(actor.type) && isReflexDefenseIncomplete(actor.system?.derived?.defenses?.reflex);
 }
 
 function selectedTargetRows() {

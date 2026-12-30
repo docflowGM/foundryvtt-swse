@@ -12,6 +12,15 @@ import { normalizeDroidSizeOrNull } from './droid-size-rules.js';
 
 export const DROID_SIZE_UNRESOLVED_LABEL = 'Size Unresolved';
 export const DROID_SIZE_UNRESOLVED_NOTICE = 'Size Unresolved — GM verification required for size-dependent mechanics.';
+export const SHIELD_CLASS_UNRESOLVED_NOTICE = 'Shield class unresolved: GM must reconcile.';
+
+/** P5C-RATCHET-AMEND-39: the notice for an incomplete Reflex Defense names every reason ('size-unresolved', 'shield-class-unresolved'). */
+export function reflexIncompleteNotice(reasons = []) {
+  const parts = [];
+  if (reasons.includes('size-unresolved')) parts.push(DROID_SIZE_UNRESOLVED_NOTICE);
+  if (reasons.includes('shield-class-unresolved')) parts.push(SHIELD_CLASS_UNRESOLVED_NOTICE);
+  return parts.length ? parts.join(' ') : DROID_SIZE_UNRESOLVED_NOTICE;
+}
 
 /**
  * @param {*} raw  size value

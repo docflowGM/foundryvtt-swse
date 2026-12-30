@@ -658,3 +658,19 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 **Protected files changed (thirteen).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/threshold-engine.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/CombatEngine.js`, `scripts/engine/combat/weapon-control-effects.js`, `scripts/combat/rolls/attacks.js`, `scripts/combat/rolls/enhanced-rolls.js`, `scripts/combat/utils/combat-utils.js`, `scripts/combat/systems/enhanced-combat-system.js`, `scripts/combat/systems/grappling-system.js`, `scripts/rolls/roll-config.js`, `scripts/actors/derived/defense-calculator.js`, `scripts/actors/derived/derived-calculator.js`: sizeUnresolved markers on Reflex, damage threshold and grapple; no defense value or verdict (GM adjudication) for an attack against an incomplete Reflex; the Grapple bonus is refused when incomplete; no Medium reach or Medium default size.
 
 **Evidence.** `tests/droid-size-amend-d-derived-sizes.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED until the follow-up covering `CombatEngine` and the legacy attack paths.
+
+## Certification amendment P5C-RATCHET-AMEND-39 — attacks against a Reflex made incomplete by an unresolved shield class are GM-adjudicated (PENDING OWNER REVIEW)
+
+**Authority.** Build requested by the project owner on 2026-12-30 from the draft `docs/audits/post-1294/wave20/amendment-39-shield-class-attack-stop-DRAFT.md` (step 5 of the final review of PR 1347). The governance label, code-owner review and merge approval are NOT yet applied. Stacked on PR 1360 (AMEND-36) and PR 1347 (AMEND-28); it adds no second path and no damage pipeline.
+
+**Ruling implemented (binding in the draft).** An already-active shield whose class is unresolved stays active, keeps its SR, and fabricates no -5 Reflex or Dex loss. Automatic attack and damage resolution against that wearer's Reflex halts until a GM reconciles. The attack is routed to the existing AMEND-36 adjudicated outcome (`hit: null`, `adjudicated: true`, status `adjudicated`, no effect applied, no resource spent). After reconciliation the normal calculators apply the published benefits and penalties. No stored state.
+
+**Protected files changed (nine).**
+- `scripts/engine/combat/combat-stat-rules.js`: `reflexIncompleteReasons`, `isReflexIncomplete`, `isReflexDefenseIncomplete` (the single shared predicate: `sizeUnresolved || incomplete`; reasons `size-unresolved` and `shield-class-unresolved` from `resolveArmorUsageEffects().unresolvedShieldClass`).
+- `scripts/actors/derived/defense-calculator.js`: marks the derived Reflex `incomplete` / `incompleteReasons`; no number changes.
+- `scripts/actors/derived/derived-calculator.js`: forwards `sizeUnresolved`, `incomplete`, `incompleteReasons` into `system.derived.defenses.reflex` (the AMEND-36 marker was previously not forwarded, so the target picker never saw it).
+- Readers switched from the size-only check to the shared predicate: `attacks.js`, `enhanced-rolls.js`, `combat-utils.js`, `CombatEngine.js`, `weapon-control-effects.js`, `roll-config.js`.
+
+Unprotected: `droid-size-presentation.js` (`reflexIncompleteNotice`), `PanelContextBuilder.js` and `defense-breakdown-tooltip.hbs` (reason display). Each exception carries `previousSha256` and `previousApprovalRef`.
+
+**Evidence.** `tests/amend-39-shield-class-attack-stop.test.mjs` (9 cases, including a registry that fails the build for a reader using a size-only guard). OFFLINE VERIFIED, LIVE VALIDATION PENDING. No FOUNDRY_TESTED claim.
