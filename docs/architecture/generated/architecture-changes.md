@@ -1,40 +1,62 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `94789f148c8dcab2…` → `f8ee1d111a405b3f…`
+Previous source tree `ae7d16d0aae4c280…` → `02e6f8706d95ae0d…`
 
 | Change | Count |
 |---|---:|
-| Files added | 0 |
+| Files added | 2 |
 | Files removed | 0 |
-| Files modified | 7 |
+| Files modified | 17 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 1 / 1 |
-| Doctor findings new / resolved | 1 / 1 |
+| Dependency edges added / removed | 20 / 0 |
+| Doctor findings new / resolved | 0 / 0 |
+
+## Files added
+
+- `docs/audits/proposed-p5c-ratchet-amendment-31.md`
+- `tests/droid-size-amend-c-size-readers.test.mjs`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
+- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
+- `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/h1-module-disposition-review.md`
+- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/ui/shell/ShellHost.js`
-- `tests/shipyard-legacy-retirement-d3.test.mjs`
+- `scripts/combat/utils/combat-utils.js`
+- `scripts/engine/combat/combat-stat-rules.js`
+- `scripts/engine/combat/dual-wield-combat-shape-resolver.js`
+- `scripts/engine/combat/grapple-legality-engine.js`
+- `scripts/engine/combat/threshold-engine.js`
+- `scripts/engine/combat/unarmed-attack-helper.js`
+- `scripts/houserules/houserule-flanking.js`
+- `scripts/items/weapon-branch-resolver.js`
+- `tests/helpers/feat-v2-probes.mjs`
+- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
 
 ## Dependency edges added
 
-- `scripts/ui/shell/ShellHost.js -> scripts/applications/vehicle/vehicle-customization-router.js [import:dynamic]`
-
-## Dependency edges removed
-
-- `scripts/ui/shell/ShellHost.js -> scripts/ui/shell/canonical-shipyard-route.js [import:dynamic]`
-
-## New Doctor findings
-
-- `UNUSED_EXPORT_CANDIDATE scripts/applications/vehicle/vehicle-customization-router.js`
-
-## Resolved Doctor findings
-
-- `ORPHAN_CANDIDATE scripts/applications/vehicle/vehicle-customization-router.js`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-31.md [source-string-reference]`
+- `scripts/engine/combat/threshold-engine.js -> scripts/domain/droids/droid-size-presentation.js [import:static]`
+- `scripts/houserules/houserule-flanking.js -> scripts/domain/droids/droid-size-presentation.js [import:static]`
+- `scripts/houserules/houserule-flanking.js -> scripts/engine/combat/combat-stat-rules.js [import:static]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/combat/utils/combat-utils.js [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/combat/utils/combat-utils.js [test-import]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/domain/droids/droid-size-presentation.js [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/domain/droids/droid-size-presentation.js [test-import]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/combat-stat-rules.js [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/combat-stat-rules.js [test-import]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/grapple-legality-engine.js [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/grapple-legality-engine.js [test-import]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/threshold-engine.js [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/threshold-engine.js [test-import]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/unarmed-attack-helper.js [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/unarmed-attack-helper.js [test-import]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/items/weapon-branch-resolver.js [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/items/weapon-branch-resolver.js [test-import]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> tests/helpers/foundry-shim/preload.mjs [import:dynamic]`
+- `tests/droid-size-amend-c-size-readers.test.mjs -> tests/helpers/foundry-shim/preload.mjs [test-import]`
 
