@@ -4215,3 +4215,20 @@ form.swse-character-sheet-form-root .swse-sheet-v2-shell--surface-store .swse-st
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* Detail rail legibility: the inspect rail used 7-9px text. Raise to a readable 11-13px floor. */
+.swse-shell-surface--store .swse-store-surface__detail-name { font-size: 15px; }
+.swse-shell-surface--store .swse-store-surface__detail-subtitle,
+.swse-shell-surface--store .swse-store-surface__detail-tags span,
+.swse-shell-surface--store .swse-store-surface__detail-price-option span { font-size: 10px; }
+.swse-shell-surface--store .swse-store-surface__detail-price-option strong { font-size: 16px; }
+.swse-shell-surface--store .swse-store-surface__detail-summary,
+.swse-shell-surface--store .swse-store-surface__detail-bullets li { font-size: 12px; line-height: 1.4; }
+.swse-shell-surface--store .swse-store-surface__detail-spec-row span { font-size: 10px; }
+.swse-shell-surface--store .swse-store-surface__detail-spec-row strong { font-size: 12px; }
+.swse-shell-surface--store .swse-store-surface__detail-section { font-size: 12px; }
+.swse-shell-surface--store .swse-store-surface__detail-section-title { font-size: 10px; }
+.swse-shell-surface--store .swse-store-surface__detail-section--scroll :is(div, span, p):not(.swse-store-surface__detail-section-title) { font-size: 12px; line-height: 1.4; }
+.swse-shell-surface--store .swse-store-surface__detail-section .ss-tech-label,
+.swse-shell-surface--store .swse-store-surface__detail-section .ss-tech-value { font-size: 12px; }
+.swse-shell-surface--store .swse-store-surface__rail-btn { font-size: 11px; }
