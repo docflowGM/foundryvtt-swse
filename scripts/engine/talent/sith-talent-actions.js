@@ -36,6 +36,33 @@ function encounterId() {
   return game?.combat?.started && game.combat?.id ? game.combat.id : 'out-of-combat';
 }
 
+/**
+ * Owner transaction policy (2026-12-30), requirements 4 and 5. A refused attempt (damage held for GM adjudication) has its Force Point and
+ * action returned, but its dice are NOT: the rolled values stay on the actor as the operation's identity, and a retry in the same encounter
+ * reuses them (no fresh roll, no second application). The record is cleared the moment the damage lands; a GM may clear it explicitly.
+ */
+function refusedOpPath(key) { return `refusedOperations.${key}`; }
+function readRefusedOp(actor, key) {
+  const rec = actor?.getFlag?.(NS, refusedOpPath(key)) ?? null;
+  return rec && typeof rec === 'object' && rec.encounterId === encounterId() ? rec : null;
+}
+async function writeRefusedOp(actor, key, record) {
+  const rec = { id: `${actor.id}:${key}:${Date.now()}`, encounterId: encounterId(), createdAt: Date.now(), ...record };
+  await ActorEngine.updateActorFlags(actor, NS, refusedOpPath(key), rec, { recalc: false });
+  return rec;
+}
+async function clearRefusedOp(actor, key) {
+  if (!actor?.getFlag?.(NS, refusedOpPath(key))) return;
+  await ActorEngine.unsetActorFlag(actor, NS, refusedOpPath(key), { recalc: false });
+}
+/** True only when the ledger shows the receipt rolled back; the result never claims a refund it cannot confirm. */
+function forcePointRefundConfirmed(actor, receipt) {
+  const receipts = actor?.getFlag?.(NS, 'forcePointLedger')?.receipts ?? actor?.flags?.[NS]?.forcePointLedger?.receipts ?? [];
+  const found = receipts.find?.(r => r?.receiptId === receipt?.receiptId);
+  return found?.state === 'rolled-back';
+}
+function refundWording(confirmed) { return confirmed ? 'The Force Point (and any action spent) was returned.' : 'The Force Point refund could not be confirmed; a GM must verify the Force Point total.'; }
+
 function sithClassLevel(actor) {
   const apprentice = getClassLevel(actor, 'sith_apprentice') || getClassLevel(actor, 'apprentice');
   const lord = getClassLevel(actor, 'sith_lord') || getClassLevel(actor, 'lord');
@@ -333,33 +360,65 @@ export class SithTalentActions {
     if (!hasTalent(actor, 'Dark Healing')) return postCard(actor, 'Dark Healing', '<p>This actor does not have Dark Healing.</p>');
     const target = await chooseTargetActor('Dark Healing', 'creature');
     if (!target) return null;
+    // A refused attempt keeps its dice (owner transaction policy, req 4/5): the retry must be the same operation, against the same target.
+    const pending = readRefusedOp(actor, 'darkHealing');
+    if (pending && pending.targetId !== target.id) {
+      ui?.notifications?.warn?.('Dark Healing: an earlier attempt is held for GM adjudication against another target. Resolve it (or have the GM clear it) first.');
+      return null;
+    }
     const fp = await beginContractedForcePoint(actor, "sith:Dark Healing", {}, { label: "Dark Healing" });
     if (!fp.ok) return null;
-    return fp.settle(async () => {
+    let refusal = null;
+    const settled = await fp.settle(async () => {
 
-      const attackBonus = rangedAttackBonus(actor);
-      const attackRoll = await rollAndPost(actor, 'Dark Healing — Ranged Attack vs Fortitude', `1d20 + ${attackBonus}`, { totalLabel: 'Attack vs Fortitude', targetDefense: defenseTotal(target, 'fortitude') });
+      let attackTotal; let hit; let damage; let fullDamage;
       const fortitude = defenseTotal(target, 'fortitude');
-      const hit = Number(attackRoll?.total ?? 0) >= fortitude;
+      if (pending) {
+        attackTotal = pending.attackTotal; hit = Number(attackTotal ?? 0) >= fortitude; fullDamage = pending.fullDamage; damage = hit ? fullDamage : Math.floor(fullDamage / 2);
+      } else {
+        const attackBonus = rangedAttackBonus(actor);
+        const attackRoll = await rollAndPost(actor, 'Dark Healing — Ranged Attack vs Fortitude', `1d20 + ${attackBonus}`, { totalLabel: 'Attack vs Fortitude', targetDefense: fortitude });
+        attackTotal = attackRoll?.total ?? null;
+        hit = Number(attackTotal ?? 0) >= fortitude;
+      }
       if (!hit && !hasTalent(actor, 'Improved Dark Healing')) {
-        return postCard(actor, 'Dark Healing', `<p>${esc(actor.name)} spends 1 Force Point and attacks <strong>${esc(target.name)}</strong>.</p><p><strong>Attack:</strong> ${attackRoll?.total ?? '?'} vs Fortitude ${fortitude}; miss. No effect.</p>`, { targetActorId: target.id, hit: false });
+        // A legally resolved miss: the Force Point stays spent (no refund) and no refused operation is recorded.
+        await clearRefusedOp(actor, 'darkHealing');
+        return postCard(actor, 'Dark Healing', `<p>${esc(actor.name)} spends 1 Force Point and attacks <strong>${esc(target.name)}</strong>.</p><p><strong>Attack:</strong> ${attackTotal ?? '?'} vs Fortitude ${fortitude}; miss. No effect.</p>`, { targetActorId: target.id, hit: false });
       }
 
-      const formula = `${sithClassLevel(actor)}d6`;
-      const damageRoll = await rollAndPost(actor, 'Dark Healing — Damage', formula, { totalLabel: 'Force Damage' });
-      const fullDamage = Number(damageRoll?.total ?? 0) || 0;
-      const damage = hit ? fullDamage : Math.floor(fullDamage / 2);
+      if (!pending) {
+        const formula = `${sithClassLevel(actor)}d6`;
+        const damageRoll = await rollAndPost(actor, 'Dark Healing — Damage', formula, { totalLabel: 'Force Damage' });
+        fullDamage = Number(damageRoll?.total ?? 0) || 0;
+        damage = hit ? fullDamage : Math.floor(fullDamage / 2);
+      }
       if (damage > 0) {
         const dealt = await ActorEngine.applyDamage(target, { amount: damage, type: 'force', source: 'Dark Healing', sourceActor: actor, options: { bypassThreshold: false } });
         if (isDamageRefused(dealt)) {
-          // AMEND-28 owner correction: refused damage settles nothing: no healing, and the Force Point is returned (settle callback returns falsy after the card).
-          await postCard(actor, 'Dark Healing', `<p>${esc(actor.name)} attacks <strong>${esc(target.name)}</strong>: ${DAMAGE_REFUSED_TEXT}. No Force damage, no healing, and the Force Point was returned.</p>`, { targetActorId: target.id, hit, damageRefused: true });
+          // Owner transaction policy 2026-12-30: refused damage settles nothing (no healing, no effect), the Force Point and standard action are
+          // returned by settle(), and the attempt keeps its dice so a retry cannot reroll.
+          const rec = await writeRefusedOp(actor, 'darkHealing', { ...(pending ? { id: pending.id, createdAt: pending.createdAt } : {}), targetId: target.id, attackTotal, fullDamage, damage, hit, retries: (pending?.retries ?? 0) + (pending ? 1 : 0) });
+          refusal = { rec, attackTotal, damage, hit };
           return null;
         }
       }
+      await clearRefusedOp(actor, 'darkHealing');
       const healed = await applyHealing(actor, damage);
-      return postCard(actor, hasTalent(actor, 'Improved Dark Healing') ? 'Improved Dark Healing' : 'Dark Healing', `<p>${esc(actor.name)} drains life from <strong>${esc(target.name)}</strong>.</p><p><strong>Attack:</strong> ${attackRoll?.total ?? '?'} vs Fortitude ${fortitude}; ${hit ? 'hit' : 'miss, half damage due to Improved Dark Healing'}.</p><p><strong>Damage:</strong> ${damage}. <strong>Healing applied:</strong> ${healed} HP.</p>`, { targetActorId: target.id, hit, damage, healed });
+      return postCard(actor, hasTalent(actor, 'Improved Dark Healing') ? 'Improved Dark Healing' : 'Dark Healing', `<p>${esc(actor.name)} drains life from <strong>${esc(target.name)}</strong>.</p><p><strong>Attack:</strong> ${attackTotal ?? '?'} vs Fortitude ${fortitude}; ${hit ? 'hit' : 'miss, half damage due to Improved Dark Healing'}.</p><p><strong>Damage:</strong> ${damage}. <strong>Healing applied:</strong> ${healed} HP.</p>`, { targetActorId: target.id, hit, damage, healed, reusedRoll: !!pending });
     });
+    if (!refusal) return settled;
+    const refunded = forcePointRefundConfirmed(actor, fp.receipt);
+    await postCard(actor, 'Dark Healing', `<p>${esc(actor.name)} attacks <strong>${esc(target.name)}</strong> (attack ${refusal.attackTotal ?? '?'}, ${refusal.damage} Force damage rolled): ${DAMAGE_REFUSED_TEXT}. No Force damage, no healing. ${refundWording(refunded)} The rolled values are kept; a retry reuses them.</p>`, { targetActorId: target.id, hit: refusal.hit, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
+    return { refused: true, adjudicationRequired: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null, targetActorId: target.id, attackTotal: refusal.attackTotal, rolledDamage: refusal.damage };
+  }
+
+  /** GM-only: discard an operation held for adjudication (so the actor may make a fresh attempt). Keys: darkHealing, darkHealingField, channelAggression. */
+  static async clearRefusedOperation(actor, key) {
+    if (!game?.user?.isGM) { ui?.notifications?.warn?.('Only a GM may clear an operation held for adjudication.'); return false; }
+    if (!['darkHealing', 'darkHealingField', 'channelAggression'].includes(key)) return false;
+    await clearRefusedOp(actor, key);
+    return true;
   }
 
   static async announceImprovedDarkHealing(actor) {
@@ -372,48 +431,80 @@ export class SithTalentActions {
     const enc = encounterId();
     if (state?.encounterId === enc && state?.used === true) {
       ui?.notifications?.warn?.('Dark Healing Field has already been used this encounter.');
-      return postCard(actor, 'Dark Healing Field', '<p>Dark Healing Field has already been used this encounter.</p>', { used: true, encounterId: enc });
+      return postCard(actor, 'Dark Healing Field', '<p>Dark Healing Field has already been used this encounter.</p>', { used: true, encounterId: enc, pendingAdjudication: Array.isArray(state?.pendingTargets) && state.pendingTargets.length ? state.pendingTargets : undefined });
     }
     const targets = selectedTargetActors().slice(0, 3);
     if (!targets.length) {
       ui?.notifications?.warn?.('Dark Healing Field requires one to three targeted creatures.');
       return null;
     }
+    // An all-targets-refused attempt keeps its dice; the retry must name the same targets and reuses the check and every damage roll.
+    const pending = readRefusedOp(actor, 'darkHealingField');
+    if (pending) {
+      const same = Array.isArray(pending.rows) && pending.rows.length === targets.length && targets.every(t => pending.rows.some(r => r.targetId === t.id));
+      if (!same) {
+        ui?.notifications?.warn?.('Dark Healing Field: an earlier attempt is held for GM adjudication against other targets. Resolve it (or have the GM clear it) first.');
+        return null;
+      }
+    }
     const fp = await beginContractedForcePoint(actor, "sith:Dark Healing Field", {}, { label: "Dark Healing Field" });
     if (!fp.ok) return null;
-    return fp.settle(async () => {
+    let refusal = null;
+    const settled = await fp.settle(async () => {
 
       const sithLevel = sithClassLevel(actor);
       // Skill Engine cutover (stage 4): the Use the Force check is a canonical skill check (rollSkill posts its card). A blocked
       // check returns null, so the Force Point is returned and nothing is applied.
-      const checkRoll = await rollTalentSkill(actor, 'useTheForce', 'Dark Healing Field');
-      if (!checkRoll) return null;
-      const checkTotal = Number(checkRoll?.total ?? 0) || 0;
+      let checkTotal;
+      if (pending) checkTotal = Number(pending.checkTotal ?? 0) || 0;
+      else {
+        const checkRoll = await rollTalentSkill(actor, 'useTheForce', 'Dark Healing Field');
+        if (!checkRoll) return null;
+        checkTotal = Number(checkRoll?.total ?? 0) || 0;
+      }
       const rows = [];
+      const resolved = [];
+      const refusedRows = [];
       let totalDamage = 0;
       for (const target of targets) {
-        const damageRoll = await RollEngine.safeRoll(`${sithLevel}d6`, actor?.getRollData?.() ?? {}, { actor, domain: 'sith-talent.dark-healing-field.damage' });
         const fortitude = defenseTotal(target, 'fortitude');
         const hit = checkTotal >= fortitude;
-        const damage = hit ? Number(damageRoll?.total ?? 0) : Math.floor(Number(damageRoll?.total ?? 0) / 2);
+        let fullDamage;
+        const prior = pending?.rows?.find(r => r.targetId === target.id);
+        if (prior) fullDamage = Number(prior.fullDamage) || 0;
+        else {
+          const damageRoll = await RollEngine.safeRoll(`${sithLevel}d6`, actor?.getRollData?.() ?? {}, { actor, domain: 'sith-talent.dark-healing-field.damage' });
+          fullDamage = Number(damageRoll?.total ?? 0);
+        }
+        const damage = hit ? fullDamage : Math.floor(fullDamage / 2);
         const dealt = damage > 0 ? await ActorEngine.applyDamage(target, { amount: damage, type: 'force', source: 'Dark Healing Field', sourceActor: actor, options: { bypassThreshold: false } }) : null;
         if (isDamageRefused(dealt)) {
-          // AMEND-28 owner correction: refused damage contributes no drain and no healing.
+          // Owner transaction policy: refused damage contributes no drain and no healing, and stays pending with its rolled value.
+          refusedRows.push({ targetId: target.id, targetName: target.name, fullDamage, damage, hit });
           rows.push(`<li><strong>${esc(target.name)}</strong>: UTF ${checkTotal || '?'} vs Fortitude ${fortitude}; ${hit ? 'hit' : 'miss, half damage'}; ${damage} rolled; ${DAMAGE_REFUSED_TEXT}.</li>`);
           continue;
         }
+        resolved.push(target.id);
         totalDamage += damage;
         rows.push(`<li><strong>${esc(target.name)}</strong>: UTF ${checkTotal || '?'} vs Fortitude ${fortitude}; ${hit ? 'hit' : 'miss, half damage'}; ${damage} Force damage.</li>`);
       }
-      if (targets.length > 0 && rows.length === targets.length && rows.every(r => r.includes(DAMAGE_REFUSED_TEXT))) {
-        // AMEND-28 owner correction: every target refused: nothing settles (no use recorded, no healing); the Force Point is returned.
-        await postCard(actor, 'Dark Healing Field', `<p>${esc(actor.name)}: ${DAMAGE_REFUSED_TEXT} for every target.</p><ul>${rows.join('')}</ul><p>No use was recorded, no healing was applied, and the Force Point was returned.</p>`, { targetCount: targets.length, damageRefused: true });
+      if (targets.length > 0 && resolved.length === 0 && refusedRows.length === targets.length) {
+        // Every target refused: nothing is legally resolved, so nothing settles (no use recorded, no healing) and the Force Point is returned.
+        const rec = await writeRefusedOp(actor, 'darkHealingField', { ...(pending ? { id: pending.id, createdAt: pending.createdAt } : {}), checkTotal, rows: refusedRows, retries: (pending?.retries ?? 0) + (pending ? 1 : 0) });
+        refusal = { rec, rows, targetCount: targets.length };
         return null;
       }
+      await clearRefusedOp(actor, 'darkHealingField');
       const healed = await applyHealing(actor, Math.floor(totalDamage / 2));
-      await ActorEngine.updateActorFlags(actor, NS, 'encounterUses.darkHealingField', { encounterId: enc, used: true, targetCount: targets.length, totalDamage, healed, usedAt: Date.now() }, { recalc: false });
-      return postCard(actor, 'Dark Healing Field', `<p>${esc(actor.name)} drains life energy from up to three creatures.</p><ul>${rows.join('')}</ul><p><strong>Total damage:</strong> ${totalDamage}. <strong>Healing applied:</strong> ${healed} HP.</p>`, { targetCount: targets.length, totalDamage, healed });
+      // Partial refusal (DARK-HEALING-FIELD-PARTIAL-REFUSAL-001, deferred): resolved targets stay resolved (no refund); each refused target is
+      // listed with its rolled value for the GM. No automatic late resolution, healing or second use is invented.
+      await ActorEngine.updateActorFlags(actor, NS, 'encounterUses.darkHealingField', { encounterId: enc, used: true, targetCount: targets.length, totalDamage, healed, usedAt: Date.now(), ...(refusedRows.length ? { pendingTargets: refusedRows } : {}) }, { recalc: false });
+      return postCard(actor, 'Dark Healing Field', `<p>${esc(actor.name)} drains life energy from up to three creatures.</p><ul>${rows.join('')}</ul><p><strong>Total damage:</strong> ${totalDamage}. <strong>Healing applied:</strong> ${healed} HP.</p>${refusedRows.length ? `<p>${refusedRows.length} target(s) await GM adjudication; their rolled damage is recorded and will not be rerolled. The Force Point stays spent because other targets resolved.</p>` : ''}`, { targetCount: targets.length, totalDamage, healed, ...(refusedRows.length ? { pendingAdjudication: refusedRows, forcePointRefunded: false } : {}) });
     });
+    if (!refusal) return settled;
+    const refunded = forcePointRefundConfirmed(actor, fp.receipt);
+    await postCard(actor, 'Dark Healing Field', `<p>${esc(actor.name)}: ${DAMAGE_REFUSED_TEXT} for every target.</p><ul>${refusal.rows.join('')}</ul><p>No use was recorded and no healing was applied. ${refundWording(refunded)} The rolled values are kept; a retry against the same targets reuses them.</p>`, { targetCount: refusal.targetCount, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
+    return { refused: true, adjudicationRequired: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null, targetCount: refusal.targetCount };
   }
 
   static async announceDarkScourge(actor) {
@@ -610,21 +701,36 @@ export class SithTalentActions {
     if (!hasTalent(actor, 'Channel Aggression')) return postCard(actor, 'Channel Aggression', '<p>This actor does not have Channel Aggression.</p>');
     const target = await chooseTargetActor('Channel Aggression', 'flanked or no-Dex target');
     if (!target) return null;
+    const pending = readRefusedOp(actor, 'channelAggression');
+    if (pending && pending.targetId !== target.id) {
+      ui?.notifications?.warn?.('Channel Aggression: an earlier use is held for GM adjudication against another target. Resolve it (or have the GM clear it) first.');
+      return null;
+    }
     const fp = await beginContractedForcePoint(actor, "sith:Channel Aggression", {}, { label: "Channel Aggression" });
     if (!fp.ok) return null;
-    return fp.settle(async () => {
+    let refusal = null;
+    const settled = await fp.settle(async () => {
       const dice = Math.min(10, Math.max(1, darkSideDevoteeLevel(actor)));
-      const roll = await RollEngine.safeRoll(`${dice}d6`, actor?.getRollData?.() ?? {}, { actor, domain: 'sith-talent.channel-aggression' });
-      const damage = Number(roll?.total ?? 0) || 0;
+      let roll = null; let damage;
+      if (pending) damage = Number(pending.damage) || 0;
+      else {
+        roll = await RollEngine.safeRoll(`${dice}d6`, actor?.getRollData?.() ?? {}, { actor, domain: 'sith-talent.channel-aggression' });
+        damage = Number(roll?.total ?? 0) || 0;
+      }
       const dealt = damage > 0 ? await ActorEngine.applyDamage(target, { amount: damage, type: 'force', source: 'Channel Aggression', sourceActor: actor, options: { bypassThreshold: false } }) : null;
       if (isDamageRefused(dealt)) {
-        // AMEND-28 owner correction: nothing settles; the Force Point is returned.
-        await postCard(actor, 'Channel Aggression', `<p>${esc(actor.name)} rolled ${damage} bonus damage against <strong>${esc(target.name)}</strong>: ${DAMAGE_REFUSED_TEXT}. The Force Point was returned.</p>`, { targetActorId: target.id, damageRefused: true });
+        const rec = await writeRefusedOp(actor, 'channelAggression', { ...(pending ? { id: pending.id, createdAt: pending.createdAt } : {}), targetId: target.id, damage, dice, retries: (pending?.retries ?? 0) + (pending ? 1 : 0) });
+        refusal = { rec, damage };
         return null;
       }
-      await SWSEChat.postRoll({ actor, roll, flavor: 'Channel Aggression — Bonus Damage', context: { category: 'talent', type: 'dark-side-devotee-talent', itemName: 'Channel Aggression', totalLabel: 'Bonus Damage' } });
-      return postCard(actor, 'Channel Aggression', `<p>${esc(actor.name)} spends 1 Force Point as a Free Action after a qualifying successful attack against <strong>${esc(target.name)}</strong>.</p><p><strong>Bonus damage:</strong> ${damage} (${dice}d6), applied as Force damage.</p><p>GM/player must verify the target was flanked or denied Dexterity bonus to Reflex Defense.</p>`, { targetActorId: target.id, damage, dice, forcePointSpent: true });
+      await clearRefusedOp(actor, 'channelAggression');
+      if (roll) await SWSEChat.postRoll({ actor, roll, flavor: 'Channel Aggression — Bonus Damage', context: { category: 'talent', type: 'dark-side-devotee-talent', itemName: 'Channel Aggression', totalLabel: 'Bonus Damage' } });
+      return postCard(actor, 'Channel Aggression', `<p>${esc(actor.name)} spends 1 Force Point as a Free Action after a qualifying successful attack against <strong>${esc(target.name)}</strong>.</p><p><strong>Bonus damage:</strong> ${damage} (${dice}d6), applied as Force damage.</p><p>GM/player must verify the target was flanked or denied Dexterity bonus to Reflex Defense.</p>`, { targetActorId: target.id, damage, dice, forcePointSpent: true, reusedRoll: !!pending });
     });
+    if (!refusal) return settled;
+    const refunded = forcePointRefundConfirmed(actor, fp.receipt);
+    await postCard(actor, 'Channel Aggression', `<p>${esc(actor.name)} rolled ${refusal.damage} bonus damage against <strong>${esc(target.name)}</strong>: ${DAMAGE_REFUSED_TEXT}. ${refundWording(refunded)} The rolled damage is kept; a retry reuses it.</p>`, { targetActorId: target.id, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
+    return { refused: true, adjudicationRequired: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null, targetActorId: target.id, rolledDamage: refusal.damage };
   }
 
   static async promptChannelAnger(actor) {
@@ -807,21 +913,25 @@ export class SithTalentActions {
         if (!active.length) return;
         let total = 0;
         const rows = [];
-        const refusedEntries = new Set();
+        const retained = new Map();
         for (const entry of active) {
-          const roll = await RollEngine.safeRoll('2d6', actor?.getRollData?.() ?? {}, { actor, domain: 'sith-talent.affliction' });
-          const damage = Number(roll?.total ?? 0) || 0;
+          // A refused entry keeps its rolled 2d6 (owner transaction policy req 4/5): the next trigger reuses it instead of rolling again.
+          let damage = Number.isFinite(Number(entry.rolledDamage)) && entry.rolledDamage !== null && entry.rolledDamage !== undefined ? Number(entry.rolledDamage) : null;
+          if (damage === null) {
+            const roll = await RollEngine.safeRoll('2d6', actor?.getRollData?.() ?? {}, { actor, domain: 'sith-talent.affliction' });
+            damage = Number(roll?.total ?? 0) || 0;
+          }
           const dealt = await ActorEngine.applyDamage(actor, { amount: damage, type: 'force', source: 'Affliction', sourceActor: game?.actors?.get?.(entry.sourceActorId) ?? null, options: { bypassThreshold: false } });
           if (isDamageRefused(dealt)) {
-            // AMEND-28 owner correction: refused damage settles nothing; the affliction stays pending for the GM.
-            refusedEntries.add(entry);
-            rows.push(`<li>${damage} rolled from ${esc(entry.sourceActorName || 'Affliction')}: ${DAMAGE_REFUSED_TEXT}; the affliction stays pending.</li>`);
+            // Refused damage settles nothing; the affliction keeps its identity and rolled value for the GM.
+            retained.set(entry, { ...entry, rolledDamage: damage, refusedCount: (Number(entry.refusedCount) || 0) + 1 });
+            rows.push(`<li>${damage} rolled from ${esc(entry.sourceActorName || 'Affliction')}: ${DAMAGE_REFUSED_TEXT}; the affliction stays pending with this roll.</li>`);
             continue;
           }
           total += damage;
           rows.push(`<li>${damage} Force damage from ${esc(entry.sourceActorName || 'Affliction')}</li>`);
         }
-        if (refusedEntries.size) await ActorEngine.updateActorFlags(actor, NS, 'pendingAfflictions', afflictions.filter(entry => !active.includes(entry) || refusedEntries.has(entry)), { recalc: false });
+        if (retained.size) await ActorEngine.updateActorFlags(actor, NS, 'pendingAfflictions', afflictions.filter(entry => !active.includes(entry) || retained.has(entry)).map(entry => retained.get(entry) ?? entry), { recalc: false });
         else await ActorEngine.unsetActorFlag(actor, NS, 'pendingAfflictions', { recalc: false });
         await postCard(actor, 'Affliction', `<p>${esc(actor.name)} suffers Affliction damage at the beginning of their turn, before taking actions.</p><ul>${rows.join('')}</ul><p><strong>Total:</strong> ${total} Force damage.</p>`, { targetActorId: actor.id, totalDamage: total });
       } catch (err) {
