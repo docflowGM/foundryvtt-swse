@@ -676,3 +676,11 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 **Callers migrated (unprotected).** `scripts/sheets/v2/vehicle-sheet/vehicle-rule-controls.js` (reads the result and notifies `message` on a refusal), `scripts/sheets/v2/vehicle-actor-sheet.js` (run table returns a `MISSING_TARGET` refusal instead of a bare falsy value).
 
 **Evidence.** `tests/vehicle-authority-feedback-fc030.test.mjs` (failing first; includes the endTurn/crewActed parity regression; all pass), `tests/vehicle-authority-result-callers-fc030.test.mjs` (caller registry; fails if a caller treats a result as boolean/null or discards it), `tests/vehicle-optional-rules-isolation.test.mjs`, `tests/vehicle-rule-controls-fc030.test.mjs`. OFFLINE VERIFIED, LIVE VALIDATION PENDING; no FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-36 — unresolved size is never an invented size term (FC-028/FC-144 part 2, PENDING FINAL REVIEW)
+
+**Authority.** The project owner required the remaining invented size modifiers to be eliminated (2026-12-29). Design route A was selected by the coordinator and may be changed by the owner at review. Text and evidence: `docs/audits/proposed-p5c-ratchet-amendment-36.md`.
+
+**Protected files changed (thirteen).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/threshold-engine.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/CombatEngine.js`, `scripts/engine/combat/weapon-control-effects.js`, `scripts/combat/rolls/attacks.js`, `scripts/combat/rolls/enhanced-rolls.js`, `scripts/combat/utils/combat-utils.js`, `scripts/combat/systems/enhanced-combat-system.js`, `scripts/combat/systems/grappling-system.js`, `scripts/rolls/roll-config.js`, `scripts/actors/derived/defense-calculator.js`, `scripts/actors/derived/derived-calculator.js`: sizeUnresolved markers on Reflex, damage threshold and grapple; no defense value or verdict (GM adjudication) for an attack against an incomplete Reflex; the Grapple bonus is refused when incomplete; no Medium reach or Medium default size.
+
+**Evidence.** `tests/droid-size-amend-d-derived-sizes.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED until the follow-up covering `CombatEngine` and the legacy attack paths.

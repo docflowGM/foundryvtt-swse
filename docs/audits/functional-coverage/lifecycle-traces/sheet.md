@@ -220,7 +220,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 31 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 33 test files run its authority, 3 only read its source |
 | Still open | Live check |
 | Findings | none |
 
@@ -260,7 +260,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 2 test files run its authority, 4 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 2 test files run its authority, 5 only read its source |
 | Still open | Minimize does nothing. Size on opening needs a live look. |
 | Findings | FC-092 |
 
@@ -280,6 +280,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 24 test files run its authority, 19 only read its source |
+| Evidence | Level 3, INTEGRATION. 24 test files run its authority, 20 only read its source |
 | Still open | Live check |
 | Findings | none |

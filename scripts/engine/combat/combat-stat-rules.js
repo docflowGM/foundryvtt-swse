@@ -5,6 +5,7 @@
  * the rules that are shared by derived stats, roll previews, and damage rolls.
  */
 
+import { resolveActorRecordedSize } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-rules.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 import { getHalfHeroicLevel } from "/systems/foundryvtt-swse/scripts/actors/derived/level-split.js";
@@ -91,38 +92,39 @@ export function normalizeCombatSize(size) {
  * P5C-RATCHET-AMEND-31 (FC-028/FC-144): the ONE strict size reader for operations that depend on a creature's size.
  * Returns one of the nine published sizes, or null when the actor has no recorded size. It never defaults to Medium and never
  * substitutes a zero modifier: an operation that needs the size must refuse (or hand the decision to the GM) when this is null.
- * getActorCombatSize below keeps its numeric-display contract for derived-stat arithmetic (see docs/audits/proposed-p5c-ratchet-amendment-32.md).
+ * The numeric helpers below (Reflex, damage threshold, grapple) call this reader. AMEND-36: when it returns null they contribute 0 to the
+ * published total AND the caller must treat the result as INCOMPLETE (isActorSizeUnresolved) -- never as a finished total.
  */
 export function resolveActorSizeOrNull(actor) {
-  const sys = actor?.system ?? {};
-  for (const candidate of [sys.size, actor?.size, sys.traits?.size, sys.droidSystems?.size, sys.droidSize]) {
-    const raw = String(candidate ?? '').toLowerCase().trim();
-    if (!raw) continue;
-    if (SIZE_ORDER.includes(raw)) return raw;
-    // 'Medium (creature)' style labels: only an unambiguous published size name counts
-    const hit = SIZE_ORDER.filter((size) => raw.includes(size));
-    if (hit.length === 1) return hit[0];
-  }
-  return null;
+  return resolveActorRecordedSize(actor);
 }
 
+/** AMEND-36: the actor's recorded size, or null. Never Medium. (Reads every recorded size field, including droidSystems.size.) */
 export function getActorCombatSize(actor) {
-  return normalizeCombatSize(actor?.system?.size ?? actor?.size ?? actor?.system?.traits?.size ?? 'medium');
+  return resolveActorSizeOrNull(actor);
+}
+
+/** AMEND-36: true when the actor has no recorded size, so its size-derived numbers are incomplete. */
+export function isActorSizeUnresolved(actor) {
+  return resolveActorSizeOrNull(actor) === null;
+}
+
+function sizeTerm(table, actorOrSize) {
+  const size = typeof actorOrSize === 'string' ? resolveActorSizeOrNull({ system: { size: actorOrSize } }) : resolveActorSizeOrNull(actorOrSize);
+  // No recorded size: the size term is absent (0), NOT a published +0. Callers must check isActorSizeUnresolved and present the total as incomplete.
+  return size === null ? 0 : (table[size] ?? 0);
 }
 
 export function getReflexSizeModifier(actorOrSize) {
-  const size = typeof actorOrSize === 'string' ? normalizeCombatSize(actorOrSize) : getActorCombatSize(actorOrSize);
-  return REFLEX_SIZE_MODIFIERS[size] ?? 0;
+  return sizeTerm(REFLEX_SIZE_MODIFIERS, actorOrSize);
 }
 
 export function getDamageThresholdSizeBonus(actorOrSize) {
-  const size = typeof actorOrSize === 'string' ? normalizeCombatSize(actorOrSize) : getActorCombatSize(actorOrSize);
-  return DAMAGE_THRESHOLD_SIZE_BONUSES[size] ?? 0;
+  return sizeTerm(DAMAGE_THRESHOLD_SIZE_BONUSES, actorOrSize);
 }
 
 export function getGrappleSizeModifier(actorOrSize) {
-  const size = typeof actorOrSize === 'string' ? normalizeCombatSize(actorOrSize) : getActorCombatSize(actorOrSize);
-  return GRAPPLE_SIZE_MODIFIERS[size] ?? 0;
+  return sizeTerm(GRAPPLE_SIZE_MODIFIERS, actorOrSize);
 }
 
 /**
@@ -223,12 +225,14 @@ function canonicalKind(weapon, tokens, opts = {}) {
   const shape = shapeOfWeapon(weapon);
   if (shape.source === 'legacy') return null;
   if (shape.source !== 'canonical') return false;
-  return descriptorMatchesAny(shape.descriptor, tokens, { wielderSize: 'medium', ...opts });
+  // AMEND-36: only the 'light' test depends on the wielder's size; the caller supplies it (opts.wielderSize). No size is ever assumed here: a missing
+  // wielder size leaves the light question unanswered (not light), exactly as AMEND-31 does for the hands path.
+  return descriptorMatchesAny(shape.descriptor, tokens, { ...opts });
 }
 
-export function isLightMeleeWeapon(weapon) {
+export function isLightMeleeWeapon(weapon, wielderSize = null) {
   if (!isMeleeWeapon(weapon)) return false;
-  { const c = canonicalKind(weapon, ['light']); if (c !== null) return c; }
+  { const c = canonicalKind(weapon, ['light'], { wielderSize }); if (c !== null) return c; }
   const system = weapon?.system ?? {};
   if (system.light === true || system.isLight === true || system.properties?.includes?.('light')) return true;
   const text = [
@@ -968,6 +972,6 @@ export function getDamageAbilityContribution(actor, weapon, context = {}) {
   const strMod = SchemaAdapters.getAbilityMod(actor, 'str');
   // Legacy / custom fallback only (a canonical weapon with a known grip is handled above from the wielder's actual hands). Core Rulebook, Damage:
   // a melee weapon wielded two-handed adds DOUBLE the Strength BONUS (positive only), except with a light weapon. This used to be floor(STR x 1.5).
-  if (system.twoHanded === true) return strMod > 0 && !isLightMeleeWeapon(weapon) ? strMod * 2 : strMod;
+  if (system.twoHanded === true) return strMod > 0 && !isLightMeleeWeapon(weapon, resolveActorSizeOrNull(actor)) ? strMod * 2 : strMod;
   return strMod;
 }

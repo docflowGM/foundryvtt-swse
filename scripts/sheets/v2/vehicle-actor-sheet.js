@@ -1,3 +1,4 @@
+import { focusShipyardPanel } from '/systems/foundryvtt-swse/scripts/ui/shell/canonical-shipyard-route.js';
 import { RenderAssertions } from "/systems/foundryvtt-swse/scripts/core/render-assertions.js";
 import { ActorPerfDiagnostics } from "/systems/foundryvtt-swse/scripts/utils/actor-perf-diagnostics.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
@@ -593,23 +594,19 @@ export class SWSEV2VehicleSheet extends SWSEV2ActorSheetBase {
     if (this.actor) bindWeaponActions(root, this.actor, { service: { fireMode: VehicleFireModeService, ammoConfig: VehicleStockAmmoConfigService }, notify: globalThis.ui.notifications, askAmmoConfig: askStockAmmoConfig, openAmmunitionStore: openVehicleAmmunitionStore, logistics: { initialize: (v, o) => VehicleLogisticsService.initialize(v, o), gmConfigureFuel: (v, o) => VehicleLogisticsService.gmConfigureFuel(v, o), gmSetOccupants: (v, o) => VehicleLogisticsService.gmSetOccupants(v, o), gmSetConsumables: (v, o) => VehicleLogisticsService.gmSetConsumables(v, o), consumeFuel: (v, o) => VehicleLogisticsService.consumeFuel(v, o), newFuelEventId: v => VehicleLogisticsService.newFuelEventId(v), fuelEvents: FUEL_EVENTS }, askFuelConfig, askOccupants, askConsumablesRemaining, askFuelEvent, askInterdictionArea, askBatteryCount });
     if (this.actor) bindOperatingActions(root, this.actor, createDefaultOperatingDeps(VehicleOperatingContextService));
 
+    // D3/D12.1: the legacy Customization Bay shipyard lane is retired. The "Shipyard" buttons bring this sheet's own
+    // canonical Shipyard panel (VehicleInstallationService) into view; they never switch to the Bay surface.
     root.querySelectorAll('[data-action="customize-vehicle"]').forEach(btn => {
-      btn.addEventListener('click', async (ev) => {
+      btn.addEventListener('click', (ev) => {
         ev.preventDefault();
         if (!this.actor) return;
-        await this.setSurface('customization', {
-          source: 'vehicle-actor-sheet',
-          bayMode: 'shipyard',
-          mode: 'shipyard',
-          contextMode: 'modifyExisting',
-          targetActorId: this.actor.id
-        });
-        await this.requestSurfaceRender({
-          reason: 'vehicle-actor-sheet-shipyard-launch',
-          surfaceId: 'customization'
-        });
+        if (!focusShipyardPanel(root)) globalThis.ui?.notifications?.warn?.('The Shipyard panel is not available for this vehicle.');
       }, { signal });
     });
+    if (this._swsePendingShipyardFocus) {
+      this._swsePendingShipyardFocus = false;
+      focusShipyardPanel(root);
+    }
   }
 
   /**

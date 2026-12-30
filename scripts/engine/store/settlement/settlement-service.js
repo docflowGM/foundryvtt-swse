@@ -61,7 +61,7 @@ export async function healSettlementPool(actorId, pool, deps = {}) {
 }
 
 /** GM-driven credit contexts that move to the chain when the test gate is on. Player purchase contexts stay on the existing path (players cannot create world documents; WP-41). */
-export const CHAIN_CREDIT_CONTEXTS = Object.freeze(['gm-credit-adjustment', 'store-rollback-reconciliation', 'sheet-credit-adjustment']);
+export const CHAIN_CREDIT_CONTEXTS = Object.freeze(['gm-credit-adjustment', 'store-rollback-reconciliation', 'sheet-credit-adjustment', 'holonet-job-payout']);
 export const chainRequiredForCreditContext = (transactionContext) => CHAIN_CREDIT_CONTEXTS.includes(transactionContext) && settlementChainSettingOn();
 
 const newOpId = (prefix, id) => `${prefix}:${id}:${globalThis.foundry?.utils?.randomID?.(16) ?? Math.random().toString(36).slice(2, 18)}`;
@@ -88,4 +88,20 @@ export async function executeChainedXpAward({ actor, amount, idempotencyKey = nu
   if (r.status === 'DUPLICATE') return { applied: false, duplicate: true, after: r.result?.after ?? null, chained: true };
   globalThis.ui?.notifications?.warn?.(`XP award not applied: ${r.error ?? r.message ?? r.status}`);
   return null;
+}
+
+/**
+ * Read-only: every settlement operation record that links to a job, read back from the persisted journal (never from a handler's return value). GM only: the journal
+ * documents are ownership NONE, so a player gets an empty list. No writes.
+ */
+export function readJobSettlementEvidence(jobId, deps = {}) {
+  const user = deps.user?.() ?? globalThis.game?.user;
+  if (user?.isGM !== true || !jobId) return [];
+  const docs = deps.journal?.() ?? globalThis.game?.journal?.contents ?? [];
+  const out = [];
+  for (const doc of docs) {
+    const rec = doc?.flags?.['foundryvtt-swse']?.settlement;
+    if (rec?.type === 'op' && rec.linksTo?.jobId === jobId) out.push({ operationId: rec.operationId, state: rec.state, kind: rec.kind, actorId: rec.actorId, pool: rec.pool, result: rec.result ?? null, linksTo: rec.linksTo, reason: rec.reason ?? '', requester: rec.requester ?? null });
+  }
+  return out;
 }
