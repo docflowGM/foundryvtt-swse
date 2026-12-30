@@ -23,6 +23,7 @@ import { normalizeAvailabilityText } from '/systems/foundryvtt-swse/scripts/apps
 import { StoreSurfaceService } from '/systems/foundryvtt-swse/scripts/ui/shell/StoreSurfaceService.js';
 import { openStoreForActor } from '/systems/foundryvtt-swse/scripts/ui/shell/store-launcher.js';
 import { bindVehicleAmmoSurface } from '/systems/foundryvtt-swse/scripts/ui/shell/store-vehicle-ammo-surface.js';
+import { bindStoreRailSplitter } from '/systems/foundryvtt-swse/scripts/ui/shell/store-rail-splitter.js';
 import { initRendarrStoreSplash } from '/systems/foundryvtt-swse/scripts/apps/store/store-splash.js';
 
 function cartEntryCount(cart = {}) {
@@ -59,6 +60,7 @@ export class StoreSurfaceController {
     if (this._attachSplash(root, signal)) return;
 
     this._hydrateControls(root);
+    bindStoreRailSplitter(root, signal);
     this._attachScrollBridge(root, signal);
 
     // Vehicle ammunition / fuel / supplies view: the same purchase workflow, hosted by this surface.
