@@ -1,43 +1,62 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `2e1c094a24a124c9…` → `ecdad634a5034abd…`
+Previous source tree `ecdad634a5034abd…` → `536ae74d1221c00a…`
 
 | Change | Count |
 |---|---:|
-| Files added | 1 |
+| Files added | 3 |
 | Files removed | 0 |
-| Files modified | 8 |
+| Files modified | 17 |
 | Possible moves (identical content) | 0 |
-| Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 7 / 1 |
-| Doctor findings new / resolved | 0 / 0 |
+| Directories added / removed | 1 / 0 |
+| Dependency edges added / removed | 11 / 0 |
+| Doctor findings new / resolved | 1 / 0 |
 
 ## Files added
 
-- `tests/aid-another-attack-declared-input.test.mjs`
+- `scripts/engine/actions/aid-another/aid-another-binding.js`
+- `scripts/engine/actions/aid-another/aid-another-records.js`
+- `tests/amend-44-aid-another-binding.test.mjs`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/feat-mechanical-matrix.json`
+- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
 - `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
+- `docs/audits/feat-normalization-semantic-reconciliation.md`
+- `docs/audits/functional-coverage/functional-matrix.md`
+- `docs/audits/functional-coverage/functional-registry.json`
+- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
+- `docs/audits/functional-coverage/lifecycle-traces/progression.md`
+- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
+- `docs/audits/h1-module-disposition-review.md`
 - `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
 - `docs/audits/skill-check-caller-census.md`
 - `docs/audits/swse-rules-decisions-pending.md`
+- `scripts/combat/rolls/attacks.js`
 - `scripts/engine/combat/combat-roll-math.js`
+- `tests/aid-another-attack-declared-input.test.mjs`
 - `tests/phase-5c-ratchet-protected-contracts.test.mjs`
+
+## Directories added
+
+- `scripts/engine/actions/aid-another/`
 
 ## Dependency edges added
 
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> data/talent-granted-abilities.json [source-string-reference]`
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/swse-rules-decisions-pending.md [source-string-reference]`
-- `scripts/engine/combat/combat-roll-math.js -> scripts/engine/skills/skill-feat-resolver.js [import:static]`
-- `tests/aid-another-attack-declared-input.test.mjs -> scripts/engine/skills/skill-feat-resolver.js [import:dynamic]`
-- `tests/aid-another-attack-declared-input.test.mjs -> scripts/engine/skills/skill-feat-resolver.js [test-import]`
-- `tests/aid-another-attack-declared-input.test.mjs -> tests/helpers/feat-v2-probes.mjs [import:static]`
-- `tests/aid-another-attack-declared-input.test.mjs -> tests/helpers/feat-v2-probes.mjs [test-import]`
+- `scripts/combat/rolls/attacks.js -> scripts/engine/actions/aid-another/aid-another-binding.js [import:static]`
+- `scripts/engine/actions/aid-another/aid-another-binding.js -> scripts/engine/actions/aid-another/aid-another-records.js [import:static]`
+- `scripts/engine/actions/aid-another/aid-another-binding.js -> scripts/engine/combat/attack-outcome-resolver.js [import:static]`
+- `scripts/engine/actions/aid-another/aid-another-binding.js -> scripts/governance/actor-engine/actor-engine.js [import:static]`
+- `scripts/engine/combat/combat-roll-math.js -> scripts/engine/actions/aid-another/aid-another-records.js [import:static]`
+- `tests/amend-44-aid-another-binding.test.mjs -> scripts/engine/actions/aid-another/aid-another-binding.js [import:dynamic]`
+- `tests/amend-44-aid-another-binding.test.mjs -> scripts/engine/actions/aid-another/aid-another-binding.js [test-import]`
+- `tests/amend-44-aid-another-binding.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
+- `tests/amend-44-aid-another-binding.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
+- `tests/amend-44-aid-another-binding.test.mjs -> tests/helpers/feat-v2-probes.mjs [import:static]`
+- `tests/amend-44-aid-another-binding.test.mjs -> tests/helpers/feat-v2-probes.mjs [test-import]`
 
-## Dependency edges removed
+## New Doctor findings
 
-- `docs/audits/prestige-cross-class-talent-tree-access-source-audit-2026-11-15.md -> docs/audits/swse-rules-decisions-pending.md [source-string-reference]`
+- `UNUSED_EXPORT_CANDIDATE scripts/engine/actions/aid-another/aid-another-binding.js`
 
