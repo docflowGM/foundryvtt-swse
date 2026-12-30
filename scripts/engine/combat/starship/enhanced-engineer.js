@@ -222,14 +222,11 @@ export class EnhancedEngineer {
    * @param {Actor} vehicle
    * @param {string} boostSystem - System to increase
    * @param {string} reduceSystem - System to decrease
-   * @returns {Promise<object>} the `allocatePower` result, or a `refused` result (RULE_OFF, SAME_SYSTEM, UNKNOWN_SYSTEM, AT_MINIMUM, AT_MAXIMUM)
+   * @returns {Promise<object>} the `allocatePower` result, or a `refused` result (RULE_OFF, SAME_SYSTEM, AT_MINIMUM, AT_MAXIMUM)
    */
   static async reroutePower(vehicle, boostSystem, reduceSystem) {
     if (!this.enabled) return refuse('RULE_OFF', 'The Enhanced Engineer house rule is off.');
     if (boostSystem === reduceSystem) return refuse('SAME_SYSTEM', 'Choose two different systems to reroute power between.');
-    if (!this.SYSTEMS.includes(boostSystem) || !this.SYSTEMS.includes(reduceSystem)) {
-      return refuse('UNKNOWN_SYSTEM', `Unknown power system: ${!this.SYSTEMS.includes(boostSystem) ? boostSystem : reduceSystem}`);
-    }
 
     const current = this.getPowerAllocation(vehicle);
 

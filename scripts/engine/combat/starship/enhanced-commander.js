@@ -210,11 +210,7 @@ export class EnhancedCommander {
   static async battleAnalysis(vehicle, target, commander, tacticsCheck) {
     if (!this.enabled) return { success: false, info: null };
 
-    const issued = await this.issueOrder(vehicle, this.ORDERS.BATTLE_ANALYSIS, commander);
-    if (!issued?.ok) {
-      // The order was refused: nothing was declared, so no target data is revealed and no card is posted.
-      return { success: false, ok: false, status: 'refused', reason: issued?.reason ?? 'REFUSED', message: issued?.message ?? 'The order could not be issued.', info: null };
-    }
+    await this.issueOrder(vehicle, this.ORDERS.BATTLE_ANALYSIS, commander);
 
     const dc = 15;
     if (tacticsCheck < dc) {

@@ -200,12 +200,10 @@ export class SubsystemEngine {
    * @param {Actor} vehicle
    * @param {string} subsystem
    * @returns {Promise<object>} `{ ok:true, status:'resolved', oldTier, newTier }` or `{ ok:false, status:'refused', reason, message }`.
-   *   Refusal reasons: NOT_A_VEHICLE, RULE_OFF, UNKNOWN_SUBSYSTEM, DESTROYED_NEEDS_DRYDOCK, NOTHING_TO_REPAIR. A refusal writes and posts nothing.
+   *   Refusal reasons: NOT_A_VEHICLE, DESTROYED_NEEDS_DRYDOCK, NOTHING_TO_REPAIR. A refusal writes and posts nothing.
    */
   static async repairSubsystem(vehicle, subsystem) {
     if (!vehicle || vehicle.type !== 'vehicle') return refuse('NOT_A_VEHICLE', 'Subsystem repair needs a vehicle.');
-    if (!this.enabled) return refuse('RULE_OFF', 'The Enhanced Subsystem (SWES) house rule is off.');
-    if (!this.SUBSYSTEMS.includes(subsystem)) return refuse('UNKNOWN_SUBSYSTEM', `Unknown subsystem: ${subsystem}`);
 
     const currentTier = this.getSubsystemTier(vehicle, subsystem);
 

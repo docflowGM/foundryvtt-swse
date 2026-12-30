@@ -184,11 +184,7 @@ export class EnhancedPilot {
   static async attemptTrickManeuver(vehicle, targetVehicle, pilotCheck, targetPilotCheck) {
     if (!this.enabled) return { success: false, message: 'Enhanced Pilot not enabled.' };
 
-    const declared = await this.setManeuver(vehicle, this.MANEUVERS.TRICK);
-    if (!declared?.ok) {
-      // The maneuver was refused: nothing was declared, so no success or failure card is posted.
-      return { success: false, ok: false, status: 'refused', reason: declared?.reason ?? 'REFUSED', message: declared?.message ?? 'The trick maneuver could not be declared.' };
-    }
+    await this.setManeuver(vehicle, this.MANEUVERS.TRICK);
 
     if (pilotCheck > targetPilotCheck) {
       const msg = `Trick Maneuver succeeds! ${vehicle.name} (${pilotCheck}) outmaneuvers ${targetVehicle.name} (${targetPilotCheck}). Target is flat-footed until end of next turn.`;

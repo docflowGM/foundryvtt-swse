@@ -54,18 +54,25 @@ const check = (label, ok, detail = '') => { if (!ok) failures++; console.log(`${
   check('R1 repair of an undamaged subsystem: ok:false NOTHING_TO_REPAIR, no card, no write', isFail(r1, 'NOTHING_TO_REPAIR') && quiet(), `r=${JSON.stringify(r1)} chat=${chat.length} writes=${writes.length}`);
   reset(); const r2 = await SubsystemEngine.repairSubsystem(vehicle({ subsystems: { engines: 'destroyed' } }), 'engines');
   check('R2 repair of a destroyed subsystem: ok:false DESTROYED_NEEDS_DRYDOCK, no card, no write', isFail(r2, 'DESTROYED_NEEDS_DRYDOCK') && quiet(), `r=${JSON.stringify(r2)}`);
+  // Unchanged from origin/main: the authority does not gate repair on the rule flag (the sheet binder does); AMEND-34 adds no new refusal.
   reset(); setRules(false);
   const r3 = await SubsystemEngine.repairSubsystem(vehicle({ subsystems: { engines: 'damaged' } }), 'engines');
-  check('R3 with the house rule off the AUTHORITY itself refuses (RULE_OFF); it does not rely on the sheet gate', isFail(r3, 'RULE_OFF') && quiet(), `r=${JSON.stringify(r3)} writes=${JSON.stringify(writes)}`);
+  check('R3 repairSubsystem keeps main behavior with the rule off (no new RULE_OFF refusal): repairs and reports ok:true', r3?.ok === true && writes.length === 1, `r=${JSON.stringify(r3)} writes=${JSON.stringify(writes)}`);
   setRules(true, ['subsystemRepairCostEnabled']);
 }
 // ---- R4..R5 VehicleTurnController
 {
   const last = VehicleTurnController.PHASES.length - 1;
   const done = () => vehicle({ turnState: { currentPhase: 'cleanup', phaseIndex: last, completedPhases: [], crewActed: {} } });
-  reset(); const r4 = await VehicleTurnController.advancePhase(done());
-  check('R4a advancing a finished turn: ok:false TURN_COMPLETE', isFail(r4, 'TURN_COMPLETE'), `r=${JSON.stringify(r4)}`);
-  check('R4b ...and it neither rewrites turnState nor posts a success card (no repeated write on every press)', quiet(), `writes=${JSON.stringify(writes)} chat=${chat.length}`);
+  const staleCrew = () => vehicle({ turnState: { currentPhase: 'cleanup', phaseIndex: last, completedPhases: [], crewActed: { pilot: true, gunner: true } } });
+  let captured = null; const realUpdate = ActorEngine.updateActor;
+  ActorEngine.updateActor = async (_a, data) => { writes.push(Object.keys(data ?? {})); captured = data; };
+  reset(); const r4 = await VehicleTurnController.advancePhase(staleCrew());
+  ActorEngine.updateActor = realUpdate;
+  check('R4a advancing past the last phase runs endTurn exactly as on main: turnState is rewritten with crewActed cleared', captured?.['system.turnState']?.crewActed && Object.keys(captured['system.turnState'].crewActed).length === 0 && captured['system.turnState'].currentPhase === 'cleanup' && captured['system.turnState'].phaseIndex === last, `captured=${JSON.stringify(captured)}`);
+  check('R4b ...and the structured result truthfully reports the turn ended (ok:true, phase:null, turnEnded:true), never TURN_COMPLETE', r4?.ok === true && r4.status === 'resolved' && r4.phase === null && r4.turnEnded === true && r4.reason !== 'TURN_COMPLETE', `r=${JSON.stringify(r4)}`);
+  reset(); const r4c = await VehicleTurnController.advancePhase(staleCrew());
+  check('R4c a second advance behaves like main (endTurn again, no TURN_COMPLETE refusal exists on main)', r4c?.ok === true && r4c.turnEnded === true && writes.length === 1, `r=${JSON.stringify(r4c)} writes=${writes.length}`);
   reset(); setRules(false);
   const r5a = await VehicleTurnController.advancePhase(vehicle()); const r5b = await VehicleTurnController.startTurn(vehicle());
   check('R5 with the rule off, advancePhase and startTurn refuse with RULE_OFF', isFail(r5a, 'RULE_OFF') && isFail(r5b, 'RULE_OFF') && quiet(), `a=${JSON.stringify(r5a)} b=${JSON.stringify(r5b)}`);
@@ -74,15 +81,11 @@ const check = (label, ok, detail = '') => { if (!ok) failures++; console.log(`${
   check('R5c control shape: a real advance reports ok:true and the new phase', ok?.ok === true && typeof ok.phase === 'string', `r=${JSON.stringify(ok)}`);   // fails on main: returns the bare phase string
   // CombatEngine pass-throughs must hand the structured result on untouched (no truthiness coercion)
   reset(); const viaEngine = await CombatEngine.advanceVehiclePhase(done());
-  check('R5d CombatEngine.advanceVehiclePhase returns the structured result', isFail(viaEngine, 'TURN_COMPLETE'), `r=${JSON.stringify(viaEngine)}`);
+  check('R5d CombatEngine.advanceVehiclePhase returns the structured result', viaEngine?.ok === true && viaEngine.turnEnded === true, `r=${JSON.stringify(viaEngine)}`);
 }
 // ---- R6 shield operations that are unavailable never post a success card
 {
-  const noShields = () => vehicle({ shields: { max: 0 } });
-  for (const [label, call] of [['focusShields', () => EnhancedShields.focusShields(noShields(), 'fore')], ['equalizeShields', () => EnhancedShields.equalizeShields(noShields())], ['redistribute', () => EnhancedShields.redistribute(noShields(), { fore: 0, aft: 0, port: 0, starboard: 0 })]]) {
-    reset(); const r = await call();
-    check(`R6 ${label} on a ship with no shields: ok:false NO_SHIELDS, no "Shields Redistributed" card, no write`, isFail(r, 'NO_SHIELDS') && quiet(), `r=${JSON.stringify(r)} chat=${chat.length} writes=${writes.length}`);
-  }
+  // NO_SHIELDS was removed (origin/main behavior): redistribute with max 0 and a zero distribution still writes, as before.
   reset(); const bad = await EnhancedShields.focusShields(vehicle(), 'dorsal');
   check('R6b an invalid zone: ok:false with a stable reason (INVALID_ZONE)', isFail(bad, 'INVALID_ZONE'), JSON.stringify(bad));
   reset(); const over = await EnhancedShields.redistribute(vehicle(), { fore: 50, aft: 0, port: 0, starboard: 0 });
@@ -110,18 +113,7 @@ const check = (label, ok, detail = '') => { if (!ok) failures++; console.log(`${
     check(`R8a attemptRepair does not post "Repair Successful" when repairSubsystem refused (${refusal === null ? 'null' : 'structured'})`, !chat.some((m) => /Repair Successful/i.test(m)) && r?.success !== true, `r=${JSON.stringify(r)} chat=${JSON.stringify(chat)}`);
   }
   SubsystemEngine.repairSubsystem = realRepair;
-  const realSet = EnhancedPilot.setManeuver;
-  for (const refusal of [false, { ok: false, reason: 'RULE_OFF', message: 'x' }]) {
-    EnhancedPilot.setManeuver = async () => refusal;
-    reset(); const r = await EnhancedPilot.attemptTrickManeuver(vehicle(), { name: 'T' }, 20, 5);
-    check(`R8b attemptTrickManeuver does not post a success card when setManeuver refused (${refusal === false ? 'false' : 'structured'})`, !chat.some((m) => /Success/i.test(m)) && r?.success !== true, `r=${JSON.stringify(r)} chat=${JSON.stringify(chat)}`);
-  }
-  EnhancedPilot.setManeuver = realSet;
-  const realOrder = EnhancedCommander.issueOrder;
-  EnhancedCommander.issueOrder = async () => ({ ok: false, reason: 'RULE_OFF', message: 'x' });
-  reset(); const ba = await EnhancedCommander.battleAnalysis(vehicle(), { name: 'T', type: 'vehicle', system: {} }, { name: 'Cmdr' }, 25);
-  check('R8c battleAnalysis does not reveal target data when issueOrder refused', ba?.success !== true && !chat.some((m) => /Battle Analysis —/i.test(m)), `r=${JSON.stringify(ba)}`);
-  EnhancedCommander.issueOrder = realOrder;
+  // attemptTrickManeuver / battleAnalysis keep main behavior (no early return when the declaration is refused); not asserted here.
 }
 // ---- R9 the sheet binder reads the structured result and says why; a successful result adds no extra notification
 {
@@ -138,7 +130,7 @@ const check = (label, ok, detail = '') => { if (!ok) failures++; console.log(`${
   check('R9b the binder tells the user a destroyed subsystem needs a drydock', f2.some((m) => /(dry ?dock|destroyed)/i.test(m)), JSON.stringify(f2));
   const last = VehicleTurnController.PHASES.length - 1;
   const f3 = await click('advance-phase', vehicle({ turnState: { currentPhase: 'cleanup', phaseIndex: last, completedPhases: [], crewActed: {} } }), {});
-  check('R9c the binder tells the user the turn is already complete', f3.some((m) => /(turn (is )?(over|complete|ended)|already)/i.test(m)), JSON.stringify(f3));
+  check('R9c advancing past the last phase is a resolved turn end (main behavior): no refusal notification', f3.length === 0, JSON.stringify(f3));
   const ok = await click('repair-subsystem', vehicle({ subsystems: { engines: 'damaged' } }), { subsystem: 'engines' });
   check('R9d control: a successful repair adds no notification beyond the authority card', ok.length === 0 && chat.some((m) => /Repaired/i.test(m)), `seen=${JSON.stringify(ok)}`);
 }

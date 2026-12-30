@@ -107,14 +107,13 @@ export class EnhancedShields {
    * @param {Actor} vehicle
    * @param {{ fore: number, aft: number, port: number, starboard: number }} distribution
    * @returns {Promise<object>} `{ ok:true, status:'resolved', distribution }` or a `refused` result
-   *   (NOT_A_VEHICLE, RULE_OFF, NO_SHIELDS, OVER_CAPACITY, NEGATIVE_VALUE). A refusal writes and posts nothing.
+   *   (NOT_A_VEHICLE, RULE_OFF, OVER_CAPACITY, NEGATIVE_VALUE). A refusal writes and posts nothing.
    */
   static async redistribute(vehicle, distribution) {
     if (!vehicle || vehicle.type !== 'vehicle') return refuse('NOT_A_VEHICLE', 'Shield operations need a vehicle.');
     if (!this.enabled) return refuse('RULE_OFF', 'The Enhanced Shields house rule is off.');
 
     const maxTotal = vehicle.system.shields?.max ?? 0;
-    if (!(maxTotal > 0)) return refuse('NO_SHIELDS', `${vehicle.name} has no shields to redistribute.`);
     const total = (distribution.fore ?? 0) + (distribution.aft ?? 0) +
                   (distribution.port ?? 0) + (distribution.starboard ?? 0);
 

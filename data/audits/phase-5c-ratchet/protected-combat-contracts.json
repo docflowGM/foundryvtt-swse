@@ -415,7 +415,7 @@
     },
     {
       "path": "scripts/engine/combat/starship/subsystem-engine.js",
-      "sha256": "31a761fbfa4e73d4791de3a56c15d10415ef8a4d06c059ef5cba444909859723",
+      "sha256": "2645181a006ed77aac106c6d94f062a85f9eb84a16ed3d1b446ac121b7b242f5",
       "approvalRef": "P5C-RATCHET-AMEND-34",
       "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "e65fedbebb85465173e2eaf348ebe482ac510e4710b5ebe8564053935f7e97bc",
@@ -424,7 +424,7 @@
     },
     {
       "path": "scripts/engine/combat/starship/vehicle-turn-controller.js",
-      "sha256": "a0ba26ca9ab6708084dc469d54b7526947987f70a9cf45f1d898114fbf0110c7",
+      "sha256": "e45103cf300d986338ea85e1e284c9cddda15875b0cfe293a45138d29c919a3b",
       "approvalRef": "P5C-RATCHET-AMEND-34",
       "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "59b7b8c2aa7cd9488bed9f48ebd736b0c52b65a14f78fb64773501aa622f3e56",
@@ -433,7 +433,7 @@
     },
     {
       "path": "scripts/engine/combat/starship/enhanced-pilot.js",
-      "sha256": "b6a09f2c6d6f7471a10d14f720fe3653e9bc095f3f5c4bd8c3138d0ba8003e7a",
+      "sha256": "d289bdde49dd82a4364d08fe2715d406b563e9895d55e4d7533814d70fd0fc01",
       "approvalRef": "P5C-RATCHET-AMEND-34",
       "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "49fbf0e0eb54c896658bd511055549fc1dd2f5ac1fddad546c7096279e7bd708",
@@ -442,7 +442,7 @@
     },
     {
       "path": "scripts/engine/combat/starship/enhanced-commander.js",
-      "sha256": "1c6cc0b77f0ff370202eded87815f694c570c0b49a77f0b06dcadadc7b8b4cc8",
+      "sha256": "8ec1ea17b44c602f9278d6a4220de09aa5eeb34d99ce4bd6b1d7f499a436fc0e",
       "approvalRef": "P5C-RATCHET-AMEND-34",
       "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "a3cf57a9f1acdfa9eb104e1e7c6fed3d36f0e83330574ab8d88903c4294ffd97",
@@ -451,7 +451,7 @@
     },
     {
       "path": "scripts/engine/combat/starship/enhanced-engineer.js",
-      "sha256": "5efc83dbd9d0c2543d5002b9d2d68844351c766100c2127ec3f093bb1079a1b8",
+      "sha256": "3dcc3ab345ed423d4a482959e8904c4b9b4f830c9a64d904822d82d7fbca26b1",
       "approvalRef": "P5C-RATCHET-AMEND-34",
       "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "a2b4561ee361fce7d7d91c398ccba4bd9e317d4744a62db4eb9706298783af18",
@@ -460,7 +460,7 @@
     },
     {
       "path": "scripts/engine/combat/starship/enhanced-shields.js",
-      "sha256": "dc22762990f7cdda482c98a7eb913b9d111def1219577de59cc3767d689e458e",
+      "sha256": "2b999d9624d05070743a22d280446450e0e4ab5c1f0e90779ec34ec6f8b5af83",
       "approvalRef": "P5C-RATCHET-AMEND-34",
       "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "21b42c167708fe821559de8152e3c32baa61226bb45d4f33dc8a20cfb99080aa",

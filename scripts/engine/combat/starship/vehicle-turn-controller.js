@@ -169,8 +169,8 @@ export class VehicleTurnController {
    * Advance to the next phase.
    *
    * @param {Actor} vehicle
-   * @returns {Promise<object>} `{ ok:true, status:'resolved', phase }` or a `refused` result (NOT_A_VEHICLE, RULE_OFF, TURN_COMPLETE).
-   *   TURN_COMPLETE (the last phase is already current) writes and posts nothing.
+   * @returns {Promise<object>} `{ ok:true, status:'resolved', phase }` or a `refused` result (NOT_A_VEHICLE, RULE_OFF).
+   *   Advancing past the last phase still runs endTurn (as before) and resolves `{ ok:true, phase:null, turnEnded:true }`.
    */
   static async advancePhase(vehicle) {
     if (!vehicle || vehicle.type !== 'vehicle') return refuse('NOT_A_VEHICLE', 'The turn controller needs a vehicle.');
@@ -181,8 +181,9 @@ export class VehicleTurnController {
     const nextIdx = currentIdx + 1;
 
     if (nextIdx >= this.PHASES.length) {
-      // Turn already complete: refuse without rewriting turnState (the previous behavior re-wrote it on every press)
-      return refuse('TURN_COMPLETE', `${vehicle.name}'s turn is already complete.`);
+      // Turn complete: unchanged behavior (origin/main) - run endTurn cleanup (clears crewActed, parks turnState on 'cleanup'), on every press.
+      await this.endTurn(vehicle);
+      return resolve({ phase: null, turnEnded: true });
     }
 
     const newPhase = this.PHASES[nextIdx];
