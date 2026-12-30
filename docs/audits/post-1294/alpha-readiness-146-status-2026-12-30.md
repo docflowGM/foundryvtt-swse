@@ -65,6 +65,19 @@ Owner decisions outstanding (project notes): WP-23 phase 1; FC-117; final review
 ### 3.0 Merged is not installed
 `system.json` has a constant version `5.0.0` and its manifest URL tracks `main`, so the version number cannot tell you which fixes the server has. If the server installed the v5.0.0 release zip it has none of the post-1294 work. Run T0 first.
 
+### 3.0a Five-way status key (Doc, 2026-12-30)
+Each item tonight falls in exactly one of these. "Installed" is unknown until T0 is run on the server; until then the first two are conditional.
+| State | Meaning | What is in it at main 04634f4a |
+|---|---|---|
+| Merged and installed | in main AND T0 markers pass on the server | Unknown until T0. Candidates: everything in section 3.1 |
+| Merged but not installed | in main, T0 markers fail | Any 3.1 item whose marker fails. Tell me which markers failed |
+| Still in a PR | built, not in main | #1347, #1363, #1360, #1364, #1361, #1362, #1370, #1371, #1376, #1377, #1378, #1379. Doc conditionally approved six (#1360, #1347, #1363, #1361, #1362, #1364) on 2026-12-30 for governed merge. Do not assume any of them is installed tonight; re-run T0 after they land (markers added on refresh) |
+| Offline-verified only | merged, offline tests pass, never run in Foundry | All 54 RESOLVED_OFFLINE rows and the partial fixes. Zero live-verified |
+| Live-verified | demonstrated in Foundry V13 | None |
+| Disposable-actor + explicit gate only | transaction workflows | T7 (ship ammo/fuel purchase, droid system removal), T11 (Reset), and the WP-23 settlement chain. The WP-23 gate `wp23-settlement-chain` stays OFF tonight (needs PX probes and Doc go-ahead); T13 verifies only that it is off |
+
+Doc's owner-approved policy for the six PRs (Force Point refund on refused unresolved-shield action, no mutation escaping a refusal, size authority agreement between #1360 and #1364) is not yet implemented in main; shields are not "fixed" until #1347 and #1363 are integrated together.
+
 **T0 Installed build check** (GM, browser console):
 ```js
 const base='/systems/foundryvtt-swse/';
