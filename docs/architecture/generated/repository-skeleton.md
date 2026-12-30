@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `2632dc9ff9abdbe121cdf39c42a9ac7e39e3b11a5d37fc73fb876ec87db116ef`
-- Tracked files: **9070**; directories: **695**; graph nodes: **8839**; graph edges: **32472**
+- Source tree digest: `e0fa27c8e94f3902c2198af9090c8c62c4fb0189e4c79d5274fdf4372460b780`
+- Tracked files: **9073**; directories: **696**; graph nodes: **8842**; graph edges: **32488**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2289 |
+| `scripts` | 2290 |
 | `docs` | 1762 |
-| `tests` | 1452 |
+| `tests` | 1454 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 628 |
@@ -48,20 +48,20 @@
 | not-in-census | 231 |
 | actor-core | 229 |
 | galactic-profiles | 212 |
-| store-economy | 202 |
+| store-economy | 203 |
 | documentation | 194 |
 | games | 186 |
 | customization | 182 |
 | skills | 142 |
 | classes | 132 |
 | abilities-effects | 130 |
-| infrastructure | 119 |
+| infrastructure | 120 |
 | assets | 110 |
 | holonet | 97 |
 | governance | 93 |
 | compendium-packs | 77 |
+| testing | 76 |
 | data-registries | 75 |
-| testing | 75 |
 | houserules | 51 |
 | rolls | 49 |
 | migration | 32 |
@@ -206,7 +206,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2289)
+scripts/  (2290)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -261,7 +261,7 @@ scripts/  (2289)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (883)
+  engine/  (884)
     HP/  (3)
     abilities/  (37)
     actions/  (6)
@@ -299,6 +299,7 @@ scripts/  (2289)
     progression/  (170)
     registries/  (3)
     repair/  (1)
+    requests/  (1)
     resolution/  (1)
     roll/  (10)
     rolls/  (1)
@@ -470,7 +471,7 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1452)
+tests/  (1454)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
