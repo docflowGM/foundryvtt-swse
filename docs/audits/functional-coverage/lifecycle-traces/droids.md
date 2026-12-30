@@ -60,7 +60,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 6 only read its source |
+| Evidence | Level 3, INTEGRATION. 0 test files run its authority, 7 only read its source |
 | Still open | Published droids lack size. On the sheet, no Garage button works. Armor and shield generators change nothing; some sensor bonuses apply too widely. |
 | Findings | FC-023, FC-028, FC-046, FC-066, FC-075, FC-076, FC-077, FC-135 |
 
