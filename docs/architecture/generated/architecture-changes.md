@@ -1,12 +1,12 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `83d2160521dff142…` → `8a6c5b009a9e08c2…`
+Previous source tree `0b02e711ffec14a1…` → `914764e87d4f5c15…`
 
 | Change | Count |
 |---|---:|
 | Files added | 0 |
 | Files removed | 0 |
-| Files modified | 3 |
+| Files modified | 4 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
 | Dependency edges added / removed | 0 / 0 |
@@ -16,5 +16,6 @@ Previous source tree `83d2160521dff142…` → `8a6c5b009a9e08c2…`
 
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/ui/shell/gm/GMStoreBrowseApp.js`
+- `scripts/houserules/houserules-manifest.js`
+- `tests/houserule-manifest-status-truth.test.mjs`
 
