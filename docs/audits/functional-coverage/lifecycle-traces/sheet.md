@@ -20,7 +20,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 8 test files run its authority, 49 only read its source |
+| Evidence | Level 3, INTEGRATION. 9 test files run its authority, 49 only read its source |
 | Still open | Vehicle leaves Operations after a redraw. |
 | Findings | FC-030, FC-035 |
 
@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 8 test files run its authority, 49 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 9 test files run its authority, 49 only read its source |
 | Still open | Card says "DC null". The controls are missing on vehicles. |
 | Findings | FC-026, FC-046 |
 
@@ -60,7 +60,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 1 only read its source |
+| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 1 only read its source |
 | Still open | Two steps at the same moment move one. |
 | Findings | FC-095 |
 
@@ -220,7 +220,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 31 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 32 test files run its authority, 3 only read its source |
 | Still open | Live check |
 | Findings | none |
 
