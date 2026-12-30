@@ -43,8 +43,31 @@ export function foundryDocStore({ journal = () => game.journal, JournalEntryClas
 const POOL_PATH = Object.freeze({ credits: 'system.credits', xp: 'system.xp.total' });
 const readPool = (actor, pool) => (pool === 'credits' ? Number(actor?.system?.credits) : Number(actor?.system?.xp?.total)) || 0;
 
-export function foundryActorPort({ getActor = (id) => game.actors.get(id) } = {}) {
-  return (actorId, pool) => ({
+export const PARTY_FUND_ID = 'party-fund';
+export const PARTY_FUND_CACHE_SETTING = 'wp23-party-fund-cache';
+const PARTY_FUND_BALANCE_SETTING = 'holonetPartyFundBalance';
+
+/**
+ * Party Fund as a chain pseudo-recipient. Its entries are ordinary slot records (the existing six journal writes); the balance is DERIVED from them. The two world settings are
+ * only the cache: one hidden `{ seq, balance, operationId }` record (written in ONE setting update, so the pair is consistent) plus the existing displayed balance setting, written
+ * first so a crash between the two leaves seq behind and the retry rewrites the same absolute value. No document write beyond the approved six; no actor state.
+ */
+export function foundryPartyFundPort({ settings = () => game.settings } = {}) {
+  const cache = () => settings().get(SYSTEM, PARTY_FUND_CACHE_SETTING) ?? {};
+  return {
+    async read() { return { seq: Number(cache().seq) || 0, balance: Number(settings().get(SYSTEM, PARTY_FUND_BALANCE_SETTING)) || 0 }; },
+    async apply(slot, fence) {
+      if ((Number(cache().seq) || 0) >= slot.n) return false;
+      if (fence && !(await fence())) return false;
+      await settings().set(SYSTEM, PARTY_FUND_BALANCE_SETTING, slot.after);
+      await settings().set(SYSTEM, PARTY_FUND_CACHE_SETTING, { seq: slot.n, balance: slot.after, operationId: slot.operationId });
+      return true;
+    }
+  };
+}
+
+export function foundryActorPort({ getActor = (id) => game.actors.get(id), partyFund = foundryPartyFundPort() } = {}) {
+  return (actorId, pool) => actorId === PARTY_FUND_ID ? (pool === 'credits' ? partyFund : (() => { throw new Error('the Party Fund only has a credits pool'); })()) : ({
     async read() {
       const actor = getActor(actorId);
       if (!actor) throw new Error(`actor ${actorId} not found`);
@@ -56,12 +79,27 @@ export function foundryActorPort({ getActor = (id) => game.actors.get(id) } = {}
       const seq = Number(actor.flags?.[SYSTEM]?.chain?.[pool]?.seq) || 0;
       if (seq >= slot.n) return false; // cache already at or past this slot
       if (fence && !(await fence())) return false; // executor superseded: do not write
-      await ActorEngine.applyMutationPlan(actor, {
-        set: { [POOL_PATH[pool]]: slot.after, [`flags.${SYSTEM}.chain.${pool}`]: { seq: slot.n, operationId: slot.operationId } }
-      }, { validate: true, rederive: true, source: 'TransactionEngine.settlementChain' });
+      const set = { [POOL_PATH[pool]]: slot.after, [`flags.${SYSTEM}.chain.${pool}`]: { seq: slot.n, operationId: slot.operationId } };
+      // Ledger continuity: a credit slot with audit context also writes the ordinary transaction entry in the SAME update, so the existing ledger/receipt
+      // readers keep working. The entry id is derived from the operation id, so a replay can never create a second entry.
+      if (pool === 'credits' && slot.audit?.context) {
+        const txId = `tx_chain_${String(slot.operationId).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 80)}`;
+        set[`flags.${SYSTEM}.transactions.${txId}`] = {
+          id: txId, context: slot.audit.context, type: slot.audit.type ?? (slot.applied < 0 ? 'debit' : 'credit'), status: 'Success',
+          cost: Math.abs(slot.applied), amount: slot.applied, creditsBefore: slot.before, creditsAfter: slot.after, createdAt: slot.createdAt,
+          actorId, userId: slot.requester?.userId ?? null, reason: slot.audit.reason ?? '', source: slot.audit.source ?? 'TransactionEngine.settlementChain',
+          idempotencyKey: slot.operationId, chain: { slot: slot.n, shortfall: slot.shortfall ?? 0, requested: slot.requested }
+        };
+      }
+      await ActorEngine.applyMutationPlan(actor, { set }, { validate: true, rederive: true, source: 'TransactionEngine.settlementChain' });
       return true;
     }
   });
+}
+
+/** Is the GM test gate switched on? (Setting only; evaluateGate adds the GM check and the self-test.) */
+export function settlementChainSettingOn(settings = () => globalThis.game?.settings) {
+  try { return settings()?.get(SYSTEM, GATE_SETTING) === true; } catch { return false; }
 }
 
 /** The gate. Off, or self-test failed: `{ enabled:false }` and the caller must REFUSE the new operation (never fall back to the old path). */

@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `4e5bb374fb1b7f992a385487d0b46323cf9bef4ae385c393169a541489934183`
-- Tracked files: **9043**; directories: **694**; graph nodes: **8812**; graph edges: **32258**
+- Source tree digest: `834596fe23ec34bcfd3f8f2780ce0b29fd77d8be2333f6d6156bd406bffdd9ff`
+- Tracked files: **9047**; directories: **694**; graph nodes: **8816**; graph edges: **32317**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -11,7 +11,7 @@
 |---|---:|
 | `scripts` | 2289 |
 | `docs` | 1754 |
-| `tests` | 1432 |
+| `tests` | 1436 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -33,10 +33,10 @@
 | Domain | Files |
 |---|---:|
 | feats | 789 |
-| vehicles | 788 |
+| vehicles | 787 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 489 |
+| combat | 490 |
 | droids | 479 |
 | talents | 467 |
 | ui-shell | 451 |
@@ -48,16 +48,16 @@
 | not-in-census | 231 |
 | actor-core | 228 |
 | galactic-profiles | 212 |
-| store-economy | 201 |
+| store-economy | 205 |
 | documentation | 191 |
 | games | 186 |
 | customization | 181 |
-| skills | 143 |
+| skills | 142 |
 | classes | 132 |
-| abilities-effects | 129 |
+| abilities-effects | 130 |
 | infrastructure | 119 |
 | assets | 110 |
-| holonet | 95 |
+| holonet | 96 |
 | governance | 93 |
 | compendium-packs | 77 |
 | data-registries | 75 |
@@ -66,7 +66,7 @@
 | rolls | 49 |
 | migration | 32 |
 | localization | 25 |
-| chat | 24 |
+| chat | 23 |
 | repo-config | 18 |
 | compat-patches | 16 |
 | settings-config | 12 |
@@ -306,12 +306,12 @@ scripts/  (2289)
     skill-challenges/  (8)
     skills/  (17)
     species/  (5)
-    store/  (29)
+    store/  (30)
     suggestion/  (121)
     system/  (1)
     talent/  (17)
     upgrades/  (2)
-    vehicles/  (19)
+    vehicles/  (18)
     visuals/  (1)
   export/  (3)
   games/  (42)
@@ -469,7 +469,7 @@ templates/  (516)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1432)
+tests/  (1436)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
