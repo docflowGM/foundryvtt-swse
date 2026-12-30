@@ -329,7 +329,14 @@ export class GMHouseRulesSurfaceService {
   /** Get all rules for a specific category. */
   static getRulesForCategory(category) {
     const categoryRules = HOUSE_RULES_CATEGORIES[category] || [];
-    return categoryRules.map((key) => this.buildRuleViewModel(key));
+    // Owner decision 2026-12-30: settings verified to have no reachable runtime reader (manifest status 'unwired') are not
+    // offered as controls. Their registration and saved values are untouched; the manifest is the single source of truth.
+    return categoryRules.filter((key) => !this.isHiddenNonfunctional(key)).map((key) => this.buildRuleViewModel(key));
+  }
+
+  /** True when the manifest marks the setting 'unwired' (audited: nothing reachable reads it). */
+  static isHiddenNonfunctional(key) {
+    return this.getManifestEntry(key)?.status === 'unwired';
   }
 
   static buildRuleViewModel(key) {
