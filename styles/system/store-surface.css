@@ -4181,3 +4181,37 @@ form.swse-character-sheet-form-root .swse-sheet-v2-shell--surface-store .swse-st
 .swse-shell-surface--store .swse-store-surface__pane-cart .swse-store-surface__cart-summary {
   flex: 0 0 auto;
 }
+
+/* Checkout view: the manifest row has no image column (name | type | cost), so it must not inherit the cart row's
+   48px image track; the manifest scrolls and the ledger + Return/Confirm actions stay pinned at the bottom. */
+.swse-shell-surface--store .swse-store-surface__pane-checkout {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px;
+  overflow: hidden !important;
+}
+
+.swse-shell-surface--store .swse-store-surface__pane-checkout .swse-store-surface__checkout-manifest {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+}
+
+.swse-shell-surface--store .swse-store-surface__pane-checkout .swse-store-surface__checkout-header,
+.swse-shell-surface--store .swse-store-surface__pane-checkout .swse-store-surface__checkout-ledger,
+.swse-shell-surface--store .swse-store-surface__pane-checkout .swse-store-surface__checkout-status,
+.swse-shell-surface--store .swse-store-surface__pane-checkout .swse-store-surface__checkout-actions {
+  flex: 0 0 auto;
+}
+
+.swse-shell-surface--store .swse-store-surface__checkout-row {
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.swse-shell-surface--store .swse-store-surface__checkout-row-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
