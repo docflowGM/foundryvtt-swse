@@ -59,12 +59,13 @@ await run('4 DamageTimingRiderAdapter.applyDamage: refused -> no riders applied,
   } finally { ActorEngine.applyDamage = orig; }
 });
 
-await run('5 DamageApp._applyDamage: refused -> refusal warning, not "Damage applied: N HP"', async () => {
-  const { DamageApp } = await import('/systems/foundryvtt-swse/scripts/apps/damage-app.js');
-  const o = DamageEngine.applyDamage; DamageEngine.applyDamage = async () => ({ success: false, adjudicationRequired: true, damageApplied: 0, newHP: 20, reason: 'Damage not applied: GM adjudication required' });
-  reset();
-  try { await DamageApp.prototype._applyDamage.call({ damageInput: 10, actor: { name: 'T' }, render() {} }); } finally { DamageEngine.applyDamage = o; }
-  ok(warns.some(m => refusedText.test(m)) && !infos.some(m => /HP/.test(m)), `${warns} | ${infos}`);
+// DamageApp is an unreachable runtime module (architecture ratchet): importing it from a test would turn it "test-only", so it is checked structurally.
+await run('5 DamageApp._applyDamage reads the refusal and posts the refusal text (source)', () => {
+  const s = src('scripts/apps/damage-app.js');
+  const i = s.indexOf('async _applyDamage');
+  const body = s.slice(i, i + 800);
+  ok(/isDamageRefused\(result\)/.test(body) && /damageRefusedMessage/.test(body) && /warn\(damageRefusedMessage/.test(body), 'refusal branch precedes the info notice');
+  ok(body.indexOf('isDamageRefused') < body.indexOf('notifications.info'), 'order');
 });
 
 await run('6 PoisonEngine._resolvePoisonDamage: refused damage is not reported applied', async () => {
