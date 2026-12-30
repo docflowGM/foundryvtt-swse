@@ -499,6 +499,7 @@ export class ForceExecutor {
         isFumble,
         powerName: power.name,
         forcePowerSpent: forcePointBonus > 0,
+        forcePointReceipt: rollResult.forcePointDetails?.spendReceipt ?? null,
         checkMode,
         take10: isTake10,
         discarded: true,
