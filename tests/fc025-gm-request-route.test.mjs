@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
 registerFoundryPathLoader();
 // FC-025 player->GM request route: OFF by default, transport-independent. Offline: fake adapter and fake queue; not Foundry-tested (LIVE_PENDING).
-const R = await import('/systems/foundryvtt-swse/scripts/engine/requests/gm-request-route.js');
+const R = await import('/systems/foundryvtt-swse/scripts/engine/store/requests/gm-request-route.js');
 const { REQUEST_STATE: S, ROUTE_STATUS: T } = R;
 const VERIFIED = ['test-verified-mechanism'];
 const sender = { userId: 'p1', mechanism: 'test-verified-mechanism' };
@@ -101,7 +101,7 @@ let n = 0; const ok = m => console.log(`  [${++n}] ${m} OK`);
 }
 { // production invariants
   assert.deepEqual(Object.keys(R.ALLOWED_QUEUES).sort(), ['pendingCustomPurchases', 'pendingSales']);
-  const { VERIFIED_GM_REQUEST_MECHANISMS } = await import('/systems/foundryvtt-swse/scripts/engine/requests/identity-mechanisms.js');
+  const { VERIFIED_GM_REQUEST_MECHANISMS } = await import('/systems/foundryvtt-swse/scripts/engine/store/requests/gm-request-route.js');
   const { VERIFIED_IDENTITY_MECHANISMS } = await import('/systems/foundryvtt-swse/scripts/engine/equipment/equipment-player-request-route.js');
   assert.deepEqual([...VERIFIED_GM_REQUEST_MECHANISMS], [], 'no identity mechanism is verified until the live probe passes; the route therefore refuses everything');
   assert.deepEqual([...VERIFIED_IDENTITY_MECHANISMS], [...VERIFIED_GM_REQUEST_MECHANISMS], 'the equipment route and this route share one evidence state and must be updated together');
