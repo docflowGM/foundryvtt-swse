@@ -90,4 +90,19 @@ assert.equal(created.length, before, 'item rewards need the active GM client eve
 settings['wp23-settlement-chain'] = false; activeGM = gm('gmA', 'Alice (GM)');
 activeGM = null; me = gm('gmA', 'Alice (GM)'); assert.equal(S._legacyPayoutExecutorAllowed(), false, 'no resolvable active GM fails closed');
 ok('executor rule: switch on steps aside, no active GM fails closed');
+// 6. Duplicate click, same-request replay and partial failure (one recipient fails, retry): every recipient is paid exactly once overall.
+settings['wp23-settlement-chain'] = false; activeGM = gm('gmA', 'Alice (GM)'); me = activeGM;
+Object.assign(actors.A1, { credits: 0, markers: {} }); Object.assign(actors.A2, { credits: 0, markers: {} }); settings.holonetPartyFundBalance = 0; settings.holonetPartyFundLedger = [];
+stored.set('J6', mk('J6'));
+const realCredit = TransactionEngine.executeCreditAdjustment; let failA2 = true;
+TransactionEngine.executeCreditAdjustment = async (ctx) => (failA2 && ctx.actor.id === 'A2' ? { success: false, error: 'actor locked' } : realCredit(ctx));
+const eachFull = (rid) => act('J6', 'job-payout-distribution', { amount: 500, requestId: rid, payoutMode: 'eachFull', recipientIds: ['actor:A1', 'actor:A2'] });
+await eachFull('d1'); // A1 paid, A2 failed
+assert.equal(stored.get('J6').metadata.job.rewardSettlement?.payoutOccurrences?.length ?? 0, 0, 'a partial failure is never recorded as settled');
+failA2 = false;
+await Promise.all([eachFull('d2'), eachFull('d2')]); // duplicate click AND replay of the same request id, both after the failure was fixed
+await eachFull('d2');
+assert.equal(actors.A1.credits, 500, 'A1 (paid before the failure) is not paid again'); assert.equal(actors.A2.credits, 500, 'A2 is paid once after the retry');
+assert.equal((stored.get('J6').metadata.job.rewardSettlement.payoutOccurrences ?? []).length, 1, 'settled exactly once');
+ok('partial failure, duplicate click and same-request replay: each recipient paid exactly once');
 console.log(`fc063-legacy-payout-containment: ${n} checks passed`);
