@@ -87,7 +87,7 @@ const walk = (dir, out = []) => { for (const e of fs.readdirSync(dir, { withFile
 await check('A8', 'registry: every file that decides a hit/miss from a target Reflex handles the shared incomplete predicate (a bare size check is not enough)', async () => {
   const dirs = ['scripts/combat', 'scripts/engine', 'scripts/rolls'];
   const SIZE_ONLY_OK = new Set([ // reviewed: size-only checks that are NOT a Reflex decision (grapple/threshold/encumbrance, definitions)
-    'scripts/engine/combat/combat-stat-rules.js', 'scripts/combat/systems/grappling-system.js', 'scripts/engine/combat/grapple-legality-engine.js', 'scripts/engine/combat/threshold-engine.js', 'scripts/engine/encumbrance/EncumbranceEngine.js'
+    'scripts/engine/combat/combat-stat-rules.js', 'scripts/engine/combat/combat-roll-math.js' /* AMEND-40: two-handed Strength term, not a Reflex decision */, 'scripts/combat/systems/grappling-system.js', 'scripts/engine/combat/grapple-legality-engine.js', 'scripts/engine/combat/threshold-engine.js', 'scripts/engine/encumbrance/EncumbranceEngine.js'
   ]);
   const files = dirs.flatMap((d) => walk(d)).filter((f) => !SIZE_ONLY_OK.has(f));
   const offenders = files.filter((f) => { const s = fs.readFileSync(f, 'utf8'); return (BARE.test(s) || /sizeUnresolved/.test(s)) && !SHARED.test(s); });
