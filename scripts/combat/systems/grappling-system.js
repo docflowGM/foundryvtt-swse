@@ -18,7 +18,7 @@ import { GrappleLegalityEngine } from '/systems/foundryvtt-swse/scripts/engine/c
 import { CombatStatusResolver } from '/systems/foundryvtt-swse/scripts/combat/combat-status.js';
 import { DamageSystem } from '/systems/foundryvtt-swse/scripts/combat/damage-system.js';
 import { ActorEngine } from '/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js';
-import { resolveGrappleBonus } from '/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js';
+import { resolveGrappleBonus, isActorSizeUnresolved } from '/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js';
 import ModifierUtils from '/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierUtils.js';
 import { abilityKeysOfActor, canonicalFeatSlug } from '/systems/foundryvtt-swse/scripts/items/weapon-runtime/ability-selector.js';
 import { grabAttackPenalty } from '/systems/foundryvtt-swse/scripts/items/weapon-runtime/control-rules.js';
@@ -838,6 +838,13 @@ export class SWSEGrappling {
     // A published vehicle's grapple modifier is its PRINTED figure (Core: the vehicle's Grp), not a BAB/Strength computation.
     const printed = publishedVehicleGrappleBonus(actor);
     if (printed !== null) return printed;
+    // P5C-RATCHET-AMEND-36: the Grapple bonus includes a size modifier. With no recorded size it is INCOMPLETE and is never rolled as a finished number.
+    if (isActorSizeUnresolved(actor)) {
+      ui?.notifications?.warn?.(`${actor?.name ?? 'Actor'}: Grapple bonus is incomplete. Size Unresolved \u2014 GM verification required for size-dependent mechanics.`);
+      const refusal = new Error('SIZE_UNRESOLVED: the Grapple bonus cannot be rolled without a recorded size.');
+      refusal.code = 'SIZE_UNRESOLVED';
+      throw refusal;
+    }
     // Core (BAB + higher of STR/DEX + size + species) is the one piece
     // that's never typed and never stacks against anything -- read it
     // directly from DerivedCalculator's explicit breakdown
