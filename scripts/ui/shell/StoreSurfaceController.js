@@ -281,6 +281,15 @@ export class StoreSurfaceController {
       }, { signal });
     });
 
+    root.querySelectorAll('[data-action="set-view-mode"]').forEach(el => {
+      el.addEventListener('click', ev => {
+        ev.preventDefault();
+        const mode = ev.currentTarget.dataset.mode === 'list' ? 'list' : 'panel';
+        if ((this._host._shellSurfaceOptions?.viewMode ?? 'panel') === mode) return;
+        this._setOptions({ viewMode: mode });
+      }, { signal });
+    });
+
     root.querySelectorAll('[data-action="detail-back"]').forEach(el => {
       el.addEventListener('click', ev => {
         ev.preventDefault();

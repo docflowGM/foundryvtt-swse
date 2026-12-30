@@ -172,6 +172,10 @@
               <option value="rare">{{localize "SWSE.ShellUI.Rare"}}</option>
             </select>
           </div>
+          <div class="swse-store-surface__filter-group swse-store-surface__view-toggle" role="group" aria-label="View mode">
+            <button type="button" class="swse-store-surface__view-btn {{#unless vm.storeContext.isListMode}}active{{/unless}}" data-action="set-view-mode" data-mode="panel" aria-pressed="{{#if vm.storeContext.isListMode}}false{{else}}true{{/if}}">PANELS</button>
+            <button type="button" class="swse-store-surface__view-btn {{#if vm.storeContext.isListMode}}active{{/if}}" data-action="set-view-mode" data-mode="list" aria-pressed="{{#if vm.storeContext.isListMode}}true{{else}}false{{/if}}">LIST</button>
+          </div>
           <div class="swse-store-surface__filter-group">
             <span class="swse-store-surface__filter-lbl">{{localize "SWSE.ShellUI.SORT"}}</span>
             <select id="ss-sort" class="swse-store-surface__select">
@@ -336,7 +340,7 @@
         {{/if}}
 
         <section class="swse-store-surface__browse swse-store-surface__browse-layout">
-          <div class="swse-store-surface__grid swse-store-surface__cards-grid">
+          <div class="swse-store-surface__grid swse-store-surface__cards-grid{{#if vm.storeContext.isListMode}} swse-store-surface__cards-grid--list{{/if}}">
 
             {{#each vm.storeContext.allItems}}
             <div class="swse-store-surface__card swse-store-surface__card--rar-{{this.rarityClass}} {{#if (eq ../vm.storeContext.selectedProductId this.id)}}is-selected{{/if}}"

@@ -4232,3 +4232,50 @@ form.swse-character-sheet-form-root .swse-sheet-v2-shell--surface-store .swse-st
 .swse-shell-surface--store .swse-store-surface__detail-section .ss-tech-label,
 .swse-shell-surface--store .swse-store-surface__detail-section .ss-tech-value { font-size: 12px; }
 .swse-shell-surface--store .swse-store-surface__rail-btn { font-size: 11px; }
+
+/* View mode toggle (UI-only) + List mode: one row per listing instead of the card panel. */
+.swse-shell-surface--store .swse-store-surface__view-toggle {
+  display: inline-flex;
+  gap: 0;
+  align-items: center;
+}
+.swse-shell-surface--store .swse-store-surface__view-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  color: inherit;
+  background: color-mix(in oklch, black 35%, transparent);
+  border: 1px solid var(--store-border, oklch(0.3 0.06 200 / 0.5));
+}
+.swse-shell-surface--store .swse-store-surface__view-btn.active {
+  background: color-mix(in oklch, var(--swse-cyan, oklch(0.82 0.18 200)) 22%, black);
+  border-color: var(--swse-cyan, oklch(0.82 0.18 200));
+}
+
+.swse-shell-surface--store .swse-store-surface__cards-grid--list {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 4px;
+}
+.swse-shell-surface--store .swse-store-surface__cards-grid--list .swse-store-surface__card {
+  display: grid !important;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-areas: "hero body foot";
+  align-items: center;
+  gap: 12px;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 6px 10px;
+}
+.swse-shell-surface--store .swse-store-surface__cards-grid--list .swse-store-surface__card-hero { grid-area: hero; min-height: 44px; }
+.swse-shell-surface--store .swse-store-surface__cards-grid--list .swse-store-surface__card-body { grid-area: body; min-width: 0; }
+.swse-shell-surface--store .swse-store-surface__cards-grid--list .swse-store-surface__card-foot {
+  grid-area: foot;
+  border-top: 0;
+  padding-top: 0;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+.swse-shell-surface--store .swse-store-surface__cards-grid--list .swse-store-surface__card-rar-tag { display: none; }
+.swse-shell-surface--store .swse-store-surface__cards-grid--list .swse-store-surface__card-selected-note { grid-column: 1 / -1; }

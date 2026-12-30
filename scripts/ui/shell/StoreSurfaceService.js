@@ -924,6 +924,9 @@ export class StoreSurfaceService {
         cartTotal,
         cartEntries: rawCartEntries,
         currentView,
+        // UI-only browse layout ('panel' card grid | 'list' rows); lives in shell surface options, never on the actor.
+        viewMode: options.viewMode === 'list' ? 'list' : 'panel',
+        isListMode: options.viewMode === 'list',
         isBrowseOrDetail: currentView === 'browse' || currentView === 'detail',
         currentCategory: storeContext.currentCategory || 'weapons',
         currentSubcategory: storeContext.currentSubcategory ?? null,
