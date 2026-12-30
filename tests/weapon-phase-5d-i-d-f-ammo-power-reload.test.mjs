@@ -412,7 +412,7 @@ try {
     const solo = await run(mkSheet(G), { weaponId: ew.id }); assert.equal(solo.success, true); assert.deepEqual(crewSpends, []); assert.deepEqual(charges, [{ actor: 'gunner', type: 'standard' }]);
     // cancelling the dialog does nothing at all
     reset(); assert.ok(await attack(G, ew, {})); charges.length = 0; SWSEDialogV2.prompt = async () => null;
-    assert.equal(await run(mkSheet(G), { weaponId: ew.id }), null); assert.deepEqual(charges, []); assert.equal(ew.flags['foundryvtt-swse'].fireState.needsReload, true);
+    assert.equal((await run(mkSheet(G), { weaponId: ew.id }))?.status, 'cancelled'); assert.deepEqual(charges, []); assert.equal(ew.flags['foundryvtt-swse'].fireState.needsReload, true);
     SWSEDialogV2.prompt = origPrompt; ActionEconomyConsumption.spend = origSpend;
   }
 
