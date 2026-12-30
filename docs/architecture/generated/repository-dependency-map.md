@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `81a908c94a5395e8…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `da0fb4d1fa2810a9…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -45,14 +45,14 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 |---|---:|---|---|---|
 | droids | 479 | actor-core (16), infrastructure (12), progression (8), ui-shell (3) | `scripts/data/droid-part-schema.js` (36)<br>`scripts/data/droid-systems.js` (21)<br>`scripts/domain/droids/droid-installed-component-resolver.js` (21) | `docs/architecture/v2-contracts/B-DRD-droids.md` |
 | npc-followers | 352 | actor-core (22), infrastructure (16), ui-shell (8), progression (7) | `scripts/allies/faction-registry-service.js` (26)<br>`scripts/apps/follower-creator.js` (17)<br>`scripts/domain/followers/follower-slot-occupancy.js` (17) | `docs/architecture/v2-contracts/B-NPC-npc-followers.md` |
-| vehicles | 787 | actor-core (39), combat (37), infrastructure (18), store-economy (10) | `scripts/domain/vehicles/vehicle-weapon-damage.js` (42)<br>`scripts/domain/vehicles/vehicle-installation-ledger.js` (41)<br>`scripts/domain/vehicles/vehicle-modification-effects.js` (28) | `docs/architecture/v2-contracts/B-VEH-vehicles.md` |
+| vehicles | 785 | actor-core (39), combat (37), infrastructure (18), rolls (9) | `scripts/domain/vehicles/vehicle-weapon-damage.js` (42)<br>`scripts/domain/vehicles/vehicle-installation-ledger.js` (41)<br>`scripts/domain/vehicles/vehicle-modification-effects.js` (28) | `docs/architecture/v2-contracts/B-VEH-vehicles.md` |
 | galactic-profiles | 212 | infrastructure (4), npc-followers (3), holonet (2), actor-core (1) | `scripts/generation/lib/weighted-random.js` (56)<br>`scripts/locations/location-registry-service.js` (27)<br>`scripts/generation/npc-concept.js` (13) | `docs/architecture/v2-contracts/B-GAL-galactic-profiles.md` |
 
 ## Economy and transactions
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| store-economy | 193 | infrastructure (28), vehicles (14), actor-core (13), ui-shell (9) | `scripts/engine/store/transaction-engine.js` (55)<br>`scripts/engine/store/ledger-service.js` (26)<br>`scripts/engine/store/store-catalog.js` (18) | `docs/architecture/v2-contracts/B-STO-store-economy.md` |
+| store-economy | 193 | infrastructure (28), actor-core (13), vehicles (12), ui-shell (9) | `scripts/engine/store/transaction-engine.js` (55)<br>`scripts/engine/store/ledger-service.js` (26)<br>`scripts/engine/store/store-catalog.js` (18) | `docs/architecture/v2-contracts/B-STO-store-economy.md` |
 
 ## Holopad, Holonet, chat and GM applications
 
