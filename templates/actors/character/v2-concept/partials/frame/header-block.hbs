@@ -38,6 +38,12 @@
     </div>
 
     <div class="swse-concept-identity-grid">
+      {{#if npcFrame}}
+      <div class="swse-concept-readout">
+        <span>Owner</span>
+        <strong>{{#if npcFrame.ownerName}}{{npcFrame.ownerName}}{{else}}—{{/if}}</strong>
+      </div>
+      {{else}}
       <label class="swse-concept-field">
         <span>Player</span>
         <input name="flags.foundryvtt-swse.character.player" type="text" value="{{biographyPanel.identity.player}}" placeholder="Player Name" {{#unless biographyPanel.identity.canEdit}}disabled{{/unless}} />
@@ -46,14 +52,17 @@
         <span>{{conceptLayout.identity.originLabel}}</span>
         <strong>{{conceptLayout.identity.originValue}}</strong>
       </div>
+      {{/if}}
       <div class="swse-concept-readout">
         <span>{{#if conceptLayout.isDroidActor}}Function{{else}}Background{{/if}}</span>
         <strong>{{conceptLayout.identity.background}}</strong>
       </div>
+      {{#unless npcFrame}}
       <div class="swse-concept-readout">
         <span>{{#if conceptLayout.isDroidActor}}Chassis{{else}}Profession{{/if}}</span>
         <strong>{{conceptLayout.identity.profession}}</strong>
       </div>
+      {{/unless}}
     </div>
 
     <div class="swse-concept-operator-line">
@@ -66,6 +75,11 @@
     </div>
 
     <div class="swse-concept-action-row">
+      {{#if npcFrame}}
+      <button type="button" data-action="cmd-store" class="swse-concept-btn">Store</button>
+      <button type="button" data-action="refresh-sheet" class="swse-concept-btn" title="Recalculate and reload this sheet">Refresh</button>
+      {{#if npcFrame.ownerId}}<button type="button" data-action="open-related-actor" data-actor-id="{{npcFrame.ownerId}}" class="swse-concept-btn" title="Open the owner's character sheet">Return to Owner</button>{{/if}}
+      {{else}}
       {{#if isLevel0}}
         <button type="button" data-action="cmd-chargen" class="swse-concept-btn swse-concept-btn--primary">Chargen</button>
       {{else if chargenCompleted}}
@@ -93,6 +107,7 @@
         <button type="button" data-action="reconcile-character-reset" data-decision="restore" class="swse-concept-btn swse-concept-btn--alert" title="A character reset was interrupted. Put back what it removed.">Undo interrupted reset</button>
       {{/if}}
       {{#if characterReset.pendingOwnerNotice}}<span class="swse-concept-btn swse-concept-btn--alert" title="A character reset was interrupted. Ask the GM to finish or undo it from the GM client.">Reset interrupted: ask the GM</span>{{/if}}
+      {{/if}}
     </div>
   </div>
 

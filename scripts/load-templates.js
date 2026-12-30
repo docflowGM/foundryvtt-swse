@@ -201,6 +201,7 @@ export const SWSE_TEMPLATES = [
   'systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-abilities-panel.hbs',
   'systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-gear-panel.hbs',
   'systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-concept-content.hbs',
+  'systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-extra-tabs.hbs',
 
   // ==============================
   // Shared Partials

@@ -1,0 +1,242 @@
+{{!-- NPC / follower extra tabs, rendered inside the shared character frame (character-sheet.hbs). Statblock carries what the old NPC Overview, Combat attacks, Stats edit fields and Features specials held that the character tabs have no equivalent for. --}}
+<section class="tab flexcol" data-group="primary" data-tab-group="primary" data-tab="npc-statblock">
+  <div class="swse-npc-concept-sheet swse-npc-statblock-tab">
+      {{#if npcConcept.isDependent}}
+        <div class="swse-npc-two-col swse-npc-overview-dependent">
+          <div class="swse-npc-col-stack">
+            {{#if showOwnerPanel}}
+              {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-owner-panel.hbs"}}
+            {{/if}}
+
+            <section class="swse-npc-card swse-npc-card--quickref">
+              <header class="swse-npc-card__header">
+                <div>
+                  <h3 class="swse-section-title">{{localize "SWSE.ActorUI.CombatReference"}}</h3>
+                  <p class="swse-npc-card__subhead">{{localize "SWSE.ActorUI.FastTableFacingValuesForDependentNPCPlay"}}</p>
+                </div>
+              </header>
+              <div class="swse-npc-card__body">
+                <div class="swse-npc-progress-grid swse-npc-progress-grid--compact">
+                  {{#each npcConcept.quickStats as |stat|}}
+                    <div class="swse-npc-progress-stat">
+                      <label class="swse-npc-progress-stat__label">{{stat.label}}</label>
+                      <div class="swse-npc-progress-stat__value">{{stat.value}}</div>
+                    </div>
+                  {{/each}}
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="swse-npc-col-stack">
+            {{#if showProgressionPanel}}
+              {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-progression-panel.hbs"}}
+            {{else}}
+              {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-mode-panel.hbs"}}
+            {{/if}}
+            {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-statblock-authority-panel.hbs"}}
+          </aside>
+        </div>
+      {{else}}
+        {{#if npcConcept.isCreature}}
+          <div class="swse-npc-two-col swse-npc-overview-creature">
+            <div class="swse-npc-col-stack">
+              {{#if showBeastPanel}}
+                {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-beast-panel.hbs"}}
+              {{/if}}
+              {{#if showMountPanel}}
+                {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-mount-panel.hbs"}}
+              {{/if}}
+              {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-play-statblock-panel.hbs"}}
+            </div>
+            <aside class="swse-npc-col-stack">
+              <section class="swse-npc-card swse-npc-card--quickref">
+                <header class="swse-npc-card__header"><h3 class="swse-section-title">{{localize "SWSE.ActorUI.Defenses"}}</h3></header>
+                <div class="swse-npc-card__body">
+                  <div class="swse-npc-progress-grid swse-npc-progress-grid--compact">
+                    {{#each npcConcept.defenseChips as |def|}}
+                      <div class="swse-npc-progress-stat">
+                        <label class="swse-npc-progress-stat__label">{{def.label}}</label>
+                        <div class="swse-npc-progress-stat__value">{{def.value}}</div>
+                      </div>
+                    {{/each}}
+                  </div>
+                </div>
+              </section>
+              {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-statblock-authority-panel.hbs"}}
+            </aside>
+          </div>
+        {{else}}
+          <div class="swse-npc-two-col swse-npc-overview-standard">
+            <div class="swse-npc-col-stack">
+              {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-play-statblock-panel.hbs"}}
+            </div>
+            <aside class="swse-npc-col-stack">
+              <section class="swse-npc-card swse-npc-card--mode-summary">
+                <header class="swse-npc-card__header"><h3 class="swse-section-title">NPC Status</h3></header>
+                <div class="swse-npc-card__body">
+                  <div class="swse-npc-mode-grid">
+                    <div class="swse-npc-mode-grid__item is-active">
+                      <span class="swse-npc-mode-grid__label">Stat Sources</span>
+                      <span class="swse-npc-mode-grid__value">{{npcSourceAuthorityLabel}}</span>
+                    </div>
+                    <div class="swse-npc-mode-grid__item">
+                      <span class="swse-npc-mode-grid__label">Rules Validation</span>
+                      <span class="swse-npc-mode-grid__value">{{npcLegalStateLabel}}</span>
+                    </div>
+                  </div>
+                  <div class="swse-npc-callout swse-npc-callout--statblock">
+                    NPC sheets no longer require switching between play and edit. Roll attacks/skills and edit values from the same surface.
+                  </div>
+                </div>
+              </section>
+              {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-profile-panel.hbs"}}
+              {{#if showProgressionPanel}}
+                {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-progression-panel.hbs"}}
+              {{/if}}
+            </aside>
+          </div>
+        {{/if}}
+      {{/if}}
+    <div class="swse-npc-col-stack">
+    {{#if editable}}
+    <section class="swse-npc-card swse-npc-card--edit-basics">
+      <header class="swse-npc-card__header">
+        <div>
+          <h3 class="swse-section-title">Editable NPC Fields</h3>
+          <p class="swse-npc-card__subhead">Changes here affect this NPC's statistics.</p>
+        </div>
+      </header>
+      <div class="swse-npc-card__body swse-npc-edit-grid">
+        <label><span>{{localize "SWSE.ActorUI.Species"}}</span><input type="text" name="system.race" value="{{system.race}}" data-npc-statblock-authority="true"></label>
+        <label><span>{{localize "SWSE.ActorUI.Class"}}</span><input type="text" name="system.className" value="{{system.className}}" data-npc-statblock-authority="true"></label>
+        <label><span>{{localize "SWSE.ActorUI.Level"}}</span><input type="number" name="system.level" value="{{system.level}}" min="0" step="1" data-npc-statblock-authority="true"></label>
+        <label><span>{{localize "SWSE.ActorUI.Challenge"}}</span><input type="text" name="system.challengeLevel" value="{{system.challengeLevel}}" data-npc-statblock-authority="true"></label>
+        <label><span>{{localize "SWSE.ActorUI.Size2"}}</span><input type="text" name="system.size" value="{{system.size}}" data-npc-statblock-authority="true"></label>
+        <label><span>{{localize "SWSE.ActorUI.Speed"}}</span><input type="text" name="system.speed" value="{{system.speed}}" data-npc-statblock-authority="true"></label>
+        <label><span>{{localize "SWSE.ActorUI.HP"}}</span><input type="number" name="system.hp.value" value="{{system.hp.value}}" min="0" step="1" data-npc-statblock-authority="true"></label>
+        <label><span>{{localize "SWSE.ActorUI.Credits"}}</span><input type="number" name="system.credits" value="{{system.credits}}" min="0" step="1" data-npc-statblock-authority="true"></label>
+      </div>
+    </section>
+    {{/if}}
+    <section class="swse-npc-card swse-npc-card--attacks">
+      <header class="swse-npc-card__header">
+        <div>
+          <h3 class="swse-section-title">{{localize "SWSE.ActorUI.Attacks"}}</h3>
+          <p class="swse-npc-card__subhead">{{localize "SWSE.ActorUI.WeaponNaturalAndStatblockAttacks"}}</p>
+        </div>
+        <div class="swse-npc-badges">
+          <span class="swse-npc-badge">BAB {{npcConcept.babDisplay}}</span>
+          <button type="button" class="swse-npc-mini-btn swse-npc-mini-btn--primary" data-action="add-npc-weapon">+ Add Attack</button>
+        </div>
+      </header>
+      <div class="swse-npc-card__body swse-npc-attack-list">
+        {{#if npcConcept.hasAttacks}}
+          {{#each npcConcept.attacks as |attack|}}
+            <article class="swse-npc-attack-item">
+              <div class="swse-npc-attack-head">
+                <strong>{{attack.name}}</strong>
+                <span>{{attack.source}} · {{attack.mode}}</span>
+              </div>
+              {{#if attack.preview}}
+                <div class="swse-npc-attack-meta" data-npc-attack-preview>
+                  <span>To hit <b>{{attack.preview.toHitLabel}}</b></span>
+                  <span>Damage <b>{{attack.preview.damageRangeLabel}}</b>{{#if attack.preview.damageFormula}} · {{attack.preview.damageFormula}}{{/if}}</span>
+                  <span>{{attack.preview.stateLabel}}{{#if attack.preview.gripLabel}} · {{attack.preview.gripLabel}}{{/if}}</span>
+                </div>
+                {{#if attack.preview.unavailable}}<p class="swse-npc-attack-notes">{{attack.preview.unavailableReason}}</p>{{/if}}
+              {{else if attack.previewBlocked}}
+                <div class="swse-npc-attack-meta" data-npc-attack-preview><span>To hit —</span><span>Damage —</span></div>
+                <p class="swse-npc-attack-notes">{{attack.previewBlockedReason}}</p>
+              {{else}}
+              <div class="swse-npc-attack-meta">
+                <span>Attack {{attack.attack}}</span>
+                <span>Damage {{attack.damage}}</span>
+              </div>
+              {{/if}}
+              {{#if attack.notes}}<p class="swse-npc-attack-notes">{{attack.notes}}</p>{{/if}}
+              <div class="swse-npc-attack-actions">
+                {{#if attack.canRollAttack}}
+                  <button type="button" class="swse-npc-mini-btn swse-npc-mini-btn--primary" data-action="roll-npc-statblock-attack" data-item-id="{{attack.itemId}}" data-attack-bonus="{{attack.attack}}" data-attack-name="{{attack.name}}">Roll</button>
+                {{/if}}
+                {{#if attack.canRollDamage}}
+                  <button type="button" class="swse-npc-mini-btn" data-action="roll-npc-statblock-damage" data-damage-formula="{{attack.damageFormula}}" data-attack-name="{{attack.name}}">Damage</button>
+                {{/if}}
+                {{#if attack.itemId}}
+                  <button type="button" class="swse-npc-mini-btn swse-v2-open-item" data-item-id="{{attack.itemId}}">Edit</button>
+                {{/if}}
+              </div>
+            </article>
+          {{/each}}
+        {{else}}
+          <p class="swse-npc-empty-state">{{localize "SWSE.ActorUI.NoItemizedOrStatblockAttacksWereFound"}}</p>
+        {{/if}}
+      </div>
+    </section>
+  <section class="swse-npc-card swse-npc-card--specials">
+    <header class="swse-npc-card__header"><h3 class="swse-section-title">{{localize "SWSE.ActorUI.SpecialTraitsNotes"}}</h3></header>
+    <div class="swse-npc-card__body swse-npc-statblock-list">
+      {{#if npcConcept.hasSpecials}}
+        {{#each npcConcept.specials as |special|}}
+          <article class="swse-npc-statblock-row">
+            <div class="swse-npc-statblock-row__main"><strong>{{special.label}}</strong><span>{{special.source}}</span></div>
+            <p>{{special.value}}</p>
+          </article>
+        {{/each}}
+      {{else}}
+        <p class="swse-npc-empty-state">{{localize "SWSE.ActorUI.NoStructuredSpecialTraitNotesWereFound"}}</p>
+      {{/if}}
+    </div>
+  </section>
+    </div>
+  </div>
+</section>
+
+{{#if npcConcept.showRelationshipsTab}}
+<section class="tab flexcol" data-group="primary" data-tab-group="primary" data-tab="relationships">
+    {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-relationships-panel.hbs"}}
+</section>
+{{/if}}
+
+{{#if npcConcept.showBeastTab}}
+<section class="tab flexcol" data-group="primary" data-tab-group="primary" data-tab="beast">
+  <div class="swse-npc-two-col">
+    <div class="swse-npc-col-stack">
+      {{#if showBeastPanel}}
+        {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-beast-panel.hbs"}}
+      {{/if}}
+      {{#if showMountPanel}}
+        {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-mount-panel.hbs"}}
+      {{/if}}
+    </div>
+    <aside class="swse-npc-col-stack">
+      {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-play-statblock-panel.hbs"}}
+    </aside>
+  </div>
+</section>
+{{/if}}
+
+{{#if npcConcept.showGmTab}}
+<section class="tab flexcol" data-group="primary" data-tab-group="primary" data-tab="gm">
+  <div class="swse-npc-gm-notice"><i class="fas fa-user-shield"></i><span>{{localize "SWSE.ActorUI.GMUtilityTabHiddenFromPlayersByDefault"}}</span></div>
+  <div class="swse-npc-two-col">
+    <div class="swse-npc-col-stack">
+      {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-statblock-authority-panel.hbs"}}
+      {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-legal-review-panel.hbs"}}
+    </div>
+    <aside class="swse-npc-col-stack">
+      {{#if showProgressionPanel}}
+        {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-progression-panel.hbs"}}
+      {{else}}
+        <section class="swse-npc-card">
+          <header class="swse-npc-card__header"><h3 class="swse-section-title">{{localize "SWSE.ActorUI.Progression"}}</h3><div class="swse-npc-badges"><span class="swse-npc-badge swse-npc-badge--mode">{{localize "SWSE.ActorUI.NotActive"}}</span></div></header>
+          <div class="swse-npc-card__body">
+            <p class="swse-npc-empty-state">{{localize "SWSE.ActorUI.ProgressionPanelIsNotActiveForThisNPC"}}</p>
+            <div class="swse-npc-action-row"><button type="button" class="swse-npc-action-button" data-action="open-npc-levelup">{{localize "SWSE.ActorUI.OpenNPCLevelUp"}}</button></div>
+          </div>
+        </section>
+      {{/if}}
+    </aside>
+  </div>
+</section>
+{{/if}}

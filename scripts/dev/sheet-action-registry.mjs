@@ -139,29 +139,30 @@ async function seedsFromRootTemplate() {
   // nested {{#if}}...{{/if}} pairs). Instead, locate the three known marker
   // strings directly and slice between them — brittle to a marker string
   // changing, but that failure is loud (thrown error), not silent.
+  // NPCs and followers render through the shared character frame (the {{else}} branch), with npc-extra-tabs.hbs appended there under
+  // {{#if actorSheetMode.useNpcConceptSheet}}. So the root template is a two-way branch (vehicle vs shared frame); the 'npc' controller
+  // set is checked against the shared frame, which includes the NPC extra tabs.
   const vehicleMarker = '{{#if actorSheetMode.useVehicleSheet}}';
-  const npcMarker = '{{else if actorSheetMode.useNpcConceptSheet}}';
   const elseMarker = '{{else}}';
   const closeMarker = '{{> "systems/foundryvtt-swse/templates/shell/shell-surface.hbs"}}\n          {{/if}}';
 
   const vStart = root.indexOf(vehicleMarker);
-  const nStart = root.indexOf(npcMarker, vStart);
-  const eStart = root.indexOf(elseMarker, nStart);
+  const eStart = root.indexOf(elseMarker, vStart);
   const eEnd = root.indexOf(closeMarker, eStart);
-  if (vStart < 0 || nStart < 0 || eStart < 0 || eEnd < 0) {
-    throw new Error('Could not locate the three-way actorSheetMode branch in the root template — has its structure changed?');
+  if (vStart < 0 || eStart < 0 || eEnd < 0) {
+    throw new Error('Could not locate the vehicle/shared-frame actorSheetMode branch in the root template — has its structure changed?');
   }
 
-  const vehicleBody = root.slice(vStart + vehicleMarker.length, nStart);
-  const npcBody = root.slice(nStart + npcMarker.length, eStart);
+  const vehicleBody = root.slice(vStart + vehicleMarker.length, eStart);
   const commonElseBody = root.slice(eStart + elseMarker.length, eEnd);
 
   const extractIncludes = (body) => [...body.matchAll(PARTIAL_RE)].map(m => toRelTemplatePath(m[1])).filter(Boolean);
 
   return {
     vehicle: extractIncludes(vehicleBody),
-    npc: extractIncludes(npcBody),
-    commonElse: extractIncludes(commonElseBody)
+    // 'npc' = the shared frame plus the NPC-only tabs; 'commonElse' = the frame without them (those tabs render only for NPC actors).
+    npc: extractIncludes(commonElseBody),
+    commonElse: extractIncludes(commonElseBody).filter((rel) => !rel.endsWith('npc/v2/partials/npc-extra-tabs.hbs'))
   };
 }
 
@@ -182,7 +183,7 @@ const CONTROLLER_FILES = {
 // Which controller files own listener wiring for each render branch.
 const BRANCH_CONTROLLERS = {
   vehicle: ['base', 'vehicle', 'vehicleCrew'],
-  npc: ['base', 'characterLike', 'npc'],
+  npc: ['base', 'characterLike', 'npc', 'customSkills', 'skillsTools'], // shared frame wired by characterLike + the NPC controller
   commonElse: ['base', 'characterLike', 'character', 'droid', 'customSkills', 'skillsTools'] // Character + Droid + promoted-heroic-NPC
 };
 
@@ -192,6 +193,7 @@ const BRANCH_CONTROLLERS = {
 // literal string) never actually renders them for that actor type. Verified
 // by direct template inspection at Phase 5A time — see the audit doc.
 const TEMPLATE_GATED_FALSE_POSITIVES = new Set([
+  'commonElse:open-related-actor', // header-block.hbs Return to Owner: rendered only under {{#if npcFrame}}; the 'npc' branch checks its handler (npc-actor-sheet.js)
   'vehicle:roll-attributes' // abilities-panel.hbs gates this to {{#if (eq actor.type "character")}}; vehicles never render it.
 ]);
 
@@ -201,7 +203,9 @@ const TEMPLATE_GATED_FALSE_POSITIVES = new Set([
 // direct code reading at Phase 5A time — see the audit doc.
 const VERIFIED_LIVE_VIA_OTHER_SELECTOR = new Set([
   'commonElse:change-skill-ability', // character-like-sheet.js _activateSkillsUI: `.swse-concept-skill-row__math .ability-select` class listener
-  'commonElse:change-custom-skill-ability' // custom-skills-ui.js: `[name^="system.customSkills."]` prefix listener
+  'commonElse:change-custom-skill-ability', // custom-skills-ui.js: `[name^="system.customSkills."]` prefix listener
+  'npc:change-skill-ability', // same listeners: the NPC sheet renders the shared skills tab and inherits them from character-like-sheet.js
+  'npc:change-custom-skill-ability'
 ]);
 
 /**

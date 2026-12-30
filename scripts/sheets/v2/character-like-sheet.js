@@ -2045,7 +2045,7 @@ const forcePoints = [];
     // Skipping the ~1,971-line builder for these actors is therefore a
     // provably-unused-output elimination, not a behavior change. See
     // docs/audits/v2-phase-3-derived-performance.md, "Static Closure Review".
-    const conceptLayout = useNpcConceptSheet ? null : ActorPerfDiagnostics.time(
+    const conceptLayout = ActorPerfDiagnostics.time(
       // Phase 3 live-benchmark seam: '-concept-layout' suffix keeps this
       // distinct from the 'droid-panel-builder'/'npc-context-builder' entries
       // above/below, so buildConceptSheetViewModel()'s own cost per actor
@@ -2111,11 +2111,6 @@ const forcePoints = [];
         conceptLayout,
         actionEconomy
       });
-      // Gear tab: the shared equipment workspace, fed by the already-hydrated inventory panel and attack rows (separate hook; the context hook above keeps its shape)
-      if (context.npcConcept) context.npcConcept.workspace = this._buildNpcEquipmentWorkspace(actor, { panelContexts, combat });
-      // Skills tab: the character sheet's skills view-model (shared skills-tab partial, Skill Engine data).
-      if (context.npcConcept) context.npcConcept.skillsLayout = this._buildNpcSkillsLayout(actor, { context, derived, abilities, panelContexts });
-      if (context.npcConcept) context.npcConcept.gearLayout = this._buildNpcGearLayout(actor, { panelContexts, workspace: context.npcConcept.workspace });
     }
 
     // Combat Loadout Preview (Gear tab): a read-only projection of the production attack / damage authorities for the weapons held right now,
@@ -2124,7 +2119,6 @@ const forcePoints = [];
     try {
       loadoutPreviews = await buildLoadoutPreviews(actor);
       applyLoadoutPreviews(conceptLayout?.gear?.workspace, loadoutPreviews);
-      applyLoadoutPreviews(context.npcConcept?.workspace, loadoutPreviews);
     } catch (err) {
       swseLogger.warn('[SWSE] Combat loadout preview unavailable', { actorId: actor?.id, error: err?.message });
     }
@@ -2311,14 +2305,6 @@ const forcePoints = [];
     // Intentionally empty — see SWSEV2NpcSheet override.
   }
 
-  /**
-   * NPC/Follower equipment workspace hook. No-op default (the call site is behind the `useNpcConceptSheet` guard, only true for NPC-type actors);
-   * overridden by SWSEV2NpcSheet, which builds the SAME view model the Character and Droid Gear tab uses.
-   * @returns {object|null}
-   */
-  _buildNpcEquipmentWorkspace(_actor, _inputs) {
-    return null;
-  }
 
   /**
    * Phase 6 subtype context extension hook (droid). No-op default so the
