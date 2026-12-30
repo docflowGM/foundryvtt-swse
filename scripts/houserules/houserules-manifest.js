@@ -194,11 +194,11 @@ export const HOUSERULE_MANIFEST = [
     key: 'droidPointBuyPool',
     name: 'Droid Point Buy Pool',
     category: 'characterCreation',
-    description: 'Point buy total for droid characters.',
+    description: 'Partly working: point buy total for droid characters created through the progression shell. Follower droids still use 20.',
     type: 'number',
     choices: null,
     default: 20,
-    status: 'unwired',
+    status: 'partial',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -1852,7 +1852,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'string',
     choices: null,
     default: '',
-    status: 'unwired',
+    status: 'wired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -2221,7 +2221,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'boolean',
     choices: null,
     default: true,
-    status: 'unwired',
+    status: 'wired',
     tags: ['house-rule', 'automation'],
     presetVisible: false,
     config: true

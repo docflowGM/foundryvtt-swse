@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `2e1c094a24a124c9…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `8f40e417c1eaf22f…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -13,13 +13,13 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 | classes | 132 | infrastructure (2), force (1), houserules (1), progression (1) | `scripts/data/classes-db.js` (29)<br>`scripts/engine/registries/classes-registry.js` (25)<br>`scripts/data/class-normalizer.js` (14) | `docs/architecture/v2-contracts/B-CLS-classes.md` |
 | species | 270 | infrastructure (8), actor-core (3), combat (3), skills (3) | `scripts/engine/registries/species-registry.js` (39)<br>`scripts/species/species-variant-profile.js` (23)<br>`scripts/engine/species/rage-engine.js` (12) | `docs/architecture/v2-contracts/B-SPC-species.md` |
 | rolls | 49 | combat (18), infrastructure (15), chat (11), equipment (9) | `scripts/engine/roll-engine.js` (79)<br>`scripts/rolls/roll-config.js` (31)<br>`scripts/rolls/skills.js` (30) | `docs/architecture/v2-contracts/B-ROL-rolls.md` |
-| houserules | 51 | infrastructure (24), combat (10), ui-shell (7), actor-core (5) | `scripts/engine/system/HouseRuleService.js` (92)<br>`scripts/houserules/house-rule-grant-table.js` (8)<br>`scripts/houserules/houserules-manifest.js` (7) | `docs/architecture/v2-contracts/B-HRL-houserules.md` |
+| houserules | 51 | infrastructure (24), combat (10), ui-shell (7), actor-core (5) | `scripts/engine/system/HouseRuleService.js` (92)<br>`scripts/houserules/house-rule-grant-table.js` (8)<br>`scripts/houserules/houserules-manifest.js` (8) | `docs/architecture/v2-contracts/B-HRL-houserules.md` |
 
 ## Progression and character creation
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| progression | 617 | infrastructure (214), mentor-suggestion (67), actor-core (57), force (33) | `scripts/engine/progression/utils/snapshot-manager.js` (47)<br>`scripts/apps/progression-framework/shell/progression-finalizer.js` (34)<br>`scripts/apps/progression-framework/shell/progression-reconciler.js` (31) | `docs/architecture/v2-contracts/B-PRG-progression.md` |
+| progression | 618 | infrastructure (214), mentor-suggestion (67), actor-core (57), force (33) | `scripts/engine/progression/utils/snapshot-manager.js` (47)<br>`scripts/apps/progression-framework/shell/progression-finalizer.js` (34)<br>`scripts/apps/progression-framework/shell/progression-reconciler.js` (31) | `docs/architecture/v2-contracts/B-PRG-progression.md` |
 | mentor-suggestion | 561 | infrastructure (117), progression (31), actor-core (14), force (8) | `scripts/engine/suggestion/SuggestionService.js` (26)<br>`scripts/engine/mentor/mentor-dialogues.js` (18)<br>`scripts/mentor/mentor-survey-v2/contract.js` (17) | `docs/architecture/v2-contracts/B-MEN-mentor-suggestion.md` |
 
 ## Skills, feats, talents and Force
