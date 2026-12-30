@@ -184,6 +184,63 @@ await run('6 RecurringDamageEngine.tick: refused damage keeps the instance (not 
   } finally { DamageEngine.applyDamage = o.d; RecurringDamageEngine._rollDamage = o.r; RecurringDamageEngine._postRecurringChat = o.c; ActorEngine.updateActor = o.u; }
 });
 
+// (7) the one real caller, SWSECombat.rollAttack, must show the GM-decides card for the adjudicated envelope (it threw on hitContext.defenseValue).
+const { SWSECombat } = await import('/systems/foundryvtt-swse/scripts/combat/systems/enhanced-combat-system.js');
+const { SWSERoll } = await import('/systems/foundryvtt-swse/scripts/combat/rolls/enhanced-rolls.js');
+const { SWSEChat } = await import('/systems/foundryvtt-swse/scripts/chat/swse-chat.js');
+async function rollAttackRefused(damageStub) {
+  const counts = { threshold: 0, apply: 0, poison: 0, escalate: 0, ui: 0 };
+  const orig = { s: RollEngine.safeRoll, d: DamageEngine.applyDamage, ev: ThresholdEngine.evaluateThreshold, ap: ThresholdEngine.applyResult, r: ReactionEngine.getAvailableReactions, c: CombatOptionResolver.collectAttackModifiers, u: CombatUIAdapter.handleAttackResult, ra: SWSERoll.rollAttack, ph: SWSEChat.postHTML };
+  const cards = [];
+  RollEngine.safeRoll = async () => ({ total: 12 });
+  DamageEngine.applyDamage = damageStub;
+  ThresholdEngine.evaluateThreshold = () => { counts.threshold++; return { thresholdExceeded: true }; };
+  ThresholdEngine.applyResult = async () => { counts.apply++; };
+  ReactionEngine.getAvailableReactions = async () => [];
+  CombatOptionResolver.collectAttackModifiers = () => ({ flags: {} });
+  CombatUIAdapter.handleAttackResult = async () => { counts.ui++; };
+  SWSERoll.rollAttack = async () => ({ roll: { total: 15, dice: [{ results: [{ result: 12 }] }] } });
+  SWSEChat.postHTML = async ({ content }) => { cards.push(content); };
+  hookCalls.length = 0;
+  try {
+    const attacker = { id: 'A', name: 'A', type: 'character', system: {}, items: [], getActiveTokens: () => [], getRollData: () => ({}) };
+    const target = { id: 'T', name: 'T', type: 'character', system: { defenses: { reflex: { total: 10 } }, hp: { value: 20 } }, getActiveTokens: () => [] };
+    const weapon = { id: 'W', name: 'W', type: 'weapon', flags: {}, system: { schemaVersion: 2, combat: { range: 'melee', damage: { dice: '1d6' }, damageType: 'kinetic' } } };
+    const result = await SWSECombat.rollAttack(attacker, weapon, target, {});
+    return { result, cards, counts, hooks: [...hookCalls] };
+  } finally {
+    RollEngine.safeRoll = orig.s; DamageEngine.applyDamage = orig.d; ThresholdEngine.evaluateThreshold = orig.ev; ThresholdEngine.applyResult = orig.ap;
+    ReactionEngine.getAvailableReactions = orig.r; CombatOptionResolver.collectAttackModifiers = orig.c; CombatUIAdapter.handleAttackResult = orig.u; SWSERoll.rollAttack = orig.ra; SWSEChat.postHTML = orig.ph;
+  }
+}
+await run('7 SWSECombat.rollAttack against a refusal-producing target: no throw, GM-decides card, nothing settled, no Roll Damage button', async () => {
+  const { result, cards, counts, hooks: h } = await rollAttackRefused(async () => ({ success: false, adjudicationRequired: true, damageApplied: 0, reason: 'GM adjudication required' }));
+  eq(cards.length, 1, 'one card'); ok(/GM ADJUDICATES/.test(cards[0]), 'GM-decides wording: ' + cards[0]);
+  ok(!/HIT|MISS|swse-roll-damage-btn|Critical/.test(cards[0].replace(/GM ADJUDICATES/, '')), 'no success claim / damage button: ' + cards[0]);
+  eq(result.adjudicated, true, 'adjudicated flag'); eq(result.damageApplied, 0, 'damageApplied 0'); ok(result.hit == null, 'hit not claimed');
+  eq(counts.threshold + counts.apply + counts.escalate + counts.ui, 0, 'nothing settled: ' + JSON.stringify(counts));
+  ok(!h.includes('swse.attack-resolved') && !h.includes('swse.damage-applied'), 'no hooks: ' + JSON.stringify(h));
+});
+await run('7b SWSECombat.rollAttack: a thrown-exception damage failure gets its own wording, not the adjudication wording', async () => {
+  const { cards } = await rollAttackRefused(async () => ({ success: false, reason: 'Damage failed: boom' }));
+  eq(cards.length, 1, 'one card'); ok(/Damage failed: boom/.test(cards[0]), 'own error wording: ' + cards[0]); ok(!/adjudication required|damage-refused-gm-adjudication/i.test(cards[0]), 'no adjudication wording: ' + cards[0]);
+});
+await run('8 DamageEngine.applyDamage: a thrown exception reports "Damage failed: <message>", not the adjudication wording', async () => {
+  const orig = ActorEngine.applyDamage; ActorEngine.applyDamage = async () => { throw new Error('boom'); };
+  const origErr = console.error; console.error = () => {};
+  try {
+    const r = await DamageEngine.applyDamage({ system: { hp: { value: 20, max: 20 } }, name: 'T' }, 10, { skipDamageTimingRiders: true });
+    eq(r.success, false, 'success'); eq(r.reason, 'Damage failed: boom', 'reason'); ok(r.adjudicationRequired !== true, 'not adjudicationRequired'); ok(!/adjudication/i.test(r.reason), 'no adjudication wording');
+  } finally { ActorEngine.applyDamage = orig; console.error = origErr; }
+});
+await run('8b DamageEngine.applyDamage: adjudicationRequired keeps the adjudication wording', async () => {
+  const orig = ActorEngine.applyDamage; ActorEngine.applyDamage = async () => REFUSAL;
+  try {
+    const r = await DamageEngine.applyDamage({ system: { hp: { value: 20, max: 20 } }, name: 'T' }, 10, { skipDamageTimingRiders: true });
+    eq(r.adjudicationRequired, true, 'flag'); ok(/adjudication/i.test(r.reason), 'adjudication wording');
+  } finally { ActorEngine.applyDamage = orig; }
+});
+
 let failed = 0;
 for (const [n, pass, why] of results) { console.log(`${pass ? 'PASS' : 'FAIL'} ${n}${pass ? '' : '  -> ' + why}`); if (!pass) failed++; }
 console.log(`${results.length - failed}/${results.length} passed`);

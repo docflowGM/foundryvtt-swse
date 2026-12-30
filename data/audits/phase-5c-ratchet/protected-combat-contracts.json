@@ -454,21 +454,30 @@
     },
     {
       "path": "scripts/engine/combat/CombatEngine.js",
-      "sha256": "50c41af5a3376cc24e4cca8a80604cb1ec610ceed8a54f0c1771bd26d390c72b",
+      "sha256": "607817443b4da8e19a66a87977cdd5e0e3970cb76c4461840c7a0230f45d29da",
       "approvalRef": "P5C-RATCHET-AMEND-28",
       "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "7978e40eadfb89311d5c94748fcd844272617695950211a9d8b2887311acf52b",
       "previousApprovalRef": "baseline",
-      "reason": "Owner correction 2026-12-30 (refused damage settles nothing): resolveAttack stops when DamageEngine reports refused / adjudication-required damage: no threshold on raw damage, condition-track shift, poison rider, vehicle subsystem escalation, swse.attack-resolved / swse.damage-applied / swse.coupDeGrace hook or hit card; it returns a CombatWorkflowResult 'adjudicated' outcome. Hit decision unchanged (AMEND-39 owns it)."
+      "reason": "Owner correction 2026-12-30 (refused damage settles nothing): resolveAttack stops when DamageEngine reports refused / adjudication-required damage: no threshold on raw damage, condition-track shift, poison rider, vehicle subsystem escalation, swse.attack-resolved / swse.damage-applied / swse.coupDeGrace hook or hit card; it returns a CombatWorkflowResult 'adjudicated' outcome. Hit decision unchanged (AMEND-39 owns it). Review defect fix: the adjudicated refusal also carries the legacy top-level fields (hit null, adjudicated true, context, attackRoll, damageRoll, damage, damageApplied 0, attacker, target, weapon) beside payload so the one caller (SWSECombat.rollAttack) reads them; a thrown-exception damage failure reports its own reason, never the adjudication wording."
     },
     {
       "path": "scripts/engine/combat/damage-engine.js",
-      "sha256": "31a57beed7242548947e5a9ee5e48a300f9c0229904523c1b3c2d7c6a4003ac2",
+      "sha256": "3289b611cdebe00f5b41cc891ca6913ca29c9dd4d62d9f24e5746d75c35a0ca2",
       "approvalRef": "P5C-RATCHET-AMEND-28",
       "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
       "previousSha256": "27fefd8d400fa6c073d0fc97ca9fbb9d5e79028594a59c5711779b825493e6cc",
       "previousApprovalRef": "baseline",
-      "reason": "Owner correction 2026-12-30 (refused damage settles nothing): applyDamage reports success:false with adjudicationRequired (damageApplied 0, no 'Damage applied' reason) when ActorEngine refuses the damage, instead of success:true. Mitigation, riders and every applied result unchanged."
+      "reason": "Owner correction 2026-12-30 (refused damage settles nothing): applyDamage reports success:false with adjudicationRequired (damageApplied 0, no 'Damage applied' reason) when ActorEngine refuses the damage, instead of success:true. Mitigation, riders and every applied result unchanged. Review defect fix: a thrown exception now reports 'Damage failed: <message>' (success:false, no adjudicationRequired); only an adjudicationRequired result uses the adjudication wording."
+    },
+    {
+      "path": "scripts/combat/systems/enhanced-combat-system.js",
+      "sha256": "b41f2e968c1a36626ef7a748631587c61075711544426dadd743af11326d901a",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "c6adee09fe821ebc011e3fe1bd78bede519609ef7ebce0849d669b26a3da6d21",
+      "previousApprovalRef": "baseline",
+      "reason": "Review defect fix (refused damage settles nothing): SWSECombat.rollAttack, the only caller of CombatEngine.resolveAttack, reads the adjudicated refusal (adjudicated flag and reason) and _createAttackCard shows 'GM ADJUDICATES' with no HIT/MISS claim, no critical or Roll Damage button, instead of throwing on hitContext.defenseValue. No resource is spent and nothing is settled."
     },
     {
       "path": "scripts/engine/combat/recurring-damage-engine.js",

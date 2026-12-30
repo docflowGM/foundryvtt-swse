@@ -113,7 +113,7 @@ export class DamageEngine {
       console.error('[DamageEngine] Error applying damage:', err);
       return {
         success: false,
-        reason: `Failed to apply damage: ${err.message}`,
+        reason: `Damage failed: ${err.message}`,
         error: err
       };
     }
