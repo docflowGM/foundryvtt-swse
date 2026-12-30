@@ -49,13 +49,21 @@ assert.equal(opened.length, 0); assert.ok(notes.warn.length);
 reset(); await openStoreForActor(null, { deps: { user: { isGM: false, character: null }, actors: [{ ...pc, isOwner: false }] } });
 assert.equal(opened.length, 0, 'player never sees or shops as a character they do not own'); assert.match(notes.warn.join(), /no character/i);
 
-// GM with no actor: never inferred (no default purchaser); must choose explicitly.
-reset(); await openStoreForActor(null, { deps: { user: { isGM: true, character: pc }, actors: [pc, pc2], chooseActor: async (c, o) => { assert.equal(o.isGM, true); return null; } } });
+// GM with no actor: opens the GM-only browse window (no checkout); never infers a purchaser; purchaser chosen explicitly afterwards.
+let browseOpened = 0;
+reset(); await openStoreForActor(null, { deps: { user: { isGM: true, character: pc }, actors: [pc, pc2], openBrowse: async () => { browseOpened++; return 'browse'; }, chooseActor: async () => { throw new Error('GM must not be prompted before browse'); } } });
+assert.equal(browseOpened, 1, 'GM with no explicit purchaser opens the browse-only window');
 assert.equal(opened.length, 0, 'GM assigned character is not silently used as purchaser');
-reset(); await openStoreForActor(null, { deps: { user: { isGM: true }, actors: [pc, pc2], chooseActor: async c => c[1] } });
+// Explicit "choose purchaser" from the browse window still prompts and opens the normal per-actor store.
+reset(); await openStoreForActor(null, { choosePurchaser: true, deps: { user: { isGM: true, character: pc }, actors: [pc, pc2], chooseActor: async (c, o) => { assert.equal(o.isGM, true); return null; } } });
+assert.equal(opened.length, 0, 'declined chooser opens nothing');
+reset(); await openStoreForActor(null, { choosePurchaser: true, deps: { user: { isGM: true }, actors: [pc, pc2], chooseActor: async c => c[1] } });
 assert.deepEqual(opened, [['pc2', 'store']]);
-reset(); await openStoreForActor(null, { deps: { user: { isGM: true }, actors: [] } });
+reset(); await openStoreForActor(null, { choosePurchaser: true, deps: { user: { isGM: true }, actors: [] } });
 assert.equal(opened.length, 0); assert.match(notes.warn.join(), /No purchasing character/);
+// Players are never routed to the GM browse window.
+reset(); browseOpened = 0; await openStoreForActor(null, { deps: { user: { isGM: false, character: null }, actors: [], openBrowse: async () => { browseOpened++; } } });
+assert.equal(browseOpened, 0, 'a player never opens the GM browse window');
 
 // Production follower Gear handler.
 const { injectGearControls } = await import('/systems/foundryvtt-swse/scripts/sheets/v2/npc/follower-sheet-parity.js');

@@ -351,6 +351,7 @@ export const SWSE_TEMPLATES = [
   'systems/foundryvtt-swse/templates/shell/partials/surface-chargen.hbs',
   'systems/foundryvtt-swse/templates/shell/partials/surface-upgrade.hbs',
   'systems/foundryvtt-swse/templates/shell/partials/surface-store.hbs',
+  'systems/foundryvtt-swse/templates/shell/gm-store-browse.hbs',
   'systems/foundryvtt-swse/templates/shell/partials/surface-games.hbs',
   'systems/foundryvtt-swse/templates/shell/partials/games/surface-games-library.hbs',
   'systems/foundryvtt-swse/templates/shell/partials/games/surface-games-detail.hbs',

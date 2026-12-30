@@ -9,8 +9,9 @@
  *
  * Owner rulings: a player without a character is prompted to select one; a GM
  * with no purchasing character must choose a valid purchase context. A true
- * browse-only (non-checkout) Holopad state for a GM with no actor needs an
- * actor-less shell surface and is NOT implemented here (see S-1 blocker).
+ * browse-only (non-checkout) Holopad state: a GM with no purchasing character opens the GM-only
+ * GMStoreBrowseApp window, which hosts the same Store surface with no checkout; its "choose purchaser"
+ * control calls back here with { choosePurchaser: true } to pick a character explicitly.
  */
 import { ShellRouter } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellRouter.js';
 
@@ -58,6 +59,12 @@ export async function openStoreForActor(actor = null, options = {}) {
   const isGM = !!user?.isGM;
   if (!isGM && isPurchaser(user?.character, allowTypes) && user.character.isOwner !== false) {
     return router.openSurface(user.character, 'store', routeOptions);
+  }
+
+  // A GM with no explicit purchaser opens the non-checkout browse window first (no purchaser inferred).
+  if (isGM && !options.choosePurchaser) {
+    const openBrowse = deps.openBrowse ?? (() => router.openStoreBrowse());
+    return openBrowse();
   }
 
   const all = deps.actors ?? Array.from(globalThis.game?.actors?.contents ?? []);
