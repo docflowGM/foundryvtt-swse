@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `2e1c094a24a124c95b3bcee3720ef83324d5a20337d1f9edcc05e87008ca5df1`
-- Tracked files: **9064**; directories: **694**; graph nodes: **8833**; graph edges: **32436**
+- Source tree digest: `f022937a0d0279d0f7aaf841dd21e9efb350f44707a2bdbf50e02164ef595462`
+- Tracked files: **9067**; directories: **695**; graph nodes: **8836**; graph edges: **32446**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2289 |
+| `scripts` | 2290 |
 | `docs` | 1759 |
-| `tests` | 1450 |
+| `tests` | 1452 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -34,7 +34,7 @@
 |---|---:|
 | vehicles | 792 |
 | feats | 789 |
-| progression | 617 |
+| progression | 619 |
 | mentor-suggestion | 561 |
 | combat | 493 |
 | droids | 481 |
@@ -60,8 +60,8 @@
 | holonet | 97 |
 | governance | 93 |
 | compendium-packs | 77 |
+| testing | 76 |
 | data-registries | 75 |
-| testing | 75 |
 | houserules | 51 |
 | rolls | 49 |
 | migration | 32 |
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2289)
+scripts/  (2290)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -260,7 +260,7 @@ scripts/  (2289)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (883)
+  engine/  (884)
     HP/  (3)
     abilities/  (37)
     actions/  (6)
@@ -295,7 +295,7 @@ scripts/  (2289)
     mentor/  (33)
     npc-legal-review/  (2)
     poison/  (3)
-    progression/  (170)
+    progression/  (171)
     registries/  (3)
     repair/  (1)
     resolution/  (1)
@@ -469,12 +469,12 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1450)
+tests/  (1452)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
     ti4a/  (5)
-  helpers/  (38)
+  helpers/  (39)
     foundry-shim/  (8)
   pending-defects/  (7)
     wave20/  (5)
