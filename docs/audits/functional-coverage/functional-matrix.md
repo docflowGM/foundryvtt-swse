@@ -145,8 +145,8 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | VEH-stations | Define custom stations | Both | Needs tests | 7 | 0 / 1 |  | Not tested |
 | VEH-phase | Run the turn phase, orders and maneuvers | Both | Needs tests | 6 | 0 / 12 |  | Not tested |
 | VEH-power | Shields, power and subsystem repair | Both | Needs tests | 4 | 0 / 12 |  | Not tested |
-| VEH-ammo | Buy, grant and configure ammunition and fire mode | Both | Ready for a live test | 12 | 8 / 0 |  | Not tested |
-| VEH-logistics | Track fuel, supplies and occupants | Both | Ready for a live test | 7 | 2 / 2 |  | Not tested |
+| VEH-ammo | Buy, grant and configure ammunition and fire mode | Both | Ready for a live test | 11 | 8 / 0 |  | Not tested |
+| VEH-logistics | Track fuel, supplies and occupants | Both | Ready for a live test | 7 | 1 / 2 |  | Not tested |
 | VEH-ordnance | Mines, ion bombs and interdiction | Both | Ready for a live test | 11 | 5 / 2 |  | Not tested |
 | VEH-shipyard | Modify a ship in the shipyard | Both | Ready for a live test | 10 | 2 / 1 |  | Not tested |
 | VEH-edit | Edit a ship's name, hit points and notes | Both | Needs tests | 1 | 0 / 12 | FC-110, FC-111 | Not tested |
@@ -166,8 +166,8 @@ Tests are counted for the function's authority: "run" tests import and execute i
 
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
-| STO-browse | Browse the store | Player | Ready for a live test | 17 | 2 / 4 |  | Not tested |
-| STO-buy | Fill a cart and check out | Player | Ready for a live test | 9 | 33 / 3 |  | Not tested |
+| STO-browse | Browse the store | Player | Ready for a live test | 13 | 2 / 4 |  | Not tested |
+| STO-buy | Fill a cart and check out | Player | Ready for a live test | 7 | 33 / 3 |  | Not tested |
 | STO-sell | Sell an item | Player | Ready for a live test | 1 | 1 / 0 |  | Not tested |
 | STO-approve | Approve, price or refuse store requests | GM | Ready for a live test | 18 | 2 / 6 |  | Not tested |
 | STO-dashboard | Review and reverse transactions | GM | Partial | 2 | 0 / 0 | FC-021 | Not tested |
@@ -210,7 +210,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | GMT-intel | Create and release intel | GM | Ready for a live test | 17 | 3 / 0 |  | Not tested |
 | GMT-locations | Manage locations, scenes and leads | GM | Ready for a live test | 36 | 8 / 1 |  | Not tested |
 | GMT-house-rules | Change house rules | GM | Partial | other | 1 / 1 | FC-013, FC-014 | Not tested |
-| GMT-world-settings | Change world settings that take effect | GM | Partial | other | 1 / 5 | FC-004, FC-015 | Not tested |
+| GMT-world-settings | Change world settings that take effect | GM | Partial | other | 1 / 6 | FC-004, FC-015 | Not tested |
 | GMT-npc | Run NPC stat blocks: attack, damage, add weapons | GM | Needs tests | 4 | 0 / 7 |  | Not tested |
 | GMT-npc-repair | Advance, normalize or revert an NPC | GM | Needs tests | 7 | 0 / 7 |  | Not tested |
 | GMT-npc-import | Import NPCs and templates | GM | Needs tests | other | 0 / 0 |  | Not tested |

@@ -109,9 +109,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Step | Record |
 |---|---|
 | Who | Player and GM |
-| Way in | `data-weapon-action=ammo-config`, `data-weapon-action=ammo-config-clear`, `data-weapon-action=ammo-grant`, `data-weapon-action=buy-ammo`, `data-weapon-action=buy-ammo-all` and 7 more |
-| Drawn in | `templates/actors/vehicle/v2/partials/vehicle-schema-panel.hbs`, `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs`, `templates/actors/vehicle/v2/partials/vehicle-weapon-mount-panel.hbs` and 2 more |
-| Handled by | `scripts/apps/store/store-main.js`, `scripts/apps/store/store-vehicle-ammunition.js`, `scripts/sheets/v2/vehicle-sheet/vehicle-weapon-ops.js` |
+| Way in | `data-weapon-action=ammo-config`, `data-weapon-action=ammo-config-clear`, `data-weapon-action=ammo-grant`, `data-weapon-action=buy-ammo`, `data-weapon-action=buy-ammo-all` and 6 more |
+| Drawn in | `templates/actors/vehicle/v2/partials/vehicle-schema-panel.hbs`, `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs`, `templates/actors/vehicle/v2/partials/vehicle-weapon-mount-panel.hbs` and 1 more |
+| Handled by | `scripts/apps/store/store-vehicle-ammunition.js`, `scripts/sheets/v2/vehicle-sheet/vehicle-weapon-ops.js` |
 | Carried out by | `scripts/engine/vehicles/vehicle-ammunition-service.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
