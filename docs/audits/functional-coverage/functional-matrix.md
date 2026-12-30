@@ -49,7 +49,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | PRG-starship-maneuvers | Select starship maneuvers | Player | Needs tests | other | 0 / 0 |  | Not tested |
 | PRG-sheet-advancement | Add or remove feats and talents from the sheet | Both | Ready for a live test | 5 | 3 / 0 |  | Not tested |
 | PRG-xp | Award or enter experience | Both | Ready for a live test | 1 | 4 / 0 |  | Not tested |
-| PRG-review | Validation report, progress review and ability-increase receipts | Both | Ready for a live test | 10 | 173 / 16 |  | Not tested |
+| PRG-review | Validation report, progress review and ability-increase receipts | Both | Ready for a live test | 10 | 174 / 16 |  | Not tested |
 | PRG-suggestions | Ask a mentor what to pick | Player | Ready for a live test | 2 | 1 / 4 |  | Not tested |
 | PRG-custom-tree | Create a custom talent tree or Force tradition | GM | Needs tests | 6 | 0 / 0 |  | Not tested |
 
@@ -61,12 +61,12 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | SHT-ability-roll | Roll an ability check | Both | Ready for a live test | 1 | 8 / 49 |  | Not tested |
 | SHT-condition | Move the condition track and mark conditions persistent | Both | Ready for a live test | 2 | 1 / 1 |  | Not tested |
 | SHT-hp | Edit hit points | Both | Ready for a live test | other | 1 / 1 |  | Not tested |
-| SHT-force-points | Spend and regain Force Points | Both | Ready for a live test | 2 | 173 / 16 |  | Not tested |
+| SHT-force-points | Spend and regain Force Points | Both | Ready for a live test | 2 | 174 / 16 |  | Not tested |
 | SHT-destiny | Spend a Destiny Point for its published effects | Player | No way in | 0 | 0 / 0 | FC-009 | Not tested |
 | SHT-temp-hp | Set temporary hit points | Both | No way in | 0 | 2 / 0 | FC-016 | Not tested |
-| SHT-dark-side | Track the Dark Side Score | Both | Ready for a live test | 1 | 173 / 16 |  | Not tested |
+| SHT-dark-side | Track the Dark Side Score | Both | Ready for a live test | 1 | 174 / 16 |  | Not tested |
 | SHT-biography | Write a background, campaign log and profile | Both | Ready for a live test | other | 1 / 1 | FC-107 | Not tested |
-| SHT-languages | Add or remove a language | Both | No way in | 0 | 173 / 16 | FC-016 | Not tested |
+| SHT-languages | Add or remove a language | Both | No way in | 0 | 174 / 16 | FC-016 | Not tested |
 | SHT-credits | Adjust credits on the sheet | Both | Ready for a live test | 1 | 33 / 3 |  | Not tested |
 | SHT-settings | Open settings and pick a theme | Player | Needs tests | 4 | 0 / 0 |  | Not tested |
 | SHT-holopad | Use the holopad: home, overlays, drawers, move and resize | Both | Ready for a live test | 12 | 2 / 5 |  | Not tested |
@@ -77,16 +77,16 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
 | CMB-initiative | Roll initiative or Take 10 | Both | Needs tests | 1 | 0 / 4 |  | Not tested |
-| CMB-attack | Attack with a weapon | Both | GM only | 2 | 55 / 29 | FC-002 | Not tested |
+| CMB-attack | Attack with a weapon | Both | GM only | 2 | 56 / 29 | FC-002 | Not tested |
 | CMB-unarmed | Make an unarmed attack | Both | Ready for a live test | 2 | 10 / 2 |  | Not tested |
-| CMB-natural | Attack with a natural weapon | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
+| CMB-natural | Attack with a natural weapon | Both | Broken | other | 3 / 0 | FC-008 | Not tested |
 | CMB-full-attack | Make a full attack | Both | GM only | other | 1 / 7 | FC-002 | Not tested |
 | CMB-roll-damage | Roll damage from the attack card | Both | Ready for a live test | other | 21 / 7 |  | Not tested |
 | CMB-apply-damage | Apply damage from the chat card | Both | Broken | other | 3 / 9 | FC-001, FC-003 | Not tested |
 | CMB-reroll | Reroll an attack, skill check or Force power from chat | Both | Ready for a live test | 1 | 2 / 9 |  | Not tested |
 | CMB-sheet-action | Use a combat action from the Combat tab | Both | Ready for a live test | 5 | 4 / 1 |  | Not tested |
 | CMB-hud-browser | Use the Token HUD Combat Action Browser | Both | Broken | other | 2 / 1 | FC-005 | Not tested |
-| CMB-economy | Track actions, undo and start a new round | Both | Ready for a live test | 2 | 37 / 1 |  | Not tested |
+| CMB-economy | Track actions, undo and start a new round | Both | Ready for a live test | 2 | 38 / 1 |  | Not tested |
 | CMB-stance | Set cover, defensive mode, prone and Cover Allies | Both | Ready for a live test | 5 | 8 / 49 |  | Not tested |
 | CMB-second-wind | Catch a Second Wind and restore it | Both | Ready for a live test | 2 | 1 / 2 |  | Not tested |
 | CMB-reactions | React to an attack | Both | Ready for a live test | other | 4 / 1 |  | Not tested |
@@ -100,8 +100,8 @@ Tests are counted for the function's authority: "run" tests import and execute i
 
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
-| EQP-draw | Draw, stow and ready a weapon | Both | GM only | 2 | 15 / 3 | FC-002 | Not tested |
-| EQP-ignite | Draw and ignite a lightsaber | Both | GM only | 1 | 15 / 3 | FC-002 | Not tested |
+| EQP-draw | Draw, stow and ready a weapon | Both | GM only | 2 | 16 / 3 | FC-002 | Not tested |
+| EQP-ignite | Draw and ignite a lightsaber | Both | GM only | 1 | 16 / 3 | FC-002 | Not tested |
 | EQP-wear | Wear armor and equip gear | Both | Ready for a live test | 1 | 13 / 3 |  | Not tested |
 | EQP-activate | Activate items and shields; set fire mode, configuration and power source | Both | Ready for a live test | 3 | 13 / 3 |  | Not tested |
 | EQP-reload | Reload a weapon | Both | Ready for a live test | 1 | 18 / 4 |  | Not tested |
@@ -160,7 +160,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | DRD-size-override | Set the size of a stock droid with no published size (GM override, recorded) | GM | Ready for a live test | 1 | 1 / 0 |  | Not tested |
 | DRD-customize | Customize a droid or ship in the Customization Bay | Both | Partial | 19 | 0 / 7 | FC-023 | Not tested |
 | DRD-convert | Convert a stock droid to a playable one and reconcile its systems | Both | No way in | 7 | 0 / 3 | FC-007 | Not tested |
-| DRD-integrated | Attack with an integrated weapon item | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
+| DRD-integrated | Attack with an integrated weapon item | Both | Broken | other | 3 / 0 | FC-008 | Not tested |
 
 ## Store and trade
 
