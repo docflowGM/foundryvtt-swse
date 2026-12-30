@@ -223,7 +223,8 @@ export class EnhancedCommander {
 
     let hpInfo;
     if (isVehicle) {
-      const hull = target.system.hull;
+      // AMEND-41 (D4): ship HP is system.hp (single source); a legacy hull-only record shows '?' rather than a stale mirror.
+      const hull = target.system.hp;
       hpInfo = `Hull: ${hull?.value ?? '?'}/${hull?.max ?? '?'}`;
     } else {
       const hp = target.system.hp;

@@ -28,7 +28,7 @@ const mk = (id, fp = 3) => ({ id, name: id, type: 'character',
   flags: { 'foundryvtt-swse': { bonusForcePoints: { value: 0, entries: [] } } }, getFlag(s, n) { return this.flags?.[s]?.[n]; } });
 let flagSets = 0; let flagMode = 'ok';   // ok | reject-not-applied | reject-applied
 const mkVehicle = (over = {}) => {
-  const v = { type: 'vehicle', name: 'Ship', flags: {}, system: { hull: { value: 0 }, crewPositions: { pilot: 'p2', engineer: 'e1' } }, ...over };
+  const v = { type: 'vehicle', name: 'Ship', flags: {}, system: { hp: { value: 0 }, crewPositions: { pilot: 'p2', engineer: 'e1' } }, ...over };
   v.getFlag = (_s, k) => v.flags[k] ?? false;
   v.setFlag = async (_s, k, val) => {
     flagSets += 1;
@@ -56,8 +56,8 @@ try {
   // Last Grasp: trusted-event binding BEFORE payment
   { const p = pilotOf(); registry.set('p2', p);
     assert.equal(await ThresholdEngine.executeLastGrasp(p), false, 'no vehicle supplied');
-    assert.equal(await ThresholdEngine.executeLastGrasp(p, { vehicle: mkVehicle({ system: { hull: { value: 12 }, crewPositions: { pilot: 'p2' } } }) }), false, 'vehicle not at 0 hull');
-    assert.equal(await ThresholdEngine.executeLastGrasp(p, { vehicle: mkVehicle({ system: { hull: { value: 0 }, crewPositions: { pilot: 'someone-else' } } }) }), false, 'not the crewed pilot');
+    assert.equal(await ThresholdEngine.executeLastGrasp(p, { vehicle: mkVehicle({ system: { hp: { value: 12 }, crewPositions: { pilot: 'p2' } } }) }), false, 'vehicle not at 0 hull');
+    assert.equal(await ThresholdEngine.executeLastGrasp(p, { vehicle: mkVehicle({ system: { hp: { value: 0 }, crewPositions: { pilot: 'someone-else' } } }) }), false, 'not the crewed pilot');
     assert.equal(await ThresholdEngine.executeLastGrasp(p, { vehicle: mkVehicle({ type: 'character' }) }), false, 'not a vehicle');
     assert.equal(p.system.forcePoints.value, 3); assert.deepEqual(ledger(p), []); ok('Last Grasp: direct API calls with no eligible vehicle/pilot charge nothing'); }
   { const p = pilotOf(); registry.set('p2', p); assert.equal(globalThis.game.user.isGM, false);

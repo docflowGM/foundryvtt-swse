@@ -507,6 +507,19 @@ export class ThresholdEngine {
   }
 
   /**
+   * The single ship HP source (D4): system.hp.value. Returns null when the record has no numeric HP (for example a legacy
+   * hull-only record); callers must refuse rather than treat that as 0.
+   * @param {Actor} vehicle
+   * @returns {number|null}
+   */
+  static _shipHpValue(vehicle) {
+    const raw = vehicle?.system?.hp?.value;
+    if (raw === null || raw === undefined || raw === '') return null;
+    const n = Number(raw);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  /**
    * Execute Last Grasp: deduct Force Point and return action info.
    *
    * @param {Actor} pilot
@@ -518,8 +531,10 @@ export class ThresholdEngine {
     // Contract-on is not proof the trigger occurred: bind a trusted event context BEFORE paying. The vehicle must be supplied,
     // be at 0 hull, and have this actor as its crewed pilot (checkLastGrasp re-checks setting, PC, and an available point).
     const vehicle = options.vehicle;
-    const hull = Number(vehicle?.system?.hull?.value);
-    if (!vehicle || !Number.isFinite(hull) || hull > 0) return false;
+    // AMEND-41 (D4): ship HP has ONE source, system.hp.value. A legacy hull-only record has no ship HP to read: fail closed (refused,
+    // nothing charged), never a silent 0 that would read as "at 0 hull".
+    const hull = ThresholdEngine._shipHpValue(vehicle);
+    if (!vehicle || hull === null || hull > 0) return false;
     const eligible = ThresholdEngine.checkLastGrasp(vehicle);
     if (!eligible.eligible || eligible.pilot?.id !== pilot.id) return false;
 
@@ -661,13 +676,20 @@ export class ThresholdEngine {
    * Instead of death, target drops to 0 HP and moves to bottom of CT.
    *
    * @param {Actor} target
-   * @returns {Promise<void>}
+   * @returns {Promise<{applied:boolean, reason?:string}>}
    */
   static async applyDeathPrevention(target) {
-    if (!this.enabled || !this._setting('eliminateInstantDeath')) return;
+    if (!this.enabled || !this._setting('eliminateInstantDeath')) return { applied: false, reason: 'DISABLED' };
 
     const isVehicle = target.type === 'vehicle';
-    const hpField = isVehicle ? 'system.hull.value' : 'system.hp.value';
+    // AMEND-41 (D4): both actor kinds write system.hp.value. A vehicle without numeric system.hp (legacy hull-only) is refused and
+    // nothing is written; the GM adjudicates.
+    if (isVehicle && ThresholdEngine._shipHpValue(target) === null) {
+      console.warn(`SWSE | Death prevention refused for ${target?.name ?? 'vehicle'}: no system.hp (legacy hull-only record); nothing written.`);
+      globalThis.ui?.notifications?.warn?.(`${target?.name ?? 'Vehicle'} has no ship HP (system.hp); death prevention was not applied. GM adjudication required.`);
+      return { applied: false, reason: 'NO_SHIP_HP' };
+    }
+    const hpField = 'system.hp.value';
 
     // PHASE 2B: Route through ActorEngine
     await ActorEngine.updateActor(target, {
@@ -683,6 +705,7 @@ export class ThresholdEngine {
       </div>`,
       actor: target
     });
+    return { applied: true };
   }
 
   /* -------------------------------------------------------------------------- */

@@ -225,7 +225,7 @@
       "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
       "previousSha256": "d6c7f506136ee7e81ea56bc491fd0ead515326cd8184a4461846798a36b2d0e1",
       "previousApprovalRef": "P5C-RATCHET-AMEND-17",
-      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek \u2014 Great Fortitude\"). Values and lookup order unchanged."
+      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek — Great Fortitude\"). Values and lookup order unchanged."
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
@@ -427,12 +427,21 @@
     },
     {
       "path": "scripts/engine/combat/threshold-engine.js",
-      "sha256": "5d1ef2b54d9ac159699db945b275090355e1af290e175698730f5ebc96b1268d",
-      "approvalRef": "P5C-RATCHET-AMEND-31",
-      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
-      "previousSha256": "b8311d4818a87593e3841bea49cf65b1b70635b27006e00945d00b2b240f724b",
+      "sha256": "ea5976ed2741368fba83e9107b7ab44bf29ea99b4895d3e574da5c2fa8eff052",
+      "approvalRef": "P5C-RATCHET-AMEND-41",
+      "approvedBy": "project owner decision D4 (2026-12-29: one authoritative ship HP source, system.hp); amendment approval, code-owner review and governance label are applied separately by the owner and are not claimed here",
+      "previousSha256": "5d1ef2b54d9ac159699db945b275090355e1af290e175698730f5ebc96b1268d",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-31",
+      "reason": "AMEND-41 (D4): Last Grasp reads, and death prevention writes through ActorEngine, system.hp.value (the single ship HP source) instead of system.hull.value; a vehicle with no numeric system.hp (legacy hull-only) is refused with nothing charged or written. Earlier amendment retained: FC-028/FC-144 (droid draft C): ThresholdEngine.evaluateThreshold makes no threshold check and applies no condition-track shift for a non-vehicle target with no recorded size; the result is flagged sizeUnresolved and the GM is told (Size Unresolved). Sized targets and vehicles are unchanged."
+    },
+    {
+      "path": "scripts/engine/combat/starship/enhanced-commander.js",
+      "sha256": "16715744405dc602205d8adc81890d1236fd68dcb8432977eaa88bf4cb2eda49",
+      "approvalRef": "P5C-RATCHET-AMEND-41",
+      "approvedBy": "project owner decision D4 (2026-12-29: one authoritative ship HP source, system.hp); amendment approval, code-owner review and governance label are applied separately by the owner and are not claimed here",
+      "previousSha256": "a3cf57a9f1acdfa9eb104e1e7c6fed3d36f0e83330574ab8d88903c4294ffd97",
       "previousApprovalRef": "baseline",
-      "reason": "FC-028/FC-144 (droid draft C): ThresholdEngine.evaluateThreshold makes no threshold check and applies no condition-track shift for a non-vehicle target with no recorded size; the result is flagged sizeUnresolved and the GM is told (Size Unresolved). Sized targets and vehicles are unchanged."
+      "reason": "AMEND-41 (D4): Battle Analysis displays a vehicle target's hull from system.hp (single ship HP source), not system.hull; display only."
     }
   ],
   "middlewareRegistrations": [
