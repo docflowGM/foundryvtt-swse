@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `c9ef1cc6807b32c5f3cd109dd496d9920ddd4d8690fb7d525f4e6f405edea17e`
-- Tracked files: **9041**; directories: **694**; graph nodes: **8810**; graph edges: **32247**
+- Source tree digest: `4e5bb374fb1b7f992a385487d0b46323cf9bef4ae385c393169a541489934183`
+- Tracked files: **9043**; directories: **694**; graph nodes: **8812**; graph edges: **32258**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2288 |
+| `scripts` | 2289 |
 | `docs` | 1754 |
-| `tests` | 1431 |
+| `tests` | 1432 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -33,7 +33,7 @@
 | Domain | Files |
 |---|---:|
 | feats | 789 |
-| vehicles | 787 |
+| vehicles | 788 |
 | progression | 617 |
 | mentor-suggestion | 561 |
 | combat | 489 |
@@ -66,7 +66,7 @@
 | rolls | 49 |
 | migration | 32 |
 | localization | 25 |
-| chat | 23 |
+| chat | 24 |
 | repo-config | 18 |
 | compat-patches | 16 |
 | settings-config | 12 |
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2288)
+scripts/  (2289)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -260,7 +260,7 @@ scripts/  (2288)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (882)
+  engine/  (883)
     HP/  (3)
     abilities/  (37)
     actions/  (6)
@@ -311,7 +311,7 @@ scripts/  (2288)
     system/  (1)
     talent/  (17)
     upgrades/  (2)
-    vehicles/  (18)
+    vehicles/  (19)
     visuals/  (1)
   export/  (3)
   games/  (42)
@@ -469,7 +469,7 @@ templates/  (516)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1431)
+tests/  (1432)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
