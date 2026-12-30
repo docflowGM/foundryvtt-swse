@@ -21,6 +21,7 @@ globalThis.ChatMessage = globalThis.ChatMessage ?? { getSpeaker: () => ({}), cre
 
 const { resolveAttackBonus, getFlankingPrevention } = await import('/systems/foundryvtt-swse/scripts/engine/combat/combat-roll-math.js');
 const { RuleCollector } = await import('/systems/foundryvtt-swse/scripts/engine/execution/rules/rule-collector.js');
+const { AbilityExecutionCoordinator } = await import('/systems/foundryvtt-swse/scripts/engine/abilities/ability-execution-coordinator.js');
 const { PassiveAdapter } = await import('/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-adapter.js');
 const { PublishedRulePassiveAdapter } = await import('/systems/foundryvtt-swse/scripts/engine/abilities/passive/published-rule-passive-adapter.js');
 const { createModifier, ModifierType, ModifierSource } = await import('/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierTypes.js');
@@ -88,6 +89,36 @@ const odd = actorOf('Odd', { flags: { 'foundryvtt-swse': { publishedRules: [{ ty
 assert.equal(getFlankingPrevention(odd).prevented, false);
 assert.ok(!odd._ruleSet.has('NOT_A_RULE'));
 ok('unknown, parameterised and malformed published-rule entries are ignored');
+
+// Only the owner-approved rule is accepted from published data: every other type is ignored, however valid it is elsewhere.
+const { PUBLISHED_RULE_ALLOWLIST } = await import('/systems/foundryvtt-swse/scripts/engine/abilities/passive/published-rule-passive-adapter.js');
+assert.deepEqual([...PUBLISHED_RULE_ALLOWLIST], ['CANNOT_BE_FLANKED']);
+const sneaky = actorOf('Sneaky', { flags: { 'foundryvtt-swse': { publishedRules: [{ type: 'IGNORE_COVER' }, { type: 'DARKVISION' }, { type: 'IGNORE_TOTAL_CONCEALMENT' }, { type: 'CANNOT_BE_SURPRISED' }, { type: 'CANNOT_BE_FLANKED' }] } } });
+assert.deepEqual([...sneaky._ruleSet], ['CANNOT_BE_FLANKED'], 'only CANNOT_BE_FLANKED survives; every other rule type is ignored');
+ok('the adapter accepts only the allowlisted rule from published data');
+
+// The same records through the coordinator's OWN registration path (not the adapter called directly), including the npc and heroic copies.
+function viaCoordinator(record) {
+  const block = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
+  const a = { id: record._id, name: record.name, type: 'npc', flags: record.flags, system: { bab: 0, attributes: { str: block(0), dex: block(0), con: block(0), int: block(0), wis: block(0), cha: block(0) }, abilities: {} }, items: items([]), effects: [], getFlag() { return undefined; } };
+  AbilityExecutionCoordinator.registerActorAbilities(a);
+  return a;
+}
+for (const [label, rec] of [['beasts.db Watch-Beast', watchBeast], ['npc.db Watch-Beast', npcWatchBeast], ['npc.db Durge', durgeNpc], ['heroic.db Durge', durgeHeroic], ['droids.db Wanderer', wanderer]]) {
+  const viaReg = viaCoordinator(rec);
+  assert.equal(getFlankingPrevention(viaReg).prevented, true, `${label}: coordinator registration reaches the canonical rule snapshot`);
+  assert.equal(attack(viaReg).total, base - 2, `${label}: flanking withheld in real attack resolution`);
+}
+const ordinaryViaReg = viaCoordinator(ordinaryBeast);
+assert.equal(getFlankingPrevention(ordinaryViaReg).prevented, false);
+ok('beasts, npc, heroic and droid records reach the rule snapshot through AbilityExecutionCoordinator.registerActorAbilities');
+
+// A change to the published rules invalidates the coordinator's registration cache.
+const cached = viaCoordinator(ordinaryBeast);
+cached.flags = { 'foundryvtt-swse': { publishedRules: [{ type: 'CANNOT_BE_FLANKED' }] } };
+AbilityExecutionCoordinator.registerActorAbilities(cached);
+assert.equal(getFlankingPrevention(cached).prevented, true);
+ok('editing publishedRules re-registers instead of reusing a stale registration');
 
 // Preview: the dialog says why, and adds no number.
 const state = deriveAttackModalState(attacker, weapon, { attackType: 'melee', target: beastActor });

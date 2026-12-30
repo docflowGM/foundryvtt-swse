@@ -631,10 +631,12 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 **Protected files changed (three) and added (one).**
 - `scripts/engine/combat/combat-roll-math.js`: `getFlankingPrevention()` reads `RULES.CANNOT_BE_FLANKED` from the canonical rule snapshot; `resolveAttackBonus()` withholds FLANKING-typed situational contributions against a protected defender and lists them in the ledger as withheld. A GM or player position declaration cannot override it.
 - `scripts/rolls/roll-config.js`: preview text only; the Flanking control says the selected target cannot be flanked. No number is computed in the dialog.
-- `scripts/engine/abilities/ability-execution-coordinator.js`: one registration call.
-- New `scripts/engine/abilities/passive/published-rule-passive-adapter.js`: registers published stock-creature rules carried as data (`flags.foundryvtt-swse.publishedRules`) through the existing passive pipeline. No actor-name matching and no text parsing.
+- `scripts/engine/abilities/ability-execution-coordinator.js`: one registration call, and the registration cache key now includes `publishedRules`.
+- New `scripts/engine/abilities/passive/published-rule-passive-adapter.js`: registers published stock-creature rules carried as data (`flags.foundryvtt-swse.publishedRules`) through the existing passive pipeline. Allowlist of exactly one rule type, `CANNOT_BE_FLANKED` (the owner approved this rule, not a general mechanism); every other type is ignored. No actor-name matching and no text parsing.
 
 **Data (not protected).** `packs/droids.db` Wanderer Scout Surveyor Droid ("360-Degree Vision ... cannot be Flanked") and `packs/beasts.db` Watch-Beast ("Defensive Awareness") each gain one `publishedRules` entry, as do the duplicate Watch-Beast in `packs/npc.db` and Durge (`packs/npc.db`, `packs/heroic.db`), whose embedded Uncanny Dodge II items are stripped copies that carry no executable rule. The Uncanny Dodge II talent record already carried the rule. Kissai and Massassi gain Uncanny Dodge II only as a once-per-encounter reaction, so they are not given an always-on rule.
+
+**Scope note.** Today only the +2 flanking bonus is withheld, because no other flanking-dependent benefit exists in code yet (the talents are paused). Anything AMEND-37 or later work adds that depends on a successful flank must call `getFlankingPrevention()`.
 
 **Not changed.** The live +2 still comes from the manual Flanking checkbox; confirmation, declaration sources and benefit-negation (Watch Your Back, FLANK-RQ-002) stay with AMEND-37. Talents that depend on a successful flank are not implemented (paused), so there is nothing of theirs to suppress yet.
 

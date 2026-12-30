@@ -354,20 +354,20 @@
     },
     {
       "path": "scripts/engine/abilities/ability-execution-coordinator.js",
-      "sha256": "ba74f7d51b6a51db073f61e3497550381a28fbdab47fbcdb3bb39f6439b89d5c",
+      "sha256": "9c4ced6785b4cc62e3fe5f50905bdd50abf1d0d4633cfe08a329d0a6ab877198",
       "approvalRef": "P5C-RATCHET-AMEND-38",
       "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
       "previousSha256": "56a2646d9f40115194592751aa43089dae2688f3513833f15223f5d737298f37",
       "previousApprovalRef": "baseline",
-      "reason": "One call registering published stock-creature rules (data) through the existing passive pipeline, after the species adapter."
+      "reason": "One call registering published stock-creature rules (data, CANNOT_BE_FLANKED only) through the existing passive pipeline after the species adapter; the registration cache key includes the published rules so editing them re-registers."
     },
     {
       "path": "scripts/engine/abilities/passive/published-rule-passive-adapter.js",
       "added": true,
-      "sha256": "b986a09bf5bbaec876bc7b3adc808560ea7adcf943f8b7023118a09cf0b7e64b",
+      "sha256": "c45bda479055a1c4a3ae94da67fee93beaf54ccf98814be93e6a82a47ac01fda",
       "approvalRef": "P5C-RATCHET-AMEND-38",
       "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
-      "reason": "New protected file: registers published stock-creature rules carried as data (flags.foundryvtt-swse.publishedRules) through the existing PassiveAdapter and RuleCollector. No actor-name matching, no text parsing; unknown or parameterised entries are ignored."
+      "reason": "New protected file: registers published stock-creature rules carried as data (flags.foundryvtt-swse.publishedRules) through the existing PassiveAdapter and RuleCollector. No actor-name matching, no text parsing; only the allowlisted rule type CANNOT_BE_FLANKED is accepted; every other entry is ignored."
     }
   ],
   "middlewareRegistrations": [
