@@ -1,31 +1,30 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `4fc4f3e3e7afb088…` → `3919c639dce4c95a…`
+Previous source tree `3919c639dce4c95a…` → `d429b4dd00e20754…`
 
 | Change | Count |
 |---|---:|
-| Files added | 1 |
+| Files added | 0 |
 | Files removed | 0 |
-| Files modified | 0 |
+| Files modified | 5 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 10 / 0 |
-| Doctor findings new / resolved | 0 / 0 |
+| Dependency edges added / removed | 1 / 0 |
+| Doctor findings new / resolved | 0 / 1 |
 
-## Files added
+## Files modified
 
-- `tests/wp23-party-fund-port.test.mjs`
+- `docs/audits/wp23-slice1-live-test.md`
+- `scripts/engine/store/settlement/settlement-service.js`
+- `scripts/engine/store/transaction-engine.js`
+- `scripts/holonet/subsystems/holonet-messenger-service.js`
+- `tests/wp23-job-payout-chain.test.mjs`
 
 ## Dependency edges added
 
-- `tests/wp23-party-fund-port.test.mjs -> scripts/engine/store/settlement/foundry-adapters.js [import:dynamic]`
-- `tests/wp23-party-fund-port.test.mjs -> scripts/engine/store/settlement/foundry-adapters.js [test-import]`
-- `tests/wp23-party-fund-port.test.mjs -> scripts/engine/store/settlement/slot-chain.js [import:dynamic]`
-- `tests/wp23-party-fund-port.test.mjs -> scripts/engine/store/settlement/slot-chain.js [test-import]`
-- `tests/wp23-party-fund-port.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/wp23-party-fund-port.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/wp23-party-fund-port.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/wp23-party-fund-port.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/wp23-party-fund-port.test.mjs -> tests/helpers/wp23-sim-world.mjs [import:static]`
-- `tests/wp23-party-fund-port.test.mjs -> tests/helpers/wp23-sim-world.mjs [test-import]`
+- `scripts/holonet/subsystems/holonet-messenger-service.js -> scripts/engine/store/settlement/job-entitlements.js [import:static]`
+
+## Resolved Doctor findings
+
+- `ORPHAN_CANDIDATE scripts/engine/store/settlement/job-entitlements.js`
 
