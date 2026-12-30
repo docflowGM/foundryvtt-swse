@@ -76,7 +76,7 @@ function martialArtsDodge(value = 1) {
 function shieldItem(overrides = {}) {
   return {
     id: 'shield-1', name: 'Energy Shield', type: 'armor',
-    system: { equipped: true, armorType: 'shield', armorProficiencyRequired: 'heavy', maxDexBonus: 4, armorCheckPenalty: -2, activated: true, shieldRating: 10, currentSR: 10, ...overrides }
+    system: { equipped: true, armorType: 'shield', armorProficiencyRequired: 'heavy', maxDexBonus: 4, armorCheckPenalty: -2, activated: true, shieldRating: 25, currentSR: 25, ...overrides }
   };
 }
 

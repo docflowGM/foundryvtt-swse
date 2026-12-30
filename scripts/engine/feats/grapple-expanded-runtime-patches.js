@@ -63,6 +63,8 @@ function packetSourceActor(packet = {}) {
 }
 
 function wasDamageApplied(result = {}, packet = {}) {
+  // Owner correction 2026-12-30 (AMEND-28): refused / adjudication-required damage is never applied damage.
+  if (result?.success === false || result?.adjudicationRequired === true) return false;
   const values = [
     result?.applied,
     result?.resolution?.damageToHP,

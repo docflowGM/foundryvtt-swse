@@ -322,8 +322,28 @@ export function actorHasArmorProficiencyForType(actor, armorType) {
 export function actorHasArmorProficiencyForArmor(actor, armorOrSystem) {
   if (!armorOrSystem) return false;
   const armor = resolveArmorData(armorOrSystem);
+  // An energy shield whose class is unresolved (nonstandard rating or a stated class contradicting its band) is never treated as covered.
+  if (armor.armorType === 'shield' && !armor.proficiencyRequired) return false;
   const required = armor.proficiencyRequired || armor.armorType;
   return actorHasArmorProficiencyForType(actor, required);
+}
+
+/** Published energy shield classes by Shield Rating (KOTOR Campaign Guide). Any other rating is not established. */
+function shieldClassFromRating(rating) {
+  const sr = Number(rating);
+  if (sr === 5 || sr === 10) return 'light';
+  if (sr === 15 || sr === 20) return 'medium';
+  if (sr >= 25) return 'heavy';
+  return '';
+}
+
+/** The GM's recorded class for a shield, only while it still matches the rating it was made for. */
+function shieldClassDeterminationOf(itemOrSystem, shieldRating) {
+  const det = itemOrSystem?.flags?.['foundryvtt-swse']?.shieldClassDetermination
+    ?? itemOrSystem?.getFlag?.('foundryvtt-swse', 'shieldClassDetermination');
+  const cls = String(det?.class || '').toLowerCase();
+  if (!['light', 'medium', 'heavy'].includes(cls)) return '';
+  return Number(det?.shieldRating) === Number(shieldRating) ? cls : '';
 }
 
 export function resolveArmorData(itemOrSystem = {}) {
@@ -397,7 +417,21 @@ export function resolveArmorData(itemOrSystem = {}) {
     chargesCurrent,
     chargesMax,
     activated: !!(system?.activated || system?.active || currentSR > 0),
-    proficiencyRequired: String(system?.armorProficiencyRequired || (armorType === 'shield' ? '' : armorType) || '').toLowerCase(),
+    // FC-083 (SH-4, owner ruling 2026-12-30): published SR bands decide the class (5-10 light, 15-20 medium, 25+ heavy). A stated class that
+    // agrees with the band is fine. A stated class that CONTRADICTS the band is never honored silently ('conflict'), and a nonstandard rating
+    // gets no inferred class ('unestablished'): in both cases activation is blocked until a GM records an explicit determination, kept in a
+    // separate flag bound to the rating it was made for ('gm-override'). The item's own class and rating are never rewritten. No source-verified
+    // exception data exists in the shipped shields, so none is honored.
+    ...(() => {
+      if (armorType !== 'shield') return { proficiencyRequired: String(system?.armorProficiencyRequired || armorType || '').toLowerCase(), classSource: 'armor-type' };
+      const stated = String(system?.armorProficiencyRequired || '').toLowerCase();
+      const published = shieldClassFromRating(shieldRating);
+      const det = shieldClassDeterminationOf(itemOrSystem, shieldRating);
+      if (det) return { proficiencyRequired: det, classSource: 'gm-override' };
+      if (!published) return { proficiencyRequired: '', classSource: 'unestablished', statedClass: stated };
+      if (stated && stated !== published) return { proficiencyRequired: '', classSource: 'conflict', statedClass: stated, publishedClass: published };
+      return { proficiencyRequired: published, classSource: 'published-band' };
+    })(),
     hasRequiredProficiency: system?.armorProficiency === true,
     features: system?.features ?? '',
     cost: toNumber(system?.cost ?? system?.value, 0),

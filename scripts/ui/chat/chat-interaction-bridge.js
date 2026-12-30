@@ -350,6 +350,13 @@ async function handleLegacyDamageRollButton(event, button, message) {
   // Phase 5D-I-C-A: an effect-only attack form (no damage roll) applies its outcome effects from this card action instead of rolling damage
   if (combatContext?.special?.mechanics?.some?.((m) => m?.effectOnly === true)) {
     if (!target) { ui?.notifications?.warn?.('Select a target to apply this attack\'s effects.'); return; }
+    // Owner correction 2026-12-30 (AMEND-28): the effects of an effect-only attack depend on a hit decided against a Reflex that is incomplete
+    // while the target has an active personal shield whose class is unresolved. Settle nothing; the GM adjudicates the hit first.
+    const shieldAdj = target?.system?.derived?.shield?.adjudication;
+    if (shieldAdj?.required === true && shieldAdj?.reason === 'shield-class-unresolved') {
+      ui?.notifications?.warn?.(`${target?.name ?? 'The target'} has an active personal shield whose class is unresolved: the hit is not authoritative. No effects were applied; the GM must adjudicate the hit first.`);
+      return;
+    }
     const { applyEffectOnlyOutcome } = await import('/systems/foundryvtt-swse/scripts/engine/combat/canonical-special-effects.js');
     const out = await applyEffectOnlyOutcome({ special: combatContext.special, target, attacker: actor, weapon, message, weaponLabel: weapon?.name ?? 'Weapon' });
     if (!out.applied.length) ui?.notifications?.info?.(`${weapon?.name ?? 'Attack'}: no effect applied (${out.skipped.map((s) => `${s.id}: ${s.reason}`).join('; ') || 'none'}).`);
@@ -423,11 +430,15 @@ async function handleApplyDamageButton(event, button, message) {
 
   // P5C-RATCHET-AMEND-26 (FC-001): a receipt is written only after an application is confirmed applied.
   // Applied = a non-null result whose success is not false. A null, thrown or success:false result stays retryable.
-  const wasApplied = (result) => !!result && typeof result === 'object' && result.success !== false;
+  const wasApplied = (result) => !!result && typeof result === 'object' && result.success !== false && result.adjudicationRequired !== true && result.blocked !== true;
   const { DamageSystem } = await import('/systems/foundryvtt-swse/scripts/combat/damage-system.js');
   const applySafely = async (actor) => {
     try {
       const result = await DamageSystem.applyPacketToActor(actor, packet);
+      if (result?.adjudicationRequired === true) {
+        // Owner correction 2026-12-30 (AMEND-28): refused damage settles nothing: no receipt, no special effects, retryable after GM reconciliation.
+        ui?.notifications?.warn?.(`${actor?.name ?? 'The target'}: damage needs GM adjudication (${result?.adjudication?.reason ?? 'unresolved mitigation'}). Nothing was applied or recorded; apply the damage by hand or reconcile and click again.`);
+      }
       return { result, ok: wasApplied(result) };
     } catch (err) {
       console.warn('[SWSE Chat] Damage application threw; no receipt written.', err);

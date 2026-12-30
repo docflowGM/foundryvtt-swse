@@ -6233,3 +6233,67 @@ Implementing the owner rulings CDG-RD-001..007 (their resolution notes live in t
 - CDG-RD-004 remains `DEFERRED_RULES_REVIEW` (Core Rulebook, Full-Round Actions, Coup de Grace): whether critical-conditioned riders apply to a Coup de Grace. Implemented state: ONLY the printed fixed x2; no critical die replacement, critical bonus formula or post-multiplier critical dice. Options: (a) printed text only; (b) critical riders as for any critical hit. Recommended ruling: none.
 - CDG-RD-008 (new): a threshold rule that prevents instant death (`preventInstantDeath`) versus the Coup de Grace death. Implemented state: the existing prevention is respected (no Coup de Grace kill is added when it fired). Question: may a Coup de Grace override it? Options: not found in the source text read. Recommended ruling: none. Status `DEFERRED_RULES_REVIEW`.
 - CDG-RD-009 (new, design): whether ordinary threshold deaths (HP 0 and damage at or above threshold) should also persist the single `dead` status. Implemented state: only Coup de Grace kills do. Status `DEFERRED_RULES_REVIEW`.
+
+## DROID-SIZE-SCALE-001: scale of a creature with no recorded size (registered 2026-12-30, FC-028/FC-144 part 2)
+| Field | Value |
+|---|---|
+| Decision ID | DROID-SIZE-SCALE-001 |
+| Rules domain | Scale (character vs starship scale) |
+| Feature | `ScaleEngine.getActorScale` (`scripts/engine/combat/scale-engine.js`), 9 callers: an actor with no recorded size is treated as character scale |
+| Source | Not yet researched; the printed scale rules and which creature sizes (if any) operate at starship scale have not been confirmed from the books for this entry |
+| Evidence | The code treats a vehicle as starship scale, Gargantuan and the Colossal sizes as starship scale, and everything else, including a creature with a blank size, as character scale |
+| Confirmed behavior | Vehicles are starship scale (code); sized creatures follow the size lists above |
+| Unresolved question | Does a creature whose size is unknown count as character scale, or must scale-dependent calculations refuse or go to the GM like the other size-dependent operations? |
+| Options | None recorded from a book |
+| Recommended ruling | None |
+| Implementation impact | `getActorScale` is unchanged by AMEND-36. Until ruled, a creature with no recorded size is assumed character scale in mixed-scale comparisons |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
+## SHIELD-IMPL-001 to 004: open questions left by the FC-083 implementation (registered 2026-12-29, P5C-RATCHET-AMEND-28)
+
+Source for all four: Knights of the Old Republic Campaign Guide, Equipment, "Energy Shields" (OCR section heading; printed page not established). SHIELD-RQ-003 (several SR sources), SHIELD-RQ-004 (recharge, charge restoration) and SHIELD-RQ-005 (equipment bonus) stay `DEFERRED_RULES_REVIEW` and are NOT implemented; the implementation only flags them for GM adjudication. Recommended ruling for every entry below: none. Decision authority: project owner. Resolution: blank.
+
+| ID | Question | Established | Current behavior (no rule invented) |
+|---|---|---|---|
+| SHIELD-IMPL-001 | Damage with no declared type (a bare number, the system's legacy default) against a personal shield | Only energy damage is stopped; other types bypass | Automatic application stops and the GM adjudicates the hit (damage is neither assumed energy nor assumed non-energy) |
+| SHIELD-IMPL-002 | Class for a shield whose SR is outside the published bands (for example 12), and a stated class that disagrees with the SR band | Bands 5-10 light, 15-20 medium, 25+ heavy; wrong proficiency while active: -5 Reflex, no Dex bonus to Reflex | No class is inferred for a nonstandard SR; its proficiency consequence is not applied and a GM prompt appears until a GM records the class on the item (then used as `gm-custom`). A class stated on a standard rating is kept as stated |
+| SHIELD-IMPL-003 | When does a GM-defined narrative encounter end, and does the end of a combat started inside it end it | The shield lasts until the end of the encounter; once per encounter | The narrative encounter stays open until a GM ends it (`InventoryEngine.endEncounter`); starting initiative inside it neither ends it nor grants another activation; a combat-bound activation ends with that combat. No UI exists yet for the GM action |
+| SHIELD-IMPL-004 | How a hit that mixes energy and non-energy damage in ONE component, or lists several types for one component, is split | Only energy damage is stopped | Separable components (each wholly energy/sonic, or wholly other) are handled per component; a component mixing both stops automatic application for GM adjudication; no split formula exists |
+
+## FORCE-SLAM-REFUSED-DAMAGE-001: Force Slam prone versus refused / adjudication-required damage (registered 2026-12-30, P5C-RATCHET-AMEND-28 owner correction)
+
+| Field | Entry |
+|---|---|
+| Decision ID | FORCE-SLAM-REFUSED-DAMAGE-001 |
+| Rules domain | Force powers; damage refusal / GM adjudication |
+| Feature | Force Slam (`scripts/engine/force/phase6-force-direct-damage.js`; Force Slam is defended by Fortitude, `hitCondition: 'prone'`) |
+| Source | Force Slam definition as certified in the project's Force power records; printed page not re-verified in this entry |
+| Evidence (paraphrased) | The runtime applies the prone condition to a target when the Fortitude attack hits. That step does not read the outcome of the damage application |
+| Confirmed behavior | Damage routed through ActorEngine can now be refused for GM adjudication (shield class unresolved, shield operation, multiple SR sources, non-separable damage). A refused result settles nothing in the callers listed in the AMEND-28 owner correction. Force Slam is NOT changed by this correction |
+| Unresolved question | When a Force Slam hit lands but its damage is refused for GM adjudication, is the target still knocked prone, or does prone wait for the adjudicated damage? |
+| Options | None recorded from a source |
+| Recommended ruling | None |
+| Implementation impact | Force Slam keeps applying prone on a Fortitude hit independent of whether the damage landed. Its damage is still refused by the engine and is not reported as landed by the shared notices |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
+## DARK-HEALING-REFUSED-DAMAGE-001: Force Point refund, use record and healing when a Sith talent's damage is refused for GM adjudication (registered 2026-12-30, P5C-RATCHET-AMEND-28 owner correction)
+
+| Field | Entry |
+|---|---|
+| Decision ID | DARK-HEALING-REFUSED-DAMAGE-001 |
+| Rules domain | Force Points / talent use limits; damage refusal / GM adjudication |
+| Feature | Dark Healing, Dark Healing Field, Channel Aggression, Affliction (`scripts/engine/talent/sith-talent-actions.js`) |
+| Source | Core Rulebook, Sith talent tree (Dark Healing, Improved Dark Healing, Channel Aggression); Knights of the Old Republic Campaign Guide, Sith talents (Dark Healing Field, Affliction). Printed pages not established in this entry; full comparison in `/mnt/project-files/post-1294/wave20/dark-healing-refund-decision.md` |
+| Evidence (paraphrased) | Dark Healing and Dark Healing Field cost 1 Force Point and heal the user by the damage dealt (full, or half of the total for the Field, once per encounter). Channel Aggression costs 1 Force Point as a free action. Affliction (no cost) deals 2d6 Force damage at the start of the target's next turn. The text does not address a use whose damage is not applied |
+| Confirmed behavior | Before the AMEND-28 owner correction, the damage result was ignored: the Force Point stayed spent, healing was applied for the rolled damage, Dark Healing Field's use was recorded and Affliction was cleared. Now a refused result returns the Force Point and gives no healing (Dark Healing, Channel Aggression, Dark Healing Field when every target refuses), leaves Dark Healing Field unrecorded in that case, counts only landed damage toward its healing, and keeps a refused Affliction pending |
+| Unresolved question | When damage is refused for GM adjudication, is the Force Point returned, is the once-per-encounter use consumed, does the user still heal, and is Affliction consumed? |
+| Options | None recorded from a source; the project owner chooses between the current behavior and spending as before (see the brief, section e) |
+| Recommended ruling | None |
+| Implementation impact | The current refund/retain behavior is an interim engineering safeguard, not a rules ruling. Switches back are listed in the brief, section d |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |

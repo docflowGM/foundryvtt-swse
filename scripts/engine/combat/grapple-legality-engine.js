@@ -302,7 +302,8 @@ function mergeResults(...results) {
 
 export class GrappleLegalityEngine {
   static normalizeSize(value) {
-    return normalizeSize(value);
+    // AMEND-36: a blank or unrecognised size is NOT Medium. Returns null (callers refuse or ask the GM).
+    return knownSizeOrNull(value);
   }
 
   static getSizeInfo(actor) {
@@ -340,6 +341,8 @@ export class GrappleLegalityEngine {
     if (explicit !== null && explicit >= 0) return explicit;
 
     const size = this.getSizeInfo(actor).size;
+    // AMEND-36: reach depends on size. With no recorded size there is no reach to infer (null), not the Medium default of 1.
+    if (size === null) return null;
     if (['fine', 'diminutive', 'tiny'].includes(size)) return 0;
     if (size === 'large') return 2;
     if (size === 'huge') return 3;
@@ -389,7 +392,17 @@ export class GrappleLegalityEngine {
 
   static validateReach(attacker, target, options = {}) {
     if (options.requiresReach === false || options.ignoreReach === true) return normalizeResult({ allowed: true });
-    const reach = Number(options.reachSquares ?? options.ruleData?.reachSquares ?? this.getReachSquares(attacker));
+    const reachRaw = options.reachSquares ?? options.ruleData?.reachSquares ?? this.getReachSquares(attacker);
+    const reach = reachRaw === null || reachRaw === undefined ? NaN : Number(reachRaw);
+    // AMEND-36: no recorded size means no reach to compare against (validateSize already refuses the grapple itself); never fall back to Medium reach.
+    if (!Number.isFinite(reach)) {
+      return normalizeResult({
+        allowed: true,
+        soft: true,
+        warnings: ['Reach is unknown because the attacker has no recorded size (Size Unresolved). The GM must confirm reach.'],
+        details: { reachSquares: null, sizeUnresolved: true }
+      });
+    }
     const distance = bestDistanceSquares(attacker, target);
     if (distance === null) {
       return normalizeResult({

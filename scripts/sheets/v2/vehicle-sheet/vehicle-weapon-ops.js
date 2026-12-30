@@ -112,7 +112,7 @@ export async function runWeaponAction({ action, itemId, vehicle, actorId = null 
   }
   if (action === 'ion-bomb-drop') {
     const r = await bombService.drop({ vehicle, weapon });
-    if (r.ok) notify.info(`Ion bomb dropped at column ${r.square.col}, row ${r.square.row}: ${r.results.length} target(s) in the 10-square radius.`); else notify.warn(r.reason);
+    if (r.ok) notify.info(`Ion bomb dropped at column ${r.square.col}, row ${r.square.row}: ${r.results.length} target(s) in the 10-square radius.${r.refusedCount ? ` ${r.refusedCount} target(s): damage refused, GM adjudication required.` : ''}`); else notify.warn(r.reason);
     return r;
   }
   if (action === 'mine-deploy') {
@@ -129,7 +129,7 @@ export async function runWeaponAction({ action, itemId, vehicle, actorId = null 
     else if (action === 'mine-adjudicate') r = await mineService.adjudicateEntry({ scene, mineId: itemId, actor: ship });
     else r = await mineService.attemptNotice({ scene, mineId: itemId, vehicle: ship, kind: action === 'mine-notice-pilot' ? 'pilot' : 'operator', crewActor: action === 'mine-notice-operator' ? (globalThis.canvas?.tokens?.controlled?.[0]?.actor ?? null) : null });
     if (!r.ok) notify.warn(r.reason);
-    else if (action === 'mine-resolve') notify.info(r.avoided ? 'The mine was avoided.' : `The mine detonated: ${r.results.length} ship(s) attacked.`);
+    else if (action === 'mine-resolve') notify.info(r.avoided ? 'The mine was avoided.' : `The mine detonated: ${r.results.length} ship(s) attacked.${r.refusedCount ? ` ${r.refusedCount}: damage refused, GM adjudication required.` : ''}`);
     else if (action === 'mine-adjudicate') notify.info('Entry recorded: make the notice reactions, then resolve.');
     else notify.info(r.success ? `Noticed the mine (${r.total} vs DC ${r.dc}): the pilot may choose another square.` : `Did not notice the mine (${r.total} vs DC ${r.dc}).`);
     return r;
@@ -137,7 +137,7 @@ export async function runWeaponAction({ action, itemId, vehicle, actorId = null 
   if (action === 'mine-detonate' || action === 'mine-remove') {
     const scene = globalThis.canvas?.scene;
     const r = action === 'mine-remove' ? await mineService.removeMine({ scene, mineId: itemId }) : await mineService.detonate({ scene, mineId: itemId, command: true, vehicle });
-    if (r.ok) notify.info(action === 'mine-remove' ? 'Mine removed.' : `Mine detonated: ${r.results.length} ship(s) in the square.`); else notify.warn(r.reason);
+    if (r.ok) notify.info(action === 'mine-remove' ? 'Mine removed.' : `Mine detonated: ${r.results.length} ship(s) in the square.${r.refusedCount ? ` ${r.refusedCount}: damage refused, GM adjudication required.` : ''}`); else notify.warn(r.reason);
     return r;
   }
   if (action === 'interdiction-toggle' || action === 'interdiction-remove') {

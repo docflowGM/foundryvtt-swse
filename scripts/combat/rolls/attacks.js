@@ -23,7 +23,8 @@ import {
   getTargetActorFromOptions
 } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-roll-math.js";
 import { rollDamage as canonicalRollDamage } from "/systems/foundryvtt-swse/scripts/combat/rolls/damage.js";
-import { isAreaAttack } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { isAreaAttack, isReflexIncomplete, reflexIncompleteReasons } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { reflexIncompleteNotice } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js";
 import { AttackOutcomeResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/attack-outcome-resolver.js";
 import { AttackEventAuthority } from "/systems/foundryvtt-swse/scripts/engine/combat/reactions/attack-event-authority.js";
 import { buildLedgerFromComponents, buildInvocationLedgerEntry, buildModifierLedger } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/modifier-breakdown-builder.js";
@@ -680,8 +681,19 @@ function normalizeDefenseKey(value = 'reflex') {
 // coincidence, not by construction. This round removes that duplication.
 // See docs/audits/v2-math-integrity-authority-ledger.md's Grapple domain
 // section, "Certification-correction addendum 8".
+// P5C-RATCHET-AMEND-36 (FC-028/FC-144): a creature's Reflex Defense includes a size term. With no recorded size that term is absent, so the
+// stored Reflex total is INCOMPLETE and must not decide a hit. The attack is then resolved the way a target-less one is: the roll is shown
+// and the GM adjudicates (defense value null). Vehicles have their own defense math and are not affected.
+function reflexIsSizeIncomplete(actor, key) {
+  return key === 'reflex' && isReflexIncomplete(actor);
+}
+
 function getTargetDefenseValue(actor, key) {
   if (!actor) return null;
+  if (reflexIsSizeIncomplete(actor, key)) {
+    ui?.notifications?.warn?.(`${actor.name ?? 'Target'}: Reflex Defense is incomplete. ${reflexIncompleteNotice(reflexIncompleteReasons(actor))}`);
+    return null;
+  }
   const prepared = SchemaAdapters.getDefenseTotalIfPrepared(actor, key);
   if (prepared !== null) return prepared;
   const legacy = actor.system?.defenses?.[key]?.total ?? actor.system?.defenses?.[key]?.value ?? null;
@@ -1488,7 +1500,9 @@ export async function rollAttack(actor, weapon, options = {}) {
 
   // Guided projectiles (Core, Missiles and Torpedoes): an AIMED launch that MISSED leaves a projectile that may attack once more on the
   // next turn; the follow-up attack resolves it (a hit ends its attack, a second miss self-destructs it). Neither costs ammunition.
-  if (followUp && ownedVehicle) await VehicleProjectileService.resolve(ownedVehicle, followUp.id, { hit: isHit === true });
+  // AMEND-39: a null verdict (the target Reflex is incomplete; GM adjudicates) is neither a hit nor a miss, so it must not consume the
+  // follow-up as a "second miss" (self-destruct). The projectile stays awaiting; only nat-20 / nat-1 or a complete Reflex decide it.
+  if (followUp && ownedVehicle) { if (isHit === true || isHit === false) await VehicleProjectileService.resolve(ownedVehicle, followUp.id, { hit: isHit }); }
   else if (ownedVehicle && launcherAuth?.ok && launcherAuth.ammunition
     && shouldCreateProjectile({ guided: launcherAuth.ammunition.guided, aimed: rollOptions.aim === true || rollOptions.isAiming === true || rollOptions.aimed === true, hit: isHit === null ? null : isHit }))
     attackResult.guidedProjectile = await VehicleProjectileService.create(ownedVehicle, { launcherItemId: weapon.id, targetId: target?.id ?? null, attackBonus: atkBonus, attackId: launchAttackId });
