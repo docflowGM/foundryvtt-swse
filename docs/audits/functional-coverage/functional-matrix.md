@@ -77,9 +77,9 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
 | CMB-initiative | Roll initiative or Take 10 | Both | Needs tests | 1 | 0 / 4 |  | Not tested |
-| CMB-attack | Attack with a weapon | Both | GM only | 2 | 55 / 29 | FC-002 | Not tested |
+| CMB-attack | Attack with a weapon | Both | GM only | 2 | 56 / 29 | FC-002 | Not tested |
 | CMB-unarmed | Make an unarmed attack | Both | Ready for a live test | 2 | 10 / 2 |  | Not tested |
-| CMB-natural | Attack with a natural weapon | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
+| CMB-natural | Attack with a natural weapon | Both | Broken | other | 3 / 0 | FC-008 | Not tested |
 | CMB-full-attack | Make a full attack | Both | GM only | other | 1 / 7 | FC-002 | Not tested |
 | CMB-roll-damage | Roll damage from the attack card | Both | Ready for a live test | other | 21 / 7 |  | Not tested |
 | CMB-apply-damage | Apply damage from the chat card | Both | Broken | other | 3 / 9 | FC-001, FC-003 | Not tested |
@@ -102,10 +102,10 @@ Tests are counted for the function's authority: "run" tests import and execute i
 |---|---|---|---|---:|---:|---|---|
 | EQP-draw | Draw, stow and ready a weapon | Both | GM only | 2 | 16 / 3 | FC-002 | Not tested |
 | EQP-ignite | Draw and ignite a lightsaber | Both | GM only | 1 | 16 / 3 | FC-002 | Not tested |
-| EQP-wear | Wear armor and equip gear | Both | Ready for a live test | 1 | 14 / 3 |  | Not tested |
-| EQP-activate | Activate items and shields; set fire mode, configuration and power source | Both | Ready for a live test | 3 | 14 / 3 |  | Not tested |
+| EQP-wear | Wear armor and equip gear | Both | Ready for a live test | 1 | 13 / 3 |  | Not tested |
+| EQP-activate | Activate items and shields; set fire mode, configuration and power source | Both | Ready for a live test | 3 | 13 / 3 |  | Not tested |
 | EQP-reload | Reload a weapon | Both | Ready for a live test | 1 | 18 / 4 |  | Not tested |
-| EQP-implants | Install, activate and tag implants | Both | Ready for a live test | 2 | 14 / 3 |  | Not tested |
+| EQP-implants | Install, activate and tag implants | Both | Ready for a live test | 2 | 13 / 3 |  | Not tested |
 | EQP-items | Add, edit and delete items | Both | Ready for a live test | 5 | 1 / 0 |  | Not tested |
 | EQP-customize | Modify an item in the Workbench | Both | Ready for a live test | 17 | 2 / 8 |  | Not tested |
 | EQP-lightsaber | Build, colour and attune a lightsaber | Player | Ready for a live test | 18 | 3 / 0 |  | Not tested |
@@ -160,7 +160,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | DRD-size-override | Set the size of a stock droid with no published size (GM override, recorded) | GM | Ready for a live test | 1 | 1 / 0 |  | Not tested |
 | DRD-customize | Customize a droid or ship in the Customization Bay | Both | Partial | 19 | 0 / 7 | FC-023 | Not tested |
 | DRD-convert | Convert a stock droid to a playable one and reconcile its systems | Both | No way in | 7 | 0 / 3 | FC-007 | Not tested |
-| DRD-integrated | Attack with an integrated weapon item | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
+| DRD-integrated | Attack with an integrated weapon item | Both | Broken | other | 3 / 0 | FC-008 | Not tested |
 
 ## Store and trade
 

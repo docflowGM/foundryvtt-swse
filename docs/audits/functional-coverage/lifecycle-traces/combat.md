@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Dialog cancel spends nothing (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 55 test files run its authority, 29 only read its source |
+| Evidence | Level 3, INTEGRATION. 56 test files run its authority, 29 only read its source |
 | Still open | NPC weapons refused for everyone. |
 | Findings | FC-002, FC-024 |
 
@@ -80,7 +80,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 2 test files run its authority, 0 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 3 test files run its authority, 0 only read its source |
 | Still open | Live check |
 | Findings | FC-008 |
 

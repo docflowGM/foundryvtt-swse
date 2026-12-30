@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `12f439eeadb03df5021a92a6d04f7030523a5f8dd99b8d7fbcd1e8606b7d3015`
-- Tracked files: **9070**; directories: **695**; graph nodes: **8839**; graph edges: **32484**
+- Source tree digest: `ed58703a684f0f319e8d0d4f53a0a1d9bf0ff49d0e1e9309a2e47529de543f7d`
+- Tracked files: **9075**; directories: **696**; graph nodes: **8844**; graph edges: **32500**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -10,11 +10,11 @@
 | Area | Files |
 |---|---:|
 | `scripts` | 2290 |
-| `docs` | 1760 |
-| `tests` | 1454 |
+| `docs` | 1763 |
+| `tests` | 1455 |
 | `data` | 1116 |
 | `assets` | 929 |
-| `tools` | 627 |
+| `tools` | 628 |
 | `templates` | 514 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -40,9 +40,9 @@
 | droids | 481 |
 | talents | 467 |
 | ui-shell | 452 |
-| equipment | 399 |
+| equipment | 400 |
 | force | 357 |
-| npc-followers | 352 |
+| npc-followers | 356 |
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
@@ -161,15 +161,16 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1760)
+docs/  (1763)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1485)
+  audits/  (1488)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
     droids/  (119)
     evidence/  (2)
+    fc024-npc-weapon-readiness/  (3)
     force-v2/  (36)
     functional-coverage/  (46)
     galactic-profiles-v3-audit-scripts/  (12)
@@ -470,17 +471,17 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1454)
+tests/  (1455)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
     ti4a/  (5)
-  helpers/  (38)
+  helpers/  (39)
     foundry-shim/  (8)
   pending-defects/  (7)
     wave20/  (5)
   skill-engine-specs/  (1)
-tools/  (627)
+tools/  (628)
   architecture-census/  (25)
   architecture-context/  (10)
   assets/  (1)
@@ -496,7 +497,7 @@ tools/  (627)
   macros/  (1)
   mentor-survey/  (18)
   migrations/  (2)
-  npc-rebuild/  (1)
+  npc-rebuild/  (2)
   phase-5c-ratchet/  (2)
   playtest-bot/  (32)
     core/  (7)
