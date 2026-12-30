@@ -37,3 +37,6 @@ Slots and operation records are GM-only JournalEntries named "SWSE settlement sl
 1. Delete the journal entries named "SWSE settlement ..." (GM).
 2. `await A.unsetFlag('foundryvtt-swse','chain')`.
 3. Set credits and XP back through the sheet GM edit or a fresh test actor. Do not reuse an operationId after step 1 expecting a retry result.
+
+## Leftover probe record
+The gate self-test leaves ONE permanent journal entry named `SWSE settlement probe` (fixed id, ownership NONE) and never deletes it. This is expected, not a failure. To reset a disposable world, delete the world or remove that entry manually with the GM Journal sidebar after turning the gate off; the next self-test recreates it.

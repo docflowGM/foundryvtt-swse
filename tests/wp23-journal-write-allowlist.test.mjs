@@ -15,7 +15,7 @@ const INVENTORY = [
   { site: 'slot create', call: 'docs.create', doc: 'immutable settlement slot (world JournalEntry)', owner: 'slot-chain applyOperation' },
   { site: 'operation record REJECTED', call: 'docs.update', doc: 'settlement operation record', owner: 'slot-chain applyOperation' },
   { site: 'operation record SETTLED', call: 'docs.update', doc: 'settlement operation record', owner: 'slot-chain applyOperation' },
-  { site: 'uniqueness self-test probe create #1', call: 'docs.create', doc: 'probe document (removed after the test)', owner: 'slot-chain verifySlotUniqueness' },
+  { site: 'uniqueness self-test probe create #1', call: 'docs.create', doc: 'permanent self-test probe record, fixed id, never deleted', owner: 'slot-chain verifySlotUniqueness' },
   { site: 'uniqueness self-test probe create #2', call: 'docs.create', doc: 'probe document (the duplicate that must be refused)', owner: 'slot-chain verifySlotUniqueness' }
 ];
 
@@ -28,11 +28,6 @@ const files = fs.readdirSync(path.join(ROOT, DIR)).filter((f) => f.endsWith('.js
   const sites = [...src.matchAll(/\bdocs\.(create|update)\(/g)].map((m) => `docs.${m[1]}`);
   assert.equal(sites.length, INVENTORY.length, `slot-chain.js has ${sites.length} journal write sites; exactly ${INVENTORY.length} are approved`);
   assert.deepEqual(sites.slice().sort(), INVENTORY.map((i) => i.call).sort());
-  // the single cleanup delete (not counted by the detector, disclosed in the baseline proposal) may only be the self-test probe
-  const rm = [...src.matchAll(/\bdocs\.remove\??\.?\(/g)];
-  assert.equal(rm.length, 1, 'exactly one probe-cleanup remove');
-  const probeFn = src.slice(src.indexOf('export async function verifySlotUniqueness'));
-  assert.ok(/docs\.remove/.test(probeFn), 'the remove lives inside verifySlotUniqueness');
   ok('slot-chain.js has exactly the six approved journal write sites (4 create, 2 update), matching the inventory');
 }
 // 2. no other settlement file uses the allowance; no actor-state or document writes anywhere else in the settlement code
@@ -44,7 +39,7 @@ const files = fs.readdirSync(path.join(ROOT, DIR)).filter((f) => f.endsWith('.js
     lines.forEach((l, i) => {
       if (!forbidden.test(l)) return;
       // the only permitted pattern outside slot-chain: the adapter creating its own journal record through the injected class
-      const allowed = f === 'foundry-adapters.js' && /JournalEntryClass\(\)\.(create|deleteDocuments)\(/.test(l);
+      const allowed = f === 'foundry-adapters.js' && /JournalEntryClass\(\)\.create\(/.test(l);
       assert.ok(allowed, `${f}:${i + 1} direct write outside the approved allowance: ${l.trim()}`);
     });
   }
@@ -52,6 +47,14 @@ const files = fs.readdirSync(path.join(ROOT, DIR)).filter((f) => f.endsWith('.js
   assert.match(adapters, /ActorEngine\.applyMutationPlan/, 'actor credits and XP change only through ActorEngine');
   assert.ok(!/system\.credits[^\n]*\.update\(/.test(adapters));
   ok('no other settlement file has a direct write; actor credits and XP change only through ActorEngine.applyMutationPlan');
+}
+// 2b. a DELETE counts against the allowance too: no delete of any kind anywhere in the settlement code (uncounted by the detector, but not approved)
+{
+  for (const f of files) {
+    const src = strip(fs.readFileSync(path.join(ROOT, DIR, f), 'utf8'));
+    assert.ok(!/\b(docs\.remove|discard|deleteDocuments|deleteEmbeddedDocuments|unsetFlag)\b|\.delete\(/.test(src), `${f} contains a delete operation; only the six approved creates/updates are allowed`);
+  }
+  ok('no delete of any kind in the settlement code (a delete counts against the six-write allowance)');
 }
 // 3. the ratchet baseline carries exactly this allowance and no other new file
 {

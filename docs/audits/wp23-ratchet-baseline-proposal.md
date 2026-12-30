@@ -33,7 +33,7 @@ Renaming methods or receivers to dodge the detector (rejected: it hides real wor
 | 2 | slot create | create | immutable slot | the exactly-once claim of chain position n (duplicate id refused by the server, PX-1) |
 | 3 | operation REJECTED | update | operation record | records a refused SET or overdraw |
 | 4 | operation SETTLED | update | operation record | written only after a fresh read shows the actor cache reached the slot |
-| 5 | probe create #1 | create | self-test probe | gate self-test |
+| 5 | probe create #1 | create | permanent self-test probe record (fixed id, never deleted) | gate self-test |
 | 6 | probe create #2 | create | self-test probe | the duplicate that must be refused |
 
-**Disclosed, not counted by the detector:** the self-test's cleanup of its own probe document (`foundry-adapters.js` `remove`, via `JournalEntry.deleteDocuments`). It is restricted by the allowlist test to the probe and is not a seventh approved write site. Actor credits and XP change only through `ActorEngine.applyMutationPlan`.
+**No delete exists.** The self-test uses ONE permanent probe record with a fixed id (`docId('selftest-probe')`) and never deletes it; deleting would be a seventh write. The first create of a run may succeed (first ever run) or be refused (record present); the second create must be explicitly refused, otherwise the gate fails closed. `tests/wp23-journal-write-allowlist.test.mjs` fails on any delete operation anywhere in the settlement code. Actor credits and XP change only through `ActorEngine.applyMutationPlan`.

@@ -30,7 +30,6 @@ export function foundryDocStore({ journal = () => game.journal, JournalEntryClas
       }
     },
     async read(id) { return flag(journal().get(id)); },
-    async remove(id) { await JournalEntryClass().deleteDocuments([id]); }, // cleanup of the self-test probe document only (see wp23-journal-write-allowlist.test.mjs)
     async update(id, record) {
       const doc = journal().get(id);
       if (!doc) throw new Error(`settlement document ${id} not found`);
@@ -71,7 +70,7 @@ export async function evaluateGate({ settings = () => game.settings, user = () =
   try { on = settings().get(SYSTEM, GATE_SETTING) === true; } catch { on = false; }
   if (!on) return { enabled: false, reason: 'gate-off' };
   if (user()?.isGM !== true) return { enabled: false, reason: 'not-a-gm' };
-  const probe = await verifySlotUniqueness(docs, await docId('selftest', user().id, Date.now(), Math.random()));
+  const probe = await verifySlotUniqueness(docs, await docId('selftest-probe'));
   if (!probe.ok) return { enabled: false, reason: 'self-test-failed', probe };
   return { enabled: true, evidence: 'offline-or-single-client' };
 }

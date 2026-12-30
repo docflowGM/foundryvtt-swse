@@ -198,14 +198,18 @@ export async function healPool(ctx, actorId, pool) {
   return { healed, drift, head: head ? { n: head.n, after: head.after } : null };
 }
 
-/** The probe behind the gate: a second create with the same id must be refused by the server. Fails closed. */
+/**
+ * The probe behind the gate. ONE permanent probe record with a fixed id is used and never deleted (deleting would be a further write beyond the six approved).
+ * The first create may succeed (first ever run) or be refused (record already there); the SECOND create of the same id MUST be refused, and that refusal must be
+ * explicit (created === false). Anything else, including an error or a missing answer, fails closed.
+ */
 export async function verifySlotUniqueness(docs, probeId) {
   try {
     const first = await docs.create(probeId, { schema: CHAIN_SCHEMA_VERSION, type: 'probe', at: 0 });
     const second = await docs.create(probeId, { schema: CHAIN_SCHEMA_VERSION, type: 'probe', at: 1 });
-    const ok = Boolean(first.created) && second.created === false;
-    try { await docs.remove?.(probeId); } catch { /* a leftover probe document is harmless and GM-only */ }
-    return { ok, first: first.created, second: second.created };
+    const seen = await docs.read(probeId); // confirm by re-reading the record by id: the refusal only counts as proof if the record is really there
+    const ok = typeof first?.created === 'boolean' && second?.created === false && Boolean(seen);
+    return { ok, first: first?.created, second: second?.created };
   } catch (error) {
     return { ok: false, error: error?.message ?? String(error) };
   }
