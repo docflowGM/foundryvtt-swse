@@ -97,6 +97,7 @@ await S._gmThreadAction({ threadId:'<legacy job thread id>', action:'job-legacy-
 | Supplemental award | the recipient is credited once; a system message names the GM and reason; repeating the same `requestId` pays nothing |
 | Correction larger than the balance | applies what the balance allows, records requested/applied/shortfall; shortfall is not collected later |
 | Correction on an XP reward | XP drops (not below 0); **level does not change**; the message states the level is NOT changed |
+| XP correction that leaves XP below the current level's threshold | the Recorded settlement state shows a warning line ("... below the N XP threshold of their current level. Their level was not changed."); level, class items and feats unchanged |
 | Repeat the same correction `requestId` | no second deduction |
 | Reconcile a legacy-settled job | records who was actually paid; **nothing is paid or repeated** |
 | Same actions as the Player (via the router) | refused |
@@ -115,4 +116,4 @@ Simplest reset: delete the whole disposable world.
 For each part write one of: PASS / FAIL / NOT RUN, with what you saw. PX-1 and PX-7: EXCLUSION WORKS, FAILURE DETECTED AND RECOVERED, or CORRECTNESS UNPROVEN (a manual repair is never proof of prevention). Anything that fails goes back as a finding; nothing here changes a rule.
 
 ## Not covered (do not test yet)
-Player-originated contributions or requests (WP-41), automatic reconciliation of historical payouts (GM-started only), and the XP below-threshold admin display beyond the message text.
+Player-originated contributions or requests (WP-41), automatic reconciliation of historical payouts (GM-started only), 
