@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "5dee38771ae5b4696cff73fb080d27d66ade280f",
+ "reachabilityCommit": "09305e91d6d95491cd9321048398578cc3c1c8c3",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -226,7 +226,17 @@
   },
   {
    "file": "scripts/engine/force/phase6-force-direct-damage.js",
-   "line": 205,
+   "line": 173,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "forcePowerChargeParams",
+   "responsibility": "FORCE_POWER_CHECK",
+   "domainOwner": "force-executor",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/force/phase6-force-direct-damage.js",
+   "line": 208,
    "kind": "rollCoreSkillDomain",
    "enclosing": "resumeFail",
    "responsibility": "FORCE_POWER_CHECK",
@@ -661,16 +671,6 @@
    "enclosing": "_attemptFact",
    "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "holopad-shell",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/utils/damage-refusal.js",
-   "line": 107,
-   "kind": "rollCoreSkillDomain",
-   "enclosing": "chargeHeldForcePoint",
-   "responsibility": "FORCE_POWER_CHECK",
-   "domainOwner": "unassigned",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
