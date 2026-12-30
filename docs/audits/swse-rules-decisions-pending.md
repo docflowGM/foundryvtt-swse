@@ -6202,3 +6202,20 @@ Status: OPEN (engineering, protected contract).
 - Source (OCR text, section headings only, printed page not yet checked against the PDF): Rebellion Era Campaign Guide, feat Fast Surge: "On your turn, you can catch a second wind as a free action instead of as a swift action."
 - Effect: Fast Surge changes the action cost only; its text keeps the use on the character's own turn. AMEND-27 therefore applies the own-turn check to a free-cost Second Wind as well and spends no action for it. This follows the printed "On your turn" wording, not a new interpretation. Implementing commit: the AMEND-27 branch (claude/wave20r3-amend27).
 - Separate source-backed exceptions NOT built (talent work is paused): Legacy Era Campaign Guide talent Seize the Moment (reaction; an ally takes its second wind immediately as a free action, off the ally's turn) and Knights of the Old Republic Campaign Guide Feeorin Inborn Resilience (Second Wind while unconscious, no action, only when the Feeorin would normally get a turn). Neither has a runtime path in the current code, so AMEND-27 does not break them. Follow-up: SW-EXCEPTIONS-FOLLOWUP-001, status DEFERRED_RULES_REVIEW (design only, no recommended ruling).
+
+## DROID-SIZE-SCALE-001: scale of a creature with no recorded size (registered 2026-12-30, FC-028/FC-144 part 2)
+| Field | Value |
+|---|---|
+| Decision ID | DROID-SIZE-SCALE-001 |
+| Rules domain | Scale (character vs starship scale) |
+| Feature | `ScaleEngine.getActorScale` (`scripts/engine/combat/scale-engine.js`), 9 callers: an actor with no recorded size is treated as character scale |
+| Source | Not yet researched; the printed scale rules and which creature sizes (if any) operate at starship scale have not been confirmed from the books for this entry |
+| Evidence | The code treats a vehicle as starship scale, Gargantuan and the Colossal sizes as starship scale, and everything else, including a creature with a blank size, as character scale |
+| Confirmed behavior | Vehicles are starship scale (code); sized creatures follow the size lists above |
+| Unresolved question | Does a creature whose size is unknown count as character scale, or must scale-dependent calculations refuse or go to the GM like the other size-dependent operations? |
+| Options | None recorded from a book |
+| Recommended ruling | None |
+| Implementation impact | `getActorScale` is unchanged by AMEND-36. Until ruled, a creature with no recorded size is assumed character scale in mixed-scale comparisons |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |

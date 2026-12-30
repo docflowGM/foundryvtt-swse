@@ -23,7 +23,7 @@ Route A: Reflex Defense, damage threshold and grapple are derived numbers read b
 | display | `PanelContextBuilder.js`, `defense-breakdown-tooltip.hbs`, `combat-stats-tooltip.js` (unprotected) | the damage threshold, grapple and Reflex breakdowns say "Size Unresolved: not included" instead of showing a published-looking size term |
 
 ## Deliberately not done
-- Item 5, `scale-engine.js getActorScale`: whether an unsized creature is character scale is a rules question (not inferable from the data). Recorded for Doc, unchanged.
+- Item 5, `scale-engine.js getActorScale`: whether an unsized creature is character scale is a rules question (not inferable from the data). Registered as DROID-SIZE-SCALE-001 (`DEFERRED_RULES_REVIEW`) in `docs/audits/swse-rules-decisions-pending.md`; unchanged.
 - Item 8, the dead `_getCharacterSizeModifier` in `threshold-engine.js`: left in place; deleting dead code needs the owner's approval under the orphan-preservation policy.
 - Item 9, the vehicle initiative size default: different subject.
 - Pre-existing and out of scope: several of these readers still default a MISSING (not unsized) defense to 10. That is a separate invention-of-data issue, noted for the owner, not changed here.
@@ -35,6 +35,9 @@ Proven by `tests/droid-size-amend-d-incomplete-not-authoritative.test.mjs` (5 ca
 ## Tests: `tests/droid-size-amend-d-derived-sizes.test.mjs` (8 cases, all fail before the change)
 Reader and helpers on blank, missing, junk and droidSystems-only sizes; the real DefenseCalculator on sized and unsized actors; the real `resolveTargetContext` (no defense value and the notice for an unsized target, the Reflex for a sized one); reach and `normalizeSize`; a **guard test** that fails if any file under `scripts/` applies a size modifier to an actor without handling the unresolved case; and the derived markers.
 Two existing fixtures (`target-defense-shared-authority`, the shared feat probe actor) gained `size: 'medium'`, as every real character has one; all stock NPCs and beasts in the packs have sizes (956 and 117 of 956 and 117).
+
+## How many actors this reaches (counted 2026-12-30)
+Shipped records (`packs/*.db`, every record of type character, npc or droid): beasts 117, heroic 405, nonheroic 434, npc 956, droids 194. **Unsized: 0 of 1,912 non-droid records; 23 of 194 droids** (the 23 stock droids whose size no source gives). Every shipped species (161) carries a size. A new actor of any type starts at `medium` from the `templates/base` default in `template.json`, and chargen/species application overwrites it with the species size. So the ways an actor ends up unsized are all deliberate or legacy: (1) the 23 unresolved stock droids when imported or bought (blank by design); (2) a follower droid chassis created without a chosen size (PR 1338, by design); (3) a world actor whose size field was cleared or holds an unrecognised label before this change; (4) a GM clearing the field. The attack-verdict refusal therefore reaches those, not ordinary NPCs, beasts or characters.
 
 ## Consumers affected
 Every attack against an unsized character, npc or droid target now goes to GM adjudication instead of an automatic hit or miss; the 23 unsized stock droids are the real-world case. The sheet breakdowns for those actors gain the unresolved label. Sized actors are unchanged.
