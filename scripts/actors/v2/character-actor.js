@@ -665,8 +665,8 @@ function mirrorActions(actor, system) {
     const action = a.action ?? {};
     const actionType = String(action.type ?? "standard").toLowerCase();
 
-    // Coup de Grace (index 9) is executable; others are not
-    const isExecutable = (i === 9) ? true : false;
+    // No universal `combat:N` entry is executable: Coup de Grace (formerly index 9) runs from its catalog record (AMEND-32).
+    const isExecutable = false;
 
     const entry = {
       key: `combat:${i}`,

@@ -325,7 +325,18 @@
         "outcome": "Auto-critical hit; double damage; instant death if reduced to 0 HP"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "coupDeGrace",
+    "actionCost": "full-round",
+    "executable": true,
+    "manualResolution": false,
+    "contextTags": [
+      "coupDeGrace"
+    ],
+    "requiredContext": [
+      "Helpless target declared or verified",
+      "Ranged weapon: attacker adjacent"
+    ]
   },
   {
     "name": "Draw or Holster Weapon",

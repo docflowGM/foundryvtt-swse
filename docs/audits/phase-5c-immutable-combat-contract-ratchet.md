@@ -688,6 +688,42 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Evidence.** `tests/droid-size-amend-c-size-readers.test.mjs` (7 cases; all fail on main). No FOUNDRY_TESTED claim.
 
+## Certification amendment P5C-RATCHET-AMEND-35 — Aid Another, attack-roll side, declared context (character recipient only; DRAFT PR, review and label NOT applied)
+
+**Authority.** Project owner rulings of 2026-12-30 recorded in the AMEND-35 draft (`docs/audits/post-1294/wave20/amendment-35-aid-another-attack-side-DRAFT.md`, "Owner decisions of 2026-12-30") and the register ruling AID-ATTACK-RQ-001 (`docs/audits/swse-rules-decisions-pending.md`). Scope is the narrow character attack-side declared-aid input. The vehicle-gunner recipient (`scripts/combat/rolls/attacks.js`) is a separate follow-up and is not touched. Code-owner review and the governance label are applied separately by the owner; none is claimed here.
+
+**Protected file changed (one).** `scripts/engine/combat/combat-roll-math.js` (exception carries `previousSha256` and `previousApprovalRef` P5C-RATCHET-AMEND-01). `resolveAttackBonus` adds declared Aid Another contributions to the existing typed pool (one `ModifierUtils.resolveStacking` pass; no second stacking engine):
+- `aidedByAlly` (same name and parsing as the Skill Engine consumer): ONE untyped +2 per recipient roll (`SkillFeatResolver.AID_ANOTHER_BASE_BONUS`, single amount source). Repeats, `workflowContext` copies and an upstream `aid-another` contribution count once.
+- `aidAnotherSimultaneousFireAiders` (integer count): published exception, Scavenger's Guide to Droids HKB-3 "Simultaneous Fire" (multiple HKB-3 droids using Aid Another stack their attack bonuses): one +2 per declared HKB-3 aider, applied only when `game.user.isGM` is true (an authenticated GM confirms stacking; a caller-supplied source or `isGM` never elevates). Without GM confirmation any count yields only the single ordinary +2 and the `declaredAid` description records "stacking above one aid requires GM confirmation". It replaces, never adds to, the ordinary single aid.
+- `aidAnotherInterference`: one untyped -2 on the interfered attacker's roll.
+- Provenance: `player-declared` by default; `gm-confirmed` only when `game.user.isGM` is true (a caller-supplied source or `isGM` option never elevates; a rejected request is recorded as `player-declared`). The result exposes `declaredAid` (id, value, aidSource, description). Nothing claims the aid was verified.
+
+**Not done (recorded gaps, not claimed).**
+- The sheet `aidAnother` action handler (replaces `routeLegacy`) depends on AMEND-29 outcome statuses and is not part of this change; the action stays refused as before. The old `aid-another-action-adapter.js` stays unregistered and unedited.
+- HKB-3 Simultaneous Fire's damage rider (+1 die per 5 points over Reflex Defense, applied once) is damage-side and not implemented here. Whether the table's actors are HKB-3 droids is declared, not verified.
+- Talents that modify an aid value (for example Suppression -5 instead of -2, Coordinate) exist only as descriptive text in `data/talent-granted-abilities.json` / `talents.fixed.json`, not as canonical modifier data; feats/talents work is paused, so no talent integration was added. Integration need recorded.
+- Attack dialog toggles that fill these inputs are an interface need for the UI refactor.
+
+**Evidence.** `tests/aid-another-attack-declared-input.test.mjs` (14 contracts fail on main code). OFFLINE VERIFIED, LIVE VALIDATION PENDING. No FOUNDRY_TESTED claim.
+
+
+## Certification amendment P5C-RATCHET-AMEND-32 — Coup de Grace through the canonical attack, damage and death authorities (DRAFT PR, review and label NOT applied)
+
+**Finding identity (corrected 2026-12-30).** This amendment is not FC-032. Reconciliation ledger FC-032 is "Save on a published vehicle may be refused as hit point drift". Coup de Grace is one of the Combat tab actions described by FC-033 ("Many Combat tab actions fail or roll something unrelated", which names Coup de Grace opening an unarmed attack). The draft file name below still carries the earlier FC-032 label; the name is kept only because it is the path of that draft.
+
+**Authority.** Project owner rulings of 2026-12-29/30 recorded in the AMEND-32 draft (`docs/audits/post-1294/wave20/amendment-FC-032-coup-de-grace-DRAFT.md`, "Owner decisions of 2026-12-30") and the register entries CDG-RD-001..007. Code-owner review and the governance label are applied separately by the owner; none is claimed here.
+
+**Protected files changed (five; each exception carries `previousSha256` and `previousApprovalRef`).**
+- `scripts/engine/combat/attack-outcome-resolver.js`: `resolveAttackOutcome({ coupDeGrace: true })` returns automatic hit, automatic critical, `damageMultiplier` 2; a natural 1 or missing roll cannot negate it. Unchanged without the declaration.
+- `scripts/engine/combat/combat-roll-math.js` (not listed in the draft; required because `resolveCriticalMultiplier` takes the maximum of the weapon multiplier and other sources, so the draft's "the multiplier already comes from the context" would have substituted the weapon multiplier): a declared Coup de Grace composes a fixed x2 and adds no critical-conditioned riders (critical die replacement/step, critical bonus formula, post-multiplier critical dice) until CDG-RD-004 is ruled.
+- `scripts/engine/combat/damage-resolution-engine.js`: for a declared Coup de Grace a creature or droid that is unconscious (bottom condition-track step or 0 HP; a disabled droid only with an authenticated GM confirmation, owner ruling CDG-RD-007) or that the hit reduces to 0 HP dies/is destroyed regardless of threshold (`coupDeGraceKill`). Stun and ion damage never kill (CDG-RD-006). The Force Point avoidance stays offered only when the attack reduced the target to 0 HP and its damage meets the threshold; an independent instant death is not prevented (CDG-RD-005); it never grants or bypasses a Force Point. An existing `preventInstantDeath` is not overridden.
+- `scripts/governance/actor-engine/damage-condition-orchestration.js`: after the Force Point rescue is decided and the write succeeded, a real Coup de Grace creature death creates ONE `dead` status ActiveEffect through `ActorEngine.createEmbeddedDocuments` (idempotent; failure reported as `deathPersisted:false`). Refused or adjudication-required damage returns earlier (AMEND-28) and never reaches it. No computed-only value, no second flag. A droid keeps its `droidState` marker. Ordinary threshold deaths are NOT given the status here (owner decision pending, see register).
+- `scripts/engine/combat/CombatEngine.js`: legacy duplicates retired after parity tests: `executeCoupDeGrace`, the `combat:9` branch of `executeAction`, and the `isCoupDeGrace` block with its `swse.coupDeGrace` emission. The event contract (`attacker,target,weapon,damage,killed,autoCritical,doubledDamage`) is emitted by the canonical workflow after damage really settles.
+
+**Unprotected.** `scripts/sheets/v2/character-sheet/coup-de-grace-workflow.js` (declared context; refusals before any spend; one full-round action with rollback; ammunition; no attack roll; the one damage path), `character-like-sheet.js` handler `coupDeGrace`, catalog records (`data/combat-actions.json`, `packs/combat-actions.db`: `resolutionMode: coupDeGrace`), `character-actor.js` (no executable `combat:N` entry), `combat-outcome-presenter.js` (GM-confirmed application wording).
+
+**Not done (recorded).** Ordinary threshold-death persistence; `houserule-mechanics.js` (never imported; its `system.dead` writes are a competing flag that is not activated or deleted here, architecture backlog); repointing the follower readers to the status; critical riders (CDG-RD-004). **Evidence.** `tests/coup-de-grace-amend-32-engine.test.mjs`, `tests/coup-de-grace-amend-32-workflow.test.mjs`. OFFLINE VERIFIED, LIVE VALIDATION PENDING. No FOUNDRY_TESTED claim.
+
 ## Certification amendment P5C-RATCHET-AMEND-36 — unresolved size is never an invented size term (FC-028/FC-144 part 2, PENDING FINAL REVIEW)
 
 **Authority.** The project owner required the remaining invented size modifiers to be eliminated (2026-12-29). Design route A was selected by the coordinator and may be changed by the owner at review. Text and evidence: `docs/audits/proposed-p5c-ratchet-amendment-36.md`.

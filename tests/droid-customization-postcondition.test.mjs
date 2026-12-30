@@ -43,7 +43,7 @@ const gm = (actor) => installFoundryShimGlobals({ game: { user: { isGM: true, id
   resetFakeActorEngine(); const d = droid(); gm(d);
   const real = ActorEngine.applyMutationPlan;
   ActorEngine.applyMutationPlan = async (actor, plan, opts) => {
-    if (plan?.set && 'system.installedSystems' in plan.set) { const { ['system.installedSystems']: _drop, ...rest } = plan.set; return real.call(ActorEngine, actor, { ...plan, set: rest }, opts); }
+    if (plan?.set && 'system.==installedSystems' in plan.set) { const { ['system.==installedSystems']: _drop, ...rest } = plan.set; return real.call(ActorEngine, actor, { ...plan, set: rest }, opts); }
     return real.call(ActorEngine, actor, plan, opts);
   };
   try {
@@ -62,7 +62,7 @@ const gm = (actor) => installFoundryShimGlobals({ game: { user: { isGM: true, id
   resetFakeActorEngine(); const d = droid({ installedSystems: { [PART]: { id: PART, installedAt: 1 } } }); gm(d);
   const real = ActorEngine.applyMutationPlan;
   ActorEngine.applyMutationPlan = async (actor, plan, opts) => {
-    if (plan?.set && 'system.installedSystems' in plan.set) { const { ['system.installedSystems']: _drop, ...rest } = plan.set; return real.call(ActorEngine, actor, { ...plan, set: rest }, opts); }
+    if (plan?.set && 'system.==installedSystems' in plan.set) { const { ['system.==installedSystems']: _drop, ...rest } = plan.set; return real.call(ActorEngine, actor, { ...plan, set: rest }, opts); }
     return real.call(ActorEngine, actor, plan, opts);
   };
   try {

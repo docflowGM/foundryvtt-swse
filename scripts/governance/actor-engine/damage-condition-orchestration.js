@@ -20,6 +20,27 @@ export function configureDamageOrchestration(deps = {}) {
   if (deps.ForcePointsService) ForcePointsService = deps.ForcePointsService;
 }
 
+// P5C-RATCHET-AMEND-32: actual DEATH of a creature persists as ONE `dead` status effect, created through the ActorEngine embedded-document gateway.
+// No computed-only value and no second flag: readers (follower hand-off, token HUD, holonet) read the status. A droid's destruction keeps its own
+// droidState marker (written below). A living creature at 0 HP is unconscious, not dead, and never gets this effect.
+async function persistDeadStatus(engine, actor, source) {
+  try {
+    if (actor?.statuses?.has?.('dead')) return true;
+    await engine.createEmbeddedDocuments(actor, 'ActiveEffect', [{
+      name: 'Dead',
+      img: 'icons/svg/skull.svg',
+      statuses: ['dead'],
+      disabled: false,
+      transfer: false,
+      flags: { 'foundryvtt-swse': { deathSource: source ?? 'coup-de-grace' } }
+    }]);
+    return true;
+  } catch (err) {
+    SWSELogger.error(`ActorEngine.applyDamage: death of ${actor?.name ?? 'unknown actor'} could not be persisted as a dead status`, { error: err });
+    return false;
+  }
+}
+
 export async function applyDamageImpl(engine, actor, damagePacket) {
     try {
       if (!actor) {throw new Error('applyDamage() called with no actor');}
@@ -182,6 +203,12 @@ export async function applyDamageImpl(engine, actor, damagePacket) {
       // Notification only (local to the client that applied the damage): consumers such as Force power maintenance
       // react to damage actually taken; they never alter this resolution.
       try { globalThis.Hooks?.callAll?.('swse.damageApplied', { actor, damageToHP: resolution.damageToHP ?? 0, source: damagePacket.source ?? null }); } catch (_e) { /* listeners never break damage */ }
+
+      // AMEND-32: a Coup de Grace that really killed a creature (after any Force Point avoidance was decided) persists the death. Refused or
+      // adjudication-required damage returned above and never reaches this point.
+      if (resolution.coupDeGraceKill === true && resolution.dead === true && actor.type !== 'droid') {
+        resolution.deathPersisted = await persistDeadStatus(engine, actor, damagePacket.source ?? 'coup-de-grace');
+      }
 
       SWSELogger.log(`Damage applied to ${actor.name}: ${damagePacket.amount} incoming → ${resolution.damageToHP} HP`, {
         source: damagePacket.source,

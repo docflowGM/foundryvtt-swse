@@ -44,6 +44,7 @@ import { replaceBaseDieSize, evaluateConditionalDamage } from "/systems/foundryv
 import { normalizeRangeBand, canonicalDamageRangePenalty } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/canonical-range.js";
 import { ImplantEffectRules } from "/systems/foundryvtt-swse/scripts/engine/implants/ImplantEffectRules.js";
 import { ScopedCombatFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feat/scoped-combat-feat-resolver.js";
+import { SkillFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-feat-resolver.js";
 import { resolveArmorUsageEffects } from "/systems/foundryvtt-swse/scripts/engine/effects/armor-usage-resolver.js";
 import { ResolutionContext } from "/systems/foundryvtt-swse/scripts/engine/resolution/resolution-context.js";
 import { RULES } from "/systems/foundryvtt-swse/scripts/engine/execution/rules/rule-enum.js";
@@ -315,6 +316,56 @@ function rapidAlchemyDamageBonusInternal(actor, weapon) {
   const state = rapidAlchemyState(actor);
   if (!state?.sacrificePending) return 0;
   return weaponMatchesId(weapon, state.weaponId) ? Number(state.damageBonus ?? 5) || 5 : 0;
+}
+
+// P5C-RATCHET-AMEND-35: Aid Another, attack-roll side, DECLARED CONTEXT. The table declares that this attack roll was aided by an ally
+// (`aidedByAlly`, same name and parsing as the Skill Engine consumer) or that the opponent was interfered with (`aidAnotherInterference`).
+// Core Rulebook, Aid Another: a successful aid attack gives a single ally +2 on its attack roll; a successful interference gives the opponent
+// -2 on its next attack roll; no bonus type is printed (untyped, as the skill side). Owner ruling 2026-12-30 (AID-ATTACK-RQ-001): ordinary
+// Aid Another is ONE +2 aid bonus per recipient roll; several helpers do not stack. Published exception modeled: Scavenger's Guide to Droids,
+// HKB-3 Hunter-Killer Droid "Simultaneous Fire" (multiple HKB-3 droids using Aid Another stack their attack bonuses), declared as
+// `aidAnotherSimultaneousFireAiders` (a count of HKB-3 aiders). Talent riders that change an aid value are NOT encoded (recorded gap).
+// Nothing here verifies that assistance was possible or that the aid roll succeeded; the GM may overrule. Provenance is `player-declared`,
+// or `gm-confirmed` only when the acting user really is a GM (a caller-supplied source string alone never elevates). No cross-actor writes.
+const AID_DECLARED_SOURCES = ['player-declared', 'gm-confirmed'];
+function isDeclaredTrue(v) { return v === true || v === 'true' || v === 1 || v === '1'; }
+function readAidDeclaration(context = {}, key) {
+  return context?.[key] ?? context?.workflowContext?.[key];
+}
+export function resolveDeclaredAidContributions(context = {}, existingContributions = []) {
+  const wanted = (readAidDeclaration(context, 'aidAnotherSource') ?? 'player-declared');
+  let aidSource = AID_DECLARED_SOURCES.includes(wanted) ? wanted : 'player-declared';
+  if (aidSource === 'gm-confirmed' && globalThis.game?.user?.isGM !== true) aidSource = 'player-declared';
+  const already = (test) => (Array.isArray(existingContributions) ? existingContributions : [])
+    .some(c => typeof c?.id === 'string' && test(c.id));
+  const entry = (id, value, name, description) => ({
+    id, sourceId: 'aid-another', source: 'aid-another', sourceName: name, type: 'untyped', value,
+    target: 'global.attack', enabled: true, aidSource, description
+  });
+  const out = [];
+  const perAid = SkillFeatResolver.AID_ANOTHER_BASE_BONUS;
+  const sfRaw = Number(readAidDeclaration(context, 'aidAnotherSimultaneousFireAiders'));
+  const sfCount = Number.isInteger(sfRaw) && sfRaw >= 1 ? sfRaw : 0;
+  if (!already(id => id === 'aid-another' || id.startsWith('aid-another-simultaneous-fire'))) {
+    const gmConfirmed = globalThis.game?.user?.isGM === true;
+    if (sfCount >= 2 && gmConfirmed) {
+      for (let i = 1; i <= sfCount; i++) {
+        out.push(entry(`aid-another-simultaneous-fire-${i}`, perAid, 'Aid Another (HKB-3 Simultaneous Fire)',
+          `Aid Another: +${perAid} (${aidSource}: HKB-3 Simultaneous Fire aider ${i} of ${sfCount}; published exception, attack bonuses stack; GM-confirmed)`));
+      }
+    } else if (sfCount >= 1 || isDeclaredTrue(readAidDeclaration(context, 'aidedByAlly'))) {
+      const note = sfCount >= 2
+        ? '; stacking above one aid requires GM confirmation (HKB-3 Simultaneous Fire count not applied)'
+        : '; one aid bonus per roll';
+      out.push(entry('aid-another', perAid, 'Aid Another',
+        `Aid Another: +${perAid} (${aidSource}: this attack roll was aided by an ally${note}; the GM may overrule)`));
+    }
+  }
+  if (!already(id => id === 'aid-another-interference') && isDeclaredTrue(readAidDeclaration(context, 'aidAnotherInterference'))) {
+    out.push(entry('aid-another-interference', -perAid, 'Aid Another (interference)',
+      `Aid Another: -${perAid} (${aidSource}: this attacker was interfered with by an opponent's aid attack; the GM may overrule)`));
+  }
+  return out;
 }
 
 function forceItemState(weapon) {
@@ -595,7 +646,12 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
     actor, { context: buildEffectIntentRollContext(weapon, context, { rollType: 'attack' }), includeBroad: true }
   );
   const situationalContributions = Array.isArray(context.situationalContributions) ? context.situationalContributions : [];
-  const typedCombatOptionContributions = Array.isArray(attackOptionModifiers.attackContributions) ? attackOptionModifiers.attackContributions : [];
+  // AMEND-35: declared Aid Another joins the combat-option contributions, so it resolves in the SAME typed pool and pass.
+  const declaredAidContributions = resolveDeclaredAidContributions(context, situationalContributions);
+  const typedCombatOptionContributions = [
+    ...(Array.isArray(attackOptionModifiers.attackContributions) ? attackOptionModifiers.attackContributions : []),
+    ...declaredAidContributions
+  ];
   // Math Integrity Freeze, Attack Bonus round 6: the SAME target resolver
   // the rest of this file already exports (getTargetActorFromOptions) is
   // reused here -- not a second target resolver -- so a CONDITIONAL_ATTACK
@@ -734,7 +790,10 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
   const flags = isStockDroidFlat ? { stockDroidFlat: true } : (isNpcFlat ? { npcFlat: true } : {});
   // Resolved flanking state of this attack (declaration source and why a bonus was or was not granted), for the ledger and chat card.
   if (flankingResolution) flags.flanking = { state: flankingResolution.state, source: flankingResolution.source, reason: flankingResolution.reason };
-  return { total, components, flags, typedModifierLedger, weaponRuntime: summarizeAttackRuntime(weaponRuntime, canonicalProficiency) };
+  // AMEND-35: declared Aid Another provenance (the ledger keeps the description, not the `aidSource` field), so a card or preview can say
+  // the aid was declared, never verified. Empty when nothing was declared.
+  const declaredAid = declaredAidContributions.map(({ id, value, aidSource, description }) => ({ id, value, aidSource, description }));
+  return { total, components, flags, typedModifierLedger, declaredAid, weaponRuntime: summarizeAttackRuntime(weaponRuntime, canonicalProficiency) };
 }
 
 // PHASE — Stock-Droid Damage Contract. The damage-side counterpart to the
@@ -1064,6 +1123,11 @@ export function resolveDamageComposition(actor, weapon, context = {}) {
   }
   const canonicalBase = (canonicalDamage.source === 'canonical' && canonicalDamage.status === 'ordinary') ? canonicalDamage.base : null;
   const isCriticalRoll = context?.critical === true || context?.isCritical === true;
+  // P5C-RATCHET-AMEND-32: a declared Coup de Grace is an automatic critical for the printed fixed x2 ONLY. The weapon's own multiplier is not
+  // substituted, and critical-conditioned riders (critical die replacement/step, critical bonus formulas, post-multiplier critical dice) are
+  // deliberately not added until the owner rules CDG-RD-004 (DEFERRED_RULES_REVIEW).
+  const coupDeGrace = isCriticalRoll && (context?.coupDeGrace === true || context?.workflowContext?.coupDeGrace === true);
+  const criticalRiders = isCriticalRoll && !coupDeGrace;
 
   // ── Dice shape ────────────────────────────────────────────────────────
   // A stock-statblock droid's published formula (see
@@ -1084,12 +1148,12 @@ export function resolveDamageComposition(actor, weapon, context = {}) {
   if (vehicleDamage) bonus = { total: 0, components: {}, flags: { damageBaseOnly: true, vehicleWeaponFormula: true }, typedModifierLedger: [] };
   const shape = (canonicalBase !== null && !bonus.flags?.stockDamageFormula) ? (canonicalDamage.damageShape ?? null) : null;
   let canonicalBaseForRoll = canonicalBase;
-  if (shape && isCriticalRoll) {
+  if (shape && criticalRiders) {
     for (const r of shape.criticalDieReplacements) canonicalBaseForRoll = replaceBaseDieSize(canonicalBaseForRoll, r.fromDieSize, r.toDieSize);
   }
   const base = bonus.flags?.stockDamageFormula ?? canonicalBaseForRoll ?? vehicleDamage?.formula ?? String(weapon?.system?.damage ?? weapon?.system?.damageFormula ?? '1d6');
   const weaponMultiplier = shape?.baseMultiplier ?? vehicleDamage?.multiplier ?? 1;
-  const criticalDieStepIncreases = isCriticalRoll ? Number(optionModifiers.criticalDamageDieStepBonus || 0) : 0;
+  const criticalDieStepIncreases = criticalRiders ? Number(optionModifiers.criticalDamageDieStepBonus || 0) : 0;
   const dieStepIncreases = Number(optionModifiers.damageDieStepIncreases || 0) + criticalDieStepIncreases;
   // Damage audit correction #1 "COLLAPSE damageExtraWeaponDice /
   // damageDiceStepBonus DUPLICATE SURFACE": every producer in
@@ -1117,11 +1181,11 @@ export function resolveDamageComposition(actor, weapon, context = {}) {
   const otherDiceTerms = collectSharedDamageDiceTerms(actor, weapon, context);
 
   // ── Critical state ───────────────────────────────────────────────────
-  const multiplier = resolveCriticalMultiplier(actor, weapon, context, optionModifiers);
-  const mechanicBonusFormulas = (shape && isCriticalRoll) ? shape.criticalBonusFormulas.map((f) => f.formula) : [];
+  const multiplier = coupDeGrace ? 2 : resolveCriticalMultiplier(actor, weapon, context, optionModifiers);
+  const mechanicBonusFormulas = (shape && criticalRiders) ? shape.criticalBonusFormulas.map((f) => f.formula) : [];
   // Modification V2 (Durasteel Bonding): certified dice added after the critical multiplier, sized from this attack's rolled weapon die
-  const modificationCritical = isCriticalRoll ? criticalPostMultiplierDice(weapon, stepDamageDieFormula(base, dieStepIncreases)) : { terms: [], unresolved: [] };
-  const bonusFormula = isCriticalRoll ? [getCriticalDamageBonusFormula(actor, weapon), ...mechanicBonusFormulas, ...modificationCritical.terms].filter(Boolean).join(' + ') : '';
+  const modificationCritical = criticalRiders ? criticalPostMultiplierDice(weapon, stepDamageDieFormula(base, dieStepIncreases)) : { terms: [], unresolved: [] };
+  const bonusFormula = criticalRiders ? [getCriticalDamageBonusFormula(actor, weapon), ...mechanicBonusFormulas, ...modificationCritical.terms].filter(Boolean).join(' + ') : '';
 
   // ── Typed damage-modifier vocabulary unification ────────────────────
   // Damage SSOT correction (independent review of 4d05a80, "Blocker 2"):

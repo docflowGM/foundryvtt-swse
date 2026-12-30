@@ -462,6 +462,43 @@ export class DamageResolutionEngine {
       }
     }
 
+    // P5C-RATCHET-AMEND-32 (Core Rulebook, Full-Round Actions, Coup de Grace; owner rulings 2026-12-29/30, register CDG-RD-001..007).
+    // A DECLARED Coup de Grace that lands kills (a creature) or destroys (a droid) a defender that was already unconscious/disabled, or that the hit
+    // reduces to 0 hit points, whether or not the damage threshold is met. Stun and ion damage never kill: their own stun/ion outcomes (above) resolve
+    // instead. A vehicle, object or device is ineligible (the caller refuses it; the type guard here is defence in depth).
+    //  - "unconscious" is read from state: the bottom condition-track step or 0 HP for a creature. A disabled DROID is NOT presumed helpless:
+    //    it only counts when the caller carries an authenticated GM confirmation (`coupDeGrace.disabledConfirmedBy === 'gm'`).
+    //  - The Force Point avoidance stays available ONLY under its printed condition (the attack reduces the target to 0 HP and its damage meets or
+    //    exceeds the damage threshold). It is evaluated by the existing rescue path BEFORE death is final; an independent instant death of an
+    //    already unconscious/disabled defender is not prevented by it. This never grants a Force Point and never bypasses normal expenditure.
+    //  - An existing threshold-rule instant-death prevention (preventInstantDeath) is not overridden here (see register, CDG-RD-008 interplay).
+    if (options?.coupDeGrace && damageType !== 'stun' && damageType !== 'ion') {
+      const cdg = typeof options.coupDeGrace === 'object' ? options.coupDeGrace : {};
+      const isCreature = actor.type === 'character' || actor.type === 'npc' || actor.type === 'beast';
+      const isDroid = actor.type === 'droid';
+      if (isCreature || isDroid) {
+        const cap = ConditionTrackRules.getConditionStepCap();
+        const atBottom = result.conditionBefore >= cap;
+        const droidDisabledNow = actor.system?.droidState?.status === 'disabled' || actor.system?.droidState?.disabled === true;
+        const gmConfirmed = cdg.disabledConfirmedBy === 'gm';
+        const priorUnconscious = isCreature
+          ? (atBottom || result.hpBefore <= 0)
+          : ((atBottom || droidDisabledNow || result.hpBefore <= 0) && gmConfirmed);
+        const reducedToZero = result.hpBefore > 0 && result.hpAfter <= 0;
+        const prevented = result.thresholdExceeded && result.thresholdRuleResult?.preventInstantDeath === true;
+        if ((priorUnconscious || reducedToZero) && !prevented) {
+          result.coupDeGraceKill = true;
+          result.coupDeGraceBasis = reducedToZero ? 'reduced-to-0-hp' : 'unconscious-or-disabled';
+          result.dead = isCreature;
+          result.destroyed = isDroid;
+          result.conditionAfter = cap;
+          result.conditionDelta = Math.max(0, cap - result.conditionBefore);
+          // the printed Force Point avoidance condition only; never extended to an independent instant death
+          result.forceRescueEligible = result.forceRescueEligible === true && reducedToZero && result.thresholdExceeded === true;
+        }
+      }
+    }
+
     return result;
   }
 }

@@ -317,7 +317,7 @@ function collectOwnedEntries(ownerActor, mode, epTable = null, user = null, { in
       canGrantAccess: Boolean(actor?.id && game.user?.isGM),
       grantAccessLabel: isShipyard ? 'Give / Share Ship' : 'Give Droid',
       sheetLabel: isShipyard ? 'Open Ship Sheet' : 'Open Droid Sheet',
-      modifyLabel: isShipyard ? 'Modify in Shipyard' : 'Modify in Garage'
+      modifyLabel: isShipyard ? 'Open Shipyard (ship sheet)' : 'Modify in Garage'
     });
   }
 

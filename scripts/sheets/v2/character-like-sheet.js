@@ -136,6 +136,7 @@ import { EntityCreateBrowser } from "/systems/foundryvtt-swse/scripts/dialogs/en
 import { CombinedFeatActionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combined-feat-action-resolver.js";
 import { FullAttackExecutor } from "/systems/foundryvtt-swse/scripts/engine/combat/full-attack-executor.js";
 import { executeGrappleCombatWorkflow } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/grapple-workflow.js";
+import { executeCoupDeGraceWorkflow } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/coup-de-grace-workflow.js";
 import { CombatWorkflowRegistry, markWorkflowRouted } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-registry.js";
 import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-result.js";
 import { presentCombatOutcome, outcomeCardHtml } from "/systems/foundryvtt-swse/scripts/ui/combat/combat-outcome-presenter.js";
@@ -6554,12 +6555,29 @@ const forcePoints = [];
       combatState: createCombatStateWorkflowHandler(this.actor, routeLegacy),
       secondWind: routeLegacy,
       grapple: async (context) => this._executeGrappleCombatWorkflow(context, options),
+      coupDeGrace: async (context) => this._executeCoupDeGraceCombatWorkflow(context, options),
       aidAnother: routeLegacy,
       ammoReload: async (context) => this._executeReloadCombatWorkflow(context, options),
       actorItem: routeLegacy,
       reaction: routeLegacy,
       legacy: routeLegacy
     };
+  }
+
+  async _executeCoupDeGraceCombatWorkflow(context = {}, options = {}) {
+    return executeCoupDeGraceWorkflow(this, context, options, {
+      // a READY weapon per the equipment-state authority, then an integrated droid weapon, then the virtual unarmed strike (same order as the attack route)
+      resolveWeapon: (actor, actionData) => {
+        const weaponId = resolveExplicitWeaponId(actor, actionData);
+        const named = weaponId ? (actor.items.get(weaponId) ?? null) : null;
+        if (named) return named;
+        let ready = [];
+        try { ready = getReadiedWeapons(actor); } catch (_err) { ready = []; }
+        return ready.find((i) => ['weapon', 'lightsaber'].includes(i.type))
+          ?? actor.items.find((i) => ['weapon', 'lightsaber'].includes(i.type) && isIntegratedDroidAttackItem(i, actor))
+          ?? buildVirtualUnarmedWeapon(actor);
+      }
+    });
   }
 
   async _executeGrappleCombatWorkflow(context = {}, options = {}) {

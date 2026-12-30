@@ -51,7 +51,8 @@ const ALLOWLIST = new Map([
   ['scripts/domain/droids/droid-converted-system-reconciliation-service.js', 'PHASE 4 — narrow, reviewed exception: reconciliation finishes what the stock importer above started (mapping the same droid’s own already-imported system.droidSystems source records onto system.installedSystems), not a Garage/Workshop purchase — it charges no credits and must NOT route through DroidCustomizationEngine.applyDroidCustomization(), which is purchase/credit-transaction machinery reconciliation has no business triggering. See docs/audits/droid-converted-system-reconciliation-phase-4.md for the full reasoning; enforced as its own single-authority surface by tools/check-droid-reconciliation-authority.mjs.']
 ].map(([file, reason]) => [path.join(ROOT, file), reason]));
 
-const TARGET_FIELD_PATTERN = /'(system\.(?:installedSystems|droidSystems))'\s*:|\[\s*'(system\.(?:installedSystems|droidSystems))'\s*\]\s*=/g;
+// `system.==installedSystems` is Foundry's replace-key form of the same write (FC-135) and counts as a write of the field.
+const TARGET_FIELD_PATTERN = /'(system\.(?:==)?(?:installedSystems|droidSystems))'\s*:|\[\s*'(system\.(?:==)?(?:installedSystems|droidSystems))'\s*\]\s*=/g;
 
 function walk(dir, out = []) {
   for (const name of fs.readdirSync(dir)) {

@@ -385,31 +385,6 @@ export class CombatEngine {
     await PoisonEngine.applyWeaponPoisonFromAttack({ attacker, target, weapon, damage, attackTotal: context.totalAttack });
     await PoisonEngine.queueJaggedWeaponDamageFromAttack({ attacker, target, weapon, damage });
 
-    /* COUP DE GRACE EVENT EMISSION */
-    /* If this was a Coup de Grace attack, emit event for dependent feats (e.g., Sadistic Strike) */
-    if (options?.isCoupDeGrace) {
-      const targetDead = damageResult?.newHP <= 0;
-
-      Hooks.callAll('swse.coupDeGrace', {
-        attacker,
-        target,
-        weapon,
-        damage: damageResult?.damageApplied || damage,
-        killed: targetDead,
-        autoCritical: true,
-        doubledDamage: true
-      });
-
-      // Chat message for Coup de Grace
-      const messageContent = `<b>${attacker.name}</b> delivers a <strong>Coup de Grace</strong> to <b>${target.name}</b>!`;
-      const finalContent = targetDead
-        ? messageContent + ` <em style="color: red;">Target is dead!</em>`
-        : messageContent;
-
-      const { SWSEChat } = await import('/systems/foundryvtt-swse/scripts/chat/swse-chat.js'); // lazy: keeps this engine out of the swse-chat static cycle
-      await SWSEChat.postHTML({ actor: attacker, content: finalContent });
-    }
-
     /* DELEGATE UI HANDLING TO ADAPTER (Phase 1.5 consolidation) */
     await CombatUIAdapter.handleAttackResult(result);
 
@@ -633,10 +608,8 @@ export class CombatEngine {
     if (String(key).startsWith('combat:')) {
       const actionIndex = parseInt(String(key).split(':')[1], 10);
 
-      // Coup de Grace is at index 9 in combat-actions.json
-      if (actionIndex === 9) {
-        return this.executeCoupDeGrace(actor);
-      }
+      // Coup de Grace is no longer a `combat:N` key: it is the catalog record `coup-de-grace` (resolutionMode coupDeGrace) and runs through the
+      // combat workflow registry (P5C-RATCHET-AMEND-32). The legacy index-9 executor was retired after parity tests.
 
       // Future: Add other universal actions here.
       // No automated resolver yet — tell the user to resolve it manually instead
@@ -667,63 +640,6 @@ export class CombatEngine {
     }
 
     console.log(`Executing action: ${key} for ${actor.name}`);
-  }
-
-  /**
-   * Execute Coup de Grace action.
-   * Validates target is helpless, then executes automatic critical hit.
-   *
-   * @param {Actor} actor - Attacking actor
-   * @returns {Promise<void>}
-   * @private
-   */
-  static async executeCoupDeGrace(actor) {
-    if (!actor) return;
-
-    // Validate combat is active
-    if (!game.combat?.started) {
-      ui.notifications.warn('Coup de Grace can only be used in combat');
-      return;
-    }
-
-    // Validate target selection
-    const targets = game.user?.targets || [];
-    if (targets.size === 0) {
-      ui.notifications.warn('Select a target for Coup de Grace');
-      return;
-    }
-
-    const targetToken = Array.from(targets)[0];
-    const target = targetToken?.actor;
-    if (!target) return;
-
-    // Validate target is helpless (condition track step 5+)
-    const targetCondition = target.system?.conditionTrack?.current ?? 0;
-    const isHelpless = targetCondition >= 5; // Helpless is step 5+
-
-    if (!isHelpless) {
-      ui.notifications.warn('Coup de Grace can only be used against helpless targets');
-      return;
-    }
-
-    // Validate equipped weapon
-    const weapon = readyWeaponFor(actor);
-    if (!weapon) {
-      ui.notifications.warn('Ready a weapon to perform Coup de Grace');
-      return;
-    }
-
-    // Execute attack with Coup de Grace flag
-    await this.resolveAttack({
-      attacker: actor,
-      target,
-      weapon,
-      attackRoll: { total: 99999, dice: [] }, // Auto-hit
-      options: {
-        isCoupDeGrace: true,
-        autoCritical: true
-      }
-    });
   }
 
   /* -------------------------------------------- */
