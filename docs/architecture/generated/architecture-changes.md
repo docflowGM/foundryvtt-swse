@@ -1,68 +1,62 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `2010587f98a02d84…` → `87d0be7f7204abe7…`
+Previous source tree `5404c0370e3f7656…` → `39846647a59e631e…`
 
 | Change | Count |
 |---|---:|
 | Files added | 3 |
 | Files removed | 0 |
-| Files modified | 16 |
+| Files modified | 11 |
 | Possible moves (identical content) | 0 |
-| Directories added / removed | 0 / 0 |
+| Directories added / removed | 1 / 0 |
 | Dependency edges added / removed | 16 / 0 |
-| Doctor findings new / resolved | 1 / 3 |
+| Doctor findings new / resolved | 2 / 0 |
 
 ## Files added
 
-- `scripts/utils/weapon-damage-type-declared.js`
-- `tests/amend-43-attack-path-damage-type.test.mjs`
-- `tests/untyped-weapon-attack-card-notice.test.mjs`
+- `scripts/engine/requests/gm-queue-write.js`
+- `tests/fc025-attribute-override-honest-queue.test.mjs`
+- `tests/fc025-player-queue-refused-honest.test.mjs`
 
 ## Files modified
 
 - `data/audits/architecture-census/implementation/module-disposition-evidence.json`
-- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
-- `docs/audits/functional-coverage/functional-matrix.md`
-- `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
-- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
-- `docs/audits/functional-coverage/lifecycle-traces/skills.md`
-- `docs/audits/functional-coverage/lifecycle-traces/world.md`
 - `docs/audits/h1-module-disposition-review.md`
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
-- `docs/audits/skill-check-caller-census.md`
-- `scripts/engine/combat/CombatEngine.js`
-- `scripts/ui/chat/chat-surface-enhancer.js`
-- `tests/amend-28-39-shield-integration.test.mjs`
-- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
+- `scripts/apps/progression-framework/steps/attribute-step.js`
+- `scripts/apps/store/resale-ui.js`
+- `scripts/apps/store/store-checkout.js`
+- `scripts/engine/store/resale-service.js`
+- `scripts/engine/store/store-droid-construction.js`
+- `scripts/engine/vehicles/vehicle-ammunition-purchase-service.js`
+- `tests/fc063-legacy-payout-containment.test.mjs`
+- `tests/store-v2-droid-construction.test.mjs`
+- `tests/vehicle-universal-phase4e-p51-party-fund-ammunition.test.mjs`
+
+## Directories added
+
+- `scripts/engine/requests/`
 
 ## Dependency edges added
 
-- `scripts/engine/combat/CombatEngine.js -> scripts/engine/combat/damage-packet-builder.js [import:static]`
-- `scripts/ui/chat/chat-surface-enhancer.js -> scripts/utils/weapon-damage-type-declared.js [import:static]`
-- `tests/amend-43-attack-path-damage-type.test.mjs -> tests/helpers/fc083-shield-harness.mjs [import:static]`
-- `tests/amend-43-attack-path-damage-type.test.mjs -> tests/helpers/fc083-shield-harness.mjs [test-import]`
-- `tests/amend-43-attack-path-damage-type.test.mjs -> tests/helpers/real-force-point-engine.mjs [import:static]`
-- `tests/amend-43-attack-path-damage-type.test.mjs -> tests/helpers/real-force-point-engine.mjs [test-import]`
-- `tests/untyped-weapon-attack-card-notice.test.mjs -> scripts/engine/combat/damage-packet-builder.js [import:dynamic]`
-- `tests/untyped-weapon-attack-card-notice.test.mjs -> scripts/engine/combat/damage-packet-builder.js [test-import]`
-- `tests/untyped-weapon-attack-card-notice.test.mjs -> scripts/ui/chat/chat-surface-enhancer.js [import:dynamic]`
-- `tests/untyped-weapon-attack-card-notice.test.mjs -> scripts/ui/chat/chat-surface-enhancer.js [test-import]`
-- `tests/untyped-weapon-attack-card-notice.test.mjs -> scripts/utils/weapon-damage-type-declared.js [import:dynamic]`
-- `tests/untyped-weapon-attack-card-notice.test.mjs -> scripts/utils/weapon-damage-type-declared.js [test-import]`
-- `tests/untyped-weapon-attack-card-notice.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/untyped-weapon-attack-card-notice.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/untyped-weapon-attack-card-notice.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/untyped-weapon-attack-card-notice.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `scripts/apps/store/store-checkout.js -> scripts/engine/requests/gm-queue-write.js [import:static]`
+- `scripts/engine/store/resale-service.js -> scripts/engine/requests/gm-queue-write.js [import:static]`
+- `scripts/engine/store/store-droid-construction.js -> scripts/engine/requests/gm-queue-write.js [import:static]`
+- `scripts/engine/vehicles/vehicle-ammunition-purchase-service.js -> scripts/engine/requests/gm-queue-write.js [import:static]`
+- `tests/fc025-attribute-override-honest-queue.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/fc025-attribute-override-honest-queue.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tests/fc025-player-queue-refused-honest.test.mjs -> scripts/apps/store/store-checkout.js [import:dynamic]`
+- `tests/fc025-player-queue-refused-honest.test.mjs -> scripts/apps/store/store-checkout.js [test-import]`
+- `tests/fc025-player-queue-refused-honest.test.mjs -> scripts/engine/requests/gm-queue-write.js [import:dynamic]`
+- `tests/fc025-player-queue-refused-honest.test.mjs -> scripts/engine/requests/gm-queue-write.js [test-import]`
+- `tests/fc025-player-queue-refused-honest.test.mjs -> scripts/engine/store/resale-service.js [import:dynamic]`
+- `tests/fc025-player-queue-refused-honest.test.mjs -> scripts/engine/store/resale-service.js [test-import]`
+- `tests/fc025-player-queue-refused-honest.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/fc025-player-queue-refused-honest.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/fc025-player-queue-refused-honest.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/fc025-player-queue-refused-honest.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
 
 ## New Doctor findings
 
-- `DYNAMIC_IMPORT_UNRESOLVED tests/amend-43-attack-path-damage-type.test.mjs`
-
-## Resolved Doctor findings
-
-- `DYNAMIC_IMPORT_UNRESOLVED tests/mentor-survey-multiclass-q6.test.mjs`
-- `DYNAMIC_IMPORT_UNRESOLVED tests/mentor-survey-multiclass.test.mjs`
-- `DYNAMIC_IMPORT_UNRESOLVED tests/mentor-survey-prestige-q1q3.test.mjs`
+- `DYNAMIC_IMPORT_UNRESOLVED tests/fc025-attribute-override-honest-queue.test.mjs`
+- `UNUSED_EXPORT_CANDIDATE scripts/engine/requests/gm-queue-write.js`
 
