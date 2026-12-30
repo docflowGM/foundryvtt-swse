@@ -634,7 +634,7 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 - `scripts/engine/abilities/ability-execution-coordinator.js`: one registration call.
 - New `scripts/engine/abilities/passive/published-rule-passive-adapter.js`: registers published stock-creature rules carried as data (`flags.foundryvtt-swse.publishedRules`) through the existing passive pipeline. No actor-name matching and no text parsing.
 
-**Data (not protected).** `packs/droids.db` Wanderer Scout Surveyor Droid ("360-Degree Vision ... cannot be Flanked") and `packs/beasts.db` Watch-Beast ("Defensive Awareness") each gain one `publishedRules` entry. Uncanny Dodge II already carried the rule.
+**Data (not protected).** `packs/droids.db` Wanderer Scout Surveyor Droid ("360-Degree Vision ... cannot be Flanked") and `packs/beasts.db` Watch-Beast ("Defensive Awareness") each gain one `publishedRules` entry, as do the duplicate Watch-Beast in `packs/npc.db` and Durge (`packs/npc.db`, `packs/heroic.db`), whose embedded Uncanny Dodge II items are stripped copies that carry no executable rule. The Uncanny Dodge II talent record already carried the rule. Kissai and Massassi gain Uncanny Dodge II only as a once-per-encounter reaction, so they are not given an always-on rule.
 
 **Not changed.** The live +2 still comes from the manual Flanking checkbox; confirmation, declaration sources and benefit-negation (Watch Your Back, FLANK-RQ-002) stay with AMEND-37. Talents that depend on a successful flank are not implemented (paused), so there is nothing of theirs to suppress yet.
 

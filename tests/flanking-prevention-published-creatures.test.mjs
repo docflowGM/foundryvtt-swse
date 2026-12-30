@@ -55,13 +55,16 @@ const attack = (target) => resolveAttackBonus(attacker, weapon, null, { attackTy
 const wandererActor = actorOf('Stock droid', { flags: wanderer.flags });
 const beastActor = actorOf('Stock beast', { flags: watchBeast.flags });
 const uncannyActor = actorOf('Dodger', { abilityItems: [{ id: 'ud2', name: uncannyII.name, type: 'talent', system: { executionModel: 'PASSIVE', subType: 'RULE', abilityMeta: uncannyII.system.abilityMeta } }] });
+const npcWatchBeast = byName(readPack('npc'), 'Watch-Beast');
+const durgeNpc = byName(readPack('npc'), 'Durge');
+const durgeHeroic = byName(readPack('heroic'), 'Durge');
 const plain = actorOf('Plain', { flags: ordinaryBeast.flags });
 
 const base = attack(plain).total;
 assert.equal(base, 5 + 2 + 2, 'baseline: BAB 5 + STR 2 + flanking 2 against a defender with no protection');
 ok('baseline: an unprotected defender yields the published +2 flanking bonus');
 
-for (const [label, target] of [['Wanderer Scout Surveyor droid (published record)', wandererActor], ['Watch-Beast (published record)', beastActor], ['Uncanny Dodge II (talent record)', uncannyActor]]) {
+for (const [label, target] of [['npc-pack Watch-Beast', actorOf('npc beast', { flags: npcWatchBeast.flags })], ['npc-pack Durge (Uncanny Dodge II on his statblock)', actorOf('Durge', { flags: durgeNpc.flags })], ['heroic-pack Durge', actorOf('Durge h', { flags: durgeHeroic.flags })], ['Wanderer Scout Surveyor droid (published record)', wandererActor], ['Watch-Beast (published record)', beastActor], ['Uncanny Dodge II (talent record)', uncannyActor]]) {
   assert.equal(getFlankingPrevention(target).prevented, true, `${label}: prevention reads the canonical rule snapshot`);
   const r = attack(target);
   assert.equal(r.total, base - 2, `${label}: flanking bonus withheld`);

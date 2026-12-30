@@ -1,6 +1,6 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `3b31544f6a4897e90beee789cfef45845a4edbcc3650e018da09f3e374ec238a`
+- Source tree digest: `56e8ac611f854695313a46178f8d0bdef7838321c8aa8ba84a95fb932073f6d0`
 - Tracked files: **9024**; directories: **693**; graph nodes: **8793**; graph edges: **32174**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
