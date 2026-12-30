@@ -2,8 +2,8 @@
   "schema": "swse.architecture-context.publish/1",
   "note": "sourceTreeDigest identifies the tracked source tree this snapshot describes; sourceCommit is informational (commit at generation time) and a later publication commit having a different SHA does not make the snapshot stale.",
   "source": {
-    "commit": "dd60b1b32e84df6e7a2fbbcfc48520e730dcd392",
-    "treeDigest": "fd25892bc9032d58a78d653ddb85d0778c105cac26e527f9446971a91741bd53",
+    "commit": "45790528063879ca12d3d08d4fab31248fa00cc9",
+    "treeDigest": "573a7f3297cdc1bd0b4d54b9e4ab23d8d3eb6c9a634e4d978cb9843778aa7d43",
     "areaDigests": {
       "(root)": "35f232a18bddccbdd706851f72174dd489ac25398dde433eb61272ea51f7d747",
       ".github": "0e686305fa5446e352dfa5d821cbf1c1935761b07175f53c898f128bc7d2a046",
@@ -19,25 +19,25 @@
       "packs": "1a19cd79e73ec8ee023d4f3dfda8fd31c7b1fc481eb0921b4b9ef01b90650aae",
       "reference": "1988e243846d01a9a7a2743145f72b107f5c153af821cc8d82e05226e77ef8cc",
       "schemas": "8cbe6cb3511452847610a8ea15981268183b077845172c0d7775a1f973300ad9",
-      "scripts": "ef4326cc393243983d3b8635da5ea58250b30405cadf364aaf2b3134684d383a",
+      "scripts": "03ea51f37340bf29663a39e3a67bb82d302492fb1e00c18ab81bc8783b71dea5",
       "styles": "16c2db58a00ede57aa7bc6a2184f1bb6ce4ab43db171955714f7111602246235",
-      "templates": "1c4af2e35bd31c3e9e56870040ac118d299587f23acb4e9e8b85f4b2d2e50032",
+      "templates": "a315cb0116d3caa5378aa77456996a2fda80ce7af9ddddfafe81d5ceeeb77455",
       "tests": "d843bf3e9d5a952893bad84928e172d2b1e2dc1f2d37f2150146f39a7fe38dd7",
       "tools": "ff2a994554dc445b5ea7542fa748e0767e32fce75d71a282329dd9b6f8687afc"
     },
-    "state": "committed",
-    "untrackedFilesExcluded": 0
+    "state": "dirty-working-tree",
+    "untrackedFilesExcluded": 2
   },
   "generatorDigest": "672de4970bb114334bb7dd23724a9d1d48d09a543dc6e612a6cf6877265428d3",
   "censusSchema": "swse.architecture-census.import-graph/1",
   "skeletonSchema": "swse.architecture-context.published-skeleton/1",
-  "generatedAt": "2026-12-30T07:56:14.854Z",
+  "generatedAt": "2026-12-30T08:22:56.961Z",
   "totals": {
     "files": 9048,
     "directories": 694,
-    "bytes": 414149656,
+    "bytes": 414152570,
     "graphNodes": 8817,
-    "graphEdges": 32328
+    "graphEdges": 32330
   },
   "doctor": {
     "parser": "acorn",
@@ -66,31 +66,31 @@
     },
     "repository-skeleton.md": {
       "bytes": 9988,
-      "sha256": "2363f248f3108b9fe7761eb81dd975fa119b17be6d3b7f2436edc6b5bc8cf625"
+      "sha256": "5ab3a9b4a91b32703fbefb2ce342e7f4df263150e6c68631bc0a231f5bfbb234"
     },
     "repository-skeleton.json": {
       "bytes": 1516531,
-      "sha256": "8c17663fe9069faf70691de9277334f1c034d347c911b32a128ce3ebe7e8c265"
+      "sha256": "2cd85dfa0555780843e3fded4e49284d05b81738bdebc9786e5840b9ddaa84f4"
     },
     "repository-dependency-graph.json": {
-      "bytes": 1006178,
-      "sha256": "063ae9760efe38a7427b48fa8881b08dd47d47db521be7530708f381e35739cb"
+      "bytes": 1006208,
+      "sha256": "fa02cf7cd3ec2837ba89cd5b9b3f0ff4d6f9f1c69413639443a807320c16b9d0"
     },
     "repository-dependency-map.md": {
       "bytes": 11821,
-      "sha256": "d0c453fc9ac3ebdbfe4523ad577f1c8f722c2b138de978c9245e99f1ce5d9693"
+      "sha256": "333061cee94d476f81c6f71d571ae5f8d18428a0f7ee82615a4b2efa0d26c8a1"
     },
     "repository-dependency-map.mmd": {
       "bytes": 2362,
-      "sha256": "f86b7054b45d6f485d2d7ffa037e68e9a2253a07d58d27670e51a65707479d32"
+      "sha256": "bb43980fee32f94a6f2ece3388eb839cc04cc29252486813d92779f020ef5129"
     },
     "architecture-doctor.json": {
-      "bytes": 677100,
-      "sha256": "eaf6f8106ccc133da69d5793ee211e902c4cd143fe6b8c74d77a54c8911c8c69"
+      "bytes": 677125,
+      "sha256": "f2adb65f576e91a98aba5d80711551a85102da698f3625d24710526d4213bb03"
     },
     "architecture-changes.md": {
-      "bytes": 399,
-      "sha256": "480818f1aea57bedcda7298a347fe0199b443e0fe57e7477dc2212c64b68ed2f"
+      "bytes": 815,
+      "sha256": "13360eff441e65e483357f190c104fe77e1908c6cdd1bbee18d258ac8fc49aaf"
     }
   }
 }

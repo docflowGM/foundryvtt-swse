@@ -6,6 +6,8 @@ import { FactionJobBridgeService } from '/systems/foundryvtt-swse/scripts/ui/she
 import { FactionRegistryService } from '/systems/foundryvtt-swse/scripts/allies/faction-registry-service.js';
 import { LocationRegistryService } from '/systems/foundryvtt-swse/scripts/locations/location-registry-service.js';
 import { HolonetIntelService } from '/systems/foundryvtt-swse/scripts/holonet/subsystems/holonet-intel-service.js';
+import { CORRECTION_UI } from '/systems/foundryvtt-swse/scripts/engine/store/settlement/job-entitlements.js';
+import { HolonetMessengerService } from '/systems/foundryvtt-swse/scripts/holonet/subsystems/holonet-messenger-service.js';
 
 const THREAD_TYPE_JOB = 'job';
 const PARTY_FUND_RECIPIENT_ID = 'party-fund';
@@ -831,6 +833,33 @@ export function resolveJobLocations(job) {
  * LocationIntelBridgeService/FactionIntelBridgeService (draft-creation
  * adapters only).
  */
+const CORRECTION_STATE_LABELS = Object.freeze({
+  [CORRECTION_UI.APPLIED]: 'Correction applied',
+  [CORRECTION_UI.PARTIAL]: 'Partially applied with shortfall',
+  [CORRECTION_UI.AWAITING]: 'Awaiting GM reconciliation'
+});
+
+/**
+ * Display model for the WP-23 persisted settlement state of one job. Read-only: the state comes from the settlement journal evidence
+ * (HolonetMessengerService.jobSettlementView -> TransactionEngine.readJobSettlementEvidence, GM only, empty when the gate never ran);
+ * this function only attaches actor names and labels. It calculates nothing and writes nothing.
+ */
+export async function buildSettlementDisplay(threadId) {
+  let view = null;
+  try { view = HolonetMessengerService.jobSettlementView(await HolonetStorage.getThread(threadId)); } catch (_err) { view = null; }
+  if (!view?.visible) return { visible: false, corrections: [], supplementals: [], reconciliation: [] };
+  const name = id => game.actors?.get(id)?.name || id || 'Unknown recipient';
+  const corrections = (view.corrections || []).map(c => ({
+    ...c,
+    recipientName: name(c.actorId),
+    stateLabel: CORRECTION_STATE_LABELS[c.state] || CORRECTION_STATE_LABELS[CORRECTION_UI.AWAITING],
+    hasShortfall: Number(c.shortfall) > 0
+  }));
+  const supplementals = (view.supplementals || []).map(r => ({ ...r, recipientName: name(r.actorId), stateLabel: r.settled ? 'Supplemental award applied' : 'Supplemental award not settled' }));
+  const reconciliation = (view.reconciliation || []).map(r => ({ ...r, recipientNames: (r.recipientActorIds || []).map(name).join(', ') }));
+  return { visible: true, corrections, supplementals, reconciliation };
+}
+
 export async function resolveJobIntel(threadId) {
   try {
     const records = await HolonetIntelService.getAllIntel({ includeArchived: true });
@@ -956,7 +985,7 @@ export class GMJobBoardSurfaceService {
 
     const baseSelectedJob = jobs.find(job => job.threadId === selectedId) ?? visibleJobs[0] ?? jobs[0] ?? null;
     const selectedJob = baseSelectedJob
-      ? { ...baseSelectedJob, ...(await buildSelectedJobEcosystemGroups(baseSelectedJob)) }
+      ? { ...baseSelectedJob, ...(await buildSelectedJobEcosystemGroups(baseSelectedJob)), settlementView: await buildSettlementDisplay(baseSelectedJob.threadId) }
       : null;
     const columns = JOB_COLUMNS.map(column => ({
       ...column,
