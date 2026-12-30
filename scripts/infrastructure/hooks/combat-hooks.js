@@ -365,6 +365,14 @@ function isResponsibleGmForCombatEnd() {
 async function handleCombatEnd(combat, options, userId) {
     SWSELogger.log('Combat ended - resetting encounter-limited features');
 
+    // FC-083: personal energy shields activated in this combat end with it (active state cleared; charges are not replenished).
+    if (isResponsibleGmForCombatEnd()) {
+        try {
+            const { InventoryEngine } = await import("/systems/foundryvtt-swse/scripts/engine/inventory/InventoryEngine.js");
+            await InventoryEngine.endEncounter({ combatId: combat?.id ?? null, actors: Array.from(combat.combatants ?? []).map(c => c.actor).filter(Boolean) });
+        } catch (err) { SWSELogger.error('Personal shield encounter end failed', err); }
+    }
+
     // Get all combatants from the combat
     for (const combatant of combat.combatants) {
         const actor = combatant.actor;

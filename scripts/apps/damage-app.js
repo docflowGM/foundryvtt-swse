@@ -4,6 +4,7 @@
 import { BaseSWSEAppV2 } from "/systems/foundryvtt-swse/scripts/apps/base/base-swse-appv2.js";
 import { DamageEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-engine.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
+import { isDamageRefused, damageRefusedMessage, DAMAGE_REFUSED_TEXT } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
 
 function playerUiI18n(key, data = {}) {
   try {
@@ -106,7 +107,8 @@ export class DamageApp extends BaseSWSEAppV2 {
       skipDamageTimingRiders: true
     });
 
-    ui.notifications.info(`${result.reason}: ${result.newHP} HP`);
+    if (isDamageRefused(result) || result?.success === false) ui.notifications.warn(damageRefusedMessage(this.actor?.name));
+    else ui.notifications.info(`${result.reason}: ${result.newHP} HP`);
     this.render();
   }
 

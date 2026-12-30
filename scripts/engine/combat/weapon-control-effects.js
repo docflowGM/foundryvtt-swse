@@ -8,7 +8,7 @@
 //   * exposes the control actions (swift shock, tractor move / hurl, release) and the uniform escape-options query;
 //   * ends controls cleanly when their source weapon, controller or target disappears.
 // Damage is dealt through ActorEngine.applyDamage and condition-track moves through CombatTargetEffectAdapter -- the same engines as every other effect.
-import { isActorSizeUnresolved } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { isReflexIncomplete } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { getReadiedWeapons, isWeaponReadied } from "/systems/foundryvtt-swse/scripts/engine/equipment/combat-readiness.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { GrappleStateEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/grapple-state-engine.js";
@@ -23,7 +23,7 @@ import { fallingObjectDamage } from "/systems/foundryvtt-swse/scripts/engine/com
 // P5C-RATCHET-AMEND-36: a character/npc/droid with no recorded size has an INCOMPLETE Reflex Defense. It is reported as NaN, so the
 // attack counts as unobserved (the GM resolves it) instead of being decided against a number that lacks its size term.
 function reflexOfTarget(target) {
-  if (target && ['character', 'npc', 'droid'].includes(target.type) && isActorSizeUnresolved(target)) return NaN;
+  if (target && isReflexIncomplete(target)) return NaN;
   return Number(target?.system?.derived?.defenses?.reflex?.total);
 }
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";

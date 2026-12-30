@@ -36,6 +36,7 @@ import { resolveCanonicalDamage } from "/systems/foundryvtt-swse/scripts/items/w
 import { isVehicleManagedWeaponItem } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-weapon-damage.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { DialogPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
+import { isDamageRefused, damageRefusedMessage, DAMAGE_REFUSED_TEXT } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
 
 /**
  * Roll damage for a SWSE weapon/power.
@@ -324,8 +325,10 @@ export async function applyDamage(token, amount, options = {}) {
   }
 
   try {
-    await actor.applyDamage(amount, options); // Uses your new CT + threshold logic
-    ui.notifications.info(`${actor.name} takes ${amount} damage!`);
+    const result = await actor.applyDamage(amount, options); // Uses your new CT + threshold logic
+    // AMEND-28 owner correction: a refused / adjudication-required result is never announced as landed damage.
+    if (isDamageRefused(result) || result?.success === false) ui.notifications.warn(damageRefusedMessage(actor.name));
+    else ui.notifications.info(`${actor.name} takes ${result?.applied ?? amount} damage!`);
   } catch (err) {
     swseLogger.error(err);
     ui.notifications.error('Failed to apply damage.');

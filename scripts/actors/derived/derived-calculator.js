@@ -22,6 +22,7 @@
  * - Pure input → output transformer
  */
 
+import { projectPersonalShield } from "/systems/foundryvtt-swse/scripts/engine/effects/armor-usage-resolver.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
 import { BABCalculator } from "/systems/foundryvtt-swse/scripts/actors/derived/bab-calculator.js";
 import { DefenseCalculator } from "/systems/foundryvtt-swse/scripts/actors/derived/defense-calculator.js";
@@ -445,7 +446,12 @@ export class DerivedCalculator {
           sizeModifier: defenses.reflex.sizeModifier ?? 0,
           abilityKey: defenses.reflex.abilityKey ?? 'dex',
           abilityMod: defenses.reflex.abilityMod ?? 0,
-          conditionPenalty: defenses.reflex.conditionPenalty ?? 0
+          conditionPenalty: defenses.reflex.conditionPenalty ?? 0,
+          // P5C-RATCHET-AMEND-36/39: the incomplete markers DefenseCalculator sets travel with the derived Reflex (readers use
+          // isReflexDefenseIncomplete: sizeUnresolved || incomplete). Recomputed every pass; never stored.
+          sizeUnresolved: defenses.reflex.sizeUnresolved === true,
+          incomplete: defenses.reflex.incomplete === true,
+          incompleteReasons: Array.isArray(defenses.reflex.incompleteReasons) ? [...defenses.reflex.incompleteReasons] : []
         };
       }
       if (defenses.will) {
@@ -958,7 +964,12 @@ export class DerivedCalculator {
       // fallback/migration reads only, not coequal authorities. Vehicles keep their
       // own shield handling and are not projected here.
       // ========================================
-      if (actor.type !== 'vehicle') {
+      // FC-083 (P5C-RATCHET-AMEND-28): a worn, active personal energy shield ITEM is the SR authority; derived.shield is its read-only
+      // projection. Several SR sources, or an unresolved interrupted shield operation, project an adjudication flag instead (never a silent SR).
+      const personalShield = projectPersonalShield(actor);
+      if (personalShield.status !== 'none') {
+        updates['system.derived.shield'] = personalShield.shield;
+      } else if (actor.type !== 'vehicle') {
         const shields = actor.system?.shields || {};
         const storedValue = Number(shields.value ?? 0) || 0;
         const storedMax = Number(shields.max ?? shields.rating ?? 0) || 0;
@@ -983,7 +994,9 @@ export class DerivedCalculator {
             // Marks this projection as backed by the stored resource, so
             // ActorEngine only persists SR depletion for stored shields (never for
             // transient force-shield effects that write derived.shield directly).
-            stored: true
+            stored: true,
+            // FC-083: a droid shield generator uses its own (equal-or-greater) degradation threshold.
+            ...(actor.type === 'droid' ? { kind: 'droid-generator' } : {})
           };
         }
       }

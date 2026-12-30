@@ -6203,6 +6203,31 @@ Status: OPEN (engineering, protected contract).
 - Effect: Fast Surge changes the action cost only; its text keeps the use on the character's own turn. AMEND-27 therefore applies the own-turn check to a free-cost Second Wind as well and spends no action for it. This follows the printed "On your turn" wording, not a new interpretation. Implementing commit: the AMEND-27 branch (claude/wave20r3-amend27).
 - Separate source-backed exceptions NOT built (talent work is paused): Legacy Era Campaign Guide talent Seize the Moment (reaction; an ally takes its second wind immediately as a free action, off the ally's turn) and Knights of the Old Republic Campaign Guide Feeorin Inborn Resilience (Second Wind while unconscious, no action, only when the Feeorin would normally get a turn). Neither has a runtime path in the current code, so AMEND-27 does not break them. Follow-up: SW-EXCEPTIONS-FOLLOWUP-001, status DEFERRED_RULES_REVIEW (design only, no recommended ruling).
 
+## SHIELD-IMPL-001 to 004: open questions left by the FC-083 implementation (registered 2026-12-29, P5C-RATCHET-AMEND-28)
+
+Source for all four: Knights of the Old Republic Campaign Guide, Equipment, "Energy Shields" (OCR section heading; printed page not established). SHIELD-RQ-003 (several SR sources), SHIELD-RQ-004 (recharge, charge restoration) and SHIELD-RQ-005 (equipment bonus) stay `DEFERRED_RULES_REVIEW` and are NOT implemented; the implementation only flags them for GM adjudication. Recommended ruling for every entry below: none. Decision authority: project owner. Resolution: blank.
+
+| ID | Question | Established | Current behavior (no rule invented) |
+|---|---|---|---|
+| SHIELD-IMPL-001 | Damage with no declared type (a bare number, the system's legacy default) against a personal shield | Only energy damage is stopped; other types bypass | Automatic application stops and the GM adjudicates the hit (damage is neither assumed energy nor assumed non-energy) |
+| SHIELD-IMPL-002 | Class for a shield whose SR is outside the published bands (for example 12), and a stated class that disagrees with the SR band | Bands 5-10 light, 15-20 medium, 25+ heavy; wrong proficiency while active: -5 Reflex, no Dex bonus to Reflex | No class is inferred for a nonstandard SR; its proficiency consequence is not applied and a GM prompt appears until a GM records the class on the item (then used as `gm-custom`). A class stated on a standard rating is kept as stated |
+| SHIELD-IMPL-003 | When does a GM-defined narrative encounter end, and does the end of a combat started inside it end it | The shield lasts until the end of the encounter; once per encounter | The narrative encounter stays open until a GM ends it (`InventoryEngine.endEncounter`); starting initiative inside it neither ends it nor grants another activation; a combat-bound activation ends with that combat. No UI exists yet for the GM action |
+| SHIELD-IMPL-004 | How a hit that mixes energy and non-energy damage in ONE component, or lists several types for one component, is split | Only energy damage is stopped | Separable components (each wholly energy/sonic, or wholly other) are handled per component; a component mixing both stops automatic application for GM adjudication; no split formula exists |
+
+## FORCE-SLAM-REFUSED-DAMAGE-001: Force Slam prone versus refused / adjudication-required damage (registered 2026-12-30, P5C-RATCHET-AMEND-28 owner correction)
+
+| Field | Entry |
+|---|---|
+| Decision ID | FORCE-SLAM-REFUSED-DAMAGE-001 |
+| Rules domain | Force powers; damage refusal / GM adjudication |
+| Feature | Force Slam (`scripts/engine/force/phase6-force-direct-damage.js`; Force Slam is defended by Fortitude, `hitCondition: 'prone'`) |
+| Source | Force Slam definition as certified in the project's Force power records; printed page not re-verified in this entry |
+| Evidence (paraphrased) | The runtime applies the prone condition to a target when the Fortitude attack hits. That step does not read the outcome of the damage application |
+| Confirmed behavior | Damage routed through ActorEngine can now be refused for GM adjudication (shield class unresolved, shield operation, multiple SR sources, non-separable damage). A refused result settles nothing in the callers listed in the AMEND-28 owner correction. Force Slam is NOT changed by this correction |
+| Unresolved question | When a Force Slam hit lands but its damage is refused for GM adjudication, is the target still knocked prone, or does prone wait for the adjudicated damage? |
+| Options | None recorded from a source |
+| Recommended ruling | None |
+| Implementation impact | Force Slam keeps applying prone on a Fortitude hit independent of whether the damage landed. Its damage is still refused by the engine and is not reported as landed by the shared notices |
 ## HR-CT-001: conditionTrackVariant, conditionTrackStartDamage, conditionTrackProgression (registered 2026-12-30, Wave 20 R5 house-rule restore, condition/death/recovery group)
 
 | Field | Record |
@@ -6221,6 +6246,51 @@ Status: OPEN (engineering, protected contract).
 | Decision authority | Project owner |
 | Resolution | |
 
+## DARK-HEALING-REFUSED-DAMAGE-001: Force Point refund, use record and healing when a Sith talent's damage is refused for GM adjudication (registered 2026-12-30, P5C-RATCHET-AMEND-28 owner correction)
+
+| Field | Entry |
+|---|---|
+| Decision ID | DARK-HEALING-REFUSED-DAMAGE-001 |
+| Rules domain | Force Points / talent use limits; damage refusal / GM adjudication |
+| Feature | Dark Healing, Dark Healing Field, Channel Aggression, Affliction (`scripts/engine/talent/sith-talent-actions.js`) |
+| Source | Core Rulebook, Sith talent tree (Dark Healing, Improved Dark Healing, Channel Aggression); Knights of the Old Republic Campaign Guide, Sith talents (Dark Healing Field, Affliction). Printed pages not established in this entry; full comparison in `/mnt/project-files/post-1294/wave20/dark-healing-refund-decision.md` |
+| Evidence (paraphrased) | Dark Healing and Dark Healing Field cost 1 Force Point and heal the user by the damage dealt (full, or half of the total for the Field, once per encounter). Channel Aggression costs 1 Force Point as a free action. Affliction (no cost) deals 2d6 Force damage at the start of the target's next turn. The text does not address a use whose damage is not applied |
+| Confirmed behavior | Before the AMEND-28 owner correction, the damage result was ignored: the Force Point stayed spent, healing was applied for the rolled damage, Dark Healing Field's use was recorded and Affliction was cleared. Now a refused result returns the Force Point and gives no healing (Dark Healing, Channel Aggression, Dark Healing Field when every target refuses), leaves Dark Healing Field unrecorded in that case, counts only landed damage toward its healing, and keeps a refused Affliction pending |
+| Unresolved question | When damage is refused for GM adjudication, is the Force Point returned, is the once-per-encounter use consumed, does the user still heal, and is Affliction consumed? |
+| Options | None recorded from a source; the project owner chooses between the current behavior and spending as before (see the brief, section e) |
+| Recommended ruling | None |
+| Implementation impact | The current refund/retain behavior is an interim engineering safeguard, not a rules ruling. Switches back are listed in the brief, section d |
+| Status | `RESOLVED_OWNER_TRANSACTION_POLICY` (2026-12-30; the original question and the interim behavior above are preserved) |
+| Decision authority | Project owner |
+| Resolution | Owner-approved transaction policy, 2026-12-30 (project owner; relayed ruling, final owner decision "approve Force Point refund on unresolved transaction refusal"): when a Force power or Sith power is refused because the engine cannot safely resolve an unresolved personal shield, restore any provisionally spent Force Point; the same transaction-integrity principle applies to other provisional action costs and resources. (1) No completed effect is recorded for a refused operation. (2) No HP, SR, condition, resource or other permanent mutation escapes a refusal. (3) A legally resolved but unsuccessful action gets no automatic refund. (4) An adjudication-pending operation keeps its original identity and cannot be applied twice. (5) No reroll exploit may arise from an incomplete or refused action. (6) Actual attack and damage results are not finalized against incomplete defense or mitigation data. (7) Every restored expenditure is recorded honestly in the operation result. This is an owner-approved software transaction policy, not a claim that the Core Rulebook defines refunds. Implementing commit: the PR #1347 commit titled "Owner transaction policy: refund and identity retention for refused Sith talent damage". |
+
+### DARK-HEALING-REFUSED-DAMAGE-001: resolution note and implementation record (2026-12-30)
+
+Original question preserved above. Ruling: owner transaction policy of 2026-12-30 (text in the Resolution cell). Implementation in `scripts/engine/talent/sith-talent-actions.js` (unprotected; no ratchet amendment needed) with `tests/refused-transaction-refund-policy.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING):
+- Dark Healing, Dark Healing Field (every target refused) and Channel Aggression: the Force Point and any debited action are returned through `beginContractedForcePoint().settle()`; the returned operation result and the chat card carry `forcePointRefunded` only when the actor's own Force Point ledger shows the receipt `rolled-back` (otherwise the card says the refund could not be confirmed). A legally resolved miss, and Improved Dark Healing half damage that lands, keep the Force Point spent.
+- Identity and no reroll (requirements 4 and 5): a refused attempt keeps its rolled values in the actor flag `refusedOperations.<key>` through ActorEngine (`darkHealing`, `darkHealingField`, `channelAggression`). A retry in the same encounter reuses the stored attack total and damage and the same operation id; it must name the same target (Dark Healing, Channel Aggression) or the same targets (Dark Healing Field), otherwise it is blocked with a notice. The record is cleared when the damage lands; `SithTalentActions.clearRefusedOperation` lets a GM discard it. No new ledger was created.
+- Affliction (no cost): a refused entry stays in `pendingAfflictions` with its rolled 2d6 (`rolledDamage`) and its id; the next trigger reuses that roll instead of rolling again.
+- Coverage of other paths: Force Slam and Force Lightning (`phase6-force-direct-damage.js`) spend no Force Point of their own through the Force Point authority (the Slam "6d6" option is a bare formula flag), so there is no Force Point to restore there; see FORCE-SLAM-REFUSED-DAMAGE-001 and FORCE-POWER-REFUSED-USE-001 below. Slammer, Knock Heads, poison, recurring damage, mines and ion bombs have no provisional Force Point or action debit that precedes a refusable damage step (mine and bomb detonations are claimed legally resolved attack events whose per-target refusals are reported in `refusedCount` with the rolled amounts).
+- Pre-existing, unchanged: Dark Healing Field and Channel Aggression have no certified Force Point contract (`ability-option-contracts.js`), so the Force Point authority already accepts their spend only with an explicit GM adjudication; adding contracts needs printed-action and page evidence and is not part of this ruling.
+
+## FORCE-SLAM-REFUSED-DAMAGE-001: ruling coverage note (2026-12-30, appended; original entry above unchanged)
+
+The owner transaction policy names a "Force power refused because the engine cannot safely resolve an unresolved personal shield". Force Slam is such a power, but the ruling's text speaks only to restoring a provisionally spent Force Point and to the seven transaction requirements; it does not say whether the prone condition on a Fortitude hit waits for the adjudicated damage. That remains the unresolved question of this entry, so Force Slam's prone behavior is NOT changed and the entry stays `DEFERRED_RULES_REVIEW`. Force Slam spends no Force Point through the Force Point authority, so there is nothing for the refund to restore there.
+
+## DARK-HEALING-FIELD-PARTIAL-REFUSAL-001: Dark Healing Field when some targets resolve and one is refused (registered 2026-12-30)
+
+| Field | Entry |
+|---|---|
+| Decision ID | DARK-HEALING-FIELD-PARTIAL-REFUSAL-001 |
+| Rules domain | Force Points / talent use limits; damage refusal / GM adjudication |
+| Feature | Dark Healing Field (Knights of the Old Republic Campaign Guide, Sith talents; printed page not established in this entry) |
+| Source | See DARK-HEALING-REFUSED-DAMAGE-001 |
+| Evidence (paraphrased) | One Force Point buys one use against up to three targets; the user heals half the total damage dealt, cumulative from all targets; once per encounter |
+| Confirmed behavior | Owner transaction policy 2026-12-30: a legally resolved target keeps its effect and gets no refund; a refused target stays pending without duplicate application and keeps its rolled damage; the Force Point is refunded only when nothing resolved. Implemented: with at least one resolved target the Force Point stays spent, the use is recorded, healing is half of the damage that landed, and each refused target is listed in the use record (`pendingTargets`) and the card with its rolled value |
+| Unresolved question | When a refused target is later reconciled by the GM, does its damage count toward the healing (and is the healing applied late), is the already-recorded use affected, and is any further Force Point involved? Nothing automatic is implemented for a late resolution |
+| Options | None recorded from a source |
+| Recommended ruling | None |
+| Implementation impact | A refused target in a partially resolved use is never retried automatically and never rerolled; the GM adjudicates it from the recorded roll |
 ## HR-CT-002: conditionTrackAutoApply, autoApplyFromConditionTrack, statusEffectDurationTracking (registered 2026-12-30, Wave 20 R5 house-rule restore, condition/death/recovery group)
 
 | Field | Record |
@@ -6239,6 +6309,20 @@ Status: OPEN (engineering, protected contract).
 | Decision authority | Project owner |
 | Resolution | |
 
+## FORCE-POWER-REFUSED-USE-001: spent Force power use when the power's damage is refused for GM adjudication (registered 2026-12-30)
+
+| Field | Entry |
+|---|---|
+| Decision ID | FORCE-POWER-REFUSED-USE-001 |
+| Rules domain | Force powers (suite use); damage refusal / GM adjudication |
+| Feature | Force Lightning and Force Slam (`scripts/engine/force/force-executor.js`, `phase6-force-direct-damage.js`) |
+| Source | Force power records as certified in the project; printed pages not re-verified in this entry |
+| Evidence (paraphrased) | The executor makes the Use the Force check and marks the power spent (discarded) before the damage step runs; the damage step may then be refused for GM adjudication. The roll has already been made |
+| Confirmed behavior | The owner transaction policy covers restoring a provisionally spent Force Point and applying the same principle to other provisional costs, but forbids reroll exploits from refused actions. No Force Point is spent by these two powers through the Force Point authority |
+| Unresolved question | Is the spent power use (the suite card) a provisional resource that is restored when its damage is refused, given that restoring it would let the user make the Use the Force check again unless the original check result is retained? |
+| Options | None recorded from a source |
+| Recommended ruling | None |
+| Implementation impact | Not changed: the power stays spent and the refused damage is reported as refused by the shared notices |
 ## HR-DEATH-001: deathSystem (standard / threeStrikes / negative CON), deathSaveDC, strike fields (registered 2026-12-30, Wave 20 R5 house-rule restore, condition/death/recovery group)
 
 | Field | Record |
@@ -6257,6 +6341,24 @@ Status: OPEN (engineering, protected contract).
 | Decision authority | Project owner |
 | Resolution | |
 
+### FORCE-POWER-REFUSED-USE-001: owner ruling and implementation record (2026-12-30)
+
+Original question preserved above. Owner ruling (2026-12-30): Force Lightning and Force Slam against damage held for GM adjudication return an honest refused result; the Force Point and the suite use are restored without a reroll, under the pending / terminal rules (a PENDING operation keeps its original roll results and identity until adjudicated; a TERMINALLY refused operation cannot exploit provisional refunds). Implemented in the existing executor and settle route (`phase6-force-direct-damage.js` middleware, `force-executor.js` returns the Force Point receipt) using the same stored-roll ledger as the Sith talents (`scripts/utils/damage-refusal.js`). Offline verified, live validation pending. Limitation recorded: the bonus-die Force Point is finalized by RollCore before damage resolves, so its provisional return is a plain `gainForcePoints` of the normal-pool point (confirmed by the resulting total); a spend that included bonus-pool entries is not returned and the result says so.
+
+## PENDING-REFUSED-OPERATION-LIFETIME-001: how long a pending refused operation (stored roll, provisionally refunded Force Point) may remain open (registered 2026-12-30)
+
+| Field | Entry |
+|---|---|
+| Decision ID | PENDING-REFUSED-OPERATION-LIFETIME-001 |
+| Rules domain | Force Points; damage refusal / GM adjudication; encounter timing |
+| Feature | Sith talents (Dark Healing, Dark Healing Field, Channel Aggression), Affliction, Force Lightning, Force Slam |
+| Source | Owner transaction policy and pending / terminal ruling, 2026-12-30 (no printed source) |
+| Evidence (paraphrased) | The ruling says a pending operation keeps its roll and identity until adjudicated. Scoping the held record to the encounter would let it lapse at encounter end, after which a fresh use rolls again while the earlier refusal's Force Point was already returned: a free reroll |
+| Confirmed behavior | Implemented per the ruling as written: a held operation does not expire with the encounter; it ends only when its damage lands or a GM clears it (terminal; the Force Point is charged again at the clear and the clear is recorded with its reason). A different target is blocked while one is held |
+| Unresolved question | Should a held operation lapse at some point other than landing or a GM clear (for example the end of the encounter), and if so what happens to its Force Point and roll? |
+| Options | None recorded from a source |
+| Recommended ruling | None |
+| Implementation impact | None until ruled; as implemented a held operation can outlast the encounter |
 ## HR-REC-001: recoveryTiming and the Treat Injury family (healingSkillEnabled, firstAid*, longTermCare*, performSurgery*, surgeryFailureDamage, criticalCare*, revivifyEnabled, revivifyWindow) (registered 2026-12-30, Wave 20 R5 house-rule restore, condition/death/recovery group)
 
 | Field | Record |
@@ -6275,6 +6377,27 @@ Status: OPEN (engineering, protected contract).
 | Decision authority | Project owner |
 | Resolution | |
 
+## FORCE-SLAM-PARTIAL-REFUSAL-001: Force Slam when some targets resolve and some are refused for GM adjudication (registered 2026-12-30)
+
+| Field | Entry |
+|---|---|
+| Decision ID | FORCE-SLAM-PARTIAL-REFUSAL-001 |
+| Rules domain | Force powers; damage refusal / GM adjudication |
+| Feature | Force Slam (`phase6-force-direct-damage.js`) |
+| Source | See DARK-HEALING-FIELD-PARTIAL-REFUSAL-001 and FORCE-POWER-REFUSED-USE-001 |
+| Evidence (paraphrased) | One use affects every creature in the cone with one damage roll |
+| Confirmed behavior | Implemented: if every target is refused the use is restored; if at least one target resolves the use and Force Point stay spent, resolved targets stay resolved, the refused targets are reported with their rolled damage and receive no damage and no Prone |
+| Unresolved question | Does a refused target the GM later resolves (damage and Prone) change the use or the Force Point? No late resolution is automated |
+| Options | None recorded from a source |
+| Recommended ruling | None |
+| Implementation impact | A refused target in a partial use is never rerolled and never automatically retried |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
+### DARK-HEALING-REFUSED-DAMAGE-001 / FORCE-SLAM-REFUSED-DAMAGE-001: terminal clear takes back every restored cost (implementation record, 2026-12-30)
+
+Owner ruling applied (no new rules question): a terminally refused operation must not allow repeat attempts through provisional refunds. The GM clear (`clearHeldOperation`) takes back everything the refusal restored, all or nothing; if any step cannot be confirmed nothing changes and the operation stays pending. Restored-cost table: Force Lightning / Force Slam restore the suite use (power un-discarded) and, when a Force Point was spent and its refund confirmed, the Force Point; Dark Healing restores the Force Point and the debited standard action (action re-debited only in the same combat turn, otherwise the expiry is recorded); Dark Healing Field and Channel Aggression restore the Force Point only (no printed action contract). Residual limitation: two GMs on different clients clearing at the same instant are narrowed (serialized per client, held record re-read inside, pre-commit identity check) but there is no cross-client lock. Test: `tests/held-operation-gm-clear.test.mjs`. OFFLINE VERIFIED, LIVE VALIDATION PENDING.
 ## DROID-SIZE-SCALE-001: scale of a creature with no recorded size (registered 2026-12-30, FC-028/FC-144 part 2)
 | Field | Value |
 |---|---|

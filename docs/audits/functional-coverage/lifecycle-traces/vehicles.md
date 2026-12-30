@@ -120,7 +120,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 8 test files run its authority, 0 only read its source |
+| Evidence | Level 3, INTEGRATION. 9 test files run its authority, 0 only read its source |
 | Still open | Fails for an added launcher. The shortcut opens the older Store. |
 | Findings | FC-042, FC-081 |
 
@@ -160,7 +160,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 5 test files run its authority, 3 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 6 test files run its authority, 4 only read its source |
 | Still open | With ammunition supplied by the test: a mine hits both ships in range and cannot go off twice; an ion bomb is refused in space and hits in atmosphere. From the sheet, a torpedo hits a ship, the GM deploys and removes a mine, and a bomb hits everyone in range; each spends one round. A second ship entering a mined square is announced to the GM, and Resolve Entry sets the mine off once against both ships. |
 | Findings | FC-069, FC-078, FC-081 |
 

@@ -13,6 +13,8 @@ import { isRangedWeapon as canonicalIsRangedWeapon, isMeleeWeapon as canonicalIs
 import { getReadiedWeapons, isWeaponReadied } from "/systems/foundryvtt-swse/scripts/engine/equipment/combat-readiness.js";
 import { isArmorItemEquipped, isEnergyShieldItem, resolveArmorData } from "/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js";
 import { ModifierSource, ModifierType, createModifier } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierTypes.js";
+import { isReflexDefenseIncomplete } from "/systems/foundryvtt-swse/scripts/utils/reflex-defense-incomplete.js";
+import { resolveArmorUsageEffects } from "/systems/foundryvtt-swse/scripts/engine/effects/armor-usage-resolver.js";
 import { SWSELogger as swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 
 export const SIZE_ORDER = Object.freeze([
@@ -108,6 +110,27 @@ export function getActorCombatSize(actor) {
 export function isActorSizeUnresolved(actor) {
   return resolveActorSizeOrNull(actor) === null;
 }
+
+/**
+ * P5C-RATCHET-AMEND-39: the ONE predicate for "this creature's Reflex Defense is incomplete and must not decide a hit".
+ * Reasons: 'size-unresolved' (AMEND-36: no recorded size) and 'shield-class-unresolved' (an ACTIVE personal shield whose class is
+ * unresolved, from resolveArmorUsageEffects().unresolvedShieldClass: the nonproficiency -5 / Dex loss cannot be known). Never a number.
+ */
+export function reflexIncompleteReasons(actor) {
+  if (!actor || !['character', 'npc', 'droid'].includes(actor.type)) return [];
+  const reasons = [];
+  if (isActorSizeUnresolved(actor)) reasons.push('size-unresolved');
+  if (resolveArmorUsageEffects(actor).unresolvedShieldClass.length > 0) reasons.push('shield-class-unresolved');
+  return reasons;
+}
+
+/** An actor's Reflex Defense is incomplete (size or shield class unresolved): attacks against it are GM-adjudicated. */
+export function isReflexIncomplete(actor) {
+  return reflexIncompleteReasons(actor).length > 0;
+}
+
+// The same test on an already derived Reflex defense record (`sizeUnresolved || incomplete`) lives in the domain layer so UI/roll readers can use it.
+export { isReflexDefenseIncomplete };
 
 function sizeTerm(table, actorOrSize) {
   const size = typeof actorOrSize === 'string' ? resolveActorSizeOrNull({ system: { size: actorOrSize } }) : resolveActorSizeOrNull(actorOrSize);

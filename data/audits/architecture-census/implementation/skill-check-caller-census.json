@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "f582d73524c822ac676380ab72ec721c89bf2716",
+ "reachabilityCommit": "b399d0ed638c15ae8a433184ec451b984191b38c",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -206,7 +206,7 @@
   },
   {
    "file": "scripts/engine/force/force-executor.js",
-   "line": 285,
+   "line": 286,
    "kind": "rollCoreSkillDomain",
    "enclosing": "_executeForcePowerBase",
    "responsibility": "FORCE_POWER_CHECK",
@@ -225,8 +225,28 @@
    "status": "CANDIDATE"
   },
   {
+   "file": "scripts/engine/force/phase6-force-direct-damage.js",
+   "line": 173,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "forcePowerChargeParams",
+   "responsibility": "FORCE_POWER_CHECK",
+   "domainOwner": "force-executor",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/force/phase6-force-direct-damage.js",
+   "line": 208,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "resumeFail",
+   "responsibility": "FORCE_POWER_CHECK",
+   "domainOwner": "force-executor",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
    "file": "scripts/engine/poison/poison-engine.js",
-   "line": 201,
+   "line": 202,
    "kind": "independentD20",
    "enclosing": "resolvePoisonAttack",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -236,7 +256,7 @@
   },
   {
    "file": "scripts/engine/poison/poison-engine.js",
-   "line": 852,
+   "line": 859,
    "kind": "canonicalEntry",
    "enclosing": "_rollSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -386,7 +406,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 186,
+   "line": 211,
    "kind": "canonicalEntry",
    "enclosing": "rollTalentSkill",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -396,7 +416,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 412,
+   "line": 523,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -406,7 +426,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 413,
+   "line": 524,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -416,7 +436,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 658,
+   "line": 790,
    "kind": "independentD20",
    "enclosing": "promptEmbraceTheDarkSide",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -466,7 +486,7 @@
   },
   {
    "file": "scripts/engine/vehicles/vehicle-mine-service.js",
-   "line": 49,
+   "line": 50,
    "kind": "independentD20",
    "enclosing": "deploy",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -476,7 +496,7 @@
   },
   {
    "file": "scripts/engine/vehicles/vehicle-mine-service.js",
-   "line": 114,
+   "line": 115,
    "kind": "independentD20",
    "enclosing": "detonate",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -486,7 +506,7 @@
   },
   {
    "file": "scripts/engine/vehicles/vehicle-mine-service.js",
-   "line": 182,
+   "line": 183,
    "kind": "canonicalEntry",
    "enclosing": "rollNoticeCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",

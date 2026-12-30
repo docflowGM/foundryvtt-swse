@@ -94,7 +94,7 @@ export async function beginContractedForcePoint(actor, ref, context = {}, { labe
     await action?.rollback?.();
   };
   return {
-    ok: true, receipt,
+    ok: true, receipt, action,
     async settle(effect) {
       if (settled) throw new Error('Force Point transaction already settled');
       settled = true;

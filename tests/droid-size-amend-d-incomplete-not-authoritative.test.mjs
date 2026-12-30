@@ -52,7 +52,7 @@ test('the Grapple bonus is refused (SIZE_UNRESOLVED), not rolled as a finished n
 
 // Reviewed-consumer registry.
 const READS = /defenses\??\.reflex\??\.(total|value)|getTargetReflex|getTargetDefense\(|getDefenseValue\(/;
-const AWARE = /isActorSizeUnresolved|resolveActorSizeOrNull|sizeUnresolved|reflexIncomplete|reflexOfTarget/;
+const AWARE = /isReflexIncomplete|isReflexDefenseIncomplete|isActorSizeUnresolved|resolveActorSizeOrNull|sizeUnresolved|reflexIncomplete|reflexOfTarget/;
 const REVIEWED = new Map([
   ['scripts/engine/abilities/passive/derived-override-engine.js', 'override plumbing: addresses derived paths by key, makes no hit decision'],
   ['scripts/engine/effects/effect-intent-engine.js', 'UI intent catalog of modifiable derived paths, makes no hit decision'],
