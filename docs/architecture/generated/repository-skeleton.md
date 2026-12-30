@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `92ee83193bce6c7c6566a683c0faf9cf878d410160740458e03a6c8cde07565f`
-- Tracked files: **9048**; directories: **694**; graph nodes: **8817**; graph edges: **32302**
+- Source tree digest: `21924cfe02a39abc864e138dae9cd866abff745add62931db6da25ea709348e7`
+- Tracked files: **9051**; directories: **694**; graph nodes: **8820**; graph edges: **32314**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2288 |
-| `docs` | 1755 |
-| `tests` | 1439 |
+| `scripts` | 2289 |
+| `docs` | 1756 |
+| `tests` | 1440 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -32,8 +32,8 @@
 
 | Domain | Files |
 |---|---:|
+| vehicles | 790 |
 | feats | 789 |
-| vehicles | 787 |
 | progression | 617 |
 | mentor-suggestion | 561 |
 | combat | 490 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1755)
+docs/  (1756)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1480)
+  audits/  (1481)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2288)
+scripts/  (2289)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -374,7 +374,7 @@ scripts/  (2288)
   talents/  (2)
   theme/  (2)
   tools/  (5)
-  ui/  (122)
+  ui/  (123)
     chat/  (3)
     combat/  (4)
     concept-parity/  (1)
@@ -383,7 +383,7 @@ scripts/  (2288)
     dragdrop/  (1)
     holonet/  (1)
     repair/  (1)
-    shell/  (82)
+    shell/  (83)
     text/  (2)
     theme/  (2)
     utils/  (3)
@@ -469,7 +469,7 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1439)
+tests/  (1440)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
