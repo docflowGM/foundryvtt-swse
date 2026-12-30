@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `8795680e4d8fd828…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `08ae3ad0c04f1e06…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -52,7 +52,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| store-economy | 202 | infrastructure (28), actor-core (14), vehicles (14), ui-shell (9) | `scripts/engine/store/transaction-engine.js` (57)<br>`scripts/engine/store/ledger-service.js` (26)<br>`scripts/engine/store/store-catalog.js` (18) | `docs/architecture/v2-contracts/B-STO-store-economy.md` |
+| store-economy | 203 | infrastructure (29), actor-core (14), vehicles (14), ui-shell (9) | `scripts/engine/store/transaction-engine.js` (57)<br>`scripts/engine/store/ledger-service.js` (26)<br>`scripts/engine/store/store-catalog.js` (18) | `docs/architecture/v2-contracts/B-STO-store-economy.md` |
 
 ## Holopad, Holonet, chat and GM applications
 
@@ -88,7 +88,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 |---|---:|---|---|---|
 | testing | 75 | — | — | — |
 | dev-tooling | 323 | infrastructure (7), droids (3), actor-core (2), progression (2) | `scripts/debug/item-editor-trace.js` (5)<br>`scripts/debug/contract-warning-helper.js` (2)<br>`scripts/tools/force-suggestion-utils.js` (2) | — |
-| documentation | 190 | progression (4), classes (2), testing (2) | — | — |
+| documentation | 191 | progression (4), classes (2), testing (2) | — | — |
 | repo-config | 19 | — | — | — |
 
 ## Other / unmapped domains

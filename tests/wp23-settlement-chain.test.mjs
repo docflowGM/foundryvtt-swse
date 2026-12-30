@@ -33,6 +33,19 @@ const RUNS = Number(process.env.WP23_RUNS) || 40;
   ok('uniqueness self-test passes against an arbitrating server and FAILS CLOSED against one that accepts duplicates');
 }
 
+// --- permanent probe record: re-running the self-test with the record already present still passes; an unconfirmed refusal fails closed
+{
+  const w = makeWorld({ seed: 4 }); const g = w.client('g1');
+  assert.equal((await verifySlotUniqueness(g.docs, 'PROBE00000000002')).ok, true);
+  assert.equal((await verifySlotUniqueness(g.docs, 'PROBE00000000002')).ok, true, 'a leftover probe record from an earlier run is fine');
+  assert.ok(w.server.docs.has('PROBE00000000002'), 'the probe record is never deleted');
+  const silent = { async create() { return {}; } };
+  assert.equal((await verifySlotUniqueness(silent, 'PROBE00000000003')).ok, false, 'no explicit refusal means not confirmed');
+  const throwing = { async create() { throw new Error('network'); } };
+  assert.equal((await verifySlotUniqueness(throwing, 'PROBE00000000003')).ok, false);
+  ok('self-test uses one permanent probe record (never deleted); a re-run passes; a missing or errored refusal fails closed');
+}
+
 // --- PX-7: two GMs, two independent 600 corrections against 600
 for (let seed = 1; seed <= RUNS; seed++) {
   const w = makeWorld({ seed, actors: { A: { credits: 600 } } });

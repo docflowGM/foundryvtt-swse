@@ -164,6 +164,9 @@ export async function applyOperation(ctx, op) {
   // stale write that still lands is detected and repaired by healPool below, and is classified as recovery, not prevention.
   if (!(await ctx.fence())) return { status: STATUS.STALE_EXECUTOR, operationId: op.operationId, slot: mine.n };
   const healed = await healPool(ctx, op.actorId, op.pool);
+  // Never record SETTLED unless a fresh read shows the actor cache actually reached this slot: a record must not claim a committed actor change after a failed or suppressed write.
+  const verified = await port.read();
+  if (!verified || Number(verified.seq) < mine.n) return { status: STATUS.INDETERMINATE, operationId: op.operationId, slot: mine.n, error: 'the actor change is not confirmed; the operation stays claimed and a retry or recovery completes it without repeating the slot', retrySafe: true };
 
   // 3. Settle the operation record from the slot (persisted evidence), not from local variables.
   const result = { slot: mine.n, requested: mine.requested, applied: mine.applied, shortfall: mine.shortfall, before: mine.before, after: mine.after, ...(mine.drift ? { drift: mine.drift } : {}) };
@@ -195,14 +198,18 @@ export async function healPool(ctx, actorId, pool) {
   return { healed, drift, head: head ? { n: head.n, after: head.after } : null };
 }
 
-/** The probe behind the gate: a second create with the same id must be refused by the server. Fails closed. */
+/**
+ * The probe behind the gate. ONE permanent probe record with a fixed id is used and never deleted (deleting would be a further write beyond the six approved).
+ * The first create may succeed (first ever run) or be refused (record already there); the SECOND create of the same id MUST be refused, and that refusal must be
+ * explicit (created === false). Anything else, including an error or a missing answer, fails closed.
+ */
 export async function verifySlotUniqueness(docs, probeId) {
   try {
     const first = await docs.create(probeId, { schema: CHAIN_SCHEMA_VERSION, type: 'probe', at: 0 });
     const second = await docs.create(probeId, { schema: CHAIN_SCHEMA_VERSION, type: 'probe', at: 1 });
-    const ok = Boolean(first.created) && second.created === false;
-    try { await docs.remove?.(probeId); } catch { /* a leftover probe document is harmless and GM-only */ }
-    return { ok, first: first.created, second: second.created };
+    const seen = await docs.read(probeId); // confirm by re-reading the record by id: the refusal only counts as proof if the record is really there
+    const ok = typeof first?.created === 'boolean' && second?.created === false && Boolean(seen);
+    return { ok, first: first?.created, second: second?.created };
   } catch (error) {
     return { ok: false, error: error?.message ?? String(error) };
   }

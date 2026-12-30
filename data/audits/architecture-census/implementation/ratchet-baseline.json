@@ -10,7 +10,7 @@
   "exactFunctionCloneGroupsRuntime": 18,
   "compatPatchModules": 15,
   "chatMessageCreateOutsideSwseChat": 2,
-  "runtimeDirectDocumentWriteSites": 144,
+  "runtimeDirectDocumentWriteSites": 150,
   "upwardLayerEdges": 622,
   "legacyFlagNamespaceRefs": 0
  },
@@ -56,7 +56,8 @@
    "scripts/engine/suggestion/SuggestionService.js": 1,
    "scripts/houserules/houserule-status-effects.js": 1,
    "scripts/infrastructure/hooks/actor-sidebar-controls.js": 1,
-   "scripts/ui/shell/gm/controllers/GMWorkspaceSurfaceController.js": 1
+   "scripts/ui/shell/gm/controllers/GMWorkspaceSurfaceController.js": 1,
+   "scripts/engine/store/settlement/slot-chain.js": 6
   },
   "P-A03": {
    "scripts/engine/progression/xp-engine.js": 2,

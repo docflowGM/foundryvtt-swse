@@ -8,7 +8,7 @@
 
 **The gate must stay OFF in any world that has players until both checks pass.** Test only in a disposable world with test actors.
 
-**Known placeholder in slice 1:** the executor fence is an always-true placeholder (`fence: async () => true`). A suspended or superseded executor is therefore NOT stopped yet; the real fence ships in slice 2, before any credit or XP caller is wired to the chain. Slice 1 gives no stale-executor protection.
+**Executor fence:** the real lease fence (reusing `equipment-executor-lease.js`, hidden world setting `wp23-settlement-lease`) is part of slice 1. A second tab or GM is refused while another holds the lease (about 30 seconds), and a superseded executor stops before its actor write. This narrows the stale-writer window; it is not exactly-once by itself (no compare-and-swap). Exactly-once across clients rests on the duplicate-id refusal, which PX-1 must prove.
 
 ## Enable (GM)
 Settings > System Settings > "Settlement chain (WP-23 test gate)" = on (world setting, restricted). Off by default; off means every `executeSettlementOperation` call is refused and nothing changes.
@@ -37,3 +37,6 @@ Slots and operation records are GM-only JournalEntries named "SWSE settlement sl
 1. Delete the journal entries named "SWSE settlement ..." (GM).
 2. `await A.unsetFlag('foundryvtt-swse','chain')`.
 3. Set credits and XP back through the sheet GM edit or a fresh test actor. Do not reuse an operationId after step 1 expecting a retry result.
+
+## Leftover probe record
+The gate self-test leaves ONE permanent journal entry named `SWSE settlement probe` (fixed id, ownership NONE) and never deletes it. This is expected, not a failure. To reset a disposable world, delete the world or remove that entry manually with the GM Journal sidebar after turning the gate off; the next self-test recreates it.

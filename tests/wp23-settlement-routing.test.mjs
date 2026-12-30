@@ -9,6 +9,7 @@ registerFoundryPathLoader();
 installFoundryShimGlobals();
 globalThis.foundry = globalThis.foundry ?? {}; globalThis.foundry.utils = globalThis.foundry.utils ?? {};
 globalThis.foundry.utils.randomID ??= (n = 8) => Math.random().toString(36).slice(2, 2 + n).padEnd(n, 'x');
+globalThis.foundry.utils.setProperty ??= (o, k, v) => { const parts = k.split('.'); let t = o; for (let i = 0; i < parts.length - 1; i++) t = (t[parts[i]] ??= {}); t[parts.at(-1)] = v; return true; };
 globalThis.foundry.utils.deepClone ??= (v) => JSON.parse(JSON.stringify(v));
 globalThis.foundry.applications = globalThis.foundry.applications ?? { api: { ApplicationV2: class {}, HandlebarsApplicationV2: class {}, HandlebarsApplicationMixin: (B) => B } };
 globalThis.localStorage ??= { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -33,7 +34,7 @@ function install({ gate, duplicatesAccepted = false, isGM = true }) {
   class JE { static async create(data, { keepId } = {}) {
       if (journal.has(data._id) && !duplicatesAccepted) throw new Error(`Journal Entry id [${data._id}] already exists`);
       calls.create++;
-      const doc = { id: data._id, flags: JSON.parse(JSON.stringify(data.flags)), async update(u) { for (const [k, v] of Object.entries(u)) setPath(doc, k, v); }, async delete() { journal.delete(doc.id); } };
+      const doc = { id: data._id, flags: JSON.parse(JSON.stringify(data.flags)), async update(u) { for (const [k, v] of Object.entries(u)) setPath(doc, k, v); return doc; }, async delete() { journal.delete(doc.id); } };
       journal.set(data._id, doc); return doc; } }
   globalThis.JournalEntry = JE;
   const store = {}; globalThis.game = { settings: { get: (s, k) => (k === 'wp23-settlement-chain' ? gate : (k === 'enableExperienceSystem' ? true : store[k])), set: async (s, k, v) => { store[k] = JSON.parse(JSON.stringify(v)); } }, user: { id: 'gm1', isGM, name: 'GM' }, actors: { get: (id) => actors.get(id) }, journal: { get: (id) => journal.get(id) } };
