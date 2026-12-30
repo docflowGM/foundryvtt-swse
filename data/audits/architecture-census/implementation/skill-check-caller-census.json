@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "dcd2d4e06e9c8b638394179296390490277df6f9",
+ "reachabilityCommit": "b399d0ed638c15ae8a433184ec451b984191b38c",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -406,7 +406,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 204,
+   "line": 211,
    "kind": "canonicalEntry",
    "enclosing": "rollTalentSkill",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -416,7 +416,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 516,
+   "line": 523,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -426,7 +426,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 517,
+   "line": 524,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -436,7 +436,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 783,
+   "line": 790,
    "kind": "independentD20",
    "enclosing": "promptEmbraceTheDarkSide",
    "responsibility": "SKILL_CHECK_BYPASS",

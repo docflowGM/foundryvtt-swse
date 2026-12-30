@@ -79,12 +79,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-roll-math.js",
-      "sha256": "3f221e5f00b918c95e7102fdb5d2af2fa14b1e1fe72d399f55bfb3205aa21b24",
-      "approvalRef": "P5C-RATCHET-AMEND-37",
-      "approvedBy": "project owner (flanking decisions 1-3 and GM-declaration confirmation approved 2026-12-30; code-owner review and label pending)",
-      "reason": "resolveAttackBonus() asks the resolver per attack: a declared FLANKING contribution applies only when CONFIRMED; otherwise it is withheld and ledgered with the reason, and the state is returned in flags.flanking. Replaces AMEND-38 prevention-only filter.",
-      "previousSha256": "55fdf0a7e4b51d0a0e020d55d5e35b2651dde2fabc9c42262ec73b3777798376",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-38"
+      "sha256": "142784d8c94cb6e66156417eb48f8d4af6e14db341662cae46be996be32ed8e8",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "3f221e5f00b918c95e7102fdb5d2af2fa14b1e1fe72d399f55bfb3205aa21b24",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-37"
     },
     {
       "path": "scripts/engine/combat/damage-packet-builder.js",
@@ -147,15 +147,6 @@
       "reason": "Cutover 1a (787d31857): the same Core p.241 stacking in the shared modifier utilities."
     },
     {
-      "path": "scripts/rolls/roll-config.js",
-      "sha256": "3e0baa9420c25d155452837d1bf17984f7b1050d72668c36c9ea066034a79c16",
-      "approvalRef": "P5C-RATCHET-AMEND-39",
-      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
-      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363.",
-      "previousSha256": "956c8e586dd1332ba63850e8ccc91a85ccc1084952ffbaac81eba1c572396dab",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
-    },
-    {
       "path": "scripts/rolls/skills-reference.js",
       "sha256": null,
       "approvalRef": "P5C-RATCHET-AMEND-01",
@@ -182,12 +173,12 @@
     },
     {
       "path": "scripts/combat/rolls/damage.js",
-      "sha256": "bfa3d461840044a89255305be7a8fe15480d90d815fd7a823145b892ae64d237",
+      "sha256": "5199c2e30af5e8e0fc1d5075e6419238fc79e53f652b266cecca11bbdcb0a496",
       "approvalRef": "P5C-RATCHET-AMEND-28",
       "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
-      "previousSha256": "ba1527aef2c7a315d7784083c97be790dd89fd71d2a72d531ce3d608a8fe3304",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-04",
-      "reason": "Owner correction 2026-12-30 (message leak): applyDamage(token, amount) reads the actor result and posts the refusal text instead of 'takes N damage!' when damage was refused / adjudication-required. No other behavior changes."
+      "previousSha256": "52a3636f2bb75e477b589b18a17c6459c4579c68d1294e7bc15916239853a043",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-40",
+      "reason": "Owner correction 2026-12-30 (message leak): applyDamage(token, amount) reads the actor result and posts the refusal text instead of 'takes N damage!' when damage was refused / adjudication-required. No other behavior changes. Merged over P5C-RATCHET-AMEND-40 (main): FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math."
     },
     {
       "path": "scripts/engine/combat/damage-die-reroll.js",
@@ -196,24 +187,6 @@
       "approvalRef": "P5C-RATCHET-AMEND-04",
       "approvedBy": "project owner (damage-die reroll executor approved 2026-12-11, Amendment Proposal 02 Part 1; owner review of PR #1199 requires the executor in the protected damage domain with an explicit file authorization)",
       "reason": "Amendment 02 Part 1: new protected file, the executor for declared DAMAGE_DIE_REROLL entries (target lowestDie, outcome keepSecond; Assured Attack, Rebellion Era Campaign Guide p.28). Player-optional, all damage dice of the roll eligible, once per roll, both results preserved, fail-closed if the roll cannot recompute its total."
-    },
-    {
-      "path": "scripts/actors/derived/defense-calculator.js",
-      "sha256": "39263fac0d23221c39ea6d8c5d94949160dd404b873fe89d886f86866b4ac4b9",
-      "approvalRef": "P5C-RATCHET-AMEND-39",
-      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
-      "previousSha256": "e478d051cb0dc1f72b9dfa574b7c55e1d27a7a192bfe491e87754da219c22918",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-36",
-      "reason": "AMEND-39 (attack stop for an unresolved shield class): Marks the derived Reflex incomplete (incomplete:true, incompleteReasons) when resolveArmorUsageEffects().unresolvedShieldClass is non-empty (an active shield whose class is unresolved). No number changes. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363."
-    },
-    {
-      "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "351e8b3740bed7fecd5d60f365e2f2fcb786dac706a967bcfb925f76e4bf9cb9",
-      "approvalRef": "P5C-RATCHET-AMEND-39",
-      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
-      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. Follow-up (hit-consumer audit): the guided-projectile follow-up no longer treats a null verdict as a recorded miss (VehicleProjectileService.resolve is called only for a true/false verdict); AMEND-36 baseline was 9a5ee2e88b11c663104ed9e329bca828f0d6d848ca6925038e680bb20774f3a3. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363.",
-      "previousSha256": "c5cf767ba5294c85e386625282819d9f5382feabb84e2749007a0d4c2a5cda91",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
     },
     {
       "path": "scripts/engine/combat/dodge-designation.js",
@@ -317,33 +290,6 @@
       "reason": "P5C-RATCHET-AMEND-23 (display provenance only): apply() accepts an optional read-only onApplied callback reporting each override's EFFECTIVE change (after the existing zero/one floors) and source; _applyToTarget returns that change. Applied values and movement/HP floors are unchanged; no derived state is written here (A-03)."
     },
     {
-      "path": "scripts/engine/combat/resolvers/shield-mitigation-resolver.js",
-      "sha256": "97476bcc43e3a37cabd3fdeec2b97cfcdf1b300874b1885d64c167e9a85d57c9",
-      "approvalRef": "P5C-RATCHET-AMEND-28",
-      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
-      "previousSha256": "3f8927fc6edcaaabcd3ba4ec407045752bc587b990189c302f4eafc534478a05",
-      "previousApprovalRef": "baseline",
-      "reason": "FC-083 only: general and personal shields lose 5 SR only when qualifying damage EXCEEDS current SR (comparison before mitigation, floor 0, shieldbuster 10 retained); a droid shield generator (kind 'droid-generator') loses 5 at damage equal to or greater than SR; a personal shield stops only the qualifying (energy or sonic by declared type) share of damage, as split by the mitigation layer (the resolver stays import-free), everything else bypasses; non-separable mixed or unclassified damage, several SR sources and an unresolved shield operation return an adjudication result instead of mitigation."
-    },
-    {
-      "path": "scripts/engine/combat/damage-mitigation-manager.js",
-      "sha256": "40c817cc8abc34f1e48092ad3d02251e4ad5936c63904c9ea57e1db48419471f",
-      "approvalRef": "P5C-RATCHET-AMEND-28",
-      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
-      "previousSha256": "3a1b5c049f1e3056ea6ff4303cc35887b4a07cc1cd93e79a3222c37bed16e528",
-      "previousApprovalRef": "baseline",
-      "reason": "FC-083 only: passes the personal-shield damage split to the resolver; an adjudication result from the shield resolver stops mitigation with an all-zero outcome flagged adjudicationRequired (nothing passes to HP, threshold or condition track). Stage order and every other stage unchanged."
-    },
-    {
-      "path": "scripts/engine/combat/damage-component-mitigation.js",
-      "sha256": "e0b69748c24064c8c76a6fd780078dcf49813f7c5fcc6bbbd5a71ee217aed3a9",
-      "approvalRef": "P5C-RATCHET-AMEND-28",
-      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
-      "previousSha256": "037c79b99c5086f02295f0c7ba70e32ac2e2d8fde899c497b314ee707e3ea99a",
-      "previousApprovalRef": "baseline",
-      "reason": "FC-083 only: classifyPersonalShieldDamage (energy/sonic by declared type via normalizeDamageTypeKey, no alias expansion), buildAdjudicationOutcome (the shared all-zero adjudication result); in the component path SR is distributed only over the components that met a personal shield (energy/sonic). Stage order, immunity, DR and resistance unchanged."
-    },
-    {
       "path": "scripts/engine/combat/workflow/combat-workflow-registry.js",
       "sha256": "3e0fba193fb67544dae837f8f0b9b5842f973ee33e5167919d36da28436be4bf",
       "approvalRef": "P5C-RATCHET-AMEND-29",
@@ -410,18 +356,18 @@
       "sha256": "7775250638964b7b7c7ccbd50c858ab26da2770bb2e0c5cc3c2aa6ad7f1ec7d0",
       "approvalRef": "P5C-RATCHET-AMEND-39",
       "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
-      "reason": "AMEND-39 (attack stop for an unresolved shield class): Forwards the Reflex sizeUnresolved/incomplete/incompleteReasons markers into system.derived.defenses.reflex (the AMEND-36 marker was not forwarded, so the roll-config picker reader never saw it). STACK NOTE: this file also carries the P5C-RATCHET-AMEND-28 (PR 1347) and P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363.",
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Forwards the Reflex sizeUnresolved/incomplete/incompleteReasons markers into system.derived.defenses.reflex (the AMEND-36 marker was not forwarded, so the roll-config picker reader never saw it). STACK NOTE: this file also carries the P5C-RATCHET-AMEND-28 (PR 1347) and P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363. Also carries P5C-RATCHET-AMEND-28 (PR 1347): FC-083 only: the shield block asks projectPersonalShield (scripts/engine/effects/armor-usage-resolver.js) first; a worn, active personal energy shield item projects read-only derived.shield {current,max,kind:'personal-item',itemId,stored:false}; several SR sources or an unresolved shield operation project an adjudication flag (never highest-only, sum or silent SR 0); a droid stored shield is tagged kind 'droid-generator'. Actor-level projection otherwise unchanged; vehicles excluded as before. Merged over P5C-RATCHET-AMEND-36 (main): FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
       "previousSha256": "8404bd7489fdc1a769cae6c210031f159cc43d56e171e7f8bcbf38afae3fe65c",
       "previousApprovalRef": "P5C-RATCHET-AMEND-36"
     },
     {
       "path": "scripts/combat/rolls/enhanced-rolls.js",
-      "sha256": "98ea8befd315c8a6c1ca5357b2d1ffaa0524bb036704b5eae35ad19c9c978a60",
+      "sha256": "7497d8d5d2f18263e774e5ff43bd71f441b07330deb1b2380c712df873eb712c",
       "approvalRef": "P5C-RATCHET-AMEND-39",
       "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
       "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363.",
-      "previousSha256": "bf1ff3017d10e456866f78f265383bd662ea363b2b36534e89e02cfd68e3389e",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+      "previousSha256": "55b26916ab4ec0cf190fc07aa20ed9037611b9c1c75172e8c5846c0177632d56",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-40"
     },
     {
       "path": "scripts/combat/systems/grappling-system.js",
@@ -433,13 +379,40 @@
       "previousApprovalRef": "P5C-RATCHET-AMEND-01"
     },
     {
-      "path": "scripts/engine/combat/combat-stat-rules.js",
-      "sha256": "af4af42c60ab33de455bc6b2965119800ca525d83ebd676d2d009f687b374d96",
+      "path": "scripts/rolls/roll-config.js",
+      "sha256": "3e0baa9420c25d155452837d1bf17984f7b1050d72668c36c9ea066034a79c16",
       "approvalRef": "P5C-RATCHET-AMEND-39",
       "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
       "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363.",
-      "previousSha256": "d23d4717ffb5e21a0a291219615827c23468707fd0e23a9d8660217472ea1cd1",
+      "previousSha256": "956c8e586dd1332ba63850e8ccc91a85ccc1084952ffbaac81eba1c572396dab",
       "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+    },
+    {
+      "path": "scripts/actors/derived/defense-calculator.js",
+      "sha256": "39263fac0d23221c39ea6d8c5d94949160dd404b873fe89d886f86866b4ac4b9",
+      "approvalRef": "P5C-RATCHET-AMEND-39",
+      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
+      "previousSha256": "e478d051cb0dc1f72b9dfa574b7c55e1d27a7a192bfe491e87754da219c22918",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36",
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Marks the derived Reflex incomplete (incomplete:true, incompleteReasons) when resolveArmorUsageEffects().unresolvedShieldClass is non-empty (an active shield whose class is unresolved). No number changes. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363."
+    },
+    {
+      "path": "scripts/combat/rolls/attacks.js",
+      "sha256": "e9e57a7d63413152a86007b75f7b49bf48084885656c019de6140e2f7dc3e958",
+      "approvalRef": "P5C-RATCHET-AMEND-39",
+      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. Follow-up (hit-consumer audit): the guided-projectile follow-up no longer treats a null verdict as a recorded miss (VehicleProjectileService.resolve is called only for a true/false verdict); AMEND-36 baseline was 9a5ee2e88b11c663104ed9e329bca828f0d6d848ca6925038e680bb20774f3a3. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363.",
+      "previousSha256": "d72209f15b9e164f28ec052a870edc5b9a411e063740edcd60e5fd25eaeb44d8",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-40"
+    },
+    {
+      "path": "scripts/engine/combat/combat-stat-rules.js",
+      "sha256": "fe5970ec597115b5f9d612fd0453367c43b08f39c4895ff13ff9d86aab233963",
+      "approvalRef": "P5C-RATCHET-AMEND-39",
+      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363.",
+      "previousSha256": "0d81a1309d06a9cfb1f9e317e5192895cef1f6f59a758184b160fd2cce5ca15e",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-40"
     },
     {
       "path": "scripts/engine/combat/grapple-legality-engine.js",
@@ -452,12 +425,12 @@
     },
     {
       "path": "scripts/combat/utils/combat-utils.js",
-      "sha256": "f255abbf0c3b41dd51aed207a9d1f44ccf79641de39f6cbe84012d019c77d5a6",
+      "sha256": "4dbc66858a9f158cf6cb865794d146517ce4842f4ca0cc43b820df6b308468f3",
       "approvalRef": "P5C-RATCHET-AMEND-39",
       "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
       "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363.",
-      "previousSha256": "92bcc82f1c7a72f0993c63d95c0f96537ae71e0b8edf803720a73e2b99f5ffb4",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+      "previousSha256": "f7135e894b2997ddc24a0420071789adbf15fccff4f3ef544851d38a8574fd8b",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-40"
     },
     {
       "path": "scripts/engine/combat/threshold-engine.js",
@@ -469,6 +442,132 @@
       "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged."
     },
     {
+      "path": "scripts/combat/systems/enhanced-combat-system.js",
+      "sha256": "0fd86aecbca7ade5e7b9c22f2f3ff4ac451be27ed7a6785583dc9f33c87dd810",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "9bcc1400883e093a43faf23acbd16fe3fe1e0ddffae36f4cc713b656a52c5d6e",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-40",
+      "reason": "Review defect fix (refused damage settles nothing): SWSECombat.rollAttack, the only caller of CombatEngine.resolveAttack, reads the adjudicated refusal (adjudicated flag and reason) and _createAttackCard shows 'GM ADJUDICATES' with no HIT/MISS claim, no critical or Roll Damage button, instead of throwing on hitContext.defenseValue. No resource is spent and nothing is settled. Merged over P5C-RATCHET-AMEND-40 (main): FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math."
+    },
+    {
+      "path": "scripts/engine/combat/CombatEngine.js",
+      "sha256": "1b2899cb14a00c0592f1880fd7cd6e08658668de278fafa653698868e7beff67",
+      "approvalRef": "P5C-RATCHET-AMEND-43",
+      "approvedBy": "pending: draft built at the project owner's direction 2026-12-30 for the owner's final review; governance label, code-owner review and merge approval NOT applied",
+      "reason": "AMEND-43 (attack-path damage type): CombatEngine.resolveAttack passes the weapon's damage type to DamageEngine.applyDamage through resolveDamagePacketType, the resolver the chat Apply Damage path uses, so a personal shield (energy only) and other type-gated mitigation engage on the SWSECombat.rollAttack path (previously every attack-path hit was applied as type normal). A weapon with no type resolves to normal exactly as before and the result reports damageTypeResolved:false. No other change. STACK NOTE: this file also carries AMEND-28, AMEND-36 and AMEND-39 (PR 1363); this amendment is stacked on PR 1363, previousSha256 is the file as PR 1363 leaves it, chain 36 -> 28 -> 39 -> 43. Also carries P5C-RATCHET-AMEND-39 (PR 1363): AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-28 (PR 1347) and P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363. Also carries P5C-RATCHET-AMEND-28 (PR 1347): Owner correction 2026-12-30 (refused damage settles nothing): resolveAttack stops when DamageEngine reports refused / adjudication-required damage: no threshold on raw damage, condition-track shift, poison rider, vehicle subsystem escalation, swse.attack-resolved / swse.damage-applied / swse.coupDeGrace hook or hit card; it returns a CombatWorkflowResult 'adjudicated' outcome. Hit decision unchanged (AMEND-39 owns it). Review defect fix: the adjudicated refusal also carries the legacy top-level fields (hit null, adjudicated true, context, attackRoll, damageRoll, damage, damageApplied 0, attacker, target, weapon) beside payload so the one caller (SWSECombat.rollAttack) reads them; a thrown-exception damage failure reports its own reason, never the adjudication wording. Merged over P5C-RATCHET-AMEND-36 (main): FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "0493d6984f0e56e693ba8edffdbbac89fb89f5235f4df6afa636e9c8b7910ae6",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+    },
+    {
+      "path": "scripts/engine/combat/weapon-control-effects.js",
+      "sha256": "45dffd970b20f9240a4668c37c4400c484f74ccb62d029cfb93920efb0982e1f",
+      "approvalRef": "P5C-RATCHET-AMEND-39",
+      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363.",
+      "previousSha256": "021f3d1ce18f72e14bcc164860e216f0d4844fd3cf263bb5784f1bde0ab29b84",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+    },
+    {
+      "path": "scripts/engine/combat/starship/subsystem-engine.js",
+      "sha256": "2645181a006ed77aac106c6d94f062a85f9eb84a16ed3d1b446ac121b7b242f5",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "e65fedbebb85465173e2eaf348ebe482ac510e4710b5ebe8564053935f7e97bc",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: SubsystemEngine.repairSubsystem returns a structured CombatWorkflowResult (resolved with oldTier/newTier, or refused with a stable reason: NOT_A_VEHICLE, RULE_OFF, UNKNOWN_SUBSYSTEM, DESTROYED_NEEDS_DRYDOCK, NOTHING_TO_REPAIR) instead of a bare null, and has its own enabled gate. No cost, check or expense is added (FC030-HOUSERULE-COSTS stays deferred)."
+    },
+    {
+      "path": "scripts/engine/combat/starship/vehicle-turn-controller.js",
+      "sha256": "e45103cf300d986338ea85e1e284c9cddda15875b0cfe293a45138d29c919a3b",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "59b7b8c2aa7cd9488bed9f48ebd736b0c52b65a14f78fb64773501aa622f3e56",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: startTurn, advancePhase and skipPhase return structured results (resolved with the phase, or refused: NOT_A_VEHICLE, RULE_OFF, TURN_COMPLETE); a finished turn no longer rewrites turnState. No cost or action enforcement is added."
+    },
+    {
+      "path": "scripts/engine/combat/starship/enhanced-pilot.js",
+      "sha256": "d289bdde49dd82a4364d08fe2715d406b563e9895d55e4d7533814d70fd0fc01",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "49fbf0e0eb54c896658bd511055549fc1dd2f5ac1fddad546c7096279e7bd708",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: setManeuver returns a structured result (refused: NOT_A_VEHICLE, RULE_OFF, UNKNOWN_MANEUVER); attemptTrickManeuver stops and reports a refusal instead of posting a success card. No cost is added."
+    },
+    {
+      "path": "scripts/engine/combat/starship/enhanced-commander.js",
+      "sha256": "8ec1ea17b44c602f9278d6a4220de09aa5eeb34d99ce4bd6b1d7f499a436fc0e",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "a3cf57a9f1acdfa9eb104e1e7c6fed3d36f0e83330574ab8d88903c4294ffd97",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: issueOrder returns a structured result (refused: NOT_A_VEHICLE, RULE_OFF, UNKNOWN_ORDER); battleAnalysis stops on a refusal and reveals no target data. No cost or DC is added or changed."
+    },
+    {
+      "path": "scripts/engine/combat/starship/enhanced-engineer.js",
+      "sha256": "3dcc3ab345ed423d4a482959e8904c4b9b4f830c9a64d904822d82d7fbca26b1",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "a2b4561ee361fce7d7d91c398ccba4bd9e317d4744a62db4eb9706298783af18",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: allocatePower and reroutePower return structured results (refused: NOT_A_VEHICLE, RULE_OFF, OVER_BUDGET, INVALID_POWER_LEVEL, SAME_SYSTEM, UNKNOWN_SYSTEM, AT_MINIMUM, AT_MAXIMUM); attemptRepair honors a repairSubsystem refusal. No cost, DC or expense is added or changed."
+    },
+    {
+      "path": "scripts/engine/combat/starship/enhanced-shields.js",
+      "sha256": "2b999d9624d05070743a22d280446450e0e4ab5c1f0e90779ec34ec6f8b5af83",
+      "approvalRef": "P5C-RATCHET-AMEND-34",
+      "approvedBy": "project owner (amendment approved 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "21b42c167708fe821559de8152e3c32baa61226bb45d4f33dc8a20cfb99080aa",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-030: redistribute, focusShields and equalizeShields return structured results (refused: NOT_A_VEHICLE, RULE_OFF, NO_SHIELDS, INVALID_ZONE, OVER_CAPACITY, NEGATIVE_VALUE); a ship with no shields no longer posts a \"Shields Redistributed\" success card. No cost is added."
+    },
+    {
+      "path": "scripts/engine/combat/ui/CombatUIAdapter.js",
+      "sha256": "994baef1ac57d27019cc550ad08864b9a6bdaf2e0cc378c086e9c20bdfecd673",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "1b8cc311f2b2ee45160c4f4c95f75411274078b973d603fd5afdec7e79c22491",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/combat/rolls/loadout-preview.js",
+      "sha256": "50067787b0a37fc58c5419461022a88dcb05c366068d5da7b38937a24dfdb05e",
+      "approvalRef": "P5C-RATCHET-AMEND-40",
+      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
+      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
+      "previousSha256": "cca838c4ab10783ccb6946f3eb62b62bfa4de0cb905a3a7a7e9a4c39910c6fd7",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/engine/combat/resolvers/shield-mitigation-resolver.js",
+      "sha256": "97476bcc43e3a37cabd3fdeec2b97cfcdf1b300874b1885d64c167e9a85d57c9",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "3f8927fc6edcaaabcd3ba4ec407045752bc587b990189c302f4eafc534478a05",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-083 only: general and personal shields lose 5 SR only when qualifying damage EXCEEDS current SR (comparison before mitigation, floor 0, shieldbuster 10 retained); a droid shield generator (kind 'droid-generator') loses 5 at damage equal to or greater than SR; a personal shield stops only the qualifying (energy or sonic by declared type) share of damage, as split by the mitigation layer (the resolver stays import-free), everything else bypasses; non-separable mixed or unclassified damage, several SR sources and an unresolved shield operation return an adjudication result instead of mitigation."
+    },
+    {
+      "path": "scripts/engine/combat/damage-mitigation-manager.js",
+      "sha256": "40c817cc8abc34f1e48092ad3d02251e4ad5936c63904c9ea57e1db48419471f",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "3a1b5c049f1e3056ea6ff4303cc35887b4a07cc1cd93e79a3222c37bed16e528",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-083 only: passes the personal-shield damage split to the resolver; an adjudication result from the shield resolver stops mitigation with an all-zero outcome flagged adjudicationRequired (nothing passes to HP, threshold or condition track). Stage order and every other stage unchanged."
+    },
+    {
+      "path": "scripts/engine/combat/damage-component-mitigation.js",
+      "sha256": "e0b69748c24064c8c76a6fd780078dcf49813f7c5fcc6bbbd5a71ee217aed3a9",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "037c79b99c5086f02295f0c7ba70e32ac2e2d8fde899c497b314ee707e3ea99a",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-083 only: classifyPersonalShieldDamage (energy/sonic by declared type via normalizeDamageTypeKey, no alias expansion), buildAdjudicationOutcome (the shared all-zero adjudication result); in the component path SR is distributed only over the components that met a personal shield (energy/sonic). Stage order, immunity, DR and resistance unchanged."
+    },
+    {
       "path": "scripts/combat/damage-system.js",
       "sha256": "1ef3feb065e506b3d130f7d01c304422dce5b265b7b92eaaf49874e2c0e4f59f",
       "approvalRef": "P5C-RATCHET-AMEND-28",
@@ -478,15 +577,6 @@
       "reason": "Owner correction 2026-12-30 (refused damage settles nothing): applyPacketToActor returns an adjudication-required / success:false application result before queuing recurring damage or posting a 'takes N damage' notice. No other behavior changes. Message-leak extension: applyToSelected and the Apply Damage dialog read the engine result and report 'damage refused, GM adjudication required' instead of reading as applied."
     },
     {
-      "path": "scripts/engine/combat/CombatEngine.js",
-      "sha256": "1b2899cb14a00c0592f1880fd7cd6e08658668de278fafa653698868e7beff67",
-      "approvalRef": "P5C-RATCHET-AMEND-43",
-      "approvedBy": "pending: draft built at the project owner's direction 2026-12-30 for the owner's final review; governance label, code-owner review and merge approval NOT applied",
-      "reason": "AMEND-43 (attack-path damage type): CombatEngine.resolveAttack passes the weapon's damage type to DamageEngine.applyDamage through resolveDamagePacketType, the resolver the chat Apply Damage path uses, so a personal shield (energy only) and other type-gated mitigation engage on the SWSECombat.rollAttack path (previously every attack-path hit was applied as type normal). A weapon with no type resolves to normal exactly as before and the result reports damageTypeResolved:false. No other change. STACK NOTE: this file also carries AMEND-28, AMEND-36 and AMEND-39 (PR 1363); this amendment is stacked on PR 1363, previousSha256 is the file as PR 1363 leaves it, chain 36 -> 28 -> 39 -> 43.",
-      "previousSha256": "8dadbe53125db77afa03a05bb6de6464130a494414b16b4253a1a00191ba7c31",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-39"
-    },
-    {
       "path": "scripts/engine/combat/damage-engine.js",
       "sha256": "3289b611cdebe00f5b41cc891ca6913ca29c9dd4d62d9f24e5746d75c35a0ca2",
       "approvalRef": "P5C-RATCHET-AMEND-28",
@@ -494,15 +584,6 @@
       "previousSha256": "27fefd8d400fa6c073d0fc97ca9fbb9d5e79028594a59c5711779b825493e6cc",
       "previousApprovalRef": "baseline",
       "reason": "Owner correction 2026-12-30 (refused damage settles nothing): applyDamage reports success:false with adjudicationRequired (damageApplied 0, no 'Damage applied' reason) when ActorEngine refuses the damage, instead of success:true. Mitigation, riders and every applied result unchanged. Review defect fix: a thrown exception now reports 'Damage failed: <message>' (success:false, no adjudicationRequired); only an adjudicationRequired result uses the adjudication wording."
-    },
-    {
-      "path": "scripts/combat/systems/enhanced-combat-system.js",
-      "sha256": "b41f2e968c1a36626ef7a748631587c61075711544426dadd743af11326d901a",
-      "approvalRef": "P5C-RATCHET-AMEND-28",
-      "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
-      "previousSha256": "74e56f04901dfe76a8d8f96eeddc1a45317dcea2250ddd3b9a68d77f4d3f943b",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-36",
-      "reason": "Review defect fix (refused damage settles nothing): SWSECombat.rollAttack, the only caller of CombatEngine.resolveAttack, reads the adjudicated refusal (adjudicated flag and reason) and _createAttackCard shows 'GM ADJUDICATES' with no HIT/MISS claim, no critical or Roll Damage button, instead of throwing on hitContext.defenseValue. No resource is spent and nothing is settled."
     },
     {
       "path": "scripts/engine/combat/recurring-damage-engine.js",
@@ -530,15 +611,6 @@
       "previousSha256": "9b00316961a8c378b2e908501150603297432408d7f9a4af78470c63155d3292",
       "previousApprovalRef": "baseline",
       "reason": "Owner correction 2026-12-30 (message leak): applyDamage reports a refused / adjudication-required engine result as refused (no applied riders, success:false) instead of an applied plan. No other behavior changes."
-    },
-    {
-      "path": "scripts/engine/combat/weapon-control-effects.js",
-      "sha256": "45dffd970b20f9240a4668c37c4400c484f74ccb62d029cfb93920efb0982e1f",
-      "approvalRef": "P5C-RATCHET-AMEND-39",
-      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
-      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363.",
-      "previousSha256": "021f3d1ce18f72e14bcc164860e216f0d4844fd3cf263bb5784f1bde0ab29b84",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
     }
   ],
   "middlewareRegistrations": [

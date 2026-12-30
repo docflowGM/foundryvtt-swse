@@ -89,6 +89,109 @@ for (const power of ['Force Lightning', 'Force Slam']) {
   });
 }
 
+// ---- AMEND-28 owner ruling: the clear takes back EVERY cost the refusal restored, all or nothing -------------------------------------------
+const baseNoFp = (c) => async () => {
+  if (c.items[0].system.discarded) throw new Error(`${c.items[0].name} is already discarded`);
+  c.items[0].system.discarded = true;
+  return { success: true, roll: 22, dc: 15, powerName: c.items[0].name, discarded: true, forcePowerSpent: false };
+};
+const slam = (t) => ({ targets: [t], useForce: true });
+const refuseNoFp = async (power) => { const c = mkCaster(power); const t = mkTarget('v'); rollQueue = [13]; const r = await middleware(baseNoFp(c), c, 'pw', power === 'Force Slam' ? slam(t) : { target: t, useForce: true }); return { c, r, t }; };
+for (const power of ['Force Lightning', 'Force Slam']) {
+  await test(`clear ${power} cast WITHOUT a Force Point: the power goes back to spent, no Force Point is charged; a retry is a NEW operation at the normal cost`, async () => {
+    const { c, r } = await refuseNoFp(power);
+    assert.equal(c.items[0].system.discarded, false, 'refusal restored the suite use'); assert.equal(c.system.forcePoints.value, 6);
+    globalThis.game.user.isGM = true;
+    const out = await clearHeldForceOperation(c, 'pw', { reason: 'abandon' });
+    assert.equal(out.ok, true); assert.equal(out.chargedForcePoint, false); assert.equal(out.reclaimed.power, true);
+    assert.equal(c.items[0].system.discarded, true, 'suite use consumed again: no free fresh attempt'); assert.equal(c.system.forcePoints.value, 6);
+    assert.equal(flagOf(c, 'refusedOperations.force_pw'), undefined);
+    globalThis.game.user.isGM = false;
+    const t2 = mkTarget('v2'); rollQueue = [7];
+    const blocked = await middleware(baseNoFp(c), c, 'pw', power === 'Force Slam' ? slam(t2) : { target: t2, useForce: true }).catch(e => ({ success: false, error: e.message }));
+    assert.equal(blocked.success, false, 'the spent power cannot be used again until recovered'); assert.match(String(blocked.error), /already discarded/);
+    c.items[0].system.discarded = false; // normal recovery of the suite use
+    const r2 = await middleware(base(c), c, 'pw', power === 'Force Slam' ? slam(t2) : { target: t2, useForce: true });
+    assert.notEqual(r2.operationId, r.operationId); assert.equal(r2.resumedOperationId, undefined);
+    assert.equal(flagOf(c, 'refusedOperations.force_pw').damage, 7, 'fresh roll'); assert.equal(c.system.forcePoints.value, 6, 'the new op spent its Force Point and the refusal returned it');
+  });
+  await test(`clear ${power}: all-or-nothing when the power was spent elsewhere (cannot confirm): nothing charged, stays pending`, async () => {
+    const { c } = await refuse(power); c.items[0].system.discarded = true; globalThis.game.user.isGM = true;
+    const out = await clearHeldForceOperation(c, 'pw', { reason: 'abandon' });
+    assert.equal(out.ok, false); assert.equal(out.reason, 'power-already-spent');
+    assert.equal(c.system.forcePoints.value, 6, 'no Force Point charged'); assert.ok(flagOf(c, 'refusedOperations.force_pw')); assert.equal(flagOf(c, 'clearedOperations'), undefined);
+  });
+  await test(`clear ${power}: all-or-nothing when re-spending the power fails after the Force Point was charged: the charge is rolled back`, async () => {
+    const { c } = await refuse(power); globalThis.game.user.isGM = true;
+    const real = ActorEngine.updateEmbeddedDocuments; ActorEngine.updateEmbeddedDocuments = async () => { throw new Error('write failed'); };
+    let out; try { out = await clearHeldForceOperation(c, 'pw', { reason: 'abandon' }); } finally { ActorEngine.updateEmbeddedDocuments = real; }
+    assert.equal(out.ok, false); assert.equal(c.system.forcePoints.value, 6, 'Force Point charge undone'); assert.equal(c.items[0].system.discarded, false);
+    assert.ok(flagOf(c, 'refusedOperations.force_pw'), 'still pending'); assert.equal(flagOf(c, 'clearedOperations'), undefined);
+  });
+  await test(`clear ${power}: double clear (two GMs at once) charges once; the second is a no-op`, async () => {
+    const { c } = await refuse(power); globalThis.game.user.isGM = true;
+    const [a, b] = await Promise.all([clearHeldForceOperation(c, 'pw', { reason: 'gm one' }), clearHeldForceOperation(c, 'pw', { reason: 'gm two' })]);
+    assert.equal([a, b].filter(o => o.ok).length, 1); assert.equal([a, b].find(o => !o.ok).reason, 'no-held-operation');
+    assert.equal(c.system.forcePoints.value, 5, 'charged exactly once'); assert.equal(flagOf(c, 'clearedOperations').length, 1); assert.equal(c.items[0].system.discarded, true);
+    const again = await clearHeldForceOperation(c, 'pw', { reason: 'late' }); assert.equal(again.reason, 'no-held-operation'); assert.equal(c.system.forcePoints.value, 5);
+  });
+}
+
+// Sith talents restore the Force Point (all three) and, for Dark Healing only, the debited standard action (same turn only).
+const { ActionEconomyConsumption } = await import('../scripts/engine/combat/action/action-economy-consumption.js');
+// The Force Point authority's own per-round rules are not under test here: the FP spend runs with the combat stub lifted.
+const realFpSpend = ActorEngine.spendForcePoints.bind(ActorEngine);
+ActorEngine.spendForcePoints = async (...args) => { const c = globalThis.game.combat; globalThis.game.combat = null; try { return await realFpSpend(...args); } finally { globalThis.game.combat = c; } };
+const sithRec = async (a, ra) => { await refusal.writeRefusedOperation(a, 'darkHealing', { forcePointRefunded: true, abilitySourceRef: 'sith:Dark Healing', damage: 9, restoredAction: ra }); };
+await test('Sith Dark Healing: same-turn clear debits the restored standard action again, then charges the Force Point', async () => {
+  const a = mkActor('dh1'); a.items = [{ id: 't1', type: 'talent', name: 'Dark Healing', system: {} }]; a.items.get = id => a.items.find(i => i.id === id); a.system.forcePoints.value = 5; const calls = [];
+  globalThis.game.combat = { id: 'c1', started: true, round: 2, turn: 1 };
+  const realSpend = ActionEconomyConsumption.spend; ActionEconomyConsumption.spend = async (_a, type) => { calls.push(type); return { permitted: true, committed: true, rollback: async () => true }; };
+  try {
+    await sithRec(a, { actionType: 'standard', combatId: 'c1', round: 2, turn: 1 }); globalThis.game.user.isGM = true;
+    const out = await refusal.clearHeldOperation(a, 'darkHealing', { reason: 'abandon' });
+    assert.equal(out.ok, true); assert.deepEqual(calls, ['standard']); assert.equal(out.reclaimed.action, 'standard'); assert.equal(a.system.forcePoints.value, 4);
+  } finally { ActionEconomyConsumption.spend = realSpend; globalThis.game.combat = null; }
+});
+await test('Sith Dark Healing: action cannot be debited again in the same turn: clear refused, Force Point not charged, stays pending', async () => {
+  const a = mkActor('dh2'); a.items = [{ id: 't1', type: 'talent', name: 'Dark Healing', system: {} }]; a.items.get = id => a.items.find(i => i.id === id); a.system.forcePoints.value = 5;
+  globalThis.game.combat = { id: 'c1', started: true, round: 2, turn: 1 };
+  const realSpend = ActionEconomyConsumption.spend; ActionEconomyConsumption.spend = async () => ({ permitted: false, committed: false, rollback: async () => false });
+  try {
+    await sithRec(a, { actionType: 'standard', combatId: 'c1', round: 2, turn: 1 }); globalThis.game.user.isGM = true;
+    const out = await refusal.clearHeldOperation(a, 'darkHealing', { reason: 'abandon' });
+    assert.equal(out.ok, false); assert.equal(out.reason, 'action-recharge-unconfirmed'); assert.equal(a.system.forcePoints.value, 5); assert.ok(flagOf(a, 'refusedOperations.darkHealing'));
+  } finally { ActionEconomyConsumption.spend = realSpend; globalThis.game.combat = null; }
+});
+await test('Sith Dark Healing: a Force Point charge failure after the action was debited rolls the action back', async () => {
+  const a = mkActor('dh3'); a.items = [{ id: 't1', type: 'talent', name: 'Dark Healing', system: {} }]; a.items.get = id => a.items.find(i => i.id === id); a.system.forcePoints.value = 0; let rolled = 0;
+  globalThis.game.combat = { id: 'c1', started: true, round: 2, turn: 1 };
+  const realSpend = ActionEconomyConsumption.spend; ActionEconomyConsumption.spend = async () => ({ permitted: true, committed: true, rollback: async () => { rolled++; return true; } });
+  try {
+    await sithRec(a, { actionType: 'standard', combatId: 'c1', round: 2, turn: 1 }); globalThis.game.user.isGM = true;
+    const out = await refusal.clearHeldOperation(a, 'darkHealing', { reason: 'abandon' });
+    assert.equal(out.ok, false); assert.equal(out.reason, 'force-point-charge-unconfirmed'); assert.equal(rolled, 1, 'action debit undone'); assert.ok(flagOf(a, 'refusedOperations.darkHealing'));
+  } finally { ActionEconomyConsumption.spend = realSpend; globalThis.game.combat = null; }
+});
+await test('Sith Dark Healing: after the turn moved on the action economy already reset; the clear still charges the Force Point and records the expiry', async () => {
+  const a = mkActor('dh4'); a.items = [{ id: 't1', type: 'talent', name: 'Dark Healing', system: {} }]; a.items.get = id => a.items.find(i => i.id === id); a.system.forcePoints.value = 5; let spent = 0;
+  globalThis.game.combat = { id: 'c1', started: true, round: 3, turn: 0 };
+  const realSpend = ActionEconomyConsumption.spend; ActionEconomyConsumption.spend = async () => { spent++; return { permitted: true, committed: true, rollback: async () => true }; };
+  try {
+    await sithRec(a, { actionType: 'standard', combatId: 'c1', round: 2, turn: 1 }); globalThis.game.user.isGM = true;
+    const out = await refusal.clearHeldOperation(a, 'darkHealing', { reason: 'abandon' });
+    assert.equal(out.ok, true); assert.equal(spent, 0); assert.equal(out.reclaimed.actionExpired, 'standard'); assert.equal(a.system.forcePoints.value, 4);
+  } finally { ActionEconomyConsumption.spend = realSpend; globalThis.game.combat = null; }
+});
+await test('Sith Dark Healing Field / Channel Aggression restore only the Force Point (no printed action contract): clear charges it once, double clear is a no-op', async () => {
+  for (const [key, ref] of [['darkHealingField', 'sith:Dark Healing Field'], ['channelAggression', 'sith:Channel Aggression']]) {
+    const a = mkActor(`s-${key}`); a.system.forcePoints.value = 5;
+    await refusal.writeRefusedOperation(a, key, { forcePointRefunded: true, abilitySourceRef: ref, damage: 4 }); globalThis.game.user.isGM = true;
+    const [x, y] = await Promise.all([refusal.clearHeldOperation(a, key, { reason: 'abandon' }), refusal.clearHeldOperation(a, key, { reason: 'abandon' })]);
+    assert.equal([x, y].filter(o => o.ok).length, 1); assert.equal(a.system.forcePoints.value, 4); assert.deepEqual(Object.keys(x.ok ? x.reclaimed : y.reclaimed), ['forcePoint']);
+  }
+});
+
 await test('Sith keys use the SAME helper: clearHeldOperation charges via the stored abilitySourceRef and records the ledger', async () => {
   const a = mkActor('sith'); a.system.forcePoints.value = 5; a.items = [{ id: 't1', type: 'talent', name: 'Dark Healing', system: {} }]; a.items.get = id => a.items.find(i => i.id === id);
   await refusal.writeRefusedOperation(a, 'darkHealing', { forcePointRefunded: true, abilitySourceRef: 'sith:Dark Healing', damage: 9 });

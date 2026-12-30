@@ -127,7 +127,7 @@ async function resolveRefused(options = {}, targetType = 'character') {
   SubsystemEngine.escalate = async () => { counts.escalate++; };
   hookCalls.length = 0;
   try {
-    const attacker = { id: 'A', name: 'A', type: 'character', system: {} };
+    const attacker = { id: 'A', name: 'A', type: 'character', system: { size: 'medium' } };
     const target = { id: 'T', name: 'T', type: targetType, system: { size: 'medium', defenses: { reflex: { total: 10 } }, hp: { value: 20 } } };
     const weapon = { name: 'W', system: { schemaVersion: 2, combat: { range: 'melee', damage: { dice: '1d6' }, damageType: 'kinetic' } } };
     const attackRoll = { total: 15, dice: [{ results: [{ result: 12 }] }] };
@@ -203,7 +203,7 @@ async function rollAttackRefused(damageStub) {
   SWSEChat.postHTML = async ({ content }) => { cards.push(content); };
   hookCalls.length = 0;
   try {
-    const attacker = { id: 'A', name: 'A', type: 'character', system: {}, items: [], getActiveTokens: () => [], getRollData: () => ({}) };
+    const attacker = { id: 'A', name: 'A', type: 'character', system: { size: 'medium' }, items: [], getActiveTokens: () => [], getRollData: () => ({}) };
     const target = { id: 'T', name: 'T', type: 'character', system: { size: 'medium', defenses: { reflex: { total: 10 } }, hp: { value: 20 } }, getActiveTokens: () => [] };
     const weapon = { id: 'W', name: 'W', type: 'weapon', flags: {}, system: { schemaVersion: 2, combat: { range: 'melee', damage: { dice: '1d6' }, damageType: 'kinetic' } } };
     const result = await SWSECombat.rollAttack(attacker, weapon, target, {});

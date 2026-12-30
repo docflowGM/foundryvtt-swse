@@ -1,6 +1,7 @@
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { VehicleRules } from "/systems/foundryvtt-swse/scripts/engine/combat/vehicle/VehicleRules.js";
+import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-result.js";
 
 /**
  * EnhancedShields — Directional shield management and recharge mechanics.
@@ -15,6 +16,13 @@ import { VehicleRules } from "/systems/foundryvtt-swse/scripts/engine/combat/veh
  * Gated behind enableEnhancedShields world setting.
  * Does NOT modify subsystem states or power allocation directly.
  */
+
+/**
+ * AMEND-34 (FC-030): structured results. A refusal is a CombatWorkflowResult `refused` outcome (nothing was written, spent or posted); `ok`
+ * mirrors `success`, `reason` is a stable code and `message` is the human text. No cost, DC or expense is implied (FC030-HOUSERULE-COSTS stays deferred).
+ */
+const refuse = (reason, message, extra = {}) => CombatWorkflowResult.refused(reason, { ok: false, message, ...extra });
+const resolve = (payload = {}) => CombatWorkflowResult.resolved(payload, { ok: true, ...payload });
 
 export class EnhancedShields {
 
@@ -98,10 +106,12 @@ export class EnhancedShields {
    *
    * @param {Actor} vehicle
    * @param {{ fore: number, aft: number, port: number, starboard: number }} distribution
-   * @returns {Promise<boolean>}
+   * @returns {Promise<object>} `{ ok:true, status:'resolved', distribution }` or a `refused` result
+   *   (NOT_A_VEHICLE, RULE_OFF, OVER_CAPACITY, NEGATIVE_VALUE). A refusal writes and posts nothing.
    */
   static async redistribute(vehicle, distribution) {
-    if (!this.enabled || !vehicle || vehicle.type !== 'vehicle') return false;
+    if (!vehicle || vehicle.type !== 'vehicle') return refuse('NOT_A_VEHICLE', 'Shield operations need a vehicle.');
+    if (!this.enabled) return refuse('RULE_OFF', 'The Enhanced Shields house rule is off.');
 
     const maxTotal = vehicle.system.shields?.max ?? 0;
     const total = (distribution.fore ?? 0) + (distribution.aft ?? 0) +
@@ -109,14 +119,14 @@ export class EnhancedShields {
 
     if (total > maxTotal) {
       ui.notifications?.warn(`Cannot exceed maximum shield capacity (${maxTotal}).`);
-      return false;
+      return refuse('OVER_CAPACITY', `Cannot exceed maximum shield capacity (${maxTotal}).`, { total, max: maxTotal, notified: true });
     }
 
     // Validate no negative values
     for (const zone of this.ZONES) {
       if ((distribution[zone] ?? 0) < 0) {
         ui.notifications?.warn('Shield values cannot be negative.');
-        return false;
+        return refuse('NEGATIVE_VALUE', 'Shield values cannot be negative.', { zone, notified: true });
       }
     }
 
@@ -136,7 +146,9 @@ export class EnhancedShields {
       actor: vehicle
     });
 
-    return true;
+    return resolve({
+      distribution: { fore: distribution.fore ?? 0, aft: distribution.aft ?? 0, port: distribution.port ?? 0, starboard: distribution.starboard ?? 0 }
+    });
   }
 
   /**
@@ -145,10 +157,11 @@ export class EnhancedShields {
    *
    * @param {Actor} vehicle
    * @param {string} zone - 'fore', 'aft', 'port', or 'starboard'
-   * @returns {Promise<boolean>}
+   * @returns {Promise<object>} the `redistribute` result, or a `refused` result (RULE_OFF, INVALID_ZONE)
    */
   static async focusShields(vehicle, zone) {
-    if (!this.ZONES.includes(zone)) return false;
+    if (vehicle?.type === 'vehicle' && !this.enabled) return refuse('RULE_OFF', 'The Enhanced Shields house rule is off.');
+    if (!this.ZONES.includes(zone)) return refuse('INVALID_ZONE', `Unknown shield zone: ${zone}`, { zone });
 
     const state = this.getShieldState(vehicle);
     const distribution = { fore: 0, aft: 0, port: 0, starboard: 0 };
@@ -162,7 +175,7 @@ export class EnhancedShields {
    * Shield operator Swift Action.
    *
    * @param {Actor} vehicle
-   * @returns {Promise<boolean>}
+   * @returns {Promise<object>} the `redistribute` result
    */
   static async equalizeShields(vehicle) {
     const state = this.getShieldState(vehicle);
