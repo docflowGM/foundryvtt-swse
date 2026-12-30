@@ -1,4 +1,4 @@
-{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"7f5ec2b7a831a582b29d6b1a6f613c102ba9ce510829cd8bf82d7a5a045b50d6","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":9013,"directories":693,"bytes":413823597},
+{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"5f6a80afc062b5250e216e111ab4d9dc619fbe01e1fa0c5ed8c4f3f11504a8c3","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":9013,"directories":693,"bytes":413826593},
 "files": [
 [".eslintrc.json",7823,"file","100644","231f59842bf0f86f61e3011c25d581fba9e3b376","repo-config","data","unreferenced"],
 [".gitattributes",1744,"file","100644","926d27fcd6d099e80dc94335a5e9c931543dfcc6","repo-config","configuration","unreferenced"],
@@ -3152,7 +3152,7 @@
 ["docs/audits/proposed-p5c-ratchet-amendment-26.md",14708,"file","100644","e2f3b703fe362c847013335beba452d7cbd14a9e","documentation","evidence-or-doc","doc-or-data-referenced-only"],
 ["docs/audits/proposed-p5c-ratchet-amendment-27.md",4172,"file","100644","9035157b66ff6cfb131013115c1e51cc2d200849","documentation","evidence-or-doc","doc-or-data-referenced-only"],
 ["docs/audits/proposed-p5c-ratchet-amendment-30.md",3814,"file","100644","29b3cc96fe24e7b7c75690712e43ae152201dd42","documentation","evidence-or-doc","doc-or-data-referenced-only"],
-["docs/audits/proposed-p5c-ratchet-amendment-31.md",5594,"file","100644","217fdf7c7338611a5a3a4a97a48c14bb41fb2e43","documentation","evidence-or-doc","doc-or-data-referenced-only"],
+["docs/audits/proposed-p5c-ratchet-amendment-31.md",8590,"file","100644","1d4c79563e517d311b74829daa6f8bcde324a3de","documentation","evidence-or-doc","doc-or-data-referenced-only"],
 ["docs/audits/rage-feat-implementation-addendum-2026-07-03.json",1367,"file","100644","f38cb59226708e5208c5b58b9b7b302f5baec623","feats","evidence-or-doc","unreferenced"],
 ["docs/audits/ranged-combat-feat-implementation-addendum-2026-07-03.json",1481,"file","100644","851eea5671ead253585f542cbe7c9a322e7f7ff7","feats","evidence-or-doc","unreferenced"],
 ["docs/audits/rebellion-jatm-gaw-combat-feat-addendum-2026-07-06.json",3756,"file","100644","32adfea9c3d8df8c9dd8fdac1e5ff82532611570","feats","evidence-or-doc","unreferenced"],
@@ -9015,7 +9015,7 @@
 ["tools/weapon-damage-packet-smoke-test.mjs",10240,"file","100644","af2cfab098bd4c1758968cc952211c687a261306","combat","tool","node-tool"]
 ],
 "directories": [
-["",9013,413823597],
+["",9013,413826593],
 [".github",8,46077],
 [".github/workflows",7,43008],
 ["Config",2,1436],
@@ -9160,10 +9160,10 @@
 ["data/weapons",1,2215089],
 ["data/worlds",1,180],
 ["design-docs",1,1335],
-["docs",1748,61034752],
+["docs",1748,61037748],
 ["docs/architecture",73,988597],
 ["docs/architecture/v2-contracts",48,628368],
-["docs/audits",1473,48948961],
+["docs/audits",1473,48951957],
 ["docs/audits/architecture-census",17,262537],
 ["docs/audits/combat-tab-ux",3,259242],
 ["docs/audits/core26-npc-reconstruction",75,1584134],

@@ -36,3 +36,23 @@ Seven exception entries (new, previous = baseline hash), approvalRef AMEND-31, l
 2. Even if initialized, `Hooks.on('preRollAttack', (actor, target, roll) => ...)` never fires: the attack pipeline calls `swse.preRollAttack` through `callPreRollHook` with a single context object, and `roll.addBonus` is not that object's API.
 3. The `flankingEnabled` setting and its UI are live, but the only flanking an attack actually receives comes from `enhanced-combat-system.js`, which adds a flat +2 whenever its own `_checkFlanking` says so, without consulting `CombatRules.flankingEnabled()`.
 Wiring it up would mean choosing ONE flanking authority (route the attack through CombatRules and one resolver rather than two), reading the `flankingBonus` setting variants, and deciding how the table declares flanking without a canvas (hybrid policy). That is a design decision, not done here. The section 1 change in this file is correct but inert until then. Per the orphan-preservation policy the module is neither deleted nor reconnected.
+
+## 7. Remaining unresolved size defects after this PR (FC-028 / FC-144 stay PARTIALLY_FIXED)
+Owner direction 2026-12-29 (Doc): this PR is approved only as a partial repair. The paths below STILL treat an actor with no recorded size as Medium or as +0. They are defects, not accepted behavior, and are the scope of the follow-up protected amendment (coordinated with the personal shield amendment, which edits `derived-calculator.js`). Verified against this branch's source.
+
+| # | Path | What it does with an unknown size | Protected file |
+|---|------|-----------------------------------|----------------|
+| 1 | `combat-stat-rules.js` `getActorCombatSize` (feeds 2-4) | defaults to `'medium'`; also does not read `droidSystems.size` / `droidSize`, which the strict reader does | yes |
+| 2 | `getReflexSizeModifier` -> `defense-calculator.js:844` | Reflex Defense gets a +0 size modifier | yes |
+| 3 | `getDamageThresholdSizeBonus` -> `derived-calculator.js:913` and `threshold-engine.js:112` (fallback when no derived DT) | damage threshold gets a +0 size bonus | yes |
+| 4 | `getGrappleSizeModifier` -> `derived-calculator.js:385`, `combat-stat-rules.js` `resolveGrappleBonus`, `combat-stats-tooltip.js:119` | grapple bonus gets a +0 size modifier | yes (tooltip is not) |
+| 5 | `scale-engine.js:57` `getActorScale` (9 callers) | unknown size is character scale | yes |
+| 6 | `combat-stat-rules.js:226` `canonicalKind` | weapon kind (light, etc.) is judged with a fixed `wielderSize: 'medium'` | yes |
+| 7 | `grapple-legality-engine.js` `getReachSquares` | unresolved size falls through to reach 1 (a Medium reach); also the public `GrappleLegalityEngine.normalizeSize` still returns Medium for blank | yes |
+| 8 | `threshold-engine.js:275` `_getCharacterSizeModifier` | defaults Medium (no callers; dead) | yes |
+| 9 | `swse-combat.js:93` vehicle initiative size | `|| 'medium'` for a VEHICLE with no size (different subject: vehicle size, Table 10-1); recorded, not part of the droid finding | yes |
+| - | `combat-option-resolver.js:221` | the rule's own weapon size, not an actor size: not a defect | - |
+
+What this PR corrected (strict refusal, tested): grapple legality, unarmed damage and attack construction, dual-wield light-weapon check, two-handed check, light-weapon descriptor in `combat-stat-rules`, damage-threshold evaluation against a target (no threshold check, no condition-track shift, warning shown), and the flanking house rule's same-size test (itself currently unreachable, see section 6). This PR introduces no new fallback: every changed path moved from Medium to refuse or null.
+
+Required for the follow-up amendment (data contract): the numeric derived values must carry an explicit `sizeUnresolved` marker instead of +0 (Reflex, DT, grapple), and callers must refuse or ask the GM, as in this PR. Doc's rule: do not treat unknown size as +0 because it is convenient. FC-028 and FC-144 must not be reported RESOLVED_OFFLINE until paths 1-8 are corrected and tested.
