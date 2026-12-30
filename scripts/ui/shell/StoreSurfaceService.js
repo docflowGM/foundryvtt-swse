@@ -6,6 +6,7 @@
  * after reloading cart state from actor flags.
  */
 
+import { buildVehicleAmmoSurfaceView } from '/systems/foundryvtt-swse/scripts/ui/shell/store-vehicle-ammo-surface.js';
 import { resolveDroidSizePresentation, DROID_SIZE_UNRESOLVED_NOTICE } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js';
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 import { hydrateStoreListing } from '/systems/foundryvtt-swse/scripts/engine/store/store-catalog.js';
@@ -712,6 +713,12 @@ export class StoreSurfaceService {
       const browseOnly = !actor && options.browseOnly === true;
       if (!actor && !browseOnly) {
         return { id: 'store', title: 'Rendarr\'s Outfitters', error: 'No actor selected' };
+      }
+
+      // Vehicle ammunition / fuel / supplies: a lightweight purchase view (existing purchase workflow), no catalog build.
+      if (actor && options.vehicleAmmunition?.vehicleId) {
+        const vehicleAmmunition = await buildVehicleAmmoSurfaceView(actor, options.vehicleAmmunition);
+        if (vehicleAmmunition) return { id: 'store', title: vehicleAmmunition.title || 'Rendarr\'s Outfitters', actorName: actor.name, vehicleAmmunition };
       }
 
       // Temporary stability mode: bypass the store splash and enter Browse directly.
