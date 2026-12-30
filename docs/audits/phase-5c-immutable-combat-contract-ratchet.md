@@ -631,3 +631,21 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 **Protected files changed (seven).** `scripts/engine/combat/threshold-engine.js`, `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/unarmed-attack-helper.js`, `scripts/engine/combat/dual-wield-combat-shape-resolver.js`, `scripts/items/weapon-branch-resolver.js`, `scripts/combat/utils/combat-utils.js`. Each exception carries `previousSha256` (baseline).
 
 **Evidence.** `tests/droid-size-amend-c-size-readers.test.mjs` (7 cases; all fail on main). No FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-35 — Aid Another, attack-roll side, declared context (character recipient only; DRAFT PR, review and label NOT applied)
+
+**Authority.** Project owner rulings of 2026-12-30 recorded in the AMEND-35 draft (`docs/audits/post-1294/wave20/amendment-35-aid-another-attack-side-DRAFT.md`, "Owner decisions of 2026-12-30") and the register ruling AID-ATTACK-RQ-001 (`docs/audits/swse-rules-decisions-pending.md`). Scope is the narrow character attack-side declared-aid input. The vehicle-gunner recipient (`scripts/combat/rolls/attacks.js`) is a separate follow-up and is not touched. Code-owner review and the governance label are applied separately by the owner; none is claimed here.
+
+**Protected file changed (one).** `scripts/engine/combat/combat-roll-math.js` (exception carries `previousSha256` and `previousApprovalRef` P5C-RATCHET-AMEND-01). `resolveAttackBonus` adds declared Aid Another contributions to the existing typed pool (one `ModifierUtils.resolveStacking` pass; no second stacking engine):
+- `aidedByAlly` (same name and parsing as the Skill Engine consumer): ONE untyped +2 per recipient roll (`SkillFeatResolver.AID_ANOTHER_BASE_BONUS`, single amount source). Repeats, `workflowContext` copies and an upstream `aid-another` contribution count once.
+- `aidAnotherSimultaneousFireAiders` (integer count): published exception, Scavenger's Guide to Droids HKB-3 "Simultaneous Fire" (multiple HKB-3 droids using Aid Another stack their attack bonuses): one +2 per declared HKB-3 aider; it replaces, never adds to, the ordinary single aid.
+- `aidAnotherInterference`: one untyped -2 on the interfered attacker's roll.
+- Provenance: `player-declared` by default; `gm-confirmed` only when `game.user.isGM` is true (a caller-supplied source or `isGM` option never elevates; a rejected request is recorded as `player-declared`). The result exposes `declaredAid` (id, value, aidSource). Nothing claims the aid was verified.
+
+**Not done (recorded gaps, not claimed).**
+- The sheet `aidAnother` action handler (replaces `routeLegacy`) depends on AMEND-29 outcome statuses and is not part of this change; the action stays refused as before. The old `aid-another-action-adapter.js` stays unregistered and unedited.
+- HKB-3 Simultaneous Fire's damage rider (+1 die per 5 points over Reflex Defense, applied once) is damage-side and not implemented here. Whether the table's actors are HKB-3 droids is declared, not verified.
+- Talents that modify an aid value (for example Suppression -5 instead of -2, Coordinate) exist only as descriptive text in `data/talent-granted-abilities.json` / `talents.fixed.json`, not as canonical modifier data; feats/talents work is paused, so no talent integration was added. Integration need recorded.
+- Attack dialog toggles that fill these inputs are an interface need for the UI refactor.
+
+**Evidence.** `tests/aid-another-attack-declared-input.test.mjs` (14 contracts fail on main code). OFFLINE VERIFIED, LIVE VALIDATION PENDING. No FOUNDRY_TESTED claim.

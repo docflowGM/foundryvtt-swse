@@ -44,6 +44,7 @@ import { replaceBaseDieSize, evaluateConditionalDamage } from "/systems/foundryv
 import { normalizeRangeBand, canonicalDamageRangePenalty } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/canonical-range.js";
 import { ImplantEffectRules } from "/systems/foundryvtt-swse/scripts/engine/implants/ImplantEffectRules.js";
 import { ScopedCombatFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feat/scoped-combat-feat-resolver.js";
+import { SkillFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-feat-resolver.js";
 import { resolveArmorUsageEffects } from "/systems/foundryvtt-swse/scripts/engine/effects/armor-usage-resolver.js";
 import { ResolutionContext } from "/systems/foundryvtt-swse/scripts/engine/resolution/resolution-context.js";
 import { RULES } from "/systems/foundryvtt-swse/scripts/engine/execution/rules/rule-enum.js";
@@ -317,6 +318,52 @@ function rapidAlchemyDamageBonusInternal(actor, weapon) {
   return weaponMatchesId(weapon, state.weaponId) ? Number(state.damageBonus ?? 5) || 5 : 0;
 }
 
+// P5C-RATCHET-AMEND-35: Aid Another, attack-roll side, DECLARED CONTEXT. The table declares that this attack roll was aided by an ally
+// (`aidedByAlly`, same name and parsing as the Skill Engine consumer) or that the opponent was interfered with (`aidAnotherInterference`).
+// Core Rulebook, Aid Another: a successful aid attack gives a single ally +2 on its attack roll; a successful interference gives the opponent
+// -2 on its next attack roll; no bonus type is printed (untyped, as the skill side). Owner ruling 2026-12-30 (AID-ATTACK-RQ-001): ordinary
+// Aid Another is ONE +2 aid bonus per recipient roll; several helpers do not stack. Published exception modeled: Scavenger's Guide to Droids,
+// HKB-3 Hunter-Killer Droid "Simultaneous Fire" (multiple HKB-3 droids using Aid Another stack their attack bonuses), declared as
+// `aidAnotherSimultaneousFireAiders` (a count of HKB-3 aiders). Talent riders that change an aid value are NOT encoded (recorded gap).
+// Nothing here verifies that assistance was possible or that the aid roll succeeded; the GM may overrule. Provenance is `player-declared`,
+// or `gm-confirmed` only when the acting user really is a GM (a caller-supplied source string alone never elevates). No cross-actor writes.
+const AID_DECLARED_SOURCES = ['player-declared', 'gm-confirmed'];
+function isDeclaredTrue(v) { return v === true || v === 'true' || v === 1 || v === '1'; }
+function readAidDeclaration(context = {}, key) {
+  return context?.[key] ?? context?.workflowContext?.[key];
+}
+export function resolveDeclaredAidContributions(context = {}, existingContributions = []) {
+  const wanted = (readAidDeclaration(context, 'aidAnotherSource') ?? 'player-declared');
+  let aidSource = AID_DECLARED_SOURCES.includes(wanted) ? wanted : 'player-declared';
+  if (aidSource === 'gm-confirmed' && globalThis.game?.user?.isGM !== true) aidSource = 'player-declared';
+  const already = (test) => (Array.isArray(existingContributions) ? existingContributions : [])
+    .some(c => typeof c?.id === 'string' && test(c.id));
+  const entry = (id, value, name, description) => ({
+    id, sourceId: 'aid-another', source: 'aid-another', sourceName: name, type: 'untyped', value,
+    target: 'global.attack', enabled: true, aidSource, description
+  });
+  const out = [];
+  const perAid = SkillFeatResolver.AID_ANOTHER_BASE_BONUS;
+  const sfRaw = Number(readAidDeclaration(context, 'aidAnotherSimultaneousFireAiders'));
+  const sfCount = Number.isInteger(sfRaw) && sfRaw >= 1 ? sfRaw : 0;
+  if (!already(id => id === 'aid-another' || id.startsWith('aid-another-simultaneous-fire'))) {
+    if (sfCount >= 1) {
+      for (let i = 1; i <= sfCount; i++) {
+        out.push(entry(`aid-another-simultaneous-fire-${i}`, perAid, 'Aid Another (HKB-3 Simultaneous Fire)',
+          `Aid Another: +${perAid} (${aidSource}: HKB-3 Simultaneous Fire aider ${i}; published exception, attack bonuses stack)`));
+      }
+    } else if (isDeclaredTrue(readAidDeclaration(context, 'aidedByAlly'))) {
+      out.push(entry('aid-another', perAid, 'Aid Another',
+        `Aid Another: +${perAid} (${aidSource}: this attack roll was aided by an ally; one aid bonus per roll; the GM may overrule)`));
+    }
+  }
+  if (!already(id => id === 'aid-another-interference') && isDeclaredTrue(readAidDeclaration(context, 'aidAnotherInterference'))) {
+    out.push(entry('aid-another-interference', -perAid, 'Aid Another (interference)',
+      `Aid Another: -${perAid} (${aidSource}: this attacker was interfered with by an opponent's aid attack; the GM may overrule)`));
+  }
+  return out;
+}
+
 function forceItemState(weapon) {
   return weapon?.getFlag?.('foundryvtt-swse', 'forceItem') ?? weapon?.flags?.['foundryvtt-swse']?.forceItem ?? null;
 }
@@ -584,7 +631,12 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
     actor, { context: buildEffectIntentRollContext(weapon, context, { rollType: 'attack' }), includeBroad: true }
   );
   const situationalContributions = Array.isArray(context.situationalContributions) ? context.situationalContributions : [];
-  const typedCombatOptionContributions = Array.isArray(attackOptionModifiers.attackContributions) ? attackOptionModifiers.attackContributions : [];
+  // AMEND-35: declared Aid Another joins the combat-option contributions, so it resolves in the SAME typed pool and pass.
+  const declaredAidContributions = resolveDeclaredAidContributions(context, situationalContributions);
+  const typedCombatOptionContributions = [
+    ...(Array.isArray(attackOptionModifiers.attackContributions) ? attackOptionModifiers.attackContributions : []),
+    ...declaredAidContributions
+  ];
   // Math Integrity Freeze, Attack Bonus round 6: the SAME target resolver
   // the rest of this file already exports (getTargetActorFromOptions) is
   // reused here -- not a second target resolver -- so a CONDITIONAL_ATTACK
@@ -701,7 +753,10 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
   // into Gunner BAB + Vehicle INT — preserved verbatim so that contract is
   // unaffected by this branch no longer being an unconditional early return.
   const flags = isStockDroidFlat ? { stockDroidFlat: true } : (isNpcFlat ? { npcFlat: true } : {});
-  return { total, components, flags, typedModifierLedger, weaponRuntime: summarizeAttackRuntime(weaponRuntime, canonicalProficiency) };
+  // AMEND-35: declared Aid Another provenance (the ledger keeps the description, not the `aidSource` field), so a card or preview can say
+  // the aid was declared, never verified. Empty when nothing was declared.
+  const declaredAid = declaredAidContributions.map(c => ({ id: c.id, value: c.value, aidSource: c.aidSource }));
+  return { total, components, flags, typedModifierLedger, declaredAid, weaponRuntime: summarizeAttackRuntime(weaponRuntime, canonicalProficiency) };
 }
 
 // PHASE — Stock-Droid Damage Contract. The damage-side counterpart to the
