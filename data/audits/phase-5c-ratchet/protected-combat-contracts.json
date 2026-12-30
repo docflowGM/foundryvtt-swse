@@ -102,12 +102,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-roll-math.js",
-      "sha256": "55fdf0a7e4b51d0a0e020d55d5e35b2651dde2fabc9c42262ec73b3777798376",
-      "approvalRef": "P5C-RATCHET-AMEND-38",
-      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
-      "reason": "getFlankingPrevention() reads RULES.CANNOT_BE_FLANKED from the canonical rule snapshot; resolveAttackBonus() withholds FLANKING-typed situational contributions for a protected defender and records them in the ledger as suppressed. No other attack arithmetic changes.",
-      "previousSha256": "25ac32ede88795e46834b38d0c11fdc4e5acb143cfa0c5045d10403c62dee86b",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
+      "sha256": "3f221e5f00b918c95e7102fdb5d2af2fa14b1e1fe72d399f55bfb3205aa21b24",
+      "approvalRef": "P5C-RATCHET-AMEND-37",
+      "approvedBy": "project owner (flanking decisions 1-3 and GM-declaration confirmation approved 2026-12-30; code-owner review and label pending)",
+      "reason": "resolveAttackBonus() asks the resolver per attack: a declared FLANKING contribution applies only when CONFIRMED; otherwise it is withheld and ledgered with the reason, and the state is returned in flags.flanking. Replaces AMEND-38 prevention-only filter.",
+      "previousSha256": "55fdf0a7e4b51d0a0e020d55d5e35b2651dde2fabc9c42262ec73b3777798376",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-38"
     },
     {
       "path": "scripts/engine/combat/damage-packet-builder.js",
@@ -171,12 +171,12 @@
     },
     {
       "path": "scripts/rolls/roll-config.js",
-      "sha256": "a296674e9ae9fae2c9980ca0e3b7ac7f9b22da1f66b7173b4fd21eb26341f9ab",
-      "approvalRef": "P5C-RATCHET-AMEND-38",
-      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
-      "reason": "Attack dialog preview only: deriveAttackModalState marks contexts.flankingPrevented for a protected selected target and the Flanking control says no flanking bonus will apply. No number is computed in the dialog.",
-      "previousSha256": "76df76716c0ce0517885acc670b63f22d8b8dda61a01d0033b0675ddb52199b8",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-22"
+      "sha256": "8264650bd09fbcb810b3b137fa82538f88e8ffe25fbcfd40af788c473bf91472",
+      "approvalRef": "P5C-RATCHET-AMEND-37",
+      "approvedBy": "project owner (flanking decisions 1-3 and GM-declaration confirmation approved 2026-12-30; code-owner review and label pending)",
+      "reason": "Preview only: the Flanking control text states prevented, awaiting GM confirmation or GM-confirmed, from the same resolver. No number computed in the dialog; contexts shape unchanged (non-enumerable metadata).",
+      "previousSha256": "a296674e9ae9fae2c9980ca0e3b7ac7f9b22da1f66b7173b4fd21eb26341f9ab",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-38"
     },
     {
       "path": "scripts/rolls/skills-reference.js",
@@ -229,12 +229,12 @@
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad",
-      "approvalRef": "P5C-RATCHET-AMEND-21",
-      "approvedBy": "project owner clarified no spatial enforcement; this draft also threads existing option cover suppression through the shared defense authority",
-      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged. Command Cover uses only explicitly declared ally count, no canvas geometry. Combat status stores the declaration and roll time reads it for numeric bonus. The attack resolver now receives CombatOptionResolver's resolved suppresses.coverBonus/suppresses.cover flags, so numerical cover suppression is effective without losing prone, Dodge or related defenses.",
-      "previousSha256": "653b886a105677da937694259757c5d572d6b00dacd0712b31256c5a1ae60eed",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-21 (draft enforcing Total Cover)"
+      "sha256": "c0ce4756e45658a9d7bb4fbc5121315720a55427d6fa9122e9edd1bb0f662b31",
+      "approvalRef": "P5C-RATCHET-AMEND-37",
+      "approvedBy": "project owner (flanking decisions 1-3 and GM-declaration confirmation approved 2026-12-30; code-owner review and label pending)",
+      "reason": "A vehicle or starship attack drops FLANKING situational contributions (character-scale melee condition only).",
+      "previousSha256": "b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-21"
     },
     {
       "path": "scripts/engine/combat/dodge-designation.js",
@@ -246,10 +246,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-option-resolver.js",
-      "sha256": "d600c86a8a2bde22923e9bf412c22724204113bf87df3059eaf687694e20c987",
-      "approvalRef": "P5C-RATCHET-AMEND-11",
-      "approvedBy": "project owner (weapon-proficiency gate authorization 2026-12-14, Sport Hunter / F08-PRQ-001)",
-      "reason": "Declarative gate requiresProficientWeapon consumed by ruleAppliesToWeapon (optional trailing actor argument, passed at all 14 call sites) and optionAllowedForWeapon, through the one shared predicate. Rules without the field are unchanged."
+      "sha256": "71b8a17d2a7a5c92bcf182b6053ef260d906223d0fe1db2e107f15fd145d33cf",
+      "approvalRef": "P5C-RATCHET-AMEND-37",
+      "approvedBy": "project owner (flanking decisions 1-3 and GM-declaration confirmation approved 2026-12-30; code-owner review and label pending)",
+      "reason": "resolveFlankingState(): one pure resolver of a single attack's flanking state (not declared, ineligible, prevented, confirmed by an authenticated GM user, awaiting GM with no confirmation path). Imports ResolutionContext and RULES only; no attack arithmetic changes.",
+      "previousSha256": "d600c86a8a2bde22923e9bf412c22724204113bf87df3059eaf687694e20c987",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-11"
     },
     {
       "path": "scripts/engine/combat/weapon-target-gate-classifiers.js",

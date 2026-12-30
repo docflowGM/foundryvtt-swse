@@ -34,6 +34,7 @@ const watchBeast = byName(readPack('beasts'), 'Watch-Beast');
 const uncannyII = byName(readPack('talents'), 'Uncanny Dodge II');
 const ordinaryBeast = readPack('beasts').find((r) => r.name !== 'Watch-Beast');
 
+game.user.isGM = true; // flanking contributes only when an authenticated GM user confirms it (AMEND-37); prevention is tested on top of that
 let step = 0;
 const ok = (label) => { step += 1; console.log(`  [${step}] ${label} OK`); };
 
@@ -92,10 +93,10 @@ ok('unknown, parameterised and malformed published-rule entries are ignored');
 // Preview: the dialog says why, and adds no number.
 const state = deriveAttackModalState(attacker, weapon, { attackType: 'melee', target: beastActor });
 assert.equal(state.contexts.flanking, true);
-assert.equal(state.contexts.flankingPrevented, true);
+assert.equal(state.contexts.flankingState, 'PREVENTED');
 assert.match(contextControlsHtml(state.contexts, attacker, {}), /cannot be flanked/i);
 const plainState = deriveAttackModalState(attacker, weapon, { attackType: 'melee', target: plain });
-assert.equal(plainState.contexts.flankingPrevented, undefined);
+assert.notEqual(plainState.contexts.flankingState, 'PREVENTED');
 assert.doesNotMatch(contextControlsHtml(plainState.contexts, attacker, {}), /cannot be flanked/i);
 ok('pre-roll preview names the protection for a protected target and is unchanged for others');
 

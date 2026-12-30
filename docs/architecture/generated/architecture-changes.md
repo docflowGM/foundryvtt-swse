@@ -1,29 +1,53 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `3b31544f6a4897e9…` → `56e8ac611f854695…`
+Previous source tree `56e8ac611f854695…` → `f2e029eac32938a1…`
 
 | Change | Count |
 |---|---:|
-| Files added | 0 |
+| Files added | 1 |
 | Files removed | 0 |
-| Files modified | 4 |
+| Files modified | 9 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 1 / 1 |
+| Dependency edges added / removed | 20 / 0 |
 | Doctor findings new / resolved | 0 / 0 |
+
+## Files added
+
+- `tests/flanking-declaration-confirmation.test.mjs`
 
 ## Files modified
 
+- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
 - `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
-- `packs/heroic.db`
-- `packs/npc.db`
+- `scripts/combat/rolls/attacks.js`
+- `scripts/engine/combat/combat-option-resolver.js`
+- `scripts/engine/combat/combat-roll-math.js`
+- `scripts/rolls/roll-config.js`
+- `tests/attack-bonus-math-integrity.test.mjs`
 - `tests/flanking-prevention-published-creatures.test.mjs`
+- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
 
 ## Dependency edges added
 
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> packs/heroic.db [source-string-reference]`
-
-## Dependency edges removed
-
-- `tests/talent-phase-3d-applicator.test.mjs -> packs/heroic.db [source-string-reference]`
+- `scripts/engine/combat/combat-option-resolver.js -> scripts/engine/execution/rules/rule-enum.js [import:static]`
+- `scripts/engine/combat/combat-option-resolver.js -> scripts/engine/resolution/resolution-context.js [import:static]`
+- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/abilities/passive/published-rule-passive-adapter.js [import:dynamic]`
+- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/abilities/passive/published-rule-passive-adapter.js [test-import]`
+- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/combat/combat-option-resolver.js [import:dynamic]`
+- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/combat/combat-option-resolver.js [test-import]`
+- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/combat/combat-roll-math.js [import:dynamic]`
+- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/combat/combat-roll-math.js [test-import]`
+- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/effects/modifiers/ModifierTypes.js [import:dynamic]`
+- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/effects/modifiers/ModifierTypes.js [test-import]`
+- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/execution/rules/rule-collector.js [import:dynamic]`
+- `tests/flanking-declaration-confirmation.test.mjs -> scripts/engine/execution/rules/rule-collector.js [test-import]`
+- `tests/flanking-declaration-confirmation.test.mjs -> scripts/rolls/roll-config.js [import:dynamic]`
+- `tests/flanking-declaration-confirmation.test.mjs -> scripts/rolls/roll-config.js [test-import]`
+- `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [import:dynamic]`
+- `tests/flanking-declaration-confirmation.test.mjs -> tests/helpers/ready-weapon-fixture.mjs [test-import]`
 

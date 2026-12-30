@@ -639,3 +639,19 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 **Not changed.** The live +2 still comes from the manual Flanking checkbox; confirmation, declaration sources and benefit-negation (Watch Your Back, FLANK-RQ-002) stay with AMEND-37. Talents that depend on a successful flank are not implemented (paused), so there is nothing of theirs to suppress yet.
 
 **Evidence.** `tests/flanking-prevention-published-creatures.test.mjs` (6 cases, real pack records, real attack resolution; the first protected-defender assertion fails on main). OFFLINE VERIFIED, LIVE VALIDATION PENDING. Open: whether stock actors materialised in Foundry keep `flags.foundryvtt-swse.publishedRules` (static trace says flags are kept, as `beastData` is; runtime probe needed).
+
+## Certification amendment P5C-RATCHET-AMEND-37 — flanking is resolved per attack; a declaration counts only when an authenticated GM confirms it (SLICE 1, APPROVED TO IMPLEMENT, 2026-12-30)
+
+**Authority.** The project owner ruled on 2026-12-29/30: declared-only flanking (no token geometry); GM confirmation before an unverified declaration contributes; an authenticated GM declaration is itself confirmation; the published +2 melee flanking is independent of the optional house rule. Draft and design: `docs/audits/post-1294/amendment-flanking-DRAFT.md`, `flanking-authority-design.md` (PR 1345). Stacked on AMEND-38. Code-owner review and label still owed.
+
+**Protected files changed (four).**
+- `scripts/engine/combat/combat-option-resolver.js`: `resolveFlankingState()`, one pure resolver. Order: declared, eligible (melee, character scale), defender protection, confirmation. A GM confirmation never overrides a cannot-be-flanked defender.
+- `scripts/engine/combat/combat-roll-math.js`: `resolveAttackBonus()` consults the resolver per attack; only a CONFIRMED declaration contributes; a withheld one stays in the ledger with its reason; `flags.flanking` carries state and source (`gm-confirmed` or `player-declared`).
+- `scripts/rolls/roll-config.js`: preview text only. No number is computed in the dialog.
+- `scripts/combat/rolls/attacks.js`: vehicle and starship attacks drop FLANKING contributions.
+
+**Behavior change.** A player's flanking declaration yields no +2 until an authenticated confirmation path exists (WP-41, not built here); the attack itself still resolves normally and the dialog says why. An authenticated GM user's declaration gives +2 with source `gm-confirmed`.
+
+**Not in this slice.** Declaration provenance beyond the two sources, the confirmation route, benefit negation (Watch Your Back, FLANK-RQ-002), damage-side and talent contributions (FLANK-RQ-001/003/004 and the feat/talent pause), retirement of the unreachable flanking code, defender-side "is flanked" facts.
+
+**Evidence.** `tests/flanking-declaration-confirmation.test.mjs` (9 cases; the player-declaration case fails on AMEND-38). `attack-bonus-math-integrity` updated: its flanking block now runs as a GM user. OFFLINE VERIFIED, LIVE VALIDATION PENDING.
