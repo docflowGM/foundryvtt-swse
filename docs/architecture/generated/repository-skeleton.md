@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `ed58703a684f0f319e8d0d4f53a0a1d9bf0ff49d0e1e9309a2e47529de543f7d`
-- Tracked files: **9075**; directories: **696**; graph nodes: **8844**; graph edges: **32500**
+- Source tree digest: `5d2351aa07d06afa9630c469181d120334e62289859a1e74fae06553fed8dda5`
+- Tracked files: **9077**; directories: **696**; graph nodes: **8846**; graph edges: **32520**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -11,7 +11,7 @@
 |---|---:|
 | `scripts` | 2290 |
 | `docs` | 1763 |
-| `tests` | 1455 |
+| `tests` | 1456 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 628 |
@@ -23,7 +23,7 @@
 | `(root)` | 13 |
 | `build` | 12 |
 | `helpers` | 11 |
-| `.github` | 8 |
+| `.github` | 9 |
 | `schemas` | 4 |
 | `Config` | 2 |
 | `design-docs` | 1 |
@@ -40,7 +40,7 @@
 | droids | 481 |
 | talents | 467 |
 | ui-shell | 452 |
-| equipment | 400 |
+| equipment | 401 |
 | force | 357 |
 | npc-followers | 356 |
 | dev-tooling | 323 |
@@ -67,15 +67,15 @@
 | migration | 32 |
 | localization | 25 |
 | chat | 23 |
-| repo-config | 18 |
+| repo-config | 19 |
 | compat-patches | 16 |
 | settings-config | 12 |
 
 ## Directory tree (depth ≤ 3, file counts include subdirectories)
 
 ```
-.github/  (8)
-  workflows/  (7)
+.github/  (9)
+  workflows/  (8)
 Config/  (2)
 assets/  (929)
   backgrounds/  (1)
@@ -471,7 +471,7 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1455)
+tests/  (1456)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
