@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `d88a8faaa24a374abee40e4412c9e6e1de92efbc97e3ebae59671950b4d150b2`
-- Tracked files: **9066**; directories: **694**; graph nodes: **8835**; graph edges: **32482**
+- Source tree digest: `cf42b7db4cb431f4accb5791853a386ab0dc18a7081d35e83faa8661c03340ed`
+- Tracked files: **9071**; directories: **694**; graph nodes: **8840**; graph edges: **32520**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2292 |
+| `scripts` | 2293 |
 | `docs` | 1756 |
-| `tests` | 1450 |
+| `tests` | 1454 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -32,7 +32,7 @@
 
 | Domain | Files |
 |---|---:|
-| vehicles | 790 |
+| vehicles | 791 |
 | feats | 789 |
 | progression | 617 |
 | mentor-suggestion | 561 |
@@ -48,16 +48,16 @@
 | not-in-census | 231 |
 | actor-core | 229 |
 | galactic-profiles | 212 |
-| store-economy | 204 |
+| store-economy | 205 |
 | documentation | 193 |
 | games | 186 |
 | customization | 181 |
-| skills | 142 |
+| skills | 143 |
 | classes | 133 |
 | abilities-effects | 131 |
 | infrastructure | 120 |
 | assets | 110 |
-| holonet | 95 |
+| holonet | 96 |
 | governance | 93 |
 | testing | 79 |
 | compendium-packs | 77 |
@@ -66,7 +66,7 @@
 | rolls | 49 |
 | migration | 32 |
 | localization | 25 |
-| chat | 23 |
+| chat | 24 |
 | repo-config | 18 |
 | compat-patches | 16 |
 | settings-config | 12 |
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2292)
+scripts/  (2293)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -260,7 +260,7 @@ scripts/  (2292)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (883)
+  engine/  (884)
     HP/  (3)
     abilities/  (37)
     actions/  (6)
@@ -311,7 +311,7 @@ scripts/  (2292)
     system/  (1)
     talent/  (17)
     upgrades/  (2)
-    vehicles/  (18)
+    vehicles/  (19)
     visuals/  (1)
   export/  (3)
   games/  (42)
@@ -469,7 +469,7 @@ templates/  (516)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1450)
+tests/  (1454)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
