@@ -5238,7 +5238,13 @@ export class HolonetMessengerService {
     if (!requesterIsGm) return false;
 
     if (recipientId === PARTY_FUND_RECIPIENT_ID) {
-      if (settlementChainSettingOn()) return this._refuseChainedPartyFundPayout(thread);
+      if (settlementChainSettingOn()) {
+        const line = await this._chainedPartyFundLine(thread, payoutOccurrenceId, value, { requesterId, kind: 'party-fund-payout' });
+        if (!line.success) { ui.notifications?.warn?.(`Party Fund payout not applied: ${line.error}`); return false; }
+        await this._markPayoutOccurrenceSettled(thread, payoutOccurrenceId);
+        await this._publishSystemMessage(thread, `Party Fund received ${formatCredits(value)} from Job Board. New balance: ${formatCredits(line.after)}.`, { eventType: 'party-fund-credit', amount: value, requesterId, senderRecipientId });
+        return true;
+      }
       const before = getPartyFundBalance();
       const atomic = await this._executeAtomicJobRewardSettlement({
         thread,
@@ -5266,7 +5272,6 @@ export class HolonetMessengerService {
       playerAmount = value - fundAmount;
     }
 
-    if (settlementChainSettingOn() && fundAmount > 0) return this._refuseChainedPartyFundPayout(thread);
     const fundBefore = getPartyFundBalance();
     const atomic = await this._executeAtomicJobRewardSettlement({
       thread,
@@ -5274,8 +5279,13 @@ export class HolonetMessengerService {
       context: { rewardType: 'credits', payoutMode: 'actor-with-party-cut', amount: value, playerAmount, fundAmount, targetActorId: targetActor.id, requesterId },
       operation: async () => {
         if (fundAmount > 0) {
-          await setPartyFundBalance(fundBefore + fundAmount);
-          await appendPartyFundLedger({ type: 'job-cut', amount: fundAmount, percent: pct, threadId: thread.id, targetActorId: targetActor.id, requesterId });
+          if (settlementChainSettingOn()) {
+            const line = await this._chainedPartyFundLine(thread, payoutOccurrenceId, fundAmount, { requesterId, kind: 'party-fund-job-cut', targetActorId: targetActor.id });
+            if (!line.success) throw new Error(`Party Fund share not applied: ${line.error}`);
+          } else {
+            await setPartyFundBalance(fundBefore + fundAmount);
+            await appendPartyFundLedger({ type: 'job-cut', amount: fundAmount, percent: pct, threadId: thread.id, targetActorId: targetActor.id, requesterId });
+          }
         }
         if (playerAmount > 0) {
           const credit = await TransactionEngine.executeCreditAdjustment({
@@ -5349,19 +5359,23 @@ export class HolonetMessengerService {
     }
 
     if (perActorAmount <= 0 && fundAmount <= 0) return false;
-    if (settlementChainSettingOn() && fundAmount > 0) return this._refuseChainedPartyFundPayout(thread);
     const actors = actorTargets.map(row => row.actor);
     const atomic = await this._executeAtomicJobRewardSettlement({
       thread,
       actors,
       context: { rewardType: 'credits', payoutMode: mode, amount: value, perActorAmount, fundAmount, recipientCount: actors.length, requesterId },
       operation: async () => {
+        const failedLines = [];
         if (fundAmount > 0) {
-          await setPartyFundBalance(fundBefore + fundAmount);
-          await appendPartyFundLedger({ type: 'job-cut', amount: fundAmount, percent: Math.max(0, Math.min(100, Math.floor(Number(partyFundCutPercent) || 0))), threadId: thread.id, requesterId, payoutMode: mode });
+          if (settlementChainSettingOn()) {
+            const line = await this._chainedPartyFundLine(thread, payoutOccurrenceId, fundAmount, { requesterId, kind: 'party-fund-job-cut' });
+            if (!line.success) failedLines.push(`Party Fund: ${line.error}`);
+          } else {
+            await setPartyFundBalance(fundBefore + fundAmount);
+            await appendPartyFundLedger({ type: 'job-cut', amount: fundAmount, percent: Math.max(0, Math.min(100, Math.floor(Number(partyFundCutPercent) || 0))), threadId: thread.id, requesterId, payoutMode: mode });
+          }
         }
         if (perActorAmount > 0) {
-          const failedLines = [];
           for (const actor of actors) {
             const credit = await TransactionEngine.executeCreditAdjustment({
               actor,
@@ -5376,8 +5390,8 @@ export class HolonetMessengerService {
               failedLines.push(`${actor.name}: ${credit?.error || 'not applied'}`); // chained: every line is independent; keep going so one failure does not strand the rest
             }
           }
-          if (failedLines.length) throw new Error(`not every recipient was paid (${failedLines.join('; ')})`);
         }
+        if (failedLines.length) throw new Error(`not every recipient was paid (${failedLines.join('; ')})`);
         return { success: true, actors: actors.length, perActorAmount, fundAmount };
       }
     });
@@ -5407,12 +5421,16 @@ export class HolonetMessengerService {
     return true;
   }
 
-  /** WP-23: Party Fund is not on the settlement chain yet (keyed entries are a later slice and add no new document write). With the gate on, a payout that touches it is refused whole; nothing is paid. */
-  static async _refuseChainedPartyFundPayout(thread) {
-    const message = 'Payout refused: the settlement test gate is on and the Party Fund is not yet on the settlement chain. Nothing was paid. Pay recipients directly (no Party Fund share) or turn the gate off.';
-    ui.notifications?.warn?.(message);
-    if (thread) await this._publishSystemMessage(thread, message, { eventType: 'job-payout-refused-party-fund' });
-    return false;
+  /** WP-23: a Party Fund credit as one settlement-chain line (an ordinary slot record; the balance is derived from the journal). The line id is stable per payout occurrence, so a retry never pays the fund twice. */
+  static async _chainedPartyFundLine(thread, occurrenceId, amount, { requesterId = null, kind = 'party-fund-line', targetActorId = null } = {}) {
+    const operationId = this._payoutIdempotencyKey(thread, occurrenceId, `party-fund:${kind}`) ?? `holonet-job-payout:${thread?.id ?? 'thread'}:${foundry.utils.randomID(12)}:party-fund:${kind}`;
+    const r = await TransactionEngine.executeSettlementOperation({
+      operationId, actorId: 'party-fund', pool: 'credits', kind: 'DELTA', amount, reason: 'Holonet job Party Fund share', source: 'HolonetMessengerService.partyFundLine',
+      linksTo: { jobId: thread?.id ?? null, kind, targetActorId }, audit: { context: 'holonet-job-payout', requesterId }
+    });
+    if (r?.status === 'APPLIED') return { success: true, after: r.after };
+    if (r?.status === 'DUPLICATE') return { success: true, after: r.result?.after ?? null, duplicate: true };
+    return { success: false, error: r?.error ?? r?.message ?? r?.status ?? 'not applied' };
   }
 
   static _resolveJobActorTargets(thread, recipientIds = []) {
