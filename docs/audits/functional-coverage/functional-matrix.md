@@ -77,7 +77,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
 | CMB-initiative | Roll initiative or Take 10 | Both | Needs tests | 1 | 0 / 4 |  | Not tested |
-| CMB-attack | Attack with a weapon | Both | GM only | 2 | 55 / 29 | FC-002 | Not tested |
+| CMB-attack | Attack with a weapon | Both | GM only | 2 | 55 / 30 | FC-002 | Not tested |
 | CMB-unarmed | Make an unarmed attack | Both | Ready for a live test | 2 | 10 / 2 |  | Not tested |
 | CMB-natural | Attack with a natural weapon | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
 | CMB-full-attack | Make a full attack | Both | GM only | other | 1 / 7 | FC-002 | Not tested |
@@ -90,9 +90,9 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | CMB-stance | Set cover, defensive mode, prone and Cover Allies | Both | Ready for a live test | 5 | 8 / 49 |  | Not tested |
 | CMB-second-wind | Catch a Second Wind and restore it | Both | Ready for a live test | 2 | 2 / 2 |  | Not tested |
 | CMB-reactions | React to an attack | Both | Ready for a live test | other | 4 / 1 |  | Not tested |
-| CMB-grapple | Grab, grapple, pin, trip and crush | Both | Partial | other | 7 / 17 | FC-003 | Not tested |
+| CMB-grapple | Grab, grapple, pin, trip and crush | Both | Partial | other | 7 / 18 | FC-003 | Not tested |
 | CMB-target-effects | Apply an effect or condition to another actor | Both | Partial | other | 1 / 0 | FC-003 | Not tested |
-| CMB-threshold | Damage threshold moves the condition track (automatic) | Both | Ready for a live test | other | 7 / 3 |  | Not tested |
+| CMB-threshold | Damage threshold moves the condition track (automatic) | Both | Ready for a live test | other | 7 / 4 |  | Not tested |
 | CMB-recurring | Recurring damage ticks on the turn (automatic) | Both | Ready for a live test | other | 1 / 1 |  | Not tested |
 | CMB-poison | Poison recurs until treated (automatic) | Both | Partial | other | 5 / 4 | FC-012 | Not tested |
 
@@ -114,7 +114,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
-| SKL-roll | Roll a skill check | Both | Ready for a live test | 1 | 4 / 21 |  | Not tested |
+| SKL-roll | Roll a skill check | Both | Ready for a live test | 1 | 4 / 22 |  | Not tested |
 | SKL-use | Use a trained or special skill use | Both | Ready for a live test | 1 | 6 / 4 |  | Not tested |
 | SKL-browse | Filter, sort, favorite and expand skills | Both | Ready for a live test | 6 | 8 / 49 |  | Not tested |
 | SKL-ability | Change the ability a skill uses | Both | Ready for a live test | 1 | 1 / 0 |  | Not tested |

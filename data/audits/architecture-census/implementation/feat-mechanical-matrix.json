@@ -38324,7 +38324,7 @@
      "feat-f05-followup-manual-closures.test.mjs",
      "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "feat-w4-f05-unreviewed-classification.test.mjs",
-     "skill-quick-skill-encounter-use.test.mjs"
+     "phase-5c-ratchet-protected-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

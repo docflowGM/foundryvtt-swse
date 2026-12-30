@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Dialog cancel spends nothing (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 55 test files run its authority, 29 only read its source |
+| Evidence | Level 3, INTEGRATION. 55 test files run its authority, 30 only read its source |
 | Still open | NPC weapons refused for everyone. |
 | Findings | FC-002, FC-024 |
 
@@ -300,7 +300,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 2, BEHAVIORAL. 7 test files run its authority, 17 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 7 test files run its authority, 18 only read its source |
 | Still open | In a fight Grapple, Escape and Grapple Check stop with an error. Effect on an unowned target refused for players. |
 | Findings | FC-003, FC-086 |
 
@@ -340,7 +340,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 7 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 7 test files run its authority, 4 only read its source |
 | Still open | Live check |
 | Findings | none |
 
