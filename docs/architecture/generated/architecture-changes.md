@@ -1,76 +1,49 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `ddc7d97cbfabaffb…` → `180ac792527c0338…`
+Previous source tree `180ac792527c0338…` → `8f60803080344f68…`
 
 | Change | Count |
 |---|---:|
-| Files added | 3 |
+| Files added | 1 |
 | Files removed | 0 |
-| Files modified | 25 |
+| Files modified | 12 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 15 / 3 |
-| Doctor findings new / resolved | 1 / 0 |
+| Dependency edges added / removed | 13 / 0 |
+| Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `docs/audits/shipyard-retirement-d3-d4-status.md`
-- `scripts/ui/shell/canonical-shipyard-route.js`
-- `tests/shipyard-legacy-retirement-d3.test.mjs`
+- `tests/amend-41-ship-hp-single-source.test.mjs`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `docs/audits/functional-coverage/contextual-entry-point-registry.json`
+- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
 - `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/droids.md`
-- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
-- `docs/audits/functional-coverage/lifecycle-traces/social.md`
-- `docs/audits/functional-coverage/lifecycle-traces/vehicles.md`
-- `docs/audits/functional-coverage/player-journey-registry.json`
-- `docs/audits/h1-module-disposition-review.md`
+- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
+- `docs/audits/shipyard-retirement-d3-d4-status.md`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/applications/vehicle/vehicle-customization-router.js`
-- `scripts/apps/customization/customization-bay-app.js`
-- `scripts/drag-drop/drop-handler.js`
-- `scripts/engine/upgrades/UpgradeService.js`
-- `scripts/engine/vehicles/vehicle-factory.js`
-- `scripts/sheets/v2/vehicle-actor-sheet.js`
-- `scripts/sheets/v2/vehicle-sheet/vehicle-edit-form-contract.js`
-- `scripts/ui/shell/AssetBaySurfaceService.js`
-- `scripts/ui/shell/HomeSurfaceService.js`
-- `scripts/ui/shell/ShellHost.js`
-- `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs`
-- `tests/customization-bay-foundation-contract.test.mjs`
-- `tools/functional-coverage/catalog.mjs`
+- `scripts/engine/combat/starship/enhanced-commander.js`
+- `scripts/engine/combat/threshold-engine.js`
+- `tests/class-force-v2-threshold-cutover.test.mjs`
+- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
 
 ## Dependency edges added
 
-- `scripts/applications/vehicle/vehicle-customization-router.js -> scripts/ui/shell/canonical-shipyard-route.js [import:static]`
-- `scripts/sheets/v2/vehicle-actor-sheet.js -> scripts/ui/shell/canonical-shipyard-route.js [import:static]`
-- `scripts/ui/shell/ShellHost.js -> scripts/ui/shell/canonical-shipyard-route.js [import:static]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/applications/vehicle/vehicle-customization-router.js [import:dynamic]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/applications/vehicle/vehicle-customization-router.js [test-import]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/sheets/v2/vehicle-sheet/vehicle-edit-form-contract.js [import:dynamic]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/sheets/v2/vehicle-sheet/vehicle-edit-form-contract.js [test-import]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/ui/shell/canonical-shipyard-route.js [import:dynamic]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/ui/shell/canonical-shipyard-route.js [test-import]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs [source-string-reference]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs [template-reference]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/shipyard-legacy-retirement-d3.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-
-## Dependency edges removed
-
-- `scripts/applications/vehicle/vehicle-customization-router.js -> scripts/ui/shell/ShellRouter.js [import:static]`
-- `scripts/engine/upgrades/UpgradeService.js -> scripts/engine/customization/vehicle-customization-engine.js [import:static]`
-- `tests/vehicle-universal-phase4e-v2-rendering.test.mjs -> templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs [source-string-reference]`
-
-## New Doctor findings
-
-- `UNUSED_EXPORT_CANDIDATE scripts/ui/shell/canonical-shipyard-route.js`
+- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/shipyard-retirement-d3-d4-status.md [source-string-reference]`
+- `tests/amend-41-ship-hp-single-source.test.mjs -> scripts/chat/swse-chat.js [import:dynamic]`
+- `tests/amend-41-ship-hp-single-source.test.mjs -> scripts/chat/swse-chat.js [test-import]`
+- `tests/amend-41-ship-hp-single-source.test.mjs -> scripts/engine/combat/starship/enhanced-commander.js [import:dynamic]`
+- `tests/amend-41-ship-hp-single-source.test.mjs -> scripts/engine/combat/starship/enhanced-commander.js [test-import]`
+- `tests/amend-41-ship-hp-single-source.test.mjs -> scripts/engine/combat/threshold-engine.js [import:dynamic]`
+- `tests/amend-41-ship-hp-single-source.test.mjs -> scripts/engine/combat/threshold-engine.js [test-import]`
+- `tests/amend-41-ship-hp-single-source.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/amend-41-ship-hp-single-source.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/amend-41-ship-hp-single-source.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/amend-41-ship-hp-single-source.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `tests/amend-41-ship-hp-single-source.test.mjs -> tests/helpers/real-force-point-engine.mjs [import:static]`
+- `tests/amend-41-ship-hp-single-source.test.mjs -> tests/helpers/real-force-point-engine.mjs [test-import]`
 
