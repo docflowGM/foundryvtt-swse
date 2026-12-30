@@ -1,7 +1,7 @@
 import { conditionTrackPenaltyForStep } from '/systems/foundryvtt-swse/scripts/utils/condition-track-penalty.js';
 import { ResolutionContext } from '../../engine/resolution/resolution-context.js';
 import { RULES } from '../../engine/execution/rules/rule-enum.js';
-import { getHalfLevelDamageBonus, isMeleeWeapon as isRawMeleeWeapon, isRangedWeapon as isRawRangedWeapon } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { getHalfLevelDamageBonus, isMeleeWeapon as isRawMeleeWeapon, isRangedWeapon as isRawRangedWeapon, isActorSizeUnresolved } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { isLightWeaponForActor } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
 import { ModifierEngine } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js";
 import { evaluateStatePredicates } from "/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-state.js";
@@ -267,6 +267,10 @@ export function getSizeModifier(size) {
 
 /** Run attack resolution after the attack roll. */
 export function resolveAttackAgainstTarget(attackRoll, target, options = {}) {
+  // P5C-RATCHET-AMEND-36: an unsized character/npc/droid has an INCOMPLETE Reflex Defense; no hit or miss is declared, the GM adjudicates.
+  if (['character', 'npc', 'droid'].includes(target?.type) && isActorSizeUnresolved(target)) {
+    return { hit: null, adjudicated: true, sizeUnresolved: true, reflex: null };
+  }
   const ref = target.system.defenses?.reflex?.total ?? 10;
   const cover = getCoverBonus(options.coverType ?? 'none');
   const finalRef = ref + cover;

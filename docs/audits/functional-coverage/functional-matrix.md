@@ -70,14 +70,14 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | SHT-credits | Adjust credits on the sheet | Both | Ready for a live test | 1 | 29 / 3 |  | Not tested |
 | SHT-settings | Open settings and pick a theme | Player | Needs tests | 4 | 0 / 0 |  | Not tested |
 | SHT-holopad | Use the holopad: home, overlays, drawers, move and resize | Both | Ready for a live test | 12 | 2 / 4 |  | Not tested |
-| SHT-derived | Defenses, hit points and bonuses recalculate (automatic) | Both | Ready for a live test | other | 24 / 19 |  | Not tested |
+| SHT-derived | Defenses, hit points and bonuses recalculate (automatic) | Both | Ready for a live test | other | 24 / 20 |  | Not tested |
 
 ## Combat
 
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
 | CMB-initiative | Roll initiative or Take 10 | Both | Needs tests | 1 | 0 / 4 |  | Not tested |
-| CMB-attack | Attack with a weapon | Both | GM only | 2 | 54 / 29 | FC-002 | Not tested |
+| CMB-attack | Attack with a weapon | Both | GM only | 2 | 55 / 29 | FC-002 | Not tested |
 | CMB-unarmed | Make an unarmed attack | Both | Ready for a live test | 2 | 10 / 2 |  | Not tested |
 | CMB-natural | Attack with a natural weapon | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
 | CMB-full-attack | Make a full attack | Both | GM only | other | 1 / 7 | FC-002 | Not tested |
@@ -90,9 +90,9 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | CMB-stance | Set cover, defensive mode, prone and Cover Allies | Both | Ready for a live test | 5 | 7 / 48 |  | Not tested |
 | CMB-second-wind | Catch a Second Wind and restore it | Both | Ready for a live test | 2 | 1 / 2 |  | Not tested |
 | CMB-reactions | React to an attack | Both | Ready for a live test | other | 4 / 1 |  | Not tested |
-| CMB-grapple | Grab, grapple, pin, trip and crush | Both | Partial | other | 6 / 17 | FC-003 | Not tested |
+| CMB-grapple | Grab, grapple, pin, trip and crush | Both | Partial | other | 7 / 17 | FC-003 | Not tested |
 | CMB-target-effects | Apply an effect or condition to another actor | Both | Partial | other | 1 / 0 | FC-003 | Not tested |
-| CMB-threshold | Damage threshold moves the condition track (automatic) | Both | Ready for a live test | other | 7 / 2 |  | Not tested |
+| CMB-threshold | Damage threshold moves the condition track (automatic) | Both | Ready for a live test | other | 7 / 3 |  | Not tested |
 | CMB-recurring | Recurring damage ticks on the turn (automatic) | Both | Ready for a live test | other | 1 / 1 |  | Not tested |
 | CMB-poison | Poison recurs until treated (automatic) | Both | Partial | other | 5 / 4 | FC-012 | Not tested |
 
@@ -147,7 +147,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | VEH-power | Shields, power and subsystem repair | Both | Needs tests | 4 | 0 / 12 |  | Not tested |
 | VEH-ammo | Buy, grant and configure ammunition and fire mode | Both | Ready for a live test | 12 | 8 / 0 |  | Not tested |
 | VEH-logistics | Track fuel, supplies and occupants | Both | Ready for a live test | 7 | 1 / 2 |  | Not tested |
-| VEH-ordnance | Mines, ion bombs and interdiction | Both | Ready for a live test | 11 | 5 / 2 |  | Not tested |
+| VEH-ordnance | Mines, ion bombs and interdiction | Both | Ready for a live test | 11 | 5 / 3 |  | Not tested |
 | VEH-shipyard | Modify a ship in the shipyard | Both | Ready for a live test | 10 | 2 / 1 |  | Not tested |
 | VEH-edit | Edit a ship's name, hit points and notes | Both | Needs tests | 1 | 0 / 12 | FC-110, FC-111 | Not tested |
 | VEH-import | Import a vehicle stat block | GM | No way in | other | 0 / 8 | FC-018 | Not tested |

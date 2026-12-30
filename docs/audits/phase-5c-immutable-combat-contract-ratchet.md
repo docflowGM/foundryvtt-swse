@@ -621,3 +621,11 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 **Protected files changed (seven).** `scripts/engine/combat/threshold-engine.js`, `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/unarmed-attack-helper.js`, `scripts/engine/combat/dual-wield-combat-shape-resolver.js`, `scripts/items/weapon-branch-resolver.js`, `scripts/combat/utils/combat-utils.js`. Each exception carries `previousSha256` (baseline).
 
 **Evidence.** `tests/droid-size-amend-c-size-readers.test.mjs` (7 cases; all fail on main). No FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-36 — unresolved size is never an invented size term (FC-028/FC-144 part 2, PENDING FINAL REVIEW)
+
+**Authority.** The project owner required the remaining invented size modifiers to be eliminated (2026-12-29). Design route A was selected by the coordinator and may be changed by the owner at review. Text and evidence: `docs/audits/proposed-p5c-ratchet-amendment-36.md`.
+
+**Protected files changed (thirteen).** `combat-stat-rules.js`, `threshold-engine.js`, `grapple-legality-engine.js`, `CombatEngine.js`, `weapon-control-effects.js` (all `scripts/engine/combat/`), `attacks.js`, `enhanced-rolls.js`, `combat-utils.js`, `enhanced-combat-system.js`, `grappling-system.js` (`scripts/combat/`), `scripts/rolls/roll-config.js`, `defense-calculator.js`, `derived-calculator.js` (`scripts/actors/derived/`): sizeUnresolved markers on Reflex, damage threshold and grapple; no defense value (GM adjudication) for an attack against an incomplete Reflex; no Medium reach or Medium default size.
+
+**Evidence.** `tests/droid-size-amend-d-derived-sizes.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED until the follow-up covering `CombatEngine` and the legacy attack paths.
