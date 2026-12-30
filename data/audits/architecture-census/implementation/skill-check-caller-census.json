@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "4f3a52c381aa8cd4a1fdd7731e52ced71aa80cc9",
+ "reachabilityCommit": "bd94a254fc4b753f10f9e16351dbe926afbadcff",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -206,7 +206,7 @@
   },
   {
    "file": "scripts/engine/force/force-executor.js",
-   "line": 285,
+   "line": 286,
    "kind": "rollCoreSkillDomain",
    "enclosing": "_executeForcePowerBase",
    "responsibility": "FORCE_POWER_CHECK",
@@ -219,6 +219,26 @@
    "line": 81,
    "kind": "rollCoreSkillDomain",
    "enclosing": "rollUseTheForce",
+   "responsibility": "FORCE_POWER_CHECK",
+   "domainOwner": "force-executor",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/force/phase6-force-direct-damage.js",
+   "line": 173,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "forcePowerChargeParams",
+   "responsibility": "FORCE_POWER_CHECK",
+   "domainOwner": "force-executor",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/force/phase6-force-direct-damage.js",
+   "line": 208,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "resumeFail",
    "responsibility": "FORCE_POWER_CHECK",
    "domainOwner": "force-executor",
    "moduleReach": "reachable",
@@ -386,7 +406,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 214,
+   "line": 204,
    "kind": "canonicalEntry",
    "enclosing": "rollTalentSkill",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -396,7 +416,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 519,
+   "line": 516,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -406,7 +426,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 520,
+   "line": 517,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -416,7 +436,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 785,
+   "line": 783,
    "kind": "independentD20",
    "enclosing": "promptEmbraceTheDarkSide",
    "responsibility": "SKILL_CHECK_BYPASS",

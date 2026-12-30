@@ -11,7 +11,7 @@ import { isMeleeWeapon as canonicalIsMeleeWeapon } from "/systems/foundryvtt-sws
 import { ConditionTrackFeatActions } from "/systems/foundryvtt-swse/scripts/engine/feats/condition-track-feat-actions.js";
 import { isResponsibleGM } from "/systems/foundryvtt-swse/scripts/utils/responsible-gm.js";
 import { increaseDarkSideScore } from '/systems/foundryvtt-swse/scripts/engine/darkside/dark-side-score-writer.js';
-import { isDamageRefused, DAMAGE_REFUSED_TEXT } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
+import { isDamageRefused, DAMAGE_REFUSED_TEXT, readRefusedOperation, writeRefusedOperation, clearRefusedOperationRecord, markRefusedOperationRefund, clearHeldOperation, CLEARABLE_SITH_KEYS, heldOperationClearButtonHtml } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
 
 const NS = 'foundryvtt-swse';
 
@@ -37,24 +37,14 @@ function encounterId() {
 }
 
 /**
- * Owner transaction policy (2026-12-30), requirements 4 and 5. A refused attempt (damage held for GM adjudication) has its Force Point and
- * action returned, but its dice are NOT: the rolled values stay on the actor as the operation's identity, and a retry in the same encounter
- * reuses them (no fresh roll, no second application). The record is cleared the moment the damage lands; a GM may clear it explicitly.
+ * Owner transaction policy (2026-12-30), requirements 4 and 5, and the owner's pending/terminal ruling. A refused attempt (damage held for GM
+ * adjudication) has its Force Point and action returned, but its dice are NOT: the rolled values stay on the actor as the operation's identity,
+ * and a retry reuses them (no fresh roll, no second application). The record does not expire with the encounter: a PENDING operation keeps its
+ * roll until it lands or a GM clears it. The record is cleared the moment the damage lands. The shared stored-roll helpers live in damage-refusal.js.
  */
-function refusedOpPath(key) { return `refusedOperations.${key}`; }
-function readRefusedOp(actor, key) {
-  const rec = actor?.getFlag?.(NS, refusedOpPath(key)) ?? null;
-  return rec && typeof rec === 'object' && rec.encounterId === encounterId() ? rec : null;
-}
-async function writeRefusedOp(actor, key, record) {
-  const rec = { id: `${actor.id}:${key}:${Date.now()}`, encounterId: encounterId(), createdAt: Date.now(), ...record };
-  await ActorEngine.updateActorFlags(actor, NS, refusedOpPath(key), rec, { recalc: false });
-  return rec;
-}
-async function clearRefusedOp(actor, key) {
-  if (!actor?.getFlag?.(NS, refusedOpPath(key))) return;
-  await ActorEngine.unsetActorFlag(actor, NS, refusedOpPath(key), { recalc: false });
-}
+function readRefusedOp(actor, key) { return readRefusedOperation(actor, key); }
+async function writeRefusedOp(actor, key, record) { return writeRefusedOperation(actor, key, record); }
+async function clearRefusedOp(actor, key) { return clearRefusedOperationRecord(actor, key); }
 /** True only when the ledger shows the receipt rolled back; the result never claims a refund it cannot confirm. */
 function forcePointRefundConfirmed(actor, receipt) {
   const receipts = actor?.getFlag?.(NS, 'forcePointLedger')?.receipts ?? actor?.flags?.[NS]?.forcePointLedger?.receipts ?? [];
@@ -405,20 +395,26 @@ export class SithTalentActions {
       }
       await clearRefusedOp(actor, 'darkHealing');
       const healed = await applyHealing(actor, damage);
-      return postCard(actor, hasTalent(actor, 'Improved Dark Healing') ? 'Improved Dark Healing' : 'Dark Healing', `<p>${esc(actor.name)} drains life from <strong>${esc(target.name)}</strong>.</p><p><strong>Attack:</strong> ${attackTotal ?? '?'} vs Fortitude ${fortitude}; ${hit ? 'hit' : 'miss, half damage due to Improved Dark Healing'}.</p><p><strong>Damage:</strong> ${damage}. <strong>Healing applied:</strong> ${healed} HP.</p>`, { targetActorId: target.id, hit, damage, healed, reusedRoll: !!pending });
+      return postCard(actor, hasTalent(actor, 'Improved Dark Healing') ? 'Improved Dark Healing' : 'Dark Healing', `<p>${esc(actor.name)} drains life from <strong>${esc(target.name)}</strong>.</p><p><strong>Attack:</strong> ${attackTotal ?? '?'} vs Fortitude ${fortitude}; ${hit ? 'hit' : 'miss, half damage due to Improved Dark Healing'}.</p><p><strong>Damage:</strong> ${damage}. <strong>Healing applied:</strong> ${healed} HP.</p>`, { targetActorId: target.id, hit, damage, healed, reusedRoll: !!pending, ...(pending ? { resumedOperationId: pending.id } : {}) });
     });
     if (!refusal) return settled;
     const refunded = forcePointRefundConfirmed(actor, fp.receipt);
-    await postCard(actor, 'Dark Healing', `<p>${esc(actor.name)} attacks <strong>${esc(target.name)}</strong> (attack ${refusal.attackTotal ?? '?'}, ${refusal.damage} Force damage rolled): ${DAMAGE_REFUSED_TEXT}. No Force damage, no healing. ${refundWording(refunded)} The rolled values are kept; a retry reuses them.</p>`, { targetActorId: target.id, hit: refusal.hit, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
+    await markRefusedOperationRefund(actor, 'darkHealing', refusal.rec, { refunded, abilitySourceRef: 'sith:Dark Healing' });
+    await postCard(actor, 'Dark Healing', `<p>${esc(actor.name)} attacks <strong>${esc(target.name)}</strong> (attack ${refusal.attackTotal ?? '?'}, ${refusal.damage} Force damage rolled): ${DAMAGE_REFUSED_TEXT}. No Force damage, no healing. ${refundWording(refunded)} The rolled values are kept; a retry reuses them.</p>${heldOperationClearButtonHtml(actor, 'darkHealing')}`, { targetActorId: target.id, hit: refusal.hit, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
     return { refused: true, adjudicationRequired: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null, targetActorId: target.id, attackTotal: refusal.attackTotal, rolledDamage: refusal.damage };
   }
 
-  /** GM-only: discard an operation held for adjudication (so the actor may make a fresh attempt). Keys: darkHealing, darkHealingField, channelAggression. */
-  static async clearRefusedOperation(actor, key) {
+  /**
+   * GM-only TERMINAL clear of an operation held for adjudication. The cleared roll is recorded (id, reason) and is never reusable. Because the
+   * Force Point was provisionally returned, it is charged again here (spend + finalize); if that cannot be confirmed the operation stays pending.
+   * A later use is a NEW operation (new id, fresh roll) that spends its own Force Point. Keys: darkHealing, darkHealingField, channelAggression.
+   */
+  static async clearRefusedOperation(actor, key, { reason } = {}) {
     if (!game?.user?.isGM) { ui?.notifications?.warn?.('Only a GM may clear an operation held for adjudication.'); return false; }
-    if (!['darkHealing', 'darkHealingField', 'channelAggression'].includes(key)) return false;
-    await clearRefusedOp(actor, key);
-    return true;
+    if (!CLEARABLE_SITH_KEYS.includes(key)) return false;
+    const out = await clearHeldOperation(actor, key, { reason });
+    if (!out.ok) ui?.notifications?.warn?.(`Operation not cleared: ${out.reason}.`);
+    return out.ok;
   }
 
   static async announceImprovedDarkHealing(actor) {
@@ -503,7 +499,8 @@ export class SithTalentActions {
     });
     if (!refusal) return settled;
     const refunded = forcePointRefundConfirmed(actor, fp.receipt);
-    await postCard(actor, 'Dark Healing Field', `<p>${esc(actor.name)}: ${DAMAGE_REFUSED_TEXT} for every target.</p><ul>${refusal.rows.join('')}</ul><p>No use was recorded and no healing was applied. ${refundWording(refunded)} The rolled values are kept; a retry against the same targets reuses them.</p>`, { targetCount: refusal.targetCount, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
+    await markRefusedOperationRefund(actor, 'darkHealingField', refusal.rec, { refunded, abilitySourceRef: 'sith:Dark Healing Field' });
+    await postCard(actor, 'Dark Healing Field', `<p>${esc(actor.name)}: ${DAMAGE_REFUSED_TEXT} for every target.</p><ul>${refusal.rows.join('')}</ul><p>No use was recorded and no healing was applied. ${refundWording(refunded)} The rolled values are kept; a retry against the same targets reuses them.</p>${heldOperationClearButtonHtml(actor, 'darkHealingField')}`, { targetCount: refusal.targetCount, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
     return { refused: true, adjudicationRequired: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null, targetCount: refusal.targetCount };
   }
 
@@ -725,11 +722,12 @@ export class SithTalentActions {
       }
       await clearRefusedOp(actor, 'channelAggression');
       if (roll) await SWSEChat.postRoll({ actor, roll, flavor: 'Channel Aggression — Bonus Damage', context: { category: 'talent', type: 'dark-side-devotee-talent', itemName: 'Channel Aggression', totalLabel: 'Bonus Damage' } });
-      return postCard(actor, 'Channel Aggression', `<p>${esc(actor.name)} spends 1 Force Point as a Free Action after a qualifying successful attack against <strong>${esc(target.name)}</strong>.</p><p><strong>Bonus damage:</strong> ${damage} (${dice}d6), applied as Force damage.</p><p>GM/player must verify the target was flanked or denied Dexterity bonus to Reflex Defense.</p>`, { targetActorId: target.id, damage, dice, forcePointSpent: true, reusedRoll: !!pending });
+      return postCard(actor, 'Channel Aggression', `<p>${esc(actor.name)} spends 1 Force Point as a Free Action after a qualifying successful attack against <strong>${esc(target.name)}</strong>.</p><p><strong>Bonus damage:</strong> ${damage} (${dice}d6), applied as Force damage.</p><p>GM/player must verify the target was flanked or denied Dexterity bonus to Reflex Defense.</p>`, { targetActorId: target.id, damage, dice, forcePointSpent: true, reusedRoll: !!pending, ...(pending ? { resumedOperationId: pending.id } : {}) });
     });
     if (!refusal) return settled;
     const refunded = forcePointRefundConfirmed(actor, fp.receipt);
-    await postCard(actor, 'Channel Aggression', `<p>${esc(actor.name)} rolled ${refusal.damage} bonus damage against <strong>${esc(target.name)}</strong>: ${DAMAGE_REFUSED_TEXT}. ${refundWording(refunded)} The rolled damage is kept; a retry reuses it.</p>`, { targetActorId: target.id, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
+    await markRefusedOperationRefund(actor, 'channelAggression', refusal.rec, { refunded, abilitySourceRef: 'sith:Channel Aggression' });
+    await postCard(actor, 'Channel Aggression', `<p>${esc(actor.name)} rolled ${refusal.damage} bonus damage against <strong>${esc(target.name)}</strong>: ${DAMAGE_REFUSED_TEXT}. ${refundWording(refunded)} The rolled damage is kept; a retry reuses it.</p>${heldOperationClearButtonHtml(actor, 'channelAggression')}`, { targetActorId: target.id, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
     return { refused: true, adjudicationRequired: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null, targetActorId: target.id, rolledDamage: refusal.damage };
   }
 

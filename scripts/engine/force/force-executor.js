@@ -13,6 +13,7 @@
  * Routes all mutations through ActorEngine and SWSEChat.
  */
 
+import { bindHeldOperationClearButtons } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
 import { ForceEngine } from "/systems/foundryvtt-swse/scripts/engine/force/force-engine.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { readBonusPool, bonusPoolUpdate, normalizeBonusEntries, buildBonusPool } from "/systems/foundryvtt-swse/scripts/engine/force/bonus-force-point-pool.js";
@@ -499,6 +500,7 @@ export class ForceExecutor {
         isFumble,
         powerName: power.name,
         forcePowerSpent: forcePointBonus > 0,
+        forcePointReceipt: rollResult.forcePointDetails?.spendReceipt ?? null,
         checkMode,
         take10: isTake10,
         discarded: true,
@@ -1295,6 +1297,7 @@ export function registerForceExecutorChatHooks() {
   Hooks.on('renderChatMessageHTML', (message, html) => {
     const root = html instanceof HTMLElement ? html : html?.[0];
     if (!root) return;
+    bindHeldOperationClearButtons(root);
 
     root.querySelectorAll?.('[data-action="telekinetic-power-repeat"]').forEach(button => {
       if (button.dataset.swseBound === 'true') return;

@@ -6387,3 +6387,43 @@ The owner transaction policy names a "Force power refused because the engine can
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
+
+### FORCE-POWER-REFUSED-USE-001: owner ruling and implementation record (2026-12-30)
+
+Original question preserved above. Owner ruling (2026-12-30): Force Lightning and Force Slam against damage held for GM adjudication return an honest refused result; the Force Point and the suite use are restored without a reroll, under the pending / terminal rules (a PENDING operation keeps its original roll results and identity until adjudicated; a TERMINALLY refused operation cannot exploit provisional refunds). Implemented in the existing executor and settle route (`phase6-force-direct-damage.js` middleware, `force-executor.js` returns the Force Point receipt) using the same stored-roll ledger as the Sith talents (`scripts/utils/damage-refusal.js`). Offline verified, live validation pending. Limitation recorded: the bonus-die Force Point is finalized by RollCore before damage resolves, so its provisional return is a plain `gainForcePoints` of the normal-pool point (confirmed by the resulting total); a spend that included bonus-pool entries is not returned and the result says so.
+
+## PENDING-REFUSED-OPERATION-LIFETIME-001: how long a pending refused operation (stored roll, provisionally refunded Force Point) may remain open (registered 2026-12-30)
+
+| Field | Entry |
+|---|---|
+| Decision ID | PENDING-REFUSED-OPERATION-LIFETIME-001 |
+| Rules domain | Force Points; damage refusal / GM adjudication; encounter timing |
+| Feature | Sith talents (Dark Healing, Dark Healing Field, Channel Aggression), Affliction, Force Lightning, Force Slam |
+| Source | Owner transaction policy and pending / terminal ruling, 2026-12-30 (no printed source) |
+| Evidence (paraphrased) | The ruling says a pending operation keeps its roll and identity until adjudicated. Scoping the held record to the encounter would let it lapse at encounter end, after which a fresh use rolls again while the earlier refusal's Force Point was already returned: a free reroll |
+| Confirmed behavior | Implemented per the ruling as written: a held operation does not expire with the encounter; it ends only when its damage lands or a GM clears it (terminal; the Force Point is charged again at the clear and the clear is recorded with its reason). A different target is blocked while one is held |
+| Unresolved question | Should a held operation lapse at some point other than landing or a GM clear (for example the end of the encounter), and if so what happens to its Force Point and roll? |
+| Options | None recorded from a source |
+| Recommended ruling | None |
+| Implementation impact | None until ruled; as implemented a held operation can outlast the encounter |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
+## FORCE-SLAM-PARTIAL-REFUSAL-001: Force Slam when some targets resolve and some are refused for GM adjudication (registered 2026-12-30)
+
+| Field | Entry |
+|---|---|
+| Decision ID | FORCE-SLAM-PARTIAL-REFUSAL-001 |
+| Rules domain | Force powers; damage refusal / GM adjudication |
+| Feature | Force Slam (`phase6-force-direct-damage.js`) |
+| Source | See DARK-HEALING-FIELD-PARTIAL-REFUSAL-001 and FORCE-POWER-REFUSED-USE-001 |
+| Evidence (paraphrased) | One use affects every creature in the cone with one damage roll |
+| Confirmed behavior | Implemented: if every target is refused the use is restored; if at least one target resolves the use and Force Point stay spent, resolved targets stay resolved, the refused targets are reported with their rolled damage and receive no damage and no Prone |
+| Unresolved question | Does a refused target the GM later resolves (damage and Prone) change the use or the Force Point? No late resolution is automated |
+| Options | None recorded from a source |
+| Recommended ruling | None |
+| Implementation impact | A refused target in a partial use is never rerolled and never automatically retried |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
