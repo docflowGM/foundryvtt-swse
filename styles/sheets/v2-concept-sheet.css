@@ -10427,3 +10427,13 @@ form.swse-character-sheet-form-root .swse-concept-header > .swse-concept-resourc
   cursor: pointer;
 }
 .swse-concept-chip__remove:hover { opacity: 1; }
+
+/* Readability: Summary, Skills, Abilities (feats/talents) and Gear tabs render text ~50% larger.
+   `zoom` scales every px/rem font in these tabs together and reflows to the narrower effective width.
+   Scoped to the tab bodies only; the sidebar, header and Combat/Attributes tabs are unchanged. */
+.swse-character-sheet-form-root .tab[data-tab="overview"] > .swse-concept-dashboard,
+.swse-character-sheet-form-root .tab[data-tab="skills"] > .swse-concept-dashboard,
+.swse-character-sheet-form-root .tab[data-tab="talents"] > .swse-concept-dashboard,
+.swse-character-sheet-form-root .tab[data-tab="gear"] > .swse-concept-dashboard {
+  zoom: 1.5;
+}
