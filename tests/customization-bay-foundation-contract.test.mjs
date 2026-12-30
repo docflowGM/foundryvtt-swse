@@ -285,7 +285,7 @@ const VEHICLE_SYSTEM = 'engine_basic'; // 5000cr, compatible with 'transport'
   let assetMutatedBeforeFailure = false;
   SharedActorEngine.applyMutationPlan = async function persistenceFailsAfterAssetWrite(target, plan, options) {
     const out = await realApply.call(this, target, plan, options);
-    if (target.id === droid.id && plan?.set?.['system.installedSystems']) {
+    if (target.id === droid.id && plan?.set?.['system.==installedSystems']) {
       assetMutatedBeforeFailure = Object.keys(droid.system.installedSystems ?? {}).length > 0;
       throw new Error('Simulated persistence failure after both legs were applied (Correction 8 two-actor rollback regression test)');
     }
