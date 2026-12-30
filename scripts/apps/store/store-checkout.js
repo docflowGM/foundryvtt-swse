@@ -20,6 +20,7 @@ import { buildAcquisitionMarker, publishedUnitCostOf } from "/systems/foundryvtt
 import { beginStoreDroidConstruction } from "/systems/foundryvtt-swse/scripts/engine/store/store-droid-construction.js";
 import { launchNewProgression } from "/systems/foundryvtt-swse/scripts/apps/progression-framework/progression-entry.js";
 import { isStoreItemPurchasable } from "/systems/foundryvtt-swse/scripts/engine/store/policy-service.js";
+import { guardGmQueueWrite } from '/systems/foundryvtt-swse/scripts/engine/requests/gm-queue-write.js';
 
 
 
@@ -827,7 +828,8 @@ async function submitStoreItemApprovalRequest(actor, approvalItems = []) {
 
     const pendingPurchases = SettingsHelper.getArray('pendingCustomPurchases', []);
     pendingPurchases.push(pendingRecord);
-    await SettingsHelper.set('pendingCustomPurchases', pendingPurchases);
+    const written = await guardGmQueueWrite(() => SettingsHelper.set('pendingCustomPurchases', pendingPurchases), 'purchase approval request', { notify: false });
+    if (!written.ok) return { success: false, error: written.message };
     Hooks.callAll?.('swseStoreApprovalRequested', { approval: pendingRecord, actor });
     return { success: true, approval: pendingRecord };
 }
