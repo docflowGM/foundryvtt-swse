@@ -60,7 +60,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 9 test files run its authority, 2 only read its source |
+| Evidence | Level 3, INTEGRATION. 10 test files run its authority, 2 only read its source |
 | Still open | The player cannot apply it. |
 | Findings | none |
 
@@ -340,7 +340,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 2 only read its source |
+| Evidence | Level 3, INTEGRATION. 7 test files run its authority, 2 only read its source |
 | Still open | Live check |
 | Findings | none |
 
