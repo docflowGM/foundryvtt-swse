@@ -2,7 +2,7 @@
   "schema": "swse.architecture-context.publish/1",
   "note": "sourceTreeDigest identifies the tracked source tree this snapshot describes; sourceCommit is informational (commit at generation time) and a later publication commit having a different SHA does not make the snapshot stale.",
   "source": {
-    "commit": "0773edb38becbc82363375a77386f954b4d72cb9",
+    "commit": "7b74fd688632e64043528cc2967190507834537a",
     "treeDigest": "302f0d9f4da3dfde6546d8f64a38b30f9ed04e0cf0aa170caae04e01eecaebc5",
     "areaDigests": {
       "(root)": "3311f685b05b5e1fadd86e96fdc4d8a3f04e9c440f4bee92e053a20170cd0002",
@@ -25,13 +25,13 @@
       "tests": "2159cf212dd9ee68e7e8b2e07651b8313dafbe13b8153d1933d893bba2beb962",
       "tools": "ff2a994554dc445b5ea7542fa748e0767e32fce75d71a282329dd9b6f8687afc"
     },
-    "state": "dirty-working-tree",
+    "state": "committed",
     "untrackedFilesExcluded": 0
   },
   "generatorDigest": "672de4970bb114334bb7dd23724a9d1d48d09a543dc6e612a6cf6877265428d3",
   "censusSchema": "swse.architecture-census.import-graph/1",
   "skeletonSchema": "swse.architecture-context.published-skeleton/1",
-  "generatedAt": "2026-12-30T05:20:43.508Z",
+  "generatedAt": "2026-12-30T05:21:43.074Z",
   "totals": {
     "files": 9044,
     "directories": 694,
@@ -89,8 +89,8 @@
       "sha256": "8ad0f070d97b7343785e1a4773c2fd112f2e7c9827682c4b3f29d1155c126550"
     },
     "architecture-changes.md": {
-      "bytes": 3653,
-      "sha256": "904b9936bd8913d164b9f953f1fd0cb1e1b132f598f4f33d64ec29deaf60e736"
+      "bytes": 399,
+      "sha256": "224172179d33e800797193972e4c990bf9f15d6f18e98010b9d858fab20609e2"
     }
   }
 }
