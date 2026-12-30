@@ -607,15 +607,23 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
   const normalizeAttackModifierTarget = (mod) => (mod && mod.target !== 'global.attack' && ATTACK_TARGET_ALIASES.has(mod.target))
     ? { ...mod, target: 'global.attack' }
     : mod;
-  // A defender with a published CANNOT_BE_FLANKED protection withholds the flanking benefit entirely; a GM or
-  // player declaration of position cannot override it. The withheld contribution stays in the ledger with its reason.
-  const flankingPrevention = getFlankingPrevention(resolvedTargetActor);
-  const preventedFlanking = flankingPrevention.prevented
-    ? situationalContributions.filter((mod) => mod && mod.type === ModifierType.FLANKING)
-    : [];
-  const allowedSituationalContributions = preventedFlanking.length
-    ? situationalContributions.filter((mod) => !preventedFlanking.includes(mod))
-    : situationalContributions;
+  // Flanking is resolved HERE, per attack, by the one resolver (CombatOptionResolver.resolveFlankingState): the dialog only
+  // declares it. A declaration contributes only when CONFIRMED (authenticated GM user); a published CANNOT_BE_FLANKED
+  // defender, a ranged attack or a vehicle attack withholds it. Withheld contributions stay in the ledger with the reason.
+  const flankingDeclarations = situationalContributions.filter((mod) => mod && mod.type === ModifierType.FLANKING);
+  const flankingResolution = flankingDeclarations.length
+    ? CombatOptionResolver.resolveFlankingState({
+        declared: true,
+        attackType: context.attackType ?? null,
+        domain: isVehicleWeapon(weapon) ? 'vehicle' : 'character',
+        targetActor: resolvedTargetActor,
+        user: game.user ?? null
+      })
+    : null;
+  const preventedFlanking = flankingResolution && !flankingResolution.bonusAllowed ? flankingDeclarations : [];
+  const allowedSituationalContributions = flankingResolution && flankingResolution.bonusAllowed
+    ? situationalContributions
+    : (preventedFlanking.length ? situationalContributions.filter((mod) => !preventedFlanking.includes(mod)) : situationalContributions);
   const typedAttackModifierPool = ModifierUtils.filterModifiers(
     [...effectIntentModifiers, ...allowedSituationalContributions, ...typedCombatOptionContributions, ...weaponAttackContributions]
       .map(normalizeAttackModifierTarget),
@@ -640,7 +648,7 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
     ...typedAttackModifierPool
       .filter(mod => !appliedTypedModifiers.includes(mod))
       .map(modifier => ({ modifier, reason: describeStackingSuppression(modifier.type) })),
-    ...preventedFlanking.map(modifier => ({ modifier: normalizeAttackModifierTarget(modifier), reason: 'withheld: the defender cannot be flanked (CANNOT_BE_FLANKED)' }))
+    ...preventedFlanking.map(modifier => ({ modifier: normalizeAttackModifierTarget(modifier), reason: `withheld: ${flankingResolution.reason}` }))
   ];
   const typedModifierLedger = buildModifierLedger(appliedTypedModifiers, suppressedTypedModifiers, 'combat.attack');
 
@@ -724,6 +732,8 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
   // into Gunner BAB + Vehicle INT — preserved verbatim so that contract is
   // unaffected by this branch no longer being an unconditional early return.
   const flags = isStockDroidFlat ? { stockDroidFlat: true } : (isNpcFlat ? { npcFlat: true } : {});
+  // Resolved flanking state of this attack (declaration source and why a bonus was or was not granted), for the ledger and chat card.
+  if (flankingResolution) flags.flanking = { state: flankingResolution.state, source: flankingResolution.source, reason: flankingResolution.reason };
   return { total, components, flags, typedModifierLedger, weaponRuntime: summarizeAttackRuntime(weaponRuntime, canonicalProficiency) };
 }
 
