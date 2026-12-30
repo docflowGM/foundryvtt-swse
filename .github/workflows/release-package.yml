@@ -1,0 +1,118 @@
+name: Package release zip (manual)
+
+# Manual only (Actions > "Package release zip (manual)" > Run workflow). It never runs by itself.
+#
+# What it does: checks out `source_ref` (default: the tag), runs the project's packaging script
+# (scripts/build/package-system.js, which compiles the 68 LevelDB compendiums), runs the pack check
+# (tools/release/verify-installed-packs.mjs) on the finished zip, and uploads it as the workflow artifact.
+# Nothing is attached to a release unless `attach` is ticked. A source zip, or any zip that fails the pack check, is never uploaded.
+# With `attach` ticked the zip is uploaded to the EXISTING release for `tag` as swse.zip; an existing swse.zip is
+# replaced only when `replace_existing` is also ticked, and only after this build passed. Afterwards the public download URL
+# is fetched again and compared byte for byte with the verified zip.
+# It does not create releases or tags, and does not change system.json or main.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag to attach to, e.g. v5.0.1 (system.json version must equal the tag without the v)'
+        required: true
+        type: string
+      source_ref:
+        description: 'Commit, branch or tag to build from. Leave empty to build the tag itself.'
+        required: false
+        default: ''
+        type: string
+      attach:
+        description: 'Upload swse.zip to the release (default off: build and verify only)'
+        required: true
+        default: false
+        type: boolean
+      replace_existing:
+        description: 'Allow replacing an existing swse.zip asset (only with attach)'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-package-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TAG: ${{ inputs.tag }}
+      SOURCE_REF: ${{ inputs.source_ref != '' && inputs.source_ref || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Validate inputs
+        run: |
+          case "$TAG" in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "tag must look like v5.0.1"; exit 1;; esac
+          if [ "${{ inputs.replace_existing }}" = "true" ] && [ "${{ inputs.attach }}" != "true" ]; then
+            echo "replace_existing needs attach"; exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_REF }}
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Record what is being built
+        run: |
+          SHA=$(git rev-parse HEAD)
+          echo "SOURCE_SHA=$SHA" >> "$GITHUB_ENV"
+          echo "Building $SHA from ref '$SOURCE_REF' for release $TAG" | tee -a "$GITHUB_STEP_SUMMARY"
+          VERSION=$(node -p "require('./system.json').version")
+          DOWNLOAD=$(node -p "require('./system.json').download")
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          [ "v$VERSION" = "$TAG" ] || { echo "system.json version $VERSION does not match tag $TAG"; exit 1; }
+          case "$DOWNLOAD" in */releases/download/$TAG/swse.zip) ;; *) echo "system.json download ($DOWNLOAD) does not point at $TAG/swse.zip"; exit 1;; esac
+
+      - name: Build packages and verify packs
+        run: |
+          npm ci --prefix tools/release
+          node scripts/build/package-system.js
+          cp "foundryvtt-swse-$VERSION.zip" swse.zip
+          node tools/release/verify-installed-packs.mjs swse.zip
+          SIZE=$(stat -c %s swse.zip)
+          HASH=$(sha256sum swse.zip | cut -d' ' -f1)
+          echo "ZIP_SHA256=$HASH" >> "$GITHUB_ENV"
+          { echo "Verified swse.zip: $SIZE bytes, SHA-256 $HASH"; echo "Source commit: $SOURCE_SHA"; } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: swse-${{ inputs.tag }}-${{ env.SOURCE_SHA }}
+          path: swse.zip
+          retention-days: 14
+
+      - name: Attach to the release
+        if: ${{ inputs.attach }}
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null || { echo "release $TAG does not exist; this workflow does not create releases"; exit 1; }
+          EXISTING=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[]|select(.name=="swse.zip")]|length')
+          if [ "$EXISTING" != "0" ] && [ "${{ inputs.replace_existing }}" != "true" ]; then
+            echo "swse.zip already exists on $TAG; rerun with replace_existing to replace it"; exit 1
+          fi
+          if [ "${{ inputs.replace_existing }}" = "true" ]; then
+            gh release upload "$TAG" swse.zip --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release upload "$TAG" swse.zip --repo "$GITHUB_REPOSITORY"
+          fi
+
+      - name: Check the public download matches
+        if: ${{ inputs.attach }}
+        run: |
+          curl -fsSL -o public.zip "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/swse.zip"
+          PUB=$(sha256sum public.zip | cut -d' ' -f1)
+          echo "Public download SHA-256 $PUB (built $ZIP_SHA256)" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$PUB" = "$ZIP_SHA256" ] || { echo "public asset differs from the verified build"; exit 1; }
+          node tools/release/verify-installed-packs.mjs public.zip

@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `7d3f8ccaa9441280bb55d47bb42e9a14cb47f87958aad8af20dff68bc8754a8e`
-- Tracked files: **9072**; directories: **695**; graph nodes: **8841**; graph edges: **32473**
+- Source tree digest: `ed58703a684f0f319e8d0d4f53a0a1d9bf0ff49d0e1e9309a2e47529de543f7d`
+- Tracked files: **9075**; directories: **696**; graph nodes: **8844**; graph edges: **32500**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,12 +9,12 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2291 |
-| `docs` | 1760 |
+| `scripts` | 2290 |
+| `docs` | 1763 |
 | `tests` | 1455 |
 | `data` | 1116 |
 | `assets` | 929 |
-| `tools` | 627 |
+| `tools` | 628 |
 | `templates` | 514 |
 | `styles` | 212 |
 | `packs` | 77 |
@@ -39,10 +39,10 @@
 | combat | 493 |
 | droids | 481 |
 | talents | 467 |
-| ui-shell | 454 |
-| equipment | 398 |
+| ui-shell | 452 |
+| equipment | 400 |
 | force | 357 |
-| npc-followers | 352 |
+| npc-followers | 356 |
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
@@ -60,7 +60,7 @@
 | holonet | 98 |
 | governance | 93 |
 | compendium-packs | 77 |
-| testing | 77 |
+| testing | 76 |
 | data-registries | 75 |
 | houserules | 51 |
 | rolls | 49 |
@@ -161,15 +161,16 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1760)
+docs/  (1763)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1485)
+  audits/  (1488)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
     droids/  (119)
     evidence/  (2)
+    fc024-npc-weapon-readiness/  (3)
     force-v2/  (36)
     functional-coverage/  (46)
     galactic-profiles-v3-audit-scripts/  (12)
@@ -205,7 +206,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2291)
+scripts/  (2290)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -367,8 +368,8 @@ scripts/  (2291)
   sentinel/  (1)
   services/  (1)
   settings/  (5)
-  sheets/  (81)
-    v2/  (81)
+  sheets/  (80)
+    v2/  (80)
   species/  (11)
   state/  (1)
   suggestions/  (2)
@@ -480,7 +481,7 @@ tests/  (1455)
   pending-defects/  (7)
     wave20/  (5)
   skill-engine-specs/  (1)
-tools/  (627)
+tools/  (628)
   architecture-census/  (25)
   architecture-context/  (10)
   assets/  (1)
@@ -496,7 +497,7 @@ tools/  (627)
   macros/  (1)
   mentor-survey/  (18)
   migrations/  (2)
-  npc-rebuild/  (1)
+  npc-rebuild/  (2)
   phase-5c-ratchet/  (2)
   playtest-bot/  (32)
     core/  (7)
