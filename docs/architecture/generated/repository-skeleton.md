@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `513761c4422ee02cb0c61857747a285da67c61ad65cdf8a6c2193f48e78f95ba`
-- Tracked files: **9035**; directories: **694**; graph nodes: **8804**; graph edges: **32206**
+- Source tree digest: `8795680e4d8fd8286084f2c9d5706fbd93a19e597e250eeb244f30c7e46cb298`
+- Tracked files: **9039**; directories: **694**; graph nodes: **8808**; graph edges: **32234**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2287 |
+| `scripts` | 2288 |
 | `docs` | 1753 |
-| `tests` | 1427 |
+| `tests` | 1429 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -20,7 +20,7 @@
 | `packs` | 77 |
 | `lang` | 25 |
 | `reference` | 15 |
-| `(root)` | 13 |
+| `(root)` | 14 |
 | `build` | 12 |
 | `helpers` | 11 |
 | `.github` | 8 |
@@ -48,7 +48,7 @@
 | not-in-census | 231 |
 | actor-core | 228 |
 | galactic-profiles | 212 |
-| store-economy | 199 |
+| store-economy | 202 |
 | documentation | 190 |
 | games | 186 |
 | customization | 181 |
@@ -67,7 +67,7 @@
 | migration | 32 |
 | localization | 25 |
 | chat | 23 |
-| repo-config | 18 |
+| repo-config | 19 |
 | compat-patches | 16 |
 | settings-config | 12 |
 
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2287)
+scripts/  (2288)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -260,7 +260,7 @@ scripts/  (2287)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (881)
+  engine/  (882)
     HP/  (3)
     abilities/  (36)
     actions/  (6)
@@ -306,7 +306,7 @@ scripts/  (2287)
     skill-challenges/  (8)
     skills/  (17)
     species/  (5)
-    store/  (29)
+    store/  (30)
     suggestion/  (121)
     system/  (1)
     talent/  (17)
@@ -469,7 +469,7 @@ templates/  (516)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1427)
+tests/  (1429)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
