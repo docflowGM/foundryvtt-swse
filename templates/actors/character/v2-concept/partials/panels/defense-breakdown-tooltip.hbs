@@ -19,7 +19,12 @@
     <span>Armor</span>
     <strong>{{numberFormat defense.armorBonus decimals=0 sign=true}}</strong>
   </div>
-  {{#if defense.sizeModifier}}
+  {{#if defense.sizeUnresolved}}
+    <div class="swse-concept-defense-breakdown__row">
+      <span>Size</span>
+      <strong class="mod--negative">Size Unresolved: not included, total is incomplete</strong>
+    </div>
+  {{else if defense.sizeModifier}}
     <div class="swse-concept-defense-breakdown__row">
       <span>Size</span>
       <strong class="{{defense.sizeModClass}}">{{numberFormat defense.sizeModifier decimals=0 sign=true}}</strong>

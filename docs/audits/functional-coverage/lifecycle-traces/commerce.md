@@ -9,9 +9,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Step | Record |
 |---|---|
 | Who | Player |
-| Way in | `data-action=cmd-store`, `data-action=store-hot-deal-open`, `data-action=store-splash-continue`, `data-action=store-build-from-scratch`, `data-action=store-load-more` and 12 more |
-| Drawn in | `scripts/apps/store/store-splash.js`, `templates/actors/character/v2-concept/partials/frame/header-block.hbs`, `templates/apps/store/store-card-grid.hbs` and 2 more |
-| Handled by | `scripts/apps/store/store-main.js`, `scripts/apps/store/store-splash.js`, `scripts/sheets/v2/actor-sheet-base.js` and 2 more |
+| Way in | `data-action=cmd-store`, `data-action=store-hot-deal-open`, `data-action=store-splash-continue`, `data-action=store-build-from-scratch`, `data-action=store-load-more` and 8 more |
+| Drawn in | `scripts/apps/store/store-splash.js`, `templates/actors/character/v2-concept/partials/frame/header-block.hbs`, `templates/apps/store/store-splash.hbs` and 1 more |
+| Handled by | `scripts/apps/store/store-splash.js`, `scripts/sheets/v2/actor-sheet-base.js`, `scripts/sheets/v2/character-like-sheet.js` and 1 more |
 | Carried out by | `scripts/ui/shell/StoreSurfaceController.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
@@ -29,9 +29,9 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Step | Record |
 |---|---|
 | Who | Player |
-| Way in | `data-action=add-to-cart`, `data-action=detail-add-to-cart`, `data-action=remove-from-cart`, `data-action=remove-cart-row`, `data-action=clear-cart` and 4 more |
-| Drawn in | `templates/apps/store/store-card-grid.hbs`, `templates/shell/partials/surface-store.hbs` |
-| Handled by | `scripts/apps/store/store-main.js`, `scripts/ui/shell/StoreSurfaceController.js` |
+| Way in | `data-action=add-to-cart`, `data-action=detail-add-to-cart`, `data-action=remove-from-cart`, `data-action=clear-cart`, `data-action=return-to-cart` and 2 more |
+| Drawn in | `templates/shell/partials/surface-store.hbs` |
+| Handled by | `scripts/ui/shell/StoreSurfaceController.js` |
 | Carried out by | `scripts/engine/store/transaction-engine.js` |
 | Needs | Not itemised |
 | Changes | Through the listed authority; the changed fields were not itemised |
@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Cancel changed nothing |
 | Second click | A second click did nothing more |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 30 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 33 test files run its authority, 3 only read its source |
 | Still open | Vehicles refused, also for the GM. Droids need Create New Actors. Players cannot buy limited stock. A client lost halfway pays and receives nothing. |
 | Findings | FC-025, FC-027, FC-041, FC-101, FC-102 |
 

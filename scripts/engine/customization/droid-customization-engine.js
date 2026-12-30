@@ -714,10 +714,13 @@ export class DroidCustomizationEngine {
       // both actors' full pre-transaction snapshots — items included — via
       // TransactionEngine's existing rollback, not a second ad hoc mechanism.
       const netCost = Number(preview.preview.netCost) || 0;
+      // FC-135: Foundry MERGES an object update into the stored object, so a smaller ledger leaves every removed key in place and the
+      // postcondition below then reverts the whole transaction. Both records are rebuilt in full above, so they are written with Foundry's
+      // replace key (`==`), the same form the ship services use for their guarded flags.
       const assetMutationPlan = {
         set: {
-          'system.installedSystems': installedSystems,
-          'system.droidSystems': droidSystems
+          'system.==installedSystems': installedSystems,
+          'system.==droidSystems': droidSystems
         }
       };
       if (itemIdsToDelete.length > 0) {

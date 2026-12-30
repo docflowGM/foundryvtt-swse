@@ -1,3 +1,4 @@
+import { isActorSizeUnresolved } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { AUTOFIRE_ATTACK_PENALTY } from "/systems/foundryvtt-swse/scripts/engine/combat/autofire-rules.js";
 import { isVehicleManagedWeaponItem } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-weapon-damage.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -98,10 +99,16 @@ function normalizeDefenseKey(value = 'reflex') {
   return 'reflex';
 }
 
+// P5C-RATCHET-AMEND-36: an unsized character/npc/droid has an INCOMPLETE Reflex Defense; it decides no hit (the GM adjudicates).
+function reflexIncomplete(actor) {
+  return !!actor && ['character', 'npc', 'droid'].includes(actor.type) && isActorSizeUnresolved(actor);
+}
+
 function getDefenseValue(actor, defenseType = 'reflex') {
   if (!actor) return null;
   const key = normalizeDefenseKey(defenseType);
   if (key === 'dc') return null;
+  if (key === 'reflex' && reflexIncomplete(actor)) return null;
   const value = actor.system?.defenses?.[key]?.total
     ?? actor.system?.derived?.defenses?.[key]?.total
     ?? actor.system?.defenses?.[key]?.value
@@ -741,7 +748,7 @@ export class SWSERoll {
 
       if (context.targets && context.targets.length > 0) {
         for (const target of context.targets) {
-          const targetReflex = target.system?.defenses?.reflex?.total ?? 10;
+          const targetReflex = reflexIncomplete(target) ? null : (target.system?.defenses?.reflex?.total ?? 10);
 
           const outcome = AttackOutcomeResolver.resolve({
             naturalD20: d20,
@@ -1017,7 +1024,7 @@ export class SWSERoll {
       // Get target
       const target = options.target || this.getTargetActor();
       const targetReflex = target
-        ? (target.system?.defenses?.reflex?.total || 10) + getCoverBonus(options.cover || 'none')
+        ? (reflexIncomplete(target) ? null : (target.system?.defenses?.reflex?.total || 10) + getCoverBonus(options.cover || 'none'))
         : null;
 
       // Create context for hooks

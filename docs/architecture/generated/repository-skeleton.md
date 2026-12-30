@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `c9ef1cc6807b32c5f3cd109dd496d9920ddd4d8690fb7d525f4e6f405edea17e`
-- Tracked files: **9041**; directories: **694**; graph nodes: **8810**; graph edges: **32247**
+- Source tree digest: `dd006b5ea15a1bf851657c4b44df5e058f4b2f99d5c9d6ad58a2ef3708fdc2d7`
+- Tracked files: **9059**; directories: **694**; graph nodes: **8828**; graph edges: **32360**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,13 +9,13 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2288 |
-| `docs` | 1754 |
-| `tests` | 1431 |
+| `scripts` | 2289 |
+| `docs` | 1758 |
+| `tests` | 1446 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
-| `templates` | 516 |
+| `templates` | 514 |
 | `styles` | 212 |
 | `packs` | 77 |
 | `lang` | 25 |
@@ -32,37 +32,37 @@
 
 | Domain | Files |
 |---|---:|
+| vehicles | 791 |
 | feats | 789 |
-| vehicles | 787 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 489 |
-| droids | 479 |
+| combat | 490 |
+| droids | 481 |
 | talents | 467 |
-| ui-shell | 451 |
-| equipment | 397 |
+| ui-shell | 452 |
+| equipment | 398 |
 | force | 357 |
 | npc-followers | 352 |
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
-| actor-core | 228 |
+| actor-core | 229 |
 | galactic-profiles | 212 |
-| store-economy | 201 |
-| documentation | 191 |
+| store-economy | 202 |
+| documentation | 193 |
 | games | 186 |
-| customization | 181 |
-| skills | 143 |
+| customization | 182 |
+| skills | 142 |
 | classes | 132 |
-| abilities-effects | 129 |
+| abilities-effects | 130 |
 | infrastructure | 119 |
 | assets | 110 |
-| holonet | 95 |
+| holonet | 97 |
 | governance | 93 |
 | compendium-packs | 77 |
 | data-registries | 75 |
 | testing | 75 |
-| houserules | 49 |
+| houserules | 51 |
 | rolls | 49 |
 | migration | 32 |
 | localization | 25 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1754)
+docs/  (1758)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1479)
+  audits/  (1483)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -176,7 +176,7 @@ docs/  (1754)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
-    post-1294/  (12)
+    post-1294/  (13)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     species-less-actor-repair/  (2)
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2288)
+scripts/  (2289)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -218,7 +218,7 @@ scripts/  (2288)
   applications/  (5)
     lightsaber/  (4)
     vehicle/  (1)
-  apps/  (241)
+  apps/  (240)
     allies/  (1)
     base/  (3)
     choices/  (1)
@@ -231,7 +231,7 @@ scripts/  (2288)
     mentor/  (2)
     mentor-notes/  (1)
     progression-framework/  (169)
-    store/  (13)
+    store/  (12)
     talent-tree-workbench/  (8)
   assets/  (1)
   audit/  (2)
@@ -260,7 +260,7 @@ scripts/  (2288)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (882)
+  engine/  (883)
     HP/  (3)
     abilities/  (37)
     actions/  (6)
@@ -306,7 +306,7 @@ scripts/  (2288)
     skill-challenges/  (8)
     skills/  (17)
     species/  (5)
-    store/  (29)
+    store/  (30)
     suggestion/  (121)
     system/  (1)
     talent/  (17)
@@ -374,7 +374,7 @@ scripts/  (2288)
   talents/  (2)
   theme/  (2)
   tools/  (5)
-  ui/  (122)
+  ui/  (123)
     chat/  (3)
     combat/  (4)
     concept-parity/  (1)
@@ -383,7 +383,7 @@ scripts/  (2288)
     dragdrop/  (1)
     holonet/  (1)
     repair/  (1)
-    shell/  (82)
+    shell/  (83)
     text/  (2)
     theme/  (2)
     utils/  (3)
@@ -424,7 +424,7 @@ styles/  (212)
   themes/  (7)
   ui/  (9)
   utils/  (3)
-templates/  (516)
+templates/  (514)
   actors/  (211)
     character/  (125)
     droid/  (35)
@@ -435,7 +435,7 @@ templates/  (516)
     droid/  (1)
     lightsaber/  (2)
     vehicle/  (1)
-  apps/  (173)
+  apps/  (171)
     allies/  (1)
     choices/  (1)
     custom-roll/  (1)
@@ -447,7 +447,7 @@ templates/  (516)
     house-rules/  (1)
     houserules/  (9)
     progression-framework/  (73)
-    store/  (3)
+    store/  (1)
     upgrade/  (4)
   chat/  (10)
   components/  (9)
@@ -469,7 +469,7 @@ templates/  (516)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1431)
+tests/  (1446)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

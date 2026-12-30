@@ -108,6 +108,8 @@ export class SWSECombat {
       natural20: d20 === 20,
       natural1: d20 === 1,
       hit: engineResult.hit,
+      adjudicated: engineResult.adjudicated === true,
+      adjudicationReason: engineResult.reason ?? null,
       hitContext: engineResult.context,
       damageRoll: engineResult.damageRoll,
       damage: engineResult.damage,
@@ -180,7 +182,7 @@ export class SWSECombat {
   }
 
   static async _createAttackCard(result) {
-    const { attacker, weapon, target, roll, total, hit, hitContext, d20, critThreat } = result;
+    const { attacker, weapon, target, roll, total, hit, hitContext, d20, critThreat, adjudicated, adjudicationReason } = result;
 
     let html = `
       <div class="swse-attack-card">
@@ -191,8 +193,8 @@ export class SWSECombat {
     if (target) {
       html += `
         <div class="target-line">Target: ${target.name}</div>
-        <div class="def-line">Defense: ${hitContext.defenseValue}</div>
-        <div class="hit-line">${hit ? '✔ HIT' : '✘ MISS'}</div>
+        <div class="def-line">Defense: ${hitContext.defenseValue ?? 'incomplete'}</div>
+        <div class="hit-line">${adjudicated ? `GM ADJUDICATES: ${adjudicationReason ?? 'defense not determined'}` : (hit ? '✔ HIT' : '✘ MISS')}</div>
       `;
       if (critThreat && hit) {html += `<div class="crit-threat">⚠ Critical Threat!</div>`;}
       if (hit) {

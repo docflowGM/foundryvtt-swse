@@ -23,7 +23,8 @@ import {
   getTargetActorFromOptions
 } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-roll-math.js";
 import { rollDamage as canonicalRollDamage } from "/systems/foundryvtt-swse/scripts/combat/rolls/damage.js";
-import { isAreaAttack } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { isAreaAttack, isActorSizeUnresolved } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { DROID_SIZE_UNRESOLVED_NOTICE } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-size-presentation.js";
 import { AttackOutcomeResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/attack-outcome-resolver.js";
 import { AttackEventAuthority } from "/systems/foundryvtt-swse/scripts/engine/combat/reactions/attack-event-authority.js";
 import { buildLedgerFromComponents, buildInvocationLedgerEntry, buildModifierLedger } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/modifier-breakdown-builder.js";
@@ -174,7 +175,11 @@ export async function computeFinalAttackComposition(actor, weapon, rollOptions =
   // situationalContributions at all, so a vehicle gunner attack's Charge/
   // Flanking contributions must still be resolved and added here, exactly
   // as before this round.
-  const situationalContributions = Array.isArray(rollOptions.situationalContributions) ? rollOptions.situationalContributions : [];
+  const declaredSituationalContributions = Array.isArray(rollOptions.situationalContributions) ? rollOptions.situationalContributions : [];
+  // Flanking is a character-scale melee condition; a vehicle or starship attack never takes it (CombatOptionResolver.resolveFlankingState).
+  const situationalContributions = isVehicleAttack
+    ? declaredSituationalContributions.filter((mod) => mod?.type !== ModifierType.FLANKING)
+    : declaredSituationalContributions;
   const situationalDetail = isVehicleAttack
     ? ModifierUtils.getModifierDetail(situationalContributions, 'global.attack')
     : { total: 0, applied: [], breakdown: [] };
@@ -676,8 +681,19 @@ function normalizeDefenseKey(value = 'reflex') {
 // coincidence, not by construction. This round removes that duplication.
 // See docs/audits/v2-math-integrity-authority-ledger.md's Grapple domain
 // section, "Certification-correction addendum 8".
+// P5C-RATCHET-AMEND-36 (FC-028/FC-144): a creature's Reflex Defense includes a size term. With no recorded size that term is absent, so the
+// stored Reflex total is INCOMPLETE and must not decide a hit. The attack is then resolved the way a target-less one is: the roll is shown
+// and the GM adjudicates (defense value null). Vehicles have their own defense math and are not affected.
+function reflexIsSizeIncomplete(actor, key) {
+  return key === 'reflex' && !!actor && ['character', 'npc', 'droid'].includes(actor.type) && isActorSizeUnresolved(actor);
+}
+
 function getTargetDefenseValue(actor, key) {
   if (!actor) return null;
+  if (reflexIsSizeIncomplete(actor, key)) {
+    ui?.notifications?.warn?.(`${actor.name ?? 'Target'}: Reflex Defense is incomplete. ${DROID_SIZE_UNRESOLVED_NOTICE}`);
+    return null;
+  }
   const prepared = SchemaAdapters.getDefenseTotalIfPrepared(actor, key);
   if (prepared !== null) return prepared;
   const legacy = actor.system?.defenses?.[key]?.total ?? actor.system?.defenses?.[key]?.value ?? null;

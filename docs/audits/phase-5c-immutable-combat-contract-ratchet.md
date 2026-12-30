@@ -641,6 +641,22 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 **Not changed.** The live +2 still comes from the manual Flanking checkbox; confirmation, declaration sources and benefit-negation (Watch Your Back, FLANK-RQ-002) stay with AMEND-37. Talents that depend on a successful flank are not implemented (paused), so there is nothing of theirs to suppress yet.
 
 **Evidence.** `tests/flanking-prevention-published-creatures.test.mjs` (6 cases, real pack records, real attack resolution; the first protected-defender assertion fails on main). OFFLINE VERIFIED, LIVE VALIDATION PENDING. Open: whether stock actors materialised in Foundry keep `flags.foundryvtt-swse.publishedRules` (static trace says flags are kept, as `beastData` is; runtime probe needed).
+
+## Certification amendment P5C-RATCHET-AMEND-37 — flanking is resolved per attack; a declaration counts only when an authenticated GM confirms it (SLICE 1, APPROVED TO IMPLEMENT, 2026-12-30)
+
+**Authority.** The project owner ruled on 2026-12-29/30: declared-only flanking (no token geometry); GM confirmation before an unverified declaration contributes; an authenticated GM declaration is itself confirmation; the published +2 melee flanking is independent of the optional house rule. Draft and design: `docs/audits/post-1294/amendment-flanking-DRAFT.md`, `flanking-authority-design.md` (PR 1345). Stacked on AMEND-38. Code-owner review and label still owed.
+
+**Protected files changed (four).**
+- `scripts/engine/combat/combat-option-resolver.js`: `resolveFlankingState()`, one pure resolver. Order: declared, eligible (melee, character scale), defender protection, confirmation. A GM confirmation never overrides a cannot-be-flanked defender.
+- `scripts/engine/combat/combat-roll-math.js`: `resolveAttackBonus()` consults the resolver per attack; only a CONFIRMED declaration contributes; a withheld one stays in the ledger with its reason; `flags.flanking` carries state and source (`gm-confirmed` or `player-declared`).
+- `scripts/rolls/roll-config.js`: preview text only. No number is computed in the dialog.
+- `scripts/combat/rolls/attacks.js`: vehicle and starship attacks drop FLANKING contributions.
+
+**Behavior change.** A player's flanking declaration yields no +2 until an authenticated confirmation path exists (WP-41, not built here); the attack itself still resolves normally and the dialog says why. An authenticated GM user's declaration gives +2 with source `gm-confirmed`.
+
+**Not in this slice.** Declaration provenance beyond the two sources, the confirmation route, benefit negation (Watch Your Back, FLANK-RQ-002), damage-side and talent contributions (FLANK-RQ-001/003/004 and the feat/talent pause), retirement of the unreachable flanking code, defender-side "is flanked" facts.
+
+**Evidence.** `tests/flanking-declaration-confirmation.test.mjs` (9 cases; the player-declaration case fails on AMEND-38). `attack-bonus-math-integrity` updated: its flanking block now runs as a GM user. OFFLINE VERIFIED, LIVE VALIDATION PENDING.
 ## Certification amendment P5C-RATCHET-AMEND-31 — size-dependent operations refuse when the actor has no recorded size (APPROVED TO IMPLEMENT, 2026-12-29; first slice)
 
 **Authority.** The project owner approved droid draft C on 2026-12-29 (strict fail-closed semantics; production-path tests; minimal protected changes). Text, scope and the part-2 boundary: `docs/audits/proposed-p5c-ratchet-amendment-31.md`.
@@ -653,7 +669,7 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Authority.** Project owner rulings of 2026-12-30 recorded in the AMEND-35 draft (`docs/audits/post-1294/wave20/amendment-35-aid-another-attack-side-DRAFT.md`, "Owner decisions of 2026-12-30") and the register ruling AID-ATTACK-RQ-001 (`docs/audits/swse-rules-decisions-pending.md`). Scope is the narrow character attack-side declared-aid input. The vehicle-gunner recipient (`scripts/combat/rolls/attacks.js`) is a separate follow-up and is not touched. Code-owner review and the governance label are applied separately by the owner; none is claimed here.
 
-**Protected file changed (one).** `scripts/engine/combat/combat-roll-math.js` (exception carries `previousSha256` and `previousApprovalRef` P5C-RATCHET-AMEND-01). `resolveAttackBonus` adds declared Aid Another contributions to the existing typed pool (one `ModifierUtils.resolveStacking` pass; no second stacking engine):
+**Protected file changed (one).** `scripts/engine/combat/combat-roll-math.js` (exception carries `previousSha256` and `previousApprovalRef` P5C-RATCHET-AMEND-37, chained after the flanking resolver). `resolveAttackBonus` adds declared Aid Another contributions to the existing typed pool (one `ModifierUtils.resolveStacking` pass; no second stacking engine):
 - `aidedByAlly` (same name and parsing as the Skill Engine consumer): ONE untyped +2 per recipient roll (`SkillFeatResolver.AID_ANOTHER_BASE_BONUS`, single amount source). Repeats, `workflowContext` copies and an upstream `aid-another` contribution count once.
 - `aidAnotherSimultaneousFireAiders` (integer count): published exception, Scavenger's Guide to Droids HKB-3 "Simultaneous Fire" (multiple HKB-3 droids using Aid Another stack their attack bonuses): one +2 per declared HKB-3 aider, applied only when `game.user.isGM` is true (an authenticated GM confirms stacking; a caller-supplied source or `isGM` never elevates). Without GM confirmation any count yields only the single ordinary +2 and the `declaredAid` description records "stacking above one aid requires GM confirmation". It replaces, never adds to, the ordinary single aid.
 - `aidAnotherInterference`: one untyped -2 on the interfered attacker's roll.
@@ -666,3 +682,11 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 - Attack dialog toggles that fill these inputs are an interface need for the UI refactor.
 
 **Evidence.** `tests/aid-another-attack-declared-input.test.mjs` (14 contracts fail on main code). OFFLINE VERIFIED, LIVE VALIDATION PENDING. No FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-36 — unresolved size is never an invented size term (FC-028/FC-144 part 2, PENDING FINAL REVIEW)
+
+**Authority.** The project owner required the remaining invented size modifiers to be eliminated (2026-12-29). Design route A was selected by the coordinator and may be changed by the owner at review. Text and evidence: `docs/audits/proposed-p5c-ratchet-amendment-36.md`.
+
+**Protected files changed (thirteen).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/threshold-engine.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/CombatEngine.js`, `scripts/engine/combat/weapon-control-effects.js`, `scripts/combat/rolls/attacks.js`, `scripts/combat/rolls/enhanced-rolls.js`, `scripts/combat/utils/combat-utils.js`, `scripts/combat/systems/enhanced-combat-system.js`, `scripts/combat/systems/grappling-system.js`, `scripts/rolls/roll-config.js`, `scripts/actors/derived/defense-calculator.js`, `scripts/actors/derived/derived-calculator.js`: sizeUnresolved markers on Reflex, damage threshold and grapple; no defense value or verdict (GM adjudication) for an attack against an incomplete Reflex; the Grapple bonus is refused when incomplete; no Medium reach or Medium default size.
+
+**Evidence.** `tests/droid-size-amend-d-derived-sizes.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED until the follow-up covering `CombatEngine` and the legacy attack paths.

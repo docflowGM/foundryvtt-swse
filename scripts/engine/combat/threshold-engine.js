@@ -177,6 +177,8 @@ export class ThresholdEngine {
     const adjustmentBreakdown = adjustment ? [{ label: 'Attack threshold adjustment', value: adjustment }] : [];
 
     return {
+      // AMEND-36: an actor with no recorded size has no size term in this total; it is INCOMPLETE, not a published +0.
+      sizeUnresolved: actor?.type !== 'vehicle' && !resolveActorSizeOrNull(actor),
       base,
       modifierTotal: modifierTotal + stunEquipmentBonus + adjustment,
       total: Math.max(0, base + modifierTotal + stunEquipmentBonus + adjustment),

@@ -459,7 +459,8 @@ export class DropHandler {
     await globalThis.SWSE.ActorEngine.updateActor(actor, {
       'system.vehicleType': template.system.vehicleType || 'starfighter',
       'system.shields': template.system.shields || 0,
-      'system.hull': template.system.hull || 0,
+      // D12.2: the canonical ship hit-point field is system.hp (value + max); system.hull is an object mirror and is never written as a number.
+      ...(Number.isFinite(Number(template.system.hull?.value ?? template.system.hull)) ? { 'system.hp.value': Number(template.system.hull?.value ?? template.system.hull) } : {}),
       'system.speed': parseInt(template.system.speed, 10) || 0
     });
 

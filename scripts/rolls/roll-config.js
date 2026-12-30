@@ -15,7 +15,7 @@ import { WeaponRangeProfileResolver } from "/systems/foundryvtt-swse/scripts/ite
 import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js";
 import { getCoreAttackOptionEconomy } from "/systems/foundryvtt-swse/scripts/engine/feats/core-attack-option-action-economy.js";
 import { weaponSupportsAutofire as canonicalWeaponSupportsAutofire } from "/systems/foundryvtt-swse/scripts/engine/combat/weapon-target-gate-classifiers.js";
-import { resolveAttackBonus, getTargetActorFromOptions, getFlankingPrevention } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-roll-math.js";
+import { resolveAttackBonus, getTargetActorFromOptions } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-roll-math.js";
 import { isRangedWeapon as canonicalIsRangedWeapon, isMeleeWeapon as canonicalIsMeleeWeapon } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
 import { buildAttackForms, findAttackForm, attackFormSelection } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/attack-form-options.js";
 import { WeaponRuntimeError } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/errors.js";
@@ -486,12 +486,19 @@ function swseLabelFromKey(value = '') {
     .replace(/\b\w/g, c => c.toUpperCase());
 }
 
+// Reads the marker DefenseCalculator sets on the same derived Reflex this picker would otherwise offer.
+function reflexIncomplete(actor) {
+  return !!actor && ['character', 'npc', 'droid'].includes(actor.type) && actor.system?.derived?.defenses?.reflex?.sizeUnresolved === true;
+}
+
 function selectedTargetRows() {
   const targets = Array.from(game.user?.targets ?? []);
   return targets.map(token => ({
     id: token?.id ?? token?.document?.id ?? '',
     name: token?.name ?? token?.document?.name ?? token?.actor?.name ?? 'Target',
-    defense: Number(token?.actor?.system?.defenses?.reflex?.total ?? token?.actor?.system?.derived?.defenses?.reflex?.total ?? 10) || 10
+    // P5C-RATCHET-AMEND-36: an unsized character/npc/droid has an INCOMPLETE Reflex Defense; it is not offered as a defense value (the GM supplies one).
+    defenseIncomplete: reflexIncomplete(token?.actor),
+    defense: reflexIncomplete(token?.actor) ? null : Number(token?.actor?.system?.defenses?.reflex?.total ?? token?.actor?.system?.derived?.defenses?.reflex?.total ?? 10) || 10
   }));
 }
 
@@ -501,7 +508,8 @@ function combatantRows() {
     .map(c => ({
       id: c.actor.id,
       name: c.name ?? c.actor.name,
-      defense: Number(c.actor.system?.defenses?.reflex?.total ?? c.actor.system?.derived?.defenses?.reflex?.total ?? 10) || 10
+      defenseIncomplete: reflexIncomplete(c.actor),
+      defense: reflexIncomplete(c.actor) ? null : Number(c.actor.system?.defenses?.reflex?.total ?? c.actor.system?.derived?.defenses?.reflex?.total ?? 10) || 10
     }));
 }
 
@@ -920,7 +928,8 @@ function buildRollPreviewRail(model) {
   const source = model.weaponName || model.skillKey || model.abilityKey || model.title;
   const base = Number(model.baseTotal ?? 0) || 0;
   const dc = model.targetRows?.[0]?.defense ?? 15;
-  const hitChance = Math.max(5, Math.min(95, (21 - Math.max(1, Number(dc) - base)) * 5));
+  // AMEND-36: with an incomplete target Reflex there is no hit chance to project (the bar is empty), not one computed from an invented defense.
+  const hitChance = model.targetRows?.[0]?.defenseIncomplete ? 0 : Math.max(5, Math.min(95, (21 - Math.max(1, Number(dc) - base)) * 5));
   const breakdownRows = model.breakdown?.length ? model.breakdown : [{ label: 'Base Bonus', value: base }];
   return `<aside class="rcd-rail">
     <section class="rcd-rail-sec rcd-rail-sec--preview">
@@ -1163,7 +1172,11 @@ export function deriveAttackModalState(actor, weapon, live = {}) {
   if (sequence) contexts.charge = false;
   // Preview only: say why flanking cannot help against a defender with a published CANNOT_BE_FLANKED protection.
   // The attack engine (resolveAttackBonus) is what withholds the bonus; this adds no number.
-  if (contexts.flanking && getFlankingPrevention(live.target).prevented) contexts.flankingPrevented = true;
+  if (contexts.flanking) {
+    const fl = CombatOptionResolver.resolveFlankingState({ declared: true, attackType, targetActor: live.target ?? null, user: game.user ?? null });
+    // non-enumerable: display-only metadata that must not change the {aim, charge, flanking} shape other code compares
+    if (fl.state === 'PREVENTED' || fl.state === 'AWAITING_GM_UNAVAILABLE' || fl.state === 'CONFIRMED') Object.defineProperty(contexts, 'flankingState', { value: fl.state, enumerable: false });
+  }
   const combatOptions = live.combatOptions ?? {};
   const ctx = { ...base, aim: live.aim === true, charge: live.charge === true, autofire: live.autofire === true, combatOptions, attackOptions: live.attackOptions ?? {} };
   const resolved = CombatOptionResolver.getAttackOptionsWithState(actor, weapon, ctx).filter((o) => !(sequence && (o.requiresCharge === true || getCoreAttackOptionEconomy(o.id)?.economy === 'autoChargeIfMissing'))).map((o) => {
@@ -1197,7 +1210,7 @@ export function contextControlsHtml(contexts = {}, actor = null, previous = {}) 
   return `<h5>Attack Context</h5>
               ${contexts.aim ? `<label class="swse-roll-config-option">${box('aiming', previous.aiming === true)} <span><b>Aim</b><small>No direct attack bonus. Tick only if you have already taken the Aim action (two swift actions) for this attack; ticking declares it and does not spend or verify it. Otherwise selecting an Aim-dependent option (Careful Shot, Deadeye) makes the roll spend Aim for you.</small></span></label>` : ''}
               ${contexts.charge ? `<label class="swse-roll-config-option">${box('charging', previous.charging === true)} <span><b>Charging</b><small>${_chargingLabel(actor)} Tick only if this attack ends a charge you have already made; ticking declares it and does not spend the Charge action. Selecting a Charge-dependent option makes the roll spend it for you.</small></span></label>` : ''}
-              ${contexts.flanking ? `<label class="swse-roll-config-option">${box('flanking', previous.flanking === true)} <span><b>Flanking</b><small>+2 melee attack when applicable.${contexts.flankingPrevented ? ' The selected target cannot be flanked, so no flanking bonus will apply.' : ''}</small></span></label>` : ''}`;
+              ${contexts.flanking ? `<label class="swse-roll-config-option">${box('flanking', previous.flanking === true)} <span><b>Flanking</b><small>+2 melee attack when applicable.${contexts.flankingState === 'PREVENTED' ? ' The selected target cannot be flanked, so no flanking bonus will apply.' : contexts.flankingState === 'AWAITING_GM_UNAVAILABLE' ? ' Your declaration needs GM confirmation and no confirmation path is available yet, so no flanking bonus will apply. The attack itself is unaffected.' : contexts.flankingState === 'CONFIRMED' ? ' GM-declared: counts as confirmed.' : ''}</small></span></label>` : ''}`;
 }
 
 /**
