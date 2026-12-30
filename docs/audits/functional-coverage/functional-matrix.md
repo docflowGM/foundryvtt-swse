@@ -69,7 +69,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | SHT-languages | Add or remove a language | Both | No way in | 0 | 170 / 16 | FC-016 | Not tested |
 | SHT-credits | Adjust credits on the sheet | Both | Ready for a live test | 1 | 29 / 3 |  | Not tested |
 | SHT-settings | Open settings and pick a theme | Player | Needs tests | 4 | 0 / 0 |  | Not tested |
-| SHT-holopad | Use the holopad: home, overlays, drawers, move and resize | Both | Ready for a live test | 12 | 2 / 4 |  | Not tested |
+| SHT-holopad | Use the holopad: home, overlays, drawers, move and resize | Both | Ready for a live test | 12 | 2 / 5 |  | Not tested |
 | SHT-derived | Defenses, hit points and bonuses recalculate (automatic) | Both | Ready for a live test | other | 24 / 19 |  | Not tested |
 
 ## Combat
@@ -143,13 +143,13 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | VEH-crew | Assign and remove crew | Both | Ready for a live test | 3 | 1 / 2 |  | Not tested |
 | VEH-crew-action | Act from a crew station | Both | Ready for a live test | 3 | 1 / 2 |  | Not tested |
 | VEH-stations | Define custom stations | Both | Needs tests | 7 | 0 / 1 |  | Not tested |
-| VEH-phase | Run the turn phase, orders and maneuvers | Both | Needs tests | 6 | 0 / 12 |  | Not tested |
-| VEH-power | Shields, power and subsystem repair | Both | Needs tests | 4 | 0 / 12 |  | Not tested |
+| VEH-phase | Run the turn phase, orders and maneuvers | Both | Needs tests | 6 | 0 / 13 |  | Not tested |
+| VEH-power | Shields, power and subsystem repair | Both | Needs tests | 4 | 0 / 13 |  | Not tested |
 | VEH-ammo | Buy, grant and configure ammunition and fire mode | Both | Ready for a live test | 12 | 8 / 0 |  | Not tested |
 | VEH-logistics | Track fuel, supplies and occupants | Both | Ready for a live test | 7 | 1 / 2 |  | Not tested |
 | VEH-ordnance | Mines, ion bombs and interdiction | Both | Ready for a live test | 11 | 5 / 2 |  | Not tested |
-| VEH-shipyard | Modify a ship in the shipyard | Both | Ready for a live test | 10 | 2 / 1 |  | Not tested |
-| VEH-edit | Edit a ship's name, hit points and notes | Both | Needs tests | 1 | 0 / 12 | FC-110, FC-111 | Not tested |
+| VEH-shipyard | Modify a ship in the shipyard | Both | Ready for a live test | 10 | 17 / 7 |  | Not tested |
+| VEH-edit | Edit a ship's name, hit points and notes | Both | Needs tests | 1 | 0 / 13 | FC-110, FC-111 | Not tested |
 | VEH-import | Import a vehicle stat block | GM | No way in | other | 0 / 8 | FC-018 | Not tested |
 
 ## Droids and customization
@@ -158,7 +158,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 |---|---|---|---|---:|---:|---|---|
 | DRD-systems | Use droid systems and integrated tools | Both | Ready for a live test | 2 | 1 / 7 |  | Not tested |
 | DRD-size-override | Set the size of a stock droid with no published size (GM override, recorded) | GM | Ready for a live test | 1 | 1 / 0 |  | Not tested |
-| DRD-customize | Customize a droid or ship in the Customization Bay | Both | Partial | 19 | 0 / 6 | FC-023 | Not tested |
+| DRD-customize | Customize a droid or ship in the Customization Bay | Both | Partial | 19 | 0 / 7 | FC-023 | Not tested |
 | DRD-convert | Convert a stock droid to a playable one and reconcile its systems | Both | No way in | 7 | 0 / 3 | FC-007 | Not tested |
 | DRD-integrated | Attack with an integrated weapon item | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
 
@@ -187,7 +187,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | SOC-followers | Create, open, level and reassign followers and other NPC allies | Both | Ready for a live test | 3 | 7 / 1 |  | Not tested |
 | SOC-mentor | Talk to a mentor in the Mentor app | Player | Broken | 4 | 0 / 1 | FC-006 | Not tested |
 | SOC-atlas | Browse the Atlas and investigate leads | Player | No way in | 5 | 0 / 2 | FC-010 | Not tested |
-| SOC-asset-bay | Manage owned ships in the Asset Bay | Player | Ready for a live test | 8 | 5 / 0 |  | Not tested |
+| SOC-asset-bay | Manage owned ships in the Asset Bay | Player | Ready for a live test | 8 | 5 / 1 |  | Not tested |
 
 ## Minigames
 
