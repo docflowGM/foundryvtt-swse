@@ -1,12 +1,12 @@
 %% SWSE domain dependency overview: top 45 domain-to-domain static import weights (tests and tools excluded).
-%% sourceTreeDigest 9578d84d22a4033327445d66c083ab7bdaea4d46dd57bca2fce4e0a47de597c2
+%% sourceTreeDigest 49054b60746edab2827bb0acf2854cdc96bff0a048396a3c579aa894561ebe98
 flowchart LR
-  abilities_effects["abilities-effects (130)"]
-  actor_core["actor-core (229)"]
+  abilities_effects["abilities-effects (131)"]
+  actor_core["actor-core (230)"]
   chat["chat (23)"]
-  classes["classes (132)"]
-  combat["combat (490)"]
-  equipment["equipment (397)"]
+  classes["classes (133)"]
+  combat["combat (495)"]
+  equipment["equipment (400)"]
   feats["feats (789)"]
   force["force (357)"]
   galactic_profiles["galactic-profiles (212)"]
@@ -14,7 +14,7 @@ flowchart LR
   governance["governance (93)"]
   holonet["holonet (97)"]
   houserules["houserules (51)"]
-  infrastructure["infrastructure (119)"]
+  infrastructure["infrastructure (120)"]
   mentor_suggestion["mentor-suggestion (561)"]
   npc_followers["npc-followers (352)"]
   progression["progression (617)"]
@@ -22,33 +22,33 @@ flowchart LR
   species["species (270)"]
   store_economy["store-economy (202)"]
   talents["talents (467)"]
-  ui_shell["ui-shell (452)"]
-  vehicles["vehicles (791)"]
+  ui_shell["ui-shell (453)"]
+  vehicles["vehicles (794)"]
   progression -->|214| infrastructure
   mentor_suggestion -->|117| infrastructure
-  combat -->|105| equipment
+  combat -->|106| equipment
   ui_shell -->|89| holonet
   ui_shell -->|80| infrastructure
   feats -->|73| infrastructure
   progression -->|67| mentor_suggestion
   combat -->|62| actor_core
+  ui_shell -->|62| combat
   progression -->|57| actor_core
   feats -->|56| actor_core
-  ui_shell -->|54| combat
-  combat -->|50| infrastructure
-  feats -->|44| combat
-  ui_shell -->|43| equipment
+  combat -->|51| infrastructure
+  feats -->|45| combat
+  ui_shell -->|44| equipment
   actor_core -->|40| infrastructure
+  vehicles -->|40| combat
   vehicles -->|39| actor_core
   force -->|38| infrastructure
-  vehicles -->|37| combat
   combat -->|36| vehicles
-  combat -->|34| abilities_effects
+  combat -->|35| abilities_effects
   ui_shell -->|34| progression
   progression -->|33| force
   talents -->|33| infrastructure
-  combat -->|32| chat
   progression -->|32| talents
+  combat -->|31| chat
   mentor_suggestion -->|31| progression
   governance -->|30| infrastructure
   progression -->|30| houserules
