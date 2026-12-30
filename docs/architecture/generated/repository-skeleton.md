@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `d78c641fe877ad39fb819b37f8e8fcd3cadf7149268ef7ac20a3ee651d0d49c6`
-- Tracked files: **9033**; directories: **693**; graph nodes: **8802**; graph edges: **32219**
+- Source tree digest: `83428ce46e019f6922607a8675710137145c7cead39ff15d8f62a4ad6623b6c6`
+- Tracked files: **9034**; directories: **693**; graph nodes: **8803**; graph edges: **32256**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -11,7 +11,7 @@
 |---|---:|
 | `scripts` | 2285 |
 | `docs` | 1750 |
-| `tests` | 1430 |
+| `tests` | 1431 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -36,7 +36,7 @@
 | vehicles | 787 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 488 |
+| combat | 489 |
 | droids | 479 |
 | talents | 467 |
 | ui-shell | 451 |
@@ -469,7 +469,7 @@ templates/  (516)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1430)
+tests/  (1431)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
