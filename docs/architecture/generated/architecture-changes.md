@@ -1,12 +1,12 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `2632dc9ff9abdbe1…` → `e0fa27c8e94f3902…`
+Previous source tree `5404c0370e3f7656…` → `39846647a59e631e…`
 
 | Change | Count |
 |---|---:|
 | Files added | 3 |
 | Files removed | 0 |
-| Files modified | 16 |
+| Files modified | 11 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 1 / 0 |
 | Dependency edges added / removed | 16 / 0 |
@@ -21,19 +21,14 @@ Previous source tree `2632dc9ff9abdbe1…` → `e0fa27c8e94f3902…`
 ## Files modified
 
 - `data/audits/architecture-census/implementation/module-disposition-evidence.json`
-- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `docs/audits/functional-coverage/functional-matrix.md`
-- `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/chargen.md`
-- `docs/audits/functional-coverage/lifecycle-traces/commerce.md`
 - `docs/audits/h1-module-disposition-review.md`
-- `docs/audits/skill-check-caller-census.md`
 - `scripts/apps/progression-framework/steps/attribute-step.js`
 - `scripts/apps/store/resale-ui.js`
 - `scripts/apps/store/store-checkout.js`
 - `scripts/engine/store/resale-service.js`
 - `scripts/engine/store/store-droid-construction.js`
 - `scripts/engine/vehicles/vehicle-ammunition-purchase-service.js`
+- `tests/fc063-legacy-payout-containment.test.mjs`
 - `tests/store-v2-droid-construction.test.mjs`
 - `tests/vehicle-universal-phase4e-p51-party-fund-ammunition.test.mjs`
 
