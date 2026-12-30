@@ -6,6 +6,10 @@
  * `enabled` gate. This module asks the authority whether its rule is on and,
  * when it is off, tells the user instead of calling the authority and
  * letting it return silently. It never reimplements or bypasses a rule.
+ *
+ * AMEND-34: the authorities answer with a structured result (`ok`, `status`,
+ * `reason`, `message`). A refusal is reported to the user with its `message`
+ * (unless the authority already notified); a success adds no extra notification.
  */
 
 export const VEHICLE_RULE_CONTROLS = Object.freeze({
@@ -25,6 +29,16 @@ function notifyRuleOff(deps, label) {
     ? loc
     : 'is a house rule and is switched off in this world.';
   deps.notify?.warn?.(`${label} ${base}`);
+}
+
+/** True for a structured refusal from a starship authority (never for a success or an unrelated return value). */
+export function isVehicleRefusal(result) {
+  return !!result && typeof result === 'object' && (result.ok === false || result.status === 'refused');
+}
+
+function notifyRefusal(deps, result) {
+  if (result.notified) return;
+  deps.notify?.warn?.(result.message || `This action could not be completed (${result.reason ?? 'refused'}).`);
 }
 
 /**
@@ -48,7 +62,8 @@ export function bindVehicleRuleControls(root, actor, deps, signal) {
           notifyRuleOff(deps, spec.label);
           return;
         }
-        await deps.run[action](actor, ev.currentTarget ?? el);
+        const result = await deps.run[action](actor, ev.currentTarget ?? el);
+        if (isVehicleRefusal(result)) notifyRefusal(deps, result);
       }, signal ? { signal } : undefined);
     });
   }

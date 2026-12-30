@@ -664,3 +664,31 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 **Protected files changed (seven).** `scripts/engine/combat/threshold-engine.js`, `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/unarmed-attack-helper.js`, `scripts/engine/combat/dual-wield-combat-shape-resolver.js`, `scripts/items/weapon-branch-resolver.js`, `scripts/combat/utils/combat-utils.js`. Each exception carries `previousSha256` (baseline).
 
 **Evidence.** `tests/droid-size-amend-c-size-readers.test.mjs` (7 cases; all fail on main). No FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-34 — starship authorities return structured success/failure results (APPROVED, 2026-12-30)
+
+**Authority.** The project owner approved the FC-030 vehicle authority feedback amendment on 2026-12-30 (structured success/failure responses; no unverified house-rule action costs, skill checks or repair expenses; every caller of a changed return value updated in the same change). Draft: `docs/audits/post-1294/wave20/amendment-34-FC030-vehicle-authority-feedback-DRAFT.md`. Register: `FC030-HOUSERULE-COSTS` stays `DEFERRED_RULES_REVIEW`.
+
+**Contract.** Each state-changing method returns a `CombatWorkflowResult` (AMEND-29): success is `resolved` with `ok:true` and the existing payload; a refusal is `refused` with `ok:false`, a stable `reason`, a human `message` and, when the authority already showed a notification, `notified:true`. A refusal writes nothing, spends nothing and posts no success card. Reasons: `NOT_A_VEHICLE`, `RULE_OFF`, `DESTROYED_NEEDS_DRYDOCK`, `NOTHING_TO_REPAIR`, `UNKNOWN_MANEUVER`, `UNKNOWN_ORDER`, `OVER_BUDGET`, `INVALID_POWER_LEVEL`, `SAME_SYSTEM`, `AT_MINIMUM`, `AT_MAXIMUM`, `INVALID_ZONE`, `OVER_CAPACITY`, `NEGATIVE_VALUE`. No action cost, Mechanics DC or repair expense is added or changed.
+
+**Protected files changed (six).** `scripts/engine/combat/starship/subsystem-engine.js` (`repairSubsystem`; no new gate, unchanged side effects), `scripts/engine/combat/starship/vehicle-turn-controller.js` (`startTurn`, `advancePhase`, `skipPhase`; advancing past the last phase still runs `endTurn`, clearing `crewActed`, and resolves `{ok:true, phase:null, turnEnded:true}`), `scripts/engine/combat/starship/enhanced-pilot.js` (`setManeuver`, `attemptTrickManeuver` honors a refusal), `scripts/engine/combat/starship/enhanced-commander.js` (`issueOrder`, `battleAnalysis` honors a refusal), `scripts/engine/combat/starship/enhanced-engineer.js` (`allocatePower`, `reroutePower`, `attemptRepair` honors a `repairSubsystem` refusal), `scripts/engine/combat/starship/enhanced-shields.js` (`redistribute`, `focusShields`, `equalizeShields`). Each exception carries `previousSha256` (baseline). `CombatEngine.js` is not edited: `startVehicleTurn` and `advanceVehiclePhase` are pass-throughs.
+
+**Callers migrated (unprotected).** `scripts/sheets/v2/vehicle-sheet/vehicle-rule-controls.js` (reads the result and notifies `message` on a refusal), `scripts/sheets/v2/vehicle-actor-sheet.js` (run table returns a `MISSING_TARGET` refusal instead of a bare falsy value).
+
+**Evidence.** `tests/vehicle-authority-feedback-fc030.test.mjs` (failing first; includes the endTurn/crewActed parity regression; all pass), `tests/vehicle-authority-result-callers-fc030.test.mjs` (caller registry; fails if a caller treats a result as boolean/null or discards it), `tests/vehicle-optional-rules-isolation.test.mjs`, `tests/vehicle-rule-controls-fc030.test.mjs`. OFFLINE VERIFIED, LIVE VALIDATION PENDING; no FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-36 — unresolved size is never an invented size term (FC-028/FC-144 part 2, PENDING FINAL REVIEW)
+
+**Authority.** The project owner required the remaining invented size modifiers to be eliminated (2026-12-29). Design route A was selected by the coordinator and may be changed by the owner at review. Text and evidence: `docs/audits/proposed-p5c-ratchet-amendment-36.md`.
+
+**Protected files changed (thirteen).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/threshold-engine.js`, `scripts/engine/combat/grapple-legality-engine.js`, `scripts/engine/combat/CombatEngine.js`, `scripts/engine/combat/weapon-control-effects.js`, `scripts/combat/rolls/attacks.js`, `scripts/combat/rolls/enhanced-rolls.js`, `scripts/combat/utils/combat-utils.js`, `scripts/combat/systems/enhanced-combat-system.js`, `scripts/combat/systems/grappling-system.js`, `scripts/rolls/roll-config.js`, `scripts/actors/derived/defense-calculator.js`, `scripts/actors/derived/derived-calculator.js`: sizeUnresolved markers on Reflex, damage threshold and grapple; no defense value or verdict (GM adjudication) for an attack against an incomplete Reflex; the Grapple bonus is refused when incomplete; no Medium reach or Medium default size.
+
+**Evidence.** `tests/droid-size-amend-d-derived-sizes.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED until the follow-up covering `CombatEngine` and the legacy attack paths.
+
+## Certification amendment P5C-RATCHET-AMEND-40 — a two-handed Strength term is never settled for an unsized wielder (FC-028/FC-144 part 3, PENDING FINAL REVIEW)
+
+**Authority.** Doc's 2026-12-30 ruling (section 5): any automated effect that needs an unresolved size must refuse or go to the GM. Stacked on AMEND-36; built as a separate amendment at the coordinator's direction.
+
+**Protected files changed (nine).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/combat-roll-math.js`, `scripts/combat/rolls/damage.js`, `scripts/combat/rolls/attacks.js`, `scripts/combat/rolls/enhanced-rolls.js`, `scripts/combat/utils/combat-utils.js`, `scripts/combat/systems/enhanced-combat-system.js`, `scripts/engine/combat/ui/CombatUIAdapter.js`, `scripts/combat/rolls/loadout-preview.js`.
+
+**Evidence.** `tests/droid-size-amend-40-two-handed-strength.test.mjs` and `tests/droid-size-amend-40-callers.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED. Full detail: `docs/audits/proposed-p5c-ratchet-amendment-40.md`.

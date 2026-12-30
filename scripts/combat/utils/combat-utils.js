@@ -1,7 +1,8 @@
 import { conditionTrackPenaltyForStep } from '/systems/foundryvtt-swse/scripts/utils/condition-track-penalty.js';
 import { ResolutionContext } from '../../engine/resolution/resolution-context.js';
 import { RULES } from '../../engine/execution/rules/rule-enum.js';
-import { getHalfLevelDamageBonus, isMeleeWeapon as isRawMeleeWeapon, isRangedWeapon as isRawRangedWeapon } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-result.js";
+import { getHalfLevelDamageBonus, isMeleeWeapon as isRawMeleeWeapon, isRangedWeapon as isRawRangedWeapon, isActorSizeUnresolved, sizeUnresolvedError } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { isLightWeaponForActor } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
 import { ModifierEngine } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js";
 import { evaluateStatePredicates } from "/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-state.js";
@@ -210,7 +211,10 @@ function computePassiveStateDamageBonus(actor, weapon, context = {}) {
  * Existing callers receive canonical SSOT math through this wrapper.
  */
 export function computeDamageBonus(actor, weapon, options = {}) {
-  return resolveDamageBonus(actor, weapon, options).total;
+  const result = resolveDamageBonus(actor, weapon, options);
+  // AMEND-40: an unsettled term is never returned as a number (callers build "dice + bonus" formulas from this): it throws SIZE_UNRESOLVED
+  if (result.unresolved) throw sizeUnresolvedError(result.unresolved);
+  return result.total;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -267,6 +271,10 @@ export function getSizeModifier(size) {
 
 /** Run attack resolution after the attack roll. */
 export function resolveAttackAgainstTarget(attackRoll, target, options = {}) {
+  // P5C-RATCHET-AMEND-36: an unsized character/npc/droid has an INCOMPLETE Reflex Defense; no hit or miss is declared, the GM adjudicates.
+  if (['character', 'npc', 'droid'].includes(target?.type) && isActorSizeUnresolved(target)) {
+    return CombatWorkflowResult.adjudicated(null, { gmDecides: ['Whether the attack hits (the target Reflex Defense is incomplete: no recorded size)'], hit: null, adjudicated: true, sizeUnresolved: true, reflex: null });
+  }
   const ref = target.system.defenses?.reflex?.total ?? 10;
   const cover = getCoverBonus(options.coverType ?? 'none');
   const finalRef = ref + cover;

@@ -15,7 +15,7 @@ const D = await import('/systems/foundryvtt-swse/scripts/engine/combat/dodge-des
 const pack = new Map(fs.readFileSync('packs/feats.db', 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((f) => [f.name, f]));
 const feat = (name) => ({ id: pack.get(name)._id, type: 'feat', name, system: structuredClone(pack.get(name).system) });
 const actor = (id, names = [], flags = {}) => ({ id, uuid: `Actor.${id}`, name: id, type: 'character', flags: { 'foundryvtt-swse': flags },
-  system: { defenses: { reflex: { total: 15 }, fortitude: { total: 14 }, will: { total: 13 } } }, items: names.map(feat) });
+  system: { size: 'medium', defenses: { reflex: { total: 15 }, fortitude: { total: 14 }, will: { total: 13 } } }, items: names.map(feat) });
 const designation = (...ids) => ({ dodgeDesignations: { table: ids.map((i) => ({ targetId: `Actor.${i}`, source: 'player-declared' })) } });
 const reflex = (target, opts = {}) => resolveTargetContext({ attackerActor: opts.attacker, ...opts }, target).defenseValue;
 
