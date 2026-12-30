@@ -688,6 +688,41 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Evidence.** `tests/droid-size-amend-c-size-readers.test.mjs` (7 cases; all fail on main). No FOUNDRY_TESTED claim.
 
+## Certification amendment P5C-RATCHET-AMEND-35 — Aid Another, attack-roll side, declared context (character recipient only; DRAFT PR, review and label NOT applied)
+
+**Authority.** Project owner rulings of 2026-12-30 recorded in the AMEND-35 draft (`docs/audits/post-1294/wave20/amendment-35-aid-another-attack-side-DRAFT.md`, "Owner decisions of 2026-12-30") and the register ruling AID-ATTACK-RQ-001 (`docs/audits/swse-rules-decisions-pending.md`). Scope is the narrow character attack-side declared-aid input. The vehicle-gunner recipient (`scripts/combat/rolls/attacks.js`) is a separate follow-up and is not touched. Code-owner review and the governance label are applied separately by the owner; none is claimed here.
+
+**Protected file changed (one).** `scripts/engine/combat/combat-roll-math.js` (exception carries `previousSha256` and `previousApprovalRef` P5C-RATCHET-AMEND-01). `resolveAttackBonus` adds declared Aid Another contributions to the existing typed pool (one `ModifierUtils.resolveStacking` pass; no second stacking engine):
+- `aidedByAlly` (same name and parsing as the Skill Engine consumer): ONE untyped +2 per recipient roll (`SkillFeatResolver.AID_ANOTHER_BASE_BONUS`, single amount source). Repeats, `workflowContext` copies and an upstream `aid-another` contribution count once.
+- `aidAnotherSimultaneousFireAiders` (integer count): published exception, Scavenger's Guide to Droids HKB-3 "Simultaneous Fire" (multiple HKB-3 droids using Aid Another stack their attack bonuses): one +2 per declared HKB-3 aider, applied only when `game.user.isGM` is true (an authenticated GM confirms stacking; a caller-supplied source or `isGM` never elevates). Without GM confirmation any count yields only the single ordinary +2 and the `declaredAid` description records "stacking above one aid requires GM confirmation". It replaces, never adds to, the ordinary single aid.
+- `aidAnotherInterference`: one untyped -2 on the interfered attacker's roll.
+- Provenance: `player-declared` by default; `gm-confirmed` only when `game.user.isGM` is true (a caller-supplied source or `isGM` option never elevates; a rejected request is recorded as `player-declared`). The result exposes `declaredAid` (id, value, aidSource, description). Nothing claims the aid was verified.
+
+**Not done (recorded gaps, not claimed).**
+- The sheet `aidAnother` action handler (replaces `routeLegacy`) depends on AMEND-29 outcome statuses and is not part of this change; the action stays refused as before. The old `aid-another-action-adapter.js` stays unregistered and unedited.
+- HKB-3 Simultaneous Fire's damage rider (+1 die per 5 points over Reflex Defense, applied once) is damage-side and not implemented here. Whether the table's actors are HKB-3 droids is declared, not verified.
+- Talents that modify an aid value (for example Suppression -5 instead of -2, Coordinate) exist only as descriptive text in `data/talent-granted-abilities.json` / `talents.fixed.json`, not as canonical modifier data; feats/talents work is paused, so no talent integration was added. Integration need recorded.
+- Attack dialog toggles that fill these inputs are an interface need for the UI refactor.
+
+**Evidence.** `tests/aid-another-attack-declared-input.test.mjs` (14 contracts fail on main code). OFFLINE VERIFIED, LIVE VALIDATION PENDING. No FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-33 — GM-adjudicated ship fire at a declared target, no map or token (D9; DRAFT PR, review and label NOT applied)
+
+**Authority.** Owner rulings D9 (2026-12-29) and the 2026-12-30 decisions in `docs/audits/post-1294/wave20/amendment-33-D9-tokenless-ship-fire-DRAFT.md`, register entry D9-RQ-001 (resolution note of 2026-12-30). Code-owner review and the governance label are applied separately by the owner; none is claimed here. Stacked on PR 1362 (AMEND-35), which edits `combat-roll-math.js`, not `attacks.js`.
+
+**Protected file changed (one).** `scripts/combat/rolls/attacks.js` (exception carries `previousSha256` and `previousApprovalRef` P5C-RATCHET-AMEND-21). In the vehicle branch, an explicit `rollOptions.gmAdjudication` declaration is validated by `resolveGmAdjudicatedVehicleFire` before any cost. Without a declaration the automatic path is unchanged. With one:
+- Only an authenticated `game.user.isGM` may declare (read inside the helper; `isGM`, `gm`, `user`, `source` in the declaration or options grant nothing; non-GM refused). No relay (WP-41 untouched).
+- A known range profile is required: the weapon's published Table 10-2 row, or a profile the GM explicitly authorises as custom (`rangeProfile: {gmAuthorized: true, label}`). A band alone for an unidentified weapon is refused (D9-RQ-001 ruling). The band must be point blank, short, medium or long; "beyond long" is refused. The penalty is the canonical one through the existing range ledger (one `range` entry); no number is accepted from the declaration.
+- Firing arc (`in-arc`) and line of sight (`clear`) are explicit GM confirmations; missing or blocked is refused. Cover is recorded as unknown unless declared and then reaches the roll only through an actor's existing cover input.
+- An authoritative target actor (real actor with id) supplies its own Reflex Defense; a declared Reflex applies only with no such actor, and is otherwise recorded as audit-only. A caller `targetContext` cannot override an actor's defense. A declared target label never selects an actor, sets a target id or authorises damage; no HP is written.
+- Result: `automation: 'gm-adjudicated'`, `outcomeStatus: 'adjudicated'`, `gmDecides`, provenance (`gm-declared`, authenticated GM) on every declared fact; chat flag `gmAdjudicated` and a "GM-ADJUDICATED, not measured" flavor; no hit or miss is claimed without a defense (the natural 1 / natural 20 rules of `AttackOutcomeResolver` still apply).
+
+Unprotected: new `scripts/engine/vehicles/vehicle-gm-adjudication.js`; `scripts/domain/vehicles/vehicle-attack-preflight.js` accepts a `gmDeclared` arc and target key only when `user.isGM` is re-verified there.
+
+**Not done (recorded).** Roll-dialog and card template wiring for the GM entry and badge (UI refactor). Refusals return null with a warning (existing `rollAttack` convention); mapping to `CombatWorkflowResult.refused` belongs to the Fire Weapon workflow action. Damage stays the explicit existing path. Area weapons with no determinable scale are refused (fail closed).
+
+**Evidence.** `tests/vehicle-gm-adjudicated-fire.test.mjs` (28 checks; fail on base, pass here). OFFLINE VERIFIED, LIVE VALIDATION PENDING. No FOUNDRY_TESTED claim.
+
 ## Certification amendment P5C-RATCHET-AMEND-36 — unresolved size is never an invented size term (FC-028/FC-144 part 2, PENDING FINAL REVIEW)
 
 **Authority.** The project owner required the remaining invented size modifiers to be eliminated (2026-12-29). Design route A was selected by the coordinator and may be changed by the owner at review. Text and evidence: `docs/audits/proposed-p5c-ratchet-amendment-36.md`.

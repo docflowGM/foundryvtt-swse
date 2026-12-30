@@ -32,6 +32,7 @@ import { ModifierUtils } from "/systems/foundryvtt-swse/scripts/engine/effects/m
 import { AttackRollDiagnostics } from "/systems/foundryvtt-swse/scripts/engine/combat/attack-roll-diagnostics.js";
 import { resolveVehicleAttackBonus, resolveAbstractCrewAttackBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/vehicle-attack-math.js";
 import { resolveAttackDomain } from "/systems/foundryvtt-swse/scripts/engine/combat/attack-domain-router.js";
+import { resolveGmAdjudicatedVehicleFire } from "/systems/foundryvtt-swse/scripts/engine/vehicles/vehicle-gm-adjudication.js";
 import { authorizeVehicleAttackBeforeCosts } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-attack-preflight.js";
 import { resolveVehicleWeaponAuthority } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-weapon-damage.js";
 /** The seat a stock group is operated from: the requested seat when the statblock prints it among the operators, else its default seat. */
@@ -944,6 +945,7 @@ export async function rollAttack(actor, weapon, options = {}) {
   let launcherAuth = null;
   let followUp = null;
   let vehicleRange = null;
+  let gmFire = null;
   let vehicleFireMode = { ok: true, mode: 'single' };
   let requestedFireMode = 'single';
   const launchAttackId = globalThis.foundry?.utils?.randomID?.() ?? `launch-${Date.now()}`;
@@ -953,6 +955,15 @@ export async function rollAttack(actor, weapon, options = {}) {
     const vehicle = vehicleDomain.normalizedContext?.vehicleActor;
     const target = getTargetActorFromOptions(rollOptions);
     const attackId = globalThis.foundry?.utils?.randomID?.() ?? null;
+    // AMEND-33: an explicit GM-adjudicated declaration (never a fallback; the automatic path below is unchanged without one). The helper reads
+    // game.user.isGM itself and refuses a non-GM, an unknown range profile, a missing band / arc / line of sight; nothing is spent before it.
+    if (rollOptions.gmAdjudication != null) {
+      const adjudicated = rollOptions.guidedFollowUp
+        ? { ok: false, reason: 'GM_ADJUDICATION_NOT_AVAILABLE_FOR_GUIDED_FOLLOW_UP' }
+        : await resolveGmAdjudicatedVehicleFire({ declaration: rollOptions.gmAdjudication, weapon, vehicle, target });
+      if (!adjudicated.ok) { ui?.notifications?.warn?.(`GM-adjudicated vehicle attack refused: ${adjudicated.reason}.`); return null; }
+      gmFire = adjudicated;
+    }
     // Crew eligibility must come from the installed weapon and the same
     // assignment authority used by the crew sheet. Caller flags are never
     // allowed to assert station resolution. Existing shipyard modifications
@@ -983,6 +994,7 @@ export async function rollAttack(actor, weapon, options = {}) {
       crewStationResolved: stationEvidence.crewStationResolved === true,
       gmDecision: null,
       user: globalThis.game?.user ?? null,
+      gmDeclared: gmFire ? { arcConfirmed: true, targetKey: target?.id ?? `declared:${gmFire.targetEvidence.label}` } : null,
       operatorActor: vehicleDomain.domain === 'vehicle-actor-gunner' ? (vehicleDomain.normalizedContext?.gunnerActor ?? null) : null
     });
     if (!sourceGate.ok) {
@@ -993,7 +1005,9 @@ export async function rollAttack(actor, weapon, options = {}) {
     // WE-2 range authority (Core Table 10-2): the band comes from the distance between the actual tokens at the encounter's scale. An
     // unresolved distance, table or scale and a target beyond long range are refused here, BEFORE any cost. The guided follow-up is not
     // resolved again: it reuses the recorded launch bonus (which already carries the launch's range modifier).
-    if (launcherAuth?.ok && !rollOptions.guidedFollowUp) {
+    if (gmFire) {
+      vehicleRange = gmFire.range;
+    } else if (launcherAuth?.ok && !rollOptions.guidedFollowUp) {
       const range = await resolveVehicleAttackRange({ vehicle, weapon, target });
       if (!range.ok) { ui?.notifications?.warn?.(`Vehicle attack blocked: ${describeRangeRefusal(range)}.`); return null; }
       vehicleRange = range;
@@ -1027,6 +1041,19 @@ export async function rollAttack(actor, weapon, options = {}) {
     const { rangeBand: _b, range: _r, distanceSquares: _d, rangePenalty: _p, ...rest } = rollOptions;
     const { rangePenalty: _mp, ...modifiers } = rollOptions.modifiers ?? {};
     rollOptions = { ...rest, ...(rollOptions.modifiers ? { modifiers } : {}), rangeBand: vehicleRange.band, distanceSquares: vehicleRange.squares, vehicleRange };
+  }
+  if (gmFire) {
+    // The authoritative target actor's own Reflex Defense decides; a GM-declared Reflex is used only when there is no such actor. A caller-supplied
+    // manual defense, adjustment or label never overrides an actor, and a declared label never selects one.
+    const adj = gmFire.adjudication;
+    const ctxDefenseType = rollOptions.targetContext?.defenseType;
+    const targetContext = adj.authoritativeTargetActorId
+      ? { ...(ctxDefenseType ? { defenseType: ctxDefenseType } : {}), ...(adj.cover ? { cover: adj.cover } : {}) }
+      : adj.declaredReflex != null
+        ? { mode: 'manual', label: gmFire.targetEvidence.label, defenseType: 'reflex', defenseValue: adj.declaredReflex }
+        : { mode: 'none' };
+    const { targetActor: _ta, target: _t, targetId: _ti, targetTokenId: _tti, tokenId: _tk, actorId: _ai, targetActorId: _tai, combatantId: _ci, ...noTargetRefs } = rollOptions;
+    rollOptions = { ...(adj.authoritativeTargetActorId ? rollOptions : noTargetRefs), targetContext, gmAdjudicationResolved: adj };
   }
   // Phase 5D-A: canonical weapon/profile resolution is pure -- do it BEFORE any action-option or ammunition cost so an
   // unresolvable canonical identity/selection never spends anything (and needs no rollback).
@@ -1355,9 +1382,10 @@ export async function rollAttack(actor, weapon, options = {}) {
   const attackMessage = rollOptions.suppressChat ? null : await SWSEChat.postRoll({
     roll,
     actor,
-    flavor: `${weapon.name} Attack Roll (Bonus ${atkBonus >= 0 ? '+' : ''}${atkBonus}${committedFpBonus > 0 ? `, Force Point +${committedFpBonus}` : ''})`,
+    flavor: `${weapon.name} Attack Roll (Bonus ${atkBonus >= 0 ? '+' : ''}${atkBonus}${committedFpBonus > 0 ? `, Force Point +${committedFpBonus}` : ''})${gmFire ? ' [GM-ADJUDICATED, not measured: the GM adjudicates the target and any damage]' : ''}`,
     flags: { 'foundryvtt-swse': {
       attackRoll: true,
+      ...(gmFire ? { gmAdjudicated: true, gmAdjudication: gmFire.adjudication } : {}),
       weaponId: weapon.id,
       attackProvenance,
       attackRerollOptions,
@@ -1398,7 +1426,8 @@ export async function rollAttack(actor, weapon, options = {}) {
       dc: targetReflex,
       passed: isHit,
       success: isHit,
-      outcomeLabel: isCritical ? 'Critical Hit' : isHit === true ? 'Hit' : isHit === false ? 'Miss' : '',
+      outcomeLabel: isCritical ? 'Critical Hit' : isHit === true ? 'Hit' : isHit === false ? 'Miss' : (gmFire ? 'GM adjudicates' : ''),
+      ...(gmFire ? { gmAdjudicated: true, gmAdjudication: gmFire.adjudication } : {}),
       isCritical,
       critMultiplier,
       reactionContext,
@@ -1490,6 +1519,7 @@ export async function rollAttack(actor, weapon, options = {}) {
       : { ok: false, reason: 'INTERDICTION_AREA_INVALID' };
     if (attackResult.interdiction.ok !== true) ui?.notifications?.info?.(`Gravity well: ${attackResult.interdiction.reason}.`);
   }
+  if (gmFire) Object.assign(attackResult, { automation: 'gm-adjudicated', outcomeStatus: 'adjudicated', adjudicated: true, adjudication: gmFire.adjudication, gmDecides: gmFire.adjudication.gmDecides });
   attackResult.ammoSpend = ammoSpend;
   attackResult.actionOptionSpend = actionOptionSpend;
 

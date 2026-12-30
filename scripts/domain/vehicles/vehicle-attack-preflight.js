@@ -48,7 +48,10 @@ function userMayOperate(user, vehicle, operatorActor) {
   return owns(vehicle) && (!operatorActor || owns(operatorActor));
 }
 
-export async function authorizeVehicleAttackBeforeCosts({vehicle,weapon,target,attackId,crewStationResolved,gmDecision=null,user=globalThis.game?.user ?? null,operatorActor=null,stockArcPolicy=getStockSilentArcPolicy()}) {
+export async function authorizeVehicleAttackBeforeCosts({vehicle,weapon,target,attackId,crewStationResolved,gmDecision=null,user=globalThis.game?.user ?? null,operatorActor=null,stockArcPolicy=getStockSilentArcPolicy(),gmDeclared=null}) {
+  // AMEND-33: a GM-adjudicated declaration (target label and firing arc confirmed by the GM) replaces the token geometry ONLY for an
+  // authenticated GM; the flag is re-checked here, never trusted from the caller. Without it nothing below is loosened.
+  const declared = gmDeclared && user?.isGM === true && gmDeclared.arcConfirmed === true && nonempty(gmDeclared.targetKey) ? gmDeclared : null;
   const base = classifyVehicleAttackPreflight({vehicle,weapon});
   if (!base.ok) return base;
   if (base.kind==='CUSTOM_MODIFICATION') return base;
@@ -56,7 +59,7 @@ export async function authorizeVehicleAttackBeforeCosts({vehicle,weapon,target,a
     // P6B weapon slice: the acting user must be allowed to operate this vehicle (and the named gunner, if any).
     if (!userMayOperate(user, vehicle, operatorActor)) return block('ATTACK_USER_NOT_AUTHORIZED');
     // A certified mount still needs a target, a resolved crew station and a legal arc.
-    if (!target || !nonempty(target.id)) return block('TARGET_UNRESOLVED');
+    if (!declared && (!target || !nonempty(target.id))) return block('TARGET_UNRESOLVED');
     if (crewStationResolved !== true) return block('CREW_STATION_UNRESOLVED');
     if (!nonempty(attackId) || !nonempty(vehicle?.id)) return block('ATTACK_SCOPE_UNRESOLVED');
     // An aftermarket launcher's printed splash is an ORDINARY area: a single-target attack at starship scale, refused otherwise (same
@@ -67,14 +70,14 @@ export async function authorizeVehicleAttackBeforeCosts({vehicle,weapon,target,a
       const at = resolveAreaAtScale(installed.area, scale.scale);
       if (at.mode === 'refused') return block(`INSTALLED_AREA_${at.reason}`);
     }
-    if (!isTargetWithinVehicleArc(vehicle,target,base.provenance.mount.arc)) return block('TARGET_OUTSIDE_CERTIFIED_MOUNT_ARC');
-    return base;
+    if (!declared && !isTargetWithinVehicleArc(vehicle,target,base.provenance.mount.arc)) return block('TARGET_OUTSIDE_CERTIFIED_MOUNT_ARC');
+    return declared ? {...base,arcAuthority:'GM_ADJUDICATED_DECLARATION'} : base;
   }
 
   const source = base.source;
   // Published stock weapons: the same operator permission applies as for installed weapons.
   if (!userMayOperate(user, vehicle, operatorActor)) return block('ATTACK_USER_NOT_AUTHORIZED');
-  if (!target || !nonempty(target.id)) return block('TARGET_UNRESOLVED');
+  if (!declared && (!target || !nonempty(target.id))) return block('TARGET_UNRESOLVED');
   if (crewStationResolved !== true) return block('CREW_STATION_UNRESOLVED');
   if (!nonempty(attackId) || !nonempty(vehicle?.id)) return block('ATTACK_SCOPE_UNRESOLVED');
   // FULL-BATTERY mode is run by the battery's generic (published) crew, whose printed total already contains the printed
@@ -90,13 +93,17 @@ export async function authorizeVehicleAttackBeforeCosts({vehicle,weapon,target,a
     const at = resolveAreaAtScale(source.area, scale.scale);
     if (at.mode === 'refused') return block(`STOCK_AREA_${at.reason}`);
   }
-  const scope={vehicleId:vehicle.id,attackId,weaponGroupKey:source.weaponGroupKey,targetId:target.id};
+  const scope={vehicleId:vehicle.id,attackId,weaponGroupKey:source.weaponGroupKey,targetId:target?.id ?? declared?.targetKey};
   if (source.attackBonusEvidence?.state === 'PUBLISHED_CONFLICT') {
     // The computed vehicle INT math cannot consume a printed-flat override.
     // Keep this attack blocked until the published conflict/crew math is
     // reconciled; no GM choice may be silently treated as a flat modifier.
     return block('PUBLISHED_ATTACK_CONFLICT_REQUIRES_FORMULA_RECONCILIATION');
   }
+  // A GM-adjudicated declaration confirms the firing arc at the table: the geometry test does not run, and the stock arc authorization
+  // is replaced by that explicit confirmation (recorded as the arc authority). Published conflicts above still refuse.
+  if (declared) return {ok:true,kind:'TRUSTED_STOCK',sourceEntryKey:source.sourceEntryKey,weaponGroupKey:source.weaponGroupKey,
+    operator:source.operator,arcAuthority:'GM_ADJUDICATED_DECLARATION',receiptDocumentId:null};
   // The source never states a stock weapon's firing arc. Under the 'unrestricted' policy (owner decision V-P6C-01) a
   // source-silent arc restricts nothing; under the default policy only an explicit GM adjudication can allow the attack.
   if (source.arcEvidence?.state==='SOURCE_SILENT_CONFIRMED' && stockArcPolicy===STOCK_ARC_POLICY.UNRESTRICTED)
