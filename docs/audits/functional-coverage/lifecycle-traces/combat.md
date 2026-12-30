@@ -120,7 +120,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 20 test files run its authority, 7 only read its source |
+| Evidence | Level 3, INTEGRATION. 21 test files run its authority, 7 only read its source |
 | Still open | Live check |
 | Findings | none |
 
@@ -140,7 +140,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not applicable (read, not run) |
 | Second click | A second click did nothing more |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 4 test files run its authority, 9 only read its source |
+| Evidence | Level 3, INTEGRATION. 5 test files run its authority, 9 only read its source |
 | Still open | Live check |
 | Findings | FC-001, FC-003, FC-037 |
 
@@ -380,6 +380,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not applicable (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 4 only read its source |
+| Evidence | Level 3, INTEGRATION. 7 test files run its authority, 4 only read its source |
 | Still open | A poison item has no Use button, so only the GM can apply one. |
 | Findings | FC-012 |
