@@ -61,7 +61,7 @@ export async function healSettlementPool(actorId, pool, deps = {}) {
 }
 
 /** GM-driven credit contexts that move to the chain when the test gate is on. Player purchase contexts stay on the existing path (players cannot create world documents; WP-41). */
-export const CHAIN_CREDIT_CONTEXTS = Object.freeze(['gm-credit-adjustment', 'store-rollback-reconciliation', 'sheet-credit-adjustment']);
+export const CHAIN_CREDIT_CONTEXTS = Object.freeze(['gm-credit-adjustment', 'store-rollback-reconciliation', 'sheet-credit-adjustment', 'holonet-job-payout']);
 export const chainRequiredForCreditContext = (transactionContext) => CHAIN_CREDIT_CONTEXTS.includes(transactionContext) && settlementChainSettingOn();
 
 const newOpId = (prefix, id) => `${prefix}:${id}:${globalThis.foundry?.utils?.randomID?.(16) ?? Math.random().toString(36).slice(2, 18)}`;

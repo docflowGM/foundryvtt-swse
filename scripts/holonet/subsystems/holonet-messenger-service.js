@@ -10,6 +10,7 @@
 import { ActorEngine } from '/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js';
 import { SWSELogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
 import { TransactionEngine } from '/systems/foundryvtt-swse/scripts/engine/store/transaction-engine.js';
+import { settlementChainSettingOn } from '/systems/foundryvtt-swse/scripts/engine/store/settlement/foundry-adapters.js';
 import { StoreAcquisitionService } from '/systems/foundryvtt-swse/scripts/engine/store/acquisition-service.js';
 import { AssetGrantService } from '/systems/foundryvtt-swse/scripts/engine/assets/AssetGrantService.js';
 import { HolonetStorage } from './holonet-storage.js';
@@ -1585,8 +1586,11 @@ export class HolonetMessengerService {
     } catch (err) {
       let rollbackOk = false;
       let rollbackError = null;
+      // WP-23: with the settlement chain on, credits and XP are exactly-once PER LINE (recipient and reward) and recoverable by retrying the same payout. Restoring an actor
+      // snapshot would fight the chain (it would re-apply the slot), so completed lines are kept and reported, never silently rolled back.
+      const chainedLines = settlementChainSettingOn() && ['credits', 'xp'].includes(context?.rewardType);
       try {
-        await this._restoreTradeSnapshots(snapshots, { source: 'HolonetMessengerService.atomicJobRewardRollback' });
+        if (!chainedLines) await this._restoreTradeSnapshots(snapshots, { source: 'HolonetMessengerService.atomicJobRewardRollback' });
         await setPartyFundBalance(partyFundSnapshot.balance);
         await setPartyFundLedger(partyFundSnapshot.ledger);
         rollbackOk = true;
@@ -1594,7 +1598,9 @@ export class HolonetMessengerService {
         rollbackError = restoreErr;
       }
       const baseError = err?.message || 'Unknown job reward settlement failure.';
-      const message = rollbackOk
+      const message = chainedLines
+        ? `${failurePrefix}: ${baseError}. Lines already settled are kept and are never repeated; retry the same payout to complete the remaining recipients.`
+        : rollbackOk
         ? `${failurePrefix}: ${baseError}. All reward state was restored.`
         : `${failurePrefix}: ${baseError}. Rollback failed: ${rollbackError?.message || 'unknown rollback failure'}.`;
       this._jobRewardLog('error', message, {
@@ -5232,6 +5238,7 @@ export class HolonetMessengerService {
     if (!requesterIsGm) return false;
 
     if (recipientId === PARTY_FUND_RECIPIENT_ID) {
+      if (settlementChainSettingOn()) return this._refuseChainedPartyFundPayout(thread);
       const before = getPartyFundBalance();
       const atomic = await this._executeAtomicJobRewardSettlement({
         thread,
@@ -5259,6 +5266,7 @@ export class HolonetMessengerService {
       playerAmount = value - fundAmount;
     }
 
+    if (settlementChainSettingOn() && fundAmount > 0) return this._refuseChainedPartyFundPayout(thread);
     const fundBefore = getPartyFundBalance();
     const atomic = await this._executeAtomicJobRewardSettlement({
       thread,
@@ -5341,6 +5349,7 @@ export class HolonetMessengerService {
     }
 
     if (perActorAmount <= 0 && fundAmount <= 0) return false;
+    if (settlementChainSettingOn() && fundAmount > 0) return this._refuseChainedPartyFundPayout(thread);
     const actors = actorTargets.map(row => row.actor);
     const atomic = await this._executeAtomicJobRewardSettlement({
       thread,
@@ -5352,6 +5361,7 @@ export class HolonetMessengerService {
           await appendPartyFundLedger({ type: 'job-cut', amount: fundAmount, percent: Math.max(0, Math.min(100, Math.floor(Number(partyFundCutPercent) || 0))), threadId: thread.id, requesterId, payoutMode: mode });
         }
         if (perActorAmount > 0) {
+          const failedLines = [];
           for (const actor of actors) {
             const credit = await TransactionEngine.executeCreditAdjustment({
               actor,
@@ -5361,8 +5371,12 @@ export class HolonetMessengerService {
               idempotencyKey: this._payoutIdempotencyKey(thread, payoutOccurrenceId, `actor:${actor.id}`),
               audit: { source: 'holonet-job-payout', threadId: thread.id, requesterId, payoutMode: mode, payoutOccurrenceId }
             }, { source: 'HolonetMessengerService.distributeJobCredits', validate: true, rederive: true });
-            if (!credit?.success) throw new Error(credit?.error || `Holonet job payout failed for ${actor.name}`);
+            if (!credit?.success) {
+              if (!settlementChainSettingOn()) throw new Error(credit?.error || `Holonet job payout failed for ${actor.name}`);
+              failedLines.push(`${actor.name}: ${credit?.error || 'not applied'}`); // chained: every line is independent; keep going so one failure does not strand the rest
+            }
           }
+          if (failedLines.length) throw new Error(`not every recipient was paid (${failedLines.join('; ')})`);
         }
         return { success: true, actors: actors.length, perActorAmount, fundAmount };
       }
@@ -5391,6 +5405,14 @@ export class HolonetMessengerService {
       senderRecipientId
     });
     return true;
+  }
+
+  /** WP-23: Party Fund is not on the settlement chain yet (keyed entries are a later slice and add no new document write). With the gate on, a payout that touches it is refused whole; nothing is paid. */
+  static async _refuseChainedPartyFundPayout(thread) {
+    const message = 'Payout refused: the settlement test gate is on and the Party Fund is not yet on the settlement chain. Nothing was paid. Pay recipients directly (no Party Fund share) or turn the gate off.';
+    ui.notifications?.warn?.(message);
+    if (thread) await this._publishSystemMessage(thread, message, { eventType: 'job-payout-refused-party-fund' });
+    return false;
   }
 
   static _resolveJobActorTargets(thread, recipientIds = []) {
@@ -5437,11 +5459,17 @@ export class HolonetMessengerService {
       actors,
       context: { rewardType: 'xp', payoutMode: mode, amount: value, perActorAmount, recipientCount: actors.length, requesterId },
       operation: async () => {
+        const failedLines = [];
         for (const actor of actors) {
           const result = await applyXP(actor, perActorAmount, { idempotencyKey: payoutOccurrenceId ? this._payoutIdempotencyKey(thread, payoutOccurrenceId, `actor:${actor.id}`) : null });
-          if (!result) throw new Error(`XP payout failed for ${actor.name}`);
+          if (!result) {
+            if (!settlementChainSettingOn()) throw new Error(`XP payout failed for ${actor.name}`);
+            failedLines.push(actor.name); // chained: independent lines; the failed recipients are retried by repeating the same payout
+            continue;
+          }
           if (result.applied !== false) awardedActors.push(actor);
         }
+        if (failedLines.length) throw new Error(`XP was not applied for: ${failedLines.join(', ')}`);
         return { success: true, actors: actors.length, perActorAmount };
       }
     });
