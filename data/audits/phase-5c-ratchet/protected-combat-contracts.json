@@ -223,7 +223,7 @@
       "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
       "previousSha256": "d6c7f506136ee7e81ea56bc491fd0ead515326cd8184a4461846798a36b2d0e1",
       "previousApprovalRef": "P5C-RATCHET-AMEND-17",
-      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek — Great Fortitude\"). Values and lookup order unchanged."
+      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek \u2014 Great Fortitude\"). Values and lookup order unchanged."
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
@@ -349,6 +349,69 @@
       "previousSha256": "8383bac3cc91bc491ea937eca18ad75d054e0eea6fdf12124d7431c2c064f7ae",
       "previousApprovalRef": "baseline",
       "reason": "P5C-RATCHET-AMEND-29 (combat workflow outcome-status contract only): adds the five outcome statuses (resolved, adjudicated, manual, refused, cancelled) with success and effectApplied flags (only resolved claims an applied effect); ok() remains an alias of resolved; failed() now reports status refused. No rules behavior changes."
+    },
+    {
+      "path": "scripts/engine/combat/combat-stat-rules.js",
+      "sha256": "11421f5fada4135f74b7ad60fafbb27b256491877851584d95ec2e385876335b",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. Adds resolveActorSizeOrNull (the strict size reader: one of nine published sizes or null) and passes no wielder size, instead of 'medium', to the light-weapon descriptor check. The numeric derived-stat helpers are unchanged.",
+      "previousSha256": "b41ecd227e848c7f8d0a944dcf8002921461a9f9b4844b4320994cda038f2016",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/engine/combat/grapple-legality-engine.js",
+      "sha256": "200dbc46ccba33dc659aa05aab9c8db150c5ea6a57a7373552199ea682f5c2d6",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. getSizeInfo reports an unresolved size and validateSize hard-refuses a grapple when either size is unresolved (Size Unresolved reason); sizeDelta returns null.",
+      "previousSha256": "7a44179259f4650f46fd40fc38cbef782b47a45c11653424c6ef6d48c75d7d3f",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/engine/combat/unarmed-attack-helper.js",
+      "sha256": "41128f2da473464c4b237b3ffb7337c16df7bc1cc8aad7d00e93fd57d2c1776c",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. No recorded size means no unarmed damage row: getBaseUnarmedDamage/getUnarmedDamage return null, buildVirtualUnarmedWeapon and buildUnarmedAttackContext return null.",
+      "previousSha256": "dbdbe7108493b1e72f4dfa67192e7e79819504ad84bbf25e07522bca847ec8eb",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/engine/combat/dual-wield-combat-shape-resolver.js",
+      "sha256": "714678bd4b8d27c67ae01b8032f54a48b21424f06b77508f65243c866709fbe4",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. The light-weapon descriptor check receives no wielder size (null) instead of 'medium', so an unknown wielder size cannot qualify a weapon as light.",
+      "previousSha256": "e141394006a6f6b02d5d42ffb70ea48f43a983549854a7b233b089c26b5bfe89",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/items/weapon-branch-resolver.js",
+      "sha256": "535b26d52e7dcda852dcc03a01e5c287c8d85ce174542121612513464bbc8604",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. isLightWeaponForActor skips the size comparison when the wielder has no recorded size instead of comparing against Medium.",
+      "previousSha256": "060440b1e0b10a8e2adb182f6a2844454195b93e73bb11716dceef84c61251a1",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/combat/utils/combat-utils.js",
+      "sha256": "1dccc488d68b8075db52c93cca85c7e2dba448dd6942cd66fddd9d89ebabf207",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. isTwoHandedWeapon skips the size comparison when the wielder has no recorded size instead of comparing against Medium.",
+      "previousSha256": "1456442f33c6a59a2e7a2d464c08ef54f36627ca76090eef39d4f32b97a1b891",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/engine/combat/threshold-engine.js",
+      "sha256": "5d1ef2b54d9ac159699db945b275090355e1af290e175698730f5ebc96b1268d",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "b8311d4818a87593e3841bea49cf65b1b70635b27006e00945d00b2b240f724b",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-028/FC-144 (droid draft C): ThresholdEngine.evaluateThreshold makes no threshold check and applies no condition-track shift for a non-vehicle target with no recorded size; the result is flagged sizeUnresolved and the GM is told (Size Unresolved). Sized targets and vehicles are unchanged."
     }
   ],
   "middlewareRegistrations": [
