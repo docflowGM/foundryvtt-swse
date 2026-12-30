@@ -1,77 +1,35 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `ed58703a684f0f31…` → `7293cc0597aa864c…`
+Previous source tree `7293cc0597aa864c…` → `0b9b310c7e805110…`
 
 | Change | Count |
 |---|---:|
 | Files added | 6 |
 | Files removed | 0 |
-| Files modified | 28 |
+| Files modified | 3 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 20 / 0 |
+| Dependency edges added / removed | 3 / 0 |
 | Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `.github/workflows/release-package.yml`
-- `scripts/sheets/v2/character-sheet/character-reset-service.js`
-- `tests/fc143-character-reset-repair.test.mjs`
-- `tests/fc143-cross-client-review.test.mjs`
-- `tests/fc143-reset-recovery-hardening.test.mjs`
-- `tests/helpers/reset-sim-world.mjs`
+- `docs/audits/post-1294/alpha-install-and-fingerprint-2026-12-30.md`
+- `docs/audits/post-1294/alpha-readiness-146-status-2026-12-30.md`
+- `docs/audits/post-1294/alpha-release-5.0.1-plan-2026-12-30.md`
+- `docs/audits/post-1294/alpha-release-5.0.1-system-json.patch`
+- `docs/audits/post-1294/alpha-release-asset-upload-checklist.md`
+- `docs/audits/post-1294/alpha-smoke-test-5.0.1-2026-12-30.md`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `docs/audits/functional-coverage/consolidated-report.md`
-- `docs/audits/functional-coverage/entry-point-inventory.md`
-- `docs/audits/functional-coverage/functional-matrix.md`
-- `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/chargen.md`
-- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
-- `docs/audits/functional-coverage/lifecycle-traces/gm.md`
-- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
-- `docs/audits/functional-coverage/lifecycle-traces/skills.md`
-- `docs/audits/functional-coverage/lifecycle-traces/social.md`
-- `docs/audits/functional-coverage/lifecycle-traces/world.md`
-- `docs/audits/h1-module-disposition-review.md`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/core/settings.js`
-- `scripts/infrastructure/hooks/follower-hooks.js`
-- `scripts/infrastructure/hooks/force-power-hooks.js`
-- `scripts/infrastructure/hooks/starship-maneuver-hooks.js`
-- `scripts/infrastructure/hooks/talent-effects-hooks.js`
-- `scripts/sheets/v2/actor-sheet-base.js`
-- `scripts/sheets/v2/character-like-sheet.js`
-- `system.json`
-- `templates/actors/character/v2-concept/partials/frame/header-block.hbs`
-- `tests/class-force-v2-direct-fp-writer-classification.test.mjs`
-- `tests/compendium-identity-map.test.mjs`
-- `tests/shell-wp13-reset-containment.test.mjs`
-- `tools/functional-coverage/catalog.mjs`
+- `styles/sheets/v2-concept-sheet.css`
 
 ## Dependency edges added
 
-- `scripts/sheets/v2/actor-sheet-base.js -> scripts/sheets/v2/character-sheet/character-reset-service.js [import:static]`
-- `scripts/sheets/v2/character-like-sheet.js -> scripts/sheets/v2/character-sheet/character-reset-service.js [import:static]`
-- `scripts/sheets/v2/character-like-sheet.js -> scripts/utils/responsible-gm.js [import:static]`
-- `scripts/sheets/v2/character-sheet/character-reset-service.js -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
-- `scripts/sheets/v2/character-sheet/character-reset-service.js -> scripts/utils/responsible-gm.js [import:dynamic]`
-- `templates/actors/character/v2-concept/partials/frame/header-block.hbs -> scripts/sheets/v2/actor-sheet-base.js [ui-action-candidate:action:reconcile-character-reset]`
-- `templates/actors/character/v2-concept/partials/frame/header-block.hbs -> scripts/sheets/v2/actor-sheet-base.js [ui-action-candidate:action:request-character-reset]`
-- `tests/fc143-character-reset-repair.test.mjs -> scripts/sheets/v2/character-sheet/character-reset-service.js [import:static]`
-- `tests/fc143-character-reset-repair.test.mjs -> scripts/sheets/v2/character-sheet/character-reset-service.js [test-import]`
-- `tests/fc143-character-reset-repair.test.mjs -> tests/helpers/reset-sim-world.mjs [import:static]`
-- `tests/fc143-character-reset-repair.test.mjs -> tests/helpers/reset-sim-world.mjs [test-import]`
-- `tests/fc143-cross-client-review.test.mjs -> scripts/sheets/v2/character-sheet/character-reset-service.js [import:static]`
-- `tests/fc143-cross-client-review.test.mjs -> scripts/sheets/v2/character-sheet/character-reset-service.js [test-import]`
-- `tests/fc143-cross-client-review.test.mjs -> tests/helpers/reset-sim-world.mjs [import:static]`
-- `tests/fc143-cross-client-review.test.mjs -> tests/helpers/reset-sim-world.mjs [test-import]`
-- `tests/fc143-reset-recovery-hardening.test.mjs -> data/audits/phase-5c-ratchet/protected-combat-contracts.json [source-string-reference]`
-- `tests/fc143-reset-recovery-hardening.test.mjs -> scripts/sheets/v2/character-sheet/character-reset-service.js [import:static]`
-- `tests/fc143-reset-recovery-hardening.test.mjs -> scripts/sheets/v2/character-sheet/character-reset-service.js [test-import]`
-- `tests/fc143-reset-recovery-hardening.test.mjs -> tests/helpers/reset-sim-world.mjs [import:static]`
-- `tests/fc143-reset-recovery-hardening.test.mjs -> tests/helpers/reset-sim-world.mjs [test-import]`
+- `docs/audits/post-1294/alpha-install-and-fingerprint-2026-12-30.md -> docs/INSTALL_AND_UPDATE.md [source-string-reference]`
+- `docs/audits/post-1294/alpha-install-and-fingerprint-2026-12-30.md -> packs/beasts.db [source-string-reference]`
+- `docs/audits/post-1294/alpha-readiness-146-status-2026-12-30.md -> docs/audits/post-1294/droid-size-followup-fc028-fc144.md [source-string-reference]`
 
