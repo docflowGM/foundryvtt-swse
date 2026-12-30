@@ -85,6 +85,20 @@ export async function applyXP(actor, amount, { idempotencyKey = null } = {}) {
   const xpAmount = Math.max(0, Math.floor(Number(amount) || 0));
   if (xpAmount === 0) return null;
 
+  // WP-23: with the GM test gate on, XP awards go through the settlement chain ONLY (no fallback to the direct update below). Gate off: never taken.
+  const { settlementChainSettingOn } = await import('/systems/foundryvtt-swse/scripts/engine/store/settlement/foundry-adapters.js');
+  if (settlementChainSettingOn()) {
+    const { executeChainedXpAward } = await import('/systems/foundryvtt-swse/scripts/engine/store/settlement/settlement-service.js');
+    const before = Number(actor.system?.xp?.total) || 0;
+    const chained = await executeChainedXpAward({ actor, amount: xpAmount, idempotencyKey });
+    if (!chained) return null;
+    if (chained.duplicate) return { newTotal: chained.after ?? before, newLevel: determineLevelFromXP(chained.after ?? before), leveledUp: false, applied: false, duplicate: true };
+    const newTotalC = chained.after, newLevelC = determineLevelFromXP(newTotalC);
+    const leveledUpC = newLevelC > determineLevelFromXP(chained.before);
+    if (leveledUpC) Hooks.call('swseXPLevelGained', actor, newLevelC);
+    return { newTotal: newTotalC, newLevel: newLevelC, leveledUp: leveledUpC, applied: true };
+  }
+
   const currentTotal = Number(actor.system?.xp?.total) || 0;
   const currentLevel = determineLevelFromXP(currentTotal);
 
