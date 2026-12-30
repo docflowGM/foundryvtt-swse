@@ -101,8 +101,10 @@ let n = 0; const ok = m => console.log(`  [${++n}] ${m} OK`);
 }
 { // production invariants
   assert.deepEqual(Object.keys(R.ALLOWED_QUEUES).sort(), ['pendingCustomPurchases', 'pendingSales']);
+  const { VERIFIED_GM_REQUEST_MECHANISMS } = await import('/systems/foundryvtt-swse/scripts/engine/requests/identity-mechanisms.js');
   const { VERIFIED_IDENTITY_MECHANISMS } = await import('/systems/foundryvtt-swse/scripts/engine/equipment/equipment-player-request-route.js');
-  assert.deepEqual([...VERIFIED_IDENTITY_MECHANISMS], [], 'no identity mechanism is verified until the live probe passes; the route therefore refuses everything');
+  assert.deepEqual([...VERIFIED_GM_REQUEST_MECHANISMS], [], 'no identity mechanism is verified until the live probe passes; the route therefore refuses everything');
+  assert.deepEqual([...VERIFIED_IDENTITY_MECHANISMS], [...VERIFIED_GM_REQUEST_MECHANISMS], 'the equipment route and this route share one evidence state and must be updated together');
   ok('only the two approval queues are addressable; the shared verified-mechanism list is still empty, so the route cannot deliver in production');
 }
 console.log(`fc025-gm-request-route: ${n} checks ok`);

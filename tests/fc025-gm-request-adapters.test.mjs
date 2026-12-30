@@ -4,7 +4,7 @@ registerFoundryPathLoader();
 // FC-025 adapters (chat message, own-User flag) driven through an in-memory "server" that stamps the real author. Offline; LIVE_PENDING.
 const R = await import('/systems/foundryvtt-swse/scripts/engine/requests/gm-request-route.js');
 const A = await import('/systems/foundryvtt-swse/scripts/engine/requests/gm-request-adapters.js');
-const { CHAT_AUTHOR_MECHANISM } = await import('/systems/foundryvtt-swse/scripts/engine/equipment/equipment-player-request-route.js');
+const { CHAT_AUTHOR_MECHANISM } = await import('/systems/foundryvtt-swse/scripts/engine/requests/identity-mechanisms.js');
 const { REQUEST_STATE: S } = R;
 const users = { p1: { id: 'p1', name: 'P1' }, p2: { id: 'p2', name: 'P2' }, gm1: { id: 'gm1', name: 'GM', isGM: true } };
 const actor = { id: 'a1', testUserPermission: (u) => u.id === 'p1' };

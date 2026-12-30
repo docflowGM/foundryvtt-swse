@@ -3,17 +3,15 @@
  *
  * Two candidates, same route, same checks; the live identity probe decides which (if either) is used:
  *   chat  - player creates a ChatMessage whispered to the GMs. Sender = server-stored message.author, which must equal the createChatMessage hook user.
- *           Mechanism id is the one the equipment route already tracks (CHAT_AUTHOR_MECHANISM, probe P6 / Gate 1).
+ *           Mechanism id CHAT_AUTHOR_MECHANISM (probe P6 / Gate 1).
  *   flag  - player writes a keyed flag on THEIR OWN User document. Sender = the updateUser hook user, which must equal the updated user and not be a GM
  *           (a player can only edit themselves). Mechanism id 'user-flag-owner-write-v13' (probe P5). It must never carry GM-only data.
  * GM replies travel back the same way and are only believed when the author/hook user is a GM.
  * Each installer refuses unless the route is enabled AND its mechanism is in the verified list (EMPTY today).
  */
-import { CHAT_AUTHOR_MECHANISM, VERIFIED_IDENTITY_MECHANISMS } from '/systems/foundryvtt-swse/scripts/engine/equipment/equipment-player-request-route.js';
-import { senderFromCreatedMessage } from '/systems/foundryvtt-swse/scripts/engine/equipment/equipment-request-transport.js';
+import { CHAT_AUTHOR_MECHANISM, USER_FLAG_MECHANISM, VERIFIED_GM_REQUEST_MECHANISMS, senderFromCreatedMessage } from '/systems/foundryvtt-swse/scripts/engine/requests/identity-mechanisms.js';
 import { GM_REQUEST_KIND, handleGmRequest, buildGmRequestReply, REQUEST_STATE } from '/systems/foundryvtt-swse/scripts/engine/requests/gm-request-route.js';
 
-export const USER_FLAG_MECHANISM = 'user-flag-owner-write-v13';
 export const REQUEST_MESSAGE_FLAG = 'gmRequest';
 export const REPLY_MESSAGE_FLAG = 'gmRequestReply';
 export const USER_REQUEST_FLAG = 'gmRequests';
@@ -93,7 +91,7 @@ export function createUserFlagRequestHandler(deps) {
 }
 
 /** Install the GM-side listener for one adapter. Refuses unless enabled AND the adapter's mechanism is verified. Nothing calls this at startup. */
-export function installGmRequestTransport({ kind, hooks = globalThis.Hooks, enabled = false, verifiedMechanisms = VERIFIED_IDENTITY_MECHANISMS, routeDeps } = {}) {
+export function installGmRequestTransport({ kind, hooks = globalThis.Hooks, enabled = false, verifiedMechanisms = VERIFIED_GM_REQUEST_MECHANISMS, routeDeps } = {}) {
   if (enabled !== true) return { installed: false, reason: 'route-disabled' };
   const mechanism = kind === 'flag' ? USER_FLAG_MECHANISM : kind === 'chat' ? CHAT_AUTHOR_MECHANISM : null;
   if (!mechanism) return { installed: false, reason: 'unknown-transport' };
@@ -103,5 +101,5 @@ export function installGmRequestTransport({ kind, hooks = globalThis.Hooks, enab
   return { installed: true, kind, hookId };
 }
 
-export { REQUEST_STATE, buildGmRequestReply };
+export { REQUEST_STATE, buildGmRequestReply, USER_FLAG_MECHANISM };
 export default { createChatAdapter, createChatRequestHandler, createUserFlagAdapter, createUserFlagRequestHandler, installGmRequestTransport, senderFromUserUpdate, USER_FLAG_MECHANISM };

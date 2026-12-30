@@ -7,7 +7,7 @@
  * accepts or rejects it with GM authority, and TransactionEngine / the owning service settle it as they do today.
  *
  * Identity: the player's envelope carries NO identity. The sender is whatever the TRANSPORT authenticated ({ userId, mechanism }); only mechanisms
- * in the SAME verified list the equipment route uses are accepted (that list is EMPTY until the live identity probe passes). Identity-looking fields
+ * in VERIFIED_GM_REQUEST_MECHANISMS are accepted (that list is EMPTY until the live identity probes pass). Identity-looking fields
  * inside the request record (playerId, requestedBy, ...) are overwritten with the authenticated sender, never trusted.
  *
  * GM-side check order (each refusal queues nothing): envelope shape -> route enabled -> verified sender -> this client is a GM -> sender exists ->
@@ -19,7 +19,7 @@
  * GM-authenticated message.
  */
 import { fingerprintIntent } from '/systems/foundryvtt-swse/scripts/engine/equipment/intent-fingerprint.js';
-import { VERIFIED_IDENTITY_MECHANISMS } from '/systems/foundryvtt-swse/scripts/engine/equipment/equipment-player-request-route.js';
+import { VERIFIED_GM_REQUEST_MECHANISMS } from '/systems/foundryvtt-swse/scripts/engine/requests/identity-mechanisms.js';
 
 export const GM_REQUEST_KIND = 'swse-gm-request';
 export const GM_REQUEST_SCHEMA = 1;
@@ -86,7 +86,7 @@ export async function handleGmRequest(envelope, sender, deps = {}) {
   if (problem) return refuse(ROUTE_STATUS.INVALID_ENVELOPE, problem);
   const enabled = (() => { try { return deps.routeEnabled?.() === true; } catch { return false; } })();
   if (!enabled) return refuse(ROUTE_STATUS.ROUTE_DISABLED, 'The GM request route is disabled; nothing was queued.');
-  const verified = Array.isArray(deps.verifiedMechanisms) ? deps.verifiedMechanisms : VERIFIED_IDENTITY_MECHANISMS;
+  const verified = Array.isArray(deps.verifiedMechanisms) ? deps.verifiedMechanisms : VERIFIED_GM_REQUEST_MECHANISMS;
   if (!isPlain(sender) || !nonEmpty(sender.userId) || !verified.includes(sender.mechanism)) return refuse(ROUTE_STATUS.IDENTITY_UNVERIFIED, 'The sender is not established by a verified identity mechanism; nothing was queued.');
   if ((() => { try { return deps.isGm?.() !== true; } catch { return true; } })()) return refuse(ROUTE_STATUS.NOT_GM, 'Only a GM client can receive requests.');
   const user = deps.getUser?.(sender.userId) ?? null;
