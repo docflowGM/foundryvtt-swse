@@ -1,62 +1,76 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `ae7d16d0aae4c280…` → `02e6f8706d95ae0d…`
+Previous source tree `02e6f8706d95ae0d…` → `bdcb612285662e8c…`
 
 | Change | Count |
 |---|---:|
-| Files added | 2 |
+| Files added | 3 |
 | Files removed | 0 |
-| Files modified | 17 |
+| Files modified | 25 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 20 / 0 |
-| Doctor findings new / resolved | 0 / 0 |
+| Dependency edges added / removed | 15 / 3 |
+| Doctor findings new / resolved | 1 / 0 |
 
 ## Files added
 
-- `docs/audits/proposed-p5c-ratchet-amendment-31.md`
-- `tests/droid-size-amend-c-size-readers.test.mjs`
+- `docs/audits/shipyard-retirement-d3-d4-status.md`
+- `scripts/ui/shell/canonical-shipyard-route.js`
+- `tests/shipyard-legacy-retirement-d3.test.mjs`
 
 ## Files modified
 
+- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
+- `docs/audits/functional-coverage/contextual-entry-point-registry.json`
 - `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
+- `docs/audits/functional-coverage/lifecycle-traces/droids.md`
+- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
+- `docs/audits/functional-coverage/lifecycle-traces/social.md`
+- `docs/audits/functional-coverage/lifecycle-traces/vehicles.md`
+- `docs/audits/functional-coverage/player-journey-registry.json`
+- `docs/audits/h1-module-disposition-review.md`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/combat/utils/combat-utils.js`
-- `scripts/engine/combat/combat-stat-rules.js`
-- `scripts/engine/combat/dual-wield-combat-shape-resolver.js`
-- `scripts/engine/combat/grapple-legality-engine.js`
-- `scripts/engine/combat/threshold-engine.js`
-- `scripts/engine/combat/unarmed-attack-helper.js`
-- `scripts/houserules/houserule-flanking.js`
-- `scripts/items/weapon-branch-resolver.js`
-- `tests/helpers/feat-v2-probes.mjs`
-- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
+- `scripts/applications/vehicle/vehicle-customization-router.js`
+- `scripts/apps/customization/customization-bay-app.js`
+- `scripts/drag-drop/drop-handler.js`
+- `scripts/engine/upgrades/UpgradeService.js`
+- `scripts/engine/vehicles/vehicle-factory.js`
+- `scripts/sheets/v2/vehicle-actor-sheet.js`
+- `scripts/sheets/v2/vehicle-sheet/vehicle-edit-form-contract.js`
+- `scripts/ui/shell/AssetBaySurfaceService.js`
+- `scripts/ui/shell/HomeSurfaceService.js`
+- `scripts/ui/shell/ShellHost.js`
+- `templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs`
+- `tests/customization-bay-foundation-contract.test.mjs`
+- `tools/functional-coverage/catalog.mjs`
 
 ## Dependency edges added
 
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-31.md [source-string-reference]`
-- `scripts/engine/combat/threshold-engine.js -> scripts/domain/droids/droid-size-presentation.js [import:static]`
-- `scripts/houserules/houserule-flanking.js -> scripts/domain/droids/droid-size-presentation.js [import:static]`
-- `scripts/houserules/houserule-flanking.js -> scripts/engine/combat/combat-stat-rules.js [import:static]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/combat/utils/combat-utils.js [import:dynamic]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/combat/utils/combat-utils.js [test-import]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/domain/droids/droid-size-presentation.js [import:dynamic]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/domain/droids/droid-size-presentation.js [test-import]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/combat-stat-rules.js [import:dynamic]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/combat-stat-rules.js [test-import]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/grapple-legality-engine.js [import:dynamic]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/grapple-legality-engine.js [test-import]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/threshold-engine.js [import:dynamic]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/threshold-engine.js [test-import]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/unarmed-attack-helper.js [import:dynamic]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/engine/combat/unarmed-attack-helper.js [test-import]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/items/weapon-branch-resolver.js [import:dynamic]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> scripts/items/weapon-branch-resolver.js [test-import]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> tests/helpers/foundry-shim/preload.mjs [import:dynamic]`
-- `tests/droid-size-amend-c-size-readers.test.mjs -> tests/helpers/foundry-shim/preload.mjs [test-import]`
+- `scripts/applications/vehicle/vehicle-customization-router.js -> scripts/ui/shell/canonical-shipyard-route.js [import:static]`
+- `scripts/sheets/v2/vehicle-actor-sheet.js -> scripts/ui/shell/canonical-shipyard-route.js [import:static]`
+- `scripts/ui/shell/ShellHost.js -> scripts/ui/shell/canonical-shipyard-route.js [import:static]`
+- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/applications/vehicle/vehicle-customization-router.js [import:dynamic]`
+- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/applications/vehicle/vehicle-customization-router.js [test-import]`
+- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/sheets/v2/vehicle-sheet/vehicle-edit-form-contract.js [import:dynamic]`
+- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/sheets/v2/vehicle-sheet/vehicle-edit-form-contract.js [test-import]`
+- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/ui/shell/canonical-shipyard-route.js [import:dynamic]`
+- `tests/shipyard-legacy-retirement-d3.test.mjs -> scripts/ui/shell/canonical-shipyard-route.js [test-import]`
+- `tests/shipyard-legacy-retirement-d3.test.mjs -> templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs [source-string-reference]`
+- `tests/shipyard-legacy-retirement-d3.test.mjs -> templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs [template-reference]`
+- `tests/shipyard-legacy-retirement-d3.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/shipyard-legacy-retirement-d3.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/shipyard-legacy-retirement-d3.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/shipyard-legacy-retirement-d3.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+
+## Dependency edges removed
+
+- `scripts/applications/vehicle/vehicle-customization-router.js -> scripts/ui/shell/ShellRouter.js [import:static]`
+- `scripts/engine/upgrades/UpgradeService.js -> scripts/engine/customization/vehicle-customization-engine.js [import:static]`
+- `tests/vehicle-universal-phase4e-v2-rendering.test.mjs -> templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs [source-string-reference]`
+
+## New Doctor findings
+
+- `UNUSED_EXPORT_CANDIDATE scripts/ui/shell/canonical-shipyard-route.js`
 
