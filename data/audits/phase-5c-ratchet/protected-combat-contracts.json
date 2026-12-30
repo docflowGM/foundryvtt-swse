@@ -79,10 +79,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-roll-math.js",
-      "sha256": "25ac32ede88795e46834b38d0c11fdc4e5acb143cfa0c5045d10403c62dee86b",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
-      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
-      "reason": "Cutover 1a (787d31857): explanation labels renamed stackUnlessSameSource -> stackUnlessSameCircumstance (Core p.241, AUD-RQ-SKL-004); no arithmetic change."
+      "sha256": "55fdf0a7e4b51d0a0e020d55d5e35b2651dde2fabc9c42262ec73b3777798376",
+      "approvalRef": "P5C-RATCHET-AMEND-38",
+      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
+      "reason": "getFlankingPrevention() reads RULES.CANNOT_BE_FLANKED from the canonical rule snapshot; resolveAttackBonus() withholds FLANKING-typed situational contributions for a protected defender and records them in the ledger as suppressed. No other attack arithmetic changes.",
+      "previousSha256": "25ac32ede88795e46834b38d0c11fdc4e5acb143cfa0c5045d10403c62dee86b",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
     },
     {
       "path": "scripts/engine/combat/damage-packet-builder.js",
@@ -329,6 +331,23 @@
       "reason": "P5C-RATCHET-AMEND-29 (combat workflow outcome-status contract only): adds the five outcome statuses (resolved, adjudicated, manual, refused, cancelled) with success and effectApplied flags (only resolved claims an applied effect); ok() remains an alias of resolved; failed() now reports status refused. No rules behavior changes."
     },
     {
+      "path": "scripts/engine/abilities/ability-execution-coordinator.js",
+      "sha256": "9c4ced6785b4cc62e3fe5f50905bdd50abf1d0d4633cfe08a329d0a6ab877198",
+      "approvalRef": "P5C-RATCHET-AMEND-38",
+      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
+      "previousSha256": "56a2646d9f40115194592751aa43089dae2688f3513833f15223f5d737298f37",
+      "previousApprovalRef": "baseline",
+      "reason": "One call registering published stock-creature rules (data, CANNOT_BE_FLANKED only) through the existing passive pipeline after the species adapter; the registration cache key includes the published rules so editing them re-registers."
+    },
+    {
+      "path": "scripts/engine/abilities/passive/published-rule-passive-adapter.js",
+      "added": true,
+      "sha256": "c45bda479055a1c4a3ae94da67fee93beaf54ccf98814be93e6a82a47ac01fda",
+      "approvalRef": "P5C-RATCHET-AMEND-38",
+      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
+      "reason": "New protected file: registers published stock-creature rules carried as data (flags.foundryvtt-swse.publishedRules) through the existing PassiveAdapter and RuleCollector. No actor-name matching, no text parsing; only the allowlisted rule type CANNOT_BE_FLANKED is accepted; every other entry is ignored."
+    },
+    {
       "path": "scripts/engine/combat/unarmed-attack-helper.js",
       "sha256": "41128f2da473464c4b237b3ffb7337c16df7bc1cc8aad7d00e93fd57d2c1776c",
       "approvalRef": "P5C-RATCHET-AMEND-31",
@@ -384,12 +403,12 @@
     },
     {
       "path": "scripts/rolls/roll-config.js",
-      "sha256": "a8bf92578d68d501e1ccad3987eb7957bef63d9c2faeb25196eb5dee9eb0a35a",
-      "approvalRef": "P5C-RATCHET-AMEND-39",
-      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
-      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change.",
-      "previousSha256": "6ee7169e25fa80791d762c64452e94d8c99ade9d5be1dcf4497e84c8967aec15",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+      "sha256": "74fc1a28a3a5d2bd0256bf952193f1f6c3af14e80c4add3724aedc8c1a0f5993",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete); attacks and grapple rolls that depend on an incomplete Reflex or grapple bonus are GM-adjudicated or refused; reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "a296674e9ae9fae2c9980ca0e3b7ac7f9b22da1f66b7173b4fd21eb26341f9ab",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-38"
     },
     {
       "path": "scripts/actors/derived/defense-calculator.js",
@@ -411,12 +430,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-stat-rules.js",
-      "sha256": "1afea79f3a27087e3a906022f13a3ea943623980057b09a7de816490c650307b",
-      "approvalRef": "P5C-RATCHET-AMEND-39",
-      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
-      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change.",
-      "previousSha256": "f069130517e83d5c727baa8174b96e3a1459f01f58fb684c6e3cb19ed399d76e",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+      "sha256": "d23d4717ffb5e21a0a291219615827c23468707fd0e23a9d8660217472ea1cd1",
+      "approvalRef": "P5C-RATCHET-AMEND-36",
+      "approvedBy": "project owner (design route A selected by the coordinator; owner final review pending)",
+      "reason": "FC-028/FC-144 part 2: an actor with no recorded size gets no invented size term. Reflex Defense, damage threshold and grapple are flagged sizeUnresolved (incomplete), attacks against an incomplete Reflex are GM-adjudicated, and reach is not inferred from Medium. Behaviour for sized actors is unchanged.",
+      "previousSha256": "11421f5fada4135f74b7ad60fafbb27b256491877851584d95ec2e385876335b",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-31"
     },
     {
       "path": "scripts/engine/combat/grapple-legality-engine.js",
