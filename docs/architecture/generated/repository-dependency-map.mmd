@@ -1,11 +1,11 @@
 %% SWSE domain dependency overview: top 45 domain-to-domain static import weights (tests and tools excluded).
-%% sourceTreeDigest 3704087d6e4bca661317dfef0420e2919a69bc30cb6399690541f46db42b10c8
+%% sourceTreeDigest 2850744855039120192b6dd77bdbd3a9c32a17ad9343a409919e857954e3cf1d
 flowchart LR
   abilities_effects["abilities-effects (127)"]
-  actor_core["actor-core (227)"]
+  actor_core["actor-core (228)"]
   chat["chat (23)"]
   classes["classes (132)"]
-  combat["combat (487)"]
+  combat["combat (485)"]
   equipment["equipment (397)"]
   feats["feats (789)"]
   force["force (357)"]
@@ -20,10 +20,10 @@ flowchart LR
   progression["progression (617)"]
   rolls["rolls (49)"]
   species["species (270)"]
-  store_economy["store-economy (188)"]
+  store_economy["store-economy (193)"]
   talents["talents (467)"]
-  ui_shell["ui-shell (449)"]
-  vehicles["vehicles (785)"]
+  ui_shell["ui-shell (451)"]
+  vehicles["vehicles (787)"]
   progression -->|214| infrastructure
   mentor_suggestion -->|117| infrastructure
   combat -->|105| equipment
@@ -34,7 +34,7 @@ flowchart LR
   combat -->|62| actor_core
   progression -->|57| actor_core
   feats -->|56| actor_core
-  ui_shell -->|54| combat
+  ui_shell -->|52| combat
   combat -->|50| infrastructure
   feats -->|44| combat
   ui_shell -->|43| equipment
@@ -53,15 +53,15 @@ flowchart LR
   governance -->|30| infrastructure
   progression -->|30| houserules
   abilities_effects -->|29| infrastructure
+  ui_shell -->|29| store_economy
   force -->|28| actor_core
   store_economy -->|28| infrastructure
-  ui_shell -->|28| store_economy
   progression -->|27| classes
   ui_shell -->|26| actor_core
   ui_shell -->|26| games
   actor_core -->|25| combat
-  actor_core -->|25| ui_shell
   progression -->|25| species
+  actor_core -->|24| ui_shell
   infrastructure -->|24| ui_shell
   ui_shell -->|24| npc_followers
   houserules -->|23| infrastructure

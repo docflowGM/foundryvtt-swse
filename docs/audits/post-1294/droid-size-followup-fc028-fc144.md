@@ -71,3 +71,6 @@ Graph query for the consumers: `node tools/architecture-context/cli.mjs query --
 
 ## 8. Not done / follow-ups
 Amendments B and C (need Doc); rows 9, 13 and 15 of section 3 (builder edges, multiplier table, flanking pending the ruling); player-requested override; UI to show the override reason on the sheet (data is stored).
+
+## 9. Added finding (amendment B work)
+`hydrateDroidPart` and `getDroidPartDefinition` slug ids with a rule that removes the word "system", so the overlay-only definitions `self-destruct-system` and `miniaturized-self-destruct-system` never resolve (not listed by `getAllDroidPartDefinitions`, no hydrated `weaponProfile`). Amendment 31 compensates inside the chat bridge. The root fix is in `scripts/data/droid-part-schema.js` (unprotected) but would add two parts to every catalog listing, so it is left as a separate decision.

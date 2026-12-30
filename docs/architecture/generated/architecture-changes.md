@@ -1,75 +1,61 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `8ad988ac84d5f876…` → `3704087d6e4bca66…`
+Previous source tree `da0fb4d1fa2810a9…` → `2850744855039120…`
 
 | Change | Count |
 |---|---:|
-| Files added | 3 |
+| Files added | 2 |
 | Files removed | 0 |
-| Files modified | 19 |
+| Files modified | 14 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 25 / 0 |
-| Doctor findings new / resolved | 2 / 0 |
+| Dependency edges added / removed | 14 / 1 |
+| Doctor findings new / resolved | 1 / 0 |
 
 ## Files added
 
-- `docs/audits/proposed-p5c-ratchet-amendment-29.md`
-- `scripts/ui/combat/combat-outcome-presenter.js`
-- `tests/combat-workflow-outcome-status.test.mjs`
+- `scripts/ui/shell/store-vehicle-ammo-surface.js`
+- `tests/store-vehicle-ammo-surface-g1.test.mjs`
 
 ## Files modified
 
 - `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
 - `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
-- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
-- `docs/audits/functional-coverage/lifecycle-traces/skills.md`
-- `docs/audits/functional-coverage/lifecycle-traces/world.md`
+- `docs/audits/functional-coverage/lifecycle-traces/commerce.md`
+- `docs/audits/functional-coverage/lifecycle-traces/vehicles.md`
 - `docs/audits/h1-module-disposition-review.md`
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/apps/combat-action-browser.js`
-- `scripts/engine/combat/workflow/combat-workflow-registry.js`
-- `scripts/engine/combat/workflow/combat-workflow-result.js`
-- `scripts/sheets/v2/character-like-sheet.js`
-- `tests/equipment-e4c1-wp5-c3-trust-boundaries.test.mjs`
-- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
-- `tests/weapon-phase-5d-i-d-f-ammo-power-reload.test.mjs`
+- `scripts/sheets/v2/vehicle-sheet/vehicle-ammunition-shortcuts.js`
+- `scripts/ui/shell/StoreSurfaceController.js`
+- `scripts/ui/shell/StoreSurfaceService.js`
+- `templates/shell/partials/surface-store.hbs`
+- `tests/equipment-weight-convergence.test.mjs`
+- `tests/vehicle-universal-phase4e-p52-ammunition-shortcuts.test.mjs`
 
 ## Dependency edges added
 
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-29.md [source-string-reference]`
-- `scripts/apps/combat-action-browser.js -> scripts/engine/combat/workflow/combat-workflow-result.js [import:static]`
-- `scripts/apps/combat-action-browser.js -> scripts/ui/combat/combat-outcome-presenter.js [import:static]`
-- `scripts/sheets/v2/character-like-sheet.js -> scripts/engine/combat/workflow/combat-workflow-result.js [import:static]`
-- `scripts/sheets/v2/character-like-sheet.js -> scripts/ui/combat/combat-outcome-presenter.js [import:static]`
-- `scripts/ui/combat/combat-outcome-presenter.js -> scripts/engine/combat/workflow/combat-workflow-result.js [import:static]`
-- `tests/combat-workflow-outcome-status.test.mjs -> packs/combat-actions.db [source-string-reference]`
-- `tests/combat-workflow-outcome-status.test.mjs -> scripts/apps/combat-action-browser.js [import:dynamic]`
-- `tests/combat-workflow-outcome-status.test.mjs -> scripts/apps/combat-action-browser.js [test-import]`
-- `tests/combat-workflow-outcome-status.test.mjs -> scripts/chat/swse-chat.js [import:dynamic]`
-- `tests/combat-workflow-outcome-status.test.mjs -> scripts/chat/swse-chat.js [test-import]`
-- `tests/combat-workflow-outcome-status.test.mjs -> scripts/combat/utils/combat-actions-mapper.js [import:dynamic]`
-- `tests/combat-workflow-outcome-status.test.mjs -> scripts/combat/utils/combat-actions-mapper.js [test-import]`
-- `tests/combat-workflow-outcome-status.test.mjs -> scripts/engine/combat/workflow/combat-workflow-registry.js [import:dynamic]`
-- `tests/combat-workflow-outcome-status.test.mjs -> scripts/engine/combat/workflow/combat-workflow-registry.js [test-import]`
-- `tests/combat-workflow-outcome-status.test.mjs -> scripts/engine/combat/workflow/combat-workflow-result.js [import:dynamic]`
-- `tests/combat-workflow-outcome-status.test.mjs -> scripts/engine/combat/workflow/combat-workflow-result.js [test-import]`
-- `tests/combat-workflow-outcome-status.test.mjs -> scripts/sheets/v2/character-like-sheet.js [import:dynamic]`
-- `tests/combat-workflow-outcome-status.test.mjs -> scripts/sheets/v2/character-like-sheet.js [test-import]`
-- `tests/combat-workflow-outcome-status.test.mjs -> scripts/ui/combat/combat-outcome-presenter.js [import:dynamic]`
-- `tests/combat-workflow-outcome-status.test.mjs -> scripts/ui/combat/combat-outcome-presenter.js [test-import]`
-- `tests/combat-workflow-outcome-status.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/combat-workflow-outcome-status.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/combat-workflow-outcome-status.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/combat-workflow-outcome-status.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `scripts/sheets/v2/vehicle-sheet/vehicle-ammunition-shortcuts.js -> scripts/ui/shell/store-launcher.js [import:dynamic]`
+- `scripts/ui/shell/StoreSurfaceController.js -> scripts/ui/shell/store-vehicle-ammo-surface.js [import:static]`
+- `scripts/ui/shell/StoreSurfaceService.js -> scripts/ui/shell/store-vehicle-ammo-surface.js [import:static]`
+- `scripts/ui/shell/store-vehicle-ammo-surface.js -> scripts/apps/store/store-vehicle-ammunition.js [import:static]`
+- `templates/shell/partials/surface-store.hbs -> scripts/apps/store/store-vehicle-ammunition.js [ui-action-candidate:action:vehicle-ammo-cancel]`
+- `templates/shell/partials/surface-store.hbs -> scripts/apps/store/store-vehicle-ammunition.js [ui-action-candidate:action:vehicle-ammo-confirm]`
+- `tests/store-vehicle-ammo-surface-g1.test.mjs -> scripts/ui/shell/store-vehicle-ammo-surface.js [import:dynamic]`
+- `tests/store-vehicle-ammo-surface-g1.test.mjs -> scripts/ui/shell/store-vehicle-ammo-surface.js [test-import]`
+- `tests/store-vehicle-ammo-surface-g1.test.mjs -> templates/shell/partials/surface-store.hbs [source-string-reference]`
+- `tests/store-vehicle-ammo-surface-g1.test.mjs -> templates/shell/partials/surface-store.hbs [template-reference]`
+- `tests/store-vehicle-ammo-surface-g1.test.mjs -> tests/helpers/foundry-stubs.mjs [import:static]`
+- `tests/store-vehicle-ammo-surface-g1.test.mjs -> tests/helpers/foundry-stubs.mjs [test-import]`
+- `tests/store-vehicle-ammo-surface-g1.test.mjs -> tests/helpers/systems-resolver.mjs [import:static]`
+- `tests/store-vehicle-ammo-surface-g1.test.mjs -> tests/helpers/systems-resolver.mjs [test-import]`
+
+## Dependency edges removed
+
+- `scripts/sheets/v2/vehicle-sheet/vehicle-ammunition-shortcuts.js -> scripts/apps/store/store-main.js [import:dynamic]`
 
 ## New Doctor findings
 
-- `UNUSED_EXPORT_CANDIDATE scripts/engine/combat/workflow/combat-workflow-result.js`
-- `UNUSED_EXPORT_CANDIDATE scripts/ui/combat/combat-outcome-presenter.js`
+- `UNUSED_EXPORT_CANDIDATE scripts/ui/shell/store-vehicle-ammo-surface.js`
 

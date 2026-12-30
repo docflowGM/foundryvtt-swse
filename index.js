@@ -11,7 +11,7 @@ import { SWSEV2VehicleSheet } from "./scripts/sheets/v2/vehicle-actor-sheet.js";
 import { SWSEItemSheet } from "./scripts/items/swse-item-sheet.js";
 import { EntityCreateBrowser, openEntityCreateBrowser } from "./scripts/dialogs/entity-dialog/entity-create-browser.js";
 import { preloadHandlebarsTemplates } from "./scripts/load-templates.js";
-import { SWSEStore } from "./scripts/apps/store/store-main.js";
+import { openStoreForActor } from "./scripts/ui/shell/store-launcher.js";
 import * as SWSEData from "./scripts/core/swse-data.js";
 import { WorldDataLoader } from "./scripts/core/world-data-loader.js";
 import { SWSEV2BaseActor } from "./scripts/actors/v2/base-actor.js";
@@ -296,7 +296,7 @@ Hooks.once("ready", async () => {
   initSidebarIconDiagnostics();
   initSidebarIconFallback();
 
-  game.swse.openStore = actor => SWSEStore.open(actor ?? null);
+  game.swse.openStore = actor => openStoreForActor(actor ?? null);
   game.swse.repairForcePowerAbilityMeta = async (actor = null, options = {}) => {
     return actor
       ? repairActorForcePowerAbilityMeta(actor, options)

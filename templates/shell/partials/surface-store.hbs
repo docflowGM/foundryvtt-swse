@@ -15,6 +15,49 @@
     {{#if vm.errorCanRetry}}<button type="button" class="swse-store-surface__retry" data-action="store-retry">Retry</button>{{/if}}
     {{#if vm.errorIsGM}}{{#if vm.errorDiagnostic}}<small class="swse-store-surface__error-detail">{{vm.errorDiagnostic}}</small>{{/if}}{{/if}}
   </div>
+  {{else if vm.vehicleAmmunition}}
+  <section class="store-vehicle-ammunition swse-store-surface__vehicle-ammunition" data-vehicle-ammo-surface="1">
+    {{#if vm.vehicleAmmunition.unavailable}}
+      <p class="store-empty">{{vm.vehicleAmmunition.message}}</p>
+    {{else}}
+      <h3>{{vm.vehicleAmmunition.title}} — {{vm.vehicleAmmunition.vehicleName}}</h3>
+      {{#if (eq vm.vehicleAmmunition.mode 'ammunition')}}<p class="muted">Only the ammunition used by this vehicle's launchers is listed. Purchases go to the launcher's reserve; loading is a separate step.</p>{{else}}<p class="muted">Published Starships of the Galaxy prices (p. 14). A purchase never exceeds the ship's capacity.</p>{{/if}}
+      {{#unless vm.vehicleAmmunition.hasRows}}<p class="store-empty">Nothing to buy for this vehicle.</p>{{/unless}}
+      <div class="store-vehicle-ammo-list">
+        {{#each vm.vehicleAmmunition.rows as |row|}}
+          <div class="store-vehicle-ammo-row {{#if row.selected}}is-selected{{/if}}">
+            <div class="store-vehicle-ammo-info">
+              <strong>{{row.launcherName}}</strong>
+              <span>{{row.ammunitionLabel}} · {{row.priceLabel}}</span>
+              <small>{{row.stockLabel}}</small>
+            </div>
+            {{#if row.canBuy}}
+              <label>Quantity <input type="number" min="0" step="1" value="{{row.quantity}}" data-vehicle-ammo-qty="{{row.launcherKey}}"></label>
+              <span class="store-vehicle-ammo-line">{{row.lineTotal}} cr</span>{{#if row.lineError}}<span class="store-error">{{row.lineError}}</span>{{/if}}
+            {{else}}
+              <span class="store-vehicle-ammo-disabled" title="{{row.disabledReason}}">Unavailable: {{row.disabledReason}}</span>
+            {{/if}}
+          </div>
+        {{/each}}
+      </div>
+      <div class="store-vehicle-ammo-total">Total: <strong>{{vm.vehicleAmmunition.total}}</strong> credits</div>
+      {{#if vm.vehicleAmmunition.showPaymentChoice}}
+        <fieldset class="store-vehicle-ammo-payment"><legend>Payment method</legend>
+          {{#each vm.vehicleAmmunition.payments as |pay|}}
+            <label><input type="radio" name="vehicle-ammo-payment" data-vehicle-ammo-payment="{{pay.id}}" {{#if pay.selected}}checked{{/if}} {{#unless pay.available}}disabled{{/unless}}> {{pay.label}} <small>{{pay.note}}</small></label>
+          {{/each}}
+        </fieldset>
+      {{else}}
+        <p class="muted">Payment: Personal Credits. {{#each vm.vehicleAmmunition.payments as |pay|}}{{pay.note}}{{/each}}</p>
+      {{/if}}
+      <p class="muted">{{vm.vehicleAmmunition.notice}}</p>
+      {{#if vm.vehicleAmmunition.insufficient}}<p class="store-error">Not enough credits for this basket.</p>{{/if}}
+      <div class="store-vehicle-ammo-actions">
+        <button type="button" class="holo-btn" data-action="vehicle-ammo-confirm" {{#unless vm.vehicleAmmunition.canConfirm}}disabled{{/unless}}>{{vm.vehicleAmmunition.confirmLabel}}</button>
+        <button type="button" class="holo-btn secondary" data-action="vehicle-ammo-cancel">Cancel</button>
+      </div>
+    {{/if}}
+  </section>
   {{else if vm.storeContext}}
 
   {{#if vm.catalogHealth}}
@@ -58,8 +101,13 @@
           <span class="swse-store-surface__hud-dot {{#if vm.storeContext.cartCount}}warn{{/if}}"></span>
         </div>
         <div class="swse-store-surface__hud-right">
+          {{#if vm.browseOnly}}
+          <span class="swse-store-surface__hud-lbl">Browse only</span>
+          <button type="button" class="swse-store-surface__btn" data-action="choose-purchaser">Choose purchaser</button>
+          {{else}}
           <span class="swse-store-surface__hud-lbl">{{localize "SWSE.ShellUI.RESERVE"}}</span>
           <span class="swse-store-surface__hud-credits">{{vm.actorCredits}}<span class="swse-credit-symbol swse-credit-symbol--suffix" aria-label="{{localize 'SWSE.ShellUI.Credits3'}}"></span></span>
+          {{/if}}
         </div>
       </header>
 
