@@ -51,6 +51,13 @@ function forcePointRefundConfirmed(actor, receipt) {
   const found = receipts.find?.(r => r?.receiptId === receipt?.receiptId);
   return found?.state === 'rolled-back';
 }
+/** The debited action that settle() gave back, with the turn it was returned in (a terminal clear debits it again only within that same turn). */
+function restoredActionOf(fp) {
+  const a = fp?.action;
+  if (!a || a.committed !== true || a.rollbackStatus !== 'refunded') return null;
+  const c = game?.combat;
+  return { actionType: a.actionType, combatId: c?.id ?? null, round: c?.round ?? null, turn: c?.turn ?? null };
+}
 function refundWording(confirmed) { return confirmed ? 'The Force Point (and any action spent) was returned.' : 'The Force Point refund could not be confirmed; a GM must verify the Force Point total.'; }
 
 function sithClassLevel(actor) {
@@ -399,7 +406,7 @@ export class SithTalentActions {
     });
     if (!refusal) return settled;
     const refunded = forcePointRefundConfirmed(actor, fp.receipt);
-    await markRefusedOperationRefund(actor, 'darkHealing', refusal.rec, { refunded, abilitySourceRef: 'sith:Dark Healing' });
+    await markRefusedOperationRefund(actor, 'darkHealing', refusal.rec, { refunded, abilitySourceRef: 'sith:Dark Healing', restoredAction: restoredActionOf(fp) });
     await postCard(actor, 'Dark Healing', `<p>${esc(actor.name)} attacks <strong>${esc(target.name)}</strong> (attack ${refusal.attackTotal ?? '?'}, ${refusal.damage} Force damage rolled): ${DAMAGE_REFUSED_TEXT}. No Force damage, no healing. ${refundWording(refunded)} The rolled values are kept; a retry reuses them.</p>${heldOperationClearButtonHtml(actor, 'darkHealing')}`, { targetActorId: target.id, hit: refusal.hit, damageRefused: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null });
     return { refused: true, adjudicationRequired: true, forcePointRefunded: refunded, operationId: refusal.rec?.id ?? null, targetActorId: target.id, attackTotal: refusal.attackTotal, rolledDamage: refusal.damage };
   }

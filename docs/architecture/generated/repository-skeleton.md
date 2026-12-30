@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `f4dc253bfd825d4ec38c94fd7c4396ce7e80520e5d3e7517f0c10245b622dd01`
-- Tracked files: **9080**; directories: **694**; graph nodes: **8849**; graph edges: **32564**
+- Source tree digest: `fafc00f01e13b162649ab07c4d257a1e9a472404cffae9fcc746da9f74f1103b`
+- Tracked files: **9078**; directories: **694**; graph nodes: **8847**; graph edges: **32581**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2292 |
-| `docs` | 1759 |
-| `tests` | 1463 |
+| `scripts` | 2291 |
+| `docs` | 1760 |
+| `tests` | 1461 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -32,16 +32,16 @@
 
 | Domain | Files |
 |---|---:|
-| vehicles | 794 |
+| vehicles | 792 |
 | feats | 789 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 493 |
+| combat | 497 |
 | droids | 481 |
 | talents | 467 |
 | ui-shell | 452 |
 | equipment | 400 |
-| force | 359 |
+| force | 358 |
 | npc-followers | 352 |
 | dev-tooling | 323 |
 | species | 270 |
@@ -49,17 +49,17 @@
 | actor-core | 230 |
 | galactic-profiles | 212 |
 | store-economy | 202 |
-| documentation | 194 |
+| documentation | 195 |
 | games | 186 |
 | customization | 182 |
 | skills | 142 |
-| classes | 133 |
+| classes | 132 |
 | abilities-effects | 131 |
-| infrastructure | 120 |
+| infrastructure | 119 |
 | assets | 110 |
 | holonet | 97 |
 | governance | 93 |
-| testing | 80 |
+| testing | 78 |
 | compendium-packs | 77 |
 | data-registries | 75 |
 | houserules | 51 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1759)
+docs/  (1760)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1484)
+  audits/  (1485)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2292)
+scripts/  (2291)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -387,7 +387,7 @@ scripts/  (2292)
     text/  (2)
     theme/  (2)
     utils/  (3)
-  utils/  (56)
+  utils/  (55)
     flags/  (1)
   validate/  (1)
   validation/  (4)
@@ -469,7 +469,7 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1463)
+tests/  (1461)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
