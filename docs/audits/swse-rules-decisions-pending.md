@@ -6364,3 +6364,21 @@ Status: OPEN (engineering, protected contract).
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
+
+## FLANK-RQ-005: which class levels set Channel Aggression's damage dice (registered 2026-12-30)
+
+| Field | Record |
+|---|---|
+| Decision ID | FLANK-RQ-005 |
+| Rules domain | Talent / flanking damage rider |
+| Feature | Channel Aggression (Core Rulebook, Dark Side Devotee tree; p.213 per handoff) |
+| Source | Core Rulebook OCR text; pack record text |
+| Evidence | The printed and pack text read "1d6 per class level (maximum 10d6)" after a Force Point is spent on a hit against a flanked or Dex-denied target. The 2026-12-30 owner handoff reads this as "Force Adept class level, not total character level". |
+| Confirmed behavior | 1d6 per class level, capped at 10d6, free action, Force Point cost, after a successful attack. |
+| Unresolved question | Does "class level" mean levels in one class (which), the character's Force Adept levels, or total character level? |
+| Options | The text names none. |
+| Recommended ruling | None |
+| Implementation impact | Channel Aggression's damage dice are not automated; the current action card is player-driven. |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | Blank |

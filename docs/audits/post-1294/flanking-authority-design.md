@@ -123,3 +123,66 @@ Not implemented by this design: any geometry, any talent record change, any feat
 
 Design questions Q-FLANK-1..3 are answered in section 4. The protected scope is in `amendment-flanking-DRAFT.md`.
 Rules (registered `DEFERRED_RULES_REVIEW` in `swse-rules-decisions-pending.md`): FLANK-RQ-001 to FLANK-RQ-004.
+
+
+## 5. Phase A census against the owner's flanking handoff (2026-12-30, read-only)
+
+Scope: the handoff `SWSE_Flanking_Rules_Sourcebook_Audit_and_Claude_Handoff_2026-12-30.md` (19 rules FL-01..FL-19, adjacent rules in its section 4, 32 tests F-01..F-32). Checked against the book OCR text in `reference/sourcebooks/`, the packs, and main `ed434380` (PRs 1352 and 1353 are merged). No code changed. "Source" below means what I could read in the OCR text or in the pack record; Scum and Villainy is not readable in the OCR (no "flank" hit at all), so FL-04..FL-08 rest on the pack record plus the handoff's own PDF verification, which I have not re-verified.
+
+### 5.1 Where the handoff and the repository text differ (reported, not resolved)
+
+1. **Channel Aggression (FL-11).** Core text and the pack record say "1d6 per class level (maximum 10d6)". The handoff says "Force Adept class level, not total character level". The printed words do not say which class. Registered as FLANK-RQ-005.
+2. **Cantina Brawler (FL-05).** The handoff says unarmed attack and damage, verified from the PDF (p.17). The pack benefit text omits "unarmed"; `talent-prerequisite-authority.js` and the runtime option say unarmed. This is FLANK-RQ-004, now with a second reading of the source. It needs Doc to say whether the handoff's PDF reading settles it.
+3. **Team Effort / Swift Flank versus "cannot be flanked" (handoff 7.5).** The handoff says they cannot pierce cannot-be-flanked "unless their rules explicitly say so", and notes no override was found. That is a reading of silence, and it is FLANK-RQ-003(b), still open. The handoff does not mark it as an owner ruling.
+4. **Watch Your Back (FL-03).** The printed words are "enemies gain no benefit from flanking you or any adjacent allies" (Clone Wars Campaign Guide). The +2 is plainly such a benefit, so negating the +2 looks source-established. What it does to talent effects that need a flank (FLANK-RQ-002) stays open. The earlier register entry held both back together, so this needs Doc's confirmation before I implement the +2 part alone.
+5. **Strength in Numbers name collision.** The pack record "Strength in Numbers" is the Clone Wars Campaign Guide talent (+2 DR within 10 squares of an ally). The handoff cites the Galaxy at War option (+2 damage per adjacent ally), which in the pack is part of "Sly Combatant" (also in `Black Sun Agent` stat blocks). Neither is a flanking rule.
+6. **Togruta Pack Hunter source.** The handoff cites the Force Unleashed Campaign Guide. The pack species record cites "Clone Wars", and the trait is stored only as a string, not a rule. The same wording is in both books' OCR text.
+7. **Swarm (feat).** The record's metadata says "implemented as an explicit CombatOptionResolver rule", but no code in `scripts/` implements it and the numeric modifier is disabled. The record's own text is +1 circumstance per adjacent ally. The metadata claim is false today.
+
+### 5.2 Coverage manifest
+
+Labels follow the handoff: SOURCE_VERIFIED, RUNTIME_VERIFIED, TEXT_ONLY, DECLARED_ONLY, UNRESOLVED_SOURCE, DEFERRED_IMPLEMENTATION. RUNTIME_VERIFIED here means a production consumer exists in code on main and is covered by offline tests; none of it is FOUNDRY_TESTED.
+
+| ID | Rule | Source check | Pack record | Runtime on main | Phase |
+|---|---|---|---|---|---|
+| FL-01 | Core +2 melee flanking | SOURCE_VERIFIED (OCR, Core "Flanking", index p.159) | n/a | RUNTIME_VERIFIED: 1353, GM-confirmed only | done |
+| FL-02 | Uncanny Dodge II | SOURCE_VERIFIED (OCR; pack p.49) | talents.db, rule `CANNOT_BE_FLANKED` | RUNTIME_VERIFIED: 1352 | done |
+| FL-17 | Wanderer Scout Surveyor droid | SOURCE_VERIFIED in pack (Unknown Regions) | droids.db `publishedRules` | RUNTIME_VERIFIED: 1352 | done |
+| FL-18 | Watch-Beast | same (Galaxy at War) | beasts.db and npc.db `publishedRules` | RUNTIME_VERIFIED: 1352 | done |
+| FL-19 | Durge | pack | npc.db and heroic.db `publishedRules` | RUNTIME_VERIFIED: 1352 | done |
+| FL-03 | Watch Your Back | SOURCE_VERIFIED (OCR) | talents.db, no rule, `modifiers: []` | TEXT_ONLY | B (+2 part) after confirmation, rest C |
+| FL-04 | Dirty Tactics | pack text matches handoff; OCR unreadable | talents.db, manual/gm_player_managed | DECLARED_ONLY (manual) | B or C: see question 3 |
+| FL-05 | Cantina Brawler | UNRESOLVED_SOURCE (RQ-004) | talents.db, ATTACK_OPTION toggle `cantinaBrawlerFlanked`, requiresUnarmed, +2/+2 | toggle option discoverable through CombatOptionResolver; flanked state is a player toggle, not read from the resolver; not probed | C |
+| FL-06 | Ranged Flank | pack text matches handoff | talents.db, manual | DECLARED_ONLY (manual) | C |
+| FL-07 | Flanking Fire | pack text matches handoff | talents.db, `abilityMeta` null | TEXT_ONLY | C |
+| FL-08 | Advantageous Positioning | pack text matches handoff | talents.db, manual | DECLARED_ONLY (manual) | C |
+| FL-09 | Backstabber | SOURCE_VERIFIED (OCR) | talents.db, `abilityMeta` null | TEXT_ONLY | C |
+| FL-10 | Deployment Tactics | SOURCE_VERIFIED (OCR) | talents.db, manual "social_commander_runtime_context" | DECLARED_ONLY (manual) | C |
+| FL-11 | Channel Aggression | SOURCE_VERIFIED text; class-level scope RQ-005 | talents.db, combat action `channel-aggression` | action card exists (`sith-talent-actions.js`), asks "flanked or no-Dex target" by player choice | C |
+| FL-12/13 | Togruta Pack Hunter (Ahsoka example) | SOURCE_VERIFIED (OCR) | species.db: trait string only | TEXT_ONLY, no consumer | C |
+| FL-14 | Dedicated Guardian / Team Effort | SOURCE_VERIFIED (OCR) | talents.db "Dedicated Guardian" holds all actions; no separate Team Effort record | TEXT_ONLY | C |
+| FL-15 | Swift Flank | SOURCE_VERIFIED (OCR) | lightsaberformpowers.db, FORCE_POWER, no rule | TEXT_ONLY for the flank part | C |
+| FL-16 | Vo'ren's Second Cadence | SOURCE_VERIFIED (OCR) | forceregimens.db, no `abilityMeta` | TEXT_ONLY | C |
+
+Adjacent rules (handoff section 4), all outside this resolver: Swarm (TEXT_ONLY, false metadata, see 5.1), Cunning Attack (metadata only), Squad Superiority (TEXT_ONLY), Coordinated Attack / Coordinated Barrage / Aid Another (wave thread, AMEND-35 and AMEND-44), Sneak Attack (`damage-talent-contributions.js` deliberately does not treat flanking as sufficient, which matches handoff F-17).
+
+### 5.3 Flanking code paths and attack entry points on main
+
+Live: `resolveFlankingState` in `combat-option-resolver.js`, called by `combat-roll-math.js` `resolveAttackBonus` (engine) and by `roll-config.js` (preview). Every character attack ends in `resolveAttackBonus`:
+- Sheet/owned-weapon/hotbar/chat-bridge/action-economy: `SWSERoll.rollAttack` (`enhanced-rolls.js`), which delegates to `attacks.js` `rollAttack` and opens the dialog through `roll-config.js`.
+- Full attack: `full-attack-executor.js` and `rollFullAttack` call `attacks.js` `rollAttack` per attack.
+- Combat tab / feature handlers: `combat-feature-handlers.js`, `grapple-feat-actions.js`, `force-adept-talent-actions.js`, `reaction-registry.js` each call `rollAttack`; `combat-executor.js` goes through `CombatEngine.rollAttack`, which also delegates to `rollAttack`.
+- Tooltips and `combat-utils.js` call `resolveAttackBonus` for display only.
+- Vehicle gunner attacks: `vehicle-attack-math.js` reuses the gunner baseline and 1353 filters the flanking contribution out in `attacks.js`.
+
+Not live, per earlier traces: `houserule-flanking.js` (imported only by an unimported hub), `enhanced-combat-system.js` token flanking (only caller `combat-action-bar.js`, imported by nothing; inert, test-pinned), `CombatRules.flankingEnabled`/`getFlankingBonus` (house-rule readers, see below), `passive-state.js` `target.is-flanked` (reads `derived.isFlanked`, which nothing writes).
+
+Overlap with open wave PRs: 1362/1382 (Aid Another, AMEND-35/44) edit `attacks.js` and `combat-roll-math.js`; 1363 (AMEND-39) edits `attacks.js`, `CombatEngine.js`, `combat-stat-rules.js`; 1347 and 1381 edit `CombatEngine.js` and the damage files. A Phase B flanking amendment touches `combat-option-resolver.js`, `combat-roll-math.js`, `roll-config.js` and `attacks.js`, so it should be built after 1363 and 1382 merge, or rebased on them; the hot spot is the situational-contribution block in `combat-roll-math.js`.
+
+### 5.4 What 1352 and 1353 already satisfy of the handoff's Phase B minimum (F-01..F-09, F-26..F-32)
+
+Covered offline: F-01, F-02, F-03, F-04, F-05, F-06, F-26 (and the ledger part of F-29 for vehicles). Not covered: F-07 (Watch Your Back, `BENEFIT_NEGATED` state), F-08/F-09 (Dirty Tactics replacement), F-27 (unresolved droid size inside flanking; the resolver has no size check, so the size-dependent refusal is not wired), F-28 (multi-target in one full attack: the resolver is per attack, so likely true, but there is no test), F-29 (per-entry-point test), F-30 (re-resolve after a state change between preview and click), F-31 (rollback of a conditional rider), F-32 (house-rule off/on). The house-rule setting `flankingEnabled` has no effect on the live path today; whether to keep or retire it was decided in the earlier rulings.
+
+### 5.5 Proposed Phase B (not started; needs Doc's approval)
+
+Smallest protected amendment, id **P5C-RATCHET-AMEND-45** (no AMEND-45 or higher in main or in open PR titles as of now): add the `BENEFIT_NEGATED` state with a declared "defender adjacent to an ally" fact for the +2 only, wire the attack-ledger and chat card to the resolved state, add the replacement mechanism (`highestOnly` row type) so a later +4 replaces +2 without code in the resolver, and add the failing-first tests F-07, F-27, F-28, F-29, F-30, F-32. Dirty Tactics itself, and everything in the Phase C column, stay behind the feat and talent pause.
