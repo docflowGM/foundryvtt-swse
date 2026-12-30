@@ -1,23 +1,21 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `9578d84d22a40333…` → `dd006b5ea15a1bf8…`
+Previous source tree `dd006b5ea15a1bf8…` → `82849a53e494587d…`
 
 | Change | Count |
 |---|---:|
-| Files added | 4 |
+| Files added | 2 |
 | Files removed | 0 |
-| Files modified | 30 |
+| Files modified | 20 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 21 / 0 |
-| Doctor findings new / resolved | 0 / 0 |
+| Dependency edges added / removed | 32 / 0 |
+| Doctor findings new / resolved | 1 / 0 |
 
 ## Files added
 
-- `docs/audits/proposed-p5c-ratchet-amendment-36.md`
-- `tests/droid-size-amend-d-derived-sizes.test.mjs`
-- `tests/droid-size-amend-d-incomplete-not-authoritative.test.mjs`
-- `tests/droid-size-amend-d-light-weapon-wielder.test.mjs`
+- `tests/vehicle-authority-feedback-fc030.test.mjs`
+- `tests/vehicle-authority-result-callers-fc030.test.mjs`
 
 ## Files modified
 
@@ -25,54 +23,59 @@ Previous source tree `9578d84d22a40333…` → `dd006b5ea15a1bf8…`
 - `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
 - `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
+- `docs/audits/functional-coverage/lifecycle-traces/progression.md`
 - `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
 - `docs/audits/functional-coverage/lifecycle-traces/vehicles.md`
 - `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
 - `docs/audits/skill-check-caller-census.md`
-- `docs/audits/swse-rules-decisions-pending.md`
-- `scripts/actors/derived/defense-calculator.js`
-- `scripts/actors/derived/derived-calculator.js`
-- `scripts/combat/rolls/attacks.js`
-- `scripts/combat/rolls/enhanced-rolls.js`
-- `scripts/combat/systems/enhanced-combat-system.js`
-- `scripts/combat/systems/grappling-system.js`
-- `scripts/combat/utils/combat-utils.js`
-- `scripts/domain/droids/droid-size-rules.js`
-- `scripts/engine/combat/CombatEngine.js`
-- `scripts/engine/combat/combat-stat-rules.js`
-- `scripts/engine/combat/grapple-legality-engine.js`
-- `scripts/engine/combat/threshold-engine.js`
-- `scripts/engine/combat/weapon-control-effects.js`
-- `scripts/rolls/roll-config.js`
-- `scripts/sheets/v2/context/PanelContextBuilder.js`
-- `scripts/ui/combat-stats-tooltip.js`
-- `templates/actors/character/v2-concept/partials/panels/defense-breakdown-tooltip.hbs`
-- `tests/ecg025c-designated-dodge-and-aoo.test.mjs`
+- `scripts/engine/combat/starship/enhanced-commander.js`
+- `scripts/engine/combat/starship/enhanced-engineer.js`
+- `scripts/engine/combat/starship/enhanced-pilot.js`
+- `scripts/engine/combat/starship/enhanced-shields.js`
+- `scripts/engine/combat/starship/subsystem-engine.js`
+- `scripts/engine/combat/starship/vehicle-turn-controller.js`
+- `scripts/sheets/v2/vehicle-actor-sheet.js`
+- `scripts/sheets/v2/vehicle-sheet/vehicle-rule-controls.js`
 - `tests/phase-5c-ratchet-protected-contracts.test.mjs`
-- `tests/target-defense-shared-authority.test.mjs`
+- `tests/vehicle-optional-rules-isolation.test.mjs`
+- `tests/vehicle-rule-controls-fc030.test.mjs`
 
 ## Dependency edges added
 
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-36.md [source-string-reference]`
-- `scripts/combat/rolls/attacks.js -> scripts/domain/droids/droid-size-presentation.js [import:static]`
-- `scripts/combat/rolls/enhanced-rolls.js -> scripts/engine/combat/combat-stat-rules.js [import:static]`
-- `scripts/combat/utils/combat-utils.js -> scripts/engine/combat/workflow/combat-workflow-result.js [import:static]`
-- `scripts/engine/combat/CombatEngine.js -> scripts/domain/droids/droid-size-presentation.js [import:static]`
-- `scripts/engine/combat/CombatEngine.js -> scripts/engine/combat/combat-stat-rules.js [import:static]`
-- `scripts/engine/combat/CombatEngine.js -> scripts/engine/combat/workflow/combat-workflow-result.js [import:static]`
-- `scripts/engine/combat/combat-stat-rules.js -> scripts/domain/droids/droid-size-rules.js [import:static]`
-- `scripts/engine/combat/weapon-control-effects.js -> scripts/engine/combat/combat-stat-rules.js [import:static]`
-- `tests/droid-size-amend-d-incomplete-not-authoritative.test.mjs -> templates/actors/character/v2-concept/partials/panels/defense-breakdown-tooltip.hbs [source-string-reference]`
-- `tests/droid-size-amend-d-incomplete-not-authoritative.test.mjs -> templates/actors/character/v2-concept/partials/panels/defense-breakdown-tooltip.hbs [template-reference]`
-- `tests/droid-size-amend-d-light-weapon-wielder.test.mjs -> scripts/engine/combat/combat-stat-rules.js [import:dynamic]`
-- `tests/droid-size-amend-d-light-weapon-wielder.test.mjs -> scripts/engine/combat/combat-stat-rules.js [test-import]`
-- `tests/droid-size-amend-d-light-weapon-wielder.test.mjs -> scripts/items/weapon-runtime/index.js [import:dynamic]`
-- `tests/droid-size-amend-d-light-weapon-wielder.test.mjs -> scripts/items/weapon-runtime/index.js [test-import]`
-- `tests/droid-size-amend-d-light-weapon-wielder.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/droid-size-amend-d-light-weapon-wielder.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/droid-size-amend-d-light-weapon-wielder.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/droid-size-amend-d-light-weapon-wielder.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/droid-size-amend-d-light-weapon-wielder.test.mjs -> tests/helpers/weapon-runtime-fixture.mjs [import:dynamic]`
-- `tests/droid-size-amend-d-light-weapon-wielder.test.mjs -> tests/helpers/weapon-runtime-fixture.mjs [test-import]`
+- `scripts/engine/combat/starship/enhanced-commander.js -> scripts/engine/combat/workflow/combat-workflow-result.js [import:static]`
+- `scripts/engine/combat/starship/enhanced-engineer.js -> scripts/engine/combat/workflow/combat-workflow-result.js [import:static]`
+- `scripts/engine/combat/starship/enhanced-pilot.js -> scripts/engine/combat/workflow/combat-workflow-result.js [import:static]`
+- `scripts/engine/combat/starship/enhanced-shields.js -> scripts/engine/combat/workflow/combat-workflow-result.js [import:static]`
+- `scripts/engine/combat/starship/subsystem-engine.js -> scripts/engine/combat/workflow/combat-workflow-result.js [import:static]`
+- `scripts/engine/combat/starship/vehicle-turn-controller.js -> scripts/engine/combat/workflow/combat-workflow-result.js [import:static]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/chat/swse-chat.js [import:dynamic]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/chat/swse-chat.js [test-import]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/CombatEngine.js [import:dynamic]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/CombatEngine.js [test-import]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/starship/enhanced-commander.js [import:dynamic]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/starship/enhanced-commander.js [test-import]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/starship/enhanced-engineer.js [import:dynamic]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/starship/enhanced-engineer.js [test-import]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/starship/enhanced-pilot.js [import:dynamic]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/starship/enhanced-pilot.js [test-import]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/starship/enhanced-shields.js [import:dynamic]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/starship/enhanced-shields.js [test-import]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/starship/subsystem-engine.js [import:dynamic]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/starship/subsystem-engine.js [test-import]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/starship/vehicle-turn-controller.js [import:dynamic]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/starship/vehicle-turn-controller.js [test-import]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/vehicle/VehicleRules.js [import:dynamic]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/engine/combat/vehicle/VehicleRules.js [test-import]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/sheets/v2/vehicle-sheet/vehicle-rule-controls.js [import:dynamic]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> scripts/sheets/v2/vehicle-sheet/vehicle-rule-controls.js [test-import]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
+- `tests/vehicle-authority-feedback-fc030.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+
+## New Doctor findings
+
+- `UNUSED_EXPORT_CANDIDATE scripts/sheets/v2/vehicle-sheet/vehicle-rule-controls.js`
 
