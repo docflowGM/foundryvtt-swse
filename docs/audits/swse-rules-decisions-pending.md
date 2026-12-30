@@ -6202,3 +6202,39 @@ Status: OPEN (engineering, protected contract).
 - Source (OCR text, section headings only, printed page not yet checked against the PDF): Rebellion Era Campaign Guide, feat Fast Surge: "On your turn, you can catch a second wind as a free action instead of as a swift action."
 - Effect: Fast Surge changes the action cost only; its text keeps the use on the character's own turn. AMEND-27 therefore applies the own-turn check to a free-cost Second Wind as well and spends no action for it. This follows the printed "On your turn" wording, not a new interpretation. Implementing commit: the AMEND-27 branch (claude/wave20r3-amend27).
 - Separate source-backed exceptions NOT built (talent work is paused): Legacy Era Campaign Guide talent Seize the Moment (reaction; an ally takes its second wind immediately as a free action, off the ally's turn) and Knights of the Old Republic Campaign Guide Feeorin Inborn Resilience (Second Wind while unconscious, no action, only when the Feeorin would normally get a turn). Neither has a runtime path in the current code, so AMEND-27 does not break them. Follow-up: SW-EXCEPTIONS-FOLLOWUP-001, status DEFERRED_RULES_REVIEW (design only, no recommended ruling).
+
+## HR-GRAPPLE-001: grappleEnabled, grappleVariant, grappleDCBonus (registered 2026-12-30, Wave 20 R5 house-rule restore, grapple/critical group)
+
+| Field | Record |
+|---|---|
+| Decision ID | HR-GRAPPLE-001 |
+| Rules domain | Grapple house-rule variants |
+| Feature | grappleEnabled, grappleVariant (standard / simplified / opposed), grappleDCBonus |
+| Source | None printed. Project house-rule settings; the only text is each setting's registered name, choices and hint |
+| Evidence | grappleEnabled: "Enables specialized grapple mechanics in combat" (what is specialized is not stated). grappleVariant: "Chooses the grapple rule variant" with choices Standard SWSE, Simplified, Opposed Check; only Standard names a book rule, the other two are not defined. grappleDCBonus: "The grapple escape DC increases by this amount per point of opponent BAB" without a base DC; the dormant `GrappleMechanics.getGrappleDC` (houserule-grapple.js, `initialize()` has no live caller) uses 10 + opponent BAB x bonus, a formula that is not in any book text reviewed. The live grapple resolution is owned by the protected combat authorities (scripts/combat/**, scripts/engine/combat/**) |
+| Confirmed behavior | The standard grapple is resolved by the combat authorities. The three settings have no reachable reader |
+| Unresolved question | Are the Simplified and Opposed Check variants intended, and what are their exact rules? What is the base of the escape DC and is "10 + opponent BAB x bonus" intended? What does "specialized grapple mechanics" add to the standard grapple? |
+| Options | None from a book |
+| Recommended ruling | None |
+| Implementation impact | The three keys stay hidden. `GrappleMechanics` is not registered as a second grapple engine. Any approved variant would need a protected-contract amendment |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
+## HR-CRIT-001: criticalHitVariant (registered 2026-12-30, Wave 20 R5 house-rule restore, grapple/critical group)
+
+| Field | Record |
+|---|---|
+| Decision ID | HR-CRIT-001 |
+| Rules domain | Critical hit damage house-rule variants |
+| Feature | criticalHitVariant (standard / maxplus / exploding / trackonly) |
+| Source | None printed for the variants. Project house-rule setting; hint "How critical hits deal damage" |
+| Evidence | Choice labels: "Standard (Double Damage)", "Maximum + Roll", "Exploding Dice", "Condition Track Only". No text says what Maximum + Roll maximizes and rolls, which dice explode and on what, or whether "Condition Track Only" removes damage entirely or what CT step it applies. The live critical multiplier is applied in the protected combat authorities (attack-outcome-resolver.js and combat-roll-math.js) and does not read this key. The preset "maxplus" appears only in houserule-presets.js (unreachable) |
+| Confirmed behavior | Critical hits use the standard multiplier path; the setting has no reachable reader |
+| Unresolved question | Exact rules for maxplus, exploding and trackonly, or retire them |
+| Options | None from a book |
+| Recommended ruling | None |
+| Implementation impact | The key stays hidden. Any approved variant changes protected files and needs an amendment |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
