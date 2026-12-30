@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `ab08e28b67c1010fbf8772cc14a485e410917a6b3a219f6bc23828d53302c1d9`
-- Tracked files: **9037**; directories: **694**; graph nodes: **8806**; graph edges: **32214**
+- Source tree digest: `3ac532a752444f01786f8f65f1a6fe3852820760c9cc0b11080395bb9fbd9dbb`
+- Tracked files: **9040**; directories: **694**; graph nodes: **8809**; graph edges: **32241**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2287 |
+| `scripts` | 2288 |
 | `docs` | 1754 |
-| `tests` | 1428 |
+| `tests` | 1430 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -48,13 +48,13 @@
 | not-in-census | 231 |
 | actor-core | 228 |
 | galactic-profiles | 212 |
-| store-economy | 200 |
+| store-economy | 201 |
 | documentation | 191 |
 | games | 186 |
 | customization | 181 |
 | skills | 142 |
 | classes | 132 |
-| abilities-effects | 127 |
+| abilities-effects | 129 |
 | infrastructure | 119 |
 | assets | 110 |
 | holonet | 95 |
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2287)
+scripts/  (2288)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -260,9 +260,9 @@ scripts/  (2287)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (881)
+  engine/  (882)
     HP/  (3)
-    abilities/  (36)
+    abilities/  (37)
     actions/  (6)
     analysis/  (10)
     archetype/  (4)
@@ -469,7 +469,7 @@ templates/  (516)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1428)
+tests/  (1430)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
