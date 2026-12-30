@@ -1,3 +1,4 @@
+import { isActorSizeUnresolved } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { AUTOFIRE_ATTACK_PENALTY } from "/systems/foundryvtt-swse/scripts/engine/combat/autofire-rules.js";
 import { isVehicleManagedWeaponItem } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-weapon-damage.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -98,10 +99,16 @@ function normalizeDefenseKey(value = 'reflex') {
   return 'reflex';
 }
 
+// P5C-RATCHET-AMEND-36: an unsized character/npc/droid has an INCOMPLETE Reflex Defense; it decides no hit (the GM adjudicates).
+function reflexIncomplete(actor) {
+  return !!actor && ['character', 'npc', 'droid'].includes(actor.type) && isActorSizeUnresolved(actor);
+}
+
 function getDefenseValue(actor, defenseType = 'reflex') {
   if (!actor) return null;
   const key = normalizeDefenseKey(defenseType);
   if (key === 'dc') return null;
+  if (key === 'reflex' && reflexIncomplete(actor)) return null;
   const value = actor.system?.defenses?.[key]?.total
     ?? actor.system?.derived?.defenses?.[key]?.total
     ?? actor.system?.defenses?.[key]?.value
@@ -741,7 +748,7 @@ export class SWSERoll {
 
       if (context.targets && context.targets.length > 0) {
         for (const target of context.targets) {
-          const targetReflex = target.system?.defenses?.reflex?.total ?? 10;
+          const targetReflex = reflexIncomplete(target) ? null : (target.system?.defenses?.reflex?.total ?? 10);
 
           const outcome = AttackOutcomeResolver.resolve({
             naturalD20: d20,
@@ -810,10 +817,15 @@ export class SWSERoll {
           );
 
           // Apply damage reduction for area attacks (not burst fire)
-          let finalDamage = damageRoll?.total ?? 0;
-          let damageType = 'full';
+          // AMEND-40: a refused damage roll (for example an unsettled two-handed Strength term) is not zero damage: the card says the GM decides and
+          // none of the damage math below (half damage, Evasion) is applied. The attack and its ammunition stand.
+          const damageUnresolved = !damageRoll;
+          let finalDamage = damageUnresolved ? null : (damageRoll.total ?? 0);
+          let damageType = damageUnresolved ? 'unresolved' : 'full';
 
-          if (!options.burstFire) {
+          if (damageUnresolved) {
+            // no damage arithmetic
+          } else if (!options.burstFire) {
             // Area attack - apply Evasion talent rules
             if (isHit) {
               damageType = 'full';
@@ -871,7 +883,9 @@ export class SWSERoll {
           </div>
           <div class="attack-result">
             <div class="roll-total">${tr.roll}</div>
-            ${tr.isHit
+            ${tr.damageType === 'unresolved'
+              ? `<div class="attack-outcome ${tr.isHit ? 'hit' : 'miss'}">${tr.isHit ? 'HIT' : 'MISS'} — Damage not rolled: the GM decides</div>`
+              : tr.isHit
               ? `<div class="attack-outcome hit">HIT — Full Damage (${tr.finalDamage})</div>`
               : (options.burstFire
                 ? `<div class="attack-outcome miss">MISS — Half Damage (${tr.finalDamage})</div>`
@@ -1017,7 +1031,7 @@ export class SWSERoll {
       // Get target
       const target = options.target || this.getTargetActor();
       const targetReflex = target
-        ? (target.system?.defenses?.reflex?.total || 10) + getCoverBonus(options.cover || 'none')
+        ? (reflexIncomplete(target) ? null : (target.system?.defenses?.reflex?.total || 10) + getCoverBonus(options.cover || 'none'))
         : null;
 
       // Create context for hooks

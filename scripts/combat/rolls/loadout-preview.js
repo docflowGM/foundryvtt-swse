@@ -69,6 +69,8 @@ export async function buildWeaponLoadoutPreview(actor, weapon, { readiness = nul
     const workflow = summarizeCombatWorkflowContext(rollContext, { actor, weapon });
     let composed;
     try { composed = composeWeaponDamage(actor, weapon, rollContext, workflow); } catch (err) { return { ...out, calculationStatus: PREVIEW_STATUS.UNRESOLVED, explanation: `Damage could not be composed: ${err?.message ?? err}` }; }
+    // AMEND-40: an unsettled two-handed Strength term is NOT "no ordinary damage": the damage is unresolved and the GM decides
+    if (composed.refusal?.abilityUnresolved) return { ...out, damageFormula: null, calculationStatus: PREVIEW_STATUS.UNRESOLVED, explanation: `Size Unresolved: ${composed.refusal.abilityUnresolved.gmDecides.join(' ')}`, notes: ['size-unresolved'] };
     if (composed.refusal) noDamage = composed.refusal.error?.message ?? composed.refusal.message ?? 'no ordinary damage';
     else {
       formula = composed.formula;
