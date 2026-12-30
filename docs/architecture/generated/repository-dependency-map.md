@@ -1,6 +1,6 @@
 # SWSE Repository Dependency Map
 
-Source tree digest: `d88a8faaa24a374a…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
+Source tree digest: `0d4bfc68f7bd9b7f…`. Static census evidence over tracked files; counts are static import edges between runtime modules (tests and tools excluded). This is a navigation aid, not runtime proof and not a substitute for the V2 contracts or the source.
 
 Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency-map.mmd`; contracts: `docs/architecture/v2-contracts/`.
 
@@ -26,7 +26,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| skills | 142 | infrastructure (10), progression (5), abilities-effects (4), houserules (4) | `scripts/engine/skills/skill-feat-resolver.js` (27)<br>`scripts/utils/skill-normalization.js` (26)<br>`scripts/engine/skills/skill-enforcement-engine.js` (13) | `docs/architecture/v2-contracts/B-SKL-skills.md` |
+| skills | 143 | infrastructure (10), progression (5), abilities-effects (4), houserules (4) | `scripts/engine/skills/skill-feat-resolver.js` (29)<br>`scripts/utils/skill-normalization.js` (26)<br>`scripts/engine/skills/skill-enforcement-engine.js` (13) | `docs/architecture/v2-contracts/B-SKL-skills.md` |
 | feats | 789 | infrastructure (73), actor-core (56), combat (45), abilities-effects (8) | `scripts/engine/feats/meta-resource-feat-resolver.js` (37)<br>`scripts/registries/feat-registry.js` (33)<br>`scripts/engine/feats/encounter-use-tracker.js` (9) | `docs/architecture/v2-contracts/B-FEA-feats.md` |
 | talents | 467 | infrastructure (33), force (18), actor-core (17), rolls (16) | `scripts/data/talent-tree-db.js` (32)<br>`scripts/registries/talent-registry.js` (23)<br>`scripts/data/talent-source-identity.js` (18) | `docs/architecture/v2-contracts/B-TAL-talents.md` |
 | force | 357 | infrastructure (38), actor-core (28), combat (10), ui-shell (9) | `scripts/engine/darkside/dsp-engine.js` (35)<br>`scripts/engine/force/force-points-service.js` (20)<br>`scripts/engine/registries/force-registry.js` (17) | `docs/architecture/v2-contracts/B-FRC-force.md` |
@@ -35,7 +35,7 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| combat | 493 | equipment (106), actor-core (62), infrastructure (51), vehicles (36) | `scripts/combat/rolls/attacks.js` (72)<br>`scripts/engine/combat/action/action-economy-consumption.js` (63)<br>`scripts/engine/combat/combat-option-resolver.js` (57) | `docs/architecture/v2-contracts/B-CMB-combat.md` |
+| combat | 495 | equipment (106), actor-core (62), infrastructure (51), vehicles (36) | `scripts/combat/rolls/attacks.js` (72)<br>`scripts/engine/combat/action/action-economy-consumption.js` (63)<br>`scripts/engine/combat/combat-option-resolver.js` (57) | `docs/architecture/v2-contracts/B-CMB-combat.md` |
 | equipment | 400 | combat (11), droids (9), infrastructure (9), ui-shell (9) | `scripts/items/weapon-runtime/index.js` (89)<br>`scripts/engine/equipment/combat-readiness.js` (38)<br>`scripts/items/weapon-branch-resolver.js` (36) | `docs/architecture/v2-contracts/B-EQP-equipment.md` |
 | customization | 181 | actor-core (17), infrastructure (14), store-economy (14), droids (13) | `scripts/engine/customization/droid-customization-engine.js` (12)<br>`scripts/engine/upgrades/UpgradeService.js` (11)<br>`scripts/apps/customization/item-customization-router.js` (10) | `docs/architecture/v2-contracts/B-CUS-customization.md` |
 
@@ -52,14 +52,14 @@ Full detail: `repository-dependency-graph.json`; diagram: `repository-dependency
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| store-economy | 204 | infrastructure (29), actor-core (14), vehicles (14), ui-shell (9) | `scripts/engine/store/transaction-engine.js` (57)<br>`scripts/engine/store/ledger-service.js` (26)<br>`scripts/engine/store/store-catalog.js` (18) | `docs/architecture/v2-contracts/B-STO-store-economy.md` |
+| store-economy | 205 | infrastructure (29), actor-core (14), vehicles (14), ui-shell (9) | `scripts/engine/store/transaction-engine.js` (58)<br>`scripts/engine/store/ledger-service.js` (26)<br>`scripts/engine/store/store-catalog.js` (18) | `docs/architecture/v2-contracts/B-STO-store-economy.md` |
 
 ## Holopad, Holonet, chat and GM applications
 
 | Domain | Tracked files | Top outbound domains (static import edges) | Most imported modules | V2 contract |
 |---|---:|---|---|---|
-| ui-shell | 451 | holonet (88), infrastructure (79), combat (54), equipment (43) | `scripts/apps/dialogs/swse-dialog-v2.js` (61)<br>`scripts/apps/base/base-swse-appv2.js` (27)<br>`scripts/ui/shell/request-shell-render.js` (23) | `docs/architecture/v2-contracts/B-UIS-ui-shell.md` |
-| holonet | 95 | games (7), ui-shell (5), actor-core (4), combat (4) | `scripts/holonet/contracts/enums.js` (52)<br>`scripts/holonet/subsystems/holonet-storage.js` (34)<br>`scripts/holonet/contracts/holonet-audience.js` (28) | `docs/architecture/v2-contracts/B-HOL-holonet.md` |
+| ui-shell | 452 | holonet (88), infrastructure (79), combat (62), equipment (44) | `scripts/apps/dialogs/swse-dialog-v2.js` (62)<br>`scripts/apps/base/base-swse-appv2.js` (27)<br>`scripts/ui/shell/request-shell-render.js` (23) | `docs/architecture/v2-contracts/B-UIS-ui-shell.md` |
+| holonet | 96 | games (7), ui-shell (5), actor-core (4), combat (4) | `scripts/holonet/contracts/enums.js` (52)<br>`scripts/holonet/subsystems/holonet-storage.js` (35)<br>`scripts/holonet/contracts/holonet-audience.js` (28) | `docs/architecture/v2-contracts/B-HOL-holonet.md` |
 | chat | 23 | combat (2), infrastructure (2), rolls (2), holonet (1) | `scripts/chat/swse-chat.js` (159)<br>`scripts/chat/dc-label.js` (4)<br>`scripts/chat/action-chat-engine.js` (2) | `docs/architecture/v2-contracts/B-CHT-chat.md` |
 | games | 186 | holonet (8), store-economy (4), progression (1) | `scripts/games/game-session-store.js` (39)<br>`scripts/games/game-notification-service.js` (27)<br>`scripts/games/games/pazaak/pazaak-deck.js` (16) | `docs/architecture/v2-contracts/B-GAM-games.md` |
 

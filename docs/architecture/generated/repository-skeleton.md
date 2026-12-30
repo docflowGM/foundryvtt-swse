@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `d88a8faaa24a374abee40e4412c9e6e1de92efbc97e3ebae59671950b4d150b2`
-- Tracked files: **9066**; directories: **694**; graph nodes: **8835**; graph edges: **32482**
+- Source tree digest: `0d4bfc68f7bd9b7f1c05df18257e6e1d5c19eb31e7a6275457821b417e0c2558`
+- Tracked files: **9072**; directories: **694**; graph nodes: **8841**; graph edges: **32550**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2292 |
+| `scripts` | 2293 |
 | `docs` | 1756 |
-| `tests` | 1450 |
+| `tests` | 1455 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -36,10 +36,10 @@
 | feats | 789 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 493 |
+| combat | 495 |
 | droids | 481 |
 | talents | 467 |
-| ui-shell | 451 |
+| ui-shell | 452 |
 | equipment | 400 |
 | force | 357 |
 | npc-followers | 352 |
@@ -48,16 +48,16 @@
 | not-in-census | 231 |
 | actor-core | 229 |
 | galactic-profiles | 212 |
-| store-economy | 204 |
+| store-economy | 205 |
 | documentation | 193 |
 | games | 186 |
 | customization | 181 |
-| skills | 142 |
+| skills | 143 |
 | classes | 133 |
 | abilities-effects | 131 |
 | infrastructure | 120 |
 | assets | 110 |
-| holonet | 95 |
+| holonet | 96 |
 | governance | 93 |
 | testing | 79 |
 | compendium-packs | 77 |
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2292)
+scripts/  (2293)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -366,8 +366,8 @@ scripts/  (2292)
   sentinel/  (1)
   services/  (1)
   settings/  (5)
-  sheets/  (80)
-    v2/  (80)
+  sheets/  (81)
+    v2/  (81)
   species/  (11)
   state/  (1)
   suggestions/  (2)
@@ -469,7 +469,7 @@ templates/  (516)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1450)
+tests/  (1455)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
