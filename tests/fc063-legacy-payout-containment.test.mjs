@@ -85,6 +85,9 @@ ok('item rewards are delivered once per recipient and item; other recipients una
 settings['wp23-settlement-chain'] = true; me = gm('gmB', 'Bob (GM)'); warnings.length = 0;
 assert.equal(S._legacyPayoutExecutorAllowed(), true, 'with the switch on the legacy executor rule steps aside');
 settings['wp23-settlement-chain'] = false; assert.equal(S._legacyPayoutExecutorAllowed(), false, 'with the switch off a non-active GM is refused');
+settings['wp23-settlement-chain'] = true; const before = created.length; await clientOf.run(gm('gmB', 'Bob (GM)'), () => award('i6', { recipientId: 'actor:A1', itemUuids: ['Item.other'] }));
+assert.equal(created.length, before, 'item rewards need the active GM client even with the switch on (they are not chain entries)');
+settings['wp23-settlement-chain'] = false; activeGM = gm('gmA', 'Alice (GM)');
 activeGM = null; me = gm('gmA', 'Alice (GM)'); assert.equal(S._legacyPayoutExecutorAllowed(), false, 'no resolvable active GM fails closed');
 ok('executor rule: switch on steps aside, no active GM fails closed');
 console.log(`fc063-legacy-payout-containment: ${n} checks passed`);

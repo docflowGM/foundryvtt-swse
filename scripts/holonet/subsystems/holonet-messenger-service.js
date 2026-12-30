@@ -5196,8 +5196,8 @@ export class HolonetMessengerService {
    * both pass the settled check. Exactly one client may execute a legacy job reward: Foundry's elected active GM (every client agrees who it is). Any other
    * GM is refused before anything is read or written. With the switch ON the settlement chain's own lease and slots protect the payout instead.
    */
-  static _legacyPayoutExecutorAllowed() {
-    if (settlementChainSettingOn()) return true;
+  static _legacyPayoutExecutorAllowed({ always = false } = {}) {
+    if (!always && settlementChainSettingOn()) return true; // item rewards are not settlement-chain entries, so they pass { always: true }
     const active = game.users?.activeGM;
     if (active?.id && active.id === game.user?.id) return true;
     ui.notifications?.warn?.(`Job rewards are paid from one GM client at a time. ${active?.name ? `${active.name} must pay this job from their client` : 'No active GM could be identified, so the payout cannot run'}; nothing was paid.`);
@@ -5642,7 +5642,8 @@ export class HolonetMessengerService {
 
     const actors = plans.map(plan => plan.actor);
     // FC-063: an item reward is delivered once per recipient and item (the identity is the job, the recipient and the item), never once per click.
-    if (!this._legacyPayoutExecutorAllowed()) return false;
+    // Items are not settlement-chain entries, so one executor is required whether or not the switch is on.
+    if (!this._legacyPayoutExecutorAllowed({ always: true })) return false;
     const grantKeys = plans.flatMap((plan, index) => {
       const uuids = mode === 'round-robin-unique' && requestedUuids.length === plans.length ? [requestedUuids[index]] : requestedUuids;
       return uuids.map(uuid => `${plan.actor.id}:${uuid}`);
