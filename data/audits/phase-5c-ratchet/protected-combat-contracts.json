@@ -402,12 +402,12 @@
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "8ae6c19e01315ebd4beb12119d0302c63b69a30677175ed1f9313055d42bd94b",
+      "sha256": "49b7d1790fe6bc397ba66a5cc567b8bcf2339eb43b34eec5ced1534463a62d5d",
       "approvalRef": "P5C-RATCHET-AMEND-39",
       "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
-      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change.",
-      "previousSha256": "9a5ee2e88b11c663104ed9e329bca828f0d6d848ca6925038e680bb20774f3a3",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. Follow-up (hit-consumer audit): the guided-projectile follow-up no longer treats a null verdict as a recorded miss (VehicleProjectileService.resolve is called only for a true/false verdict); AMEND-36 baseline was 9a5ee2e88b11c663104ed9e329bca828f0d6d848ca6925038e680bb20774f3a3.",
+      "previousSha256": "8ae6c19e01315ebd4beb12119d0302c63b69a30677175ed1f9313055d42bd94b",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-39"
     },
     {
       "path": "scripts/engine/combat/combat-stat-rules.js",

@@ -13,6 +13,7 @@ import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-e
 import { ActionEconomyConsumption } from "/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-consumption.js";
 import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.js";
 import { AttackOutcomeResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/attack-outcome-resolver.js";
+import { isReflexIncomplete, reflexIncompleteReasons } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { buildDamagePacket, finalizeDamagePacketForTarget, buildDamageApplyOptions } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-packet-builder.js";
 import { resolveVehicleAttackBonus, resolveAbstractCrewAttackBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/vehicle-attack-math.js";
 import { resolveVehicleWeaponAuthority } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-weapon-damage.js";
@@ -67,7 +68,10 @@ export async function drop({ vehicle, weapon, scene = globalThis.canvas?.scene ?
     for (const tok of Array.from(scene.tokens ?? [])) {
       const target = tok?.actor;
       if (!target || target.id === vehicle.id || !tokenInBlast(tok, g, square)) continue;
-      const out = AttackOutcomeResolver.resolve({ naturalD20: d20, total: atk.total, targetDefense: reflexOf(target), criticalThreshold: 21, critMultiplier: 1 });
+      // AMEND-39: a target whose Reflex is incomplete (size or shield class unresolved) is not decided by the number; only nat 1 / nat 20 are authoritative.
+      const incomplete = isReflexIncomplete(target);
+      const out = AttackOutcomeResolver.resolve({ naturalD20: d20, total: atk.total, targetDefense: incomplete ? null : reflexOf(target), criticalThreshold: 21, critMultiplier: 1 });
+      if (out.hit === null) { results.push({ targetId: target.id, hit: null, adjudicated: true, reflexIncompleteReasons: reflexIncompleteReasons(target), amount: 0, damageToHP: 0 }); continue; }
       const dmg = await RollEngine.safeRoll(ION_BOMB_DAMAGE);
       const workflowContext = { damage: { hit: out.hit === true, natural1: d20 === 1 }, ruleData: { areaAttack: true, halfDamageOnMiss: true, evasionApplies: true } };      // the same area-attack flags the character area path sets, so Evasion / Improved Evasion apply
       const packet = finalizeDamagePacketForTarget(buildDamagePacket({ attacker: null, target, weapon: null, amount: Math.floor(Number(dmg?.total ?? 0)), options: { damageType: 'ion', hit: out.hit === true }, workflowContext }), target);

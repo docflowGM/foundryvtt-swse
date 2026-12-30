@@ -1496,7 +1496,9 @@ export async function rollAttack(actor, weapon, options = {}) {
 
   // Guided projectiles (Core, Missiles and Torpedoes): an AIMED launch that MISSED leaves a projectile that may attack once more on the
   // next turn; the follow-up attack resolves it (a hit ends its attack, a second miss self-destructs it). Neither costs ammunition.
-  if (followUp && ownedVehicle) await VehicleProjectileService.resolve(ownedVehicle, followUp.id, { hit: isHit === true });
+  // AMEND-39: a null verdict (the target Reflex is incomplete; GM adjudicates) is neither a hit nor a miss, so it must not consume the
+  // follow-up as a "second miss" (self-destruct). The projectile stays awaiting; only nat-20 / nat-1 or a complete Reflex decide it.
+  if (followUp && ownedVehicle) { if (isHit === true || isHit === false) await VehicleProjectileService.resolve(ownedVehicle, followUp.id, { hit: isHit }); }
   else if (ownedVehicle && launcherAuth?.ok && launcherAuth.ammunition
     && shouldCreateProjectile({ guided: launcherAuth.ammunition.guided, aimed: rollOptions.aim === true || rollOptions.isAiming === true || rollOptions.aimed === true, hit: isHit === null ? null : isHit }))
     attackResult.guidedProjectile = await VehicleProjectileService.create(ownedVehicle, { launcherItemId: weapon.id, targetId: target?.id ?? null, attackBonus: atkBonus, attackId: launchAttackId });
