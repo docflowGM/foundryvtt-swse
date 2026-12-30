@@ -11,6 +11,7 @@ import { isMeleeWeapon as canonicalIsMeleeWeapon } from "/systems/foundryvtt-sws
 import { ConditionTrackFeatActions } from "/systems/foundryvtt-swse/scripts/engine/feats/condition-track-feat-actions.js";
 import { isResponsibleGM } from "/systems/foundryvtt-swse/scripts/utils/responsible-gm.js";
 import { increaseDarkSideScore } from '/systems/foundryvtt-swse/scripts/engine/darkside/dark-side-score-writer.js';
+import { isDamageRefused, DAMAGE_REFUSED_TEXT } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
 
 const NS = 'foundryvtt-swse';
 
@@ -349,7 +350,12 @@ export class SithTalentActions {
       const fullDamage = Number(damageRoll?.total ?? 0) || 0;
       const damage = hit ? fullDamage : Math.floor(fullDamage / 2);
       if (damage > 0) {
-        await ActorEngine.applyDamage(target, { amount: damage, type: 'force', source: 'Dark Healing', sourceActor: actor, options: { bypassThreshold: false } });
+        const dealt = await ActorEngine.applyDamage(target, { amount: damage, type: 'force', source: 'Dark Healing', sourceActor: actor, options: { bypassThreshold: false } });
+        if (isDamageRefused(dealt)) {
+          // AMEND-28 owner correction: refused damage settles nothing: no healing, and the Force Point is returned (settle callback returns falsy after the card).
+          await postCard(actor, 'Dark Healing', `<p>${esc(actor.name)} attacks <strong>${esc(target.name)}</strong>: ${DAMAGE_REFUSED_TEXT}. No Force damage, no healing, and the Force Point was returned.</p>`, { targetActorId: target.id, hit, damageRefused: true });
+          return null;
+        }
       }
       const healed = await applyHealing(actor, damage);
       return postCard(actor, hasTalent(actor, 'Improved Dark Healing') ? 'Improved Dark Healing' : 'Dark Healing', `<p>${esc(actor.name)} drains life from <strong>${esc(target.name)}</strong>.</p><p><strong>Attack:</strong> ${attackRoll?.total ?? '?'} vs Fortitude ${fortitude}; ${hit ? 'hit' : 'miss, half damage due to Improved Dark Healing'}.</p><p><strong>Damage:</strong> ${damage}. <strong>Healing applied:</strong> ${healed} HP.</p>`, { targetActorId: target.id, hit, damage, healed });
@@ -390,9 +396,19 @@ export class SithTalentActions {
         const fortitude = defenseTotal(target, 'fortitude');
         const hit = checkTotal >= fortitude;
         const damage = hit ? Number(damageRoll?.total ?? 0) : Math.floor(Number(damageRoll?.total ?? 0) / 2);
+        const dealt = damage > 0 ? await ActorEngine.applyDamage(target, { amount: damage, type: 'force', source: 'Dark Healing Field', sourceActor: actor, options: { bypassThreshold: false } }) : null;
+        if (isDamageRefused(dealt)) {
+          // AMEND-28 owner correction: refused damage contributes no drain and no healing.
+          rows.push(`<li><strong>${esc(target.name)}</strong>: UTF ${checkTotal || '?'} vs Fortitude ${fortitude}; ${hit ? 'hit' : 'miss, half damage'}; ${damage} rolled; ${DAMAGE_REFUSED_TEXT}.</li>`);
+          continue;
+        }
         totalDamage += damage;
-        if (damage > 0) await ActorEngine.applyDamage(target, { amount: damage, type: 'force', source: 'Dark Healing Field', sourceActor: actor, options: { bypassThreshold: false } });
         rows.push(`<li><strong>${esc(target.name)}</strong>: UTF ${checkTotal || '?'} vs Fortitude ${fortitude}; ${hit ? 'hit' : 'miss, half damage'}; ${damage} Force damage.</li>`);
+      }
+      if (targets.length > 0 && rows.length === targets.length && rows.every(r => r.includes(DAMAGE_REFUSED_TEXT))) {
+        // AMEND-28 owner correction: every target refused: nothing settles (no use recorded, no healing); the Force Point is returned.
+        await postCard(actor, 'Dark Healing Field', `<p>${esc(actor.name)}: ${DAMAGE_REFUSED_TEXT} for every target.</p><ul>${rows.join('')}</ul><p>No use was recorded, no healing was applied, and the Force Point was returned.</p>`, { targetCount: targets.length, damageRefused: true });
+        return null;
       }
       const healed = await applyHealing(actor, Math.floor(totalDamage / 2));
       await ActorEngine.updateActorFlags(actor, NS, 'encounterUses.darkHealingField', { encounterId: enc, used: true, targetCount: targets.length, totalDamage, healed, usedAt: Date.now() }, { recalc: false });
@@ -600,7 +616,12 @@ export class SithTalentActions {
       const dice = Math.min(10, Math.max(1, darkSideDevoteeLevel(actor)));
       const roll = await RollEngine.safeRoll(`${dice}d6`, actor?.getRollData?.() ?? {}, { actor, domain: 'sith-talent.channel-aggression' });
       const damage = Number(roll?.total ?? 0) || 0;
-      if (damage > 0) await ActorEngine.applyDamage(target, { amount: damage, type: 'force', source: 'Channel Aggression', sourceActor: actor, options: { bypassThreshold: false } });
+      const dealt = damage > 0 ? await ActorEngine.applyDamage(target, { amount: damage, type: 'force', source: 'Channel Aggression', sourceActor: actor, options: { bypassThreshold: false } }) : null;
+      if (isDamageRefused(dealt)) {
+        // AMEND-28 owner correction: nothing settles; the Force Point is returned.
+        await postCard(actor, 'Channel Aggression', `<p>${esc(actor.name)} rolled ${damage} bonus damage against <strong>${esc(target.name)}</strong>: ${DAMAGE_REFUSED_TEXT}. The Force Point was returned.</p>`, { targetActorId: target.id, damageRefused: true });
+        return null;
+      }
       await SWSEChat.postRoll({ actor, roll, flavor: 'Channel Aggression — Bonus Damage', context: { category: 'talent', type: 'dark-side-devotee-talent', itemName: 'Channel Aggression', totalLabel: 'Bonus Damage' } });
       return postCard(actor, 'Channel Aggression', `<p>${esc(actor.name)} spends 1 Force Point as a Free Action after a qualifying successful attack against <strong>${esc(target.name)}</strong>.</p><p><strong>Bonus damage:</strong> ${damage} (${dice}d6), applied as Force damage.</p><p>GM/player must verify the target was flanked or denied Dexterity bonus to Reflex Defense.</p>`, { targetActorId: target.id, damage, dice, forcePointSpent: true });
     });
@@ -786,14 +807,22 @@ export class SithTalentActions {
         if (!active.length) return;
         let total = 0;
         const rows = [];
+        const refusedEntries = new Set();
         for (const entry of active) {
           const roll = await RollEngine.safeRoll('2d6', actor?.getRollData?.() ?? {}, { actor, domain: 'sith-talent.affliction' });
           const damage = Number(roll?.total ?? 0) || 0;
+          const dealt = await ActorEngine.applyDamage(actor, { amount: damage, type: 'force', source: 'Affliction', sourceActor: game?.actors?.get?.(entry.sourceActorId) ?? null, options: { bypassThreshold: false } });
+          if (isDamageRefused(dealt)) {
+            // AMEND-28 owner correction: refused damage settles nothing; the affliction stays pending for the GM.
+            refusedEntries.add(entry);
+            rows.push(`<li>${damage} rolled from ${esc(entry.sourceActorName || 'Affliction')}: ${DAMAGE_REFUSED_TEXT}; the affliction stays pending.</li>`);
+            continue;
+          }
           total += damage;
-          await ActorEngine.applyDamage(actor, { amount: damage, type: 'force', source: 'Affliction', sourceActor: game?.actors?.get?.(entry.sourceActorId) ?? null, options: { bypassThreshold: false } });
           rows.push(`<li>${damage} Force damage from ${esc(entry.sourceActorName || 'Affliction')}</li>`);
         }
-        await ActorEngine.unsetActorFlag(actor, NS, 'pendingAfflictions', { recalc: false });
+        if (refusedEntries.size) await ActorEngine.updateActorFlags(actor, NS, 'pendingAfflictions', afflictions.filter(entry => !active.includes(entry) || refusedEntries.has(entry)), { recalc: false });
+        else await ActorEngine.unsetActorFlag(actor, NS, 'pendingAfflictions', { recalc: false });
         await postCard(actor, 'Affliction', `<p>${esc(actor.name)} suffers Affliction damage at the beginning of their turn, before taking actions.</p><ul>${rows.join('')}</ul><p><strong>Total:</strong> ${total} Force damage.</p>`, { targetActorId: actor.id, totalDamage: total });
       } catch (err) {
         console.warn('[SWSE] Affliction turn-start damage failed:', err);

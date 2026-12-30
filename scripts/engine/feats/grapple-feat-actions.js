@@ -9,6 +9,7 @@ import { buildDamagePacket } from "/systems/foundryvtt-swse/scripts/engine/comba
 import { DamageSystem } from "/systems/foundryvtt-swse/scripts/combat/damage-system.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { normalizeFeatName, actorHasFeat, actorGrappleRules, findGrappleRule } from "/systems/foundryvtt-swse/scripts/engine/feats/grapple-rules-reader.js";
+import { isDamageRefused, damageRefusedMessage, DAMAGE_REFUSED_TEXT } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
 
 function actorHasGrappleCapability(actor, type, fallbackFeatName, predicate = null) {
   return !!findGrappleRule(actor, type, predicate) || actorHasFeat(actor, fallbackFeatName);
@@ -222,13 +223,13 @@ export class GrappleFeatActions {
         }
       });
       const applied = await DamageSystem.applyPacketToActor(target, packet);
-      results.push({ target, roll, total, applied, thresholdMeasuredDamage });
+      results.push({ target, roll, total, applied, thresholdMeasuredDamage, refused: isDamageRefused(applied) });
     }
 
     await postGrappleFeatDamageMessage({
       actor: attacker,
       title: `${attacker.name} uses Knock Heads`,
-      body: `<p>Each target takes <strong>${formula}</strong> bludgeoning damage. Damage Threshold is treated as 5 lower by measuring each damage roll as +5 for threshold comparison. Both targets remain Grabbed.</p><ul>${results.map(result => `<li>${result.target?.name ?? 'Target'}: ${result.total} damage; threshold measured as ${result.thresholdMeasuredDamage}.</li>`).join('')}</ul>`,
+      body: `<p>Each target is dealt <strong>${formula}</strong> bludgeoning damage unless noted as refused below. Damage Threshold is treated as 5 lower by measuring each damage roll as +5 for threshold comparison. Both targets remain Grabbed.</p><ul>${results.map(result => `<li>${result.target?.name ?? 'Target'}: ${result.refused ? `${result.total} rolled; ${DAMAGE_REFUSED_TEXT}` : `${result.total} damage; threshold measured as ${result.thresholdMeasuredDamage}`}.</li>`).join('')}</ul>`,
       rolls: results.map(result => result.roll),
       flags: { source: 'Knock Heads', targetIds: chosen.map(target => target.id ?? target._id ?? null) }
     });
@@ -357,15 +358,18 @@ export class GrappleFeatActions {
       }
     });
     const damage = await DamageSystem.applyPacketToActor(defender, packet);
+    const refused = isDamageRefused(damage);
     let persistent = null;
-    if (damage?.resolution?.thresholdExceeded === true && slammerRule?.persistentConditionOnThreshold !== false) {
+    if (!refused && damage?.resolution?.thresholdExceeded === true && slammerRule?.persistentConditionOnThreshold !== false) {
       persistent = await ActorEngine.setConditionPersistent(defender, true, 'Slammer');
     }
 
     await postGrappleFeatDamageMessage({
       actor: attacker,
       title: `${attacker.name} uses Slammer`,
-      body: `<p>${defender.name} takes <strong>${total}</strong> bludgeoning damage from Slammer (${formula}).${persistent ? ' The target gains a Persistent Condition because the damage exceeded Damage Threshold.' : ''}</p>`,
+      body: refused
+        ? `<p>${defender.name}: Slammer rolled <strong>${total}</strong> bludgeoning (${formula}); ${DAMAGE_REFUSED_TEXT}. No threshold or Persistent Condition was applied.</p>`
+        : `<p>${defender.name} takes <strong>${total}</strong> bludgeoning damage from Slammer (${formula}).${persistent ? ' The target gains a Persistent Condition because the damage exceeded Damage Threshold.' : ''}</p>`,
       rolls: [roll],
       flags: { source: 'Slammer', targetId: defender.id ?? defender._id ?? null, hit: true, persistent: Boolean(persistent) }
     });

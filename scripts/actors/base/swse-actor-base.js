@@ -75,6 +75,20 @@ export class SWSEActorBase extends Actor {
       options
     });
 
+    // Owner correction 2026-12-30 (AMEND-28): a refused / adjudication-required result settles nothing. Never report it as applied.
+    if (result?.adjudicationRequired === true || result?.blocked === true) {
+      return {
+        success: false,
+        applied: 0,
+        newHP: result?.newHP ?? (this.system?.hp?.value ?? 0),
+        adjudicationRequired: true,
+        adjudication: result?.adjudication ?? null,
+        reason: result?.reason ?? 'adjudication-required',
+        resolution: result?.resolution,
+        destroyed: false
+      };
+    }
+
     return {
       success: true,
       applied: result?.applied ?? amount,

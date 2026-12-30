@@ -19,6 +19,7 @@ import { rollAttack } from "/systems/foundryvtt-swse/scripts/combat/rolls/attack
 import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/core/logger.js";
 import { SpeciesActivatedAbilityEngine } from "/systems/foundryvtt-swse/scripts/engine/species/species-activated-ability-engine.js";
+import { CombatWorkflowResult } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-workflow-result.js";
 import { PoisonEngine } from "/systems/foundryvtt-swse/scripts/engine/poison/poison-engine.js";
 import { getReadiedWeapons } from "/systems/foundryvtt-swse/scripts/engine/equipment/combat-readiness.js";
 
@@ -302,6 +303,34 @@ export class CombatEngine {
 
     /* HP */
     const damageResult = await DamageEngine.applyDamage(target, damage);
+
+    /* Owner correction 2026-12-30 (AMEND-28): refused / blocked / adjudication-required damage SETTLES NOTHING.
+       No threshold on raw damage, no condition-track shift, no poison riders, no vehicle subsystem escalation,
+       no swse.attack-resolved / swse.damage-applied / swse.coupDeGrace hooks, no hit card; the GM adjudicates and applies by hand. */
+    if (damageResult?.adjudicationRequired === true || damageResult?.success === false) {
+      // Only an adjudicationRequired refusal uses the adjudication wording; a thrown exception reports its own error.
+      const refusedForAdjudication = damageResult?.adjudicationRequired === true;
+      return CombatWorkflowResult.adjudicated(
+        { hit: true, attackRoll, damageRoll, damage, damageApplied: damageResult, context, reactions, attacker, target, weapon },
+        {
+          reason: refusedForAdjudication ? 'damage-refused-gm-adjudication' : (damageResult?.reason ?? 'Damage failed'),
+          gmDecides: [refusedForAdjudication
+            ? 'Damage was refused by mitigation adjudication and nothing was settled. The GM reconciles the damage mitigation, then applies the damage by hand.'
+            : `${damageResult?.reason ?? 'Damage failed'}. Nothing was settled. The GM applies the damage by hand once the error is resolved.`],
+          // Legacy top-level fields (same names as the AMEND-36 size-unresolved envelope) so the one caller, SWSECombat.rollAttack, never reads undefined.
+          hit: null,
+          adjudicated: true,
+          attackRoll,
+          context,
+          damageRoll,
+          damage,
+          damageApplied: 0,
+          attacker,
+          target,
+          weapon
+        }
+      );
+    }
 
     /* PHASE 4: Fire hook after hit determination, before threshold (allows reactions) */
     Hooks.callAll('swse.attack-resolved', {

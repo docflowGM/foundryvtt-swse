@@ -20,6 +20,7 @@ import { PoisonEngine } from '/systems/foundryvtt-swse/scripts/engine/poison/poi
 import { PoisonRegistry } from '/systems/foundryvtt-swse/scripts/engine/poison/poison-registry.js';
 import { TreatInjuryTalentActions } from '/systems/foundryvtt-swse/scripts/engine/talent/treat-injury-talent-actions.js';
 import { GMPartyRosterService } from '/systems/foundryvtt-swse/scripts/ui/shell/gm/utils/gm-party-roster-service.js';
+import { isDamageRefused, damageRefusedMessage, DAMAGE_REFUSED_TEXT } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
 
 const MANAGED_ACTOR_TYPES = new Set(['character', 'npc', 'droid', 'vehicle', 'beast']);
 const SYSTEM_ID = 'foundryvtt-swse';
@@ -767,6 +768,10 @@ export class GMCombatRecoveryService {
             type: 'gm-override',
             source: 'gm-combat-recovery-target-damage'
           });
+          if (isDamageRefused(result) || result?.success === false) {
+            skipped.push({ id: actor.id, name: actor.name, reason: DAMAGE_REFUSED_TEXT });
+            continue;
+          }
           affected.push({ id: actor.id, name: actor.name, hp: result.applied ?? value });
         }
       } catch (err) {
@@ -1472,6 +1477,9 @@ export class GMCombatRecoveryService {
             type: 'gm-override',
             source: 'gm-combat-recovery-damage'
           });
+          if (isDamageRefused(result) || result?.success === false) {
+            return { success: false, action, refused: true, adjudicationRequired: true, error: damageRefusedMessage(actor.name) };
+          }
           return this.recordAndReturnActorAction({ success: true, action, affected: [{ id: actor.id, name: actor.name, hp: result.applied ?? value }], message: `${actor.name} took ${result.applied ?? value} HP damage.` }, action, actor);
         }
         case 'improve-condition': {

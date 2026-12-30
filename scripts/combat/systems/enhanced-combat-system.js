@@ -193,7 +193,7 @@ export class SWSECombat {
     if (target) {
       html += `
         <div class="target-line">Target: ${target.name}</div>
-        <div class="def-line">Defense: ${hitContext.defenseValue ?? 'incomplete'}</div>
+        <div class="def-line">Defense: ${hitContext?.defenseValue ?? 'incomplete'}</div>
         <div class="hit-line">${adjudicated ? `GM ADJUDICATES: ${adjudicationReason ?? 'defense not determined'}` : (hit ? '✔ HIT' : '✘ MISS')}</div>
       `;
       if (critThreat && hit) {html += `<div class="crit-threat">⚠ Critical Threat!</div>`;}
