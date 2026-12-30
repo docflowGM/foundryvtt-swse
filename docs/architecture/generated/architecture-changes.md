@@ -1,12 +1,12 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `a91bf530087247af…` → `ad61cfe973554bd4…`
+Previous source tree `3ac532a752444f01…` → `7f412424fb4ad9a9…`
 
 | Change | Count |
 |---|---:|
 | Files added | 0 |
 | Files removed | 0 |
-| Files modified | 6 |
+| Files modified | 2 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
 | Dependency edges added / removed | 0 / 0 |
@@ -14,10 +14,6 @@ Previous source tree `a91bf530087247af…` → `ad61cfe973554bd4…`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
-- `docs/audits/skill-check-caller-census.md`
-- `scripts/engine/combat/combat-roll-math.js`
-- `tests/aid-another-attack-declared-input.test.mjs`
+- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
+- `docs/audits/h1-module-disposition-review.md`
 

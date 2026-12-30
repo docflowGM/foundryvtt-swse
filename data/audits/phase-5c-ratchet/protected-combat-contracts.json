@@ -102,12 +102,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-roll-math.js",
-      "sha256": "d2afa87224053e4bc0259cf165e797af82aca4fd82762e75173cf5ffb535c509",
+      "sha256": "3acad987e97097b9091dc4c9be9df2632d2f5e1f23af8fa6a72760d692445bdf",
       "approvalRef": "P5C-RATCHET-AMEND-35",
       "approvedBy": "project owner rulings of 2026-12-30 (character attack-side declared-aid input only; vehicle-gunner recipient is a separate follow-up); code-owner review and governance label are applied separately by the owner and NOT applied here",
       "reason": "AMEND-35: resolveAttackBonus accepts an explicitly declared Aid Another on the attack roll (aidedByAlly, one untyped +2 per recipient roll; declared HKB-3 Simultaneous Fire aiders stack; aidAnotherInterference -2), joined to the existing typed pool; provenance player-declared or GM-confirmed only for a real GM; no cross-actor writes. Owner ruling AID-ATTACK-RQ-001.",
-      "previousSha256": "25ac32ede88795e46834b38d0c11fdc4e5acb143cfa0c5045d10403c62dee86b",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
+      "previousSha256": "55fdf0a7e4b51d0a0e020d55d5e35b2651dde2fabc9c42262ec73b3777798376",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-38"
     },
     {
       "path": "scripts/engine/combat/damage-packet-builder.js",
@@ -171,12 +171,12 @@
     },
     {
       "path": "scripts/rolls/roll-config.js",
-      "sha256": "76df76716c0ce0517885acc670b63f22d8b8dda61a01d0033b0675ddb52199b8",
-      "approvalRef": "P5C-RATCHET-AMEND-22",
-      "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
-      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): ability pre-roll dialog accents use the established --swse-ability-* palette. Presentation only.",
-      "previousSha256": "9d48ebe28192ce21f87c61cda33367d6ccb257320ad05a4e8d5943d62d76f2f6",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
+      "sha256": "a296674e9ae9fae2c9980ca0e3b7ac7f9b22da1f66b7173b4fd21eb26341f9ab",
+      "approvalRef": "P5C-RATCHET-AMEND-38",
+      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
+      "reason": "Attack dialog preview only: deriveAttackModalState marks contexts.flankingPrevented for a protected selected target and the Flanking control says no flanking bonus will apply. No number is computed in the dialog.",
+      "previousSha256": "76df76716c0ce0517885acc670b63f22d8b8dda61a01d0033b0675ddb52199b8",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-22"
     },
     {
       "path": "scripts/rolls/skills-reference.js",
@@ -351,6 +351,23 @@
       "previousSha256": "8383bac3cc91bc491ea937eca18ad75d054e0eea6fdf12124d7431c2c064f7ae",
       "previousApprovalRef": "baseline",
       "reason": "P5C-RATCHET-AMEND-29 (combat workflow outcome-status contract only): adds the five outcome statuses (resolved, adjudicated, manual, refused, cancelled) with success and effectApplied flags (only resolved claims an applied effect); ok() remains an alias of resolved; failed() now reports status refused. No rules behavior changes."
+    },
+    {
+      "path": "scripts/engine/abilities/ability-execution-coordinator.js",
+      "sha256": "9c4ced6785b4cc62e3fe5f50905bdd50abf1d0d4633cfe08a329d0a6ab877198",
+      "approvalRef": "P5C-RATCHET-AMEND-38",
+      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
+      "previousSha256": "56a2646d9f40115194592751aa43089dae2688f3513833f15223f5d737298f37",
+      "previousApprovalRef": "baseline",
+      "reason": "One call registering published stock-creature rules (data, CANNOT_BE_FLANKED only) through the existing passive pipeline after the species adapter; the registration cache key includes the published rules so editing them re-registers."
+    },
+    {
+      "path": "scripts/engine/abilities/passive/published-rule-passive-adapter.js",
+      "added": true,
+      "sha256": "c45bda479055a1c4a3ae94da67fee93beaf54ccf98814be93e6a82a47ac01fda",
+      "approvalRef": "P5C-RATCHET-AMEND-38",
+      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
+      "reason": "New protected file: registers published stock-creature rules carried as data (flags.foundryvtt-swse.publishedRules) through the existing PassiveAdapter and RuleCollector. No actor-name matching, no text parsing; only the allowlisted rule type CANNOT_BE_FLANKED is accepted; every other entry is ignored."
     },
     {
       "path": "scripts/engine/combat/combat-stat-rules.js",
