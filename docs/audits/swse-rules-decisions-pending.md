@@ -6231,3 +6231,21 @@ Source for all four: Knights of the Old Republic Campaign Guide, Equipment, "Ene
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
+
+## DARK-HEALING-REFUSED-DAMAGE-001: Force Point refund, use record and healing when a Sith talent's damage is refused for GM adjudication (registered 2026-12-30, P5C-RATCHET-AMEND-28 owner correction)
+
+| Field | Entry |
+|---|---|
+| Decision ID | DARK-HEALING-REFUSED-DAMAGE-001 |
+| Rules domain | Force Points / talent use limits; damage refusal / GM adjudication |
+| Feature | Dark Healing, Dark Healing Field, Channel Aggression, Affliction (`scripts/engine/talent/sith-talent-actions.js`) |
+| Source | Core Rulebook, Sith talent tree (Dark Healing, Improved Dark Healing, Channel Aggression); Knights of the Old Republic Campaign Guide, Sith talents (Dark Healing Field, Affliction). Printed pages not established in this entry; full comparison in `/mnt/project-files/post-1294/wave20/dark-healing-refund-decision.md` |
+| Evidence (paraphrased) | Dark Healing and Dark Healing Field cost 1 Force Point and heal the user by the damage dealt (full, or half of the total for the Field, once per encounter). Channel Aggression costs 1 Force Point as a free action. Affliction (no cost) deals 2d6 Force damage at the start of the target's next turn. The text does not address a use whose damage is not applied |
+| Confirmed behavior | Before the AMEND-28 owner correction, the damage result was ignored: the Force Point stayed spent, healing was applied for the rolled damage, Dark Healing Field's use was recorded and Affliction was cleared. Now a refused result returns the Force Point and gives no healing (Dark Healing, Channel Aggression, Dark Healing Field when every target refuses), leaves Dark Healing Field unrecorded in that case, counts only landed damage toward its healing, and keeps a refused Affliction pending |
+| Unresolved question | When damage is refused for GM adjudication, is the Force Point returned, is the once-per-encounter use consumed, does the user still heal, and is Affliction consumed? |
+| Options | None recorded from a source; the project owner chooses between the current behavior and spending as before (see the brief, section e) |
+| Recommended ruling | None |
+| Implementation impact | The current refund/retain behavior is an interim engineering safeguard, not a rules ruling. Switches back are listed in the brief, section d |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
