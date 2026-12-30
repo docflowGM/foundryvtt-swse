@@ -3,7 +3,7 @@
  * Gate off or self-test failed => REFUSED. There is no fallback to the old write path: a caller that wants the old behavior calls the old API explicitly.
  */
 import { applyOperation, healPool, STATUS } from '/systems/foundryvtt-swse/scripts/engine/store/settlement/slot-chain.js';
-import { foundryDocStore, foundryActorPort, evaluateGate, settingLeaseStore } from '/systems/foundryvtt-swse/scripts/engine/store/settlement/foundry-adapters.js';
+import { foundryDocStore, foundryActorPort, evaluateGate, settlementChainSettingOn, settingLeaseStore } from '/systems/foundryvtt-swse/scripts/engine/store/settlement/foundry-adapters.js';
 import { claimLease, leaseFence } from '/systems/foundryvtt-swse/scripts/engine/equipment/equipment-executor-lease.js';
 
 /** One id per browser page load: two tabs of one GM are two executors. */
@@ -58,4 +58,34 @@ export async function healSettlementPool(actorId, pool, deps = {}) {
   if (!lease.ok) return { status: REFUSED, reason: lease.reason };
   const ctx = { docs: deps.docs ?? foundryDocStore(), port: deps.port ?? foundryActorPort(), fence: lease.fence, now: () => Date.now(), sleep: async () => {} };
   return healPool(ctx, actorId, pool);
+}
+
+/** GM-driven credit contexts that move to the chain when the test gate is on. Player purchase contexts stay on the existing path (players cannot create world documents; WP-41). */
+export const CHAIN_CREDIT_CONTEXTS = Object.freeze(['gm-credit-adjustment', 'store-rollback-reconciliation', 'sheet-credit-adjustment', 'holonet-job-payout']);
+export const chainRequiredForCreditContext = (transactionContext) => CHAIN_CREDIT_CONTEXTS.includes(transactionContext) && settlementChainSettingOn();
+
+const newOpId = (prefix, id) => `${prefix}:${id}:${globalThis.foundry?.utils?.randomID?.(16) ?? Math.random().toString(36).slice(2, 18)}`;
+
+/** executeCreditAdjustment-shaped result over the chain. Never falls back to the old write path. */
+export async function executeChainedCreditAdjustment({ actor, amount, reason = '', transactionContext, audit = {}, idempotencyKey = null, source = 'TransactionEngine.executeCreditAdjustment' }, deps = {}) {
+  const r = await executeSettlementOperation({
+    operationId: idempotencyKey ?? newOpId('credit', actor.id), actorId: actor.id, pool: 'credits', kind: 'DELTA', amount, reason, source,
+    audit: { context: transactionContext, reason, source, ...audit }
+  }, deps);
+  const base = { transactionId: r.operationId ? `tx_chain_${String(r.operationId).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 80)}` : null, chained: true };
+  if (r.status === 'APPLIED') return { success: true, ...base, error: null, creditsBefore: r.before, creditsAfter: r.after, amount: r.applied, requested: r.requested, shortfall: r.shortfall };
+  if (r.status === 'DUPLICATE') return { success: true, ...base, error: null, duplicate: true, ...(r.result ? { creditsBefore: r.result.before, creditsAfter: r.result.after, amount: r.result.applied } : {}) };
+  if (r.status === 'REJECTED') return { success: false, ...base, error: r.message ?? `Credit adjustment rejected (${r.reason})`, rejected: r.reason };
+  if (r.status === REFUSED) return { success: false, ...base, refused: true, error: r.error };
+  if (r.status === 'INDETERMINATE') return { success: false, ...base, indeterminate: true, retrySafe: true, error: r.error };
+  return { success: false, ...base, error: r.error ?? `Credit adjustment not applied (${r.status})` };
+}
+
+/** applyXP-shaped result over the chain (DELTA, never negative). Returns null on failure like applyXP. */
+export async function executeChainedXpAward({ actor, amount, idempotencyKey = null, reason = '', source = 'xp-engine.applyXP' }, deps = {}) {
+  const r = await executeSettlementOperation({ operationId: idempotencyKey ?? newOpId('xp', actor.id), actorId: actor.id, pool: 'xp', kind: 'DELTA', amount, reason, source }, deps);
+  if (r.status === 'APPLIED') return { applied: true, after: r.after, before: r.before, slot: r.slot, chained: true };
+  if (r.status === 'DUPLICATE') return { applied: false, duplicate: true, after: r.result?.after ?? null, chained: true };
+  globalThis.ui?.notifications?.warn?.(`XP award not applied: ${r.error ?? r.message ?? r.status}`);
+  return null;
 }

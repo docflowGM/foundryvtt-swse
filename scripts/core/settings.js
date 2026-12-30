@@ -662,6 +662,15 @@ game.settings.register('foundryvtt-swse', 'performanceDiagnostics', {
     default: 'raw'
   });
 
+  // WP-23: Party Fund chain cache `{ seq, balance, operationId }` (hidden; the authority is the settlement journal, this is only the cache).
+  game.settings.register('foundryvtt-swse', 'wp23-party-fund-cache', {
+    scope: 'world',
+    config: false,
+    restricted: true,
+    type: Object,
+    default: {}
+  });
+
   // WP-23: executor lease record for the settlement fence (hidden, GM-written; same shape as equipment-executor-lease.js).
   game.settings.register('foundryvtt-swse', 'wp23-settlement-lease', {
     scope: 'world',
