@@ -29,7 +29,7 @@ function world({ gm = false, credits = 10000, failAsset = false } = {}) {
   ActorEngine.applyMutationPlan = async (actor, plan) => {
     if (actor.id === 'veh1' && failAsset) throw new Error('asset write failed');
     if (actor.id === 'veh1') for (const [k, v] of Object.entries(plan.set ?? {})) {
-      const m = /^flags\.foundryvtt-swse\.(.+)$/.exec(k); if (m) src.flags['foundryvtt-swse'][m[1]] = structuredClone(v);
+      const m = /^flags\.foundryvtt-swse\.(?:==)?(.+)$/.exec(k); if (m) src.flags['foundryvtt-swse'][m[1]] = structuredClone(v);
     }
     if (plan.set?.['system.credits'] !== undefined) actor.system.credits = plan.set['system.credits'];
     log.applied.push(actor.id);

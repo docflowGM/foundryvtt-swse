@@ -89,3 +89,19 @@ export async function executeChainedXpAward({ actor, amount, idempotencyKey = nu
   globalThis.ui?.notifications?.warn?.(`XP award not applied: ${r.error ?? r.message ?? r.status}`);
   return null;
 }
+
+/**
+ * Read-only: every settlement operation record that links to a job, read back from the persisted journal (never from a handler's return value). GM only: the journal
+ * documents are ownership NONE, so a player gets an empty list. No writes.
+ */
+export function readJobSettlementEvidence(jobId, deps = {}) {
+  const user = deps.user?.() ?? globalThis.game?.user;
+  if (user?.isGM !== true || !jobId) return [];
+  const docs = deps.journal?.() ?? globalThis.game?.journal?.contents ?? [];
+  const out = [];
+  for (const doc of docs) {
+    const rec = doc?.flags?.['foundryvtt-swse']?.settlement;
+    if (rec?.type === 'op' && rec.linksTo?.jobId === jobId) out.push({ operationId: rec.operationId, state: rec.state, kind: rec.kind, actorId: rec.actorId, pool: rec.pool, result: rec.result ?? null, linksTo: rec.linksTo, reason: rec.reason ?? '', requester: rec.requester ?? null });
+  }
+  return out;
+}

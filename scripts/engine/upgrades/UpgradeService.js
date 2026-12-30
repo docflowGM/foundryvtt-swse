@@ -12,7 +12,6 @@ import { resolveAssetOwner } from '/systems/foundryvtt-swse/scripts/domain/droid
 import { followsDroidRules } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-rules-profile.js';
 import { CustomizationWorkflow } from '/systems/foundryvtt-swse/scripts/engine/customization/customization-workflow.js';
 import { DroidCustomizationEngine } from '/systems/foundryvtt-swse/scripts/engine/customization/droid-customization-engine.js';
-import { VehicleCustomizationEngine } from '/systems/foundryvtt-swse/scripts/engine/customization/vehicle-customization-engine.js';
 import { LedgerService } from '/systems/foundryvtt-swse/scripts/engine/store/ledger-service.js';
 import { TransactionEngine } from '/systems/foundryvtt-swse/scripts/engine/store/transaction-engine.js';
 import { ActorEngine } from '/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js';
@@ -283,23 +282,8 @@ export class UpgradeService {
           }));
       }
 
-      if (record.sourceType === 'vehicle-actor') {
-        const result = VehicleCustomizationEngine.getVehicleCustomizationState(record.document);
-        if (!result.success) return [];
-        return (result.systems ?? [])
-          .filter(s => s.compatible !== false && !s.installed)
-          .map(s => ({
-            key: s.id,
-            id: s.id,
-            name: s.name,
-            description: s.description ?? '',
-            cost: s.cost ?? 0,
-            slotCost: s.slot ?? 1,
-            restriction: 'common',
-            allowed: true,
-            alreadyInstalled: false
-          }));
-      }
+      // D3: vehicles are refused here (VEHICLE_WORKSHOP_REFUSAL); ship installs belong to VehicleInstallationService.
+      if (record.sourceType === 'vehicle-actor') return [];
 
       // Standard item — use CustomizationWorkflow
       const item = record.document;

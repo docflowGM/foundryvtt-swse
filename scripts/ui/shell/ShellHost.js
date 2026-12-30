@@ -26,6 +26,7 @@ import { ShellSurfaceState } from '/systems/foundryvtt-swse/scripts/ui/shell/She
 import { ShellMutationGuard } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellMutationGuard.js';
 import { ShellUiStatePreserver } from '/systems/foundryvtt-swse/scripts/ui/shell/ShellUiStatePreserver.js';
 import { sheetSurfaceRedrawsOnHolonetSync, sheetSurfaceRedrawsOnActorUpdate, actorUpdateRelation } from '/systems/foundryvtt-swse/scripts/ui/shell/shell-redraw-rules.js';
+import { isLegacyShipyardRequest, openCanonicalShipyard, resolveShipyardTarget } from '/systems/foundryvtt-swse/scripts/ui/shell/canonical-shipyard-route.js';
 import { MessengerSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/MessengerSurfaceController.js';
 import { AtlasSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/AtlasSurfaceController.js';
 import { TransmissionDecryptionSurfaceController } from '/systems/foundryvtt-swse/scripts/ui/shell/TransmissionDecryptionSurfaceController.js';
@@ -113,6 +114,12 @@ export function ShellHostMixin(BaseClass) {
         SWSELogger.warn('[ShellHost] Level-up surface redirected to chargen', { actor: (this.actor || this.document)?.id, state: guard.resolution?.state });
         surfaceId = guard.surfaceId;
         options = guard.options;
+      }
+      if (isLegacyShipyardRequest(surfaceId, options)) {
+        // D3/D12.1: no inline legacy Shipyard. Any remaining caller lands on the canonical vehicle-sheet Shipyard panel.
+        const shipyardTarget = resolveShipyardTarget(this.actor || this.document, options);
+        await openCanonicalShipyard(shipyardTarget);
+        return;
       }
       const normalizedSurfaceId = surfaceId === 'upgrade' ? 'workbench' : surfaceId;
       SWSELogger.debug(`[ShellHost] setSurface: ${this._shellSurface} → ${normalizedSurfaceId}`);
@@ -479,6 +486,12 @@ export function ShellHostMixin(BaseClass) {
               return;
             }
             const bayMode = bayModeFromEl || (targetActor.type === 'vehicle' ? 'shipyard' : 'garage');
+            if (targetActor.type === 'vehicle') {
+              // D3/D12.1: the legacy Customization Bay shipyard lane is retired; ships are modified only through the
+              // vehicle sheet's canonical Shipyard panel (VehicleInstallationService).
+              await this._openShipyardForAsset(targetActor, { source: 'asset-bay' });
+              return;
+            }
             SWSELogger.log('[AssetBay] launching modification route', { bayMode, actorId: targetActor.id, actorType: targetActor.type });
             // PART 7 — Asset Bay routing symmetry (Phase 1). Garage and Shipyard
             // both stay inline inside the OWNER's already-open Holopad — neither
@@ -540,21 +553,12 @@ export function ShellHostMixin(BaseClass) {
     // canonical recorded-owner authority (droid-asset-owner.js); they are removed. Ownership checks use assetModifyAuthorization.)
 
     async _openShipyardForAsset(targetVehicle, options = {}) {
-      if (!targetVehicle || targetVehicle.type !== 'vehicle') {
-        ui.notifications?.warn?.('Select a vehicle actor before opening the Shipyard.');
-        return false;
-      }
-
       try {
         const { VehicleCustomizationRouter } = await import('/systems/foundryvtt-swse/scripts/applications/vehicle/vehicle-customization-router.js');
-        VehicleCustomizationRouter.openVehicleCustomization(targetVehicle, {
-          contextMode: options.contextMode || 'modifyExisting',
-          source: options.source || 'asset-shipyard'
-        });
-        return true;
+        return await VehicleCustomizationRouter.openVehicleCustomization(targetVehicle);
       } catch (err) {
-        SWSELogger.error('[ShellHost] Failed to open Shipyard Builder:', err);
-        ui.notifications?.error?.('Failed to open the Shipyard Builder. See console for details.');
+        SWSELogger.error('[ShellHost] Failed to open the canonical Shipyard:', err);
+        ui.notifications?.error?.('Failed to open the Shipyard. See console for details.');
         return false;
       }
     }

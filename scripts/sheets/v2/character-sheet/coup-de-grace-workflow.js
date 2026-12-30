@@ -1,5 +1,5 @@
 /**
- * Coup de Grace combat-tab workflow (P5C-RATCHET-AMEND-32, FC-032). Unprotected sheet-side orchestration; it owns NO rule.
+ * Coup de Grace combat-tab workflow (P5C-RATCHET-AMEND-32; belongs to the FC-033 combat-tab action list, not FC-032). Unprotected sheet-side orchestration; it owns NO rule.
  *
  * Printed rule (Core Rulebook, Full-Round Actions, Coup de Grace) and owner rulings 2026-12-29/30 (register CDG-RD-001..007):
  *  - a full-round action against a helpless target, with a melee weapon or a ranged weapon the attacker is adjacent with;

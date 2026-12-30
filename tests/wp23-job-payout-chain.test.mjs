@@ -66,6 +66,18 @@ const mkThread = () => ({ id: 'T1', participants: ['A', 'B', 'C'].map((id) => ({
   assert.ok(messages.some((m) => /Party Fund received/.test(m)));
   ok('gate on: the Party Fund is one chain line with a stable id; a failure leaves the payout retryable and unsettled; the retry pays it once');
 }
+// 2b. gate on: legacy Party Fund writes (player contribution, GM charge/payment/deposit) are refused whole; gate off they are untouched code paths
+{
+  messages.length = 0;
+  const t = mkThread();
+  assert.equal(await S._gmContributeToPartyFund({ actorId: 'A', thread: t, amount: 100, requesterId: 'gm' }), false);
+  assert.equal(await S._gmChargePartyFund({ thread: t, amount: 100, requesterId: 'gm' }), false);
+  assert.equal(await S._gmPayFromPartyFund({ thread: t, amount: 100, recipientId: 'actor:A', requesterId: 'gm' }), false);
+  assert.equal(messages.filter((m) => /derived from the settlement journal/.test(m)).length, 3);
+  const r = await S._gmTransferCredits({ actorId: 'A', thread: t, amount: 100, recipientId: 'party-fund', requesterId: 'gm', asJobPayout: false });
+  assert.notEqual(r, true, 'a plain GM deposit with no occurrence id is refused while gated');
+  ok('gate on: player contributions and GM fund charges, payments and deposits are refused whole, with a clear message and nothing moved');
+}
 // 3. gate off: failure rolls back exactly as before
 {
   gate = false; const t = mkThread(); paid.clear(); restored = 0; failFor = new Set(['B']);

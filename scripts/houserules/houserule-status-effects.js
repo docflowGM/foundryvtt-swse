@@ -7,6 +7,7 @@
 
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
+import { isResponsibleGM } from "/systems/foundryvtt-swse/scripts/utils/responsible-gm.js";
 import { ConditionTrackRules } from "/systems/foundryvtt-swse/scripts/engine/combat/ConditionTrackRules.js";
 
 const NS = 'foundryvtt-swse';
@@ -125,6 +126,20 @@ const STATUS_EFFECTS_LIBRARY = {
 };
 
 export class StatusEffectsMechanics {
+  /**
+   * Live registration for the `autoRemoveOnRest` house rule only. The GM-confirmed `restCompleted` event fires on every client; temporary
+   * status effects are deleted by the responsible GM client alone. Deliberately does NOT register initialize()'s updateActor handler
+   * (round-duration decrement), whose behavior is not an approved, wired rule.
+   */
+  static registerRestRemoval() {
+    if (this._restRemovalRegistered) return;
+    this._restRemovalRegistered = true;
+    Hooks.on('restCompleted', (data) => {
+      if (!isResponsibleGM()) return;
+      return this.onRestCompleted(data);
+    });
+  }
+
   static initialize() {
     Hooks.on('updateActor', (actor, data, _options, userId) => {
       if (userId !== undefined && userId !== game.user?.id) return; // originating client only (hook fires on every client)
@@ -331,8 +346,6 @@ export class StatusEffectsMechanics {
       );
 
       if (tempEffects.length > 0) {
-        // Import ActorEngine dynamically to avoid circular dependencies
-        const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
         // SOVEREIGNTY: Route ActiveEffect deletion through ActorEngine
         await ActorEngine.deleteActiveEffects(actor, tempEffects.map(e => e.id), { source: 'rest-effects-cleanup' });
       }

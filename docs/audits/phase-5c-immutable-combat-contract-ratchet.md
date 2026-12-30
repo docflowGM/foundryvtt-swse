@@ -709,6 +709,8 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 ## Certification amendment P5C-RATCHET-AMEND-32 — Coup de Grace through the canonical attack, damage and death authorities (DRAFT PR, review and label NOT applied)
 
+**Finding identity (corrected 2026-12-30).** This amendment is not FC-032. Reconciliation ledger FC-032 is "Save on a published vehicle may be refused as hit point drift". Coup de Grace is one of the Combat tab actions described by FC-033 ("Many Combat tab actions fail or roll something unrelated", which names Coup de Grace opening an unarmed attack). The draft file name below still carries the earlier FC-032 label; the name is kept only because it is the path of that draft.
+
 **Authority.** Project owner rulings of 2026-12-29/30 recorded in the AMEND-32 draft (`docs/audits/post-1294/wave20/amendment-FC-032-coup-de-grace-DRAFT.md`, "Owner decisions of 2026-12-30") and the register entries CDG-RD-001..007. Code-owner review and the governance label are applied separately by the owner; none is claimed here.
 
 **Protected files changed (five; each exception carries `previousSha256` and `previousApprovalRef`).**

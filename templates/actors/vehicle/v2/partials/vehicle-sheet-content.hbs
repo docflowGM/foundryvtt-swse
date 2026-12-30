@@ -307,8 +307,8 @@
             <section class="swse-vehicle-panel swse-vehicle-edit-panel">
               <header class="swse-vehicle-panel-header"><h3 class="swse-vehicle-panel-title">{{localize "SWSE.ActorUI.HullShields"}}</h3></header>
               <div class="swse-vehicle-panel-body swse-vehicle-form-grid">
-                <label>{{localize "SWSE.ActorUI.HullCurrent"}}<input name="system.hull.value" type="number" value="{{editContext.hull.value}}" data-dtype="Number"/></label>
-                <label>{{localize "SWSE.ActorUI.HullMax"}}<input name="system.hull.max" type="number" value="{{editContext.hull.max}}" data-dtype="Number"/></label>
+                <label>{{localize "SWSE.ActorUI.HullCurrent"}}<input name="system.hp.value" type="number" value="{{editContext.hull.value}}" data-dtype="Number"/></label>
+                <label>{{localize "SWSE.ActorUI.HullMax"}}<input type="number" value="{{editContext.hull.max}}" readonly disabled/></label>
                 <label>{{localize "SWSE.ActorUI.ShieldCurrent"}}<input name="system.shields.value" type="number" value="{{editContext.shields.value}}" data-dtype="Number"/></label>
                 <label>{{localize "SWSE.ActorUI.ShieldMax"}}<input name="system.shields.max" type="number" value="{{editContext.shields.max}}" data-dtype="Number"/></label>
                 <label>{{localize "SWSE.ActorUI.ShieldRating"}}<input name="system.shieldRating" type="text" value="{{editContext.shields.sr}}"/></label>
