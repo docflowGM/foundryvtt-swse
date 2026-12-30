@@ -691,6 +691,20 @@
       {{/if}}
           </section>
           <section class="gm-job-subtab-panel" data-job-subtab-panel="legacy" aria-label="Legacy payout">
+      {{#if jobBoard.selectedJob.settlementView.visible}}
+      <div class="job-settlement-state" aria-label="Recorded settlement state">
+        <h4>Recorded settlement state</h4>
+        {{#each jobBoard.selectedJob.settlementView.corrections}}
+        <p class="job-settlement-line"><strong>{{this.stateLabel}}</strong> · {{this.recipientName}}{{#if this.hasShortfall}} · requested {{this.requested}}, applied {{this.applied}}, shortfall {{this.shortfall}} (not collected automatically){{/if}}</p>
+        {{/each}}
+        {{#each jobBoard.selectedJob.settlementView.supplementals}}
+        <p class="job-settlement-line"><strong>{{this.stateLabel}}</strong> · {{this.recipientName}}</p>
+        {{/each}}
+        {{#each jobBoard.selectedJob.settlementView.reconciliation}}
+        <p class="job-settlement-line"><strong>GM reconciled legacy {{this.type}} payout</strong> · {{this.recipientNames}}</p>
+        {{/each}}
+      </div>
+      {{/if}}
       <details class="gm-job-legacy-settlement">
         <summary>Legacy direct credit payout</summary>
         <form class="job-payout-form" data-job-payout-form>
