@@ -759,7 +759,7 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
   const flags = isStockDroidFlat ? { stockDroidFlat: true } : (isNpcFlat ? { npcFlat: true } : {});
   // AMEND-35: declared Aid Another provenance (the ledger keeps the description, not the `aidSource` field), so a card or preview can say
   // the aid was declared, never verified. Empty when nothing was declared.
-  const declaredAid = declaredAidContributions.map(c => ({ id: c.id, value: c.value, aidSource: c.aidSource, description: c.description }));
+  const declaredAid = declaredAidContributions.map(({ id, value, aidSource, description }) => ({ id, value, aidSource, description }));
   return { total, components, flags, typedModifierLedger, declaredAid, weaponRuntime: summarizeAttackRuntime(weaponRuntime, canonicalProficiency) };
 }
 
