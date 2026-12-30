@@ -24,7 +24,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | CHR-resume | Resume or restart an unfinished draft | Player | Needs tests | 3 | 0 / 0 |  | Not tested |
 | CHR-navigate | Move between steps and steer the browser panels | Player | Ready for a live test | 13 | 6 / 21 |  | Not tested |
 | CHR-species | Choose species, variant and Near-Human traits | Player | Ready for a live test | 10 | 2 / 3 |  | Not tested |
-| CHR-attributes | Set ability scores | Player | Ready for a live test | 3 | 1 / 3 |  | Not tested |
+| CHR-attributes | Set ability scores | Player | Ready for a live test | 3 | 1 / 4 |  | Not tested |
 | CHR-class | Choose a class | Both | Needs tests | 1 | 0 / 2 |  | Not tested |
 | CHR-survey | Answer the mentor survey | Player | Ready for a live test | 11 | 1 / 1 |  | Not tested |
 | CHR-background | Choose background, homeworld or profession | Player | Ready for a live test | 9 | 1 / 1 |  | Not tested |
@@ -168,7 +168,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 |---|---|---|---|---:|---:|---|---|
 | STO-browse | Browse the store | Player | Ready for a live test | 13 | 2 / 4 |  | Not tested |
 | STO-buy | Fill a cart and check out | Player | Ready for a live test | 7 | 33 / 3 |  | Not tested |
-| STO-sell | Sell an item | Player | Ready for a live test | 1 | 1 / 0 |  | Not tested |
+| STO-sell | Sell an item | Player | Ready for a live test | 1 | 2 / 0 |  | Not tested |
 | STO-approve | Approve, price or refuse store requests | GM | Ready for a live test | 18 | 2 / 6 |  | Not tested |
 | STO-dashboard | Review and reverse transactions | GM | Partial | 2 | 0 / 0 | FC-021 | Not tested |
 | STO-repair | Repair stuck trades and game escrow | GM | Ready for a live test | 5 | 1 / 0 |  | Not tested |
