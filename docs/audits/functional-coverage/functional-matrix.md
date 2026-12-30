@@ -166,7 +166,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
-| STO-browse | Browse the store | Player | Ready for a live test | 18 | 2 / 4 |  | Not tested |
+| STO-browse | Browse the store | Player | Ready for a live test | 17 | 2 / 4 |  | Not tested |
 | STO-buy | Fill a cart and check out | Player | Ready for a live test | 9 | 29 / 3 |  | Not tested |
 | STO-sell | Sell an item | Player | Ready for a live test | 1 | 1 / 0 |  | Not tested |
 | STO-approve | Approve, price or refuse store requests | GM | Ready for a live test | 18 | 2 / 6 |  | Not tested |
