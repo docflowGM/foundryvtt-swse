@@ -134,7 +134,7 @@ function isLightWeapon(weapon, context = {}, actor = null) {
       // the size class the attack was RESOLVED with (carried in the workflow) wins over re-reading the live Item
       const carried = context?.weaponSizeClass ?? context?.attackShape?.weaponSizeClass ?? null;
       if (carried && typeof carried.classification === 'string') return carried.classification === 'light';
-      return descriptorMatchesAny(shape.descriptor, ['light'], { wielderSize: actor?.system?.size ?? 'medium', sizeState: ownedSizeStateOf(weapon, context) });
+      return descriptorMatchesAny(shape.descriptor, ['light'], { wielderSize: actor?.system?.size ?? null /* AMEND-31: unknown size never counts as Medium; the descriptor authority then cannot match 'light' */, sizeState: ownedSizeStateOf(weapon, context) });
     }
     if (shape.source === 'error') return false; }
   const size = effectiveSize(weapon, context);
