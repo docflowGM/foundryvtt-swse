@@ -1,0 +1,3357 @@
+{
+ "weaponTally": {
+  "ready": 3602,
+  "blocked": 912,
+  "virtual-unarmed": 1252
+ },
+ "actorCount": 956,
+ "actorsWithBlockedWeapons": 210,
+ "blockedActors": [
+  {
+   "actor": "0T-3PO",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "3rd-Degree",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "By Weapon -5"
+    ]
+   }
+  },
+  {
+   "actor": "181st Imperial Pilot",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Shot",
+     "Weapon System",
+     "Weapon System (with Double Attack)",
+     "Weapon System (with Rapid Shot)"
+    ]
+   }
+  },
+  {
+   "actor": "4-LOM",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "3rd-Degree",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Gas Gun (vs Fortitude)",
+     "Heavy Blaster Rifle"
+    ]
+   }
+  },
+  {
+   "actor": "Ace Starfighter Pilot",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System",
+     "Weapon System (with Double Attack)"
+    ]
+   }
+  },
+  {
+   "actor": "Aldren Dayos",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Strike"
+    ]
+   }
+  },
+  {
+   "actor": "Ananah Kragana",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Bith",
+   "species": "publication-selection-NO_VERSION_SELECTED",
+   "droid": false,
+   "blocked": {
+    "species:publication-selection-NO_VERSION_SELECTED": [
+     "Blaster Carbine",
+     "Blaster Carbine (with Rapid Shot)",
+     "Vibrodagger"
+    ]
+   }
+  },
+  {
+   "actor": "Andurgo",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Dug",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:physical-occupancy-indeterminate+weapon-facts-missing": [
+     "Weapon System"
+    ],
+    "grip:physical-occupancy-indeterminate": [
+     "Blaster Pistol",
+     "Vibroblade"
+    ]
+   }
+  },
+  {
+   "actor": "Animated Corpse",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Anj Dahl",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System"
+    ]
+   }
+  },
+  {
+   "actor": "Anjiliac Thug",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Houk",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-size-unknown": [
+     "Combat Gloves",
+     "Combat Gloves (with Mighty Swing)"
+    ]
+   }
+  },
+  {
+   "actor": "Army Soldier",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Gun Club"
+    ]
+   }
+  },
+  {
+   "actor": "Assassin",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Zabrak",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Baton"
+    ]
+   }
+  },
+  {
+   "actor": "Believer Cultist",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Spear",
+     "Spear (* with Powerful Charge)"
+    ]
+   }
+  },
+  {
+   "actor": "Believer Cultist Leader",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Electrostaff -5 (2d8 ())"
+    ]
+   }
+  },
+  {
+   "actor": "Believer Zealot",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Spear",
+     "Spear (* with Powerful Charge)"
+    ]
+   }
+  },
+  {
+   "actor": "Biggs Darklighter",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System"
+    ]
+   }
+  },
+  {
+   "actor": "Bith Black Sun Vigo",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Bith",
+   "species": "publication-selection-NO_VERSION_SELECTED",
+   "droid": false,
+   "blocked": {
+    "species:publication-selection-NO_VERSION_SELECTED": [
+     "Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Black Sun Agent",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Heavy Knife"
+    ],
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Blackhole",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Sorcerer",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Lightsaber"
+    ]
+   }
+  },
+  {
+   "actor": "Bo-Katan Kryze",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Riot Shield",
+     "Whipcord"
+    ],
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ],
+    "grip:worn-weapon-configuration-uncertified": [
+     "Wrist Blaster"
+    ]
+   }
+  },
+  {
+   "actor": "Bo-Katan Kryze, Liberator",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Riot Shield",
+     "Whipcord"
+    ],
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ],
+    "grip:worn-weapon-configuration-uncertified": [
+     "Wrist Blaster (with Trigger Work)"
+    ]
+   }
+  },
+  {
+   "actor": "Boba Fett",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Whipcord (See Below)"
+    ]
+   }
+  },
+  {
+   "actor": "Boba Fett, Avenger",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Whipcord (See Below)"
+    ]
+   }
+  },
+  {
+   "actor": "BoShek",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System"
+    ]
+   }
+  },
+  {
+   "actor": "Bothan Commando",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Bothan",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Brawler",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-size-unknown": [
+     "Combat Gloves",
+     "Combat Gloves (with Mighty Swing)"
+    ]
+   }
+  },
+  {
+   "actor": "Braxus Lyn",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Clawdite",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Lightsaber -1 (2d8 ())"
+    ]
+   }
+  },
+  {
+   "actor": "Bridge Crew",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Brute",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Carbine"
+    ]
+   }
+  },
+  {
+   "actor": "Bureaucrat",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Byss Elite Stormtrooper Gunner",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:tripod-state-unestablished": [
+     "E-Web Repeating Blaster ( Braced )",
+     "E-Web Repeating Blaster ( Braced ) (with Burst Fire)"
+    ]
+   }
+  },
+  {
+   "actor": "Captain Ness",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Ebruchi",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Shrapnel Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Captain Panaka",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Naboo Royal Blaster",
+     "S-5 Heavy Blaster Pistol",
+     "S-5 Heavy Blaster Pistol (plus Paralytic Poison)"
+    ]
+   }
+  },
+  {
+   "actor": "Chiss Mercenary",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Chiss",
+   "species": "publication-selection-NO_VERSION_SELECTED",
+   "droid": false,
+   "blocked": {
+    "species:publication-selection-NO_VERSION_SELECTED": [
+     "Blaster Pistol",
+     "Blaster Pistol (with Rapid Shot)",
+     "Heavy Blaster Rifle",
+     "Heavy Blaster Rifle (with Burst Fire)",
+     "Heavy Blaster Rifle (with Rapid Shot)"
+    ]
+   }
+  },
+  {
+   "actor": "Choka Skell",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Yuuzhan",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Amphistaff (Quarterstaff Form)",
+     "Amphistaff (Quarterstaff Form) (with Mighty Swing)",
+     "Amphistaff (Spear Form)",
+     "Amphistaff (Whip Form) (**)",
+     "Razor Bug (4)"
+    ]
+   }
+  },
+  {
+   "actor": "Citizen",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Commando",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Blaster Pistol (with Rapid Shot)",
+     "Blaster Rifle",
+     "Blaster Rifle (with Rapid Shot)",
+     "Vibrodagger",
+     "Vibrodagger (with Rapid Strike)"
+    ]
+   }
+  },
+  {
+   "actor": "Commando Squad Leader",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Blaster Pistol (with Rapid Shot)",
+     "Blaster Rifle",
+     "Blaster Rifle (with Burst Fire)",
+     "Blaster Rifle (with Rapid Shot)",
+     "Vibrodagger"
+    ]
+   }
+  },
+  {
+   "actor": "Con Artist",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Hold-Out Blaster Pistol",
+     "Knife"
+    ]
+   }
+  },
+  {
+   "actor": "Consortium Defiler",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Count Dooku",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Double Attack",
+     "Triple Attack"
+    ]
+   }
+  },
+  {
+   "actor": "Cuy'val Dar Sergeant",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapons)"
+    ]
+   }
+  },
+  {
+   "actor": "Dark Side Adept",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Hold-Out Blaster Pistol",
+     "Knife"
+    ]
+   }
+  },
+  {
+   "actor": "Darth Bane",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Lightsaber Throw"
+    ]
+   }
+  },
+  {
+   "actor": "Darth Malak",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Sith War Sword"
+    ]
+   }
+  },
+  {
+   "actor": "Darth Nihilus",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Soldier",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Lightsaber",
+     "Lightsaber (with Double Attack)",
+     "Lightsaber (with Rapid Strike)",
+     "Lightsaber (with Triple Attack)",
+     "Rapid Strike"
+    ]
+   }
+  },
+  {
+   "actor": "Darth Vader",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Strike"
+    ]
+   }
+  },
+  {
+   "actor": "Darth Wyyrlok",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Chagrian",
+   "species": "publication-selection-NO_VERSION_SELECTED",
+   "droid": false,
+   "blocked": {
+    "species:publication-selection-NO_VERSION_SELECTED": [
+     "Lightsaber"
+    ]
+   }
+  },
+  {
+   "actor": "Death Star Trooper",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Baton"
+    ]
+   }
+  },
+  {
+   "actor": "Deliah Blue",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Zeltron",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:worn-weapon-configuration-uncertified": [
+     "Concealed Dart Launcher"
+    ]
+   }
+  },
+  {
+   "actor": "Deliah Blue, Bounty Hunter",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Zeltron",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Wrist Launcher (; 1d20+5 vs Fortitude Defense ( Unconscious for 1d4+2 Rounds))"
+    ]
+   }
+  },
+  {
+   "actor": "Demagol",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Zeltron",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Derek \"Hobbie\" Klivian",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System"
+    ]
+   }
+  },
+  {
+   "actor": "Detective",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Detention Block Guard",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Baton"
+    ]
+   }
+  },
+  {
+   "actor": "Diplomat",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Dob and Del Moomo",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Ithorian",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Bellow"
+    ]
+   }
+  },
+  {
+   "actor": "Dool Pundar",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Neimoidian",
+   "species": "publication-selection-NO_VERSION_SELECTED",
+   "droid": false,
+   "blocked": {
+    "species:publication-selection-NO_VERSION_SELECTED": [
+     "Heavy Blaster Pistol",
+     "Heavy Blaster Pistol (with Double Attack)",
+     "Hold-Out Blaster Pistol",
+     "Stun Baton"
+    ]
+   }
+  },
+  {
+   "actor": "Drexl's Gang Member",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Rodian",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapons)"
+    ]
+   }
+  },
+  {
+   "actor": "Dug Fringer",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Dug",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:physical-occupancy-indeterminate": [
+     "Blaster Pistol",
+     "Blaster Pistol (with Rapid Shot)"
+    ]
+   }
+  },
+  {
+   "actor": "Durge",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Gen'Dai",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Shot",
+     "Spiked Flail (* with Mighty Swing)",
+     "Spiked Flail (*)"
+    ]
+   }
+  },
+  {
+   "actor": "Elder Ruthic",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Rakata",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Ceremonial Gloves",
+     "Ceremonial Staff"
+    ]
+   }
+  },
+  {
+   "actor": "Elite Death Star Trooper",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Baton"
+    ]
+   }
+  },
+  {
+   "actor": "Elite Espo Trooper",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "ESPO 500 Riot Gun",
+     "Gun Club",
+     "Stun Baton"
+    ]
+   }
+  },
+  {
+   "actor": "Elite Senate Guard",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Stun Bayonet"
+    ]
+   }
+  },
+  {
+   "actor": "Elite Shadow Guard",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Strike",
+     "Savage Attack",
+     "and Flurry"
+    ]
+   }
+  },
+  {
+   "actor": "Elite Starfighter Pilot",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System"
+    ]
+   }
+  },
+  {
+   "actor": "Elite Warrior",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Combat Gloves",
+     "Gun Club",
+     "Heavy Blaster Pistol",
+     "Heavy Blaster Rifle",
+     "Heavy Blaster Rifle (with Controlled Burst)",
+     "Heavy Blaster Rifle (with Double Attack)",
+     "Heavy Blaster Rifle (with Triple Attack)"
+    ]
+   }
+  },
+  {
+   "actor": "Emergency Crew",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Enforcer",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Gun Club"
+    ]
+   }
+  },
+  {
+   "actor": "Engineer",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Stun Baton"
+    ]
+   }
+  },
+  {
+   "actor": "Espo Trooper",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "ESPO 500 Riot Gun",
+     "Stun Baton"
+    ]
+   }
+  },
+  {
+   "actor": "Ewok Scout",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Ewok",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Knife -1 (1d4 ())",
+     "Small Axe",
+     "Small Axe -1 (1d6 ())"
+    ]
+   }
+  },
+  {
+   "actor": "Exar Kun",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Strike"
+    ]
+   }
+  },
+  {
+   "actor": "Fehlaaur",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Chiss",
+   "species": "publication-selection-NO_VERSION_SELECTED",
+   "droid": false,
+   "blocked": {
+    "species:publication-selection-NO_VERSION_SELECTED": [
+     "Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Field Medic",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Laser Scalpel"
+    ]
+   }
+  },
+  {
+   "actor": "First Order Riot Trooper",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Riot Shield",
+     "Riot Shield -4 (2d6 ())",
+     "Stun Baton -4 (2d6 ())"
+    ]
+   }
+  },
+  {
+   "actor": "First-Generation Imperial Sentinel",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapons)"
+    ]
+   }
+  },
+  {
+   "actor": "Force Parasite",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Force Sage",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Quarterstaff"
+    ]
+   }
+  },
+  {
+   "actor": "G0-T0",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "2nd-Degree",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Blaster Pistol (* with Deadeye)",
+     "Blaster Pistol (*)",
+     "Blaster Pistol (with Deadeye)",
+     "Electroshock Probe"
+    ]
+   }
+  },
+  {
+   "actor": "Galactic Alliance Pilot",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System"
+    ]
+   }
+  },
+  {
+   "actor": "Galen Marek, Vader's Apprentice",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Strike"
+    ]
+   }
+  },
+  {
+   "actor": "Gamorrean Basher",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "and",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Gamorrean Warmace",
+     "Gamorrean Warmace (*)"
+    ]
+   }
+  },
+  {
+   "actor": "Genetically Modified Felucian",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Felucian",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Fused Blade",
+     "Fused Blade (with Mighty Swing)"
+    ]
+   }
+  },
+  {
+   "actor": "Gunn Yage",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System",
+     "Weapon System (with Rapid Shot)"
+    ]
+   }
+  },
+  {
+   "actor": "Guri",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Replica",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Haako",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Chadra-Fan",
+   "species": "publication-selection-NO_VERSION_SELECTED",
+   "droid": false,
+   "blocked": {
+    "species:publication-selection-NO_VERSION_SELECTED": [
+     "Hold-Out Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Han Solo, Galactic Hero",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Trigger Work"
+    ]
+   }
+  },
+  {
+   "actor": "Han Solo, Smuggler",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System",
+     "Weapon System (with Trigger Work)"
+    ]
+   }
+  },
+  {
+   "actor": "Herdr'tui",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Stereb",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Club"
+    ]
+   }
+  },
+  {
+   "actor": "Hired Muscle",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Knife"
+    ]
+   }
+  },
+  {
+   "actor": "HK-47",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "4th-Degree",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Flamethrower",
+     "Heavy Blaster Rifle",
+     "Heavy Blaster Rifle (with Controlled Burst)"
+    ]
+   }
+  },
+  {
+   "actor": "Human Force Adept",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Quarterstaff -1 (1d6 ())"
+    ]
+   }
+  },
+  {
+   "actor": "IG-88",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "4th-Degree",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Cannon",
+     "Blaster Cannon (with Rapid Shot)",
+     "Blaster Rifle",
+     "Blaster Rifle (with Rapid Shot)",
+     "Flamethrower",
+     "Flamethrower (with Rapid Shot)"
+    ]
+   }
+  },
+  {
+   "actor": "Imperial Detention Guard",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Baton"
+    ]
+   }
+  },
+  {
+   "actor": "Imperial Gunner",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Blast Cannon"
+    ]
+   }
+  },
+  {
+   "actor": "Imperial Navy Trooper",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Baton"
+    ]
+   }
+  },
+  {
+   "actor": "Infiltrator",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "or",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Hold-Out Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Information Broker",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Blaster Pistol (with Rapid Shot)",
+     "Hold-Out Blaster Pistol",
+     "Hold-Out Blaster Pistol (with Rapid Shot)",
+     "Knife"
+    ]
+   }
+  },
+  {
+   "actor": "Jacen Solo",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Strike"
+    ]
+   }
+  },
+  {
+   "actor": "Jango Fett",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rocket Dart Launcher (with Trigger Work)",
+     "Saberdart Launcher",
+     "Whipcord (See Below)"
+    ],
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Jedi Youngling",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Training Lightsaber"
+    ]
+   }
+  },
+  {
+   "actor": "Jhoram Bey",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Weequay",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System"
+    ]
+   }
+  },
+  {
+   "actor": "Jodo Kast",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Trigger Work"
+    ]
+   }
+  },
+  {
+   "actor": "Joker Squad Heavy Weapons Specialist",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:too-large-to-wield": [
+     "Heavy Blaster Cannon"
+    ]
+   }
+  },
+  {
+   "actor": "Juhani",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Cathar",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Lightsaber Throw"
+    ]
+   }
+  },
+  {
+   "actor": "Kaah Ohtok",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Chadra-Fan",
+   "species": "publication-selection-NO_VERSION_SELECTED",
+   "droid": false,
+   "blocked": {
+    "species:publication-selection-NO_VERSION_SELECTED": [
+     "Lightsaber"
+    ]
+   }
+  },
+  {
+   "actor": "Kagen Brendel",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Sniper Shot"
+    ]
+   }
+  },
+  {
+   "actor": "Kargrek and Hagark",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Felucian",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Fused Blade (* with Mighty Swing)",
+     "Fused Blade (*)"
+    ]
+   }
+  },
+  {
+   "actor": "Karnak Tetsu",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Sith",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Kazdan Paratus",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Aleena",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Spider Claw"
+    ]
+   }
+  },
+  {
+   "actor": "Kurka",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "",
+   "species": "actor-species-not-recorded",
+   "droid": false,
+   "blocked": {
+    "species:actor-species-not-recorded": [
+     "Hold-Out Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Kyle Katarn",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Strike"
+    ]
+   }
+  },
+  {
+   "actor": "Leia Organa",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Deadeye"
+    ]
+   }
+  },
+  {
+   "actor": "Liaan Lah",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Yuuzhan",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Amphistaff (Quarterstaff Form)",
+     "Amphistaff (Quarterstaff Form) (with Mighty Swing)",
+     "Amphistaff (Spear Form)",
+     "Amphistaff (Whip Form) (**)",
+     "Razor Bug (4)"
+    ]
+   }
+  },
+  {
+   "actor": "Lucien Draay",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Strike"
+    ]
+   }
+  },
+  {
+   "actor": "Lumiya, Dark Lady of the Sith",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Palm Blaster"
+    ]
+   }
+  },
+  {
+   "actor": "Mace Windu",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Strike"
+    ]
+   }
+  },
+  {
+   "actor": "Mandalore the Preserver",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Blaster Gauntlet",
+     "Dagger Gauntlet"
+    ]
+   }
+  },
+  {
+   "actor": "Mandalore the Ultimate",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Noble",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Heavy Blaster Rifle",
+     "Heavy Blaster Rifle (*)",
+     "Mythosaur Axe",
+     "Mythosaur Axe (with Mighty Swing)"
+    ]
+   }
+  },
+  {
+   "actor": "Mandalorian Commando",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Mandalorian Crusader",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Burning Assault"
+    ],
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Mandalorian Scout",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Mandalorian Soldier",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Mandalorian Supercommando",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Martial Artist",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Medic",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Carbine",
+     "Blaster Pistol",
+     "Knife",
+     "Stun Grenade (2)"
+    ]
+   }
+  },
+  {
+   "actor": "Merumeru",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Wookiee",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Battle Staff"
+    ]
+   }
+  },
+  {
+   "actor": "Mira",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Wrist Launcher"
+    ]
+   }
+  },
+  {
+   "actor": "Monia Gahan",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Mon Calamari",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System"
+    ]
+   }
+  },
+  {
+   "actor": "Mynock Man",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Near-Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-size-unknown": [
+     "Combat Gloves",
+     "Combat Gloves (with Rapid Strike)"
+    ]
+   }
+  },
+  {
+   "actor": "Mystic",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Quarterstaff"
+    ]
+   }
+  },
+  {
+   "actor": "Neo-Crusader Shock Trooper",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapons)"
+    ]
+   }
+  },
+  {
+   "actor": "Nera Dantels",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System",
+     "Weapon System (with Rapid Shot)"
+    ]
+   }
+  },
+  {
+   "actor": "Niffla",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Toydarian",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Blaster Pistol -2 (3d6)"
+    ]
+   }
+  },
+  {
+   "actor": "Nightsister of Dathomir",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Whip* ((2d4+5))"
+    ]
+   }
+  },
+  {
+   "actor": "Noghri Infiltrator",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Noghri",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-size-unknown": [
+     "Combat Gloves",
+     "Combat Gloves (with Double Attack)",
+     "Combat Gloves (with Unarmed Stun)"
+    ]
+   }
+  },
+  {
+   "actor": "Nu Toreena",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Ithorian",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Bellow"
+    ]
+   }
+  },
+  {
+   "actor": "Nyna Calixte",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:worn-weapon-configuration-uncertified": [
+     "Concealed Dart Launcher",
+     "Concealed Dart Launcher (with Rapid Shot)"
+    ]
+   }
+  },
+  {
+   "actor": "Nyriaanan Scout",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Near-Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Machete"
+    ]
+   }
+  },
+  {
+   "actor": "Pirate",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Heavy Blaster Pistol",
+     "Stun Grenade (2)",
+     "Vibro-Axe"
+    ]
+   }
+  },
+  {
+   "actor": "Pol Virten",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Clawdite",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Malfunctioning Double-Bladed Lightsaber"
+    ]
+   }
+  },
+  {
+   "actor": "Police Officer",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Stun Baton"
+    ]
+   }
+  },
+  {
+   "actor": "Praetorite Vong Priest",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Yuuzhan",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Coufee"
+    ]
+   }
+  },
+  {
+   "actor": "Privateer",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Heavy Blaster Pistol",
+     "Heavy Blaster Pistol (with Rapid Shot)",
+     "Vibroblade"
+    ]
+   }
+  },
+  {
+   "actor": "PROXY",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "4th-Degree",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Double-Bladed Lightsaber",
+     "Double-Bladed Lightsaber (with Rapid Strike)",
+     "Lightsaber",
+     "Lightsaber (with Rapid Strike)"
+    ]
+   }
+  },
+  {
+   "actor": "Quarren Isolationist",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Quarren",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Trident"
+    ]
+   }
+  },
+  {
+   "actor": "R2-D2",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "2nd-Degree",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Electroshock Probe"
+    ]
+   }
+  },
+  {
+   "actor": "Rahm Kota",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Strike"
+    ]
+   }
+  },
+  {
+   "actor": "Rebel Honor Guard",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Ceremonial Staff",
+     "Ceremonial Staff -2 (1d6 ())"
+    ]
+   }
+  },
+  {
+   "actor": "Rebel Vanguard",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "HH-15 Projectile Launcher (4)"
+    ]
+   }
+  },
+  {
+   "actor": "Republic Brigadier",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Gun Club"
+    ]
+   }
+  },
+  {
+   "actor": "Resistance Combatant",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Snap Baton"
+    ]
+   }
+  },
+  {
+   "actor": "Rodian Black Sun Vigo",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Rodian",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Gun Club"
+    ]
+   }
+  },
+  {
+   "actor": "Rogue Squadron Pilot",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System",
+     "Weapon System (with Rapid Shot)"
+    ]
+   }
+  },
+  {
+   "actor": "Rohlan Dyre",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Burning Assault"
+    ],
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Ronto",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Klatooinian",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System"
+    ]
+   }
+  },
+  {
+   "actor": "Rulf Yage",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System",
+     "Weapon System (with Rapid Shot)"
+    ]
+   }
+  },
+  {
+   "actor": "RX-7246",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "4th-Degree",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Carbine",
+     "Grenade Launcher (6)"
+    ]
+   }
+  },
+  {
+   "actor": "Samar",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Khil",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Strike"
+    ]
+   }
+  },
+  {
+   "actor": "Seatrooper",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Harpoon"
+    ]
+   }
+  },
+  {
+   "actor": "Security Personnel",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Stun Baton"
+    ]
+   }
+  },
+  {
+   "actor": "Security Specialist",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Riot Shield"
+    ]
+   }
+  },
+  {
+   "actor": "Shadow Trooper",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Stealth Blaster Carbine"
+    ]
+   }
+  },
+  {
+   "actor": "Shimrra Jamaane, Supreme Overlord",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Yuuzhan",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Anakin Solo's Lightsaber",
+     "Flurry",
+     "Sceptre of Power (Quarterstaff Form)",
+     "Sceptre of Power (Whip Form)",
+     "Sceptre of Power (with Mighty Swing)"
+    ]
+   }
+  },
+  {
+   "actor": "Ship Gunner",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Cannon",
+     "Blaster Cannon (with Double Attack)",
+     "Heavy Blaster Pistol",
+     "Weapon System",
+     "Weapon System (with Double Attack)"
+    ]
+   }
+  },
+  {
+   "actor": "Sith Apprentice",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Lightsaber Throw"
+    ]
+   }
+  },
+  {
+   "actor": "Sith Bladeborn",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Sith Tremor Sword",
+     "Sith Tremor Sword (with Improved Rapid Strike)",
+     "Sith Tremor Sword (with Rapid Strike)"
+    ]
+   }
+  },
+  {
+   "actor": "Skull Squadron Pilot",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System",
+     "Weapon System (with Rapid Shot)"
+    ]
+   }
+  },
+  {
+   "actor": "Soldier",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Soldiers",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Rifle",
+     "Frag Grenade (2)",
+     "Vibroblade"
+    ]
+   }
+  },
+  {
+   "actor": "Soldier Commander",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Blaster Rifle",
+     "Knife"
+    ]
+   }
+  },
+  {
+   "actor": "Sorcerer of Tund",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Defense"
+    ]
+   }
+  },
+  {
+   "actor": "Spacetrooper",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Laser Cutters",
+     "Wrist-Blades"
+    ]
+   }
+  },
+  {
+   "actor": "SpecForce Heavy Weapons Specialist",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Combat Gloves",
+     "Heavy Blaster Pistol",
+     "Heavy Repeating Blaster",
+     "Heavy Repeating Blaster ( Braced )",
+     "Heavy Repeating Blaster ( Braced ) (with Burst Fire)",
+     "Heavy Repeating Blaster (with Burst Fire)",
+     "Missile Launcher"
+    ]
+   }
+  },
+  {
+   "actor": "Starfighter Pilot",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Heavy Blaster Pistol",
+     "Weapon System"
+    ]
+   }
+  },
+  {
+   "actor": "Sugi",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Zabrak",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Shot"
+    ],
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Switch",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "3rd-Degree",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Hold-Out Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Swoop Gang Member",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Vibrodagger"
+    ]
+   }
+  },
+  {
+   "actor": "T3-M4",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "2nd-Degree",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Electroshock Probe"
+    ]
+   }
+  },
+  {
+   "actor": "Tamith Kai",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Whip ((2d4+7))"
+    ]
+   }
+  },
+  {
+   "actor": "Tarfful",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Wookiee",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Shot"
+    ]
+   }
+  },
+  {
+   "actor": "Technician",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "The Exile",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Rapid Strike"
+    ]
+   }
+  },
+  {
+   "actor": "Thrawn, Admiral",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Chiss",
+   "species": "publication-selection-NO_VERSION_SELECTED",
+   "droid": false,
+   "blocked": {
+    "species:publication-selection-NO_VERSION_SELECTED": [
+     "Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Trader",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Hold-Out Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Trandoshan Elite Mercenary Squad",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Trandoshan",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Controlled Burst"
+    ]
+   }
+  },
+  {
+   "actor": "Trandoshan Raider",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Trandoshan",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Trigger Work"
+    ]
+   }
+  },
+  {
+   "actor": "Trandoshan Sergeant",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Trandoshan",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Controlled Burst"
+    ]
+   }
+  },
+  {
+   "actor": "Tusken Raider Scout",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Raiders",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Gaderffii",
+     "Gaderffii (*)",
+     "Slugthrower Rifle"
+    ]
+   }
+  },
+  {
+   "actor": "Twi'lek Poisoner",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Twi'lek",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapons)"
+    ]
+   }
+  },
+  {
+   "actor": "Tycho Celchu",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System"
+    ]
+   }
+  },
+  {
+   "actor": "Tyrnia Masak",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Ugnaught Boss",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Ugnaught",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Carbine"
+    ]
+   }
+  },
+  {
+   "actor": "Ugnaught Rigger",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Ugnaught",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Heavy Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Ugnaught Worker",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Ugnaught",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Hydrospanner"
+    ]
+   }
+  },
+  {
+   "actor": "Ugor Forager",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Ugor",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Blaster Pistol",
+     "Ion Pistol",
+     "Mace"
+    ]
+   }
+  },
+  {
+   "actor": "Vandar Tokare",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Tridactyl",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Short Lightsaber",
+     "Short Lightsaber (with Double Attack)"
+    ]
+   }
+  },
+  {
+   "actor": "Varan Cormin",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Welding Torch"
+    ]
+   }
+  },
+  {
+   "actor": "Verinos",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Noble",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Heavy Blaster Pistol",
+     "Heavy Blaster Rifle",
+     "Heavy Blaster Rifle (with Rapid Shot)",
+     "Knife",
+     "Thermal Detonator (3)"
+    ]
+   }
+  },
+  {
+   "actor": "Veteran Politician",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Nonheroic",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Hold-Out Blaster Pistol"
+    ]
+   }
+  },
+  {
+   "actor": "Vodo-Siosk Baas",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Krevaaki",
+   "species": "publication-selection-NO_VERSION_SELECTED",
+   "droid": false,
+   "blocked": {
+    "species:publication-selection-NO_VERSION_SELECTED": [
+     "Grab",
+     "Quarterstaff",
+     "Quarterstaff (with Rapid Strike)"
+    ]
+   }
+  },
+  {
+   "actor": "Wedge Antilles",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System"
+    ]
+   }
+  },
+  {
+   "actor": "Wes Janson",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Weapon System"
+    ]
+   }
+  },
+  {
+   "actor": "Wheel Security",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Human",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-size-unknown": [
+     "Combat Gloves"
+    ]
+   }
+  },
+  {
+   "actor": "Yissk",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Barabel",
+   "species": "publication-selection-NO_VERSION_SELECTED",
+   "droid": false,
+   "blocked": {
+    "species:publication-selection-NO_VERSION_SELECTED": [
+     "Power Hammer",
+     "Power Hammer (with Mighty Swing)",
+     "Power Hammer (with Rapid Strike)"
+    ]
+   }
+  },
+  {
+   "actor": "Yoda",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Tridactyl",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Lightsaber",
+     "Lightsaber (with Double Attack)",
+     "Lightsaber (with Triple Attack)"
+    ]
+   }
+  },
+  {
+   "actor": "Yoda, Grand Master",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Tridactyl",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Lightsaber",
+     "Lightsaber (with Double Attack)",
+     "Lightsaber (with Triple Attack)"
+    ]
+   }
+  },
+  {
+   "actor": "Yuuzhan Vong Advance Agent",
+   "packs": [
+    "nonheroic",
+    "npc"
+   ],
+   "speciesToken": "Yuuzhan",
+   "species": "species-not-in-registry",
+   "droid": false,
+   "blocked": {
+    "species:species-not-in-registry": [
+     "Amphistaff (Quarterstaff Form) -5 (1d6) and Amphistaff (Quarterstaff Form) -5 (1d6)",
+     "Amphistaff (Spear Form)",
+     "Amphistaff (Spit Ability)",
+     "Amphistaff (Whip Form) (*)",
+     "Thud Bug (1)"
+    ]
+   }
+  },
+  {
+   "actor": "Zam Wesell",
+   "packs": [
+    "heroic",
+    "npc"
+   ],
+   "speciesToken": "Clawdite",
+   "species": "resolved",
+   "droid": false,
+   "blocked": {
+    "grip:weapon-facts-missing": [
+     "Deadly Sniper"
+    ]
+   }
+  }
+ ]
+}
