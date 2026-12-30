@@ -116,4 +116,4 @@ Simplest reset: delete the whole disposable world.
 For each part write one of: PASS / FAIL / NOT RUN, with what you saw. PX-1 and PX-7: EXCLUSION WORKS, FAILURE DETECTED AND RECOVERED, or CORRECTNESS UNPROVEN (a manual repair is never proof of prevention). Anything that fails goes back as a finding; nothing here changes a rule.
 
 ## Not covered (do not test yet)
-Player-originated contributions or requests (WP-41), automatic reconciliation of historical payouts (GM-started only), 
+Player-originated contributions or requests (WP-41), automatic reconciliation of historical payouts (GM-started only).
