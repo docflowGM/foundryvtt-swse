@@ -140,7 +140,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not applicable (read, not run) |
 | Second click | A second click did nothing more |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 5 test files run its authority, 9 only read its source |
+| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 9 only read its source |
 | Still open | Live check |
 | Findings | FC-001, FC-003, FC-037 |
 
@@ -160,7 +160,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 9 only read its source |
+| Evidence | Level 3, INTEGRATION. 4 test files run its authority, 9 only read its source |
 | Still open | Attack reroll can be repeated without limit. |
 | Findings | FC-071 |
 
@@ -260,7 +260,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | A second click did nothing more |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 2 only read its source |
+| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 2 only read its source |
 | Still open | Live check |
 | Findings | FC-085, FC-086 |
 
@@ -280,7 +280,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 5 test files run its authority, 2 only read its source |
+| Evidence | Level 3, INTEGRATION. 6 test files run its authority, 2 only read its source |
 | Still open | Five talents are never offered. The card also lists reactions after a miss. |
 | Findings | FC-053, FC-119 |
 
@@ -340,7 +340,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 8 test files run its authority, 4 only read its source |
+| Evidence | Level 3, INTEGRATION. 9 test files run its authority, 4 only read its source |
 | Still open | Live check |
 | Findings | none |
 
@@ -380,6 +380,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not applicable (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 7 test files run its authority, 4 only read its source |
+| Evidence | Level 3, INTEGRATION. 8 test files run its authority, 4 only read its source |
 | Still open | A poison item has no Use button, so only the GM can apply one. |
 | Findings | FC-012 |
