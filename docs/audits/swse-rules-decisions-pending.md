@@ -6203,6 +6203,24 @@ Status: OPEN (engineering, protected contract).
 - Effect: Fast Surge changes the action cost only; its text keeps the use on the character's own turn. AMEND-27 therefore applies the own-turn check to a free-cost Second Wind as well and spends no action for it. This follows the printed "On your turn" wording, not a new interpretation. Implementing commit: the AMEND-27 branch (claude/wave20r3-amend27).
 - Separate source-backed exceptions NOT built (talent work is paused): Legacy Era Campaign Guide talent Seize the Moment (reaction; an ally takes its second wind immediately as a free action, off the ally's turn) and Knights of the Old Republic Campaign Guide Feeorin Inborn Resilience (Second Wind while unconscious, no action, only when the Feeorin would normally get a turn). Neither has a runtime path in the current code, so AMEND-27 does not break them. Follow-up: SW-EXCEPTIONS-FOLLOWUP-001, status DEFERRED_RULES_REVIEW (design only, no recommended ruling).
 
+## HR-HEAL-001: Treat Injury formula settings and their relation to the GM console (registered 2026-12-30, Wave 20 R5 house-rule restore, healing group)
+
+| Field | Record |
+|---|---|
+| Decision ID | HR-HEAL-001 |
+| Rules domain | Treat Injury / healing house rules |
+| Feature | healingSkillEnabled, firstAidHealingType, firstAidFixedAmount, longTermCareHealing, longTermCareFixedAmount, longTermCareMultipleTargets, performSurgeryHealing, performSurgeryFixedAmount, surgeryFailureDamage, criticalCareEnabled, criticalCareHealing, criticalCareFixedAmount, revivifyWindow |
+| Source | None printed. Project house-rule settings; the only text is each setting's registered name, choice labels and hint. The standing Treat Injury rules are in the core rulebook and were not re-derived here |
+| Evidence | Choice labels name formulas ("Character Level", "Character Level + (Check - DC)", "CON Bonus per Level", "CON Bonus x Level", "Fully Heal") without saying whose level or CON (healer or patient) or when the DC is the workflow DC. healingSkillEnabled says "Enables Treat Injury skill checks to provide direct HP recovery" but the live console already heals on Treat Injury workflows with it off. The console "Critical Care / Stabilize" workflow is a stabilize action; the criticalCareEnabled hint describes repeated Medpac use with escalating penalties (the penalties are not specified). revivifyWindow's own text says enforcement is not implemented |
+| Confirmed behavior | firstAidEnabled, longTermCareEnabled, performSurgeryEnabled and revivifyEnabled (defaults on) now switch the matching console workflow on or off and nothing else (restored in the healing PR). The console DC/amount defaults are unchanged |
+| Unresolved question | Whose level/CON do the formulas use? Does healingSkillEnabled replace the console amounts, and what happens to the console when it is off? Is the console Critical Care the setting's Critical Care? What are the escalating penalties? |
+| Options | None from a book |
+| Recommended ruling | None |
+| Implementation impact | The formula/fixed-amount keys, surgeryFailureDamage, criticalCare*, healingSkillEnabled and revivifyWindow stay hidden. HealingMechanics (houserule-healing.js) remains uninitialized and is not made a second healing engine |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
 ## HR-CT-001: conditionTrackVariant, conditionTrackStartDamage, conditionTrackProgression (registered 2026-12-30, Wave 20 R5 house-rule restore, condition/death/recovery group)
 
 | Field | Record |

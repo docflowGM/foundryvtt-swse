@@ -11,7 +11,10 @@ const { HOUSERULE_MANIFEST } = await import('../scripts/houserules/houserules-ma
 const status = new Map(HOUSERULE_MANIFEST.map((e) => [e.key, e.status]));
 const noReader = ['allowAbilityReroll', 'allowDroidDestiny', 'republicCloneAbilityAllocation', 'initiativeRolePriority', 'weaponsOperatorsRollInit', 'allowDroidFollowerSizeChoice'];
 const dormantHub = ['healingSkillEnabled', 'firstAidEnabled', 'firstAidHealingType', 'firstAidFixedAmount', 'longTermCareEnabled', 'longTermCareHealing', 'longTermCareFixedAmount', 'longTermCareMultipleTargets', 'performSurgeryEnabled', 'performSurgeryHealing', 'performSurgeryFixedAmount', 'surgeryFailureDamage', 'revivifyEnabled', 'criticalCareEnabled', 'criticalCareHealing', 'criticalCareFixedAmount'];
-for (const k of [...noReader, ...dormantHub]) {
+// Wave 20 R5 healing restore group: these four per-use gates now have a live console consumer (GMCombatRecoveryService) and say 'partial'.
+const restoredGates = ['firstAidEnabled', 'longTermCareEnabled', 'performSurgeryEnabled', 'revivifyEnabled'];
+for (const k of restoredGates) assert.equal(status.get(k), 'partial', `${k} gates a live console workflow`);
+for (const k of [...noReader, ...dormantHub].filter((x) => !restoredGates.includes(x))) {
   assert.ok(status.has(k), `${k} missing from manifest`);
   assert.equal(status.get(k), 'unwired', `${k} has no live runtime reader and must not claim '${status.get(k)}'`);
 }
@@ -22,7 +25,7 @@ for (const k of ['recoveryEnabled', 'recoveryRequiresFullRest', 'statusEffectsEn
 
 // Liveness audit (2026-12-29, post-1294/wave20/houserule-liveness-audit.md): every setting below has no reachable reader today, so the manifest must not claim wired/partial. Metadata truth only; no mechanic is activated, hidden or retired.
 const auditedDead = ["abilityScoreMethod", "allowAbilityReroll", "allowDroidDestiny", "allowDroidFollowerSizeChoice", "allowHumanFollowerNormalBonus", "allowPlayersNonheroic", "allowSuiteReselection", "autoApplyFromConditionTrack", "bannedSpecies", "blockMechanicalAlternative", "characterCreation", "conditionTrackAutoApply", "conditionTrackCap", "conditionTrackEnabled", "conditionTrackProgression", "conditionTrackStartDamage", "conditionTrackVariant", "criticalCareEnabled", "criticalCareFixedAmount", "criticalCareHealing", "criticalHitVariant", "darkInspirationEnabled", "darkSidePowerIncreaseScore", "darkSideTemptation", "deathSaveDC", "deathSystem", "diagonalMovement", "droidPointBuyPool", "enableEmergencyPatch", "enableFollowerBackgrounds", "enableGlancingHit", "enableLastGrasp", "enableSubsystemRepairCost", "feintSkill", "firstAidEnabled", "firstAidFixedAmount", "firstAidHealingType", "forcePointRecovery", "forceSensitiveJediOnly", "grappleDCBonus", "grappleEnabled", "grappleVariant", "groupDeflectBlock", "healingSkillEnabled", "houserulePreset", "initiativeRolePriority", "knowledgeSkillMode", "limitMoveObjectDamage", "longTermCareEnabled", "longTermCareFixedAmount", "longTermCareHealing", "longTermCareMultipleTargets", "multiclassBonusChoice", "performSurgeryEnabled", "performSurgeryFixedAmount", "performSurgeryHealing", "prestigeClassSkillPolicy", "recoveryTiming", "republicCloneAbilityAllocation", "retrainingEnabled", "revivifyEnabled", "revivifyWindow", "skillFocusActivationLevel", "skillFocusRestriction", "skillFocusVariant", "skillRankClassSkillPolicy", "skillTrainingCap", "skillTrainingEnabled", "spaceInitiativeSystem", "statusEffectDurationTracking", "surgeryFailureDamage", "talentDoubleLevels", "talentTreeRestriction", "trainingCostScale", "trainingPointsPerLevel", "trainingPointsPerRest", "trainingRequiresTrainer", "weaponRangeReduction", "weaponsOperatorsRollInit"];
-for (const k of auditedDead) {
+for (const k of auditedDead.filter((x) => !restoredGates.includes(x))) {
   assert.ok(status.has(k), `${k} missing from manifest`);
   assert.equal(status.get(k), 'unwired', `${k} has no reachable reader and must not claim '${status.get(k)}'`);
 }

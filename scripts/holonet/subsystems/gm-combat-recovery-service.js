@@ -92,7 +92,7 @@ export class GMCombatRecoveryService {
         statusEffectsEnabled: statusEffects.length > 0,
         poisonOptions,
         poisonEnabled: poisonOptions.length > 0,
-        treatInjuryWorkflows: TREAT_INJURY_WORKFLOWS,
+        treatInjuryWorkflows: this.getEnabledTreatInjuryWorkflows(),
         repairWorkflows: REPAIR_WORKFLOWS,
         ongoingEffectPresets: ONGOING_EFFECT_PRESETS,
         recoveryLog,
@@ -965,8 +965,34 @@ export class GMCombatRecoveryService {
     };
   }
 
+  /**
+   * Wave 20 R5 (healing restore group): the four per-use "Allow ..." house rules (default on) switch the matching console
+   * workflow off. This is only an on/off gate. DC, amount and recovery math stay with the console; no formula setting is read.
+   */
+  static isTreatInjuryWorkflowEnabled(workflowId) {
+    switch (workflowId) {
+      case 'first-aid': return HealingRules.firstAidEnabled();
+      case 'long-term-care': return HealingRules.longTermCareEnabled();
+      case 'surgery': return HealingRules.performSurgeryEnabled();
+      case 'revivify': return HealingRules.revivifyEnabled();
+      default: return true;
+    }
+  }
+
+  static getEnabledTreatInjuryWorkflows() {
+    return TREAT_INJURY_WORKFLOWS.filter((workflow) => this.isTreatInjuryWorkflowEnabled(workflow.id));
+  }
+
   static async performTreatInjury({ actors = [], target = null, workflow = 'first-aid', rollTotal = null, dc = null, amount = null, treaterId = null } = {}) {
-    const choice = this.resolveWorkflow(TREAT_INJURY_WORKFLOWS, workflow, 'first-aid');
+    const enabledWorkflows = this.getEnabledTreatInjuryWorkflows();
+    if (!enabledWorkflows.length) {
+      return { success: false, action: 'treat-injury', target, affected: [], skipped: [], message: 'Every Treat Injury workflow is disabled in the house rules.' };
+    }
+    const requested = TREAT_INJURY_WORKFLOWS.find((w) => w.id === workflow);
+    if (requested && !this.isTreatInjuryWorkflowEnabled(requested.id)) {
+      return { success: false, action: 'treat-injury', target, workflow: requested, affected: [], skipped: [], message: `${requested.label} is disabled in the house rules.` };
+    }
+    const choice = this.resolveWorkflow(enabledWorkflows, workflow, enabledWorkflows[0].id);
     const check = this.checkSkillResult({ rollTotal, dc, defaultDc: choice.dc });
     const healAmount = Math.max(0, safeNumber(amount, choice.amount));
     const treater = treaterId ? (game.actors?.get?.(treaterId) ?? null) : null;
