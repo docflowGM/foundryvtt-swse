@@ -6064,7 +6064,7 @@ export class HolonetMessengerService {
   /** Persisted-state view for a job: derived from the journal evidence only, never from local variables. Presentation reads this and calculates nothing. */
   static jobSettlementView(thread) {
     const records = TransactionEngine.readJobSettlementEvidence(thread?.id);
-    const corrections = records.filter(r => r.kind === 'CORRECTION').map(r => ({ operationId: r.operationId, actorId: r.actorId, state: JobLines.correctionUiState({ state: r.state, result: r.result }), requested: r.result?.requested ?? null, applied: r.result?.applied ?? null, shortfall: r.result?.shortfall ?? null }));
+    const corrections = records.filter(r => r.kind === 'CORRECTION').map(r => ({ operationId: r.operationId, actorId: r.actorId, pool: r.pool ?? null, state: JobLines.correctionUiState({ state: r.state, result: r.result }), requested: r.result?.requested ?? null, applied: r.result?.applied ?? null, shortfall: r.result?.shortfall ?? null }));
     const supplementals = records.filter(r => r.linksTo?.kind === 'supplemental').map(r => ({ operationId: r.operationId, actorId: r.actorId, settled: r.state === 'SETTLED' }));
     const reconciliation = safeArray(thread?.metadata?.job?.rewardSettlement?.reconciliation);
     return { corrections, supplementals, reconciliation, visible: records.length > 0 || reconciliation.length > 0 };

@@ -6,7 +6,9 @@ import { FactionJobBridgeService } from '/systems/foundryvtt-swse/scripts/ui/she
 import { FactionRegistryService } from '/systems/foundryvtt-swse/scripts/allies/faction-registry-service.js';
 import { LocationRegistryService } from '/systems/foundryvtt-swse/scripts/locations/location-registry-service.js';
 import { HolonetIntelService } from '/systems/foundryvtt-swse/scripts/holonet/subsystems/holonet-intel-service.js';
-import { CORRECTION_UI } from '/systems/foundryvtt-swse/scripts/engine/store/settlement/job-entitlements.js';
+import { CORRECTION_UI, xpBelowLevelThreshold } from '/systems/foundryvtt-swse/scripts/engine/store/settlement/job-entitlements.js';
+import { XP_LEVEL_THRESHOLDS } from '/systems/foundryvtt-swse/scripts/engine/shared/xp-system.js';
+import { getTotalLevel } from '/systems/foundryvtt-swse/scripts/actors/derived/level-split.js';
 import { HolonetMessengerService } from '/systems/foundryvtt-swse/scripts/holonet/subsystems/holonet-messenger-service.js';
 
 const THREAD_TYPE_JOB = 'job';
@@ -840,6 +842,18 @@ const CORRECTION_STATE_LABELS = Object.freeze({
 });
 
 /**
+ * D2 administrative warning (display only): XP may sit below the actor's current level threshold after a correction; the level is never changed
+ * automatically. Uses the published threshold table unchanged and the pure helper; nothing is written.
+ */
+function xpThresholdWarning(actorId) {
+  const actor = game.actors?.get(actorId);
+  if (!actor) return null;
+  let r;
+  try { r = xpBelowLevelThreshold(Number(actor.system?.xp?.total) || 0, getTotalLevel(actor), XP_LEVEL_THRESHOLDS); } catch (_err) { return null; }
+  return r?.below ? `${actor.name} has ${r.total.toLocaleString()} XP, below the ${r.needed.toLocaleString()} XP threshold of their current level. Their level was not changed.` : null;
+}
+
+/**
  * Display model for the WP-23 persisted settlement state of one job. Read-only: the state comes from the settlement journal evidence
  * (HolonetMessengerService.jobSettlementView -> TransactionEngine.readJobSettlementEvidence, GM only, empty when the gate never ran);
  * this function only attaches actor names and labels. It calculates nothing and writes nothing.
@@ -853,7 +867,8 @@ export async function buildSettlementDisplay(threadId) {
     ...c,
     recipientName: name(c.actorId),
     stateLabel: CORRECTION_STATE_LABELS[c.state] || CORRECTION_STATE_LABELS[CORRECTION_UI.AWAITING],
-    hasShortfall: Number(c.shortfall) > 0
+    hasShortfall: Number(c.shortfall) > 0,
+    xpWarning: c.pool === 'xp' ? xpThresholdWarning(c.actorId) : null
   }));
   const supplementals = (view.supplementals || []).map(r => ({ ...r, recipientName: name(r.actorId), stateLabel: r.settled ? 'Supplemental award applied' : 'Supplemental award not settled' }));
   const reconciliation = (view.reconciliation || []).map(r => ({ ...r, recipientNames: (r.recipientActorIds || []).map(name).join(', ') }));
