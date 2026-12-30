@@ -46,6 +46,7 @@ const A1 = { id: 'A1', name: 'Pilot' };
 globalThis.game = globalThis.game ?? {};
 game.actors = { get: (id) => (id === 'A1' ? A1 : null) };
 game.user = { id: 'gm', isGM: true };
+game.users = { activeGM: game.user, get: () => game.user }; // FC-063: legacy job rewards run on the elected active GM client only
 S._recipientFromStableId = () => ({ actorId: 'A1' });
 const mkThread = (id, job = {}) => ({ id, participants: [{ id: 'actor:A1', actorId: 'A1' }], metadata: { job: { status: 'complete', rewardCredits: 2500, rewardXp: 500, ...job } } });
 const act = (threadId, action, extra = {}) => S._gmThreadAction({ actorId: null, threadId, action, requesterId: 'gm', payoutMode: 'single', recipientId: 'actor:A1', ...extra });
