@@ -68,7 +68,15 @@ async function cmdDamage(args) {
   const tokens = getSelectedTokensOrWarn();
   if (!tokens) {return false;}
 
-  for (const t of tokens) {t.actor?.applyDamage(n, { checkThreshold: true });}
+  // D1 (Doc 2026-12-30): /damage is a GM/manual command and names no damage type, so it reaches the one shield mitigation route untyped.
+  // Against an ACTIVE personal shield that is refused for GM adjudication (nothing applied); the command reports it instead of staying silent.
+  // With no active shield an untyped /damage applies exactly as before.
+  for (const t of tokens) {
+    const result = await t.actor?.applyDamage(n, { checkThreshold: true });
+    if (result?.adjudicationRequired === true || result?.blocked === true || result?.success === false) {
+      ui.notifications?.warn?.(`${t.actor?.name ?? 'Target'}: damage refused, GM adjudication required. Nothing was applied or recorded.`);
+    }
+  }
 
   return false;
 }

@@ -43,13 +43,17 @@ for (const t of ['energy', 'sonic']) {
     const a = await bearer({ sr: 10 }); assert.equal(mitigate(a, 8, t).afterShield, 0);
   });
 }
-for (const t of ['ion', 'fire', 'cold', 'acid', 'electricity', 'force', 'kinetic', 'normal']) {
+for (const t of ['ion', 'fire', 'cold', 'acid', 'electricity', 'force', 'kinetic']) {
   await check(`N-${t}`, `${t} damage is NOT energy by name: bypasses the personal shield entirely (8 stays 8, SR untouched at 10)`, async () => {
     const a = await bearer({ sr: 10 }); const r = mitigate(a, 8, t);
     assert.equal(r.afterShield, 8, 'full damage passes'); assert.equal(r.shield.degraded, 0); assert.equal(r.shield.remaining === 10 || r.shield.remaining === 0, true);
     assert.notEqual(r.afterShield, 0);
   });
 }
+await check('N-normal', 'D1: "normal" is the normalizer\'s key for NO declared type, not a type: it does NOT bypass the personal shield; it stops for GM adjudication (nothing mitigated, nothing passed on)', async () => {
+  const a = await bearer({ sr: 10 }); const r = mitigate(a, 8, 'normal');
+  assert.equal(r.adjudicationRequired, true); assert.equal(r.hpDamage, 0); assert.equal(r.afterDR, 0); assert.equal(r.shield.adjudication.reason, 'damage-type-missing');
+});
 await check('N-big', 'non-energy damage larger than SR does not degrade the shield (bypass is total)', async () => {
   const a = await bearer({ sr: 10 }); const r = mitigate(a, 30, 'fire'); assert.equal(r.afterShield, 30); assert.equal(r.shield.degraded, 0);
 });
@@ -75,7 +79,7 @@ await check('L1', 'lightsaber damage is reduced by SR but ignores DR: 12, SR 5, 
 await check('U1', 'legacy bare-number (system-defaulted) damage is NOT assumed energy and NOT assumed non-energy: no invented classification, automatic application stops for GM adjudication (SH-3)', async () => {
   const a = await bearer({ sr: 10 }); const r = mitigate(a, 8, 'normal', { options: { damageComponents: [{ amount: 8, type: 'normal', tags: ['legacy'] }] } });
   assert.equal(r.adjudicationRequired, true); assert.equal(r.hpDamage, 0); assert.equal(r.afterDR, 0, 'nothing is passed on to threshold or HP');
-  assert.equal(r.shield.adjudication.reason, 'mixed-or-unclassified-damage');
+  assert.equal(r.shield.adjudication.reason, 'damage-type-missing');
 });
 await check('U2', 'a component with no declared type is unclassified: adjudication', async () => {
   const a = await bearer({ sr: 10 });

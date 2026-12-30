@@ -158,10 +158,11 @@ for (const type of ['stun', 'ion']) {
     assert.equal(viaAttack.system.hp.value, viaChat.system.hp.value); assert.equal(itemSR(viaAttack), itemSR(viaChat));
   });
 }
-await check('D1-6', 'a weapon with no damage type behaves as before (type "normal", shield not engaged) and the result says the type was not resolved', async () => {
+await check('D1-6', 'D1 (Doc 2026-12-30): a weapon with no damage type against an ACTIVE personal shield is refused for GM adjudication (nothing settled); the result still says the type was not resolved', async () => {
   const t = await resolvedBearer(); const r = await fire(t, weaponOf(undefined), 20, true);
-  assert.equal(damageCalls[0].type, 'normal'); assert.equal(t.system.hp.value, 30); assert.equal(itemSR(t), 25);
-  assert.equal(r.damageTypeResolved, false, 'result flags the unresolved type'); 
+  assert.equal(damageCalls[0].type, 'normal', 'the type that reaches the damage authority is the no-type key');
+  assert.equal(t.system.hp.value, 50); assert.equal(itemSR(t), 25); assert.equal(t.flags['foundryvtt-swse'].shieldOperation, undefined);
+  assert.equal(r.damageTypeResolved, false, 'result flags the unresolved type'); assert.equal(r.adjudicated ?? r.outcome === 'adjudicated', true);
 });
 await check('D1-7', 'a resolved type reports damageTypeResolved true', async () => {
   const t = await resolvedBearer(); const r = await fire(t, weaponOf('energy'), 20, true); assert.equal(r.damageTypeResolved, true);

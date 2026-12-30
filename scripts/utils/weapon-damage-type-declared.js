@@ -11,4 +11,4 @@ export function declaredWeaponDamageType(weapon) {
   return text || null;
 }
 
-export const UNTYPED_WEAPON_NOTICE = 'No damage type is declared for this weapon: it resolves as normal damage, which an energy shield does not stop. A GM can set the weapon\'s damage type.';
+export const UNTYPED_WEAPON_NOTICE = 'No damage type is declared for this weapon. Against a target with an active personal shield the damage is refused for GM adjudication and nothing is applied; with no active shield it resolves as normal damage. A GM can set the weapon\'s damage type.';

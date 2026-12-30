@@ -304,7 +304,7 @@ export class CombatEngine {
     /* HP */
     // P5C-RATCHET-AMEND-43: the weapon's damage type travels to the damage authority through the same resolver the chat Apply Damage path uses
     // (resolveDamagePacketType), so a personal shield (energy only) and every other type-gated mitigation engage on this path too. No type found
-    // resolves to 'normal' exactly as before and is reported (damageTypeResolved:false) rather than guessed.
+    // resolves to 'normal' (the no-type key) and is reported (damageTypeResolved:false) rather than guessed. D1 (Doc 2026-12-30): the no-type key never bypasses an active personal shield; the mitigation layer refuses it for GM adjudication (this branch below), and the refusal result carries damageTypeResolved too.
     const weaponCombatDamageType = weapon.system.combat?.damageType;
     const resolvedDamageType = resolveDamagePacketType({ weapon, options: { ...options, damageType: options.damageType ?? weaponCombatDamageType } });
     const damageTypeResolved = !!(options.damageType ?? weaponCombatDamageType ?? weapon.system.damageType ?? weapon.system.damage?.type ?? weapon.system.damageTypes) || resolvedDamageType !== 'normal';
@@ -331,6 +331,7 @@ export class CombatEngine {
           damageRoll,
           damage,
           damageApplied: 0,
+          damageTypeResolved,
           attacker,
           target,
           weapon

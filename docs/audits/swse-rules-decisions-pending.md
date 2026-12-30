@@ -6414,3 +6414,21 @@ Owner ruling applied (no new rules question): a terminally refused operation mus
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | |
+
+## SHIELD-UNTYPED-HIT-001: how a hit with NO declared damage type meets an active personal shield (registered 2026-12-30, D1 widening of P5C-RATCHET-AMEND-43; extends SHIELD-IMPL-001)
+
+| Field | Entry |
+|---|---|
+| Decision ID | SHIELD-UNTYPED-HIT-001 |
+| Rules domain | Personal energy shields; damage type; GM adjudication |
+| Feature | Personal shield (item shield, `derived.shield.kind === 'personal-item'`) mitigation of attack damage whose type is missing (no declared type, the normalizer's no-type key `normal` / alias `untyped`, or a legacy bare number) |
+| Source | Knights of the Old Republic Campaign Guide, Equipment, "Energy Shields" (OCR section heading; printed page not established), as already cited by SHIELD-IMPL-001 |
+| Evidence (paraphrased) | The shield stops energy damage (sonic counted as energy per the same entry). The source text read for FC-083 does not say whether damage with no stated type is energy, is not energy, or how it meets the shield |
+| Confirmed behavior | Implemented as a refusal only (owner directive 2026-12-30: a missing damage type must not silently bypass an active shield): with an ACTIVE personal shield, a component that declares no usable type is not separable; automatic application stops, nothing is mitigated, no HP / SR / condition / receipt changes, the original roll is kept on the refused result and the GM adjudicates. With no active shield, untyped damage applies as before. A DECLARED non-energy type still bypasses; a declared energy/sonic type is still stopped |
+| Unresolved question | What happens to an untyped hit against an active personal shield once the GM adjudicates: is it stopped, bypassed, or must the weapon first be given a type? No automatic settlement is implemented |
+| Options | None recorded from a source |
+| Recommended ruling | None |
+| Implementation impact | Every route that applies attack damage (listed in `damage-type-entry-points.md`) reaches the one mitigation route; an untyped hit is refused there for every route alike. Other shield kinds (vehicle shield zones, droid generator, stored `system.shields`) are not type-gated by this code and are unchanged |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
