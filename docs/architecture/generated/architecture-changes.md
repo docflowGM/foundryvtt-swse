@@ -1,12 +1,12 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `7bc97810055d0437…` → `682a43d527b27b66…`
+Previous source tree `9554b303e93680dc…` → `5d930f419c3c4c10…`
 
 | Change | Count |
 |---|---:|
 | Files added | 4 |
 | Files removed | 0 |
-| Files modified | 32 |
+| Files modified | 33 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
 | Dependency edges added / removed | 21 / 0 |
@@ -27,6 +27,7 @@ Previous source tree `7bc97810055d0437…` → `682a43d527b27b66…`
 - `docs/audits/functional-coverage/functional-registry.json`
 - `docs/audits/functional-coverage/lifecycle-traces/combat.md`
 - `docs/audits/functional-coverage/lifecycle-traces/commerce.md`
+- `docs/audits/functional-coverage/lifecycle-traces/progression.md`
 - `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
 - `docs/audits/functional-coverage/lifecycle-traces/social.md`
 - `docs/audits/functional-coverage/lifecycle-traces/vehicles.md`

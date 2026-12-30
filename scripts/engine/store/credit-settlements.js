@@ -10,6 +10,7 @@ import { LedgerService } from "/systems/foundryvtt-swse/scripts/engine/store/led
 import { deriveTransactionType, emitCommitted, normalizeTransactionRecord, legSummary, findTransactionByIdempotencyKey } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-helpers.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
+import { chainRequiredForCreditContext, executeChainedCreditAdjustment } from "/systems/foundryvtt-swse/scripts/engine/store/settlement/settlement-service.js";
 import { restoreVerified } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-recovery.js";
 
 export async function executeCreditAdjustmentImpl(engine, context = {}, options = {}) {
@@ -49,6 +50,12 @@ export async function executeCreditAdjustmentImpl(engine, context = {}, options 
     const GM_CONTEXTS = new Set(['gm-credit-adjustment', 'store-rollback-reconciliation', 'sheet-credit-adjustment']);
     if (freshActor.flags?.['foundryvtt-swse']?.ledgerReconciliation?.required === true && !GM_CONTEXTS.has(transactionContext)) {
       return { success: false, transactionId, reconciliationRequired: true, error: 'This wallet has an unresolved ledger inconsistency; a GM must reconcile it before automatic credit settlements resume.' };
+    }
+
+    // WP-23: with the GM test gate on, GM credit contexts go through the settlement chain ONLY (no fallback to the path below when the chain refuses).
+    // Gate off: this branch is never taken and everything below is exactly as before.
+    if (chainRequiredForCreditContext(transactionContext)) {
+      return executeChainedCreditAdjustment({ actor: freshActor, amount: normalizedAmount, reason, transactionContext, audit, idempotencyKey, source });
     }
 
     // Durable idempotency (D-3): a request carrying a key that is already recorded on this actor's ledger is a duplicate. It returns the original outcome and
