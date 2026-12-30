@@ -1,4 +1,4 @@
-{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"38b8bc87275f4a597f52f209421d3e1d387b205063e5134ea44442ce224758f4","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":9054,"directories":694,"bytes":414266535},
+{"schema":"swse.architecture-context.published-skeleton/1","scope":"Git-tracked files present in the working tree; nonignored untracked files and ignored files are excluded; docs/architecture/generated is excluded.","sourceTreeDigest":"8a70fe5802a6f57f19e7b4fda70412651efd84a502e71b76e5601af053cf6256","fileColumns":["path","bytes","type","gitMode","contentId","domain","role","reachability"],"directoryColumns":["path","files","bytes"],"totals":{"files":9054,"directories":694,"bytes":414266492},
 "files": [
 [".eslintrc.json",7823,"file","100644","231f59842bf0f86f61e3011c25d581fba9e3b376","repo-config","data","unreferenced"],
 [".gitattributes",1744,"file","100644","926d27fcd6d099e80dc94335a5e9c931543dfcc6","repo-config","configuration","unreferenced"],
@@ -3228,7 +3228,7 @@
 ["docs/audits/stub-placeholder-closeout-pass.md",5539,"file","100644","085a1614280f38cc316fdf0866d6804fceb50d72","documentation","evidence-or-doc","unreferenced"],
 ["docs/audits/swse-errata-authority-audit.md",13446,"file","100644","6a15955fe8122d5f8252eacf010565453bc4c13c","documentation","evidence-or-doc","unreferenced"],
 ["docs/audits/swse-errata-source-followup-2026-10-15.md",11946,"file","100644","f5f74e602d0b56558ac15ca404d0a479403c96be","documentation","evidence-or-doc","unreferenced"],
-["docs/audits/swse-rules-decisions-pending.md",676878,"file","100644","d239dc15946aeef2ebffabe63e9cc78f20a5b107","documentation","evidence-or-doc","runtime-referenced"],
+["docs/audits/swse-rules-decisions-pending.md",676835,"file","100644","a6b1fec42933b77c1aeed3af57f41adb0f0d196b","documentation","evidence-or-doc","runtime-referenced"],
 ["docs/audits/swse-species-handoff.md",2177,"file","100644","7ddba09426a550be72fa8e78b4d89b12cce0f5ce","species","evidence-or-doc","unreferenced"],
 ["docs/audits/swse-species-implementation-status.md",24080,"file","100644","9b6ac410dfc970a4b941c8a3f641c79220d5bc1e","species","evidence-or-doc","tool-referenced"],
 ["docs/audits/swse-species-live-foundry-checklist.md",3833,"file","100644","36b01a928f5a0c6d494d63d02c34792ec252e184","species","evidence-or-doc","doc-or-data-referenced-only"],
@@ -9056,7 +9056,7 @@
 ["tools/weapon-damage-packet-smoke-test.mjs",10240,"file","100644","af2cfab098bd4c1758968cc952211c687a261306","combat","tool","node-tool"]
 ],
 "directories": [
-["",9054,414266535],
+["",9054,414266492],
 [".github",8,46077],
 [".github/workflows",7,43008],
 ["Config",2,1436],
@@ -9201,10 +9201,10 @@
 ["data/weapons",1,2215089],
 ["data/worlds",1,180],
 ["design-docs",1,1335],
-["docs",1755,61144450],
+["docs",1755,61144407],
 ["docs/architecture",73,988597],
 ["docs/architecture/v2-contracts",48,628368],
-["docs/audits",1480,49058659],
+["docs/audits",1480,49058616],
 ["docs/audits/architecture-census",17,262537],
 ["docs/audits/combat-tab-ux",3,259242],
 ["docs/audits/core26-npc-reconstruction",75,1584134],
