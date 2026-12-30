@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `c3af074dc945c6e762cf6b5a937893b356e4fbaf03d0159b9a7c4a5ba8268ce9`
-- Tracked files: **9036**; directories: **693**; graph nodes: **8805**; graph edges: **32290**
+- Source tree digest: `7bc97810055d043752597d57d0c3b3587a7b70dc47ea2612b9b52b35836e3de3`
+- Tracked files: **9042**; directories: **694**; graph nodes: **8811**; graph edges: **32271**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,8 +9,8 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2286 |
-| `docs` | 1750 |
+| `scripts` | 2288 |
+| `docs` | 1754 |
 | `tests` | 1432 |
 | `data` | 1116 |
 | `assets` | 929 |
@@ -36,32 +36,32 @@
 | vehicles | 787 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 491 |
+| combat | 490 |
 | droids | 479 |
 | talents | 467 |
 | ui-shell | 451 |
-| equipment | 399 |
+| equipment | 397 |
 | force | 357 |
 | npc-followers | 352 |
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
-| actor-core | 229 |
+| actor-core | 228 |
 | galactic-profiles | 212 |
-| store-economy | 193 |
-| documentation | 189 |
+| store-economy | 201 |
+| documentation | 191 |
 | games | 186 |
 | customization | 181 |
 | skills | 142 |
 | classes | 132 |
-| abilities-effects | 128 |
+| abilities-effects | 130 |
 | infrastructure | 119 |
 | assets | 110 |
 | holonet | 95 |
 | governance | 93 |
 | compendium-packs | 77 |
-| testing | 77 |
 | data-registries | 75 |
+| testing | 75 |
 | houserules | 49 |
 | rolls | 49 |
 | migration | 32 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1750)
+docs/  (1754)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1475)
+  audits/  (1479)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2286)
+scripts/  (2288)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -260,9 +260,9 @@ scripts/  (2286)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (878)
+  engine/  (882)
     HP/  (3)
-    abilities/  (36)
+    abilities/  (37)
     actions/  (6)
     analysis/  (10)
     archetype/  (4)
@@ -306,7 +306,7 @@ scripts/  (2286)
     skill-challenges/  (8)
     skills/  (17)
     species/  (5)
-    store/  (26)
+    store/  (29)
     suggestion/  (121)
     system/  (1)
     talent/  (17)
@@ -348,7 +348,7 @@ scripts/  (2286)
     adapters/  (2)
   infrastructure/  (23)
     hooks/  (23)
-  items/  (52)
+  items/  (51)
     base/  (1)
     weapon-runtime/  (37)
   locations/  (2)
@@ -387,7 +387,7 @@ scripts/  (2286)
     text/  (2)
     theme/  (2)
     utils/  (3)
-  utils/  (55)
+  utils/  (54)
     flags/  (1)
   validate/  (1)
   validation/  (4)

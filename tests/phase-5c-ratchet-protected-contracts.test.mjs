@@ -15,7 +15,7 @@ assert.deepEqual(manifest.protectedGlobs, [...L.PROTECTED_GLOBS], 'manifest glob
 // docs/audits/phase-5c-immutable-combat-contract-ratchet.md) admits the Skill Engine cutover and main-branch protected changes, each
 // by exact content. Every exception must be complete, documented, protected, and still needed (a stale exception would silently widen).
 const ratchetDoc = fs.readFileSync(path.join(L.ROOT, 'docs/audits/phase-5c-immutable-combat-contract-ratchet.md'), 'utf8');
-const APPROVED_AMENDMENTS = ['P5C-RATCHET-AMEND-01', 'P5C-RATCHET-AMEND-02', 'P5C-RATCHET-AMEND-04', 'P5C-RATCHET-AMEND-05', 'P5C-RATCHET-AMEND-06', 'P5C-RATCHET-AMEND-07', 'P5C-RATCHET-AMEND-08', 'P5C-RATCHET-AMEND-09', 'P5C-RATCHET-AMEND-10', 'P5C-RATCHET-AMEND-11', 'P5C-RATCHET-AMEND-12', 'P5C-RATCHET-AMEND-13', 'P5C-RATCHET-AMEND-14', 'P5C-RATCHET-AMEND-16', 'P5C-RATCHET-AMEND-17', 'P5C-RATCHET-AMEND-20', 'P5C-RATCHET-AMEND-21', 'P5C-RATCHET-AMEND-22', 'P5C-RATCHET-AMEND-23', 'P5C-RATCHET-AMEND-24', 'P5C-RATCHET-AMEND-25', 'P5C-RATCHET-AMEND-26', 'P5C-RATCHET-AMEND-27', 'P5C-RATCHET-AMEND-28', 'P5C-RATCHET-AMEND-29', 'P5C-RATCHET-AMEND-30', 'P5C-RATCHET-AMEND-31'];
+const APPROVED_AMENDMENTS = ['P5C-RATCHET-AMEND-01', 'P5C-RATCHET-AMEND-02', 'P5C-RATCHET-AMEND-04', 'P5C-RATCHET-AMEND-05', 'P5C-RATCHET-AMEND-06', 'P5C-RATCHET-AMEND-07', 'P5C-RATCHET-AMEND-08', 'P5C-RATCHET-AMEND-09', 'P5C-RATCHET-AMEND-10', 'P5C-RATCHET-AMEND-11', 'P5C-RATCHET-AMEND-12', 'P5C-RATCHET-AMEND-13', 'P5C-RATCHET-AMEND-14', 'P5C-RATCHET-AMEND-16', 'P5C-RATCHET-AMEND-17', 'P5C-RATCHET-AMEND-20', 'P5C-RATCHET-AMEND-21', 'P5C-RATCHET-AMEND-22', 'P5C-RATCHET-AMEND-23', 'P5C-RATCHET-AMEND-24', 'P5C-RATCHET-AMEND-25', 'P5C-RATCHET-AMEND-26', 'P5C-RATCHET-AMEND-27', 'P5C-RATCHET-AMEND-28', 'P5C-RATCHET-AMEND-29', 'P5C-RATCHET-AMEND-30', 'P5C-RATCHET-AMEND-31', 'P5C-RATCHET-AMEND-37', 'P5C-RATCHET-AMEND-38'];
 assert.equal(new Set(manifest.exceptions.map((e) => e.path)).size, manifest.exceptions.length, 'one exception per path');
 for (const e of manifest.exceptions) {
   assert.ok(APPROVED_AMENDMENTS.includes(e.approvalRef), `${e.path}: exception cites an owner-approved amendment`);
@@ -108,7 +108,7 @@ assert.deepEqual(L.compareToManifest({ ...manifest, exceptions: manifest.excepti
 
 // an added file is admitted only by an exception that says `added: true` (a plain exception cannot excuse a new protected file)
 assert.deepEqual(L.compareToManifest({ ...manifest, exceptions: manifest.exceptions.map((e) => (e.path === ADDED_C ? { ...e, added: undefined } : e)) }, tree).map((v) => v.kind), ['PROTECTED_FILE_ADDED'], 'a new protected file needs an explicit added exception');
-assert.deepEqual(manifest.exceptions.filter((e) => e.added === true).map((e) => e.path).sort(), [ADDED_C, APPROVED_ADDED].sort(), 'AMEND-04 and AMEND-07 each authorize exactly one added protected file');
+assert.deepEqual(manifest.exceptions.filter((e) => e.added === true).map((e) => e.path).sort(), [ADDED_C, APPROVED_ADDED, 'scripts/engine/abilities/passive/published-rule-passive-adapter.js'].sort(), 'AMEND-04, AMEND-07 and AMEND-38 each authorize exactly one added protected file');
 
 // Exceptions: only an exact-content, approval-referenced exception excuses a protected change.
 const edited = new Map(tree); edited.set(RES, Buffer.from('changed'));

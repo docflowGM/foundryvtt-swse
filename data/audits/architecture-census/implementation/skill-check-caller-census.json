@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "3188deccd2d77657734e01493c09f3565fc2fb84",
+ "reachabilityCommit": "66760f10798da62dbba99ebd065dc7dd5d2352ad",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -226,7 +226,7 @@
   },
   {
    "file": "scripts/engine/poison/poison-engine.js",
-   "line": 202,
+   "line": 201,
    "kind": "independentD20",
    "enclosing": "resolvePoisonAttack",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -236,7 +236,7 @@
   },
   {
    "file": "scripts/engine/poison/poison-engine.js",
-   "line": 859,
+   "line": 852,
    "kind": "canonicalEntry",
    "enclosing": "_rollSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -386,7 +386,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 187,
+   "line": 186,
    "kind": "canonicalEntry",
    "enclosing": "rollTalentSkill",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -396,7 +396,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 428,
+   "line": 412,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -406,7 +406,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 429,
+   "line": 413,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -416,7 +416,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 679,
+   "line": 658,
    "kind": "independentD20",
    "enclosing": "promptEmbraceTheDarkSide",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -466,7 +466,7 @@
   },
   {
    "file": "scripts/engine/vehicles/vehicle-mine-service.js",
-   "line": 50,
+   "line": 49,
    "kind": "independentD20",
    "enclosing": "deploy",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -476,7 +476,7 @@
   },
   {
    "file": "scripts/engine/vehicles/vehicle-mine-service.js",
-   "line": 115,
+   "line": 114,
    "kind": "independentD20",
    "enclosing": "detonate",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -486,7 +486,7 @@
   },
   {
    "file": "scripts/engine/vehicles/vehicle-mine-service.js",
-   "line": 183,
+   "line": 182,
    "kind": "canonicalEntry",
    "enclosing": "rollNoticeCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",
