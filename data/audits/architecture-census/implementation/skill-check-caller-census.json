@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "6c88a151f25944e8e099d9578d77074885a1dab9",
+ "reachabilityCommit": "5dee38771ae5b4696cff73fb080d27d66ade280f",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -206,7 +206,7 @@
   },
   {
    "file": "scripts/engine/force/force-executor.js",
-   "line": 285,
+   "line": 286,
    "kind": "rollCoreSkillDomain",
    "enclosing": "_executeForcePowerBase",
    "responsibility": "FORCE_POWER_CHECK",
@@ -226,7 +226,7 @@
   },
   {
    "file": "scripts/engine/force/phase6-force-direct-damage.js",
-   "line": 199,
+   "line": 205,
    "kind": "rollCoreSkillDomain",
    "enclosing": "resumeFail",
    "responsibility": "FORCE_POWER_CHECK",
@@ -406,7 +406,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 526,
+   "line": 516,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -416,7 +416,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 527,
+   "line": 517,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -426,7 +426,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 793,
+   "line": 783,
    "kind": "independentD20",
    "enclosing": "promptEmbraceTheDarkSide",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -661,6 +661,16 @@
    "enclosing": "_attemptFact",
    "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "holopad-shell",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/utils/damage-refusal.js",
+   "line": 107,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "chargeHeldForcePoint",
+   "responsibility": "FORCE_POWER_CHECK",
+   "domainOwner": "unassigned",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
