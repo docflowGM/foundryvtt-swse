@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `a0f6c9d79a5e49adbf48ad695f3c119215f6fe86510ac2ae14ae405c2e73dc9a`
-- Tracked files: **9018**; directories: **693**; graph nodes: **8787**; graph edges: **32124**
+- Source tree digest: `6275dbcf682ee59253b19bffddaa1aa68a04052bcef92f5e2447c15e8cb13599`
+- Tracked files: **9022**; directories: **693**; graph nodes: **8791**; graph edges: **32150**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2282 |
-| `docs` | 1747 |
-| `tests` | 1421 |
+| `scripts` | 2284 |
+| `docs` | 1748 |
+| `tests` | 1422 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -33,10 +33,10 @@
 | Domain | Files |
 |---|---:|
 | feats | 789 |
-| vehicles | 785 |
+| vehicles | 787 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 485 |
+| combat | 487 |
 | droids | 479 |
 | talents | 467 |
 | ui-shell | 451 |
@@ -49,7 +49,7 @@
 | actor-core | 228 |
 | galactic-profiles | 212 |
 | store-economy | 193 |
-| documentation | 186 |
+| documentation | 187 |
 | games | 186 |
 | customization | 181 |
 | skills | 142 |
@@ -62,8 +62,8 @@
 | compendium-packs | 77 |
 | data-registries | 75 |
 | testing | 74 |
-| houserules | 49 |
 | rolls | 49 |
+| houserules | 48 |
 | migration | 32 |
 | localization | 25 |
 | chat | 23 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1747)
+docs/  (1748)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1472)
+  audits/  (1473)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2282)
+scripts/  (2284)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -374,16 +374,16 @@ scripts/  (2282)
   talents/  (2)
   theme/  (2)
   tools/  (5)
-  ui/  (120)
+  ui/  (122)
     chat/  (3)
-    combat/  (3)
+    combat/  (4)
     concept-parity/  (1)
     dialogue/  (3)
     discovery/  (10)
     dragdrop/  (1)
     holonet/  (1)
     repair/  (1)
-    shell/  (81)
+    shell/  (82)
     text/  (2)
     theme/  (2)
     utils/  (3)
@@ -469,7 +469,7 @@ templates/  (516)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1421)
+tests/  (1422)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

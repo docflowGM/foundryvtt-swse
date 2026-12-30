@@ -613,3 +613,13 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 - `scripts/ui/chat/chat-interaction-bridge.js` (on top of AMEND-26; the exception carries `previousApprovalRef`): an actor with no recorded size has no size; size-scaled droid-part damage resolves only from the printed table for the known size; with no printed value no weapon is built, nothing is rolled or applied and the Size Unresolved notice is shown. Fixed published damage is unchanged.
 
 **Evidence.** `tests/droid-size-amend-b-chat-bridge.test.mjs` (6 cases through the real roll-damage handler; all 6 fail on the AMEND-26 bridge, which rolls 1d6 for every droid). No FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-29 — Combat workflow outcome-status contract (APPROVED, 2026-12-29)
+
+**Authority.** Project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner). Full record: `docs/audits/proposed-p5c-ratchet-amendment-29.md`.
+
+**Protected files changed (two).**
+- `scripts/engine/combat/workflow/combat-workflow-result.js`: the five outcome statuses (resolved, adjudicated, manual, refused, cancelled); only `resolved` claims an applied effect.
+- `scripts/engine/combat/workflow/combat-workflow-registry.js`: every handler return is classified into one status; a null, false, failed or skipped result is refused, never a success envelope.
+
+**Evidence.** `tests/combat-workflow-outcome-status.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING).
