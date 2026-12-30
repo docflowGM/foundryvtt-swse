@@ -613,3 +613,19 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 - `scripts/ui/chat/chat-interaction-bridge.js` (on top of AMEND-26; the exception carries `previousApprovalRef`): an actor with no recorded size has no size; size-scaled droid-part damage resolves only from the printed table for the known size; with no printed value no weapon is built, nothing is rolled or applied and the Size Unresolved notice is shown. Fixed published damage is unchanged.
 
 **Evidence.** `tests/droid-size-amend-b-chat-bridge.test.mjs` (6 cases through the real roll-damage handler; all 6 fail on the AMEND-26 bridge, which rolls 1d6 for every droid). No FOUNDRY_TESTED claim.
+
+## Certification amendment P5C-RATCHET-AMEND-38 — published "cannot be flanked" protections are enforced (APPROVED TO IMPLEMENT, 2026-12-30)
+
+**Authority.** The project owner approved implementation now (flanking decision 4, 2026-12-30); code-owner review and the governance label are still owed. Design: `docs/audits/post-1294/flanking-authority-design.md` (PR 1345). This is the first slice of the flanking program and is independent of AMEND-37.
+
+**Protected files changed (three) and added (one).**
+- `scripts/engine/combat/combat-roll-math.js`: `getFlankingPrevention()` reads `RULES.CANNOT_BE_FLANKED` from the canonical rule snapshot; `resolveAttackBonus()` withholds FLANKING-typed situational contributions against a protected defender and lists them in the ledger as withheld. A GM or player position declaration cannot override it.
+- `scripts/rolls/roll-config.js`: preview text only; the Flanking control says the selected target cannot be flanked. No number is computed in the dialog.
+- `scripts/engine/abilities/ability-execution-coordinator.js`: one registration call.
+- New `scripts/engine/abilities/passive/published-rule-passive-adapter.js`: registers published stock-creature rules carried as data (`flags.foundryvtt-swse.publishedRules`) through the existing passive pipeline. No actor-name matching and no text parsing.
+
+**Data (not protected).** `packs/droids.db` Wanderer Scout Surveyor Droid ("360-Degree Vision ... cannot be Flanked") and `packs/beasts.db` Watch-Beast ("Defensive Awareness") each gain one `publishedRules` entry. Uncanny Dodge II already carried the rule.
+
+**Not changed.** The live +2 still comes from the manual Flanking checkbox; confirmation, declaration sources and benefit-negation (Watch Your Back, FLANK-RQ-002) stay with AMEND-37. Talents that depend on a successful flank are not implemented (paused), so there is nothing of theirs to suppress yet.
+
+**Evidence.** `tests/flanking-prevention-published-creatures.test.mjs` (6 cases, real pack records, real attack resolution; the first protected-defender assertion fails on main). OFFLINE VERIFIED, LIVE VALIDATION PENDING. Open: whether stock actors materialised in Foundry keep `flags.foundryvtt-swse.publishedRules` (static trace says flags are kept, as `beastData` is; runtime probe needed).
