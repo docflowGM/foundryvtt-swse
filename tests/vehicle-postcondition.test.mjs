@@ -71,9 +71,9 @@ const world = (a) => installFoundryShimGlobals({ game: { user: { isGM: true, id:
 const has = (file, re, msg) => assert.match(fs.readFileSync(file, 'utf8'), re, msg);
 has('scripts/engine/vehicles/vehicle-installation-service.js', /verifyAsset: verifyStoredPaths\(set\)/, 'commit funnel');
 has('scripts/engine/vehicles/vehicle-installation-service.js', /verifyAsset: verifyStoredPaths\(\{ \[VEHICLE_INSTALLATION_FLAG_PATH\]: plan\.nextLedger \}\)/, 'uninstall');
-has('scripts/engine/vehicles/vehicle-installation-service.js', /verifyAsset: verifyStoredPaths\(\{ \[`flags\.foundryvtt-swse\.\$\{AFTERMARKET_AMMO_FLAG\}`\]: next \}\)/, 'aftermarket ammunition purchase');
+has('scripts/engine/vehicles/vehicle-installation-service.js', /verifyAsset: verifyStoredPaths\(\{ \[`flags\.foundryvtt-swse\.==\$\{AFTERMARKET_AMMO_FLAG\}`\]: next \}\)/, 'aftermarket ammunition purchase');
 has('scripts/engine/vehicles/vehicle-installation-service.js', /verifyAsset: verifyEmbeddedItemFlag\(item\.id, 'foundryvtt-swse', LEDGER_FLAG, plan\.ledger\)/, 'stock ammunition purchase');
-has('scripts/engine/vehicles/vehicle-logistics-service.js', /verifyAsset: verifyStoredPaths\(\{ \[`flags\.foundryvtt-swse\.\$\{LOGISTICS_FLAG\}`\]: next \}\)/, 'fuel/supplies purchase');
+has('scripts/engine/vehicles/vehicle-logistics-service.js', /verifyAsset: verifyStoredPaths\(\{ \[`flags\.foundryvtt-swse\.==\$\{LOGISTICS_FLAG\}`\]: next \}\)/, 'fuel/supplies purchase');
 has('scripts/engine/customization/vehicle-customization-engine.js', /verifyAsset: verifyStoredPaths\(\{ 'system\.installedSystems': installedSystems \}\)/, 'legacy vehicle customization');
 has('scripts/engine/customization/tech-specialist-modification-service.js', /assetMutationPlan: \{ set \}, verifyAsset: verifyStoredPaths\(/, 'Tech Specialist (actor subject)');
 has('scripts/engine/customization/tech-specialist-modification-service.js', /verify: \(fresh\) =>/, 'Tech Specialist (item subject)');

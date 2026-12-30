@@ -146,7 +146,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | VEH-phase | Run the turn phase, orders and maneuvers | Both | Needs tests | 6 | 0 / 12 |  | Not tested |
 | VEH-power | Shields, power and subsystem repair | Both | Needs tests | 4 | 0 / 12 |  | Not tested |
 | VEH-ammo | Buy, grant and configure ammunition and fire mode | Both | Ready for a live test | 11 | 8 / 0 |  | Not tested |
-| VEH-logistics | Track fuel, supplies and occupants | Both | Ready for a live test | 7 | 1 / 2 |  | Not tested |
+| VEH-logistics | Track fuel, supplies and occupants | Both | Ready for a live test | 7 | 2 / 2 |  | Not tested |
 | VEH-ordnance | Mines, ion bombs and interdiction | Both | Ready for a live test | 11 | 5 / 2 |  | Not tested |
 | VEH-shipyard | Modify a ship in the shipyard | Both | Ready for a live test | 10 | 2 / 1 |  | Not tested |
 | VEH-edit | Edit a ship's name, hit points and notes | Both | Needs tests | 1 | 0 / 12 | FC-110, FC-111 | Not tested |

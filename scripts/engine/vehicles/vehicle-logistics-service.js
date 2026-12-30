@@ -132,8 +132,8 @@ export class VehicleLogisticsService {
       let tx;
       try {
         tx = await TransactionEngine.executeAssetCustomizationTransaction({
-          actor: ownerActor, assetActor: vehicle, cost: q.cost, resaleCredit: 0, assetMutationPlan: { set: { [`flags.foundryvtt-swse.${LOGISTICS_FLAG}`]: next } },
-          verifyAsset: verifyStoredPaths({ [`flags.foundryvtt-swse.${LOGISTICS_FLAG}`]: next }),
+          actor: ownerActor, assetActor: vehicle, cost: q.cost, resaleCredit: 0, assetMutationPlan: { set: { [`flags.foundryvtt-swse.==${LOGISTICS_FLAG}`]: next } },
+          verifyAsset: verifyStoredPaths({ [`flags.foundryvtt-swse.==${LOGISTICS_FLAG}`]: next }),
           reason: `Buy ${q.days} ${resource === 'fuel' ? 'fuel-day(s)' : 'day(s) of consumables'} for ${vehicle.name}`,
           audit: { kind: `vehicle-${resource}-purchase`, days: q.days, unitPrice: q.unitPrice, occupants: q.occupants ?? null, payerAuthorization: payerAuditRecord(vehicle, ownerActor) }
         });
