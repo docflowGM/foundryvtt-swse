@@ -399,12 +399,15 @@ export class AttributeStep extends ProgressionStepPlugin {
       },
     };
 
+    // FC-025: a player cannot write the world-scoped approval queue, so the write can be refused. Say so instead of announcing a request the GM will never see.
+    let queued = false;
     try {
       const approvals = SettingsHelper.getArray('pendingCustomPurchases', []);
       const existingIndex = approvals.findIndex(item => item?.id === requestId || (item?.type === request.type && item?.ownerActorId === request.ownerActorId));
       if (existingIndex >= 0) approvals[existingIndex] = { ...approvals[existingIndex], ...request };
       else approvals.push(request);
       await SettingsHelper.set('pendingCustomPurchases', approvals);
+      queued = true;
     } catch (err) {
       console.warn('[AttributeStep] Failed to record GM approval request for attribute override:', err);
     }
@@ -418,14 +421,17 @@ export class AttributeStep extends ProgressionStepPlugin {
         await SWSEChat.postHTML({
           actor,
           whisper: gmIds,
-          content: `<strong>GM approval requested:</strong> ${game?.user?.name || 'A player'} overrode the ${override.label || 'species fixed attribute array'} for ${actor?.name || 'a new character'}. Review it in the GM Datapad approvals page.`,
+          content: queued
+            ? `<strong>GM approval requested:</strong> ${game?.user?.name || 'A player'} overrode the ${override.label || 'species fixed attribute array'} for ${actor?.name || 'a new character'}. Review it in the GM Datapad approvals page.`
+            : `<strong>Attribute override NOT recorded:</strong> ${game?.user?.name || 'A player'} overrode the ${override.label || 'species fixed attribute array'} for ${actor?.name || 'a new character'}, but the approval request could not be saved, so it is not in the GM Datapad approvals page. Please review it with the player.`,
         });
       }
     } catch (err) {
       console.warn('[AttributeStep] Failed to whisper GMs about attribute override:', err);
     }
 
-    ui?.notifications?.info?.('GM approval requested for the attribute-generation override.');
+    if (queued) ui?.notifications?.info?.('GM approval requested for the attribute-generation override.');
+    else ui?.notifications?.warn?.('The GM approval request could NOT be saved, so it is not in the GM approvals list. Tell your GM about the attribute override directly.');
   }
 
   _getSpeciesMods(shell) {

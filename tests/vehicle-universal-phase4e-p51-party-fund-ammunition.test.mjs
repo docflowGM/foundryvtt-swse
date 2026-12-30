@@ -239,3 +239,21 @@ test('SAME WORKFLOW: the personal-credits path is the existing transaction; both
   assert.deepEqual([req.request.unitPrice * req.request.units, req.request.costCredits], [2400, 2400]);
   setUser(true);
 });
+
+test('FC-025: an ordinary player whose queue write is refused is told the request did not reach the GM; nothing is queued, spent or delivered', async () => {
+  const { v, owner, w, key } = reset(); setUser(false);
+  const before = structuredClone(ledgerOf(w));
+  const realWrite = deps.queue.write; const notes = [];
+  globalThis.ui = { notifications: { error: m => notes.push(m), info() {}, warn() {} } };
+  deps.queue.write = async () => { throw new Error('User p1 lacks permission to create Setting'); };
+  const origWarn = console.warn; console.warn = () => {};
+  try {
+    const r = await P.requestPartyFund({ vehicle: v, requesterActor: owner, launcherKey: key, units: 4 });
+    assert.equal(r.success, false);
+    assert.equal(r.reason, 'GM_REQUEST_NOT_DELIVERED');
+    assert.match(r.message, /could not reach the GM/); assert.match(r.message, /Nothing was spent or changed/); assert.match(r.message, /ask your GM/);
+    assert.equal(notes.length, 1, 'the player is told once, not silently');
+    assert.equal(P.pendingRequests().length, 0, 'no request is recorded as pending');
+    assert.deepEqual([fundState.balance, owner.system.credits, ledgerOf(w)], [10000, 100000, before]);
+  } finally { deps.queue.write = realWrite; console.warn = origWarn; setUser(true); }
+});

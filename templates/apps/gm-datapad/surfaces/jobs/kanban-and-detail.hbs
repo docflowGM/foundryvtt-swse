@@ -560,6 +560,27 @@
         <p class="job-payout-pending-note"><i class="fa-solid fa-triangle-exclamation"></i> {{jobBoard.selectedJob.rewards.pendingReviewLabel}}</p>
         {{/if}}
       </div>
+      {{#if jobBoard.selectedJob.settlementView.visible}}
+      <div class="job-settlement-state" aria-label="Recorded settlement state">
+        <h4>Recorded settlement state</h4>
+        {{#if jobBoard.selectedJob.settlementView.paid.length}}
+        <p class="job-settlement-line"><strong>Already paid for this job</strong></p>
+        {{#each jobBoard.selectedJob.settlementView.paid}}
+        <p class="job-settlement-line">{{this.when}} · {{this.text}}</p>
+        {{/each}}
+        {{/if}}
+        {{#each jobBoard.selectedJob.settlementView.corrections}}
+        <p class="job-settlement-line"><strong>{{this.stateLabel}}</strong> · {{this.recipientName}}{{#if this.hasShortfall}} · requested {{this.requested}}, applied {{this.applied}}, shortfall {{this.shortfall}} (not collected automatically){{/if}}</p>
+        {{#if this.xpWarning}}<p class="job-settlement-line job-settlement-warning"><i class="fa-solid fa-triangle-exclamation"></i> {{this.xpWarning}}</p>{{/if}}
+        {{/each}}
+        {{#each jobBoard.selectedJob.settlementView.supplementals}}
+        <p class="job-settlement-line"><strong>{{this.stateLabel}}</strong> · {{this.recipientName}}</p>
+        {{/each}}
+        {{#each jobBoard.selectedJob.settlementView.reconciliation}}
+        <p class="job-settlement-line"><strong>GM reconciled legacy {{this.type}} payout</strong> · {{this.recipientNames}}</p>
+        {{/each}}
+      </div>
+      {{/if}}
           </section>
           <section class="gm-job-subtab-panel" data-job-subtab-panel="credits" aria-label="Credit distribution">
       <form class="job-payout-form job-distribution-form" data-job-distribution-form>
@@ -691,21 +712,6 @@
       {{/if}}
           </section>
           <section class="gm-job-subtab-panel" data-job-subtab-panel="legacy" aria-label="Legacy payout">
-      {{#if jobBoard.selectedJob.settlementView.visible}}
-      <div class="job-settlement-state" aria-label="Recorded settlement state">
-        <h4>Recorded settlement state</h4>
-        {{#each jobBoard.selectedJob.settlementView.corrections}}
-        <p class="job-settlement-line"><strong>{{this.stateLabel}}</strong> · {{this.recipientName}}{{#if this.hasShortfall}} · requested {{this.requested}}, applied {{this.applied}}, shortfall {{this.shortfall}} (not collected automatically){{/if}}</p>
-        {{#if this.xpWarning}}<p class="job-settlement-line job-settlement-warning"><i class="fa-solid fa-triangle-exclamation"></i> {{this.xpWarning}}</p>{{/if}}
-        {{/each}}
-        {{#each jobBoard.selectedJob.settlementView.supplementals}}
-        <p class="job-settlement-line"><strong>{{this.stateLabel}}</strong> · {{this.recipientName}}</p>
-        {{/each}}
-        {{#each jobBoard.selectedJob.settlementView.reconciliation}}
-        <p class="job-settlement-line"><strong>GM reconciled legacy {{this.type}} payout</strong> · {{this.recipientNames}}</p>
-        {{/each}}
-      </div>
-      {{/if}}
       <details class="gm-job-legacy-settlement">
         <summary>Legacy direct credit payout</summary>
         <form class="job-payout-form" data-job-payout-form>

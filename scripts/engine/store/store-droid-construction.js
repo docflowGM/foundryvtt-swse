@@ -17,6 +17,7 @@
 import { quoteDroidBuild } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-build-quote.js';
 import { normalizeCredits } from '/systems/foundryvtt-swse/scripts/utils/credit-normalization.js';
 import { SettingsHelper } from '/systems/foundryvtt-swse/scripts/utils/settings-helper.js';
+import { guardGmQueueWrite } from '/systems/foundryvtt-swse/scripts/engine/requests/gm-queue-write.js';
 
 export const STORE_DROID_APPROVAL_KIND = 'store-droid-construction';
 const TOKEN_TTL_MS = 2 * 60 * 60 * 1000;
@@ -153,7 +154,8 @@ export async function submitStoreDroidConstruction({ token, selection, name = nu
   if (!built.ok) return { success: false, error: `STORE_DROID_CONSTRUCTION_REFUSED: ${built.reasons.join('; ')}` };
   const pending = SettingsHelper.getArray('pendingCustomPurchases', []);
   pending.push(built.record);
-  await SettingsHelper.set('pendingCustomPurchases', pending);
+  const written = await guardGmQueueWrite(() => SettingsHelper.set('pendingCustomPurchases', pending), 'droid construction request');
+  if (!written.ok) return { success: false, error: written.message };
   globalThis.Hooks?.callAll?.('swseStoreApprovalRequested', { approval: built.record, actor: ownerActor });
   return { success: true, record: built.record, total: built.record.costCredits,
     message: `Droid design quoted at ${built.record.costCredits.toLocaleString()} credits and submitted for GM approval. Nothing is charged until the GM approves.` };
