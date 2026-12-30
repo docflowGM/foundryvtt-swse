@@ -39,6 +39,8 @@ const attackBreakdown = (actor, weapon) => {
 const damageBreakdown = (actor, weapon) => {
   if (!actor || !weapon || weapon.type !== 'weapon') return { total: 0, components: {} };
   const result = resolveDamageBonus(actor, weapon);
+  // AMEND-40: an unsettled term is shown as Size Unresolved, never as a number
+  if (result.unresolved) return { total: null, components: result.components, unresolved: result.unresolved };
   return { total: result.total, components: result.components };
 };
 import { TooltipRegistry } from "/systems/foundryvtt-swse/scripts/ui/discovery/tooltip-registry.js";
@@ -106,11 +108,12 @@ export class WeaponTooltip {
     let lines = [];
     lines.push('Damage Bonus Components:');
     for (const [source, value] of Object.entries(breakdown.components)) {
-      if (value !== 0) {
+      if (value === null) lines.push(`  ${source}: Size Unresolved`);
+      else if (value !== 0) {
         lines.push(`  ${source}: ${value > 0 ? '+' : ''}${value}`);
       }
     }
-    lines.push(`  Subtotal: ${breakdown.total}`);
+    lines.push(breakdown.unresolved ? '  Subtotal: Size Unresolved (the GM decides, so this total is incomplete)' : `  Subtotal: ${breakdown.total}`);
 
     if (modifiers.length > 0) {
       lines.push('');
@@ -128,9 +131,9 @@ export class WeaponTooltip {
       });
     }
 
-    const total = breakdown.total + (modifiers.reduce((sum, m) => sum + m.value, 0));
+    const total = breakdown.unresolved ? null : breakdown.total + (modifiers.reduce((sum, m) => sum + m.value, 0));
     lines.push('');
-    lines.push(`Final Damage Bonus: ${total}`);
+    lines.push(total === null ? 'Final Damage Bonus: Size Unresolved (the GM decides)' : `Final Damage Bonus: ${total}`);
 
     return {
       title: `${weapon.name} — Damage Breakdown`,
@@ -170,7 +173,8 @@ export class WeaponTooltip {
       baseDamage: WeaponsEngine.getBaseDamage(weapon),
       components: breakdown.components,
       subtotal: breakdown.total,
-      total: breakdown.total + (modifiers.reduce((sum, m) => sum + m.value, 0)),
+      total: breakdown.unresolved ? null : breakdown.total + (modifiers.reduce((sum, m) => sum + m.value, 0)),
+      unresolved: breakdown.unresolved ?? null,
       modifiers: modifiers,
       properties: properties
     };

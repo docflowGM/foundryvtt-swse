@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `2f84b8b0d8ea28e9a1ddf8fcdc01078c481e39c6899dddb27e2d069132ca10f7`
-- Tracked files: **9063**; directories: **695**; graph nodes: **8832**; graph edges: **32377**
+- Source tree digest: `ecdad634a5034abd045d91c8b81bd829275b7c5a524839a779eb852db23509aa`
+- Tracked files: **9065**; directories: **694**; graph nodes: **8834**; graph edges: **32442**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2291 |
-| `docs` | 1758 |
-| `tests` | 1448 |
+| `scripts` | 2289 |
+| `docs` | 1759 |
+| `tests` | 1451 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -32,11 +32,11 @@
 
 | Domain | Files |
 |---|---:|
-| vehicles | 791 |
+| vehicles | 792 |
 | feats | 789 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 492 |
+| combat | 493 |
 | droids | 481 |
 | talents | 467 |
 | ui-shell | 452 |
@@ -46,10 +46,10 @@
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
-| actor-core | 230 |
+| actor-core | 229 |
 | galactic-profiles | 212 |
 | store-economy | 202 |
-| documentation | 193 |
+| documentation | 194 |
 | games | 186 |
 | customization | 182 |
 | skills | 143 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1758)
+docs/  (1759)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1483)
+  audits/  (1484)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2291)
+scripts/  (2289)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -260,10 +260,10 @@ scripts/  (2291)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (885)
+  engine/  (883)
     HP/  (3)
     abilities/  (37)
-    actions/  (8)
+    actions/  (6)
     analysis/  (10)
     archetype/  (4)
     assets/  (1)
@@ -469,7 +469,7 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1448)
+tests/  (1451)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

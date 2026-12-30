@@ -669,7 +669,7 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Authority.** Project owner rulings of 2026-12-30 recorded in the AMEND-35 draft (`docs/audits/post-1294/wave20/amendment-35-aid-another-attack-side-DRAFT.md`, "Owner decisions of 2026-12-30") and the register ruling AID-ATTACK-RQ-001 (`docs/audits/swse-rules-decisions-pending.md`). Scope is the narrow character attack-side declared-aid input. The vehicle-gunner recipient (`scripts/combat/rolls/attacks.js`) is a separate follow-up and is not touched. Code-owner review and the governance label are applied separately by the owner; none is claimed here.
 
-**Protected file changed (one).** `scripts/engine/combat/combat-roll-math.js` (exception carries `previousSha256` and `previousApprovalRef` P5C-RATCHET-AMEND-37, chained after the flanking resolver). `resolveAttackBonus` adds declared Aid Another contributions to the existing typed pool (one `ModifierUtils.resolveStacking` pass; no second stacking engine):
+**Protected file changed (one).** `scripts/engine/combat/combat-roll-math.js` (exception carries `previousSha256` and `previousApprovalRef` P5C-RATCHET-AMEND-40, chained after the unresolved-size damage change (AMEND-37 flanking precedes that)). `resolveAttackBonus` adds declared Aid Another contributions to the existing typed pool (one `ModifierUtils.resolveStacking` pass; no second stacking engine):
 - `aidedByAlly` (same name and parsing as the Skill Engine consumer): ONE untyped +2 per recipient roll (`SkillFeatResolver.AID_ANOTHER_BASE_BONUS`, single amount source). Repeats, `workflowContext` copies and an upstream `aid-another` contribution count once.
 - `aidAnotherSimultaneousFireAiders` (integer count): published exception, Scavenger's Guide to Droids HKB-3 "Simultaneous Fire" (multiple HKB-3 droids using Aid Another stack their attack bonuses): one +2 per declared HKB-3 aider, applied only when `game.user.isGM` is true (an authenticated GM confirms stacking; a caller-supplied source or `isGM` never elevates). Without GM confirmation any count yields only the single ordinary +2 and the `declaredAid` description records "stacking above one aid requires GM confirmation". It replaces, never adds to, the ordinary single aid.
 - `aidAnotherInterference`: one untyped -2 on the interfered attacker's roll.
@@ -683,6 +683,18 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Evidence.** `tests/aid-another-attack-declared-input.test.mjs` (14 contracts fail on main code). OFFLINE VERIFIED, LIVE VALIDATION PENDING. No FOUNDRY_TESTED claim.
 
+## Certification amendment P5C-RATCHET-AMEND-34 — starship authorities return structured success/failure results (APPROVED, 2026-12-30)
+
+**Authority.** The project owner approved the FC-030 vehicle authority feedback amendment on 2026-12-30 (structured success/failure responses; no unverified house-rule action costs, skill checks or repair expenses; every caller of a changed return value updated in the same change). Draft: `docs/audits/post-1294/wave20/amendment-34-FC030-vehicle-authority-feedback-DRAFT.md`. Register: `FC030-HOUSERULE-COSTS` stays `DEFERRED_RULES_REVIEW`.
+
+**Contract.** Each state-changing method returns a `CombatWorkflowResult` (AMEND-29): success is `resolved` with `ok:true` and the existing payload; a refusal is `refused` with `ok:false`, a stable `reason`, a human `message` and, when the authority already showed a notification, `notified:true`. A refusal writes nothing, spends nothing and posts no success card. Reasons: `NOT_A_VEHICLE`, `RULE_OFF`, `DESTROYED_NEEDS_DRYDOCK`, `NOTHING_TO_REPAIR`, `UNKNOWN_MANEUVER`, `UNKNOWN_ORDER`, `OVER_BUDGET`, `INVALID_POWER_LEVEL`, `SAME_SYSTEM`, `AT_MINIMUM`, `AT_MAXIMUM`, `INVALID_ZONE`, `OVER_CAPACITY`, `NEGATIVE_VALUE`. No action cost, Mechanics DC or repair expense is added or changed.
+
+**Protected files changed (six).** `scripts/engine/combat/starship/subsystem-engine.js` (`repairSubsystem`; no new gate, unchanged side effects), `scripts/engine/combat/starship/vehicle-turn-controller.js` (`startTurn`, `advancePhase`, `skipPhase`; advancing past the last phase still runs `endTurn`, clearing `crewActed`, and resolves `{ok:true, phase:null, turnEnded:true}`), `scripts/engine/combat/starship/enhanced-pilot.js` (`setManeuver`, `attemptTrickManeuver` honors a refusal), `scripts/engine/combat/starship/enhanced-commander.js` (`issueOrder`, `battleAnalysis` honors a refusal), `scripts/engine/combat/starship/enhanced-engineer.js` (`allocatePower`, `reroutePower`, `attemptRepair` honors a `repairSubsystem` refusal), `scripts/engine/combat/starship/enhanced-shields.js` (`redistribute`, `focusShields`, `equalizeShields`). Each exception carries `previousSha256` (baseline). `CombatEngine.js` is not edited: `startVehicleTurn` and `advanceVehiclePhase` are pass-throughs.
+
+**Callers migrated (unprotected).** `scripts/sheets/v2/vehicle-sheet/vehicle-rule-controls.js` (reads the result and notifies `message` on a refusal), `scripts/sheets/v2/vehicle-actor-sheet.js` (run table returns a `MISSING_TARGET` refusal instead of a bare falsy value).
+
+**Evidence.** `tests/vehicle-authority-feedback-fc030.test.mjs` (failing first; includes the endTurn/crewActed parity regression; all pass), `tests/vehicle-authority-result-callers-fc030.test.mjs` (caller registry; fails if a caller treats a result as boolean/null or discards it), `tests/vehicle-optional-rules-isolation.test.mjs`, `tests/vehicle-rule-controls-fc030.test.mjs`. OFFLINE VERIFIED, LIVE VALIDATION PENDING; no FOUNDRY_TESTED claim.
+
 ## Certification amendment P5C-RATCHET-AMEND-36 — unresolved size is never an invented size term (FC-028/FC-144 part 2, PENDING FINAL REVIEW)
 
 **Authority.** The project owner required the remaining invented size modifiers to be eliminated (2026-12-29). Design route A was selected by the coordinator and may be changed by the owner at review. Text and evidence: `docs/audits/proposed-p5c-ratchet-amendment-36.md`.
@@ -691,6 +703,13 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Evidence.** `tests/droid-size-amend-d-derived-sizes.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED until the follow-up covering `CombatEngine` and the legacy attack paths.
 
+## Certification amendment P5C-RATCHET-AMEND-40 — a two-handed Strength term is never settled for an unsized wielder (FC-028/FC-144 part 3, PENDING FINAL REVIEW)
+
+**Authority.** Doc's 2026-12-30 ruling (section 5): any automated effect that needs an unresolved size must refuse or go to the GM. Stacked on AMEND-36; built as a separate amendment at the coordinator's direction.
+
+**Protected files changed (nine).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/combat-roll-math.js`, `scripts/combat/rolls/damage.js`, `scripts/combat/rolls/attacks.js`, `scripts/combat/rolls/enhanced-rolls.js`, `scripts/combat/utils/combat-utils.js`, `scripts/combat/systems/enhanced-combat-system.js`, `scripts/engine/combat/ui/CombatUIAdapter.js`, `scripts/combat/rolls/loadout-preview.js`.
+
+**Evidence.** `tests/droid-size-amend-40-two-handed-strength.test.mjs` and `tests/droid-size-amend-40-callers.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED. Full detail: `docs/audits/proposed-p5c-ratchet-amendment-40.md`.
 
 ## Certification amendment P5C-RATCHET-AMEND-44 — Aid Another (attack roll) bound to recipient and opponent, consumed once (DRAFT, PENDING OWNER FINAL REVIEW)
 
@@ -704,7 +723,7 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Protected files changed (two), each a new chained exception.**
 - `scripts/engine/combat/combat-roll-math.js` (previous AMEND-35): `resolveDeclaredAidContributions(context, existing, { actor })` grants the single +2 only for an unconsumed successful record bound to that recipient and, when both are known, to the attacked opponent; a bare `aidedByAlly` declaration grants nothing. New state read in the protected file: only the actor flag via the pure reader (no write, so the live preview is repeatable); the `declaredAid` ledger entry gains `aidOperationId`. HKB-3 GM-confirmed stacking and the interference declaration are unchanged.
-- `scripts/combat/rolls/attacks.js` (previous AMEND-36): one call to `settleAidAnotherForAttack` after the roll and outcome, before `FireStateStore.commitFired`: consumes the applied record once (idempotent) and, for an aid attack (`rollOptions.aidAnotherAttack = { recipient }`), records the aider's result. The roll, total and hit decision are untouched.
+- `scripts/combat/rolls/attacks.js` (previous AMEND-40): one call to `settleAidAnotherForAttack` after the roll and outcome, before `FireStateStore.commitFired`: consumes the applied record once (idempotent) and, for an aid attack (`rollOptions.aidAnotherAttack = { recipient }`), records the aider's result. The roll, total and hit decision are untouched.
 `aid-another-action-adapter.js` (protected) is not changed; the card text still describes the action.
 
 **Deferred.** AID-ATTACK-RQ-002 (`DEFERRED_RULES_REVIEW`): when an aid ends (the printed text says "next" without a duration), whether an attack against a different opponent consumes or lapses it, and whether a second aid on the same recipient may wait for a later roll. No expiry is modelled; a record stays until consumed or a GM discards it. Interface need for the later UI refactor: the Aid Another card has no recipient/opponent picker, so `aidAnotherAttack` is set by a caller (macro/dialog) today. Vehicle-gunner recipients and the skill-check side (`aidedByAlly` on skills) are out of scope and unchanged.

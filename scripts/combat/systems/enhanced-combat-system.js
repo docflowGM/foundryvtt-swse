@@ -1,3 +1,4 @@
+import { isSizeUnresolvedError } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { isVehicleManagedWeaponItem } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-weapon-damage.js";
 import { computeAttackBonus, computeDamageBonus, getCoverBonus, getConcealmentMissChance, checkConcealmentHit, getFlankingBonus, getEffectiveCritRange } from "/systems/foundryvtt-swse/scripts/combat/utils/combat-utils.js";
@@ -54,7 +55,13 @@ export class SWSECombat {
 
     /* GATHER MODIFIERS (UI layer only — not sent to engine) */
     const atkBonus = computeAttackBonus(attacker, weapon);
-    const dmgBonus = computeDamageBonus(attacker, weapon);
+    let dmgBonus;
+    try { dmgBonus = computeDamageBonus(attacker, weapon); } catch (err) {
+      // AMEND-40: the damage bonus is not settled (Size Unresolved): nothing has been rolled or spent yet, so the attack is not started; the GM decides
+      if (!isSizeUnresolvedError(err)) throw err;
+      ui.notifications?.warn?.(`${weapon.name}: attack not rolled. ${err.message}. GM adjudicates.`);
+      return null;
+    }
 
     /* ROLL ATTACK (via SWSERoll for FP support, advantage, etc.) */
     const { roll: attackRoll } = await SWSERoll.rollAttack(attacker, weapon, { fpBefore: true });
@@ -150,7 +157,12 @@ export class SWSECombat {
     }
     // Installed vehicle weapons take their damage from the certified installation (canonical rollDamage only).
     if (isVehicleManagedWeaponItem(weapon)) { ui?.notifications?.warn?.(`${weapon.name}: roll vehicle weapon damage from the attack result.`); return null; }
-    const dmgBonus = computeDamageBonus(attacker, weapon);
+    let dmgBonus;
+    try { dmgBonus = computeDamageBonus(attacker, weapon); } catch (err) {
+      if (!isSizeUnresolvedError(err)) throw err;
+      ui.notifications?.warn?.(`${weapon.name}: damage not rolled. ${err.message}. GM adjudicates.`);
+      return null;
+    }
     const base = weapon.system?.damage ?? '1d6';
     const formula = `${base} + ${dmgBonus}`;
     const roll = await globalThis.SWSE.RollEngine.safeRoll(formula, attacker.getRollData?.() ?? {}, { actor: attacker, domain: 'combat.damage', context: { weaponId: weapon.id, targetId: target?.id ?? null } });

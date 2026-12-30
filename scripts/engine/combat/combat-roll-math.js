@@ -22,7 +22,8 @@ import { isNpcStatblockMode } from "/systems/foundryvtt-swse/scripts/actors/npc/
 import { getStockAttackFlatBonus, getStockDamageFormula } from "/systems/foundryvtt-swse/scripts/actors/droid/droid-mode-adapter.js";
 import { buildStockDroidDamageFormula } from "/systems/foundryvtt-swse/scripts/domain/droids/stock-droid-damage-formula.js";
 import {
-  getDamageAbilityContribution,
+  getDamageAbilityResolution,
+  sizeUnresolvedError,
   getHalfLevelDamageBonus,
   getRangePenalty,
   getWeaponAttackAbility,
@@ -884,7 +885,16 @@ export function resolveDamageBonus(actor, weapon, context = {}) {
   }
 
   const halfLvl = getHalfLevelDamageBonus(actor, weapon, { ...context, weapon, isWeaponDamage: true });
-  const abilityMod = getDamageAbilityContribution(actor, weapon, context);
+  // AMEND-40: an ability term that cannot be settled (two-handed Strength, light status depends on an unrecorded wielder size) is an explicit unresolved result:
+  // the total is null (never a number), `unresolved` names the GM's question, and the damage rollers refuse it
+  const abilityResolution = getDamageAbilityResolution(actor, weapon, context);
+  if (abilityResolution.unresolved) {
+    const unresolvedComponents = {};
+    const halfLvlPart = halfLvl; if (halfLvlPart !== 0) unresolvedComponents['½ Level'] = halfLvlPart;
+    unresolvedComponents['Ability'] = null;
+    return { total: null, unresolved: abilityResolution.unresolved, components: unresolvedComponents, flags: { damageBaseOnly: false, abilityUnresolved: abilityResolution.unresolved }, typedModifierLedger: [] };
+  }
+  const abilityMod = abilityResolution.value;
   const enhancement = getWeaponFlatDamageBonus(weapon);
   const rageMod = RageEngine.collectAttackModifiers(actor, weapon, context).damageBonus || 0;
   const rapidAlchemyMod = rapidAlchemyDamageBonusInternal(actor, weapon);
@@ -919,7 +929,7 @@ export function resolveDamageBonus(actor, weapon, context = {}) {
   if (trustySidearm !== 0) components['Trusty Sidearm'] = trustySidearm;
   if (assassinMark !== 0) components['Mark'] = assassinMark;
 
-  return { total, components, flags: { damageBaseOnly: false }, typedModifierLedger: typedDamagePool.ledger };
+  return { total, components, flags: { damageBaseOnly: false, ...(abilityResolution.unresolved ? { abilityUnresolved: abilityResolution.unresolved } : {}) }, typedModifierLedger: typedDamagePool.ledger };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1228,6 +1238,8 @@ export function resolveDamageComposition(actor, weapon, context = {}) {
 
   return {
     bonus,
+    // AMEND-40: set when the ability term could not be settled; consumers refuse to roll (the total is NaN)
+    abilityUnresolved: bonus.flags?.abilityUnresolved ?? null,
     dice: {
       base,
       extraWeaponDice,
@@ -1327,6 +1339,8 @@ export function markRerollWeaponDice(formula, values) {
 
 export function buildDamageFormula(composition, options = {}) {
   const { extraTerms = [], isAreaAttack: isArea = false } = options;
+  // AMEND-40: a composition with an unsettled ability term has no formula (its bonus total is null, and `|| 0` below would otherwise read it as zero)
+  if (composition?.abilityUnresolved) throw sizeUnresolvedError(composition.abilityUnresolved);
   const dice = composition?.dice ?? {};
 
   const stepped = stepDamageDieFormula(dice.base, dice.dieStepIncreases || 0);
