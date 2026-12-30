@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `d0844456910811c7fc6f643b7ef4a2a0b877454af16f4c79f26b20e26c5a2c14`
-- Tracked files: **9038**; directories: **693**; graph nodes: **8807**; graph edges: **32235**
+- Source tree digest: `04b84f53a0a58b4bd4b55e758b44edd8dab8b7184be3a39453d50e62ed5b9047`
+- Tracked files: **9042**; directories: **693**; graph nodes: **8811**; graph edges: **32288**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -11,7 +11,7 @@
 |---|---:|
 | `scripts` | 2286 |
 | `docs` | 1751 |
-| `tests` | 1433 |
+| `tests` | 1437 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
@@ -32,8 +32,8 @@
 
 | Domain | Files |
 |---|---:|
+| vehicles | 790 |
 | feats | 789 |
-| vehicles | 787 |
 | progression | 617 |
 | mentor-suggestion | 561 |
 | combat | 488 |
@@ -59,8 +59,8 @@
 | assets | 110 |
 | holonet | 95 |
 | governance | 93 |
+| testing | 78 |
 | compendium-packs | 77 |
-| testing | 77 |
 | data-registries | 75 |
 | houserules | 49 |
 | rolls | 49 |
@@ -469,7 +469,7 @@ templates/  (516)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1433)
+tests/  (1437)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
