@@ -34,9 +34,12 @@ export const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) =
 
 /** A KOTOR-style personal energy shield ITEM. `state` overrides item.system. */
 export function shieldItem(state = {}) {
+  // fixture realism (owner ruling 2026-12-30): unless a test states a class, it is the published class for the rating
+  const sr = Number(state.shieldRating ?? 10);
+  const band = sr === 5 || sr === 10 ? 'light' : sr === 15 || sr === 20 ? 'medium' : sr >= 25 ? 'heavy' : '';
   return {
     id: 'shield1', name: 'Energy Shield', type: 'armor', flags: {},
-    system: { equipped: true, activated: true, armorType: 'shield', shieldRating: 10, currentSR: 10, charges: { current: 4, max: 5 }, armorCheckPenalty: -2, maxDexBonus: 4, armorProficiencyRequired: 'light', ...state }
+    system: { equipped: true, activated: true, armorType: 'shield', shieldRating: 10, currentSR: 10, charges: { current: 4, max: 5 }, armorCheckPenalty: -2, maxDexBonus: 4, armorProficiencyRequired: band, ...state }
   };
 }
 export function feat(armorType) { return { id: `f-${armorType}`, name: `Armor Proficiency (${armorType})`, type: 'feat', system: {} }; }

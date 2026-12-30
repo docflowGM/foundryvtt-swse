@@ -200,10 +200,11 @@ export class InventoryEngine {
     if (!isEnergyShield(item)) return { ok: false, reason: "not-a-shield" };
     const data = resolveArmorData(item);
     if (data.classSource === "published-band") return { ok: false, reason: "published-class" };
+    // The determination is recorded SEPARATELY from the item's own data (class and rating are never rewritten), with the stated and published
+    // classes for audit, and is bound to the Shield Rating it was made for.
     await ActorEngine.updateOwnedItems(actor, [{
       _id: itemId,
-      "system.armorProficiencyRequired": cls,
-      "flags.foundryvtt-swse.shieldClassDetermination": { class: cls, source: "gm-custom", gmUserId: game.user.id, gmName: game.user.name ?? "", at: Date.now(), shieldRating: data.shieldRating }
+      "flags.foundryvtt-swse.shieldClassDetermination": { class: cls, source: "gm-override", gmUserId: game.user.id, gmName: game.user.name ?? "", at: Date.now(), shieldRating: data.shieldRating, statedClass: data.statedClass ?? String(item.system?.armorProficiencyRequired || ""), publishedClass: data.publishedClass ?? "" }
     }], { source: "InventoryEngine.setShieldClass" });
     return { ok: true, class: cls };
   }
@@ -231,7 +232,7 @@ export class InventoryEngine {
     if (next && shield && !isArmorItemEquipped(item)) return { ok: false, reason: "equip-before-activating" };
     // FC-083 (SH-4): a nonstandard Shield Rating gets no inferred class. Activation is refused, before any swift action or charge is spent,
     // until a GM records the class (custom determination, separate from a printed class). A GM activating is asked to choose it here.
-    if (next && shield && resolveArmorData(item).classSource === 'unestablished') {
+    if (next && shield && ['unestablished', 'conflict'].includes(resolveArmorData(item).classSource)) {
       const sr = resolveArmorData(item).shieldRating;
       let chosen = null;
       if (game?.user?.isGM) {
@@ -240,7 +241,7 @@ export class InventoryEngine {
         if (cls) chosen = await this.setShieldClass(actor, itemId, cls, { deps });
       }
       if (!chosen?.ok) {
-        ui?.notifications?.warn?.(`${item.name}: Shield Rating ${sr} matches no published class (5-10 light, 15-20 medium, 25+ heavy). A GM must choose its class (light, medium or heavy) before it can be activated.`);
+        ui?.notifications?.warn?.(`${item.name}: Shield Rating ${sr} has no resolved class (published: SR 5-10 light, 15-20 medium, 25+ heavy; a nonstandard rating, or a stated class that contradicts its rating, needs a GM determination). A GM must choose its class before it can be activated.`);
         return { ok: false, reason: "shield-class-unresolved" };
       }
       return this.setActivated(actor, itemId, activated, { free, deps });

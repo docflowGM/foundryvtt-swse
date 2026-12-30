@@ -101,7 +101,8 @@ function resolveActiveShieldContribution(actor, item) {
 
   // FC-083 (SH-4): no class is inferred for a nonstandard rating. Until a GM records one the wearer is never treated as proficient
   // (fail-closed: the published nonproficiency consequence applies and the part says the class is unresolved).
-  const classUnestablished = data.classSource === 'unestablished';
+  const classUnestablished = data.classSource === 'unestablished' || data.classSource === 'conflict';
+  const classConflict = data.classSource === 'conflict';
   const proficient = classUnestablished ? false : actorHasArmorProficiencyForArmor(actor, item);
   const shieldRequiredType = data.proficiencyRequired || (classUnestablished ? '' : 'light');
   const listedPenalty = normalizePenalty(data.armorCheckPenalty);
@@ -120,7 +121,8 @@ function resolveActiveShieldContribution(actor, item) {
     maxDexCap: Number.isFinite(data.maxDexBonus) ? data.maxDexBonus : null,
     reflexPenalty: proficient ? 0 : -5,
     denyPositiveDexToReflex: !proficient,
-    classAdjudicationRequired: classUnestablished
+    classAdjudicationRequired: classUnestablished,
+    classConflict
   };
 }
 
@@ -178,7 +180,7 @@ export function resolveArmorUsageEffects(actor) {
       parts.push({
         semanticKey: 'shield.reflexNonproficiency',
         sourceId: shieldItem.id,
-        sourceName: `${shieldItem.name || 'Energy Shield'} (${contribution.classAdjudicationRequired ? 'Nonproficiency: shield class unresolved, GM must choose' : 'Nonproficiency'})`,
+        sourceName: `${shieldItem.name || 'Energy Shield'} (${contribution.classConflict ? 'Nonproficiency: stated shield class conflicts with its Shield Rating, GM must resolve' : contribution.classAdjudicationRequired ? 'Nonproficiency: shield class unresolved, GM must choose' : 'Nonproficiency'})`,
         value: contribution.reflexPenalty,
         effect: 'reflexPenalty',
         active: true,

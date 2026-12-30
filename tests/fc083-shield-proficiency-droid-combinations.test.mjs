@@ -97,10 +97,14 @@ await check('C-12', 'SR 12 states no class: NO class is inferred, classSource un
   const { resolveArmorData } = await import('/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js');
   assert.equal(resolveArmorData(item).classSource, 'unestablished'); assert.equal(resolveArmorData(item).proficiencyRequired, '');
 });
-await check('C-12gm', 'SR 12 with a GM-recorded class uses it (classSource gm-custom): heavy-only wearer without it takes -5', async () => {
-  const item = shieldItem({ shieldRating: 12, currentSR: 12, armorProficiencyRequired: 'medium' });
+await check('C-12gm', 'SR 12 with a GM-recorded determination uses it (classSource gm-override); a stated class alone does not count', async () => {
   const { resolveArmorData } = await import('/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js');
-  assert.equal(resolveArmorData(item).classSource, 'gm-custom');
+  const stated = shieldItem({ shieldRating: 12, currentSR: 12, armorProficiencyRequired: 'medium' });
+  assert.equal(resolveArmorData(stated).classSource, 'unestablished', 'a stated class on a nonstandard rating still needs the GM determination');
+  const item = shieldItem({ shieldRating: 12, currentSR: 12, armorProficiencyRequired: '' });
+  item.flags = { 'foundryvtt-swse': { shieldClassDetermination: { class: 'medium', source: 'gm-override', shieldRating: 12 } } };
+  assert.equal(resolveArmorData(item).classSource, 'gm-override');
   assert.equal(resolveArmorUsageEffects({ items: [item, feat('light')] }).reflexPenalty, -5);
+  assert.equal(resolveArmorUsageEffects({ items: [item, feat('medium')] }).reflexPenalty, 0);
 });
 process.exit(finish('03').some(r => !r.ok) ? 1 : 0);
