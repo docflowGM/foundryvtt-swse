@@ -194,12 +194,12 @@
     },
     {
       "path": "scripts/ui/chat/chat-interaction-bridge.js",
-      "sha256": "c713094c288b6e156d2cdc26ec5b4de9676ab4a7fa4cc050eb92faacd1c1c4bb",
-      "approvalRef": "P5C-RATCHET-AMEND-30",
-      "approvedBy": "project owner (droid draft B approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-26",
-      "reason": "FC-028/FC-144 (droid draft B): the droid-part virtual weapon in the chat bridge no longer invents damage. actorSize returns no size instead of Medium when none is recorded; size-scaled self-destruct damage resolves from the printed rule overlay (hydrateDroidPart slugs 'self-destruct-system' away from its overlay entry, so every droid previously rolled an invented 1d6); when no printed damage exists for the size, no weapon is built, nothing is rolled or applied, and the Size Unresolved notice is shown. Fixed published damage and GM size overrides are unchanged. AMEND-26 receipt behavior is preserved.",
-      "previousSha256": "516d6227564795242fb75ad9d6b0ec15e695fc27569a7d3db5a1fb60c5632b44"
+      "sha256": "470b8db9eaf1256089c1fe1a5144a65ce13eb6fe1abcf8723bd2d4e625502748",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-30",
+      "reason": "FC-028/FC-144 (droid draft B): the droid-part virtual weapon in the chat bridge no longer invents damage. actorSize returns no size instead of Medium when none is recorded; size-scaled self-destruct damage resolves from the printed rule overlay (hydrateDroidPart slugs 'self-destruct-system' away from its overlay entry, so every droid previously rolled an invented 1d6); when no printed damage exists for the size, no weapon is built, nothing is rolled or applied, and the Size Unresolved notice is shown. Fixed published damage and GM size overrides are unchanged. AMEND-26 receipt behavior is preserved. || Owner correction 2026-12-30 (refused damage settles nothing): Apply Damage treats a refused / adjudication-required result as not applied (no receipt, no canonical special effects, retryable, GM adjudication notice); the effect-only Apply Effects action is blocked, with a GM notice, while the target has an active personal shield whose class is unresolved (the hit is not authoritative). Droid-size behavior (AMEND-30) unchanged.",
+      "previousSha256": "c713094c288b6e156d2cdc26ec5b4de9676ab4a7fa4cc050eb92faacd1c1c4bb"
     },
     {
       "path": "scripts/combat/rolls/damage.js",
@@ -223,7 +223,7 @@
       "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
       "previousSha256": "d6c7f506136ee7e81ea56bc491fd0ead515326cd8184a4461846798a36b2d0e1",
       "previousApprovalRef": "P5C-RATCHET-AMEND-17",
-      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek \u2014 Great Fortitude\"). Values and lookup order unchanged."
+      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): the species defense lookup also returns a display provenance label (speciesSource, e.g. \"Twi'lek — Great Fortitude\"). Values and lookup order unchanged."
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
@@ -440,6 +440,51 @@
       "previousSha256": "b8311d4818a87593e3841bea49cf65b1b70635b27006e00945d00b2b240f724b",
       "previousApprovalRef": "baseline",
       "reason": "FC-028/FC-144 (droid draft C): ThresholdEngine.evaluateThreshold makes no threshold check and applies no condition-track shift for a non-vehicle target with no recorded size; the result is flagged sizeUnresolved and the GM is told (Size Unresolved). Sized targets and vehicles are unchanged."
+    },
+    {
+      "path": "scripts/combat/damage-system.js",
+      "sha256": "9e5e3437500e429370eea1a241aa65d805765c5c335a60a38d2ea2c746f50b3c",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "aa28c380f0aabaa54e7649d5d0055171559b395033f5baef67660a1830e9988c",
+      "previousApprovalRef": "baseline",
+      "reason": "Owner correction 2026-12-30 (refused damage settles nothing): applyPacketToActor returns an adjudication-required / success:false application result before queuing recurring damage or posting a 'takes N damage' notice. No other behavior changes."
+    },
+    {
+      "path": "scripts/engine/combat/CombatEngine.js",
+      "sha256": "50c41af5a3376cc24e4cca8a80604cb1ec610ceed8a54f0c1771bd26d390c72b",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "7978e40eadfb89311d5c94748fcd844272617695950211a9d8b2887311acf52b",
+      "previousApprovalRef": "baseline",
+      "reason": "Owner correction 2026-12-30 (refused damage settles nothing): resolveAttack stops when DamageEngine reports refused / adjudication-required damage: no threshold on raw damage, condition-track shift, poison rider, vehicle subsystem escalation, swse.attack-resolved / swse.damage-applied / swse.coupDeGrace hook or hit card; it returns a CombatWorkflowResult 'adjudicated' outcome. Hit decision unchanged (AMEND-39 owns it)."
+    },
+    {
+      "path": "scripts/engine/combat/damage-engine.js",
+      "sha256": "31a57beed7242548947e5a9ee5e48a300f9c0229904523c1b3c2d7c6a4003ac2",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "27fefd8d400fa6c073d0fc97ca9fbb9d5e79028594a59c5711779b825493e6cc",
+      "previousApprovalRef": "baseline",
+      "reason": "Owner correction 2026-12-30 (refused damage settles nothing): applyDamage reports success:false with adjudicationRequired (damageApplied 0, no 'Damage applied' reason) when ActorEngine refuses the damage, instead of success:true. Mitigation, riders and every applied result unchanged."
+    },
+    {
+      "path": "scripts/engine/combat/recurring-damage-engine.js",
+      "sha256": "c5860f7aac01f427491db9bd7fe5b978d84360fba964ad4111d3284451f36dac",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "10f264dd542f350462a1a010e0f0323d366c54b261cdd7f68fc27364e4093d54",
+      "previousApprovalRef": "baseline",
+      "reason": "Owner correction 2026-12-30 (refused damage settles nothing): a recurring-damage tick whose damage is refused keeps the instance unchanged (not consumed, no ticked card) so the GM can adjudicate. Applied ticks unchanged."
+    },
+    {
+      "path": "scripts/engine/combat/subsystems/vehicle/vehicle-collisions.js",
+      "sha256": "4a0a55d01aeaadf39d333f4d8b1cf24df891ea0843553cfc3a230dbdee1d08e8",
+      "approvalRef": "P5C-RATCHET-AMEND-28",
+      "approvedBy": "project owner (amendment approved 2026-12-29; owner correction 2026-12-30; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "467f5ba0283e92e057dba5f746d67101b8b070a3b3e010ac399e0abe40286566",
+      "previousApprovalRef": "baseline",
+      "reason": "Owner correction 2026-12-30 (refused damage settles nothing): ram returns the refused damage result before the threshold check, condition-track shift and subsystem escalation. Applied rams unchanged."
     }
   ],
   "middlewareRegistrations": [

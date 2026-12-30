@@ -67,6 +67,11 @@ export class DamageSystem {
     const options = buildDamageApplyOptions(targetPacket);
     try {
       const result = await actor.applyDamage(amount, options);
+      // Owner correction 2026-12-30 (AMEND-28): refused / adjudication-required damage settles nothing: no recurring-damage queue, no "takes N" notice.
+      if (result?.adjudicationRequired === true || result?.success === false) {
+        ui.notifications.warn(`${actor.name}: damage was not applied; GM adjudication is required. Nothing was recorded.`);
+        return result;
+      }
       const applied = Math.max(0, Number(result?.applied ?? amount) || 0);
       if (targetPacket.recurringDamage && targetPacket.disposition?.damageAllowed !== false) {
         await RecurringDamageEngine.queueRecurringDamage(actor, targetPacket.recurringDamage, {
