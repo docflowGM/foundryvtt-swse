@@ -1,5 +1,6 @@
 // scripts/houserules/register-houserule-settings.js
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
+import { StatusEffectsMechanics } from "/systems/foundryvtt-swse/scripts/houserules/houserule-status-effects.js";
 import { HOUSERULE_MANIFEST } from "/systems/foundryvtt-swse/scripts/houserules/houserules-manifest.js";
 
 /**
@@ -1905,6 +1906,14 @@ export function registerHouseruleSettings() {
  * The manifest is the single source of truth (pinned by tests/houserule-manifest-status-truth.test.mjs). Call after every registrar has run.
  * @returns {string[]} keys hidden
  */
+/**
+ * Live runtime hooks for house rules that now have a real consumer. autoRemoveOnRest: temporary status effects are removed on a GM-confirmed rest.
+ * Called from core/settings.js (via registerHouseruleSettings' caller chain) after registration; idempotent.
+ */
+export function registerHouseruleRuntimeHooks() {
+  StatusEffectsMechanics.registerRestRemoval();
+}
+
 export function hideNonfunctionalHouseruleSettings(settings = globalThis.game?.settings, ns = 'foundryvtt-swse') {
   const hidden = [];
   const map = settings?.settings;
