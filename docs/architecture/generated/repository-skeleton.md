@@ -1,6 +1,6 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `91c28abdbd60653b57fbc8cd24379b3cf19b891898218bf32bf9f984c49f518b`
+- Source tree digest: `2f84b8b0d8ea28e9a1ddf8fcdc01078c481e39c6899dddb27e2d069132ca10f7`
 - Tracked files: **9063**; directories: **695**; graph nodes: **8832**; graph edges: **32377**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
@@ -36,7 +36,7 @@
 | feats | 789 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 490 |
+| combat | 492 |
 | droids | 481 |
 | talents | 467 |
 | ui-shell | 452 |
@@ -55,7 +55,7 @@
 | skills | 143 |
 | classes | 132 |
 | abilities-effects | 130 |
-| infrastructure | 121 |
+| infrastructure | 119 |
 | assets | 110 |
 | holonet | 97 |
 | governance | 93 |
@@ -263,8 +263,7 @@ scripts/  (2291)
   engine/  (885)
     HP/  (3)
     abilities/  (37)
-    actions/  (6)
-    aid-another/  (2)
+    actions/  (8)
     analysis/  (10)
     archetype/  (4)
     assets/  (1)
