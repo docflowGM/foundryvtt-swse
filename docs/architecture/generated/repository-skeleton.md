@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `6dcde79242d8d63424c32f9e68e1d18bcfa6adab34b1b45a2e553cc44f01bb50`
-- Tracked files: **9025**; directories: **695**; graph nodes: **8794**; graph edges: **32118**
+- Source tree digest: `573a7f3297cdc1bd0b4d54b9e4ab23d8d3eb6c9a634e4d978cb9843778aa7d43`
+- Tracked files: **9048**; directories: **694**; graph nodes: **8817**; graph edges: **32330**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,13 +9,13 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2280 |
-| `docs` | 1755 |
-| `tests` | 1423 |
+| `scripts` | 2289 |
+| `docs` | 1754 |
+| `tests` | 1437 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 627 |
-| `templates` | 515 |
+| `templates` | 516 |
 | `styles` | 212 |
 | `packs` | 77 |
 | `lang` | 25 |
@@ -36,34 +36,34 @@
 | vehicles | 787 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 491 |
+| combat | 490 |
 | droids | 479 |
 | talents | 467 |
-| ui-shell | 448 |
+| ui-shell | 451 |
 | equipment | 397 |
 | force | 357 |
 | npc-followers | 352 |
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
-| actor-core | 226 |
+| actor-core | 228 |
 | galactic-profiles | 212 |
-| documentation | 192 |
-| store-economy | 188 |
+| store-economy | 205 |
+| documentation | 191 |
 | games | 186 |
 | customization | 181 |
 | skills | 142 |
 | classes | 132 |
-| abilities-effects | 128 |
+| abilities-effects | 130 |
 | infrastructure | 119 |
 | assets | 110 |
-| holonet | 95 |
+| holonet | 97 |
 | governance | 93 |
 | compendium-packs | 77 |
-| testing | 77 |
 | data-registries | 75 |
+| testing | 75 |
+| houserules | 49 |
 | rolls | 49 |
-| houserules | 48 |
 | migration | 32 |
 | localization | 25 |
 | chat | 23 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1755)
+docs/  (1754)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1480)
+  audits/  (1479)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -176,7 +176,7 @@ docs/  (1755)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
-    post-1294/  (22)
+    post-1294/  (12)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     species-less-actor-repair/  (2)
@@ -205,7 +205,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2280)
+scripts/  (2289)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -260,9 +260,9 @@ scripts/  (2280)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (878)
+  engine/  (883)
     HP/  (3)
-    abilities/  (36)
+    abilities/  (37)
     actions/  (6)
     analysis/  (10)
     archetype/  (4)
@@ -306,7 +306,7 @@ scripts/  (2280)
     skill-challenges/  (8)
     skills/  (17)
     species/  (5)
-    store/  (26)
+    store/  (30)
     suggestion/  (121)
     system/  (1)
     talent/  (17)
@@ -374,16 +374,16 @@ scripts/  (2280)
   talents/  (2)
   theme/  (2)
   tools/  (5)
-  ui/  (118)
+  ui/  (122)
     chat/  (3)
-    combat/  (3)
+    combat/  (4)
     concept-parity/  (1)
     dialogue/  (3)
     discovery/  (10)
     dragdrop/  (1)
     holonet/  (1)
     repair/  (1)
-    shell/  (79)
+    shell/  (82)
     text/  (2)
     theme/  (2)
     utils/  (3)
@@ -424,7 +424,7 @@ styles/  (212)
   themes/  (7)
   ui/  (9)
   utils/  (3)
-templates/  (515)
+templates/  (516)
   actors/  (211)
     character/  (125)
     droid/  (35)
@@ -464,20 +464,20 @@ templates/  (515)
     components/  (1)
     layouts/  (1)
     partials/  (2)
-  shell/  (38)
+  shell/  (39)
     partials/  (37)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1423)
+tests/  (1437)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
     ti4a/  (5)
-  helpers/  (37)
+  helpers/  (38)
     foundry-shim/  (8)
-  pending-defects/  (17)
-    wave20/  (15)
+  pending-defects/  (7)
+    wave20/  (5)
   skill-engine-specs/  (1)
 tools/  (627)
   architecture-census/  (25)

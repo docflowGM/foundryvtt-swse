@@ -73,11 +73,17 @@ assert.equal((await dispatchCommand('/swse gm grant xp nope', ctx(gmUser))).stat
 assert.equal(availabilityOf(def('player.help')).availability, 'AVAILABLE');
 // Help is generated from the registry and is honest about planned commands
 const pHelp = buildHelp({ audience: 'player', availabilityOf });
-assert.equal(pHelp.groups.flatMap((g) => g.commands).length, 50);
+const pList = pHelp.groups.flatMap((g) => g.commands);
+const playerAvail = ALL_COMMANDS.filter((c) => c.audience === 'player' && availabilityOf(c).availability !== 'NOT_YET_AVAILABLE');
+assert.equal(pList.length, playerAvail.length, 'D8: player help lists only available commands');
+assert(pList.length > 0 && pList.every((c) => c.availability !== 'NOT_YET_AVAILABLE'));
+assert(pList.some((c) => c.path === 'help'), 'working commands remain listed');
+assert.doesNotMatch(renderHelpHtml(pHelp), /planned/);
+assert.equal(buildHelp({ audience: 'player', query: 'forecast', availabilityOf }).entries[0].availability, 'NOT_YET_AVAILABLE', 'direct help stays honest');
 assert.equal(buildHelp({ audience: 'gm', availabilityOf }).groups.flatMap((g) => g.commands).length, 100);
 const one = buildHelp({ audience: 'gm', query: 'grant credits', availabilityOf });
 assert.match(one.entries[0].status, /not yet available/); assert.equal(one.entries[0].permission, 'GM only');
-assert.match(renderHelpHtml(pHelp), /planned/);
+assert.match(renderHelpHtml(buildHelp({ audience: 'gm', availabilityOf })), /planned/, 'GM help still marks planned commands');
 assert.equal(buildHelp({ audience: 'player', query: 'zzz', availabilityOf }).ok, false);
 // Injection safety of rendered help
 assert.doesNotMatch(renderHelpHtml({ ok: false, message: '<script>x</script>' }), /<script>/);

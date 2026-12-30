@@ -132,7 +132,7 @@ domain('vehicles', 'Vehicles and starships', 'VEH', [
   fn('ordnance', 'Mines, ion bombs and interdiction', 'both', ['engine/vehicles/vehicle-mine-service.js', 'engine/vehicles/vehicle-ion-bomb-service.js', 'engine/vehicles/vehicle-interdiction-service.js'], ['weapon-action=mine-*', 'weapon-action=ion-bomb-drop', 'weapon-action=gravity-project', 'weapon-action=interdiction-*']),
   fn('shipyard', 'Modify a ship in the shipyard', 'both', 'engine/customization/vehicle-customization-engine.js', ['customize-vehicle', 'shipyard-action=*']),
   fn('edit', 'Edit a ship\'s name, hit points and notes', 'both', 'sheets/v2/vehicle-actor-sheet.js', ['save-vehicle'], { findings: ['FC-110', 'FC-111'], note: 'Split from the shipyard in phase 3, batch 11.' }),
-  fn('import', 'Import a vehicle stat block', 'gm', 'engine/import/vehicle-import-engine.js', 'import-vehicle', { state: 'UNREACHABLE', findings: ['FC-018'], note: 'The sheet button is deliberately disabled.' })
+  fn('import', 'Import a vehicle stat block', 'gm', 'engine/import/vehicle-import-engine.js', '@templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs#import-vehicle', { state: 'UNREACHABLE', findings: ['FC-018'], note: 'The sheet button is hidden (D8, 2026-12-29); its markup is kept as a template comment.' })
 ]);
 
 domain('droids', 'Droids and customization', 'DRD', [
@@ -144,7 +144,7 @@ domain('droids', 'Droids and customization', 'DRD', [
 ]);
 
 domain('commerce', 'Store and trade', 'STO', [
-  fn('browse', 'Browse the store', 'player', 'ui/shell/StoreSurfaceController.js', ['cmd-store', 'store-hot-deal-open', 'store-splash-continue', 'store-build-from-scratch', 'store-load-more', 'store-retry', 'standalone-store-retry', 'category-nav', 'family-nav', 'subcategory-nav', 'clear-filters', 'expand-product', 'show-browse', 'show-history', 'detail-back', 'detail-customize-item', 'detail-save-for-later']),
+  fn('browse', 'Browse the store', 'player', 'ui/shell/StoreSurfaceController.js', ['cmd-store', 'store-hot-deal-open', 'store-splash-continue', 'store-build-from-scratch', 'store-load-more', 'store-retry', 'choose-purchaser', 'standalone-store-retry', 'category-nav', 'family-nav', 'subcategory-nav', 'clear-filters', 'expand-product', 'show-browse', 'show-history', 'detail-back', 'detail-save-for-later']),
   fn('buy', 'Fill a cart and check out', 'player', 'engine/store/transaction-engine.js', ['add-to-cart', 'detail-add-to-cart', 'remove-from-cart', 'remove-cart-row', 'clear-cart', 'view-cart', 'return-to-cart', 'proceed-checkout', 'confirm-checkout']),
   fn('sell', 'Sell an item', 'player', 'engine/store/resale-service.js', 'sell-item'),
   fn('approve', 'Approve, price or refuse store requests', 'gm', 'ui/shell/gm/GMApprovalOperationsService.js', ['approval-*', 'select-approval', '*-sale-request', 'approve-custom', 'deny-custom', 'accept-pending', 'deny-pending', 'set-amount-pending', 'edit-approval', 'preview-approval']),

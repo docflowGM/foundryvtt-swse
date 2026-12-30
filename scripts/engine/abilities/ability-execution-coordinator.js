@@ -21,6 +21,7 @@ import { ProgressionAdapter } from "./progression/progression-adapter.js";
 import { ForceAdapter } from "./force-power/force-power-adapter.js";
 import { RuleCollector } from "/systems/foundryvtt-swse/scripts/engine/execution/rules/rule-collector.js";
 import { SpeciesTraitPassiveAdapter } from "./passive/species-trait-passive-adapter.js";
+import { PublishedRulePassiveAdapter } from "./passive/published-rule-passive-adapter.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 
 export class AbilityExecutionCoordinator {
@@ -46,7 +47,8 @@ export class AbilityExecutionCoordinator {
       race: actor?.system?.race ?? null,
       species: actor?.system?.species ?? null,
       variant: actor?.system?.speciesVariant?.id ?? actor?.flags?.['foundryvtt-swse']?.speciesVariant?.id ?? null,
-      snapshot: actorUsesResolvedSnapshot(actor)
+      snapshot: actorUsesResolvedSnapshot(actor),
+      publishedRules: actor?.flags?.['foundryvtt-swse']?.publishedRules ?? null
     });
 
     return [actor?.id ?? 'no-actor-id', actor?.type ?? 'actor', speciesState, abilities].join('|');
@@ -133,6 +135,8 @@ export class AbilityExecutionCoordinator {
     // This allows racial abilities to participate in the PASSIVE engine even when the actor stores race as a string
     // (system.race) rather than embedding a species item.
     SpeciesTraitPassiveAdapter.registerFromActor(actor, ruleCollector);
+    // Published stock-creature rules carried as data (flags.foundryvtt-swse.publishedRules), e.g. "cannot be Flanked".
+    PublishedRulePassiveAdapter.registerFromActor(actor, ruleCollector);
 
     // PHASE 4E: Finalize rule collection into frozen snapshots
     ruleCollector.finalize(actor);

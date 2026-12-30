@@ -7,7 +7,7 @@ import { getActorSheetThemeOptions } from "/systems/foundryvtt-swse/scripts/them
 import { getActorSheetMotionStyleOptions } from "/systems/foundryvtt-swse/scripts/theme/actor-sheet-motion-registry.js";
 import { ThemeResolutionService } from "/systems/foundryvtt-swse/scripts/ui/theme/theme-resolution-service.js";
 import { registerHolonetSettings } from "/systems/foundryvtt-swse/scripts/holonet/integration/holonet-init.js";
-import { registerHouseruleSettings } from "/systems/foundryvtt-swse/scripts/houserules/houserule-settings.js";
+import { registerHouseruleSettings, hideNonfunctionalHouseruleSettings } from "/systems/foundryvtt-swse/scripts/houserules/houserule-settings.js";
 import { registerHouseRuleSettings } from "/systems/foundryvtt-swse/scripts/settings/house-rules.js";
 import { registerGameSettings } from "/systems/foundryvtt-swse/scripts/games/game-settings.js";
 import { registerFactionRegistrySettings } from "/systems/foundryvtt-swse/scripts/allies/faction-registry-service.js";
@@ -662,6 +662,35 @@ game.settings.register('foundryvtt-swse', 'performanceDiagnostics', {
     default: 'raw'
   });
 
+  // WP-23: Party Fund chain cache `{ seq, balance, operationId }` (hidden; the authority is the settlement journal, this is only the cache).
+  game.settings.register('foundryvtt-swse', 'wp23-party-fund-cache', {
+    scope: 'world',
+    config: false,
+    restricted: true,
+    type: Object,
+    default: {}
+  });
+
+  // WP-23: executor lease record for the settlement fence (hidden, GM-written; same shape as equipment-executor-lease.js).
+  game.settings.register('foundryvtt-swse', 'wp23-settlement-lease', {
+    scope: 'world',
+    config: false,
+    restricted: true,
+    type: Object,
+    default: null
+  });
+
+  // WP-23: GM-controlled test gate for the credit/XP settlement slot chain. OFF by default; with it off, credit and XP behavior is unchanged.
+  game.settings.register('foundryvtt-swse', 'wp23-settlement-chain', {
+    name: 'Settlement chain (WP-23 test gate)',
+    hint: 'Enables the cross-client credit/XP settlement chain for GM-issued operations. Use only on disposable test actors until live validation is complete. Off by default.',
+    scope: 'world',
+    config: true,
+    restricted: true,
+    type: Boolean,
+    default: false
+  });
+
   // PHASE 1: Mutation Enforcement Level
   game.settings.register('foundryvtt-swse', 'dev-strict-enforcement', {
     name: 'Enable Strict Mutation Enforcement (Dev)',
@@ -685,6 +714,9 @@ game.settings.register('foundryvtt-swse', 'themePromptShown', {
 
   // Register class-tree / follower / dark side prestige houlerule settings
   registerHouseRuleSettings();
+
+  // Hide settings with no reachable runtime reader from the settings sheet (registration and saved values preserved)
+  hideNonfunctionalHouseruleSettings();
 
   // Register Holopad Games settings
   registerGameSettings();

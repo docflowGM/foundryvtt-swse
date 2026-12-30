@@ -37,7 +37,8 @@
     <div class="swse-vehicle-concept-actions">
       <button type="button" class="swse-vehicle-action-btn swse-vehicle-action-btn--primary" data-action="customize-vehicle">{{localize "SWSE.ActorUI.Shipyard"}}</button>
       {{#if editable}}
-        <button type="button" class="swse-vehicle-action-btn" data-action="import-vehicle" disabled aria-disabled="true" title="Vehicle import is not available yet.">{{localize "SWSE.ActorUI.ImportVehicle"}}</button>
+        {{!-- D8/FC-018: Import Vehicle is hidden until a launcher for scripts/apps/vehicle-import-wizard.js exists. Record kept:
+        <button type="button" class="swse-vehicle-action-btn" data-action="import-vehicle">{{localize "SWSE.ActorUI.ImportVehicle"}}</button> --}}
         <button type="submit" class="swse-vehicle-action-btn" data-action="save-vehicle">{{localize "SWSE.ActorUI.Save"}}</button>
       {{/if}}
     </div>

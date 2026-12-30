@@ -49,7 +49,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | PRG-starship-maneuvers | Select starship maneuvers | Player | Needs tests | other | 0 / 0 |  | Not tested |
 | PRG-sheet-advancement | Add or remove feats and talents from the sheet | Both | Ready for a live test | 5 | 3 / 0 |  | Not tested |
 | PRG-xp | Award or enter experience | Both | Ready for a live test | 1 | 3 / 0 |  | Not tested |
-| PRG-review | Validation report, progress review and ability-increase receipts | Both | Ready for a live test | 10 | 169 / 16 |  | Not tested |
+| PRG-review | Validation report, progress review and ability-increase receipts | Both | Ready for a live test | 10 | 170 / 16 |  | Not tested |
 | PRG-suggestions | Ask a mentor what to pick | Player | Ready for a live test | 2 | 1 / 4 |  | Not tested |
 | PRG-custom-tree | Create a custom talent tree or Force tradition | GM | Needs tests | 6 | 0 / 0 |  | Not tested |
 
@@ -57,16 +57,16 @@ Tests are counted for the function's authority: "run" tests import and execute i
 
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
-| SHT-tabs | Open the sheet, switch tabs, refresh and use help mode | Both | Ready for a live test | 7 | 7 / 48 |  | Not tested |
-| SHT-ability-roll | Roll an ability check | Both | Ready for a live test | 1 | 7 / 48 |  | Not tested |
+| SHT-tabs | Open the sheet, switch tabs, refresh and use help mode | Both | Ready for a live test | 7 | 8 / 49 |  | Not tested |
+| SHT-ability-roll | Roll an ability check | Both | Ready for a live test | 1 | 8 / 49 |  | Not tested |
 | SHT-condition | Move the condition track and mark conditions persistent | Both | Ready for a live test | 2 | 1 / 1 |  | Not tested |
 | SHT-hp | Edit hit points | Both | Ready for a live test | other | 1 / 1 |  | Not tested |
-| SHT-force-points | Spend and regain Force Points | Both | Ready for a live test | 2 | 169 / 16 |  | Not tested |
+| SHT-force-points | Spend and regain Force Points | Both | Ready for a live test | 2 | 170 / 16 |  | Not tested |
 | SHT-destiny | Spend a Destiny Point for its published effects | Player | No way in | 0 | 0 / 0 | FC-009 | Not tested |
 | SHT-temp-hp | Set temporary hit points | Both | No way in | 0 | 2 / 0 | FC-016 | Not tested |
-| SHT-dark-side | Track the Dark Side Score | Both | Ready for a live test | 1 | 169 / 16 |  | Not tested |
+| SHT-dark-side | Track the Dark Side Score | Both | Ready for a live test | 1 | 170 / 16 |  | Not tested |
 | SHT-biography | Write a background, campaign log and profile | Both | Ready for a live test | other | 1 / 1 | FC-107 | Not tested |
-| SHT-languages | Add or remove a language | Both | No way in | 0 | 169 / 16 | FC-016 | Not tested |
+| SHT-languages | Add or remove a language | Both | No way in | 0 | 170 / 16 | FC-016 | Not tested |
 | SHT-credits | Adjust credits on the sheet | Both | Ready for a live test | 1 | 29 / 3 |  | Not tested |
 | SHT-settings | Open settings and pick a theme | Player | Needs tests | 4 | 0 / 0 |  | Not tested |
 | SHT-holopad | Use the holopad: home, overlays, drawers, move and resize | Both | Ready for a live test | 12 | 2 / 4 |  | Not tested |
@@ -78,21 +78,21 @@ Tests are counted for the function's authority: "run" tests import and execute i
 |---|---|---|---|---:|---:|---|---|
 | CMB-initiative | Roll initiative or Take 10 | Both | Needs tests | 1 | 0 / 4 |  | Not tested |
 | CMB-attack | Attack with a weapon | Both | GM only | 2 | 54 / 29 | FC-002 | Not tested |
-| CMB-unarmed | Make an unarmed attack | Both | Ready for a live test | 2 | 9 / 2 |  | Not tested |
+| CMB-unarmed | Make an unarmed attack | Both | Ready for a live test | 2 | 10 / 2 |  | Not tested |
 | CMB-natural | Attack with a natural weapon | Both | Broken | other | 2 / 0 | FC-008 | Not tested |
 | CMB-full-attack | Make a full attack | Both | GM only | other | 1 / 7 | FC-002 | Not tested |
 | CMB-roll-damage | Roll damage from the attack card | Both | Ready for a live test | other | 20 / 7 |  | Not tested |
-| CMB-apply-damage | Apply damage from the chat card | Both | Broken | other | 2 / 9 | FC-001, FC-003 | Not tested |
-| CMB-reroll | Reroll an attack, skill check or Force power from chat | Both | Ready for a live test | 1 | 1 / 9 |  | Not tested |
-| CMB-sheet-action | Use a combat action from the Combat tab | Both | Ready for a live test | 5 | 3 / 1 |  | Not tested |
-| CMB-hud-browser | Use the Token HUD Combat Action Browser | Both | Broken | other | 1 / 1 | FC-005 | Not tested |
+| CMB-apply-damage | Apply damage from the chat card | Both | Broken | other | 3 / 9 | FC-001, FC-003 | Not tested |
+| CMB-reroll | Reroll an attack, skill check or Force power from chat | Both | Ready for a live test | 1 | 2 / 9 |  | Not tested |
+| CMB-sheet-action | Use a combat action from the Combat tab | Both | Ready for a live test | 5 | 4 / 1 |  | Not tested |
+| CMB-hud-browser | Use the Token HUD Combat Action Browser | Both | Broken | other | 2 / 1 | FC-005 | Not tested |
 | CMB-economy | Track actions, undo and start a new round | Both | Ready for a live test | 2 | 36 / 1 |  | Not tested |
-| CMB-stance | Set cover, defensive mode, prone and Cover Allies | Both | Ready for a live test | 5 | 7 / 48 |  | Not tested |
+| CMB-stance | Set cover, defensive mode, prone and Cover Allies | Both | Ready for a live test | 5 | 8 / 49 |  | Not tested |
 | CMB-second-wind | Catch a Second Wind and restore it | Both | Ready for a live test | 2 | 1 / 2 |  | Not tested |
 | CMB-reactions | React to an attack | Both | Ready for a live test | other | 4 / 1 |  | Not tested |
 | CMB-grapple | Grab, grapple, pin, trip and crush | Both | Partial | other | 6 / 17 | FC-003 | Not tested |
 | CMB-target-effects | Apply an effect or condition to another actor | Both | Partial | other | 1 / 0 | FC-003 | Not tested |
-| CMB-threshold | Damage threshold moves the condition track (automatic) | Both | Ready for a live test | other | 6 / 2 |  | Not tested |
+| CMB-threshold | Damage threshold moves the condition track (automatic) | Both | Ready for a live test | other | 7 / 2 |  | Not tested |
 | CMB-recurring | Recurring damage ticks on the turn (automatic) | Both | Ready for a live test | other | 1 / 1 |  | Not tested |
 | CMB-poison | Poison recurs until treated (automatic) | Both | Partial | other | 5 / 4 | FC-012 | Not tested |
 
@@ -116,7 +116,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 |---|---|---|---|---:|---:|---|---|
 | SKL-roll | Roll a skill check | Both | Ready for a live test | 1 | 4 / 22 |  | Not tested |
 | SKL-use | Use a trained or special skill use | Both | Ready for a live test | 1 | 6 / 4 |  | Not tested |
-| SKL-browse | Filter, sort, favorite and expand skills | Both | Ready for a live test | 6 | 7 / 48 |  | Not tested |
+| SKL-browse | Filter, sort, favorite and expand skills | Both | Ready for a live test | 6 | 8 / 49 |  | Not tested |
 | SKL-ability | Change the ability a skill uses | Both | Ready for a live test | 1 | 1 / 0 |  | Not tested |
 | SKL-custom | Add, roll and delete custom skills | Both | Ready for a live test | 4 | 1 / 0 |  | Not tested |
 | SKL-challenge | Run a skill challenge | GM | Needs tests | 24 | 0 / 0 |  | Not tested |
@@ -150,7 +150,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | VEH-ordnance | Mines, ion bombs and interdiction | Both | Ready for a live test | 11 | 5 / 2 |  | Not tested |
 | VEH-shipyard | Modify a ship in the shipyard | Both | Ready for a live test | 10 | 2 / 1 |  | Not tested |
 | VEH-edit | Edit a ship's name, hit points and notes | Both | Needs tests | 1 | 0 / 12 | FC-110, FC-111 | Not tested |
-| VEH-import | Import a vehicle stat block | GM | No way in | 1 | 0 / 8 | FC-018 | Not tested |
+| VEH-import | Import a vehicle stat block | GM | No way in | other | 0 / 8 | FC-018 | Not tested |
 
 ## Droids and customization
 
@@ -166,7 +166,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
-| STO-browse | Browse the store | Player | Needs tests | 17 | 0 / 3 |  | Not tested |
+| STO-browse | Browse the store | Player | Ready for a live test | 17 | 2 / 4 |  | Not tested |
 | STO-buy | Fill a cart and check out | Player | Ready for a live test | 9 | 29 / 3 |  | Not tested |
 | STO-sell | Sell an item | Player | Ready for a live test | 1 | 1 / 0 |  | Not tested |
 | STO-approve | Approve, price or refuse store requests | GM | Ready for a live test | 18 | 2 / 6 |  | Not tested |
@@ -209,7 +209,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | GMT-factions | Run factions and contacts | GM | Ready for a live test | 26 | 5 / 1 |  | Not tested |
 | GMT-intel | Create and release intel | GM | Ready for a live test | 17 | 3 / 0 |  | Not tested |
 | GMT-locations | Manage locations, scenes and leads | GM | Ready for a live test | 36 | 8 / 1 |  | Not tested |
-| GMT-house-rules | Change house rules | GM | Partial | other | 0 / 1 | FC-013, FC-014 | Not tested |
+| GMT-house-rules | Change house rules | GM | Partial | other | 1 / 1 | FC-013, FC-014 | Not tested |
 | GMT-world-settings | Change world settings that take effect | GM | Partial | other | 1 / 5 | FC-004, FC-015 | Not tested |
 | GMT-npc | Run NPC stat blocks: attack, damage, add weapons | GM | Needs tests | 4 | 0 / 7 |  | Not tested |
 | GMT-npc-repair | Advance, normalize or revert an NPC | GM | Needs tests | 7 | 0 / 7 |  | Not tested |
@@ -222,5 +222,5 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | WLD-dice | Roll dice in the Dice Console | Both | Ready for a live test | 6 | 2 / 3 |  | Not tested |
 | WLD-commands | Type a chat command | Both | Partial | other | 8 / 0 | FC-017 | Not tested |
 | WLD-hotbar | Drag an item to the hotbar | Both | Ready for a live test | other | 1 / 0 |  | Not tested |
-| WLD-drop | Drag items and actors onto a sheet | Both | Ready for a live test | other | 7 / 48 |  | Not tested |
-| WLD-receipts | Use store and Holonet buttons in chat | Both | Ready for a live test | other | 1 / 9 |  | Not tested |
+| WLD-drop | Drag items and actors onto a sheet | Both | Ready for a live test | other | 8 / 49 |  | Not tested |
+| WLD-receipts | Use store and Holonet buttons in chat | Both | Ready for a live test | other | 2 / 9 |  | Not tested |

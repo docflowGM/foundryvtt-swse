@@ -102,10 +102,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-roll-math.js",
-      "sha256": "25ac32ede88795e46834b38d0c11fdc4e5acb143cfa0c5045d10403c62dee86b",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
-      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
-      "reason": "Cutover 1a (787d31857): explanation labels renamed stackUnlessSameSource -> stackUnlessSameCircumstance (Core p.241, AUD-RQ-SKL-004); no arithmetic change."
+      "sha256": "3f221e5f00b918c95e7102fdb5d2af2fa14b1e1fe72d399f55bfb3205aa21b24",
+      "approvalRef": "P5C-RATCHET-AMEND-37",
+      "approvedBy": "project owner (flanking decisions 1-3 and GM-declaration confirmation approved 2026-12-30; code-owner review and label pending)",
+      "reason": "resolveAttackBonus() asks the resolver per attack: a declared FLANKING contribution applies only when CONFIRMED; otherwise it is withheld and ledgered with the reason, and the state is returned in flags.flanking. Replaces AMEND-38 prevention-only filter.",
+      "previousSha256": "55fdf0a7e4b51d0a0e020d55d5e35b2651dde2fabc9c42262ec73b3777798376",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-38"
     },
     {
       "path": "scripts/engine/combat/damage-packet-builder.js",
@@ -169,12 +171,12 @@
     },
     {
       "path": "scripts/rolls/roll-config.js",
-      "sha256": "76df76716c0ce0517885acc670b63f22d8b8dda61a01d0033b0675ddb52199b8",
-      "approvalRef": "P5C-RATCHET-AMEND-22",
-      "approvedBy": "project owner (approved in session 2026-12-21: shakedown occupation competence, defense species provenance, occupation label, ability dialog palette)",
-      "reason": "P5C-RATCHET-AMEND-22 (shakedown 2026-12-21): ability pre-roll dialog accents use the established --swse-ability-* palette. Presentation only.",
-      "previousSha256": "9d48ebe28192ce21f87c61cda33367d6ccb257320ad05a4e8d5943d62d76f2f6",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-01"
+      "sha256": "8264650bd09fbcb810b3b137fa82538f88e8ffe25fbcfd40af788c473bf91472",
+      "approvalRef": "P5C-RATCHET-AMEND-37",
+      "approvedBy": "project owner (flanking decisions 1-3 and GM-declaration confirmation approved 2026-12-30; code-owner review and label pending)",
+      "reason": "Preview only: the Flanking control text states prevented, awaiting GM confirmation or GM-confirmed, from the same resolver. No number computed in the dialog; contexts shape unchanged (non-enumerable metadata).",
+      "previousSha256": "a296674e9ae9fae2c9980ca0e3b7ac7f9b22da1f66b7173b4fd21eb26341f9ab",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-38"
     },
     {
       "path": "scripts/rolls/skills-reference.js",
@@ -194,11 +196,12 @@
     },
     {
       "path": "scripts/ui/chat/chat-interaction-bridge.js",
-      "sha256": "516d6227564795242fb75ad9d6b0ec15e695fc27569a7d3db5a1fb60c5632b44",
-      "approvalRef": "P5C-RATCHET-AMEND-26",
-      "approvedBy": "project owner (amendment text and implementation approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-01",
-      "reason": "FC-001: Apply Damage writes a receipt only after the application is confirmed; failed applications stay retryable; selected tokens are keyed by actor uuid and deduplicated before applying; legacy selected-token receipts fail closed with a GM-reconciliation message; a receipt that cannot be saved (the write throws, or the message has no setFlag) warns that damage may already have applied and must be reconciled before retrying. FC-001 only; no damage calculation changes."
+      "sha256": "c713094c288b6e156d2cdc26ec5b4de9676ab4a7fa4cc050eb92faacd1c1c4bb",
+      "approvalRef": "P5C-RATCHET-AMEND-30",
+      "approvedBy": "project owner (droid draft B approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-26",
+      "reason": "FC-028/FC-144 (droid draft B): the droid-part virtual weapon in the chat bridge no longer invents damage. actorSize returns no size instead of Medium when none is recorded; size-scaled self-destruct damage resolves from the printed rule overlay (hydrateDroidPart slugs 'self-destruct-system' away from its overlay entry, so every droid previously rolled an invented 1d6); when no printed damage exists for the size, no weapon is built, nothing is rolled or applied, and the Size Unresolved notice is shown. Fixed published damage and GM size overrides are unchanged. AMEND-26 receipt behavior is preserved.",
+      "previousSha256": "516d6227564795242fb75ad9d6b0ec15e695fc27569a7d3db5a1fb60c5632b44"
     },
     {
       "path": "scripts/combat/rolls/damage.js",
@@ -226,12 +229,12 @@
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad",
-      "approvalRef": "P5C-RATCHET-AMEND-21",
-      "approvedBy": "project owner clarified no spatial enforcement; this draft also threads existing option cover suppression through the shared defense authority",
-      "reason": "Owner clarified: geometry, line of sight and Total Cover are GM/player-adjudicated and advisory in the application. Keep declared cover/prone numeric effects, do not automatically deny attack or spend due to Total Cover. Approved mechanical effects are unchanged. Command Cover uses only explicitly declared ally count, no canvas geometry. Combat status stores the declaration and roll time reads it for numeric bonus. The attack resolver now receives CombatOptionResolver's resolved suppresses.coverBonus/suppresses.cover flags, so numerical cover suppression is effective without losing prone, Dodge or related defenses.",
-      "previousSha256": "653b886a105677da937694259757c5d572d6b00dacd0712b31256c5a1ae60eed",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-21 (draft enforcing Total Cover)"
+      "sha256": "c0ce4756e45658a9d7bb4fbc5121315720a55427d6fa9122e9edd1bb0f662b31",
+      "approvalRef": "P5C-RATCHET-AMEND-37",
+      "approvedBy": "project owner (flanking decisions 1-3 and GM-declaration confirmation approved 2026-12-30; code-owner review and label pending)",
+      "reason": "A vehicle or starship attack drops FLANKING situational contributions (character-scale melee condition only).",
+      "previousSha256": "b54b1d65d778981b72086db807298c6672496461a307e0db28f5bc7f20121bad",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-21"
     },
     {
       "path": "scripts/engine/combat/dodge-designation.js",
@@ -243,10 +246,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-option-resolver.js",
-      "sha256": "d600c86a8a2bde22923e9bf412c22724204113bf87df3059eaf687694e20c987",
-      "approvalRef": "P5C-RATCHET-AMEND-11",
-      "approvedBy": "project owner (weapon-proficiency gate authorization 2026-12-14, Sport Hunter / F08-PRQ-001)",
-      "reason": "Declarative gate requiresProficientWeapon consumed by ruleAppliesToWeapon (optional trailing actor argument, passed at all 14 call sites) and optionAllowedForWeapon, through the one shared predicate. Rules without the field are unchanged."
+      "sha256": "71b8a17d2a7a5c92bcf182b6053ef260d906223d0fe1db2e107f15fd145d33cf",
+      "approvalRef": "P5C-RATCHET-AMEND-37",
+      "approvedBy": "project owner (flanking decisions 1-3 and GM-declaration confirmation approved 2026-12-30; code-owner review and label pending)",
+      "reason": "resolveFlankingState(): one pure resolver of a single attack's flanking state (not declared, ineligible, prevented, confirmed by an authenticated GM user, awaiting GM with no confirmation path). Imports ResolutionContext and RULES only; no attack arithmetic changes.",
+      "previousSha256": "d600c86a8a2bde22923e9bf412c22724204113bf87df3059eaf687694e20c987",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-11"
     },
     {
       "path": "scripts/engine/combat/weapon-target-gate-classifiers.js",
@@ -263,11 +268,20 @@
       "reason": "Aiming Accuracy, Turn and Burn, Sensor Link, Droid Shield Mastery and Distracting Droid cards advertised automationBoundary runtime-helper with no reachable executor (the CombatOptionResolver getters are never called and no workflow handler is registered for their resolutionModes). The cards now declare manualResolution true and automationBoundary guided so CombatWorkflowRegistry routes them to the manual Use / Note handler. No new handler, no rule change; the four other droid cards are unchanged. Review follow-up: Droid Shield Mastery (two swift actions) and Turn and Burn (move OR reaction plus Force Point) set spendAction false and state the cost to spend manually in the card description, so the sheet's manual workflow does not fabricate a one-action debit."
     },
     {
+      "path": "scripts/engine/combat/SecondWindRules.js",
+      "sha256": "f5afa698c99fd7a95b23146deda9ae530117184dcbc0246916a023dcfc253be4",
+      "approvalRef": "P5C-RATCHET-AMEND-27",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-085 only: canUseSecondWind drops the nonexistent combatant.resources.swift read; in a started combat a swift Second Wind is refused unless it is the character's own turn (own combatant identified including unlinked token identity; started combat with no current combatant refuses). validateCombat:false and out-of-combat behavior unchanged. HP threshold, healing, use limits and published exceptions unchanged."
+    },
+    {
       "path": "scripts/governance/actor-engine/damage-condition-orchestration.js",
-      "sha256": "fe0288695d9240ccfab10c9e6c1ea33c8ccbd20fb385370e71e23aac9267d0e7",
-      "approvalRef": "P5C-RATCHET-AMEND-10",
-      "approvedBy": "project owner (EXT-9 hp.bonus correction and EXT-7 Second Wind rider interface authorized 2026-12-11)",
-      "reason": "EXT-9: damage resolution no longer persists system.hp.bonus (max-HP accounting input; system.hp.temp stays the pool). EXT-7 (P5C-RATCHET-AMEND-08): applySecondWindImpl builds an accurate committed outcome, issues an execution id and calls the neutral post-success rider registry once; pre-commit declarative rules unchanged."
+      "sha256": "b7493aa9ec837df37821a758c6787b7663780224db0bcd81493d1647f5e46032",
+      "approvalRef": "P5C-RATCHET-AMEND-27",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-10",
+      "reason": "FC-085 only: applySecondWindImpl, in a started combat with the actor as a combatant, spends the rule-supplied action cost through the V2 action-economy tracker (ActionEconomyConsumption.spend) before any write; a refused spend or exhausted action changes neither HP nor uses; a failed HP/uses write refunds the spend through the spend's own rollback. validateCombat:false and out-of-combat behavior unchanged. No HP threshold, healing, use-limit or rider changes."
     },
     {
       "path": "scripts/engine/combat/full-attack-executor.js",
@@ -321,6 +335,104 @@
       "previousSha256": "75395526a3e89859a40c0d9eecb2ce1d798d93f93f6a7101b953e5dfb72812fd",
       "previousApprovalRef": "baseline",
       "reason": "P5C-RATCHET-AMEND-23 (display provenance only): apply() accepts an optional read-only onApplied callback reporting each override's EFFECTIVE change (after the existing zero/one floors) and source; _applyToTarget returns that change. Applied values and movement/HP floors are unchanged; no derived state is written here (A-03)."
+    },
+    {
+      "path": "scripts/engine/combat/workflow/combat-workflow-registry.js",
+      "sha256": "3e0fba193fb67544dae837f8f0b9b5842f973ee33e5167919d36da28436be4bf",
+      "approvalRef": "P5C-RATCHET-AMEND-29",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "57a90f8ccedad64f4dbda002725368d1ea2c540af6f09e93e7035dd189c98a4f",
+      "previousApprovalRef": "baseline",
+      "reason": "P5C-RATCHET-AMEND-29 (combat workflow outcome-status contract only): execute() classifies every handler return into exactly one status (resolved, adjudicated, manual, refused, cancelled); a null, false, failed or skipped handler result is refused and never a success envelope; a handler-declared outcome is preserved; manual and reference modes can only be manual; a record that is not executable is refused. No routing, eligibility, action-economy or rules behavior changes."
+    },
+    {
+      "path": "scripts/engine/combat/workflow/combat-workflow-result.js",
+      "sha256": "284f402cbb701a6ea0bee15c1ef7d7b89678a397caea151fbb2e1e3fb6ffcbff",
+      "approvalRef": "P5C-RATCHET-AMEND-29",
+      "approvedBy": "project owner (amendment approved 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "8383bac3cc91bc491ea937eca18ad75d054e0eea6fdf12124d7431c2c064f7ae",
+      "previousApprovalRef": "baseline",
+      "reason": "P5C-RATCHET-AMEND-29 (combat workflow outcome-status contract only): adds the five outcome statuses (resolved, adjudicated, manual, refused, cancelled) with success and effectApplied flags (only resolved claims an applied effect); ok() remains an alias of resolved; failed() now reports status refused. No rules behavior changes."
+    },
+    {
+      "path": "scripts/engine/abilities/ability-execution-coordinator.js",
+      "sha256": "9c4ced6785b4cc62e3fe5f50905bdd50abf1d0d4633cfe08a329d0a6ab877198",
+      "approvalRef": "P5C-RATCHET-AMEND-38",
+      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
+      "previousSha256": "56a2646d9f40115194592751aa43089dae2688f3513833f15223f5d737298f37",
+      "previousApprovalRef": "baseline",
+      "reason": "One call registering published stock-creature rules (data, CANNOT_BE_FLANKED only) through the existing passive pipeline after the species adapter; the registration cache key includes the published rules so editing them re-registers."
+    },
+    {
+      "path": "scripts/engine/abilities/passive/published-rule-passive-adapter.js",
+      "added": true,
+      "sha256": "c45bda479055a1c4a3ae94da67fee93beaf54ccf98814be93e6a82a47ac01fda",
+      "approvalRef": "P5C-RATCHET-AMEND-38",
+      "approvedBy": "project owner (flanking decision 4 approved for implementation now, 2026-12-30; code-owner review and label pending)",
+      "reason": "New protected file: registers published stock-creature rules carried as data (flags.foundryvtt-swse.publishedRules) through the existing PassiveAdapter and RuleCollector. No actor-name matching, no text parsing; only the allowlisted rule type CANNOT_BE_FLANKED is accepted; every other entry is ignored."
+    },
+    {
+      "path": "scripts/engine/combat/combat-stat-rules.js",
+      "sha256": "11421f5fada4135f74b7ad60fafbb27b256491877851584d95ec2e385876335b",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. Adds resolveActorSizeOrNull (the strict size reader: one of nine published sizes or null) and passes no wielder size, instead of 'medium', to the light-weapon descriptor check. The numeric derived-stat helpers are unchanged.",
+      "previousSha256": "b41ecd227e848c7f8d0a944dcf8002921461a9f9b4844b4320994cda038f2016",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/engine/combat/grapple-legality-engine.js",
+      "sha256": "200dbc46ccba33dc659aa05aab9c8db150c5ea6a57a7373552199ea682f5c2d6",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. getSizeInfo reports an unresolved size and validateSize hard-refuses a grapple when either size is unresolved (Size Unresolved reason); sizeDelta returns null.",
+      "previousSha256": "7a44179259f4650f46fd40fc38cbef782b47a45c11653424c6ef6d48c75d7d3f",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/engine/combat/unarmed-attack-helper.js",
+      "sha256": "41128f2da473464c4b237b3ffb7337c16df7bc1cc8aad7d00e93fd57d2c1776c",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. No recorded size means no unarmed damage row: getBaseUnarmedDamage/getUnarmedDamage return null, buildVirtualUnarmedWeapon and buildUnarmedAttackContext return null.",
+      "previousSha256": "dbdbe7108493b1e72f4dfa67192e7e79819504ad84bbf25e07522bca847ec8eb",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/engine/combat/dual-wield-combat-shape-resolver.js",
+      "sha256": "714678bd4b8d27c67ae01b8032f54a48b21424f06b77508f65243c866709fbe4",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. The light-weapon descriptor check receives no wielder size (null) instead of 'medium', so an unknown wielder size cannot qualify a weapon as light.",
+      "previousSha256": "e141394006a6f6b02d5d42ffb70ea48f43a983549854a7b233b089c26b5bfe89",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/items/weapon-branch-resolver.js",
+      "sha256": "535b26d52e7dcda852dcc03a01e5c287c8d85ce174542121612513464bbc8604",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. isLightWeaponForActor skips the size comparison when the wielder has no recorded size instead of comparing against Medium.",
+      "previousSha256": "060440b1e0b10a8e2adb182f6a2844454195b93e73bb11716dceef84c61251a1",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/combat/utils/combat-utils.js",
+      "sha256": "1dccc488d68b8075db52c93cca85c7e2dba448dd6942cd66fddd9d89ebabf207",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "reason": "FC-028/FC-144 (droid draft C, first slice): an actor with no recorded size is never treated as Medium. isTwoHandedWeapon skips the size comparison when the wielder has no recorded size instead of comparing against Medium.",
+      "previousSha256": "1456442f33c6a59a2e7a2d464c08ef54f36627ca76090eef39d4f32b97a1b891",
+      "previousApprovalRef": "baseline"
+    },
+    {
+      "path": "scripts/engine/combat/threshold-engine.js",
+      "sha256": "5d1ef2b54d9ac159699db945b275090355e1af290e175698730f5ebc96b1268d",
+      "approvalRef": "P5C-RATCHET-AMEND-31",
+      "approvedBy": "project owner (droid draft C approved to implement 2026-12-29; code-owner review and governance label are applied separately by the owner)",
+      "previousSha256": "b8311d4818a87593e3841bea49cf65b1b70635b27006e00945d00b2b240f724b",
+      "previousApprovalRef": "baseline",
+      "reason": "FC-028/FC-144 (droid draft C): ThresholdEngine.evaluateThreshold makes no threshold check and applies no condition-track shift for a non-vehicle target with no recorded size; the result is flagged sizeUnresolved and the GM is told (Size Unresolved). Sized targets and vehicles are unchanged."
     }
   ],
   "middlewareRegistrations": [

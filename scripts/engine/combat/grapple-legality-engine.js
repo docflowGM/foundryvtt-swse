@@ -42,6 +42,17 @@ function normalizeSize(value) {
   return 'medium';
 }
 
+function knownSizeOrNull(value) {
+  const raw = String(value ?? '').trim().toLowerCase().replace(/[_\s]+/g, '-');
+  if (!raw) return null;
+  if (raw === 'med') return 'medium';
+  if (raw === 'garg') return 'gargantuan';
+  if (raw === 'col') return 'colossal';
+  if (raw in SIZE_ORDER) return raw;
+  const compact = raw.replace(/[^a-z]/g, '');
+  return compact in SIZE_ORDER ? compact : null;
+}
+
 function firstFinite(...values) {
   for (const value of values) {
     const n = Number(value);
@@ -295,6 +306,15 @@ export class GrappleLegalityEngine {
   }
 
   static getSizeInfo(actor) {
+    // P5C-RATCHET-AMEND-31: an actor with no recorded (or unrecognised) size is UNRESOLVED, never Medium.
+    const recorded = readActorText(actor, [
+      'system.size',
+      'system.traits.size',
+      'system.details.size',
+      'system.droidSize',
+      'system.droidSystems.size'
+    ]);
+    if (!knownSizeOrNull(recorded)) return { size: null, label: 'Size Unresolved', rank: null, unresolved: true };
     const size = normalizeSize(readActorText(actor, [
       'system.size',
       'system.traits.size',
@@ -329,7 +349,8 @@ export class GrappleLegalityEngine {
   }
 
   static sizeDelta(attacker, target) {
-    return this.getSizeInfo(target).rank - this.getSizeInfo(attacker).rank;
+    const a = this.getSizeInfo(attacker).rank; const t = this.getSizeInfo(target).rank;
+    return a === null || t === null ? null : t - a;
   }
 
   static validateTargetPair(attacker, target) {
@@ -346,6 +367,15 @@ export class GrappleLegalityEngine {
     const maxDelta = Number(options.maxTargetSizeDelta ?? options.ruleData?.maxTargetSizeDelta ?? 1);
     const attackerSize = this.getSizeInfo(attacker);
     const targetSize = this.getSizeInfo(target);
+    // P5C-RATCHET-AMEND-31: grapple legality compares sizes. With either size unknown it cannot be decided: refuse until a GM sets the size.
+    if (attackerSize.unresolved || targetSize.unresolved) {
+      const who = attackerSize.unresolved ? attacker : target;
+      return normalizeResult({
+        allowed: false,
+        reason: `${who?.name ?? 'An actor'}: Size Unresolved — GM verification required for size-dependent mechanics.`,
+        details: { attackerSize, targetSize, sizeUnresolved: true }
+      });
+    }
     const delta = targetSize.rank - attackerSize.rank;
     if (Number.isFinite(maxDelta) && delta > maxDelta) {
       return normalizeResult({
