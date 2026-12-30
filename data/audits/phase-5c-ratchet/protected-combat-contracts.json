@@ -479,12 +479,12 @@
     },
     {
       "path": "scripts/engine/combat/CombatEngine.js",
-      "sha256": "8dadbe53125db77afa03a05bb6de6464130a494414b16b4253a1a00191ba7c31",
-      "approvalRef": "P5C-RATCHET-AMEND-39",
-      "approvedBy": "pending: build requested by the project owner 2026-12-30 per the AMEND-39 draft; governance label, code-owner review and merge approval not yet applied",
-      "reason": "AMEND-39 (attack stop for an unresolved shield class): Reads the shared Reflex-incomplete predicate (isReflexIncomplete / isReflexDefenseIncomplete) instead of the size-only check, so an unresolved shield class stops automatic attack resolution through the AMEND-36 adjudicated path. No other change. STACK NOTE: this file also carries the P5C-RATCHET-AMEND-28 (PR 1347) and P5C-RATCHET-AMEND-36 (PR 1360) changes; previousSha256 is the file as PR 1360 then PR 1347 land on main, and this amendment (PR 1363) lands last, so the merged file has one combined exception chained 1360 -> 1347 -> 1363.",
-      "previousSha256": "0493d6984f0e56e693ba8edffdbbac89fb89f5235f4df6afa636e9c8b7910ae6",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-36"
+      "sha256": "1b2899cb14a00c0592f1880fd7cd6e08658668de278fafa653698868e7beff67",
+      "approvalRef": "P5C-RATCHET-AMEND-43",
+      "approvedBy": "pending: draft built at the project owner's direction 2026-12-30 for the owner's final review; governance label, code-owner review and merge approval NOT applied",
+      "reason": "AMEND-43 (attack-path damage type): CombatEngine.resolveAttack passes the weapon's damage type to DamageEngine.applyDamage through resolveDamagePacketType, the resolver the chat Apply Damage path uses, so a personal shield (energy only) and other type-gated mitigation engage on the SWSECombat.rollAttack path (previously every attack-path hit was applied as type normal). A weapon with no type resolves to normal exactly as before and the result reports damageTypeResolved:false. No other change. STACK NOTE: this file also carries AMEND-28, AMEND-36 and AMEND-39 (PR 1363); this amendment is stacked on PR 1363, previousSha256 is the file as PR 1363 leaves it, chain 36 -> 28 -> 39 -> 43.",
+      "previousSha256": "8dadbe53125db77afa03a05bb6de6464130a494414b16b4253a1a00191ba7c31",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-39"
     },
     {
       "path": "scripts/engine/combat/damage-engine.js",

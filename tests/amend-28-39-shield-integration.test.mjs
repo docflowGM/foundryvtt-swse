@@ -175,9 +175,7 @@ await check('I6', 'reconciled Heavy wearer: the attack resolves a real verdict (
   const { result, cards } = await attack(probe, { d20: 15, total: 30, damage: 30 });
   const t = await bearer([feat('heavy')], { reconciled: true });
   assert.notEqual(result.adjudicated, true); assert.ok(!/GM ADJUDICATES/.test(cards.join('')), 'a resolved Reflex is never reported as adjudicated');
-  // NOTE: SWSECombat.rollAttack -> CombatEngine.resolveAttack applies damage via DamageEngine.applyDamage(target, damage) WITHOUT a damage type
-  // (type defaults to "normal", which a personal shield does not stop). That legacy path is protected (scripts/engine/combat/**) and is recorded in
-  // the shield-integration-sequence note (post-1294/wave20); the canonical chat damage button (damage type carried in the packet) is asserted here.
+  // AMEND-43 (draft): the attack path now carries the weapon damage type (tests/amend-43-attack-path-damage-type.test.mjs); this case asserts the chat damage button.
   const m = makeMessage(); reset(); await click(m, t);
   assert.equal(damageCalls.length, 1); assert.equal(t.system.hp.value, 45, 'only the excess over SR reaches HP'); assert.equal(itemSR(t), 20, 'SR loses 5 because the attack exceeded it');
   assert.equal(t.flags['foundryvtt-swse'].shieldOperation, undefined, 'operation settled and cleared');
