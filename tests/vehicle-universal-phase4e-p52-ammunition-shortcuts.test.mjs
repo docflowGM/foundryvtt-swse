@@ -146,8 +146,8 @@ test('STORE CONTEXT: lists only this vehicle\'s launcher ammunition with publish
   fundState.enabled = false;
   view = await SV.buildVehicleAmmunitionView(weapon);
   assert.deepEqual([view.showPaymentChoice, view.payments.map(p => p.id), JSON.stringify(view).includes('10,000'), JSON.stringify(view).includes('Party Fund')], [false, ['credits'], false, false], 'no inactive controls or balances');
-  const html = readFileSync('templates/apps/store/store-card-grid.hbs', 'utf8');
-  assert.match(html, /currentView 'vehicle-ammunition'/);
+  const html = readFileSync('templates/shell/partials/surface-store.hbs', 'utf8');
+  assert.match(html, /vm\.vehicleAmmunition/);
   assert.match(html, /data-vehicle-ammo-qty/);
   assert.match(html, /showPaymentChoice/);
   setUser(true);

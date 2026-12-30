@@ -627,17 +627,6 @@ game.settings.register('foundryvtt-swse', 'performanceDiagnostics', {
     default: true
   });
 
-  // Store: Skip loading overlay animation
-  game.settings.register('foundryvtt-swse', 'storeSkipLoadingOverlay', {
-    name: 'Skip Store Loading Overlay',
-    hint: 'When enabled, the Store skips the animated loading overlay and opens immediately. Useful for slower machines or accessibility preferences.',
-    scope: 'client',
-    config: true,
-    type: Boolean,
-    default: false
-  });
-
-
   game.settings.register('foundryvtt-swse', 'enableRawCustomizationWorkbench', {
     name: 'Enable RAW Customization Workbench',
     hint: 'Routes supported item customization (blaster, melee weapon, armor, gear) through the new RAW-compliant workbench. Disable to fall back to legacy category apps.',
