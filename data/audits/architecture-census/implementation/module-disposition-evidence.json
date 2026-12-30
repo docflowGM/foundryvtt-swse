@@ -1,6 +1,6 @@
 {
  "schema": "swse.module-disposition-evidence/1",
- "liveModuleCount": 1700,
+ "liveModuleCount": 1704,
  "evidence": {
   "scripts/apps/customization/unified-customization-workbench.js": {
    "component": "C046",
@@ -10194,7 +10194,7 @@
    "exportNameCollisionsWithLive": {},
    "liveEquivalentProbe": {
     "pattern": "/ConditionTrackRules|conditionTrack/",
-    "liveHits": 77,
+    "liveHits": 78,
     "examples": [
      "scripts/governance/actor-engine/actor-engine.js",
      "scripts/utils/schema-adapters.js",
