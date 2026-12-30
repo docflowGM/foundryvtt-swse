@@ -275,8 +275,8 @@ export class VehicleInstallationService {
     try {
       tx = await TransactionEngine.executeAssetCustomizationTransaction({
         actor: ownerActor, assetActor: vehicle, cost: plan.cost, resaleCredit: 0,
-        assetMutationPlan: { set: { [`flags.foundryvtt-swse.${AFTERMARKET_AMMO_FLAG}`]: next } },
-        verifyAsset: verifyStoredPaths({ [`flags.foundryvtt-swse.${AFTERMARKET_AMMO_FLAG}`]: next }),
+        assetMutationPlan: { set: { [`flags.foundryvtt-swse.==${AFTERMARKET_AMMO_FLAG}`]: next } },
+        verifyAsset: verifyStoredPaths({ [`flags.foundryvtt-swse.==${AFTERMARKET_AMMO_FLAG}`]: next }),
         reason: `Buy ${plan.units} x ${family.ammunition} for ${entry.name}`,
         audit: { kind: 'vehicle-ammunition-purchase', installId, catalogId: entry.catalogId, ammunition: family.ammunition, units: plan.units, unitPrice: family.unitPrice, payerAuthorization: payerAuditRecord(vehicle, ownerActor) }
       });
