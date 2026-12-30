@@ -2,8 +2,8 @@
   "schema": "swse.architecture-context.publish/1",
   "note": "sourceTreeDigest identifies the tracked source tree this snapshot describes; sourceCommit is informational (commit at generation time) and a later publication commit having a different SHA does not make the snapshot stale.",
   "source": {
-    "commit": "aa2ea45c8c09171f0c7b811e07d34a9838de23f0",
-    "treeDigest": "a3ea85444db5cfb0286c5249d5f6a664b187085a978d2de9e2026e778567aa75",
+    "commit": "7673810d79b7f361ea9da49acfb3295e653a77ee",
+    "treeDigest": "e8a4c3f5249a3a8a07815564bac775842c0c6093f544857606d7670e2a49ab88",
     "areaDigests": {
       "(root)": "d78d39a75a7c23f5388a57f9c55a7419b9945f50a19b8f8fce07724096027122",
       ".github": "e5758ba61e1368f5eb18e9870762efdddcee3bd63e42eb5bd696c3565b1fd3db",
@@ -11,9 +11,9 @@
       "assets": "b9b556a849b252ff26d0df9a0a813b48a6316cb164bb4edff9818a0a7899afb7",
       "build": "f6f88d13b351659009be5d2e3712cc72436115040a9b68e30714500eb1324cfc",
       "data": "e10cc33afc406f09e2389a48473694df5952b5a7b8e92ade69319d3bb48faeda",
-      "data/audits": "5e315b0a041270676cce55aef235f4b253e7ba186446d17750d3f44f8b006121",
+      "data/audits": "e4e74ed972e4547b98eebaf819d35dbc5299df0dfa2da218716de18dac53df84",
       "design-docs": "60f96cd04ab9228bc6bb76266edd4fa2993c5ecc2352e68b8ce1a9b334fddc28",
-      "docs": "7f9758d2649598e2748d551a4f23590c7ab08e4a8398dd9ea7f6122e4340c257",
+      "docs": "ea1708873a2ec122befdaf34be184e97deceb9a3189846f71c14f2362fad12d9",
       "helpers": "a21ca9c8a1af2329e8ea952f4db907822ca6cdc15261882185ada6b195575f59",
       "lang": "5b130971de1af2adff34c6dfce7057930b159b1e088ebc6d7787cf04b195b9f0",
       "packs": "c2d0d7c1c94a0239196f5cecd36999d66da7abff0beb76f854bb4043abe5ea84",
@@ -26,18 +26,18 @@
       "tools": "c0da37b71227fe943c2c6423cddbc2da55975cff153f77343118f80b5e979e37"
     },
     "state": "dirty-working-tree",
-    "untrackedFilesExcluded": 0
+    "untrackedFilesExcluded": 1
   },
   "generatorDigest": "672de4970bb114334bb7dd23724a9d1d48d09a543dc6e612a6cf6877265428d3",
   "censusSchema": "swse.architecture-census.import-graph/1",
   "skeletonSchema": "swse.architecture-context.published-skeleton/1",
-  "generatedAt": "2026-12-30T23:33:27.504Z",
+  "generatedAt": "2026-12-30T23:54:47.568Z",
   "totals": {
-    "files": 9083,
+    "files": 9089,
     "directories": 696,
-    "bytes": 414745299,
-    "graphNodes": 8852,
-    "graphEdges": 32532
+    "bytes": 414843308,
+    "graphNodes": 8858,
+    "graphEdges": 32535
   },
   "doctor": {
     "parser": "acorn",
@@ -66,31 +66,31 @@
     },
     "repository-skeleton.md": {
       "bytes": 10044,
-      "sha256": "c84aa67425a281b62193ac8d8286a99110995a3dfb798905468b846bb364a465"
+      "sha256": "e23ae42427dc70c559e8d45bdfb6b9cc203e3456ba73a8b0c72b91ae9be45b72"
     },
     "repository-skeleton.json": {
-      "bytes": 1522100,
-      "sha256": "427d27eb8a85d2be7e030e4944b6b95d824602c8e9b324cc86ccca0e0b5febbc"
+      "bytes": 1523179,
+      "sha256": "861e4093c9fd30fe840bbe866ba1e7fb57f014a6464ccb706340f21ca0b40602"
     },
     "repository-dependency-graph.json": {
-      "bytes": 1010470,
-      "sha256": "36ec7c6ca4a1a988cbde9eb1f2e07e17277745e0977a894293d34f1d9335cf6e"
+      "bytes": 1010898,
+      "sha256": "b6e3e071d0a8520580e8a0f773afe2b07e90080a952078180f3451dbf891481a"
     },
     "repository-dependency-map.md": {
       "bytes": 11821,
-      "sha256": "106ca0ec5dff5dc824a1581c2bb0a1b2d3ffb21f0c403b7f685f25a9b99e9fe5"
+      "sha256": "4d311d08738ba94d30269564f5b0b00d2eeead652f917f3af5d0d99317dd268b"
     },
     "repository-dependency-map.mmd": {
       "bytes": 2362,
-      "sha256": "552a06b4d8ec17ecce278ec2b8def34a337a285a2dc7c618b601ff799ea67683"
+      "sha256": "79183880998d229990c8714b805f28fc21868ad49941e96de585801a2e7e0923"
     },
     "architecture-doctor.json": {
       "bytes": 679267,
-      "sha256": "8b0e904388549847acf941d96a6569b5a67784e28bee79e0c3d589aebfafd420"
+      "sha256": "43b5910413aea912119be2e06e8bb31c05fb94c5e46e47138fdd2c4bf211f9c3"
     },
     "architecture-changes.md": {
-      "bytes": 2145,
-      "sha256": "090fea030880d94c9323275518423e477b2956a036faebec4e89243191ef63e3"
+      "bytes": 1441,
+      "sha256": "4214595a9503ce7d2f916f3edf268291a1ce361d36a9297c412196386372b781"
     }
   }
 }
