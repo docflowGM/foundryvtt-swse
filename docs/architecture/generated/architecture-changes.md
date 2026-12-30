@@ -1,61 +1,48 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `7bc97810055d0437…` → `1adadacf8fa36483…`
+Previous source tree `1adadacf8fa36483…` → `69f81c03d03da822…`
 
 | Change | Count |
 |---|---:|
-| Files added | 3 |
+| Files added | 5 |
 | Files removed | 0 |
-| Files modified | 6 |
+| Files modified | 9 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 25 / 0 |
-| Doctor findings new / resolved | 1 / 0 |
+| Dependency edges added / removed | 7 / 1 |
+| Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `scripts/engine/store/settlement/job-entitlements.js`
-- `tests/wp23-job-entitlements.test.mjs`
-- `tests/wp23-settlement-routing.test.mjs`
+- `docs/audits/post-1294/wave20/amendment-33-D9-tokenless-ship-fire-DRAFT.md`
+- `docs/audits/post-1294/wave20/amendment-34-FC030-vehicle-authority-feedback-DRAFT.md`
+- `docs/audits/post-1294/wave20/amendment-35-aid-another-attack-side-DRAFT.md`
+- `docs/audits/post-1294/wave20/amendment-FC-032-coup-de-grace-DRAFT.md`
+- `docs/audits/post-1294/wave20/questions-amend-32-35.md`
 
 ## Files modified
 
-- `scripts/engine/progression/xp-engine.js`
-- `scripts/engine/store/credit-settlements.js`
-- `scripts/engine/store/gm-credit-edit.js`
-- `scripts/engine/store/settlement/foundry-adapters.js`
-- `scripts/engine/store/settlement/settlement-service.js`
-- `scripts/engine/store/settlement/slot-chain.js`
+- `data/audits/architecture-census/implementation/skill-check-caller-census.json`
+- `docs/audits/functional-coverage/functional-matrix.md`
+- `docs/audits/functional-coverage/functional-registry.json`
+- `docs/audits/functional-coverage/lifecycle-traces/commerce.md`
+- `docs/audits/functional-coverage/lifecycle-traces/progression.md`
+- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
+- `docs/audits/functional-coverage/lifecycle-traces/social.md`
+- `docs/audits/skill-check-caller-census.md`
+- `docs/audits/swse-rules-decisions-pending.md`
 
 ## Dependency edges added
 
-- `scripts/engine/progression/xp-engine.js -> scripts/engine/store/settlement/foundry-adapters.js [import:dynamic]`
-- `scripts/engine/progression/xp-engine.js -> scripts/engine/store/settlement/settlement-service.js [import:dynamic]`
-- `scripts/engine/store/credit-settlements.js -> scripts/engine/store/settlement/settlement-service.js [import:static]`
-- `scripts/engine/store/gm-credit-edit.js -> scripts/engine/store/settlement/foundry-adapters.js [import:static]`
-- `scripts/engine/store/settlement/job-entitlements.js -> docs/audits/proposed-amendment-wp23-transaction-integrity.md [source-string-reference]`
-- `tests/wp23-job-entitlements.test.mjs -> scripts/engine/store/settlement/job-entitlements.js [import:static]`
-- `tests/wp23-job-entitlements.test.mjs -> scripts/engine/store/settlement/job-entitlements.js [test-import]`
-- `tests/wp23-job-entitlements.test.mjs -> scripts/engine/store/settlement/slot-chain.js [import:static]`
-- `tests/wp23-job-entitlements.test.mjs -> scripts/engine/store/settlement/slot-chain.js [test-import]`
-- `tests/wp23-job-entitlements.test.mjs -> tests/helpers/wp23-sim-world.mjs [import:static]`
-- `tests/wp23-job-entitlements.test.mjs -> tests/helpers/wp23-sim-world.mjs [test-import]`
-- `tests/wp23-settlement-routing.test.mjs -> scripts/engine/progression/xp-engine.js [import:dynamic]`
-- `tests/wp23-settlement-routing.test.mjs -> scripts/engine/progression/xp-engine.js [test-import]`
-- `tests/wp23-settlement-routing.test.mjs -> scripts/engine/store/gm-credit-edit.js [import:dynamic]`
-- `tests/wp23-settlement-routing.test.mjs -> scripts/engine/store/gm-credit-edit.js [test-import]`
-- `tests/wp23-settlement-routing.test.mjs -> scripts/engine/store/transaction-engine.js [import:dynamic]`
-- `tests/wp23-settlement-routing.test.mjs -> scripts/engine/store/transaction-engine.js [test-import]`
-- `tests/wp23-settlement-routing.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
-- `tests/wp23-settlement-routing.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
-- `tests/wp23-settlement-routing.test.mjs -> scripts/utils/logger.js [import:dynamic]`
-- `tests/wp23-settlement-routing.test.mjs -> scripts/utils/logger.js [test-import]`
-- `tests/wp23-settlement-routing.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/wp23-settlement-routing.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/wp23-settlement-routing.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/wp23-settlement-routing.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `docs/audits/post-1294/wave20/amendment-33-D9-tokenless-ship-fire-DRAFT.md -> docs/audits/swse-rules-decisions-pending.md [source-string-reference]`
+- `docs/audits/post-1294/wave20/amendment-34-FC030-vehicle-authority-feedback-DRAFT.md -> data/audits/phase-5c-ratchet/protected-combat-contracts.json [source-string-reference]`
+- `docs/audits/post-1294/wave20/amendment-34-FC030-vehicle-authority-feedback-DRAFT.md -> lang/en.json [source-string-reference]`
+- `docs/audits/post-1294/wave20/amendment-34-FC030-vehicle-authority-feedback-DRAFT.md -> packs/ship-combat-actions.db [source-string-reference]`
+- `docs/audits/post-1294/wave20/amendment-35-aid-another-attack-side-DRAFT.md -> packs/combat-actions.db [source-string-reference]`
+- `docs/audits/post-1294/wave20/amendment-FC-032-coup-de-grace-DRAFT.md -> packs/combat-actions.db [source-string-reference]`
+- `docs/audits/swse-rules-decisions-pending.md -> docs/audits/post-1294/wave20/amendment-FC-032-coup-de-grace-DRAFT.md [source-string-reference]`
 
-## New Doctor findings
+## Dependency edges removed
 
-- `ORPHAN_CANDIDATE scripts/engine/store/settlement/job-entitlements.js`
+- `docs/audits/prestige-cross-class-talent-tree-access-source-audit-2026-11-15.md -> docs/audits/swse-rules-decisions-pending.md [source-string-reference]`
 
