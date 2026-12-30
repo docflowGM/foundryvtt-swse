@@ -1,3 +1,5 @@
+import { ResolutionContext } from "/systems/foundryvtt-swse/scripts/engine/resolution/resolution-context.js";
+import { RULES } from "/systems/foundryvtt-swse/scripts/engine/execution/rules/rule-enum.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 import { shapeOfWeapon } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/attack-consumer.js";
 import { canonicalFeatSlug, featKeyOf } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/ability-selector.js";
@@ -397,6 +399,26 @@ export class CombatOptionResolver {
    * that fact is recorded.
    * @returns {{aim: boolean, charge: boolean, flanking: boolean}}
    */
+  /**
+   * Flanking state of ONE attack (AMEND-37 slice 1). Pure: the dialog and the attack engine both call it, only the engine's
+   * result decides. Order matters: eligibility, then the defender's published protection, then confirmation, so a GM
+   * confirmation can never override a cannot-be-flanked defender.
+   *  - NOT_DECLARED / INELIGIBLE (not a melee attack, or a vehicle/starship attack) / PREVENTED (RULES.CANNOT_BE_FLANKED)
+   *  - CONFIRMED: declared by an authenticated GM user (source 'gm-confirmed')
+   *  - AWAITING_GM_UNAVAILABLE: declared by a player; no authenticated confirmation path exists yet (WP-41), so no bonus and
+   *    the attack itself proceeds normally (source 'player-declared')
+   * @returns {{state:string, source:string|null, bonusAllowed:boolean, reason:string|null}}
+   */
+  static resolveFlankingState({ declared = false, attackType = null, domain = 'character', targetActor = null, user = null } = {}) {
+    const result = (state, source, reason = null) => ({ state, source, bonusAllowed: state === 'CONFIRMED', reason });
+    if (!declared) return result('NOT_DECLARED', null);
+    if (domain === 'vehicle') return result('INELIGIBLE', null, 'Flanking applies to character-scale melee attacks, not vehicle or starship attacks.');
+    if (attackType !== 'melee') return result('INELIGIBLE', null, 'Flanking gives no bonus on a ranged attack.');
+    if (targetActor && new ResolutionContext(targetActor).hasRule(RULES.CANNOT_BE_FLANKED)) return result('PREVENTED', null, 'The defender cannot be flanked (CANNOT_BE_FLANKED).');
+    if (user?.isGM === true) return result('CONFIRMED', 'gm-confirmed');
+    return result('AWAITING_GM_UNAVAILABLE', 'player-declared', 'A flanking declaration needs authenticated GM confirmation, and no confirmation path is available yet.');
+  }
+
   static getAvailableAttackContexts(actor, weapon, context = {}) {
     const attackType = getAttackType(weapon, context);
     const reachable = this.getAttackOptionsWithState(actor, weapon, context);
