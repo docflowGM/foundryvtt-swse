@@ -1144,9 +1144,13 @@ export class CustomizationBayApp extends BaseSWSEAppV2 {
       // resolved wallet actor pays/receives credits, the droid/vehicle
       // (this.actor / assetActor) receives the system mutation.
       const wallet = this.#getWalletActor();
-      const result = this.mode === MODE.SHIPYARD
-        ? await VehicleCustomizationEngine.applyVehicleCustomization(this.actor, changeSet, { walletActor: wallet })
-        : await DroidCustomizationEngine.applyDroidCustomization(this.actor, changeSet, { walletActor: wallet });
+      if (this.mode === MODE.SHIPYARD) {
+        // D3/D12.1: legacy Shipyard execution is retired. Ships are modified only through VehicleInstallationService
+        // (the vehicle sheet's Shipyard panel); nothing is charged or written from this lane.
+        ui.notifications.warn("The legacy Shipyard is retired. Use the Shipyard panel on the vehicle sheet.");
+        return;
+      }
+      const result = await DroidCustomizationEngine.applyDroidCustomization(this.actor, changeSet, { walletActor: wallet });
 
       if (!result.success) {
         ui.notifications.error(`Failed to apply customization: ${result.error}`);
