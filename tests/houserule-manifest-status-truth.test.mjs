@@ -30,3 +30,5 @@ for (const k of auditedDead.filter((x) => !restoredGates.includes(x))) {
   assert.equal(status.get(k), 'unwired', `${k} has no reachable reader and must not claim '${status.get(k)}'`);
 }
 console.log('houserule-manifest-status-truth OK');
+// Wave 20 R5: autoRemoveOnRest now has a real consumer (StatusEffectsMechanics.registerRestRemoval, called from actor-hooks.js); see tests/houserule-auto-remove-on-rest.test.mjs.
+assert.equal(status.get('autoRemoveOnRest'), 'wired');

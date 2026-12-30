@@ -210,7 +210,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | GMT-intel | Create and release intel | GM | Ready for a live test | 17 | 3 / 0 |  | Not tested |
 | GMT-locations | Manage locations, scenes and leads | GM | Ready for a live test | 36 | 8 / 1 |  | Not tested |
 | GMT-house-rules | Change house rules | GM | Partial | other | 1 / 1 | FC-013, FC-014 | Not tested |
-| GMT-world-settings | Change world settings that take effect | GM | Partial | other | 1 / 6 | FC-004, FC-015 | Not tested |
+| GMT-world-settings | Change world settings that take effect | GM | Partial | other | 1 / 7 | FC-004, FC-015 | Not tested |
 | GMT-npc | Run NPC stat blocks: attack, damage, add weapons | GM | Needs tests | 4 | 0 / 7 |  | Not tested |
 | GMT-npc-repair | Advance, normalize or revert an NPC | GM | Needs tests | 7 | 0 / 7 |  | Not tested |
 | GMT-npc-import | Import NPCs and templates | GM | Needs tests | other | 0 / 0 |  | Not tested |

@@ -9,7 +9,7 @@ const { hideNonfunctionalHouseruleSettings } = await import('../scripts/houserul
 const { GMHouseRulesSurfaceService: S } = await import('../scripts/ui/shell/gm/GMHouseRulesSurfaceService.js');
 const unwired = HOUSERULE_MANIFEST.filter(e => e.status === 'unwired').map(e => e.key);
 const live = HOUSERULE_MANIFEST.filter(e => e.status === 'wired').map(e => e.key);
-assert.ok(unwired.length >= 70);
+assert.ok(unwired.length >= 75);
 
 // Foundry settings sheet: only the config flag is cleared; the registration (and its saved value) stays.
 const map = new Map([...unwired, ...live, 'flankingEnabled'].map(k => [`foundryvtt-swse.${k}`, { key: k, config: true, default: 1 }]));
