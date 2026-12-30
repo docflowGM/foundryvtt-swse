@@ -2,7 +2,11 @@
 
 **Status: nothing here has run. Every expected result is a prediction.** Rule (Doc): `wp23-settlement-chain` stays OFF in any live campaign until PX-7 and the two-GM test pass; only Doc runs them. **Disposable world only.** Tonight's build needs none of this: the switch stays OFF and the legacy guard (PR 1385) protects the game.
 
+**Build:** this runs ONLY on the new build (v5.0.1 or later, with PRs 1314, 1359, 1365 to 1369 and 1385 merged). The currently installed v5.0.0 has none of this code, so the snippets would fail with an import error there. Check first, on a GM console: `await import('/systems/foundryvtt-swse/scripts/engine/store/settlement/foundry-adapters.js').then(m=>typeof m.evaluateGate)` must print `function`; and `game.system.version`.
+
 **People and logins:** GM and GM2 (two browsers, two GM accounts) for this file. To make ONE session with the permissions probes (`short-probe-sheet-P1-P2-P5-P6.md`, which needs GM + Player A + Player B), log in all four at once, run that sheet first (its P1/P2 players), then this file with GM and GM2 while the players stay logged in idle.
+
+**Session shape (one combined session with the permissions probes):** GM session A, GM session B, one player session, all genuinely separate logins. This file needs only A and B; the player stays logged in.
 
 **Honest time:** setup 10 min, test A 5, test B 5, test C 10, test D 5, reset 5: **about 40 minutes** for two people who are both logged in, +10 if the job has to be created from scratch.
 
@@ -54,5 +58,5 @@ Repeat once with XP (job XP reward 300, "XP" tab): `ZZ-X` XP +300 once.
 ## Reading the results
 All of B, C, D PASS (and A PASS) = the evidence Doc's rule asks for; it does NOT make anything FOUNDRY_TESTED beyond what was run, and it needs your word before the switch is enabled in a live campaign. Any FAIL = leave the switch OFF; send me the console lines and the job's "Recorded settlement state" text.
 
-## Reset
-Switch OFF. Delete the journal entries named "SWSE settlement ..." (including the "probe"). `await game.actors.getName('ZZ-X').unsetFlag('foundryvtt-swse','chain')` and the same for `ZZ-Y`; set credits/XP back by hand. Clear the lease: `await game.settings.set('foundryvtt-swse','wp23-settlement-lease', null)` and `await game.settings.set('foundryvtt-swse','wp23-party-fund-cache', null)`. Simplest: delete the disposable world. Full steps: `wp23-slice1-foundry-checklist.md`.
+## Reset (always finish with the switch OFF)
+**Turn the switch OFF first** (Settings > System Settings > "Settlement chain (WP-23 test gate)" = off) and confirm with `game.settings.get('foundryvtt-swse','wp23-settlement-chain')` printing `false` on both GMs, then continue: Delete the journal entries named "SWSE settlement ..." (including the "probe"). `await game.actors.getName('ZZ-X').unsetFlag('foundryvtt-swse','chain')` and the same for `ZZ-Y`; set credits/XP back by hand. Clear the lease: `await game.settings.set('foundryvtt-swse','wp23-settlement-lease', null)` and `await game.settings.set('foundryvtt-swse','wp23-party-fund-cache', null)`. Simplest: delete the disposable world. Full steps: `wp23-slice1-foundry-checklist.md`.
