@@ -6,6 +6,7 @@ import './helpers/session-harness.mjs';
 const {
   resolveChargenCompletion, resolveSurfaceGuard, resolveProgressionAction, assertLevelUpEligible, CHARGEN_STATES
 } = await import('../scripts/engine/progression/utils/chargen-completion.js');
+const req = await import('../scripts/engine/progression/utils/chargen-completion.js');
 const read = rel => fs.readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 const clone = v => JSON.parse(JSON.stringify(v));
 
@@ -198,4 +199,12 @@ test('mid-chargen Level 1 with no class item yet and an open session continues c
   // A multi-level actor with no class items stays a conflict even with an open session.
   const l3 = actor({ system: { level: 3, progression: {} }, flags: { 'foundryvtt-swse': { progression: { chargen: { session } } } } });
   assert.equal(resolveChargenCompletion(l3).state, CHARGEN_STATES.CONFLICT);
+});
+
+test('Kaelin at the summary step: finalization re-entry is allowed (same authority as the entry route)', () => {
+  const { assertChargenReentryAllowed } = req;
+  const session = { currentStepId: 'summary', completedStepIds: ['species', 'class', 'force-powers'] };
+  const a = actor({ system: { level: 1, progression: {} }, flags: { 'foundryvtt-swse': { progression: { chargen: { session } } } } });
+  assert.equal(resolveChargenCompletion(a).state, CHARGEN_STATES.INCOMPLETE);
+  assert.equal(assertChargenReentryAllowed(a).ok, true);
 });
