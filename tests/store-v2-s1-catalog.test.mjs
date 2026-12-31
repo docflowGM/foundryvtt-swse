@@ -45,6 +45,7 @@ ok(`609 records -> 609 unique exact ids, 0 unclassified (${JSON.stringify(byCat)
 assert.equal(T.classifyWeapon({ system: { subcategory: 'pistol' }, pack: 'x.weapons-pistols' }).subcategory, 'Pistols');
 assert.equal(T.classifyWeapon({ system: { subcategory: 'simple', weaponCategory: 'melee' } }).subcategory, 'Simple Melee');
 assert.equal(T.classifyWeapon({ system: {}, pack: 'foundryvtt-swse.weapons-lightsabers' }).subcategory, 'Lightsabers');
+assert.equal(T.classifyWeapon({ system: { subcategory: 'simple', subtype: 'lightsaber', weaponCategory: 'melee' }, pack: 'foundryvtt-swse.weapons-lightsabers' }).subcategory, 'Lightsabers', 'template-default simple must not hide a lightsaber');
 assert.equal(T.classifyWeapon({ system: {}, pack: 'foundryvtt-swse.weapons-pistols' }).classified, false, 'no subcategory + no pack default: Unclassified, not guessed');
 assert.equal(T.classifyDroid({ system: { degree: 'Astromech Repair Droid' } }).classified, false, 'a droid name/role is not a degree');
 assert.equal(T.classifyDroid({ system: { degree: '4th-Degree' } }).subcategory, '4th-Degree: Security & Battle');
