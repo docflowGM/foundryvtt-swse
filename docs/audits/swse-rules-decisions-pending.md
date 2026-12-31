@@ -6315,6 +6315,25 @@ Status: OPEN (engineering, protected contract).
 ### AMEND-35 recipient scope: DECISION NOTE (2026-12-30)
 - Decision: AMEND-35 delivers the character attack-side declared-aid input first. The vehicle-gunner recipient (`attacks.js`) is a separate follow-up.
 
+
+## AID-ATTACK-RQ-002: Aid Another on an attack roll, how long the aid lasts and which attack uses it (registered 2026-12-30, AMEND-44 draft)
+
+| Field | Record |
+|---|---|
+| Decision ID | AID-ATTACK-RQ-002 |
+| Rules domain | Combat / Aid Another (attack roll) |
+| Feature | Duration and consumption of the +2 granted to an ally's attack roll |
+| Source | Saga Edition Core Rulebook, Combat, Standard Actions, Aid Another (index page 151; the OCR heading is "Aid Another" under "STANDARD ACTIONS") |
+| Evidence | "you can aid an ally's next skill check or attack roll"; for an attack roll the aider makes an attack against Reflex Defense 10 and, on success, grants "a +2 bonus on a single ally's attack roll against that opponent". |
+| Confirmed behavior | Needs a successful aid attack; the bonus is +2 to one ally's attack roll against that opponent; it is aimed at the ally's "next" roll. |
+| Unresolved question | (1) When does an unused aid end (end of the round, the recipient's next turn, never)? The text prints no duration. (2) Does an attack by the recipient against a different opponent use up the aid or leave it? (3) May two aids on one recipient wait for separate later rolls (ordinary aid does not stack on one roll, AID-ATTACK-RQ-001)? |
+| Options | None established by the sources read |
+| Recommended ruling | None |
+| Implementation impact | AMEND-44 binds the aid to its recipient and opponent and consumes it once on the first attack against that opponent; it models no expiry, so a record persists until consumed or a GM discards it. An attack against a different known opponent neither uses nor consumes it. |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | (blank until approved) |
+
 ## FC024-NPC-RD-001 — Published NPC stat blocks that print no species
 
 | Field | |

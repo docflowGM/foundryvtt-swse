@@ -711,6 +711,25 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 
 **Evidence.** `tests/droid-size-amend-40-two-handed-strength.test.mjs` and `tests/droid-size-amend-40-callers.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED. Full detail: `docs/audits/proposed-p5c-ratchet-amendment-40.md`.
 
+## Certification amendment P5C-RATCHET-AMEND-44 — Aid Another (attack roll) bound to recipient and opponent, consumed once (DRAFT, PENDING OWNER FINAL REVIEW)
+
+**Authority.** Draft built at the project owner's direction on 2026-12-30, stacked on PR 1362 (AMEND-35, base branch `claude/wave20r4-amend35-aid-another`). Ids: AMEND-41 = PR 1376, AMEND-42 = draft doc on main, AMEND-43 = the attack-path damage type draft; this is 44. The governance label, code-owner review and merge approval are NOT applied.
+
+**Defect (owner review of AMEND-35).** `aidedByAlly` / declared aid was per roll, unbound to a recipient or an attack, re-declarable on every roll, and the aid check was never engine-checked.
+
+**Printed text used.** Core Rulebook, Combat > Standard Actions > Aid Another (the Core index lists the action on page 151): "As a standard action, you can aid an ally's next skill check or attack roll ..."; "Attack Roll: ... Select an opponent and make an attack against a Reflex Defense of 10. If you succeed, you grant a +2 bonus on a single ally's attack roll against that opponent." No duration, no expiry and no rule for an attack against a different opponent is printed.
+
+**Design (existing authorities only).** State: one record per successful aid attack in the recipient's actor flag `foundryvtt-swse.aidAnother`, written through `ActorEngine.updateActorFlags` (`recalc:false`): operation id, aider id, recipient id, opponent id, type `attack`, bonus 2, the actual check (`total`, `naturalD20`, defense 10, success), `consumedAt`/`consumedBy`. A failed or unreadable aid check records nothing. New unprotected module `scripts/engine/actions/aid-another/` (`aid-another-records.js` pure reads; `aid-another-binding.js` record / consume / discard / settle). The hit test is the existing `resolveAttackOutcome` (natural 1 misses, natural 20 hits) against 10.
+
+**Protected files changed (two), each a new chained exception.**
+- `scripts/engine/combat/combat-roll-math.js` (previous AMEND-35): `resolveDeclaredAidContributions(context, existing, { actor })` grants the single +2 only for an unconsumed successful record bound to that recipient and, when both are known, to the attacked opponent; a bare `aidedByAlly` declaration grants nothing. New state read in the protected file: only the actor flag via the pure reader (no write, so the live preview is repeatable); the `declaredAid` ledger entry gains `aidOperationId`. HKB-3 GM-confirmed stacking and the interference declaration are unchanged.
+- `scripts/combat/rolls/attacks.js` (previous AMEND-40): one call to `settleAidAnotherForAttack` after the roll and outcome, before `FireStateStore.commitFired`: consumes the applied record once (idempotent) and, for an aid attack (`rollOptions.aidAnotherAttack = { recipient }`), records the aider's result. The roll, total and hit decision are untouched.
+`aid-another-action-adapter.js` (protected) is not changed; the card text still describes the action.
+
+**Deferred.** AID-ATTACK-RQ-002 (`DEFERRED_RULES_REVIEW`): when an aid ends (the printed text says "next" without a duration), whether an attack against a different opponent consumes or lapses it, and whether a second aid on the same recipient may wait for a later roll. No expiry is modelled; a record stays until consumed or a GM discards it. Interface need for the later UI refactor: the Aid Another card has no recipient/opponent picker, so `aidAnotherAttack` is set by a caller (macro/dialog) today. Vehicle-gunner recipients and the skill-check side (`aidedByAlly` on skills) are out of scope and unchanged.
+
+**Evidence.** `tests/amend-44-aid-another-binding.test.mjs` (15 cases, 9 failed against the AMEND-35 math), `tests/aid-another-attack-declared-input.test.mjs` (updated to give the attacker one open record). OFFLINE VERIFIED, LIVE VALIDATION PENDING. No FOUNDRY_TESTED claim; the real `rollAttack` was not driven end to end (the wiring is asserted by source order).
+
 ## Certification amendment P5C-RATCHET-AMEND-46 — custom skill rolls show the in-sheet result popup (PENDING FINAL REVIEW)
 
 **Authority.** Doc approved this change on 2026-12-31 (thread "Show roll results from character sheet"): actors must see a roll result as a popup on their sheet in addition to the chat card. The label and merge are not yet approved.

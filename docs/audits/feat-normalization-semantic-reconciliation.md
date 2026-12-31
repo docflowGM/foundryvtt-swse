@@ -207,9 +207,9 @@ Publication: Saga Edition Core Rulebook p.86 Â· canonicalId `92f927c92ded9fcf` Â
 - hook-only `value`=1
 - hook-only `stacking`="stack"
 - hook-only `stackingKey`="martialArts1UnarmedDamageStep"
-- hook-only `consumedBy`="UnarmedAttackHelper.buildVirtualUnarmedWeapon" (key not referenced by any runtime consumer)
+- hook-only `consumedBy`="UnarmedAttackHelper.buildVirtualUnarmedWeapon"
 - hook-only `id`="martialArts1UnarmedStep"
-- hook-only `consumedBy`="UnarmedAttackHelper.buildVirtualUnarmedWeapon" (key not referenced by any runtime consumer)
+- hook-only `consumedBy`="UnarmedAttackHelper.buildVirtualUnarmedWeapon"
 - hook-only `id`="martialArtsArmedUnarmed"
 
 ### Martial Arts II
@@ -218,7 +218,7 @@ Publication: Saga Edition Core Rulebook p.86 Â· canonicalId `5bedd71f0eead6b9` Â
 - hook-only `value`=1
 - hook-only `stacking`="stack"
 - hook-only `stackingKey`="martialArts2UnarmedDamageStep"
-- hook-only `consumedBy`="UnarmedAttackHelper.buildVirtualUnarmedWeapon" (key not referenced by any runtime consumer)
+- hook-only `consumedBy`="UnarmedAttackHelper.buildVirtualUnarmedWeapon"
 - hook-only `id`="martialArts2UnarmedStep"
 
 ### Martial Arts III
@@ -227,7 +227,7 @@ Publication: Saga Edition Core Rulebook p.86 Â· canonicalId `97dbebe63aa6af79` Â
 - hook-only `value`=1
 - hook-only `stacking`="stack"
 - hook-only `stackingKey`="martialArts3UnarmedDamageStep"
-- hook-only `consumedBy`="UnarmedAttackHelper.buildVirtualUnarmedWeapon" (key not referenced by any runtime consumer)
+- hook-only `consumedBy`="UnarmedAttackHelper.buildVirtualUnarmedWeapon"
 - hook-only `id`="martialArts3UnarmedStep"
 
 ### Mighty Swing

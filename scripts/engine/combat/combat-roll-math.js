@@ -56,6 +56,7 @@ import { markBonusFor, markDamageBonus } from "/systems/foundryvtt-swse/scripts/
 import { trustySidearmDamageBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/class-gunslinger-trusty-sidearm.js";
 import { collectSharedDamageDiceTerms } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-item-dice-contributions.js";
 import { resolveVehicleWeaponDamage } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-weapon-damage.js";
+import { findAidForAttack } from "/systems/foundryvtt-swse/scripts/engine/actions/aid-another/aid-another-records.js";
 import { canonicalFeatSlug } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/ability-selector.js";
 import { criticalPostMultiplierDice } from "/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-effects.js";
 
@@ -333,15 +334,15 @@ function isDeclaredTrue(v) { return v === true || v === 'true' || v === 1 || v =
 function readAidDeclaration(context = {}, key) {
   return context?.[key] ?? context?.workflowContext?.[key];
 }
-export function resolveDeclaredAidContributions(context = {}, existingContributions = []) {
+export function resolveDeclaredAidContributions(context = {}, existingContributions = [], { actor = null } = {}) {
   const wanted = (readAidDeclaration(context, 'aidAnotherSource') ?? 'player-declared');
   let aidSource = AID_DECLARED_SOURCES.includes(wanted) ? wanted : 'player-declared';
   if (aidSource === 'gm-confirmed' && globalThis.game?.user?.isGM !== true) aidSource = 'player-declared';
   const already = (test) => (Array.isArray(existingContributions) ? existingContributions : [])
     .some(c => typeof c?.id === 'string' && test(c.id));
-  const entry = (id, value, name, description) => ({
+  const entry = (id, value, name, description, extra = {}) => ({
     id, sourceId: 'aid-another', source: 'aid-another', sourceName: name, type: 'untyped', value,
-    target: 'global.attack', enabled: true, aidSource, description
+    target: 'global.attack', enabled: true, aidSource, description, ...extra
   });
   const out = [];
   const perAid = SkillFeatResolver.AID_ANOTHER_BASE_BONUS;
@@ -355,11 +356,18 @@ export function resolveDeclaredAidContributions(context = {}, existingContributi
           `Aid Another: +${perAid} (${aidSource}: HKB-3 Simultaneous Fire aider ${i} of ${sfCount}; published exception, attack bonuses stack; GM-confirmed)`));
       }
     } else if (sfCount >= 1 || isDeclaredTrue(readAidDeclaration(context, 'aidedByAlly'))) {
-      const note = sfCount >= 2
-        ? '; stacking above one aid requires GM confirmation (HKB-3 Simultaneous Fire count not applied)'
-        : '; one aid bonus per roll';
-      out.push(entry('aid-another', perAid, 'Aid Another',
-        `Aid Another: +${perAid} (${aidSource}: this attack roll was aided by an ally${note}; the GM may overrule)`));
+      // AMEND-44: the single aid bonus needs a RECORDED, successful aid attack bound to this recipient and this opponent (unconsumed). A bare
+      // declaration no longer grants it; it is not re-declarable every roll. The attack roll consumes the record once (attacks.js).
+      const targetActor = getTargetActorFromOptions(context);
+      const bound = findAidForAttack(actor, { opponentId: targetActor?.id ?? targetActor?._id ?? null });
+      if (bound) {
+        const note = sfCount >= 2
+          ? '; stacking above one aid requires GM confirmation (HKB-3 Simultaneous Fire count not applied)'
+          : '; one aid bonus per roll';
+        out.push(entry('aid-another', Number(bound.bonus) || perAid, 'Aid Another',
+          `Aid Another: +${Number(bound.bonus) || perAid} (${aidSource}: a successful aid attack by ${bound.aiderId ?? 'an ally'} is recorded for this attacker${note}; consumed by this attack roll; the GM may overrule)`,
+          { aidOperationId: bound.id }));
+      }
     }
   }
   if (!already(id => id === 'aid-another-interference') && isDeclaredTrue(readAidDeclaration(context, 'aidAnotherInterference'))) {
@@ -648,7 +656,7 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
   );
   const situationalContributions = Array.isArray(context.situationalContributions) ? context.situationalContributions : [];
   // AMEND-35: declared Aid Another joins the combat-option contributions, so it resolves in the SAME typed pool and pass.
-  const declaredAidContributions = resolveDeclaredAidContributions(context, situationalContributions);
+  const declaredAidContributions = resolveDeclaredAidContributions(context, situationalContributions, { actor });
   const typedCombatOptionContributions = [
     ...(Array.isArray(attackOptionModifiers.attackContributions) ? attackOptionModifiers.attackContributions : []),
     ...declaredAidContributions
@@ -791,7 +799,7 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
   const flags = isStockDroidFlat ? { stockDroidFlat: true } : (isNpcFlat ? { npcFlat: true } : {});
   // AMEND-35: declared Aid Another provenance (the ledger keeps the description, not the `aidSource` field), so a card or preview can say
   // the aid was declared, never verified. Empty when nothing was declared.
-  const declaredAid = declaredAidContributions.map(({ id, value, aidSource, description }) => ({ id, value, aidSource, description }));
+  const declaredAid = declaredAidContributions.map(({ id, value, aidSource, description, aidOperationId }) => ({ id, value, aidSource, description, ...(aidOperationId ? { aidOperationId } : {}) }));
   // Resolved flanking state of this attack (declaration source and why a bonus was or was not granted), for the ledger and chat card.
   if (flankingResolution) flags.flanking = { state: flankingResolution.state, source: flankingResolution.source, reason: flankingResolution.reason };
   return { total, components, flags, typedModifierLedger, declaredAid, weaponRuntime: summarizeAttackRuntime(weaponRuntime, canonicalProficiency) };

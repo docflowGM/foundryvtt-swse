@@ -11,8 +11,12 @@ const { SkillFeatResolver } = await import('/systems/foundryvtt-swse/scripts/eng
 let failures = 0;
 const check = (label, ok, detail = '') => { if (!ok) failures++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}${ok ? '' : `  ${detail}`}`); };
 const M = P.melee();
+// AMEND-44: a single +2 now needs a RECORDED successful aid bound to the recipient; the number/stacking/provenance contracts below are exercised
+// with one open record on the attacker (binding, consumption and failure are in amend-44-aid-another-binding.test.mjs).
+const OPEN_AID = { records: { r1: { id: 'r1', type: 'attack', aiderId: 'ally', recipientId: 'probe', opponentId: null, bonus: 2, check: { success: true }, createdAt: 1, consumedAt: null, consumedBy: null } } };
 const roll = (ctx = {}, feats = []) => {
   const a = P.makeActor({ feats: feats.map((n) => P.packFeat(n)) });
+  a.getFlag = (_s, k) => (k === 'aidAnother' ? OPEN_AID : undefined);
   const r = P.math.resolveAttackBonus(a, M, null, ctx);
   return { total: Number(r?.total ?? r), raw: r };
 };
@@ -86,7 +90,7 @@ check('N0 control: no declaration changes nothing', roll({ aidedByAlly: false })
   const r = withUser(true, () => roll({ aidAnotherSimultaneousFireAiders: 2 }));
   check('N7e each stacked entry (GM) is untyped and carries a valid source', r.raw.declaredAid.length === 2 && r.raw.declaredAid.every((e) => e.aidSource === 'player-declared' || e.aidSource === 'gm-confirmed'));
   const ctx = { aidAnotherSimultaneousFireAiders: 4 };
-  const a = P.makeActor({});
+  const a = P.makeActor({}); a.getFlag = (_s, k) => (k === 'aidAnother' ? OPEN_AID : undefined);
   const par = (isGM) => withUser(isGM, () => { const pv = P.math.resolveAttackBonus(a, M, null, { ...ctx }); const en = P.math.resolveAttackBonus(a, M, null, { ...ctx, workflowContext: { ...ctx } }); return pv.total === en.total && JSON.stringify(pv.typedModifierLedger) === JSON.stringify(en.typedModifierLedger); });
   check('N7f preview/engine parity for the HKB-3 count, GM and non-GM', par(true) && par(false));
 }
@@ -103,7 +107,7 @@ check('N0 control: no declaration changes nothing', roll({ aidedByAlly: false })
 }
 // N9 pre-roll preview parity: the attack dialog preview and the roll engine both resolve through resolveAttackBonus with the same context
 {
-  const a = P.makeActor({});
+  const a = P.makeActor({}); a.getFlag = (_s, k) => (k === 'aidAnother' ? OPEN_AID : undefined);
   const ctx = { aidedByAlly: true, aidAnotherSimultaneousFireAiders: 0, aidAnotherInterference: true };
   const preview = P.math.resolveAttackBonus(a, M, null, { ...ctx });
   const engine = P.math.resolveAttackBonus(a, M, null, { ...ctx, workflowContext: { ...ctx } });
