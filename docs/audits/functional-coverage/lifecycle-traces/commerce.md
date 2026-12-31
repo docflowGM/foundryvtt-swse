@@ -9,7 +9,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Step | Record |
 |---|---|
 | Who | Player |
-| Way in | `data-action=cmd-store`, `data-action=store-hot-deal-open`, `data-action=store-splash-continue`, `data-action=store-build-from-scratch`, `data-action=store-load-more` and 8 more |
+| Way in | `data-action=cmd-store`, `data-action=store-hot-deal-open`, `data-action=store-splash-continue`, `data-action=store-build-from-scratch`, `data-action=store-load-more` and 9 more |
 | Drawn in | `scripts/apps/store/store-splash.js`, `templates/actors/character/v2-concept/partials/frame/header-block.hbs`, `templates/apps/store/store-splash.hbs` and 1 more |
 | Handled by | `scripts/apps/store/store-splash.js`, `scripts/sheets/v2/actor-sheet-base.js`, `scripts/sheets/v2/character-like-sheet.js` and 1 more |
 | Carried out by | `scripts/ui/shell/StoreSurfaceController.js` |
