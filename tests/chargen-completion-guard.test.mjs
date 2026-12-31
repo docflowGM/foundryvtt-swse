@@ -185,3 +185,17 @@ test('GM reconciliation: GM-only, reason required, refuses inconsistent ledgers,
     assert.deepEqual(Object.keys(writes[0]), ['flags.foundryvtt-swse.progression.chargenReconciliation']);
   } finally { ActorEngine.updateActor = real; }
 });
+
+test('mid-chargen Level 1 with no class item yet and an open session continues creation, not "records inconsistent" (Kaelin)', () => {
+  const session = { currentStepId: 'force-powers', lastStepId: 'force-powers' };
+  const a = actor({ system: { level: 1, progression: {} }, flags: { 'foundryvtt-swse': { progression: { chargen: { session } } } } });
+  const r = resolveChargenCompletion(a);
+  assert.equal(r.state, CHARGEN_STATES.INCOMPLETE); assert.equal(r.route, 'chargen'); assert.equal(r.canAdvance, false);
+  assert.equal(resolveSurfaceGuard(a, 'progression').action, 'redirect');
+  assert.equal(resolveProgressionAction(a).surfaceId, 'chargen');
+  // Without an open session the same shape is still a conflict (never auto-routed).
+  assert.equal(resolveChargenCompletion(actor({ system: { level: 1, progression: {} } })).state, CHARGEN_STATES.CONFLICT);
+  // A multi-level actor with no class items stays a conflict even with an open session.
+  const l3 = actor({ system: { level: 3, progression: {} }, flags: { 'foundryvtt-swse': { progression: { chargen: { session } } } } });
+  assert.equal(resolveChargenCompletion(l3).state, CHARGEN_STATES.CONFLICT);
+});
