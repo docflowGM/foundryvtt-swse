@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "9bc169df6701cd31e11ddaf85ab60a1340ec28bd",
+ "reachabilityCommit": "e5bc2dd8b816a1c3fdcaf54a2bb9d66b7f09e2b3",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -606,7 +606,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 7063,
+   "line": 7070,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalCombatAction",
    "responsibility": "SKILL_CHECK_CANONICAL",

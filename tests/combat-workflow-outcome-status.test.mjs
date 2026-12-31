@@ -124,7 +124,7 @@ const withChat = (log, fn) => async () => {
 };
 
 test('sheet runner: an action with no automated handler returns refused (not a success envelope), spends nothing, and tells the user', async () => {
-  for (const name of ['Run', 'Fall prone', 'Drop an item']) {
+  for (const name of ['Coup de Grace']) { // Run / Fall prone / Drop an item now declare manual resolution (combat-tab-manual-and-second-wind-actions.test.mjs)
     const { sheet, log } = makeSheet(); clearNotes();
     const r = await sheet._runCanonicalCombatAction(rec(name).key, rec(name), {});
     assert.equal(r.status, 'refused', name); assert.equal(r.success, false, name); assert.equal(r.payload, null);

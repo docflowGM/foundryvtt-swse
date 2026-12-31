@@ -6899,6 +6899,13 @@ const forcePoints = [];
       return await this._executeArmorTalentCombatAction(actionId, actionData, options);
     }
 
+    // Second Wind: the catalog row declares resolutionMode `secondWind`. ActorEngine.applySecondWind is the single authority (eligibility, uses,
+    // healing, condition recovery and the action-cost spend with rollback, AMEND-27); the row only forwards the click to it. Before this route the
+    // click reached the dispatch below and was refused as having no automated handler.
+    if (actionData?.resolutionMode === 'secondWind') {
+      return await this._executeSecondWindCombatAction(actionId, actionData, options);
+    }
+
     // --- Manual/reference ability action cards ---
     // Multi-action feats/talents often unlock named actions whose real effect
     // still needs table or future engine resolution. Surface and track the
@@ -7121,6 +7128,16 @@ const forcePoints = [];
     return CombatWorkflowResult.refused('execution-unavailable', { notified: true });
   }
 
+
+  async _executeSecondWindCombatAction(actionId, actionData = {}, _options = {}) {
+    const result = await ActorEngine.applySecondWind(this.actor);
+    if (result?.success === false) {
+      ui?.notifications?.warn?.(result.reason || 'Second Wind is not available.');
+      return CombatWorkflowResult.refused('second-wind-unavailable', { notified: true, message: result.reason ?? null });
+    }
+    ui?.notifications?.info?.(`Regained ${result?.healed ?? 0} HP!`);
+    return CombatWorkflowResult.resolved(result, { actionId });
+  }
 
   async _executeConsularTalentCombatAction(actionId, actionData = {}, options = {}) {
     const kind = actionData?.consularTalentAction ?? actionData?.ruleData?.consularTalentAction ?? actionId;
