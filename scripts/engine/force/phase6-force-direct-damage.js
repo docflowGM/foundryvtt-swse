@@ -1,41 +1,9 @@
-import { DamageSystem } from "/systems/foundryvtt-swse/scripts/combat/damage-system.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
+import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 
-const normalize = value => String(value ?? '').trim().toLowerCase();
-
-export const PHASE6_FORCE_DAMAGE_RULES = Object.freeze({
-  'force lightning': Object.freeze({
-    damageType: 'force',
-    range: '6 squares',
-    target: 'one creature',
-    tiers: Object.freeze([
-      { minimum: 15, maximum: 19, formula: '2d6' },
-      { minimum: 20, maximum: 24, formula: '4d6' },
-      { minimum: 25, maximum: 29, formula: '6d6' },
-      { minimum: 30, maximum: null, formula: '8d6' }
-    ]),
-    sourceVerified: true
-  }),
-  'force slam': Object.freeze({
-    damageType: 'force',
-    range: '6-square cone',
-    target: 'all creatures in cone',
-    formula: '4d6',
-    forcePointFormula: '2d6',
-    defense: 'fortitude',
-    missDamage: 'half',
-    hitCondition: 'prone',
-    sourceVerified: true
-  })
-});
-
-export function getForceLightningFormula(checkTotal) {
-  const total = Number(checkTotal) || 0;
-  return PHASE6_FORCE_DAMAGE_RULES['force lightning'].tiers.find(tier =>
-    total >= tier.minimum && (tier.maximum == null || total <= tier.maximum)
-  )?.formula ?? null;
-}
+import { PHASE6_FORCE_DAMAGE_RULES, getForceLightningFormula, formatDamageModifier, buildForceDamageOffer, forceDamageKind } from "/systems/foundryvtt-swse/scripts/engine/force/force-damage-offer.js";
+export { PHASE6_FORCE_DAMAGE_RULES, getForceLightningFormula };
 
 export function getActorFortitude(actor) {
   const candidates = [
@@ -98,113 +66,101 @@ forcePowerCondition: { sourcePower: sourceItem?.name ?? 'Force Slam' }
   return created?.[0]?.id ?? null;
 }
 
-function manualDamageOutcome(power, result, options = {}, details = {}) {
-  return {
-    ...result,
-    outcome: 'manual-adjudication',
-    damageType: 'force',
-    damageOutcome: {
-      success: true,
-      manual: true,
-      power: power?.name ?? 'Force power',
-      checkTotal: Number(result?.roll) || 0,
-      targetContext: options.targetContext ?? null,
-      reason: 'No actor target was selected. Damage and target effects were not rolled or applied automatically.',
-      sourceVerified: true,
-      ...details
-    }
-  };
-}
-
-export async function resolveForceLightning({ caster, power, checkTotal, target } = {}) {
-  if (!target) throw new Error('Force Lightning requires one target actor for automated damage resolution.');
-  const formula = getForceLightningFormula(checkTotal);
-  if (!formula) return { success: false, reason: 'check-failed', damageType: 'force' };
-
-  const damageRoll = await rollFormula(formula, caster);
-  const packet = buildForceDamagePacket({
-    sourceActor: caster,
-    sourceItem: power,
-    target,
-    amount: damageRoll.total,
-    powerName: power?.name ?? 'Force Lightning',
-    hit: true,
-    area: false
+/**
+ * Roll Damage step of a Force power resolution card (Force Lightning / Force Slam).
+ * Rolls the offered formula (plus any pre-roll modifier) once and posts a damage card whose Apply Damage button is the
+ * same chat button weapons use (packet building, shields, DR, receipts all stay in that path). With no actor target the
+ * card applies to the user's selected tokens, exactly like a weapon damage card. Force Slam posts one card per resolved
+ * target: full damage on a Fortitude hit (and Prone), half on a miss.
+ */
+export async function rollForceDamageFromCard({ caster, power, offer, targets = [] } = {}) {
+  if (!caster || !power || !offer?.formula) throw new Error('Force damage context could not be resolved.');
+  const formula = `${offer.formula}${formatDamageModifier(offer.modifier)}`;
+  if (!Roll.validate(formula)) throw new Error(`Invalid damage formula: ${formula}`);
+  const roll = await new Roll(formula, caster.getRollData?.() ?? {}).evaluate();
+  const total = Math.max(0, Number(roll.total) || 0);
+  const kind = offer.kind ?? forceDamageKind(power);
+  const base = { category: 'damage', damageType: 'force', forcePower: true, powerId: power.id, powerName: power.name, sourceItemId: power.id, showRollCompanion: false };
+  const post = (extra, flavor) => SWSEChat.postRoll({
+    actor: caster, roll, flavor,
+    context: { ...base, ...extra },
+    flags: { 'foundryvtt-swse': { forcePowerDamage: true, powerId: power.id, powerName: power.name } }
   });
-  const application = await DamageSystem.applyPacketToActor(target, packet);
-  return { success: true, formula, damage: damageRoll.total, damageType: 'force', roll: damageRoll.roll, application };
-}
-
-export async function resolveForceSlam({ caster, power, checkTotal, targets = [], forcePointOption = false } = {}) {
   const actors = Array.from(targets).filter(Boolean);
-  if (!actors.length) throw new Error('Force Slam requires target actors for automated cone resolution.');
 
-  const formula = forcePointOption ? '6d6' : '4d6';
-  const damageRoll = await rollFormula(formula, caster);
-  const results = [];
-
-  for (const target of actors) {
-    const fortitude = getActorFortitude(target);
-    const hit = Number(checkTotal) >= fortitude;
-    const amount = hit ? damageRoll.total : Math.floor(damageRoll.total / 2);
-    const packet = buildForceDamagePacket({
-      sourceActor: caster,
-      sourceItem: power,
-      target,
-      amount,
-      powerName: power?.name ?? 'Force Slam',
-      hit,
-      area: true
-    });
-    const application = await DamageSystem.applyPacketToActor(target, packet);
-    const proneEffectId = hit ? await applyProne(target, power) : null;
-    results.push({ targetId: target.id, targetName: target.name, fortitude, hit, amount, proneEffectId, application });
+  if (kind === 'slam' && actors.length) {
+    const results = [];
+    for (const target of actors) {
+      const fortitude = getActorFortitude(target);
+      const hit = Number(offer.checkTotal) >= fortitude;
+      const amount = hit ? total : Math.floor(total / 2);
+      const proneEffectId = hit ? await applyProne(target, power) : null;
+      await post({
+        damageTotal: amount, target, targetId: target.id, targetName: target.name, hit,
+        label: `${power.name} damage vs ${target.name}`,
+        totalLabel: hit ? 'Damage' : 'Half Damage',
+        resolutionLabel: hit ? 'Hit (Fortitude ' + fortitude + ')' : 'Miss (Fortitude ' + fortitude + '): half damage'
+      }, `${caster.name} rolls ${power.name} damage: ${target.name}`);
+      results.push({ targetId: target.id, hit, amount, proneEffectId });
+    }
+    return { formula, total, results };
   }
 
-  return { success: true, formula, rolledDamage: damageRoll.total, damageType: 'force', roll: damageRoll.roll, results };
+  const target = actors[0] ?? null;
+  await post({
+    damageTotal: total, ...(target ? { target, targetId: target.id, targetName: target.name } : {}),
+    label: `${power.name} damage`
+  }, `${caster.name} rolls ${power.name} damage${target ? `: ${target.name}` : ''}`);
+  return { formula, total, results: target ? [{ targetId: target.id, amount: total }] : [] };
+}
+
+function resolveTargets(ids = []) {
+  return ids.map(id => game.actors?.get?.(id)).filter(Boolean);
+}
+
+/** Bind the Roll Damage button on a Force power card (the Apply Damage button is bound by the chat bridge). */
+export function bindForceDamageButtons(root) {
+  root?.querySelectorAll?.('.swse-force-roll-damage').forEach(button => {
+    if (button.dataset.swseBound === 'true') return;
+    button.dataset.swseBound = 'true';
+    button.addEventListener('click', async event => {
+      event.preventDefault();
+      const caster = game.actors?.get?.(button.dataset.actorId);
+      const power = caster?.items?.get?.(button.dataset.powerId);
+      if (!caster || !power) { ui?.notifications?.warn?.('Force power context could not be resolved.'); return; }
+      if (!caster.isOwner) { ui?.notifications?.warn?.(`You do not control ${caster.name ?? 'this actor'}.`); return; }
+      const offer = {
+        kind: button.dataset.kind, formula: button.dataset.formula, modifier: Number(button.dataset.modifier) || 0,
+        checkTotal: Number(button.dataset.checkTotal) || 0
+      };
+      const targetIds = String(button.dataset.targetIds || '').split('|').filter(Boolean);
+      button.disabled = true;
+      try {
+        await rollForceDamageFromCard({ caster, power, offer, targets: resolveTargets(targetIds) });
+      } catch (error) {
+        button.disabled = false;
+        SWSELogger.error(`SWSE | Force Powers | ${power.name} damage roll failed`, error);
+        ui?.notifications?.error?.(`${power.name} damage failed: ${error.message}`);
+      }
+    });
+  });
 }
 
 export function installPhase6ForceDamage(ForceExecutor) {
   if (!ForceExecutor || ForceExecutor.__phase6ForceDamageInstalled) return;
 
+  // The damage itself is no longer rolled and applied inside the Use the Force activation. The resolution card carries a Roll Damage
+  // button (see ForceExecutor._generateForcePowerRollMessage / buildForceDamageOffer); this step only reports the pending offer.
   ForceExecutor.registerExecuteMiddleware('phase6-force-damage', async (previous, actor, powerId, options) => {
-    const power = actor?.items?.get?.(powerId);
-    const name = normalize(power?.name);
-    const isLightning = name === 'force lightning';
-    const isSlam = name === 'force slam';
-    const lightningTarget = options.target ?? options.targetActor ?? null;
-    const slamTargets = options.targets ?? options.targetActors ?? [];
-
     const result = await previous(actor, powerId, options);
-    if (!result?.success || (!isLightning && !isSlam)) return result;
-
-    if (isLightning && !lightningTarget) {
-      return manualDamageOutcome(power, result, options, {
-        expectedTarget: 'one creature within 6 squares',
-        formula: getForceLightningFormula(result.roll),
-        defense: 'reflex/manual'
-      });
-    }
-
-    if (isSlam && !slamTargets.length) {
-      return manualDamageOutcome(power, result, options, {
-        expectedTargets: 'all creatures in a 6-square cone',
-        formula: options.forcePointOption === true ? '6d6' : '4d6',
-        defense: 'fortitude',
-        missEffect: 'half damage, no prone'
-      });
-    }
-
-    try {
-      const damageOutcome = isLightning
-        ? await resolveForceLightning({ caster: actor, power, checkTotal: result.roll, target: lightningTarget })
-        : await resolveForceSlam({ caster: actor, power, checkTotal: result.roll, targets: slamTargets, forcePointOption: options.forcePointOption === true });
-      return { ...result, outcome: 'damage', damageType: 'force', damageOutcome };
-    } catch (error) {
-      SWSELogger.error(`SWSE | Force Powers | ${power?.name ?? 'Force damage'} resolution failed`, error);
-      ui?.notifications?.error?.(`${power?.name ?? 'Force power'} failed: ${error.message}`);
-      return { ...result, success: false, error: error.message };
-    }
+    const power = actor?.items?.get?.(powerId);
+    if (!result?.success || !forceDamageKind(power)) return result;
+    const targets = [options.target ?? options.targetActor, ...(options.targets ?? options.targetActors ?? [])].filter(Boolean);
+    const damageOffer = buildForceDamageOffer(power, {
+      checkTotal: result.roll, success: true, forcePointOption: options.forcePointOption === true,
+      damageFormula: options.damageFormula, damageModifier: options.damageModifier, targetIds: targets.map(t => t.id)
+    });
+    return damageOffer ? { ...result, outcome: 'damage-pending', damageType: 'force', damageOffer } : result;
   });
 
   Object.defineProperty(ForceExecutor, '__phase6ForceDamageInstalled', { value: true, configurable: false });

@@ -17,6 +17,7 @@ import { ForceEngine } from "/systems/foundryvtt-swse/scripts/engine/force/force
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { readBonusPool, bonusPoolUpdate, normalizeBonusEntries, buildBonusPool } from "/systems/foundryvtt-swse/scripts/engine/force/bonus-force-point-pool.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
+import { buildForceDamageOffer } from "/systems/foundryvtt-swse/scripts/engine/force/force-damage-offer.js";
 import { DialogPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
 import { RollCore } from "/systems/foundryvtt-swse/scripts/engine/roll/roll-core.js";
 import { AnimationEngine } from "/systems/foundryvtt-swse/scripts/engine/animation-engine.js";
@@ -458,7 +459,13 @@ export class ForceExecutor {
           forceTalentNotes: talentContext.notes,
           telekineticPowerRepeatAction: telekineticRepeatAction,
           freeActionRepeat: options.freeRepeat === true,
-          forceActionLabel: options.freeRepeat === true ? 'Free Action repeat' : null
+          forceActionLabel: options.freeRepeat === true ? 'Free Action repeat' : null,
+          // Direct-damage powers (Force Lightning / Slam): the card offers Roll Damage, then the shared Apply Damage button.
+          forceDamageAction: buildForceDamageOffer(power, {
+            checkTotal: total, success, forcePointOption: options.forcePointOption === true,
+            damageFormula: options.damageFormula, damageModifier: options.damageModifier,
+            targetIds: [options.target ?? options.targetActor, ...(options.targets ?? options.targetActors ?? [])].filter(Boolean).map(t => t.id)
+          })
         }
       );
 
@@ -1223,6 +1230,7 @@ export class ForceExecutor {
           appliedEffectCount: Array.isArray(extra.appliedEffects) ? extra.appliedEffects.length : 0,
           forceTalentNotes: extra.forceTalentNotes ?? [],
           telekineticPowerRepeatAction: extra.telekineticPowerRepeatAction ?? null,
+          forceDamageAction: extra.forceDamageAction ? { ...extra.forceDamageAction, actorId: actor.id, targetIds: extra.forceDamageAction.targetIds.join('|') } : null,
           freeActionRepeat: extra.freeActionRepeat === true,
           forceActionLabel: extra.forceActionLabel ?? '',
           margin
@@ -1295,6 +1303,12 @@ export function registerForceExecutorChatHooks() {
   Hooks.on('renderChatMessageHTML', (message, html) => {
     const root = html instanceof HTMLElement ? html : html?.[0];
     if (!root) return;
+
+    if (root.querySelector?.('.swse-force-roll-damage')) {
+      import('/systems/foundryvtt-swse/scripts/engine/force/phase6-force-direct-damage.js')
+        .then(mod => mod.bindForceDamageButtons(root))
+        .catch(err => console.warn('SWSE | Force damage button could not be bound', err));
+    }
 
     root.querySelectorAll?.('[data-action="telekinetic-power-repeat"]').forEach(button => {
       if (button.dataset.swseBound === 'true') return;

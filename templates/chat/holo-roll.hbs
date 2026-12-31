@@ -122,6 +122,22 @@
     </div>
   {{/if}}
 
+  {{#if context.forceDamageAction}}
+    <div class="actions swse-damage-actions swse-force-damage-actions">
+      <button type="button"
+              class="btn swse-force-roll-damage"
+              data-actor-id="{{context.forceDamageAction.actorId}}"
+              data-power-id="{{context.forceDamageAction.powerId}}"
+              data-kind="{{context.forceDamageAction.kind}}"
+              data-formula="{{context.forceDamageAction.formula}}"
+              data-modifier="{{context.forceDamageAction.modifier}}"
+              data-check-total="{{context.forceDamageAction.checkTotal}}"
+              data-target-ids="{{context.forceDamageAction.targetIds}}">
+        <span class="i">▸</span>{{context.forceDamageAction.label}} ({{context.forceDamageAction.formula}}{{#if context.forceDamageAction.modifier}} {{context.forceDamageAction.modifier}}{{/if}})
+      </button>
+    </div>
+  {{/if}}
+
   {{#if outcome}}
     <div class="outcome">
       {{#each outcome.meta}}
