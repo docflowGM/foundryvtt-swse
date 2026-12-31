@@ -16,7 +16,9 @@
         "when": "device is jury-rigged or broken"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Aid another",
@@ -44,11 +46,11 @@
       }
     ],
     "type": "combatAction",
-    "resolutionMode": "aidAnother",
+    "resolutionMode": "manual",
     "actionCost": "standard",
     "automationBoundary": "assist",
     "gmManaged": true,
-    "manualResolution": false,
+    "manualResolution": true,
     "executable": true,
     "contextTags": [
       "aidAnother",
@@ -207,7 +209,7 @@
     "relatedSkills": [],
     "type": "combatAction",
     "restriction": "Autofire-only weapons: Heavy Weapons, Rifles, Pistols with Retractable Stock",
-    "resolutionMode": "combatState",
+    "resolutionMode": "manual",
     "actionCost": "swift",
     "automationBoundary": "automate",
     "executable": true,
@@ -220,7 +222,9 @@
       "requiredSwiftCount": 2,
       "autofireOnly": true,
       "bracedAutofirePenalty": -2
-    }
+    },
+    "manualResolution": true,
+    "spendAction": false
   },
   {
     "name": "Burst Fire",
@@ -340,7 +344,9 @@
         "when": "drawing concealed item in secret; GM may allow opposed Perception"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Drop an item",
@@ -350,7 +356,9 @@
     },
     "notes": "Drop item into your space or adjacent square; free/simple.",
     "relatedSkills": [],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Draw concealed item (conceal/seek)",
@@ -373,7 +381,9 @@
         "outcome": "Detect drawing or concealed item"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Feint",
@@ -733,7 +743,10 @@
         "outcome": "Escape nets; success frees you"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true,
+    "spendAction": false
   },
   {
     "name": "Manipulate an item",
@@ -743,7 +756,9 @@
     },
     "notes": "Pick up item (provokes AoO), load weapon (provokes AoO), open door, retrieve templates/apps/stored item (2 move actions, provokes AoO).",
     "relatedSkills": [],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Move your speed / Move action",
@@ -770,7 +785,9 @@
         "when": "Climb surfaces; see Climb DC table"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Tumble",
@@ -820,7 +837,9 @@
         "outcome": "If fail, -1 persistent CT"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Reload",
@@ -883,7 +902,10 @@
         "when": "Opponents attempt to notice"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true,
+    "spendAction": false
   },
   {
     "name": "Stand up from prone",
@@ -902,7 +924,9 @@
         "when": "Stand from prone as swift if trained"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Fall prone",
@@ -921,7 +945,9 @@
         "when": "Fall prone as free action if trained"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Ready an action (prepare)",
@@ -931,7 +957,9 @@
     },
     "notes": "Specify a trigger and action (move/standard/swift). When trigger occurs you may take the readied action as a reaction; initiative changes to the time you used it.",
     "relatedSkills": [],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Ready or Recovery actions for vehicles",
@@ -950,7 +978,10 @@
         "outcome": "Retemplates/apps/store SR or move vehicle CT"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true,
+    "spendAction": false
   },
   {
     "name": "Perception / Notice targets",
@@ -969,7 +1000,10 @@
         "outcome": "Notice hidden/concealed targets; apply concealment/cover penalties"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true,
+    "spendAction": false
   },
   {
     "name": "Create a Diversion to Hide",
@@ -992,7 +1026,9 @@
         "when": "Follow-up hide attempt"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Use Computer / Access information",
@@ -1011,7 +1047,10 @@
         "outcome": "Access levels depend on DC; computer attitude modifies results"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true,
+    "spendAction": false
   },
   {
     "name": "Use the Force (example: Move Light Object / Breath Control)",
@@ -1030,7 +1069,10 @@
         "outcome": "Power effect if succeed; failure consequences vary"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true,
+    "spendAction": false
   },
   {
     "name": "First Aid / Revivify / Treat Injury",
@@ -1087,7 +1129,9 @@
         "when": "Tumble instead of provoke AoO"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Maiming Foes",
@@ -1106,7 +1150,9 @@
         "outcome": "Half damage; target maimed at 0 HP instead of dying"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Anticipate Enemy Strategy",
@@ -1125,7 +1171,9 @@
         "outcome": "Gain insight into target's next action and strategy"
       }
     ],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Recover",
@@ -1135,7 +1183,10 @@
     },
     "notes": "Spend three Swift Actions in same round or across consecutive rounds to move +1 step up the Condition Track. Cannot use Recover while afflicted by a Persistent Condition.",
     "relatedSkills": [],
-    "type": "combatAction"
+    "type": "combatAction",
+    "resolutionMode": "manual",
+    "manualResolution": true,
+    "spendAction": false
   },
   {
     "name": "Feign Haywire",
@@ -1155,7 +1206,9 @@
       }
     ],
     "type": "combatAction",
-    "restriction": "Droids only"
+    "restriction": "Droids only",
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Treat Poison",
@@ -1178,7 +1231,9 @@
     "requirements": [
       "Trained in Treat Injury",
       "Medical Kit"
-    ]
+    ],
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Switch Weapon Mode",
@@ -1192,7 +1247,9 @@
     "examples": [
       "Blaster Pistol (lethal/stun)",
       "Blaster Carbine (single-shot/autofire)"
-    ]
+    ],
+    "resolutionMode": "manual",
+    "manualResolution": true
   },
   {
     "name": "Trip Grappled Opponent",

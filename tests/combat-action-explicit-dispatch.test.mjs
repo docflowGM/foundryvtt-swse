@@ -69,7 +69,8 @@ test('FC-136: a species ability row reaches the engine by its item key, never a 
 });
 
 test('FC-033: records with no declared handler fail explicitly, spend nothing, and substitute no attack or skill roll', async () => {
-  const unsupported = ['Fall prone', 'Run', 'Draw or Holster Weapon', 'Coup de Grace', 'Maiming Foes', 'Drop an item', 'Switch Weapon Mode', 'Manipulate an item', 'Ready an action (prepare)', 'Stand up from prone'];
+  // the table-resolved rows (Run, Fall prone, Draw, ...) now declare resolutionMode manual; Coup de Grace has no handler until AMEND-32
+  const unsupported = ['Coup de Grace'];
   for (const name of unsupported) {
     const row = rec(name);
     const { sheet, log } = makeSheet();
