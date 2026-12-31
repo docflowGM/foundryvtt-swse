@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `ed58703a684f0f319e8d0d4f53a0a1d9bf0ff49d0e1e9309a2e47529de543f7d`
-- Tracked files: **9075**; directories: **696**; graph nodes: **8844**; graph edges: **32500**
+- Source tree digest: `a0bb5f9a0b9fc16188bf6ce680ffe5db98b291ffb99e4fb58018eb4ace0028d8`
+- Tracked files: **9082**; directories: **696**; graph nodes: **8851**; graph edges: **32540**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2290 |
+| `scripts` | 2291 |
 | `docs` | 1763 |
-| `tests` | 1455 |
+| `tests` | 1460 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 628 |
@@ -23,7 +23,7 @@
 | `(root)` | 13 |
 | `build` | 12 |
 | `helpers` | 11 |
-| `.github` | 8 |
+| `.github` | 9 |
 | `schemas` | 4 |
 | `Config` | 2 |
 | `design-docs` | 1 |
@@ -39,8 +39,8 @@
 | combat | 493 |
 | droids | 481 |
 | talents | 467 |
-| ui-shell | 452 |
-| equipment | 400 |
+| ui-shell | 456 |
+| equipment | 401 |
 | force | 357 |
 | npc-followers | 356 |
 | dev-tooling | 323 |
@@ -60,22 +60,22 @@
 | holonet | 98 |
 | governance | 93 |
 | compendium-packs | 77 |
-| testing | 76 |
+| testing | 77 |
 | data-registries | 75 |
 | houserules | 51 |
 | rolls | 49 |
 | migration | 32 |
 | localization | 25 |
 | chat | 23 |
-| repo-config | 18 |
+| repo-config | 19 |
 | compat-patches | 16 |
 | settings-config | 12 |
 
 ## Directory tree (depth ≤ 3, file counts include subdirectories)
 
 ```
-.github/  (8)
-  workflows/  (7)
+.github/  (9)
+  workflows/  (8)
 Config/  (2)
 assets/  (929)
   backgrounds/  (1)
@@ -206,7 +206,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2290)
+scripts/  (2291)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -368,8 +368,8 @@ scripts/  (2290)
   sentinel/  (1)
   services/  (1)
   settings/  (5)
-  sheets/  (80)
-    v2/  (80)
+  sheets/  (81)
+    v2/  (81)
   species/  (11)
   state/  (1)
   suggestions/  (2)
@@ -471,12 +471,12 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1455)
+tests/  (1460)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
     ti4a/  (5)
-  helpers/  (39)
+  helpers/  (40)
     foundry-shim/  (8)
   pending-defects/  (7)
     wave20/  (5)
