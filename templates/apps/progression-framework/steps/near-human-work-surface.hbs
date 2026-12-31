@@ -10,17 +10,19 @@
     <div class="prog-nh-sacrifice">
       <h4 class="prog-nh-sacrifice__title">Replace Human Benefit</h4>
       <p class="prog-nh-sacrifice__help">Pick which Human perk your Near-Human ancestry replaces with the chosen trait.</p>
-      <label class="prog-nh-sacrifice__option{{#unless nearHuman.state.sacrifice}} prog-nh-sacrifice__option--unanswered{{/unless}}">
+      <label class="prog-nh-sacrifice__option{{#unless nearHuman.state.sacrifice}} prog-nh-sacrifice__option--unanswered{{/unless}}{{#if (eq nearHuman.state.sacrifice "feat")}} prog-nh-sacrifice__option--selected{{/if}}">
         <input type="radio" class="nh-sacrifice-radio" name="nh-sacrifice" value="feat"
                {{#if (eq nearHuman.state.sacrifice "feat")}}checked{{/if}}>
+        <span class="prog-nh-sacrifice__box" aria-hidden="true"></span>
         <span class="prog-nh-sacrifice__text">
           <strong>Bonus General Feat</strong>
           <em>Replace your Level 1 starting feat</em>
         </span>
       </label>
-      <label class="prog-nh-sacrifice__option{{#unless nearHuman.state.sacrifice}} prog-nh-sacrifice__option--unanswered{{/unless}}">
+      <label class="prog-nh-sacrifice__option{{#unless nearHuman.state.sacrifice}} prog-nh-sacrifice__option--unanswered{{/unless}}{{#if (eq nearHuman.state.sacrifice "skill")}} prog-nh-sacrifice__option--selected{{/if}}">
         <input type="radio" class="nh-sacrifice-radio" name="nh-sacrifice" value="skill"
                {{#if (eq nearHuman.state.sacrifice "skill")}}checked{{/if}}>
+        <span class="prog-nh-sacrifice__box" aria-hidden="true"></span>
         <span class="prog-nh-sacrifice__text">
           <strong>Bonus Skill Training</strong>
           <em>Replace your Level 1 skill training</em>

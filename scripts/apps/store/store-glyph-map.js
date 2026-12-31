@@ -78,15 +78,17 @@ export const STORE_GLYPHS = {
  * @param {string} category - Item category (from engine: 'Weapons', 'Armor', etc.)
  * @param {string} itemType - Item type (from normalizer: 'weapon', 'droid', etc.)
  * @param {boolean} useAurebesh - Whether to render Aurebesh (default true)
+ * @param {string} [weaponCategory] - Canonical system.weaponCategory ('melee' | 'ranged'); wins over category text
  * @returns {Object} { aurebesh, ascii, label }
  */
-export function resolveStoreGlyph(category, itemType, useAurebesh = true) {
+export function resolveStoreGlyph(category, itemType, useAurebesh = true, weaponCategory = '') {
   // Map item type + category to glyph key
   let glyphKey = 'gear'; // Default
 
   if (itemType === 'weapon') {
+    const family = String(weaponCategory || '').toLowerCase();
     const subcat = (category || '').toLowerCase();
-    if (subcat.includes('melee')) {
+    if (family === 'melee' || (family !== 'ranged' && subcat.includes('melee'))) {
       glyphKey = 'melee_weapon';
     } else {
       glyphKey = 'ranged_weapon';

@@ -182,7 +182,7 @@ const CONTROLLER_FILES = {
 // Which controller files own listener wiring for each render branch.
 const BRANCH_CONTROLLERS = {
   vehicle: ['base', 'vehicle', 'vehicleCrew'],
-  npc: ['base', 'characterLike', 'npc'],
+  npc: ['base', 'characterLike', 'npc', 'customSkills', 'skillsTools'], // NPC sheets render the shared skills tab, wired by character-like-sheet.js
   commonElse: ['base', 'characterLike', 'character', 'droid', 'customSkills', 'skillsTools'] // Character + Droid + promoted-heroic-NPC
 };
 
@@ -201,7 +201,9 @@ const TEMPLATE_GATED_FALSE_POSITIVES = new Set([
 // direct code reading at Phase 5A time — see the audit doc.
 const VERIFIED_LIVE_VIA_OTHER_SELECTOR = new Set([
   'commonElse:change-skill-ability', // character-like-sheet.js _activateSkillsUI: `.swse-concept-skill-row__math .ability-select` class listener
-  'commonElse:change-custom-skill-ability' // custom-skills-ui.js: `[name^="system.customSkills."]` prefix listener
+  'commonElse:change-custom-skill-ability', // custom-skills-ui.js: `[name^="system.customSkills."]` prefix listener
+  'npc:change-skill-ability', // same listeners: the NPC sheet renders the shared skills tab and inherits them from character-like-sheet.js
+  'npc:change-custom-skill-ability'
 ]);
 
 /**

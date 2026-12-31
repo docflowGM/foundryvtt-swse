@@ -34,7 +34,10 @@ const DEGREE_LABELS = Object.freeze({
 const shortPack = pack => String(pack ?? '').replace(/^[^.]+\./, '');
 
 export function classifyWeapon({ system = {}, pack = '' } = {}) {
-  const key = String(system.subcategory ?? WEAPON_PACK_DEFAULT[shortPack(pack)] ?? '').toLowerCase();
+  // The Item template defaults system.subcategory to 'simple', so a record that only carries
+  // system.subtype === 'lightsaber' (the lightsaber pack's canonical field) must not fall into Simple.
+  const isLightsaber = String(system.subtype ?? '').toLowerCase() === 'lightsaber';
+  const key = isLightsaber ? 'lightsaber' : String(system.subcategory ?? WEAPON_PACK_DEFAULT[shortPack(pack)] ?? '').toLowerCase();
   const base = WEAPON_SUBCATEGORY[key];
   if (!base) return { category: 'Weapons', subcategory: UNCLASSIFIED, classified: false };
   const family = String(system.weaponCategory ?? '').toLowerCase();

@@ -68,7 +68,7 @@ assert.equal(browseOpened, 0, 'a player never opens the GM browse window');
 // Production follower Gear handler.
 const { injectGearControls } = await import('/systems/foundryvtt-swse/scripts/sheets/v2/npc/follower-sheet-parity.js');
 const makeEl = () => { const el = { dataset: {}, children: [], listeners: {}, appendChild(c) { this.children.push(c); }, addEventListener(t, f) { this.listeners[t] = f; }, querySelector() { return null; }, querySelectorAll() { return []; } }; return el; };
-const badges = makeEl(); const header = makeEl(); header.querySelector = () => badges; const gear = makeEl(); gear.querySelector = s => (s.includes('header') ? header : null);
+const badges = makeEl(); const header = makeEl(); header.querySelector = () => badges; const gear = makeEl(); gear.querySelector = s => (s.includes('eqw-strip') ? header : null);
 const root = { querySelector: s => (s.includes('data-tab="gear"') ? gear : null) };
 const realCreate = globalThis.document?.createElement;
 globalThis.document = { createElement: () => makeEl() };

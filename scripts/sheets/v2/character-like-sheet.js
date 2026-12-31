@@ -2114,6 +2114,9 @@ const forcePoints = [];
       });
       // Gear tab: the shared equipment workspace, fed by the already-hydrated inventory panel and attack rows (separate hook; the context hook above keeps its shape)
       if (context.npcConcept) context.npcConcept.workspace = this._buildNpcEquipmentWorkspace(actor, { panelContexts, combat });
+      // Skills tab: the character sheet's skills view-model (shared skills-tab partial, Skill Engine data).
+      if (context.npcConcept) context.npcConcept.skillsLayout = this._buildNpcSkillsLayout(actor, { context, derived, abilities, panelContexts });
+      if (context.npcConcept) context.npcConcept.gearLayout = this._buildNpcGearLayout(actor, { panelContexts, workspace: context.npcConcept.workspace });
     }
 
     // Combat Loadout Preview (Gear tab): a read-only projection of the production attack / damage authorities for the weapons held right now,
