@@ -184,7 +184,7 @@ export function activateCustomSkillsUI(sheet, html, { signal } = {}) {
       event.preventDefault();
       const skillId = button.dataset.customSkillId;
       if (skillId) {
-        await rollCustomSkill(actor, skillId);
+        await rollCustomSkill(actor, skillId, { sourceElement: button, companionSource: button, sheet, showRollCompanion: true });
       }
     }, { signal });
   });
