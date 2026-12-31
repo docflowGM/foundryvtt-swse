@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `aa0570b280bbe7353b46ee3ec9c27d8fb35a5a6db4b11b9c6c836f0371eb9bf2`
-- Tracked files: **9100**; directories: **697**; graph nodes: **8869**; graph edges: **32595**
+- Source tree digest: `b92c41b447747b2a52b665c40d9483b67ce50deb1af9dea334ab2287c7e6784a`
+- Tracked files: **9096**; directories: **697**; graph nodes: **8865**; graph edges: **32589**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2294 |
-| `docs` | 1771 |
-| `tests` | 1467 |
+| `scripts` | 2293 |
+| `docs` | 1769 |
+| `tests` | 1466 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 628 |
@@ -48,11 +48,11 @@
 | not-in-census | 231 |
 | actor-core | 229 |
 | galactic-profiles | 212 |
-| store-economy | 207 |
-| documentation | 203 |
+| store-economy | 208 |
+| documentation | 201 |
 | games | 186 |
 | customization | 182 |
-| skills | 145 |
+| skills | 144 |
 | classes | 132 |
 | abilities-effects | 130 |
 | infrastructure | 120 |
@@ -62,7 +62,7 @@
 | compendium-packs | 77 |
 | testing | 77 |
 | data-registries | 75 |
-| houserules | 53 |
+| houserules | 51 |
 | rolls | 49 |
 | migration | 32 |
 | localization | 25 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1771)
+docs/  (1769)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1496)
+  audits/  (1494)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -177,7 +177,7 @@ docs/  (1771)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
-    post-1294/  (21)
+    post-1294/  (19)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     species-less-actor-repair/  (2)
@@ -206,7 +206,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2294)
+scripts/  (2293)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -346,7 +346,7 @@ scripts/  (2294)
     integration/  (1)
     sources/  (11)
     subsystems/  (25)
-  houserules/  (23)
+  houserules/  (22)
     adapters/  (2)
   infrastructure/  (23)
     hooks/  (23)
@@ -471,7 +471,7 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1467)
+tests/  (1466)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
