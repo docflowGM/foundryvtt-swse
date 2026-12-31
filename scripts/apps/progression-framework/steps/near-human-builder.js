@@ -61,10 +61,15 @@ export class NearHumanBuilder {
     const unresolvedChoices = this._getUnresolvedChoicesForTrait(this._state.traitId);
     const hasRequiredChoices = unresolvedChoices.length === 0;
 
+    // Outstanding required decisions, for the footer's "N remaining" readout.
+    const remainingCount = (hasTrait ? 0 : 1) + (hasSacrifice ? 0 : 1)
+      + (hasTrait && !abilityAdjValid ? 1 : 0) + unresolvedChoices.length;
+
     return {
       hasTrait,
       hasSacrifice,
       abilityAdjValid,
+      remainingCount,
       hasRequiredChoices,  // NEW
       unresolvedChoices,  // NEW: For display purposes
       isValid: hasTrait && hasSacrifice && abilityAdjValid && hasRequiredChoices,  // UPDATED
