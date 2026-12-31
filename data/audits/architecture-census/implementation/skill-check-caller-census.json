@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "732eda8ad91819d978c5ec58718d301cb2383e65",
+ "reachabilityCommit": "cf9dc4433a23c7702ed914ecb73a26833f98686a",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -206,7 +206,7 @@
   },
   {
    "file": "scripts/engine/force/force-executor.js",
-   "line": 285,
+   "line": 286,
    "kind": "rollCoreSkillDomain",
    "enclosing": "_executeForcePowerBase",
    "responsibility": "FORCE_POWER_CHECK",
