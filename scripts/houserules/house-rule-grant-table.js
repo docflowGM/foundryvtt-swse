@@ -34,6 +34,7 @@ export const HOUSE_RULE_GRANTS = Object.freeze([
  */
 export const FEAT_TALENT_RULE_KEYS = Object.freeze([
   ...HOUSE_RULE_GRANTS.map(g => g.setting),
+  'freeDefaultFeats', // merged setting behind the five Default Feat grants (the old keys stay as mirrored legacy copies)
   'talentWiki', 'talentEveryLevel', 'talentEveryLevelExtraL1',
   'multiclassExtraStartingFeats', 'multiclassEnhancedEnabled',
   'talentDoubleLevels', 'multiclassBonusChoice',

@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `a0bb5f9a0b9fc16188bf6ce680ffe5db98b291ffb99e4fb58018eb4ace0028d8`
-- Tracked files: **9082**; directories: **696**; graph nodes: **8851**; graph edges: **32540**
+- Source tree digest: `1169de08ba62db783b99bcf92403e2d1514504f517043646655f954db8f589a3`
+- Tracked files: **9093**; directories: **697**; graph nodes: **8862**; graph edges: **32563**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2291 |
-| `docs` | 1763 |
-| `tests` | 1460 |
+| `scripts` | 2293 |
+| `docs` | 1769 |
+| `tests` | 1463 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 628 |
@@ -48,11 +48,11 @@
 | not-in-census | 231 |
 | actor-core | 229 |
 | galactic-profiles | 212 |
-| store-economy | 203 |
-| documentation | 195 |
+| store-economy | 207 |
+| documentation | 201 |
 | games | 186 |
 | customization | 182 |
-| skills | 142 |
+| skills | 143 |
 | classes | 132 |
 | abilities-effects | 130 |
 | infrastructure | 120 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1763)
+docs/  (1769)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1488)
+  audits/  (1494)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -177,7 +177,7 @@ docs/  (1763)
     generated/  (116)
     integration/  (3)
     npc-reconstruction/  (103)
-    post-1294/  (13)
+    post-1294/  (19)
     proposals/  (3)
     reconciliation-v2-phase0-repro/  (3)
     species-less-actor-repair/  (2)
@@ -206,7 +206,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2291)
+scripts/  (2293)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -261,7 +261,7 @@ scripts/  (2291)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (884)
+  engine/  (885)
     HP/  (3)
     abilities/  (37)
     actions/  (6)
@@ -308,7 +308,7 @@ scripts/  (2291)
     skill-challenges/  (8)
     skills/  (17)
     species/  (5)
-    store/  (30)
+    store/  (31)
     suggestion/  (121)
     system/  (1)
     talent/  (17)
@@ -376,7 +376,7 @@ scripts/  (2291)
   talents/  (2)
   theme/  (2)
   tools/  (5)
-  ui/  (123)
+  ui/  (124)
     chat/  (3)
     combat/  (4)
     concept-parity/  (1)
@@ -385,7 +385,7 @@ scripts/  (2291)
     dragdrop/  (1)
     holonet/  (1)
     repair/  (1)
-    shell/  (83)
+    shell/  (84)
     text/  (2)
     theme/  (2)
     utils/  (3)
@@ -471,7 +471,7 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1460)
+tests/  (1463)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)

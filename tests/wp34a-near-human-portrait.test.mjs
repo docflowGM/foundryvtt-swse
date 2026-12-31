@@ -75,3 +75,23 @@ test('FC-115: with no staged portrait the builder result is left alone', async (
   await ProgressionFinalizer._applySpeciesBackgroundBuilder(actor, sessionState, plan);
   assert.notEqual(plan.set.img, 'stale.webp');
 });
+
+// Live report (v5.0.1): sacrifice box never looked checked, review buttons clipped, footer read "0 ... remaining".
+test('Near-Human sacrifice option draws its selected state from a class, not the native radio', () => {
+  const hbs = fs.readFileSync('templates/apps/progression-framework/steps/near-human-work-surface.hbs', 'utf8');
+  assert.equal((hbs.match(/prog-nh-sacrifice__option--selected/g) || []).length, 2);
+  assert.equal((hbs.match(/prog-nh-sacrifice__box/g) || []).length, 2);
+});
+
+test('Near-Human footer count is the number of open decisions', () => {
+  const b = new NearHumanBuilder();
+  b._traitsData = { traits: [{ id: 'darkvision' }, { id: 'climateAdaptation', requiredChoices: [{ name: 'climateAdaptation' }] }], variants: [] };
+  assert.equal(b.validate().remainingCount, 2);
+  b._state.sacrifice = 'feat';
+  assert.equal(b.validate().remainingCount, 1);
+  b._state.traitId = 'climateAdaptation';
+  assert.equal(b.validate().remainingCount, 1);
+  b.setTraitChoice('climateAdaptation', 'searing');
+  assert.equal(b.validate().remainingCount, 0);
+  assert.equal(b.validate().isValid, true);
+});
