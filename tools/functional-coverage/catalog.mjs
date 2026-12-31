@@ -49,7 +49,7 @@ domain('progression', 'Progression', 'PRG', [
 ]);
 
 domain('sheet', 'Character sheet', 'SHT', [
-  fn('tabs', 'Open the sheet, switch tabs, refresh and use help mode', 'both', 'sheets/v2/character-like-sheet.js', ['sheet-tab', 'tab', 'refresh-sheet', 'toggle-help-mode', 'toggle-abilities', 'modal-yes', 'modal-no', 'request-character-reset', 'reconcile-character-reset']),
+  fn('tabs', 'Open the sheet, switch tabs, refresh and use help mode', 'both', 'sheets/v2/character-like-sheet.js', ['sheet-tab', 'refresh-sheet', 'toggle-help-mode', 'toggle-abilities', 'modal-yes', 'modal-no', 'request-character-reset', 'reconcile-character-reset']),
   fn('ability-roll', 'Roll an ability check', 'both', 'sheets/v2/character-like-sheet.js', 'roll-ability'),
   fn('condition', 'Move the condition track and mark conditions persistent', 'both', 'governance/actor-engine/damage-condition-orchestration.js', ['set-condition-step', 'toggle-condition-persistent']),
   fn('hp', 'Edit hit points', 'both', 'sheets/v2/character-sheet/resource-editor.js', '@templates/actors/character/v2-concept/partials/frame/resource-gauge.hbs#data-resource-path'),
