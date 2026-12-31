@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `ef0cc8f3a5ce9e25c433e7a310ec686ca5f019b2cf215a48e3613c23858b48ed`
-- Tracked files: **9093**; directories: **697**; graph nodes: **8862**; graph edges: **32566**
+- Source tree digest: `8f902660ec9f5163fb15c344b68f7b3fcc5359c14af30abbc688e5868ff215ca`
+- Tracked files: **9094**; directories: **697**; graph nodes: **8863**; graph edges: **32573**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -11,7 +11,7 @@
 |---|---:|
 | `scripts` | 2293 |
 | `docs` | 1769 |
-| `tests` | 1463 |
+| `tests` | 1464 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 628 |
@@ -52,7 +52,7 @@
 | documentation | 201 |
 | games | 186 |
 | customization | 182 |
-| skills | 142 |
+| skills | 143 |
 | classes | 132 |
 | abilities-effects | 131 |
 | infrastructure | 120 |
@@ -471,7 +471,7 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1463)
+tests/  (1464)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
