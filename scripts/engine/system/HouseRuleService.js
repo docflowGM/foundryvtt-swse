@@ -8,6 +8,16 @@
 
 import { SETTINGS_DEFAULTS } from "/systems/foundryvtt-swse/scripts/utils/settings-defaults.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
+import {
+  MERGE_MARKER_KEY,
+  MERGE_VERSION,
+  MERGED_TARGETS,
+  MERGED_KEYS,
+  getMergedInfo,
+  deriveLegacyValue,
+  applyLegacyWrite,
+  computeMergedFromLegacy
+} from "/systems/foundryvtt-swse/scripts/houserules/merged-settings.js";
 
 export class HouseRuleService {
   static NS = "foundryvtt-swse";
@@ -65,6 +75,66 @@ export class HouseRuleService {
     return settings.get(this.NS, key);
   }
 
+  /** Raw stored value of a legacy (pre-merge) key; never routed through the merge layer. */
+  static _readLegacyRaw(key, fallback = undefined) {
+    const def = this.getDefault(key, fallback);
+    try {
+      if (!this._isSettingsReady() || !this._hasRegisteredSetting(key)) return def;
+      const v = this._getSettingsApi().get(this.NS, key);
+      return v === undefined || v === null ? def : v;
+    } catch (_err) {
+      return def;
+    }
+  }
+
+  static _isMergeMigrated() {
+    try {
+      if (!this._isSettingsReady() || !this._hasRegisteredSetting(MERGE_MARKER_KEY)) return false;
+      return Number(this._getSettingsApi().get(this.NS, MERGE_MARKER_KEY) || 0) >= MERGE_VERSION;
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  /** Merged value in effect: the stored target once migrated, otherwise derived from the legacy keys. */
+  static _effectiveMergedTarget(target) {
+    if (this._isMergeMigrated()) {
+      try {
+        const stored = this._getSettingsApi().get(this.NS, target);
+        if (stored !== undefined && stored !== null) return stored instanceof Set ? [...stored] : stored;
+      } catch (_err) { /* fall through to the legacy-derived value */ }
+    }
+    return computeMergedFromLegacy((k) => this._readLegacyRaw(k))[target];
+  }
+
+  /**
+   * One-time migration of the legacy per-key values into the merged settings (GM only, idempotent).
+   * Legacy keys are left untouched so saved values are never lost and a rollback still finds them.
+   * @returns {Promise<boolean>} true when it wrote the merged values
+   */
+  static async migrateMergedSettings() {
+    if (!this._isSettingsReady() || this._isMergeMigrated()) return false;
+    if (!globalThis.game?.user?.isGM) return false;
+    if (!this._hasRegisteredSetting(MERGE_MARKER_KEY) || !MERGED_TARGETS.every((t) => this._hasRegisteredSetting(t))) return false;
+    const merged = computeMergedFromLegacy((k) => this._readLegacyRaw(k));
+    const settings = this._getSettingsApi();
+    for (const target of MERGED_TARGETS) await settings.set(this.NS, target, merged[target]);
+    await settings.set(this.NS, MERGE_MARKER_KEY, MERGE_VERSION);
+    SWSELogger.info?.("[HouseRuleService] Merged house-rule settings migrated from legacy keys", merged);
+    return true;
+  }
+
+  /** Keep the legacy keys equal to the merged value so a rollback or old preset still sees the current choice. */
+  static async _mirrorLegacy(target, value) {
+    const settings = this._getSettingsApi();
+    for (const [oldKey, info] of MERGED_KEYS) {
+      if (info.target !== target || !this._hasRegisteredSetting(oldKey)) continue;
+      if (info.kind === "dt" && info.part === "type" && String(value) === "raw") continue; // keep the stored type for later
+      const next = deriveLegacyValue(oldKey, value, this._readLegacyRaw("damageThresholdFormulaType", "fullLevel"));
+      if (settings.get(this.NS, oldKey) !== next) await settings.set(this.NS, oldKey, next);
+    }
+  }
+
   static getDefault(key, fallback = undefined) {
     return Object.prototype.hasOwnProperty.call(this.DEFAULTS, key)
       ? this.DEFAULTS[key]
@@ -86,8 +156,16 @@ export class HouseRuleService {
       return defaultValue;
     }
 
+    // Merged settings: an old key is answered from its merged target (see merged-settings.js).
+    const mergedInfo = getMergedInfo(key);
+    if (mergedInfo && this._hasRegisteredSetting(mergedInfo.target)) {
+      const legacyType = this._readLegacyRaw("damageThresholdFormulaType", "fullLevel");
+      return deriveLegacyValue(key, this._effectiveMergedTarget(mergedInfo.target), legacyType);
+    }
+
     try {
-      const value = this._read(key);
+      let value = this._read(key);
+      if (value instanceof Set) value = [...value];
       const resolved = value !== undefined && value !== null ? value : defaultValue;
       if (key === "debugMode") this._syncDebugFlag(resolved === true);
       return resolved;
@@ -160,7 +238,24 @@ export class HouseRuleService {
     }
 
     try {
+      const mergedInfo = getMergedInfo(key);
+      if (mergedInfo || MERGED_TARGETS.includes(key)) {
+        await this.migrateMergedSettings();
+      }
+      if (mergedInfo && this._hasRegisteredSetting(mergedInfo.target)) {
+        // Legacy write (preset, macro): record it on the legacy key, then fold it into the merged target.
+        await settings.set(this.NS, key, value);
+        const legacyType = this._readLegacyRaw("damageThresholdFormulaType", "fullLevel");
+        const next = applyLegacyWrite(key, value, this._effectiveMergedTarget(mergedInfo.target), legacyType);
+        await settings.set(this.NS, mergedInfo.target, next);
+        if (emitHook) {
+          Hooks.callAll("swse:setting-changed", key, value);
+          Hooks.callAll("swse:houserule-changed", key, value);
+        }
+        return true;
+      }
       await settings.set(this.NS, key, value);
+      if (MERGED_TARGETS.includes(key)) await this._mirrorLegacy(key, value instanceof Set ? [...value] : value);
       if (key === "debugMode") this._syncDebugFlag(value === true);
 
       if (emitHook) {

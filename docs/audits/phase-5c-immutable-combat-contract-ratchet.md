@@ -729,3 +729,11 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 **Deferred.** AID-ATTACK-RQ-002 (`DEFERRED_RULES_REVIEW`): when an aid ends (the printed text says "next" without a duration), whether an attack against a different opponent consumes or lapses it, and whether a second aid on the same recipient may wait for a later roll. No expiry is modelled; a record stays until consumed or a GM discards it. Interface need for the later UI refactor: the Aid Another card has no recipient/opponent picker, so `aidAnotherAttack` is set by a caller (macro/dialog) today. Vehicle-gunner recipients and the skill-check side (`aidedByAlly` on skills) are out of scope and unchanged.
 
 **Evidence.** `tests/amend-44-aid-another-binding.test.mjs` (15 cases, 9 failed against the AMEND-35 math), `tests/aid-another-attack-declared-input.test.mjs` (updated to give the attacker one open record). OFFLINE VERIFIED, LIVE VALIDATION PENDING. No FOUNDRY_TESTED claim; the real `rollAttack` was not driven end to end (the wiring is asserted by source order).
+
+## Certification amendment P5C-RATCHET-AMEND-46 — custom skill rolls show the in-sheet result popup (PENDING FINAL REVIEW)
+
+**Authority.** Doc approved this change on 2026-12-31 (thread "Show roll results from character sheet"): actors must see a roll result as a popup on their sheet in addition to the chat card. The label and merge are not yet approved.
+
+**Protected file changed (one).** `scripts/rolls/custom-skill-roller.js`: `rollCustomSkill(actor, id, options = {})` forwards `sourceElement`, `companionSource`, `sheet` and `showRollCompanion` into the `SWSEChat.postRoll` context. The roll, bonus and chat content are unchanged; no registration or reassignment is added. The unprotected sheet caller `scripts/sheets/v2/character-sheet/custom-skills-ui.js` now passes the context.
+
+**Evidence.** `tests/custom-skill-companion-context.test.mjs` (failed before the change, 2 of 2; OFFLINE VERIFIED, LIVE VALIDATION PENDING).
