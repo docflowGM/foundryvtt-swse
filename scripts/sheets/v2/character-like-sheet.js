@@ -381,6 +381,7 @@ import { classifyCombatActionDispatch, resolveExplicitWeaponId, unsupportedComba
 import { buildLoadoutPreviews } from "/systems/foundryvtt-swse/scripts/combat/rolls/loadout-preview.js";
 import { maybePromptForDatapadRegistration } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/chargen-onboarding.js";
 import { buildSheetActionEconomyContext, sanitizeSheetRenderContext } from "/systems/foundryvtt-swse/scripts/sheets/v2/shared/sheet-render-context.js";
+import { resolveConsolidatedAthleticsDerived } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
 
 /**
  * AppV2 render contexts must be plain structured-cloneable data. The live
@@ -935,7 +936,7 @@ export class SWSEV2CharacterLikeSheet extends SWSEV2ActorSheetBase {
           }
         : (systemSkills[key] ?? {});
       const derivedData = isConsolidated
-        ? { total: Math.max(..._athleticsComponentKeys.map(k => Number((derivedSkills[k] ?? systemSkills[k])?.total ?? 0)), 0) }
+        ? resolveConsolidatedAthleticsDerived(derivedSkills, systemSkills)
         : (derivedSkills[key] ?? {});
 
       // Get selected ability from user data

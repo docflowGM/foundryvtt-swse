@@ -267,4 +267,18 @@ export function expandClassSkillKeys(refs = []) {
   return Array.from(keys);
 }
 
+/**
+ * Derived entry the sheet displays for the consolidated Athletics skill (house rule). The Skill Engine's own `athletics` entry is the
+ * authority (ability, half level, typed contributions and total); the best component total is only a fallback when the engine has produced
+ * no Athletics entry. Never clamped: a genuine negative total is shown as is.
+ */
+export function resolveConsolidatedAthleticsDerived(derivedSkills = {}, systemSkills = {}) {
+  const engine = derivedSkills?.athletics;
+  if (engine && typeof engine === 'object' && Number.isFinite(Number(engine.total))) return engine;
+  const totals = ATHLETICS_COMPONENT_KEYS
+    .map((key) => Number((derivedSkills?.[key] ?? systemSkills?.[key])?.total))
+    .filter(Number.isFinite);
+  return { total: totals.length ? Math.max(...totals) : 0 };
+}
+
 export { CANONICAL_SKILL_DEFS };
