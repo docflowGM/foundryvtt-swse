@@ -6,6 +6,7 @@
     <a class="item swse-ui-tab active" data-action="tab" data-tab="overview">{{localize "SWSE.ActorUI.Overview"}}</a>
     <a class="item swse-ui-tab" data-action="tab" data-tab="combat">{{localize "SWSE.ActorUI.Combat"}}</a>
     <a class="item swse-ui-tab" data-action="tab" data-tab="stats">{{localize "SWSE.ActorUI.Stats"}}</a>
+    <a class="item swse-ui-tab" data-action="tab" data-tab="skills">{{localize "SWSE.ActorUI.Skills"}}</a>
     <a class="item swse-ui-tab" data-action="tab" data-tab="features">{{localize "SWSE.ActorUI.Features"}}</a>
     {{#if npcConcept.showGearTab}}<a class="item swse-ui-tab" data-action="tab" data-tab="gear">{{localize "SWSE.ActorUI.Gear"}}</a>{{/if}}
     {{#if npcConcept.showRelationshipsTab}}<a class="item swse-ui-tab" data-action="tab" data-tab="relationships">{{localize "SWSE.ActorUI.Relationships"}}</a>{{/if}}
@@ -276,33 +277,16 @@
             {{/if}}
           </div>
         </section>
-
-        <section class="swse-npc-card swse-npc-card--skills">
-          <header class="swse-npc-card__header">
-            <div><h3 class="swse-section-title">{{localize "SWSE.ActorUI.Skills"}}</h3></div>
-            <div class="swse-npc-badges"><span class="swse-npc-badge">{{npcConcept.trainedSkillCount}} trained</span></div>
-          </header>
-          <div class="swse-npc-card__body">
-            {{#if npcConcept.hasSkills}}
-              <div class="swse-npc-skills-grid">
-                {{#each npcConcept.skills as |skill|}}
-                  <div class="swse-npc-skill-edit-row">
-                    <button type="button" class="swse-npc-skill-row {{#if skill.trained}}is-trained{{/if}}" data-action="roll-skill" data-skill="{{skill.key}}" data-skill-label="{{skill.label}}" data-statblock-total="{{skill.rawTotal}}" data-mod-dialog="true" title="Roll {{skill.label}}">
-                      <span class="swse-npc-skill-name">{{#if skill.trained}}● {{/if}}{{skill.label}}</span>
-                      <strong class="swse-npc-skill-total">{{skill.total}}</strong>
-                    </button>
-                    {{#if ../editable}}
-                      <label class="swse-npc-skill-edit-row__total"><span>Total</span><input type="number" name="{{skill.editPath}}" value="{{skill.rawTotal}}" step="1" data-npc-statblock-authority="true"></label>
-                    {{/if}}
-                  </div>
-                {{/each}}
-              </div>
-            {{else}}
-              <p class="swse-npc-empty-state">{{localize "SWSE.ActorUI.NoTrainedOrNotableSkillRowsWereFound"}}</p>
-            {{/if}}
-          </div>
-        </section>
       </div>
+    </section>
+
+    <section class="tab flexcol" data-tab-group="primary" data-tab="skills">
+      {{!-- Same skills-tab partial as the Character sheet, fed the Skill Engine view-model (npcConcept.skillsLayout.skills). --}}
+      {{#if npcConcept.skillsLayout}}
+        {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/tabs/skills-tab.hbs" conceptLayout=npcConcept.skillsLayout}}
+      {{else}}
+        <p class="swse-npc-empty-state">{{localize "SWSE.ActorUI.NoTrainedOrNotableSkillRowsWereFound"}}</p>
+      {{/if}}
     </section>
 
     <section class="tab flexcol" data-tab-group="primary" data-tab="features">
@@ -359,20 +343,12 @@
 
     {{#if npcConcept.showGearTab}}
     <section class="tab flexcol" data-tab-group="primary" data-tab="gear">
-      <section class="swse-npc-card swse-npc-card--gear">
-        <header class="swse-npc-card__header">
-          <div><h3 class="swse-section-title">{{localize "SWSE.ActorUI.Inventory"}}</h3></div>
-          <div class="swse-npc-badges"><span class="swse-npc-badge swse-npc-badge--subtype">{{npcConcept.creditsDisplay}}</span></div>
-        </header>
-        {{!-- Same equipment workspace as the Character/Droid Gear tab (loadout, possessions browser, collapsible inspector). The old flat list is retired. --}}
-        <div class="swse-npc-card__body swse-npc-gear-stack">
-          {{#if npcConcept.workspace}}
-            {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/panels/equipment-workspace.hbs" workspace=npcConcept.workspace}}
-          {{else}}
-            <p class="swse-npc-empty-state">The equipment workspace could not be built for this actor.</p>
-          {{/if}}
-        </div>
-      </section>
+      {{!-- Same gear-tab partial as the Character sheet (summary strip + equipment workspace), fed npcConcept.gearLayout. --}}
+      {{#if npcConcept.workspace}}
+        {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/tabs/gear-tab.hbs" conceptLayout=npcConcept.gearLayout}}
+      {{else}}
+        <p class="swse-npc-empty-state">The equipment workspace could not be built for this actor.</p>
+      {{/if}}
     </section>
     {{/if}}
 

@@ -21,6 +21,7 @@ const CLASSIFIED = {
   'scripts/governance/actor-engine/point-ledgers.js': 'V2_INTERNAL', // 3N-AE.4: Force/Destiny ledger operations extracted from ActorEngine (persist only via engine.updateActor)
   'scripts/ui/shell/gm/controllers/GMWorkspaceSurfaceController.js': 'REGAIN_OR_RESET',
   'scripts/domain/followers/follower-species-materialization.js': 'REGAIN_OR_RESET',
+  'scripts/sheets/v2/character-sheet/character-reset-service.js': 'REGAIN_OR_RESET', // FC-143 Character Reset blanks forcePoints.value/max via ActorEngine.updateActor (a reset, not a spend)
   'scripts/sheets/v2/character-like-sheet.js': 'MANUAL_ADJUSTMENT',
   'scripts/sheets/v2/character-sheet/form.js': 'MANUAL_ADJUSTMENT',
   'scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js': 'CHARGEN_GRANT',

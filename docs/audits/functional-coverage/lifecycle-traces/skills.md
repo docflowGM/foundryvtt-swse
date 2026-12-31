@@ -10,7 +10,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 |---|---|
 | Who | Player and GM |
 | Way in | `data-action=roll-skill` |
-| Drawn in | `templates/actors/character/v2-concept/partials/tabs/skills-tab.hbs`, `templates/actors/npc/v2/partials/npc-concept-content.hbs` |
+| Drawn in | `templates/actors/character/v2-concept/partials/tabs/skills-tab.hbs` |
 | Handled by | `scripts/sheets/v2/character-like-sheet.js`, `scripts/sheets/v2/character-sheet/concept-context.js`, `scripts/sheets/v2/npc-actor-sheet.js` |
 | Carried out by | `scripts/rolls/skills.js`, `scripts/engine/skills/skill-resolution-layer.js` |
 | Needs | Not itemised |
@@ -60,7 +60,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 8 test files run its authority, 49 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 8 test files run its authority, 51 only read its source |
 | Still open | Live check |
 | Findings | none |
 

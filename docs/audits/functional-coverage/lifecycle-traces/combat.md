@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Dialog cancel spends nothing (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 55 test files run its authority, 30 only read its source |
+| Evidence | Level 3, INTEGRATION. 56 test files run its authority, 29 only read its source |
 | Still open | NPC weapons refused for everyone. |
 | Findings | FC-002, FC-024 |
 
@@ -80,7 +80,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 2 test files run its authority, 0 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 3 test files run its authority, 0 only read its source |
 | Still open | Live check |
 | Findings | FC-008 |
 
@@ -220,7 +220,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 37 test files run its authority, 1 only read its source |
+| Evidence | Level 3, INTEGRATION. 39 test files run its authority, 1 only read its source |
 | Still open | Undo leaves the Fight Defensively bonus. End Turn on the sheet does not advance the tracker. Which of these is intended is not established. |
 | Findings | FC-086, FC-114 |
 
@@ -240,7 +240,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 8 test files run its authority, 49 only read its source |
+| Evidence | Level 3, INTEGRATION. 8 test files run its authority, 51 only read its source |
 | Still open | Fight Defensively and Full Defense are missing. With them restored they change no number, on the sheet or for an attacker. |
 | Findings | FC-026, FC-034, FC-118 |
 

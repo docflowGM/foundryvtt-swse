@@ -136,13 +136,54 @@
   background: rgba(0,150,255,0.04);
 }
 
+/* The native radio is kept for semantics and keyboard use but not drawn: the theme restyles radios as an
+   unchecked-looking square, so the selected state is drawn from the --selected class instead. */
 .progression-shell .prog-nh-sacrifice__option input[type="radio"] {
-  cursor: pointer;
-  accent-color: #00d4ff;
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.progression-shell .prog-nh-sacrifice__box {
+  position: relative;
+  flex: 0 0 15px;
   width: 15px;
   height: 15px;
-  flex-shrink: 0;
   margin-top: 1px;
+  box-sizing: border-box;
+  border: 1px solid rgba(100,220,255,0.6);
+  border-radius: 2px;
+  background: rgba(0,20,40,0.6);
+}
+
+.progression-shell .prog-nh-sacrifice__option--selected {
+  border-color: rgba(100,220,255,0.45);
+  background: rgba(0,180,255,0.12);
+}
+
+.progression-shell .prog-nh-sacrifice__option--selected .prog-nh-sacrifice__box {
+  background: #00d4ff;
+  border-color: #00d4ff;
+}
+
+.progression-shell .prog-nh-sacrifice__option--selected .prog-nh-sacrifice__box::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 4px;
+  height: 9px;
+  border: solid #021018;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.progression-shell .prog-nh-sacrifice__option input[type="radio"]:focus-visible + .prog-nh-sacrifice__box {
+  outline: 2px solid #00d4ff;
+  outline-offset: 2px;
 }
 
 .progression-shell .prog-nh-sacrifice__text {
@@ -619,12 +660,22 @@
   }
 }
 
-/* FC-080: confirm / back controls */
+/* FC-080: confirm / back controls. Stacked full-width so the labels are never clipped in the narrow review column. */
 .progression-shell .prog-nh-actions {
   display: flex;
+  flex-direction: column;
   gap: 0.5rem;
-  justify-content: space-between;
+  flex: 0 0 auto;
   margin-top: 0.75rem;
+}
+.progression-shell .prog-nh-actions .prog-btn {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
 }
 .progression-shell .prog-nh-actions .prog-btn[disabled] {
   opacity: 0.45;

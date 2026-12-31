@@ -6333,3 +6333,39 @@ Status: OPEN (engineering, protected contract).
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | (blank until approved) |
+
+## FC024-NPC-RD-001 — Published NPC stat blocks that print no species
+
+| Field | |
+|---|---|
+| Decision ID | FC024-NPC-RD-001 |
+| Rules domain | Equipment readiness / NPC anatomy |
+| Feature | Drawing a weapon on published archetype NPCs whose stat block prints no species (about 37 generic nonheroic archetypes: Brute, Bureaucrat, Citizen, Con Artist, Trader, Technician, and others; names in `docs/audits/fc024-npc-weapon-readiness/README.md`) |
+| Source | Threats of the Galaxy and Core-era archetype entries, for example "Brute CL 1 / Medium nonheroic 3" and "Bureaucrat CL 1 / Medium nonheroic 3" (headings in the supplied OCR text; no page numbers recorded here) |
+| Evidence | The printed header gives size and class only. `system.race` holds the class word "Nonheroic". Weapon draw needs certified anatomy, which comes only from a species record. |
+| Confirmed behavior | The adapter refuses the draw (`species-evidence-unavailable`, reason `species-not-in-registry`), writes nothing and defaults nothing. A GM-declared species on the sheet (`system.species`) lets the draw proceed (tested). |
+| Unresolved question | Whether such archetypes may be treated as a default humanoid anatomy for equipment purposes, or must keep requiring a GM-declared species. |
+| Options | None derivable from the sources. |
+| Recommended ruling | None |
+| Implementation impact | Until ruled, these NPCs keep the GM-declared-species workflow. No default is applied. |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |
+
+## FC024-NPC-RD-002 — Publication of a multi-publication species on a published NPC
+
+| Field | |
+|---|---|
+| Decision ID | FC024-NPC-RD-002 |
+| Rules domain | Species / source selection |
+| Feature | Published NPCs of Bith, Chadra-Fan, Chagrian, Chiss, Neimoidian, Krevaaki and Barabel (Ananah Kragana, Bith Black Sun Vigo, Haako, Kaah Ohtok, Darth Wyyrlok, Chiss Mercenary, Fehlaaur, Thrawn, Dool Pundar, Vodo-Siosk Baas, Yissk) |
+| Source | SPECIES-RD-001 resolution (explicit publication selection; "the system never silently selects a sourcebook") |
+| Evidence | The NPC records do not record the book they were printed in, and several of these NPCs appear in more than one book. |
+| Confirmed behavior | The adapter refuses the draw (`publication-selection-NO_VERSION_SELECTED`); nothing is chosen. |
+| Unresolved question | Whether an NPC's own stat-block book may stand as its publication selection (recording `system.speciesVariant.id` on the record), which would unblock these NPCs, or whether the GM must select it. |
+| Options | None derivable from the sources. |
+| Recommended ruling | None |
+| Implementation impact | These NPCs stay blocked with a plain reason. |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | |

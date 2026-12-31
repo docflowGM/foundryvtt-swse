@@ -217,14 +217,14 @@ const OWNED = ['system.weaponPosture', 'system.weaponOccupancy', 'flags.foundryv
   ok('10: an unresolved transaction withholds usable readiness from the migrated helpers (activation, stow, toggle); FINALIZED releases it');
 }
 {
-  // GM-local boundary: no GM, no write, no spend, no fallback
+  // local boundary: neither a GM nor the authenticated owner -> no write, no spend, no fallback
   const s = weapon('s', REC('EQUIPPED', 'hold', ['natural-arm-1']));
   const a = mkActor([s]); spent.length = 0; h.log.itemWrites.length = 0; h.log.actorWrites.length = 0;
   h.setGm(false);
   const r = await InventoryEngine.setWeaponReadied(a, 's', false, opts);
   const t = await InventoryEngine.toggleEquip(a, 's');
   h.setGm(true);
-  assert.equal(r.ok, false); assert.equal(r.status, 'REJECTED_NOT_GM'); assert.match(r.message, /GM/);
+  assert.equal(r.ok, false); assert.equal(r.status, 'REJECTED_NOT_OWNER'); assert.match(r.message, /owner/); // FC-002: a non-GM, non-owner client is refused
   assert.equal(t.ok, false);
   assert.equal(s.system.weaponPosture, 'EQUIPPED'); assert.deepEqual(spent, []); assert.equal(h.log.itemWrites.length, 0); assert.equal(h.log.actorWrites.length, 0);
   ok('11: without a GM execution context the legacy entry points fail with a structured outcome and perform no write, journal entry, spend or fallback');

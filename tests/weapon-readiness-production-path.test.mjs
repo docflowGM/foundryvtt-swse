@@ -82,9 +82,9 @@ ok('active lightsaber stow is blocked in the production view and rejected by the
   harness.setGm(false);
   const denied = await InventoryEngine.requestWeaponPosture(a, { type: 'equip', itemId: 'b1', purpose: 'hold', appendageIds: ['natural-arm-1'] }, opts);
   harness.setGm(true);
-  assert.equal(denied.ok, false); assert.equal(denied.status, 'REJECTED_NOT_GM'); assert.equal(harness.log.itemWrites.length, w); assert.deepEqual(spent, ['move']);
+  assert.equal(denied.ok, false); assert.equal(denied.status, 'REJECTED_NOT_OWNER'); assert.equal(harness.log.itemWrites.length, w); assert.deepEqual(spent, ['move']);
 }
-ok('legacy toggleEquip on an ordinary weapon routes through the coordinator (stow = Move; draw = CHOICE_REQUIRED) and a non-GM client writes and spends nothing');
+ok('legacy toggleEquip on an ordinary weapon routes through the coordinator (stow = Move; draw = CHOICE_REQUIRED) and a client that is neither GM nor owner writes and spends nothing');
 
 { // 4. natural / integrated weapons: identity is not certified, the coordinator refuses and writes nothing
   const nat = { id: 'n1', name: 'Claws', type: 'weapon', system: { equipped: false, naturalWeapon: true, ...REC('STOWED', null, []) }, flags: { 'foundryvtt-swse': { isNaturalWeapon: true, alwaysArmed: true, autoEquipped: true } } };
