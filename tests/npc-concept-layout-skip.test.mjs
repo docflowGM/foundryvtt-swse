@@ -86,8 +86,15 @@ assert.match(
   /\{\{#if actorSheetMode\.useVehicleSheet\}\}[\s\S]*?\{\{else if actorSheetMode\.useNpcConceptSheet\}\}[\s\S]*?npc-concept-content\.hbs[\s\S]*?\{\{else\}\}/,
   'character-sheet.hbs must keep the useVehicleSheet/useNpcConceptSheet/else chain mutually exclusive'
 );
+// The Skills tab hands the shared character skills-tab partial its own lightweight view-model under the
+// partial's `conceptLayout` hash name (npcConcept.skillsLayout, built by buildSkillsTab). That one exact
+// binding is not a read of the skipped full layout, so it is the only occurrence allowed.
+const SKILLS_PARTIAL_BINDING = 'conceptLayout=npcConcept.skillsLayout';
+const GEAR_PARTIAL_BINDING = 'conceptLayout=npcConcept.gearLayout';
+assert.equal(npcConceptContent.split(SKILLS_PARTIAL_BINDING).length - 1, 1, 'the skills partial binding must appear exactly once');
+assert.equal(npcConceptContent.split(GEAR_PARTIAL_BINDING).length - 1, 1, 'the gear partial binding must appear exactly once');
 assert.doesNotMatch(
-  npcConceptContent,
+  npcConceptContent.replace(SKILLS_PARTIAL_BINDING, '').replace(GEAR_PARTIAL_BINDING, ''),
   /conceptLayout/,
   'npc-concept-content.hbs must not reference conceptLayout — if it starts to, the skip must be reverted'
 );
