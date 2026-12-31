@@ -80,4 +80,17 @@ await check('A15 wiring: the attack roll settles aid after the dice and before f
   const m = fs.readFileSync(new URL('../scripts/engine/combat/combat-roll-math.js', import.meta.url), 'utf8');
   assert.ok(/aid-another-records\.js/.test(m) && !/aid-another-binding\.js/.test(m), 'math imports only the pure reader');
 });
+await check('A16 multiple ordinary aiders + recipient binding + single use together: three aiders on one recipient give +2 (not +6), only the recipient benefits, each roll consumes exactly one record, and another recipient\'s record is untouched', async () => {
+  const rc = person('rc'), bystander = person('bystander'), a1 = person('a1'), a2 = person('a2'), a3 = person('a3');
+  for (const [who, id] of [[a1, 'm1'], [a2, 'm2'], [a3, 'm3']]) assert.equal((await B.recordAidAnotherAttack({ aider: who, recipient: rc, opponent: orc, roll: rollOf(15, 25), operationId: id })).recorded, true);
+  assert.equal((await B.recordAidAnotherAttack({ aider: a1, recipient: bystander, opponent: orc, roll: rollOf(15, 25), operationId: 'm4' })).recorded, true);
+  assert.equal(delta(rc, orc), 2, 'three ordinary aiders: one +2 per recipient roll'); assert.equal(delta(other, orc), 0, 'unrelated actor gets nothing');
+  const open = (a) => B.readAidRecords(a).filter((r) => r.consumedAt == null).length;
+  for (const remaining of [2, 1, 0]) {
+    assert.equal(delta(rc, orc), 2); const res = bonus(rc, {}, orc);
+    await B.settleAidAnotherForAttack({ actor: rc, target: orc, roll: rollOf(10, 20), attackBonusResolution: res, attackOperationId: `atk-m-${remaining}` });
+    assert.equal(open(rc), remaining, 'exactly one record consumed per roll');
+  }
+  assert.equal(delta(rc, orc), 0, 'all single-use records spent'); assert.equal(open(bystander), 1, 'another recipient\'s record untouched'); assert.equal(delta(bystander, orc), 2);
+});
 console.log(failures ? `\n${failures} FAIL` : '\nall pass'); process.exit(failures ? 1 : 0);
