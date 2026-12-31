@@ -6408,3 +6408,7 @@ Append-only. The original entries above are unchanged. Source: owner message of 
 | FLANK-RQ-002, talent effects that trigger on flanking | A new house rule decides whether Watch Your Back also cancels flanking-triggered talent effects. Default (RAW) is no: Watch Your Back cancels the flanking +2 only. The house rule is not built yet. | Owner ruling | None; needs a house-rule setting through HouseRuleService |
 | FLANK-RQ-003(a), Team Effort | Its "considered flanked" helps the Team Effort user and the protected ally only. | Owner ruling | None; Team Effort stays unactivated |
 | FLANK-RQ-005, Channel Aggression dice | Class level counts Force Adept and Force Disciple levels. Whether the two sum, and the 10d6 cap, are not addressed beyond the printed cap. | Owner ruling | None; Channel Aggression stays player-driven |
+
+## FLANK-RULINGS-2026-12-31 (addendum, 19:30Z): FLANK-RQ-005 follow-up
+
+Append-only. Owner answered the follow-up question: Force Adept levels and Force Disciple levels add together to set Channel Aggression's dice (1d6 per combined level), still capped at 10d6. Source: owner ruling; the printed text says only "class level". Status: ruled. Implementing commit: none (Channel Aggression stays player-driven and unactivated while the talent pause holds).
