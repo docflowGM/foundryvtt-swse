@@ -13,6 +13,8 @@ import { TransactionEngine } from '/systems/foundryvtt-swse/scripts/engine/store
 import * as JobLines from '/systems/foundryvtt-swse/scripts/engine/store/settlement/job-entitlements.js';
 import { settlementChainSettingOn } from '/systems/foundryvtt-swse/scripts/engine/store/settlement/foundry-adapters.js';
 import { StoreAcquisitionService } from '/systems/foundryvtt-swse/scripts/engine/store/acquisition-service.js';
+import { ownershipReplacement } from '/systems/foundryvtt-swse/scripts/engine/store/resale-authority.js';
+import { buildAssetTradeOwnershipUpdate, verifyAssetTradeOwnership } from '/systems/foundryvtt-swse/scripts/engine/assets/asset-trade-ownership.js';
 import { AssetGrantService } from '/systems/foundryvtt-swse/scripts/engine/assets/AssetGrantService.js';
 import { HolonetStorage } from './holonet-storage.js';
 import { HolonetThreadService } from './holonet-thread-service.js';
@@ -6587,7 +6589,9 @@ export class HolonetMessengerService {
       img: data.img,
       system: foundry.utils.deepClone(data.system ?? {}),
       flags: foundry.utils.deepClone(data.flags ?? {}),
-      ownership: foundry.utils.deepClone(data.ownership ?? {}),
+      // Foundry merges `ownership`: a trade that ADDED the buyer must delete that key on rollback, and the transfer marker it wrote must go too (FC-117).
+      ownership: ownershipReplacement(actor.ownership ?? {}, data.ownership ?? {}),
+      ...(actor.flags?.['foundryvtt-swse']?.holonetAssetTransfer && !data.flags?.['foundryvtt-swse']?.holonetAssetTransfer ? { 'flags.foundryvtt-swse.-=holonetAssetTransfer': null } : {}),
       prototypeToken: foundry.utils.deepClone(data.prototypeToken ?? {})
     }, { source, skipValidation: true, rederive: true, suppressAppRefresh: true });
 
@@ -7082,7 +7086,10 @@ export class HolonetMessengerService {
       });
     }
 
-    const ownership = StoreAcquisitionService.buildActorOwnership(targetActor, { includeCurrentGM: true });
+    // FC-117: ownership moves WITH the asset. One ActorEngine write per asset replaces the permission map (Foundry merges a plain assignment, which left the
+    // seller as OWNER) and moves every recorded-owner field. A mismatch after the write throws, so the atomic settlement restores credits and ownership.
+    const buyerOwnership = StoreAcquisitionService.buildActorOwnership(targetActor, { includeCurrentGM: true });
+    const isGmUser = userId => game.users?.get?.(userId)?.isGM === true;
     for (const asset of assets) {
       this._tradeLifecycleLog('debug', 'Updating moved asset ownership metadata.', transfer, {
         phase: 'assets.move.asset-document-update.start',
@@ -7093,20 +7100,12 @@ export class HolonetMessengerService {
         targetActorId: targetActor.id,
         source
       });
-      await asset.update({
-        ownership,
-        'system.ownedByActorId': targetActor.id,
-        'system.ownedByActorName': targetActor.name,
-        [`flags.foundryvtt-swse.holonetAssetTransfer`]: {
-          source,
-          threadId: thread?.id ?? null,
-          transferId: transfer?.id ?? null,
-          fromActorId: sourceActor.id,
-          toActorId: targetActor.id,
-          transferredAt: nowIso(),
-          requesterId
-        }
-      });
+      await ActorEngine.updateActor(asset, buildAssetTradeOwnershipUpdate({
+        asset, sourceActor, targetActor, buyerOwnership, isGmUser,
+        trade: { source, threadId: thread?.id ?? null, transferId: transfer?.id ?? null, transferredAt: nowIso(), requesterId }
+      }), { source: 'HolonetMessengerService.assetTransfer.ownership', skipValidation: true, suppressAppRefresh: true });
+      const problems = verifyAssetTradeOwnership(asset, { sellerId: sourceActor.id, buyerId: targetActor.id, buyerOwnership });
+      if (problems.length) throw new Error(`Ownership of ${asset.name} did not move: ${problems.join('; ')}`);
       this._tradeLifecycleLog('debug', 'Moved asset ownership metadata updated.', transfer, {
         phase: 'assets.move.asset-document-update.complete',
         threadId: thread?.id ?? null,
@@ -7620,7 +7619,24 @@ export class HolonetMessengerService {
     return ok;
   }
 
+  // FC-117: a second accept of the SAME transfer while the first is settling (double click, replay) must not run a second credit + ownership move on this client.
+  static _assetTradesInFlight = new Set();
+
   static async _executeAssetTransfer({ thread, transfer, requesterId = null } = {}) {
+    const flightKey = String(transfer?.id ?? '');
+    if (flightKey && this._assetTradesInFlight.has(flightKey)) {
+      await this._publishSystemMessage(thread, 'Asset transfer is already being settled; nothing was repeated.', { eventType: 'asset-transfer-duplicate', transferId: transfer?.id });
+      return false;
+    }
+    if (flightKey) this._assetTradesInFlight.add(flightKey);
+    try {
+      return await this._executeAssetTransferOnce({ thread, transfer, requesterId });
+    } finally {
+      if (flightKey) this._assetTradesInFlight.delete(flightKey);
+    }
+  }
+
+  static async _executeAssetTransferOnce({ thread, transfer, requesterId = null } = {}) {
     this._tradeLifecycleLog('info', 'Asset transfer execution starting.', transfer, {
       phase: 'asset.execute.start',
       threadId: thread?.id ?? null,
