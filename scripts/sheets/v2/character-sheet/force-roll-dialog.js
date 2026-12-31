@@ -1,4 +1,5 @@
 import { registerUiPort } from '/systems/foundryvtt-swse/scripts/utils/ui-ports.js';
+import { isForceDamagePower, forceDamageKind } from "/systems/foundryvtt-swse/scripts/engine/force/force-damage-offer.js";
 import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
 
 /**
@@ -198,6 +199,22 @@ function targetPanelHtml(power, baseDC) {
     </section>`;
 }
 
+function damagePanelHtml(power) {
+  if (!isForceDamagePower(power)) return '';
+  const hint = forceDamageKind(power) === 'lightning'
+    ? 'Blank = the printed damage for the check result (2d6 / 4d6 / 6d6 / 8d6).'
+    : 'Blank = the printed 4d6 (6d6 with the Force Point option).';
+  return `
+    <section class="swse-roll-config-panel swse-force-damage-panel">
+      <h4>Damage Roll</h4>
+      <div class="swse-roll-config-grid">
+        <label>Damage Formula Override<input type="text" name="damageFormula" value="" placeholder="e.g. 4d6"></label>
+        <label>Damage Modifier<input type="number" name="damageModifier" value="0" step="1"></label>
+      </div>
+      <p class="swse-roll-config-note">${hint} The damage is rolled with the Roll Damage button on the result card, then applied with Apply Damage.</p>
+    </section>`;
+}
+
 function buildTargetOptions(html, power, baseDC) {
   const mode = String(fieldValue(html, 'targetMode') || 'none');
   const tokenId = String(fieldValue(html, 'targetTokenId') || '');
@@ -317,7 +334,8 @@ export async function promptForcePowerRollOptions({ actor, power, sourceElement 
               <label>Target DC<input type="number" name="baseDC" value="${baseDC}" step="1"></label>
             </div>
           </section>
-          ${targetPanelHtml(power, baseDC)}`}
+          ${targetPanelHtml(power, baseDC)}
+          ${damagePanelHtml(power)}`}
           ${negateEnergy ? `
           <section class="swse-roll-config-panel">
             <h4>Roll Inputs</h4>
@@ -391,6 +409,8 @@ export async function promptForcePowerRollOptions({ actor, power, sourceElement 
               take10: false,
               forcePowerMastery: null,
               useForce: fieldValue(html, 'useForce') === true,
+              damageFormula: String(fieldValue(html, 'damageFormula') ?? '').trim(),
+              damageModifier: toNumber(fieldValue(html, 'damageModifier'), 0),
               moveMassiveObject: fieldValue(html, 'moveMassiveObject') === true,
               negateEnergyEligible: negateEnergy ? true : undefined,
               negateEnergyHeal: negateEnergy ? fieldValue(html, 'negateEnergyHeal') === true : false,
