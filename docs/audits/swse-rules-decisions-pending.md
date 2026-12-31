@@ -6396,3 +6396,15 @@ Append-only. The original entries above are unchanged. Source: owner message of 
 | FLANK-RQ-004 (Cantina Brawler) | The +2 applies to unarmed attack and damage rolls while the holder is flanked; not to ordinary held weapons. Printed text states the restriction. The pack benefit text omits it; correcting it is a separate data change and does not activate the talent. | Scum and Villainy p.17 (owner reading of the scanned page; the OCR text file has no usable text for it) | None |
 | Dirty Tactics | The shared resolver may support replacing the flanking bonus (+4 total, never +6). The talent itself (standard action, once per encounter, line of sight, termination) is not activated. | Scum and Villainy p.14 | None |
 | FLANK-RQ-001, FLANK-RQ-005 | Unchanged, `DEFERRED_RULES_REVIEW`. | n/a | n/a |
+
+## FLANK-RULINGS-2026-12-31: owner rulings on FLANK-RQ-001, 002 (talent effects), 003(a) and 005 (recorded 2026-12-31)
+
+Append-only. The original entries above are unchanged. Source: owner message of 2026-12-31 19:28Z, answering the four questions by number. None of these activates a talent; the feat/talent pause stays except Watch Your Back's +2.
+
+| Item | Ruling | Basis | Implementing commit |
+|---|---|---|---|
+| FLANK-RQ-001 (a), who flanks | A foe counts as "flanked" for these talents only when flanked by the attacking character (the talent user), not by anyone. | Owner ruling; the printed text does not say | None; talents stay unactivated |
+| FLANK-RQ-001 (b), (c), ranged and Force attacks | Not answered in this ruling. Stays `DEFERRED_RULES_REVIEW`. | n/a | n/a |
+| FLANK-RQ-002, talent effects that trigger on flanking | A new house rule decides whether Watch Your Back also cancels flanking-triggered talent effects. Default (RAW) is no: Watch Your Back cancels the flanking +2 only. The house rule is not built yet. | Owner ruling | None; needs a house-rule setting through HouseRuleService |
+| FLANK-RQ-003(a), Team Effort | Its "considered flanked" helps the Team Effort user and the protected ally only. | Owner ruling | None; Team Effort stays unactivated |
+| FLANK-RQ-005, Channel Aggression dice | Class level counts Force Adept and Force Disciple levels. Whether the two sum, and the 10d6 cap, are not addressed beyond the printed cap. | Owner ruling | None; Channel Aggression stays player-driven |
