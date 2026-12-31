@@ -274,5 +274,12 @@ export const SETTINGS_DEFAULTS = {
     enableEnhancedPilot: false,
     enableEnhancedCommander: false,
     enableVehicleTurnController: false,
-    initialVehicleAmmunitionIncluded: true
+    initialVehicleAmmunitionIncluded: true,
+
+    // Merged settings (2026-12-31)
+    freeDefaultFeats: [],
+    enhancedStarshipRoles: [],
+    secondWindOptions: [],
+    damageThresholdFormula: 'raw',
+    houseRuleMergeVersion: 0
   };

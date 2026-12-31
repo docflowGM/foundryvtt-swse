@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `b808b3b031636c08d82a1bfa706b050397c1de0ce6251d3e6dcec62207caf054`
-- Tracked files: **9097**; directories: **697**; graph nodes: **8866**; graph edges: **32589**
+- Source tree digest: `b92c41b447747b2a52b665c40d9483b67ce50deb1af9dea334ab2287c7e6784a`
+- Tracked files: **9096**; directories: **697**; graph nodes: **8865**; graph edges: **32589**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,7 +9,7 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2294 |
+| `scripts` | 2293 |
 | `docs` | 1769 |
 | `tests` | 1466 |
 | `data` | 1116 |
@@ -57,7 +57,7 @@
 | abilities-effects | 130 |
 | infrastructure | 120 |
 | assets | 110 |
-| holonet | 99 |
+| holonet | 98 |
 | governance | 93 |
 | compendium-packs | 77 |
 | testing | 77 |
@@ -206,7 +206,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2294)
+scripts/  (2293)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -261,13 +261,13 @@ scripts/  (2294)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (886)
+  engine/  (885)
     HP/  (3)
     abilities/  (37)
     actions/  (6)
     analysis/  (10)
     archetype/  (4)
-    assets/  (2)
+    assets/  (1)
     attack-provenance/  (1)
     capabilities/  (1)
     chargen/  (2)

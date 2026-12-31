@@ -1,7 +1,14 @@
 // scripts/houserules/register-houserule-settings.js
+import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { StatusEffectsMechanics } from "/systems/foundryvtt-swse/scripts/houserules/houserule-status-effects.js";
 import { HOUSERULE_MANIFEST } from "/systems/foundryvtt-swse/scripts/houserules/houserules-manifest.js";
+import {
+  MERGE_MARKER_KEY,
+  SET_MERGE_DEFS,
+  DT_FORMULA_TARGET,
+  DT_FORMULA_CHOICES
+} from "/systems/foundryvtt-swse/scripts/houserules/merged-settings.js";
 
 /**
  * Register all houserule-related Foundry settings.
@@ -137,7 +144,7 @@ export function registerHouseruleSettings() {
     name: 'Store Markup Percent',
     hint: 'Global percentage markup applied to store prices.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Number,
     default: 0
   });
@@ -146,7 +153,7 @@ export function registerHouseruleSettings() {
     name: 'Store Discount Percent',
     hint: 'Maximum global discount percentage used by store pricing.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Number,
     default: 0
   });
@@ -155,7 +162,7 @@ export function registerHouseruleSettings() {
     name: 'Store Approval Threshold',
     hint: 'Purchases at or above this credit amount should be routed to GM approval when approval gates are enabled.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Number,
     default: 5000
   });
@@ -184,7 +191,7 @@ export function registerHouseruleSettings() {
     name: 'Auto-Accept Store Sell-Backs',
     hint: 'Automatically accept player item sale requests using the configured percentage.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: false
   });
@@ -193,7 +200,7 @@ export function registerHouseruleSettings() {
     name: 'Automatic Sale Percentage',
     hint: 'Percentage of base item price paid when sell-backs are auto-accepted.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Number,
     default: 50
   });
@@ -212,7 +219,7 @@ export function registerHouseruleSettings() {
     name: 'Disallow Auto Sell Without Price',
     hint: 'Prevent automatic sell-back when an item has no valid price.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: true
   });
@@ -590,9 +597,9 @@ export function registerHouseruleSettings() {
 
   register('secondWindImproved', {
     name: 'Improved Second Wind',
-    hint: 'Second Wind also moves up the Condition Track.',
+    hint: 'Merged into a combined setting; retained as the legacy copy. Second Wind also moves up the Condition Track.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: false
   });
@@ -613,9 +620,9 @@ export function registerHouseruleSettings() {
 
   register('secondWindWebEnhancement', {
     name: 'Web Enhancement: Second Wind Formula',
-    hint: 'Alternative healing formula: 5 + (CHA Mod) + 1d4 instead of standard 5 + floor(level/4)*5',
+    hint: 'Merged into a combined setting; retained as the legacy copy. Alternative healing formula: 5 + (CHA Mod) + 1d4 instead of standard 5 + floor(level/4)*5',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: false
   });
@@ -827,45 +834,45 @@ export function registerHouseruleSettings() {
 
   register('weaponFinesseDefault', {
     name: 'Default Weapon Finesse',
-    hint: 'All characters automatically gain Weapon Finesse.',
+    hint: 'Merged into a combined setting; retained as the legacy copy. All characters automatically gain Weapon Finesse.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: false
   });
 
   register('pointBlankShotDefault', {
     name: 'Default Point Blank Shot',
-    hint: 'All characters automatically gain Point Blank Shot.',
+    hint: 'Merged into a combined setting; retained as the legacy copy. All characters automatically gain Point Blank Shot.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: false
   });
 
   register('powerAttackDefault', {
     name: 'Default Power Attack',
-    hint: 'All characters automatically gain Power Attack.',
+    hint: 'Merged into a combined setting; retained as the legacy copy. All characters automatically gain Power Attack.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: false
   });
 
   register('preciseShotDefault', {
     name: 'Default Precise Shot',
-    hint: 'All characters automatically gain Precise Shot.',
+    hint: 'Merged into a combined setting; retained as the legacy copy. All characters automatically gain Precise Shot.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: false
   });
 
   register('dodgeDefault', {
     name: 'Default Dodge',
-    hint: 'All characters automatically gain Dodge feat.',
+    hint: 'Merged into a combined setting; retained as the legacy copy. All characters automatically gain Dodge feat.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: false
   });
@@ -1695,18 +1702,18 @@ export function registerHouseruleSettings() {
 
   register('modifyDamageThresholdFormula', {
     name: 'Modify Damage Threshold Formula',
-    hint: 'Override the RAW DT formula (Fortitude Defense) with an enhanced formula that includes heroic level and size modifier. Helps fix high-level fragility.',
+    hint: 'Merged into a combined setting; retained as the legacy copy. Override the RAW DT formula (Fortitude Defense) with an enhanced formula that includes heroic level and size modifier. Helps fix high-level fragility.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: false
   });
 
   register('damageThresholdFormulaType', {
     name: 'Damage Threshold Formula Type',
-    hint: 'Which enhanced DT formula to use. Full Level: DT = Fort + heroicLevel + size. Half Level: DT = Fort + (heroicLevel/2) + size.',
+    hint: 'Merged into a combined setting; retained as the legacy copy. Which enhanced DT formula to use. Full Level: DT = Fort + heroicLevel + size. Half Level: DT = Fort + (heroicLevel/2) + size.',
     scope: 'world',
-    config: true,
+    config: false,
     type: String,
     choices: {
       fullLevel: 'Full Heroic Level',
@@ -1788,36 +1795,36 @@ export function registerHouseruleSettings() {
 
   register('enableEnhancedShields', {
     name: 'Enable Enhanced Shields',
-    hint: 'Directional shield management with four zones (fore/aft/port/starboard). Shield operators can redistribute, focus, and equalize shield points.',
+    hint: 'Merged into a combined setting; retained as the legacy copy. Directional shield management with four zones (fore/aft/port/starboard). Shield operators can redistribute, focus, and equalize shield points.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: false
   });
 
   register('enableEnhancedEngineer', {
     name: 'Enable Enhanced Engineer',
-    hint: 'Power allocation system for vehicles. Engineers distribute a power budget across weapons, shields, and engines with five power levels.',
+    hint: 'Merged into a combined setting; retained as the legacy copy. Power allocation system for vehicles. Engineers distribute a power budget across weapons, shields, and engines with five power levels.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: false
   });
 
   register('enableEnhancedPilot', {
     name: 'Enable Enhanced Pilot',
-    hint: 'Pilot maneuver system including Evasive Action, Attack Run, All-Out Movement, and Trick Maneuver with trade-offs.',
+    hint: 'Merged into a combined setting; retained as the legacy copy. Pilot maneuver system including Evasive Action, Attack Run, All-Out Movement, and Trick Maneuver with trade-offs.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: false
   });
 
   register('enableEnhancedCommander', {
     name: 'Enable Enhanced Commander',
-    hint: 'Commander tactical orders including Coordinate Fire, Inspire Crew, Tactical Advantage, and Battle Analysis.',
+    hint: 'Merged into a combined setting; retained as the legacy copy. Commander tactical orders including Coordinate Fire, Inspire Crew, Tactical Advantage, and Battle Analysis.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: false
   });
@@ -1895,6 +1902,45 @@ export function registerHouseruleSettings() {
     default: false
   });
 
+  /* -------------------------------------------------------------------------- */
+  /*              MERGED SETTINGS (consolidation 2026-12-31; see merged-settings.js) */
+  /* -------------------------------------------------------------------------- */
+
+  // v13 renders a SetField of choices as a multi-select; fall back to a plain Array outside Foundry (tests).
+  const fields = globalThis.foundry?.data?.fields;
+  for (const def of SET_MERGE_DEFS) {
+    const choices = Object.fromEntries(Object.values(def.members).map((m) => [m.id, m.label]));
+    register(def.target, {
+      name: def.name,
+      hint: def.hint,
+      scope: 'world',
+      config: true,
+      type: fields?.SetField && fields?.StringField
+        ? new fields.SetField(new fields.StringField({ choices }), { required: true, initial: [] })
+        : Array,
+      default: []
+    });
+  }
+
+  register(DT_FORMULA_TARGET, {
+    name: 'Damage Threshold Formula',
+    hint: 'Standard uses Fortitude Defense. The enhanced formulas add heroic level (full or half) and size modifier. Replaces Modify Damage Threshold Formula + Formula Type.',
+    scope: 'world',
+    config: true,
+    type: String,
+    choices: { ...DT_FORMULA_CHOICES },
+    default: 'raw'
+  });
+
+  register(MERGE_MARKER_KEY, {
+    name: 'House Rule Merge Version',
+    hint: 'Internal marker: legacy per-key house rules were folded into the merged settings.',
+    scope: 'world',
+    config: false,
+    type: Number,
+    default: 0
+  });
+
   SWSELogger.info('SWSE | Houserule settings registered successfully.');
   SWSELogger.debug('SWSE | Known partial settings: revivifyWindow (no enforcement logic), limitMoveObjectDamage (no force-power hook).');
   SWSELogger.debug('SWSE | Run game.swse.houserules.audit() in the browser console for a full diagnostic.');
@@ -1912,6 +1958,10 @@ export function registerHouseruleSettings() {
  */
 export function registerHouseruleRuntimeHooks() {
   StatusEffectsMechanics.registerRestRemoval();
+  // One-time fold of the legacy per-key rules into the merged settings (GM client only, idempotent).
+  globalThis.Hooks?.once?.('ready', () => {
+    HouseRuleService.migrateMergedSettings().catch((err) => SWSELogger.error('Merged house-rule migration failed', err));
+  });
 }
 
 export function hideNonfunctionalHouseruleSettings(settings = globalThis.game?.settings, ns = 'foundryvtt-swse') {

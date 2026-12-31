@@ -25,6 +25,7 @@ export class GMHouseRulesSurfaceController {
     if (!pageElement) return;
 
     this._wireRuleControls(pageElement, signal);
+    this._wireChoiceSets(pageElement, signal);
 
     pageElement.querySelectorAll('.rule-category, .gm-phase7-rule-category').forEach((category) => {
       category.addEventListener('mouseenter', (event) => {
@@ -93,6 +94,27 @@ export class GMHouseRulesSurfaceController {
       if (control !== source && String(control.dataset.ruleType || '').toLowerCase() === 'number') {
         control.value = source.value;
       }
+    });
+  }
+
+  /** Multi-option settings (merged house rules): one checkbox per option, saved as the list of ticked option ids. */
+  _wireChoiceSets(pageElement, signal) {
+    pageElement.querySelectorAll('[data-rule-choice-set][data-rule-key]').forEach((group) => {
+      group.addEventListener('change', async (event) => {
+        if (!event.target?.matches?.('[data-rule-set-member]')) return;
+        const key = group.dataset.ruleKey;
+        const value = Array.from(group.querySelectorAll('[data-rule-set-member]:checked')).map((el) => el.dataset.ruleSetMember);
+        try {
+          await mutateAndRepaint(this.host, () => HouseRuleService.set(key, value), {
+            reason: 'gm-house-rule-control',
+            surfaceId: 'house-rules'
+          });
+          SWSELogger.info(`[GMDatapad House Rules] Updated ${key} =`, value);
+        } catch (err) {
+          SWSELogger.error(`[GMDatapad House Rules] Failed to update ${key}:`, err);
+          event.target.checked = !event.target.checked;
+        }
+      }, { signal });
     });
   }
 
