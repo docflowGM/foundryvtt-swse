@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `47c9dcb78185be5dec6896ba1cdf4ada55016b54cce00ec0e5a1c505ccaa02f2`
-- Tracked files: **9104**; directories: **698**; graph nodes: **8873**; graph edges: **32620**
+- Source tree digest: `4a37071d8abdfde5f4f47e23f01b5a30f7d6544ee8605e17ea81db109951cad9`
+- Tracked files: **9102**; directories: **697**; graph nodes: **8871**; graph edges: **32615**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,7 +9,7 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2296 |
+| `scripts` | 2294 |
 | `docs` | 1771 |
 | `tests` | 1469 |
 | `data` | 1116 |
@@ -36,7 +36,7 @@
 | feats | 789 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 495 |
+| combat | 493 |
 | droids | 481 |
 | talents | 468 |
 | ui-shell | 456 |
@@ -46,7 +46,7 @@
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
-| actor-core | 230 |
+| actor-core | 229 |
 | galactic-profiles | 212 |
 | store-economy | 208 |
 | documentation | 203 |
@@ -62,7 +62,7 @@
 | compendium-packs | 77 |
 | testing | 77 |
 | data-registries | 75 |
-| houserules | 53 |
+| houserules | 54 |
 | rolls | 49 |
 | migration | 32 |
 | localization | 25 |
@@ -206,7 +206,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2296)
+scripts/  (2294)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -261,10 +261,10 @@ scripts/  (2296)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (887)
+  engine/  (885)
     HP/  (3)
     abilities/  (37)
-    actions/  (8)
+    actions/  (6)
     analysis/  (10)
     archetype/  (4)
     assets/  (1)
