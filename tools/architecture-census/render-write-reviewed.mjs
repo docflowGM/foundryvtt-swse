@@ -18,6 +18,8 @@ export const REVIEWED = Object.freeze({
   [`${sheet}scripts/engine/progression/utils/snapshot-manager.js ActorEngine.updateActor`]: CREDIT,
   [`${sheet}scripts/engine/store/credit-grant-settlement.js ActorEngine.applyMutationPlan`]: CREDIT,
   [`${sheet}scripts/engine/store/credit-settlements.js ActorEngine.applyMutationPlan`]: CREDIT,
+  [`${sheet}scripts/engine/store/transaction-recovery.js ActorEngine.applyMutationPlan`]: CREDIT,
+  [`${sheet}scripts/engine/store/transaction-recovery.js ActorEngine.createEmbeddedDocuments`]: CREDIT,
   [`${sheet}${snapshot}createEmbeddedDocuments`]: CREDIT,
   [`${sheet}${snapshot}deleteEmbeddedDocuments`]: CREDIT,
   [`${sheet}${snapshot}updateActor`]: CREDIT,

@@ -3064,7 +3064,8 @@ const forcePoints = [];
         || button.classList.contains('skill-name-btn');
 
       try {
-        let rollOptions = {};
+        // Every sheet skill roll shows the in-sheet result companion, with or without the pre-roll dialog.
+        let rollOptions = { sourceElement: button, companionSource: button, sheet: this, showRollCompanion: true };
         if (wantsModifierDialog) {
           const skill = this.actor.system.skills?.[skillKey];
           const modResult = await showRollModifiersDialog({

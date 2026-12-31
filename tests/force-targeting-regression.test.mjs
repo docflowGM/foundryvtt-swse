@@ -36,12 +36,14 @@ for (const source of [finalIntegrationSource, healingSource, damageSource]) {
 
 assert.match(finalIntegrationSource, /outcome:\s*['"]manual-adjudication['"]/);
 assert.match(healingSource, /No actor target was selected\. The Use the Force check is valid/);
-assert.match(damageSource, /No actor target was selected\. Damage and target effects were not rolled or applied automatically/);
+// Direct damage no longer auto-rolls inside the activation: it is a Roll Damage step on the card that also works with no actor target.
+assert.match(damageSource, /damage-pending/);
+assert.match(damageSource, /With no actor target the\s*\n?\s*\*? ?card applies to the user's selected tokens/);
 
 // Preserve automated outcomes when an actual actor target is available.
 assert.match(finalIntegrationSource, /applyForceStunPlan\(target, plan\)/);
 assert.match(healingSource, /applyVitalTransfer\(/);
-assert.match(damageSource, /resolveForceLightning\(/);
-assert.match(damageSource, /resolveForceSlam\(/);
+assert.match(damageSource, /rollForceDamageFromCard\(/);
+assert.match(damageSource, /applyProne\(target, power\)/);
 
 console.log('Force targeting regression guards passed.');
