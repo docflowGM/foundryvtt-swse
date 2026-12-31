@@ -90,9 +90,10 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
   const searchEl = $('[data-eqw-search]');
   const rowName = (id) => $(`[data-eqw-row="${CSS.escape(id)}"] strong`)?.childNodes?.[0]?.textContent?.trim() ?? id;
   const catOf = (id) => $(`[data-eqw-row="${CSS.escape(id)}"]`)?.dataset.eqwCat ?? null;
-  // Posture changes run only on a GM client (equipment-state coordinator); other viewers see the outcome but get no control that must fail.
-  const canAct = globalThis.game?.user?.isGM === true;
-  const GM_ONLY = 'Drawing and stowing are carried out by the GM.';
+  // Posture changes run on a GM client or for the authenticated OWNER of the actor (FC-002, equipment-state coordinator); other viewers (observers,
+  // limited) see the outcome but get no control that must fail.
+  const canAct = globalThis.game?.user?.isGM === true || actor.isOwner === true;
+  const GM_ONLY = 'Only the owner of this character or a GM can draw and stow its weapons.';
   if (!canAct) $$('[data-action="toggle-weapon-readiness"], [data-action="draw-and-ignite-lightsaber"]').forEach((b) => { b.disabled = true; b.title = GM_ONLY; });
   const usableSlots = () => $$('[data-eqw-slot]').filter((b) => b.getAttribute('aria-disabled') !== 'true').map((b) => b.dataset.eqwSlot);
   const assess = (itemId, slotId) => assessHand(actor, itemId, slotId, usableSlots().filter((x) => x !== slotId));
@@ -394,7 +395,9 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
   }, { signal });
 
   // ------------------------------------------------------------------ drag an owned weapon onto a hand
-  // The drop only opens the same confirmation the click path uses: it names the action cost, and nothing is drawn until the button is pressed.
+  // A drop draws through the same authority as the Draw button (assessHand -> submitPlacement -> InventoryEngine.requestWeaponPosture): same
+  // action cost, same permissions. One-handed in the dropped hand when the weapon allows it, otherwise two-handed (the other hand is taken
+  // automatically). When no grip is available the confirmation panel opens instead, showing the engine's reasons; nothing is forced.
   let drag = null;
   const clearDrag = () => { drag = null; ws.classList.remove('is-dragging'); $$('[data-eqw-drop]').forEach((b) => { delete b.dataset.eqwDrop; b.classList.remove('is-drop-over'); }); };
   const dropSlot = (event) => { const b = event.target instanceof Element ? event.target.closest('[data-eqw-slot]') : null; return b && b.getAttribute('aria-disabled') !== 'true' ? b : null; };
@@ -426,10 +429,22 @@ export function activateEquipmentWorkspace(sheet, root, { signal } = {}) {
     let data = null; try { data = JSON.parse(event.dataTransfer.getData(EQW_DRAG_TYPE)); } catch (_e) { /* not ours */ }
     clearDrag();
     if (!slot || st.busy || data?.actorId !== actor.id || catOf(data.itemId ?? '') !== 'weapons') return;
-    st.slotId = slot.dataset.eqwSlot; st.tab = 'weapons'; st.focusKey = `[data-eqw-select="${CSS.escape(data.itemId)}"]`;
-    selectItem(data.itemId, { fromSlot: true, assess: false });
-    st.focusPlacement = true;
-    runEligibility();
+    const slotId = slot.dataset.eqwSlot; const itemId = data.itemId;
+    st.slotId = slotId; st.tab = 'weapons'; st.focusKey = `[data-eqw-select="${CSS.escape(itemId)}"]`;
+    const openPanel = () => { selectItem(itemId, { fromSlot: true, assess: false }); st.focusPlacement = true; runEligibility(); };
+    if (!canAct) { openPanel(); return; }
+    (async () => {
+      st.busy = true; apply();
+      let plan = null;
+      try {
+        const results = await assess(itemId, slotId);
+        plan = results.find((r) => r.grip === 'one-handed' && r.verdict === V.AVAILABLE) ?? results.find((r) => r.verdict === V.AVAILABLE) ?? null;
+      } catch (_e) { plan = null; }
+      if (!plan) { st.busy = false; openPanel(); return; }
+      let result; try { result = await submitPlacement(actor, itemId, plan.appendageIds, plan.grip); } catch (err) { result = { ok: false, message: String(err?.message ?? err) }; }
+      st.itemId = itemId;
+      await afterAuthoritative(result?.ok === true, itemId, result);
+    })();
   }, { signal });
 
   ws.addEventListener('error', (event) => { if (event.target instanceof HTMLImageElement && event.target.matches('[data-eqw-img]')) markBrokenArt(event.target); }, { capture: true, signal });

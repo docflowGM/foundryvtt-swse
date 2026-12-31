@@ -132,7 +132,7 @@ export function buildEquipmentWorkspace(actor, { groups = [], attackViews = new 
       : { tone: 'conflict', text: 'This character\'s weapons are unavailable until the GM resolves a problem with the equipment history.' });
     if (state.conflicts?.length) notices.push({ tone: 'conflict', text: 'Two items claim the same hand or appendage. Nothing was moved automatically; stow one of them.' });
   }
-  if (!isGM) notices.push({ tone: 'info', text: 'Draw and stow are carried out by the equipment authority on a GM client. From a player client the request is refused and nothing changes.' });
+  if (!isGM && actor?.isOwner !== true) notices.push({ tone: 'info', text: 'Only the owner of this character or a GM can draw and stow its weapons. From any other client the request is refused and nothing changes.' });
 
   // ---- items ----
   const items = rows.map((row) => {
