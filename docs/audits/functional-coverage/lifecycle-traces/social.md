@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | A second click did nothing more |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 38 test files run its authority, 6 only read its source |
+| Evidence | Level 3, INTEGRATION. 39 test files run its authority, 6 only read its source |
 | Still open | Player to GM impossible. Accepting with no GM connected is silently lost. The ship list in the offer form is empty today. The seller keeps control of a traded ship. |
 | Findings | FC-026, FC-044, FC-097, FC-117 |
 

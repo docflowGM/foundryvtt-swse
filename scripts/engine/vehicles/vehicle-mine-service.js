@@ -24,6 +24,7 @@ import { VehicleAmmunitionService } from "/systems/foundryvtt-swse/scripts/engin
 import { resolveEncounterScale, ENCOUNTER_SCALE } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-encounter-scale.js";
 import { resolveVehicleCrewActor } from "/systems/foundryvtt-swse/scripts/engine/crew/vehicle-crew-actor-authority.js";
 import { resolveOperatorPayer } from "/systems/foundryvtt-swse/scripts/engine/vehicles/vehicle-fire-mode-service.js";
+import { isDamageRefused } from "/systems/foundryvtt-swse/scripts/utils/damage-refusal.js";
 
 const refuse = (reason, extra = {}) => ({ ok: false, reason, ...extra });
 const isGM = user => user?.isGM === true;
@@ -120,9 +121,9 @@ export async function detonate({ scene, mineId, user = globalThis.game?.user ?? 
     const packet = finalizeDamagePacketForTarget(buildDamagePacket({ attacker: null, target, weapon: null, amount, options: { damageType: null, hit: out.hit === true }, workflowContext }), target);
     const options = buildDamageApplyOptions(packet);
     const applied = packet.amount > 0 ? await ActorEngine.applyDamage(target, { amount: packet.amount, type: options.damageType, source: `Space mine (${mine.type})`, sourceActor: null, options }) : null;
-    results.push({ targetId: target.id, attackTotal: atk.total, hit: out.hit === true, amount: packet.amount, damageToHP: applied?.resolution?.damageToHP ?? 0 });
+    results.push({ targetId: target.id, attackTotal: atk.total, hit: out.hit === true, amount: packet.amount, damageToHP: isDamageRefused(applied) ? 0 : (applied?.resolution?.damageToHP ?? 0), refused: isDamageRefused(applied) });
   }
-  return { ok: true, mine, results, paidBy };
+  return { ok: true, mine, results, refusedCount: results.filter(r => r.refused).length, paidBy };
 }
 
 /** Add (or refresh) the pending-entry record of a ship that is about to enter a mine's square. Under the scene lock; one record per ship. */

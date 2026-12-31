@@ -100,6 +100,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 2 test files run its authority, 9 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 3 test files run its authority, 9 only read its source |
 | Still open | No receipt appears for a credit grant (FC-020). |
 | Findings | none |

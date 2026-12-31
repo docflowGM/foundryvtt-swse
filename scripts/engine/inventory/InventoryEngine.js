@@ -12,6 +12,8 @@ import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-e
 import { LightsaberLightSync } from "/systems/foundryvtt-swse/scripts/utils/lightsaber-light-sync.js";
 import { WeaponVisualProfileResolver } from "/systems/foundryvtt-swse/scripts/engine/visuals/weapon-visual-profile-resolver.js";
 import { isEnergyShieldItem, isArmorItemEquipped, resolveArmorData } from "/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js";
+import { isPersonalShieldActive, getShieldActivationMarker, isEncounterMarkerOpen, currentEncounterKey, SHIELD_ACTIVATION_FLAG, NARRATIVE_ENCOUNTER_KEY } from "/systems/foundryvtt-swse/scripts/engine/effects/armor-usage-resolver.js";
+import { reconcilePersonalShieldOperation } from "/systems/foundryvtt-swse/scripts/items/personal-shield-reconciliation.js";
 import { isItemActivated } from "/systems/foundryvtt-swse/scripts/engine/inventory/item-activation-state.js";
 import { resolveActionCost } from "/systems/foundryvtt-swse/scripts/engine/feats/action-speed-runtime-patches.js";
 import { ActionEconomyConsumption } from "/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-consumption.js";
@@ -85,6 +87,17 @@ function isEnergyShield(item) {
   return isEnergyShieldItem(item);
 }
 
+
+async function defaultChooseShieldClass(item, shieldRating) {
+  const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
+  if (!DialogV2?.prompt) return null;
+  return DialogV2.prompt({
+    window: { title: "Choose Shield Class" },
+    content: `<p>Shield Rating ${shieldRating} matches no published class (5-10 light, 15-20 medium, 25+ heavy). Choose the class this shield uses; it is recorded as a GM determination.</p><select name="cls"><option value="light">Light</option><option value="medium">Medium</option><option value="heavy">Heavy</option></select>`,
+    ok: { label: "Record class", callback: (_e, button) => button.form.elements.cls.value },
+    rejectClose: false,
+  });
+}
 
 export class InventoryEngine {
   /**
@@ -170,7 +183,31 @@ export class InventoryEngine {
   static async toggleActivated(actor, itemId, options = {}) {
     const item = actor?.items?.get?.(itemId);
     if (!item) return { ok: false, reason: "missing-item" };
-    return this.setActivated(actor, itemId, !isItemActivated(item), options);
+    const active = isEnergyShield(item) ? isPersonalShieldActive(item) : isItemActivated(item);
+    return this.setActivated(actor, itemId, !active, options);
+  }
+
+  /**
+   * FC-083 (SH-4): record the GM's class for a shield whose Shield Rating matches no published class (5-10 light, 15-20 medium, 25+ heavy).
+   * GM only (authority read from game.user here, never from a caller flag). Stored as a custom determination with the acting GM and time,
+   * never as a printed class. A shield with a published class is not overridden.
+   */
+  static async setShieldClass(actor, itemId, shieldClass, { deps = {} } = {}) {
+    const item = actor?.items?.get?.(itemId);
+    if (!actor || !item) return { ok: false, reason: "missing-item" };
+    if (!game?.user?.isGM) return { ok: false, reason: "gm-only" };
+    const cls = String(shieldClass || "").toLowerCase();
+    if (!["light", "medium", "heavy"].includes(cls)) return { ok: false, reason: "invalid-class" };
+    if (!isEnergyShield(item)) return { ok: false, reason: "not-a-shield" };
+    const data = resolveArmorData(item);
+    if (data.classSource === "published-band") return { ok: false, reason: "published-class" };
+    // The determination is recorded SEPARATELY from the item's own data (class and rating are never rewritten), with the stated and published
+    // classes for audit, and is bound to the Shield Rating it was made for.
+    await ActorEngine.updateOwnedItems(actor, [{
+      _id: itemId,
+      "flags.foundryvtt-swse.shieldClassDetermination": { class: cls, source: "gm-override", gmUserId: game.user.id, gmName: game.user.name ?? "", at: Date.now(), shieldRating: data.shieldRating, statedClass: data.statedClass ?? String(item.system?.armorProficiencyRequired || ""), publishedClass: data.publishedClass ?? "" }
+    }], { source: "InventoryEngine.setShieldClass" });
+    return { ok: true, class: cls };
   }
 
   /**
@@ -181,7 +218,10 @@ export class InventoryEngine {
     const item = actor?.items?.get?.(itemId);
     if (!actor || !item) return { ok: false, reason: "missing-item" };
     const next = activated === true;
-    if (isItemActivated(item) === next) return { ok: true, changed: false, activated: next };
+    const shieldItem = isEnergyShield(item);
+    // FC-083: an energy shield whose encounter has ended reads as inactive even if its stored flag is stale.
+    const currentlyActive = shieldItem ? isPersonalShieldActive(item) : isItemActivated(item);
+    if (currentlyActive === next) return { ok: true, changed: false, activated: next };
 
     const update = { _id: itemId, "system.activated": next };
     // isItemActivated() also reads legacy system.active; mirror it so a deactivated item cannot still read as active.
@@ -191,6 +231,33 @@ export class InventoryEngine {
 
     if (next && visualProfile.isLightsaber && !(await this.isWeaponDrawn(actor, item, { deps }))) return { ok: false, reason: "draw-before-activating" };
     if (next && shield && !isArmorItemEquipped(item)) return { ok: false, reason: "equip-before-activating" };
+    // FC-083 (SH-4): a nonstandard Shield Rating gets no inferred class. Activation is refused, before any swift action or charge is spent,
+    // until a GM records the class (custom determination, separate from a printed class). A GM activating is asked to choose it here.
+    if (next && shield && ['unestablished', 'conflict'].includes(resolveArmorData(item).classSource)) {
+      const sr = resolveArmorData(item).shieldRating;
+      let chosen = null;
+      if (game?.user?.isGM) {
+        const choose = deps.chooseShieldClass ?? defaultChooseShieldClass;
+        const cls = await choose(item, sr);
+        if (cls) chosen = await this.setShieldClass(actor, itemId, cls, { deps });
+      }
+      if (!chosen?.ok) {
+        ui?.notifications?.warn?.(`${item.name}: Shield Rating ${sr} has no resolved class (published: SR 5-10 light, 15-20 medium, 25+ heavy; a nonstandard rating, or a stated class that contradicts its rating, needs a GM determination). A GM must choose its class before it can be activated.`);
+        return { ok: false, reason: "shield-class-unresolved" };
+      }
+      return this.setActivated(actor, itemId, activated, { free, deps });
+    }
+    // FC-083 (SH-5): once per encounter. Deactivating and re-activating does not bypass it; an encounter that began as a narrative encounter
+    // stays the same encounter when initiative starts. No fixed duration timer: only an encounter end (combat deleted, or a GM ending the
+    // narrative encounter) clears the marker.
+    if (next && shield) {
+      const marker = getShieldActivationMarker(item);
+      if (marker && isEncounterMarkerOpen(marker)) {
+        ui?.notifications?.warn?.(`${item.name} was already activated this encounter; it can be activated once per encounter.`);
+        return { ok: false, reason: "already-activated-this-encounter" };
+      }
+      update[`flags.foundryvtt-swse.${SHIELD_ACTIVATION_FLAG}`] = { encounterKey: currentEncounterKey(), activatedAt: Date.now() };
+    }
 
     if (visualProfile.isLightsaber && next) {
       update["flags.foundryvtt-swse.emitLight"] = true;
@@ -232,6 +299,34 @@ export class InventoryEngine {
 
     if (visualProfile.isLightsaber) await LightsaberLightSync.syncActorTokenLight(actor, item);
     return { ok: true, changed: true, activated: next };
+  }
+
+  /** FC-083 (SH-7): GM reconciliation of an interrupted HP + item-SR operation (see personal-shield-reconciliation.js). */
+  static async reconcileShieldOperation(actor, options = {}) {
+    return reconcilePersonalShieldOperation(actor, options);
+  }
+
+  /**
+   * FC-083 (SH-5): end an encounter for personal energy shields. Clears active state (and the once-per-encounter marker) of shields
+   * activated in that encounter; charges are NOT replenished. `combatId` ends that combat's shields; omit it to end the GM-defined
+   * narrative encounter. Mutation goes through ActorEngine only.
+   */
+  static async endEncounter({ combatId = null, actors = null } = {}) {
+    const key = combatId ? `combat:${combatId}` : NARRATIVE_ENCOUNTER_KEY;
+    const list = Array.from(actors ?? globalThis.game?.actors ?? []);
+    const ended = [];
+    for (const actor of list) {
+      const updates = [];
+      for (const item of actor?.items ?? []) {
+        if (!isEnergyShield(item)) continue;
+        if (getShieldActivationMarker(item)?.encounterKey !== key) continue;
+        updates.push({ _id: item.id ?? item._id, "system.activated": false, "system.currentSR": 0, [`flags.foundryvtt-swse.-=${SHIELD_ACTIVATION_FLAG}`]: null });
+      }
+      if (!updates.length) continue;
+      await ActorEngine.updateOwnedItems(actor, updates, { source: "InventoryEngine.endEncounter" });
+      ended.push({ actorId: actor.id, itemIds: updates.map((u) => u._id) });
+    }
+    return { ok: true, encounterKey: key, ended };
   }
 
   /**

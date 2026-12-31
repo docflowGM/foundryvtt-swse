@@ -269,6 +269,12 @@ export class RecurringDamageEngine {
         targetTempHP: true,
         skipDamageTimingRiders: true
       });
+      if (result?.adjudicationRequired === true) {
+        // Owner correction 2026-12-30 (AMEND-28): refused damage settles nothing: the instance is neither consumed nor announced as ticked.
+        remaining.push(instance);
+        results.push({ instance, roll, result });
+        continue;
+      }
       await this._postRecurringChat(actor, instance, "ticked", roll);
 
       const leftRaw = instance.remainingTriggers;

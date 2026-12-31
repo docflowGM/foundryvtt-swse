@@ -77,6 +77,9 @@ export class VehicleCollisions {
       skipDamageTimingRiders: true
     });
 
+    /* Owner correction 2026-12-30 (AMEND-28): refused / adjudication-required damage settles nothing: no threshold, CT shift or subsystem escalation. */
+    if (damageResult?.adjudicationRequired === true || damageResult?.success === false) { return damageResult; }
+
     /* CHECK THRESHOLD */
     const thresholdResult = ThresholdEngine.evaluateThreshold({
       target,

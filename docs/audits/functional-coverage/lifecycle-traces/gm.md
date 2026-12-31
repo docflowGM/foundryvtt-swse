@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 4 test files run its authority, 0 only read its source |
+| Evidence | Level 3, INTEGRATION. 5 test files run its authority, 0 only read its source |
 | Still open | Rests recover nobody by default. |
 | Findings | FC-045 |
 
