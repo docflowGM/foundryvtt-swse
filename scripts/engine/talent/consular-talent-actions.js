@@ -32,6 +32,25 @@ export function useTheForcePenaltyEffect(name, flags = {}) {
   };
 }
 
+/**
+ * Battle Meditation (Core Rulebook p.40): +1 insight bonus on attack rolls (+2 with Jedi Battle Commander); Improved Battle Meditation
+ * (Jedi Academy Training Manual): enemies in the radius take -1 on attack rolls. These effects used to carry only the flags
+ * `insightAttackBonus`/`attackPenalty`, which nothing reads, so activation posted a card but changed no attack roll. They now carry an
+ * EffectIntent that ModifierEngine collects into the attack ledger (insight bonuses keep the largest). The 6/12-square range and the
+ * "source must remain conscious" condition are table-adjudicated and stay noted in the flags, not coded.
+ */
+export function battleMeditationEffectData(name, flags, { penalty = false, amount = 1 } = {}) {
+  return {
+    name,
+    icon: penalty ? 'icons/svg/downgrade.svg' : 'icons/svg/aura.svg',
+    changes: [],
+    disabled: false,
+    duration: { rounds: 999 },
+    flags: { [NS]: { ...flags, effectIntent: { category: 'attack', target: 'all', operation: penalty ? 'decrease' : 'increase', amount,
+      bonusType: penalty ? 'penalty' : 'insight', application: 'always', scope: 'self', duration: 'encounter', transfer: true } } }
+  };
+}
+
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -824,27 +843,17 @@ export class ConsularTalentActions {
       const allies = tokenOptions(actor, { relation: 'ally', maxSquares: range });
       const enemies = useImproved ? tokenOptions(actor, { relation: 'enemy', maxSquares: range }) : [];
       const affectedAllies = [actor.name];
-      await createEffectOnActor(actor, {
-        name: 'Battle Meditation',
-        icon: 'icons/svg/aura.svg',
-        changes: [],
-        disabled: false,
-        duration: { rounds: 999 },
-        flags: { 'foundryvtt-swse': { talentName: 'Battle Meditation', sourceActorId: actor.id, insightAttackBonus: attackBonus, rangeSquares: range, mindAffecting: true, starshipScaleGunners: true, manualAttackAdjustment: true, expires: 'encounter' } }
-      }, { source: 'battle-meditation' });
+      await createEffectOnActor(actor, battleMeditationEffectData('Battle Meditation',
+        { talentName: 'Battle Meditation', sourceActorId: actor.id, insightAttackBonus: attackBonus, rangeSquares: range, mindAffecting: true, starshipScaleGunners: true, manualAttackAdjustment: true, expires: 'encounter' },
+        { amount: attackBonus }), { source: 'battle-meditation' });
       for (const row of allies) {
         const token = canvas?.tokens?.get?.(row.id);
         const allyActor = token?.actor ?? null;
         if (!allyActor) continue;
         affectedAllies.push(allyActor.name);
-        await createEffectOnActor(allyActor, {
-          name: 'Battle Meditation (' + actor.name + ')',
-          icon: 'icons/svg/aura.svg',
-          changes: [],
-          disabled: false,
-          duration: { rounds: 999 },
-          flags: { 'foundryvtt-swse': { talentName: 'Battle Meditation', sourceActorId: actor.id, insightAttackBonus: attackBonus, rangeSquares: range, mindAffecting: true, starshipScaleGunners: true, manualAttackAdjustment: true, expires: 'encounter', note: 'Retain the bonus only while within the Battle Meditation radius and while the source is conscious/alive.' } }
-        }, { source: 'battle-meditation' });
+        await createEffectOnActor(allyActor, battleMeditationEffectData('Battle Meditation (' + actor.name + ')',
+          { talentName: 'Battle Meditation', sourceActorId: actor.id, insightAttackBonus: attackBonus, rangeSquares: range, mindAffecting: true, starshipScaleGunners: true, manualAttackAdjustment: true, expires: 'encounter', note: 'Retain the bonus only while within the Battle Meditation radius and while the source is conscious/alive.' },
+          { amount: attackBonus }), { source: 'battle-meditation' });
       }
       const affectedEnemies = [];
       for (const row of enemies) {
@@ -852,14 +861,9 @@ export class ConsularTalentActions {
         const enemyActor = token?.actor ?? null;
         if (!enemyActor) continue;
         affectedEnemies.push(enemyActor.name);
-        await createEffectOnActor(enemyActor, {
-          name: 'Improved Battle Meditation Penalty (' + actor.name + ')',
-          icon: 'icons/svg/downgrade.svg',
-          changes: [],
-          disabled: false,
-          duration: { rounds: 999 },
-          flags: { 'foundryvtt-swse': { talentName: 'Improved Battle Meditation', sourceActorId: actor.id, attackPenalty: -1, rangeSquares: range, mindAffecting: true, manualAttackAdjustment: true, expires: 'encounter', note: 'Opponent suffers -1 attack while within the Battle Meditation radius.' } }
-        }, { source: 'improved-battle-meditation' });
+        await createEffectOnActor(enemyActor, battleMeditationEffectData('Improved Battle Meditation Penalty (' + actor.name + ')',
+          { talentName: 'Improved Battle Meditation', sourceActorId: actor.id, attackPenalty: -1, rangeSquares: range, mindAffecting: true, manualAttackAdjustment: true, expires: 'encounter', note: 'Opponent suffers -1 attack while within the Battle Meditation radius.' },
+          { penalty: true, amount: 1 }), { source: 'improved-battle-meditation' });
       }
       const improvedLine = useImproved
         ? '<p><strong>Improved effect:</strong> enemies within ' + range + ' squares suffer a -1 penalty on attack rolls while in the radius.' + (affectedEnemies.length ? ' Current enemies tagged: ' + esc(affectedEnemies.join(', ')) + '.' : '') + '</p>'
