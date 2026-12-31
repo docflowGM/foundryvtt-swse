@@ -1,72 +1,61 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `a0bb5f9a0b9fc161…` → `1711941e025f5500…`
+Previous source tree `1711941e025f5500…` → `1169de08ba62db78…`
 
 | Change | Count |
 |---|---:|
-| Files added | 10 |
+| Files added | 1 |
 | Files removed | 0 |
-| Files modified | 10 |
+| Files modified | 26 |
 | Possible moves (identical content) | 0 |
-| Directories added / removed | 1 / 0 |
-| Dependency edges added / removed | 21 / 0 |
-| Doctor findings new / resolved | 1 / 0 |
+| Directories added / removed | 0 / 0 |
+| Dependency edges added / removed | 5 / 3 |
+| Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `docs/audits/post-1294/alpha-install-and-fingerprint-2026-12-30.md`
-- `docs/audits/post-1294/alpha-readiness-146-status-2026-12-30.md`
-- `docs/audits/post-1294/alpha-release-5.0.1-plan-2026-12-30.md`
-- `docs/audits/post-1294/alpha-release-5.0.1-system-json.patch`
-- `docs/audits/post-1294/alpha-release-asset-upload-checklist.md`
-- `docs/audits/post-1294/alpha-smoke-test-5.0.1-2026-12-30.md`
-- `scripts/engine/store/requests/gm-request-route.js`
-- `tests/athletics-consolidated-display-total.test.mjs`
-- `tests/fc025-gm-request-adapters.test.mjs`
-- `tests/fc025-gm-request-route.test.mjs`
+- `scripts/ui/shell/store-rail-splitter.js`
 
 ## Files modified
 
+- `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
+- `docs/audits/functional-coverage/functional-registry.json`
+- `docs/audits/h1-module-disposition-review.md`
 - `docs/audits/skill-check-caller-census.md`
-- `scripts/apps/progression-framework/steps/near-human-builder.js`
-- `scripts/apps/progression-framework/steps/species-step.js`
+- `scripts/apps/store/store-glyph-map.js`
+- `scripts/apps/store/store-main.js`
+- `scripts/dev/sheet-action-registry.mjs`
+- `scripts/engine/execution/rules/rule-definitions.js`
+- `scripts/engine/execution/rules/rule-enum.js`
+- `scripts/engine/store/store-taxonomy.js`
 - `scripts/sheets/v2/character-like-sheet.js`
-- `scripts/utils/skill-normalization.js`
-- `styles/progression-framework/steps/near-human-builder.css`
-- `styles/sheets/v2-concept-sheet.css`
-- `templates/apps/progression-framework/steps/near-human-work-surface.hbs`
-- `tests/wp34a-near-human-portrait.test.mjs`
-
-## Directories added
-
-- `scripts/engine/store/requests/`
+- `scripts/sheets/v2/character-sheet/concept-context.js`
+- `scripts/sheets/v2/npc-actor-sheet.js`
+- `scripts/sheets/v2/npc/follower-sheet-parity.js`
+- `scripts/ui/shell/StoreSurfaceController.js`
+- `scripts/ui/shell/StoreSurfaceService.js`
+- `styles/system/store-surface.css`
+- `templates/actors/npc/v2/partials/npc-concept-content.hbs`
+- `templates/shell/partials/surface-store.hbs`
+- `tests/equipment-actor-parity.test.mjs`
+- `tests/equipment-follower-capability-parity.test.mjs`
+- `tests/npc-concept-layout-skip.test.mjs`
+- `tests/store-launcher-routing-wp32.test.mjs`
+- `tests/store-v2-s1-catalog.test.mjs`
+- `tools/functional-coverage/catalog.mjs`
 
 ## Dependency edges added
 
-- `docs/audits/post-1294/alpha-install-and-fingerprint-2026-12-30.md -> docs/INSTALL_AND_UPDATE.md [source-string-reference]`
-- `docs/audits/post-1294/alpha-install-and-fingerprint-2026-12-30.md -> packs/beasts.db [source-string-reference]`
-- `docs/audits/post-1294/alpha-readiness-146-status-2026-12-30.md -> docs/audits/post-1294/droid-size-followup-fc028-fc144.md [source-string-reference]`
-- `scripts/engine/store/requests/gm-request-route.js -> scripts/engine/equipment/intent-fingerprint.js [import:static]`
-- `scripts/sheets/v2/character-like-sheet.js -> scripts/utils/skill-normalization.js [import:static]`
-- `tests/athletics-consolidated-display-total.test.mjs -> scripts/utils/skill-normalization.js [import:dynamic]`
-- `tests/athletics-consolidated-display-total.test.mjs -> scripts/utils/skill-normalization.js [test-import]`
-- `tests/athletics-consolidated-display-total.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/athletics-consolidated-display-total.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/athletics-consolidated-display-total.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/athletics-consolidated-display-total.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/fc025-gm-request-adapters.test.mjs -> scripts/engine/store/requests/gm-request-route.js [import:dynamic]`
-- `tests/fc025-gm-request-adapters.test.mjs -> scripts/engine/store/requests/gm-request-route.js [test-import]`
-- `tests/fc025-gm-request-adapters.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/fc025-gm-request-adapters.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/fc025-gm-request-route.test.mjs -> scripts/engine/equipment/equipment-player-request-route.js [import:dynamic]`
-- `tests/fc025-gm-request-route.test.mjs -> scripts/engine/equipment/equipment-player-request-route.js [test-import]`
-- `tests/fc025-gm-request-route.test.mjs -> scripts/engine/store/requests/gm-request-route.js [import:dynamic]`
-- `tests/fc025-gm-request-route.test.mjs -> scripts/engine/store/requests/gm-request-route.js [test-import]`
-- `tests/fc025-gm-request-route.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/fc025-gm-request-route.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
+- `scripts/sheets/v2/npc-actor-sheet.js -> scripts/engine/encumbrance/EncumbranceEngine.js [import:static]`
+- `scripts/ui/shell/StoreSurfaceController.js -> scripts/ui/shell/store-rail-splitter.js [import:static]`
+- `templates/actors/npc/v2/partials/npc-concept-content.hbs -> templates/actors/character/v2-concept/partials/tabs/gear-tab.hbs [source-string-reference]`
+- `templates/actors/npc/v2/partials/npc-concept-content.hbs -> templates/actors/character/v2-concept/partials/tabs/skills-tab.hbs [source-string-reference]`
+- `templates/shell/partials/surface-store.hbs -> scripts/ui/shell/StoreSurfaceController.js [ui-action-candidate:action:set-view-mode]`
 
-## New Doctor findings
+## Dependency edges removed
 
-- `ORPHAN_CANDIDATE scripts/engine/store/requests/gm-request-route.js`
+- `templates/actors/npc/v2/partials/npc-concept-content.hbs -> scripts/sheets/v2/character-like-sheet.js [ui-action-candidate:action:roll-skill]`
+- `templates/actors/npc/v2/partials/npc-concept-content.hbs -> scripts/sheets/v2/npc-actor-sheet.js [ui-action-candidate:action:roll-skill]`
+- `templates/actors/npc/v2/partials/npc-concept-content.hbs -> templates/actors/character/v2-concept/partials/panels/equipment-workspace.hbs [source-string-reference]`
 
