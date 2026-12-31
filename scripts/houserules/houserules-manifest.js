@@ -482,7 +482,8 @@ export const HOUSERULE_MANIFEST = [
     status: 'wired',
     tags: ['house-rule', 'automation'],
     presetVisible: true,
-    config: true
+    config: false,
+    mergedInto: 'secondWindOptions'
   },
   {
     key: 'secondWindRecovery',
@@ -512,7 +513,8 @@ export const HOUSERULE_MANIFEST = [
     status: 'wired',
     tags: ['house-rule'],
     presetVisible: true,
-    config: true
+    config: false,
+    mergedInto: 'secondWindOptions'
   },
 
   // ─── SKILLS & FEATS ─────────────────────────────────────────────────────────
@@ -800,7 +802,8 @@ export const HOUSERULE_MANIFEST = [
     status: 'wired',
     tags: ['house-rule', 'automation'],
     presetVisible: false,
-    config: true
+    config: false,
+    mergedInto: 'freeDefaultFeats'
   },
   {
     key: 'pointBlankShotDefault',
@@ -813,7 +816,8 @@ export const HOUSERULE_MANIFEST = [
     status: 'wired',
     tags: ['house-rule', 'automation'],
     presetVisible: false,
-    config: true
+    config: false,
+    mergedInto: 'freeDefaultFeats'
   },
   {
     key: 'powerAttackDefault',
@@ -826,7 +830,8 @@ export const HOUSERULE_MANIFEST = [
     status: 'wired',
     tags: ['house-rule', 'automation'],
     presetVisible: false,
-    config: true
+    config: false,
+    mergedInto: 'freeDefaultFeats'
   },
   {
     key: 'preciseShotDefault',
@@ -839,7 +844,8 @@ export const HOUSERULE_MANIFEST = [
     status: 'wired',
     tags: ['house-rule', 'automation'],
     presetVisible: false,
-    config: true
+    config: false,
+    mergedInto: 'freeDefaultFeats'
   },
   {
     key: 'dodgeDefault',
@@ -852,7 +858,8 @@ export const HOUSERULE_MANIFEST = [
     status: 'wired',
     tags: ['house-rule', 'automation'],
     presetVisible: false,
-    config: true
+    config: false,
+    mergedInto: 'freeDefaultFeats'
   },
 
   // ─── TALENTS ────────────────────────────────────────────────────────────────
@@ -1949,7 +1956,8 @@ export const HOUSERULE_MANIFEST = [
     status: 'wired',
     tags: ['house-rule', 'automation'],
     presetVisible: false,
-    config: true
+    config: false,
+    mergedInto: 'damageThresholdFormula'
   },
   {
     key: 'damageThresholdFormulaType',
@@ -1965,7 +1973,8 @@ export const HOUSERULE_MANIFEST = [
     status: 'wired',
     tags: ['automation'],
     presetVisible: false,
-    config: true
+    config: false,
+    mergedInto: 'damageThresholdFormula'
   },
 
   // ─── FORCE / VEHICLE SPECIALS ────────────────────────────────────────────────
@@ -2075,7 +2084,8 @@ export const HOUSERULE_MANIFEST = [
     status: 'wired',
     tags: ['house-rule', 'automation', 'experimental'],
     presetVisible: true,
-    config: true
+    config: false,
+    mergedInto: 'enhancedStarshipRoles'
   },
   {
     key: 'enableEnhancedEngineer',
@@ -2088,7 +2098,8 @@ export const HOUSERULE_MANIFEST = [
     status: 'wired',
     tags: ['house-rule', 'automation', 'experimental'],
     presetVisible: true,
-    config: true
+    config: false,
+    mergedInto: 'enhancedStarshipRoles'
   },
   {
     key: 'enableEnhancedPilot',
@@ -2101,7 +2112,8 @@ export const HOUSERULE_MANIFEST = [
     status: 'wired',
     tags: ['house-rule', 'automation', 'experimental'],
     presetVisible: true,
-    config: true
+    config: false,
+    mergedInto: 'enhancedStarshipRoles'
   },
   {
     key: 'enableEnhancedCommander',
@@ -2114,6 +2126,67 @@ export const HOUSERULE_MANIFEST = [
     status: 'wired',
     tags: ['house-rule', 'automation', 'experimental'],
     presetVisible: true,
+    config: false,
+    mergedInto: 'enhancedStarshipRoles'
+  },
+  // ─── MERGED SETTINGS (consolidation 2026-12-31; legacy keys above stay as hidden saved-value copies) ──────
+  {
+    key: 'freeDefaultFeats',
+    name: 'Free Feats for Everyone',
+    category: 'combat',
+    description: 'Feats every character automatically gains (house rule). Merges the five Default Feat toggles.',
+    type: 'array',
+    choices: null,
+    setChoices: { weaponFinesse: 'Weapon Finesse', pointBlankShot: 'Point Blank Shot', powerAttack: 'Power Attack', preciseShot: 'Precise Shot', dodge: 'Dodge' },
+    default: [],
+    status: 'wired',
+    tags: ['house-rule', 'automation'],
+    presetVisible: false,
+    config: true
+  },
+  {
+    key: 'enhancedStarshipRoles',
+    name: 'Enhanced Starship Roles',
+    category: 'vehicles',
+    description: 'Enhanced crew-role rules for starship combat. Merges the Enhanced Commander / Engineer / Pilot / Shields toggles.',
+    type: 'array',
+    choices: null,
+    setChoices: { commander: 'Enhanced Commander', engineer: 'Enhanced Engineer', pilot: 'Enhanced Pilot', shields: 'Enhanced Shields' },
+    default: [],
+    status: 'wired',
+    tags: ['house-rule', 'automation', 'experimental'],
+    presetVisible: true,
+    config: true
+  },
+  {
+    key: 'secondWindOptions',
+    name: 'Second Wind Variants',
+    category: 'combat',
+    description: 'Optional Second Wind rules (Improved Second Wind, Web Enhancement formula). Recovery timing stays a separate setting.',
+    type: 'array',
+    choices: null,
+    setChoices: { improved: 'Improved Second Wind (also moves up the Condition Track)', webEnhancement: 'Web Enhancement formula' },
+    default: [],
+    status: 'wired',
+    tags: ['house-rule', 'automation'],
+    presetVisible: true,
+    config: true
+  },
+  {
+    key: 'damageThresholdFormula',
+    name: 'Damage Threshold Formula',
+    category: 'combat',
+    description: 'Standard (Fortitude Defense) or an enhanced formula adding heroic level (full or half) and size. Merges Modify Damage Threshold Formula and its type.',
+    type: 'string',
+    choices: {
+      raw: 'Standard (Fortitude Defense)',
+      fullLevel: 'Fort + Full Heroic Level + size',
+      halfLevel: 'Fort + Half Heroic Level (rounded down) + size'
+    },
+    default: 'raw',
+    status: 'wired',
+    tags: ['house-rule', 'automation'],
+    presetVisible: false,
     config: true
   },
   {

@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `44880eef085fd3e73c7adbdd17cec17f58b3a7ffcaf22caa01d3c635a695495e`
-- Tracked files: **9109**; directories: **697**; graph nodes: **8878**; graph edges: **32719**
+- Source tree digest: `b92c41b447747b2a52b665c40d9483b67ce50deb1af9dea334ab2287c7e6784a`
+- Tracked files: **9096**; directories: **697**; graph nodes: **8865**; graph edges: **32589**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,9 +9,9 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2295 |
-| `docs` | 1770 |
-| `tests` | 1476 |
+| `scripts` | 2293 |
+| `docs` | 1769 |
+| `tests` | 1466 |
 | `data` | 1116 |
 | `assets` | 929 |
 | `tools` | 628 |
@@ -36,34 +36,34 @@
 | feats | 789 |
 | progression | 617 |
 | mentor-suggestion | 561 |
-| combat | 497 |
+| combat | 493 |
 | droids | 481 |
 | talents | 468 |
 | ui-shell | 456 |
-| equipment | 403 |
-| force | 358 |
+| equipment | 401 |
+| force | 357 |
 | npc-followers | 356 |
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
-| actor-core | 230 |
+| actor-core | 229 |
 | galactic-profiles | 212 |
-| store-economy | 207 |
-| documentation | 202 |
+| store-economy | 208 |
+| documentation | 201 |
 | games | 186 |
 | customization | 182 |
 | skills | 144 |
 | classes | 132 |
-| abilities-effects | 131 |
+| abilities-effects | 130 |
 | infrastructure | 120 |
 | assets | 110 |
 | holonet | 98 |
 | governance | 93 |
-| testing | 80 |
 | compendium-packs | 77 |
+| testing | 77 |
 | data-registries | 75 |
 | houserules | 51 |
-| rolls | 50 |
+| rolls | 49 |
 | migration | 32 |
 | localization | 25 |
 | chat | 23 |
@@ -161,10 +161,10 @@ data/  (1116)
   weapons/  (1)
   worlds/  (1)
 design-docs/  (1)
-docs/  (1770)
+docs/  (1769)
   architecture/  (73)
     v2-contracts/  (48)
-  audits/  (1495)
+  audits/  (1494)
     architecture-census/  (17)
     combat-tab-ux/  (3)
     core26-npc-reconstruction/  (75)
@@ -206,7 +206,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2295)
+scripts/  (2293)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -350,7 +350,7 @@ scripts/  (2295)
     adapters/  (2)
   infrastructure/  (23)
     hooks/  (23)
-  items/  (52)
+  items/  (51)
     base/  (1)
     weapon-runtime/  (37)
   locations/  (2)
@@ -389,7 +389,7 @@ scripts/  (2295)
     text/  (2)
     theme/  (2)
     utils/  (3)
-  utils/  (55)
+  utils/  (54)
     flags/  (1)
   validate/  (1)
   validation/  (4)
@@ -471,12 +471,12 @@ templates/  (514)
   ui/  (1)
   v2/  (16)
     npc/  (16)
-tests/  (1476)
+tests/  (1466)
   contract-gap-specs/  (11)
   fixtures/  (16)
     skill-engine/  (1)
     ti4a/  (5)
-  helpers/  (41)
+  helpers/  (40)
     foundry-shim/  (8)
   pending-defects/  (7)
     wave20/  (5)

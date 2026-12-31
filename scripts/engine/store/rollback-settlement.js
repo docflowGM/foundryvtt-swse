@@ -10,7 +10,7 @@ import { sourceRollbackRefusal, emitCommitted, normalizeTransactionRecord } from
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { LedgerService } from "/systems/foundryvtt-swse/scripts/engine/store/ledger-service.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
-import { restoreVerified } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-recovery.js";
+import { restoreVerified, targetedRecoveryEnabled, captureTargetedRecovery, compensateTargeted } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-recovery.js";
 
 export async function executeRollbackCorrectionImpl(engine, context = {}, options = {}) {
     const {
@@ -56,6 +56,7 @@ export async function executeRollbackCorrectionImpl(engine, context = {}, option
     engine._mutationLocks.add(lockKey);
 
     let snapshotId = null;
+    let targetedCapture = null;   // WP-23 phase 1 (gate on): the refund's own paths and item removals are the only things undone on failure
     try {
       // TI4-C0/G20: the source transaction's authoritative state is checked INSIDE the lock, before any snapshot or mutation.
       const sourceRefusal = sourceRollbackRefusal(freshActor, sourceTransactionId);
@@ -143,6 +144,7 @@ export async function executeRollbackCorrectionImpl(engine, context = {}, option
         return { success: false, transactionId, ...lateRefusal };
       }
 
+      if (targetedRecoveryEnabled()) targetedCapture = captureTargetedRecovery(freshActor, [mutationPlan]);
       await ActorEngine.applyMutationPlan(freshActor, mutationPlan, {
         validate,
         rederive,
@@ -183,6 +185,14 @@ export async function executeRollbackCorrectionImpl(engine, context = {}, option
         error: error.message
       });
 
+      if (targetedCapture) {
+        const undo = await compensateTargeted(freshActor, targetedCapture, { source: `${source}.store-rollback-reconciliation.compensation` });
+        if (!undo.restored) {
+          swseLogger.error('TransactionEngine: Rollback reconciliation targeted compensation incomplete', { transactionId, conflicts: undo.conflicts, error: undo.error?.message });
+          return { success: false, transactionId, rollbackFailed: true, indeterminate: true, error: `Rollback reconciliation failed and could not be fully undone: ${error.message}` };
+        }
+        return { success: false, transactionId, rolledBack: true, compensation: 'TARGETED', error: error.message };
+      }
       if (snapshotId) {
         const restore = await restoreVerified(freshActor, snapshotId);
         if (!restore.restored) {
