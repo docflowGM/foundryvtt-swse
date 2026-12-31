@@ -100,7 +100,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 177 test files run its authority, 16 only read its source |
+| Evidence | Level 3, INTEGRATION. 178 test files run its authority, 16 only read its source |
 | Still open | Two presses on two screens at once move one point. |
 | Findings | FC-095 |
 
@@ -160,7 +160,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 177 test files run its authority, 16 only read its source |
+| Evidence | Level 3, INTEGRATION. 178 test files run its authority, 16 only read its source |
 | Still open | Live check |
 | Findings | none |
 
@@ -200,7 +200,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 177 test files run its authority, 16 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 178 test files run its authority, 16 only read its source |
 | Still open | Live check |
 | Findings | FC-016 |
 
@@ -220,7 +220,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 34 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 35 test files run its authority, 3 only read its source |
 | Still open | Live check |
 | Findings | none |
 

@@ -49,7 +49,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | PRG-starship-maneuvers | Select starship maneuvers | Player | Needs tests | other | 0 / 0 |  | Not tested |
 | PRG-sheet-advancement | Add or remove feats and talents from the sheet | Both | Ready for a live test | 5 | 3 / 0 |  | Not tested |
 | PRG-xp | Award or enter experience | Both | Ready for a live test | 1 | 4 / 0 |  | Not tested |
-| PRG-review | Validation report, progress review and ability-increase receipts | Both | Ready for a live test | 10 | 177 / 16 |  | Not tested |
+| PRG-review | Validation report, progress review and ability-increase receipts | Both | Ready for a live test | 10 | 178 / 16 |  | Not tested |
 | PRG-suggestions | Ask a mentor what to pick | Player | Ready for a live test | 2 | 1 / 4 |  | Not tested |
 | PRG-custom-tree | Create a custom talent tree or Force tradition | GM | Needs tests | 6 | 0 / 0 |  | Not tested |
 
@@ -61,13 +61,13 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | SHT-ability-roll | Roll an ability check | Both | Ready for a live test | 1 | 8 / 51 |  | Not tested |
 | SHT-condition | Move the condition track and mark conditions persistent | Both | Ready for a live test | 2 | 1 / 1 |  | Not tested |
 | SHT-hp | Edit hit points | Both | Ready for a live test | other | 1 / 1 |  | Not tested |
-| SHT-force-points | Spend and regain Force Points | Both | Ready for a live test | 2 | 177 / 16 |  | Not tested |
+| SHT-force-points | Spend and regain Force Points | Both | Ready for a live test | 2 | 178 / 16 |  | Not tested |
 | SHT-destiny | Spend a Destiny Point for its published effects | Player | No way in | 0 | 0 / 0 | FC-009 | Not tested |
 | SHT-temp-hp | Set temporary hit points | Both | No way in | 0 | 2 / 0 | FC-016 | Not tested |
-| SHT-dark-side | Track the Dark Side Score | Both | Ready for a live test | 1 | 177 / 16 |  | Not tested |
+| SHT-dark-side | Track the Dark Side Score | Both | Ready for a live test | 1 | 178 / 16 |  | Not tested |
 | SHT-biography | Write a background, campaign log and profile | Both | Ready for a live test | other | 1 / 1 | FC-107 | Not tested |
-| SHT-languages | Add or remove a language | Both | No way in | 0 | 177 / 16 | FC-016 | Not tested |
-| SHT-credits | Adjust credits on the sheet | Both | Ready for a live test | 1 | 34 / 3 |  | Not tested |
+| SHT-languages | Add or remove a language | Both | No way in | 0 | 178 / 16 | FC-016 | Not tested |
+| SHT-credits | Adjust credits on the sheet | Both | Ready for a live test | 1 | 35 / 3 |  | Not tested |
 | SHT-settings | Open settings and pick a theme | Player | Needs tests | 4 | 0 / 0 |  | Not tested |
 | SHT-holopad | Use the holopad: home, overlays, drawers, move and resize | Both | Ready for a live test | 12 | 2 / 5 |  | Not tested |
 | SHT-derived | Defenses, hit points and bonuses recalculate (automatic) | Both | Ready for a live test | other | 24 / 20 |  | Not tested |
@@ -167,7 +167,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
 | STO-browse | Browse the store | Player | Ready for a live test | 14 | 2 / 4 |  | Not tested |
-| STO-buy | Fill a cart and check out | Player | Ready for a live test | 7 | 34 / 3 |  | Not tested |
+| STO-buy | Fill a cart and check out | Player | Ready for a live test | 7 | 35 / 3 |  | Not tested |
 | STO-sell | Sell an item | Player | Ready for a live test | 1 | 2 / 0 |  | Not tested |
 | STO-approve | Approve, price or refuse store requests | GM | Ready for a live test | 18 | 2 / 6 |  | Not tested |
 | STO-dashboard | Review and reverse transactions | GM | Partial | 2 | 0 / 0 | FC-021 | Not tested |
@@ -179,7 +179,7 @@ Tests are counted for the function's authority: "run" tests import and execute i
 | ID | Function | Who | Outcome | Controls | Tests run / read | Findings | Live v13 |
 |---|---|---|---|---:|---:|---|---|
 | SOC-messages | Message, manage threads and pin | Both | Ready for a live test | 35 | 11 / 3 |  | Not tested |
-| SOC-trade | Transfer credits, items and assets | Both | Ready for a live test | 28 | 38 / 6 |  | Not tested |
+| SOC-trade | Transfer credits, items and assets | Both | Ready for a live test | 28 | 39 / 6 |  | Not tested |
 | SOC-secret-notes | Send, decrypt and destroy secret notes | Both | Ready for a live test | 8 | 11 / 3 |  | Not tested |
 | SOC-jobs | Track jobs and objectives | Both | Ready for a live test | 9 | 4 / 1 |  | Not tested |
 | SOC-decrypt | Decrypt an intercepted transmission | Player | Needs tests | 12 | 0 / 1 |  | Not tested |
