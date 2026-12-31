@@ -16,6 +16,7 @@ import {
   assessAssetForResale, ownershipReplacement, UNIQUE_ITEM_TYPES, DEFAULT_RESALE_PERCENT
 } from '/systems/foundryvtt-swse/scripts/engine/store/resale-authority.js';
 import { verifyAcquisition } from '/systems/foundryvtt-swse/scripts/engine/store/acquisition-record.js';
+import { guardGmQueueWrite } from '/systems/foundryvtt-swse/scripts/engine/requests/gm-queue-write.js';
 
 /** Human-readable explanation of a canonical quote (shown to the seller and the GM). */
 export function quoteEvidenceLines(q) {
@@ -231,7 +232,8 @@ export class ResaleService {
       && (request.itemId ? e.itemId === request.itemId : e.assetId === request.assetId));
     if (duplicate) return { success: false, error: 'already-pending' };
     pending.push(request);
-    await SettingsHelper.set('pendingSales', pending);
+    const written = await guardGmQueueWrite(() => SettingsHelper.set('pendingSales', pending), 'sale request');
+    if (!written.ok) return { success: false, error: 'gm-unreachable', message: written.message, notified: true };
     globalThis.Hooks?.callAll?.('swseStoreSaleRequested', { request, actor: globalThis.game?.actors?.get?.(request.actorId) });
     return { success: true, request };
   }

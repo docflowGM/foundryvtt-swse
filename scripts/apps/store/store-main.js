@@ -413,7 +413,7 @@ export class SWSEStore {
     const suggestion = this.suggestions.get(view.id);
     const sys = safeSystem(item) ?? {};
     const useAurebesh = SettingsHelper.getSafe('useAurebesh', false);
-    const glyphData = resolveStoreGlyph(item.category || item.type || '', item.type, useAurebesh);
+    const glyphData = resolveStoreGlyph(item.category || item.type || '', item.type, useAurebesh, sys.weaponCategory);
     const vehicleCosts = item.type === 'vehicle' ? resolveVehicleStoreCosts(item) : { newCost: null, usedCost: null };
     const vehiclePricing = item.type === 'vehicle'
       ? {
@@ -783,7 +783,7 @@ export class SWSEStore {
       view.blockedReason = view.storePolicy?.blockedReason || '';
 
       // RESOLVE GLYPH: Central authority (store-glyph-map.js)
-      const glyphData = resolveStoreGlyph(view.category, item.type, useAurebesh);
+      const glyphData = resolveStoreGlyph(view.category, item.type, useAurebesh, safeSystem(item)?.weaponCategory);
       view.glyph = glyphData.text;
       view.glyphLabel = glyphData.label;
 

@@ -17,10 +17,10 @@ import { reconcilePersonalShieldOperation } from "/systems/foundryvtt-swse/scrip
 import { isItemActivated } from "/systems/foundryvtt-swse/scripts/engine/inventory/item-activation-state.js";
 import { resolveActionCost } from "/systems/foundryvtt-swse/scripts/engine/feats/action-speed-runtime-patches.js";
 import { ActionEconomyConsumption } from "/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-consumption.js";
-import { planEquipmentIntent, executeEquipmentIntent, reconcileEquipmentTransaction, RECONCILE_STATUS, GM_LOCAL_CONTEXT, OUTCOME as EQUIPMENT_OUTCOME, EquipmentIntentError } from "/systems/foundryvtt-swse/scripts/engine/equipment/equipment-state-coordinator.js";
+import { planEquipmentIntent, executeEquipmentIntent, reconcileEquipmentTransaction, RECONCILE_STATUS, GM_LOCAL_CONTEXT, OWNER_LOCAL_CONTEXT, OUTCOME as EQUIPMENT_OUTCOME, EquipmentIntentError } from "/systems/foundryvtt-swse/scripts/engine/equipment/equipment-state-coordinator.js";
 import { acquireRequestId, settleRequestId } from "/systems/foundryvtt-swse/scripts/engine/equipment/equipment-request-identity.js";
 import { logEquipmentEvent } from "/systems/foundryvtt-swse/scripts/engine/equipment/equipment-diagnostics.js";
-import { readCombatReadiness, isWeaponHeld } from "/systems/foundryvtt-swse/scripts/engine/equipment/combat-readiness.js";
+import { readCombatReadiness, isWeaponHeld, describeAttackBlock } from "/systems/foundryvtt-swse/scripts/engine/equipment/combat-readiness.js";
 import { readJournal, unresolvedItemIds, JOURNAL_STATUS } from "/systems/foundryvtt-swse/scripts/engine/equipment/equipment-transaction-journal.js";
 
 const STACKABLE_TYPES = ["consumable", "equipment", "misc", "ammo"];
@@ -73,6 +73,7 @@ function messageOfStatus(status, plan, outcome) {
     case EQUIPMENT_OUTCOME.CHOICE_REQUIRED: return "Choose the appendages (and grip) to use; nothing is selected automatically.";
     case EQUIPMENT_OUTCOME.NO_AUTHORITATIVE_EXECUTOR: return "Equipment changes need an authorized GM execution context; nothing was changed.";
     case EQUIPMENT_OUTCOME.REJECTED_NOT_GM: return "Only a GM client can change equipment state right now; nothing was changed.";
+    case EQUIPMENT_OUTCOME.REJECTED_NOT_OWNER: return "Only the owner of this character (or a GM) can change its weapons; nothing was changed.";
     case EQUIPMENT_OUTCOME.DEFERRED_RULES_REVIEW: return "That change has no established rule yet (deferred for rules review); nothing was changed.";
     case EQUIPMENT_OUTCOME.CONFLICT_UNRESOLVED: return "That would collide with another weapon; stow or move it first. Nothing was changed.";
     case EQUIPMENT_OUTCOME.UNRESOLVED_TRANSACTION: return "An earlier equipment change for this weapon is unresolved.";
@@ -332,7 +333,7 @@ export class InventoryEngine {
    * Weapon posture: the ONLY entry point the inventory layer uses to change a weapon's posture. It builds nothing itself: the explicit intent goes
    * to the equipment-state coordinator (plan -> confirm -> journal -> field-scoped write -> verify -> spend -> finalize), which prices Draw/Stow and
    * Quick Draw through the existing action authority. No appendage or grip is ever chosen here; a missing choice comes back as
-   * `{ ok:false, status:'CHOICE_REQUIRED', choices }`. Execution is GM-local only (the coordinator refuses otherwise and writes nothing).
+   * `{ ok:false, status:'CHOICE_REQUIRED', choices }`. Execution is local: GM context on a GM client, otherwise owner context (FC-002); the coordinator refuses a non-owner and writes nothing.
    * @param {Actor} actor
    * @param {{type:'stow'|'equip'|'ready', itemId:string, appendageIds?:string[], purpose?:string, grip?:string}} intent
    * @param {{requestId?:string, deps?:object}} [options]
@@ -365,7 +366,10 @@ export class InventoryEngine {
       if (plan.status === EQUIPMENT_OUTCOME.NO_CHANGE) return { ok: true, ...done(plan.status) };
       return { ok: false, ...done(plan.status, { choices: plan.choices, conflicts: plan.conflicts }) };
     }
-    const outcome = await executeEquipmentIntent(actor, { requestId: id, intent, planDigest: plan.planDigest }, { context: GM_LOCAL_CONTEXT }, deps);
+    // FC-002: a GM client executes as GM; any other client executes only as the authenticated owner of this actor. The context never carries an
+    // identity: the coordinator reads game.user and the actor's permission itself and refuses a non-owner (REJECTED_NOT_OWNER).
+    const context = (deps?.isGm ? deps.isGm() : globalThis.game?.user?.isGM === true) ? GM_LOCAL_CONTEXT : OWNER_LOCAL_CONTEXT;
+    const outcome = await executeEquipmentIntent(actor, { requestId: id, intent, planDigest: plan.planDigest }, { context }, deps);
     settleRequestId(identity.key, id, outcome.status);
     const ok = outcome.status === EQUIPMENT_OUTCOME.COMMITTED;
     logEquipmentEvent("execute", { actorId: actor?.id, itemId: intent?.itemId, requestId: id, intent: intent?.type, status: outcome.status, phase: outcome.phase ?? null, verified: outcome.verified === true, finalized: outcome.finalized === true, spend: outcome.spend ?? null, issues: (outcome.issues ?? []).map((i) => i.code) });
@@ -417,6 +421,31 @@ export class InventoryEngine {
     }
     const intent = { type: "ready", itemId, ...(options.appendageIds ? { appendageIds: options.appendageIds } : {}), ...(options.grip ? { grip: options.grip } : {}) };
     return this.requestWeaponPosture(actor, intent, requestOptions);
+  }
+
+  /**
+   * FC-002: an attack was asked for with a weapon that is not ready. A weapon that is cleanly STOWED (valid record, no gates) is drawn through the
+   * same requestWeaponPosture route as the Draw button (owner/GM context, action cost through the action authority, journaled, idempotent by request
+   * id); the caller then resumes the attack through its canonical path. Anything else (a held-but-not-ready weapon is EQ-001, gated, uncertified or
+   * unrecorded) is NOT drawn here: the player is told why and nothing is written. Returns `{ ok, changed, status, readyForAttack, message }`;
+   * `ok` is true only when the weapon is verified ready afterwards. CHOICE_REQUIRED is passed through so the sheet can ask for hands and grip.
+   */
+  static async readyForAttack(actor, itemId, options = {}) {
+    const item = actor?.items?.get?.(itemId);
+    if (!actor || !item) return { ok: false, changed: false, status: "REJECTED_INVALID", reason: "missing-item", readyForAttack: false, message: "That weapon is not one of this character's items." };
+    if (!isWeaponItem(item)) return { ok: false, changed: false, status: "REJECTED_INVALID", reason: "not-weapon", readyForAttack: false, message: "That item is not a weapon." };
+    const deps = options.deps ?? {};
+    const entry = await readWeaponEntry(actor, itemId, deps);
+    if (entry?.effectivePosture === "READIED" && !entry.pending && !(entry.gates?.length)) return { ok: true, changed: false, status: "NO_CHANGE", reason: "already-ready", readyForAttack: true };
+    const stowedAndClean = entry && !entry.pending && !(entry.gates?.length) && entry.record?.status === "valid" && entry.effectivePosture === "STOWED";
+    if (!stowedAndClean) return { ok: false, changed: false, status: "READINESS_NOT_ESTABLISHED", reason: "not-drawable-for-attack", readyForAttack: false, message: describeAttackBlock(actor, item, deps) ?? "This weapon cannot be drawn for an attack right now." };
+    const result = await this.setWeaponReadied(actor, itemId, true, options);
+    if (!result?.ok) return { ...result, readyForAttack: false };
+    // success is claimed only when the reader VERIFIES the weapon ready afterwards, never from the write result alone
+    const after = await readWeaponEntry(actor, itemId, deps);
+    const verified = after?.effectivePosture === "READIED" && !after.pending && !(after.gates?.length);
+    if (!verified) return { ...result, ok: false, status: "READINESS_NOT_VERIFIED", reason: "drawn-but-not-ready", readyForAttack: false, message: describeAttackBlock(actor, item, deps) ?? "The weapon was drawn but is not ready to attack with." };
+    return { ...result, readyForAttack: true };
   }
 
   static async toggleWeaponReadied(actor, itemId, options = {}) {

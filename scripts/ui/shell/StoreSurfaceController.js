@@ -23,6 +23,7 @@ import { normalizeAvailabilityText } from '/systems/foundryvtt-swse/scripts/apps
 import { StoreSurfaceService } from '/systems/foundryvtt-swse/scripts/ui/shell/StoreSurfaceService.js';
 import { openStoreForActor } from '/systems/foundryvtt-swse/scripts/ui/shell/store-launcher.js';
 import { bindVehicleAmmoSurface } from '/systems/foundryvtt-swse/scripts/ui/shell/store-vehicle-ammo-surface.js';
+import { bindStoreRailSplitter } from '/systems/foundryvtt-swse/scripts/ui/shell/store-rail-splitter.js';
 import { initRendarrStoreSplash } from '/systems/foundryvtt-swse/scripts/apps/store/store-splash.js';
 
 function cartEntryCount(cart = {}) {
@@ -59,6 +60,7 @@ export class StoreSurfaceController {
     if (this._attachSplash(root, signal)) return;
 
     this._hydrateControls(root);
+    bindStoreRailSplitter(root, signal);
     this._attachScrollBridge(root, signal);
 
     // Vehicle ammunition / fuel / supplies view: the same purchase workflow, hosted by this surface.
@@ -278,6 +280,15 @@ export class StoreSurfaceController {
         const id = ev.currentTarget.dataset.itemId;
         if (!id) return;
         this._toggleDetail(id);
+      }, { signal });
+    });
+
+    root.querySelectorAll('[data-action="set-view-mode"]').forEach(el => {
+      el.addEventListener('click', ev => {
+        ev.preventDefault();
+        const mode = ev.currentTarget.dataset.mode === 'list' ? 'list' : 'panel';
+        if ((this._host._shellSurfaceOptions?.viewMode ?? 'panel') === mode) return;
+        this._setOptions({ viewMode: mode });
       }, { signal });
     });
 

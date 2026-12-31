@@ -49,7 +49,7 @@ domain('progression', 'Progression', 'PRG', [
 ]);
 
 domain('sheet', 'Character sheet', 'SHT', [
-  fn('tabs', 'Open the sheet, switch tabs, refresh and use help mode', 'both', 'sheets/v2/character-like-sheet.js', ['sheet-tab', 'tab', 'refresh-sheet', 'toggle-help-mode', 'toggle-abilities', 'modal-yes', 'modal-no']),
+  fn('tabs', 'Open the sheet, switch tabs, refresh and use help mode', 'both', 'sheets/v2/character-like-sheet.js', ['sheet-tab', 'tab', 'refresh-sheet', 'toggle-help-mode', 'toggle-abilities', 'modal-yes', 'modal-no', 'request-character-reset', 'reconcile-character-reset']),
   fn('ability-roll', 'Roll an ability check', 'both', 'sheets/v2/character-like-sheet.js', 'roll-ability'),
   fn('condition', 'Move the condition track and mark conditions persistent', 'both', 'governance/actor-engine/damage-condition-orchestration.js', ['set-condition-step', 'toggle-condition-persistent']),
   fn('hp', 'Edit hit points', 'both', 'sheets/v2/character-sheet/resource-editor.js', '@templates/actors/character/v2-concept/partials/frame/resource-gauge.hbs#data-resource-path'),
@@ -144,7 +144,7 @@ domain('droids', 'Droids and customization', 'DRD', [
 ]);
 
 domain('commerce', 'Store and trade', 'STO', [
-  fn('browse', 'Browse the store', 'player', 'ui/shell/StoreSurfaceController.js', ['cmd-store', 'store-hot-deal-open', 'store-splash-continue', 'store-build-from-scratch', 'store-load-more', 'store-retry', 'choose-purchaser', 'category-nav', 'family-nav', 'subcategory-nav', 'clear-filters', 'expand-product', 'detail-back']),
+  fn('browse', 'Browse the store', 'player', 'ui/shell/StoreSurfaceController.js', ['cmd-store', 'store-hot-deal-open', 'store-splash-continue', 'store-build-from-scratch', 'store-load-more', 'store-retry', 'choose-purchaser', 'category-nav', 'family-nav', 'subcategory-nav', 'clear-filters', 'expand-product', 'detail-back', 'set-view-mode']),
   fn('buy', 'Fill a cart and check out', 'player', 'engine/store/transaction-engine.js', ['add-to-cart', 'detail-add-to-cart', 'remove-from-cart', 'clear-cart', 'return-to-cart', 'proceed-checkout', 'confirm-checkout']),
   fn('sell', 'Sell an item', 'player', 'engine/store/resale-service.js', 'sell-item'),
   fn('approve', 'Approve, price or refuse store requests', 'gm', 'ui/shell/gm/GMApprovalOperationsService.js', ['approval-*', 'select-approval', '*-sale-request', 'approve-custom', 'deny-custom', 'accept-pending', 'deny-pending', 'set-amount-pending', 'edit-approval', 'preview-approval']),

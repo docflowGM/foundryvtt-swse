@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "f84e746582013374cc46cb277d967ff42063f67d",
+ "reachabilityCommit": "732eda8ad91819d978c5ec58718d301cb2383e65",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -206,7 +206,7 @@
   },
   {
    "file": "scripts/engine/force/force-executor.js",
-   "line": 286,
+   "line": 285,
    "kind": "rollCoreSkillDomain",
    "enclosing": "_executeForcePowerBase",
    "responsibility": "FORCE_POWER_CHECK",
@@ -225,28 +225,8 @@
    "status": "CANDIDATE"
   },
   {
-   "file": "scripts/engine/force/phase6-force-direct-damage.js",
-   "line": 173,
-   "kind": "rollCoreSkillDomain",
-   "enclosing": "forcePowerChargeParams",
-   "responsibility": "FORCE_POWER_CHECK",
-   "domainOwner": "force-executor",
-   "moduleReach": "reachable",
-   "status": "VERIFIED_CALLER"
-  },
-  {
-   "file": "scripts/engine/force/phase6-force-direct-damage.js",
-   "line": 208,
-   "kind": "rollCoreSkillDomain",
-   "enclosing": "resumeFail",
-   "responsibility": "FORCE_POWER_CHECK",
-   "domainOwner": "force-executor",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
    "file": "scripts/engine/poison/poison-engine.js",
-   "line": 202,
+   "line": 201,
    "kind": "independentD20",
    "enclosing": "resolvePoisonAttack",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -256,7 +236,7 @@
   },
   {
    "file": "scripts/engine/poison/poison-engine.js",
-   "line": 859,
+   "line": 852,
    "kind": "canonicalEntry",
    "enclosing": "_rollSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -406,7 +386,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 211,
+   "line": 186,
    "kind": "canonicalEntry",
    "enclosing": "rollTalentSkill",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -416,7 +396,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 523,
+   "line": 412,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -426,7 +406,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 524,
+   "line": 413,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -436,7 +416,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 790,
+   "line": 658,
    "kind": "independentD20",
    "enclosing": "promptEmbraceTheDarkSide",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -486,7 +466,7 @@
   },
   {
    "file": "scripts/engine/vehicles/vehicle-mine-service.js",
-   "line": 50,
+   "line": 49,
    "kind": "independentD20",
    "enclosing": "deploy",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -496,7 +476,7 @@
   },
   {
    "file": "scripts/engine/vehicles/vehicle-mine-service.js",
-   "line": 115,
+   "line": 114,
    "kind": "independentD20",
    "enclosing": "detonate",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -506,7 +486,7 @@
   },
   {
    "file": "scripts/engine/vehicles/vehicle-mine-service.js",
-   "line": 183,
+   "line": 182,
    "kind": "canonicalEntry",
    "enclosing": "rollNoticeCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -586,7 +566,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6440,
+   "line": 6447,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -596,7 +576,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6502,
+   "line": 6509,
    "kind": "skillUseEntry",
    "enclosing": "_runCanonicalExtraSkillUse",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -606,7 +586,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6505,
+   "line": 6512,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalExtraSkillUse",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -616,7 +596,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6795,
+   "line": 6802,
    "kind": "canonicalEntry",
    "enclosing": "_executeSkillActionCombatWorkflow",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -626,7 +606,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 7056,
+   "line": 7063,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalCombatAction",
    "responsibility": "SKILL_CHECK_CANONICAL",

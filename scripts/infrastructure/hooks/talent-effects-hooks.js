@@ -100,6 +100,7 @@ async function _ensureTalentMeta(talentItem) {
 export function initializeTalentEffectsHooks() {
   Hooks.on('createItem', async (item, options, userId) => {
     if (game.user.id !== userId) return;
+    if (options?.meta?.guardKey === 'character-reset-restore') return; // FC-143: restore re-creates journaled items
     if (item.type !== 'talent') return;
 
     await _ensureTalentMeta(item);

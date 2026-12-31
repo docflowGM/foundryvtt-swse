@@ -323,8 +323,9 @@ export function injectUnarmedAttack(sheet, root, signal) {
 export function injectGearControls(sheet, root, signal) {
   const gearTab = root.querySelector('section.tab[data-tab="gear"]');
   if (!gearTab) return;
-  const header = gearTab.querySelector('.swse-npc-card__header');
-  const badges = header?.querySelector('.swse-npc-badges') || header;
+  // The Gear tab is the character gear-tab partial: its summary strip is the Store button's home.
+  const header = gearTab.querySelector('.swse-eqw-strip');
+  const badges = header?.querySelector('.swse-eqw-strip__actions') || header;
   if (badges && !badges.querySelector('[data-action="open-follower-store"]')) {
     const storeButton = document.createElement('button');
     storeButton.type = 'button';

@@ -19,6 +19,7 @@ import { VehicleInstallationService } from "/systems/foundryvtt-swse/scripts/eng
 import { VehicleAmmunitionService } from "/systems/foundryvtt-swse/scripts/engine/vehicles/vehicle-ammunition-service.js";
 import { VehicleLogisticsService, settlementAuthority } from "/systems/foundryvtt-swse/scripts/engine/vehicles/vehicle-logistics-service.js";
 import { ammunitionOffers, offerFor } from "/systems/foundryvtt-swse/scripts/engine/vehicles/vehicle-ammunition-shop.js";
+import { guardGmQueueWrite } from "/systems/foundryvtt-swse/scripts/engine/requests/gm-queue-write.js";
 
 export const AMMO_REQUEST_KIND = 'vehicle-ammunition-party-fund';
 export const LOGISTICS_REQUEST_KIND = 'vehicle-logistics-party-fund';
@@ -168,7 +169,8 @@ export class VehicleAmmunitionPurchaseService {
       draftData: { name: `${q.units} x ${o.ammunitionLabel} for ${o.launcherName}`, type: 'vehicle-ammunition', cost: q.total,
         details: `${q.units} x ${o.ammunitionLabel} at ${money(q.unitPrice)} cr = ${money(q.total)} cr (Party Fund) for ${vehicle.name ?? 'vehicle'} / ${o.launcherName}`, description: 'Party Fund ammunition purchase: GM approval required' }
     };
-    await withQueue(async () => { const list = deps.queue.read(); list.push(request); await deps.queue.write(list); });
+    const written = await guardGmQueueWrite(() => withQueue(async () => { const list = deps.queue.read(); list.push(request); await deps.queue.write(list); }), 'purchase request');
+    if (!written.ok) return refuse(written.error, { message: written.message });
     await mirror(vehicle, request, REQUEST_STATES.PENDING);
     globalThis.Hooks?.callAll?.('swseStoreApprovalRequested', { approval: request, actor: requesterActor });
     return { success: true, requestId: id, request, message: 'Purchase request submitted to GM. No credits have been deducted and no ammunition has been delivered.' };
@@ -192,7 +194,8 @@ export class VehicleAmmunitionPurchaseService {
       draftData: { name: `${q.days} ${label} for ${vehicle.name ?? 'vehicle'}`, type: 'vehicle-logistics', cost: q.cost,
         details: `${q.days} ${label} at ${money(q.unitPrice)} cr = ${money(q.cost)} cr (Party Fund)`, description: 'Party Fund logistics purchase: GM approval required' }
     };
-    await withQueue(async () => { const list = deps.queue.read(); list.push(request); await deps.queue.write(list); });
+    const written = await guardGmQueueWrite(() => withQueue(async () => { const list = deps.queue.read(); list.push(request); await deps.queue.write(list); }), 'purchase request');
+    if (!written.ok) return refuse(written.error, { message: written.message });
     await mirror(vehicle, request, REQUEST_STATES.PENDING);
     globalThis.Hooks?.callAll?.('swseStoreApprovalRequested', { approval: request, actor: requesterActor });
     return { success: true, requestId: id, request, message: 'Purchase request submitted to GM. No credits have been deducted and nothing has been delivered.' };

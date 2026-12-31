@@ -1,161 +1,61 @@
 # Architecture changes since the previous published snapshot
 
-Previous source tree `2e1c094a24a124c9…` → `fafc00f01e13b162…`
+Previous source tree `1711941e025f5500…` → `1169de08ba62db78…`
 
 | Change | Count |
 |---|---:|
-| Files added | 14 |
+| Files added | 1 |
 | Files removed | 0 |
-| Files modified | 52 |
+| Files modified | 26 |
 | Possible moves (identical content) | 0 |
 | Directories added / removed | 0 / 0 |
-| Dependency edges added / removed | 145 / 0 |
-| Doctor findings new / resolved | 3 / 2 |
+| Dependency edges added / removed | 5 / 3 |
+| Doctor findings new / resolved | 0 / 0 |
 
 ## Files added
 
-- `docs/audits/proposed-p5c-ratchet-amendment-28.md`
-- `scripts/items/personal-shield-reconciliation.js`
-- `scripts/utils/damage-refusal.js`
-- `tests/fc083-shield-activation-and-state.test.mjs`
-- `tests/fc083-shield-class-sh4.test.mjs`
-- `tests/fc083-shield-encounter-and-settlement.test.mjs`
-- `tests/fc083-shield-mitigation.test.mjs`
-- `tests/fc083-shield-proficiency-droid-combinations.test.mjs`
-- `tests/held-operation-gm-clear.test.mjs`
-- `tests/helpers/fc083-shield-harness.mjs`
-- `tests/refused-damage-messages.test.mjs`
-- `tests/refused-damage-settles-nothing.test.mjs`
-- `tests/refused-force-direct-damage-refund.test.mjs`
-- `tests/refused-transaction-refund-policy.test.mjs`
+- `scripts/ui/shell/store-rail-splitter.js`
 
 ## Files modified
 
-- `data/audits/architecture-census/implementation/feat-mechanical-matrix.json`
 - `data/audits/architecture-census/implementation/module-disposition-evidence.json`
 - `data/audits/architecture-census/implementation/skill-check-caller-census.json`
-- `data/audits/phase-5c-ratchet/protected-combat-contracts.json`
-- `docs/audits/functional-coverage/functional-matrix.md`
 - `docs/audits/functional-coverage/functional-registry.json`
-- `docs/audits/functional-coverage/lifecycle-traces/combat.md`
-- `docs/audits/functional-coverage/lifecycle-traces/gm.md`
-- `docs/audits/functional-coverage/lifecycle-traces/progression.md`
-- `docs/audits/functional-coverage/lifecycle-traces/sheet.md`
-- `docs/audits/functional-coverage/lifecycle-traces/skills.md`
-- `docs/audits/functional-coverage/lifecycle-traces/vehicles.md`
-- `docs/audits/functional-coverage/lifecycle-traces/world.md`
 - `docs/audits/h1-module-disposition-review.md`
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`
 - `docs/audits/skill-check-caller-census.md`
-- `docs/audits/swse-rules-decisions-pending.md`
-- `scripts/actors/base/swse-actor-base.js`
-- `scripts/actors/derived/derived-calculator.js`
-- `scripts/apps/damage-app.js`
-- `scripts/combat/damage-system.js`
-- `scripts/combat/rolls/damage.js`
-- `scripts/combat/systems/enhanced-combat-system.js`
-- `scripts/engine/combat/CombatEngine.js`
-- `scripts/engine/combat/damage-component-mitigation.js`
-- `scripts/engine/combat/damage-engine.js`
-- `scripts/engine/combat/damage-mitigation-manager.js`
-- `scripts/engine/combat/damage-timing-rider-adapter.js`
-- `scripts/engine/combat/recurring-damage-engine.js`
-- `scripts/engine/combat/resolvers/shield-mitigation-resolver.js`
-- `scripts/engine/combat/subsystems/vehicle/vehicle-collisions.js`
-- `scripts/engine/effects/armor-usage-resolver.js`
-- `scripts/engine/feats/grapple-expanded-runtime-patches.js`
-- `scripts/engine/feats/grapple-feat-actions.js`
-- `scripts/engine/force/contracted-force-point.js`
-- `scripts/engine/force/force-executor.js`
-- `scripts/engine/force/phase6-force-direct-damage.js`
-- `scripts/engine/inventory/InventoryEngine.js`
-- `scripts/engine/poison/poison-engine.js`
-- `scripts/engine/talent/armor-talent-actions.js`
-- `scripts/engine/talent/sith-talent-actions.js`
-- `scripts/engine/vehicles/vehicle-ion-bomb-service.js`
-- `scripts/engine/vehicles/vehicle-mine-service.js`
-- `scripts/governance/actor-engine/damage-condition-orchestration.js`
-- `scripts/holonet/subsystems/gm-combat-recovery-service.js`
-- `scripts/infrastructure/hooks/combat-hooks.js`
-- `scripts/items/armor-data-resolver.js`
-- `scripts/sheets/v2/vehicle-sheet/vehicle-weapon-ops.js`
-- `scripts/ui/chat/chat-interaction-bridge.js`
-- `tests/armor-hydration-hotfix-shadow-authority-removal.test.mjs`
-- `tests/energy-shield-defense-and-activation-authority.test.mjs`
-- `tests/phase-5c-ratchet-protected-contracts.test.mjs`
+- `scripts/apps/store/store-glyph-map.js`
+- `scripts/apps/store/store-main.js`
+- `scripts/dev/sheet-action-registry.mjs`
+- `scripts/engine/execution/rules/rule-definitions.js`
+- `scripts/engine/execution/rules/rule-enum.js`
+- `scripts/engine/store/store-taxonomy.js`
+- `scripts/sheets/v2/character-like-sheet.js`
+- `scripts/sheets/v2/character-sheet/concept-context.js`
+- `scripts/sheets/v2/npc-actor-sheet.js`
+- `scripts/sheets/v2/npc/follower-sheet-parity.js`
+- `scripts/ui/shell/StoreSurfaceController.js`
+- `scripts/ui/shell/StoreSurfaceService.js`
+- `styles/system/store-surface.css`
+- `templates/actors/npc/v2/partials/npc-concept-content.hbs`
+- `templates/shell/partials/surface-store.hbs`
+- `tests/equipment-actor-parity.test.mjs`
+- `tests/equipment-follower-capability-parity.test.mjs`
+- `tests/npc-concept-layout-skip.test.mjs`
+- `tests/store-launcher-routing-wp32.test.mjs`
+- `tests/store-v2-s1-catalog.test.mjs`
+- `tools/functional-coverage/catalog.mjs`
 
 ## Dependency edges added
 
-- `docs/audits/phase-5c-immutable-combat-contract-ratchet.md -> docs/audits/proposed-p5c-ratchet-amendment-28.md [source-string-reference]`
-- `scripts/actors/derived/derived-calculator.js -> scripts/engine/effects/armor-usage-resolver.js [import:static]`
-- `scripts/apps/damage-app.js -> scripts/utils/damage-refusal.js [import:static]`
-- `scripts/combat/damage-system.js -> scripts/utils/damage-refusal.js [import:static]`
-- `scripts/combat/rolls/damage.js -> scripts/utils/damage-refusal.js [import:static]`
-- `scripts/engine/combat/damage-timing-rider-adapter.js -> scripts/utils/damage-refusal.js [import:static]`
-- `scripts/engine/feats/grapple-feat-actions.js -> scripts/utils/damage-refusal.js [import:static]`
-- `scripts/engine/force/force-executor.js -> scripts/utils/damage-refusal.js [import:static]`
-- `scripts/engine/force/phase6-force-direct-damage.js -> scripts/chat/swse-chat.js [import:static]`
-- `scripts/engine/force/phase6-force-direct-damage.js -> scripts/utils/damage-refusal.js [import:static]`
-- `scripts/engine/inventory/InventoryEngine.js -> scripts/engine/effects/armor-usage-resolver.js [import:static]`
-- `scripts/engine/inventory/InventoryEngine.js -> scripts/items/personal-shield-reconciliation.js [import:static]`
-- `scripts/engine/poison/poison-engine.js -> scripts/utils/damage-refusal.js [import:static]`
-- `scripts/engine/talent/armor-talent-actions.js -> scripts/engine/effects/armor-usage-resolver.js [import:static]`
-- `scripts/engine/talent/sith-talent-actions.js -> scripts/utils/damage-refusal.js [import:static]`
-- `scripts/engine/vehicles/vehicle-ion-bomb-service.js -> scripts/utils/damage-refusal.js [import:static]`
-- `scripts/engine/vehicles/vehicle-mine-service.js -> scripts/utils/damage-refusal.js [import:static]`
-- `scripts/holonet/subsystems/gm-combat-recovery-service.js -> scripts/utils/damage-refusal.js [import:static]`
-- `scripts/infrastructure/hooks/combat-hooks.js -> scripts/engine/inventory/InventoryEngine.js [import:dynamic]`
-- `scripts/items/personal-shield-reconciliation.js -> scripts/engine/effects/armor-usage-resolver.js [import:static]`
-- `scripts/items/personal-shield-reconciliation.js -> scripts/governance/actor-engine/actor-engine.js [import:static]`
-- `scripts/utils/damage-refusal.js -> scripts/engine/combat/action/action-economy-consumption.js [import:dynamic]`
-- `scripts/utils/damage-refusal.js -> scripts/engine/force/phase6-force-direct-damage.js [import:dynamic]`
-- `scripts/utils/damage-refusal.js -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
-- `tests/fc083-shield-activation-and-state.test.mjs -> tests/helpers/fc083-shield-harness.mjs [import:static]`
-- `tests/fc083-shield-activation-and-state.test.mjs -> tests/helpers/fc083-shield-harness.mjs [test-import]`
-- `tests/fc083-shield-class-sh4.test.mjs -> packs/armor.db [source-string-reference]`
-- `tests/fc083-shield-class-sh4.test.mjs -> scripts/engine/effects/armor-usage-resolver.js [import:dynamic]`
-- `tests/fc083-shield-class-sh4.test.mjs -> scripts/engine/effects/armor-usage-resolver.js [test-import]`
-- `tests/fc083-shield-class-sh4.test.mjs -> scripts/items/armor-data-resolver.js [import:dynamic]`
-- `tests/fc083-shield-class-sh4.test.mjs -> scripts/items/armor-data-resolver.js [test-import]`
-- `tests/fc083-shield-class-sh4.test.mjs -> tests/helpers/fc083-shield-harness.mjs [import:static]`
-- `tests/fc083-shield-class-sh4.test.mjs -> tests/helpers/fc083-shield-harness.mjs [test-import]`
-- `tests/fc083-shield-encounter-and-settlement.test.mjs -> scripts/governance/actor-engine/actor-engine.js [import:dynamic]`
-- `tests/fc083-shield-encounter-and-settlement.test.mjs -> scripts/governance/actor-engine/actor-engine.js [test-import]`
-- `tests/fc083-shield-encounter-and-settlement.test.mjs -> scripts/governance/actor-engine/damage-condition-orchestration.js [import:dynamic]`
-- `tests/fc083-shield-encounter-and-settlement.test.mjs -> scripts/governance/actor-engine/damage-condition-orchestration.js [test-import]`
-- `tests/fc083-shield-encounter-and-settlement.test.mjs -> scripts/items/personal-shield-reconciliation.js [import:dynamic]`
-- `tests/fc083-shield-encounter-and-settlement.test.mjs -> scripts/items/personal-shield-reconciliation.js [test-import]`
-- `tests/fc083-shield-encounter-and-settlement.test.mjs -> tests/helpers/fc083-shield-harness.mjs [import:static]`
-- `tests/fc083-shield-encounter-and-settlement.test.mjs -> tests/helpers/fc083-shield-harness.mjs [test-import]`
-- `tests/fc083-shield-mitigation.test.mjs -> tests/helpers/fc083-shield-harness.mjs [import:static]`
-- `tests/fc083-shield-mitigation.test.mjs -> tests/helpers/fc083-shield-harness.mjs [test-import]`
-- `tests/fc083-shield-proficiency-droid-combinations.test.mjs -> scripts/engine/effects/armor-usage-resolver.js [import:dynamic]`
-- `tests/fc083-shield-proficiency-droid-combinations.test.mjs -> scripts/engine/effects/armor-usage-resolver.js [test-import]`
-- `tests/fc083-shield-proficiency-droid-combinations.test.mjs -> scripts/items/armor-data-resolver.js [import:dynamic]`
-- `tests/fc083-shield-proficiency-droid-combinations.test.mjs -> scripts/items/armor-data-resolver.js [test-import]`
-- `tests/fc083-shield-proficiency-droid-combinations.test.mjs -> tests/helpers/fc083-shield-harness.mjs [import:static]`
-- `tests/fc083-shield-proficiency-droid-combinations.test.mjs -> tests/helpers/fc083-shield-harness.mjs [test-import]`
-- `tests/held-operation-gm-clear.test.mjs -> scripts/engine/combat/action/action-economy-consumption.js [import:dynamic]`
-- `tests/held-operation-gm-clear.test.mjs -> scripts/engine/combat/action/action-economy-consumption.js [test-import]`
-- `tests/held-operation-gm-clear.test.mjs -> scripts/engine/force/phase6-force-direct-damage.js [import:dynamic]`
-- `tests/held-operation-gm-clear.test.mjs -> scripts/engine/force/phase6-force-direct-damage.js [test-import]`
-- `tests/held-operation-gm-clear.test.mjs -> scripts/utils/damage-refusal.js [import:dynamic]`
-- `tests/held-operation-gm-clear.test.mjs -> scripts/utils/damage-refusal.js [test-import]`
-- `tests/held-operation-gm-clear.test.mjs -> tests/helpers/foundry-shim/globals.mjs [import:static]`
-- `tests/held-operation-gm-clear.test.mjs -> tests/helpers/foundry-shim/globals.mjs [test-import]`
-- `tests/held-operation-gm-clear.test.mjs -> tests/helpers/foundry-shim/register.mjs [import:static]`
-- `tests/held-operation-gm-clear.test.mjs -> tests/helpers/foundry-shim/register.mjs [test-import]`
-- `tests/held-operation-gm-clear.test.mjs -> tests/helpers/real-force-point-engine.mjs [import:static]`
-- … 85 more
+- `scripts/sheets/v2/npc-actor-sheet.js -> scripts/engine/encumbrance/EncumbranceEngine.js [import:static]`
+- `scripts/ui/shell/StoreSurfaceController.js -> scripts/ui/shell/store-rail-splitter.js [import:static]`
+- `templates/actors/npc/v2/partials/npc-concept-content.hbs -> templates/actors/character/v2-concept/partials/tabs/gear-tab.hbs [source-string-reference]`
+- `templates/actors/npc/v2/partials/npc-concept-content.hbs -> templates/actors/character/v2-concept/partials/tabs/skills-tab.hbs [source-string-reference]`
+- `templates/shell/partials/surface-store.hbs -> scripts/ui/shell/StoreSurfaceController.js [ui-action-candidate:action:set-view-mode]`
 
-## New Doctor findings
+## Dependency edges removed
 
-- `DYNAMIC_IMPORT_UNRESOLVED tests/helpers/fc083-shield-harness.mjs`
-- `UNUSED_EXPORT_CANDIDATE scripts/engine/effects/armor-usage-resolver.js`
-- `UNUSED_EXPORT_CANDIDATE scripts/utils/damage-refusal.js`
-
-## Resolved Doctor findings
-
-- `DYNAMIC_IMPORT_UNRESOLVED tests/mentor-survey-session.test.mjs`
-- `DYNAMIC_IMPORT_UNRESOLVED tests/mentor-survey-shared-q6.test.mjs`
+- `templates/actors/npc/v2/partials/npc-concept-content.hbs -> scripts/sheets/v2/character-like-sheet.js [ui-action-candidate:action:roll-skill]`
+- `templates/actors/npc/v2/partials/npc-concept-content.hbs -> scripts/sheets/v2/npc-actor-sheet.js [ui-action-candidate:action:roll-skill]`
+- `templates/actors/npc/v2/partials/npc-concept-content.hbs -> templates/actors/character/v2-concept/partials/panels/equipment-workspace.hbs [source-string-reference]`
 

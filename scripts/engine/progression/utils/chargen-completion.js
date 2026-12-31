@@ -112,6 +112,14 @@ export function resolveChargenCompletion(actor) {
 
   // No explicit evidence.
   if (ledger.level <= 0) return out(CHARGEN_STATES.INCOMPLETE, false, 'chargen', [], 'New character: chargen has not been completed.');
+  // Mid-chargen: the actor shows the default Level 1 but no class item has been committed yet, and a chargen session is
+  // open and unfinished. That is the normal state of a character in creation, not a record conflict. Any other disagreement
+  // still falls through to CONFLICT; nothing is stamped or rewritten.
+  // The session may be parked at the summary step when finalization runs, so any saved chargen session counts here.
+  const hasChargenSession = !!getFlag(actor, 'progression.chargen.session') && typeof getFlag(actor, 'progression.chargen.session') === 'object';
+  if (hasChargenSession && ledger.classItemCount === 0 && ledger.level === 1 && ledger.problems.length === 1 && ledger.problems[0] === 'LEVEL_WITHOUT_CLASS_ITEM') {
+    return out(CHARGEN_STATES.INCOMPLETE, false, 'chargen', ['OPEN_CHARGEN_SESSION'], 'An unfinished chargen session exists for this character.');
+  }
   if (!ledger.consistent) {
     return out(CHARGEN_STATES.CONFLICT, false, 'review', ledger.problems, 'Level and class records disagree and no chargen completion is recorded.');
   }

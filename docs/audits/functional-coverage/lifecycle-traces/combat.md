@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Dialog cancel spends nothing (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 55 test files run its authority, 29 only read its source |
+| Evidence | Level 3, INTEGRATION. 56 test files run its authority, 29 only read its source |
 | Still open | NPC weapons refused for everyone. |
 | Findings | FC-002, FC-024 |
 
@@ -80,7 +80,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 2, BEHAVIORAL. 2 test files run its authority, 0 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 3 test files run its authority, 0 only read its source |
 | Still open | Live check |
 | Findings | FC-008 |
 
@@ -120,7 +120,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 22 test files run its authority, 7 only read its source |
+| Evidence | Level 3, INTEGRATION. 21 test files run its authority, 7 only read its source |
 | Still open | Live check |
 | Findings | none |
 
@@ -140,7 +140,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not applicable (read, not run) |
 | Second click | A second click did nothing more |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 5 test files run its authority, 9 only read its source |
+| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 9 only read its source |
 | Still open | Live check |
 | Findings | FC-001, FC-003, FC-037 |
 
@@ -160,7 +160,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 3 test files run its authority, 9 only read its source |
+| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 9 only read its source |
 | Still open | Attack reroll can be repeated without limit. |
 | Findings | FC-071 |
 
@@ -220,7 +220,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 38 test files run its authority, 1 only read its source |
+| Evidence | Level 3, INTEGRATION. 39 test files run its authority, 1 only read its source |
 | Still open | Undo leaves the Fight Defensively bonus. End Turn on the sheet does not advance the tracker. Which of these is intended is not established. |
 | Findings | FC-086, FC-114 |
 
@@ -240,7 +240,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 8 test files run its authority, 49 only read its source |
+| Evidence | Level 3, INTEGRATION. 8 test files run its authority, 51 only read its source |
 | Still open | Fight Defensively and Full Defense are missing. With them restored they change no number, on the sheet or for an attacker. |
 | Findings | FC-026, FC-034, FC-118 |
 
@@ -260,7 +260,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | A second click did nothing more |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 2 only read its source |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 2 only read its source |
 | Still open | Live check |
 | Findings | FC-085, FC-086 |
 
@@ -280,7 +280,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 5 test files run its authority, 1 only read its source |
+| Evidence | Level 3, INTEGRATION. 4 test files run its authority, 1 only read its source |
 | Still open | Five talents are never offered. The card also lists reactions after a miss. |
 | Findings | FC-053, FC-119 |
 
@@ -300,7 +300,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 2, BEHAVIORAL. 8 test files run its authority, 17 only read its source |
+| Evidence | Level 2, BEHAVIORAL. 7 test files run its authority, 17 only read its source |
 | Still open | In a fight Grapple, Escape and Grapple Check stop with an error. Effect on an unowned target refused for players. |
 | Findings | FC-003, FC-086 |
 
@@ -340,7 +340,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 8 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 7 test files run its authority, 3 only read its source |
 | Still open | Live check |
 | Findings | none |
 
@@ -360,7 +360,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 1 only read its source |
+| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 1 only read its source |
 | Still open | Live check |
 | Findings | none |
 
@@ -380,6 +380,6 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not applicable (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 7 test files run its authority, 4 only read its source |
+| Evidence | Level 3, INTEGRATION. 5 test files run its authority, 4 only read its source |
 | Still open | A poison item has no Use button, so only the GM can apply one. |
 | Findings | FC-012 |

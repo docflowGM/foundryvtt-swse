@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Cancel changed nothing |
 | Second click | A second click did nothing more |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 33 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 34 test files run its authority, 3 only read its source |
 | Still open | Vehicles refused, also for the GM. Droids need Create New Actors. Players cannot buy limited stock. A client lost halfway pays and receives nothing. |
 | Findings | FC-025, FC-027, FC-041, FC-101, FC-102 |
 
@@ -60,7 +60,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 1 test files run its authority, 0 only read its source |
+| Evidence | Level 3, INTEGRATION. 2 test files run its authority, 0 only read its source |
 | Still open | Refused silently by default. A GM client lost while approving leaves no item and no payment. |
 | Findings | FC-025, FC-106 |
 

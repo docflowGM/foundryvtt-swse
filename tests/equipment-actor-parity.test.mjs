@@ -98,11 +98,11 @@ const wsOf = (a, { editable = true, readiness } = {}) => {
   const npc = fs.readFileSync('templates/actors/npc/v2/partials/npc-concept-content.hbs', 'utf8');
   const gearTab = fs.readFileSync('templates/actors/character/v2-concept/partials/tabs/gear-tab.hbs', 'utf8');
   const ws = fs.readFileSync('templates/actors/character/v2-concept/partials/panels/equipment-workspace.hbs', 'utf8');
-  assert.ok(npc.includes('equipment-workspace.hbs" workspace=npcConcept.workspace') && gearTab.includes('equipment-workspace.hbs" workspace=conceptLayout.gear.workspace'));
+  assert.ok(npc.includes('tabs/gear-tab.hbs" conceptLayout=npcConcept.gearLayout') && gearTab.includes('equipment-workspace.hbs" workspace=conceptLayout.gear.workspace'));
   assert.ok(ws.includes('{{#with workspace as |ws|}}') && !ws.includes('{{#with conceptLayout'), 'the partial takes its view model as an argument');
   assert.ok(!npc.includes('swse-npc-gear-row'), 'the flat NPC gear list is retired');
-  assert.ok(npc.includes('swse-npc-card__header') && npc.includes('swse-npc-badges'), 'the gear card header (credits, follower Store injection point) is kept');
-  assert.equal((npc.match(/equipment-workspace\.hbs/g) ?? []).length, 1, 'one workspace in the NPC template');
+  assert.ok(gearTab.includes('swse-eqw-strip__actions') && fs.readFileSync('scripts/sheets/v2/npc/follower-sheet-parity.js', 'utf8').includes("'.swse-eqw-strip__actions'"), 'the shared gear summary strip (credits, follower Store injection point) is kept');
+  assert.equal((npc.match(/tabs\/gear-tab\.hbs/g) ?? []).length, 1, 'one shared gear tab (and so one workspace) in the NPC template');
   const sheet = fs.readFileSync('scripts/sheets/v2/npc-actor-sheet.js', 'utf8');
   assert.ok(sheet.includes('_buildNpcEquipmentWorkspace(actor, { panelContexts, combat } = {})') && sheet.includes('buildActorEquipmentWorkspace(actor'));
   const cx = fs.readFileSync('scripts/sheets/v2/character-sheet/concept-context.js', 'utf8');
