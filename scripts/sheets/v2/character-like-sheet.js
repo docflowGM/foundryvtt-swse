@@ -377,7 +377,7 @@ import { overlayNpcAttackPreviews } from "/systems/foundryvtt-swse/scripts/sheet
 import { buildConceptSheetViewModel, buildActorCombatLoadout } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/concept-context.js";
 import { applyLoadoutPreviews } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/equipment-workspace-context.js";
 import { dedupeCombatActionRows } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-action-identity.js";
-import { classifyCombatActionDispatch, resolveExplicitWeaponId, unsupportedCombatActionMessage } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-action-dispatch.js";
+import { classifyCombatActionDispatch, isUndeclaredAbilityCard, resolveExplicitWeaponId, unsupportedCombatActionMessage } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-action-dispatch.js";
 import { buildLoadoutPreviews } from "/systems/foundryvtt-swse/scripts/combat/rolls/loadout-preview.js";
 import { maybePromptForDatapadRegistration } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/chargen-onboarding.js";
 import { buildSheetActionEconomyContext, sanitizeSheetRenderContext } from "/systems/foundryvtt-swse/scripts/sheets/v2/shared/sheet-render-context.js";
@@ -1430,7 +1430,7 @@ const forcePoints = [];
       const key = action.key || action.id || slugAction(action.name);
       const actionType = normalizeActionEconomy(action.actionType || action.type || action.action?.type || action.costType || 'standard');
       const relatedSkills = action.relatedSkills || action.system?.relatedSkills || [];
-      const manualResolution = action.manualResolution === true || action.resolutionMode === 'manual' || action.resolutionMode === 'reference';
+      const manualResolution = action.manualResolution === true || action.resolutionMode === 'manual' || action.resolutionMode === 'reference' || isUndeclaredAbilityCard(action);
       const economyPreview = previewActionEconomy(actionType, action);
       const strictEconomy = actionEconomy?.enforcementMode === 'strict';
       const row = {

@@ -99,3 +99,20 @@ test('Second Wind row forwards to ActorEngine.applySecondWind and reports its ou
     assert.equal(r2.status, 'refused'); assert.deepEqual(notes.warn, ['No Second Wind uses remaining']);
   } finally { ActorEngine.applySecondWind = real; }
 });
+
+test('feat/talent action cards with no declared mechanism register as manual; declared mechanisms and passives are untouched', async () => {
+  const { AbilityCombatActionResolver } = await import('/systems/foundryvtt-swse/scripts/engine/combat/ability-combat-action-resolver.js');
+  const { isUndeclaredAbilityCard } = await import('/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-action-dispatch.js');
+  const actor = { items: [
+    { id: 'f1', type: 'feat', name: 'Rapid Shot', system: {} },
+    { id: 'f2', type: 'feat', name: 'Cleave', system: {} },
+    { id: 't1', type: 'talent', name: 'Battle Meditation', system: {} },
+    { id: 'f3', type: 'feat', name: 'Toughness', system: {} }
+  ] };
+  const rows = AbilityCombatActionResolver.getActions(actor).map((r) => ({ ...r, origin: 'ability' }));
+  const byName = (n) => rows.find((r) => r.name === n);
+  for (const n of ['Rapid Shot', 'Cleave']) assert.equal(isUndeclaredAbilityCard(byName(n)), true, n);
+  assert.equal(isUndeclaredAbilityCard(byName('Battle Meditation')), false, 'a declared handler keeps its route');
+  const tough = byName('Toughness'); if (tough) assert.equal(isUndeclaredAbilityCard(tough), false, 'passive needs no activation');
+  assert.equal(isUndeclaredAbilityCard({ origin: 'catalog' }), false);
+});

@@ -45,6 +45,23 @@ export function isExplicitSkillAction(actionData = {}) {
   return actionData?.resolutionMode === 'skillAction';
 }
 
+/**
+ * An owned feat/talent action card that declares no mechanism at all (no resolutionMode, no attack identity, no *TalentAction/*SpiritAction
+ * routing flag) was labelled "auto" and then refused on click ("no automated handler"). It is resolved at the table, so the sheet registers it as
+ * a manual card: the click spends the card's action type and posts a card that claims no automated effect. Passive/modifier cards need no
+ * activation and are left as they were. Declared mechanisms are never touched.
+ */
+export function isUndeclaredAbilityCard(action = {}) {
+  if (action?.origin !== 'ability') return false;
+  if (action.manualResolution === true || action.isAttack === true || action.weaponId) return false;
+  const raw = action.ruleData && typeof action.ruleData === 'object' ? action.ruleData : {};
+  if (raw.resolutionMode || action.resolutionMode === 'manual' || action.resolutionMode === 'reference') return false;
+  if (action.resolutionMode && action.resolutionMode !== 'auto') return false;
+  if (['passive', 'modifier'].includes(String(action.actionType ?? action.type ?? '').toLowerCase())) return false;
+  if (Object.keys(raw).some((k) => /(Talent|Spirit|Suite)Action$/.test(k) && raw[k])) return false;
+  return true;
+}
+
 export function classifyCombatActionDispatch(actor, actionId, actionData = {}) {
   if (isActorItemCombatAction(actionId, actionData)) return { route: 'actor-item' };
   if (isExplicitAttackAction(actor, actionData)) return { route: 'attack' };
