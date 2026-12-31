@@ -117,3 +117,15 @@ For each part write one of: PASS / FAIL / NOT RUN, with what you saw. PX-1 and P
 
 ## Not covered (do not test yet)
 Player-originated contributions or requests (WP-41), automatic reconciliation of historical payouts (GM-started only).
+
+## Phase 1 live checks (targeted undo and pending marker; gate `wp23-settlement-chain` must be ON)
+
+Offline-tested only. None of this is FOUNDRY_TESTED. Use a disposable actor.
+
+1. **Failed purchase on a localhost-hosted world.** Make a store purchase fail after the credits are charged (for example, a GM-forced failure, or a purchase with an invalid item). Expected: credits come back, the purchase record is gone, no half-added item remains, result says "rolled back", and the actor has no `pendingSettlements` flag.
+2. **Unrelated change survives.** During a purchase, add an unrelated item from another client. If the purchase then fails, the unrelated item must still be there.
+3. **Conflict is not overwritten.** If credits are edited by someone else between the charge and the undo, the undo must refuse, say a GM must review, and leave the other edit alone. The `pendingSettlements` flag stays.
+4. **Lost client.** Close the purchasing client mid-purchase. After reload, the actor shows a `pendingSettlements.<id>` record (`flags.foundryvtt-swse.pendingSettlements`). Nothing is repaired automatically.
+5. **Gate off.** With the setting OFF, none of the above applies and behavior is as before.
+
+Not covered by phase 1: NPC "Undo Last Level-Up" (FC-100) and droid/ship system removal refunds (FC-135) use the progression and droid snapshot services, which this change does not touch.

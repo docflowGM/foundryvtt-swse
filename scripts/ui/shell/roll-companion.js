@@ -80,7 +80,14 @@ const FORCE_DESCRIPTOR_LABELS = {
  * @returns {boolean} true if companion was displayed, false if no root found
  */
 export function showHolopadRollCompanion(source, rollResult, options = {}) {
-  const root = _findHolopadRoot(source);
+  // A sheet re-render during the roll (dialog close, Force Point or condition updates) detaches the clicked button, so the
+  // popup falls back to the originating sheet, then to the actor's open sheet, instead of silently showing nothing.
+  const candidates = [source, options.companionSource, options.sourceElement, options.sheet, options.application, options.actor?.sheet];
+  let root = null;
+  for (const candidate of candidates) {
+    root = _findHolopadRoot(candidate);
+    if (root) break;
+  }
   if (!root) return false;
 
   const model = _normalizeRollResult(source, rollResult, options);
@@ -100,7 +107,7 @@ function _findHolopadRoot(source) {
     el = source.element[0];
   }
 
-  if (!el) return null;
+  if (!el || el.isConnected === false) return null;
 
   for (const sel of HOLOPAD_ROOT_SELECTORS) {
     const match = el.matches?.(sel) ? el : el.closest?.(sel);

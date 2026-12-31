@@ -1,7 +1,7 @@
 # SWSE Repository Skeleton (published)
 
-- Source tree digest: `9fa3b00c2936225875e142c3902c682e9f972388ccfbc49ddc6b6c31a47e7d7c`
-- Tracked files: **9097**; directories: **697**; graph nodes: **8866**; graph edges: **32583**
+- Source tree digest: `b92c41b447747b2a52b665c40d9483b67ce50deb1af9dea334ab2287c7e6784a`
+- Tracked files: **9096**; directories: **697**; graph nodes: **8865**; graph edges: **32589**
 - Scope: Git-tracked files only. Untracked/ignored files and this generated directory are excluded.
 - Complete per-file inventory: `repository-skeleton.json` (columnar, one row per file).
 
@@ -9,7 +9,7 @@
 
 | Area | Files |
 |---|---:|
-| `scripts` | 2294 |
+| `scripts` | 2293 |
 | `docs` | 1769 |
 | `tests` | 1466 |
 | `data` | 1116 |
@@ -41,14 +41,14 @@
 | talents | 468 |
 | ui-shell | 456 |
 | equipment | 401 |
-| force | 359 |
+| force | 357 |
 | npc-followers | 356 |
 | dev-tooling | 323 |
 | species | 270 |
 | not-in-census | 231 |
 | actor-core | 229 |
 | galactic-profiles | 212 |
-| store-economy | 207 |
+| store-economy | 208 |
 | documentation | 201 |
 | games | 186 |
 | customization | 182 |
@@ -206,7 +206,7 @@ packs/  (77)
 reference/  (15)
   sourcebooks/  (15)
 schemas/  (4)
-scripts/  (2294)
+scripts/  (2293)
   actors/  (23)
     base/  (1)
     derived/  (6)
@@ -261,7 +261,7 @@ scripts/  (2294)
     followers/  (7)
     vehicles/  (64)
   drag-drop/  (1)
-  engine/  (886)
+  engine/  (885)
     HP/  (3)
     abilities/  (37)
     actions/  (6)
@@ -286,7 +286,7 @@ scripts/  (2294)
     feats/  (77)
     features/  (2)
     followers/  (1)
-    force/  (36)
+    force/  (35)
     implants/  (2)
     import/  (9)
     integrity/  (2)
