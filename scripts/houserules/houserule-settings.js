@@ -144,7 +144,7 @@ export function registerHouseruleSettings() {
     name: 'Store Markup Percent',
     hint: 'Global percentage markup applied to store prices.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Number,
     default: 0
   });
@@ -153,7 +153,7 @@ export function registerHouseruleSettings() {
     name: 'Store Discount Percent',
     hint: 'Maximum global discount percentage used by store pricing.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Number,
     default: 0
   });
@@ -162,7 +162,7 @@ export function registerHouseruleSettings() {
     name: 'Store Approval Threshold',
     hint: 'Purchases at or above this credit amount should be routed to GM approval when approval gates are enabled.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Number,
     default: 5000
   });
@@ -191,7 +191,7 @@ export function registerHouseruleSettings() {
     name: 'Auto-Accept Store Sell-Backs',
     hint: 'Automatically accept player item sale requests using the configured percentage.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: false
   });
@@ -200,7 +200,7 @@ export function registerHouseruleSettings() {
     name: 'Automatic Sale Percentage',
     hint: 'Percentage of base item price paid when sell-backs are auto-accepted.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Number,
     default: 50
   });
@@ -219,7 +219,7 @@ export function registerHouseruleSettings() {
     name: 'Disallow Auto Sell Without Price',
     hint: 'Prevent automatic sell-back when an item has no valid price.',
     scope: 'world',
-    config: true,
+    config: false,
     type: Boolean,
     default: true
   });
