@@ -176,4 +176,12 @@ ok('static: no document writes, no hardcoded hand layout, every template control
 }
 ok('presentation: art fallback, shared-grip display and theme tokens are display-only and authority-driven');
 
+{
+  const ui = fs.readFileSync('scripts/sheets/v2/character-sheet/equipment-workspace-ui.js', 'utf8');
+  const drop = ui.slice(ui.indexOf("ws.addEventListener('drop'"));
+  assert.ok(/submitPlacement\(actor, itemId, plan\.appendageIds, plan\.grip\)/.test(drop), 'a drop draws through the same submitPlacement authority as the Draw button');
+  assert.ok(/grip === 'one-handed' && r\.verdict === V\.AVAILABLE\) \?\? results\.find\(\(r\) => r\.verdict === V\.AVAILABLE\)/.test(drop), 'one-handed first, otherwise the available two-handed plan (second hand taken automatically)');
+}
+ok('drag-drop onto a hand draws via the coordinator plan; falls back to the confirmation panel when no grip is available');
+
 console.log(`equipment-workspace: ${n} checks ok`);

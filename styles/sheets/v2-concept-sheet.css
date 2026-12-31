@@ -9330,8 +9330,10 @@ form.swse-character-sheet-form-root .swse-sheet-v2-shell--concept .swse-tablet-c
 }
 
 .swse-sheet-v2-shell--concept .swse-concept-combat-redesign {
-  max-width: 1180px;
-  margin: 0 auto;
+  /* Fill the tab pane. The old 1180px centered cap left wide empty margins on the combat tab. */
+  max-width: none;
+  width: 100%;
+  margin: 0;
 }
 
 .swse-sheet-v2-shell--concept .swse-concept-panel--action-economy-star {
@@ -10427,3 +10429,18 @@ form.swse-character-sheet-form-root .swse-concept-header > .swse-concept-resourc
   cursor: pointer;
 }
 .swse-concept-chip__remove:hover { opacity: 1; }
+
+/* Readability: Summary, Skills, Abilities (feats/talents) and Gear tabs render text ~50% larger.
+   `zoom` scales every px/rem font in these tabs together and reflows to the narrower effective width.
+   Scoped to the tab bodies only; the sidebar, header and Combat/Attributes tabs are unchanged. */
+.swse-character-sheet-form-root .tab[data-tab="overview"] > .swse-concept-dashboard,
+.swse-character-sheet-form-root .tab[data-tab="skills"] > .swse-concept-dashboard,
+.swse-character-sheet-form-root .tab[data-tab="talents"] > .swse-concept-dashboard,
+.swse-character-sheet-form-root .tab[data-tab="gear"] > .swse-concept-dashboard {
+  zoom: 1.5;
+}
+
+/* Highlighted words inside feat/talent descriptions (e.g. Dexterity, Strength) were nested spans
+   that inherited inline-flex from the meta rule, splitting the sentence into columns. Keep prose inline. */
+.swse-concept-ledger-row__meta > span { display: block; }
+.swse-concept-ledger-row__meta span span { display: inline; }
