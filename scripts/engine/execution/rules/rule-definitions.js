@@ -143,6 +143,10 @@ export const RULE_DEFINITIONS = Object.freeze({
     params: null,
     description: "Defender cannot be flanked (no flanking bonus applies)"
   },
+  [RULES.NEGATE_ENEMY_FLANKING_BENEFITS]: {
+    params: null,
+    description: "Enemies gain no benefit from flanking the holder or adjacent allies while the holder is adjacent to an ally (Watch Your Back); the holder can still be flanked"
+  },
   [RULES.CANNOT_BE_SURPRISED]: {
     params: null,
     description: "Actor cannot be surprised"

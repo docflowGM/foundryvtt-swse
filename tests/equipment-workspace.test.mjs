@@ -108,7 +108,7 @@ ok('placement submits through InventoryEngine.requestWeaponPosture: non-GM refus
 // 5. fail-closed notices come from the authorities
 {
   const vm = vmOf(actor, { isGM: false });
-  assert.ok(vm.notices.some((x) => /GM client/.test(x.text)), 'players are told draw/stow is executed on a GM client');
+  assert.ok(vm.notices.some((x) => /owner of this character or a GM/.test(x.text)), 'non-owner viewers are told who can draw/stow');
   const none = buildEquipmentWorkspace(mkActor([]), { groups: [], readiness: { state: null }, isGM: true });
   assert.equal(none.available, false); assert.equal(none.slots.length, 0); assert.ok(none.notices.length);
 }
@@ -175,5 +175,13 @@ ok('static: no document writes, no hardcoded hand layout, every template control
   assert.ok(!/--swse-concept-(?:line|text)\b/.test(css), 'no stop-gap token aliases');
 }
 ok('presentation: art fallback, shared-grip display and theme tokens are display-only and authority-driven');
+
+{
+  const ui = fs.readFileSync('scripts/sheets/v2/character-sheet/equipment-workspace-ui.js', 'utf8');
+  const drop = ui.slice(ui.indexOf("ws.addEventListener('drop'"));
+  assert.ok(/submitPlacement\(actor, itemId, plan\.appendageIds, plan\.grip\)/.test(drop), 'a drop draws through the same submitPlacement authority as the Draw button');
+  assert.ok(/grip === 'one-handed' && r\.verdict === V\.AVAILABLE\) \?\? results\.find\(\(r\) => r\.verdict === V\.AVAILABLE\)/.test(drop), 'one-handed first, otherwise the available two-handed plan (second hand taken automatically)');
+}
+ok('drag-drop onto a hand draws via the coordinator plan; falls back to the confirmation panel when no grip is available');
 
 console.log(`equipment-workspace: ${n} checks ok`);

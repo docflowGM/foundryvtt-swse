@@ -20,7 +20,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Hand choice cancel writes nothing (read, not run) |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 15 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 17 test files run its authority, 3 only read its source |
 | Still open | NPC and droid refused for everyone. |
 | Findings | FC-002, FC-024, FC-028 |
 
@@ -40,7 +40,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Not executed |
-| Evidence | Level 3, INTEGRATION. 15 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 17 test files run its authority, 3 only read its source |
 | Still open | Draw is refused for players. |
 | Findings | FC-002 |
 
@@ -60,7 +60,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 13 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 14 test files run its authority, 3 only read its source |
 | Still open | Worn armor cannot be taken off from the Gear panel, which goes blank. |
 | Findings | FC-026 |
 
@@ -80,7 +80,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 13 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 14 test files run its authority, 3 only read its source |
 | Still open | The rest of the shield rules, behind that. |
 | Findings | FC-026, FC-083 |
 
@@ -120,7 +120,7 @@ Evidence comes from a browser emulator that runs the real modules, templates and
 | Cancel | Not executed |
 | Second click | Not executed |
 | After reload | Kept after a reload |
-| Evidence | Level 3, INTEGRATION. 13 test files run its authority, 3 only read its source |
+| Evidence | Level 3, INTEGRATION. 14 test files run its authority, 3 only read its source |
 | Still open | Those controls are hidden today. Run one by one: Nerve Reinforcement (threshold 18 to 23 against stun), Memory (reroll button), Regenerative (8 becomes 16, with the recovery rule on), Bio-Stabilizer and the Converter's Will penalty count; Cardio does not; the Sensory Implant's vision is only a label. Combat was read. |
 | Findings | FC-026, FC-120, FC-121 |
 

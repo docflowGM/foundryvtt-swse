@@ -23,7 +23,7 @@ const journal = [
   rec({ id: 'other', kind: 'CORRECTION', state: 'SETTLED', actor: 'A', result: { shortfall: 0 }, linksTo: { jobId: 'OTHER' } })
 ].map(r => ({ flags: { 'foundryvtt-swse': { settlement: r } } }));
 globalThis.game = { user: { isGM: true }, journal: { contents: journal }, actors: { get: (id) => ({ A: { name: 'Ana' }, B: { name: 'Bo' }, L: { name: 'Lo', system: { xp: { total: 1500 } }, items: [{ type: 'class', system: { level: 3 } }] }, H: { name: 'Hi', system: { xp: { total: 1500 } }, items: [{ type: 'class', system: { level: 2 } }] } }[id]) } };
-HolonetStorage.getThread = async () => ({ id: 'T1', metadata: { job: { rewardSettlement: { reconciliation: [{ id: 'r1', type: 'credits', recipientActorIds: ['A', 'B'] }] } } } });
+HolonetStorage.getThread = async () => ({ id: 'T1', metadata: { job: { rewardSettlement: { history: [{ type: 'credits', amount: 1000, perActorAmount: 500, partyFundCut: 0, at: '2026-12-30T20:01:00Z', recipientActorIds: ['A', 'B'] }, { type: 'xp', amount: 300, recipientActorIds: ['A'] }], reconciliation: [{ id: 'r1', type: 'credits', recipientActorIds: ['A', 'B'] }] } } } });
 
 const v = await buildSettlementDisplay('T1');
 assert.equal(v.visible, true);
@@ -32,6 +32,7 @@ assert.equal(v.corrections[0].recipientName, 'Ana'); assert.equal(v.corrections[
 assert.equal(v.corrections.length, 5, 'only this job'); ok('three correction states shown from persisted records, other jobs excluded');
 assert.equal(v.supplementals[0].recipientName, 'Bo'); assert.match(v.supplementals[0].stateLabel, /applied/); ok('supplemental shown');
 assert.equal(v.reconciliation[0].recipientNames, 'Ana, Bo'); ok('legacy reconciliation shown');
+assert.deepEqual(v.paid.map(p => p.text), ['1,000 credits (500 each) → Ana, Bo', '300 XP → Ana']); assert.equal(v.paid[0].when, '2026-12-30 20:01'); ok('already-paid lines come from the recorded settlement history');
 const lo = v.corrections.find(c => c.recipientName === 'Lo'), hi = v.corrections.find(c => c.recipientName === 'Hi');
 assert.match(lo.xpWarning, /1,500 XP, below the 3,000 XP threshold.*level was not changed/); assert.equal(hi.xpWarning, null);
 assert.equal(v.corrections[0].xpWarning, null, 'credit corrections never warn'); ok('XP below the current level threshold shows an admin warning; at or above, and credits, show none');

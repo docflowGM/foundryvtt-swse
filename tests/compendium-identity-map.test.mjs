@@ -169,5 +169,5 @@ test('NPC packs: every compendium source link of an embedded species, weapon or 
     links += 1;
     assert.ok(isFoundryId(id) && ids.get(pack).has(id), `${actor.name}: ${item.name} -> ${pack}.${id}`);
   }
-  assert.equal(links, 4940);
+  assert.equal(links, 5514); // 4,940 + 574 published-NPC placeholder weapons linked to the weapons compendium (FC-024, tools/npc-rebuild/link-npc-weapon-sources.mjs)
 });

@@ -1,7 +1,8 @@
 import { applyGovernedCreditEdit } from '/systems/foundryvtt-swse/scripts/engine/store/gm-credit-edit.js';
-import { buildActorEquipmentWorkspace } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/concept-context.js";
+import { buildActorEquipmentWorkspace, buildSkillsTab } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/concept-context.js";
 import { SWSEV2CharacterLikeSheet } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-like-sheet.js";
 import { canUseActorSheetEditControls } from "/systems/foundryvtt-swse/scripts/sheets/v2/actor-sheet-base.js";
+import { EncumbranceEngine } from "/systems/foundryvtt-swse/scripts/engine/encumbrance/EncumbranceEngine.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
@@ -114,6 +115,46 @@ export class SWSEV2NpcSheet extends SWSEV2CharacterLikeSheet {
       return buildActorEquipmentWorkspace(actor, { inventoryPanel: panelContexts?.inventoryPanel ?? null, attacks: combat?.attacks ?? [] });
     } catch (err) {
       swseLogger.warn('[SWSEV2NpcSheet] NPC equipment workspace failed', { actorId: actor?.id, actorName: actor?.name, error: err?.message });
+      return null;
+    }
+  }
+
+  /**
+   * Skills tab: the character sheet's own skills view-model (Skill Engine derived data), so the NPC/follower tab
+   * renders the shared skills-tab partial. Display-only; typed statblock totals are honoured by the engine itself
+   * (legacyStaticTotal in derived-calculator), nothing is calculated here.
+   */
+  _buildNpcSkillsLayout(actor, { context, derived, abilities, panelContexts } = {}) {
+    try {
+      const merged = { ...context, ...panelContexts, derived, actor };
+      const identity = panelContexts?.biographyPanel?.identity ?? context?.biographyPanel?.identity ?? {};
+      return { skills: buildSkillsTab(merged, Array.isArray(abilities) ? abilities : [], identity) };
+    } catch (err) {
+      swseLogger.warn('[SWSEV2NpcSheet] NPC skills layout failed', { actorId: actor?.id, actorName: actor?.name, error: err?.message });
+      return null;
+    }
+  }
+
+  /**
+   * Gear tab summary strip: the same fields the character gear tab reads from conceptLayout.gear (credits, weight, item count,
+   * workshop state), taken from the same inventory panel and encumbrance report. Display-only.
+   */
+  _buildNpcGearLayout(actor, { panelContexts, workspace } = {}) {
+    try {
+      const inventory = panelContexts?.inventoryPanel ?? {};
+      return {
+        gear: {
+          credits: Number(actor?.system?.credits) || 0,
+          totalWeight: Number(inventory.totalWeight) || 0,
+          weightUnverifiedCount: EncumbranceEngine.carriedWeightReport(actor).unverified.length,
+          totalItems: Array.isArray(inventory.entries) ? inventory.entries.length : 0,
+          hasUpgradeableItems: !!inventory.hasUpgradeableItems,
+          lightsaberConstructionAvailable: false,
+          workspace
+        }
+      };
+    } catch (err) {
+      swseLogger.warn('[SWSEV2NpcSheet] NPC gear layout failed', { actorId: actor?.id, actorName: actor?.name, error: err?.message });
       return null;
     }
   }

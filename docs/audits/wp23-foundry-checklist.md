@@ -14,7 +14,7 @@ Gate off, on `ZZ-X` (start 600 credits, XP 0) and a fresh disposable job with a 
 4. Run `TE.executeSettlementOperation(...)` from the console (snippet in E). Expected: REFUSED (gate off), nothing changes.
 5. Party Fund (if enabled): a player contribution and a GM deposit work exactly as before.
 6. Job board > Settlement > Legacy tab: no "Recorded settlement state" block is shown (nothing recorded yet).
-Record: any difference from before is a **regression**; stop and report it.
+Note (PR 1385): with the switch off, job rewards (credits, XP, items) only run from the **active GM** client (`game.users.activeGM`); any other GM gets a refusal naming the active GM. Run steps 2 and 3 from that GM. Any other difference from before is a **regression**; stop and report it.
 
 ## B. PX-1: does the server refuse a second create of the same id? (GM + GM2, same moment)
 Both GMs paste this at the same time (count down together; agree the run number first):

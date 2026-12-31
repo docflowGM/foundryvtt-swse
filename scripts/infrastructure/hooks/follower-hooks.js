@@ -330,6 +330,7 @@ export function initializeFollowerHooks() {
 
   Hooks.on('createItem', async (item, options, userId) => {
     if (game.user.id !== userId) return;
+    if (options?.meta?.guardKey === 'character-reset-restore') return; // FC-143: restore re-creates journaled items
     if (item.type !== 'talent') return;
 
     const actor = _resolveItemOwner(item);
@@ -524,6 +525,7 @@ function queueFollowerReconciliation(actor, reason = 'unknown') {
 function registerDelayedSlotReconciliation() {
   Hooks.on('createItem', (item, _options, userId) => {
     if (userId !== undefined && userId !== game.user?.id) return; // originating client only
+    if (_options?.meta?.guardKey === 'character-reset-restore') return; // FC-143: restore re-creates journaled items
     const actor = resolveItemOwner(item);
     if (item?.type !== 'talent' || !actor) return;
     if (!getFollowerTalentConfig(item.name, item)) return;

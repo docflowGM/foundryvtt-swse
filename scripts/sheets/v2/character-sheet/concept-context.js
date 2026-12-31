@@ -730,7 +730,7 @@ function buildSkillUseGroups(grouped) {
     .filter(group => group.entries.length > 0);
 }
 
-function buildSkillsTab(context, abilities, identity) {
+export function buildSkillsTab(context, abilities, identity) {
   const hasForceAccess = hasForceSensitivityAccess(context, identity);
   const rawAbilityChoices = asArray(context.derived?.identity?.abilities).length
     ? asArray(context.derived?.identity?.abilities)
