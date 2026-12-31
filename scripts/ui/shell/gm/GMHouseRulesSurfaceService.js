@@ -72,8 +72,8 @@ const HOUSE_RULES_CATEGORIES = {
   ],
   combat: [
     'conditionTrackCap', 'criticalHitVariant', 'diagonalMovement', 'weaponRangeReduction',
-    'weaponRangeMultiplier', 'armoredDefenseForAll', 'trackBlasterCharges', 'secondWindImproved',
-    'secondWindRecovery', 'secondWindWebEnhancement', 'feintSkill', 'deathSystem', 'deathSaveDC'
+    'weaponRangeMultiplier', 'armoredDefenseForAll', 'trackBlasterCharges', 'secondWindOptions',
+    'secondWindRecovery', 'feintSkill', 'deathSystem', 'deathSaveDC', 'damageThresholdFormula', 'freeDefaultFeats'
   ],
   force: [
     'forceTrainingAttribute', 'blockDeflectTalents', 'blockMechanicalAlternative',
@@ -96,8 +96,7 @@ const HOUSE_RULES_CATEGORIES = {
   ],
   vehicles: [
     'spaceInitiativeSystem', 'weaponsOperatorsRollInit', 'enableScaleEngine', 'enableSWES',
-    'enableEnhancedShields', 'enableEnhancedEngineer', 'enableEnhancedPilot',
-    'enableEnhancedCommander', 'enableVehicleTurnController', 'enableGlancingHit',
+    'enhancedStarshipRoles', 'enableVehicleTurnController', 'enableGlancingHit',
     'enableLastGrasp', 'enableEmergencyPatch', 'enableExperienceSystem', 'statusEffectsEnabled',
     'bannedSpecies'
   ]
@@ -133,7 +132,10 @@ const RULE_NAMES = {
       trackBlasterCharges: 'Track Blaster Charges',
       secondWindImproved: 'Improved Second Wind',
       secondWindRecovery: 'Second Wind Recovery Timing',
-      secondWindWebEnhancement: 'Web Enhancement: Second Wind',
+      secondWindOptions: 'Second Wind Variants',
+      damageThresholdFormula: 'Damage Threshold Formula',
+      freeDefaultFeats: 'Free Feats for Everyone',
+      enhancedStarshipRoles: 'Enhanced Starship Roles',
       feintSkill: 'Feint Skill',
       deathSystem: 'Death System',
       deathSaveDC: 'Death Save DC',
@@ -346,7 +348,14 @@ export class GMHouseRulesSurfaceService {
     const value = this.getRuleValue(key, type, defaultValue);
     const choices = this.buildChoiceOptions(manifest?.choices, value);
     const hasChoices = choices.length > 0;
-    const enabled = type === 'boolean' ? value === true : value !== undefined && value !== null && String(value) !== '';
+    const setChoices = type === 'array' && manifest?.setChoices && typeof manifest.setChoices === 'object'
+      ? Object.entries(manifest.setChoices).map(([id, label]) => ({ id, label: String(label), checked: Array.isArray(value) && value.includes(id) }))
+      : [];
+    const isChoiceSet = setChoices.length > 0;
+    const defaultsOff = type === 'string' && key === 'damageThresholdFormula' && value === 'raw';
+    const enabled = isChoiceSet ? setChoices.some((c) => c.checked)
+      : defaultsOff ? false
+      : type === 'boolean' ? value === true : value !== undefined && value !== null && String(value) !== '';
     const min = this.getNumberMin(key, manifest);
     const max = this.getNumberMax(key, manifest);
     const step = this.getNumberStep(key, manifest);
@@ -366,15 +375,17 @@ export class GMHouseRulesSurfaceService {
       isBoolean: type === 'boolean',
       isNumber: type === 'number',
       isString: type === 'string',
-      isArray: type === 'array',
+      isArray: type === 'array' && !isChoiceSet,
+      isChoiceSet,
+      setChoices,
       isObject: type === 'object',
       isEditableText: type === 'string' && !hasChoices,
       min,
       max,
       step,
       useSlider,
-      controlKind: this.getControlKind(type, hasChoices, useSlider),
-      controlLabel: this.getControlLabel(type, hasChoices, useSlider, key),
+      controlKind: isChoiceSet ? 'multiselect' : this.getControlKind(type, hasChoices, useSlider),
+      controlLabel: isChoiceSet ? 'Tick each option to enable' : this.getControlLabel(type, hasChoices, useSlider, key),
       status: manifest?.status || 'registered'
     };
   }
