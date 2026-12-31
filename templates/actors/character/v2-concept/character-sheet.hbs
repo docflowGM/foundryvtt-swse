@@ -19,9 +19,6 @@
           {{#if actorSheetMode.useVehicleSheet}}
             {{> "systems/foundryvtt-swse/templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs"}}
             {{> "systems/foundryvtt-swse/templates/shell/shell-surface.hbs"}}
-          {{else if actorSheetMode.useNpcConceptSheet}}
-            {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-concept-content.hbs"}}
-            {{> "systems/foundryvtt-swse/templates/shell/shell-surface.hbs"}}
           {{else}}
           {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/hud-bar.hbs"}}
           {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/title-strip.hbs"}}
@@ -79,6 +76,10 @@
               <section class="tab flexcol" data-group="primary" data-tab-group="primary" data-tab="biography">
                 {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/tabs/biography-tab.hbs"}}
               </section>
+
+              {{#if actorSheetMode.useNpcConceptSheet}}
+              {{> "systems/foundryvtt-swse/templates/actors/npc/v2/partials/npc-extra-tabs.hbs"}}
+              {{/if}}
             </section>
           </div>
 

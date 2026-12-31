@@ -7,10 +7,14 @@
     </div>
   </div>
 
+  {{#unless npcFrame.hideForcePoints}}
   <div class="swse-concept-resource-card swse-concept-resource-card--fp">
     {{> "systems/foundryvtt-swse/templates/actors/character/v2-concept/partials/frame/resource-gauge.hbs" gauge=fpGauge kind="fp" label="Force Points" icon="fa-solid fa-jedi" fpControls=true currentPath="system.forcePoints.value" maxPath="system.forcePoints.max"}}
   </div>
 
+  {{/unless}}
+
+  {{#unless npcFrame}}
   <div class="swse-concept-resource-card swse-concept-resource-card--xp">
     <div class="swse-concept-resource-card__header">
       <span>Experience</span>
@@ -26,11 +30,15 @@
     </div>
   </div>
 
+  {{/unless}}
+
   <div class="swse-concept-resource-card swse-concept-resource-card--compact">
+    {{#unless npcFrame.hideDestiny}}
     <div class="swse-concept-compact-resource">
       <span>Destiny</span>
       <strong class="{{#if (gt destinyPointsValue 0)}}mod--positive{{else if (lt destinyPointsValue 0)}}mod--negative{{else}}mod--zero{{/if}}">{{destinyPointsValue}} / {{destinyPointsMax}}</strong>
     </div>
+    {{/unless}}
     <div class="swse-concept-compact-resource">
       <span>Condition</span>
       <strong>{{healthPanel.currentConditionPenalty.label}}</strong>

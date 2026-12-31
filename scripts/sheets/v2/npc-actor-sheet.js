@@ -1,8 +1,6 @@
 import { applyGovernedCreditEdit } from '/systems/foundryvtt-swse/scripts/engine/store/gm-credit-edit.js';
-import { buildActorEquipmentWorkspace, buildSkillsTab } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/concept-context.js";
 import { SWSEV2CharacterLikeSheet } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-like-sheet.js";
 import { canUseActorSheetEditControls } from "/systems/foundryvtt-swse/scripts/sheets/v2/actor-sheet-base.js";
-import { EncumbranceEngine } from "/systems/foundryvtt-swse/scripts/engine/encumbrance/EncumbranceEngine.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
@@ -11,7 +9,7 @@ import { NpcProfileBuilder } from "/systems/foundryvtt-swse/scripts/actors/npc/n
 import { buildNpcConceptAbilities, buildNpcConceptSheetContext, isNpcSheetWritablePath, isNpcStatblockAuthorityPath, isQuietNpcSheetPath } from "/systems/foundryvtt-swse/scripts/sheets/v2/npc/npc-sheet-helpers.js";
 import { coerceSingleFieldValue } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/form.js";
 import { launchFollowerProgression } from "/systems/foundryvtt-swse/scripts/apps/progression-framework/progression-entry.js";
-import { applyFollowerContext, injectFollowerSheetControls } from "/systems/foundryvtt-swse/scripts/sheets/v2/npc/follower-sheet-parity.js";
+import { applyFollowerContext, injectFollowerSheetControls, isFollower, ownerForFollower } from "/systems/foundryvtt-swse/scripts/sheets/v2/npc/follower-sheet-parity.js";
 import { SnapshotManager } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/snapshot-manager.js";
 import { ActorPerfDiagnostics } from "/systems/foundryvtt-swse/scripts/utils/actor-perf-diagnostics.js";
 
@@ -106,63 +104,45 @@ export class SWSEV2NpcSheet extends SWSEV2CharacterLikeSheet {
   }
 
   /**
-   * Override of the no-op default. The SAME equipment workspace (possessions browser + inspector) the Character and Droid sheets use, fed by the NPC's own
-   * hydrated inventory panel and attack rows. Statblock attacks without an owned Item stay in the Combat tab; no Item is fabricated here.
-   * Null when it cannot be built (the tab then shows its own notice).
+   * NPCs and followers render through the shared character frame. This adds only what differs: the header flags (Owner, which
+   * resource gauges apply, Return to Owner) and the NPC-only tabs appended after the character tabs. Display flags only; no rules.
    */
-  _buildNpcEquipmentWorkspace(actor, { panelContexts, combat } = {}) {
-    try {
-      return buildActorEquipmentWorkspace(actor, { inventoryPanel: panelContexts?.inventoryPanel ?? null, attacks: combat?.attacks ?? [] });
-    } catch (err) {
-      swseLogger.warn('[SWSEV2NpcSheet] NPC equipment workspace failed', { actorId: actor?.id, actorName: actor?.name, error: err?.message });
-      return null;
-    }
+  _buildNpcFrameContext(context) {
+    const actor = this.actor;
+    const follower = isFollower(actor);
+    const owner = ownerForFollower(actor);
+    const ownerId = owner?.id ?? null;
+    const forcePointsMax = Number(actor?.system?.forcePoints?.max) || 0;
+    const destinyMax = Number(context?.destinyPointsMax) || 0;
+    return {
+      isFollower: follower,
+      ownerId,
+      ownerName: owner?.name ?? actor?.system?.npcProfile?.owner?.name ?? '',
+      // Followers do not use Force Points or Destiny; other NPCs show them only when the actor actually has them (never hide real data).
+      hideForcePoints: follower || forcePointsMax <= 0,
+      hideDestiny: follower || destinyMax <= 0
+    };
   }
 
-  /**
-   * Skills tab: the character sheet's own skills view-model (Skill Engine derived data), so the NPC/follower tab
-   * renders the shared skills-tab partial. Display-only; typed statblock totals are honoured by the engine itself
-   * (legacyStaticTotal in derived-calculator), nothing is calculated here.
-   */
-  _buildNpcSkillsLayout(actor, { context, derived, abilities, panelContexts } = {}) {
-    try {
-      const merged = { ...context, ...panelContexts, derived, actor };
-      const identity = panelContexts?.biographyPanel?.identity ?? context?.biographyPanel?.identity ?? {};
-      return { skills: buildSkillsTab(merged, Array.isArray(abilities) ? abilities : [], identity) };
-    } catch (err) {
-      swseLogger.warn('[SWSEV2NpcSheet] NPC skills layout failed', { actorId: actor?.id, actorName: actor?.name, error: err?.message });
-      return null;
-    }
-  }
-
-  /**
-   * Gear tab summary strip: the same fields the character gear tab reads from conceptLayout.gear (credits, weight, item count,
-   * workshop state), taken from the same inventory panel and encumbrance report. Display-only.
-   */
-  _buildNpcGearLayout(actor, { panelContexts, workspace } = {}) {
-    try {
-      const inventory = panelContexts?.inventoryPanel ?? {};
-      return {
-        gear: {
-          credits: Number(actor?.system?.credits) || 0,
-          totalWeight: Number(inventory.totalWeight) || 0,
-          weightUnverifiedCount: EncumbranceEngine.carriedWeightReport(actor).unverified.length,
-          totalItems: Array.isArray(inventory.entries) ? inventory.entries.length : 0,
-          hasUpgradeableItems: !!inventory.hasUpgradeableItems,
-          lightsaberConstructionAvailable: false,
-          workspace
-        }
-      };
-    } catch (err) {
-      swseLogger.warn('[SWSEV2NpcSheet] NPC gear layout failed', { actorId: actor?.id, actorName: actor?.name, error: err?.message });
-      return null;
-    }
+  _appendNpcTabs(context) {
+    const tabs = context?.conceptLayout?.tabs;
+    if (!Array.isArray(tabs)) return;
+    const concept = context.npcConcept ?? {};
+    tabs.push({ id: 'npc-statblock', label: 'Statblock', icon: 'fa-solid fa-clipboard-list' });
+    if (concept.showRelationshipsTab) tabs.push({ id: 'relationships', label: 'Relationships', icon: 'fa-solid fa-people-arrows' });
+    if (concept.showBeastTab) tabs.push({ id: 'beast', label: concept.beastTabLabel || 'Beast', icon: 'fa-solid fa-paw' });
+    if (concept.showGmTab) tabs.push({ id: 'gm', label: 'GM', icon: 'fa-solid fa-user-shield' });
   }
 
   /** Follower rows/skills/gear parity (folded from follower-npc-sheet-parity-hotfix). */
   async _prepareContext(options = {}) {
     const context = await super._prepareContext(options);
-    return applyFollowerContext(context, this.actor);
+    applyFollowerContext(context, this.actor);
+    if (context?.actorSheetMode?.useNpcConceptSheet) {
+      context.npcFrame = this._buildNpcFrameContext(context);
+      this._appendNpcTabs(context);
+    }
+    return context;
   }
 
   _wireNpcConceptSheetEvents(root, signal) {

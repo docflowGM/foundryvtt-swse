@@ -31,6 +31,6 @@ try {
 const hot = fs.readFileSync('scripts/patches/follower-npc-sheet-parity-hotfix.js', 'utf8');
 assert.ok(!/SWSEV2NpcSheet|\.prototype|FollowerCreator/.test(hot.replace(/\/\/.*$/gm, '')), 'hotfix has no sheet/creator patching left');
 const sheet = fs.readFileSync('scripts/sheets/v2/npc-actor-sheet.js', 'utf8');
-assert.match(sheet, /async _prepareContext\(options = \{\}\) \{\s*const context = await super\._prepareContext\(options\);\s*return applyFollowerContext\(context, this\.actor\);/);
+assert.match(sheet, /async _prepareContext\(options = \{\}\) \{\s*const context = await super\._prepareContext\(options\);\s*applyFollowerContext\(context, this\.actor\);/);
 assert.match(sheet, /_wireNpcConceptSheetEventsBase\(root, signal\)/);
 console.log('follower-sheet-parity-folded: ok');

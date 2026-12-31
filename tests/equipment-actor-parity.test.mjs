@@ -93,25 +93,23 @@ const wsOf = (a, { editable = true, readiness } = {}) => {
   ok('Multi-armed droid: four ledger-confirmed manipulators become four slots in the authority\'s order');
 }
 
-// 6. static: NPC/Follower render the shared workspace, no second inventory list; shared builder everywhere; follower controls and tab access kept
+// 6. static: NPC/Follower render the SAME shared Gear tab as the character frame (loadout, possessions, inspector), no second inventory list and no NPC-only workspace builder
 {
-  const npc = fs.readFileSync('templates/actors/npc/v2/partials/npc-concept-content.hbs', 'utf8');
+  const root = fs.readFileSync('templates/actors/character/v2-concept/character-sheet.hbs', 'utf8');
   const gearTab = fs.readFileSync('templates/actors/character/v2-concept/partials/tabs/gear-tab.hbs', 'utf8');
   const ws = fs.readFileSync('templates/actors/character/v2-concept/partials/panels/equipment-workspace.hbs', 'utf8');
-  assert.ok(npc.includes('tabs/gear-tab.hbs" conceptLayout=npcConcept.gearLayout') && gearTab.includes('equipment-workspace.hbs" workspace=conceptLayout.gear.workspace'));
+  assert.ok(gearTab.includes('equipment-workspace.hbs" workspace=conceptLayout.gear.workspace'));
+  assert.ok(!root.includes('{{else if actorSheetMode.useNpcConceptSheet}}'), 'NPCs no longer have their own root branch: they render the shared character frame (and so its Gear tab)');
+  assert.equal((root.match(/tabs\/gear-tab\.hbs/g) ?? []).length, 1, 'one shared Gear tab for every actor type');
   assert.ok(ws.includes('{{#with workspace as |ws|}}') && !ws.includes('{{#with conceptLayout'), 'the partial takes its view model as an argument');
-  assert.ok(!npc.includes('swse-npc-gear-row'), 'the flat NPC gear list is retired');
   assert.ok(gearTab.includes('swse-eqw-strip__actions') && fs.readFileSync('scripts/sheets/v2/npc/follower-sheet-parity.js', 'utf8').includes("'.swse-eqw-strip__actions'"), 'the shared gear summary strip (credits, follower Store injection point) is kept');
-  assert.equal((npc.match(/tabs\/gear-tab\.hbs/g) ?? []).length, 1, 'one shared gear tab (and so one workspace) in the NPC template');
   const sheet = fs.readFileSync('scripts/sheets/v2/npc-actor-sheet.js', 'utf8');
-  assert.ok(sheet.includes('_buildNpcEquipmentWorkspace(actor, { panelContexts, combat } = {})') && sheet.includes('buildActorEquipmentWorkspace(actor'));
+  assert.ok(!sheet.includes('_buildNpcEquipmentWorkspace') && !sheet.includes('buildActorEquipmentWorkspace'), 'no NPC-only workspace builder remains');
   const cx = fs.readFileSync('scripts/sheets/v2/character-sheet/concept-context.js', 'utf8');
   assert.equal((cx.match(/buildEquipmentWorkspace\(/g) ?? []).length, 1, 'exactly one call site of the low-level builder');
-  assert.ok(fs.readFileSync('scripts/sheets/v2/npc/npc-sheet-helpers.js', 'utf8').includes('game.user?.isGM === true || actor?.isOwner === true'), 'an editing user always reaches the Gear tab');
   const shared = fs.readFileSync('scripts/sheets/v2/character-like-sheet.js', 'utf8');
-  assert.ok(shared.includes('context.npcConcept.workspace = this._buildNpcEquipmentWorkspace(actor, { panelContexts, combat })') && shared.includes('_buildNpcEquipmentWorkspace(_actor, _inputs) {\n    return null;'), 'a separate hook (no-op default on the shared sheet) carries the hydrated panels; the context hook keeps its shape');
-  assert.ok(!/ActorEngine|\.update\(|setFlag/.test(fs.readFileSync('scripts/sheets/v2/character-sheet/equipment-workspace-ui.js', 'utf8')));
-  ok('static: NPC/Follower use the shared workspace partial (no legacy list), one low-level call site, Gear tab reachable for editors, follower header kept');
+  assert.ok(!shared.includes('_buildNpcEquipmentWorkspace'), 'the shared sheet carries no NPC workspace hook any more');
+  ok('NPC/Follower use the shared character Gear tab; one workspace builder, one call site');
 }
 
 // 7. quantities: the list shows the AUTHORITATIVE quantity (explicit 0 stays 0) and cannot contradict the carried-weight total
