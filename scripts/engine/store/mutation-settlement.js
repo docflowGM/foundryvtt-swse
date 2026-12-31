@@ -8,7 +8,7 @@
  */
 import { parseTransactionCost } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-helpers.js";
 import { LedgerService } from "/systems/foundryvtt-swse/scripts/engine/store/ledger-service.js";
-import { establishRecovery, compensateUnverified, restoreVerified } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-recovery.js";
+import { establishRecovery, compensateUnverified, restoreVerified, targetedRecoveryEnabled, captureTargetedRecovery, compensateTargeted, markSettlementPending, clearSettlementPending } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-recovery.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { normalizeCredits } from "/systems/foundryvtt-swse/scripts/utils/credit-normalization.js";
 import { lotIdFor, stampAcquisitions } from "/systems/foundryvtt-swse/scripts/engine/store/acquisition-record.js";
@@ -80,6 +80,7 @@ export async function executeMutationTransactionImpl(engine, context = {}, optio
     engine._mutationLocks.add(lockKey);
 
     let snapshotId = null;
+    let targeted = null;   // WP-23 phase 1: { capture, marked } when targeted compensation + the pending marker are on for this transaction
     try {
       const funds = LedgerService.validateFunds(freshActor, normalizedCost);
       if (!funds.ok) {
@@ -156,6 +157,12 @@ export async function executeMutationTransactionImpl(engine, context = {}, optio
       // mode. A plan that creates world actors is therefore applied transactionally; plans that create none keep the existing non-transactional path
       // (no extra snapshot). On failure the engine attaches verified rollback evidence to the thrown error (`error.rollback`), read in the catch below.
       const createsWorldActors = Array.isArray(mergedPlan?.create?.actors) && mergedPlan.create.actors.length > 0;
+      if (targetedRecoveryEnabled()) {
+        // FC-102/106: the marker exists BEFORE the first save and is cleared after the last; FC-070/037: only this plan's own changes are undone on failure.
+        const capture = captureTargetedRecovery(freshActor, [{ ...mergedPlan, create: undefined }]);
+        const mark = await markSettlementPending(freshActor, { transactionId, context: transactionContext, source, creditsBefore, creditsAfter, steps: Object.keys(mergedPlan).filter((k) => mergedPlan[k] && Object.keys(mergedPlan[k]).length) });
+        targeted = { capture, marked: mark.ok };
+      }
       await ActorEngine.applyMutationPlan(freshActor, mergedPlan, {
         validate,
         rederive,
@@ -178,9 +185,13 @@ export async function executeMutationTransactionImpl(engine, context = {}, optio
         try { verdict = await verify(freshActor); } catch (verifyError) { verdict = { ok: false, reason: `verification threw: ${verifyError?.message ?? verifyError}` }; }
         if (verdict?.ok !== true) {
           swseLogger.error('TransactionEngine: Mutation transaction failed verification', { transactionId, context: transactionContext, reason: verdict?.reason });
-          return await compensateUnverified(engine, freshActor, { transactionId, source: `${source}.${transactionContext}`, normalizedCost, creditsBefore, creditsAfter, reason: verdict?.reason ?? 'the change is not present', ownLockKey: lockKey });
+          const comp = await compensateUnverified(engine, freshActor, { transactionId, source: `${source}.${transactionContext}`, normalizedCost, creditsBefore, creditsAfter, reason: verdict?.reason ?? 'the change is not present', ownLockKey: lockKey });
+          if (comp.compensated && targeted?.marked) await clearSettlementPending(freshActor, transactionId, source);
+          return comp;
         }
       }
+
+      if (targeted?.marked) await clearSettlementPending(freshActor, transactionId, source);
 
       swseLogger.info('TransactionEngine: Mutation transaction complete', {
         transactionId,
@@ -219,6 +230,23 @@ export async function executeMutationTransactionImpl(engine, context = {}, optio
         rollbackEvidence: { outcome: planRollback?.outcome ?? null, compensation: planRollback?.compensation ?? null, reasons: planRollback?.reasons ?? [] },
         error: `Transaction failed (${error.message}) and could not be fully undone${unresolvedCreatedIds.length ? `: purchased actor(s) ${unresolvedCreatedIds.join(', ')} may still exist` : ''}. A GM must review before retrying.`
       });
+
+      // WP-23 phase 1 (gate on): undo ONLY what this plan changed, never a whole-actor restore. When the engine already removed the created world actors and
+      // reported only an inexact purchaser restore (the strict-mode / localhost case), that is exactly what the targeted undo finishes. No fallback to the
+      // whole-actor restore afterwards: a conflict or an unconfirmed undo is `indeterminate` and the pending marker stays for the GM.
+      const engineOnlyInexact = planRollback != null && planRollback.outcome !== 'FAILED_COMPENSATED'
+        && (planRollback.reasons ?? []).every((r) => r === 'target-restore-inexact') && unresolvedCreatedIds.length === 0;
+      if (targeted?.capture && (planRollback == null || engineOnlyInexact || planRollback.outcome === 'FAILED_COMPENSATED')) {
+        const undo = await compensateTargeted(freshActor, targeted.capture, { source: `${source}.${transactionContext}.compensation` });
+        if (undo.restored) {
+          if (targeted.marked) await clearSettlementPending(freshActor, transactionId, source);
+          swseLogger.info('TransactionEngine: Targeted compensation complete', { transactionId });
+          return { success: false, transactionId, rolledBack: true, compensation: 'TARGETED', error: error.message };
+        }
+        swseLogger.error('TransactionEngine: Targeted compensation incomplete', { transactionId, conflicts: undo.conflicts, error: undo.error?.message });
+        return { success: false, transactionId, indeterminate: true, rollbackFailed: true, partialMutationPossible: true, pendingSettlement: targeted.marked === true,
+          evidence: { conflicts: undo.conflicts }, error: `Transaction failed (${error.message}) and could not be fully undone (${undo.error?.message ?? 'unconfirmed'}). A GM must review transaction ${transactionId} before retrying.` };
+      }
 
       if (snapshotId) {
         const restore = await restoreVerified(freshActor, snapshotId);

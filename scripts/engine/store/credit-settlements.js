@@ -11,7 +11,7 @@ import { deriveTransactionType, emitCommitted, normalizeTransactionRecord, legSu
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { chainRequiredForCreditContext, executeChainedCreditAdjustment } from "/systems/foundryvtt-swse/scripts/engine/store/settlement/settlement-service.js";
-import { restoreVerified } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-recovery.js";
+import { restoreVerified, targetedRecoveryEnabled, captureTargetedRecovery, compensateTargeted } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-recovery.js";
 
 export async function executeCreditAdjustmentImpl(engine, context = {}, options = {}) {
     const {
@@ -85,6 +85,7 @@ export async function executeCreditAdjustmentImpl(engine, context = {}, options 
 
     let snapshotId = null;
     let mutationStarted = false;
+    let targetedCapture = null;   // WP-23 phase 1 (gate on): only this adjustment's own paths are undone on failure
     try {
       const creditsBefore = LedgerService.getCurrentCredits(freshActor);
       const creditsAfter = normalizeCredits(creditsBefore + normalizedAmount);
@@ -148,6 +149,7 @@ export async function executeCreditAdjustmentImpl(engine, context = {}, options 
         return { success: false, transactionId, error: 'Credit adjustment refused: no rollback snapshot was produced; no credits were changed.' };
       }
 
+      if (targetedRecoveryEnabled()) targetedCapture = captureTargetedRecovery(freshActor, [transactionAudit]);
       mutationStarted = true;
       await ActorEngine.applyMutationPlan(freshActor, transactionAudit, {
         validate,
@@ -194,9 +196,11 @@ export async function executeCreditAdjustmentImpl(engine, context = {}, options 
 
       // The mutation was attempted. A failure is only reported as definitive when the pre-adjustment state is VERIFIED restored; otherwise the
       // credits may have moved and the outcome is `indeterminate` (never an ordinary failure a caller could safely retry).
-      const restore = snapshotId
-        ? await restoreVerified(freshActor, snapshotId)
-        : { restored: false, error: new Error('no rollback snapshot exists') };
+      const restore = targetedCapture
+        ? await compensateTargeted(freshActor, targetedCapture, { source: `${source}.${transactionContext}.compensation` })
+        : snapshotId
+          ? await restoreVerified(freshActor, snapshotId)
+          : { restored: false, error: new Error('no rollback snapshot exists') };
       if (!restore.restored) {
         swseLogger.error('TransactionEngine: Credit adjustment rollback failed', { transactionId, snapshotId: Boolean(snapshotId), error: restore.error?.message });
         return { success: false, transactionId, rollbackFailed: true, indeterminate: true, partialMutationPossible: true, error: `Credit adjustment failed and rollback failed: ${error.message}` };
