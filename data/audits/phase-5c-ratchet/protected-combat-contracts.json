@@ -57,6 +57,13 @@
   },
   "exceptions": [
     {
+      "path": "scripts/rolls/custom-skill-roller.js",
+      "sha256": "9e78e401ce9790aa63d08dc4e029180353f6c205a1909fc48879cd47f5fdcae4",
+      "approvalRef": "P5C-RATCHET-AMEND-46",
+      "approvedBy": "project owner (Doc approved this change 2026-12-31; final review, label and merge still pending)",
+      "reason": "rollCustomSkill accepts the sheet display context (sourceElement, companionSource, sheet, showRollCompanion) and forwards it to SWSEChat.postRoll so the in-sheet result popup appears for custom skills as it does for every other sheet roll. No bonus, roll or chat-content behavior changes; callers that pass no options are unchanged."
+    },
+    {
       "path": "scripts/engine/combat/SWSEInitiative.js",
       "sha256": "78e5b5afb4155d411ed9ca05141e68b1ed63099ccb50c0433d9e52c9094648f0",
       "approvalRef": "P5C-RATCHET-AMEND-25",

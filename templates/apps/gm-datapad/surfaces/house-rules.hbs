@@ -145,6 +145,16 @@
                      {{#if this.max}}max="{{this.max}}"{{/if}}
                      step="{{this.step}}">
             </label>
+            {{else if this.isChoiceSet}}
+            <div class="gm-house-rule-control__field gm-house-rule-choice-set" data-rule-choice-set data-rule-key="{{this.key}}">
+              <span>{{this.controlLabel}}</span>
+              {{#each this.setChoices}}
+              <label class="gm-house-rule-choice-set__item">
+                <input type="checkbox" data-rule-set-member="{{this.id}}" {{#if this.checked}}checked{{/if}}>
+                <span>{{this.label}}</span>
+              </label>
+              {{/each}}
+            </div>
             {{else if this.isArray}}
             <label class="gm-house-rule-control__field">
               <span>{{this.controlLabel}}</span>

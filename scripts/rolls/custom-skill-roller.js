@@ -56,9 +56,10 @@ function calculateCustomSkillBonus(actor, customSkill) {
  *
  * @param {Actor} actor - The actor making the check
  * @param {string} customSkillId - The custom skill ID
+ * @param {Object} [options] - Sheet display context (sourceElement, companionSource, sheet, showRollCompanion) for the in-sheet result popup
  * @returns {Promise<Roll|null>} The roll result
  */
-export async function rollCustomSkill(actor, customSkillId) {
+export async function rollCustomSkill(actor, customSkillId, options = {}) {
   if (!actor) {
     ui.notifications.warn('No actor selected.');
     return null;
@@ -113,7 +114,11 @@ export async function rollCustomSkill(actor, customSkillId) {
         type: 'customSkill',
         label: customSkill.label,
         customSkillId,
-        baseBonus: bonus
+        baseBonus: bonus,
+        sourceElement: options?.sourceElement ?? null,
+        companionSource: options?.companionSource ?? null,
+        sheet: options?.sheet ?? null,
+        showRollCompanion: options?.showRollCompanion !== false
       }
     });
   }

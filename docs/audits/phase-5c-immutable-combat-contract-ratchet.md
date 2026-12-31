@@ -710,3 +710,11 @@ This amendment **changes gameplay calculations**. Proposal and evidence: `docs/a
 **Protected files changed (nine).** `scripts/engine/combat/combat-stat-rules.js`, `scripts/engine/combat/combat-roll-math.js`, `scripts/combat/rolls/damage.js`, `scripts/combat/rolls/attacks.js`, `scripts/combat/rolls/enhanced-rolls.js`, `scripts/combat/utils/combat-utils.js`, `scripts/combat/systems/enhanced-combat-system.js`, `scripts/engine/combat/ui/CombatUIAdapter.js`, `scripts/combat/rolls/loadout-preview.js`.
 
 **Evidence.** `tests/droid-size-amend-40-two-handed-strength.test.mjs` and `tests/droid-size-amend-40-callers.test.mjs` (OFFLINE VERIFIED, LIVE VALIDATION PENDING). FC-028 and FC-144 stay PARTIALLY_FIXED. Full detail: `docs/audits/proposed-p5c-ratchet-amendment-40.md`.
+
+## Certification amendment P5C-RATCHET-AMEND-46 — custom skill rolls show the in-sheet result popup (PENDING FINAL REVIEW)
+
+**Authority.** Doc approved this change on 2026-12-31 (thread "Show roll results from character sheet"): actors must see a roll result as a popup on their sheet in addition to the chat card. The label and merge are not yet approved.
+
+**Protected file changed (one).** `scripts/rolls/custom-skill-roller.js`: `rollCustomSkill(actor, id, options = {})` forwards `sourceElement`, `companionSource`, `sheet` and `showRollCompanion` into the `SWSEChat.postRoll` context. The roll, bonus and chat content are unchanged; no registration or reassignment is added. The unprotected sheet caller `scripts/sheets/v2/character-sheet/custom-skills-ui.js` now passes the context.
+
+**Evidence.** `tests/custom-skill-companion-context.test.mjs` (failed before the change, 2 of 2; OFFLINE VERIFIED, LIVE VALIDATION PENDING).
