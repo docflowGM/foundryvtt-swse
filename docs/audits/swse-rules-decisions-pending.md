@@ -6292,6 +6292,29 @@ Status: OPEN (engineering, protected contract).
 | Decision authority | Project owner |
 | Resolution | |
 
+
+## AID-ATTACK-RQ-001: Aid Another on an attack roll, stacking and bonus type (registered 2026-12-29, AMEND-35 draft; resolved note appended 2026-12-30 by the AMEND-35 implementation)
+
+| Field | Record |
+|---|---|
+| Decision ID | AID-ATTACK-RQ-001 |
+| Rules domain | Combat / Aid Another (attack roll, interfere) |
+| Feature | The +2 granted to an ally's attack roll and the -2 imposed on an opponent's next attack roll |
+| Source | Saga Edition Core Rulebook, Standard Actions, Aid Another (p.151 as cited in AUD-RQ-SKL-004); Vehicle Combat, Aid Another (cited by the copilot rule as page 170); Scavenger's Guide to Droids, HKB-3 Hunter-Killer Droid, Simultaneous Fire (printed page not re-verified by the implementer) |
+| Evidence | Aiding an attack roll: make an attack against Reflex Defense 10; on success a single ally gains +2 on its attack roll against that opponent. Interfering: make an attack against Reflex Defense 10; on success the opponent takes -2 on its next attack roll. No bonus or penalty type is printed. HKB-3 Simultaneous Fire: multiple HKB-3 droids using Aid Another stack their attack bonuses; the damage bonus applies once |
+| Confirmed behavior | +2 on one ally's attack roll against that opponent; -2 on the opponent's next attack roll |
+| Unresolved question (original) | (1) May one attack roll receive aid from more than one ally, and do the bonuses stack? (2) May several interferers stack -2? (3) Does the aid stack with the same ally's other untyped bonuses? |
+| Options | None established by the sources read |
+| Recommended ruling | None |
+| Implementation impact | Which later roll receives the aid is the GM's decision, declared on the roll |
+| Status | `DEFERRED_RULES_REVIEW` for (2) interferer stacking and talent riders; (1) and (3) resolved by owner ruling below |
+| Decision authority | Project owner |
+| Resolution | 2026-12-30 owner ruling: ordinary Aid Another gives ONE standard +2 aid bonus per recipient roll; multiple helpers do not stack. Published exceptions apply (HKB-3 Simultaneous Fire); specific talents that modify the aid value still apply. An owner adjudication, not a printed rule. The aid bonus is untyped and stacks with the same ally's other bonuses through the canonical typed pool (existing skill-side precedent). Interferer stacking was not ruled: the implementation models one declared interference per roll. |
+| Implementing commit | AMEND-35 draft PR (character attack-side declared-aid input, `scripts/engine/combat/combat-roll-math.js`); SHA recorded in the PR |
+
+### AMEND-35 recipient scope: DECISION NOTE (2026-12-30)
+- Decision: AMEND-35 delivers the character attack-side declared-aid input first. The vehicle-gunner recipient (`attacks.js`) is a separate follow-up.
+
 ## FC024-NPC-RD-001 — Published NPC stat blocks that print no species
 
 | Field | |

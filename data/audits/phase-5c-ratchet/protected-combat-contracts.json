@@ -86,12 +86,12 @@
     },
     {
       "path": "scripts/engine/combat/combat-roll-math.js",
-      "sha256": "142784d8c94cb6e66156417eb48f8d4af6e14db341662cae46be996be32ed8e8",
-      "approvalRef": "P5C-RATCHET-AMEND-40",
-      "approvedBy": "project owner (coordinator selected a separate amendment stacked on AMEND-36; owner final review pending)",
-      "reason": "FC-028/FC-144 part 3: a two-handed melee attack by a wielder with no recorded size, positive Strength, and a weapon whose light status changes with size has no automatic damage total. The ability term is NaN, carries the GM's question, and the damage rollers refuse (nothing rolled). Weapons whose status does not depend on size, forgone doubling and Strength penalties resolve normally; sized wielders are unchanged. Review follow-up: the unsettled term is an explicit unresolved result (null total, SIZE_UNRESOLVED from the number wrappers, buildDamageFormula refuses), every caller refuses or shows Size Unresolved, the loadout preview reports UNRESOLVED, and a refused autofire/burst damage roll is shown as 'Damage not rolled: the GM decides' with no Evasion or half-damage math.",
-      "previousSha256": "3f221e5f00b918c95e7102fdb5d2af2fa14b1e1fe72d399f55bfb3205aa21b24",
-      "previousApprovalRef": "P5C-RATCHET-AMEND-37"
+      "sha256": "ce9accf6b40281e7ec4cb3739640073fd2340d5b07524055bd23393cc8b7834d",
+      "approvalRef": "P5C-RATCHET-AMEND-35",
+      "approvedBy": "project owner rulings of 2026-12-30 (character attack-side declared-aid input only; vehicle-gunner recipient is a separate follow-up); code-owner review and governance label are applied separately by the owner and NOT applied here",
+      "reason": "AMEND-35: resolveAttackBonus accepts an explicitly declared Aid Another on the attack roll (aidedByAlly, one untyped +2 per recipient roll; declared HKB-3 Simultaneous Fire aiders stack; aidAnotherInterference -2), joined to the existing typed pool; provenance player-declared or GM-confirmed only for a real GM; no cross-actor writes. Owner ruling AID-ATTACK-RQ-001.",
+      "previousSha256": "142784d8c94cb6e66156417eb48f8d4af6e14db341662cae46be996be32ed8e8",
+      "previousApprovalRef": "P5C-RATCHET-AMEND-40"
     },
     {
       "path": "scripts/engine/combat/damage-packet-builder.js",
